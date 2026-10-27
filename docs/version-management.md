@@ -12,9 +12,14 @@
 | 人物模型 | [当前生产配置](../drill-anim/models/current-production.json)、[v2plus 清单](../drill-anim/models/training-human-v2plus.json)；[v2 冻结清单](../drill-anim/models/training-human-v2.json)保留 | 生产配方、profile id、模型 `version`、各固定源 SHA-256 | 改固定源须建新模型版本；配方只影响新任务，旧批次按其原 manifest 续作 |
 | 独立动作模型修订 | 新修订目录的 `manifest.json`、限定的 spec / loader 及候选登记表 | 各自的 profile、`version`、固定源 SHA-256 和 `scope` | 仅用于明确列出的动作；保留失败版与旧版，不自动升级全局生产配方；用户确认范围另由台账引用原确认记录 |
 | App 媒体 ZIP | [media/manifest.json](../media/manifest.json)、`media/releases/<版本>.md` | 独立媒体版本、ZIP SHA-256 | `published` 条目及 ZIP 固定，内容变化另发版本 |
+| 219 动作 App 测试包 | [源选取目录](../catalog/test/app-test-pack-r1.json)、[交付修订映射](../catalog/test/app-test-pack-r1-delivery-revisions.json) | `app-test-pack-r1`、原始 source revision、实际 catalog/media revision、媒体 SHA-256 | 源选取目录记录范围；交付映射记录实际媒体引用与验收回执。它们不替代历史公开媒体清单 |
+| 测试包训练语义修订 | `F:/PoseHub-v2-production/app-test-pack-r1-semantics-r1/catalog.json`，SHA-256 `a1655e5c64055c14af35850b5468390d9d11161e53a87a0cbe7780ec7ed25dc0` | `app-test-pack-r1-semantics-r1` | 用户指定的独立语义事实源；211 项定义完整、8 项待补；保留既有本机文件，不覆盖原始测试包目录或修订映射 |
+| SDK 测试包分发 | SDK 负责方的发布记录；本轮以开哥提供的版本状态登记 | `posehub-app-test-pack-r1-v2`、`r1-v3` | SDK 分发与 Pose-Hub 的 `media/<版本>` 公开 ZIP 分开。本轮不操作 SDK 或 R2，也不将用户报告写成独立回读证明 |
 | 制作素材云端归档 | [同步规则](material-cloud-sync.md) | 动作 id、变体与内容指纹 | 不是 App 发布版本；上传校验与制作 QA 分开记录，后续同步由用户请求触发 |
 
 `catalog 0.2.0` 和 `media 0.2.0` 不是同一次发布。App 自身版本、SDK 版本和 lock 的媒体版本也不能互相替代。当前汇总见台账，不在不同入口各维护一份版本数字。
+
+测试包的源选取、媒体交付和训练语义是三个独立身份：源选取目录生成于旧测试阶段，仍记录 142 项完整定义；交付映射固定 219 个媒体版本；语义修订单独记录 211 项定义完整。不要用旧源目录的语义数量覆盖修订版，也不要把 SDK 的测试包版本写入 Pose-Hub 的历史公开媒体版本。
 
 ## 人体制作版本与生产默认
 

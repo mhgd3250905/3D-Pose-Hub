@@ -1,8 +1,27 @@
 # Pose-Hub 版本对齐台账
 
-更新日期：2026-10-24。用户已明确授权将 `codex/pr15-contact-repair` 合入 main、对齐文档并提交推送；main 已从 `41b1922459e36cd4ff2947828135b755465d0613` 快进接入 `335a033569e223487ab2fd37ba036801fdbb6a3d`。新手部、七项专用修订和复现工具已进入 main；本次在该代码树上补齐合入后文档。native-r3 手部外观仅在原确认范围内通过，Git 合入与动作审核、公开媒体发布分别管理。穿针式仍为低位小范围候选，原高位起点未恢复。
+更新日期：2026-10-27。219 动作透明测试包及其独立训练语义修订按下节分别登记；SDK 版本状态按开哥提供的信息记录，本次不操作或核验 SDK 仓库及 R2。
 
-既有 AI 目录仍为 **0.3.0 / 142 ID**，公开 App 媒体仍为 **0.2.0 published**，全局生产配方保持 **training-human-v2plus 1.0.0-rc2**。全库第一版 189 动作、1890 视频的独立待审快照仍在生产分支，未随本次 PR15 合入 main。各分支统计不相加；本轮只集成下述独立模型与动作修订，不改全局默认、媒体发布版本或 App。规则见[版本管理](version-management.md)。
+2026-10-24，用户明确授权将 `codex/pr15-contact-repair` 合入 main、对齐文档并提交推送；main 当时从 `41b1922459e36cd4ff2947828135b755465d0613` 快进接入 `335a033569e223487ab2fd37ba036801fdbb6a3d`。新手部、七项专用修订和复现工具进入 main；native-r3 手部外观仅在原确认范围内通过，Git 合入与动作审核、公开媒体发布分别管理。穿针式仍为低位小范围候选，原高位起点未恢复。
+
+既有 AI 目录仍为 **0.3.0 / 142 ID**，Pose-Hub 公开 App 媒体仍为 **0.2.0 published**，全局生产配方保持 **training-human-v2plus 1.0.0-rc2**。全库第一版 189 动作、1890 视频的独立待审快照仍在生产分支，未随 2026-10-24 的 PR15 合入 main。各分支统计不相加；SDK 的测试包分发版本不替代上述 Pose-Hub 历史公开版本。规则见[版本管理](version-management.md)。
+
+## 2026-10-27：219 动作测试包与语义修订
+
+| 对象 | 固定身份及状态 |
+| --- | --- |
+| 源选取 | [catalog/test/app-test-pack-r1.json](../catalog/test/app-test-pack-r1.json)，SHA-256 `4b9da68586574a3a17448d3c4823cb54c40d8742d2861e66781494ff52e5c586`；219 个稳定 ID，生成时记录 142 项完整训练定义。189 项生产来源已含 PR14 的 47 项，再按 PR15 替换及 Dot v4 选择组成 219，不将各批次简单相加 |
+| 媒体交付 | [catalog/test/app-test-pack-r1-delivery-revisions.json](../catalog/test/app-test-pack-r1-delivery-revisions.json)，SHA-256 `1922d42bd46b9e0798248e47f514d9fc11c9a3e7114948838b0f21db2867e4a3`；219 ready、0 pending，657 个媒体文件共 587,456,377 字节。原交付目录 `F:/PoseHub-v2-production/app-test-pack-r1/`；映射固定各动作 source/catalog/media revision、文件 SHA 和既有技术验收记录 |
+| 原交付索引 | `manifest.json` SHA-256 `c41608082c8489c3a41c8b37e4983687becc44e6f27e8ae79242794bccfd9ae3`；原 `catalog.json` 及固定快照 SHA-256 `c5f090aa06e2743904a3f0c1f9193c87955242b1aa7f054a14a9f6e7c824be54`。它们是原测试包的身份，不因语义修订覆盖 |
+| 训练语义修订 | 开哥指定 `F:/PoseHub-v2-production/app-test-pack-r1-semantics-r1/catalog.json`，2,770,221 字节、SHA-256 `a1655e5c64055c14af35850b5468390d9d11161e53a87a0cbe7780ec7ed25dc0`；219 项中 211 个定义字段完整、8 个待补。原有 142 项定义字段保留，本次修订中另有 69 项填齐；该修订与原交付索引分开保存 |
+| 用户提供的 SDK 版本状态 | 开哥说明 SDK 负责方已发布 `posehub-app-test-pack-r1-v2`，目前使用 `r1-v3`（压缩素材、R2）。这是用户提供的信息；本次不访问 SDK 仓库、Release 或 R2，未独立回读版本资产、哈希或消费端验收状态 |
+| Git 身份 | 测试包源码与交付映射在 `codex/app-test-pack-r1` 的 `8fbc43d99eee524acf7b2a58dce2b829dfd0c7ef`；开哥此前授权该提交推送到远端同名分支做备份。2026-10-27 预检回读远端分支同为该 SHA；本次仅本地对齐文档，最终文档提交由 Git 记录 |
+
+深蹲原动作 `sourceRevision=h-squat-r2`，透明媒体为 `h-squat-r3`；封面 SHA-256 为 `e875d860783bd002f5d79b54a9da7069aa86eab92c277b92d85fd6222c2021f6`，见交付修订映射。媒体构图与完整投影属于技术验收，不等于动作或接触细节审核。
+
+开哥已审核训练语义修订；其 catalog 内原有 `test-unreviewed`、`reviewed:false`、`releaseEligible:false` 及 `availableForTraining` 值仍按原文件保留。定义字段完整、素材技术验收、动作内容审核和 SDK 分发是不同状态；未据此将素材标为已审核或更新 Pose-Hub 公开媒体清单。
+
+本次预检在干净 HEAD `8fbc43d99eee524acf7b2a58dce2b829dfd0c7ef` 上核对所指定语义 catalog 的字节数及 SHA、219 个 ID 和媒体引用与交付映射一致、原 142 条定义字段未变；`node drill-anim/verify.mjs` 校验 313 个 spec，`python -B drill-anim/test_portability.py` 通过 7 项，`git diff --check 1fdd117d8e29bb0efcc8c57cb23dc1d9dc7422dd..HEAD` 通过。媒体数量、大小和既有技术 QA 来自固定交付映射；本轮未重读或重渲媒体，也未访问 SDK/R2。后续文档提交仅更改说明文字，上述源码验证继续适用。
 
 ## 当前版本与计数
 

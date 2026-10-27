@@ -1,10 +1,12 @@
 # App test pack r1
 
-This branch produces an **unreviewed App test pack**, never a published media
-release. User approval to test all available actions supersedes the earlier
-three-samples-then-wait gate. Deliver the first three, then continue without
-another confirmation. No main merge, remote push, tag or public upload is part
-of this task.
+This branch produces an **unreviewed App test pack**, not a Pose-Hub published
+media release. User approval to test all available actions superseded the
+earlier three-samples-then-wait gate. The initial production scope did not
+include a main merge, remote push, tag or public upload. The user subsequently
+authorized a same-name remote branch backup of delivery commit `8fbc43d`; that
+backup does not change the source media's review or release flags. SDK-side
+distribution is a separate version object recorded in the version ledger.
 
 The delivery root is `F:/PoseHub-v2-production/app-test-pack-r1/`:
 
@@ -32,7 +34,8 @@ high starting posture remains unresolved.
 
 `catalog/test/app-test-pack-r1.json` pins this selection. The existing 186
 non-overridden sources are taken from their immutable production manifests.
-The other 33 need new, complete transparent layers of their selected revisions.
+The other 33 required complete transparent layers of their selected revisions;
+the completed delivery mapping records the actual resulting versions and files.
 The seven earlier PR15 full review movies have solid backgrounds and cannot be
 used as RGBA masters or chroma-keyed to impersonate exact alpha.
 
