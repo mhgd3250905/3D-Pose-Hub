@@ -39,7 +39,7 @@
 
 ## 4. 人物模型版本
 
-- 2026-11-10 用户已确认并要求保存 `original-head-eye-soften-20261110-r1`。后续预览统一从 `node tools/preview-current-model.mjs --recipe <配方.json> [--out <新目录>]` 进入；唯一已确认外观指针为 `drill-anim/models/current-approved-look.json`，说明见 `docs/body-v3/approved-look-20261110-r1.md`。旧工作区缺源或哈希不符时必须停止并定位正确工作树，禁止回退旧模型。动作 recipe 决定左右手型；新外观试验需另建版本，用户确认后才能更新已确认指针。
+- 2026-11-10 用户已确认并要求保存 `original-head-eye-soften-20261110-r1`。已确认外观的预览从 `node tools/preview-current-model.mjs --recipe <配方.json> [--out <新目录>]` 进入；唯一已确认外观指针为 `drill-anim/models/current-approved-look.json`，说明见 `docs/body-v3/approved-look-20261110-r1.md`。旧工作区缺源或哈希不符时必须停止并定位正确工作树，禁止回退旧模型。动作 recipe 决定左右手型；新外观试验需另建版本，用户确认后才能更新已确认指针。
 
 - 用户于 2026-10-21 确认全库重制采用新版人体：`training-human-v2` 已退出新生产，仅保留冻结历史复现。本轮先在分支完成动作包 v2 与六动作、五套皮肤试制，开哥看样同意后才合入 main 并推送；全库批量生产另等确认。
 - 用户于 2026-10-21 接受 r2 颈部修正后的六动作五皮肤样片并同意合入 main、按约定推送；记录见 [试制确认](docs/pilot-approval-20261021.md)。这不表示编辑、语音试听或素材发布门禁全部通过，全库批量生产仍另等确认。
@@ -47,7 +47,7 @@
 - 2026-10-22，142正式动作与 PR #14 新增47动作的第一版母版、1890视频及配图均已完成。用户暂缓人工审核，授权保存[制作快照 library-v2-20261022-r1](docs/production-snapshots/library-v2-20261022-r1.md)、对齐文档并提交推送生产分支。新素材保持 `reviewed:false` / `releaseEligible:false`；不因保存快照重复派发制作，也不自动升级 App、合入 main 或发布媒体。
 - 本轮新增母版、临时帧、派生素材与语音按用户授权放在 `F:/PoseHub-v2-pilot/`，分 `masters/`、`derivatives/`、`voice/`、`previews/`、`qa/`、`manifests/`、`work/` 等目录。此项仅调整本轮新素材的存储位置，既有 E 盘原件和备份保留。
 
-- 新制作默认以 [current-production.json](drill-anim/models/current-production.json) 为唯一配方入口；当前采用 `training-human-v2plus` / `1.0.0-rc2`，原配色、动作肌群高亮、不显示肌群分区线。制作标准见 [training-human-v2plus.md](docs/training-human-v2plus.md)，实际合入、验证与待办见 [版本对齐台账](docs/version-ledger.md)。
+- 沿用 v2plus 全局流程的任务读取 [current-production.json](drill-anim/models/current-production.json)，该配置采用 `training-human-v2plus` / `1.0.0-rc2`，原配色、动作肌群高亮、不显示肌群分区线。制作标准见 [training-human-v2plus.md](docs/training-human-v2plus.md)，实际合入、验证与待办见 [版本对齐台账](docs/version-ledger.md)。
 - 新版扩展清单 `drill-anim/models/training-human-v2plus.json` 固定 loader、运行脚本、模型数据及生产入口；变更固定源需另建模型版本。已冻结清单的审批注记保留其编制时身份，当前 Git 合入状态以台账为准。
 - `drill-anim/models/training-human-v2.json` 固定了 13 个源文件的 sha256。改动其中任何一个（网格、头、材质、肩颈配置、渲染核心）都要建立新的模型版本和验证记录，不能静默改变 `training-human-v2`。
 - 模型清单里的路径是本仓库的路径（例如 `runtime/public/coach/flare-coach.glb`）；历史批次里记录的是 3D-Body 的旧路径，`drill-anim/lib/legacy-paths.mjs` 负责两者互转。

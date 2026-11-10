@@ -1,6 +1,6 @@
 # Pose-Hub · 动作库
 
-> 人体制作前先读 [当前人体版本入口](docs/model-version-routing.md)。本目录保留历史 v2 生产快照，后续动作通过显式配方使用 v3-armfix 和场景手型。
+> 人体制作前先读 [当前人体版本入口](docs/model-version-routing.md)。本目录保留历史 v2 生产快照，后续动作通过显式配方使用 v3-armfix 和场景手型。最新本地外观与皮肤修复身份见 [版本台账](docs/version-ledger.md)。
 
 > **第一次来？先读 [docs/START-HERE.md](docs/START-HERE.md)**（半小时上手、低配机验证、贡献流程）；动作总表见 [docs/drill-catalog.md](docs/drill-catalog.md)，审核标准见 [docs/review-rubric.md](docs/review-rubric.md)。
 
