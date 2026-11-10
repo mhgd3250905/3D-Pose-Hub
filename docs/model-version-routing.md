@@ -1,5 +1,7 @@
 # 当前人体制作入口
 
+2026-11-10 头部最新要求：保留原头型与全部五官，仅平滑明暗。当前候选为 `head-surface-smooth / 0.1.0-r1`，在下述同一工作树的 `codex/head-surface-smooth-r1-20261110` 分支；使用 `tools/head-surface-smooth-r1/preview.mjs`。`faceless-head-r1` 和 `head-detail-simplify-r1` 均已停止，禁止作为默认头或继续制作。具体来源及验证见该工作树的 `docs/body-v3/head-surface-smooth-r1-20261110.md`。
+
 此目录的 `36e1bb6` 基础属于 2026-10-22 历史生产快照。2026-11-10 早先美化预览误用了这里的 v2plus 默认人体，相关候选已标记 `superseded-wrong-baseline`。
 
 本轮版本管理与正确基线美化在分支 `codex/human-polish-v3-20261110`，基础提交为 `36550dd755056e3769552bd24a3ffb5c3f20a668`。本机工作树为 `E:/AII-3D/3D-Pose-Hub-worktrees/human-polish-v3-20261110`，检查工具为其中的 `tools/model-version.mjs`。这些是本地修订来源，公开发布身份应读取对应发布包回执。
