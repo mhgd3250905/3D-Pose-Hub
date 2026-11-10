@@ -1,5 +1,7 @@
 # 当前人体制作入口
 
+2026-11-10 后续眼窝要求：保持眼窝深度和形状，只柔化内部锐利交界。增量候选 `eye-socket-soften / 0.1.0-r1` 在同一工作树的 `codex/eye-socket-soften-r1-20261110` 分支；入口 `tools/eye-socket-soften-r1/preview.mjs`，局部平滑法线与凹陷暗色，顶点位置、拓扑和蒙皮不变。验证记录见该工作树 `docs/body-v3/eye-socket-soften-r1-20261110.md`。
+
 2026-11-10 头部最新要求：保留原头型与全部五官，仅平滑明暗。当前候选为 `head-surface-smooth / 0.1.0-r1`，在下述同一工作树的 `codex/head-surface-smooth-r1-20261110` 分支；使用 `tools/head-surface-smooth-r1/preview.mjs`。`faceless-head-r1` 和 `head-detail-simplify-r1` 均已停止，禁止作为默认头或继续制作。具体来源及验证见该工作树的 `docs/body-v3/head-surface-smooth-r1-20261110.md`。
 
 此目录的 `36e1bb6` 基础属于 2026-10-22 历史生产快照。2026-11-10 早先美化预览误用了这里的 v2plus 默认人体，相关候选已标记 `superseded-wrong-baseline`。
