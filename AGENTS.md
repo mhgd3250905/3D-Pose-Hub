@@ -39,6 +39,8 @@
 
 ## 4. 人物模型版本
 
+- 2026-11-10 用户已确认并要求保存 `original-head-eye-soften-20261110-r1`。后续预览统一从 `node tools/preview-current-model.mjs --recipe <配方.json> [--out <新目录>]` 进入；唯一已确认外观指针为 `drill-anim/models/current-approved-look.json`，说明见 `docs/body-v3/approved-look-20261110-r1.md`。旧工作区缺源或哈希不符时必须停止并定位正确工作树，禁止回退旧模型。动作 recipe 决定左右手型；新外观试验需另建版本，用户确认后才能更新已确认指针。
+
 - 用户于 2026-10-21 确认全库重制采用新版人体：`training-human-v2` 已退出新生产，仅保留冻结历史复现。本轮先在分支完成动作包 v2 与六动作、五套皮肤试制，开哥看样同意后才合入 main 并推送；全库批量生产另等确认。
 - 用户于 2026-10-21 接受 r2 颈部修正后的六动作五皮肤样片并同意合入 main、按约定推送；记录见 [试制确认](docs/pilot-approval-20261021.md)。这不表示编辑、语音试听或素材发布门禁全部通过，全库批量生产仍另等确认。
 - 用户随后于 2026-10-21 明确要求制定全库计划并推进制作；此前“全库另等确认”的条件已满足。按 [全库计划](docs/action-library-v2-production-plan-20261021.md) 与 `catalog/v2/production-plan.json` 在分支滚动执行，142 正式 ID 为主体，其他动态候选/静图/停止项单列处理；新素材使用 `F:/PoseHub-v2-production/` 独立批次目录。制作授权不替代逐项内容审核或发布资格。
