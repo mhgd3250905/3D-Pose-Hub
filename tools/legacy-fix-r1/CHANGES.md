@@ -692,3 +692,39 @@ b5s 在 7d2c7ab、b5r 在 ed30d67、b5b 在 496ccf7 照旧。
 - 脚本 `tools/legacy-fix-r1/produce-b5u.mjs`（照 produce-b5t.mjs）：计划 deltoids-C（lfx1），母帧 `render-masters-v5-cf2 --crotchfix r2`，
   RENDER = b880941，BASE = 6ac5b21，QA 孤立分支 `qa/legacy-fix-r1-b5u`，默认输出 `F:/PoseHub-v3/runs/2026-11-22_legacy-fix-r1-b5u_b880941`。任务卡草稿 `tools/legacy-fix-r1/SAMPLE-CARD-b5u-draft.md`。
 - 自检：`node --check` 通过；沙箱分支头 `--dry-run` 返回 `"ok":true`；`produce-b5t.mjs --dry-run` 在分支头拒绝（预期，见上）。
+
+## 第 5v 批（2026-11-22，Hark-QUA）· deltoids-C 起止帧握点降到右肩前锁骨高（取代第 5u 批）
+修复提交 81e8ce3（deltoids-C lfx2，RENDER）。开哥看 b5u 样片：握杆和腕角 OK，但起止帧杆头贴在嘴和下巴前，像在咬杆。
+**b5v 取代 b5u**：deltoids-C 配方改指向 lfx2，第 5u 批卡 `produce-b5u.mjs`（RENDER b880941）在分支头上预检拒绝（沙箱 `--dry-run` 实测）；b5u 卡文件不改，
+要跑 5u 用 detach `71d7b53`。b5t 在 60e6a57、b5s 在 7d2c7ab、b5r 在 ed30d67、b5b 在 496ccf7 照旧。
+
+### deltoids-C lfx2（通过，进 b5v 卡）
+新 spec `drill-anim/specs/deltoids-C-lfx2.js`（import deltoids-C-lfx1，lfx1 及其底本未改；只换起止帧右臂架杆位置，腿、躯干、左手扶腿、节奏、相机、v5.grip 拳、prop 不变）：
+- 起止握点中心 (-0.068, 0.959, 0.260) → **(-0.188, 0.9255, 0.249)**：x = 右肩关节 x（右肩正前），y = 前侧锁骨线高度（胸骨上窝顶 0.962），比 lfx1 低 34 mm、向右肩移 120 mm。
+- 枢轴 [-0.04, 0, 1.9477] 和握点到枢轴顶长度 1.9145 m **沿用 lfx1**（spec 直接读 lfx1 `_debug`，不重求），新握点放在同一球面上，
+  所以推顶段（q = 1：腕点、手朝向、pole、杆）与 lfx1 完全相同（press delta 逐字节相同，f50–70 实测数值一致）。
+- 起始掌向提示 N0 (0.9755, -0.2201, -0.9283) → (0.9786, -0.1733, -0.9338)，起始肘 pole (-0.4284, 0.388, 0.0827) → (-0.4962, 0.349, 0.1129)（沙箱 opt5v.py 拟合）。
+
+| 项（沙箱 audit-cf2 r2，stride 10，24 帧） | lfx1（修前） | lfx2 |
+|---|---|---|
+| 起止帧杆帽到头部网格（含下巴、脸、颈）最近 | **26.4 mm**（最近点在下巴） | **114.6 mm**（要求 ≥100） |
+| 全程杆到头最近 | 26.4 mm（杆帽）/ 39.7 mm（杆身径向） | **≥114.6 mm**（离线密采 41 点 ≥106.8；要求 ≥60） |
+| 右腕背伸 | −15~11°（f0 −4.4°） | **−16.6~7.6°**（f0 −16.6°；上限 40） |
+| 右腕偏 | −14~21°（f0 −8.8°） | **−5.6~20.5°**（f0 17.4°；上限 30） |
+| 起止帧肘相对肩 | −193 mm | **−216 mm**（不过肩） |
+| 推顶肘相对肩 | +166 mm | +166 mm（推顶姿势不变） |
+| 手到杆面 / 3 mm 内顶点 | −0.5~−0.2 mm / 649–669 | −0.5~−0.2 mm / 649–669 |
+| V5 握拳贴杆顶点（食/中/无名/小/拇） | 50 / 82 / 87 / 59 / 123 | 同（拳参数未改） |
+| 杆轴 vs 拳轴 | 偏 ≤0.01 mm、夹角 ≤0.65° | 偏 ≤0.01 mm、夹角 ≤0.55°；握点在手骨坐标恒定（不漂） |
+| 套筒端出手 | 18–19 mm | 18–19 mm |
+| 杆到前臂 / 躯干 / 上臂 | ≥86.9 / ≥71.4 / ≥147.5 mm | ≥88.2 / ≥61.6 / ≥76.3 mm |
+| 左手到左大腿 | 19.9 mm | 19.9 mm |
+| analyze | S2 knee-inside-foot（TRIAGE 误报） | 同一条，无新增 S1/S2 |
+- 杆帽距离 = 杆帽圆柱（k L+0.085~L+0.11，半径 1.15 r）到 head 区（head/neck 骨主导顶点）网格最近距离；lfx1 卡里「杆离头 ≥39.7 mm」只量杆身径向，没算杆帽端面，实际杆帽离下巴 26.4 mm。
+- 看图：`/workspace/work/legacy-fix/b5v/deltoids-C_cmp.jpg`（沙箱；lfx1 vs lfx2，f0 / f60 右侧全身、f0 脸与杆帽特写、f0 / f60 右手特写）。
+- 注意：11.5 cm 主要是横向（拳移到右肩前），杆帽高度比下巴低约 4 cm；纯侧视时拳和下颌线仍有投影重叠，产品相机（右前方）看是拳在右肩前、杆帽在下颌下方。
+
+### 第 5v 批样片
+- 脚本 `tools/legacy-fix-r1/produce-b5v.mjs`（照 produce-b5u.mjs）：计划 deltoids-C（lfx2），母帧 `render-masters-v5-cf2 --crotchfix r2`，
+  RENDER = 81e8ce3，BASE = 6ac5b21，QA 孤立分支 `qa/legacy-fix-r1-b5v`，默认输出 `F:/PoseHub-v3/runs/2026-11-22_legacy-fix-r1-b5v_81e8ce3`。任务卡草稿 `tools/legacy-fix-r1/SAMPLE-CARD-b5v-draft.md`。
+- 自检：`node --check` 通过；沙箱分支头 `--dry-run` 返回 `"ok":true`；`produce-b5u.mjs --dry-run` 在分支头拒绝（预期，见上）。
