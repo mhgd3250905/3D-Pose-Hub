@@ -654,3 +654,41 @@ analyze 只有原有 S2 knee-inside-foot（TRIAGE 已判误报）。手部特写
 - 脚本 `tools/legacy-fix-r1/produce-b5t.mjs`（照 produce-b5s.mjs）：计划 erectors-B（lfx2）→ o-seated-twist（lfx1），母帧 `render-masters-v5-cf2 --crotchfix r2`，
   RENDER = d91daad，BASE = 6ac5b21，QA 孤立分支 `qa/legacy-fix-r1-b5t`，默认输出 `F:/PoseHub-v3/runs/2026-11-22_legacy-fix-r1-b5t_d91daad`。任务卡草稿 `tools/legacy-fix-r1/SAMPLE-CARD-b5t-draft.md`。
 - 自检：`node --check` 通过；沙箱分支头 `--dry-run` 返回 `"ok":true`。
+
+## 第 5u 批（2026-11-22，Hark-QUA）· deltoids-C 地雷杆单臂推举右手握拳（V5 原生 32 mm 握拳）
+修复提交 b880941（deltoids-C lfx1，RENDER）。hark-sk 02:01 定：不走 hub 握拳（第 5t 批卡点：配方手型校验拒绝单手握地雷杆），改用 native grasp-32mm 握拳，不动管线。
+V5 渲染时 hub 身体和 hub 手都隐藏，画面上的手是 V5 手；V5 手唯一不改管线的握拳是 spec `v5.grip`（`tools/v5/runtime/v5-hub.js` 已有、按动作开启：把 V5 手的手指和拇指
+在安装时绕一根圆柱弯好，不加骨骼）。本批用它绕 32 mm 圆柱（r 0.016 = hub 握把 `assets/grip-right.json` 的半径），不带哑铃。
+**新增配方 `catalog/production/legacy-fix-r1/recipes/deltoids-C.json`（底本 remaining219-r1 同名配方，只改 spec/specSha256Lf + legacyFixR1 一条 history）让第 5t 批卡
+`produce-b5t.mjs`（RENDER d91daad）在分支头上预检拒绝**（沙箱 `--dry-run` 实测）：b5t 卡文件不改，渲染机正在 detach `60e6a57` 上跑，不受影响；要重跑也用 `60e6a57`。写在 b5u 卡「与其他卡的关系」里。
+b5s 在 7d2c7ab、b5r 在 ed30d67、b5b 在 496ccf7 照旧。
+
+### deltoids-C lfx1（通过，进 b5u 卡）
+新 spec `drill-anim/specs/deltoids-C-lfx1.js`（基于 deltoids-C-r1，r1 及其底本未改；腿、躯干、左手扶腿、节奏、相机不变）：
+- 拳：`v5.grip = { side: 'right', dumbbell: false, cx: -0.09564, cy: -0.02992, r: 0.016, thumbXs: -0.06, thumbLift: 0.006 }`。圆柱轴 = 手骨 +Z（横过掌心），
+  过 hub 烘焙握把中心（沙箱实测手骨坐标 (-0.09564, -0.02992, -0.00102)），地雷杆 prop 本来就过这个中心画杆，所以杆线就在拳轴上。
+  默认拇指参数下拇指 0 个顶点碰杆，拇指包绕起点提前 15 mm、抬 6 mm 后 123 个顶点贴杆（沙箱 gripsim.py 离线复现 installGrip，与页面 info 逐项一致）。
+- 杆：改沿手骨 +Z（拇指/食指侧朝人、小指侧朝枢轴），prop shift −0.03 → 0；套筒端出手 18–19 mm，杆帽再 25 mm。
+- 手臂：起始腕点 (-0.16, 0.76, 0.23) → (-0.1486, 0.9066, 0.2324)（右肩前同高，原来在胸前 14 cm 低处只能肘外展、前臂横着）；
+  起始肘 pole 低、外 (-0.428, 0.453, 0.207) → 前臂在杆下竖起；推顶方向 (0.0919, 0.7054, 0.8271)（更陡）；掌心提示从 N0 线性过渡到 N1（掌心朝内）；
+  枢轴按起止握点等距重解 z 2.1451 → 1.9477（杆 2.03 → 1.91 m）。
+
+| 项（沙箱 audit-cf2 r2，stride 10，25 帧） | r1（修前） | lfx1 |
+|---|---|---|
+| 右腕背伸 | 61–114°（f0 114°） | **−15~11°**（上限 40） |
+| 右腕偏 | 5–33°（f0 29°，推顶 33°） | **−14~21°**（上限 30） |
+| 起止帧肘相对肩 | −196 mm | **−193 mm**（不过肩） |
+| 推顶肘相对肩 | +153 mm（手臂伸直） | +166 mm（手臂伸直，同前） |
+| 手到杆面最近 | 3.6–4.2 mm，3 mm 内 0 个顶点（张手不握） | **−0.5~−0.2 mm**（落在杆面），3 mm 内 649–669 个顶点 |
+| V5 握拳贴杆顶点（食/中/无名/小/拇） | — | 50 / 82 / 87 / 59 / **123**，最深 0.17 mm |
+| 杆轴 vs 拳轴 | 夹角 12.3° | 偏 ≤0.01 mm、夹角 ≤0.65°；握点在手骨坐标恒定（杆随拳刚性，不漂） |
+| 杆到前臂 / 躯干 / 头 | 67 / 68 / — mm | ≥87 / ≥71 / ≥39.7 mm（f0 杆帽在下巴前） |
+| 左手到左大腿 | 19.9 mm | 19.9 mm |
+| analyze | S2 knee-inside-foot（TRIAGE 误报） | 同一条，无新增 |
+- 看图：`/workspace/work/legacy-fix/b5u/deltoids-C_cmp.jpg`（沙箱；r1 vs lfx1，f0 / f48 全身、右手侧面、右手俯视）。
+- 注意：这是 V5 手的弯指握拳，不是 R2 认可的 hub 冻结握拳（webxr-dumbbell-wrist-r1 / hubGraspHands）；开哥以前说过握杆要用专门的抓握手模，样片请他确认这只拳能否接受。
+
+### 第 5u 批样片
+- 脚本 `tools/legacy-fix-r1/produce-b5u.mjs`（照 produce-b5t.mjs）：计划 deltoids-C（lfx1），母帧 `render-masters-v5-cf2 --crotchfix r2`，
+  RENDER = b880941，BASE = 6ac5b21，QA 孤立分支 `qa/legacy-fix-r1-b5u`，默认输出 `F:/PoseHub-v3/runs/2026-11-22_legacy-fix-r1-b5u_b880941`。任务卡草稿 `tools/legacy-fix-r1/SAMPLE-CARD-b5u-draft.md`。
+- 自检：`node --check` 通过；沙箱分支头 `--dry-run` 返回 `"ok":true`；`produce-b5t.mjs --dry-run` 在分支头拒绝（预期，见上）。
