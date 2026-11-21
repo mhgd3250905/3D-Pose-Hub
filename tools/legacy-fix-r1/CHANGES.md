@@ -584,3 +584,73 @@ PY 1.22 → **1.30**、PZ 0.20 → **0.18**（胸骨前、不再在上腹），�
 - 脚本 `tools/legacy-fix-r1/produce-b5s.mjs`（照 produce-b5r.mjs）：计划 s-butterfly → h-sumo-pry（lfx2），母帧 `render-masters-v5-cf2 --crotchfix r2`，
   RENDER = 9213177，BASE = 6ac5b21，QA 孤立分支 `qa/legacy-fix-r1-b5s`，默认输出 `F:/PoseHub-v3/runs/2026-11-22_legacy-fix-r1-b5s_9213177`。任务卡草稿 `tools/legacy-fix-r1/SAMPLE-CARD-b5s-draft.md`。
 - 自检：`node --check` 通过；沙箱分支头 `--dry-run` 返回 `"ok":true`。
+
+## 第 5t 批（2026-11-22，Hark-QUA）· erectors-B 两肘向两侧 + o-seated-twist 按腕点扶椅背（deltoids-C 卡住）
+修复提交 d2ece8f（erectors-B lfx2）、d91daad（o-seated-twist lfx1，RENDER）。**本批取代第 5b 批卡里的 erectors-B（lfx1 → lfx2）**：第 5b 批卡固定在 496ccf7，不改；
+那张卡渲出的 erectors-B 是 lfx1，以本卡为准。
+**改配方让第 5s 批卡 `produce-b5s.mjs`（RENDER 9213177）在分支头上预检拒绝**（沙箱 `--dry-run` 实测）：b5s 卡文件不改，要重跑时 `git checkout --detach 7d2c7ab`
+（实测 `"ok":true`；9213177 里还没有 produce-b5s.mjs，不能用）。b5b 在 496ccf7、b5r 在 ed30d67 上实测仍 `"ok":true`。写在 b5t 卡「与其他卡的关系」里。
+验收同口径：沙箱 audit-cf2 r2 + 网格级最近距离（`_tmp-audit-pair.mjs`，本批加了肘部伪区域 = 上臂/前臂距肘 7 cm 内的顶点、瑞士球球面距离、背部平面高度、
+椅背长方体带符号距离）+ analyze + 腕角（b5 wrist.py，背伸 +、屈 −）。
+
+### erectors-B lfx2（通过，进 b5t 卡）
+开哥看 b5b 样片：人面朝下，肘却翘到背后朝天花板。原因：lfx1 沿用的肘 pole `poleUp [±0.8, 1.35, −1.6]` 在胸廓坐标的背后。
+新 spec `drill-anim/specs/erectors-B-lfx2.js`（基于 lfx1，lfx1 文件未改；胸廓坐标、左右镜像、全程不随时间变）：
+- 肘 pole → `[±1.0, 1.5, 0.25]`（体侧、耳高、略朝前 = 俯身时朝地面）；腕点 `[±0.14, 1.56, −0.05]` → `[±0.1721, 1.5491, −0.0688]`（耳后）。
+- 手顺前臂的自然旋转（掌心朝后脑、手指朝中线），屈 18°，指尖落在后脑；touch 保持 clear 2 mm、pull 改 0。
+- 两轮：a 屈 28° + hub 手 pull-in → V5 手指陷进头 29 mm；b 屈 18°、pull 0、腕点按网格量值回拉 → 4.7 / 6.0 mm；定稿再贴近 2 mm。
+
+| 指标（stride 5–10，全程） | lfx1（修前） | **lfx2（修后）** |
+|---|---|---|
+| 上臂与肩线夹角 | 77° | **40°** |
+| 其中：朝头 / 朝背（+）或朝地（−） | 19° / +66°（朝天花板） | **40° / −4°（略朝地）** |
+| 肘关节相对背部平面 | **高出 +137 ~ +138 mm** | **低 116 mm**（肘部皮肤最高点低 53 mm） |
+| 肘相对头骨（沿背法线 / 沿头向） | 背侧 250 mm | 与头骨齐平（−3 mm）/ 比头骨低 7 mm，不绕到头后上方 |
+| 手到头 网格最近距离 | 7.5–11.6 mm | **2.8 / 4.1 mm（左 / 右，不穿）** |
+| 腕背伸 / 偏 | 16° / 0° | **−18°（屈 18°）/ 9°** |
+| 肘到头 / 肘到球 / 手臂到球 | >20 / ≥475 / ≥250 mm | **>20 / ≥352 / ≥242 mm** |
+| 两手之间 | — | >20 mm |
+| analyze | 无 | **无** |
+- 背伸幅度、骨盆、腿、球、墙、时间轴、相机未动（只改双手目标）。
+- 取舍：上臂与肩线仍有 40°（朝头）。这个身体肩关节到耳后约 0.21 m、前臂 0.228 m，肘要在体侧又要手到耳后，上臂再放平前臂就够不到头；
+  要更平只能把手放到颈后更低处。现在指尖在后脑下部（枕部），特写里手看起来偏低、靠近颈后——请开哥看样片定是否可以。
+- 看图：`/workspace/work/legacy-fix/b5t/erectors-B_cmp.jpg`（沙箱；lfx1 vs lfx2，侧视 / 俯视特写 f0、f60 = 顶点，另全身侧视 f0、俯视 f60）。
+
+### o-seated-twist lfx1（通过，进 b5t 卡）
+TRIAGE-b5 真问题：转体时右手按 palmAt 扶椅背右上角、手指朝后、肘 pole 在上后方 `[−0.7, 1.0, −0.5]`：肘抬到肩上方 137 mm，手向手背折 172–176°（f100–114）。
+hark-sk：改按腕点定位，不行再重设扶椅背位置。新 spec `drill-anim/specs/o-seated-twist-lfx1.js`（基于 sc1，sc1 文件未改），新配方 `catalog/production/legacy-fix-r1/recipes/o-seated-twist.json`：
+- 右手全程按腕点定位（删掉 palmAt）。起始腕点 = sc1 起始掌点解出的腕位置（大腿上的起始姿势不变）；sc1 的 scR0..2 偏移改加在腕点上。
+- 只按腕点、原扶点（椅背右上角、肩后方）做不成（a 轮：腕 19–38°、手进椅背 12–20 mm、肘在肩前方），所以重设扶点：**右手掌平贴椅背右侧边外侧、手指朝下**，
+  手臂向后垂、肘向外后屈（pole `[−0.7, 0.3, −0.5]`），掌心微屈 6.5°。扶点由沙箱扫描腕点 × 肘 pole（含椅背长方体避让）选出。
+- 新轨道 `reachR`（0.6→2.2 s 到位，保持到 5.6 s，7.0 s 回位）代替 `open` 驱动右手：转体从 0.85 继续到 1 时手固定在椅背上不滑。
+- `clearance` 绕行加抬腕 6 cm：按腕点定位后，转动的手在 f30 会把手指扫进右大腿 12 mm。
+- 左手、腿、转体幅度、时间轴、相机、椅子不变。
+
+| 指标（stride 6，全程） | sc1（修前） | **lfx1（修后）** |
+|---|---|---|
+| 右腕背伸 / 偏 | −179 ~ 177°（f100–114：172–176° / −51 ~ −54°） | **4–22° / −37 ~ 6°**（−37 是大腿上的起始姿势，与 sc1 相同） |
+| 手到椅背（保持段 f66–168） | −2.6 ~ 16 mm（贴进 / 离开） | **4.3 mm 每帧，不穿** |
+| 前臂 / 上臂到椅背 | 0.7 / −16.8 mm（上臂穿椅背） | **≥21 / ≥8 mm** |
+| 肘相对肩 | 最高高出 137 mm | **全程低 64–252 mm** |
+| 肘弯方向 | — | 全程在肩–腕连线后方（z 分量 −0.85 ~ −0.24），不前后翻 |
+| 手到右大腿 | ≥9.3 mm | ≥7.8 mm（不穿） |
+| analyze | 无 | **无** |
+- 上臂–躯干（腋下）−57 mm 与 sc1 −56 mm 同类，是腋下皮肤重叠的老读数，不是新穿模。
+- 看图：`/workspace/work/legacy-fix/b5t/o-seated-twist_cmp.jpg`（沙箱；sc1 vs lfx1，f114 全身、f66 / f114 / f30 右侧特写、f114 后方与俯视特写）。
+
+### deltoids-C（卡住，不进卡，未建 lfx1）
+要求：按 R2 抓握标准换 `v5.hubGraspHands` 拳握地雷杆把手。卡点：`v5.hubGraspHands` 只显示配方手型 `bar-grasp` / `dumbbell-grasp` / `fixed-grasp` 装上的 hub 握拳手
+（`tools/v5/runtime/v5-hub.js` 第 336 行），而配方校验（`tools/action-completion-v3-r2/recipe.mjs`）对这个动作全部拒绝（沙箱 loadRecipe 实测）：
+- 右手 `fixed-grasp`、左手 native：`Accepted wrist installer requires both hands; one-hand grasp needs a separate adapter`
+- 两手 `fixed-grasp`：`Fixed grip without dumbbells currently supports explicit band actions only`
+- 两手 `bar-grasp`：`bar-grasp needs a fixed bar prop: parallettes/dipBars/pullupBar/rings`（且 `bar-grasp cannot hold another implement` 明确排除 landmine）
+- 两手 `dumbbell-grasp`：`Both hands must each have exactly one source dumbbell`
+所以只改 spec 做不到；要做需新增「单手地雷杆握拳」适配（配方校验 + 握拳安装 + 杆跟拳），属于管线改动，等 hark-sk 定。
+修前数值（sc1→r1 现状，沙箱 stride 10）：右腕背伸 114° / 偏 29°（f0），推起过程 61–114°；起止帧肘低于肩 196 mm（不过肩），推到顶肘高出肩 153 mm（手臂伸直上推，正常）；
+analyze 只有原有 S2 knee-inside-foot（TRIAGE 已判误报）。手部特写：`/workspace/work/legacy-fix/b5t/deltoids-C_before.jpg`（f0 全身、f0 右手侧 / 正面、f48 顶点右手）。
+可选的不改管线做法（未做，供定夺）：沿用 native 手，把 spec 的握把几何改用 `v2plus.handPose` 的 native `grasp-32mm` 握拳（recipe-scene 已支持），腕角重新对杆；但这不是 R2 的 hub 握拳手。
+
+### 第 5t 批样片
+- 脚本 `tools/legacy-fix-r1/produce-b5t.mjs`（照 produce-b5s.mjs）：计划 erectors-B（lfx2）→ o-seated-twist（lfx1），母帧 `render-masters-v5-cf2 --crotchfix r2`，
+  RENDER = d91daad，BASE = 6ac5b21，QA 孤立分支 `qa/legacy-fix-r1-b5t`，默认输出 `F:/PoseHub-v3/runs/2026-11-22_legacy-fix-r1-b5t_d91daad`。任务卡草稿 `tools/legacy-fix-r1/SAMPLE-CARD-b5t-draft.md`。
+- 自检：`node --check` 通过；沙箱分支头 `--dry-run` 返回 `"ok":true`。
