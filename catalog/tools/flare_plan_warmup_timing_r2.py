@@ -63,8 +63,6 @@ def _segments(item, actions, action_id):
     if movement == "bothCircleDirections":
         require(not item.get("workSegments") and item.get("seconds") is None,
                 f"Unsupported directional work for {action_id}")
-        # The intended r2 pelvis circles are bilateral: two directional
-        # segments, with no left/right side switch.
         rhythm = item.get("rhythm") or _catalog_rhythm(actions, training_id)
         return [
             {"id": direction, "reps": item.get("reps"), "rhythm": rhythm}
@@ -154,7 +152,7 @@ def estimate_warmup(items, catalog):
             "Flare warm-up schedule and SDK SessionBuilder. Each counted work phase uses "
             "ceil(lead + reps × cycle); a left+right cycle includes both sides. "
             "Each unilateral switch and movement transition is 5 s. "
-            "Standing hip circles use one bilateral phase per direction. "
+            "Standing hip circles use one counted phase of ten repetitions. "
             "planSeconds excludes the initial countdown."
         ),
         "items": rows,
