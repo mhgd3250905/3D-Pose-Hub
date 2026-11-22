@@ -23,6 +23,8 @@
 import argparse, hashlib, http.client, json, os, sys, time, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import gitbytes  # noqa: E402  dev 指针夹具按 HEAD blob 原字节取（与检出行尾无关）
 PACK, PREV, N_ACTIONS = "r2-v23", "r2-v22", 285
 BASE = os.path.join(HERE, "base-r2-v22", "catalog.json")
 ORIGIN = "https://media.uuugk.win/"
@@ -103,7 +105,7 @@ def snapshot(a):
         st, b, err = fetch(ORIGIN + f"pack/channels/{ch}.json"); time.sleep(a.interval)
         if b is None: problems.append(f"读不到 {ch} 指针 {err}"); continue
         snap[ch] = b.decode("utf-8")
-    want = open(os.path.join(HERE, "base-r2-v22", "dev-pointer.json"), "rb").read().decode("utf-8")
+    want = gitbytes.blob(os.path.join(HERE, "base-r2-v22", "dev-pointer.json")).decode("utf-8")
     if snap.get("dev") != want: problems.append("线上 dev 指针与 base-r2-v22/dev-pointer.json 不同（r2-v22 之后有人动过 dev）")
     st, _, err = fetch(ORIGIN + f"pack/{PACK}/catalog.json", "HEAD")
     if st != 404: problems.append(f"pack/{PACK}/catalog.json 不是 404（{st or err}），这个包名已被占用")

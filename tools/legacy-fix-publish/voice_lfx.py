@@ -30,11 +30,13 @@ import text as T  # noqa: E402
 T.TEXT_DIR = TEXT_DIR
 T.REVIEW = set(T.REVIEW) | {'unreviewed-legacy-fix-r1', 'user-selected-legacy-fix-r1'}
 import build_r2_v23 as B  # noqa: E402  wanted_clips / voice_guide 同一份
+import gitbytes  # noqa: E402
 TTS_INPUT = {('en', 'Breathe'): 'Breathe\u2026'}   # 同 voice_flare2.py
 
 
 def sha(p: Path) -> str:
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    """文字稿 SHA = HEAD blob 原字节（Windows CRLF 检出与 LF 检出同值，= build 核对用的值、发布卡写的值）；工作区有未提交改动就报错。"""
+    return gitbytes.blob_sha(p)
 
 
 def plan():

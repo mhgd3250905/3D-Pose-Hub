@@ -31,6 +31,8 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "app-pack"))
 sys.path.insert(0, os.path.join(ROOT, "tools", "action-package-v3"))
 from catalog_pointer import default_published_at, published_at, validate_catalog_pointer  # noqa: E402
+sys.path.insert(0, HERE)
+import gitbytes  # noqa: E402  仓库文件按 HEAD blob 原字节算 SHA（Windows CRLF 检出与 LF 检出同值）
 
 PACK, PREV = "r2-v23", "r2-v22"
 CAT_BASE = f"https://media.uuugk.win/pack/{PACK}/"
@@ -79,7 +81,14 @@ def jl(p):
         except UnicodeDecodeError: continue
     raise SystemExit(f"无法解码 {p}")
 def dump(o): return (json.dumps(o, ensure_ascii=False, indent=1) + "\n").encode()
-def sha_lf(p): return sha(rd(p).replace(b"\r\n", b"\n"))
+def sha_lf(p): return sha(rd(p).replace(b"\r\n", b"\n"))   # spec 的 specSha256Lf 本来就按去 \r 定义，与检出行尾无关
+
+
+def blob(p):
+    """仓库文件的 HEAD blob 原字节（配方、文字稿、base-r2-v22 夹具）：不读工作区字节，Windows CRLF 检出也是同一个 SHA；工作区有未提交改动就退出。"""
+    try: return gitbytes.blob(p)
+    except gitbytes.BlobError as e: raise SystemExit(str(e))
+def blob_sha(p): return sha(blob(p))
 
 
 def sha_file(p):
@@ -185,7 +194,7 @@ def apply_text(act, drill, t, tp, problems, notes):
         if k in tr: ex[k] = tr[k]
     if t.get("startingSide"): ex["startingSide"] = t["startingSide"]
     rh["execution"] = ex; rh["executionStatus"] = t["reviewStatus"]
-    tsha = sha(rd(tp))
+    tsha = blob_sha(tp)
     rh["executionSource"] = {"path": tp, "actionId": i, "sha256": tsha}
     for ev in act.get("trainingSemantics", {}).get("evidence", []):
         if ev.get("path") in (tp, f"{V3_TEXT_DIR}/{i}.json"): ev["path"], ev["sha256"] = tp, tsha
@@ -206,7 +215,7 @@ def main():
     if not a.draft and not (a.render_root and a.media_root and a.voice_root): raise SystemExit("定稿需要 --render-root --media-root --voice-root")
     if len(a.source_commit) != 40: raise SystemExit("--source-commit 要 40 位完整提交号")
     os.chdir(ROOT)
-    raw, sraw, devraw = rd(os.path.join(SRC, "catalog.json")), rd(os.path.join(SRC, "catalog", "catalog.json")), rd(os.path.join(SRC, "dev-pointer.json"))
+    raw, sraw, devraw = blob(os.path.join(SRC, "catalog.json")), blob(os.path.join(SRC, "catalog", "catalog.json")), blob(os.path.join(SRC, "dev-pointer.json"))
     if sha(raw) != SRC_CATALOG_SHA: raise SystemExit(f"{PREV} catalog.json SHA 不符（base-r2-v22 不是线上 r2-v22）")
     if sha(sraw) != SRC_SEMANTIC_SHA: raise SystemExit(f"{PREV} catalog/catalog.json SHA 不符")
     if sha(devraw) != SRC_DEV_SHA: raise SystemExit("base-r2-v22/dev-pointer.json SHA 不符")
@@ -244,11 +253,11 @@ def main():
             rp = ent_a["recipe"]; rec = jl(rp)
             if rec.get("spec") != ent_a["spec"]: problems.append(f"{i}: 配方 spec {rec.get('spec')} ≠ 名单 {ent_a['spec']}")
             if rec.get("specSha256Lf") != sha_lf(ent_a["spec"]): problems.append(f"{i}: 配方 specSha256Lf 与 spec 文件不符")
-            rsha = sha(rd(rp))
+            rsha = blob_sha(rp)
         else:
             rp, rsha = old["recipe"]["path"], old["recipe"]["sha256"]
             if rp != ent_a["recipe"] or rsha != ent_a["recipeSha256"]: problems.append(f"{i}: 名单配方与 {PREV} 目录配方不同")
-            if not os.path.isfile(rp) or sha(rd(rp)) != rsha: problems.append(f"{i}: 本分支配方 {rp} 与 {PREV} 目录记录的 SHA 不同")
+            if not os.path.isfile(rp) or blob_sha(rp) != rsha: problems.append(f"{i}: 本分支配方 {rp} 与 {PREV} 目录记录的 SHA 不同")
             if old["source"]["spec"]["path"] != ent_a["spec"]: problems.append(f"{i}: 名单 spec {ent_a['spec']} ≠ {PREV} 目录 {old['source']['spec']['path']}")
         # ---- 正式母帧 / 成片包
         model = None
@@ -342,7 +351,7 @@ def main():
                 except OSError: problems.append(f"{i}: 缺语音清单 {mp}"); man = None
                 if man is not None:
                     if man.get("status") != "technical-passed": problems.append(f"{i}: 新语音审核 {man.get('status')} {man.get('summary', {}).get('auditFailed')}")
-                    if (man.get("text") or {}).get("sha256") != sha(rd(tp)): problems.append(f"{i}: 语音清单的文字稿 SHA 与本分支不同（文字改过要重合成）")
+                    if (man.get("text") or {}).get("sha256") != blob_sha(tp): problems.append(f"{i}: 语音清单的文字稿 SHA 与本分支不同（文字改过要重合成）")
                     v["resynthManifest"] = {"path": f"packages/{i}/voice-lfx-manifest.json", "sha256": sha(mb), "status": man.get("status")}
             files = []
             for lang in LANGS:

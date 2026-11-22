@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import build_r2_v23 as B  # noqa: E402
+import gitbytes  # noqa: E402
 PY = sys.executable
 
 
@@ -42,7 +43,7 @@ def fixture(r):
         x = by[i]; rh = base[i]["rhythm"]; fps, dur, N = rh["fps"], rh["durationSeconds"], rh["frames"]
         frames = [{"frame": f, "time": f / fps, "endpoint": False, "pulse": round(0.5 - 0.5 * math.cos(f / N * 6.283), 4)} for f in range(N)]
         m = {"format": "fixture-layer-manifest", "id": i, "fps": fps, "durationSeconds": dur, "loopFrames": N, "complete": True,
-             "profile": {"id": "v5"}, "skins": [{"id": "v5-toon"}], "recipe": {"path": x["recipe"], "sha256": sha(os.path.join(ROOT, x["recipe"]))},
+             "profile": {"id": "v5"}, "skins": [{"id": "v5-toon"}], "recipe": {"path": x["recipe"], "sha256": gitbytes.blob_sha(x["recipe"])},
              "productionModel": {"profile": "training-human-v3-armfix", "version": "0.1.0-r2"},
              "v5": {"crotchFix": {"version": "r2", "patchSha256": acts["crotchfix"]["weightsSha256"]}}, "frames": frames, "fixture": True}
         for sub, name, obj in (("masters", "layer-manifest.json", m),
@@ -63,7 +64,7 @@ def fixture(r):
         need = [k for k in want if have.get(k) != want[k]]
         if not need: continue
         vd = os.path.join(r, "voice", "packages", i)
-        man = {"status": "technical-passed", "summary": {"clips": len(need), "auditFailed": []}, "text": {"sha256": sha(tp)}, "lines": {"zh": {}, "en": {}}}
+        man = {"status": "technical-passed", "summary": {"clips": len(need), "auditFailed": []}, "text": {"sha256": gitbytes.blob_sha(tp)}, "lines": {"zh": {}, "en": {}}}
         for k, (clip, lang) in enumerate(need):
             fp = os.path.join(vd, "voice", lang, f"{clip}.m4a"); os.makedirs(os.path.dirname(fp), exist_ok=True)
             ff("-f", "lavfi", "-i", f"sine=f={300 + 11 * k}:d=0.3", "-c:a", "aac", "-b:a", "64k", fp)
@@ -102,7 +103,7 @@ def main():
         check("1 plan 无渠道指针", not any(e["objectKey"].startswith("pack/channels/") for e in plan))
         check("1 channels 只有 dev", sorted(os.listdir(os.path.join(out, "channels"))) == ["dev.json", "dev.rollback.json"])
         rb = open(os.path.join(out, "channels", "dev.rollback.json"), "rb").read()
-        check("1 回滚 = 线上 dev 原字节", rb == open(os.path.join(HERE, "base-r2-v22", "dev-pointer.json"), "rb").read())
+        check("1 回滚 = 线上 dev 原字节", rb == gitbytes.blob(os.path.join(HERE, "base-r2-v22", "dev-pointer.json")))
         dv, d0 = json.load(open(os.path.join(out, "channels", "dev.json"))), json.loads(rb)
         rep = json.load(open(os.path.join(out, "report.json"), encoding="utf-8"))
         check("1 dev 指针只换 5 个键", {k: v for k, v in dv.items() if k not in ("pack", "catalog", "catalog_sha256", "catalog_bytes", "published_at")} ==

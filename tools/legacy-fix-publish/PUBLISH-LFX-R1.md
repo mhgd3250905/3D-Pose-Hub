@@ -77,6 +77,10 @@ python tools/legacy-fix-publish/verify_lfx_media.py --dry-run "$W\draft\catalog.
 - produce-final：计划 64 个，`renderer` = `tools/v5/render-masters-v5-cf2.mjs --crotchfix r2`，`renderCommit` = `81e8ce3…`。
 - build 干跑：`replaced` 64、`untouched` 221、`problemCount` 0、`stats.pendingExport` 192、`stats.pendingVoice` 18。
 - verify 干跑：`checked` 210（= 192 成片 + 18 新语音）。
+- 行尾（2026-11-22 修复，仅供记录）：本仓库 `* text=auto`，Windows 检出的 `.js` spec 是 CRLF。produce-final 的样片一致核对按 git blob 号比（`HEAD:<f>` 对 `<样片提交>:<f>`），
+  裆部配方 SHA、权重 SHA、文字稿 SHA、base-r2-v22 夹具与 dev 指针原字节一律按 `HEAD` 的 blob 原字节算（`tools/legacy-fix-publish/gitbytes.py`），与检出行尾无关；
+  spec 的 `specSha256Lf` 本来就去 `\r` 算。成片、语音等二进制文件仍逐字节读文件。所以工作区必须干净（A 步 `git status` 没有输出），否则这几步会报「工作区与 HEAD 不同」。
+  不需要改 `core.autocrlf`、不需要重新检出。
 
 回报：三条最后一行（produce-final 的 `plan` 很长，只贴 `ok`、`renderCommit`、`renderer`、`report`）。
 
@@ -221,6 +225,7 @@ flutter test test/lfx_preflight_test.dart
 | `lfx_preflight_test.dart` | H/J 步 SDK 预检（本地 / 线上 dev） |
 | `base-r2-v22/` | 线上 r2-v22 目录两份 + dev 指针原字节（SHA 写死在 build 里） |
 | `test_publish.py` | 沙箱端到端自测（小样数据，不联网） |
+| `gitbytes.py` | 仓库文本/JSON 文件按 HEAD blob 原字节取（SHA 与 Windows CRLF / LF 检出无关；核对工作区与 HEAD 只差行尾） |
 | `proposals/s-9090.text-fix-draft.json` + `apply_text_proposal.py` | 待定项 1 的修改稿和写入脚本（已定、已应用；修改稿里加了 doseRange） |
 
 ## 待定项（已全部定：hark-sk 2026-11-22 12:13）

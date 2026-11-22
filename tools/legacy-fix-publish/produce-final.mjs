@@ -71,12 +71,18 @@ if(spawnSync('git',['cat-file','-e',RENDER+'^{commit}'],{cwd:ROOT}).status!==0)p
 if(spawnSync('git',['diff','--quiet',RENDER,'HEAD','--','.',...RENDER_EXCLUDE.map(p=>':(exclude)'+p)],{cwd:ROOT}).status!==0)pre(`渲染内容与 ${RS} 不一致（只能渲染已报告的提交）`);
 // final: every fixed recipe + spec equals the one its sample card rendered; crotch-only recipes = the live r2-v22 recipe; r2 weights pinned
 if(TOTAL!==ACT.counts.total||TOTAL!==64)pre(`名单 ${TOTAL} 个，应为 64`);
+// 2026-11-22 Windows fix: `* text=auto` checks .js specs out as CRLF on Windows, so working-tree bytes never equal the LF blob of the
+// sample commit. Every comparison/hash below is on git blobs (HEAD:<f>), never on working-tree bytes: the clean-tree check above
+// (git status, which already accounts for line-ending conversion) guarantees the working tree is HEAD. No \r stripping: some recipe
+// blobs are CRLF themselves and their recorded SHA is of those raw bytes.
+const blobId=(rev,f)=>{const s=spawnSync('git',['rev-parse','--verify','-q',`${rev}:${f}`],{cwd:ROOT,encoding:'utf8'});return s.status===0?s.stdout.trim():null;};
+const blobSha=f=>{const s=spawnSync('git',['cat-file','blob','HEAD:'+f],{cwd:ROOT,maxBuffer:256<<20});if(s.status!==0)pre(`${f} 不在当前提交里`);return sha256(s.stdout);};
 for(const x of ACT.fixed){for(const f of [x.recipe,x.spec]){
-  const s=spawnSync('git',['show',`${x.sampleRender}:${f}`],{cwd:ROOT,maxBuffer:64<<20});
-  if(s.status!==0)pre(`本地没有样片提交 ${x.sampleRender.slice(0,7)} 里的 ${f}（先 git fetch origin）`);
-  if(sha256(s.stdout)!==sha256(fs.readFileSync(path.join(ROOT,f))))pre(`${x.id}: ${f} 与样片卡 ${x.sampleCard}（${x.sampleRender.slice(0,7)}）渲染的不一致`);}}
-for(const x of ACT.crotchOnly)if(sha256(fs.readFileSync(path.join(ROOT,x.recipe)))!==x.recipeSha256)pre(`${x.id}: 配方 ${x.recipe} 与线上 r2-v22 记录的不一致`);
-if(sha256(fs.readFileSync(path.join(ROOT,ACT.crotchfix.weights)))!==ACT.crotchfix.weightsSha256)pre('crotchfix-v5-r2 权重与 actions.json 记录不一致');
+  const sb=blobId(x.sampleRender,f);
+  if(!sb)pre(`本地没有样片提交 ${x.sampleRender.slice(0,7)} 里的 ${f}（先 git fetch origin）`);
+  if(sb!==blobId('HEAD',f))pre(`${x.id}: ${f} 与样片卡 ${x.sampleCard}（${x.sampleRender.slice(0,7)}）渲染的不一致`);}}
+for(const x of ACT.crotchOnly)if(blobSha(x.recipe)!==x.recipeSha256)pre(`${x.id}: 配方 ${x.recipe} 与线上 r2-v22 记录的不一致`);
+if(blobSha(ACT.crotchfix.weights)!==ACT.crotchfix.weightsSha256)pre('crotchfix-v5-r2 权重与 actions.json 记录不一致');
 for(const f of ['tools/v5/profile-v5.json','tools/action-package-v3/skins/v5-toon.json','tools/v5/runtime/model/coach-v3r3-wristfix.glb','tools/v5/runtime/v5-hub.js'])if(!fs.existsSync(path.join(ROOT,f)))pre('缺少 V5 文件 '+f);
 if(spawnSync(PY,['-c','import numpy,PIL;print("ok")'],{encoding:'utf8'}).stdout?.trim()!=='ok')pre('找不到带 numpy+Pillow 的 python（设 $env:PYTHON）');
 if(spawnSync('ffmpeg',['-version'],{encoding:'utf8'}).status!==0)pre('PATH 上没有 ffmpeg');
@@ -145,6 +151,7 @@ try{
     const id=a.id;
     // r1 fix (2026-11-20): an action whose recipe changed after it was rendered (spec edited -> specSha256Lf in the recipe changes)
     // is not "done": its masters/package are moved to _quarantine (never deleted) and it renders again with the same command.
+    // (recipe files are *.json -text: working-tree bytes = blob bytes on every checkout, same bytes the renderer hashes into layer-manifest)
     {const mf=path.join(out,'masters',id,'layer-manifest.json');let stale=false;
       try{if(fs.existsSync(mf))stale=JSON.parse(fs.readFileSync(mf,'utf8')).recipe?.sha256!==sha256(fs.readFileSync(path.join(ROOT,a.recipe)));}catch{stale=true;}
       if(stale){quarantine(id,'recipe changed since this render (new commit): re-render');res.rerendered.push(id);}}
