@@ -29,7 +29,7 @@ try{
   const r2opt=v5r2(source);if(r2opt)mods['v5r2-ext.js']=fs.readFileSync(EXT,'utf8');
   const glb=fs.readFileSync(path.join(RT,'model/coach-v3r3-wristfix.glb')).toString('base64');
   const cfPatch=CF==='r2'?JSON.parse(fs.readFileSync(path.join(RT,'model/crotchfix-v5-r2.weights.json'),'utf8')):null;if(cfPatch)mods['crotchfix-v5-r1.js']=fs.readFileSync(path.join(RT,'crotchfix-v5-r1.js'),'utf8');
-  const s=source,o={scapulaShift:s.v5?.scapulaShift===true,headFlexDeg:s.v5?.headFlexDeg||0,noShadow:s.v5?.groundShadow===false,grip:s.v5?.grip??null,hubGrasp:s.v5?.hubGraspHands??null};
+  const s=source,o={scapulaShift:s.v5?.scapulaShift===true,headFlexDeg:s.v5?.headFlexDeg||0,noShadow:s.v5?.groundShadow===false,grip:s.v5?.grip??null,grip2:s.v5?.grip2??null,hubGrasp:s.v5?.hubGraspHands??null};
   await page.evaluate(async ({mods,glb,o,r2opt,cfPatch})=>{
     const src=await (await fetch('/src/viewer.js')).text(),O=location.origin;
     const vOf=f=>{const m=src.match(new RegExp(f.replace(/\./g,'\\.')+'\\?v=(\\w+)'));return m?m[1]:src.match(/three\.js\?v=(\w+)/)[1];};
@@ -40,7 +40,7 @@ try{
       url[name]=URL.createObjectURL(new Blob([fixed],{type:'text/javascript'}));}
     const bin=Uint8Array.from(atob(glb),c=>c.charCodeAt(0)).buffer;
     const m=await import(url['v5-hub.js']);
-    await m.installV5({glb:bin,...(o.scapulaShift?{scapulaShift:true}:{}),...(o.headFlexDeg?{headFlexDeg:o.headFlexDeg}:{}),...(o.noShadow?{groundShadow:false}:{}),...(o.grip?{grip:o.grip}:{}),...(o.hubGrasp?{hubGraspHands:o.hubGrasp}:{})});
+    await m.installV5({glb:bin,...(o.scapulaShift?{scapulaShift:true}:{}),...(o.headFlexDeg?{headFlexDeg:o.headFlexDeg}:{}),...(o.noShadow?{groundShadow:false}:{}),...(o.grip?{grip:o.grip}:{}),...(o.grip2?{grip2:o.grip2}:{}),...(o.hubGrasp?{hubGraspHands:o.hubGrasp}:{})});
     if(r2opt){const x=await import(url['v5r2-ext.js']);x.installR2(r2opt);}
     if(cfPatch){const c=await import(url['crotchfix-v5-r1.js']);c.applyCrotchFixV5({root:window.__v5.root,patch:cfPatch});}
   },{mods,glb,o,r2opt,cfPatch});

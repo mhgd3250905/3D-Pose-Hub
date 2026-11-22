@@ -33,6 +33,10 @@
  * once at install, before the toon pass (outline shells share the geometry), so the hand holds the handle without any new bone or
  * skin weight; with dumbbell true a one-ended dumbbell (handle + one head on the thumb side) in two-tone toon + ink shell is attached
  * to the V5 hand bone, so it turns with the hand. null/absent = the code path is never entered.
+ * grip2 (opt-in per action, default null = off; legacy-fix r2 b2, 2026-11-23, hark-sk: both hands on two machine handles, only
+ * hip-abductors-C / glute-max-C): a second grip object for the OTHER hand, same fields and the same wrap as grip (installGrip unchanged,
+ * called once more for that side). Needs grip on the other side; not on a hubGraspHands side. null/absent = the code path is never
+ * entered, so every action without it installs exactly as before.
  * hubGraspHands (opt-in per action, default null = off; Thomas supplement r3, 2026-11-19, 开哥「抓握的都用专门的抓握手模」): for the
  * listed sides ('left' / 'right') V5 shows the hub's accepted fixed grasp hand (WebXR_Clipped_Hand_<side>, the fist the recipe hand
  * modes bar-grasp / dumbbell-grasp / fixed-grasp install; its props such as the fixed dumbbell stay as in every V5 dumbbell action)
@@ -61,7 +65,7 @@ for (const s of ['left', 'right']) for (let k = 1; k <= 8; k++) { PARENT[s + 'Fo
 export const NAMES = ['pelvis', 'spineLower', 'spineUpper', 'torso', 'neck', 'head', 'leftScapula', 'leftUpperArm', 'leftForearm', 'leftHand', 'rightScapula', 'rightUpperArm', 'rightForearm', 'rightHand', 'leftThigh', 'leftShin', 'leftFoot', 'rightThigh', 'rightShin', 'rightFoot'];
 const SHADOW = { color: 0x2a1a12, opacity: 0.14, mapSize: 2048, half: 2.4, sun: [0.6, 5, 1.2] };   // sample geometry (2026-11-16); colour = warm near-black at 0.14 so it reads like the sample on the light theme and does not glow on the dark theme
 
-export async function installV5({ glb, scapulaShift = false, headFlexDeg = 0, groundShadow = true, grip = null, hubGraspHands = null }) {
+export async function installV5({ glb, scapulaShift = false, headFlexDeg = 0, groundShadow = true, grip = null, hubGraspHands = null, grip2 = null }) {
   const v = flareInspector.viewer, scene = v.scene, renderer = v.renderer, camera = v.camera;
   // ---- model
   const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(glb, '');
@@ -75,6 +79,7 @@ export async function installV5({ glb, scapulaShift = false, headFlexDeg = 0, gr
   root.updateMatrixWorld(true);
   const REST = {}; for (const n in bones) REST[n] = bones[n].position.clone();   // parent/child rest world rotations are identity → local offset
   const gripInfo = grip ? installGrip(grip, { bones, skinned }) : null;   // opt-in (see header): before the toon pass
+  const grip2Info = grip2 ? installGrip2(grip, grip2, hubGraspHands, { bones, skinned }) : null;   // opt-in grip2 (see header): before the toon pass
   if (grip && hubGraspHands && hubGraspHands.includes(grip.side)) throw Error('v5.grip and v5.hubGraspHands on the same hand');
   const hubGrasp = hubGraspHands ? cutForHubGrasp(hubGraspHands, { v, skinned }) : null;   // opt-in (see header): before the toon pass
   // ---- look (toon r6 = r5 look + wrist outline weights); hair none because the page URL has no ?hair
@@ -247,7 +252,7 @@ export async function installV5({ glb, scapulaShift = false, headFlexDeg = 0, gr
     const n = vert ? h : w, b = new Uint8Array(n * 4); gl.readPixels(x, y, vert ? 1 : w, vert ? h : 1, gl.RGBA, gl.UNSIGNED_BYTE, b);
     const a = new Array(n); for (let i = 0; i < n; i++) a[i] = b[(vert ? n - 1 - i : i) * 4 + 3]; return a;
   }
-  window.__v5 = { pose, render, extent, borderAlpha, get edge() { return edge; }, sun, plane, bones, root, toon, hidden, ...(gripInfo ? { grip: gripInfo } : {}), ...(hubGrasp ? { hubGrasp } : {}), info: { hiddenHub: hidden.slice(), mutedShadowLights: otherShadowLights.slice(), shadowPlaneY: plane.position.y, matTop, outlines: toon.outlines, hair: toon.hair, outfit: toon.outfit, toonN: toon.toonN, wristSides: wf.sides, ...(scapulaShift ? { scapulaShift: true } : {}), ...(headFlexDeg ? { headFlexDeg } : {}), ...(groundShadow === false ? { groundShadow: false } : {}), ...(gripInfo ? { grip: gripInfo.info } : {}), ...(hubGrasp ? { hubGraspHands: hubGrasp.info } : {}) } };
+  window.__v5 = { pose, render, extent, borderAlpha, get edge() { return edge; }, sun, plane, bones, root, toon, hidden, ...(gripInfo ? { grip: gripInfo } : {}), ...(grip2Info ? { grip2: grip2Info } : {}), ...(hubGrasp ? { hubGrasp } : {}), info: { hiddenHub: hidden.slice(), mutedShadowLights: otherShadowLights.slice(), shadowPlaneY: plane.position.y, matTop, outlines: toon.outlines, hair: toon.hair, outfit: toon.outfit, toonN: toon.toonN, wristSides: wf.sides, ...(scapulaShift ? { scapulaShift: true } : {}), ...(headFlexDeg ? { headFlexDeg } : {}), ...(groundShadow === false ? { groundShadow: false } : {}), ...(gripInfo ? { grip: gripInfo.info } : {}), ...(grip2Info ? { grip2: grip2Info.info } : {}), ...(hubGrasp ? { hubGraspHands: hubGrasp.info } : {}) } };
   return window.__v5.info;
 }
 
@@ -322,6 +327,14 @@ function installGrip(opt, { bones, skinned }) {
   out.dumbbell = !!mesh;
   const handle = { cx: sx * g.cx, cy: g.cy, r: g.r, z0: g.cap.z - g.cap.t, z1: g.head.z0, head: g.head };
   return { info: out, mesh, handle, bone: hand };
+}
+
+// ---- grip2 (opt-in, see header): the second hand's grip, the unchanged installGrip on the other side
+function installGrip2(grip, grip2, hubGraspHands, ctx) {
+  if (!grip) throw Error('v5.grip2 needs v5.grip on the other hand');
+  if (typeof grip2 !== 'object' || !['left', 'right'].includes(grip2.side) || grip2.side === (grip.side === 'left' ? 'left' : 'right')) throw Error('bad v5.grip2 ({side: the hand v5.grip is not on, ...})');
+  if (hubGraspHands && hubGraspHands.includes(grip2.side)) throw Error('v5.grip2 and v5.hubGraspHands on the same hand');
+  return installGrip(grip2, ctx);
 }
 
 // ---- hub grasp hands (opt-in, see header). Hand bone frame (metres, unit scale): wrist pivot at 0, fingers along -X (right hand;
