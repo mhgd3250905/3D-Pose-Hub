@@ -8,7 +8,7 @@
 // given frames, dumps every VISIBLE mesh in world space (V5 skinned meshes with their dominant-bone region, the hub grasp fist at its posed
 // place = V5 hand bone frame x rel via __v5.hubGrasp.posedMatrix (after a render the hub puts it back at its neutral place), props),
 // V5 bone world matrices and hub joints. One V5 render per frame first (the hub places its grasp fist only inside a render). Offline: tools/legacy-fix-r2/probe/contact.py (signed mesh distances, wrist angle, grip fit).
-//   node tools/legacy-fix-r2/probe/probe.mjs --recipe <r.json> --out <x.json> --frames 0,120 [--crotchfix r2]
+//   node tools/legacy-fix-r2/b2/probe2.mjs --recipe <r.json> --out <x.json> --frames 0,120 [--crotchfix r2] [--png <dir> --size 480]
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 import {loadRecipe,openScene,stageAt,fail,freeGiB} from '../../action-package-v3/recipe-scene.mjs';
 import {loadTheme} from '../../../drill-anim/lib/config.mjs';
@@ -17,11 +17,12 @@ const RT=path.join(REPO,'tools/v5/runtime');
 const MODULES=['vendor/meshopt_decoder.module.js','wristfix-r2.js','toon-r6.js','v5-hub.js'];
 const EXT=path.join(REPO,'tools/flare2-moves-r3/v5/v5r2-ext.js');
 const args=process.argv.slice(2),opt=(k,d)=>{const i=args.indexOf(k);return i>=0?args[i+1]:d;};
+const PNG=opt('--png',null),SIZE=+opt('--size','160');
 const recipeFile=path.resolve(opt('--recipe')),outFile=opt('--out'),frames=opt('--frames','0').split(',').map(Number),CF=opt('--crotchfix','off');
 const v5r2=s=>{const x=s.v5r2;if(x===undefined||x===null)return null;return {head:x.head??null,hands:x.hands??null,fps:30};};
 const loaded=await loadRecipe(recipeFile);const {prepared,source}=loaded,id=prepared.recipe.id,fps=30;
 const report={pageErrors:[]};
-const scene=await openScene(loaded,{size:160,theme:loadTheme(),report});const page=scene.page;
+const scene=await openScene(loaded,{size:SIZE,theme:loadTheme(),report});const page=scene.page;
 const res={id,recipe:path.relative(REPO,recipeFile),spec:prepared.recipe.spec,v5:source.v5??null,samples:[]};
 try{
   const mods=Object.fromEntries(MODULES.map(m=>[m,fs.readFileSync(path.join(RT,m),'utf8')]));
@@ -46,7 +47,7 @@ try{
   res.setup=await page.evaluate(()=>window.__v5.info);
   let warm=null;
   for(const f of frames){fail(freeGiB()>=.5,'Low mem');const st=await stageAt(page,source,f/fps,warm);warm=st.x;
-    const r=await page.evaluate((t)=>{if(window.__v5r2)window.__v5r2.setTime(t);const d=window.__v5.pose();window.__v5.render();const T=window.__toonT,V=window.__v5,v=flareInspector.viewer;v.scene.updateMatrixWorld(true);
+    const r=await page.evaluate((t)=>{if(window.__v5r2)window.__v5r2.setTime(t);const d=window.__v5.pose();const png=window.__v5.render();const T=window.__toonT,V=window.__v5,v=flareInspector.viewer;v.scene.updateMatrixWorld(true);
       const J=window.__webxrWristJoin,drawn=new Map();if(J&&J.active)J.sample(()=>{v.scene.traverse(o=>{if(o.isMesh&&!o.isSkinnedMesh){o.updateMatrixWorld(true);drawn.set(o,o.matrixWorld.clone());}});});
       const region=b=>{if(!b)return 'other';if(/Hand|WristBend/.test(b))return /^left/.test(b)?'handL':'handR';if(/Forearm/.test(b))return /^left/.test(b)?'forearmL':'forearmR';
         if(/UpperArm/.test(b))return /^left/.test(b)?'upperArmL':'upperArmR';if(/Foot/.test(b))return /^left/.test(b)?'footL':'footR';if(/Shin|Patella/.test(b))return /^left/.test(b)?'shinL':'shinR';
@@ -62,7 +63,8 @@ try{
         meshes.push({name:o.name,v5:inV5,skinned:!!o.isSkinnedMesh,pos,reg,index:g.index?Array.from(g.index.array):null});});
       const B={};for(const n of Object.keys(V.bones))B[n]=V.bones[n].matrixWorld.elements.map(x=>+x.toFixed(6));
       const H=v.motion.getMetrics().joints;
-      return {posErr:d.posErr,meshes,B,H};},f/fps);
+      return {posErr:d.posErr,meshes,B,H,png};},f/fps);
+    if(PNG){fs.mkdirSync(PNG,{recursive:true});fs.writeFileSync(path.join(PNG,`${id}_f${f}.png`),Buffer.from(r.png.split(',')[1],'base64'));}delete r.png;
     res.samples.push({f,...r});}
   res.pageErrors=report.pageErrors;
 }finally{await scene.browser.close();}

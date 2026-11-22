@@ -3,7 +3,7 @@
 # Per sample frame and per hand (V5 hand region + hub fist mesh of that side when hubGraspHands is on):
 #   prop: the nearest prop mesh (every visible non-V5 mesh except hub body / shadow plane / thin mats) by exact point-to-triangle
 #         distance; gapMm = min distance of any hand vertex to that prop surface (0 when inside), penMm = deepest hand vertex inside
-#         it (sign = closest-triangle face normal, depth capped at 25 mm so the far side of a thin part never counts), n3 = hand
+#         it (8th deepest inside vertex; sign = pseudo-normal of the closest triangles, depth capped at 25 mm), n3 = hand
 #         vertices within 3 mm of the surface.
 #   wrist ext / dev (deg): contact.py convention (+ext = bent back, dev = radial/ulnar), calibrated on the V5 hand bone.
 #   body: signed nearest distance of the hand to every V5 body region except its own hand / forearm (contact.py signed rule,
@@ -74,11 +74,13 @@ def prop_metrics(hand, props):
         if not near.any(): continue
         d, s = surf(hand, P, I)
         gap = float(d.min()); inside = (s < 0) & (d < 0.025)
-        pen = float(d[inside].max()) if inside.any() else 0.0
-        g = 0.0 if inside.any() else gap
+        dep = np.sort(d[inside])[::-1]
+        pen = float(dep[7]) if len(dep) >= 8 else 0.0   # 8th deepest: a few sign-flipped vertices on thin / curved prop parts are not a penetration
+        penMax = float(dep[0]) if len(dep) else 0.0
+        g = 0.0 if pen > 0 else gap
         key = g - pen
         if best is None or key < best['_k']:
-            best = dict(_k=key, prop=name, gapMm=round(g * 1000, 1), penMm=round(pen * 1000, 1), n3=int((d < 0.003).sum()),
+            best = dict(_k=key, prop=name, gapMm=round(g * 1000, 1), penMm=round(pen * 1000, 1), penMaxMm=round(penMax * 1000, 1), nIn=int(inside.sum()), n3=int((d < 0.003).sum()),
                         bbox=[round(x, 3) for x in ((P.min(0) + P.max(0)) / 2).tolist()])
     if best: best.pop('_k')
     return best
