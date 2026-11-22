@@ -11,7 +11,7 @@ FING = {'L': (0.99989, 0.0149, -0.0025), 'R': (-0.99976, 0.0219, 0.0)}
 MED = {'L': (-1.0, 0.0, 0.0), 'R': (1.0, 0.0, 0.0)}          # medial axis of each foot in bind (+ roll = inversion)
 TOE = (0.0, 0.0, 1.0)
 OLDPROP = set('abs-A adductors-A chest-A deltoids-A erectors-A forearms-A glute-max-A h-9090-liftoff h-adductor-rock h-banana h-band-hip-extension'.split())
-HELD = ('dumbbell', 'kettlebell', 'dHandle', 'grip', 'landmine', 'parallettes', 'dipBars', 'pullupBar', 'rings', 'cable')
+HELD = ('dumbbell', 'kettlebell', 'dHandle', 'grip', 'landmine', 'parallettes', 'dipBars', 'pullupBar', 'rings')
 
 def qrot(q, v):
     x, y, z, w = q; vx, vy, vz = v
@@ -28,7 +28,7 @@ def med(x): return stt.median(x) if x else None
 
 BODY_T = [('脚踝|脚背|脚尖|脚跟|脚掌|裤脚|后脚|脚', ['footL', 'footR', 'shinL', 'shinR']), ('小腿', ['shinL', 'shinR']),
           ('膝盖|膝', ['thighL', 'thighR', 'shinL', 'shinR']), ('大腿', ['thighL', 'thighR']),
-          ('手腕|手指|手掌|手背|另一只手|对侧手', ['@otherhand']), ('上臂|胳膊|手臂|肘', ['@otherarm']), ('后脑|头', ['head']),
+          ('手腕|手指|手掌|手背|另一只手|对侧手', ['@otherhand']), ('上臂|胳膊|手臂|肘', ['@otherarm']), ('后脑|后脖子|脖子|颈|头', ['head']),
           ('胯|腰|肚子', ['pelvis', 'torso']), ('胸前', ['torso']), ('肩膀|肩', ['torso', '@otherarm'])]
 PROP_T = [('椅', ['chair', 'officeChair', 'bench']), ('墙|门框', ['wall']), ('把手', ['reverseHyper', 'legExtension', 'hipAbductor', 'romanChair', 'ghd', 'dHandle', 'grip'])]
 
@@ -104,7 +104,7 @@ def analyze(path):
         if x['sev'] <= 2: add('A', x['sev'], x['code'] + '-static', x['msg'])
     # --------- A2 text intents (grasp / support of a body part or prop) -> contact distance
     seen = set()
-    extra = sorted({m.group(0) for t in st['texts'][:1 + len(st['texts'])] for m in re.finditer(r'(手?叉腰|叉在腰|(手|掌)(放|搭|按|贴)在(大腿|膝盖|膝|胸前|肚子|腰|胯|椅子?|墙|后脑|头))', t)})
+    extra = sorted({m.group(0) for t in st['texts'][:1 + len(st['texts'])] for m in re.finditer(r'(手?叉腰|叉在腰|(手|掌)(放|搭|按|贴)在(大腿|膝盖|膝|胸前|肚子|腰|胯|椅子?|墙|后脑|后脖子|脖子|头))', t)})
     sup = [p for p in st['support'] if re.match(r'(扶|按|托)', p)] + extra
     for kind, phrases in (('grasp', st['graspText']), ('support', sup)):
         for ph in phrases:
@@ -132,6 +132,8 @@ def analyze(path):
             M['intents'].append(rec)
             if tk == 'prop' and not any(any(q in (p or '') for q in regs) for p in d.get('props', [])):
                 rec['note'] = 'no such prop'; continue
+            if tk == 'prop' and any(re.search(r'(肘|前臂)[^，。；]{0,4}(搭|放|撑|压|贴|靠)', t) for t in st['texts']):
+                rec['note'] = 'elbow/forearm support (not hand)'; continue
             dm = per[use]['medianMm']
             if dm > 25:
                 add('A', 1 if dm > 60 else 2, f'contact-{kind}', f'「{ph}」{HS[use]}离目标 {dm:.0f} mm（中位，最近 {per[use]["minMm"]:.0f}）' + ('（要求双手）' if both else ''), rec=rec)
