@@ -104,16 +104,17 @@ def analyze(path):
         if x['sev'] <= 2: add('A', x['sev'], x['code'] + '-static', x['msg'])
     # --------- A2 text intents (grasp / support of a body part or prop) -> contact distance
     seen = set()
-    extra = sorted({m.group(0) for t in st['texts'][:1 + len(st['texts'])] for m in re.finditer(r'(手?叉腰|叉在腰|(手|掌)(放|搭|按|贴)在(大腿|膝盖|膝|胸前|肚子|腰|胯|椅子?|墙|后脑|后脖子|脖子|头))', t)})
+    extra = sorted({m.group(0) for t in st['texts'][:1 + len(st['texts'])] for m in re.finditer(r'(手?叉腰|叉在腰|(手|掌)(放|搭|按|贴)在(大腿|膝盖|膝|胸前|肚子|腰|胯|椅子?|墙|后脑|后脖子|脖子|头))(?!附近|旁边|边上|前面|上方)', t)})
     sup = [p for p in st['support'] if re.match(r'(扶|按|托)', p)] + extra
-    for kind, phrases in (('grasp', st['graspText']), ('support', sup)):
+    clasp = sorted({m.group(0) for t in st['texts'] for m in re.finditer(r'(交扣|十指相扣|十指交叉|互扣|环抱|抱住自己)', t)})
+    for kind, phrases in (('grasp', st['graspText']), ('support', sup), ('clasp', clasp)):
         for ph in phrases:
-            tk, regs = targets(ph)
+            tk, regs = (('body', ['@otherhand']) if re.search('扣|交叉', ph) else ('body', ['torso', '@otherarm', '@otherhand'])) if kind == 'clasp' else targets(ph)
             if not tk or (tk, tuple(regs)) in seen: continue
-            if kind == 'support' and re.search('撑地|贴地|贴住地|贴住垫|贴着垫|贴垫|贴着地|撑在肩|撑，|撑练|撑交替|撑住体重|撑手|撑（|撑再|撑离|撑平衡|撑回|撑屈膝|撑单膝|撑抬膝|撑脚|撑地时|贴着另一只膝盖|贴住椅|压住凳子|贴身|贴在身边|贴墙，|贴肩|贴着大腿|压住手背', ph):
+            if kind == 'support' and re.search(r'^托', ph) is None and re.search('撑地|贴地|贴住地|贴住垫|贴着垫|贴垫|贴着地|撑在肩|撑，|撑练|撑交替|撑住体重|撑手|撑（|撑再|撑离|撑平衡|撑回|撑屈膝|撑单膝|撑抬膝|撑脚|撑地时|贴着另一只膝盖|贴住椅|压住凳子|贴身|贴在身边|贴墙，|贴肩|贴着大腿|压住手背', ph):
                 continue   # floor / limb-on-limb / non-hand support phrases
             seen.add((tk, tuple(regs)))
-            both = bool(re.search('双手|两手', ph))
+            both = bool(re.search('双手|两手', ph)) or kind == 'clasp'
             per = {}
             for h in 'LR':
                 ds = []
@@ -136,7 +137,7 @@ def analyze(path):
                 rec['note'] = 'elbow/forearm support (not hand)'; continue
             dm = per[use]['medianMm']
             if dm > 25:
-                add('A', 1 if dm > 60 else 2, f'contact-{kind}', f'「{ph}」{HS[use]}离目标 {dm:.0f} mm（中位，最近 {per[use]["minMm"]:.0f}）' + ('（要求双手）' if both else ''), rec=rec)
+                add('A', 1 if dm > 60 else 2, f'contact-{kind}', f'「{ph}」{HS[use]}离目标 ' + ('>80 mm（全程没碰到）' if dm >= 999 else f'{dm:.0f} mm（中位，最近 {per[use]["minMm"]:.0f}）') + ('（要求双手）' if both else ''), rec=rec)
     # --------- A3 penetration hand -> body (any region), >=2 frames
     for h in 'LR':
         worst = {}
