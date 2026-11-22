@@ -10,7 +10,7 @@
   2. verify local 全部通过；verify --dry-run 通过；
   3. 反例必须被拦下：缺一个成片 → 构建拒绝；母帧没开 crotchfix r2 → 构建拒绝；裆部动作母帧时长变了 → 构建拒绝；
      语音清单文字与文字稿不同 → 构建拒绝；导出文件改一个字节 → verify local 失败；目录里一个未改动作被改 → verify 失败。
-需要文字稿过 text.py 规则（待定项 1 未定时 s-9090 不过，自测会在第 1 步报出来）。
+需要文字稿过 text.py 规则（s-9090 修改稿 2026-11-22 已应用）。
 最后一行打印 JSON {"ok", "passed", "failed": [...]}；全部通过退出码 0。
 """
 import argparse, hashlib, json, math, os, shutil, subprocess, sys, tempfile

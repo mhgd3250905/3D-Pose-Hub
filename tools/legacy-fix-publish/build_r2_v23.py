@@ -9,7 +9,7 @@ r2-v23 = 线上 r2-v22（285 个动作；dev 当前指向它）为基线，只�
     trainingSemantics.evidence 里的配方条目。crotchOnly 44 个配方不变，rhythm 必须与 r2-v22 相同（只换裆部权重，不改动作）。
   - 文字改动 3 个（s-9090、s-butterfly、h-sumo-pry，文字稿 catalog/production/legacy-fix-r1/text，reviewStatus 原样 = 未审）：
     套用与 r2-v14/r2-v16 相同的 apply_text（tools/app-pack/build_r2_v14.py 同一份映射；category/position/器械沿用目录不改；doseRange 只在默认剂量落在
-    已有范围外时放宽），poseHubText 不带内部字段 decision/proposal/review；voiceGuide 同 r2-v16 起的下发做法（次数类 phaseCues none → first-2-reps）。
+    已有范围外时放宽；文字稿明写 doseRange 时整体替换，s-9090 用此定 reps [4,12]），poseHubText 不带内部字段 decision/proposal/review；voiceGuide 同 r2-v16 起的下发做法（次数类 phaseCues none → first-2-reps）。
     语音：每一句（动作名、开组要领、三句相位、voiceGuide 自写句，中英）文字与 r2-v22 相同就原样沿用旧条目；文字变了的用 voice_lfx.py 新合成的
     voice/<id>/r2-v23/<lang>/<clip>.m4a；r2-v22 有而新文字稿没有的句子从 voice.files 去掉（对象不删）。
   - 其余 221 个动作、voiceCommon、taxonomy、状态标志（reviewed/releaseEligible/state/status…）逐字节不变（脚本逐个核对，任何别的改动都算问题）。
@@ -63,7 +63,7 @@ FILE_KEYS_CHANGED = ("path", "assetName", "downloadUrl", "bytes", "sha256", "wid
 TOP_CHANGED = ("pack", "id", "sourceCommit", "previousPack", "mediaDistribution", "sourceRuns", "semanticCatalog", "actions", "latestOverrides")
 MD_CHANGED = ("version", "note", "mediaFiles", "mediaBytes", "voiceFiles", "voiceBytes")
 DRILL_TEXT_KEYS = ("name", "purpose", "cues", "primaryCue", "cautions", "defaultDose", "doseRange", "unilateral", "level", "review")
-POSEHUB_TEXT_DROP = ("voiceGuide", "review", "decision", "proposal")   # decision/proposal 是内部记录，不进目录
+POSEHUB_TEXT_DROP = ("voiceGuide", "review", "decision", "proposal", "doseRange")   # decision/proposal 是内部记录；doseRange 进目录 doseRange，不进 poseHubText
 REVIEW_EXTRA = {"unreviewed-legacy-fix-r1", "user-selected-legacy-fix-r1"}   # 旧动作修复文字稿的未审状态（text.py REVIEW 表外，只放过这一项）
 REPAIR = ("旧动作修复 r1（V5 v5-toon 正式重渲，裆部补丁 crotchfix-v5-r2；渲染内容 81e8ce3；开哥 2026-11-22 11:34 同意正式出片、上传、发新 pack，只切 dev）")
 REPAIR_CF = ("旧动作修复 r1 裆部补丁 crotchfix-v5-r2（同一配方 V5 v5-toon 重渲，只换裆部蒙皮权重；渲染内容 81e8ce3；开哥 2026-11-22 11:34 同意，只切 dev）")
@@ -165,11 +165,19 @@ def apply_text(act, drill, t, tp, problems, notes):
         del act["startingSide"]; notes.append(f"{i}: 改为双侧（unilateral false），去掉 startingSide")
     act["poseHubText"] = {k: v for k, v in t.items() if k not in POSEHUB_TEXT_DROP}
     dr, dd = act.get("doseRange") or {}, t["defaultDose"]
+    if "doseRange" in t:   # 文字稿明写剂量范围（s-9090：hark-sk 2026-11-22 定 reps [4,12]，同 n-squat-shift）→ 整体替换目录 doseRange
+        nd = copy.deepcopy(t["doseRange"])
+        for k in ("sets", "reps", "seconds", "restSeconds"):
+            if k in dd and k not in nd: problems.append(f"{i}: 文字稿 doseRange 缺默认剂量用到的 {k}")
+            if k in dd and k in nd and not in_range(dd[k], nd[k]): problems.append(f"{i}: 默认剂量 {k}={dd[k]} 不在文字稿 doseRange {nd[k]} 内")
+        if dd.get("mode") == "reps" and "reps" not in nd: problems.append(f"{i}: 次数类默认剂量，文字稿 doseRange 没有 reps")
+        if nd != dr: notes.append(f"{i}: doseRange {dr} → {nd}（文字稿明写）")
+        act["doseRange"] = dr = nd
     for k in ("sets", "reps", "seconds", "restSeconds"):
         if k in dd and k in dr and not in_range(dd[k], dr[k]):
             old = list(dr[k]); dr[k] = [min(dr[k][0], dd[k]), max(dr[k][1], dd[k])]
             notes.append(f"{i}: doseRange.{k} {old} → {dr[k]}（容纳新默认 {dd[k]}）")
-    if dd.get("mode") == "reps" and "reps" not in dr: notes.append(f"{i}: 默认剂量改为次数，doseRange 没有 reps 键（按 apply_text 规则沿用 {dr}，见卡待定项）")
+    if dd.get("mode") == "reps" and "reps" not in dr: problems.append(f"{i}: 默认剂量改为次数，doseRange 没有 reps 键（按 apply_text 规则沿用 {dr}，见卡待定项）")
     rh = act["rhythm"]; tr = t["training"]
     ex = {"kind": tr["kind"], "leadSeconds": tr.get("leadSeconds", 1), "phases": exec_phases(tr.get("phases")), "source": tr.get("source")}
     if dd.get("mode") == "reps": ex["reps"] = dd.get("reps")

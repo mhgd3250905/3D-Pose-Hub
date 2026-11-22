@@ -4,8 +4,8 @@
 样片阶段待定点按现样片接受（相扑文案、扶头指尖、地雷杆 v5.grip 拳、耸肩幅度）。做法、红线沿用 r2-v18（`codex/v5-publish` e8a5b8f 的 `tools/v5/publish/PUBLISH-V5.md`，有切 dev）
 和 r2-v22（`codex/flare2-r3-publish` 7f03532 的 `tools/flare2-moves-r3/publish/PUBLISH-FLARE2-R3.md`）。
 
-**派卡前提（hark-sk 核对，渲染机不用管）**：卡末「待定项」第 1 条已定、修改稿已用 `apply_text_proposal.py` 写进文字稿并提交推送到 `codex/legacy-fix-publish`；
-派卡消息里写明该分支头提交号。待定项 1 没定时 A 步第 4 条会拒绝（语音干跑 `"ok":false`），不要往下做。
+**派卡前提（hark-sk 核对，渲染机不用管）**：卡末「待定项」已全部定（hark-sk 2026-11-22 12:13），s-9090 修改稿已用 `apply_text_proposal.py` 写进文字稿并提交推送到 `codex/legacy-fix-publish`；
+派卡消息里写明该分支头提交号。A 步第 4 条语音干跑不是 `"ok":true` 就不要往下做。
 
 只照抄下面的命令，不判断画面好坏，不改任何代码、配方、配置、文字。遇到本卡没写的情况：停下，把最后一行输出原文贴到话题里。
 每做完一步（A–K）在派任务的那条飞书话题里回复并 @hark-sk，正文 = 「旧动作修复发布 第 X 步」+ 该步要求回报的内容（原样，不加评价）。
@@ -15,7 +15,11 @@
 - 重渲 64 个（名单 `tools/legacy-fix-publish/actions.json`）：修复 20 个（已过样片的配方）+ 裆部补丁 44 个（REPORT 裆部严重级 52 个中不在修复名单里的，同一线上配方）；
   全部 `render-masters-v5-cf2 --crotchfix r2`。只换这 64 个的 video/cover/thumbnail（新键 `media/<id>/r2-v23/`）和出处字段；修复 20 个另换配方/节奏字段。
 - 改文字 3 个（s-9090 换髋版、s-butterfly 扶脚、h-sumo-pry 胸前合十；文字标未审），文字变了的讲解句新合成 16 段语音（s-9090 14 段、h-sumo-pry 2 段；新键 `voice/<id>/r2-v23/`），
-  没变的句子沿用旧对象。
+  没变的句子沿用旧对象。s-9090 另把目录剂量范围 `doseRange` 换成 `{sets [1,2], reps [4,12], restSeconds [0,60]}`（同 n-squat-shift，文字稿明写），类别保持 stretch；
+  s-butterfly 只改文字稿 `sources` → lfx2（讲解句不变，不新合成）。
+- 文字稿 SHA-256（语音清单 `voice-lfx-manifest.json` 的 `text.sha256` 必须与之相同，build 会核对）：
+  `s-9090.json` `2be451c527ee4c396a7c3603e5d54a0d6e355a6ef965321591f2cfc9d733434b`、`h-sumo-pry.json` `7a1c67db985a485a09f7f443997efa7ea2fff6e6dd9c1d1d8acb9e69b6cb0ccd`、
+  `s-butterfly.json` `c2db3578af9d35db927ba2447fdbc0bfbfb9245869cf3247444fd34c912a4da2`（不合成语音）。
 - 其余 221 个动作、共用词、taxonomy、状态标志逐字节不变（脚本、核对、SDK 预检三处都查）。
 - 新对象键只追加：成片 `pack/r2-v1/media/<id>/r2-v23/`、语音 `pack/r2-v1/voice/<id>/r2-v23/`、目录 `pack/r2-v23/`（4 个文件）。
   唯一覆盖写的对象是 J 步的 `pack/channels/dev.json`（回滚文件先存好）。
@@ -109,6 +113,7 @@ cover 640 webp、thumbnail 192 webp、质量 80），只换输入、版本号和
 python tools/legacy-fix-publish/voice_lfx.py --out $V
 ```
 - 只合成文字变了的句子：s-9090 动作名、开组要领、三句相位、voiceGuide 自写句 2 句（中英）= 14 段；h-sumo-pry 开组要领（中英）= 2 段。共用词、其余句子不合成（沿用 r2-v22 线上对象）。
+  s-9090 r2-v22 的 3 句旧自写句（中英共 6 段 g.set.1–3）从目录去掉（对象不删）。沙箱已按定稿文字真合成一遍 16 段，审核全过（不上传）。
 - 退出码 `0` 继续；`3`（个别失败或审核不过）原命令重跑一次，仍是 3 停下回报最后一行 JSON；`1` 停下回报。
 
 回报：最后一行 JSON 里 `report` 字段原文。
@@ -215,18 +220,17 @@ flutter test test/lfx_preflight_test.dart
 | `lfx_preflight_test.dart` | H/J 步 SDK 预检（本地 / 线上 dev） |
 | `base-r2-v22/` | 线上 r2-v22 目录两份 + dev 指针原字节（SHA 写死在 build 里） |
 | `test_publish.py` | 沙箱端到端自测（小样数据，不联网） |
-| `proposals/s-9090.text-fix-draft.json` + `apply_text_proposal.py` | 待定项 1 的修改稿和写入脚本（未应用） |
+| `proposals/s-9090.text-fix-draft.json` + `apply_text_proposal.py` | 待定项 1 的修改稿和写入脚本（已定、已应用；修改稿里加了 doseRange） |
 
-## 待定项（派卡前由 hark-sk / 开哥 定）
-1. **s-9090 文字稿过不了仓库文字规则，语音流程会拒绝（阻塞 F/G/H）。** 现稿 `catalog/production/legacy-fix-r1/text/s-9090.json`：
-   ① `training.phases` 写的是 8 s 整个往返（右→左→右），但 `repUnit: left+right` 的约定是只写一侧（r2-v22 里 27 个同类动作全是 phases 一侧、`voiceGuide.repSeconds` = phases×2；文字规则也按 ×2 校验）→ 现稿一下的节奏是 16 s，与 8 s 动画和 repSeconds 8 对不上；
-   ② voiceGuide 自写提醒 3 句（上限 2 句、间隔 ≥2 下）；③ 提醒里有节拍口令词「过去」「回去」「switch」；④ `phases.start/end` 中文「右腿在前 90/90」「左腿在前 90/90」超过 8 字。
-   修改稿 `proposals/s-9090.text-fix-draft.json`（未应用）：phases 改一侧 go 2.2 s + hold 1.8 s（×2 = 8 s，repSeconds 不变）；提醒 1「脚跟压稳，双膝一起翻过去」→「…翻到另一侧」；
-   删提醒 3「每边都落稳成 90/90 再翻回去」；相位中文改「右腿在前」「左腿在前」（英文不变）。认可后：
-   `python tools/legacy-fix-publish/apply_text_proposal.py` → 提交推送 → 派卡（新语音 16 段，C 步 `pendingVoice` 16、H 步 `guideSentences` 576 都按修改稿算；若改用别的写法，这几个数要跟着改）。
-2. **s-9090 剂量范围**：默认剂量从 30 秒保持改成 2 组×6 次（换髋版），目录 `doseRange` 按 apply_text 先例只放宽已有的键，所以仍是 `{sets [1,2], seconds [20,80], restSeconds [0,60]}`、没有 reps 范围
-   （与线上 n-seated-ir-drop 同类不一致，SDK 不拒）。建议改成 `{sets [1,2], reps [4,12], restSeconds [0,60]}`（同 n-squat-shift，也盖住 Flare 计划里的 4 次）。本卡默认按先例不改。
-3. **s-9090 类别**：文字稿 tags.category = mobility，目录 category 按 apply_text 先例沿用 stretch（词表/semantic 一致性）。是否改 mobility 需要同时改 semantic drill。本卡默认不改。
-4. **裆部补丁版本与样片不同的 6 个**：正式渲染 64 个全部 `--crotchfix r2`（hark-sk 2026-11-21 21:01「裆部以 crotchfix-v5-r2 为准」）。其中 h-short-side-plank、deltoids-B 样片（b1）没开裆部补丁，
-   s-9090、h-squat、adductors-A、n-squat-shift 样片（b2/b2a/b3）是 r1；姿势配方与样片逐字节相同，只有裆部权重不同（r2 补丁外的顶点与原权重一致，站立基线不变）。请确认按 r2 出。
-5. （小）s-butterfly 文字稿 `phases.start` 仍是「握脚往前送 / Hold feet, lean in」，`sources` 仍写 lfx1（动作是 lfx2 手离脚 3–8 mm）；hold 类不念相位句。按「现样片接受」本卡不改。
+## 待定项（已全部定：hark-sk 2026-11-22 12:13）
+1. **已定：s-9090 采用修改稿。** `training.phases` 改一侧 go 2.2 s + hold 1.8 s（×2 = 8 s = `voiceGuide.repSeconds`）；删第 3 句提醒「每边都落稳成 90/90 再翻回去」；
+   第 1 句提醒「脚跟压稳，双膝一起翻过去」→「…翻到另一侧」（去掉「过去」）；相位中文「右腿在前」「左腿在前」（英文不变）。已用 `apply_text_proposal.py` 写进
+   `catalog/production/legacy-fix-r1/text/s-9090.json`（过 text.py）。新语音 16 段（s-9090 14 + h-sumo-pry 2），C 步 `pendingVoice` 16、H 步 `guideSentences` 576。
+2. **已定：s-9090 剂量范围 `{sets [1,2], reps [4,12], restSeconds [0,60]}`**（同 n-squat-shift，盖住默认 2×6 和 Flare 计划的 4 次）。写在文字稿 `doseRange`；
+   `build_r2_v23.py` 遇到文字稿明写 `doseRange` 时整体替换目录与 semantic drill 的 `doseRange`（核对默认剂量落在范围内，不进 `poseHubText`）；
+   次数类默认剂量而目录没有 reps 范围现在算问题（不再只记 note）。
+3. **已定：s-9090 类别保持 stretch**（目录与 semantic drill 不改；文字稿 tags.category mobility 不进目录 category，同 apply_text 先例）。
+4. **已定：64 个统一按 crotchfix r2 出**（含样片为无补丁/r1 的 h-short-side-plank、deltoids-B、s-9090、h-squat、adductors-A、n-squat-shift 6 个；姿势配方与样片逐字节相同，只换裆部权重）。
+5. **已定：s-butterfly 文字稿 `sources` → `drill-anim/specs/s-butterfly-lfx2.js`；`phases.start`「握脚往前送 / Hold feet, lean in」保留。**
+   理由：lfx2 起始帧（f0，tuck=1 坐直段）两手平掌仍放在两脚上，手–同侧脚网格 4.3 / 4.6 mm（对侧脚 7.5 / 7.2 mm），不相交；与 lfx1 比只改手的高度与指向，
+   没有离开脚（b5s 审计 `s-butterfly@lfx2` f0）。hold 类不念相位句，讲解句不变、不新合成。

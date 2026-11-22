@@ -89,9 +89,23 @@
   "reps": 6,
   "restSeconds": 15
  },
+ "doseRange": {
+  "sets": [
+   1,
+   2
+  ],
+  "reps": [
+   4,
+   12
+  ],
+  "restSeconds": [
+   0,
+   60
+  ]
+ },
  "phases": {
   "start": {
-   "zh": "右腿在前 90/90",
+   "zh": "右腿在前",
    "en": "90/90, right shin in front"
   },
   "peak": {
@@ -99,7 +113,7 @@
    "en": "Knees turn over"
   },
   "end": {
-   "zh": "左腿在前 90/90",
+   "zh": "左腿在前",
    "en": "90/90, left shin in front"
   }
  },
@@ -108,29 +122,17 @@
   "leadSeconds": 1,
   "phases": [
    {
-    "id": "hold",
-    "seconds": 1.0
-   },
-   {
     "id": "go",
     "seconds": 2.2
    },
    {
     "id": "hold",
-    "seconds": 1.4
-   },
-   {
-    "id": "back",
-    "seconds": 2.2
-   },
-   {
-    "id": "hold",
-    "seconds": 1.2
+    "seconds": 1.8
    }
   ],
   "perSide": "alternate",
   "repUnit": "left+right",
-  "source": "legacy-fix-r1 s-9090-lfx1 动画节奏（8 s 一个往返：右前停约 1 s → 双膝翻到左前约 2 s → 停约 1.5 s → 翻回右前约 2 s → 停）；Flare 热身文案：脚跟压稳，双膝翻到另一侧，上身尽量坐直"
+  "source": "legacy-fix-r1 s-9090-lfx1 动画节奏（8 s 一个往返 = 左右各一次；一侧：双膝翻过去约 2.2 s → 落稳约 1.8 s，与其他 repUnit left+right 动作一样只写一侧）；Flare 热身文案：脚跟压稳，双膝翻到另一侧，上身尽量坐直"
  },
  "decision": "开哥 2026-11-21 选定左右换髋重做版（drill-anim/specs/s-9090-lfx1.js）作为 s-9090 的 Hub 动作与文字；原 catalog/production/v3-text/s-9090.json（单侧前倾静态保持）保留未改，本文件为替代版本。",
  "voiceGuide": {
@@ -153,7 +155,7 @@
    {
     "afterRep": 1,
     "role": "posture",
-    "zh": "脚跟压稳，双膝一起翻过去",
+    "zh": "脚跟压稳，双膝一起翻到另一侧",
     "en": "Heels planted, both knees turn over together",
     "from": [
      "cue1"
@@ -167,16 +169,6 @@
     "from": [
      "cue2",
      "commonErrors[0]"
-    ]
-   },
-   {
-    "afterRep": 4,
-    "role": "form",
-    "zh": "每边都落稳成 90/90 再翻回去",
-    "en": "Settle into 90/90 on each side before you switch back",
-    "from": [
-     "cue3",
-     "commonErrors[2]"
     ]
    },
    {
