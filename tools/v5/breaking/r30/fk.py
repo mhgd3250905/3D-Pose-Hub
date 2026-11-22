@@ -1,11 +1,12 @@
 """Vectorised FK for Pose Studio v3 anims (same hierarchy as move.js) + npz dump for check_move.py.
 python fk.py <anim.json> <out.npz>
-REST: rest skeleton exported by probe.mjs/lab.html (env R30_REST, default F:/PoseHub-v3/breaking-r30/work/rest-wristfix.json)."""
+REST: rest skeleton of coach-v3r3-wristfix.glb exported by `node tools/v5/breaking/probe.mjs <out.json>` (lab.html);
+env R30_REST, default r30/rest-wristfix.json next to this file."""
 import json, os, sys
 import numpy as np
 from scipy.spatial.transform import Rotation as Rot
 
-REST = os.environ.get('R30_REST', 'F:/PoseHub-v3/breaking-r30/work/rest-wristfix.json')
+REST = os.environ.get('R30_REST', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rest-wristfix.json'))
 J = ['pelvis', 'spineLower', 'spineUpper', 'torso', 'neck', 'head', 'leftScapula', 'leftUpperArm', 'leftForearm', 'leftHand',
      'rightScapula', 'rightUpperArm', 'rightForearm', 'rightHand', 'leftThigh', 'leftShin', 'leftFoot', 'rightThigh', 'rightShin', 'rightFoot']
 PAR = {'spineLower': 'pelvis', 'spineUpper': 'spineLower', 'torso': 'spineUpper', 'neck': 'torso', 'head': 'neck',
