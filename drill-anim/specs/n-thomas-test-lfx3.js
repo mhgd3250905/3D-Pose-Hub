@@ -5,4 +5,4 @@
 import base from './n-thomas-test-lfx2.js';
 import { addHandOffset } from '../lib/lfx-offset-r1.mjs';
 const K0 = [[0.0, [0.00638, -0.00015, 0.00284]], [1.3333, [0.01017, -0.0031, 0.01258]], [2.6667, [0.00116, -0.00061, 0.00232]], [4.0, [0.00645, -0.00038, 0.0031]], [5.3333, [0.01011, -0.00308, 0.01251]], [6.6667, [0.00116, -0.00061, 0.00232]], [8.0, [0.00638, -0.00015, 0.00284]]];
-export default { ...addHandOffset(base, 'lfxOffL', 'left', 'palmAt', K0), id: 'n-thomas-test-lfx3', revisionOf: 'n-thomas-test-lfx2' };
+export default { ...addHandOffset(base, 'lfxOff2L', 'left', 'palmAt', K0), id: 'n-thomas-test-lfx3', revisionOf: 'n-thomas-test-lfx2' };
