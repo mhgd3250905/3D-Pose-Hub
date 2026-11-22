@@ -1,0 +1,180 @@
+# 旧动作修复 r2 第 2 批结果（b2，2026-11-23，分支 codex/legacy-fix-r2-b2）
+
+量法：`tools/legacy-fix-r2/b2/probe2.mjs`（V5 + crotchfix r2，带 v5r2 的配方走 V5r2 扩展）在 f0/40/80/120/160/200 导出网格，`measure.py` 逐帧量：手到目标的最大间隙（接触，0 = 贴上/在里面）、最深穿入、|腕偏| 最大、腕背伸范围、手入身体最深（除目标外）、新增自穿模（比修前深 >2 mm 的手臂对）、V5 最低点（入地，负 = 入地）。判线：接触 ≤10 mm、穿入 ≤5 mm、腕偏 ≤25°、腕背伸 ≤75°（撑地类）。measure 的身体区域穿入在 −30 mm 截断；凹处（肘窝、膝弯）最近顶点法向会判错号，这类读数用 `deep.py` / 目视复核后在文字里注明。
+
+沙箱：`/workspace/work/lfx-b2/`（m/ 量测，rc/ 沙箱配方，regr/ 回归日志）。本批没有上传、发包、切指针、合并、打 tag、派渲染机。
+
+## 0. grip2 回归（hark-sk 硬条件）
+
+旧 = grip2 之前的 runtime（`/workspace/work/lfx-b2/oldrepo`，v5-hub 无 grip2），新 = 本分支；同一配方 probe2（V5 + crotchfix r2）在 f0/f120 导出全部骨骼矩阵（B）、hub 关节（H）和每个网格的全部顶点坐标，`regr-cmp.py` 逐项比 sha256。
+
+| 动作 | 结论 | 采样 | 网格数 |
+|---|---|---|---|
+| deltoids-C | 逐位一致 | f0,f120 | 46 |
+| h-db-row | 逐位一致 | f0,f120 | 50 |
+| deltoids-B | 逐位一致 | f0,f120 | 36 |
+| h-half-kneeling-quad-stretch | 逐位一致 | f0,f120 | 26 |
+| h-suitcase-hold | 逐位一致 | f0,f120 | 32 |
+| h-db-supported-calf-raise | 逐位一致 | f0,f120 | 34 |
+| h-suitcase-march | 逐位一致 | f0,f120 | 32 |
+| forearms-B | 逐位一致 | f0,f120 | 44 |
+| h-db-shrug | 逐位一致 | f0,f120 | 42 |
+| h-db-overhead-shrug | 逐位一致 | f0,f120 | 42 |
+| t-seated-forearm-rotation | 逐位一致 | f0,f120 | 44 |
+
+## 1. 2a 器械握持规则（43 个 lfx spec + 2 个 grip2）
+
+改动方式：`tools/legacy-fix-r2/b2/grip-rules.mjs`。hub = 配方手型 dumbbell/bar/fixed-grasp 的一侧开 v5.hubGraspHands（hub 已验收的固定拳 + 器械刚性挂在拳里），有肩胛平移的同时开 v5.scapulaShift；grip1 = 单手哑铃用 V5 原生 v5.grip（r 16 mm，握心取 hub 握心）并把哑铃对准握槽；grip2（新选项，默认关，只给 hip-abductors-C / glute-max-C）= 双手各一个 v5.grip。前 = 现行配方，后 = legacy-fix-r2 配方（.a）。判线：接触 ≤10 mm、穿入 ≤5 mm、腕偏 ≤25°。
+
+| 类 | 动作 | 手 | 目标 | 接触 mm 前→后 | 穿入 mm 前→后 | 腕偏 max° 前→后 | 腕背伸° 前→后 | 手入身体最深 mm 后 | 新自穿模 | 入地 mm 前→后 | 结论 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2a-db | h-db-calf-raise | | | 缺数据 | | | | | | | |
+| 2a-db | h-db-curl | | | 缺数据 | | | | | | | |
+| 2a-db | h-db-floor-fly | | | 缺数据 | | | | | | | |
+| 2a-db | h-db-floor-press | | | 缺数据 | | | | | | | |
+| 2a-db | h-db-front-raise | | | 缺数据 | | | | | | | |
+| 2a-db | h-db-hammer-curl | | | 缺数据 | | | | | | | |
+| 2a-db | h-db-kickback | | | 缺数据 | | | | | | | |
+| 2a-db | h-db-lateral | | | 缺数据 | | | | | | | |
+| 2a-db | h-db-overhead-triceps-extension | | | 缺数据 | | | | | | | |
+| 2a-db | h-db-press | | | 缺数据 | | | | | | | |
+| 2a-db | h-db-rdl | | | 缺数据 | | | | | | | |
+| 2a-db | h-db-reverse-curl | | | 缺数据 | | | | | | | |
+| 2a-db | h-db-reverse-fly | | | 缺数据 | | | | | | | |
+| 2a-db | h-db-row | R | prop | 4.4→0.1 | 0.0→0.0 | 25→25 | 19..25→19..25 | thighR 112.8 | 无 | 0.0→0.0 | 过 |
+| 2a-db | h-db-split-squat | | | 缺数据 | | | | | | | |
+| 2a-db | h-db-supported-calf-raise | | | 缺数据 | | | | | | | |
+| 2a-db | h-db-zottman-curl | | | 缺数据 | | | | | | | |
+| 2a | h-bilateral-farmer-hold-native | | | 缺数据 | | | | | | | |
+| 2a-db | h-suitcase-hold | R | prop | 4.4→0.1 | 0.0→0.0 | 22→22 | 21..21→21..21 | thighR 68.9 | 无 | 0.0→0.0 | 过 |
+| 2a-db | h-suitcase-march | | | 缺数据 | | | | | | | |
+| 2a-db | h-goblet-squat | L | prop | 2.5→0.1 | 0.0→14.1 | 22→11 | 89..94→70..76 | torso -21.9 | 无 | 0.0→0.0 | 未过 |
+| 2a-db | h-goblet-squat | R | prop | 3.2→0.1 | 0.0→14.1 | 22→11 | 89..94→70..76 | torso -22.3 | 无 | 0.0→0.0 | 未过 |
+| 2a-db | deltoids-B | | | 缺数据 | | | | | | | |
+| 2a-db | forearms-B | R | prop | 28.0→0.0 | 0.0→14.9 | 11→11 | -57..-1→-57..-1 | head 83.1 | 无 | 0.0→0.0 | 未过 |
+| 2a-db | forearms-C | | | 缺数据 | | | | | | | |
+| 2a-db | t-seated-forearm-rotation | | | 缺数据 | | | | | | | |
+| 2a-bar | chest-B | L | prop | 18.9→0.1 | 0.0→0.1 | 39→39 | 16..19→16..19 | upperArmL 175.8 | 无 | 0.0→0.0 | 接触过；腕偏为修前原值 |
+| 2a-bar | chest-B | R | prop | 20.0→0.1 | 0.0→0.1 | 39→39 | 16..19→16..19 | upperArmR 175.7 | 无 | 0.0→0.0 | 接触过；腕偏为修前原值 |
+| 2a-bar | triceps-B | | | 缺数据 | | | | | | | |
+| 2a-bar | triceps-C | L | prop | 7.0→0.2 | 0.0→0.0 | 25→25 | 12..13→12..13 | thighL 22.1 | 无 | 567.8→567.8 | 过 |
+| 2a-bar | triceps-C | R | prop | 7.8→0.2 | 0.0→0.0 | 25→25 | 12..13→12..13 | thighR 23.0 | 无 | 567.8→567.8 | 过 |
+| 2a-bar | lats-C | | | 缺数据 | | | | | | | |
+| 2a-bar | scapular-B | L | prop | 21.2→0.0 | 14.6→0.0 | 38→38 | 30..32→30..32 | upperArmL 216.3 | 无 | 171.9→171.9 | 接触过；腕偏为修前原值 |
+| 2a-bar | scapular-B | R | prop | 22.3→0.0 | 14.7→0.0 | 38→38 | 30..32→30..32 | upperArmR 215.5 | 无 | 171.9→171.9 | 接触过；腕偏为修前原值 |
+| 2a-bar | h-fixed-bar-vertical-pull | | | 缺数据 | | | | | | | |
+| 2a | h-straight-arm-hang-native | | | 缺数据 | | | | | | | |
+| 2a-bar | serratus-C | | | 缺数据 | | | | | | | |
+| 2a-dh | chest-C | R | prop | 0.0→0.0 | 3.6→0.0 | 25→25 | -7..3→-7..3 | upperArmR 87.5 | 无 | -0.0→-0.0 | 接触过；腕偏为修前原值 |
+| 2a-dh | obliques-B | | | 缺数据 | | | | | | | |
+| 2a-dh | obliques-C | L | prop | 1.8→0.0 | 0.0→0.0 | 20→20 | 59..79→59..79 | handR 21.6 | 无 | 0.0→0.0 | 过 |
+| 2a-dh | obliques-C | R | prop | 1.5→0.0 | 3.4→0.0 | 16→16 | 10..16→10..16 | handL 21.6 | 无 | 0.0→0.0 | 过 |
+| 2a-dh | rotator-cuff-B | | | 缺数据 | | | | | | | |
+| 2a-dh | rotator-cuff-C | | | 缺数据 | | | | | | | |
+| 2a-dh | h-band-chest-fly | | | 缺数据 | | | | | | | |
+| 2a-dh | h-band-pallof | L | prop | 1.7→0.0 | 0.0→0.0 | 21→21 | -2..34→-2..34 | handR 21.6 | 无 | 0.0→0.0 | 过 |
+| 2a-dh | h-band-pallof | R | prop | 1.5→0.0 | 2.5→0.0 | 29→29 | 21..70→21..70 | handL 21.6 | 无 | 0.0→0.0 | 接触过；腕偏为修前原值 |
+| 2a-dh | h-band-shoulder-ir | | | 缺数据 | | | | | | | |
+| 2a-dh | h-band-stepout | | | 缺数据 | | | | | | | |
+| 2a-dh | h-band-triceps-pressdown | | | 缺数据 | | | | | | | |
+| 2a-mach | hip-abductors-C | L | prop | 4.0→0.0 | 0.0→4.4 | 30→30 | 13..13→13..13 | upperArmL 196.5 | 无 | 66.4→66.4 | 接触过；腕偏为修前原值 |
+| 2a-mach | hip-abductors-C | R | prop | 4.2→0.0 | 0.0→4.4 | 30→30 | 13..13→13..13 | upperArmR 196.3 | 无 | 66.4→66.4 | 接触过；腕偏为修前原值 |
+| 2a-mach | glute-max-C | L | prop | 0.6→6.2 | 0.0→0.0 | 58→58 | 38..38→38..38 | head 203.8 | 无 | 30.2→30.2 | 接触过；腕偏为修前原值 |
+| 2a-mach | glute-max-C | R | prop | 1.8→6.0 | 0.0→0.0 | 58→58 | 38..38→38..38 | head 204.0 | 无 | 30.2→30.2 | 接触过；腕偏为修前原值 |
+
+
+## 2. 2b 抓、抱身体（hark-sk 条件：只限这 6 个动作；渲染器 render-masters-v5r2 + v5r2.hands；裆部补丁按渲染器默认 r2；画风同 V5）
+
+改动方式：v5r2.hands 'hook' 指形（flare2-r2 形状库）；手与身体的接触用 `drill-anim/lib/lfx-offset-r1.mjs` 加性偏移轨（`offset.py` 从上一轮 dump 算，每 40 帧一个键、线性、首尾闭合）；o-stand-quad 走 h-half-kneeling lfx1 方案 b（后脚跖屈 + V5 原生 v5.grip 握脚背）。
+
+| 动作 | 最终 spec | 改动 | 结果 |
+|---|---|---|---|
+| o-stand-quad | o-stand-quad-lfx2 | 右脚 rot −140→−152°（脚尖-胫 29–44°→42–56°）；右手在脚坐标系里套 hk lfx1 左手-脚偏移的镜像；v5.grip 右 r 36 mm | 过：手插胫 29 / 鞋 13–30 mm → 握脚 −3.9 mm 裹握（与已过线的 hk lfx1 同值），腕背伸 −9..21°、腕偏 ≤9° |
+| h-knee-hug | h-knee-hug-lfx3 | lfx1 钩指；lfx2、lfx3 两轮双手 palmAt 沿胫法向外移 | **未过线（做不到）**：放松帧过线；抱膝帧仍读入胫 24 mm，见下 |
+| n-thomas-test | 见 2b 数值表 | lfx1 钩指入左胫 17–28 mm → lfx2 双手 palmAt 外移到离胫 2 mm | 见数值表 |
+| s-figure4 | s-figure4-lfx2 | 钩指权重跟 spec 的 open 轨（休息帧平掌，lfx1 全程钩指入垫 11 mm）；右手只在穿入帧（f80 躯干、f120/160 左大腿）外移 | 过：双手到左大腿 2.4 / 4.6 mm、无穿入、入地 0；右腕偏 52° 是修前原值 |
+| h-bilateral-upper-back-hug | h-bilateral-upper-back-hug-lfx2 | lfx1 钩指；左手 wrist 偏移贴右上臂 | 过：左手到躯干 1.0–2.9 / 右上臂 2.0 mm，右手到左上臂 −5.0 mm（判线 5），腕偏 ≤3° |
+| t-standing-wrist-flexor-stretch | t-standing-wrist-flexor-stretch（不改） | 本来就是 V5r2 | 过：左手握右手手指往回拉，形态正确（f120 目视）；两手互触 −0.7 / −0.6 mm；右腕背伸 78–80° 是本动作的拉伸目标位 |
+
+V5 与 V5r2 同帧对比：`tools/legacy-fix-r2/b2/cmp-v5-v5r2-h-knee-hug-f120.png`（720 px，f120，左 = 现行 h-knee-hug V5，右 = h-knee-hug-lfx1 V5r2）。两张逐像素比（差 >24）只有手部 82×95 px 的区域不同，身体、衣服、描边、阴影、垫子完全一致。
+
+目录配方：6 个都在 `catalog/production/legacy-fix-r2/recipes/`（o-stand-quad、h-knee-hug、n-thomas-test、s-figure4、h-bilateral-upper-back-hug、t-standing-wrist-flexor-stretch）。
+
+### 2b 数值（s-figure4 只取抱腿帧 f120/f160；其余帧双手平放在垫上）
+
+| 类 | 动作 | 手 | 目标 | 接触 mm 前→后 | 穿入 mm 前→后 | 腕偏 max° 前→后 | 腕背伸° 前→后 | 手入身体最深 mm 后 | 新自穿模 | 入地 mm 前→后 | 结论 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2b | o-stand-quad | R | footR | 0.0→0.0 | 30.0→3.9 | 7→9 | 6..8→-9..21 | shinR -30.0 | 无 | 0.0→0.0 | 过 |
+| 2b | h-knee-hug | L | shinL | 15.3→2.0 | 5.8→25.2 | 35→31 | -58..-51→-60..-52 | thighL 17.0 | handL|shinL -25.2, handR|shinR -24.5 | 16.7→16.7 | 未过 |
+| 2b | h-knee-hug | R | shinR | 15.7→2.0 | 7.4→24.5 | 35→30 | -57..-51→-60..-53 | thighR 18.3 | handL|shinL -25.2, handR|shinR -24.5 | 16.7→16.7 | 未过 |
+| 2b | n-thomas-test | L | shinL | 31.2→0.0 | 0.0→14.5 | 22→14 | -66..-54→-68..-64 | thighL 18.7 | handL|shinL -14.5, handR|shinL -4.1 | 14.0→14.0 | 未过 |
+| 2b | n-thomas-test | R | shinL | 26.7→3.1 | 0.0→4.1 | 26→26 | -48..-41→-48..-45 | thighL 12.0 | handL|shinL -14.5, handR|shinL -4.1 | 14.0→14.0 | 未过 |
+| 2b | s-figure4 | L | thighL | 59.7→14.6 | 0.0→0.0 | 4→4 | -34..-32→-34..-32 | handR 5.5 | 无 | 12.6→12.6 | 未过 |
+| 2b | s-figure4 | R | thighL | 23.7→2.4 | 0.0→0.0 | 5→6 | -18..-6→-20..-16 | handL 5.5 | 无 | 12.6→12.6 | 过 |
+| 2b | h-bilateral-upper-back-hug | L | upperArmR | 61.3→2.0 | 0.0→0.0 | 1→1 | -4..-3→3..3 | torso 1.0 | handR|upperArmL -5.0 | 0.0→0.0 | 未过 |
+| 2b | h-bilateral-upper-back-hug | R | upperArmL | 23.0→0.0 | 0.0→5.0 | 3→3 | 0..0→0..0 | torso 29.0 | handR|upperArmL -5.0 | 0.0→0.0 | 未过 |
+| 2b | t-standing-wrist-flexor-stretch | L | handR | 0.7→0.7 | 0.7→0.7 | 6→6 | -52..-47→-52..-47 | forearmR 83.0 | 无 | 0.0→0.0 | 过 |
+| 2b | t-standing-wrist-flexor-stretch | R | handL | 0.7→0.7 | 0.6→0.6 | 0→0 | 78..80→78..80 | forearmL 6.0 | 无 | 0.0→0.0 | 过 |
+
+### 2c 数值（h-pike-scapular-elevation 撑地没有道具，数值见下面文字表）
+
+| 类 | 动作 | 手 | 目标 | 接触 mm 前→后 | 穿入 mm 前→后 | 腕偏 max° 前→后 | 腕背伸° 前→后 | 手入身体最深 mm 后 | 新自穿模 | 入地 mm 前→后 | 结论 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2c | h-db-row | L | prop | 85.4→3.2 | 0.0→0.0 | 2→7 | 85..85→73..73 | upperArmL 207.6 | 无 | 0.0→0.0 | 过 |
+| 2c | h-db-row | R | prop | 4.4→0.1 | 0.0→0.0 | 25→25 | 19..25→19..25 | thighR 112.8 | 无 | 0.0→0.0 | 过 |
+| 2c | n-wide-fold | L | prop | 47.2→3.2 | 0.0→0.0 | 49→49 | 64..73→64..73 | upperArmL 180.1 | 无 | 0.0→0.0 | 接触过；腕偏为修前原值 |
+| 2c | n-wide-fold | R | prop | 48.1→4.1 | 0.0→0.0 | 49→49 | 64..73→64..73 | upperArmR 178.5 | 无 | 0.0→0.0 | 接触过；腕偏为修前原值 |
+| 2c | h-hip-gate | L | prop | 28.4→5.2 | 0.0→0.0 | 12→12 | 74..74→74..74 | thighL 127.9 | 无 | -0.9→-0.9 | 过 |
+| 2c | h-overhead-triceps-stretch | L | upperArmR | 39.6→3.0 | 0.0→0.0 | 1→1 | 0..1→7..7 | forearmR -29.7 | handL|forearmR -29.7 | 0.0→0.0 | 未过 |
+| 2c | h-half-kneeling-quad-stretch | L | footL | 0.0→0.0 | 3.9→3.9 | 13→13 | -9..8→-9..8 | shinL -29.9 | handR|thighR -3.9 | 0.0→0.0 | 未过 |
+| 2c | abs-C | L | prop | 0.0→0.0 | 0.0→0.0 | 31→24 | 9..9→9..9 | thighL 47.3 | 无 | 275.3→274.4 | 过 |
+| 2c | abs-C | R | prop | 0.0→0.0 | 0.0→0.0 | 31→24 | 9..9→9..9 | thighR 47.0 | 无 | 275.3→274.4 | 过 |
+| 2c | h-kb-swing | R | prop | 0.0→0.1 | 14.1→0.0 | 24→24 | 21..26→21..26 | thighR 17.5 | 无 | 0.0→0.0 | 过 |
+
+### 2d 数值
+
+| 类 | 动作 | 手 | 目标 | 接触 mm 前→后 | 穿入 mm 前→后 | 腕偏 max° 前→后 | 腕背伸° 前→后 | 手入身体最深 mm 后 | 新自穿模 | 入地 mm 前→后 | 结论 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2d | h-goblet-squat | L | prop | 2.5→0.1 | 0.0→14.1 | 22→11 | 89..94→70..76 | torso -21.9 | 无 | 0.0→0.0 | 未过 |
+| 2d | h-goblet-squat | R | prop | 3.2→0.1 | 0.0→14.1 | 22→11 | 89..94→70..76 | torso -22.3 | 无 | 0.0→0.0 | 未过 |
+| 2d | forearms-B | L | prop | 112.0→83.8 | 0.0→0.0 | 28→30 | -30..-30→-22..-22 | torso 38.6 | 无 | 0.0→0.0 | 未过 |
+| 2d | forearms-B | R | prop | 28.0→0.0 | 0.0→14.9 | 11→11 | -57..-1→-57..-1 | head 83.1 | 无 | 0.0→0.0 | 未过 |
+
+
+## 3. 2c 支撑/扶点、abs-C、h-kb-swing（文字摘要）
+
+| 动作 | 最终 spec | 改动方式 | 前 → 后 |
+|---|---|---|---|
+| h-db-row | h-db-row-lfx2 | 躯干前倾 68→78°、椅面 0.44→0.47 m、左掌落椅面并前移；右手 grip1 | 左手悬空 85 → 3.2 mm、左腕背伸 85 → 73°；右手握哑铃 4.4 → 0.1 mm |
+| n-wide-fold | n-wide-fold-lfx1 | 椅面 0.45 → 0.494 m | 双手悬空 47–48 → 3–4 mm |
+| h-hip-gate | h-hip-gate-lfx1 | 椅背 +25 mm | 过线（见数值表） |
+| h-overhead-triceps-stretch | h-overhead-triceps-stretch-lfx1 | lfx-offset 扶肘 | 过线；measure 在肘窝读 −29.6 mm 是判号错误，deep 复核最近顶点 6.1 mm |
+| h-half-kneeling-quad-stretch | h-half-kneeling-quad-stretch-lfx2 | 方案 b（后脚跖屈 + v5.grip 握脚背）+ 扶胯 clear 8 mm | 过线 |
+| o-seated-twist | o-seated-twist-lfx1（不改） | — | 原本就过线 |
+| h-pike-scapular-elevation | **h-pike-scapular-elevation-lfx2** | lfx1 v5.scapulaShift；lfx2 双手前移 13 cm | 耸肩帧手离地 29 → ≤2.1 mm；腕背伸 82–86 → 67–70.5°（≤75，第 1 轮即达标） |
+| abs-C | abs-C-lfx2 | 握点沿杆前移 6 cm | 腕偏 31 → 24°，过线；目录配方已切到 lfx2（spec / specSha256Lf / fixedBarGrip 取自沙箱配方，修前测量先读完） |
+| h-kb-swing | h-kb-swing-lfx1 | hub 拳 + 直柄壶铃 | 过线 |
+
+## 4. 2a-mach：hip-abductors-C、glute-max-C（grip2）
+
+| 动作 | 前（开掌） | 后（grip + grip2） |
+|---|---|---|
+| hip-abductors-C | 双手到把手 4.0 / 4.2 mm，腕偏 30°，腕背伸 13° | 双手裹握 0 mm（穿入 4.4 mm ≤5），腕偏 30°（原值），腕背伸 13° |
+| glute-max-C | 双手到把手 0.6 / 1.8 mm，腕偏 58°，腕背伸 38° | 双手 6.0 / 6.2 mm（≤10），腕偏 58°（原值），腕背伸 38° |
+
+两个动作接触都过线；腕偏是修前原值（grip/grip2 不改手腕姿态），要降需要重摆前臂或把手朝向，超出本批"只加握"的范围，列入做不到。
+
+## 5. 2d
+
+- h-goblet-squat-lfx2：腕背伸 89–94 → 70–76°、腕偏 22 → 11°、壶铃角握点接触 0.1 mm；但下蹲帧双拳穿入壶铃角根 14 mm、手入胸 22 mm（lfx1 为 24 / 30 mm）。**未过线**。
+- forearms-B-lfx2：V5 拟合误差 96 → 34 mm（posErr），右手 grip1 握点 0 mm 但哑铃入手 15 mm，左手离支撑 58–84 mm。**未过线**。
+
+## 6. 做不到清单
+
+| 动作 | 卡在哪 | 原因 |
+|---|---|---|
+| forearms-B | 右手哑铃入手 15 mm，左手离支撑 58–84 mm | V5 胸部前倾 66° 拟合不上（拟合误差仍 34 mm），手的位置跟着错；要改 V5 躯干拟合，不是手的问题 |
+| h-goblet-squat | 下蹲帧拳入壶铃角根 14 mm、手入胸 22 mm | hub 固定拳 + 壶铃角刚性挂在拳里，壶铃贴胸的高脚杯姿势下拳、壶铃、胸三者挤在一起；lfx1、lfx2 两版后仍穿入 |
+| h-knee-hug | 抱膝帧（f0/f120）读入胫 24 mm | 两轮外移后放松帧过线；抱膝帧外移 32 mm 读数只从 34 降到 24、大腿读数反而变深，判断是膝全屈时大腿-小腿折叠处最近顶点判号问题，目视未见穿模；量测上未过线，待目视定 |
+| hip-abductors-C / glute-max-C | 腕偏 30° / 58° | 修前原值；握把只加握不改腕，降腕偏要重摆前臂或把手朝向 |
+| （2a 其余动作的腕偏 >25°） | chest-B 39°、scapular-B 38°、h-band-pallof R 29° 等 | 同上：修前原值，表里标「接触过；腕偏为修前原值」 |

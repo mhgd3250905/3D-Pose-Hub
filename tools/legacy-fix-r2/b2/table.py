@@ -1,15 +1,18 @@
 # [legacy-fix-r2 b2] before/after table from measure.py outputs.
 #   python3 table.py <mdir> <spec.json> > part.md
-# spec.json: [{"id":..., "cat":"2a-db", "sides":["right"], "target":"prop" | "<region>", "before":"<id>.m.json", "after":"<id>.a.m.json", "note":"..."}]
+# spec.json (optional "frames": [f, ...] = only those sampled frames): [{"id":..., "cat":"2a-db", "sides":["right"], "target":"prop" | "<region>", "before":"<id>.m.json", "after":"<id>.a.m.json", "note":"..."}]
 # Per side over all sampled frames: contact = worst gap to the target (mm, 0 = touching / inside), pen = deepest penetration into it (mm),
 # |dev| = max wrist deviation, ext = wrist extension range (deg); then the worst hand-into-body (mm, negative = inside, own hand/forearm
 # excluded), arm self-penetration pairs that got > 2 mm deeper than before ("new self"), and the lowest V5 vertex (ground, mm).
 import json, sys, os
 M = sys.argv[1]; S = json.load(open(sys.argv[2]))
 
-def load(f):
+def load(f, frames=None):
     p = os.path.join(M, f)
-    return json.load(open(p)) if os.path.exists(p) else None
+    if not os.path.exists(p): return None
+    D = json.load(open(p))
+    if frames: D['frames'] = [fr for fr in D['frames'] if fr['f'] in frames]   # optional "frames": only the frames where the hand holds
+    return D
 
 def side_stats(D, side, target):
     gaps, pens, devs, exts = [], [], [], []
@@ -44,7 +47,7 @@ def f1(x): return '–' if x is None else f'{x:.1f}'
 rows = ['| 类 | 动作 | 手 | 目标 | 接触 mm 前→后 | 穿入 mm 前→后 | 腕偏 max° 前→后 | 腕背伸° 前→后 | 手入身体最深 mm 后 | 新自穿模 | 入地 mm 前→后 | 结论 |',
         '|---|---|---|---|---|---|---|---|---|---|---|---|']
 for a in S:
-    B, A = load(a['before']), load(a['after'])
+    B, A = load(a['before'], a.get('frames')), load(a['after'], a.get('frames'))
     if not B or not A: rows.append(f"| {a['cat']} | {a['id']} | | | 缺数据 | | | | | | | |"); continue
     for sd in a['sides']:
         b, c = side_stats(B, sd, a['target']), side_stats(A, sd, a['target'])
