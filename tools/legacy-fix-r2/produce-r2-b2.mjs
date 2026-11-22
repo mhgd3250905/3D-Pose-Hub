@@ -2,7 +2,7 @@
 // 旧动作修复 r2 第 2 批样片框架（2026-11-23，分支 codex/legacy-fix-r2-b2）：器械握持规则（2a）、身体抓握（2b）、支撑/扶点（2c）等修复后的样片卡。
 // Built from tools/legacy-fix-r2/produce-r2-b1.mjs (codex/legacy-fix-r2) and produce-r2-b1hk.mjs: same masters -> compose flow, resume,
 // quarantine, timeouts, stall kill, stale-lock cleanup, 720p samples, QA overview to an orphan branch, last-line JSON report. Differences from b1:
-//   - BASE 6914afb9; MODIFIED = the two crotch-default renderers (tools/v5/render-masters-v5.mjs and
+//   - BASE 6914afb9; MODIFIED = tools/v5/runtime/v5-hub.js (v5.grip2, opt-in, default off) + the two crotch-default renderers (tools/v5/render-masters-v5.mjs and
 //     tools/flare2-moves-r3/v5/render-masters-v5r2.mjs, each must exist in BASE); no --crotchfix flag is passed, so the renderer's own
 //     default (tools/v5/crotchfix-default.mjs, r2 unless switched off) is what is rendered.
 //   - EXCLUDE = every file this branch ADDS on top of BASE (git diff --diff-filter=A BASE HEAD), each one checked absent in BASE and inside
@@ -26,8 +26,18 @@ const PLAN={actions:[
   // 2c 支撑/扶点（过线的代表）
   {id:'h-db-row',recipe:'catalog/production/legacy-fix-r2/recipes/h-db-row.json',spec:'drill-anim/specs/h-db-row-lfx2.js',renderer:V5,why:'2c 撑椅：左手落到椅面（躯干前倾 68→78°、椅面 0.44→0.47 m）；右手哑铃 grip1 握持规则'},
   {id:'n-wide-fold',recipe:'catalog/production/legacy-fix-r2/recipes/n-wide-fold.json',spec:'drill-anim/specs/n-wide-fold-lfx1.js',renderer:V5,why:'2c 扶椅：椅面 0.45→0.494 m，双手落到椅面（悬空 47–48 → 3–4 mm）'},
-  {id:'h-pike-scapular-elevation',recipe:'catalog/production/legacy-fix-r2/recipes/h-pike-scapular-elevation.json',spec:'drill-anim/specs/h-pike-scapular-elevation-lfx1.js',renderer:V5,why:'2c 撑地：v5.scapulaShift，耸肩帧双手不再离地（29 → 2 mm）'},
-  // 2a / 2b 空位（总数 ≤ MAX_ACTIONS）
+  {id:'h-pike-scapular-elevation',recipe:'catalog/production/legacy-fix-r2/recipes/h-pike-scapular-elevation.json',spec:'drill-anim/specs/h-pike-scapular-elevation-lfx2.js',renderer:V5,why:'2c 撑地：v5.scapulaShift，耸肩帧双手不再离地（29 → ≤2 mm）；lfx2 双手前移 13 cm，腕背伸 82–86° → 67–70.5°'},
+  // 2a 器械握持规则（每种器械 1 个代表）
+  {id:'h-db-curl',recipe:'catalog/production/legacy-fix-r2/recipes/h-db-curl.json',spec:'drill-anim/specs/h-db-curl-lfx1.js',renderer:V5,why:'2a 哑铃（hub 规则）：双手 v5.hubGraspHands，hub 已验收的固定拳握哑铃'},
+  {id:'triceps-C',recipe:'catalog/production/legacy-fix-r2/recipes/triceps-C.json',spec:'drill-anim/specs/triceps-C-lfx1.js',renderer:V5,why:'2a 杠（hub 规则）：双手握杠，接触 7–8 → 0.2 mm'},
+  {id:'h-band-pallof',recipe:'catalog/production/legacy-fix-r2/recipes/h-band-pallof.json',spec:'drill-anim/specs/h-band-pallof-lfx1.js',renderer:V5,why:'2a D 把手（hub 规则）：双手握 D 把手，接触 1.5–1.7 → 0 mm、穿入 2.5 → 0 mm'},
+  {id:'hip-abductors-C',recipe:'catalog/production/legacy-fix-r2/recipes/hip-abductors-C.json',spec:'drill-anim/specs/hip-abductors-C-lfx1.js',renderer:V5,why:'2a 器械把手（grip2 新选项，默认关，只给本动作和 glute-max-C）：双手 v5.grip + v5.grip2 各握一个 32 mm 把手，接触 4 mm → 0（裹握 4.4 mm）'},
+  // 2b 抓/抱身体（渲染器 V5r2 = render-masters-v5r2 + v5r2.hands，裆部补丁按渲染器默认 r2，画风同 V5；同帧对比图 tools/legacy-fix-r2/b2/cmp-v5-v5r2-h-knee-hug-f120.png）
+  {id:'s-figure4',recipe:'catalog/production/legacy-fix-r2/recipes/s-figure4.json',spec:'drill-anim/specs/s-figure4-lfx2.js',renderer:V5R2,why:'2b 抱腿（渲染器 V5r2）：v5r2.hands 钩指随拉腿合拢、休息帧平掌；双手到左大腿 2.4 / 4.6 mm、无穿入、不入地'},
+  {id:'o-stand-quad',recipe:'catalog/production/legacy-fix-r2/recipes/o-stand-quad.json',spec:'drill-anim/specs/o-stand-quad-lfx2.js',renderer:V5R2,why:'2b 握脚（渲染器 V5r2）：后脚跖屈、右手 v5.grip 握脚背；手插胫/鞋 29 mm → 握脚 -3.9 mm 裹握，腕背伸 ≤21°'},
+  // 2d（量到即放，均未过线，供目视）
+  {id:'h-goblet-squat',recipe:'catalog/production/legacy-fix-r2/recipes/h-goblet-squat.json',spec:'drill-anim/specs/h-goblet-squat-lfx2.js',renderer:V5,why:'2d 高脚杯深蹲 lfx2（未过线，列入做不到）：腕背伸 89–94 → 70–76°，但壶铃角根穿入 14 mm、手入胸 22 mm'},
+  {id:'forearms-B',recipe:'catalog/production/legacy-fix-r2/recipes/forearms-B.json',spec:'drill-anim/specs/forearms-B-lfx2.js',renderer:V5,why:'2d forearms-B lfx2（未过线，列入做不到）：V5 胸部前倾 66° 拟合不上（拟合误差 96 → 34 mm），哑铃入手 15 mm'},
 ]};
 if(PLAN.actions.length>MAX_ACTIONS)throw Error('PLAN has more than '+MAX_ACTIONS+' actions');
 const IDS=PLAN.actions.map(a=>a.id);
@@ -47,7 +57,7 @@ const ADDED_OK=[/^tools\/legacy-fix-r2\//,/^catalog\/production\/legacy-fix-r2\/
 const EXCLUDE=execFileSync('git',['diff','--name-only','--no-renames','--diff-filter=A',BASE,'HEAD'],{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
 {const bad=EXCLUDE.filter(p=>!ADDED_OK.some(r=>r.test(p)));if(bad.length)throw Error('added paths outside the allowed new-file areas: '+bad.slice(0,5).join(', '));}
 // files this branch changes that exist in BASE (crotch patch on by default; each must exist in BASE)
-const MODIFIED=[V5,V5R2];
+const MODIFIED=[V5,V5R2,'tools/v5/runtime/v5-hub.js'];   // v5-hub: v5.grip2 opt-in (default off; grip2 regression 11/11 identical, RESULTS-b2.md §0)
 const PY=process.env.PYTHON||(process.platform==='win32'?'python':'python3');
 // git blob id of a working-tree file (git hash-object applies the repo's text filters, so CRLF/LF checkouts give the same id)
 const blob=p=>execFileSync('git',['hash-object','--',p],{cwd:ROOT,encoding:'utf8'}).trim();

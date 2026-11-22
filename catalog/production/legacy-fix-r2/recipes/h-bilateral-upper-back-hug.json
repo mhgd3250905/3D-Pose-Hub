@@ -1,0 +1,148 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-bilateral-upper-back-hug",
+  "nameZh": "双臂前抱上背拉伸",
+  "spec": "drill-anim/specs/h-bilateral-upper-back-hug-lfx2.js",
+  "specSha256Lf": "05c8c33b3f6c64d1e0edd7accdcf44cf882bfeab8e2338fc6cf542f86e721545",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.7,
+      0.1,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.2,
+    "k": 0.9,
+    "at": 4,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static); k 0.8->0.9"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-bilateral-upper-back-hug-r3.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "wristTwist": {
+      "from": "hands-native-r5 (wrap +-180, uncapped)",
+      "to": "hands-native-r6 (continuous, cap 40 deg)"
+    },
+    "spec": [
+      {
+        "from": "drill-anim/specs/h-bilateral-upper-back-hug-rr3.js",
+        "to": "drill-anim/specs/h-bilateral-upper-back-hug-rr3-et2.js",
+        "why": "user mark 5.7s forearm snap: armfix-r2 measured elbowTwist compensation"
+      },
+      {
+        "from": "drill-anim/specs/h-bilateral-upper-back-hug-rr3-et2.js",
+        "to": "drill-anim/specs/h-bilateral-upper-back-hug-rr3-et3-sc1.js",
+        "why": "right forearm roll kept at -75 deg (et3, measured elbowTwist) + right hand pushed out of the left upper arm (sc1, hand-push r1)"
+      }
+    ]
+  },
+  "wristTwistRuntime": {
+    "version": "r6",
+    "capDeg": 40
+  },
+  "kneeFix": {
+    "r1": {
+      "from": "drill-anim/specs/h-bilateral-upper-back-hug-rr3-et3-sc1.js",
+      "to": "drill-anim/specs/h-bilateral-upper-back-hug-rr3-et3-sc1-kn1.js",
+      "date": "2026-11-06",
+      "branch": "codex/knee-fix-r1",
+      "note": "knee fix r1 (2026-11-06) of h-bilateral-upper-back-hug-rr3-et3-sc1.js: pelvis height rescaled to the v3 leg (kn-lib g); body-held world-frame hands follow the pelvis rise (kn1h); per-frame pelvis-y correction kn1y (standing leg straight ~5 deg)"
+    }
+  },
+  "elbowTwistFix": {
+    "branch": "codex/elbow-twist-r1",
+    "date": "2026-11-09",
+    "from": "drill-anim/specs/h-bilateral-upper-back-hug-rr3-et3-sc1-kn1.js",
+    "to": "drill-anim/specs/h-bilateral-upper-back-hug-r3.js",
+    "supersedes": "drill-anim/specs/h-bilateral-upper-back-hug-r2.js",
+    "why": "2026-11-09 先定朝向、后调扭转重做：右上臂不动（r1 把上臂转 +85°，肩部截面 0.68→0.53），仅前臂滚转 elbowTwist 右 -120。肘部最小截面比 右 0.85→0.95，跨肘扭转 124°→64°；左臂不动（0.99）；肩部截面 0.68、R5 0.46、翻面 46、跨肩扭转 68° 均不变；关节/手掌漂移 0 mm，求解警告不增（密集 81 帧），近身计数不增；手对前臂扭转 38°→22°；配方指向 h-bilateral-upper-back-hug-r3，supersedes h-bilateral-upper-back-hug-r2，elbowTwistFix=r2，reviewed=false",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review",
+    "elbowTwistFix": "r2"
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-bilateral-upper-back-hug.json",
+    "from": "drill-anim/specs/h-bilateral-upper-back-hug-r3.js",
+    "to": "drill-anim/specs/h-bilateral-upper-back-hug-lfx2.js",
+    "why": "b2 2b（hark-sk：身体抓握走 render-masters-v5r2 + v5r2.hands，裆部补丁默认 r2，画风同 V5）：lfx1 双手钩指；右手贴左上臂 0.4 mm，左手离右上臂/背 27–29 mm → lfx2 左手 lfx-offset 贴上去。量测：左手到躯干 1.0 / 右上臂 2 mm，右手入左上臂 5.0 mm（判线 ≤5），腕偏 ≤3°、腕背伸 0–3°。",
+    "audit": "tools/legacy-fix-r2/b2 (probe2.mjs + measure.py, crotchfix r2)",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/h-bilateral-upper-back-hug-r3.js",
+        "to": "drill-anim/specs/h-bilateral-upper-back-hug-lfx2.js",
+        "why": "b2 2b（hark-sk：身体抓握走 render-masters-v5r2 + v5r2.hands，裆部补丁默认 r2，画风同 V5）：lfx1 双手钩指；右手贴左上臂 0.4 mm，左手离右上臂/背 27–29 mm → lfx2 左手 lfx-offset 贴上去。量测：左手到躯干 1.0 / 右上臂 2 mm，右手入左上臂 5.0 mm（判线 ≤5），腕偏 ≤3°、腕背伸 0–3°。",
+        "date": "2026-11-23"
+      }
+    ]
+  }
+}
