@@ -15,7 +15,12 @@
 
 dev、beta、stable 三渠道均指向 r2-v23（dev 16:10、beta 18:36、stable 18:52 切换），pack 提交 sha `607fe216…`。回滚文件位于渲染机 `F:\PoseHub-v3\work\legacy-fix-r2-v23-upload\`（`pointer-rollback.json`、`beta-rollback.json`、`stable-rollback.json`，stable 原为 r2-v18）。
 
-### iOS（TestFlight 内部测试，待开哥验收，未合并、未打 tag）
+### iOS（TestFlight 内部测试，开哥 2026-11-23 00:00 初步验收通过，已合并、已打 tag）
+
+- Flare：PR #142 合入 3D-Body `ios/main`，合并提交 `c65417f912a99f4bdab07ea413697d4286f59ba1`；tag `app-ios-v1.0.16-build51` → 归档源 `c6de757a`。
+- HipLab：PR #42 合入 iOS 线 `codex/ios-align-2075`，合并提交 `fba8a6117e205309556851c0e80fd232557abfc7`；tag `ios-v1.2.1-build77` → 归档源 `f4d7a128`（验收所用），`ios-v1.2.1-build78` → `a59f847e`（同应用代码，另多台账提交）。
+- iOS 合并晚于 `milestone-2026-11-thomas`，该 tag 只固定安卓/SDK/Hub；iOS 以上述 tag 为准。
+
 
 | App | 版本 | 分支 / PR | 基线 |
 | --- | --- | --- | --- |
@@ -26,7 +31,7 @@ App Store 送审、外部测试组、商店元数据、Release 均未执行。Ap
 
 ### 待办
 
-- iOS 两包 TestFlight 真机验收；通过后再定 iOS 分支合并与 tag。
+- iOS 两包已初步验收；App Store 送审、外部测试组、商店元数据仍待开哥决定。
 - 未经人工审的文字/语音：s-9090（修改稿）、h-sumo-pry、s-butterfly。
 - 旧动作审计 r1 中明显级 64 个（15 个待看图）尚未派修复。
 
