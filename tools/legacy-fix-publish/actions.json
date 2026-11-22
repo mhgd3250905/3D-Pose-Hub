@@ -1,0 +1,632 @@
+{
+ "format": "legacy-fix-publish-actions@1",
+ "note": "旧动作修复 r1 正式发布（r2-v23）名单。fixed = 20 个已过样片的修复动作（配方 catalog/production/legacy-fix-r1/recipes，spec 与样片卡 RENDER 提交逐字节相同）；crotchOnly = REPORT「模型级裆部严重级」52 个中不在 fixed 里的 44 个（配方 = tools/v5/v5-actions.json 线上同一配方，只开 crotchfix-v5-r2）。全部 64 个都用 tools/v5/render-masters-v5-cf2.mjs --crotchfix r2 出片；其余 221 个动作不渲染、目录逐字节沿用 r2-v22。",
+ "crotchfix": {
+  "renderer": "tools/v5/render-masters-v5-cf2.mjs",
+  "flag": "r2",
+  "weights": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+  "weightsSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e",
+  "commit": "d2975b2c",
+  "mode": "按清单开启（只有 64 个重渲的动作开，其余 221 个不渲染）"
+ },
+ "textChanged": [
+  "s-9090",
+  "s-butterfly",
+  "h-sumo-pry"
+ ],
+ "counts": {
+  "fixed": 20,
+  "crotch52": 52,
+  "overlap": 8,
+  "crotchOnly": 44,
+  "total": 64
+ },
+ "overlapIds": [
+  "s-9090",
+  "h-squat",
+  "n-squat-shift",
+  "obliques-A",
+  "hamstrings-A",
+  "s-butterfly",
+  "h-sumo-pry",
+  "deltoids-C"
+ ],
+ "renderOrder": [
+  "adductors-A",
+  "deltoids-B",
+  "deltoids-C",
+  "erectors-B",
+  "glute-max-B",
+  "h-9090-liftoff",
+  "h-adductor-rock",
+  "h-band-leg-out",
+  "h-bulgarian",
+  "h-chair-dip",
+  "h-chair-progressive-front-split-native",
+  "h-chair-step-up",
+  "h-couch-stretch",
+  "h-db-overhead-shrug",
+  "h-db-row",
+  "h-db-shrug",
+  "h-donkey-kick",
+  "h-goblet-squat",
+  "h-half-kneeling-quad-stretch",
+  "h-kb-swing",
+  "h-lateral-step-lunge",
+  "h-mountain-climber",
+  "h-quad-cars",
+  "h-reverse-lunge",
+  "h-russian-twist",
+  "h-seated-reachback",
+  "h-short-side-plank",
+  "h-side-leg-raise",
+  "h-squat",
+  "h-sumo-pry",
+  "h-wall-straddle",
+  "hamstrings-A",
+  "hip-abductors-B",
+  "hip-abductors-C",
+  "hip-flexors-B",
+  "n-chair-wiper",
+  "n-half-split",
+  "n-leg-circles",
+  "n-seated-ir-drop",
+  "n-squat-shift",
+  "n-straddle-fold",
+  "n-thomas-test",
+  "n-wide-fold",
+  "o-seated-fig4",
+  "o-seated-twist",
+  "o-stand-quad",
+  "o-supported-march",
+  "obliques-A",
+  "s-9090",
+  "s-butterfly",
+  "s-figure4",
+  "s-frog",
+  "s-kneel-hipflex",
+  "s-pigeon",
+  "serratus-A",
+  "t-lsit-tuck",
+  "t-lsit-vsit-circles",
+  "t-seated-straddle-ext",
+  "t-seated-straddle-lifts",
+  "t-straddle-hold",
+  "w-bird-dog",
+  "w-dead-bug",
+  "w-fire-hydrant",
+  "w-wall-sit"
+ ],
+ "fixed": [
+  {
+   "id": "h-short-side-plank",
+   "recipe": "catalog/production/legacy-fix-r1/recipes/h-short-side-plank.json",
+   "spec": "drill-anim/specs/h-short-side-plank-lfx1.js",
+   "specSha256Lf": "ab3b707317ad86e84a3b2f320b3a25c17b7f8be9b5819c943e48b4817060a976",
+   "sampleCard": "b1",
+   "sampleScript": "tools/legacy-fix-r1/produce.mjs",
+   "sampleRender": "76d33126414d9ae92abdddc7a5280683d986c57f",
+   "sampleRenderer": "render-masters-v5.mjs（无裆部补丁）",
+   "inCrotch52": false
+  },
+  {
+   "id": "s-9090",
+   "recipe": "catalog/production/legacy-fix-r1/recipes/s-9090.json",
+   "spec": "drill-anim/specs/s-9090-lfx1.js",
+   "specSha256Lf": "11b4117ffadc9e5a20b43ad4dbb0d84b489def588139c37671c093b90ca7c683",
+   "sampleCard": "b2",
+   "sampleScript": "tools/legacy-fix-r1/produce-b2.mjs",
+   "sampleRender": "5ada6bc447a2df4c21de436c5e0d6b59f3e4ba97",
+   "sampleRenderer": "render-masters-v5-cf1.mjs --crotchfix on（r1）",
+   "inCrotch52": true
+  },
+  {
+   "id": "h-squat",
+   "recipe": "catalog/production/legacy-fix-r1/recipes/h-squat.json",
+   "spec": "drill-anim/specs/h-squat-lfx1.js",
+   "specSha256Lf": "004fae4a56c0ebd0342b6ea776d8d0f9972c80e34bae3a6a1e8338ffc8722f21",
+   "sampleCard": "b2",
+   "sampleScript": "tools/legacy-fix-r1/produce-b2.mjs",
+   "sampleRender": "5ada6bc447a2df4c21de436c5e0d6b59f3e4ba97",
+   "sampleRenderer": "render-masters-v5-cf1.mjs --crotchfix on（r1）",
+   "inCrotch52": true
+  },
+  {
+   "id": "deltoids-B",
+   "recipe": "catalog/production/legacy-fix-r1/recipes/deltoids-B.json",
+   "spec": "drill-anim/specs/deltoids-B-lfx1.js",
+   "specSha256Lf": "282a9785dd458b4738f9a8e18685eb46d7191c84e6573b916f367c832caed5e9",
+   "sampleCard": "b1",
+   "sampleScript": "tools/legacy-fix-r1/produce.mjs",
+   "sampleRender": "76d33126414d9ae92abdddc7a5280683d986c57f",
+   "sampleRenderer": "render-masters-v5.mjs（无裆部补丁）",
+   "inCrotch52": false
+  },
+  {
+   "id": "adductors-A",
+   "recipe": "catalog/production/legacy-fix-r1/recipes/adductors-A.json",
+   "spec": "drill-anim/specs/adductors-A-lfx1.js",
+   "specSha256Lf": "617e55cf330cc24995cba170f5ca6834c08abdb5411688504b00715b78dc549f",
+   "sampleCard": "b2a",
+   "sampleScript": "tools/legacy-fix-r1/produce-b2a.mjs",
+   "sampleRender": "5ada6bc447a2df4c21de436c5e0d6b59f3e4ba97",
+   "sampleRenderer": "render-masters-v5-cf1.mjs --crotchfix on（r1）",
+   "inCrotch52": false
+  },
+  {
+   "id": "n-squat-shift",
+   "recipe": "catalog/production/legacy-fix-r1/recipes/n-squat-shift.json",
+   "spec": "drill-anim/specs/n-squat-shift-lfx1.js",
+   "specSha256Lf": "8ede6d90e30b99fb43c4983fb69095d0419b273a6e6cddc86a179e502d0e31e7",
+   "sampleCard": "b3",
+   "sampleScript": "tools/legacy-fix-r1/produce-b3.mjs",
+   "sampleRender": "991cbf6b29cba1321d8210714b963ef8a7b42e58",
+   "sampleRenderer": "render-masters-v5-cf1.mjs --crotchfix on（r1）",
+   "inCrotch52": true
+  },
+  {
+   "id": "o-supported-march",
+   "recipe": "catalog/production/legacy-fix-r1/recipes/o-supported-march.json",
+   "spec": "drill-anim/specs/o-supported-march-lfx1.js",
+   "specSha256Lf": "62cb5b38a95d050d31982c29dafc6b0d4e15c982468e754345b0caba99170842",
+   "sampleCard": "b4",
+   "sampleScript": "tools/legacy-fix-r1/produce-b4.mjs",
+   "sampleRender": "6fd606e2e6cf8be12f313d0fbe3571519b011d6b",
+   "sampleRenderer": "render-masters-v5-cf2.mjs --crotchfix r2",
+   "inCrotch52": false
+  },
+  {
+   "id": "h-lateral-step-lunge",
+   "recipe": "catalog/production/legacy-fix-r1/recipes/h-lateral-step-lunge.json",
+   "spec": "drill-anim/specs/h-lateral-step-lunge-lfx1.js",
+   "specSha256Lf": "62528b691c0fda100279022af6a09379f561bf15249613e6bd006c6b5d297442",
+   "sampleCard": "b5",
+   "sampleScript": "tools/legacy-fix-r1/produce-b5.mjs",
+   "sampleRender": "7c28fb7d8c38853717acade012b2f9bbd4c755ad",
+   "sampleRenderer": "render-masters-v5-cf2.mjs --crotchfix r2",
+   "inCrotch52": false
+  },
+  {
+   "id": "serratus-A",
+   "recipe": "catalog/production/legacy-fix-r1/recipes/serratus-A.json",
+   "spec": "drill-anim/specs/serratus-A-lfx1.js",
+   "specSha256Lf": "8465cd43ff232a1dfd4984edd2607d8876f7d57747b6a90421062d6a771e7e84",
+   "sampleCard": "b5b",
+   "sampleScript": "tools/legacy-fix-r1/produce-b5b.mjs",
+   "sampleRender": "026a3515cf790a9798242e8cc00a91e78bb22ce1",
+   "sampleRenderer": "render-masters-v5-cf2.mjs --crotchfix r2",
+   "inCrotch52": false
+  },
+  {
+   "id": "obliques-A",
+   "recipe": "catalog/production/legacy-fix-r1/recipes/obliques-A.json",
+   "spec": "drill-anim/specs/obliques-A-lfx1.js",
+   "specSha256Lf": "4b2c23b50807e788bf76b92d937486c3613889ab4b11321f8b6c7e297049c6f3",
+   "sampleCard": "b5b",
+   "sampleScript": "tools/legacy-fix-r1/produce-b5b.mjs",
+   "sampleRender": "026a3515cf790a9798242e8cc00a91e78bb22ce1",
+   "sampleRenderer": "render-masters-v5-cf2.mjs --crotchfix r2",
+   "inCrotch52": true
+  },
+  {
+   "id": "h-side-leg-raise",
+   "recipe": "catalog/production/legacy-fix-r1/recipes/h-side-leg-raise.json",
+   "spec": "drill-anim/specs/h-side-leg-raise-lfx1.js",
+   "specSha256Lf": "7bceb7fa9a1883cf175d1c73f69d8def8536f2a76fac85d260732edaa5b2e8e3",
+   "sampleCard": "b5b",
+   "sampleScript": "tools/legacy-fix-r1/produce-b5b.mjs",
+   "sampleRender": "026a3515cf790a9798242e8cc00a91e78bb22ce1",
+   "sampleRenderer": "render-masters-v5-cf2.mjs --crotchfix r2",
+   "inCrotch52": false
+  },
+  {
+   "id": "hamstrings-A",
+   "recipe": "catalog/production/legacy-fix-r1/recipes/hamstrings-A.json",
+   "spec": "drill-anim/specs/hamstrings-A-lfx1.js",
+   "specSha256Lf": "34b58b274b61a6df651bbd11d53d21ff927a3d6bc73a4d26d7f7bde4bc5f4b93",
+   "sampleCard": "b5b",
+   "sampleScript": "tools/legacy-fix-r1/produce-b5b.mjs",
+   "sampleRender": "026a3515cf790a9798242e8cc00a91e78bb22ce1",
+   "sampleRenderer": "render-masters-v5-cf2.mjs --crotchfix r2",
+   "inCrotch52": true
+  },
+  {
+   "id": "o-stand-quad",
+   "recipe": "catalog/production/legacy-fix-r1/recipes/o-stand-quad.json",
+   "spec": "drill-anim/specs/o-stand-quad-lfx1.js",
+   "specSha256Lf": "184799dc7acc46c0db77dd6f7c2fb29010fb3baca317761d370101da55936e9c",
+   "sampleCard": "b5b",
+   "sampleScript": "tools/legacy-fix-r1/produce-b5b.mjs",
+   "sampleRender": "026a3515cf790a9798242e8cc00a91e78bb22ce1",
+   "sampleRenderer": "render-masters-v5-cf2.mjs --crotchfix r2",
+   "inCrotch52": false
+  },
+  {
+   "id": "erectors-B",
+   "recipe": "catalog/production/legacy-fix-r1/recipes/erectors-B.json",
+   "spec": "drill-anim/specs/erectors-B-lfx2.js",
+   "specSha256Lf": "60254c7b1d9034de550e09c552b933099f34aefc64788f36db268174c57ce24d",
+   "sampleCard": "b5t",
+   "sampleScript": "tools/legacy-fix-r1/produce-b5t.mjs",
+   "sampleRender": "d91daad4f77ae7913f29538ef8f2b27083e30ade",
+   "sampleRenderer": "render-masters-v5-cf2.mjs --crotchfix r2",
+   "inCrotch52": false
+  },
+  {
+   "id": "h-db-shrug",
+   "recipe": "catalog/production/legacy-fix-r1/recipes/h-db-shrug.json",
+   "spec": "drill-anim/specs/h-db-shrug-lfx2.js",
+   "specSha256Lf": "113e2239d2c5e66cf318f21f3321302fda34907a546c9fd1d3c1bd484a370d8e",
+   "sampleCard": "b5r",
+   "sampleScript": "tools/legacy-fix-r1/produce-b5r.mjs",
+   "sampleRender": "e12fb81be7aeda6100e2f02ee8921eacb0d167bc",
+   "sampleRenderer": "render-masters-v5-cf2.mjs --crotchfix r2",
+   "inCrotch52": false
+  },
+  {
+   "id": "h-db-overhead-shrug",
+   "recipe": "catalog/production/legacy-fix-r1/recipes/h-db-overhead-shrug.json",
+   "spec": "drill-anim/specs/h-db-overhead-shrug-lfx2.js",
+   "specSha256Lf": "9d6f572b6f25d05563db7f1f76b0457689fb7639b28318b6ea2e6829c9d82b57",
+   "sampleCard": "b5r",
+   "sampleScript": "tools/legacy-fix-r1/produce-b5r.mjs",
+   "sampleRender": "e12fb81be7aeda6100e2f02ee8921eacb0d167bc",
+   "sampleRenderer": "render-masters-v5-cf2.mjs --crotchfix r2",
+   "inCrotch52": false
+  },
+  {
+   "id": "s-butterfly",
+   "recipe": "catalog/production/legacy-fix-r1/recipes/s-butterfly.json",
+   "spec": "drill-anim/specs/s-butterfly-lfx2.js",
+   "specSha256Lf": "e745de71cd84fd24fc2861d537fb71333adb6c2e2e238da44df34f5299f6aaac",
+   "sampleCard": "b5s",
+   "sampleScript": "tools/legacy-fix-r1/produce-b5s.mjs",
+   "sampleRender": "92131779416d6b5e842df67450bedc520c6cb35b",
+   "sampleRenderer": "render-masters-v5-cf2.mjs --crotchfix r2",
+   "inCrotch52": true
+  },
+  {
+   "id": "h-sumo-pry",
+   "recipe": "catalog/production/legacy-fix-r1/recipes/h-sumo-pry.json",
+   "spec": "drill-anim/specs/h-sumo-pry-lfx2.js",
+   "specSha256Lf": "5d8df8a181b12bb094dc7e233fe17ad16e2cc9c707d1b9f41e88bb78788c2bb0",
+   "sampleCard": "b5s",
+   "sampleScript": "tools/legacy-fix-r1/produce-b5s.mjs",
+   "sampleRender": "92131779416d6b5e842df67450bedc520c6cb35b",
+   "sampleRenderer": "render-masters-v5-cf2.mjs --crotchfix r2",
+   "inCrotch52": true
+  },
+  {
+   "id": "o-seated-twist",
+   "recipe": "catalog/production/legacy-fix-r1/recipes/o-seated-twist.json",
+   "spec": "drill-anim/specs/o-seated-twist-lfx1.js",
+   "specSha256Lf": "833bfa5bc01da61147f49fcb9f32db9c53f662f494e7e7930ebf54561d88fe9b",
+   "sampleCard": "b5t",
+   "sampleScript": "tools/legacy-fix-r1/produce-b5t.mjs",
+   "sampleRender": "d91daad4f77ae7913f29538ef8f2b27083e30ade",
+   "sampleRenderer": "render-masters-v5-cf2.mjs --crotchfix r2",
+   "inCrotch52": false
+  },
+  {
+   "id": "deltoids-C",
+   "recipe": "catalog/production/legacy-fix-r1/recipes/deltoids-C.json",
+   "spec": "drill-anim/specs/deltoids-C-lfx2.js",
+   "specSha256Lf": "d0d5b024715f4ad446832ffd94224389944f9f74f001d5da2de079b224aa71fc",
+   "sampleCard": "b5v",
+   "sampleScript": "tools/legacy-fix-r1/produce-b5v.mjs",
+   "sampleRender": "81e8ce3294187902845136b7794ef5c863c3b821",
+   "sampleRenderer": "render-masters-v5-cf2.mjs --crotchfix r2",
+   "inCrotch52": true
+  }
+ ],
+ "crotchOnly": [
+  {
+   "id": "t-lsit-vsit-circles",
+   "recipe": "catalog/production/remaining32-r4/groups/thomas/t-lsit-vsit-circles.json",
+   "spec": "drill-anim/specs/t-lsit-vsit-circles-r6.js",
+   "crotch52Rank": 1,
+   "recipeSha256": "7b653ebd3fc7976e8e209ee7d46c7369031f0a61fd59fcec23b9ae3773e013d2"
+  },
+  {
+   "id": "t-seated-straddle-ext",
+   "recipe": "catalog/production/remaining32-r4/groups/thomas/t-seated-straddle-ext.json",
+   "spec": "drill-anim/specs/t-seated-straddle-ext-r6.js",
+   "crotch52Rank": 3,
+   "recipeSha256": "6b78b8c95b5f25c87781d40ed8dc19239a4d5afc87fde1c62e622143d49601ed"
+  },
+  {
+   "id": "o-seated-fig4",
+   "recipe": "catalog/production/remaining219-r1/recipes/o-seated-fig4.json",
+   "spec": "drill-anim/specs/o-seated-fig4-sc1-ft1.js",
+   "crotch52Rank": 4,
+   "recipeSha256": "33648c93802974ba78e2ec37ff07afe7ce154182d6ecd5202442e34e60b8007a"
+  },
+  {
+   "id": "s-figure4",
+   "recipe": "catalog/production/remaining219-r1/recipes/s-figure4.json",
+   "spec": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak6.js",
+   "crotch52Rank": 5,
+   "recipeSha256": "be7e056f8f3360783ef10fa18fda5f4fd2ebf7dc6c1ca04e751a6833fe8b69d4"
+  },
+  {
+   "id": "n-seated-ir-drop",
+   "recipe": "catalog/production/remaining219-r1/recipes/n-seated-ir-drop.json",
+   "spec": "drill-anim/specs/n-seated-ir-drop-r2.js",
+   "crotch52Rank": 6,
+   "recipeSha256": "5145494e521ed8a9a747bf06aa82b42081e39c70656e3d1fad9f6b39ab2c5235"
+  },
+  {
+   "id": "t-lsit-tuck",
+   "recipe": "catalog/production/remaining32-r4/groups/thomas/t-lsit-tuck.json",
+   "spec": "drill-anim/specs/t-lsit-tuck-r5-sc1.js",
+   "crotch52Rank": 7,
+   "recipeSha256": "cba67043d9e769aabfec4a3a567bec88e4c1aa9b90d38565111c9e5839fb3609"
+  },
+  {
+   "id": "n-thomas-test",
+   "recipe": "catalog/production/remaining219-r1/recipes/n-thomas-test.json",
+   "spec": "drill-anim/specs/n-thomas-test-r3-sc1.js",
+   "crotch52Rank": 8,
+   "recipeSha256": "93bb259cd6d4c40d788825e326823db8fcf7d749c3d48ef215f5683724dc8bcb"
+  },
+  {
+   "id": "h-chair-dip",
+   "recipe": "catalog/production/remaining219-r1/recipes/h-chair-dip.json",
+   "spec": "drill-anim/specs/h-chair-dip-r1.js",
+   "crotch52Rank": 9,
+   "recipeSha256": "dcb918a6e555becf8d88575c4c48d13209423af9ee88c8b1852fc7a76612f856"
+  },
+  {
+   "id": "h-bulgarian",
+   "recipe": "catalog/production/remaining219-r1/recipes/h-bulgarian.json",
+   "spec": "drill-anim/specs/h-bulgarian-sc2.js",
+   "crotch52Rank": 10,
+   "recipeSha256": "30f8bde06400cefcc8fe083fee6e06919055093a60f85f18a6a7b896e59f4d6e"
+  },
+  {
+   "id": "h-seated-reachback",
+   "recipe": "catalog/production/remaining219-r1/recipes/h-seated-reachback.json",
+   "spec": "drill-anim/specs/h-seated-reachback.js",
+   "crotch52Rank": 11,
+   "recipeSha256": "22f11a55868d45ec72a9216cbe8fa94da1f897eca78e6a8d8ecdcb88235cf3a0"
+  },
+  {
+   "id": "h-chair-progressive-front-split-native",
+   "recipe": "catalog/production/remaining219-r1/recipes/h-chair-progressive-front-split-native.json",
+   "spec": "drill-anim/specs/h-chair-progressive-front-split-native-gc1.js",
+   "crotch52Rank": 12,
+   "recipeSha256": "67acd6df0e768e0de201b5895816be46449d36946a9f5aeaa1dbdad8d2f3dd36"
+  },
+  {
+   "id": "hip-abductors-B",
+   "recipe": "catalog/production/remaining219-r1/recipes/hip-abductors-B.json",
+   "spec": "drill-anim/specs/hip-abductors-B-r5.js",
+   "crotch52Rank": 14,
+   "recipeSha256": "7429841745f1f78177bc5204a972b2e6b173450fd95680d70f2cd0f67bfca15f"
+  },
+  {
+   "id": "s-pigeon",
+   "recipe": "catalog/production/remaining219-r1/recipes/s-pigeon.json",
+   "spec": "drill-anim/specs/s-pigeon-r1.js",
+   "crotch52Rank": 15,
+   "recipeSha256": "fcb7c5da73b74e46f62f4c7c705fecf749981669f2f92332b76eb6e5c7755d97"
+  },
+  {
+   "id": "h-couch-stretch",
+   "recipe": "catalog/production/remaining219-r1/recipes/h-couch-stretch.json",
+   "spec": "drill-anim/specs/h-couch-stretch-sc1.js",
+   "crotch52Rank": 17,
+   "recipeSha256": "834f3a0e3b23eb638bc712c1470f65d329810d0c9c51929398471dbd1b15292b"
+  },
+  {
+   "id": "h-half-kneeling-quad-stretch",
+   "recipe": "catalog/production/remaining32-r4/groups/gap/h-half-kneeling-quad-stretch.json",
+   "spec": "drill-anim/specs/h-half-kneeling-quad-stretch-r6-sc1.js",
+   "crotch52Rank": 18,
+   "recipeSha256": "08056d298231ef3fb512890002f36d839ad6d4d2df84e6f68d8e41f94508c5ac"
+  },
+  {
+   "id": "h-kb-swing",
+   "recipe": "catalog/production/remaining32-r4/groups/home/h-kb-swing.json",
+   "spec": "drill-anim/specs/h-kb-swing-r7.js",
+   "crotch52Rank": 19,
+   "recipeSha256": "5cf576842a7dbf2f0537e6dd5e11c2be033a781da129304a683044938dadc300"
+  },
+  {
+   "id": "h-wall-straddle",
+   "recipe": "catalog/production/remaining219-r1/recipes/h-wall-straddle.json",
+   "spec": "drill-anim/specs/h-wall-straddle-et1.js",
+   "crotch52Rank": 20,
+   "recipeSha256": "6f3ad1b5c0bed62d0c313224e43522542d9194eef3dcd089d7aad866fe29825c"
+  },
+  {
+   "id": "h-quad-cars",
+   "recipe": "catalog/production/remaining219-r1/recipes/h-quad-cars.json",
+   "spec": "drill-anim/specs/h-quad-cars-gc1.js",
+   "crotch52Rank": 22,
+   "recipeSha256": "7b1ede1a2ab57a0deb37affff598cb05bacddaad409248ff5309d142fb190172"
+  },
+  {
+   "id": "s-kneel-hipflex",
+   "recipe": "catalog/production/remaining219-r1/recipes/s-kneel-hipflex.json",
+   "spec": "drill-anim/specs/s-kneel-hipflex-r2.js",
+   "crotch52Rank": 23,
+   "recipeSha256": "4390d7b93039992bcc8bcb066b3f8095dee5395354db8f48d1c87c8a2bd2e75b"
+  },
+  {
+   "id": "w-bird-dog",
+   "recipe": "catalog/production/remaining219-r1/recipes/w-bird-dog.json",
+   "spec": "drill-anim/specs/w-bird-dog-r1.js",
+   "crotch52Rank": 25,
+   "recipeSha256": "40eb0b1f222b23f04e65d58c389510b6d7920c0992211c72a39109a715375906"
+  },
+  {
+   "id": "w-fire-hydrant",
+   "recipe": "catalog/production/remaining219-r1/recipes/w-fire-hydrant.json",
+   "spec": "drill-anim/specs/w-fire-hydrant-gc1.js",
+   "crotch52Rank": 26,
+   "recipeSha256": "1ad5d3e640ce3df7c0b357f3faea2015576040a0a09bc6a46726b9d035cfa1e8"
+  },
+  {
+   "id": "n-half-split",
+   "recipe": "catalog/production/remaining219-r1/recipes/n-half-split.json",
+   "spec": "drill-anim/specs/n-half-split-r2.js",
+   "crotch52Rank": 27,
+   "recipeSha256": "99d03b0a852e2c2a5a629ea44a65cb87b27cb3a60770a7d0de4268fd43877820"
+  },
+  {
+   "id": "w-wall-sit",
+   "recipe": "catalog/production/remaining219-r1/recipes/w-wall-sit.json",
+   "spec": "drill-anim/specs/w-wall-sit.js",
+   "crotch52Rank": 28,
+   "recipeSha256": "30827fc0c042b312365092418c77749429d427bd6be4e2648e109e72404ef3b6"
+  },
+  {
+   "id": "h-chair-step-up",
+   "recipe": "catalog/production/remaining219-r1/recipes/h-chair-step-up.json",
+   "spec": "drill-anim/specs/h-chair-step-up-r2-sc1-kn1.js",
+   "crotch52Rank": 29,
+   "recipeSha256": "c6afe5621efeb419ad396bc0fba84f042f40e74b82ff8ed75b68c54ff34739fb"
+  },
+  {
+   "id": "h-mountain-climber",
+   "recipe": "catalog/production/remaining32-r4/groups/home/h-mountain-climber.json",
+   "spec": "drill-anim/specs/h-mountain-climber-r8.js",
+   "crotch52Rank": 30,
+   "recipeSha256": "10575abd21de8e518a96a35a552a8948c14b258f0c45381618d3773ef27ad53f"
+  },
+  {
+   "id": "s-frog",
+   "recipe": "catalog/production/remaining219-r1/recipes/s-frog.json",
+   "spec": "drill-anim/specs/s-frog-r3-gc1.js",
+   "crotch52Rank": 31,
+   "recipeSha256": "a65f04ad748e53cf573f703dafcec97e26e032cb3e9b8aacc6a9585867f73dfc"
+  },
+  {
+   "id": "w-dead-bug",
+   "recipe": "catalog/production/remaining219-r1/recipes/w-dead-bug.json",
+   "spec": "drill-anim/specs/w-dead-bug-r3.js",
+   "crotch52Rank": 32,
+   "recipeSha256": "ae6c4f1e98d0d4b70f43bd50b339e8f209eba44d398e0fcd4951a09f89859e65"
+  },
+  {
+   "id": "h-russian-twist",
+   "recipe": "catalog/production/remaining219-r1/recipes/h-russian-twist.json",
+   "spec": "drill-anim/specs/h-russian-twist-r2.js",
+   "crotch52Rank": 33,
+   "recipeSha256": "e80b6381d5d7a8aafb74ed9eb4e51424a60406a5172adea57d89f7bdae94f3c2"
+  },
+  {
+   "id": "t-seated-straddle-lifts",
+   "recipe": "catalog/production/remaining32-r4/groups/thomas/t-seated-straddle-lifts.json",
+   "spec": "drill-anim/specs/t-seated-straddle-lifts-r10b-sc1.js",
+   "crotch52Rank": 34,
+   "recipeSha256": "dd8704dc2c31accb955f8b8f0c4bb16168c80b53927a45fc55139af5c417fc50"
+  },
+  {
+   "id": "n-straddle-fold",
+   "recipe": "catalog/production/remaining219-r1/recipes/n-straddle-fold.json",
+   "spec": "drill-anim/specs/n-straddle-fold-r4.js",
+   "crotch52Rank": 36,
+   "recipeSha256": "dfaec30e7163ff91160a0aa101c138ae53828ce7ed9144966d38ea26cc1decc0"
+  },
+  {
+   "id": "h-reverse-lunge",
+   "recipe": "catalog/production/remaining32-r4/groups/home/h-reverse-lunge.json",
+   "spec": "drill-anim/specs/h-reverse-lunge-r5.js",
+   "crotch52Rank": 37,
+   "recipeSha256": "212eb2ac761018fd42aa394c6e7b9428ac45e4adde154d2245f71c31b4ab557c"
+  },
+  {
+   "id": "h-adductor-rock",
+   "recipe": "catalog/production/remaining219-r1/recipes/h-adductor-rock.json",
+   "spec": "drill-anim/specs/h-adductor-rock-r2.js",
+   "crotch52Rank": 39,
+   "recipeSha256": "65ff80d6f2c94d8666a3914bd2938b4f5cf425875d506e074ac63bacd868d178"
+  },
+  {
+   "id": "hip-flexors-B",
+   "recipe": "catalog/production/remaining219-r1/recipes/hip-flexors-B.json",
+   "spec": "drill-anim/specs/hip-flexors-B.js",
+   "crotch52Rank": 40,
+   "recipeSha256": "6e07dd36a2a886c9e9a0a15d58615ce8b2f2a55e653eb7353129e276af7f3d2e"
+  },
+  {
+   "id": "h-9090-liftoff",
+   "recipe": "catalog/production/remaining219-r1/recipes/h-9090-liftoff.json",
+   "spec": "drill-anim/specs/h-9090-liftoff-r4.js",
+   "crotch52Rank": 41,
+   "recipeSha256": "2304c66fa03f58f9e7b1bbe92509700fb37cd29c60af25a60255f45c09e66ff1"
+  },
+  {
+   "id": "t-straddle-hold",
+   "recipe": "catalog/production/remaining32-r4/groups/thomas/t-straddle-hold.json",
+   "spec": "drill-anim/specs/t-straddle-hold-r10b-sc1.js",
+   "crotch52Rank": 42,
+   "recipeSha256": "99ce7379a32916c15805932ae83a8ae13aad9f2c1974297ed6985f3cd361a460"
+  },
+  {
+   "id": "h-goblet-squat",
+   "recipe": "catalog/production/remaining219-r1/recipes/h-goblet-squat.json",
+   "spec": "drill-anim/specs/h-goblet-squat-r4.js",
+   "crotch52Rank": 43,
+   "recipeSha256": "0e65240af558a39a2b50dfa659bdbd77652699194146ee0057178ea0fc80094f"
+  },
+  {
+   "id": "h-donkey-kick",
+   "recipe": "catalog/production/remaining219-r1/recipes/h-donkey-kick.json",
+   "spec": "drill-anim/specs/h-donkey-kick-gc1-fa1.js",
+   "crotch52Rank": 44,
+   "recipeSha256": "fee683a82f8b0eb4e82d3d3d8ece517dc022523af5d1c0b0e2f7ecb76d6bacff"
+  },
+  {
+   "id": "n-chair-wiper",
+   "recipe": "catalog/production/remaining219-r1/recipes/n-chair-wiper.json",
+   "spec": "drill-anim/specs/n-chair-wiper-sc1-et1.js",
+   "crotch52Rank": 45,
+   "recipeSha256": "d0761fcc159c9f36a8dde43de51c8203d4d6e7354f487c78a36e77dbffff951a"
+  },
+  {
+   "id": "h-band-leg-out",
+   "recipe": "catalog/production/remaining219-r1/recipes/h-band-leg-out.json",
+   "spec": "drill-anim/specs/h-band-leg-out-r3.js",
+   "crotch52Rank": 46,
+   "recipeSha256": "8fb700e5f1854c7019a21e79ba501e1dda6d0bd12f46d8837c316c4477be67ec"
+  },
+  {
+   "id": "hip-abductors-C",
+   "recipe": "catalog/production/remaining219-r1/recipes/hip-abductors-C.json",
+   "spec": "drill-anim/specs/hip-abductors-C-r3.js",
+   "crotch52Rank": 47,
+   "recipeSha256": "538e6eda26fd7fbe62add5eebedebb4fd3f0029369794ea08b1f5c2d595fb8bb"
+  },
+  {
+   "id": "h-db-row",
+   "recipe": "catalog/production/remaining219-r1/recipes/h-db-row.json",
+   "spec": "drill-anim/specs/h-db-row-kn1.js",
+   "crotch52Rank": 48,
+   "recipeSha256": "cd07b2b73e5a57667fabfc84854da15e533f61151038db6c70bd20a0457fb7cf"
+  },
+  {
+   "id": "n-wide-fold",
+   "recipe": "catalog/production/remaining219-r1/recipes/n-wide-fold.json",
+   "spec": "drill-anim/specs/n-wide-fold-kn1.js",
+   "crotch52Rank": 49,
+   "recipeSha256": "5c73cb442f494384d57964050a17053796baf5e883aaf1acc4364874663c556a"
+  },
+  {
+   "id": "glute-max-B",
+   "recipe": "catalog/production/remaining219-r1/recipes/glute-max-B.json",
+   "spec": "drill-anim/specs/glute-max-B-bf1.js",
+   "crotch52Rank": 51,
+   "recipeSha256": "a6e167ea24ca85f56d4e43b071eb9909f30a9bbb634d4d6f69b77504de5212a0"
+  },
+  {
+   "id": "n-leg-circles",
+   "recipe": "catalog/production/remaining219-r1/recipes/n-leg-circles.json",
+   "spec": "drill-anim/specs/n-leg-circles-r2-et1.js",
+   "crotch52Rank": 52,
+   "recipeSha256": "bcb2aba837be5ea6f48c4c2fc58bde823a65a47c31c952c04506cd3a00ce821f"
+  }
+ ]
+}

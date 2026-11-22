@@ -728,3 +728,9 @@ b5s 在 7d2c7ab、b5r 在 ed30d67、b5b 在 496ccf7 照旧。
 - 脚本 `tools/legacy-fix-r1/produce-b5v.mjs`（照 produce-b5u.mjs）：计划 deltoids-C（lfx2），母帧 `render-masters-v5-cf2 --crotchfix r2`，
   RENDER = 81e8ce3，BASE = 6ac5b21，QA 孤立分支 `qa/legacy-fix-r1-b5v`，默认输出 `F:/PoseHub-v3/runs/2026-11-22_legacy-fix-r1-b5v_81e8ce3`。任务卡草稿 `tools/legacy-fix-r1/SAMPLE-CARD-b5v-draft.md`。
 - 自检：`node --check` 通过；沙箱分支头 `--dry-run` 返回 `"ok":true`；`produce-b5u.mjs --dry-run` 在分支头拒绝（预期，见上）。
+
+## 正式发布准备（2026-11-22，Hark-QUA 子任务 lfx-publish）· 分支 codex/legacy-fix-publish
+- 开哥 2026-11-22 11:34 同意正式出片、上传、发新 pack，只切 dev。发布工具与任务卡在 `tools/legacy-fix-publish/`（卡 `PUBLISH-LFX-R1.md`），本分支不改任何渲染内容（RENDER 仍 81e8ce3）。
+- 新 pack 号 r2-v23（线上最新 r2-v22 = dev；r2-v23…r2-v26 目录与 `media/*/r2-v23/` 键均 404；仓库无 r2-v23 准备）。
+- 名单 64 个 = 修复 20（各配方/spec 与其样片卡 RENDER 提交逐字节相同）+ 裆部严重级 52 中其余 44（线上同一配方，只开 crotchfix-v5-r2），全部 `render-masters-v5-cf2 --crotchfix r2`；其余 221 个不渲染、目录逐字节沿用 r2-v22。
+- 待定（见卡末）：s-9090 文字稿不过 text.py 规则（修改稿 `proposals/s-9090.text-fix-draft.json` 未应用）、s-9090 doseRange/category、6 个动作样片裆部补丁版本与正式不同。
