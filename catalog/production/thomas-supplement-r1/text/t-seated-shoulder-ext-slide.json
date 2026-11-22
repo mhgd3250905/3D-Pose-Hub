@@ -1,0 +1,194 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "t-seated-shoulder-ext-slide",
+ "reviewStatus": "draft-ai-needs-user-review",
+ "sources": [
+  "catalog/production/thomas-supplement-r1/brief-2026-11-19 (托马斯动作库补充-制作说明 item 5（垫上版）)",
+  "drill-anim/specs/t-seated-shoulder-ext-slide.js",
+  "tools/thomas-sup/standards/t-seated-shoulder-ext-slide.md"
+ ],
+ "name": {
+  "zh": "后撑肩部滑行",
+  "en": "Seated Back-Support Slide"
+ },
+ "purpose": {
+  "zh": "练肩膀往后打开时还能撑得住，前侧支撑用得上",
+  "en": "Trains your shoulders to hold strong when they open up behind you."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手撑身后指尖朝后，手臂伸直，屁股慢慢往前滑",
+    "en": "Hands behind you, fingers back, arms straight, slowly slide your hips forward"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "手掌贴死地面别动，滑到肩膀前面拉紧就停。",
+    "en": "Keep your palms stuck to the floor, and stop when the front of your shoulders gets tight."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "停住的时候手往下压地，肩膀往下沉、胸口挺起来；下巴微收，眼睛看前面。",
+    "en": "While you wait there, press the floor, shoulders down, chest up; tuck your chin a little and look ahead."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "撑住了再用手推着屁股慢慢滑回来。",
+    "en": "Then push with your hands and slide your hips back slowly."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "肩膀放松挂在那里，或者往耳朵那边耸",
+   "en": "Letting your shoulders hang slack, or shrugging them toward your ears."
+  },
+  {
+   "zh": "做得太快，一下一下往前冲",
+   "en": "Going too fast and lunging forward."
+  },
+  {
+   "zh": "头往后仰、看天花板",
+   "en": "Throwing your head back to look at the ceiling."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "肩前侧刺痛就马上停，滑得短一点",
+   "en": "Stop if the front of your shoulder stings, and slide less."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "deltoids",
+   "chest"
+  ],
+  "synergistMuscles": [
+   "biceps",
+   "triceps"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "seated",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 6,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "屁股前滑",
+   "en": "Slide out"
+  },
+  "peak": {
+   "zh": "撑住别挂",
+   "en": "Press"
+  },
+  "end": {
+   "zh": "滑回原位",
+   "en": "Slide in"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.2
+   },
+   {
+    "id": "hold",
+    "seconds": 1.5
+   },
+   {
+    "id": "back",
+    "seconds": 2.2
+   },
+   {
+    "id": "rest",
+    "seconds": 2.1
+   }
+  ],
+  "source": "thomas-sup r2 animation tempo (8 s per rep: slide 2.2 s, hold 1.5 s, back 2.2 s, reset 2.1 s)"
+ },
+ "thomasSupplement": {
+  "version": "r2",
+  "item": "5（垫上版）",
+  "thomasAngle": "13 前侧支撑",
+  "camera": "正侧面（看肩后伸角度）",
+  "doseBrief": "3 组 × 6–8 次（滑行），休 60–90 秒",
+  "status": "draft-awaiting-user-review",
+  "note": "defaultDose takes the low end of the brief range; the range is in doseBrief. r2: one rep 8 s (slide 2.2 s, hold 1.5 s, back 2.2 s, reset 2.1 s).",
+  "standard": "tools/thomas-sup/standards/t-seated-shoulder-ext-slide.md"
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 8.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "手掌贴死地面，肩膀往下沉",
+    "en": "Palms flat, shoulders pressed down",
+    "from": [
+     "cue2",
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "下巴微收，眼睛看前面",
+    "en": "Chin tucked a little, eyes forward",
+    "from": [
+     "cue3",
+     "commonErrors[2]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

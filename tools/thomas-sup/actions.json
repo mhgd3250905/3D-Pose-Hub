@@ -1,0 +1,1529 @@
+{
+ "format": "thomas-sup-plan@1",
+ "base": "main 94ff057a5444d822094dea204cf7629f9ff2a30e",
+ "actions": [
+  {
+   "id": "t-pushup-plus",
+   "item": "1",
+   "nameZh": "俯卧撑加推",
+   "spec": "drill-anim/specs/t-pushup-plus.js",
+   "thomasAngle": "10 第一侧移重 / 14 第二侧移重",
+   "hands": {
+    "left": "support",
+    "right": "support"
+   },
+   "camera": {
+    "dir": [
+     0.12,
+     0.22,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftShoulder",
+     "rightShoulder"
+    ],
+    "at": 3.3
+   },
+   "checks": {
+    "lockElbows": [
+     [
+      0,
+      8
+     ]
+    ],
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ]
+   },
+   "preview": [
+    6,
+    45,
+    99
+   ],
+   "phases": {
+    "top": [
+     [
+      0,
+      1.0
+     ],
+     [
+      4.0,
+      5.0
+     ]
+    ],
+    "bottom": [
+     [
+      2.3,
+      2.5
+     ],
+     [
+      6.3,
+      6.5
+     ]
+    ]
+   },
+   "standard": "tools/thomas-sup/standards/t-pushup-plus.md",
+   "reviewViews": "side:0,0.08,1;front:-1,0.25,0;top:0.001,1,0:-1,0,0",
+   "reviewFrames": [
+    15,
+    72,
+    99
+   ]
+  },
+  {
+   "id": "t-kneeling-scap-pushup",
+   "item": "1b",
+   "nameZh": "跪姿肩胛俯卧撑",
+   "spec": "drill-anim/specs/t-kneeling-scap-pushup.js",
+   "thomasAngle": "10 第一侧移重 / 14 第二侧移重（初级）",
+   "hands": {
+    "left": "support",
+    "right": "support"
+   },
+   "camera": {
+    "dir": [
+     0.12,
+     0.22,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee",
+     "leftShoulder",
+     "rightShoulder"
+    ],
+    "at": 3.3
+   },
+   "matProp": {
+    "type": "mat",
+    "at": [
+     0.496,
+     0,
+     0
+    ],
+    "size": [
+     1.568,
+     0.87,
+     0.006
+    ],
+    "yaw": 0,
+    "source": "h-kneeling-pushup recipe"
+   },
+   "checks": {
+    "lockElbows": [
+     [
+      0,
+      8
+     ]
+    ],
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "leftShin",
+      "hub": "leftKnee",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ],
+      "label": "knee"
+     },
+     {
+      "bone": "rightShin",
+      "hub": "rightKnee",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ],
+      "label": "knee"
+     }
+    ],
+    "allowContact": [
+     "thighL|shinL",
+     "thighR|shinR"
+    ]
+   },
+   "preview": [
+    6,
+    45,
+    99
+   ],
+   "phases": {
+    "top": [
+     [
+      0,
+      1.0
+     ],
+     [
+      4.0,
+      5.0
+     ]
+    ],
+    "bottom": [
+     [
+      2.3,
+      2.5
+     ],
+     [
+      6.3,
+      6.5
+     ]
+    ]
+   },
+   "standard": "tools/thomas-sup/standards/t-kneeling-scap-pushup.md",
+   "reviewViews": "side:0,0.08,1;front:-1,0.25,0;top:0.001,1,0:-1,0,0",
+   "reviewFrames": [
+    15,
+    72,
+    99
+   ]
+  },
+  {
+   "id": "t-frog-stand",
+   "item": "2",
+   "nameZh": "蛙立",
+   "spec": "drill-anim/specs/t-frog-stand.js",
+   "thomasAngle": "10 / 14 移重",
+   "hands": {
+    "left": "support",
+    "right": "support"
+   },
+   "camera": {
+    "dir": [
+     1,
+     0.18,
+     0.12
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee"
+    ],
+    "pad": 0.22,
+    "k": 1,
+    "at": 4
+   },
+   "matProp": {
+    "type": "mat",
+    "at": [
+     0,
+     0,
+     -0.1
+    ],
+    "size": [
+     0.87,
+     1.2,
+     0.006
+    ],
+    "yaw": 0,
+    "source": "thomas-sup r1"
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        2.0
+       ],
+       [
+        6.6,
+        8.0
+       ]
+      ],
+      "label": "toes-down"
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        2.0
+       ],
+       [
+        6.6,
+        8.0
+       ]
+      ],
+      "label": "toes-down"
+     }
+    ],
+    "allowContact": [
+     "torso|thighL",
+     "torso|thighR",
+     "upperArmL|thighL",
+     "upperArmR|thighR"
+    ]
+   },
+   "preview": [
+    9,
+    120,
+    225
+   ],
+   "phases": {
+    "start": [
+     [
+      0,
+      0.6
+     ]
+    ],
+    "lean": [
+     [
+      0.6,
+      2.0
+     ],
+     [
+      6.6,
+      8.0
+     ]
+    ],
+    "hold": [
+     [
+      2.5,
+      6.1
+     ]
+    ]
+   },
+   "standard": "tools/thomas-sup/standards/t-frog-stand.md",
+   "reviewViews": "side:1,0.08,0;front:0,0.2,1;top:0,1,0.001:0,0,1",
+   "reviewFrames": [
+    9,
+    48,
+    135
+   ]
+  },
+  {
+   "id": "t-planche-lean",
+   "item": "3",
+   "nameZh": "俄挺前倾",
+   "spec": "drill-anim/specs/t-planche-lean.js",
+   "thomasAngle": "10 / 14 移重",
+   "hands": {
+    "left": "support",
+    "right": "support"
+   },
+   "camera": {
+    "dir": [
+     0.0,
+     0.2,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftShoulder",
+     "rightShoulder"
+    ],
+    "at": 4.5
+   },
+   "checks": {
+    "lockElbows": [
+     [
+      0,
+      8
+     ]
+    ],
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ],
+      "label": "toe-roll"
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ],
+      "label": "toe-roll"
+     }
+    ]
+   },
+   "preview": [
+    9,
+    66,
+    150
+   ],
+   "phases": {
+    "start": [
+     [
+      0,
+      0.6
+     ]
+    ],
+    "hold": [
+     [
+      2.2,
+      6.4
+     ]
+    ]
+   },
+   "standard": "tools/thomas-sup/standards/t-planche-lean.md",
+   "reviewViews": "side:0,0.08,1;front:-1,0.25,0;top:0.001,1,0:-1,0,0",
+   "reviewFrames": [
+    9,
+    42,
+    135
+   ]
+  },
+  {
+   "id": "t-straddle-planche",
+   "item": "10",
+   "nameZh": "分腿俄挺",
+   "spec": "drill-anim/specs/t-straddle-planche.js",
+   "thomasAngle": "10 / 14 移重（高级）",
+   "hands": {
+    "left": "support",
+    "right": "support"
+   },
+   "camera": {
+    "dir": [
+     1,
+     0.2,
+     0.3
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee"
+    ],
+    "pad": 0.18,
+    "k": 1,
+    "at": 4
+   },
+   "matProp": {
+    "type": "mat",
+    "at": [
+     0,
+     0,
+     -0.45
+    ],
+    "size": [
+     0.9,
+     1.9,
+     0.006
+    ],
+    "yaw": 0,
+    "source": "thomas-sup r1"
+   },
+   "checks": {
+    "lockElbows": [
+     [
+      0,
+      8
+     ]
+    ],
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ]
+   },
+   "preview": [
+    3,
+    42,
+    120
+   ],
+   "phases": {
+    "hold": [
+     [
+      1.6,
+      6.3
+     ]
+    ]
+   },
+   "standard": "tools/thomas-sup/standards/t-straddle-planche.md",
+   "reviewViews": "side:1,0.08,0;front:0,0.2,1;top:0.001,1,0:0,0,1",
+   "reviewFrames": [
+    3,
+    42,
+    120
+   ]
+  },
+  {
+   "id": "t-pbar-support-swing",
+   "item": "11",
+   "nameZh": "双杠支撑摆动",
+   "spec": "drill-anim/specs/t-pbar-support-swing.js",
+   "thomasAngle": "9 后侧支撑 / 13 前侧支撑",
+   "hands": {
+    "left": "bar-grasp",
+    "right": "bar-grasp"
+   },
+   "exerciseMat": false,
+   "fixedBarGrip": {
+    "profile": "fixed-bar-grip-r1",
+    "note": "r3 (2026-11-19): explicit bars = the dip bars this action draws (x ±0.25, y 1.15, axis +Z), hand fore-aft and palm side from the recovered source grip. The recovered bars (lib/grip.mjs G) sat 52 mm above / 20 mm inside the drawn bars and 19 deg off their axis, so the fixed fist hovered on top of the bar.",
+    "bars": {
+     "left": {
+      "bar": [
+       0.25,
+       1.15,
+       -0.01671
+      ],
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "palm": [
+       0.99802,
+       0.06293,
+       0.0
+      ]
+     },
+     "right": {
+      "bar": [
+       -0.25,
+       1.15,
+       -0.01671
+      ],
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "palm": [
+       -0.99802,
+       0.06293,
+       0.0
+      ]
+     }
+    }
+   },
+   "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+   },
+   "camera": {
+    "dir": [
+     1,
+     0.15,
+     0.05
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftShoulder",
+     "rightShoulder"
+    ],
+    "pad": 0.25,
+    "k": 1,
+    "at": 0
+   },
+   "checks": {
+    "lockElbows": [
+     [
+      0,
+      8
+     ]
+    ],
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ]
+   },
+   "preview": [
+    30,
+    60,
+    90
+   ],
+   "phases": {
+    "front": [
+     [
+      0.7,
+      1.3
+     ],
+     [
+      4.7,
+      5.3
+     ]
+    ],
+    "back": [
+     [
+      2.7,
+      3.3
+     ],
+     [
+      6.7,
+      7.3
+     ]
+    ]
+   },
+   "standard": "tools/thomas-sup/standards/t-pbar-support-swing.md",
+   "reviewViews": "side:1,0.05,0;front:0,0.15,1;top:0.001,1,0:0,0,-1",
+   "reviewFrames": [
+    0,
+    30,
+    90
+   ]
+  },
+  {
+   "id": "t-hanging-leg-raise",
+   "item": "8",
+   "nameZh": "悬垂举腿",
+   "spec": "drill-anim/specs/t-hanging-leg-raise.js",
+   "thomasAngle": "9 后侧支撑 / 12 第一侧换腿",
+   "hands": {
+    "left": "bar-grasp",
+    "right": "bar-grasp"
+   },
+   "exerciseMat": false,
+   "fixedBarGrip": {
+    "profile": "fixed-bar-grip-r1",
+    "note": "r3 (2026-11-19): explicit bars = the pull-up bar this action draws (y 2.15, z 0.02, axis X), hand position along the bar and palm side from the recovered source grip. The recovered bar (lib/grip.mjs G) sat 14 mm in front of the drawn bar and 24 deg off its axis.",
+    "bars": {
+     "left": {
+      "bar": [
+       0.33854,
+       2.15,
+       0.02
+      ],
+      "axis": [
+       -1,
+       0,
+       0
+      ],
+      "palm": [
+       0.0,
+       0.33513,
+       -0.94217
+      ]
+     },
+     "right": {
+      "bar": [
+       -0.33854,
+       2.15,
+       0.02
+      ],
+      "axis": [
+       1,
+       0,
+       0
+      ],
+      "palm": [
+       0.0,
+       0.33513,
+       -0.94217
+      ]
+     }
+    }
+   },
+   "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+   },
+   "camera": {
+    "dir": [
+     1,
+     0.12,
+     -0.3
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "leftPalm",
+     "rightPalm",
+     "pelvis"
+    ],
+    "pad": 0.3,
+    "k": 1.05,
+    "at": 2.7
+   },
+   "checks": {
+    "lockElbows": [
+     [
+      0,
+      8
+     ]
+    ],
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ]
+   },
+   "preview": [
+    9,
+    81,
+    141
+   ],
+   "phases": {
+    "hang": [
+     [
+      0,
+      0.6
+     ],
+     [
+      6.2,
+      8.0
+     ]
+    ],
+    "top": [
+     [
+      2.2,
+      3.2
+     ]
+    ],
+    "raise": [
+     [
+      0.6,
+      2.2
+     ]
+    ],
+    "lower": [
+     [
+      3.2,
+      6.2
+     ]
+    ]
+   },
+   "standard": "tools/thomas-sup/standards/t-hanging-leg-raise.md",
+   "reviewViews": "side:1,0.05,0;front:0,0.15,1;top:0.001,1,0:0,0,-1",
+   "reviewFrames": [
+    9,
+    81,
+    141
+   ]
+  },
+  {
+   "id": "t-straddle-active-lift",
+   "item": "9",
+   "nameZh": "分腿坐姿抬腿",
+   "spec": "drill-anim/specs/t-straddle-active-lift.js",
+   "thomasAngle": "9 后侧支撑 / 12 / 16 换腿",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "camera": {
+    "dir": [
+     0.643,
+     0.28,
+     0.766
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee"
+    ],
+    "pad": 0.1,
+    "k": 1,
+    "at": 2
+   },
+   "cameraNote": "r3 (2026-11-19, 开哥「把裆部处理一下」): camera turned 40 deg toward the body's left (was straight front [0,0.28,1], crotch dead centre to the lens); the near (left) thigh now covers the crotch, both feet and the lift stay in frame.",
+   "matProp": {
+    "type": "mat",
+    "at": [
+     0,
+     0,
+     0.3
+    ],
+    "size": [
+     1.6,
+     1.0,
+     0.006
+    ],
+    "yaw": 0,
+    "source": "thomas-sup r1"
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightAnkle",
+      "when": [
+       [
+        0,
+        4.0
+       ]
+      ],
+      "label": "down"
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftAnkle",
+      "when": [
+       [
+        4.0,
+        8
+       ]
+      ],
+      "label": "down"
+     },
+     {
+      "bone": "pelvis",
+      "hub": "pelvis",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ]
+   },
+   "preview": [
+    1,
+    60,
+    180
+   ],
+   "phases": {
+    "hold": [
+     [
+      1.15,
+      2.95
+     ],
+     [
+      5.15,
+      6.95
+     ]
+    ],
+    "holdL": [
+     [
+      1.15,
+      2.95
+     ]
+    ],
+    "holdR": [
+     [
+      5.15,
+      6.95
+     ]
+    ],
+    "rest": [
+     [
+      0,
+      0.05
+     ],
+     [
+      3.95,
+      4.05
+     ]
+    ]
+   },
+   "standard": "tools/thomas-sup/standards/t-straddle-active-lift.md",
+   "reviewViews": "front:0.643,0.28,0.766;side:1,0.12,0.05;top:0.001,1,0:0,0,1",
+   "reviewFrames": [
+    1,
+    60,
+    180
+   ]
+  },
+  {
+   "id": "t-seated-shoulder-ext-slide",
+   "item": "5",
+   "nameZh": "后撑肩部滑行",
+   "spec": "drill-anim/specs/t-seated-shoulder-ext-slide.js",
+   "thomasAngle": "13 前侧支撑",
+   "hands": {
+    "left": "support",
+    "right": "support"
+   },
+   "camera": {
+    "dir": [
+     1,
+     0.25,
+     0.1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee",
+     "leftElbow"
+    ],
+    "pad": 0.12,
+    "k": 0.9,
+    "at": 3.3
+   },
+   "checks": {
+    "lockElbows": [
+     [
+      0,
+      8
+     ]
+    ],
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftAnkle",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightAnkle",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "thighL|shinL",
+     "thighR|shinR"
+    ]
+   },
+   "preview": [
+    6,
+    99,
+    186
+   ],
+   "phases": {
+    "start": [
+     [
+      0,
+      0.3
+     ],
+     [
+      6.2,
+      8.0
+     ]
+    ],
+    "hold": [
+     [
+      2.6,
+      3.9
+     ]
+    ]
+   },
+   "standard": "tools/thomas-sup/standards/t-seated-shoulder-ext-slide.md",
+   "reviewViews": "side:1,0.08,0;front:0,0.2,1;top:0.001,1,0:0,0,-1",
+   "reviewFrames": [
+    6,
+    99,
+    186
+   ]
+  },
+  {
+   "id": "t-self-resisted-wrist-flexion",
+   "item": "6a",
+   "nameZh": "自阻力手腕上卷",
+   "spec": "drill-anim/specs/t-self-resisted-wrist-flexion.js",
+   "thomasAngle": "全程（所有支撑角度）",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "exerciseMat": false,
+   "camera": {
+    "dir": [
+     -1,
+     0.2,
+     0.05
+    ],
+    "fit": [
+     "rightElbow",
+     "rightWrist",
+     "rightPalm",
+     "leftPalm",
+     "leftWrist",
+     "rightKnee"
+    ],
+    "pad": 0.1,
+    "k": 1,
+    "at": 3.6
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "rightForearm",
+      "hub": "rightElbow",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ],
+      "label": "forearm-on-thigh"
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightWrist",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ],
+      "label": "wrist-still"
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftAnkle",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightAnkle",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "handL|handR",
+     "forearmL|forearmR",
+     "forearmR|thighR"
+    ]
+   },
+   "preview": [
+    15,
+    108,
+    165
+   ],
+   "cameraNote": "r2: close-up of the forearm + hands (PDF 正侧面特写); the body is cut by the canvas edge, so V5 ground shadow is off for this action only (spec v5.groundShadow=false, tools/v5/runtime/v5-hub.js).",
+   "phases": {
+    "low": [
+     [
+      0,
+      1.0
+     ],
+     [
+      7.0,
+      8.0
+     ]
+    ],
+    "top": [
+     [
+      3.2,
+      4.0
+     ]
+    ]
+   },
+   "standard": "tools/thomas-sup/standards/t-self-resisted-wrist-flexion.md",
+   "reviewViews": "side:-1,0.15,0.05;front:0,0.2,1;top:0.001,1,0:0,0,1",
+   "reviewFrames": [
+    15,
+    108,
+    165
+   ],
+   "gap": "forearmR:thighR:up,handL:handR",
+   "cameraScale": 1.0
+  },
+  {
+   "id": "t-self-resisted-wrist-extension",
+   "item": "6b",
+   "nameZh": "自阻力手腕上抬",
+   "spec": "drill-anim/specs/t-self-resisted-wrist-extension.js",
+   "thomasAngle": "全程（所有支撑角度）",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "exerciseMat": false,
+   "camera": {
+    "dir": [
+     -1,
+     0.2,
+     0.05
+    ],
+    "fit": [
+     "rightElbow",
+     "rightWrist",
+     "rightPalm",
+     "leftPalm",
+     "leftWrist",
+     "rightKnee"
+    ],
+    "pad": 0.1,
+    "k": 1,
+    "at": 3.6
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "rightForearm",
+      "hub": "rightElbow",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ],
+      "label": "forearm-on-thigh"
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightWrist",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ],
+      "label": "wrist-still"
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftAnkle",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightAnkle",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "handL|handR",
+     "forearmL|forearmR",
+     "forearmR|thighR"
+    ]
+   },
+   "preview": [
+    15,
+    108,
+    165
+   ],
+   "cameraNote": "r2: close-up of the forearm + hands (PDF 正侧面特写); the body is cut by the canvas edge, so V5 ground shadow is off for this action only (spec v5.groundShadow=false, tools/v5/runtime/v5-hub.js).",
+   "phases": {
+    "low": [
+     [
+      0,
+      1.0
+     ],
+     [
+      7.0,
+      8.0
+     ]
+    ],
+    "top": [
+     [
+      3.2,
+      4.0
+     ]
+    ]
+   },
+   "reviewViews": "side:-1,0.15,0.05;front:0,0.2,1;top:0.001,1,0:0,0,1",
+   "reviewFrames": [
+    15,
+    108,
+    165
+   ],
+   "gap": "forearmR:thighR:up,handL:handR",
+   "cameraScale": 1.0,
+   "standard": "tools/thomas-sup/standards/t-self-resisted-wrist-extension.md"
+  },
+  {
+   "id": "t-seated-forearm-rotation",
+   "item": "7",
+   "nameZh": "坐姿哑铃翻手腕",
+   "spec": "drill-anim/specs/t-seated-forearm-rotation.js",
+   "thomasAngle": "10 / 14 换手",
+   "hands": {
+    "left": "dumbbell-grasp",
+    "right": "dumbbell-grasp"
+   },
+   "exerciseMat": false,
+   "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+   },
+   "fixedDumbbellsHidden": [
+    "left"
+   ],
+   "camera": {
+    "dir": [
+     -0.35,
+     0.45,
+     1
+    ],
+    "fit": [
+     "rightElbow",
+     "rightWrist",
+     "rightPalm",
+     "rightKnee"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 2.0
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "rightForearm",
+      "hub": "rightElbow",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ],
+      "label": "forearm-on-thigh"
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightWrist",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ],
+      "label": "wrist-still"
+     },
+     {
+      "bone": "leftHand",
+      "hub": "leftWrist",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ],
+      "label": "left-rest"
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftAnkle",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightAnkle",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "forearmR|thighR",
+     "handL|thighL",
+     "forearmL|thighL"
+    ]
+   },
+   "preview": [
+    9,
+    114,
+    195
+   ],
+   "cameraNote": "r2: close-up from the front of the forearm + hand (PDF 正前方特写：看手掌翻转); V5 ground shadow off for this action only (spec v5.groundShadow=false).",
+   "cameraScale": 1.0,
+   "phases": {
+    "up": [
+     [
+      0,
+      0.6
+     ],
+     [
+      7.4,
+      8.0
+     ]
+    ],
+    "down": [
+     [
+      3.4,
+      4.2
+     ]
+    ]
+   },
+   "standard": "tools/thomas-sup/standards/t-seated-forearm-rotation.md",
+   "reviewViews": "front:0,0.2,1;side:-1,0.15,0.05;top:0.001,1,0:0,0,1",
+   "reviewFrames": [
+    9,
+    60,
+    114
+   ],
+   "gap": "forearmR:thighR:up,handL:thighL:up"
+  }
+ ]
+}

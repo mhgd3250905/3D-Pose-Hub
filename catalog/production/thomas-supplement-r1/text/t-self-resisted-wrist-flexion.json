@@ -1,0 +1,205 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "t-self-resisted-wrist-flexion",
+ "reviewStatus": "draft-ai-needs-user-review",
+ "sources": [
+  "catalog/production/thomas-supplement-r1/brief-2026-11-19 (托马斯动作库补充-制作说明 item 6a)",
+  "drill-anim/specs/t-self-resisted-wrist-flexion.js",
+  "tools/thomas-sup/standards/t-self-resisted-wrist-flexion.md"
+ ],
+ "name": {
+  "zh": "自阻力手腕上卷",
+  "en": "Self-Resisted Wrist Curl"
+ },
+ "purpose": {
+  "zh": "不用器械也能给手腕前侧加力，撑地时手腕更扛得住",
+  "en": "Loads the front of your wrist with no gear, so it copes better when you support your weight."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "前臂放大腿上，掌心朝上，另一只手压住掌心",
+    "en": "Forearm on your thigh, palm up, other hand pressing on the palm"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "身体往前倾，手腕伸出膝盖外，手先垂下去。",
+    "en": "Lean forward, let your wrist hang past the knee and the hand drop."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "底下的手数两下卷到最高，停一下，再数三下慢慢放回；上面的手一直往下顶。",
+    "en": "Curl up for a two count, pause, then lower for three; the top hand keeps pushing down the whole time."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "前臂一直贴着大腿，手肘和肩膀都别动，只有手腕在走。",
+    "en": "Forearm stays on your thigh, elbow and shoulder stay still, only the wrist moves."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "前臂抬起来，或者用肩膀、身体去带",
+   "en": "Lifting the forearm or heaving with your shoulder or body."
+  },
+  {
+   "zh": "上面的手压太狠，手腕卷不完全程",
+   "en": "Pressing so hard the wrist can't go all the way."
+  },
+  {
+   "zh": "放回去太快，一下就掉下去",
+   "en": "Dropping the hand back down too fast."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "留两三下余力，手腕疼就停",
+   "en": "Leave two or three reps in the tank, stop if your wrist hurts."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "forearms"
+  ],
+  "synergistMuscles": [],
+  "equipment": [
+   "bench"
+  ],
+  "position": "seated",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "往上卷",
+   "en": "Curl up"
+  },
+  "peak": {
+   "zh": "顶上停住",
+   "en": "Hold"
+  },
+  "end": {
+   "zh": "慢慢放回",
+   "en": "Lower slowly"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.8
+   },
+   {
+    "id": "back",
+    "seconds": 3.0
+   },
+   {
+    "id": "rest",
+    "seconds": 2.0
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "thomas-sup r2 animation tempo (8 s per rep: curl 2.2 s, hold 0.8 s, lower 3.0 s, rest 2.0 s)"
+ },
+ "thomasSupplement": {
+  "version": "r2",
+  "item": "6a",
+  "thomasAngle": "全程（所有支撑角度）",
+  "camera": "正侧面特写（前臂＋手）",
+  "doseBrief": "2–3 组 × 每侧 8–12 次，留 2–3 次余力",
+  "status": "draft-awaiting-user-review",
+  "note": "defaultDose takes the low end of the brief range; the range is in doseBrief. r2: one rep 8 s (curl 2.2 s, hold 0.8 s, lower 3.0 s, rest 2.0 s); close-up camera.",
+  "standard": "tools/thomas-sup/standards/t-self-resisted-wrist-flexion.md"
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 8.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "前臂贴着大腿，只有手腕在动",
+    "en": "Forearm on your thigh, only the wrist moves",
+    "from": [
+     "cue4",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "上面那只手一直给阻力",
+    "en": "The top hand keeps pushing against it",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边"
+  }
+ }
+}
