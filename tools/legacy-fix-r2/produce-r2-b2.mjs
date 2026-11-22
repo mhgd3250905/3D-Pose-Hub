@@ -33,7 +33,7 @@ const PLAN={actions:[
   {id:'h-band-pallof',recipe:'catalog/production/legacy-fix-r2/recipes/h-band-pallof.json',spec:'drill-anim/specs/h-band-pallof-lfx1.js',renderer:V5,why:'2a D 把手（hub 规则）：双手握 D 把手，接触 1.5–1.7 → 0 mm、穿入 2.5 → 0 mm'},
   {id:'hip-abductors-C',recipe:'catalog/production/legacy-fix-r2/recipes/hip-abductors-C.json',spec:'drill-anim/specs/hip-abductors-C-lfx1.js',renderer:V5,why:'2a 器械把手（grip2 新选项，默认关，只给本动作和 glute-max-C）：双手 v5.grip + v5.grip2 各握一个 32 mm 把手，接触 4 mm → 0（裹握 4.4 mm）'},
   // 2b 抓/抱身体（渲染器 V5r2 = render-masters-v5r2 + v5r2.hands，裆部补丁按渲染器默认 r2，画风同 V5；同帧对比图 tools/legacy-fix-r2/b2/cmp-v5-v5r2-h-knee-hug-f120.png）
-  {id:'s-figure4',recipe:'catalog/production/legacy-fix-r2/recipes/s-figure4.json',spec:'drill-anim/specs/s-figure4-lfx2.js',renderer:V5R2,why:'2b 抱腿（渲染器 V5r2）：v5r2.hands 钩指随拉腿合拢、休息帧平掌；双手到左大腿 2.4 / 4.6 mm、无穿入、不入地'},
+  {id:'s-figure4',recipe:'catalog/production/legacy-fix-r2/recipes/s-figure4.json',spec:'drill-anim/specs/s-figure4-lfx3.js',renderer:V5R2,why:'2b 抱腿（渲染器 V5r2）：v5r2.hands 钩指随拉腿合拢、休息帧平掌；抱腿帧双手到左大腿 2.0 / 2.4 mm、无穿入、不入地'},
   {id:'o-stand-quad',recipe:'catalog/production/legacy-fix-r2/recipes/o-stand-quad.json',spec:'drill-anim/specs/o-stand-quad-lfx2.js',renderer:V5R2,why:'2b 握脚（渲染器 V5r2）：后脚跖屈、右手 v5.grip 握脚背；手插胫/鞋 29 mm → 握脚 -3.9 mm 裹握，腕背伸 ≤21°'},
   // 2d（量到即放，均未过线，供目视）
   {id:'h-goblet-squat',recipe:'catalog/production/legacy-fix-r2/recipes/h-goblet-squat.json',spec:'drill-anim/specs/h-goblet-squat-lfx2.js',renderer:V5,why:'2d 高脚杯深蹲 lfx2（未过线，列入做不到）：腕背伸 89–94 → 70–76°，但壶铃角根穿入 14 mm、手入胸 22 mm'},

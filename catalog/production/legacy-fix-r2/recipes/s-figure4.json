@@ -2,8 +2,8 @@
   "format": "pose-hub-action-recipe@1",
   "id": "s-figure4",
   "nameZh": "仰卧 4 字拉伸",
-  "spec": "drill-anim/specs/s-figure4-lfx2.js",
-  "specSha256Lf": "d7024b0afa5832fa8a53b8b79e0ee4643aafc5377eca8e05a174b67d48b9f13b",
+  "spec": "drill-anim/specs/s-figure4-lfx3.js",
+  "specSha256Lf": "6a43e1da9e976e73ba227884ff277cabc5fed9877af5005e049620848bf5c133",
   "model": {
     "profile": "training-human-v3-armfix",
     "version": "0.1.0-r2"
@@ -166,8 +166,8 @@
     "date": "2026-11-23",
     "baseRecipe": "catalog/production/remaining219-r1/recipes/s-figure4.json",
     "from": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak6.js",
-    "to": "drill-anim/specs/s-figure4-lfx2.js",
-    "why": "b2 2b（hark-sk：身体抓握走 render-masters-v5r2 + v5r2.hands，裆部补丁默认 r2，画风同 V5）：lfx1 钩指全程弯，休息帧指尖入垫 11 mm、抱腿时右手钩指入左大腿 22 mm / 躯干 6 mm → lfx2 钩指权重跟 open 轨（休息平掌、拉腿时握），右手只在穿入帧外移（lfx-offset）。量测：双手到左大腿 2.4 / 4.6 mm、无穿入、入地 0；右腕偏 52° 为修前原值未动。",
+    "to": "drill-anim/specs/s-figure4-lfx3.js",
+    "why": "b2 2b 第 2 轮：lfx2 右手贴左大腿 2.4 mm，但左手在 f160 离大腿 14.6 mm → lfx3 左手只在抱腿帧（f120/f160）lfx-offset 贴大腿。量测：抱腿帧双手到左大腿 2.0 / 2.4 mm、无穿入、入地 0；右腕偏 52° 是修前原值未动。",
     "audit": "tools/legacy-fix-r2/b2 (probe2.mjs + measure.py, crotchfix r2)",
     "reviewed": false,
     "history": [
@@ -175,6 +175,12 @@
         "from": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak6.js",
         "to": "drill-anim/specs/s-figure4-lfx2.js",
         "why": "b2 2b（hark-sk：身体抓握走 render-masters-v5r2 + v5r2.hands，裆部补丁默认 r2，画风同 V5）：lfx1 钩指全程弯，休息帧指尖入垫 11 mm、抱腿时右手钩指入左大腿 22 mm / 躯干 6 mm → lfx2 钩指权重跟 open 轨（休息平掌、拉腿时握），右手只在穿入帧外移（lfx-offset）。量测：双手到左大腿 2.4 / 4.6 mm、无穿入、入地 0；右腕偏 52° 为修前原值未动。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/s-figure4-lfx2.js",
+        "to": "drill-anim/specs/s-figure4-lfx3.js",
+        "why": "b2 2b 第 2 轮：lfx2 右手贴左大腿 2.4 mm，但左手在 f160 离大腿 14.6 mm → lfx3 左手只在抱腿帧（f120/f160）lfx-offset 贴大腿。量测：抱腿帧双手到左大腿 2.0 / 2.4 mm、无穿入、入地 0；右腕偏 52° 是修前原值未动。",
         "date": "2026-11-23"
       }
     ]
