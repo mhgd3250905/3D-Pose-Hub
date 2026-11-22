@@ -14,12 +14,13 @@
 内容（仅供记录）：r2-v23 = 线上 r2-v22（285 个动作，dev 当前指向）为基线：
 - 重渲 64 个（名单 `tools/legacy-fix-publish/actions.json`）：修复 20 个（已过样片的配方）+ 裆部补丁 44 个（REPORT 裆部严重级 52 个中不在修复名单里的，同一线上配方）；
   全部 `render-masters-v5-cf2 --crotchfix r2`。只换这 64 个的 video/cover/thumbnail（新键 `media/<id>/r2-v23/`）和出处字段；修复 20 个另换配方/节奏字段。
-- 改文字 3 个（s-9090 换髋版、s-butterfly 扶脚、h-sumo-pry 胸前合十；文字标未审），文字变了的讲解句新合成 16 段语音（s-9090 14 段、h-sumo-pry 2 段；新键 `voice/<id>/r2-v23/`），
+- 改文字 3 个（s-9090 换髋版、s-butterfly 扶脚、h-sumo-pry 胸前合十；文字标未审），文字变了的讲解句新合成 18 段语音（s-9090 14 段、h-sumo-pry 2 段、s-butterfly 2 段；新键 `voice/<id>/r2-v23/`），
   没变的句子沿用旧对象。s-9090 另把目录剂量范围 `doseRange` 换成 `{sets [1,2], reps [4,12], restSeconds [0,60]}`（同 n-squat-shift，文字稿明写），类别保持 stretch；
-  s-butterfly 只改文字稿 `sources` → lfx2（讲解句不变，不新合成）。
+  s-butterfly 文字稿 `sources` → lfx2、`phases.start`「握脚往前送 / Hold feet, lean in」→「扶脚往前送 / Hands on feet, lean in」：hold 类训练时不念相位句，
+  但包里存有 phase.start 录音，文字与录音要一致，所以重合成 phase.start 中英 2 段；其余讲解句不变。
 - 文字稿 SHA-256（语音清单 `voice-lfx-manifest.json` 的 `text.sha256` 必须与之相同，build 会核对）：
   `s-9090.json` `2be451c527ee4c396a7c3603e5d54a0d6e355a6ef965321591f2cfc9d733434b`、`h-sumo-pry.json` `7a1c67db985a485a09f7f443997efa7ea2fff6e6dd9c1d1d8acb9e69b6cb0ccd`、
-  `s-butterfly.json` `c2db3578af9d35db927ba2447fdbc0bfbfb9245869cf3247444fd34c912a4da2`（不合成语音）。
+  `s-butterfly.json` `d36c81ff250645ea2cccb11520776ec55e2e7ae73a1376151d993af2a0b7e425`。
 - 其余 221 个动作、共用词、taxonomy、状态标志逐字节不变（脚本、核对、SDK 预检三处都查）。
 - 新对象键只追加：成片 `pack/r2-v1/media/<id>/r2-v23/`、语音 `pack/r2-v1/voice/<id>/r2-v23/`、目录 `pack/r2-v23/`（4 个文件）。
   唯一覆盖写的对象是 J 步的 `pack/channels/dev.json`（回滚文件先存好）。
@@ -46,7 +47,7 @@ $P = "F:\PoseHub-v3\app-pack\r2-v23"
 $V = "F:\PoseHub-v3\runs\2026-11-22_legacy-fix-r1-voice"
 $W = "F:\PoseHub-v3\work\legacy-fix-r2-v23-upload"
 New-Item -ItemType Directory -Force $W | Out-Null
-python tools/legacy-fix-publish/voice_lfx.py --dry-run                 # 第 4 条：最后一行 "ok":true、"clips":16 才继续
+python tools/legacy-fix-publish/voice_lfx.py --dry-run                 # 第 4 条：最后一行 "ok":true、"clips":18 才继续
 ```
 - F 盘剩余不少于 20 GB（64 个动作母帧 + 成片包约 2 GB，留余量），不够就停下回报。
 - `$R`、`$P`、`$V` 三个目录**都不应已存在**；已存在就停下回报（不要删、不要改名）。中断后续跑时例外：续跑从 D 步原命令重跑即可。
@@ -74,8 +75,8 @@ python tools/legacy-fix-publish/verify_lfx_media.py --dry-run "$W\draft\catalog.
 ```
 三条最后一行都必须 `"ok":true`：
 - produce-final：计划 64 个，`renderer` = `tools/v5/render-masters-v5-cf2.mjs --crotchfix r2`，`renderCommit` = `81e8ce3…`。
-- build 干跑：`replaced` 64、`untouched` 221、`problemCount` 0、`stats.pendingExport` 192、`stats.pendingVoice` 16。
-- verify 干跑：`checked` 208（= 192 成片 + 16 新语音）。
+- build 干跑：`replaced` 64、`untouched` 221、`problemCount` 0、`stats.pendingExport` 192、`stats.pendingVoice` 18。
+- verify 干跑：`checked` 210（= 192 成片 + 18 新语音）。
 
 回报：三条最后一行（produce-final 的 `plan` 很长，只贴 `ok`、`renderCommit`、`renderer`、`report`）。
 
@@ -108,12 +109,12 @@ cover 640 webp、thumbnail 192 webp、质量 80），只换输入、版本号和
 
 回报：导出文件数、耗时、失败数。
 
-## F. 语音（16 段，可续跑）
+## F. 语音（18 段，可续跑）
 ```powershell
 python tools/legacy-fix-publish/voice_lfx.py --out $V
 ```
-- 只合成文字变了的句子：s-9090 动作名、开组要领、三句相位、voiceGuide 自写句 2 句（中英）= 14 段；h-sumo-pry 开组要领（中英）= 2 段。共用词、其余句子不合成（沿用 r2-v22 线上对象）。
-  s-9090 r2-v22 的 3 句旧自写句（中英共 6 段 g.set.1–3）从目录去掉（对象不删）。沙箱已按定稿文字真合成一遍 16 段，审核全过（不上传）。
+- 只合成文字变了的句子：s-9090 动作名、开组要领、三句相位、voiceGuide 自写句 2 句（中英）= 14 段；h-sumo-pry 开组要领（中英）= 2 段；s-butterfly 起始相位句 phase.start（中英）= 2 段；共 18 段。共用词、其余句子不合成（沿用 r2-v22 线上对象）。
+  s-9090 r2-v22 的 3 句旧自写句（中英共 6 段 g.set.1–3）从目录去掉（对象不删）。沙箱已按定稿文字真合成一遍 18 段，审核全过（不上传）。
 - 退出码 `0` 继续；`3`（个别失败或审核不过）原命令重跑一次，仍是 3 停下回报最后一行 JSON；`1` 停下回报。
 
 回报：最后一行 JSON 里 `report` 字段原文。
@@ -126,15 +127,15 @@ python tools/legacy-fix-publish/verify_lfx_media.py absent "$P\catalog.json" --p
 (Get-FileHash -Algorithm SHA256 "$P\catalog.json").Hash.ToLower(); (Get-Item "$P\catalog.json").Length
 Get-Content "$P\channels\dev.json"
 ```
-- build 退出码 0，最后一行 `"ok":true`、`problemCount` 0、`uploadFiles` 212（= 192 成片 + 16 语音 + 4 目录文件）、`mediaFiles` 192、`voiceFiles` 16、`untouched` 221。
+- build 退出码 0，最后一行 `"ok":true`、`problemCount` 0、`uploadFiles` 214（= 192 成片 + 18 语音 + 4 目录文件）、`mediaFiles` 192、`voiceFiles` 18、`untouched` 221。
   不是：停下，回报 `$P\report.json` 里 `problems` 原文（前 50 条）。
 - `$P\channels\` 里只能有 `dev.json` 和 `dev.rollback.json` 两个文件；多了任何文件（尤其 beta/stable）就停下回报。
 - **catalog SHA 怎么来、怎么核**：build 把目录写成 `$P\catalog.json`（UTF-8、indent 1、末尾换行），它的 SHA-256 与字节数同时写进 `$P\report.json` 的 `catalog`、
   `$P\channels\dev.json` 的 `catalog_sha256` / `catalog_bytes`、`$P\plan.json` 里 `pack/r2-v23/catalog.json` 那一条。
   上面 `Get-FileHash` 打出的值必须与 `dev.json` 里 `catalog_sha256` 完全相同、字节数与 `catalog_bytes` 相同；不同就停下回报。
   上传后 I 步 online 核对会再从公网回读 `pack/r2-v23/catalog.json` 比 SHA；J 步 SDK 线上预检里 SDK 自己再按指针里的 SHA 校验一次。
-- verify local 退出码 0（`checked` 208、`failed` 0）。
-- verify absent 退出码 0（`checked` 212 = 212 个对象键线上都还不存在）。不是 0：停下回报最后一行 JSON，不上传。
+- verify local 退出码 0（`checked` 210、`failed` 0）。
+- verify absent 退出码 0（`checked` 214 = 214 个对象键线上都还不存在）。不是 0：停下回报最后一行 JSON，不上传。
 
 回报：build 最后一行 JSON；两个 verify 的最后一行 JSON；Get-FileHash 值与字节数；`dev.json` 全文。
 
@@ -160,7 +161,7 @@ flutter test test/lfx_preflight_test.dart
 回报：两行 `LFX_PREFLIGHT`（原样）。
 
 ## I. 上传（限速、可续跑、只追加）
-用与 r2-v18…r2-v22 相同的上传方式，按 `$P\plan.json` 的顺序逐条处理，一次一个对象，不并发（192 个成片 + 16 段语音 + 最后 4 个 `pack/r2-v23/` 目录文件，共 212）：
+用与 r2-v18…r2-v22 相同的上传方式，按 `$P\plan.json` 的顺序逐条处理，一次一个对象，不并发（192 个成片 + 18 段语音 + 最后 4 个 `pack/r2-v23/` 目录文件，共 214）：
 - 先 HEAD/GET 该 objectKey：不存在（404）→ 上传（Content-Type 用条目里的 `contentType`），再回读核验字节数和 SHA-256 与清单一致；
 - 已存在且字节数和 SHA-256 一致 → 记为通过，跳过；
 - 已存在但不一致 → 停下，原样回报该 objectKey，**不覆盖**；
@@ -174,7 +175,7 @@ flutter test test/lfx_preflight_test.dart
 ```powershell
 python tools/legacy-fix-publish/verify_lfx_media.py online "$P\catalog.json" --plan "$P\plan.json"
 ```
-退出码必须 0（`checked` 233 = 新上传 212 + 抽查 6 个未改动作的 18 个旧成片 + 1 个被换片动作在 r2-v22 的 3 个旧片，`failed` 0）。不是 0：停下回报最后一行 JSON，**不切指针**。
+退出码必须 0（`checked` 235 = 新上传 214 + 抽查 6 个未改动作的 18 个旧成片 + 1 个被换片动作在 r2-v22 的 3 个旧片，`failed` 0）。不是 0：停下回报最后一行 JSON，**不切指针**。
 
 回报：新上传数 / 已存在跳过数 / 总数；online verify 最后一行 JSON。
 
@@ -225,12 +226,12 @@ flutter test test/lfx_preflight_test.dart
 ## 待定项（已全部定：hark-sk 2026-11-22 12:13）
 1. **已定：s-9090 采用修改稿。** `training.phases` 改一侧 go 2.2 s + hold 1.8 s（×2 = 8 s = `voiceGuide.repSeconds`）；删第 3 句提醒「每边都落稳成 90/90 再翻回去」；
    第 1 句提醒「脚跟压稳，双膝一起翻过去」→「…翻到另一侧」（去掉「过去」）；相位中文「右腿在前」「左腿在前」（英文不变）。已用 `apply_text_proposal.py` 写进
-   `catalog/production/legacy-fix-r1/text/s-9090.json`（过 text.py）。新语音 16 段（s-9090 14 + h-sumo-pry 2），C 步 `pendingVoice` 16、H 步 `guideSentences` 576。
+   `catalog/production/legacy-fix-r1/text/s-9090.json`（过 text.py）。新语音 18 段（s-9090 14 + h-sumo-pry 2 + s-butterfly 2），C 步 `pendingVoice` 18、H 步 `guideSentences` 576。
 2. **已定：s-9090 剂量范围 `{sets [1,2], reps [4,12], restSeconds [0,60]}`**（同 n-squat-shift，盖住默认 2×6 和 Flare 计划的 4 次）。写在文字稿 `doseRange`；
    `build_r2_v23.py` 遇到文字稿明写 `doseRange` 时整体替换目录与 semantic drill 的 `doseRange`（核对默认剂量落在范围内，不进 `poseHubText`）；
    次数类默认剂量而目录没有 reps 范围现在算问题（不再只记 note）。
 3. **已定：s-9090 类别保持 stretch**（目录与 semantic drill 不改；文字稿 tags.category mobility 不进目录 category，同 apply_text 先例）。
 4. **已定：64 个统一按 crotchfix r2 出**（含样片为无补丁/r1 的 h-short-side-plank、deltoids-B、s-9090、h-squat、adductors-A、n-squat-shift 6 个；姿势配方与样片逐字节相同，只换裆部权重）。
-5. **已定：s-butterfly 文字稿 `sources` → `drill-anim/specs/s-butterfly-lfx2.js`；`phases.start`「握脚往前送 / Hold feet, lean in」保留。**
+5. **已定：s-butterfly 文字稿 `sources` → `drill-anim/specs/s-butterfly-lfx2.js`；`phases.start`「握脚往前送 / Hold feet, lean in」→「扶脚往前送 / Hands on feet, lean in」（开哥 2026-11-22 批准，与 cue3「扶 / resting」一致）。**
    理由：lfx2 起始帧（f0，tuck=1 坐直段）两手平掌仍放在两脚上，手–同侧脚网格 4.3 / 4.6 mm（对侧脚 7.5 / 7.2 mm），不相交；与 lfx1 比只改手的高度与指向，
-   没有离开脚（b5s 审计 `s-butterfly@lfx2` f0）。hold 类不念相位句，讲解句不变、不新合成。
+   没有离开脚（b5s 审计 `s-butterfly@lfx2` f0）。hold 类训练时不念相位句，但包里的 phase.start 录音要与文字一致，重合成中英 2 段（沙箱实测审核通过）；其余讲解句不变。
