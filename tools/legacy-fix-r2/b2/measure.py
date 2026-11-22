@@ -55,7 +55,8 @@ def surf(H, P, I, k=12):
     """signed distance of points H to the triangle surface (P, I): (dist, sign<0 inside)"""
     A, B, C = P[I[:, 0]], P[I[:, 1]], P[I[:, 2]]; cen = (A + B + C) / 3
     fn = np.cross(B - A, C - A); fn /= np.maximum(1e-12, np.linalg.norm(fn, axis=1, keepdims=True))
-    t = cKDTree(cen); k = min(k, len(cen)); _, J = t.query(H, k=k); J = J.reshape(len(H), -1)
+    if len(cen) <= 600: J = np.broadcast_to(np.arange(len(cen)), (len(H), len(cen)))   # small prop: every triangle (long cylinder sides have far centroids)
+    else: t = cKDTree(cen); k = min(32, len(cen)); _, J = t.query(H, k=k); J = J.reshape(len(H), -1)
     D = np.empty(J.shape); Q = np.empty(J.shape + (3,))
     for j in range(J.shape[1]):
         jj = J[:, j]; Q[:, j] = closest_on_tri(H, A[jj], B[jj], C[jj]); D[:, j] = np.linalg.norm(H - Q[:, j], axis=1)

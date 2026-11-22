@@ -2,8 +2,8 @@
   "format": "pose-hub-action-recipe@1",
   "id": "h-db-row",
   "nameZh": "扶椅单臂哑铃划船",
-  "spec": "drill-anim/specs/h-db-row-lfx1.js",
-  "specSha256Lf": "003a335c4d29ab2524f94f0cbd6194e21d128d0da36dafd1627fa536408b0381",
+  "spec": "drill-anim/specs/h-db-row-lfx2.js",
+  "specSha256Lf": "41511efd1412b58e3caa23549a2829cab6fd3ec88cbb144e1dcb05bb97753b6c",
   "model": {
     "profile": "training-human-v3-armfix",
     "version": "0.1.0-r2"
@@ -97,15 +97,21 @@
     "date": "2026-11-23",
     "baseRecipe": "catalog/production/remaining219-r1/recipes/h-db-row.json",
     "from": "drill-anim/specs/h-db-row-kn1.js",
-    "to": "drill-anim/specs/h-db-row-lfx1.js",
-    "why": "b2 2a 器械握持规则 grip1（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.grip right + 哑铃对准握槽。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
-    "audit": "tools/legacy-fix-r2/b2 (probe.mjs + measure.py, crotchfix r2)",
+    "to": "drill-anim/specs/h-db-row-lfx2.js",
+    "why": "b2 2c：左手撑椅悬空 85 mm / 腕背伸 85°（肩到腕已伸直够不到 0.44 m 椅面）→ 躯干前倾 68→78°、椅面 0.44→0.47 m、掌心点落椅面并前移 5 cm；右手 grip1 规则（lfx1）保留。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+    "audit": "tools/legacy-fix-r2/b2 (probe2.mjs + measure.py, crotchfix r2)",
     "reviewed": false,
     "history": [
       {
         "from": "drill-anim/specs/h-db-row-kn1.js",
         "to": "drill-anim/specs/h-db-row-lfx1.js",
         "why": "b2 2a 器械握持规则 grip1（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.grip right + 哑铃对准握槽。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/h-db-row-lfx1.js",
+        "to": "drill-anim/specs/h-db-row-lfx2.js",
+        "why": "b2 2c：左手撑椅悬空 85 mm / 腕背伸 85°（肩到腕已伸直够不到 0.44 m 椅面）→ 躯干前倾 68→78°、椅面 0.44→0.47 m、掌心点落椅面并前移 5 cm；右手 grip1 规则（lfx1）保留。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
         "date": "2026-11-23"
       }
     ]
