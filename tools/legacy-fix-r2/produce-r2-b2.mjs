@@ -43,7 +43,7 @@ if(PLAN.actions.length>MAX_ACTIONS)throw Error('PLAN has more than '+MAX_ACTIONS
 const IDS=PLAN.actions.map(a=>a.id);
 const FINAL=false,DRY=process.argv.slice(2).includes('--dry-run');
 // RENDER = the commit whose render content was reported (samples render exactly this content)
-const RENDER='@@RENDER@@',RS=RENDER.slice(0,7);
+const RENDER='3836e06c0d27d19857790ef2efe5210c0a7a8f7a',RS=RENDER.slice(0,7);
 // paths that may differ from RENDER (none of them is read by a renderer): this file, the card, notes, regression table
 const RENDER_EXCLUDE=['tools/legacy-fix-r2','catalog/production/legacy-fix-r2/text'];
 const BASE='6914afb9aaead3e5705f6393d1f6d8c46a01ffcd',BS=BASE.slice(0,7),QA_BRANCH='qa/legacy-fix-r2-b2';
