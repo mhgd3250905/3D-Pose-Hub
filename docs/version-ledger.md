@@ -1,5 +1,35 @@
 # Pose-Hub 版本对齐台账
 
+## 2026-11-22 阶段保存 milestone-2026-11-thomas
+
+开哥 2026-11-22 22:14 批准阶段保存方案，23:40 确认 Hip 安卓 1.2.1+78 真机验收通过。四仓统一打轻量 tag `milestone-2026-11-thomas`，固定本阶段（托马斯补充、旧动作修复 r1、Flare 2.0 新动作、SDK 1.0.2、两 App 对齐）各仓版本。
+
+| 仓库 | 分支与提交 | 版本与 tag | 说明 |
+| --- | --- | --- | --- |
+| 3D-Pose-Hub | `main`，含本台账的合入提交（即 milestone tag 所指） | `pack-r2-v23-20261122` → `b61e56761575738af82438f38950153ac6009226`（PR #46） | r2-v23：285 动作，catalog sha256 `2d917caf…`，5,933,097 B，min_sdk 0.8.0，plans `flare-plans-r2` |
+| ugk-3d-pose-sdk | `main` `e23f3ba0eee763fa5fd00ac4b27ca177480a7d1b`（PR #35） | `ugk_trainer-v1.0.2` | 内置 r2-v23 + 渠道计划在线更新、离线快照、语音复用；测试 2838 过 / 0 失败 / 4 跳过 |
+| 3D-Body（Flare 安卓） | `master` `0fdfce5fc056b0cbd1fd93bfb3601f3e62ed39bb`（PR #141） | `app-v1.0.15-build2096` | 1.0.15，versionCode 2096，锁 SDK 1.0.2；开哥真机验收通过（22:09） |
+| HipLab（安卓） | `main` `9357246bd877625654f7a9f5bde125ee36e708f5`（PR #41，源 `1c54e9d6`） | `v1.2.1+78` | 1.2.1+78，versionCode 2078，锁 SDK 1.0.2；全量 704 过 / 0 失败 / 69 跳过；开哥真机验收通过（23:40） |
+
+### 线上素材指针
+
+dev、beta、stable 三渠道均指向 r2-v23（dev 16:10、beta 18:36、stable 18:52 切换），pack 提交 sha `607fe216…`。回滚文件位于渲染机 `F:\PoseHub-v3\work\legacy-fix-r2-v23-upload\`（`pointer-rollback.json`、`beta-rollback.json`、`stable-rollback.json`，stable 原为 r2-v18）。
+
+### iOS（TestFlight 内部测试，待开哥验收，未合并、未打 tag）
+
+| App | 版本 | 分支 / PR | 基线 |
+| --- | --- | --- | --- |
+| Flare | 1.0.16 (51)，内部组 Flare iOS v1，IPA sha256 `901177a9…` | 3D-Body `codex/ios-sdk-1.0.2` → Draft PR #142，head `c6de757a1e58a64fa91106d320e3459f0c3d2b1b` | Build 50 源 `codex/ios-plans-online-20261121` `27946c92` 合入 `0fdfce5f`（合并提交 `bffcf453`）；`ios/main` 仍为 `318fca4d` |
+| HipLab | 1.2.1 (78)（另有 (77)，应用代码相同），内部组，IPA sha256 `57262e7f…` | HipLab `codex/ios-sdk-1.0.2` → Draft PR #42，head `6fe6352c1e575984ccf63149a3ba2959488893fc` | iOS 线 `codex/ios-align-2075` `33f0220e`（Build 76）合入安卓 `1c54e9d6` |
+
+App Store 送审、外部测试组、商店元数据、Release 均未执行。Apple 回执提示：2027 年 4 月起上传需 iOS 27 SDK 或更新。
+
+### 待办
+
+- iOS 两包 TestFlight 真机验收；通过后再定 iOS 分支合并与 tag。
+- 未经人工审的文字/语音：s-9090（修改稿）、h-sumo-pry、s-butterfly。
+- 旧动作审计 r1 中明显级 64 个（15 个待看图）尚未派修复。
+
 ## 2026-11-10 人体外观与五皮肤修复收束
 
 阶段版本 `human-appearance-closeout-20261110-r1`。完整实现位于 `codex/skin-coverage-r1-20261110` 的本机工作树 `E:/AII-3D/3D-Pose-Hub-worktrees/human-polish-v3-20261110`，固定源码提交为 `3b74fb565f0195dbf16e6c34aafdb6f261fcf785`。主目录的同名入口仅保存路由和记录，完整实现与固定来源在该工作树。
