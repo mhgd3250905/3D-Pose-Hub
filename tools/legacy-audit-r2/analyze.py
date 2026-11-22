@@ -109,6 +109,7 @@ def analyze(path):
     clasp = sorted({m.group(0) for t in st['texts'] for m in re.finditer(r'(交扣|十指相扣|十指交叉|互扣|环抱|抱住自己)', t)})
     for kind, phrases in (('grasp', st['graspText']), ('support', sup), ('clasp', clasp)):
         for ph in phrases:
+            if kind == 'grasp' and re.search('哑铃|壶铃|把手|握把|手柄|杠|杆|吊环|弹力带|带子|毛巾|绳|椅|门框|扶手|桌', ph): continue   # equipment phrases: static check
             tk, regs = (('body', ['@otherhand']) if re.search('扣|交叉', ph) else ('body', ['torso', '@otherarm', '@otherhand'])) if kind == 'clasp' else targets(ph)
             if not tk or (tk, tuple(regs)) in seen: continue
             if kind == 'support' and re.search(r'^托', ph) is None and re.search('撑地|贴地|贴住地|贴住垫|贴着垫|贴垫|贴着地|撑在肩|撑，|撑练|撑交替|撑住体重|撑手|撑（|撑再|撑离|撑平衡|撑回|撑屈膝|撑单膝|撑抬膝|撑脚|撑地时|贴着另一只膝盖|贴住椅|压住凳子|贴身|贴在身边|贴墙，|贴肩|贴着大腿|压住手背', ph):

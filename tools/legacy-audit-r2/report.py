@@ -30,8 +30,8 @@ for i, r in res.items():
         if f['code'] == 'equip-open-hand-static':
             h = 'L' if f['msg'].startswith('左') else 'R'
             if 'laInfo' in json.load(open(f'{W}/dumps/{i}.json')) or i not in AN.OLDPROP:
-                d = near_held(r, h)
-                if d > 60:
+                d = near_held(r, h); anyheld = any('prop' in x for x in r['metrics']['A'])
+                if d > 60 and anyheld:
                     FP.append((i, r['name'], f['msg'], f'渲染时该手离任何手持器械 ≥{d:.0f} mm（spec 道具运行时被替换/另一只手拿），不算')); continue
         if f['code'].startswith('contact-') and ('no such prop' in json.dumps(f.get('rec', {})) or 'elbow/forearm' in json.dumps(f.get('rec', {}), ensure_ascii=False)):
             continue

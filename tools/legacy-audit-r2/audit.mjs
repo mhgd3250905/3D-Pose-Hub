@@ -123,6 +123,9 @@ try{
       const xs=pts.map(q=>pb(q).x),xm=xs.reduce((a,b)=>a+b,0)/xs.length;const medialIsNeg=side==='footL';
       FOOT[side]={med:pts.filter((q,k)=>medialIsNeg?xs[k]<xm-0.01:xs[k]>xm+0.01),lat:pts.filter((q,k)=>medialIsNeg?xs[k]>xm+0.01:xs[k]<xm-0.01),heel:S.heel,fore:S.fore};}
     const PROPS=[];flareInspector.viewer.scene.traverse(o=>{if(!o.isMesh||o.isSkinnedMesh)return;let a=o,nm=[],isProp=false,vis=true;while(a){nm.push(a.name||a.type);if(/^prop_/.test(a.name||''))isProp=true;if(a.visible===false)vis=false;a=a.parent;}
+      // fixed hand-attached equipment drawn outside prop_* groups (webxr-wrist-join dumbbell shaft/plates, fixed band handles): tagged as dumbbell / dHandle
+      const fx=/^wrist_join_\w+_(shaft|plate)/.test(o.name)?'prop_dumbbell(fixed)':/^fixed_band_handle_/.test(o.name)?'prop_dHandle(fixed)':null;
+      if(fx&&vis&&o.geometry?.attributes?.position){PROPS.push({o,key:o.name+'<'+fx});return;}
       if(isProp&&vis&&o.geometry?.attributes?.position)PROPS.push({o,key:nm.slice(0,3).join('<')});});
     window.__la={per,CR,SOLE,region,GV,G,HAND,FOOT,PROPS};
     window.__laInfo={handVerts:{L:HAND.L.nAll,R:HAND.R.nAll},palmB:{L:HAND.L.palmB.toArray(),R:HAND.R.palmB.toArray()},fingB:{L:HAND.L.fingB.toArray(),R:HAND.R.fingB.toArray()},props:PROPS.map(q=>q.key),footN:{L:[FOOT.footL.med.length,FOOT.footL.lat.length],R:[FOOT.footR.med.length,FOOT.footR.lat.length]}};
