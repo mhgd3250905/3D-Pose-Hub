@@ -73,7 +73,7 @@ def analyze(path):
             hf = s['minY'].get('hand' + h)
             touchBody = any(v['mm'] < 15 for v in hand.values())
             touchProp = any(v < 15 for k, v in prop.items() if 'prop_mat' not in k)
-            free = (hf is None or hf > 30) and not touchBody and not touchProp
+            free = (hf is None or hf > 60) and not touchBody and not touchProp
             fr.update({f'wrist{h}': round(ext, 1), f'palm{h}': [round(x, 3) for x in palm], f'fing{h}': [round(x, 3) for x in fing], f'handFloor{h}': hf,
                        f'hand{h}': hand, f'prop{h}': prop, f'propDepth{h}': pdep, f'free{h}': free})
             # foot
@@ -105,11 +105,11 @@ def analyze(path):
     # --------- A2 text intents (grasp / support of a body part or prop) -> contact distance
     seen = set()
     extra = sorted({m.group(0) for t in st['texts'][:1 + len(st['texts'])] for m in re.finditer(r'(手?叉腰|叉在腰|(手|掌)(放|搭|按|贴)在(大腿|膝盖|膝|胸前|肚子|腰|胯|椅子?|墙|后脑|后脖子|脖子|头))(?!附近|旁边|边上|前面|上方)', t)})
-    sup = [p for p in st['support'] if re.match(r'(扶|按|托)', p)] + extra
+    sup = [p for p in st['support'] if re.match(r'(扶|按|托)', p) or (re.match('撑', p) and re.search('椅|墙|凳|门框', p))] + extra
     clasp = sorted({m.group(0) for t in st['texts'] for m in re.finditer(r'(交扣|十指相扣|十指交叉|互扣|环抱|抱住自己)', t)})
     for kind, phrases in (('grasp', st['graspText']), ('support', sup), ('clasp', clasp)):
         for ph in phrases:
-            if kind == 'grasp' and re.search('哑铃|壶铃|把手|握把|手柄|杠|杆|吊环|弹力带|带子|毛巾|绳|椅|门框|扶手|桌', ph): continue   # equipment phrases: static check
+            if kind == 'grasp' and re.search('拳|哑铃|壶铃|把手|握把|手柄|杠|杆|吊环|弹力带|带子|毛巾|绳|椅|门框|扶手|桌', ph): continue   # equipment phrases: static check
             tk, regs = (('body', ['@otherhand']) if re.search('扣|交叉', ph) else ('body', ['torso', '@otherarm', '@otherhand'])) if kind == 'clasp' else targets(ph)
             if not tk or (tk, tuple(regs)) in seen: continue
             if kind == 'support' and re.search(r'^托', ph) is None and re.search('撑地|贴地|贴住地|贴住垫|贴着垫|贴垫|贴着地|撑在肩|撑，|撑练|撑交替|撑住体重|撑手|撑（|撑再|撑离|撑平衡|撑回|撑屈膝|撑单膝|撑抬膝|撑脚|撑地时|贴着另一只膝盖|贴住椅|压住凳子|贴身|贴在身边|贴墙，|贴肩|贴着大腿|压住手背', ph):
@@ -134,7 +134,7 @@ def analyze(path):
             M['intents'].append(rec)
             if tk == 'prop' and not any(any(q in (p or '') for q in regs) for p in d.get('props', [])):
                 rec['note'] = 'no such prop'; continue
-            if tk == 'prop' and any(re.search(r'(肘|前臂)[^，。；]{0,4}(搭|放|撑|压|贴|靠)', t) for t in st['texts']):
+            if tk == 'prop' and any(re.search(r'(肘|前臂)[^，。；]{0,4}(搭|放|撑|压|靠)[^，。；]{0,4}(椅|墙|门框|凳)', t) for t in st['texts']):
                 rec['note'] = 'elbow/forearm support (not hand)'; continue
             dm = per[use]['medianMm']
             if dm > 25:
@@ -167,6 +167,12 @@ def analyze(path):
             dp = min(min(fr[f'propDepth{h}'].get(k, 0) for k in ks) for fr in frames)
             if q in held_side and dp < -15:
                 add('A', 2, 'equip-penetration', f'{HS[h]}插进 {q} {-dp:.0f} mm')
+    # --------- A4b support hand lifting off the floor (hand on the floor in most frames, but 20-60 mm up in others)
+    for h in 'LR':
+        hf = [fr[f'handFloor{h}'] for fr in frames if fr[f'handFloor{h}'] is not None]
+        if len(hf) >= 4 and sum(1 for x in hf if x < 10) >= len(hf) / 2:
+            up = [x for x in hf if 20 <= x < 80]
+            if len(up) >= 2: add('A', 2, 'support-lift', f'{HS[h]}撑地手在 {len(up)}/{n} 帧离地 {max(up):.0f} mm（其余帧着地，支撑手应一直贴地）')
     # --------- A5 free-hanging wrist hyperextension
     for h in 'LR':
         L = [fr[f'wrist{h}'] for fr in frames if fr[f'free{h}']]
