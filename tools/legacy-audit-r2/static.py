@@ -34,13 +34,13 @@ def scan(texts):
     for t in texts:
         for m in re.finditer(FIST,t): hits.append(('fist',m.group(0),t))
         for m in re.finditer(CLASP,t): hits.append(('clasp',m.group(0),t))
-        for m in re.finditer(GRASP+r'.{0,5}?('+BODYT+')',t):
+        for m in re.finditer(GRASP+r'[^，。、；,.！？]{0,5}?('+BODYT+')',t):
             hits.append(('grasp',m.group(0),t))
-        for m in re.finditer(r'手.{0,3}?(拉|拽|勾)(?!伸|长|开|直|高|远|紧|近|回|起来).{0,4}?('+BODYT+')',t):
+        for m in re.finditer(r'手[^，。、；,.]{0,3}?(拉|拽|勾)(?!伸|长|开|直|高|远|紧|近|回|起来)[^，。、；,.]{0,4}?('+BODYT+')',t):
             hits.append(('grasp',m.group(0),t))
-        for m in re.finditer(GRASP_EQ+r'.{0,6}?('+EQUIP+')',t): hits.append(('grasp_eq',m.group(0),t))
-        for m in re.finditer('('+EQUIP+r').{0,3}?'+GRASP_EQ,t): hits.append(('grasp_eq',m.group(0),t))
-        for m in re.finditer(SUPPORT+r'.{0,4}?('+BODY+'|'+EQUIP+')',t):
+        for m in re.finditer(GRASP_EQ+r'[^，。、；,.]{0,6}?('+EQUIP+')',t): hits.append(('grasp_eq',m.group(0),t))
+        for m in re.finditer('('+EQUIP+r')[^，。、；,.]{0,3}?'+GRASP_EQ,t): hits.append(('grasp_eq',m.group(0),t))
+        for m in re.finditer(SUPPORT+r'[^，。、；,.]{0,4}?('+BODY+'|'+EQUIP+')',t):
             hits.append(('support',m.group(0),t))
     return hits
 HELD={'dumbbell','kettlebell','dHandle','grip','landmine'}
