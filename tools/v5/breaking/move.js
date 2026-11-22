@@ -49,7 +49,8 @@ scene.background = null; floor.visible = false;
 const shadowGroup = scene.getObjectByName('v3r7-fx-shadow');
 shadowGroup?.traverse(o => o.layers.set(1));   // shadow pass = camera layer 1 only; body pass = layer 0 (everything else)
 // camera = app setCam(anim.cams.v0) on a square canvas
-const c0 = anim.cams.v0; camera.position.fromArray(c0.p); camera.fov = c0.f; camera.aspect = 1; camera.updateProjectionMatrix(); camera.lookAt(new THREE.Vector3().fromArray(c0.t));
+const c0 = anim.cams[QS.get('cam') || 'v0'] || anim.cams.v0; camera.position.fromArray(QS.get('cp') ? QS.get('cp').split(',').map(Number) : c0.p);   // ?cp=x,y,z: review-only orbit position
+camera.fov = c0.f; camera.aspect = 1; camera.updateProjectionMatrix(); camera.lookAt(new THREE.Vector3().fromArray(QS.get('ct') ? QS.get('ct').split(',').map(Number) : c0.t));   // ?ct=x,y,z: review-only target override (exact fit camera)
 // ?vx=&vy=&vw= : image window in px of the app-equivalent SIZE x SIZE view (same camera position/fov/perspective, only the window
 // moves and widens, i.e. a crop of a wider render). anim.cams.v0 frames the turn off-centre and the far shadow tip reaches x≈1154
 // of 1080 (frames ~28-47): render-thomas.mjs passes a window around the measured extent (x 54..1154, y 230..1050) so nothing clips.
