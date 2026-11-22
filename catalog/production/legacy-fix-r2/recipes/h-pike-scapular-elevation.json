@@ -2,8 +2,8 @@
   "format": "pose-hub-action-recipe@1",
   "id": "h-pike-scapular-elevation",
   "nameZh": "派克位直臂肩带提压",
-  "spec": "drill-anim/specs/h-pike-scapular-elevation-lfx1.js",
-  "specSha256Lf": "c24a47a0b5b12f9a17cff697e26c4f1218a6a091405553d0f2649a4762db3d9e",
+  "spec": "drill-anim/specs/h-pike-scapular-elevation-lfx2.js",
+  "specSha256Lf": "a1240b30a6d9d8a9cfa4a0ba3bb308700d8b25db59c50f95aa8a45bde24e1597",
   "model": {
     "profile": "training-human-v3-armfix",
     "version": "0.1.0-r2"
@@ -103,15 +103,21 @@
     "date": "2026-11-23",
     "baseRecipe": "catalog/production/remaining219-r1/recipes/h-pike-scapular-elevation.json",
     "from": "drill-anim/specs/h-pike-scapular-elevation.js",
-    "to": "drill-anim/specs/h-pike-scapular-elevation-lfx1.js",
-    "why": "b2 2c：撑地双手在 down 轨抬肩的 6/16 帧离地 32 mm（hub 用肩带平移，V5 只抄旋转）→ v5.scapulaShift true（abs-C lfx1 同法）。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
-    "audit": "tools/legacy-fix-r2/b2 (probe2.mjs + measure.py, crotchfix r2)",
+    "to": "drill-anim/specs/h-pike-scapular-elevation-lfx2.js",
+    "why": "b2 2c 第 2 轮：lfx1 双手贴地但腕背伸 82–86°（肩在手正上方、前臂竖直压平掌）→ 双手前移 13 cm（肩心钉点、脚、时间轴、肩胛轨不变），手臂前倾约 15°。量测：腕背伸 67–70.5°（≤75）、腕偏 ≤2°、手离地 ≤2.1 mm、入地 0。",
+    "audit": "tools/legacy-fix-r2/b2 (probe2.mjs + measure.py + handy.py, crotchfix r2)",
     "reviewed": false,
     "history": [
       {
         "from": "drill-anim/specs/h-pike-scapular-elevation.js",
         "to": "drill-anim/specs/h-pike-scapular-elevation-lfx1.js",
         "why": "b2 2c：撑地双手在 down 轨抬肩的 6/16 帧离地 32 mm（hub 用肩带平移，V5 只抄旋转）→ v5.scapulaShift true（abs-C lfx1 同法）。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/h-pike-scapular-elevation-lfx1.js",
+        "to": "drill-anim/specs/h-pike-scapular-elevation-lfx2.js",
+        "why": "b2 2c 第 2 轮：lfx1 双手贴地但腕背伸 82–86°（肩在手正上方、前臂竖直压平掌）→ 双手前移 13 cm（肩心钉点、脚、时间轴、肩胛轨不变），手臂前倾约 15°。量测：腕背伸 67–70.5°（≤75）、腕偏 ≤2°、手离地 ≤2.1 mm、入地 0。",
         "date": "2026-11-23"
       }
     ]
