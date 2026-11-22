@@ -1,0 +1,148 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "abs-C",
+  "nameZh": "双杠直臂支撑举腿",
+  "spec": "drill-anim/specs/abs-C-lfx1.js",
+  "specSha256Lf": "f0f550be3306e81c223b2ce6a096aed9aba9010b9b35948c935060eef84492e4",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "bar-grasp",
+    "right": "bar-grasp"
+  },
+  "camera": {
+    "dir": [
+      0.9,
+      0.3,
+      0.3
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.18,
+    "k": 1,
+    "at": 0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static)"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/abs-C-r2.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "fixedBarGrip": {
+    "profile": "fixed-bar-grip-r1",
+    "bars": {
+      "left": {
+        "bar": [
+          0.25,
+          1.15,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "palm": [
+          1,
+          0,
+          0
+        ]
+      },
+      "right": {
+        "bar": [
+          -0.25,
+          1.15,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "palm": [
+          -1,
+          0,
+          0
+        ]
+      }
+    },
+    "note": "Source abs-C hands use the triceps-C GF/GN wrist offsets, not lib/grip.mjs; bar centre/axis from the spec constants BX=0.25, BH=1.15, bars along Z."
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/abs-C.json",
+    "from": "drill-anim/specs/abs-C-r2.js",
+    "to": "drill-anim/specs/abs-C-lfx1.js",
+    "why": "双杠直臂支撑举腿：配方双手是 bar-grasp（hub 专用抓握拳），但 V5 画的是自己的张开手；源动作全程沉肩 3 cm（abs-C-r2.js shoulders.shift [0, -0.03, 0]），V5 只拷旋转、不拷肩胛平移，双手离杆。改动只在 drill-anim/specs/abs-C-lfx1.js，两轮：① v5.hubGraspHands ['left', 'right'] + v5.scapulaShift true（同 t-pbar-support-swing），拳落到杆上，但 hub 抓握拳按 32 mm 杆烘焙，这副双杠是 40 mm（r 0.02），拳整圈陷进杆 4.2 mm、杆面从手指里露出；② 杆半径 0.02 → 0.016（32 mm，与 abs-B / triceps-B 平行杆同粗），腕目标按 abs-C-r2 原公式 GN = 0.035 + (BR − 0.016) 同步内移 4 mm。杆轴线、高度、间距、长度、时间线、腿、机位未改（t-pbar-support-swing 仍是 40 mm 杆）。测量（tools/legacy-fix-r2/probe：probe.mjs + contact.py bar，杆 x=±0.25 m、高 1.15 m，帧 0/30/45/90，crotchfix r2）：修前 V5 张开手到杆 左 15.8 / 右 16.8–16.9 mm（悬空），腕背伸 9.4°、腕偏 30.8–31.0°；第 ① 轮后 入杆 4.2 mm（每手 319 顶点在杆面 3 mm 内，包杆 360°）；第 ② 轮（定稿）两手到杆 −0.2 mm（入杆 0.2 mm，即贴合），每手 111 个顶点在杆面 3 mm 内，包杆 280°，V5 与 hub 关节最大误差 30 → 0 mm；腕背伸 9.4°、腕偏 30.8–31.0°（与修前相同；腕偏偏大、接近尺偏上限，本批未处理）。",
+    "audit": "tools/legacy-fix-r2/probe (probe.mjs + contact.py, crotchfix r2)",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/abs-C-r2.js",
+        "to": "drill-anim/specs/abs-C-lfx1.js",
+        "why": "双杠直臂支撑举腿：配方双手是 bar-grasp（hub 专用抓握拳），但 V5 画的是自己的张开手；源动作全程沉肩 3 cm（abs-C-r2.js shoulders.shift [0, -0.03, 0]），V5 只拷旋转、不拷肩胛平移，双手离杆。改动只在 drill-anim/specs/abs-C-lfx1.js，两轮：① v5.hubGraspHands ['left', 'right'] + v5.scapulaShift true（同 t-pbar-support-swing），拳落到杆上，但 hub 抓握拳按 32 mm 杆烘焙，这副双杠是 40 mm（r 0.02），拳整圈陷进杆 4.2 mm、杆面从手指里露出；② 杆半径 0.02 → 0.016（32 mm，与 abs-B / triceps-B 平行杆同粗），腕目标按 abs-C-r2 原公式 GN = 0.035 + (BR − 0.016) 同步内移 4 mm。杆轴线、高度、间距、长度、时间线、腿、机位未改（t-pbar-support-swing 仍是 40 mm 杆）。测量（tools/legacy-fix-r2/probe：probe.mjs + contact.py bar，杆 x=±0.25 m、高 1.15 m，帧 0/30/45/90，crotchfix r2）：修前 V5 张开手到杆 左 15.8 / 右 16.8–16.9 mm（悬空），腕背伸 9.4°、腕偏 30.8–31.0°；第 ① 轮后 入杆 4.2 mm（每手 319 顶点在杆面 3 mm 内，包杆 360°）；第 ② 轮（定稿）两手到杆 −0.2 mm（入杆 0.2 mm，即贴合），每手 111 个顶点在杆面 3 mm 内，包杆 280°，V5 与 hub 关节最大误差 30 → 0 mm；腕背伸 9.4°、腕偏 30.8–31.0°（与修前相同；腕偏偏大、接近尺偏上限，本批未处理）。",
+        "date": "2026-11-23"
+      }
+    ]
+  }
+}
