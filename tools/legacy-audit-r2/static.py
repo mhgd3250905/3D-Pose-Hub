@@ -12,7 +12,7 @@ plans=json.load(open(f'{W}/data/flare-plans.json'))['plans']
 ptxt=collections.defaultdict(list)
 def walkp(o):
     if isinstance(o,dict):
-        ids=[o.get(k) for k in ('drill','trainingDrill') if isinstance(o.get(k),str)]
+        ids=[o.get(k) for k in ('drill',) if isinstance(o.get(k),str)]   # text belongs to the drill whose video is shown
         if ids:
             t=[o.get('displayName',''),o.get('voiceCue','')]+[s.get('label','') for s in o.get('workSegments',[]) if isinstance(s,dict)]
             for i in ids: ptxt[i]+=[x for x in t if x]
@@ -70,7 +70,7 @@ for a in man:
         if p['type'] in HELD:
             sd=p.get('side') or ('left' if (p.get('attach') or '').startswith('left') else 'right' if (p.get('attach') or '').startswith('right') else '?')
             held[sd].add(p['type'])
-        if p['type'] in BARS: held['left'].add(p['type']); held['right'].add(p['type'])
+        if p['type'] in BARS and 'bar-grasp' in rec.values(): held['left'].add(p['type']); held['right'].add(p['type'])
         if p['type'] in('band','cable'):
             for sd in handEnds(p):
                 if sd=='?' and dside: sd=dside[0]

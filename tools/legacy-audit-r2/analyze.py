@@ -32,12 +32,13 @@ BODY_T = [('脚踝|脚背|脚尖|脚跟|脚掌|裤脚|后脚|脚', ['footL', 'fo
           ('胯|腰|肚子', ['pelvis', 'torso']), ('胸前', ['torso']), ('肩膀|肩', ['torso', '@otherarm'])]
 PROP_T = [('椅', ['chair', 'officeChair', 'bench']), ('墙|门框', ['wall']), ('把手', ['reverseHyper', 'legExtension', 'hipAbductor', 'romanChair', 'ghd', 'dHandle', 'grip'])]
 
-def targets(phrase):
-    for pat, regs in BODY_T:
-        if re.search(pat, phrase): return 'body', regs
-    for pat, kinds in PROP_T:
-        if re.search(pat, phrase): return 'prop', kinds
-    return None, None
+def targets(phrase):   # the target word nearest the start of the phrase wins (扶墙屈膝 -> wall, 扶膝 -> knee)
+    best = None
+    for kind, table in (('body', BODY_T), ('prop', PROP_T)):
+        for pat, regs in table:
+            m = re.search(pat, phrase)
+            if m and (best is None or m.start() < best[0]): best = (m.start(), kind, regs)
+    return (best[1], best[2]) if best else (None, None)
 
 def side_regs(regs, h):
     o = 'R' if h == 'L' else 'L'; out = []
@@ -162,6 +163,7 @@ def analyze(path):
         for q, ks in kinds.items():
             v = [min(fr[f'prop{h}'].get(k, 999.0) for k in ks) for fr in frames]; dm = med(v)
             held_side = st['held'].get('left' if h == 'L' else 'right', []) + st['held'].get('?', [])
+            if q in ('pullupBar', 'dipBars', 'parallettes', 'rings') and (st['recipeHands'] or {}).get('left' if h == 'L' else 'right') != 'bar-grasp': held_side = []   # bar is a band anchor, not held
             if q in held_side and dm > 25:
                 add('A', 1 if dm > 60 else 2, 'equip-float', f'{HS[h]}离 {q} {dm:.0f} mm（中位），器械悬空/没握住')
             dp = min(min(fr[f'propDepth{h}'].get(k, 0) for k in ks) for fr in frames)
