@@ -2,8 +2,8 @@
   "format": "pose-hub-action-recipe@1",
   "id": "glute-max-C",
   "nameZh": "反向背伸机",
-  "spec": "drill-anim/specs/glute-max-C-lfx1.js",
-  "specSha256Lf": "0bf48e212222185c32f63eebeb7881835ca4fbdd6766853cb9f777d7ed31b6ef",
+  "spec": "drill-anim/specs/glute-max-C-lfx4.js",
+  "specSha256Lf": "f9f40b2aa1163f78afd77baed9f5416efb8b8f54b05dec7915cf0adc207dd5dc",
   "model": {
     "profile": "training-human-v3-armfix",
     "version": "0.1.0-r2"
@@ -118,15 +118,21 @@
     "date": "2026-11-23",
     "baseRecipe": "catalog/production/remaining219-r1/recipes/glute-max-C.json",
     "from": "drill-anim/specs/glute-max-C-r3.js",
-    "to": "drill-anim/specs/glute-max-C-lfx1.js",
-    "why": "b2 grip2（hark-sk 2026-11-23 批准，新增选项默认关，只开这两个动作）：两手握器械 32 mm 把手，V5 张开手 → v5.grip 右 + v5.grip2 左（grip1 常数）。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
-    "audit": "tools/legacy-fix-r2/b2 (probe2.mjs + measure.py, crotchfix r2)",
+    "to": "drill-anim/specs/glute-max-C-lfx4.js",
+    "why": "第 3 批 b3b：中立握，双手绕掌法线转 50°、把手随手转（reverseHyper handles.seg）；腕偏 57.8 → 12.9°，接触 6.2/6.0 → 6.1/5.9 mm，穿入 0",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；见 tools/legacy-fix-r2/b3/RESULTS-b3.md §3b",
     "reviewed": false,
     "history": [
       {
         "from": "drill-anim/specs/glute-max-C-r3.js",
         "to": "drill-anim/specs/glute-max-C-lfx1.js",
         "why": "b2 grip2（hark-sk 2026-11-23 批准，新增选项默认关，只开这两个动作）：两手握器械 32 mm 把手，V5 张开手 → v5.grip 右 + v5.grip2 左（grip1 常数）。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/glute-max-C-lfx1.js",
+        "to": "drill-anim/specs/glute-max-C-lfx4.js",
+        "why": "第 3 批 b3b：中立握，双手绕掌法线转 50°、把手随手转（reverseHyper handles.seg）；腕偏 57.8 → 12.9°，接触 6.2/6.0 → 6.1/5.9 mm，穿入 0",
         "date": "2026-11-23"
       }
     ]

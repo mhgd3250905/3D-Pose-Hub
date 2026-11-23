@@ -1,0 +1,113 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-bent-knee-calf-raise",
+  "nameZh": "屈膝承重提踵",
+  "spec": "drill-anim/specs/h-bent-knee-calf-raise-lfx1.js",
+  "specSha256Lf": "4ecda7bc7da7a5e7635f7870daebc785bfd7c11524df815eb7981d3a93c45a75",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.12,
+      0.35
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.18,
+    "k": 1,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static)"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-bent-knee-calf-raise-rr7-kn1.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "kneeFix": {
+    "r1": {
+      "from": "drill-anim/specs/h-bent-knee-calf-raise-rr7.js",
+      "to": "drill-anim/specs/h-bent-knee-calf-raise-rr7-kn1.js",
+      "date": "2026-11-06",
+      "branch": "codex/knee-fix-r1",
+      "note": "knee fix r1 (2026-11-06) of h-bent-knee-calf-raise-rr7.js: pelvis height rescaled to the v3 leg (kn-lib g); per-frame pelvis-y correction kn1y (fixed bent knee ~40 deg (soleus))"
+    }
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-bent-knee-calf-raise.json",
+    "from": "drill-anim/specs/h-bent-knee-calf-raise-rr7-kn1.js",
+    "to": "drill-anim/specs/h-bent-knee-calf-raise-lfx1.js",
+    "why": "第 3 批 b3b：手扶大腿加性腕偏移；手离目标 30.5/31.3 → 2.0/2.0 mm，大腿接触 −4.8 mm（≤5）",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；见 tools/legacy-fix-r2/b3/RESULTS-b3.md §3b",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/h-bent-knee-calf-raise-rr7-kn1.js",
+        "to": "drill-anim/specs/h-bent-knee-calf-raise-lfx1.js",
+        "why": "第 3 批 b3b：手扶大腿加性腕偏移；手离目标 30.5/31.3 → 2.0/2.0 mm，大腿接触 −4.8 mm（≤5）",
+        "date": "2026-11-23"
+      }
+    ]
+  }
+}

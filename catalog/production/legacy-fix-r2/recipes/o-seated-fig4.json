@@ -1,0 +1,118 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "o-seated-fig4",
+  "nameZh": "坐姿四字前压",
+  "spec": "drill-anim/specs/o-seated-fig4-lfx4.js",
+  "specSha256Lf": "190dedc37aa3346686d6473152d06df58d5d75af1c8cad9ebaa979f02f92d425",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.85,
+      0.2,
+      0.65
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.2,
+    "k": 1.15,
+    "at": 3.8,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static)"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/o-seated-fig4-sc1-ft1.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/o-seated-fig4.js",
+        "to": "drill-anim/specs/o-seated-fig4-sc1.js",
+        "why": "self-collision: hand targets pushed out of the body (hand-push r1)"
+      },
+      {
+        "from": "drill-anim/specs/o-seated-fig4-sc1.js",
+        "to": "drill-anim/specs/o-seated-fig4-sc1-ft1.js",
+        "why": "crossed right foot orientation: ankle ~neutral vs the real shin (ft1)"
+      }
+    ]
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/o-seated-fig4.json",
+    "from": "drill-anim/specs/o-seated-fig4-sc1-ft1.js",
+    "to": "drill-anim/specs/o-seated-fig4-lfx4.js",
+    "why": "第 3 批 b3b：空着的右手绕桡尺轴屈 12° + 抬 10 mm（lfx2），再绕掌法线转 −4°；腕背伸 68–80 → 47.5–60.3°，|腕偏| max 39.9 → 39.3°，右手离大腿 ≥12.2 mm 不接触，左手扶脚不变",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；见 tools/legacy-fix-r2/b3/RESULTS-b3.md §3b",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/o-seated-fig4-sc1-ft1.js",
+        "to": "drill-anim/specs/o-seated-fig4-lfx4.js",
+        "why": "第 3 批 b3b：空着的右手绕桡尺轴屈 12° + 抬 10 mm（lfx2），再绕掌法线转 −4°；腕背伸 68–80 → 47.5–60.3°，|腕偏| max 39.9 → 39.3°，右手离大腿 ≥12.2 mm 不接触，左手扶脚不变",
+        "date": "2026-11-23"
+      }
+    ]
+  }
+}

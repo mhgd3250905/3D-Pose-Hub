@@ -32,9 +32,12 @@ const MY = {
       box([e * XS, 0.02, (zf + zr) / 2 + 0.035], [0.05, 0.04, zf - zr + 0.33]); }
     box([0, 0.02, zf + 0.12], [2 * XS + 0.06, 0.04, 0.05]);
     // handles: grip bars along Z either side of the pad front, on short posts from the pad frame
-    const H = s.handles; if (H) for (const e of [-1, 1]) { const x = e * H.x;
-      tube([x, H.y, H.z0], [x, H.y, H.z1], H.r ?? 0.016, P.mat(th, { base: '#24262b', rimK: 0.6 })); qa.push({ a: [x, H.y, H.z0], b: [x, H.y, H.z1], r: H.r ?? 0.016 });
-      tube([x, H.y, H.z0], [e * 0.1, yb + 0.01, H.z0 - 0.06], 0.014, steel); }
+    // optional handles.seg = {left: [a, b], right: [a, b]} (2026-11-23, legacy-fix-r2 b3b glute-max-C-lfx4): explicit bar ends per side
+    // (e.g. tilted neutral-grip handles); the short post still runs from end a to the pad frame. Without seg: bars along Z as before.
+    const H = s.handles; if (H) for (const e of [-1, 1]) { const x = e * H.x, sg = H.seg?.[e > 0 ? 'left' : 'right'];
+      const a = sg ? sg[0] : [x, H.y, H.z0], b = sg ? sg[1] : [x, H.y, H.z1];
+      tube(a, b, H.r ?? 0.016, P.mat(th, { base: '#24262b', rimK: 0.6 })); qa.push({ a, b, r: H.r ?? 0.016 });
+      tube(a, [e * 0.1, yb + 0.01, (sg ? a[2] : H.z0) - 0.06], 0.014, steel); }
     // pendulum axle (between two hangers from the pad frame), lever, weight horn, cuff, strap (moving parts updated in place())
     const Q = V(s.pivot); for (const e of [-1, 1]) tube([e * 0.14, Q.y, Q.z], [e * 0.12, yb, Q.z], 0.02);
     tube([-0.15, Q.y, Q.z], [0.15, Q.y, Q.z], 0.016, steel); qa.push({ a: [-0.15, Q.y, Q.z], b: [0.15, Q.y, Q.z], r: 0.016 });

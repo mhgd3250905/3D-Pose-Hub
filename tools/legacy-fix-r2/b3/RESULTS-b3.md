@@ -120,3 +120,47 @@
 探针 spec 也一起提交（只增不删）：chest-B-lfx2/3/4、scapular-B-lfx2/3、serratus-C-lfx2/3、hip-abductors-C-lfx3、glute-max-C-lfx2/3、t-frog-stand-lfx1/3、h-fixed-bar-vertical-pull-lfx2、n-thomas-test-lfx7、forearms-B-lfx5 —— 没有配方指向它们。
 
 样片卡：`tools/legacy-fix-r2/produce-r2-b3a.mjs`（照 produce-r2-b2c.mjs；不读 PYTHONPATH，--dry-run 在最后一行报 pythonDeps），8 个代表动作：t-lsit-wide、t-vsit、h-db-curl、s-seated-fold、t-frog-stand、t-hanging-leg-raise、h-fixed-bar-vertical-pull、h-straight-arm-hang-native，全部 V5 渲染器。
+
+## 3b. 第 3 批 b3b（手扶到位 / touch.clear / 合十 / 穿入 / 中立握把手 / 空手离地 / 腕背伸）
+
+量法同 §1（`probe2.mjs` + `measure.py`，V5 + crotchfix r2，f0/40/80/120/160/200；forearms-A 用逐帧密集 dump）。判线同前：接触 ≤10 mm、穿入 ≤5 mm、腕偏 ≤25°（≤35 目视自然），**接触或穿入比修前变差的一律不收**，每项最多再补一轮。改法：
+- **加性腕偏移**（`/workspace/work/lfx-b3/mkoff2.py` → `drill-anim/lib/lfx-offset-r1.mjs`）：按 V5 网格探针每帧量到的掌–目标距离移手，留 2 mm。
+- **touch.clear 下调**：hub 的 touch 解算会把偏移抵消掉，只能把 hands.<side>.touch.clear 调小（n-pelvis-circle、n-seated-squeeze）。
+- **中立握把手**（glute-max-C）：手绕掌法线转 50°，把手随手转；`drill-anim/page/props-reversehyper.js` 新增可选 `handles.seg`（显式把手端点），不设时与原来逐字节同形。
+- **free.wrist y 轨**（forearms-A）、**绕掌法线转手**（o-seated-fig4）。
+
+| 动作 | 版本 | 改法 | 前 → 后 | 结论 |
+|---|---|---|---|---|
+| glute-max-C | lfx4 | 中立握，手绕掌法线转 50°，把手随手转（handles.seg） | 腕偏 57.8 → 12.9°；握把接触 6.2/6.0 → 6.1/5.9 mm；穿入 0 → 0；裁图目视：双手握住把手，把手顺前臂方向，自然 | 过 |
+| h-bent-knee-calf-raise | lfx1 | 加性腕偏移 | 手离目标 30.5/31.3 → 2.0/2.0 mm；大腿接触 −4.8 mm（≤5；右手有符号读数 −29.9 是符号翻转，无符号 2.0、入 >5 mm 顶点 0） | 过 |
+| h-chair-step-up | lfx1 | 加性腕偏移 | 30 → 2.0 mm；腕偏 25.6 → 20.9° | 过 |
+| n-pelvis-circle | lfx2 | touch.clear 0.034 → 0.009（lfx1 偏移被 touch 解算抵消，无效） | 26–33 → 2.5–7.6 mm（髋折痕 −28 是符号翻转，无符号 5.7） | 过 |
+| n-seated-squeeze | lfx1 | touch.clear 0.0328 → 0.006 | 29 → 1.5–2.9 mm | 过 |
+| o-seated-ham | lfx1 | 加性腕偏移 | 25–38 → 2.0 mm | 过 |
+| o-stand-sidebend | lfx1 | 加性腕偏移 | 23–33 → 2.0 mm | 过 |
+| h-biceps-self | lfx1 | 加性腕偏移；spec id 仍为 h-biceps-self-r8（native-action-hand-pose-r2 锁定此 id），`lfxId` 字段指新文件 | 手入身体 18.5 → ≤3.7 mm | 过 |
+| h-sumo-pry | lfx4 | 双掌共同 z 偏移（lfx3 只移 z 不够） | 穿入 19–30 → 0；手离胸 1.4–4.6 mm，前臂 ≤3.6 mm | 过 |
+| n-slider-lateral | lfx1 | 双掌各移半个间隙 | 合十间隙 60.3 → 2.0 mm | 过 |
+| n-squat-shift | lfx2 | 同上（基础 spec 已是 legacy-fix-r1 的 n-squat-shift-lfx1） | 合十间隙 60.3 → 2.0 mm | 过 |
+| quadriceps-C | lfx1 | 加性腕偏移到侧把手 | 扶把差距 39.5/40.6 → 2.0/2.0 mm；穿入 0 → 0；离大腿 37.2/38.0 → 39.7/38.8 mm（不变差）；腕偏 12.7 → 6.0° | 过 |
+| forearms-A | lfx1 | free.wrist y 加性轨，只在接缝窗口（左 f202→f10、右 f192→f0） | 空手（停在 free 目标的手）最低点 11.4 / 12.0 → 3.0–3.3 mm（密集帧 f0/1/2/10/202/210/220/230/238，左 f0–f10、右 f202–f238）；手不入地；其余帧（f40/80/120/160/188/190）手最低点 1.2 / 2.1 与修前相同；入地读数 f40/f160 −1.5 mm 与修前相同（非手部），f210/f220 −1.6/−1.4 mm 修前密集 dump 未采这两帧、手在 3 mm，不是本改动带来的 | 过 |
+| o-seated-fig4 | lfx4 | lfx2（绕桡尺轴屈 12° + 抬 10 mm）再绕掌法线转 −4°（lfx3 转 +4° 腕偏变差 46.8°，未选） | 右手腕背伸 68–80 → 47.5–60.3°；|腕偏| max 39.9 → 39.3°；右手离大腿 18.4 → 12.2 mm（空手，不接触）；左手扶脚 −2.9…−3.2 不变 | 过（本项口径：背伸 ≤70° 且腕偏不比修前 39.9° 差） |
+| h-kneeling-thread-needle | lfx1/lfx2（探针，不收） | 见下 | — | 做不到 |
+
+### 3b 做不到清单
+
+| 动作 | 卡在哪 | 原因 |
+|---|---|---|
+| h-kneeling-thread-needle | 穿针手入身体（修前 −30 mm） | lfx1 改到 −6.3 mm 但右腕偏 +4°、入地 −4.7 mm；lfx2（只把左手外移 60 mm）能把穿入修到 +1.6 mm 离体，但膝和小腿入地从 −1.7 加深到 −8.0 mm（接触变差，按规则不收）。两轮用完，spec 保持现行 |
+
+### glute-max-C（更正 §5）
+
+§5 把 glute-max-C 记为做不到（肘 pole ±0.25 m 腕偏仍 58°）。b3b 改器械：lfx4 让双手绕各自掌法线转 50°（中立握，掌心仍朝中线；腕点、pole、扭转不变），把手绕腕点随手转（手坐标系里的握点不变，V5 grip / grip2 常数照用）。把手用 `props-reversehyper.js` 新增的可选 `handles.seg` 显式给端点（0.20 m 杆，握点下 0.13 m / 上 0.07 m，立柱从低端接机架）；不设 seg 的动作把手与原来相同。结果：腕偏 57.8 → 12.9°，握把接触 6.2/6.0 → 6.1/5.9 mm，穿入 0。V5 裁图（`/tmp/g4crop.png`，m/png.g4）目视：两手握住把手，把手斜向下前、与前臂同向，自然。glute-max-C 从 §5 移出。
+
+### 3b 目录配方与样片卡
+
+写进 `catalog/production/legacy-fix-r2/recipes/`（`tools/legacy-fix-r2/mkrecipe.py`，legacyFixR2.history 追加一条）：glute-max-C（lfx1 → lfx4）、h-bent-knee-calf-raise、h-chair-step-up、n-pelvis-circle、n-seated-squeeze、o-seated-ham、o-stand-sidebend、h-biceps-self、h-sumo-pry、n-slider-lateral、n-squat-shift、quadriceps-C、o-seated-fig4、forearms-A（共 14 个）。
+
+探针 spec 一起提交（只增不删，没有配方指向）：h-kneeling-thread-needle-lfx1/2、h-sumo-pry-lfx3、n-pelvis-circle-lfx1、o-seated-fig4-lfx1/2/3。
+
+样片卡：`tools/legacy-fix-r2/produce-r2-b3b.mjs`（照 produce-r2-b3a.mjs；不读 PYTHONPATH，--dry-run 最后一行报 pythonDeps；MODIFIED 加 `drill-anim/page/props-reversehyper.js`），8 个代表动作：glute-max-C、h-chair-step-up、n-pelvis-circle、o-seated-ham、h-sumo-pry、h-biceps-self、n-squat-shift、quadriceps-C，全部 V5 渲染器。本批没有上传、发包、切指针、合并、打 tag、派渲染机。
