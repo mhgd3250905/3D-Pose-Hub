@@ -2,8 +2,8 @@
   "format": "pose-hub-action-recipe@1",
   "id": "serratus-C",
   "nameZh": "吊环俯卧撑加前伸",
-  "spec": "drill-anim/specs/serratus-C-lfx1.js",
-  "specSha256Lf": "1e14ecfef065b8aeb4ff6986fdbd0ebc451ee26007861e958a29a83167ed318a",
+  "spec": "drill-anim/specs/serratus-C-lfx4.js",
+  "specSha256Lf": "ef4ccbb0846b243df53ee83dd1c43e9e28a6ad876d36c68046dee54f59dbf4be",
   "model": {
     "profile": "training-human-v3-armfix",
     "version": "0.1.0-r2"
@@ -87,7 +87,7 @@
     "bars": {
       "left": {
         "bar": [
-          0,
+          -0.1,
           0.17,
           0.22
         ],
@@ -104,7 +104,7 @@
       },
       "right": {
         "bar": [
-          0,
+          -0.1,
           0.17,
           -0.22
         ],
@@ -119,7 +119,8 @@
           -1
         ]
       }
-    }
+    },
+    "note": "legacy-fix-r2 b3 (2026-11-23): b2 explicit ring bars moved with the rings 0.10 m toward the feet (x 0 -> -0.10)."
   },
   "fixedCorrectionStack": {
     "profile": "fixed-wrist-corrections-r1",
@@ -128,17 +129,23 @@
   "legacyFixR2": {
     "branch": "codex/legacy-fix-r2",
     "date": "2026-11-23",
-    "baseRecipe": "catalog/production/remaining219-r1/recipes/serratus-C.json",
-    "from": "drill-anim/specs/serratus-C-r2.js",
-    "to": "drill-anim/specs/serratus-C-lfx1.js",
-    "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"] + scapulaShift。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
-    "audit": "tools/legacy-fix-r2/b2 (probe.mjs + measure.py, crotchfix r2)",
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/serratus-C.json",
+    "from": "drill-anim/specs/serratus-C-lfx1.js",
+    "to": "drill-anim/specs/serratus-C-lfx4.js",
+    "why": "第 3 批压腕：两只吊环握点沿推起方向往脚的方向移 0.10 m（吊带仍挂原锚点，偏垂直 <2°），配方 fixedBarGrip.bars 同步；直臂帧腕偏 35.5 → 23.5°，握环接触 0 / 穿入 0 不变",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；见 tools/legacy-fix-r2/b3/RESULTS-b3.md",
     "reviewed": false,
     "history": [
       {
         "from": "drill-anim/specs/serratus-C-r2.js",
         "to": "drill-anim/specs/serratus-C-lfx1.js",
         "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"] + scapulaShift。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/serratus-C-lfx1.js",
+        "to": "drill-anim/specs/serratus-C-lfx4.js",
+        "why": "第 3 批压腕：两只吊环握点沿推起方向往脚的方向移 0.10 m（吊带仍挂原锚点，偏垂直 <2°），配方 fixedBarGrip.bars 同步；直臂帧腕偏 35.5 → 23.5°，握环接触 0 / 穿入 0 不变",
         "date": "2026-11-23"
       }
     ]

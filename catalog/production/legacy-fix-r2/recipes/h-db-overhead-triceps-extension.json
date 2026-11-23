@@ -2,8 +2,8 @@
   "format": "pose-hub-action-recipe@1",
   "id": "h-db-overhead-triceps-extension",
   "nameZh": "单臂哑铃过头臂屈伸",
-  "spec": "drill-anim/specs/h-db-overhead-triceps-extension-lfx2.js",
-  "specSha256Lf": "2c8bbcff0d8ff13b29ff401745ab71a51eed288fbedae812904e976e245d628b",
+  "spec": "drill-anim/specs/h-db-overhead-triceps-extension-lfx3.js",
+  "specSha256Lf": "ae511815dd10634e0416a478f25a3444f1a739cc63c49f3892f5233ff281d399",
   "model": {
     "profile": "training-human-v3-armfix",
     "version": "0.1.0-r2"
@@ -121,11 +121,11 @@
   "legacyFixR2": {
     "branch": "codex/legacy-fix-r2",
     "date": "2026-11-23",
-    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-db-overhead-triceps-extension.json",
-    "from": "drill-anim/specs/h-db-overhead-triceps-extension-r5-ht1-kn1.js",
-    "to": "drill-anim/specs/h-db-overhead-triceps-extension-lfx2.js",
-    "why": "b2 2a 收尾：hub 抓握拳只开右手（左手单臂动作无哑铃，lfx1 左手空拳）。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
-    "audit": "tools/legacy-fix-r2/b2 (probe2.mjs + measure.py + offset.py, crotchfix r2)",
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-db-overhead-triceps-extension.json",
+    "from": "drill-anim/specs/h-db-overhead-triceps-extension-lfx2.js",
+    "to": "drill-anim/specs/h-db-overhead-triceps-extension-lfx3.js",
+    "why": "第 3 批压腕：右手指绕掌法线逐帧转（加性 finger 轨），右腕偏 28.4 → 18°；握铃 0.3 mm 不变，铃片入躯干 3.3 mm → 0",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；见 tools/legacy-fix-r2/b3/RESULTS-b3.md",
     "reviewed": false,
     "history": [
       {
@@ -138,6 +138,12 @@
         "from": "drill-anim/specs/h-db-overhead-triceps-extension-lfx1.js",
         "to": "drill-anim/specs/h-db-overhead-triceps-extension-lfx2.js",
         "why": "b2 2a 收尾：hub 抓握拳只开右手（左手单臂动作无哑铃，lfx1 左手空拳）。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/h-db-overhead-triceps-extension-lfx2.js",
+        "to": "drill-anim/specs/h-db-overhead-triceps-extension-lfx3.js",
+        "why": "第 3 批压腕：右手指绕掌法线逐帧转（加性 finger 轨），右腕偏 28.4 → 18°；握铃 0.3 mm 不变，铃片入躯干 3.3 mm → 0",
         "date": "2026-11-23"
       }
     ]
