@@ -183,7 +183,7 @@ fetch('./anims.json').then(r => r.json()).catch(() => []).then(list => {
     for (const a of ANIMS) { const o = document.createElement('option'); o.value = a.id; o.textContent = a.label; sel.appendChild(o); }
     sel.onchange = () => load(k, sel.value);
   }
-  const cand = ANIMS.filter(a => a.changed).pop();
+  const cand = ANIMS.filter(a => a.changed).pop();   // newest candidate (last in anims.json) on the right by default
   load('A', qs.get('a') || 'breaking-2000');
   load('B', qs.get('b') || (cand ? cand.id : ANIMS[0].id));
   requestAnimationFrame(tick);

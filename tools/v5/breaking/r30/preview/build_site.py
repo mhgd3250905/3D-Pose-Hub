@@ -15,7 +15,8 @@ FILES = ['index.html', 'style.css', 'app.js', 'crotchfix.js', 'fx.js', 'toon-r5.
 # id, source (relative to tools/v5/breaking), label, changed frame window (None = released anim)
 ANIMS = [
     ('breaking-2000', 'release/breaking-2000.json', '2000 r29 定稿（网页现版本）', None),
-    ('breaking-2000-r30d', 'r30/anim/anim-2000-r30d.json', '2000 r30d 候选：站姿、交叉步站直', [0, 236]),
+    ('breaking-2000-r30d', 'r30/anim/anim-2000-r30d.json', '2000 r30d 候选：站姿、交叉步站直（非重点，暂停）', [0, 236]),
+    ('breaking-2000-r31', 'r30/anim/anim-2000-r31.json', '2000 r31 候选：叠撑旋转，头不再被前臂穿过', [429, 767]),
     ('breaking-airflare', 'release/breaking-airflare.json', 'Air Flare r7 定稿', None),
 ]
 md5 = lambda p: hashlib.md5(open(p, 'rb').read()).hexdigest()

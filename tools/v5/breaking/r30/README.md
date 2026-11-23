@@ -1,3 +1,46 @@
+# Breaking 2000 r31（叠撑旋转：头不再被前臂穿过）
+
+状态：**候选，等开哥看样**。在 r29 上做，与 r30d 互不相干（r30d 只改了前段站姿，开哥 11-23 说前段不是重点，暂停）。
+
+## 问题
+
+r29 叠撑旋转（3.6–6.4 秒）时，头压在两只手上，前臂和手几乎整段从头里穿过：check_move 报 rightFA/head 204 帧（最深 8 cm）、leftFA/head 138 帧、leftHand/head 117 帧、rightUA/head 69 帧。原片里两肘外撑成菱形，头夹在两前臂之间。
+
+## 做法（窗口 f429–767，其余帧与 r29 逐字节相同）
+
+1. `fit_spin.py`：每 4 帧一个关键帧，解根位置、骨盆、脊柱、颈、头、两上臂和两肘屈伸的增量。按构造，大腿世界朝向、小腿和脚不变，手的世界朝向不变。约束：
+   - 双手留在 r29 的位置（叠撑点、握腕点不变）；
+   - 头和前臂、手、上臂的胶囊不相交（check_move 半径的 0.86 倍）；
+   - 叠撑时两肘间距不小于肩宽 1.25 倍（原片 GVHMR 是 1.61 倍，换到模型肩宽约 1.3 倍）；
+   - 头保持在两臂所在平面上（r28d 的要求），重心离撑地手掌不比 r29 远、不超过 6 cm，骨盆朝向、躯干方向接近 r29；
+   - 手腕背屈不超过 max(95°, r29)，肘、颈、头的活动范围，平滑，窗口两端钉回 r29。
+   - 两髋连线固定，所以两条腿的相对关系完全不变。
+2. `make_r31.py`：增量按 120 fps 应用，窗口两端 16 帧渐入渐出；双手用两骨 IK 放回 r29 的位置和朝向（误差 0.005 mm）；手腕超限的 3 帧（f470–472）把肘转回 r29 方向。共用的姿态构造在 `spinpose.py`。
+
+## 结果（r29 → r31）
+
+- check_move：35 组降到 31 组。leftFA/head、leftHand/head、rightFA/head、rightUA/head 四组消失，没有新增或变差的项（`anim/chkdiff-r29-r31.txt`）。
+- 叠撑段两肘间距：肩宽的 0.94 倍 → 1.12 倍（原片约 1.25 倍）。右肘 152° → 131°，弯得更像原片。
+- 双手、转速（3.35 圈）、重心位置（离撑地手掌中位 8.4 → 8.6 cm）、腿的姿态都没变；骨盆最多挪 5 cm，头最多挪 8 cm。
+
+## 遗留
+
+- 头和前臂改成了贴着（审计里按更严格的半径算，最深 2.8 cm，check_move 已不报）。原片里头也夹在两前臂之间，没有再往外推。
+- 原片里头离手更远（耳朵比模型高约 20 px），模型头高只升了 6 mm。要再抬得改肩和躯干长度的比例，这一版没动。
+- 叠撑时两小腿仍有交叠（shin-shin 193 帧 < 0.08 m），和 r29 一样，下一项处理。
+
+## 复现
+
+```
+OPENBLAS_NUM_THREADS=1 python r30/fit_spin.py release/breaking-2000.json <work>/spin-s1.npz 428 768 40
+OPENBLAS_NUM_THREADS=1 INIT=<work>/spin-s1.npz python r30/fit_spin.py release/breaking-2000.json <work>/spin-s2.npz 428 768 30
+OPENBLAS_NUM_THREADS=1 INIT=<work>/spin-s2.npz python r30/fit_spin.py release/breaking-2000.json r30/anim/spin-s3.npz 428 768 20
+python r30/make_r31.py release/breaking-2000.json r30/anim/spin-s3.npz r30/anim/anim-2000-r31.json r31
+```
+s1 之后加了两髋连线固定、s2 之后加了严格的手腕限制，所以分三次热启动。最后一步从 spin-s3.npz 逐字节复现 `anim-2000-r31.json`（md5 ff67f93c…）。
+
+---
+
 # Breaking 2000 r30d（站姿、交叉步站直）
 
 状态：**候选，等开哥看样**。`release/breaking-2000.json` 没动，仍是 r29。
