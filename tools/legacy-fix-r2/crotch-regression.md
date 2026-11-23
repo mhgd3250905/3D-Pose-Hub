@@ -1,7 +1,8 @@
 # V5 裆部补丁 crotchfix-v5-r2 全库回归（关 vs 开，只算网格）
 
 - 进度：**285/285** 个动作已算（全部完成）
-- 变差 **0** 个（另有已处理 3 个，见「已处理」），待看 35 个（另有阈值内收下 3 个），鼓包明显变小（> 3.0 mm）195 个
+- 变差 **0** 个（另有已处理 3 个，见「已处理」），待看 35 个已全部看图收下（特写见 codex/legacy-fix-r2-crotch-qa @ bd308a4d；h-sumo-pry 待 b3b 样片确认；另有阈值内收下 3 个）
+- **状态：裆部回归结项（2026-11-23 16:50 hark-sk）**，鼓包明显变小（> 3.0 mm）195 个
 - 数据：每动作每 10 帧取一帧（dump-bones.mjs），同一组骨骼矩阵分别用原权重和 r2 补丁权重蒙皮（regress.py），所以关节/骨骼变化恒为 0。
 - 明细：`tools/legacy-fix-r2/crotch-regression.csv`；脚本：`tools/legacy-fix-r2/crotch/{dump-bones.mjs,regress.py,summarize.py}`
 
@@ -34,7 +35,9 @@
 
 收下（阈值内，不改）：forearms-B（尖刺 2.2 mm 在 3 mm 阈值内，收下）；h-bridge-march（鼓包 +2.7 mm 在 3 mm 阈值内，收下）；t-seated-straddle-ext（尖刺 2.1 mm 在 3 mm 阈值内，收下）
 
-## 待看
+## 待看（已全部看图收下）
+
+35 个均已出三联特写（关 / 开 / 开+新折面标红，三个角度），见 `codex/legacy-fix-r2-crotch-qa` @ bd308a4d 的 `tools/legacy-fix-r2/crotch-qa/index.md`。新增锐角面都在会阴内侧窄缝或缝线上，前后视角平整，均收下。h-sumo-pry f20 会阴正前方约 1–2 cm 小圆鼓（无折痕/尖刺，远好于关补丁的撕面）先收，**待 b3b 样片确认**，不明显就不动。
 
 | 动作 | 原因 | 鼓包 关→开 mm | 尖刺 mm | 新折痕 | 入地 mm |
 |---|---|---|---|---|---|
