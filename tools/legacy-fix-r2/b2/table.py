@@ -44,6 +44,7 @@ def selfpen(D):
     return out
 
 def f1(x): return '–' if x is None else f'{x:.1f}'
+def fd(x): return f'{x:.1f}' if 24.5 <= x < 26 else f'{x:.0f}'   # wrist deviation: one decimal round the 25 deg line
 rows = ['| 类 | 动作 | 手 | 目标 | 接触 mm 前→后 | 穿入 mm 前→后 | 腕偏 max° 前→后 | 腕背伸° 前→后 | 手入身体最深 mm 后 | 新自穿模 | 入地 mm 前→后 | 结论 |',
         '|---|---|---|---|---|---|---|---|---|---|---|---|']
 for a in S:
@@ -55,12 +56,13 @@ for a in S:
         new = [f'{k} {sa[k]:.1f}' for k in sa if sa[k] < -2 and sa[k] < sb.get(k, 99) - 2]
         bw = body_worst(A, [sd], a['target'] if a['target'] != 'prop' else None)
         gb = min(fr['groundMm'] for fr in B['frames']); ga = min(fr['groundMm'] for fr in A['frames'])
-        ok = c['gap'] is not None and c['gap'] <= 10 and (c['pen'] or 0) <= 5 and c['dev'] <= 25
-        # b2: the grip / contact fixes do not touch the wrist pose; a deviation above 25 deg that is unchanged (within 1 deg) from before
-        # is reported as a pre-existing value, not as a failure of this fix
+        # b2 (hark-sk 07:25): a newly closed grip must keep the wrist deviation <= 25 deg; an action whose deviation was already 25-39 deg
+        # before the fix (and did not get worse by more than 1 deg) passes on contact here and has its wrist pressed in batch 3
         okc = c['gap'] is not None and c['gap'] <= 10 and (c['pen'] or 0) <= 5 and not new
-        verdict = '过' if ok and not new else ('接触过；腕偏为修前原值' if okc and abs(c['dev'] - b['dev']) <= 1 else a.get('note', '未过'))
+        if okc and c['dev'] <= 25: verdict = '过'
+        elif okc and 25 < b['dev'] < 40 and c['dev'] <= b['dev'] + 1: verdict = '接触过；腕偏留第 3 批压'
+        else: verdict = a.get('note', '未过')
         rows.append(f"| {a['cat']} | {a['id']} | {sd[0].upper()} | {a['target']} | {f1(b['gap'])}→{f1(c['gap'])} | {f1(b['pen'])}→{f1(c['pen'])} | "
-                    f"{b['dev']:.0f}→{c['dev']:.0f} | {b['ext'][0]:.0f}..{b['ext'][1]:.0f}→{c['ext'][0]:.0f}..{c['ext'][1]:.0f} | "
+                    f"{fd(b['dev'])}→{fd(c['dev'])} | {b['ext'][0]:.0f}..{b['ext'][1]:.0f}→{c['ext'][0]:.0f}..{c['ext'][1]:.0f} | "
                     f"{(bw[0] + ' ' + f1(bw[1])) if bw else '–'} | {', '.join(new) or '无'} | {gb:.1f}→{ga:.1f} | {verdict} |")
 print('\n'.join(rows))

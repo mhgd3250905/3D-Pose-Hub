@@ -23,6 +23,9 @@ const TSV = Object.fromEntries(fs.readFileSync(path.join(REPO, 'tools/legacy-fix
 for (const id of ['abs-B', 'abs-C', 'h-half-kneeling-quad-stretch']) TSV[id] = 'catalog/production/legacy-fix-r2/recipes/' + id + '.json';
 export const GRIP1 = { cx: -0.09564, cy: -0.02992, r: 0.016, thumbXs: -0.06, thumbLift: 0.006 };
 const GRASP = ['dumbbell-grasp', 'bar-grasp', 'fixed-grasp'];
+// 2a closeout (2026-11-23): one-arm dumbbell-grasp actions whose source attaches a dumbbell to each hand but whose hub draws only the
+// working side's dumbbell; opening the hub fist on the free hand showed an empty fist (measured: no implement within 15 cm).
+const ONE_ARM = { 'h-db-overhead-triceps-extension': ['right'], 'forearms-C': ['right'], 't-seated-forearm-rotation': ['right'] };
 const nz = v => Array.isArray(v) && v.some(x => Math.abs(x) > 1e-9);
 function shifts(spec) { const p = spec.pose || {}; if (nz(p.base?.shoulders?.shift)) return true;
   return Object.values(p.deltas || {}).some(d => nz(d?.shoulders?.shift)); }
@@ -39,6 +42,7 @@ export async function decide(id) {
     if (h.left === 'bar-grasp') sides = ['left', 'right'];
     else if (h.left === 'dumbbell-grasp') sides = props.filter(p => p.type === 'dumbbell').map(p => sideOf(p.attach)).filter(Boolean);
     else if (h.left === 'fixed-grasp') sides = props.filter(p => p.type === 'dHandle' || p.type === 'gripHand').map(p => p.side).filter(s => s === 'left' || s === 'right');
+    if (ONE_ARM[id]) sides = ONE_ARM[id];
     sides = [...new Set([...(v5.hubGraspHands || []), ...sides])].sort();
     if (!sides.length) return { ...out, rule: 'none', why: 'grasp recipe but no held implement found' };
     const sc = v5.scapulaShift === true || shifts(spec);

@@ -87,7 +87,43 @@
   },
   "fixedBarGrip": {
     "profile": "fixed-bar-grip-r1",
-    "note": "Bars recovered from the source gripPose targets (lib/grip.mjs G)."
+    "note": "legacy-fix-r2 b2 2a closeout (2026-11-23), as t-hanging-leg-raise r3: explicit bars = the pull-up bar this action draws (y 2.15, z 0.02, axis X), hand position along the bar and palm side from the recovered source grip. The recovered bar (lib/grip.mjs G) sat 14 mm in front of the drawn bar and 24 deg off its axis (lfx1: hub fist 11.8-13.1 mm into the bar).",
+    "bars": {
+      "left": {
+        "bar": [
+          0.33854,
+          2.15,
+          0.02
+        ],
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "palm": [
+          0.0,
+          0.33513,
+          -0.94217
+        ]
+      },
+      "right": {
+        "bar": [
+          -0.33854,
+          2.15,
+          0.02
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "palm": [
+          0.0,
+          0.33513,
+          -0.94217
+        ]
+      }
+    }
   },
   "legacyFixR2": {
     "branch": "codex/legacy-fix-r2",
@@ -95,14 +131,14 @@
     "baseRecipe": "catalog/production/remaining219-r1/recipes/h-straight-arm-hang-native.json",
     "from": "drill-anim/specs/h-straight-arm-hang-native.js",
     "to": "drill-anim/specs/h-straight-arm-hang-native-lfx1.js",
-    "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
-    "audit": "tools/legacy-fix-r2/b2 (probe.mjs + measure.py, crotchfix r2)",
+    "why": "b2 2a 收尾：hub 握杠拳 + fixedBarGrip 显式杠位（照 t-hanging-leg-raise r3：画出来的单杠 y 2.15 / z 0.02 / 轴 X，手沿杠位置和掌侧取自还原的源握点）。还原杠位偏离画出的杠 24°、前 14 mm，lfx1 拳入杠 h-straight-arm-hang-native11.8 mm。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+    "audit": "tools/legacy-fix-r2/b2 (probe2.mjs + measure.py + fixed-bar-grip-r1 explicit bars, crotchfix r2)",
     "reviewed": false,
     "history": [
       {
         "from": "drill-anim/specs/h-straight-arm-hang-native.js",
         "to": "drill-anim/specs/h-straight-arm-hang-native-lfx1.js",
-        "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "why": "b2 2a 收尾：hub 握杠拳 + fixedBarGrip 显式杠位（照 t-hanging-leg-raise r3：画出来的单杠 y 2.15 / z 0.02 / 轴 X，手沿杠位置和掌侧取自还原的源握点）。还原杠位偏离画出的杠 24°、前 14 mm，lfx1 拳入杠 h-straight-arm-hang-native11.8 mm。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
         "date": "2026-11-23"
       }
     ]
