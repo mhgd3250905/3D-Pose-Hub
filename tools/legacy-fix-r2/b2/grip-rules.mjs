@@ -26,6 +26,9 @@ const GRASP = ['dumbbell-grasp', 'bar-grasp', 'fixed-grasp'];
 // 2a closeout (2026-11-23): one-arm dumbbell-grasp actions whose source attaches a dumbbell to each hand but whose hub draws only the
 // working side's dumbbell; opening the hub fist on the free hand showed an empty fist (measured: no implement within 15 cm).
 const ONE_ARM = { 'h-db-overhead-triceps-extension': ['right'], 'forearms-C': ['right'], 't-seated-forearm-rotation': ['right'] };
+// withdrawn after the 2a closeout (hark-sk 2026-11-23 11:45): the hub bar fist on these two hang actions stays off (open hand, live recipe);
+// batch 3 redoes them with the bar-insert actions. Re-running the rules must not open it again.
+const WITHDRAWN = { 'h-straight-arm-hang-native': 'hub bar fist withdrawn (2a closeout, hark-sk 11:45): live open-hand recipe stays, batch 3', 'h-fixed-bar-vertical-pull': 'hub bar fist withdrawn (2a closeout, hark-sk 11:45): live open-hand recipe stays, batch 3' };
 const nz = v => Array.isArray(v) && v.some(x => Math.abs(x) > 1e-9);
 function shifts(spec) { const p = spec.pose || {}; if (nz(p.base?.shoulders?.shift)) return true;
   return Object.values(p.deltas || {}).some(d => nz(d?.shoulders?.shift)); }
@@ -37,6 +40,7 @@ export async function decide(id) {
   const spec = (await import(pathToFileURL(path.join(REPO, recipe.spec)).href)).default;
   const props = spec.props || [], v5 = spec.v5 || {}, h = recipe.hands;
   const out = { id, recipe: recipeRel, spec: recipe.spec, hands: h, v5Before: spec.v5 || null };
+  if (WITHDRAWN[id]) return { ...out, rule: 'withdrawn', why: WITHDRAWN[id] };
   if (GRASP.includes(h.left) || GRASP.includes(h.right)) {
     let sides = [];
     if (h.left === 'bar-grasp') sides = ['left', 'right'];

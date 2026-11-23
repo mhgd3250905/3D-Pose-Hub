@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // 旧动作修复 r2 第 2 批 2a 收尾样片卡 b2c（2026-11-23，分支 codex/legacy-fix-r2-b2）：89 个导出量完后，2a 器械握持里
-// 没过线、这次改了 spec / 配方的代表动作（单臂动作空拳撤掉、握杠拳入杠、握铃拳入大腿）。只放这次改过的动作，最多 6 个。
+// 没过线、这次改了 spec / 配方的代表动作（单臂动作空拳撤掉、握铃拳入大腿）。只放这 3 个（11:45 起两个握杠悬垂动作撤回、移出本卡）。
+// Python：compose.py / batch-sheet.py 要 python 3 + numpy + Pillow（渲染机上一直装着）。卡不设也不依赖任何 PYTHONPATH；用 $env:PYTHON 或
+// PATH 上的 python / python3。缺的话：pip install numpy pillow（沙箱验证过 numpy 2.5.4、Pillow 13.0.0、Python 3.12）。--dry-run 不跑 python，
+// 只在最后一行的 pythonDeps 里报告；正式样片运行时缺依赖则预检拒绝并给出安装命令。
 // Same flow as tools/legacy-fix-r2/produce-r2-b2.mjs / produce-r2-b2b.mjs (those cards stay pinned at their own RENDER and are not
 // touched): masters -> compose, resume, quarantine, timeouts, stall kill, stale-lock cleanup, 720p samples, QA overview to an orphan
 // branch, last-line JSON report. Differences from b2b: PLAN = the 2a closeout actions only; RENDER = the commit that holds them; default
@@ -15,14 +18,13 @@ import {resolveCrotchFix} from '../v5/crotchfix-default.mjs';
 const SELF=fileURLToPath(import.meta.url),HERE=path.dirname(SELF),ROOT=path.resolve(HERE,'../..');
 const V5='tools/v5/render-masters-v5.mjs',V5R2='tools/flare2-moves-r3/v5/render-masters-v5r2.mjs';
 // fixed plan (r2 batch 2a closeout). Order = render order. each entry: id, recipe, spec (the recipe must point at exactly this spec), renderer (its production V5 renderer), why (card text)
-const MAX_ACTIONS=6;
+const MAX_ACTIONS=3;
 const PLAN={actions:[
-  // 2a 收尾：器械握持改成抓握手模后没过线、这次改了 spec / 配方的动作（RESULTS-b2.md §1；后两个两轮后仍未过线，放进来供目视定）
+  // 2a 收尾：器械握持改成抓握手模后没过线、这次改了 spec / 配方的动作（RESULTS-b2.md §1）。两个握杠悬垂动作（h-straight-arm-hang-native、
+  // h-fixed-bar-vertical-pull）按 hark-sk 2026-11-23 11:45 撤回到修前开掌版（lfx spec 和 legacy-fix-r2 配方已删），不再出样片，第 3 批和插杆项一起重做
   {id:'h-db-overhead-triceps-extension',recipe:'catalog/production/legacy-fix-r2/recipes/h-db-overhead-triceps-extension.json',spec:'drill-anim/specs/h-db-overhead-triceps-extension-lfx2.js',renderer:V5,why:'2a 收尾 哑铃单臂颈后臂屈伸：hub 抓握拳只开右手（右手握铃 0.3 mm）；左手不再是空拳，恢复 V5 开掌。右腕偏 28° 为修前原值，留第 3 批压'},
   {id:'forearms-C',recipe:'catalog/production/legacy-fix-r2/recipes/forearms-C.json',spec:'drill-anim/specs/forearms-C-lfx2.js',renderer:V5,why:'2a 收尾 壶铃腕屈：hub 抓握拳只开右手（握柄 0.1 mm，入 2.9 → 0）；左手不再是空拳入大腿 3.9 mm，恢复 V5 开掌（离大腿 60 mm）'},
   {id:'h-bilateral-farmer-hold-native',recipe:'catalog/production/legacy-fix-r2/recipes/h-bilateral-farmer-hold-native.json',spec:'drill-anim/specs/h-bilateral-farmer-hold-native-lfx2.js',renderer:V5,why:'2a 收尾 双手农夫持铃：hub 握铃拳 + 腕 offset 偏移轨，双拳从入大腿 26–27 mm 外移到离 4.2 / 4.5 mm；握铃 0.3 mm，腕偏 10°'},
-  {id:'h-straight-arm-hang-native',recipe:'catalog/production/legacy-fix-r2/recipes/h-straight-arm-hang-native.json',spec:'drill-anim/specs/h-straight-arm-hang-native-lfx1.js',renderer:V5,why:'2a 收尾 直臂悬垂（未过线，请目视定）：hub 握杠拳 + 配方显式杠位（照 t-hanging-leg-raise r3）；入杠 11.8 → 0 mm、贴杠 0.1 mm，但腕偏 31 → 49°'},
-  {id:'h-fixed-bar-vertical-pull',recipe:'catalog/production/legacy-fix-r2/recipes/h-fixed-bar-vertical-pull.json',spec:'drill-anim/specs/h-fixed-bar-vertical-pull-lfx1.js',renderer:V5,why:'2a 收尾 固定杠引体（未过线，请目视定）：hub 握杠拳 + 配方显式杠位；拉起帧贴杠 0.1 mm、腕偏 19–20°，悬垂帧手臂满伸够不到杠（离杠 24–27 mm、腕偏 47–50°）'},
 ]};
 if(PLAN.actions.length>MAX_ACTIONS)throw Error('PLAN has more than '+MAX_ACTIONS+' actions');
 const IDS=PLAN.actions.map(a=>a.id);
@@ -79,9 +81,12 @@ for(const p of EXCLUDE)if(spawnSync('git',['cat-file','-e',`${BASE}:${p}`],{cwd:
 if(spawnSync('git',['cat-file','-e',RENDER+'^{commit}'],{cwd:ROOT}).status!==0)pre(`本地没有渲染内容提交 ${RS}（先 git fetch origin）`);
 if(spawnSync('git',['diff','--quiet',RENDER,'HEAD','--','.',...RENDER_EXCLUDE.map(p=>':(exclude)'+p)],{cwd:ROOT}).status!==0)pre(`渲染内容与 ${RS} 不一致（只能渲染已报告的提交）`);
 for(const f of ['tools/v5/profile-v5.json','tools/action-package-v3/skins/v5-toon.json','tools/v5/runtime/model/coach-v3r3-wristfix.glb','tools/v5/runtime/v5-hub.js'])if(!fs.existsSync(path.join(ROOT,f)))pre('缺少 V5 文件 '+f);
-if(spawnSync(PY,['-c','import numpy,PIL;print("ok")'],{encoding:'utf8'}).stdout?.trim()!=='ok')pre('找不到带 numpy+Pillow 的 python（设 $env:PYTHON）');
+// python deps of compose.py / batch-sheet.py: checked with whatever python is on this machine (no PYTHONPATH is set or needed by the card)
+const PYDEP=(()=>{const r=spawnSync(PY,['-c','import sys,numpy,PIL;print("ok",sys.version.split()[0],numpy.__version__,PIL.__version__)'],{encoding:'utf8'});const o=(r.stdout||'').trim();
+  return o.startsWith('ok ')?{ok:true,python:PY,versions:o.slice(3)}:{ok:false,python:PY,need:'python 3 + numpy + Pillow',install:`${PY} -m pip install numpy pillow`,error:((r.stderr||'').trim().split('\n').pop()||String(r.error||'')).slice(0,200)};})();
+if(!PYDEP.ok&&!DRY)pre(`python 依赖不全（${PYDEP.python}：${PYDEP.error}）：compose.py / batch-sheet.py 需要 python 3 + numpy + Pillow，请运行 ${PYDEP.install}（沙箱验证过 numpy 2.5.4、Pillow 13.0.0），或设 $env:PYTHON 指向装好的 python`);
 if(spawnSync('ffmpeg',['-version'],{encoding:'utf8'}).status!==0)pre('PATH 上没有 ffmpeg');
-if(DRY){out1({ok:true,dryRun:true,head,base:BASE,renderCommit:RENDER,out,qaBranch:QA_BRANCH,renderers:Object.fromEntries(PLAN.actions.map(a=>[a.id,a.renderer+'（裆部补丁按渲染器默认：'+(a.crotchFix.version||'off')+'，'+a.crotchFix.by+'）'])),
+if(DRY){out1({ok:true,dryRun:true,pythonDeps:PYDEP,head,base:BASE,renderCommit:RENDER,out,qaBranch:QA_BRANCH,renderers:Object.fromEntries(PLAN.actions.map(a=>[a.id,a.renderer+'（裆部补丁按渲染器默认：'+(a.crotchFix.version||'off')+'，'+a.crotchFix.by+'）'])),
   ids:(only?only.split(',').map(i=>PLAN.actions.find(a=>a.id===i)??pre(`未知动作（不在本批 ${TOTAL} 个里）`+i)):PLAN.actions).map(a=>a.id),plan:PLAN.actions.map(a=>({id:a.id,recipe:a.recipe,recipeBlob:a.recipeBlob,spec:a.spec,specBlob:a.specBlob,renderer:a.renderer,crotchFix:a.crotchFix,why:a.why})),
   report:`旧动作修复 r2 第 2 批 2a 收尾（${RS}）样片干跑：预检通过，计划 ${PLAN.actions.map(a=>a.id).join(' → ')}，未渲染`});process.exit(0);}
 fs.mkdirSync(out,{recursive:true});

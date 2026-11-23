@@ -291,3 +291,7 @@ V5 与 V5r2 同帧对比：`tools/legacy-fix-r2/b2/cmp-v5-v5r2-h-knee-hug-f120.p
 | b2b | n-thomas-test | R | shinL | 3.1→7.9 | 4.1→0.0 | 26→27 | -48..-45→-47..-41 | handL -4.2 | handL|handR -2.9 | 14.0→14.0 | 本项判线过（入胫 ≤5、接触 ≤10）；两手相叠入 2.9–4.2 mm（≤5）；腕偏左 26° / 右 27°（修前原值 22° / 26°）略超 25° |
 | b2b | h-bilateral-upper-back-hug | L | upperArmR | 2.0→2.6 | 0.0→0.0 | 1→1 | 3..3→3..3 | torso 1.2 | 无 | 0.0→0.0 | 过 |
 | b2b | h-bilateral-upper-back-hug | R | upperArmL | 0.0→2.5 | 5.0→0.0 | 3→3 | 0..0→-1..-1 | torso 33.0 | 无 | 0.0→0.0 | 过 |
+
+## 8. 撤回两个握杠悬垂动作（hark-sk 2026-11-23 11:45）
+
+h-straight-arm-hang-native、h-fixed-bar-vertical-pull 的 lfx1 spec 和 legacy-fix-r2 目录配方删除（同 t-seated-forearm-rotation 的撤回），回到现行开掌配方（`catalog/production/remaining219-r1/recipes/`，悬垂入杠 5.4–5.5 mm、腕偏 31–32°）。grip-rules.json 两条改 rule "withdrawn"，grip-rules.mjs 加 WITHDRAWN 表（重跑规则不会再开握杠拳）。§1 表和 §1c 里这两个动作的「后」是撤回前 lfx1 的读数，仅留作记录。样片卡 produce-r2-b2c.mjs 只留 h-db-overhead-triceps-extension、forearms-C、h-bilateral-farmer-hold-native 3 个，RENDER 改固定到撤回提交；卡不再依赖沙箱 PYTHONPATH（--dry-run 不跑 python，只报 pythonDeps；正式运行缺 numpy/Pillow 时预检给出 pip 安装命令）。这两个动作并入第 3 批和插杆项一起重做。

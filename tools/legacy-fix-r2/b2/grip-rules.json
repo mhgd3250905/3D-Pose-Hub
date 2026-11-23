@@ -994,25 +994,13 @@
    "right": "bar-grasp"
   },
   "v5Before": null,
-  "rule": "hub",
-  "sides": [
-   "left",
-   "right"
-  ],
-  "scapulaShift": false,
-  "v5After": {
-   "hubGraspHands": [
-    "left",
-    "right"
-   ]
-  },
-  "lfxSpec": "drill-anim/specs/h-fixed-bar-vertical-pull-lfx1.js",
-  "recipeOut": "ok /workspace/work/legacy-fix-r2-b2-wt/catalog/production/legacy-fix-r2/recipes/h-fixed-bar-vertical-pull.json f15196553316cc3749794d4a184627c0df2cc9fbd1b13bb305c14b21619b822a",
+  "rule": "withdrawn",
   "closeout": {
    "spec": "drill-anim/specs/h-fixed-bar-vertical-pull-lfx1.js",
    "recipe": "fixedBarGrip.bars explicit (drawn bar y 2.15 z 0.02 axis X, as t-hanging-leg-raise r3)",
    "why": "lfx1 recovered bar 24 deg off / 14 mm in front of the drawn bar: fist 13 mm into it. Round 1 (bar prop moved onto the fists) no change; round 2 explicit bars: pulled-in frames pass (0.1 mm, wrist 19-20 deg), hang frames fail (arms at full reach: 24-27 mm off the bar, 13.6 mm in at f40, wrist 47-50 deg). Cannot-do: needs the body / pelvis track, not the grip."
-  }
+  },
+  "why": "hub bar fist withdrawn after the 2a closeout (hark-sk 2026-11-23 11:45): two rounds (fist offset, explicit bar) left the hang frames off the bar or the wrist at 47-50 deg, worse than the open hand; spec and legacy-fix-r2 recipe removed, the live open-hand recipe stays (bar 5.4-5.5 mm, wrist dev 31-32 deg); to be redone in batch 3 with the bar-insert actions"
  },
  {
   "id": "h-straight-arm-hang-native",
@@ -1023,20 +1011,8 @@
    "right": "bar-grasp"
   },
   "v5Before": null,
-  "rule": "hub",
-  "sides": [
-   "left",
-   "right"
-  ],
-  "scapulaShift": false,
-  "v5After": {
-   "hubGraspHands": [
-    "left",
-    "right"
-   ]
-  },
-  "lfxSpec": "drill-anim/specs/h-straight-arm-hang-native-lfx1.js",
-  "recipeOut": "ok /workspace/work/legacy-fix-r2-b2-wt/catalog/production/legacy-fix-r2/recipes/h-straight-arm-hang-native.json fcb10c99b527cf607e95b0c85f422a4ffea910f86d566a4aed8a886f62e0b0b9"
+  "rule": "withdrawn",
+  "why": "hub bar fist withdrawn after the 2a closeout (hark-sk 2026-11-23 11:45): two rounds (fist offset, explicit bar) left the hang frames off the bar or the wrist at 47-50 deg, worse than the open hand; spec and legacy-fix-r2 recipe removed, the live open-hand recipe stays (bar 5.4-5.5 mm, wrist dev 31-32 deg); to be redone in batch 3 with the bar-insert actions"
  },
  {
   "id": "serratus-C",
