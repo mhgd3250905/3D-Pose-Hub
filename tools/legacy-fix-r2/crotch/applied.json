@@ -1,0 +1,67 @@
+{
+ "format": "lfx-r2-crotch-applied@1",
+ "note": "Per-action decisions applied after the full-library regression (hark-sk 2026-11-23). applied = what the renderer now uses for this action (tools/v5/crotchfix-off.json / crotchfix-variants.json); row = regress.py rerun with that patch (same dumps, every 10th frame). accept = within thresholds, kept as is.",
+ "ids": {
+  "erectors-B": {
+   "applied": "off",
+   "note": "按动作关补丁（关时鼓包 10.2 mm，远低于 28 mm 阈值；开 r2 反而 +4.0 mm）"
+  },
+  "n-seated-squeeze": {
+   "applied": "r2s-squeeze",
+   "note": "保留补丁，臀部接座面区域按高斯收边回原权重（seatedge.py, sigma 0.08 m）",
+   "row": {
+    "bumpOff": 38.2,
+    "bumpOn": 18.3,
+    "fOff": 30,
+    "fOn": 30,
+    "maxDeltaMm": 67.7,
+    "fDelta": 30,
+    "lapIncMm": 1.3,
+    "fLap": 0,
+    "foldsOff": 38,
+    "foldsOn": 48,
+    "foldNew": 16,
+    "fFold": 20,
+    "floorNewMm": 1.0,
+    "minYOffMm": -101.3,
+    "minYOnMm": -102.0,
+    "frames": 24,
+    "stride": 10,
+    "v5r2": false
+   }
+  },
+  "t-seated-straddle-lift-1leg": {
+   "applied": "r2s-straddle1",
+   "note": "保留补丁，臀部接垫区域按高斯收边回原权重（seatedge.py, sigma 0.05 m）",
+   "row": {
+    "bumpOff": 23.1,
+    "bumpOn": 15.3,
+    "fOff": 20,
+    "fOn": 140,
+    "maxDeltaMm": 82.9,
+    "fDelta": 140,
+    "lapIncMm": 2.3,
+    "fLap": 20,
+    "foldsOff": 100,
+    "foldsOn": 76,
+    "foldNew": 17,
+    "fFold": 90,
+    "floorNewMm": 1.0,
+    "minYOffMm": 0.1,
+    "minYOnMm": -1.0,
+    "frames": 24,
+    "stride": 10,
+    "v5r2": false
+   }
+  },
+  "forearms-B": {
+   "accept": "尖刺 2.2 mm 在 3 mm 阈值内，收下"
+  },
+  "t-seated-straddle-ext": {
+   "accept": "尖刺 2.1 mm 在 3 mm 阈值内，收下"
+  },
+  "h-bridge-march": {
+   "accept": "鼓包 +2.7 mm 在 3 mm 阈值内，收下"
+  }
+ }
+}

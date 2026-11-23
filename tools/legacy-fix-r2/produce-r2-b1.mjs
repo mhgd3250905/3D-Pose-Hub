@@ -39,7 +39,8 @@ const TOTAL=PLAN.actions.length;
 if(!/^[0-9a-f]{40}$/.test(RENDER))throw Error('RENDER not pinned');
 const DEFAULT_OUT=`F:/PoseHub-v3/runs/2026-11-23_legacy-fix-r2-b1_${RS}`;
 // files this branch adds on top of BASE (each must be absent in BASE)
-const EXCLUDE=['tools/legacy-fix-r2','catalog/production/legacy-fix-r2','tools/v5/crotchfix-default.mjs','tools/v5/crotchfix-off.json',
+const EXCLUDE=['tools/legacy-fix-r2','catalog/production/legacy-fix-r2','tools/v5/crotchfix-default.mjs','tools/v5/crotchfix-off.json','tools/v5/crotchfix-variants.json',
+  'tools/v5/runtime/model/crotchfix-v5-r2s-squeeze.weights.json','tools/v5/runtime/model/crotchfix-v5-r2s-straddle1.weights.json',
   'drill-anim/specs/abs-B-lfx1.js','drill-anim/specs/abs-C-lfx1.js'];
 // files this branch changes that exist in BASE (crotch patch on by default; each must exist in BASE)
 const MODIFIED=[V5,V5R2];

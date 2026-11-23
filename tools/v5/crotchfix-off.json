@@ -1,5 +1,10 @@
 {
   "format": "v5-crotchfix-off@1",
   "note": "Actions that render WITHOUT the V5 crotch patch although it is on by default (tools/v5/crotchfix-default.mjs). Add an action id here to switch it off for that action only. Empty = every action gets crotchfix-v5-r2. Full-library regression: tools/legacy-fix-r2/crotch-regression.md (2026-11-23).",
-  "ids": []
+  "ids": [
+    "erectors-B"
+  ],
+  "why": {
+    "erectors-B": "legacy-fix-r2 2026-11-23 (hark-sk): r2 raised the crotch bump 10.2 -> 14.2 mm (+4.0 > 3 mm threshold); off it is 10.2 mm, far under the 28 mm bump threshold, so the patch is not needed here."
+  }
 }

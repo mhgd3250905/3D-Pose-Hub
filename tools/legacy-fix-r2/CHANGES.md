@@ -39,3 +39,22 @@
 
 `tools/legacy-fix-r2/produce-r2-b1.mjs`：t-floor-tuck-hold、abs-B、abs-C（h-half-kneeling-quad-stretch 待定方向，未放）。
 每个动作用各自的生产渲染器、不传 `--crotchfix`（= 渲染器默认 r2）；文本 SHA 和比较一律按 git blob。
+
+## 第 1 批补丁回归处理（2026-11-23，hark-sk 定法）
+
+全库回归的 3 个「变差」按动作处理，结果见 `crotch-regression.md`「已处理」节与 `crotch/applied.json`：
+
+| 动作 | 处理 | r2：鼓包 关→开 / 尖刺 / 新折痕 / 入地 | 现在 |
+|---|---|---|---|
+| erectors-B | `tools/v5/crotchfix-off.json` 按动作关补丁 | 10.2→14.2 / 1.1 / 1 / 0.0 | 关：10.2 mm，与原模型完全一致 |
+| n-seated-squeeze | 新变体 `r2s-squeeze` | 38.2→16.0 / 1.0 / 20 / 2.2 | 38.2→18.3 / 1.3 / 16 / 1.0 |
+| t-seated-straddle-lift-1leg | 新变体 `r2s-straddle1` | 23.1→14.4 / 1.6 / 0 / 7.6 | 23.1→15.3 / 2.3 / 17 / 1.0 |
+
+- 变体 = r2 补丁在臀部接座面/垫面的顶点上按一个平滑的绑定空间高斯区域部分退回原权重（`crotch/seatedge.py`，只换权重、同一组顶点和原权重校验和，
+  原 applier `crotchfix-v5-r1.js` 直接可用）：退回量取「每个采样帧补丁顶点最低点不比关补丁时低 1 mm 以上」所需的最小值。
+  squeeze sigma 0.08 m（最大退回 0.82），straddle1 sigma 0.05 m（最大退回 0.88）。
+- 试过不用的做法（记录在脚本头）：逐顶点退回 + 平滑包络——入地达标但 straddle1 出 8 mm 尖刺；把大腿权重挪到骨盆——臀部大幅偏移、鼓包 60–90 mm。
+- 新开关：`tools/v5/crotchfix-variants.json`（按动作指定补丁变体，优先级在关闭名单之后、全局默认之前），`CROTCHFIX_PATCHES` 增加 `r2s-squeeze` / `r2s-straddle1`，
+  rendererSha256 自动包含新文件。CLI `--crotchfix` 不变（off|r1|r2|default）。
+- forearms-B 尖刺 2.2、t-seated-straddle-ext 尖刺 2.1、h-bridge-march 鼓包 +2.7 mm：在阈值内，收下（表中标「accepted」）。
+- 未验证：只按每 10 帧的采样帧算；未逐帧导出复核，未出图。
