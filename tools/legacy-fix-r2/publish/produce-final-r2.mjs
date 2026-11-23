@@ -35,7 +35,7 @@ if(PLAN.actions.length!==N_PLAN||ACT.counts.total!==N_PLAN)throw Error('PLAN is 
 const IDS=PLAN.actions.map(a=>a.id);
 const FINAL=true,DRY=process.argv.slice(2).includes('--dry-run');
 // RENDER = the publish-tools commit on codex/legacy-fix-r2-publish (its render content = the int sample card's RENDER 26ebc791)
-const RENDER='__RENDER__',RS=RENDER.slice(0,7);
+const RENDER='db7454de2825ddf849d9cf768fe0d673c0aa0374',RS=RENDER.slice(0,7);
 const INT_RENDER='26ebc79161f295e2fb81c9000247245d24526765';   // int sample card (tools/legacy-fix-r2/produce-r2-int.mjs) render content
 // paths that may differ from RENDER (none of them is read by a renderer): the publish tools / card only
 const RENDER_EXCLUDE=['tools/legacy-fix-r2/publish'];
