@@ -1,4 +1,4 @@
-// r2-v24（旧动作修复 r2：r2-v23 + 137 个动作换片，文字/语音不变）SDK 预检。照抄 tools/legacy-fix-publish/lfx_preflight_test.dart（r2-v23），
+// r2-v24（旧动作修复 r2：r2-v23 + 139 个动作换片，文字/语音不变）SDK 预检。照抄 tools/legacy-fix-publish/lfx_preflight_test.dart（r2-v23），
 // 复制到 ugk-3d-pose-sdk 的 packages/ugk_trainer_runtime/test/ 下运行：
 //
 //   本地（上传前，fake http 读本地目录文件，线上指针不读不写；plans 等名单外的地址一律不给，SDK 1.0.2 的 plans 更新失败只记事件，不影响目录）：
@@ -10,12 +10,12 @@
 //
 // 两种模式都：把 r2-v23 注入为本地当前版 → PoseHubCatalogUpdater.checkNow() 必须 updated → 读回缓存的新目录：
 //   - pack = r2-v24（LPF_EXPECT_PACK 可改），285 个动作，顺序与 r2-v23 相同；
-//   - 不在名单的 148 个动作 raw JSON 与 r2-v23 逐字段相同（untouchedFieldDiff = 0，含媒体、语音）；
-//   - 名单 137 个：SDK 解析出的 video/cover/thumbnail 都在 media/<id>/r2-v24/ 下（changedMediaFiles = 411）；
+//   - 不在名单的 146 个动作 raw JSON 与 r2-v23 逐字段相同（untouchedFieldDiff = 0，含媒体、语音）；
+//   - 名单 139 个：SDK 解析出的 video/cover/thumbnail 都在 media/<id>/r2-v24/ 下（changedMediaFiles = 417）；
 //     除换片字段（files/source/mediaRevision/revision/repairReason）和 fixed 89 个的配方/节奏字段外与 r2-v23 相同（语音、voiceGuide、文字都不变）；
 //   - 每个动作 voiceGuide 可解析，讲解句中英都有 voice.files 且文字一致（missingClips = 0、textMismatch = 0），
 //     讲解句总数 = LPF_EXPECT_SENTENCES（默认 576 = r2-v23 原数，没有文字改动）；
-//   - 目录 + semantic catalog 用 SDK 的 fromBytes 严格校验（定义字段逐字一致）并能转成 AI catalog，137 个都在。
+//   - 目录 + semantic catalog 用 SDK 的 fromBytes 严格校验（定义字段逐字一致）并能转成 AI catalog，139 个都在。
 // 结果打印一行：LFX2_PREFLIGHT {json}；不通过时测试失败。
 import 'dart:convert';
 import 'dart:io';

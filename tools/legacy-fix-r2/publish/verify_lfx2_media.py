@@ -4,9 +4,9 @@
 
   # 干跑：只做目录结构核对（不读成片、不联网），干跑目录用 catalog.draft.json：
   python tools/legacy-fix-r2/publish/verify_lfx2_media.py --dry-run <out>/catalog.draft.json
-  # 上传前，本地文件（411 个成片）字节数与 SHA-256 对目录：
+  # 上传前，本地文件（417 个成片）字节数与 SHA-256 对目录：
   python tools/legacy-fix-r2/publish/verify_lfx2_media.py local  <out>/catalog.json --media-root <导出目录>
-  # 上传前，确认要上传的对象键在线上都还不存在（只追加，不覆盖）：
+  # 上传前，确认要上传的对象键在线上都还不存在（只追加，不覆盖）；同目录 report.json 必须有 build --release 写的放行记录（D 步后停顿点），没有就拒绝：
   python tools/legacy-fix-r2/publish/verify_lfx2_media.py absent <out>/catalog.json --plan <out>/plan.json
   # 上传后，公网 CDN 回读（新对象全部 + pack/r2-v24 目录 4 个文件 + 抽查 6 个未改动作 18 个旧成片 + 被换掉的 1 个动作在 r2-v23 的 3 个旧片没被动过）：
   python tools/legacy-fix-r2/publish/verify_lfx2_media.py online <out>/catalog.json --plan <out>/plan.json
@@ -16,7 +16,7 @@
   python tools/legacy-fix-r2/publish/verify_lfx2_media.py channels <out>/catalog.json --before <切之前存的 channels-before.json>
 串行、每个间隔 0.2 秒；HTTP 429/5xx、网络错误、以及读正文时的 IncompleteRead / 连接被重置 / 超时 / 字节数与 Content-Length 不符，
 都按同一规则退避 2/4/8/16/32/60 秒重试（同 r2-v23）。
-每种模式都先做结构核对：pack = r2-v24、285 个动作、不在名单的 148 个与 r2-v23 基线逐字节相同、名单 137 个的成片都是 r2-v24 新键、
+每种模式都先做结构核对：pack = r2-v24、285 个动作、不在名单的 146 个与 r2-v23 基线逐字节相同、名单 139 个的成片都是 r2-v24 新键、
 语音与 voiceGuide 不变（本次没有文字改动）、voiceCommon 不变。
 最后一行打印 JSON：{"ok","mode","checked","failed","problemCount","problems":[前 30 条]}。全部通过退出码 0，否则 1。
 """
@@ -159,6 +159,11 @@ def main():
             if prefix + f["path"] not in want: problems.append(f"plan.json 缺 {prefix + f['path']}")
         if len(plan) != len(files) + 4: problems.append(f"plan.json {len(plan)} 条 ≠ 新对象 {len(files)} + 目录 4")
         if mode == "absent":
+            rp = os.path.join(os.path.dirname(os.path.abspath(a.catalog)), "report.json")
+            rel = (json.load(open(rp, encoding="utf-8")).get("release") if os.path.isfile(rp) else None) or {}
+            if not (rel.get("text") or "").strip():
+                problems.append("report.json 没有放行记录（D 步后停顿点：hark-sk 放行后用 build --release 重新生成），不上传")
+                plan = []
             for e in plan:
                 st, _, err = fetch(ORIGIN + e["objectKey"], "HEAD"); time.sleep(a.interval)
                 ok = st == 404

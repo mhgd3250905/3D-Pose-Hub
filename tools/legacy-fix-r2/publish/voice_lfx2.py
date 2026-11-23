@@ -4,7 +4,7 @@
 
   python tools/legacy-fix-r2/publish/voice_lfx2.py --dry-run
 
-对名单 137 个动作逐个核对 base-r2-v23 目录：
+对名单 139 个动作逐个核对 base-r2-v23 目录：
   1. 讲解句（动作名、开组要领、三句相位、voiceGuide 自写句，中英）与该动作 voice.files 里录音的文字逐字相同（textMismatch = 0、missingClips = 0）。
      build_r2_v24.py 不改目录文字、voice、voiceGuide（逐字段核对），所以 r2-v24 里这些句子与录音仍一致 → 不需要新语音（clips = 0）。
   2. r2 配方里新改的文字字段（nameZh / nameEn 等，与线上 r2-v23 配方不同）又与目录不同的，列在 recipeTextDiff（只报告；目录文字来自 v3-text 文字稿，配方文字不进目录）。

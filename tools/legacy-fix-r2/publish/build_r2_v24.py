@@ -2,24 +2,25 @@
 """旧动作修复 r2 正式发布：r2-v23 → r2-v24（hark-sk 2026-11-23 21:50 派单：只做准备；正式渲染、上传、发 pack、切指针都等开哥批准）。
 照抄 tools/legacy-fix-publish/build_r2_v23.py（r1 的 r2-v22 → r2-v23）的做法与核对，换成 r2 名单。
 
-r2-v24 = 线上 r2-v23（285 个动作；dev/beta/stable 当前都指向它）为基线，只换 tools/legacy-fix-r2/publish/actions-r2.json 的 137 个动作：
-  - 137 个（fixed 89 + crotchOnly 48）：files.video/cover/thumbnail 换成本次正式渲染（生产渲染器 V5 / V5r2，裆部补丁按渲染器默认解析）导出的新成片，
+r2-v24 = 线上 r2-v23（285 个动作；dev/beta/stable 当前都指向它）为基线，只换 tools/legacy-fix-r2/publish/actions-r2.json 的 139 个动作：
+  - 139 个（fixed 89 + crotchOnly 50；crotchOnly 含 hark-sk 22:15 加的 erectors-B 关补丁、t-seated-straddle-lift-1leg r2s-straddle1）：files.video/cover/thumbnail 换成本次正式渲染（生产渲染器 V5 / V5r2，裆部补丁按渲染器默认解析）导出的新成片，
     新对象键 media/<id>/r2-v24/<id>.{rgb-alpha.mp4,cover.alpha.webp,thumbnail.alpha.webp}（只追加，不覆盖旧片）；
     随之只改媒体出处字段 source / mediaRevision / revision / repairReason。
   - fixed 89 个另改：recipe（指向 catalog/production/legacy-fix-r2/recipes）、sourceRevision、latestOverrides、rhythm（fps/帧数/时长/封面帧取新母帧）、
-    trainingSemantics.evidence 里的配方条目。crotchOnly 48 个配方不变，rhythm 必须与 r2-v23 相同（只换裆部权重，不改动作）。
+    trainingSemantics.evidence 里的配方条目。crotchOnly 50 个配方不变，rhythm 必须与 r2-v23 相同（只换裆部权重，不改动作）。
   - 没有文字改动：r2 没有文字稿目录（catalog/production/legacy-fix-r2/text 不存在），目录文字、voiceGuide、语音一律原样；
     配方里的 nameZh（如 h-band-biceps-curl 去掉「（带握柄）」）不进目录（目录文字来自 v3-text，r2-v23 里早已是「站姿踩带弹力带弯举」），见 voice_lfx2.py。
-  - 其余 148 个动作、voiceCommon、taxonomy、状态标志（reviewed/releaseEligible/state/status…）逐字节不变（脚本逐个核对，任何别的改动都算问题）。
+  - 其余 146 个动作、voiceCommon、taxonomy、状态标志（reviewed/releaseEligible/state/status…）逐字节不变（脚本逐个核对，任何别的改动都算问题）。
   - 只生成 channels/dev.json（= 线上 dev 指针原样，只换 pack/catalog/catalog_sha256/catalog_bytes/published_at；min_sdk、plans 等其他键原样）
     和 channels/dev.rollback.json（= 线上 dev 指针原字节，回滚用）。不生成 beta/stable。plan.json 里没有任何 pack/channels/ 键。
 
   # 干跑（沙箱/渲染机都可以，没有成片）：
   python tools/legacy-fix-r2/publish/build_r2_v24.py --dry-run --out <dir> --source-commit <40 位>
-  # 定稿（渲染机）：
+  # 定稿（渲染机；D 步后停顿点：hark-sk 在话题里回复放行后才跑，--release 必填，写进 report.json 的 release，
+  #  verify absent 没有它就拒绝 → 没放行就生成不出可上传的清单）：
   python tools/legacy-fix-r2/publish/build_r2_v24.py --out F:/PoseHub-v3/app-pack/r2-v24 --source-commit <40 位> \
-      --render-root <正式渲染目录> --media-root F:/PoseHub-v3/app-pack/r2-v24
-定稿写 catalog.json、catalog/catalog.json、report.json、media-receipts.json、plan.json（上传清单：411 个成片 + 最后 4 个目录文件）、
+      --render-root <正式渲染目录> --media-root F:/PoseHub-v3/app-pack/r2-v24 --release "<hark-sk 放行回复的时间与原文>"
+定稿写 catalog.json、catalog/catalog.json、report.json、media-receipts.json、plan.json（上传清单：417 个成片 + 最后 4 个目录文件）、
 channels/dev.json、channels/dev.rollback.json。有问题列出并拒绝写目录（退出码 1）。最后一行打印 JSON（ok、problemCount 等）。
 """
 import argparse, copy, hashlib, json, os, subprocess, sys
@@ -41,7 +42,7 @@ SRC_DEV_SHA = "607fe216c277f5edd1ef349f48ae75c265ae70b85feaa14c03256d955345e5bd"
 RENDER_BRANCH = "codex/legacy-fix-r2-publish"
 PRODUCE = "tools/legacy-fix-r2/publish/produce-final-r2.mjs"   # RENDER 常量只写在这里，build 从 HEAD blob 读
 SKIN = "v5-toon"
-N_ACTIONS, N_PLAN = 285, 137
+N_ACTIONS, N_PLAN = 285, 139
 KINDS = {"video": "rgb-alpha.mp4", "cover": "cover.alpha.webp", "thumbnail": "thumbnail.alpha.webp"}
 CTYPE = {"video": "video/mp4", "cover": "image/webp", "thumbnail": "image/webp"}
 FLAGS = ("reviewed", "userAccepted", "releaseEligible", "state", "status", "availableForTraining", "availableForApp", "trainingDefinitionComplete")
@@ -57,7 +58,8 @@ FILE_KEYS_CHANGED = ("path", "assetName", "downloadUrl", "bytes", "sha256", "wid
 TOP_CHANGED = ("pack", "id", "sourceCommit", "previousPack", "mediaDistribution", "sourceRuns", "semanticCatalog", "actions", "latestOverrides")
 MD_CHANGED = ("version", "note", "mediaFiles", "mediaBytes", "voiceFiles", "voiceBytes")
 REPAIR = ("旧动作修复 r2（V5 v5-toon 正式重渲，r2 目录配方 + 裆部补丁按渲染器默认；渲染内容 {rs}；r2-v24 发布）")
-REPAIR_CF = ("旧动作修复 r2 裆部补丁默认开（同一配方 V5 v5-toon 重渲，只换裆部蒙皮权重 {cf}；渲染内容 {rs}；r2-v24 发布）")
+REPAIR_CF = ("旧动作修复 r2 裆部补丁{how}（同一配方 V5 v5-toon 重渲，只换裆部蒙皮权重 {cf}；渲染内容 {rs}；r2-v24 发布）")
+CF_HOW = {"default": "默认开", "off-list": "按动作关", "variant-list": "按动作变体", "recipe": "按配方"}
 
 
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -111,8 +113,12 @@ def main():
     ap.add_argument("--render-root"); ap.add_argument("--media-root")
     ap.add_argument("--published-at", type=published_at, default=default_published_at())
     ap.add_argument("--dry-run", "--draft", dest="draft", action="store_true")
+    ap.add_argument("--release", help="定稿必填：hark-sk 看过 D 步总览后在话题里放行的回复（时间 + 原文）。写进 report.json 的 release")
     a = ap.parse_args()
     if not a.draft and not (a.render_root and a.media_root): raise SystemExit("定稿需要 --render-root --media-root")
+    if not a.draft and not (a.release or "").strip():
+        print(json.dumps({"ok": False, "error": "D 步后停顿点：没有 --release（hark-sk 看过总览、在话题里回复放行后，把放行回复的时间与原文填进 --release 再跑）；未写任何文件",
+                          "awaitingRelease": True}, ensure_ascii=False)); sys.exit(2)
     if len(a.source_commit) != 40: raise SystemExit("--source-commit 要 40 位完整提交号")
     os.chdir(ROOT)
     raw, sraw, devraw = blob(os.path.join(SRC, "catalog.json")), blob(os.path.join(SRC, "catalog", "catalog.json")), blob(os.path.join(SRC, "dev-pointer.json"))
@@ -215,7 +221,7 @@ def main():
                          "spec": {"path": spec, "sha256": sha_lf(spec)} if is_fixed else old["source"]["spec"],
                          "mediaSet": os.path.basename(os.path.normpath(a.render_root)) if a.render_root else "pending-render", "model": model_s}
         act["mediaRevision"] = PACK; act["revision"] = f"{i}-{PACK}"
-        act["repairReason"] = (REPAIR if is_fixed else REPAIR_CF).format(rs=RS, cf=cfname)
+        act["repairReason"] = (REPAIR if is_fixed else REPAIR_CF).format(rs=RS, cf=cfname, how=CF_HOW.get(ent_a["crotchFix"]["by"], ent_a["crotchFix"]["by"]))
         if is_fixed:
             stat["fixed"] += 1
             old_rp = old["recipe"]["path"]
@@ -230,7 +236,7 @@ def main():
             stat["crotchOnly"] += 1
         stat["actions"] += 1
 
-    # ---- 逐个核对：148 个不动；137 个只改允许的字段
+    # ---- 逐个核对：146 个不动；139 个只改允许的字段
     for x, y in zip(cat["actions"], before["actions"]):
         i = y["id"]
         if x["id"] != i: problems.append(f"动作顺序变了 {x['id']} ≠ {i}"); continue
@@ -278,11 +284,11 @@ def main():
     md.update({"mediaFiles": sum(len(x["files"]) for x in cat["actions"]),
                "mediaBytes": sum(f["bytes"] or 0 for x in cat["actions"] for f in x["files"].values()),
                "voiceFiles": len(allv), "voiceBytes": sum(f["bytes"] or 0 for f in allv), "version": f"posehub-app-pack-{PACK}",
-               "note": f"{PACK}：{PREV} 为基线，旧动作修复 r2 重渲 {N_PLAN} 个动作（r2 目录配方 {len(fixed)} + 只靠裆部补丁默认开 {len(cfo)}；成片 media/<id>/{PACK}/），"
+               "note": f"{PACK}：{PREV} 为基线，旧动作修复 r2 重渲 {N_PLAN} 个动作（r2 目录配方 {len(fixed)} + 只靠裆部补丁 {len(cfo)}（默认开 / 按动作关 / 变体）；成片 media/<id>/{PACK}/），"
                        f"文字、语音不变；其余 {N_ACTIONS - N_PLAN} 个动作、共用词原样沿用 {PREV}。只切 dev 渠道"})
     cat["sourceRuns"] = cat["sourceRuns"] + [{"batch": os.path.basename(os.path.normpath(a.render_root)) if a.render_root else "pending-render",
                                               "commit": RENDER_COMMIT, "selectedActions": stat["actions"],
-                                              "replaces": f"{PREV} media of {N_PLAN} legacy-fix-r2 actions (V5 toon; {len(fixed)} r2 recipes + {len(cfo)} crotch patch by renderer default)"}]
+                                              "replaces": f"{PREV} media of {N_PLAN} legacy-fix-r2 actions (V5 toon; {len(fixed)} r2 recipes + {len(cfo)} crotch patch only, resolved by the renderer: default / per-action off / variant)"}]
     cat["pack"], cat["id"], cat["sourceCommit"], cat["previousPack"] = PACK, f"app-pack-{PACK}", a.source_commit, PREV
     sem["source"].update({"pack": PACK, "previousPack": PREV, "commit": a.source_commit})
     sem["generatedAt"] = a.published_at
@@ -304,7 +310,8 @@ def main():
               "skin": SKIN, "crotchfix": plan_a["counts"]["crotchFix"], "mediaPrefix": prefix, "catalogPrefix": f"pack/{PACK}/", "sourceCommit": a.source_commit,
               "actions": len(cat["actions"]), "replaced": plan_a["renderOrder"], "untouched": stat["untouched"], "stats": stat,
               "minSdk": dev0.get("min_sdk"), "notes": notes, "problems": problems,
-              "channelsGenerated": ["channels/dev.json"], "betaStableUntouched": True}
+              "channelsGenerated": ["channels/dev.json"], "betaStableUntouched": True,
+              "release": None if a.draft else {"by": "hark-sk", "text": a.release.strip(), "gate": "D 步后停顿点（总览 qa/legacy-fix-r2-publish）"}}
     os.makedirs(os.path.join(a.out, "catalog"), exist_ok=True)
     if a.draft:
         cb = dump(cat); open(os.path.join(a.out, "catalog.draft.json"), "wb").write(cb)
@@ -341,7 +348,7 @@ def main():
     for e in plan:
         if e["objectKey"].startswith("pack/channels/"): raise SystemExit("plan.json 里出现了渠道指针（不允许；dev 指针在 G 步单独写）")
     open(os.path.join(a.out, "plan.json"), "wb").write(dump(plan))
-    print(json.dumps({"ok": True, "problemCount": 0, "catalog": report["catalog"], "semantic": report["semantic"], "uploadFiles": len(plan),
+    print(json.dumps({"ok": True, "problemCount": 0, "release": report["release"], "catalog": report["catalog"], "semantic": report["semantic"], "uploadFiles": len(plan),
                       "mediaFiles": stat["mediaFiles"], "voiceFiles": 0, "untouched": stat["untouched"],
                       "pointer": ptr}, ensure_ascii=False))
 

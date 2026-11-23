@@ -1,6 +1,6 @@
 {
  "format": "legacy-fix-r2-publish-actions@1",
- "note": "旧动作修复 r2 正式发布（r2-v24）名单：CLOSEOUT-r2.md §5 里「已修并有样片」「已修无样片」涉及的动作。fixed = 有 r2 目录配方；crotchOnly = 只靠裆部补丁默认开（配方 = 线上 r2-v23 同一配方）。每个动作用 renderer 字段的生产渲染器、不传 --crotchfix（渲染器按 tools/v5/crotchfix-default.mjs 解析，crotchFix 字段是预期结果）。其余动作不渲染、目录逐字节沿用 r2-v23。由 mk_actions.py 生成。",
+ "note": "旧动作修复 r2 正式发布（r2-v24）名单：CLOSEOUT-r2.md §5 里「已修并有样片」「已修无样片」涉及的动作。fixed = 有 r2 目录配方；crotchOnly = 只靠裆部补丁（默认开 / 按动作关 / 变体；配方 = 线上 r2-v23 同一配方）。另加 erectors-B（关补丁）、t-seated-straddle-lift-1leg（r2s-straddle1）两个（hark-sk 2026-11-23 22:15，listedBy）。每个动作用 renderer 字段的生产渲染器、不传 --crotchfix（渲染器按 tools/v5/crotchfix-default.mjs 解析，crotchFix 字段是预期结果）。其余动作不渲染、目录逐字节沿用 r2-v23。由 mk_actions.py 生成。",
  "source": {
   "closeout": "tools/legacy-fix-r2/CLOSEOUT-r2.md",
   "closeoutBlob": "d2fa46510e1adda9ac82aec0bf18ee11661e364c",
@@ -8,16 +8,20 @@
   "baseCatalogSha256": "2d917caf4bdd4db33162ece69aceb238be311eaa27b851afba3b4a2e3db51b6d"
  },
  "counts": {
-  "total": 137,
+  "total": 139,
   "fixed": 89,
-  "crotchOnly": 48,
-  "withSample": 44,
-  "untouched": 148,
+  "crotchOnly": 50,
+  "withSample": 46,
+  "closeout": 137,
+  "extra": 2,
+  "untouched": 146,
   "actions": 285,
   "rendererV5R2": 14,
   "crotchFix": {
    "r2": 136,
-   "r2s-squeeze": 1
+   "off": 1,
+   "r2s-squeeze": 1,
+   "r2s-straddle1": 1
   }
  },
  "r2RecipesNotListed": {
@@ -115,6 +119,7 @@
   "t-vsit",
   "triceps-B",
   "triceps-C",
+  "erectors-B",
   "erectors-C",
   "h-band-hip-ir",
   "h-bear-plank",
@@ -155,6 +160,7 @@
   "t-pike-hold",
   "t-seated-forearm-rotation",
   "t-seated-shoulder-ext-slide",
+  "t-seated-straddle-lift-1leg",
   "t-self-resisted-wrist-extension",
   "t-self-resisted-wrist-flexion",
   "t-straddle-active-lift",
@@ -168,6 +174,7 @@
   {
    "id": "abs-B",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -209,6 +216,7 @@
   {
    "id": "abs-C",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片",
     "已修无样片"
@@ -251,6 +259,7 @@
   {
    "id": "chest-B",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -282,6 +291,7 @@
   {
    "id": "chest-C",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -312,6 +322,7 @@
   {
    "id": "deltoids-B",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -340,8 +351,43 @@
    "sample": null
   },
   {
+   "id": "erectors-B",
+   "kind": "crotchOnly",
+   "listedBy": "hark-sk 2026-11-23 22:15",
+   "listedWhy": "裆部补丁按动作关（crotchfix-off.json）：开 r2 鼓包 10.2 → 14.2 mm，关后 10.2 mm",
+   "closeout": [],
+   "findings": [],
+   "findingClasses": [],
+   "recipe": "catalog/production/legacy-fix-r1/recipes/erectors-B.json",
+   "recipeSha256": "3243731a967dc62d4785789ff4d1979277ff76c1a0b391353dd3e817dbd1b3b3",
+   "spec": "drill-anim/specs/erectors-B-lfx2.js",
+   "specSha256Lf": "60254c7b1d9034de550e09c552b933099f34aefc64788f36db268174c57ce24d",
+   "liveRecipe": "catalog/production/legacy-fix-r1/recipes/erectors-B.json",
+   "liveRecipeSha256": "3243731a967dc62d4785789ff4d1979277ff76c1a0b391353dd3e817dbd1b3b3",
+   "liveSpec": "drill-anim/specs/erectors-B-lfx2.js",
+   "liveMediaRevision": "r2-v23",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 int",
+   "crotchFix": {
+    "version": false,
+    "by": "off-list",
+    "patch": null,
+    "patchSha256": null
+   },
+   "sample": {
+    "card": "int",
+    "script": "tools/legacy-fix-r2/produce-r2-int.mjs",
+    "render": "26ebc79161f295e2fb81c9000247245d24526765",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r1/recipes/erectors-B.json",
+    "specBlob": "96168fec2dee835b0427f83d6c5984bf9075bc14"
+   }
+  },
+  {
    "id": "erectors-C",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -372,6 +418,7 @@
   {
    "id": "forearms-A",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -404,6 +451,7 @@
   {
    "id": "forearms-B",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -447,6 +495,7 @@
   {
    "id": "forearms-C",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -485,6 +534,7 @@
   {
    "id": "glute-max-C",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -525,6 +575,7 @@
   {
    "id": "h-band-biceps-curl",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -564,6 +615,7 @@
   {
    "id": "h-band-chest-fly",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -595,6 +647,7 @@
   {
    "id": "h-band-face-pull",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -634,6 +687,7 @@
   {
    "id": "h-band-hip-ir",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -664,6 +718,7 @@
   {
    "id": "h-band-leg-out",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -702,6 +757,7 @@
   {
    "id": "h-band-pallof",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -741,6 +797,7 @@
   {
    "id": "h-band-pull-apart",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -780,6 +837,7 @@
   {
    "id": "h-band-row",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -821,6 +879,7 @@
   {
    "id": "h-band-shoulder-ir",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -852,6 +911,7 @@
   {
    "id": "h-band-stepout",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -883,6 +943,7 @@
   {
    "id": "h-band-triceps-pressdown",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -914,6 +975,7 @@
   {
    "id": "h-bear-plank",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -944,6 +1006,7 @@
   {
    "id": "h-bent-knee-calf-raise",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -974,6 +1037,7 @@
   {
    "id": "h-biceps-self",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -1012,6 +1076,7 @@
   {
    "id": "h-bilateral-farmer-hold-native",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -1053,6 +1118,7 @@
   {
    "id": "h-bilateral-upper-back-hug",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -1092,6 +1158,7 @@
   {
    "id": "h-catcow-quad",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1122,6 +1189,7 @@
   {
    "id": "h-chair-elbow-triceps-stretch",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1152,6 +1220,7 @@
   {
    "id": "h-chair-lat",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1182,6 +1251,7 @@
   {
    "id": "h-chair-single-leg-hip-thrust",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1212,6 +1282,7 @@
   {
    "id": "h-chair-sit-to-stand",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1242,6 +1313,7 @@
   {
    "id": "h-chair-step-up",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -1280,6 +1352,7 @@
   {
    "id": "h-chair-tspine",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1310,6 +1383,7 @@
   {
    "id": "h-close-stance-forward-fold-native",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1340,6 +1414,7 @@
   {
    "id": "h-db-calf-raise",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1371,6 +1446,7 @@
   {
    "id": "h-db-curl",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -1412,6 +1488,7 @@
   {
    "id": "h-db-floor-fly",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1443,6 +1520,7 @@
   {
    "id": "h-db-floor-press",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1474,6 +1552,7 @@
   {
    "id": "h-db-front-raise",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1505,6 +1584,7 @@
   {
    "id": "h-db-hammer-curl",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1536,6 +1616,7 @@
   {
    "id": "h-db-kickback",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1569,6 +1650,7 @@
   {
    "id": "h-db-lateral",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1600,6 +1682,7 @@
   {
    "id": "h-db-overhead-triceps-extension",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1631,6 +1714,7 @@
   {
    "id": "h-db-press",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1662,6 +1746,7 @@
   {
    "id": "h-db-rdl",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1695,6 +1780,7 @@
   {
    "id": "h-db-reverse-curl",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1726,6 +1812,7 @@
   {
    "id": "h-db-reverse-fly",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1759,6 +1846,7 @@
   {
    "id": "h-db-row",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -1800,6 +1888,7 @@
   {
    "id": "h-db-split-squat",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1831,6 +1920,7 @@
   {
    "id": "h-db-supported-calf-raise",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1862,6 +1952,7 @@
   {
    "id": "h-db-zottman-curl",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1893,6 +1984,7 @@
   {
    "id": "h-dd-shoulder",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -1923,6 +2015,7 @@
   {
    "id": "h-fixed-bar-vertical-pull",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -1966,6 +2059,7 @@
   {
    "id": "h-goblet-squat",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -2007,6 +2101,7 @@
   {
    "id": "h-good-morning",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -2037,6 +2132,7 @@
   {
    "id": "h-half-kneeling-quad-stretch",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -2068,6 +2164,7 @@
   {
    "id": "h-hip-gate",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -2100,6 +2197,7 @@
   {
    "id": "h-kb-swing",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -2131,6 +2229,7 @@
   {
    "id": "h-knee-hug",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -2171,6 +2270,7 @@
   {
    "id": "h-kneeling-thread-needle",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -2201,6 +2301,7 @@
   {
    "id": "h-open-book",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -2231,6 +2332,7 @@
   {
    "id": "h-overhead-triceps-stretch",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -2261,6 +2363,7 @@
   {
    "id": "h-pike-pushup",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -2291,6 +2394,7 @@
   {
    "id": "h-pike-scapular-elevation",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -2332,6 +2436,7 @@
   {
    "id": "h-quadruped-open",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -2362,6 +2467,7 @@
   {
    "id": "h-quadruped-rockback",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -2392,6 +2498,7 @@
   {
    "id": "h-reverse-crunch",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -2422,6 +2529,7 @@
   {
    "id": "h-straight-arm-hang-native",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -2465,6 +2573,7 @@
   {
    "id": "h-suitcase-hold",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -2496,6 +2605,7 @@
   {
    "id": "h-suitcase-march",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -2527,6 +2637,7 @@
   {
    "id": "h-sumo-pry",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -2566,6 +2677,7 @@
   {
    "id": "h-supine-bilateral-leg-raise",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -2596,6 +2708,7 @@
   {
    "id": "h-supine-twist",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -2626,6 +2739,7 @@
   {
    "id": "h-tabletop",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -2656,6 +2770,7 @@
   {
    "id": "h-towel-behind",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -2695,6 +2810,7 @@
   {
    "id": "h-towel-pass",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -2734,6 +2850,7 @@
   {
    "id": "h-towel-pulldown",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -2773,6 +2890,7 @@
   {
    "id": "hip-abductors-C",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -2804,6 +2922,7 @@
   {
    "id": "hip-flexors-A",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -2834,6 +2953,7 @@
   {
    "id": "hip-flexors-C",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -2864,6 +2984,7 @@
   {
    "id": "lats-B",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -2905,6 +3026,7 @@
   {
    "id": "lats-C",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -2938,6 +3060,7 @@
   {
    "id": "n-pelvis-circle",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -2976,6 +3099,7 @@
   {
    "id": "n-seated-knee-lift",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3006,6 +3130,7 @@
   {
    "id": "n-seated-squeeze",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3046,6 +3171,7 @@
   {
    "id": "n-slider-lateral",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3077,6 +3203,7 @@
   {
    "id": "n-squat-shift",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -3116,6 +3243,7 @@
   {
    "id": "n-thomas-test",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -3154,6 +3282,7 @@
   {
    "id": "n-wide-fold",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -3194,6 +3323,7 @@
   {
    "id": "n-windshield",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3224,6 +3354,7 @@
   {
    "id": "o-chair-knee-extension",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3254,6 +3385,7 @@
   {
    "id": "o-seated-calf-raise",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3284,6 +3416,7 @@
   {
    "id": "o-seated-catcow",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3314,6 +3447,7 @@
   {
    "id": "o-seated-fig4",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3344,6 +3478,7 @@
   {
    "id": "o-seated-ham",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -3384,6 +3519,7 @@
   {
    "id": "o-seated-hip-er",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3414,6 +3550,7 @@
   {
    "id": "o-seated-sidebend",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3444,6 +3581,7 @@
   {
    "id": "o-stand-quad",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -3484,6 +3622,7 @@
   {
    "id": "o-stand-sidebend",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3514,6 +3653,7 @@
   {
    "id": "o-supported-hip-airplane",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3544,6 +3684,7 @@
   {
    "id": "o-supported-single-leg-rdl",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3574,6 +3715,7 @@
   {
    "id": "o-wall-hip-hinge-stretch",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3604,6 +3746,7 @@
   {
    "id": "obliques-B",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3635,6 +3778,7 @@
   {
    "id": "obliques-C",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3666,6 +3810,7 @@
   {
    "id": "quadriceps-C",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -3706,6 +3851,7 @@
   {
    "id": "rotator-cuff-B",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3737,6 +3883,7 @@
   {
    "id": "rotator-cuff-C",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3768,6 +3915,7 @@
   {
    "id": "s-figure4",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -3808,6 +3956,7 @@
   {
    "id": "s-lizard",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3838,6 +3987,7 @@
   {
    "id": "s-seated-fold",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -3879,6 +4029,7 @@
   {
    "id": "scapular-B",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3912,6 +4063,7 @@
   {
    "id": "serratus-C",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3945,6 +4097,7 @@
   {
    "id": "t-elevated-pike-hold",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -3975,6 +4128,7 @@
   {
    "id": "t-floor-tuck-hold",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -4013,6 +4167,7 @@
   {
    "id": "t-frog-stand",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -4054,6 +4209,7 @@
   {
    "id": "t-hanging-leg-raise",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -4095,6 +4251,7 @@
   {
    "id": "t-kneeling-wrist-flexor-stretch",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -4125,6 +4282,7 @@
   {
    "id": "t-lsit-open-close",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -4158,6 +4316,7 @@
   {
    "id": "t-lsit-tuck",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -4189,6 +4348,7 @@
   {
    "id": "t-lsit-vsit-circles",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -4220,6 +4380,7 @@
   {
    "id": "t-lsit-wide",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -4258,6 +4419,7 @@
   {
    "id": "t-pbar-support-swing",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -4289,6 +4451,7 @@
   {
    "id": "t-pike-hold",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -4319,6 +4482,7 @@
   {
    "id": "t-seated-forearm-rotation",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -4349,6 +4513,7 @@
   {
    "id": "t-seated-shoulder-ext-slide",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -4377,8 +4542,43 @@
    "sample": null
   },
   {
+   "id": "t-seated-straddle-lift-1leg",
+   "kind": "crotchOnly",
+   "listedBy": "hark-sk 2026-11-23 22:15",
+   "listedWhy": "裆部补丁变体 r2s-straddle1（crotchfix-variants.json）：鼓包 23.1 → 15.3 mm，臀部入垫 +7.6 → +1.0 mm",
+   "closeout": [],
+   "findings": [],
+   "findingClasses": [],
+   "recipe": "catalog/production/remaining219-r1/recipes/t-seated-straddle-lift-1leg.json",
+   "recipeSha256": "a6251c6eda3863db8d224e92215478f920f9b656c755d31d186fa11f90346e83",
+   "spec": "drill-anim/specs/t-seated-straddle-lift-1leg-r5.js",
+   "specSha256Lf": "ccac2db20cc1b95a4baac2a4f20bc02fa31f5485f84d66c1f9c37c7aa27fd32b",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/t-seated-straddle-lift-1leg.json",
+   "liveRecipeSha256": "a6251c6eda3863db8d224e92215478f920f9b656c755d31d186fa11f90346e83",
+   "liveSpec": "drill-anim/specs/t-seated-straddle-lift-1leg-r5.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 int",
+   "crotchFix": {
+    "version": "r2s-straddle1",
+    "by": "variant-list",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2s-straddle1.weights.json",
+    "patchSha256": "7524efcc492c479e1e15d5c0bbbefcf0d5c01d70bf819df186888369b34a40d2"
+   },
+   "sample": {
+    "card": "int",
+    "script": "tools/legacy-fix-r2/produce-r2-int.mjs",
+    "render": "26ebc79161f295e2fb81c9000247245d24526765",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/remaining219-r1/recipes/t-seated-straddle-lift-1leg.json",
+    "specBlob": "1aae368fdeb47e71b5303782f20c588181318c17"
+   }
+  },
+  {
    "id": "t-self-resisted-wrist-extension",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -4409,6 +4609,7 @@
   {
    "id": "t-self-resisted-wrist-flexion",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -4439,6 +4640,7 @@
   {
    "id": "t-standing-clasp-chest-opener",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -4479,6 +4681,7 @@
   {
    "id": "t-straddle-active-lift",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -4509,6 +4712,7 @@
   {
    "id": "t-supine-straddle-open-close",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -4539,6 +4743,7 @@
   {
    "id": "t-tuck-lsit-hold",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -4569,6 +4774,7 @@
   {
    "id": "t-tuck-planche",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -4599,6 +4805,7 @@
   {
    "id": "t-vsit",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -4639,6 +4846,7 @@
   {
    "id": "t-wide-side-squat-shift",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -4669,6 +4877,7 @@
   {
    "id": "triceps-B",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],
@@ -4704,6 +4913,7 @@
   {
    "id": "triceps-C",
    "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修并有样片"
    ],
@@ -4745,6 +4955,7 @@
   {
    "id": "w-chair-hip-thrust",
    "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
    "closeout": [
     "已修无样片"
    ],

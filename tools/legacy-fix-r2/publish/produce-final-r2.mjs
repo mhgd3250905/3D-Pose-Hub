@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // 旧动作修复 r2 正式渲染（r2-v24 发布用，2026-11-23，分支 codex/legacy-fix-r2-publish；hark-sk 21:50 派单只做准备）。
 // 本文件只做正式渲染（母帧 → compose 成片包），不导出、不上传、不发 pack、不切指针、不合并、不打 tag；唯一的推送是 QA 总览推孤立分支
-// qa/legacy-fix-r2-final。是否开跑由 hark-sk / 开哥决定（卡 tools/legacy-fix-r2/publish/PUBLISH-LFX-R2.md）。
+// qa/legacy-fix-r2-publish（按动作分页，每页最多 24 个：overview-01.jpg…；D 步后停顿点，hark-sk 看过放行才做上传 / 切 dev）。是否开跑由 hark-sk / 开哥决定（卡 tools/legacy-fix-r2/publish/PUBLISH-LFX-R2.md）。
 // copy of tools/legacy-fix-r2/produce-r2-int.mjs（同一套母帧 → compose、续跑、隔离区、超时/卡死判定、清理残留渲染锁、720p 样片、总览、最后一行 JSON）。与 int 卡的不同：
 //   - 名单 = tools/legacy-fix-r2/publish/actions-r2.json 的 renderOrder（CLOSEOUT-r2.md「已修并有样片」「已修无样片」涉及的全部动作，
 //     fixed = r2 目录配方，crotchOnly = 线上 r2-v23 同一配方只靠裆部补丁默认开）。每个动作用名单里的生产渲染器（V5 / V5r2），
-//     不传 --crotchfix：渲染器按 tools/v5/crotchfix-default.mjs 解析（erectors-B 不在名单；n-seated-squeeze 走 r2s-squeeze 变体）。
+//     不传 --crotchfix：渲染器按 tools/v5/crotchfix-default.mjs 解析（n-seated-squeeze 走 r2s-squeeze 变体；hark-sk 22:15 加的
+//     erectors-B 走关补丁 off-list、t-seated-straddle-lift-1leg 走 r2s-straddle1 变体）。
 //   - FINAL = true（正式渲染），不收 --only，默认输出 F:/PoseHub-v3/runs/2026-11-23_legacy-fix-r2-final_<RENDER7>。
 //   - RENDER = 本发布分支上加入发布工具的那个提交（渲染内容 = int 样片卡 RENDER 26ebc791，预检两样都核）；之后只允许改 tools/legacy-fix-r2/publish。
 //   - 预检额外核对：每个配方 HEAD blob SHA = 名单记录；crotchOnly 配方 = 线上 r2-v23 记录的配方 SHA；有样片的动作 spec 与样片卡 RENDER 里的 blob 相同；
@@ -18,7 +19,10 @@
 //       模板见 drill-anim/config.example.json 与 docs/START-HERE.md）
 //   3) Python 3 + numpy + Pillow（compose.py / batch-sheet.py）：python -m pip install numpy pillow
 //   4) ffmpeg 在 PATH 上。
-//   node tools/legacy-fix-r2/publish/produce-final-r2.mjs [--out <run-dir>] [--no-push] [--vite-force] [--dry-run]
+//   node tools/legacy-fix-r2/publish/produce-final-r2.mjs [--out <run-dir>] [--no-push] [--vite-force] [--dry-run] [--overview-only]
+//   --overview-only：不渲染、不起 Vite，只用输出目录里已完成的成片包重出分页总览并推 qa/legacy-fix-r2-publish（总览推送失败 / 要重推时用；加 --no-push 只出图不推）。
+// 分阶段：本脚本 = D 步（渲染 + 总览）。跑完停在「D 步后停顿点」，最后一行 JSON stage = "awaiting-release"；导出、build（--release 必填）、上传、
+// 切 dev 都在 hark-sk 回复放行之后（卡 PUBLISH-LFX-R2.md D′）。
 // Exit: 0 all done (or dry run ok); 1 preflight refused (nothing rendered); 3 some action failed (others done); 4 QA push failed (renders fine).
 // The last stdout line is one JSON whose "report" field is the text to post.
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';
@@ -30,17 +34,18 @@ const V5='tools/v5/render-masters-v5.mjs',V5R2='tools/flare2-moves-r3/v5/render-
 const ACT=JSON.parse(fs.readFileSync(path.join(HERE,'actions-r2.json'),'utf8'));
 const BYID=Object.fromEntries(ACT.actions.map(x=>[x.id,x]));
 const PLAN={actions:ACT.renderOrder.map(id=>{const x=BYID[id];return {id,recipe:x.recipe,spec:x.spec,renderer:x.renderer,kind:x.kind,x};})};
-const N_PLAN=137;
+const N_PLAN=139;
 if(PLAN.actions.length!==N_PLAN||ACT.counts.total!==N_PLAN)throw Error('PLAN is not '+N_PLAN+' actions');
 const IDS=PLAN.actions.map(a=>a.id);
-const FINAL=true,DRY=process.argv.slice(2).includes('--dry-run');
+const FINAL=true,DRY=process.argv.slice(2).includes('--dry-run'),OVERVIEW_ONLY=process.argv.slice(2).includes('--overview-only');
 // RENDER = the publish-tools commit on codex/legacy-fix-r2-publish (its render content = the int sample card's RENDER 26ebc791)
 const RENDER='db7454de2825ddf849d9cf768fe0d673c0aa0374',RS=RENDER.slice(0,7);
 const INT_RENDER='26ebc79161f295e2fb81c9000247245d24526765';   // int sample card (tools/legacy-fix-r2/produce-r2-int.mjs) render content
 // paths that may differ from RENDER (none of them is read by a renderer): the publish tools / card only
 const RENDER_EXCLUDE=['tools/legacy-fix-r2/publish'];
 const INT_EXCLUDE=['tools/legacy-fix-r2','catalog/production/legacy-fix-r2/text'];   // same as the int card's RENDER_EXCLUDE
-const BASE='6914afb9aaead3e5705f6393d1f6d8c46a01ffcd',BS=BASE.slice(0,7),QA_BRANCH='qa/legacy-fix-r2-final';
+const BASE='6914afb9aaead3e5705f6393d1f6d8c46a01ffcd',BS=BASE.slice(0,7),QA_BRANCH='qa/legacy-fix-r2-publish';
+const PAGE=24;   // overview: at most 24 actions per page (overview-01.jpg, overview-02.jpg, …), in render order
 const TOTAL=PLAN.actions.length;
 if(!/^[0-9a-f]{40}$/.test(RENDER))throw Error('RENDER not pinned');
 const DEFAULT_OUT=`F:/PoseHub-v3/runs/2026-11-23_legacy-fix-r2-final_${RS}`;
@@ -62,7 +67,8 @@ const out1=o=>console.log(JSON.stringify(o));
 const args=process.argv.slice(2);const opt=k=>{const i=args.indexOf(k);return i>=0?args[i+1]:undefined;};
 const KIND=FINAL?'正式渲染':'样片';
 const pre=m=>{try{if(typeof LOCK!=="undefined"&&fs.existsSync(LOCK)&&fs.readFileSync(LOCK,"utf8")===String(process.pid))fs.rmSync(LOCK);}catch{}out1({ok:false,preflight:true,error:m,report:`旧动作修复 r2 正式渲染（r2-v24，${N_PLAN} 个） V5 ${KIND}预检未通过，未开始渲染：${m}`});process.exit(1);};
-if(args.some((x,i)=>x.startsWith('--')&&!['--out','--no-push','--vite-force','--dry-run'].includes(x)))pre('用法: node tools/legacy-fix-r2/publish/produce-final-r2.mjs [--out <run-dir>] [--no-push] [--vite-force] [--dry-run]（正式渲染，不收 --only）');
+if(args.some((x,i)=>x.startsWith('--')&&!['--out','--no-push','--vite-force','--dry-run','--overview-only'].includes(x)))pre('用法: node tools/legacy-fix-r2/publish/produce-final-r2.mjs [--out <run-dir>] [--no-push] [--vite-force] [--dry-run] [--overview-only]（正式渲染，不收 --only）');
+if(OVERVIEW_ONLY&&(DRY||args.includes('--vite-force')))pre('--overview-only 不和 --dry-run / --vite-force 一起用');
 const viteForce=args.includes('--vite-force');   // README: after a Vite 504 Outdated Optimize Dep, delete node_modules/.vite and rerun once with this
 const out=path.resolve(opt('--out')??DEFAULT_OUT),noPush=args.includes('--no-push'),only=undefined;
 const PROFILE=path.join(ROOT,'tools/v5/profile-v5.json');
@@ -117,10 +123,11 @@ const PYDEP=(()=>{const r=spawnSync(PY,['-c','import sys,numpy,PIL;print("ok",sy
 if(!PYDEP.ok&&!DRY)pre(`python 依赖不全（${PYDEP.python}：${PYDEP.error}）：compose.py / batch-sheet.py 需要 python 3 + numpy + Pillow，请运行 ${PYDEP.install}（沙箱验证过 numpy 2.5.4、Pillow 13.0.0），或设 $env:PYTHON 指向装好的 python`);
 if(spawnSync('ffmpeg',['-version'],{encoding:'utf8'}).status!==0)pre('PATH 上没有 ffmpeg');
 if(DRY){const cnt=o=>Object.entries(PLAN.actions.reduce((m,a)=>{const k=o(a);m[k]=(m[k]||0)+1;return m;},{})).map(([k,v])=>k+' '+v).join('，');
-  out1({ok:true,dryRun:true,pythonDeps:PYDEP,head,base:BASE,renderCommit:RENDER,intRender:INT_RENDER,out,qaBranch:QA_BRANCH,total:TOTAL,
+  out1({ok:true,dryRun:true,pythonDeps:PYDEP,head,base:BASE,renderCommit:RENDER,intRender:INT_RENDER,out,qaBranch:QA_BRANCH,overviewPages:Math.ceil(TOTAL/PAGE),pageSize:PAGE,total:TOTAL,
   kinds:cnt(a=>a.kind),renderers:cnt(a=>a.renderer),crotchFix:cnt(a=>String(a.crotchFix.version||'off')+'/'+a.crotchFix.by),
   ids:(only?only.split(',').map(i=>PLAN.actions.find(a=>a.id===i)??pre(`未知动作（不在本批 ${TOTAL} 个里）`+i)):PLAN.actions).map(a=>a.id),plan:PLAN.actions.map(a=>({id:a.id,kind:a.kind,recipe:a.recipe,spec:a.spec,renderer:a.renderer,crotchFix:a.crotchFix.version||'off'})),
   report:`旧动作修复 r2 正式渲染（r2-v24）（${RS}）干跑：预检通过，${TOTAL} 个（${cnt(a=>a.kind)}；${cnt(a=>path.basename(a.renderer))}），未渲染${PYDEP.ok?'':'；注意本机 '+PYDEP.python+' 缺 numpy/Pillow，正式运行前先 '+PYDEP.install}`});process.exit(0);}
+if(OVERVIEW_ONLY&&!fs.existsSync(path.join(out,'_run','render.json')))pre('--overview-only：输出目录 '+out+' 还没有正式渲染（先跑 D 步原命令）');
 fs.mkdirSync(out,{recursive:true});
 const LOCK=path.join(out,'_run','LOCK');fs.mkdirSync(path.dirname(LOCK),{recursive:true});
 if(fs.existsSync(LOCK)){const pid=+fs.readFileSync(LOCK,'utf8');let alive=false;try{process.kill(pid,0);alive=true;}catch{}if(alive)pre('另一个旧动作修复 r2 正式渲染正在运行 (PID '+pid+')');}
@@ -136,7 +143,7 @@ const freeGB=()=>{try{const s=fs.statfsSync(out);return +(s.bavail*s.bsize/1e9).
 const doneSizes=Object.values(state.actions).filter(x=>x.status==='done'&&x.bytes).map(x=>x.bytes);
 const avgGB=doneSizes.length?doneSizes.reduce((s,x)=>s+x,0)/doneSizes.length/1e9:null;
 const need=Math.max(15,avgGB?avgGB*list.length*1.5:0);
-const f0=freeGB();if(f0!==null&&f0<need)pre(`磁盘剩余 ${f0} GB，本批至少需要 ${need.toFixed(0)} GB`);
+const f0=freeGB();if(!OVERVIEW_ONLY&&f0!==null&&f0<need)pre(`磁盘剩余 ${f0} GB，本批至少需要 ${need.toFixed(0)} GB`);
 const cfg=JSON.parse(fs.readFileSync(path.join(ROOT,'drill-anim/config.json'),'utf8'));
 const LOG=path.join(out,'_run','progress.log');const log=m=>fs.appendFileSync(LOG,`${now()} ${m}\n`);
 // ---- dev server (started/stopped by PID)
@@ -172,12 +179,13 @@ function quarantine(id,why){const q=path.join(out,'_quarantine',`${id}_${stamp()
   if(moved){fs.writeFileSync(path.join(q,'WHY.txt'),why+'\n');log(`${id} quarantined -> ${q}`);}}
 function dirBytes(d){let n=0;for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);n+=e.isDirectory()?dirBytes(p):fs.statSync(p).size;}return n;}
 // ---- batch
-const label=only?'only':'all';
+const label=OVERVIEW_ONLY?'overview':(only?'only':'all');
 const t0=Date.now();const res={ok:false,head,base:BASE,renderCommit:RENDER,out,batch:label,ids:list.map(a=>a.id),done:[],skipped:[],failed:[],rerendered:[],started:now(),...(FINAL?{final:true}:{})};
 {const fj=path.join(out,'_run','render.json');const prev=fs.existsSync(fj)?JSON.parse(fs.readFileSync(fj,'utf8')):null;
   if(prev&&(prev.renderCommit!==RENDER||!!prev.final!==FINAL))pre('这个输出目录是别的提交或别的模式的渲染：'+prev.renderCommit+(prev.final?' (final)':' (样片)'));
   fs.writeFileSync(fj,JSON.stringify({format:'legacy-fix-r2-final-render@1',renderCommit:RENDER,final:FINAL,heads:[...new Set([...(prev?.heads||[]),head])],firstStarted:prev?.firstStarted||now()},null,1));}
-try{
+if(OVERVIEW_ONLY){log('overview-only: overview pages from finished packages, nothing rendered');res.skipped.push(...list.filter(a=>isDone(a.id)).map(a=>a.id));}
+else try{
   await ensureServer(cfg.app_url);
   for(const a of list){
     const id=a.id;
@@ -212,9 +220,15 @@ try{
 }finally{stopServer();}
 // ---- QA sheet + push
 const qa=path.join(out,'_qa');fs.mkdirSync(qa,{recursive:true});
-const sheetIds=PLAN.actions.filter(a=>isDone(a.id)).map(a=>a.id);
-const sheet=sheetIds.length?spawnSync(PY,[path.join(ROOT,'tools/v5/batch-sheet.py'),'--root',out,'--out',path.join(qa,'overview.jpg'),'--ids',sheetIds.join(',')],{encoding:'utf8'}):{status:1,stderr:'no finished action'};
-if(sheet.status!==0)log('sheet FAILED '+sheet.stderr);
+// overview pages: every planned action in render order (a missing one shows red "FAILED / missing"), PAGE per page
+for(const f of fs.readdirSync(qa))if(/^overview(-\d+)?\.jpg$/.test(f))fs.rmSync(path.join(qa,f));
+const pages=[];
+for(let k=0;k<PLAN.actions.length;k+=PAGE){const ids=PLAN.actions.slice(k,k+PAGE).map(a=>a.id),file=`overview-${String(pages.length+1).padStart(2,'0')}.jpg`;
+  const sh=spawnSync(PY,[path.join(ROOT,'tools/v5/batch-sheet.py'),'--root',out,'--out',path.join(qa,file),'--ids',ids.join(',')],{encoding:'utf8'});
+  if(sh.status!==0)log(`sheet ${file} FAILED `+sh.stderr);
+  pages.push({file,ok:sh.status===0,from:k+1,to:k+ids.length,ids,done:ids.filter(isDone).length});}
+fs.writeFileSync(path.join(qa,'README.md'),`# 旧动作修复 r2 正式渲染总览（r2-v24，RENDER ${RS}）\n\n${TOTAL} 个动作，按渲染顺序，每页最多 ${PAGE} 个；每行 = light start / peak / end + dark cover。\n`+
+  `D 步后停顿点：hark-sk 看过回复放行后才做导出、build --release、上传、切 dev。\n\n`+pages.map(p=>`- [${p.file}](${p.file})：第 ${p.from}–${p.to} 个（完成 ${p.done}/${p.ids.length}）：${p.ids.join('、')}`).join('\n')+'\n');
 const allDone=PLAN.actions.filter(a=>isDone(a.id)).length;
 const mins=Math.round((Date.now()-t0)/60000);
 const secs=Object.values(state.actions).filter(x=>x.status==='done').map(x=>x.seconds);
@@ -230,12 +244,15 @@ if(!noPush){try{
   gq(['add','-A','.']);const tree=gq(['write-tree']);
   const remote=g(['ls-remote','origin','refs/heads/'+QA_BRANCH]).split(/\s+/)[0];
   if(remote)g(['fetch','-q','origin',`+refs/heads/${QA_BRANCH}:refs/remotes/origin/${QA_BRANCH}`]);
-  const c=gq(['commit-tree',tree,...(remote?['-p',remote]:[]),'-m',`qa: legacy-fix-r2 final V5 render of ${RS} for r2-v24 (${res.done.length} done, ${res.failed.length} failed; overview only)`]);
+  const c=gq(['commit-tree',tree,...(remote?['-p',remote]:[]),'-m',`qa: legacy-fix-r2 final V5 render of ${RS} for r2-v24 (${allDone}/${TOTAL} done, ${res.failed.length} failed this run; ${pages.length} overview pages${OVERVIEW_ONLY?', overview-only':''})`]);
   g(['push','origin',`${c}:refs/heads/${QA_BRANCH}`]);pushed=c;
   fs.rmSync(path.join(out,'_run','qa.index'),{force:true});
 }catch(e){pushErr=String(e.message||e).slice(0,300);log('push FAILED '+pushErr);}}
 fs.rmSync(LOCK,{force:true});
 res.ok=res.failed.length===0;res.finished=now();res.minutes=mins;res.allDone=allDone;res.total=TOTAL;res.freeGB=freeGB();res.qaCommit=pushed;
-const url=`https://github.com/mhgd3250905/3D-Pose-Hub/blob/${QA_BRANCH}/overview.jpg`;
-res.report=`旧动作修复 r2 正式渲染（r2-v24）（${RS}）V5 ${KIND}完成：本次 ${list.length} 个，成功 ${res.done.length}${res.rerendered.length?'（其中配方已更新重渲 '+res.rerendered.length+' 个：'+res.rerendered.join('、')+'）':''}，跳过（已做过）${res.skipped.length}，失败 ${res.failed.length}${res.failed.length?'（'+res.failed.join('、')+'）':''}；用时 ${mins} 分钟；累计 ${allDone}/${TOTAL}；${FINAL?'成片包在 '+path.join(out,'packages'):'样片在 '+path.join(out,'samples')}；磁盘剩余 ${res.freeGB} GB。`+(pushed?`总览：${url}`:`总览推送失败：${pushErr??'未推送'}`);
+const urlOf=f=>`https://github.com/mhgd3250905/3D-Pose-Hub/blob/${QA_BRANCH}/${f}`;
+res.overview={branch:QA_BRANCH,index:urlOf('README.md'),pages:pages.map(p=>({file:p.file,url:urlOf(p.file),from:p.from,to:p.to,done:p.done,ok:p.ok}))};
+res.stage=(allDone===TOTAL&&res.failed.length===0)?'awaiting-release':'render-incomplete';
+res.report=`旧动作修复 r2 正式渲染（r2-v24）（${RS}）V5 ${OVERVIEW_ONLY?'总览重出（--overview-only，未渲染）':KIND+'完成'}：本次 ${list.length} 个，成功 ${res.done.length}${res.rerendered.length?'（其中配方已更新重渲 '+res.rerendered.length+' 个：'+res.rerendered.join('、')+'）':''}，跳过（已做过）${res.skipped.length}，失败 ${res.failed.length}${res.failed.length?'（'+res.failed.join('、')+'）':''}；用时 ${mins} 分钟；累计 ${allDone}/${TOTAL}；${FINAL?'成片包在 '+path.join(out,'packages'):'样片在 '+path.join(out,'samples')}；磁盘剩余 ${res.freeGB} GB。`+(pushed?`总览（${pages.length} 页，每页最多 ${PAGE} 个）：${urlOf('README.md')}；`+pages.map(p=>`${p.from}–${p.to} ${urlOf(p.file)}`).join('；'):(noPush&&!pushErr?'总览未推送（--no-push），在 '+qa:`总览推送失败：${pushErr??'未推送'}`))+
+  (res.stage==='awaiting-release'?'。D 步后停顿点：等 hark-sk 看总览回复放行后，才做导出、build --release、上传、切 dev。':'');
 out1(res);process.exit(pushErr?4:(res.ok?0:3));
