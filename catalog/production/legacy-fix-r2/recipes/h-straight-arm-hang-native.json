@@ -1,0 +1,146 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-straight-arm-hang-native",
+  "nameZh": "单杠直臂悬垂保持",
+  "spec": "drill-anim/specs/h-straight-arm-hang-native-lfx2.js",
+  "specSha256Lf": "9db658d57a12f66b5f8edeb5d7f24c068d21afd14bd1b7555e767353d77ef1cc",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "bar-grasp",
+    "right": "bar-grasp"
+  },
+  "camera": {
+    "dir": [
+      0.15,
+      0.08,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm",
+      "pelvis"
+    ],
+    "pad": 0.4,
+    "k": 1.05,
+    "at": 0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static)"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-straight-arm-hang-native.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "fixedBarGrip": {
+    "profile": "fixed-bar-grip-r1",
+    "note": "legacy-fix-r2 b3 (2026-11-23): explicit bars = the drawn pull-up bar (y 2.15, z 0.02, axis X), fists at x +-0.19 (shoulder-width grip; recovered source grip was +-0.33854 and 24 deg off the bar axis), palm side from the recovered source grip.",
+    "bars": {
+      "left": {
+        "bar": [
+          0.19,
+          2.15,
+          0.02
+        ],
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "palm": [
+          0.0,
+          0.33513,
+          -0.94217
+        ]
+      },
+      "right": {
+        "bar": [
+          -0.19,
+          2.15,
+          0.02
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "palm": [
+          0.0,
+          0.33513,
+          -0.94217
+        ]
+      }
+    }
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-straight-arm-hang-native.json",
+    "from": "drill-anim/specs/h-straight-arm-hang-native.js",
+    "to": "drill-anim/specs/h-straight-arm-hang-native-lfx2.js",
+    "why": "第 3 批插杆（b2 lfx1 撤回后重做）：开 v5.hubGraspHands 双手握杠拳，fixedBarGrip.bars = 画出的单杠、拳在 x ±0.19（肩宽握）；开掌入杠 5.5 mm → 握杠 0.1 mm、穿入 0，腕偏 31 → 31.4°（≤35 目视自然）",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；见 tools/legacy-fix-r2/b3/RESULTS-b3.md",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/h-straight-arm-hang-native.js",
+        "to": "drill-anim/specs/h-straight-arm-hang-native-lfx2.js",
+        "why": "第 3 批插杆（b2 lfx1 撤回后重做）：开 v5.hubGraspHands 双手握杠拳，fixedBarGrip.bars = 画出的单杠、拳在 x ±0.19（肩宽握）；开掌入杠 5.5 mm → 握杠 0.1 mm、穿入 0，腕偏 31 → 31.4°（≤35 目视自然）",
+        "date": "2026-11-23"
+      }
+    ]
+  }
+}

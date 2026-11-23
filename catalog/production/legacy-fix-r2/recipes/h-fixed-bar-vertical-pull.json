@@ -1,0 +1,146 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-fixed-bar-vertical-pull",
+  "nameZh": "固定单杠舒适范围引体",
+  "spec": "drill-anim/specs/h-fixed-bar-vertical-pull-lfx3.js",
+  "specSha256Lf": "bb7b636c9310f96dbc2f006f7223e2de08e7fa0b2d6f43a5a79e3b35625aa9eb",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "bar-grasp",
+    "right": "bar-grasp"
+  },
+  "camera": {
+    "dir": [
+      0.15,
+      0.08,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm",
+      "pelvis"
+    ],
+    "pad": 0.4,
+    "k": 1.05,
+    "at": 2.5,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static)"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-fixed-bar-vertical-pull-rr7.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "fixedBarGrip": {
+    "profile": "fixed-bar-grip-r1",
+    "note": "legacy-fix-r2 b3 (2026-11-23): explicit bars = the drawn pull-up bar (y 2.15, z 0.02, axis X), fists at x +-0.19 (shoulder-width grip; recovered source grip was +-0.33854 and 24 deg off the bar axis), palm side from the recovered source grip.",
+    "bars": {
+      "left": {
+        "bar": [
+          0.19,
+          2.15,
+          0.02
+        ],
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "palm": [
+          0.0,
+          0.33513,
+          -0.94217
+        ]
+      },
+      "right": {
+        "bar": [
+          -0.19,
+          2.15,
+          0.02
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "palm": [
+          0.0,
+          0.33513,
+          -0.94217
+        ]
+      }
+    }
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-fixed-bar-vertical-pull.json",
+    "from": "drill-anim/specs/h-fixed-bar-vertical-pull-rr7.js",
+    "to": "drill-anim/specs/h-fixed-bar-vertical-pull-lfx3.js",
+    "why": "第 3 批插杆（b2 lfx1 撤回后重做）：开 v5.hubGraspHands 双手握杠拳，fixedBarGrip.bars = 画出的单杠、拳在 x ±0.19（肩宽握）；lfx3 骨盆高度轨钳到 ≥1.196 m 让悬垂帧手够到杠；开掌离杠 11–12 mm / 入杠 5.5 mm → 握杠 0.1 mm、穿入 0，腕偏 32 → 28.8°（≤35 目视自然）",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；见 tools/legacy-fix-r2/b3/RESULTS-b3.md",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/h-fixed-bar-vertical-pull-rr7.js",
+        "to": "drill-anim/specs/h-fixed-bar-vertical-pull-lfx3.js",
+        "why": "第 3 批插杆（b2 lfx1 撤回后重做）：开 v5.hubGraspHands 双手握杠拳，fixedBarGrip.bars = 画出的单杠、拳在 x ±0.19（肩宽握）；lfx3 骨盆高度轨钳到 ≥1.196 m 让悬垂帧手够到杠；开掌离杠 11–12 mm / 入杠 5.5 mm → 握杠 0.1 mm、穿入 0，腕偏 32 → 28.8°（≤35 目视自然）",
+        "date": "2026-11-23"
+      }
+    ]
+  }
+}
