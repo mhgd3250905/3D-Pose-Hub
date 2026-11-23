@@ -2,8 +2,8 @@
   "format": "pose-hub-action-recipe@1",
   "id": "h-band-pallof",
   "nameZh": "弹力带抗旋转推",
-  "spec": "drill-anim/specs/h-band-pallof-lfx1.js",
-  "specSha256Lf": "a4c98788b9b02b4693116759a59a01a7683565761c877cf8381df1a2fb64ae56",
+  "spec": "drill-anim/specs/h-band-pallof-lfx2.js",
+  "specSha256Lf": "7ea81c7783e3d95aae0c941013b2201f3ccec1acd364cdf4e89a720703431969",
   "model": {
     "profile": "training-human-v3-armfix",
     "version": "0.1.0-r2"
@@ -91,17 +91,23 @@
   "legacyFixR2": {
     "branch": "codex/legacy-fix-r2",
     "date": "2026-11-23",
-    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-band-pallof.json",
-    "from": "drill-anim/specs/h-band-pallof-r2.js",
-    "to": "drill-anim/specs/h-band-pallof-lfx1.js",
-    "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
-    "audit": "tools/legacy-fix-r2/b2 (probe.mjs + measure.py, crotchfix r2)",
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-band-pallof.json",
+    "from": "drill-anim/specs/h-band-pallof-lfx1.js",
+    "to": "drill-anim/specs/h-band-pallof-lfx2.js",
+    "why": "第 3 批压腕：右手指绕掌法线逐帧转（加性 finger 轨），右腕偏 28.8 → 23.6°；握带接触 0 / 穿入 0 不变",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；见 tools/legacy-fix-r2/b3/RESULTS-b3.md",
     "reviewed": false,
     "history": [
       {
         "from": "drill-anim/specs/h-band-pallof-r2.js",
         "to": "drill-anim/specs/h-band-pallof-lfx1.js",
         "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/h-band-pallof-lfx1.js",
+        "to": "drill-anim/specs/h-band-pallof-lfx2.js",
+        "why": "第 3 批压腕：右手指绕掌法线逐帧转（加性 finger 轨），右腕偏 28.8 → 23.6°；握带接触 0 / 穿入 0 不变",
         "date": "2026-11-23"
       }
     ]

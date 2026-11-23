@@ -2,8 +2,8 @@
   "format": "pose-hub-action-recipe@1",
   "id": "obliques-B",
   "nameZh": "弹力带抗旋转推",
-  "spec": "drill-anim/specs/obliques-B-lfx1.js",
-  "specSha256Lf": "238cce426694eea85668160465788910c02605476ba84710b0b68521c885238a",
+  "spec": "drill-anim/specs/obliques-B-lfx2.js",
+  "specSha256Lf": "72a14bafa96c2eed822738c0a504e229a4ecfb699756da519d948d2a8416a850",
   "model": {
     "profile": "training-human-v3-armfix",
     "version": "0.1.0-r2"
@@ -91,17 +91,23 @@
   "legacyFixR2": {
     "branch": "codex/legacy-fix-r2",
     "date": "2026-11-23",
-    "baseRecipe": "catalog/production/remaining219-r1/recipes/obliques-B.json",
-    "from": "drill-anim/specs/obliques-B-r2.js",
-    "to": "drill-anim/specs/obliques-B-lfx1.js",
-    "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
-    "audit": "tools/legacy-fix-r2/b2 (probe.mjs + measure.py, crotchfix r2)",
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/obliques-B.json",
+    "from": "drill-anim/specs/obliques-B-lfx1.js",
+    "to": "drill-anim/specs/obliques-B-lfx2.js",
+    "why": "第 3 批压腕：右手指绕掌法线逐帧转（加性 finger 轨，按逐 10 帧骨骼探针的腕偏量），右腕偏 28.8 → 23.6°；握持接触 0 / 穿入 0 不变",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；见 tools/legacy-fix-r2/b3/RESULTS-b3.md",
     "reviewed": false,
     "history": [
       {
         "from": "drill-anim/specs/obliques-B-r2.js",
         "to": "drill-anim/specs/obliques-B-lfx1.js",
         "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/obliques-B-lfx1.js",
+        "to": "drill-anim/specs/obliques-B-lfx2.js",
+        "why": "第 3 批压腕：右手指绕掌法线逐帧转（加性 finger 轨，按逐 10 帧骨骼探针的腕偏量），右腕偏 28.8 → 23.6°；握持接触 0 / 穿入 0 不变",
         "date": "2026-11-23"
       }
     ]
