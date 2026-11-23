@@ -2,8 +2,8 @@
   "format": "pose-hub-action-recipe@1",
   "id": "h-knee-hug",
   "nameZh": "仰卧抱膝",
-  "spec": "drill-anim/specs/h-knee-hug-lfx3.js",
-  "specSha256Lf": "d9455a50a9a55f1b11b1006a295a93755761150ffff2886687fbbf5c9b0437d8",
+  "spec": "drill-anim/specs/h-knee-hug-lfx5.js",
+  "specSha256Lf": "e4d793217e0d4fb84feaa94b582c3112f937d385384ad8f08d5e496a95f2aebb",
   "model": {
     "profile": "training-human-v3-armfix",
     "version": "0.1.0-r2"
@@ -114,15 +114,21 @@
     "date": "2026-11-23",
     "baseRecipe": "catalog/production/remaining219-r1/recipes/h-knee-hug.json",
     "from": "drill-anim/specs/h-knee-hug-r3-sc1.js",
-    "to": "drill-anim/specs/h-knee-hug-lfx3.js",
-    "why": "b2 2b（hark-sk：身体抓握走 render-masters-v5r2 + v5r2.hands，裆部补丁默认 r2，画风同 V5）：lfx1 双手钩指；修前手插大腿 30 mm。两轮 lfx-offset（lfx2、lfx3）沿胫法向外移：放松帧（f40/80/160/200）手到胫 -3.8..+2.3 mm 过线；抱膝帧（f0/f120）量测仍读入胫 24 mm / 入大腿 46–51 mm，但手外移 32 mm 读数只从 34 降到 24、大腿读数反而变深，判断是膝全屈时大腿-小腿折叠处的最近顶点判号问题，目视未见穿模——未过线，列入做不到，待 hark-sk 目视定。",
-    "audit": "tools/legacy-fix-r2/b2 (probe2.mjs + measure.py + deep.py, crotchfix r2)",
+    "to": "drill-anim/specs/h-knee-hug-lfx5.js",
+    "why": "b4b ②（hark-sk 19:27）：lfx3 的 hook 手指（权重 1）在抱膝帧 f0/20/120/140 把食指到无名指指尖扣进小腿 24–25 mm（b4 特写确认）。lfx5：手指弯曲权重跟随 spec 自带 hug 轨（0=抱紧，1=放开）w = 0.45 + 0.55·hug，抱紧时指腹贴在胫骨面上、放开时照旧钩握；掌位（lfx2/lfx3 偏移）、姿态、时间轴、镜头不变。入胫 -25.2/-24.5 → -4.0/-1.5 mm（f0），抱膝四帧 ≤4.0 mm；放开帧离胫 2.0–8.2 mm（lfx3 -3.8..7.7）；腕偏 / 背伸不变。lfx4（全程 0.45）放开帧离胫 20–26 mm，不收。",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（crotchfix r2），特写 tools/legacy-fix-r2/b4/closeup.py",
     "reviewed": false,
     "history": [
       {
         "from": "drill-anim/specs/h-knee-hug-r3-sc1.js",
         "to": "drill-anim/specs/h-knee-hug-lfx3.js",
         "why": "b2 2b（hark-sk：身体抓握走 render-masters-v5r2 + v5r2.hands，裆部补丁默认 r2，画风同 V5）：lfx1 双手钩指；修前手插大腿 30 mm。两轮 lfx-offset（lfx2、lfx3）沿胫法向外移：放松帧（f40/80/160/200）手到胫 -3.8..+2.3 mm 过线；抱膝帧（f0/f120）量测仍读入胫 24 mm / 入大腿 46–51 mm，但手外移 32 mm 读数只从 34 降到 24、大腿读数反而变深，判断是膝全屈时大腿-小腿折叠处的最近顶点判号问题，目视未见穿模——未过线，列入做不到，待 hark-sk 目视定。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/h-knee-hug-lfx3.js",
+        "to": "drill-anim/specs/h-knee-hug-lfx5.js",
+        "why": "b4b ②（hark-sk 19:27）：lfx3 的 hook 手指（权重 1）在抱膝帧 f0/20/120/140 把食指到无名指指尖扣进小腿 24–25 mm（b4 特写确认）。lfx5：手指弯曲权重跟随 spec 自带 hug 轨（0=抱紧，1=放开）w = 0.45 + 0.55·hug，抱紧时指腹贴在胫骨面上、放开时照旧钩握；掌位（lfx2/lfx3 偏移）、姿态、时间轴、镜头不变。入胫 -25.2/-24.5 → -4.0/-1.5 mm（f0），抱膝四帧 ≤4.0 mm；放开帧离胫 2.0–8.2 mm（lfx3 -3.8..7.7）；腕偏 / 背伸不变。lfx4（全程 0.45）放开帧离胫 20–26 mm，不收。",
         "date": "2026-11-23"
       }
     ]
