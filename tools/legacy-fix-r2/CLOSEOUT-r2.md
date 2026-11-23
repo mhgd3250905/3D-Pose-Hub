@@ -25,6 +25,8 @@
 
 ## 1. 数量
 
+> **集成分支补记（2026-11-23，codex/legacy-fix-r2-int）**：本节是第 4 批之前（0b1638f4）的口径。b4 / b4b / b4c 之后「尚未处理」清零，新数量见 **§6.2**；§5 逐条表已按 b4 后改了 27 行的归类。
+
 按 findings 条目计（一只手一条），282 = FINDINGS-r2.json 的 280 条 + 工具自判误报 2 条：
 
 | 归类 | 条目数 | 其中 严重 / 明显 | 其中 A / B / C | 涉及动作数 |
@@ -50,6 +52,29 @@
 - 尚未处理（11 个动作，24 条）：见 §2
 
 ## 2. 尚未处理（全列）
+
+> **集成分支补记（2026-11-23，codex/legacy-fix-r2-int）：b4 / b4b / b4c 之后本节清零。** 原来的 11 个动作（24 条）逐个归类如下；下面的原表留作记录。
+
+| 动作 | 条目 | 现在归类 | 定稿 spec | 样片 | 依据 |
+|---|---|---|---|---|---|
+| lats-B | 4（2 严重 + 2 明显） | 已修并有样片 | lats-B-lfx1 | b4 @ e8243072 | RESULTS-b4 §1①：开掌压把手 → hub 抓握拳，手离把手 0.8/1.4 → 0 mm；审计的「插入 20 mm」r2 量法复现不出 |
+| h-band-biceps-curl | 2 | 已修并有样片 | h-band-biceps-curl-lfx3 | b4b @ 6bcb5da0 | RESULTS-b4b ①：放弃 r6 id，V5 grip 直接握带，离手 33.6–34.5 → 0–7.8 mm，穿入 0 |
+| h-band-face-pull | 2 | 已修并有样片 | h-band-face-pull-lfx1 | b4 @ e8243072 | RESULTS-b4 §1②：离手 20.9–23.1 → 0，穿入 ≤3.6 mm |
+| h-band-leg-out | 1 | 已修并有样片 | h-band-leg-out-lfx2 | b4 @ e8243072 | RESULTS-b4 §1②：右手 grip，离手 11.9–12.3 → 7.0–7.5（拳内），穿入 0 |
+| h-band-pull-apart | 2 | 已修并有样片 | h-band-pull-apart-lfx2 | **b4c @ a5f7722b** | RESULTS-b4c：b4 lfx1 带真实折腕 115–150°（b4b ④），lfx2 腕回中立，网格折角 23.7–25.4°、腕偏 ≤12.7°、带子不穿前臂、离手 0–3.9 mm |
+| h-band-row | 2 | 已修并有样片 | h-band-row-lfx2 | b4 @ e8243072 | RESULTS-b4 §1②：离手 4.0–12.1 → 6.0（拳内），穿入 0 |
+| h-towel-behind | 2 | 已修并有样片 | h-towel-behind-lfx1 | b4 @ e8243072 | RESULTS-b4 §1②：离手 12.7–13.4 → 0.4–2.7，穿入 0 |
+| h-towel-pass | 2 | 已修并有样片 | h-towel-pass-lfx2 | b4 @ e8243072 | RESULTS-b4 §1②：穿入 ≤1.7 mm，拇指端出拳 |
+| h-towel-pulldown | 2 | 已修并有样片 | h-towel-pulldown-lfx2 | b4 @ e8243072 | RESULTS-b4 §1②：离手 0–0.9，穿入 ≤0.4 mm |
+| t-standing-clasp-chest-opener | 3 | 已修并有样片 | t-standing-clasp-chest-opener-lfx4 | b4 @ e8243072 | RESULTS-b4 §1③ + b4b ③：两手互插 18.6–19.2 → 9.3–9.4 mm；前臂 / 大腿 −29 mm 是切口伪读，合并表面 ≤9.4 mm |
+| t-straight-arm-side-plank-switch | 2 | **接受现状（单列 §3）** | 原 spec 不变 | — | RESULTS-b4 §1④：lfx1–lfx3 都不如原 spec（腕角跟引擎缓动 w，侧滚先把手带离地） |
+
+同时归类变了的（不在原 11 个里）：
+- **h-knee-hug**（2 条：A 抱膝开掌、B 裆部）：已修无样片 → **已修并有样片**，lfx5，样片 b4b @ 6bcb5da0（RESULTS-b4b ②：抱膝帧入胫 −25 → ≤4.0 mm）。§1 里「h-knee-hug 要留意」一条到此解决。
+- **h-band-row 裆部**（B 类 1 条）：已修无样片 → 已修并有样片（该动作在 b4 卡里，裆部补丁按渲染器默认 r2 出片）。
+- h-kneeling-thread-needle、o-seated-fig4、≤35° 腕偏清单：仍是接受现状单列，见 §3，不变。
+
+原表（第 4 批之前）：
 
 全部是 A 类（手握持 / 互扣 / 撑地），r2 各批都没派过。2 条严重（lats-B），其余 22 条明显。
 
@@ -90,6 +115,7 @@
 
 | 动作 | 残留 | 数值（修后） | 定法 / 出处 |
 |---|---|---|---|
+| t-straight-arm-side-plank-switch（int 补记） | 换手撑地的转换瞬间 2/24 帧悬空、腕背伸 84–94°（撑地手型） | 原 spec 不变 | b4 试 lfx1–lfx3：推迟抬手 / 提前落手反而让悬空撑地手型更高（129–252 mm），lfx3 只能改 v5r2 手指形状、改不了腕角；三版都不如原版（RESULTS-b4 §1④ / §3）。int 收尾按 hark-sk 定接受现状 |
 | h-kneeling-thread-needle | 穿针手插进右前臂（审计 15 mm / 修前探针 −30 mm） | 现行 spec 不变 | lfx1 改到 −6.3 mm 但入地 −4.7 mm；lfx2 穿入修到 +1.6 mm 但膝胫入地 −1.7 → −8.0 mm；按「接触变差不收」两轮用完。hark-sk 16:47 定接受现状（RESULTS-b3 §3c） |
 | o-seated-fig4 | 右手腕偏 39.3°（>35） | lfx4：腕背伸 68–80 → 47.5–60.3°，腕偏 39.9 → 39.3° | 收下 lfx4，腕偏单列（RESULTS-b3 §3c）；审计条目（腕背伸 86°）记「已修无样片」 |
 | h-straight-arm-hang-native | 腕偏 31.4° | 接触 0.1 / 穿入 0 | ≤35° 目视自然（RESULTS-b3 §4），样片 b3a |
@@ -240,7 +266,7 @@
 | 93 | h-band-hip-ir | B | 严重 | 裆部鼓包 42 mm（出货未开补丁；关 42 / 开 r2 16） | 已修无样片 | crotchfix-v5-r2 渲染器默认开（codex/legacy-fix-r2 @ 2e176f6b）；回归表 关→开 41.6→16.1 mm；裆部特写 crotch-qa @ bd308a4d |  |
 | 94 | h-band-pallof | A | 严重 | 右手持 band/dHandle（配方 fixed-grasp），V5 普通张开手（未开 hubGraspHands/grip） | 已修无样片 | 配方 → h-band-pallof-lfx2.js（b3 头上最后改于 887aa53d） | 最终 lfx2（b3 压腕 28.8→23.6°）无样片；b2 样片是 lfx1 |
 | 95 | h-band-pallof | A | 明显 | 右手插进 dHandle 20 mm（张开手模穿过把手/杆，随抓握手一起修） | 已修无样片 | 配方 → h-band-pallof-lfx2.js（b3 头上最后改于 887aa53d） | 最终 lfx2（b3 压腕 28.8→23.6°）无样片；b2 样片是 lfx1 |
-| 96 | h-band-row | B | 严重 | 裆部鼓包 48 mm（出货未开补丁；关 48 / 开 r2 18） | 已修无样片 | crotchfix-v5-r2 渲染器默认开（codex/legacy-fix-r2 @ 2e176f6b）；回归表 关→开 48.1→17.8 mm |  |
+| 96 | h-band-row | B | 严重 | 裆部鼓包 48 mm（出货未开补丁；关 48 / 开 r2 18） | 已修并有样片 | crotchfix-v5-r2 渲染器默认开（codex/legacy-fix-r2 @ 2e176f6b）；回归表 关→开 48.1→17.8 mm；样片 b4@e8243072（该动作在 b4 卡里，裆部补丁按渲染器默认 r2 出片） |  |
 | 97 | h-band-shoulder-ir | A | 严重 | 右手持 band/dHandle（配方 fixed-grasp），V5 普通张开手（未开 hubGraspHands/grip） | 已修无样片 | 配方 → h-band-shoulder-ir-lfx1.js（b3 头上最后改于 404199a8） |  |
 | 98 | h-band-shoulder-ir | A | 明显 | 右手插进 dHandle 20 mm（张开手模穿过把手/杆，随抓握手一起修） | 已修无样片 | 配方 → h-band-shoulder-ir-lfx1.js（b3 头上最后改于 404199a8） |  |
 | 99 | h-band-stepout | A | 严重 | 右手持 band/dHandle（配方 fixed-grasp），V5 普通张开手（未开 hubGraspHands/grip） | 已修无样片 | 配方 → h-band-stepout-lfx1.js（b3 头上最后改于 404199a8） |  |
@@ -297,8 +323,8 @@
 | 150 | h-hip-gate | B | 明显 | 裆部鼓包 31 mm（出货未开补丁；关 31 / 开 r2 10） | 已修无样片 | crotchfix-v5-r2 渲染器默认开（codex/legacy-fix-r2 @ 2e176f6b）；回归表 关→开 31.8→9.8 mm |  |
 | 151 | h-kb-swing | A | 严重 | 右手持 kettlebell（配方 native），V5 普通张开手（未开 hubGraspHands/grip） | 已修无样片 | 配方 → h-kb-swing-lfx1.js（b3 头上最后改于 ff8e894b） |  |
 | 152 | h-kb-swing | A | 明显 | 右手插进 kettlebell 20 mm（张开手模穿过把手/杆，随抓握手一起修） | 已修无样片 | 配方 → h-kb-swing-lfx1.js（b3 头上最后改于 ff8e894b） |  |
-| 153 | h-knee-hug | A | 严重 | 文字要抓/握身体：抱住膝盖；抱膝 — V5 两手都是普通张开手 | 已修无样片 | 配方 → h-knee-hug-lfx3.js（b3 头上最后改于 a66be73a） | lfx3 钩指：放松帧过线，抱膝帧量测仍读入胫 24 mm（判断为折叠处判号问题，目视未见穿模）；RESULTS-b2 §6 已划掉，但没有单独的 hark-sk 目视记录，建议合并前补看一眼 |
-| 154 | h-knee-hug | B | 严重 | 裆部鼓包 50 mm（出货未开补丁；关 50 / 开 r2 20） | 已修无样片 | crotchfix-v5-r2 渲染器默认开（codex/legacy-fix-r2 @ 2e176f6b）；回归表 关→开 50.4→20.5 mm |  |
+| 153 | h-knee-hug | A | 严重 | 文字要抓/握身体：抱住膝盖；抱膝 — V5 两手都是普通张开手 | 已修并有样片 | 配方 → h-knee-hug-lfx5.js（int 上最后改于 6bcb5da0）；RESULTS-b4b；样片 b4b@6bcb5da0 | b4b lfx5：抱膝帧入胫 −25 → ≤4.0 mm（原「要留意」项已解决） |
+| 154 | h-knee-hug | B | 严重 | 裆部鼓包 50 mm（出货未开补丁；关 50 / 开 r2 20） | 已修并有样片 | crotchfix-v5-r2 渲染器默认开（codex/legacy-fix-r2 @ 2e176f6b）；回归表 关→开 50.4→20.5 mm；样片 b4b@6bcb5da0（该动作在 b4b 卡里，裆部补丁按渲染器默认 r2 出片） |  |
 | 155 | h-kneeling-thread-needle | B | 严重 | 裆部鼓包 33 mm（出货未开补丁；关 33 / 开 r2 16） | 已修无样片 | crotchfix-v5-r2 渲染器默认开（codex/legacy-fix-r2 @ 2e176f6b）；回归表 关→开 33.4→16.0 mm |  |
 | 156 | h-open-book | B | 严重 | 裆部鼓包 47 mm（出货未开补丁；关 47 / 开 r2 17） | 已修无样片 | crotchfix-v5-r2 渲染器默认开（codex/legacy-fix-r2 @ 2e176f6b）；回归表 关→开 46.7→16.7 mm |  |
 | 157 | h-overhead-triceps-stretch | A | 明显 | 「扶肘」左手离目标 38 mm（中位，最近 37） | 已修无样片 | 配方 → h-overhead-triceps-stretch-lfx1.js（b3 头上最后改于 90208289） |  |
@@ -403,27 +429,70 @@
 | 256 | t-tuck-lsit-hold | A | 明显 | 左手悬空腕背伸 84°（>70° 12/16 帧） | 判误报 | REVIEW「判误报」：手在瑜伽砖上（102 mm = 砖高），腕背伸正常 |  |
 | 257 | t-tuck-lsit-hold | A | 明显 | 右手悬空腕背伸 84°（>70° 12/16 帧） | 判误报 | REVIEW「判误报」：手在瑜伽砖上（102 mm = 砖高），腕背伸正常 |  |
 | 258 | h-kneeling-thread-needle | A | 明显 | 左手插进 forearmR 15 mm（7/16 帧） | 接受现状 | RESULTS-b3 §3b 做不到（lfx1/lfx2 均以膝胫入地加深换穿入）；§3c hark-sk 16:47 定：接受现状，单列报开哥 |  |
-| 259 | h-band-biceps-curl | A | 明显 | 左手拉 band（配方 fixed-grasp），V5 普通张开手 | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 260 | h-band-biceps-curl | A | 明显 | 右手拉 band（配方 fixed-grasp），V5 普通张开手 | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 261 | h-band-face-pull | A | 明显 | 左手拉 band（配方 fixed-grasp），V5 普通张开手 | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 262 | h-band-face-pull | A | 明显 | 右手拉 band（配方 fixed-grasp），V5 普通张开手 | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 263 | h-band-leg-out | A | 明显 | 右手拉 band（配方 fixed-grasp），V5 普通张开手 | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 264 | h-band-pull-apart | A | 明显 | 左手拉 band（配方 fixed-grasp），V5 普通张开手 | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 265 | h-band-pull-apart | A | 明显 | 右手拉 band（配方 fixed-grasp），V5 普通张开手 | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 266 | h-band-row | A | 明显 | 左手拉 band（配方 fixed-grasp），V5 普通张开手 | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 267 | h-band-row | A | 明显 | 右手拉 band（配方 fixed-grasp），V5 普通张开手 | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 268 | h-towel-behind | A | 明显 | 左手拉 band（配方 fixed-grasp），V5 普通张开手 | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 269 | h-towel-behind | A | 明显 | 右手拉 band（配方 fixed-grasp），V5 普通张开手 | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 270 | h-towel-pass | A | 明显 | 左手拉 band（配方 fixed-grasp），V5 普通张开手 | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 271 | h-towel-pass | A | 明显 | 右手拉 band（配方 fixed-grasp），V5 普通张开手 | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 272 | h-towel-pulldown | A | 明显 | 左手拉 band（配方 fixed-grasp），V5 普通张开手 | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 273 | h-towel-pulldown | A | 明显 | 右手拉 band（配方 fixed-grasp），V5 普通张开手 | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 274 | lats-B | A | 严重 | 左手持 band/dHandle（配方 fixed-grasp），V5 普通张开手（未开 hubGraspHands/grip） | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 275 | lats-B | A | 严重 | 右手持 band/dHandle（配方 fixed-grasp），V5 普通张开手（未开 hubGraspHands/grip） | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 276 | lats-B | A | 明显 | 左手插进 dHandle 20 mm（张开手模穿过把手/杆，随抓握手一起修） | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 277 | lats-B | A | 明显 | 右手插进 dHandle 20 mm（张开手模穿过把手/杆，随抓握手一起修） | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 278 | t-standing-clasp-chest-opener | A | 明显 | 文字要两手互扣/环抱：交扣 — V5 张开手，查两手接触/穿模 | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 279 | t-standing-clasp-chest-opener | A | 明显 | 左手插进 handR 14 mm（16/16 帧） | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 280 | t-standing-clasp-chest-opener | A | 明显 | 右手插进 handL 14 mm（16/16 帧） | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 281 | t-straight-arm-side-plank-switch | A | 明显 | 左手悬空腕背伸 84°（>70° 2/24 帧） | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
-| 282 | t-straight-arm-side-plank-switch | A | 明显 | 右手悬空腕背伸 84°（>70° 2/24 帧） | 尚未处理 | r2 各批未派（无 lfx 配方/规则） |  |
+| 259 | h-band-biceps-curl | A | 明显 | 左手拉 band（配方 fixed-grasp），V5 普通张开手 | 已修并有样片 | 配方 → h-band-biceps-curl-lfx3.js（int 上最后改于 6bcb5da0）；RESULTS-b4b；样片 b4b@6bcb5da0 | b4 做不到（r6 id 闸门），b4b 放弃 r6 id 改 lfx3：离手 0–7.8 mm、穿入 0 |
+| 260 | h-band-biceps-curl | A | 明显 | 右手拉 band（配方 fixed-grasp），V5 普通张开手 | 已修并有样片 | 配方 → h-band-biceps-curl-lfx3.js（int 上最后改于 6bcb5da0）；RESULTS-b4b；样片 b4b@6bcb5da0 | b4 做不到（r6 id 闸门），b4b 放弃 r6 id 改 lfx3：离手 0–7.8 mm、穿入 0 |
+| 261 | h-band-face-pull | A | 明显 | 左手拉 band（配方 fixed-grasp），V5 普通张开手 | 已修并有样片 | 配方 → h-band-face-pull-lfx1.js（int 上最后改于 e8243072）；RESULTS-b4；样片 b4@e8243072 |  |
+| 262 | h-band-face-pull | A | 明显 | 右手拉 band（配方 fixed-grasp），V5 普通张开手 | 已修并有样片 | 配方 → h-band-face-pull-lfx1.js（int 上最后改于 e8243072）；RESULTS-b4；样片 b4@e8243072 |  |
+| 263 | h-band-leg-out | A | 明显 | 右手拉 band（配方 fixed-grasp），V5 普通张开手 | 已修并有样片 | 配方 → h-band-leg-out-lfx2.js（int 上最后改于 e8243072）；RESULTS-b4；样片 b4@e8243072 |  |
+| 264 | h-band-pull-apart | A | 明显 | 左手拉 band（配方 fixed-grasp），V5 普通张开手 | 已修并有样片 | 配方 → h-band-pull-apart-lfx2.js（int 上最后改于 a5f7722b）；RESULTS-b4c；样片 b4c@a5f7722b | b4 lfx1 带折腕 115–150°（b4b ④），b4c lfx2 腕回中立：网格折角 24–25°、腕偏 ≤12.7°、带子不穿前臂 |
+| 265 | h-band-pull-apart | A | 明显 | 右手拉 band（配方 fixed-grasp），V5 普通张开手 | 已修并有样片 | 配方 → h-band-pull-apart-lfx2.js（int 上最后改于 a5f7722b）；RESULTS-b4c；样片 b4c@a5f7722b | b4 lfx1 带折腕 115–150°（b4b ④），b4c lfx2 腕回中立：网格折角 24–25°、腕偏 ≤12.7°、带子不穿前臂 |
+| 266 | h-band-row | A | 明显 | 左手拉 band（配方 fixed-grasp），V5 普通张开手 | 已修并有样片 | 配方 → h-band-row-lfx2.js（int 上最后改于 e8243072）；RESULTS-b4；样片 b4@e8243072 |  |
+| 267 | h-band-row | A | 明显 | 右手拉 band（配方 fixed-grasp），V5 普通张开手 | 已修并有样片 | 配方 → h-band-row-lfx2.js（int 上最后改于 e8243072）；RESULTS-b4；样片 b4@e8243072 |  |
+| 268 | h-towel-behind | A | 明显 | 左手拉 band（配方 fixed-grasp），V5 普通张开手 | 已修并有样片 | 配方 → h-towel-behind-lfx1.js（int 上最后改于 e8243072）；RESULTS-b4；样片 b4@e8243072 |  |
+| 269 | h-towel-behind | A | 明显 | 右手拉 band（配方 fixed-grasp），V5 普通张开手 | 已修并有样片 | 配方 → h-towel-behind-lfx1.js（int 上最后改于 e8243072）；RESULTS-b4；样片 b4@e8243072 |  |
+| 270 | h-towel-pass | A | 明显 | 左手拉 band（配方 fixed-grasp），V5 普通张开手 | 已修并有样片 | 配方 → h-towel-pass-lfx2.js（int 上最后改于 e8243072）；RESULTS-b4；样片 b4@e8243072 |  |
+| 271 | h-towel-pass | A | 明显 | 右手拉 band（配方 fixed-grasp），V5 普通张开手 | 已修并有样片 | 配方 → h-towel-pass-lfx2.js（int 上最后改于 e8243072）；RESULTS-b4；样片 b4@e8243072 |  |
+| 272 | h-towel-pulldown | A | 明显 | 左手拉 band（配方 fixed-grasp），V5 普通张开手 | 已修并有样片 | 配方 → h-towel-pulldown-lfx2.js（int 上最后改于 e8243072）；RESULTS-b4；样片 b4@e8243072 |  |
+| 273 | h-towel-pulldown | A | 明显 | 右手拉 band（配方 fixed-grasp），V5 普通张开手 | 已修并有样片 | 配方 → h-towel-pulldown-lfx2.js（int 上最后改于 e8243072）；RESULTS-b4；样片 b4@e8243072 |  |
+| 274 | lats-B | A | 严重 | 左手持 band/dHandle（配方 fixed-grasp），V5 普通张开手（未开 hubGraspHands/grip） | 已修并有样片 | 配方 → lats-B-lfx1.js（int 上最后改于 e8243072）；RESULTS-b4；样片 b4@e8243072 | 审计的「插入 20 mm」r2 量法复现不出（修前离把手 0.8/1.4 mm、穿入 0），见 RESULTS-b4 §1① |
+| 275 | lats-B | A | 严重 | 右手持 band/dHandle（配方 fixed-grasp），V5 普通张开手（未开 hubGraspHands/grip） | 已修并有样片 | 配方 → lats-B-lfx1.js（int 上最后改于 e8243072）；RESULTS-b4；样片 b4@e8243072 | 审计的「插入 20 mm」r2 量法复现不出（修前离把手 0.8/1.4 mm、穿入 0），见 RESULTS-b4 §1① |
+| 276 | lats-B | A | 明显 | 左手插进 dHandle 20 mm（张开手模穿过把手/杆，随抓握手一起修） | 已修并有样片 | 配方 → lats-B-lfx1.js（int 上最后改于 e8243072）；RESULTS-b4；样片 b4@e8243072 | 审计的「插入 20 mm」r2 量法复现不出（修前离把手 0.8/1.4 mm、穿入 0），见 RESULTS-b4 §1① |
+| 277 | lats-B | A | 明显 | 右手插进 dHandle 20 mm（张开手模穿过把手/杆，随抓握手一起修） | 已修并有样片 | 配方 → lats-B-lfx1.js（int 上最后改于 e8243072）；RESULTS-b4；样片 b4@e8243072 | 审计的「插入 20 mm」r2 量法复现不出（修前离把手 0.8/1.4 mm、穿入 0），见 RESULTS-b4 §1① |
+| 278 | t-standing-clasp-chest-opener | A | 明显 | 文字要两手互扣/环抱：交扣 — V5 张开手，查两手接触/穿模 | 已修并有样片 | 配方 → t-standing-clasp-chest-opener-lfx4.js（int 上最后改于 e8243072）；RESULTS-b4；样片 b4@e8243072 | 两手互插 18.6–19.2 → 9.3–9.4 mm；前臂/大腿 −29 mm 为切口伪读（b4b ③ 合并表面 ≤9.4 mm） |
+| 279 | t-standing-clasp-chest-opener | A | 明显 | 左手插进 handR 14 mm（16/16 帧） | 已修并有样片 | 配方 → t-standing-clasp-chest-opener-lfx4.js（int 上最后改于 e8243072）；RESULTS-b4；样片 b4@e8243072 | 两手互插 18.6–19.2 → 9.3–9.4 mm；前臂/大腿 −29 mm 为切口伪读（b4b ③ 合并表面 ≤9.4 mm） |
+| 280 | t-standing-clasp-chest-opener | A | 明显 | 右手插进 handL 14 mm（16/16 帧） | 已修并有样片 | 配方 → t-standing-clasp-chest-opener-lfx4.js（int 上最后改于 e8243072）；RESULTS-b4；样片 b4@e8243072 | 两手互插 18.6–19.2 → 9.3–9.4 mm；前臂/大腿 −29 mm 为切口伪读（b4b ③ 合并表面 ≤9.4 mm） |
+| 281 | t-straight-arm-side-plank-switch | A | 明显 | 左手悬空腕背伸 84°（>70° 2/24 帧） | 接受现状 | b4 派单：lfx1–lfx3 三版都不如原 spec（腕角跟引擎缓动 w，侧滚先把手带离地），配方不变（RESULTS-b4 §1④ / §3）；int 收尾按 hark-sk 定接受现状，单列 §3 | 撑地手转换瞬间 2/24 帧悬空腕背伸 84–94° |
+| 282 | t-straight-arm-side-plank-switch | A | 明显 | 右手悬空腕背伸 84°（>70° 2/24 帧） | 接受现状 | b4 派单：lfx1–lfx3 三版都不如原 spec（腕角跟引擎缓动 w，侧滚先把手带离地），配方不变（RESULTS-b4 §1④ / §3）；int 收尾按 hark-sk 定接受现状，单列 §3 | 撑地手转换瞬间 2/24 帧悬空腕背伸 84–94° |
+
+## 6. 第 4 批 b4 / b4b / b4c 与集成分支（2026-11-23 追加，codex/legacy-fix-r2-int）
+
+本节随集成分支的记录提交写入：只改记录（本文件、abs-C 配方的 legacyFixR2 记录、int 样片卡），不渲染、不上传、不发 pack、不切指针、不合并 main、不打 tag。
+
+### 6.1 第 4 批结果摘要（详见各批 RESULTS）
+| 批 | 分支 @ 头 | 样片卡 / RENDER | 动作与结果 |
+|---|---|---|---|
+| b4 | `codex/legacy-fix-r2-b4` @ 5fdf838c | `produce-r2-b4.mjs` / e8243072（8 个） | lats-B lfx1（hub 抓握拳）；h-band-face-pull / h-towel-behind lfx1、h-band-row / h-band-leg-out / h-towel-pass / h-towel-pulldown lfx2（V5 grip 握带，带子穿入 ≤3.6 mm、不穿手指）；t-standing-clasp-chest-opener lfx4（两手互插 18.6–19.2 → 9.3–9.4 mm）；h-band-pull-apart lfx1（目录配方，未进卡）。做不到：h-band-biceps-curl（r6 闸门，b4b 解决）、t-straight-arm-side-plank-switch。`tools/legacy-fix-r2/b4/RESULTS-b4.md` |
+| b4b | `codex/legacy-fix-r2-b4b` @ 32573288 | `produce-r2-b4b.mjs` / 6bcb5da0（2 个） | h-band-biceps-curl lfx3（放弃 r6 id，V5 grip 直接握带：离手 33.6–34.5 → 0–7.8 mm）；h-knee-hug lfx5（抱膝帧入胫 −25 → ≤4.0 mm，V5r2）；clasp lfx4 复核（−29 mm 为切口伪读，合并表面 ≤9.4 mm，换量法理由见 RESULTS-b4b ③）；查明 pull-apart 折腕 115–150° 是真实姿态。`tools/legacy-fix-r2/b4b/RESULTS-b4b.md` |
+| b4c | `codex/legacy-fix-r2-b4c` @ 3b682d47 | `produce-r2-b4c.mjs` / a5f7722b（1 个） | h-band-pull-apart lfx2：源 spec 手部朝向改成手指顺直臂、掌心朝下包带，腕回中立；网格折角 115–150° → 23.7–25.4°，measure 腕偏 25.6–69.6 → 5.4–12.7°；带子入前臂 ≤10.6 mm → 0（离前臂 ≥18.9 mm），离手 0–3.9 mm；肩 / 肘 / 腕关节逐帧不变。`tools/legacy-fix-r2/b4c/RESULTS-b4c.md` |
+
+### 6.2 数量（b4 后，按 §5 逐条表重算）
+| 归类 | 条目数 | 其中 严重 / 明显 | 其中 A / B / C | 涉及动作数 |
+|---|---|---|---|---|
+| 已修并有样片 | 106 | 44 / 62 | 88 / 16 / 2 | 42 |
+| 已修无样片 | 152 | 105 / 47 | 97 / 55 / 0 | 96 |
+| 判误报 | 21 | 9 / 12 | 20 / 0 / 1 | 15 |
+| 接受现状 | 3 | 0 / 3 | 3 / 0 / 0 | 2 |
+| 尚未处理 | **0** | 0 / 0 | 0 / 0 / 0 | 0 |
+| 合计 | 282 | 158 / 124 | 208 / 71 / 3 | 147（去重） |
+
+变化（相对 §1）：尚未处理 24 → 0；其中 22 条进「已修并有样片」（lats-B、弹力带 / 毛巾 8 个、clasp），2 条进「接受现状」（side-plank-switch）；另有 3 条从「已修无样片」进「已修并有样片」（h-knee-hug A + B、h-band-row B）。接受现状按条目只有 thread-needle 1 条 + side-plank-switch 2 条；o-seated-fig4 和 ≤35° 腕偏清单是「条目已修、残留单列」，条目记在已修类里，残留仍在 §3。
+
+### 6.3 样片批次清单
+b1 @ 2e176f6b、hk (b1hk) @ b66d6316、b2 @ 3836e06c、b2b @ 024f36ec、b2c @ d012c966、b3a @ 887aa53d、b3b @ 2fee8b15、**b4 @ e8243072、b4b @ 6bcb5da0、b4c @ a5f7722b**，以及集成分支的 **int 卡**（§6.7）。各卡固定在自己的 RENDER 上，旧卡不改（§4「已知注意点」）。
+
+### 6.4 集成分支的构成
+- `codex/legacy-fix-r2-int` 从 b4c 头 3b682d47 开出（b4c ⊃ b4b ⊃ b4 ⊃ b3 ⊃ b2 ⊃ hk，`git merge-base --is-ancestor` 逐个核对过），再 `git merge --no-ff origin/codex/legacy-fix-r2`（0b1638f4），**无冲突**。改动文件与 §4 试合并时一样不相交（r2 侧只有 tools/legacy-fix-r2 下的记录 / 回归文件和 tools/v5/crotchfix-{default.mjs,off.json,variants.json} + 两个 r2s 权重）。
+- 这比 §4 的建议（从 b3 头开）多带了 b4 / b4b / b4c。合并后再补本记录提交，然后出 int 样片卡。
+
+### 6.5 legacyFixR2.branch 字段（不改）
+90 个目录配方里 89 个的 `legacyFixR2.branch` 是 `codex/legacy-fix-r2`，h-half-kneeling-quad-stretch 是 `codex/legacy-fix-r2-hk`。这个字段是 `mkrecipe.py` 写死的「r2 周期」标签，不是实际提交所在的分支（实际分散在 r2 / hk / b2 / b3 / b4 / b4b / b4c）；**只有 mkrecipe.py 读它**（重跑时保留 history），渲染器、样片卡、校验都不读。所以 int 上不统一改，保持原值；要追溯某条修复在哪个分支，看各条 history 的 why 和 `git log -- <配方>`。90 个配方的 `legacyFixR2.reviewed` 仍都是 false。
+
+### 6.6 n-seated-squeeze 在 int 上走 r2s-squeeze 变体
+int 带上了 r2 的 `tools/v5/crotchfix-variants.json`，所以 n-seated-squeeze 在 int 上按渲染器默认解析为 **r2s-squeeze**（variant-list），不是 b3b 量测时的普通 r2。手部已在 b4 复量（RESULTS-b4 §1⑤）：r2s-squeeze 与 r2 下手部数据**逐值相同**（左右手接触大腿 1.5–1.8 / 2.5–2.9 mm，穿入 0，腕偏 48.5–48.8°，腕背伸 59°，入地 0），两版只有短裤网格不同。同理 t-seated-straddle-lift-1leg 走 r2s-straddle1，erectors-B 关补丁（off-list）。三者都放进了 int 样片卡（§6.7），补上 §4「合并后渲染结果和样片不完全同一份」那一条。
+
+### 6.7 abs-C 记录已补；int 样片卡
+- abs-C：`catalog/production/legacy-fix-r2/recipes/abs-C.json` 的 legacyFixR2.history 追加 lfx1 → lfx2（握点沿杆前移 6 cm，腕偏 31 → 24°，RESULTS-b2 §2c / §3），`to` / `why` 改成 lfx2；spec、specSha256Lf、fixedBarGrip 等其余字段不动（b2 @ 7b5bfe34 已切好）。90 个配方的 `to` 与 history 末条现在都和 spec 一致（脚本核对）。
+- int 样片卡 `tools/legacy-fix-r2/produce-r2-int.mjs`：RENDER 固定在本节所在的记录提交（卡内常量）；ADDED_OK 加了 r2 的 `tools/v5/crotchfix-variants.json` 和 `tools/v5/runtime/model/crotchfix-v5-r2s-*.weights.json`。动作 8 个：abs-C（b1/b2 代表，lfx2 首次出片）、h-band-pallof（b2/b3 代表，lfx2 首次出片）、lats-B（b4）、h-band-pull-apart（b4c）、n-seated-squeeze（r2s-squeeze）、t-seated-straddle-lift-1leg（r2s-straddle1）、erectors-B（关补丁）、h-knee-hug（b4b，V5r2）。默认输出 `F:/PoseHub-v3/runs/2026-11-23_legacy-fix-r2-int_<RENDER7>`，QA 孤儿分支 `qa/legacy-fix-r2-int`。
+
+### 6.8 下一步（都要先问开哥）
+int → main 的 PR 只开 Draft。合并、上传、发 pack、切指针、打 tag、派渲染机出 int 卡，都等开哥批准。

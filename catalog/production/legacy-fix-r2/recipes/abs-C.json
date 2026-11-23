@@ -132,15 +132,21 @@
     "date": "2026-11-23",
     "baseRecipe": "catalog/production/remaining219-r1/recipes/abs-C.json",
     "from": "drill-anim/specs/abs-C-r2.js",
-    "to": "drill-anim/specs/abs-C-lfx1.js",
-    "why": "双杠直臂支撑举腿：配方双手是 bar-grasp（hub 专用抓握拳），但 V5 画的是自己的张开手；源动作全程沉肩 3 cm（abs-C-r2.js shoulders.shift [0, -0.03, 0]），V5 只拷旋转、不拷肩胛平移，双手离杆。改动只在 drill-anim/specs/abs-C-lfx1.js，两轮：① v5.hubGraspHands ['left', 'right'] + v5.scapulaShift true（同 t-pbar-support-swing），拳落到杆上，但 hub 抓握拳按 32 mm 杆烘焙，这副双杠是 40 mm（r 0.02），拳整圈陷进杆 4.2 mm、杆面从手指里露出；② 杆半径 0.02 → 0.016（32 mm，与 abs-B / triceps-B 平行杆同粗），腕目标按 abs-C-r2 原公式 GN = 0.035 + (BR − 0.016) 同步内移 4 mm。杆轴线、高度、间距、长度、时间线、腿、机位未改（t-pbar-support-swing 仍是 40 mm 杆）。测量（tools/legacy-fix-r2/probe：probe.mjs + contact.py bar，杆 x=±0.25 m、高 1.15 m，帧 0/30/45/90，crotchfix r2）：修前 V5 张开手到杆 左 15.8 / 右 16.8–16.9 mm（悬空），腕背伸 9.4°、腕偏 30.8–31.0°；第 ① 轮后 入杆 4.2 mm（每手 319 顶点在杆面 3 mm 内，包杆 360°）；第 ② 轮（定稿）两手到杆 −0.2 mm（入杆 0.2 mm，即贴合），每手 111 个顶点在杆面 3 mm 内，包杆 280°，V5 与 hub 关节最大误差 30 → 0 mm；腕背伸 9.4°、腕偏 30.8–31.0°（与修前相同；腕偏偏大、接近尺偏上限，本批未处理）。",
-    "audit": "tools/legacy-fix-r2/probe (probe.mjs + contact.py, crotchfix r2)",
+    "to": "drill-anim/specs/abs-C-lfx2.js",
+    "why": "b2 2c（目录配方 b2 @ 7b5bfe34 已切到 lfx2，本条在集成分支 codex/legacy-fix-r2-int 补记，配方其余字段不动）：lfx1 两只 hub 拳贴在 32 mm 双杠上（接触 0、穿入 0），但每帧腕偏 31°（尺偏）、腕背伸 9°：杠在 hub 拳里是斜穿的，前臂又竖直立在腕点正上方，斜角全落在腕偏上。lfx2 把两侧世界坐标腕目标沿杠前移 DZ = 6 cm（+Z = 杠轴 = 面朝方向），拳通道仍在杠轴上（杠位、高度、间距、半径、GN 不变），只移握点，肩不动、前臂从手往后倾，斜角从腕上卸掉；配方 fixedBarGrip 两侧 bars.<side>.bar z 0 → 0.06 同步（它按自己的杠点重放腕位）。腿、躯干轨迹、时间轴、镜头不变。量测（b2/probe2.mjs + measure.py，crotchfix r2）：腕偏 31 → 24°（过线），腕背伸 9° 不变，接触 0 / 穿入 0 不变（tools/legacy-fix-r2/b2/RESULTS-b2.md §2c / §3）。",
+    "audit": "tools/legacy-fix-r2/probe (probe.mjs + contact.py, crotchfix r2)；lfx2：tools/legacy-fix-r2/b2/probe2.mjs + measure.py（crotchfix r2）",
     "reviewed": false,
     "history": [
       {
         "from": "drill-anim/specs/abs-C-r2.js",
         "to": "drill-anim/specs/abs-C-lfx1.js",
         "why": "双杠直臂支撑举腿：配方双手是 bar-grasp（hub 专用抓握拳），但 V5 画的是自己的张开手；源动作全程沉肩 3 cm（abs-C-r2.js shoulders.shift [0, -0.03, 0]），V5 只拷旋转、不拷肩胛平移，双手离杆。改动只在 drill-anim/specs/abs-C-lfx1.js，两轮：① v5.hubGraspHands ['left', 'right'] + v5.scapulaShift true（同 t-pbar-support-swing），拳落到杆上，但 hub 抓握拳按 32 mm 杆烘焙，这副双杠是 40 mm（r 0.02），拳整圈陷进杆 4.2 mm、杆面从手指里露出；② 杆半径 0.02 → 0.016（32 mm，与 abs-B / triceps-B 平行杆同粗），腕目标按 abs-C-r2 原公式 GN = 0.035 + (BR − 0.016) 同步内移 4 mm。杆轴线、高度、间距、长度、时间线、腿、机位未改（t-pbar-support-swing 仍是 40 mm 杆）。测量（tools/legacy-fix-r2/probe：probe.mjs + contact.py bar，杆 x=±0.25 m、高 1.15 m，帧 0/30/45/90，crotchfix r2）：修前 V5 张开手到杆 左 15.8 / 右 16.8–16.9 mm（悬空），腕背伸 9.4°、腕偏 30.8–31.0°；第 ① 轮后 入杆 4.2 mm（每手 319 顶点在杆面 3 mm 内，包杆 360°）；第 ② 轮（定稿）两手到杆 −0.2 mm（入杆 0.2 mm，即贴合），每手 111 个顶点在杆面 3 mm 内，包杆 280°，V5 与 hub 关节最大误差 30 → 0 mm；腕背伸 9.4°、腕偏 30.8–31.0°（与修前相同；腕偏偏大、接近尺偏上限，本批未处理）。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/abs-C-lfx1.js",
+        "to": "drill-anim/specs/abs-C-lfx2.js",
+        "why": "b2 2c（目录配方 b2 @ 7b5bfe34 已切到 lfx2，本条在集成分支 codex/legacy-fix-r2-int 补记，配方其余字段不动）：lfx1 两只 hub 拳贴在 32 mm 双杠上（接触 0、穿入 0），但每帧腕偏 31°（尺偏）、腕背伸 9°：杠在 hub 拳里是斜穿的，前臂又竖直立在腕点正上方，斜角全落在腕偏上。lfx2 把两侧世界坐标腕目标沿杠前移 DZ = 6 cm（+Z = 杠轴 = 面朝方向），拳通道仍在杠轴上（杠位、高度、间距、半径、GN 不变），只移握点，肩不动、前臂从手往后倾，斜角从腕上卸掉；配方 fixedBarGrip 两侧 bars.<side>.bar z 0 → 0.06 同步（它按自己的杠点重放腕位）。腿、躯干轨迹、时间轴、镜头不变。量测（b2/probe2.mjs + measure.py，crotchfix r2）：腕偏 31 → 24°（过线），腕背伸 9° 不变，接触 0 / 穿入 0 不变（tools/legacy-fix-r2/b2/RESULTS-b2.md §2c / §3）。",
         "date": "2026-11-23"
       }
     ]
