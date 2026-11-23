@@ -1,7 +1,7 @@
 # V5 裆部补丁 crotchfix-v5-r2 全库回归（关 vs 开，只算网格）
 
 - 进度：**285/285** 个动作已算（全部完成）
-- 变差 **3** 个，待看 38 个，鼓包明显变小（> 3.0 mm）195 个
+- 变差 **0** 个（另有已处理 3 个，见「已处理」），待看 35 个（另有阈值内收下 3 个），鼓包明显变小（> 3.0 mm）195 个
 - 数据：每动作每 10 帧取一帧（dump-bones.mjs），同一组骨骼矩阵分别用原权重和 r2 补丁权重蒙皮（regress.py），所以关节/骨骼变化恒为 0。
 - 明细：`tools/legacy-fix-r2/crotch-regression.csv`；脚本：`tools/legacy-fix-r2/crotch/{dump-bones.mjs,regress.py,summarize.py}`
 
@@ -22,22 +22,26 @@
 
 ## 变差动作
 
-| 动作 | 原因 | 鼓包 关→开 mm | 尖刺 mm | 新折痕 | 入地 mm |
-|---|---|---|---|---|---|
-| erectors-B | bump +4.0mm | 10.2 → 14.2 | 1.1 | 1 | 0.0 |
-| n-seated-squeeze | floor +2.2mm; +20 fold pairs @f20 | 38.2 → 16.0 | 1.0 | 20 | 2.2 |
-| t-seated-straddle-lift-1leg | floor +7.6mm | 23.1 → 14.4 | 1.6 | 0 | 7.6 |
+（无）
+
+## 已处理（2026-11-23 hark-sk 定法；`tools/legacy-fix-r2/crotch/applied.json`）
+
+| 动作 | 现用补丁 | r2 时 鼓包 关→开 / 尖刺 / 新折痕 / 入地 | 现在 鼓包 关→开 / 尖刺 / 新折痕 / 入地 | 处理 |
+|---|---|---|---|---|
+| erectors-B | off | 10.2→14.2 / 1.1 / 1 / 0.0 | 10.2→10.2 / 0.0 / 0 / 0.0 | 按动作关补丁（关时鼓包 10.2 mm，远低于 28 mm 阈值；开 r2 反而 +4.0 mm） |
+| n-seated-squeeze | r2s-squeeze | 38.2→16.0 / 1.0 / 20 / 2.2 | 38.2→18.3 / 1.3 / 16 / 1.0 | 保留补丁，臀部接座面区域按高斯收边回原权重（seatedge.py, sigma 0.08 m） |
+| t-seated-straddle-lift-1leg | r2s-straddle1 | 23.1→14.4 / 1.6 / 0 / 7.6 | 23.1→15.3 / 2.3 / 17 / 1.0 | 保留补丁，臀部接垫区域按高斯收边回原权重（seatedge.py, sigma 0.05 m） |
+
+收下（阈值内，不改）：forearms-B（尖刺 2.2 mm 在 3 mm 阈值内，收下）；h-bridge-march（鼓包 +2.7 mm 在 3 mm 阈值内，收下）；t-seated-straddle-ext（尖刺 2.1 mm 在 3 mm 阈值内，收下）
 
 ## 待看
 
 | 动作 | 原因 | 鼓包 关→开 mm | 尖刺 mm | 新折痕 | 入地 mm |
 |---|---|---|---|---|---|
 | forearms-A | +35 fold pairs @f0 | 44.8 → 16.7 | 1.2 | 35 | 0.0 |
-| forearms-B | spike 2.2mm | 37.4 → 22.0 | 2.2 | 0 | 0.0 |
 | glute-max-C | +33 fold pairs @f10 | 48.8 → 17.6 | 1.2 | 33 | 0.0 |
 | h-9090-liftoff | +44 fold pairs @f20 | 37.2 → 17.2 | 1.2 | 44 | 0.0 |
 | h-band-hip-ir | +24 fold pairs @f20 | 41.6 → 16.1 | 1.1 | 24 | 0.0 |
-| h-bridge-march | bump +2.7mm | 8.7 → 11.4 | 0.8 | 0 | 0.0 |
 | h-catcow-quad | +50 fold pairs @f110 | 42.2 → 15.2 | 1.2 | 50 | 0.0 |
 | h-chair-elbow-triceps-stretch | +34 fold pairs @f0 | 38.2 → 15.4 | 1.0 | 34 | 0.0 |
 | h-chair-sit-to-stand | +20 fold pairs @f0 | 53.3 → 19.7 | 1.3 | 20 | 0.0 |
@@ -63,7 +67,6 @@
 | s-9090 | +99 fold pairs @f40 | 59.9 → 22.4 | 1.8 | 99 | 0.0 |
 | t-lsit-tuck | +23 fold pairs @f80 | 57.1 → 21.5 | 1.3 | 23 | 0.0 |
 | t-lsit-vsit-circles | +24 fold pairs @f40 | 73.0 → 26.6 | 1.7 | 24 | 0.0 |
-| t-seated-straddle-ext | spike 2.1mm | 69.8 → 21.8 | 2.1 | 0 | 0.0 |
 | w-dead-bug | +30 fold pairs @f210 | 38.4 → 15.5 | 1.1 | 30 | 0.0 |
 | w-fire-hydrant | +22 fold pairs @f90 | 41.0 → 15.7 | 1.1 | 22 | 0.0 |
 | t-frog-stand | +70 fold pairs @f40 | 42.0 → 22.4 | 1.7 | 70 | 0.0 |
