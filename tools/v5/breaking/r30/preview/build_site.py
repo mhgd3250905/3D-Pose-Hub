@@ -17,6 +17,7 @@ ANIMS = [
     ('breaking-2000', 'release/breaking-2000.json', '2000 r29 定稿（网页现版本）', None),
     ('breaking-2000-r30d', 'r30/anim/anim-2000-r30d.json', '2000 r30d 候选：站姿、交叉步站直（非重点，暂停）', [0, 236]),
     ('breaking-2000-r31', 'r30/anim/anim-2000-r31.json', '2000 r31 候选：叠撑旋转，头不再被前臂穿过', [429, 767]),
+    ('breaking-2000-r32', 'r30/anim/anim-2000-r32.json', '2000 r32 候选：r31 + 落地时右腿不再穿过右臂', [429, 866]),
     ('breaking-airflare', 'release/breaking-airflare.json', 'Air Flare r7 定稿', None),
 ]
 md5 = lambda p: hashlib.md5(open(p, 'rb').read()).hexdigest()
