@@ -2,8 +2,8 @@
   "format": "pose-hub-action-recipe@1",
   "id": "h-band-pull-apart",
   "nameZh": "弹力带水平拉开",
-  "spec": "drill-anim/specs/h-band-pull-apart-lfx1.js",
-  "specSha256Lf": "92f622b99a6335646cfd6f9b8c9fada560be7cf1e2431e68302d068a637ef47b",
+  "spec": "drill-anim/specs/h-band-pull-apart-lfx2.js",
+  "specSha256Lf": "82afe235cf67ab675960566024cd89d0c2de503e980d73c6a850d4cea1791287",
   "model": {
     "profile": "training-human-v3-armfix",
     "version": "0.1.0-r2"
@@ -113,15 +113,21 @@
     "date": "2026-11-23",
     "baseRecipe": "catalog/production/remaining219-r1/recipes/h-band-pull-apart.json",
     "from": "drill-anim/specs/h-band-pull-apart-r3.js",
-    "to": "drill-anim/specs/h-band-pull-apart-lfx1.js",
-    "why": "r2 b4: V5 原生 grip 双手握带（32 mm 通道），带子离手 8.2–14.9 → 5.6–5.9 mm（带在拳内通道中），穿入 0，不穿手指",
-    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py (crotchfix r2); band/towel penetration by tools/legacy-fix-r2/b4/bandpen.py",
+    "to": "drill-anim/specs/h-band-pull-apart-lfx2.js",
+    "why": "b4c（hark-sk 19:55）：源 spec 的 gripPose 把手骨手指轴朝向身体（左 ≈ (0.29, 0.36, -0.88)），直臂前伸时手往回折 115–150°、带子穿过前臂。新 spec h-band-pull-apart-lfx2.js 第一步逐帧重写 finger / normal 轨：手指轴 = 源 spec 自己的直臂方向 armDir(side, 86, 12 + 56·pull)，掌心朝下（掌侧包带、拇指侧朝另一只手）；腕点轨、kn1、肘 / 上臂扭转、时间轴、带子、镜头不变（hub 肩 / 肘 / 腕关节逐帧 0 mm 变化）。第二步同 lfx1 握带（bandgrip.mjs 的 V5 grip 双手 32 mm 通道，内联在同一文件）。折腕（wristfold 网格折角）115–150° → 23.7–25.4°，measure 腕偏 25.6–69.6 → 5.4–12.7°、背伸 −145..−149 → −8.4..−13.6°；带子离手（bandpen）5.6–5.9 → 0–3.9 mm，穿入第 8 顶点 ≤0.2 / 最深 2.3 mm（皮肤接触）；带子入前臂（bandbody）57–128 个顶点、≤10.6 mm → 0，离前臂 ≥18.9 mm。拇指端出拳的沙箱试版（--exit +0.045）也过线，但带子在拳边折成 L 形，不收。",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（crotchfix r2）；带子 b4/bandpen.py、b4c/bandbody.py；折腕 b4b/wristfold.py；特写 b4/closeup.py",
     "reviewed": false,
     "history": [
       {
         "from": "drill-anim/specs/h-band-pull-apart-r3.js",
         "to": "drill-anim/specs/h-band-pull-apart-lfx1.js",
         "why": "r2 b4: V5 原生 grip 双手握带（32 mm 通道），带子离手 8.2–14.9 → 5.6–5.9 mm（带在拳内通道中），穿入 0，不穿手指",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/h-band-pull-apart-lfx1.js",
+        "to": "drill-anim/specs/h-band-pull-apart-lfx2.js",
+        "why": "b4c（hark-sk 19:55）：源 spec 的 gripPose 把手骨手指轴朝向身体（左 ≈ (0.29, 0.36, -0.88)），直臂前伸时手往回折 115–150°、带子穿过前臂。新 spec h-band-pull-apart-lfx2.js 第一步逐帧重写 finger / normal 轨：手指轴 = 源 spec 自己的直臂方向 armDir(side, 86, 12 + 56·pull)，掌心朝下（掌侧包带、拇指侧朝另一只手）；腕点轨、kn1、肘 / 上臂扭转、时间轴、带子、镜头不变（hub 肩 / 肘 / 腕关节逐帧 0 mm 变化）。第二步同 lfx1 握带（bandgrip.mjs 的 V5 grip 双手 32 mm 通道，内联在同一文件）。折腕（wristfold 网格折角）115–150° → 23.7–25.4°，measure 腕偏 25.6–69.6 → 5.4–12.7°、背伸 −145..−149 → −8.4..−13.6°；带子离手（bandpen）5.6–5.9 → 0–3.9 mm，穿入第 8 顶点 ≤0.2 / 最深 2.3 mm（皮肤接触）；带子入前臂（bandbody）57–128 个顶点、≤10.6 mm → 0，离前臂 ≥18.9 mm。拇指端出拳的沙箱试版（--exit +0.045）也过线，但带子在拳边折成 L 形，不收。",
         "date": "2026-11-23"
       }
     ]
