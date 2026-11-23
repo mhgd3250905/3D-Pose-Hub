@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2000 改动前后对比 · Pose Studio</title>
+<style>
+  :root { --bg: #f3f4f7; --panel: #fff; --line: #e3e6eb; --ink: #1d2330; --muted: #6b7385; --accent: #2f6bff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, "Microsoft YaHei", sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  header .note { color: var(--muted); font-size: 12px; }
+  .grp { display: flex; align-items: center; gap: 6px; }
+  button, select { font: inherit; padding: 4px 10px; border: 1px solid #cfd4dc; border-radius: 6px; background: #fff; color: var(--ink); cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  #views { flex: 1; display: flex; gap: 6px; padding: 6px; min-height: 0; }
+  .side { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .side .bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+  .side .bar b { font-size: 13px; }
+  .side .bar select { flex: 1; min-width: 0; }
+  .side .bar a { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .side .wrap { position: relative; flex: 1; min-height: 0; }
+  .side iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .side .loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); background: #eef1f5; }
+  footer { padding: 6px 14px 8px; background: var(--panel); border-top: 1px solid var(--line); }
+  #row { display: flex; align-items: center; gap: 8px; }
+  #slider { flex: 1; }
+  #flabel { min-width: 230px; font-variant-numeric: tabular-nums; }
+  #phases { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  #phases button { padding: 2px 8px; font-size: 12px; }
+  #phases button.cur { border-color: var(--accent); color: var(--accent); }
+  #changed { position: relative; height: 4px; margin: 2px 0 0; }
+  #changed span { position: absolute; top: 0; height: 4px; background: #ff8a00; border-radius: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>2000 改动前后对比</h1>
+  <div class="grp" id="cams">
+    <span class="note">视角</span>
+    <button data-cam="video">视频机位</button><button data-cam="front">正</button><button data-cam="side">侧</button>
+    <button data-cam="oside">对侧</button><button data-cam="back">背</button><button data-cam="top">俯</button>
+  </div>
+  <label class="grp"><input type="checkbox" id="sync" checked>左右视角同步</label>
+  <label class="grp"><input type="checkbox" id="loopChanged">只循环改动段</label>
+  <span class="note">在任一侧拖动可转视角，滚轮缩放，右键平移。空格播放，← → 逐帧。</span>
+</header>
+<div id="views">
+  <div class="side" id="sideA"><div class="bar"><b>左</b><select></select><a target="_blank">完整编辑器打开</a></div><div class="wrap"><iframe></iframe><div class="loading">正在加载人体模型…</div></div></div>
+  <div class="side" id="sideB"><div class="bar"><b>右</b><select></select><a target="_blank">完整编辑器打开</a></div><div class="wrap"><iframe></iframe><div class="loading">正在加载人体模型…</div></div></div>
+</div>
+<footer>
+  <div id="row">
+    <button id="prev" title="上一帧 (←)">◀</button>
+    <button id="play" title="播放/暂停 (空格)">▶</button>
+    <button id="next" title="下一帧 (→)">▶|</button>
+    <input id="slider" type="range" min="0" max="913" step="1" value="0">
+    <span id="flabel"></span>
+    <select id="speed" title="播放速度"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option></select>
+  </div>
+  <div id="changed" title="橙色 = 右侧版本相对 r29 改动的帧段"></div>
+  <div id="phases"></div>
+</footer>
+<script>
+const $ = s => document.querySelector(s);
+const qs = new URLSearchParams(location.search);
+const UI_CSS = '#top,#panel,#timeline,#viewbar,#hint,#toast{display:none!important}';
+const VIEWS = { front: [0, 1.05, 3.6], side: [3.6, 1.05, 0], oside: [-3.6, 1.05, 0], back: [0, 1.05, -3.6], top: [0, 4.6, 0.01] };   // app.js VIEWS (+ 对侧)
+let ANIMS = [], frame = +(qs.get('f') || 0), playing = false, lastTs = 0, master = 'A', tEst = null;
+const S = { A: { el: $('#sideA') }, B: { el: $('#sideB') } };
+const other = k => (k === 'A' ? 'B' : 'A');
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const mul = (a, s) => [a[0] * s, a[1] * s, a[2] * s], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function fwd(q) {   // camera looks down local -Z: rotate (0,0,-1) by quaternion q
+  const { x, y, z, w } = q; return [-(2 * (x * z + w * y)), -(2 * (y * z - w * x)), -(1 - 2 * (x * x + y * y))];
+}
+const meta = k => ANIMS.find(a => a.id === S[k].id) || { id: S[k].id, label: S[k].id };
+const count = () => Math.max(...['A', 'B'].map(k => S[k].ps?.anim?.count || 1));
+
+function load(k, id) {
+  const s = S[k]; s.id = id; s.ps = null; s.ready = false;
+  s.el.querySelector('select').value = id;
+  s.el.querySelector('a').href = `./?anim=${id}&clean=1`;
+  s.el.querySelector('.loading').style.display = 'flex';
+  const fr = s.el.querySelector('iframe'); fr.src = `./?anim=${id}&clean=1`;
+  fr.onload = () => wait(k, fr);
+  updateChanged();
+}
+function wait(k, fr) {
+  const w = fr.contentWindow, s = S[k];
+  if (!(w.__poseStudio?.ready && w.__poseStudio.anim && w.__ps)) { setTimeout(() => wait(k, fr), 200); return; }
+  const d = fr.contentDocument, st = d.createElement('style'); st.textContent = UI_CSS; d.head.appendChild(st);
+  const mt = d.getElementById('markerToggle'); if (mt) { mt.checked = false; mt.dispatchEvent(new Event('change')); }
+  s.win = w; s.ps = w.__poseStudio; s.cam = w.__ps.gizmo.camera; s.giz = w.__ps.gizmo; s.giz.enabled = false;
+  for (const ev of ['pointerdown', 'wheel', 'touchstart']) w.addEventListener(ev, () => { master = k; }, { capture: true, passive: true });
+  w.addEventListener('keydown', e => { e.stopImmediatePropagation(); key(e); }, { capture: true });   // the editor's shortcuts (play, undo, K = keyframe) stay off
+  s.ps.goFrame(Math.floor(frame), { play: true });          // first goFrame puts the app's own video camera (cams.v0) on
+  s.ready = true; s.el.querySelector('.loading').style.display = 'none';
+  const o = S[other(k)];
+  if (o.ready && $('#sync').checked) copyCam(other(k), k, true); else tEst = s.ps.anim.cams.v0.t.slice();
+  if (!o.ready || o.ps.anim.phases !== s.ps.anim.phases) buildPhases();
+  $('#slider').max = count() - 1; updateChanged(); show();
+}
+function copyCam(from, to, force) {
+  const a = S[from], b = S[to]; if (!a.ready || !b.ready) return;
+  const p = [a.cam.position.x, a.cam.position.y, a.cam.position.z], q = a.cam.quaternion;
+  const sig = p.join() + [q.x, q.y, q.z, q.w].join() + a.cam.fov;
+  if (!force && sig === a.sig) return; a.sig = sig;
+  const dir = fwd(q); if (!tEst) tEst = a.ps.anim.cams.v0.t.slice();
+  tEst = add(p, mul(dir, Math.max(0.3, dot(sub(tEst, p), dir))));   // orbit target stays on the view ray (exact for rotate, dolly, pan)
+  const k = b.cam.aspect < 1 ? Math.min(1.8, 1 / b.cam.aspect) : 1;  // app setCam() pulls portrait views back by k; undo that
+  b.ps.setCam({ p: add(tEst, mul(sub(p, tEst), 1 / k)), t: tEst, f: a.cam.fov });
+  b.sig = [b.cam.position.x, b.cam.position.y, b.cam.position.z].join() + [b.cam.quaternion.x, b.cam.quaternion.y, b.cam.quaternion.z, b.cam.quaternion.w].join() + b.cam.fov;
+}
+function preset(v) {
+  for (const k of ['A', 'B']) {
+    const s = S[k]; if (!s.ready) continue; const c = s.ps.anim.cams.v0;
+    if (v === 'video') s.ps.setCam(c);                          // same as the app's 视频机位 button
+    else s.ps.setCam({ p: add(c.t, mul(sub(VIEWS[v], [0, 0.95, 0]), 1.3)), t: c.t, f: c.f });   // app setView() in animation mode
+    tEst = c.t.slice(); s.sig = null;
+  }
+  document.querySelectorAll('#cams button').forEach(b => b.classList.toggle('on', b.dataset.cam === v));
+}
+function range() {
+  const ch = meta('B').changed || meta('A').changed;
+  return $('#loopChanged').checked && ch ? ch : [0, count() - 1];
+}
+function setFrame(f, wrap = true) {
+  const [lo, hi] = range(), n = hi - lo + 1;
+  frame = wrap ? lo + ((((f - lo) % n) + n) % n) : Math.min(hi, Math.max(lo, f));
+  const fi = Math.floor(frame);
+  for (const k of ['A', 'B']) { const s = S[k]; if (s.ready && s.ps.frame !== fi) s.ps.goFrame(fi, { play: true }); }
+  show();
+}
+function show() {
+  const fi = Math.floor(frame), s = S.A.ready ? S.A : S.B, an = s.ps?.anim;
+  $('#slider').value = fi;
+  let ph = ''; if (an?.phases) for (const p of an.phases) if (p.f <= fi) ph = p.n;
+  $('#flabel').textContent = `第 ${fi} 帧 · ${(fi / (an?.fps || 120)).toFixed(2)} 秒${ph ? ' · ' + ph : ''}`;
+  document.querySelectorAll('#phases button').forEach(b => b.classList.toggle('cur', b.textContent === ph));
+}
+function buildPhases() {
+  const s = S.A.ready ? S.A : S.B, box = $('#phases'); box.innerHTML = '';
+  for (const p of s.ps.anim.phases || []) { const b = document.createElement('button'); b.textContent = p.n; b.onclick = () => { pause(); setFrame(p.f, false); }; box.appendChild(b); }
+}
+function updateChanged() {
+  const box = $('#changed'); box.innerHTML = ''; const ch = meta('B').changed || meta('A').changed; if (!ch) return;
+  const n = Math.max(1, (meta('B').frames || meta('A').frames || count()) - 1), sl = $('#slider').getBoundingClientRect(), bx = box.getBoundingClientRect();
+  const sp = document.createElement('span'); sp.style.left = (sl.left - bx.left + ch[0] / n * sl.width) + 'px'; sp.style.width = Math.max(3, (ch[1] - ch[0]) / n * sl.width) + 'px';
+  box.title = `橙色 = 右侧版本相对 r29 改动的帧段（第 ${ch[0]}–${ch[1]} 帧）`; box.appendChild(sp);
+}
+addEventListener('resize', updateChanged);
+function play() { playing = true; lastTs = 0; $('#play').textContent = '⏸'; }
+function pause() { playing = false; $('#play').textContent = '▶'; }
+function key(e) {
+  if (e.target.tagName === 'SELECT') return;
+  if (e.code === 'Space') { e.preventDefault(); playing ? pause() : play(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); pause(); setFrame(Math.floor(frame) - 1); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); pause(); setFrame(Math.floor(frame) + 1); }
+}
+function tick(ts) {
+  if (playing && lastTs) { const an = (S.A.ps || S.B.ps)?.anim; setFrame(frame + (ts - lastTs) / 1000 * (an?.fps || 120) * +$('#speed').value); }
+  lastTs = ts;
+  for (const k of ['A', 'B']) { const s = S[k]; if (s.ready && s.giz.object) s.giz.detach(); }   // clicking the body selects a joint; keep the gizmo off
+  if ($('#sync').checked) copyCam(master, other(master), false);
+  requestAnimationFrame(tick);
+}
+$('#play').onclick = () => (playing ? pause() : play());
+$('#prev').onclick = () => { pause(); setFrame(Math.floor(frame) - 1); };
+$('#next').onclick = () => { pause(); setFrame(Math.floor(frame) + 1); };
+$('#slider').oninput = e => { pause(); setFrame(+e.target.value, false); };
+$('#loopChanged').onchange = () => setFrame(frame, false);
+$('#sync').onchange = () => { if ($('#sync').checked) copyCam(master, other(master), true); };
+document.querySelectorAll('#cams button').forEach(b => b.onclick = () => preset(b.dataset.cam));
+document.addEventListener('keydown', key);
+fetch('./anims.json').then(r => r.json()).catch(() => []).then(list => {
+  ANIMS = list.length ? list : [{ id: 'breaking-2000', label: 'breaking-2000' }];
+  for (const k of ['A', 'B']) {
+    const sel = S[k].el.querySelector('select');
+    for (const a of ANIMS) { const o = document.createElement('option'); o.value = a.id; o.textContent = a.label; sel.appendChild(o); }
+    sel.onchange = () => load(k, sel.value);
+  }
+  const cand = ANIMS.filter(a => a.changed).pop();
+  load('A', qs.get('a') || 'breaking-2000');
+  load('B', qs.get('b') || (cand ? cand.id : ANIMS[0].id));
+  requestAnimationFrame(tick);
+});
+</script>
+</body>
+</html>

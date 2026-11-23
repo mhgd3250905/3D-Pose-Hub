@@ -70,6 +70,15 @@ python check_move.py <work>/r30d.npz; python r30/chkdiff.py <work>/b2000-r29.npz
 
 其中 make_r30d.py 和 arm_clear.py 两步从 stand-d5.npz 出发，可以逐字节复现 `anim-2000-r30d.json`（md5 109c23ad…）。d1–d4 是 Kiro 和我的中间拟合，没有收录。
 
+## 网页对比预览（本机）
+
+`preview/` 里是一套本地网页：Pose Studio 预览站 b2000.pose-studio.pages.dev 的同一份程序，加上候选动画和左右对比页。
+- 启动：双击 `F:/PoseHub-v3/breaking-r30/preview-site/open-compare.cmd`，或 `python r30/preview/serve.py --open`。浏览器会打开 `http://127.0.0.1:8890/compare.html`，端口被占时顺延。
+- 对比页左边是 r29 定稿，右边是候选版，两边可在下拉框里换。拖动、缩放任一侧，另一侧跟着动。底部的播放、逐帧、阶段按钮两边同步；橙条标出改动的帧段，勾上「只循环改动段」就只在这一段里循环。
+- 每侧右上角的「完整编辑器打开」进入原 Pose Studio 页面，能用关节、备注、截图这些功能。
+- 新出一版：在 `preview/build_site.py` 的 `ANIMS` 里加一行，再运行 `python r30/preview/build_site.py`。站点文件第一次从线上下载，之后只更新动画。
+- 自检：`node r30/preview/check.mjs`（要先启动 serve.py）。
+
 ## 看样文件（不进 Git）
 
 位置在 `F:/PoseHub-v3/breaking-r30/r30d-review/`：
