@@ -1,7 +1,7 @@
 # V5 裆部补丁 crotchfix-v5-r2 全库回归（关 vs 开，只算网格）
 
-- 进度：**31/285** 个动作已算（还差 254 个，导出未完成；pending 行见 CSV）
-- 变差 **1** 个，待看 4 个，鼓包明显变小（> 3.0 mm）23 个
+- 进度：**285/285** 个动作已算（全部完成）
+- 变差 **3** 个，待看 38 个，鼓包明显变小（> 3.0 mm）195 个
 - 数据：每动作每 10 帧取一帧（dump-bones.mjs），同一组骨骼矩阵分别用原权重和 r2 补丁权重蒙皮（regress.py），所以关节/骨骼变化恒为 0。
 - 明细：`tools/legacy-fix-r2/crotch-regression.csv`；脚本：`tools/legacy-fix-r2/crotch/{dump-bones.mjs,regress.py,summarize.py}`
 
@@ -25,6 +25,8 @@
 | 动作 | 原因 | 鼓包 关→开 mm | 尖刺 mm | 新折痕 | 入地 mm |
 |---|---|---|---|---|---|
 | erectors-B | bump +4.0mm | 10.2 → 14.2 | 1.1 | 1 | 0.0 |
+| n-seated-squeeze | floor +2.2mm; +20 fold pairs @f20 | 38.2 → 16.0 | 1.0 | 20 | 2.2 |
+| t-seated-straddle-lift-1leg | floor +7.6mm | 23.1 → 14.4 | 1.6 | 0 | 7.6 |
 
 ## 待看
 
@@ -34,11 +36,41 @@
 | forearms-B | spike 2.2mm | 37.4 → 22.0 | 2.2 | 0 | 0.0 |
 | glute-max-C | +33 fold pairs @f10 | 48.8 → 17.6 | 1.2 | 33 | 0.0 |
 | h-9090-liftoff | +44 fold pairs @f20 | 37.2 → 17.2 | 1.2 | 44 | 0.0 |
+| h-band-hip-ir | +24 fold pairs @f20 | 41.6 → 16.1 | 1.1 | 24 | 0.0 |
+| h-bridge-march | bump +2.7mm | 8.7 → 11.4 | 0.8 | 0 | 0.0 |
+| h-catcow-quad | +50 fold pairs @f110 | 42.2 → 15.2 | 1.2 | 50 | 0.0 |
+| h-chair-elbow-triceps-stretch | +34 fold pairs @f0 | 38.2 → 15.4 | 1.0 | 34 | 0.0 |
+| h-chair-sit-to-stand | +20 fold pairs @f0 | 53.3 → 19.7 | 1.3 | 20 | 0.0 |
+| h-db-kickback | +21 fold pairs @f0 | 37.0 → 15.4 | 1.0 | 21 | 0.0 |
+| h-db-rdl | +31 fold pairs @f50 | 42.5 → 16.6 | 1.1 | 31 | 0.0 |
+| h-db-reverse-fly | +30 fold pairs @f0 | 36.6 → 15.0 | 1.0 | 30 | 0.0 |
+| h-donkey-kick | +22 fold pairs @f0 | 36.6 → 14.0 | 1.1 | 22 | 0.0 |
+| h-fixed-bar-vertical-pull | +37 fold pairs @f0 | 33.5 → 13.8 | 1.0 | 37 | 0.0 |
+| h-good-morning | +35 fold pairs @f90 | 50.6 → 18.6 | 1.3 | 35 | 0.0 |
+| h-pike-pushup | +40 fold pairs @f80 | 45.0 → 16.8 | 1.2 | 40 | 0.0 |
+| h-quad-cars | +27 fold pairs @f60 | 43.0 → 17.4 | 1.1 | 27 | 0.0 |
+| h-reverse-crunch | +24 fold pairs @f0 | 41.3 → 18.3 | 1.4 | 24 | 0.0 |
+| h-straight-arm-hang-native | +37 fold pairs @f0 | 33.5 → 13.8 | 1.0 | 37 | 0.0 |
+| h-sumo-pry | +21 fold pairs @f20 | 47.4 → 21.2 | 1.6 | 21 | 0.0 |
+| h-tabletop | +30 fold pairs @f20 | 52.3 → 18.4 | 1.3 | 30 | 0.0 |
+| hip-abductors-C | +21 fold pairs @f0 | 36.3 → 15.4 | 1.0 | 21 | 0.0 |
+| n-chair-wiper | +21 fold pairs @f160 | 36.6 → 15.6 | 1.1 | 21 | 0.0 |
+| n-seated-knee-lift | +21 fold pairs @f0 | 43.9 → 17.0 | 1.2 | 21 | 0.0 |
+| o-seated-catcow | +20 fold pairs @f20 | 53.3 → 18.0 | 1.4 | 20 | 0.0 |
+| o-seated-ham | +20 fold pairs @f0 | 56.8 → 19.8 | 1.6 | 20 | 0.0 |
+| o-wall-hip-hinge-stretch | +35 fold pairs @f180 | 38.7 → 15.6 | 1.0 | 35 | 0.0 |
+| quadriceps-C | +20 fold pairs @f0 | 53.2 → 18.9 | 1.3 | 20 | 0.0 |
+| s-9090 | +99 fold pairs @f40 | 59.9 → 22.4 | 1.8 | 99 | 0.0 |
+| t-lsit-tuck | +23 fold pairs @f80 | 57.1 → 21.5 | 1.3 | 23 | 0.0 |
+| t-lsit-vsit-circles | +24 fold pairs @f40 | 73.0 → 26.6 | 1.7 | 24 | 0.0 |
+| t-seated-straddle-ext | spike 2.1mm | 69.8 → 21.8 | 2.1 | 0 | 0.0 |
+| w-dead-bug | +30 fold pairs @f210 | 38.4 → 15.5 | 1.1 | 30 | 0.0 |
+| w-fire-hydrant | +22 fold pairs @f90 | 41.0 → 15.7 | 1.1 | 22 | 0.0 |
+| t-frog-stand | +70 fold pairs @f40 | 42.0 → 22.4 | 1.7 | 70 | 0.0 |
+| t-hanging-leg-raise | +35 fold pairs @f120 | 43.3 → 16.3 | 1.2 | 35 | 0.0 |
+| t-kneeling-wrist-flexor-stretch | +38 fold pairs @f0 | 45.8 → 17.0 | 1.2 | 38 | 0.0 |
+| t-supine-straddle-open-close | +25 fold pairs @f30 | 41.6 → 15.7 | 1.1 | 25 | 0.0 |
 
 ## 开补丁后鼓包仍 ≥ 28 mm（r1 crotch.bump 阈值；不算变差，只是没修到阈值下）
 
 （无）
-
-## 未完成
-
-h-band-hip-ir、h-band-leg-out、h-band-pallof、h-band-pull-apart、h-band-row、h-band-shoulder-ir、h-band-standing-abduction、h-band-standing-adduction、h-band-stepout、h-band-straight-leg-raise、h-band-triceps-pressdown、h-bear-plank、h-bent-knee-calf-raise、h-biceps-self、h-bilateral-farmer-hold-native、h-bilateral-upper-back-hug、h-bridge-march、h-bridge-overhead、h-bulgarian、h-butterfly-active、h-calf-raise、h-catcow-quad、h-chair-dip、h-chair-elbow-triceps-stretch、h-chair-kickback、h-chair-lat、h-chair-progressive-front-split-native、h-chair-single-leg-hip-thrust、h-chair-sit-to-stand、h-chair-step-up、h-chair-tspine、h-close-stance-forward-fold-native、h-cobra、h-couch-stretch、h-crossbody、h-crunch、h-db-calf-raise、h-db-curl、h-db-floor-fly、h-db-floor-press、h-db-front-raise、h-db-hammer-curl、h-db-kickback、h-db-lateral、h-db-overhead-shrug、h-db-overhead-triceps-extension、h-db-press、h-db-rdl、h-db-reverse-curl、h-db-reverse-fly、h-db-row、h-db-shrug、h-db-split-squat、h-db-supported-calf-raise、h-db-zottman-curl、h-dd-shoulder、h-donkey-kick、h-doorframe-forearms-pec-native-r3、h-fixed-bar-vertical-pull、h-floor-nordic-hand-reset、h-forearm-plank、h-forward-lunge、h-goblet-squat、h-good-morning、h-half-kneeling-quad-stretch、h-hip-gate、h-incline-pushup、h-inner-thigh、h-kb-swing、h-knee-hug、h-knee-wall-dorsiflexion-native、h-kneeling-instep-stretch、h-kneeling-pushup、h-kneeling-thread-needle、h-lateral-step-lunge、h-mountain-climber、h-open-book、h-overhead-triceps-stretch、h-pike-pushup、h-pike-scapular-elevation、h-plank-side-step、h-quad-cars、h-quadruped-open、h-quadruped-rockback、h-reverse-clam、h-reverse-crunch、h-reverse-lunge、h-russian-twist、h-seated-reachback、h-short-side-plank、h-side-er、h-side-leg-raise、h-slider-body-saw、h-squat、h-standing-arm-extension-stretch、h-standing-forearm-rotation、h-standing-wrist-deviation、h-standing-wrist-extensor-stretch、h-step-jack、h-straight-arm-hang-native、h-suitcase-hold、h-suitcase-march、h-sumo-pry、h-superman、h-supine-bilateral-leg-raise、h-supine-cactus-chest、h-supine-heel-slide、h-supine-twist、h-supported-single-leg-calf、h-tabletop、h-tib-raise、h-towel-behind、h-towel-isometric-curl、h-towel-pass、h-towel-pulldown、h-unsupported-star-reach-native、h-wall-angel、h-wall-calf、h-wall-calf-bent-knee、h-wall-palm-lift、h-wall-pec、h-wall-straddle、h-wall-wrist-flexor-stretch、hamstrings-A、hamstrings-B、hamstrings-C、hip-abductors-A、hip-abductors-B、hip-abductors-C、hip-flexors-A、hip-flexors-B、hip-flexors-C、lats-A、lats-B、lats-C、n-chair-wiper、n-half-split、n-leg-circles、n-pelvis-circle、n-prone-hip-ext、n-prone-ir、n-seated-ir-drop、n-seated-knee-lift、n-seated-squeeze、n-slider-lateral、n-squat-shift、n-straddle-fold、n-thomas-test、n-wide-fold、n-windshield、o-chair-knee-extension、o-seated-calf-raise、o-seated-catcow、o-seated-fig4、o-seated-ham、o-seated-hip-er、o-seated-sidebend、o-seated-twist、o-stand-crossreach、o-stand-ham、o-stand-lunge、o-stand-quad、o-stand-sidebend、o-supported-ankle-eversion、o-supported-ankle-inversion、o-supported-ankle-pump、o-supported-hip-airplane、o-supported-hip-hitch、o-supported-hip-ir、o-supported-knee-curl、o-supported-march、o-supported-mini-squat、o-supported-single-leg-rdl、o-supported-star-reach、o-wall-hip-hinge-stretch、obliques-A、obliques-B、obliques-C、quadriceps-A、quadriceps-B、quadriceps-C、rotator-cuff-A、rotator-cuff-B、rotator-cuff-C、s-9090、s-butterfly、s-figure4、s-frog、s-kneel-hipflex、s-lizard、s-pigeon、s-seated-fold、scapular-A、scapular-B、serratus-A、serratus-B、serratus-C、t-flare-side-hold、t-lsit-open-close、t-lsit-tuck、t-lsit-vsit-circles、t-lsit-wide、t-seated-straddle-ext、t-seated-straddle-lift-1leg、t-seated-straddle-lifts、t-straddle-hold、t-tuck-planche、t-vsit、triceps-A、triceps-B、triceps-C、w-bird-dog、w-chair-hip-thrust、w-clamshell、w-dead-bug、w-feet-on-chair-bridge、w-fire-hydrant、w-prone-swimmer、w-wall-sit、t-pushup-plus、t-kneeling-scap-pushup、t-frog-stand、t-planche-lean、t-straddle-planche、t-pbar-support-swing、t-hanging-leg-raise、t-straddle-active-lift、t-seated-shoulder-ext-slide、t-self-resisted-wrist-flexion、t-self-resisted-wrist-extension、t-seated-forearm-rotation、t-chair-support-hold、t-pseudo-planche-pushup、t-tuck-lsit-hold、t-wall-handstand-hold、t-wall-handstand-shift、t-elevated-pike-hold、t-pike-hold、t-kneeling-wrist-flexor-stretch、t-step-jack-arm-circles、t-neck-wrist-finger-wakeup、t-wide-side-squat-shift、t-standing-neck-side-stretch、t-standing-wrist-flexor-stretch、t-side-lying-straight-leg-abduction、t-kneeling-fist-plank、t-kneeling-wrist-pushup、t-planche-lean-hold、t-forearm-side-plank、t-straight-arm-side-plank-switch、t-prone-t-w、t-pseudo-planche-pushup-v2、t-supine-straddle-open-close、t-standing-clasp-chest-opener
