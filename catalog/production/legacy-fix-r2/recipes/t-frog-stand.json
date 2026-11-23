@@ -1,0 +1,103 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-frog-stand",
+  "nameZh": "蛙立",
+  "spec": "drill-anim/specs/t-frog-stand-lfx2.js",
+  "specSha256Lf": "3e3f3faf7f50ade2229419a370f84b1e371063560e27a1b25e0d132158528c58",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.22,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      1,
+      0.18,
+      0.12
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 4
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0,
+        0,
+        -0.1
+      ],
+      "size": [
+        0.87,
+        1.2,
+        0.006
+      ],
+      "yaw": 0,
+      "source": "thomas-sup r1"
+    }
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "thomas-supplement-r1-draft",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview); V5 720p sample render pending on the render machine."
+  },
+  "source": {
+    "brief": "托马斯动作库补充-制作说明 2026-11-19 item 2",
+    "thomasAngle": "10 / 14 移重"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/thomas-supplement-r1/recipes/t-frog-stand.json",
+    "from": "drill-anim/specs/t-frog-stand.js",
+    "to": "drill-anim/specs/t-frog-stand-lfx2.js",
+    "why": "第 3 批 3a：双脚绕踝-趾线内翻 30°，前脚掌着地帧踝抬升保持脚最低点不变；外翻 27 → 8.6–10.1°",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；lfx-b3 工具见 tools/legacy-fix-r2/b3/RESULTS-b3.md",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/t-frog-stand.js",
+        "to": "drill-anim/specs/t-frog-stand-lfx2.js",
+        "why": "第 3 批 3a：双脚绕踝-趾线内翻 30°，前脚掌着地帧踝抬升保持脚最低点不变；外翻 27 → 8.6–10.1°",
+        "date": "2026-11-23"
+      }
+    ]
+  }
+}
