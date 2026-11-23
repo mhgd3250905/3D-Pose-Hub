@@ -88,7 +88,7 @@ if(!PYDEP.ok&&!DRY)pre(`python 依赖不全（${PYDEP.python}：${PYDEP.error}�
 if(spawnSync('ffmpeg',['-version'],{encoding:'utf8'}).status!==0)pre('PATH 上没有 ffmpeg');
 if(DRY){out1({ok:true,dryRun:true,pythonDeps:PYDEP,head,base:BASE,renderCommit:RENDER,out,qaBranch:QA_BRANCH,renderers:Object.fromEntries(PLAN.actions.map(a=>[a.id,a.renderer+'（裆部补丁按渲染器默认：'+(a.crotchFix.version||'off')+'，'+a.crotchFix.by+'）'])),
   ids:(only?only.split(',').map(i=>PLAN.actions.find(a=>a.id===i)??pre(`未知动作（不在本批 ${TOTAL} 个里）`+i)):PLAN.actions).map(a=>a.id),plan:PLAN.actions.map(a=>({id:a.id,recipe:a.recipe,recipeBlob:a.recipeBlob,spec:a.spec,specBlob:a.specBlob,renderer:a.renderer,crotchFix:a.crotchFix,why:a.why})),
-  report:`旧动作修复 r2 第 2 批 2a 收尾（${RS}）样片干跑：预检通过，计划 ${PLAN.actions.map(a=>a.id).join(' → ')}，未渲染`});process.exit(0);}
+  report:`旧动作修复 r2 第 2 批 2a 收尾（${RS}）样片干跑：预检通过，计划 ${PLAN.actions.map(a=>a.id).join(' → ')}，未渲染${PYDEP.ok?'':'；注意本机 '+PYDEP.python+' 缺 numpy/Pillow，正式运行前先 '+PYDEP.install}`});process.exit(0);}
 fs.mkdirSync(out,{recursive:true});
 const LOCK=path.join(out,'_run','LOCK');fs.mkdirSync(path.dirname(LOCK),{recursive:true});
 if(fs.existsSync(LOCK)){const pid=+fs.readFileSync(LOCK,'utf8');let alive=false;try{process.kill(pid,0);alive=true;}catch{}if(alive)pre('另一个旧动作修复 r2 渲染正在运行 (PID '+pid+')');}
