@@ -2,8 +2,8 @@
   "format": "pose-hub-action-recipe@1",
   "id": "h-bilateral-upper-back-hug",
   "nameZh": "双臂前抱上背拉伸",
-  "spec": "drill-anim/specs/h-bilateral-upper-back-hug-lfx2.js",
-  "specSha256Lf": "05c8c33b3f6c64d1e0edd7accdcf44cf882bfeab8e2338fc6cf542f86e721545",
+  "spec": "drill-anim/specs/h-bilateral-upper-back-hug-lfx3.js",
+  "specSha256Lf": "2bf3467efd5471f939c97eb2d811d5f330ed3d746609c92ba0e2b2ac65ff7307",
   "model": {
     "profile": "training-human-v3-armfix",
     "version": "0.1.0-r2"
@@ -132,8 +132,8 @@
     "date": "2026-11-23",
     "baseRecipe": "catalog/production/remaining219-r1/recipes/h-bilateral-upper-back-hug.json",
     "from": "drill-anim/specs/h-bilateral-upper-back-hug-r3.js",
-    "to": "drill-anim/specs/h-bilateral-upper-back-hug-lfx2.js",
-    "why": "b2 2b（hark-sk：身体抓握走 render-masters-v5r2 + v5r2.hands，裆部补丁默认 r2，画风同 V5）：lfx1 双手钩指；右手贴左上臂 0.4 mm，左手离右上臂/背 27–29 mm → lfx2 左手 lfx-offset 贴上去。量测：左手到躯干 1.0 / 右上臂 2 mm，右手入左上臂 5.0 mm（判线 ≤5），腕偏 ≤3°、腕背伸 0–3°。",
+    "to": "drill-anim/specs/h-bilateral-upper-back-hug-lfx3.js",
+    "why": "b2 补修（hark-sk 2026-11-23）：lfx2 右手钩指入左上臂 5.0 mm；lfx3 右手加一条 wrist 加性偏移（offset.py 沿左上臂法向到 2 mm 外）。沙箱 probe2 + measure：右手到左上臂 +2.2 mm（不再穿入），左手不变（躯干 1.2 / 右上臂 3 mm）。数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
     "audit": "tools/legacy-fix-r2/b2 (probe2.mjs + measure.py, crotchfix r2)",
     "reviewed": false,
     "history": [
@@ -141,6 +141,12 @@
         "from": "drill-anim/specs/h-bilateral-upper-back-hug-r3.js",
         "to": "drill-anim/specs/h-bilateral-upper-back-hug-lfx2.js",
         "why": "b2 2b（hark-sk：身体抓握走 render-masters-v5r2 + v5r2.hands，裆部补丁默认 r2，画风同 V5）：lfx1 双手钩指；右手贴左上臂 0.4 mm，左手离右上臂/背 27–29 mm → lfx2 左手 lfx-offset 贴上去。量测：左手到躯干 1.0 / 右上臂 2 mm，右手入左上臂 5.0 mm（判线 ≤5），腕偏 ≤3°、腕背伸 0–3°。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/h-bilateral-upper-back-hug-lfx2.js",
+        "to": "drill-anim/specs/h-bilateral-upper-back-hug-lfx3.js",
+        "why": "b2 补修（hark-sk 2026-11-23）：lfx2 右手钩指入左上臂 5.0 mm；lfx3 右手加一条 wrist 加性偏移（offset.py 沿左上臂法向到 2 mm 外）。沙箱 probe2 + measure：右手到左上臂 +2.2 mm（不再穿入），左手不变（躯干 1.2 / 右上臂 3 mm）。数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
         "date": "2026-11-23"
       }
     ]

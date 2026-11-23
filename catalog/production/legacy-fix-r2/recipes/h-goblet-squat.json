@@ -2,8 +2,8 @@
   "format": "pose-hub-action-recipe@1",
   "id": "h-goblet-squat",
   "nameZh": "壶铃高脚杯深蹲",
-  "spec": "drill-anim/specs/h-goblet-squat-lfx2.js",
-  "specSha256Lf": "8ba6dcbee2e106e5588c255dd87c69b94355d9c4c2518c2bdf1edb1feb979087",
+  "spec": "drill-anim/specs/h-goblet-squat-lfx3.js",
+  "specSha256Lf": "eccb1069ee32c05de79d297708990155bc8325b32ecba88053f11d6d25805124",
   "model": {
     "profile": "training-human-v3-armfix",
     "version": "0.1.0-r2"
@@ -128,8 +128,8 @@
     "date": "2026-11-23",
     "baseRecipe": "catalog/production/remaining219-r1/recipes/h-goblet-squat.json",
     "from": "drill-anim/specs/h-goblet-squat-r4.js",
-    "to": "drill-anim/specs/h-goblet-squat-lfx2.js",
-    "why": "b2 2d dev (see spec header); 数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md",
+    "to": "drill-anim/specs/h-goblet-squat-lfx3.js",
+    "why": "b2 补修（hark-sk 新口径 2026-11-23：壶铃可离胸前移 3–4 cm、双手捧铃角不用拳；渲染器 render-masters-v5r2 + v5r2.hands，裆部补丁按渲染器默认 r2，画风同 V5）：在 r4 上关掉 hub 固定拳，v5r2.hands GRASP（指根近直、中/远节绕到铃角外侧，拇指顺铃角），双手 wrist（连同刚性挂在 hub 手上的壶铃）前移 35 mm，每只手绕自己的铃角（hub 拳轴，壶铃不动）转 40°，手跟和腕离开胸口。沙箱 probe2 + measure：手到铃角 1.0/1.1 mm、无穿入，手离胸 11.9–22 mm，前臂离胸 ≥17 mm，腕背伸 19–24°、腕偏 14°。第 1 轮过线。数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
     "audit": "tools/legacy-fix-r2/b2 (probe2.mjs + measure.py, crotchfix r2)",
     "reviewed": false,
     "history": [
@@ -143,6 +143,12 @@
         "from": "drill-anim/specs/h-goblet-squat-lfx1.js",
         "to": "drill-anim/specs/h-goblet-squat-lfx2.js",
         "why": "b2 2d dev (see spec header); 数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/h-goblet-squat-lfx2.js",
+        "to": "drill-anim/specs/h-goblet-squat-lfx3.js",
+        "why": "b2 补修（hark-sk 新口径 2026-11-23：壶铃可离胸前移 3–4 cm、双手捧铃角不用拳；渲染器 render-masters-v5r2 + v5r2.hands，裆部补丁按渲染器默认 r2，画风同 V5）：在 r4 上关掉 hub 固定拳，v5r2.hands GRASP（指根近直、中/远节绕到铃角外侧，拇指顺铃角），双手 wrist（连同刚性挂在 hub 手上的壶铃）前移 35 mm，每只手绕自己的铃角（hub 拳轴，壶铃不动）转 40°，手跟和腕离开胸口。沙箱 probe2 + measure：手到铃角 1.0/1.1 mm、无穿入，手离胸 11.9–22 mm，前臂离胸 ≥17 mm，腕背伸 19–24°、腕偏 14°。第 1 轮过线。数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
         "date": "2026-11-23"
       }
     ]

@@ -2,8 +2,8 @@
   "format": "pose-hub-action-recipe@1",
   "id": "forearms-B",
   "nameZh": "哑铃腕屈 + 腕伸",
-  "spec": "drill-anim/specs/forearms-B-lfx2.js",
-  "specSha256Lf": "b044944012186ec74699c53b9f2f6784bca3adb2dc197a6b53594848da06823e",
+  "spec": "drill-anim/specs/forearms-B-lfx4.js",
+  "specSha256Lf": "2bfc4d15965c87eb6c2397d8ff67f3b5dd8d7a179f82baa9d45cf84bdf0526ae",
   "model": {
     "profile": "training-human-v3-armfix",
     "version": "0.1.0-r2"
@@ -109,8 +109,8 @@
     "date": "2026-11-23",
     "baseRecipe": "catalog/production/remaining219-r1/recipes/forearms-B.json",
     "from": "drill-anim/specs/forearms-B-r4.js",
-    "to": "drill-anim/specs/forearms-B-lfx2.js",
-    "why": "b2 2d dev (see spec header); 数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md",
+    "to": "drill-anim/specs/forearms-B-lfx4.js",
+    "why": "b2 补修第 2 轮（hark-sk 新口径 2026-11-23）：在 lfx3 上去掉左手 hub touch 解算，左腕 world 钉点改到解算位置再沿 offset.py 方向贴 V5 左大腿 2 mm：[0.11885,0.5861,0.36167]。沙箱 probe2 + measure：posErr 0（原 96 mm），右前臂贴右大腿 2.6 mm，右手握哑铃 0.1 mm、无穿入，左手撑左膝上方大腿 2.0 mm；腕背伸右 -54..2°，腕偏右 9° / 左 26°（左为修前原值 28°）。过线。数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
     "audit": "tools/legacy-fix-r2/b2 (probe2.mjs + measure.py, crotchfix r2)",
     "reviewed": false,
     "history": [
@@ -124,6 +124,18 @@
         "from": "drill-anim/specs/forearms-B-lfx1.js",
         "to": "drill-anim/specs/forearms-B-lfx2.js",
         "why": "b2 2d dev (see spec header); 数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/forearms-B-lfx2.js",
+        "to": "drill-anim/specs/forearms-B-lfx3.js",
+        "why": "b2 补修第 1 轮（hark-sk 新口径 2026-11-23：可改躯干前倾角）：前倾改成 hub 腰部弯曲 chest.waist 62°（原 chest.body 66° 绕骨盆原点，V5 脊柱在 spineLower 弯，拟合不上），V5 链能原样复制（posErr 96 → 0 mm）；右腕 world 钉点 [-0.11,0.518,0.46] → [-0.11,0.60,0.47]，前臂贴右大腿、腕仍在膝前。沙箱：前臂到右大腿 2.6 mm，哑铃握持 0.1 mm、无穿入；左手离膝 10.6 mm（hub 皮肤上的 touch 解算把它放高了）。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/forearms-B-lfx3.js",
+        "to": "drill-anim/specs/forearms-B-lfx4.js",
+        "why": "b2 补修第 2 轮（hark-sk 新口径 2026-11-23）：在 lfx3 上去掉左手 hub touch 解算，左腕 world 钉点改到解算位置再沿 offset.py 方向贴 V5 左大腿 2 mm：[0.11885,0.5861,0.36167]。沙箱 probe2 + measure：posErr 0（原 96 mm），右前臂贴右大腿 2.6 mm，右手握哑铃 0.1 mm、无穿入，左手撑左膝上方大腿 2.0 mm；腕背伸右 -54..2°，腕偏右 9° / 左 26°（左为修前原值 28°）。过线。数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
         "date": "2026-11-23"
       }
     ]
