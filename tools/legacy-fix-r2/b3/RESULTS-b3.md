@@ -164,3 +164,10 @@
 探针 spec 一起提交（只增不删，没有配方指向）：h-kneeling-thread-needle-lfx1/2、h-sumo-pry-lfx3、n-pelvis-circle-lfx1、o-seated-fig4-lfx1/2/3。
 
 样片卡：`tools/legacy-fix-r2/produce-r2-b3b.mjs`（照 produce-r2-b3a.mjs；不读 PYTHONPATH，--dry-run 最后一行报 pythonDeps；MODIFIED 加 `drill-anim/page/props-reversehyper.js`），8 个代表动作：glute-max-C、h-chair-step-up、n-pelvis-circle、o-seated-ham、h-sumo-pry、h-biceps-self、n-squat-shift、quadriceps-C，全部 V5 渲染器。本批没有上传、发包、切指针、合并、打 tag、派渲染机。
+
+## §3c hark-sk 定法（2026-11-23 16:47 CST）— 单列报开哥
+
+| 动作 | 现状 | 定法 |
+|---|---|---|
+| h-kneeling-thread-needle | 现行 spec 不变（手插身体约 30 mm）；lfx1/lfx2 均以膝胫入地加深换穿入 | 接受现状，不再改；单列报开哥 |
+| o-seated-fig4 | lfx4：腕背伸 68–80 → 47.5–60.3°，腕偏 39.9 → 39.3°（仍 >35） | 收下 lfx4；腕偏单列报开哥 |
