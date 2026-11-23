@@ -22,8 +22,8 @@
 // Exit: 0 all done (or dry run ok); 1 preflight refused (nothing rendered); 3 some action failed (others done); 4 QA push failed (renders fine).
 // The last stdout line is one JSON whose "report" field is the text to post.
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';
-import {spawn,spawnSync,execFileSync} from 'node:child_process';import {fileURLToPath} from 'node:url';import {config} from '../../drill-anim/lib/config.mjs';
-import {resolveCrotchFix} from '../v5/crotchfix-default.mjs';
+import {spawn,spawnSync,execFileSync} from 'node:child_process';import {fileURLToPath} from 'node:url';import {config} from '../../../drill-anim/lib/config.mjs';
+import {resolveCrotchFix} from '../../v5/crotchfix-default.mjs';
 const SELF=fileURLToPath(import.meta.url),HERE=path.dirname(SELF),ROOT=path.resolve(HERE,'../../..');
 const V5='tools/v5/render-masters-v5.mjs',V5R2='tools/flare2-moves-r3/v5/render-masters-v5r2.mjs';
 // fixed plan: tools/legacy-fix-r2/publish/actions-r2.json (mk_actions.py). Order = render order.

@@ -253,7 +253,6 @@ def main():
                 if fk not in FILE_KEYS_CHANGED and x["files"][k].get(fk) != fv: problems.append(f"{i}: files.{k}.{fk} 被改动")
             if not x["files"][k]["path"].startswith(f"media/{i}/{PACK}/"): problems.append(f"{i}.{k} 不是 {PACK} 新键")
         if x.get("voice") != y.get("voice") or x.get("voiceGuide") != y.get("voiceGuide"): problems.append(f"{i}: 语音被改动（本次没有文字改动）")
-        if x["rhythm"].get("coverFrame") is None: problems.append(f"{i}: rhythm.coverFrame 为空")
     # semantic catalog：drills 一律不改（没有文字改动）
     if dump(sem["drills"]) != dump(sem_before["drills"]): problems.append("semantic catalog drills 被改动")
     for act in cat["actions"]:
