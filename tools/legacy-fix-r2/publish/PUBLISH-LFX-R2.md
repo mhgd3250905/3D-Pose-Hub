@@ -166,6 +166,8 @@ flutter test test/lfx2_preflight_test.dart
 （只读本地文件，不联网、不读不写线上指针；fake http 只给 dev 指针和 r2-v24 两份目录，SDK 1.0.2 去拿 plans 会失败，只记在 `unrouted` / `events` 里，不影响目录结果。）
 两个都必须 `All tests passed`，且 `LFX2_PREFLIGHT` 行里 `outcome` = `updated`、`localPack` = `r2-v23`、`pack` = `r2-v24`、
 `actions` = 285、`untouchedFieldDiff` = 0、`otherFieldDiff` = 0、`changedMediaFiles` = 411、`badMediaFiles` = 0、`missingClips` = 0、`textMismatch` = 0、`guideSentences` = 576、`problems` = []。
+本地模式下 SDK 1.0.2 的 `events` 会多一条 `plans.update_failed`、`unrouted` = plans 地址，属正常（沙箱 2026-11-23 用 test_publish 小样包实测：0.8.0 与 1.0.2 都 `All tests passed`，数字同上）；
+SDK 0.8.0 的 `events` 只有 `pack.updated`。
 任一不通过：停下，原样回报 `LFX2_PREFLIGHT` 整行和报错，**不上传**。临时 worktree 先留着，J 步还要用。
 
 回报：两行 `LFX2_PREFLIGHT`（原样）。
