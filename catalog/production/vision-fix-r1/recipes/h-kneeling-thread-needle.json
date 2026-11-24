@@ -1,0 +1,111 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-kneeling-thread-needle",
+  "nameZh": "跪姿穿针",
+  "spec": "drill-anim/specs/h-kneeling-thread-needle-vfix3.js",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.9,
+      0.6,
+      -0.9
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.12,
+    "k": 0.9,
+    "at": 4,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Rewritten on h-quadruped-open-rr1 base (legacy baked threadneedle-native trajectory does not run on armfix-r2).",
+    "cameraChanges": "fixed camera"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-kneeling-thread-needle-vfix2.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specSha256Lf": "019564f9a31ccb983146dde32a3f4f7a0d92a2cdec8b56a579d6b59c3bdf31bb",
+  "groundContactFix": {
+    "r1m2": {
+      "from": "drill-anim/specs/h-kneeling-thread-needle-r2.js",
+      "to": "drill-anim/specs/h-kneeling-thread-needle-r2-gc1.js",
+      "date": "2026-11-04",
+      "branch": "fix/ground-contact-r1"
+    }
+  },
+  "poseFixR1": {
+    "branch": "fix/gc-overlap-limb-r1",
+    "base": "fix/ground-contact-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/h-kneeling-thread-needle-r2-gc1.js",
+        "to": "drill-anim/specs/h-kneeling-thread-needle-r2-gc1-hp1.js",
+        "why": "threading hand path: free target swept palm -x -> +y (thumb-up supination) so the plant->thread blend no longer rolls the hand ~318 deg the long way (pose-fix r10 hp1, on gc spec)"
+      },
+      {
+        "from": "drill-anim/specs/h-kneeling-thread-needle-r2-gc1-hp1.js",
+        "to": "drill-anim/specs/h-kneeling-thread-needle-r2-gc1-hp2.js",
+        "why": "threading arc 0.06 -> 0.10 m so the thumb-up hand clears the floor mid-blend (pose-fix r10 hp2, on hp1)"
+      }
+    ]
+  }
+}

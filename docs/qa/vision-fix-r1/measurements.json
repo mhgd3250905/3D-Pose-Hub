@@ -3188,6 +3188,53 @@
       "specSha256Lf": "d7610e8ec36b805a05df47f756337038dbcce5895220e429949d575b93241f9f",
       "findings": [],
       "pageErrors": []
+    },
+    "h-kneeling-thread-needle": {
+      "frames": [
+        0,
+        60,
+        80,
+        90,
+        108,
+        120,
+        150,
+        160,
+        180,
+        239
+      ],
+      "specSha256Lf": "019564f9a31ccb983146dde32a3f4f7a0d92a2cdec8b56a579d6b59c3bdf31bb",
+      "findings": [],
+      "crotch": {
+        "shipCf": true,
+        "offMax": 26.3,
+        "r2Max": 13.2,
+        "shipMax": 13.2,
+        "lapIncMax": 1.38,
+        "lapInc2mmN": 0,
+        "moveMax": 52.4,
+        "jointDiffMax": 0
+      },
+      "feet": {
+        "L": {
+          "plantedFrames": 10,
+          "toeVsShinMed": 7.0,
+          "toeVsShinMax": 7.2,
+          "toeSignMed": -7.0,
+          "rollMed": 0.0,
+          "rollAbsMax": 0.0,
+          "edgeFrames": 0
+        },
+        "R": {
+          "plantedFrames": 10,
+          "toeVsShinMed": 7.2,
+          "toeVsShinMax": 7.4,
+          "toeSignMed": -7.2,
+          "rollMed": 0.0,
+          "rollAbsMax": 0.0,
+          "edgeFrames": 0
+        }
+      },
+      "pageErrors": []
     }
   },
   "06": {
@@ -3403,5 +3450,103 @@
         "rightKneelThighTiltDeg": 5.55
       }
     ]
+  },
+  "01": {
+    "action": "h-kneeling-thread-needle",
+    "specSha256Lf": "019564f9a31ccb983146dde32a3f4f7a0d92a2cdec8b56a579d6b59c3bdf31bb",
+    "sampleRate": 30,
+    "angleAndSignedDistanceMethod": "实际 V5 r2 骨矩阵及带权顶点、朝向 qHand·(0,-1,0) 对世界正Y；地垫平面 y=0，垫上手背只取宽度内的右手网格。",
+    "intersectionsMethod": "实时可见 skinned mesh 逐帧还原，两手与异侧前臂交叉按三角形相交逐对求证。",
+    "top": {
+      "f": 120,
+      "onMatDorsumMm": 0.98,
+      "backOfPalmMm": 4.06,
+      "onMatBackOfPalmMm": 4.06,
+      "headLowMm": 131.24,
+      "rightShoulderMm": 148.87,
+      "headPivotMm": 250.14,
+      "shoulderHeightDifferenceMm": 322.14
+    },
+    "preSettle": {
+      "f": 90,
+      "onMatDorsumMm": 47.27,
+      "backOfPalmMm": 49.96,
+      "onMatBackOfPalmMm": 49.96,
+      "headLowMm": 224.23,
+      "rightShoulderMm": 207.95,
+      "headPivotMm": 330.85,
+      "shoulderHeightDifferenceMm": 307.85
+    },
+    "palmUp": 0.9977744820168138,
+    "rightForearmGroundMm": [
+      6.6239,
+      105.3957
+    ],
+    "supportHandGroundMm": [
+      2.032,
+      3.6063
+    ],
+    "leftKneeGroundMm": [
+      1.3871,
+      5.0427
+    ],
+    "rightKneeGroundMm": [
+      1.5426,
+      5.4588
+    ],
+    "leftHandRightForearmMm": [
+      19.0169,
+      320.8564
+    ],
+    "rightHandLeftForearmMm": [
+      5.1345,
+      320.0929
+    ],
+    "trianglePairsMax": {
+      "handL_forearmR": 0,
+      "forearmL_forearmR": 0,
+      "forearmL_handR": 0,
+      "handL_handR": 0
+    },
+    "priorMotionSpecSha256Lf": "438c263b3c0daac36a6e6ae79d711de5429d5ff35bf0a39b445edef2af19f389",
+    "matChange": {
+      "widthBeforeM": 0.7,
+      "widthAfterM": 1.0,
+      "boundsX": [
+        -1.365,
+        0.465
+      ],
+      "boundsZ": [
+        -0.5,
+        0.5
+      ],
+      "fullRightHandBoundsX": [
+        -0.29279077,
+        -0.17211883
+      ],
+      "fullRightHandBoundsZ": [
+        -0.45173634,
+        -0.27089572
+      ],
+      "marginToNearestEdgeMm": 48.26366,
+      "unchangedBoneFingerprints": {
+        "120": "27bffc093b6874736763ce20c4a42703155c9f70d5079417472b93252d92a906"
+      },
+      "identicalF120BoneMatricesAndSolvedHubPivots": true,
+      "checkCamera": "Same V5/CF2 r2 production recipe, fixed f120 scene, unchanged pose and timeline; close view separately aimed at wrist."
+    },
+    "palmOrientation": {
+      "measuredBindNormalSource": "tools/legacy-audit-r2/analyze.py PALM.R",
+      "rightPalmBindDirection": [
+        -0.0218,
+        -0.9957,
+        -0.0897
+      ],
+      "yComponentUnit": 0.99731536,
+      "degreesFromUp": 4.19931,
+      "previousNeutralHandAxisYComponent": 0.997774482
+    },
+    "motionFrameCount": 240,
+    "motionSource": "438c263b3c0daac36a6e6ae79d711de5429d5ff35bf0a39b445edef2af19f389"
   }
 }
