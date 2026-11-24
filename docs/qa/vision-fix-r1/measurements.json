@@ -3278,6 +3278,69 @@
         }
       },
       "pageErrors": []
+    },
+    "h-overhead-triceps-stretch": {
+      "frames": [
+        0,
+        30,
+        48,
+        60,
+        66,
+        74,
+        82,
+        90,
+        120,
+        150,
+        192,
+        239
+      ],
+      "findings": [
+        {
+          "cls": "A",
+          "sev": 2,
+          "code": "hand-penetration",
+          "msg": "左手插进 upperArmR 10 mm（5/12 帧）",
+          "region": "upperArmR",
+          "depthMm": -10.1,
+          "frames": 5
+        }
+      ],
+      "crotch": {
+        "shipCf": true,
+        "offMax": 2.7,
+        "r2Max": 3,
+        "shipMax": 3,
+        "lapIncMax": 0.12,
+        "lapInc2mmN": 0,
+        "moveMax": 4.6,
+        "jointDiffMax": 0
+      },
+      "feet": {
+        "L": {
+          "plantedFrames": 12,
+          "toeVsShinMed": null,
+          "toeVsShinMax": null,
+          "toeSignMed": null,
+          "rollMed": 0.0,
+          "rollAbsMax": 0.0,
+          "edgeFrames": 0
+        },
+        "R": {
+          "plantedFrames": 12,
+          "toeVsShinMed": null,
+          "toeVsShinMax": null,
+          "toeSignMed": null,
+          "rollMed": 0.0,
+          "rollAbsMax": 0.0,
+          "edgeFrames": 0
+        }
+      },
+      "pageErrors": [],
+      "verifiedIntersections": {
+        "frames": 240,
+        "upperArmRMax": 0,
+        "forearmRMax": 0
+      }
     }
   },
   "06": {
@@ -5935,5 +5998,45 @@
         "maxRestToPosedTipMm": 22.948
       }
     ]
+  },
+  "05": {
+    "specSha256Lf": "78f15f181ef446a4da5dec3eb787671e5d523cea134f0cad4d96b699e289b789",
+    "reviewedPreviewSpecSha256Lf": "2c26b8e834deb35114eb8f1878d4cdda7fd040303789e6f635f910d618c99299",
+    "review": "user-accepted",
+    "withinClipSteps": 239,
+    "elbowStepMaxMm": {
+      "left": 12.785,
+      "right": 12.09
+    },
+    "f74to90": {
+      "posteriorMm": 39.0,
+      "medialMm": 33.452,
+      "all16StepsPosteriorAndMedial": true
+    },
+    "minimumForearmOverCrownMm": 16.704,
+    "holdHelperWristSwingDeg": 87.4,
+    "holdLeftShoulderElevationMm": 161.5,
+    "restart": {
+      "fps": 30,
+      "durationSeconds": 8,
+      "videoFrames": [
+        0,
+        239
+      ],
+      "withinClipSteps": 239,
+      "oneShotOrLoopFlagInSpecOrRecipe": null,
+      "qaEndpointFrame": 240,
+      "videoCompositionExcludesEndpoint": true,
+      "restartTransition": [
+        239,
+        0
+      ],
+      "restartElbowDistanceMm": {
+        "left": 679.95,
+        "right": 573.94
+      },
+      "restartPresentInReviewedSample": true
+    },
+    "report": "05-review/qa.json"
   }
 }

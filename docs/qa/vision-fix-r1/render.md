@@ -6,7 +6,7 @@
 $ErrorActionPreference = 'Stop'
 $recipeRoot = 'catalog/production/vision-fix-r1/recipes'
 $runRoot = Join-Path 'F:/PoseHub-v3/runs' ('vision-fix-r1-' + [guid]::NewGuid().ToString('N'))
-$r2Actions = @('h-kneeling-thread-needle', 'o-stand-quad', 'h-supine-bilateral-leg-raise', 'h-db-rdl')
+$r2Actions = @('h-kneeling-thread-needle', 'o-stand-quad', 'h-overhead-triceps-stretch', 'h-supine-bilateral-leg-raise', 'h-db-rdl')
 $otherActions = @('t-chair-support-hold', 'h-floor-nordic-hand-reset', 'h-kneeling-instep-stretch')
 
 foreach ($id in $r2Actions) {
