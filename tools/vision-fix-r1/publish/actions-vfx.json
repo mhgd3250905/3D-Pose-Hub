@@ -1,0 +1,965 @@
+{
+ "format": "pose-hub-vision-fix-r1-publish-actions@1",
+ "note": "vision-fix-r1 正式发布（r2-v25）名单：渲染 / 收包 / 导出 21 个（renderOrder；fixed 9 = vision-fix-r1 新配方，toonOnly 12 = 08 全库扫描伸膝描边命中、只换 toon-r6）。逐片配方、渲染源、渲染器、参数以 tools/vision-fix-r1/sample-plan.json 为准。其中 unchanged 1 个（h-good-morning）新渲染与 r2-v24 逐字节相同，改判沿用；r2-v25 = r2-v24 原样只换 replaceOrder 20 个动作的成片（video/cover/thumbnail）。文字、语音、其余 265 个动作不动。",
+ "render": "d5df52f34cf57a68d21c08ec132792ce5c3c1f7f",
+ "producer": "545c2de825d2ea5356a7bd172c2077bde543d732",
+ "samplePlanSha256": "5f40468a0f9eaa6b44b46eb222c0b78f67001375d7ce44eceb520b7d6919e8c6",
+ "sampleQa": "25925ce7183b7878905b79dbfb3376d4f89d949f",
+ "toon": "tools/v5/runtime/toon-r6.js",
+ "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+ "renderOrder": [
+  "h-db-rdl",
+  "h-floor-nordic-hand-reset",
+  "h-kneeling-instep-stretch",
+  "h-kneeling-thread-needle",
+  "h-sumo-pry",
+  "h-supine-bilateral-leg-raise",
+  "o-stand-quad",
+  "t-chair-support-hold",
+  "t-straight-arm-side-plank-switch",
+  "h-chair-lat",
+  "h-dd-shoulder",
+  "h-good-morning",
+  "hip-flexors-A",
+  "obliques-A",
+  "s-seated-fold",
+  "t-lsit-tuck",
+  "t-lsit-vsit-circles",
+  "t-pike-hold",
+  "t-seated-straddle-lifts",
+  "t-straddle-hold",
+  "t-vsit"
+ ],
+ "replaceOrder": [
+  "h-db-rdl",
+  "h-floor-nordic-hand-reset",
+  "h-kneeling-instep-stretch",
+  "h-kneeling-thread-needle",
+  "h-sumo-pry",
+  "h-supine-bilateral-leg-raise",
+  "o-stand-quad",
+  "t-chair-support-hold",
+  "t-straight-arm-side-plank-switch",
+  "h-chair-lat",
+  "h-dd-shoulder",
+  "hip-flexors-A",
+  "obliques-A",
+  "s-seated-fold",
+  "t-lsit-tuck",
+  "t-lsit-vsit-circles",
+  "t-pike-hold",
+  "t-seated-straddle-lifts",
+  "t-straddle-hold",
+  "t-vsit"
+ ],
+ "unchanged": [
+  {
+   "id": "h-good-morning",
+   "from": "toonOnly",
+   "reason": "toon-r6 d5df52f 伸膝描边修订对这片没有像素影响：已审样片（新 toon-r6 渲染）导出的 rgb-alpha / cover / thumbnail 与 r2-v24 旧片逐字节相同，所以不换片，r2-v24 目录条目逐字节沿用（线上像素 = 审过的样片像素）。",
+   "r2v24": {
+    "mediaRevision": "r2-v24",
+    "renderCommit": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+    "mediaSet": "2026-11-23_legacy-fix-r2-final_db7454d",
+    "toonSha256": "21ce35419c424318aa39a7174a10205590fa7203cc8d3ea7fdd41c7472529300",
+    "coverFrame": 69,
+    "files": {
+     "video": {
+      "path": "media/h-good-morning/r2-v24/h-good-morning.rgb-alpha.mp4",
+      "bytes": 259921,
+      "sha256": "e76f30af8293d7e63cc075de98035c299eded1103a0f35c993001f2c63b52cd0"
+     },
+     "cover": {
+      "path": "media/h-good-morning/r2-v24/h-good-morning.cover.alpha.webp",
+      "bytes": 12740,
+      "sha256": "b4376c4513eda3b12ce26f88427c60bcb69e31b53527933432ca1b4de34b2fe0"
+     },
+     "thumbnail": {
+      "path": "media/h-good-morning/r2-v24/h-good-morning.thumbnail.alpha.webp",
+      "bytes": 3296,
+      "sha256": "1e3d6d9412e653f035d39a6ae191649cea44ea2991be27b6bdc70485bcc162e3"
+     }
+    }
+   },
+   "sample": {
+    "lightSha256": "32f48c4bc584f730c4e3aa5bd9a49b6b1583e165230ce3ac3674f58dd9ea7e16",
+    "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "scan": {
+    "eitherFrames": 42,
+    "leftRanges": "59-78 179-198",
+    "rightRanges": "58-78 178-198"
+   },
+   "pixelCheck": "docs/qa/vision-fix-r1/08-collateral.md：f72（命中区间内、紧挨 coverFrame 69）50 个命中顶点，修前/修后 0 像素变化，逐像素相同",
+   "exportCheck": "渲染机 E 步（2026-11-24）：$R 里已审样片成片包导出的三个文件 SHA-256 = r2v24.files；build_r2_v25 定稿时再核（r2-v25 键下有这三个文件就必须与 r2-v24 逐字节相同）"
+  }
+ ],
+ "counts": {
+  "total": 21,
+  "fixed": 9,
+  "toonOnly": 12,
+  "sources": {
+   "d5df52f": 9,
+   "db7454d": 9,
+   "81e8ce3": 3
+  },
+  "renderers": {
+   "tools/v5/render-masters-v5-cf2.mjs": 7,
+   "tools/v5/render-masters-v5.mjs": 11,
+   "tools/v5/render-masters-v5-relaxed-hands-r1.mjs": 1,
+   "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs": 2
+  },
+  "crotchFix": {
+   "r2/cli": 7,
+   "None/absent": 4,
+   "r2/recipe": 1,
+   "r2/default": 9
+  },
+  "frames": 5220,
+  "replaced": 20,
+  "unchanged": 1,
+  "replacedKinds": {
+   "fixed": 9,
+   "toonOnly": 11
+  }
+ },
+ "actions": [
+  {
+   "id": "h-db-rdl",
+   "kind": "fixed",
+   "source": "d5df52f34cf57a68d21c08ec132792ce5c3c1f7f",
+   "renderer": "tools/v5/render-masters-v5-cf2.mjs",
+   "args": [
+    "--crotchfix",
+    "r2"
+   ],
+   "frames": 240,
+   "recipe": "catalog/production/vision-fix-r1/recipes/h-db-rdl.json",
+   "recipeSha256": "f774bae173f57a7145fe71177a942953a86c1dd5414bff092b6b9c46d9cc0146",
+   "spec": "drill-anim/specs/h-db-rdl-vision1.js",
+   "specSha256Lf": "9394fa1653bda46d6f9bcfd03d2664f5701a7253e5c23d53f8c25df33410e294",
+   "crotchFix": {
+    "version": "r2",
+    "by": "cli",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "52fdab3549aa856b2098322ff062f3e6541cc6f4364b14a113288bffbc8c0493",
+    "seconds": 170.6,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v24",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-db-rdl.json",
+    "recipeSha256": "6036f970941581bd61188448066cfc014cd568d259ec7ae4e311915b8ad63f03",
+    "renderCommit": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+    "spec": "drill-anim/specs/h-db-rdl-lfx1.js",
+    "crotchFix": "r2",
+    "rhythm": {
+     "fps": 30,
+     "frames": 240,
+     "durationSeconds": 8,
+     "coverFrame": 183
+    }
+   },
+   "scanHitFrames": null
+  },
+  {
+   "id": "h-floor-nordic-hand-reset",
+   "kind": "fixed",
+   "source": "d5df52f34cf57a68d21c08ec132792ce5c3c1f7f",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "args": [],
+   "frames": 240,
+   "recipe": "catalog/production/vision-fix-r1/recipes/h-floor-nordic-hand-reset.json",
+   "recipeSha256": "ccaafc7600bcf52b5993dc81fdc123c68f6ec1188d4a908f713f54d317246926",
+   "spec": "drill-anim/specs/h-floor-nordic-hand-reset-vision1.js",
+   "specSha256Lf": "5f48e48a691e154c6cb2195a2dc6ddd412bdb93b1f5aea725929e71c55fd8d95",
+   "crotchFix": {
+    "version": null,
+    "by": "absent",
+    "note": "该渲染源的 V5/V5r2 没有裆部补丁开关，母帧 v5 里没有 crotchFix 键"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "e47888179e5042a0856c862dbd9f871c1f86d991b4a2960b505ea98ae4aefa99",
+    "seconds": 155.9,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v18",
+    "recipe": "catalog/production/remaining219-r1/recipes/h-floor-nordic-hand-reset.json",
+    "recipeSha256": "37996d4fabe61b3a4ec02bf61e62e48c4085ef15cebeb76b3005da94a038267a",
+    "renderCommit": "e4c3c780d6a5506fbedfc5904429ae9be709a78b",
+    "spec": "drill-anim/specs/h-floor-nordic-hand-reset-gc2.js",
+    "crotchFix": null,
+    "rhythm": {
+     "fps": 30,
+     "frames": 240,
+     "durationSeconds": 8,
+     "coverFrame": null
+    }
+   },
+   "scanHitFrames": null
+  },
+  {
+   "id": "h-kneeling-instep-stretch",
+   "kind": "fixed",
+   "source": "d5df52f34cf57a68d21c08ec132792ce5c3c1f7f",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "args": [],
+   "frames": 240,
+   "recipe": "catalog/production/vision-fix-r1/recipes/h-kneeling-instep-stretch.json",
+   "recipeSha256": "4f8e20af4d2d9ab75178e8770a7dfa94ad6eb545e4149ecb488a9c92e1e8cefe",
+   "spec": "drill-anim/specs/h-kneeling-instep-stretch-vision-r1.js",
+   "specSha256Lf": "d7610e8ec36b805a05df47f756337038dbcce5895220e429949d575b93241f9f",
+   "crotchFix": {
+    "version": null,
+    "by": "absent",
+    "note": "该渲染源的 V5/V5r2 没有裆部补丁开关，母帧 v5 里没有 crotchFix 键"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "c54fe8ec70113dfd53f74a85ef20bf3b78067ce26b9b90bc1d7c7438e13024c4",
+    "seconds": 185.1,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v18",
+    "recipe": "catalog/production/remaining219-r1/recipes/h-kneeling-instep-stretch.json",
+    "recipeSha256": "186d7f0b292c6d41b75c368b3e92fd5b1160d07089caddfc829c3a3a070a8e47",
+    "renderCommit": "e4c3c780d6a5506fbedfc5904429ae9be709a78b",
+    "spec": "drill-anim/specs/h-kneeling-instep-stretch-rr6-gc1.js",
+    "crotchFix": null,
+    "rhythm": {
+     "fps": 30,
+     "frames": 240,
+     "durationSeconds": 8,
+     "coverFrame": null
+    }
+   },
+   "scanHitFrames": null
+  },
+  {
+   "id": "h-kneeling-thread-needle",
+   "kind": "fixed",
+   "source": "d5df52f34cf57a68d21c08ec132792ce5c3c1f7f",
+   "renderer": "tools/v5/render-masters-v5-cf2.mjs",
+   "args": [
+    "--crotchfix",
+    "r2"
+   ],
+   "frames": 240,
+   "recipe": "catalog/production/vision-fix-r1/recipes/h-kneeling-thread-needle.json",
+   "recipeSha256": "ef057a1a2fcdd239c9098f3972aef3c7c681ab9a25f5627dd0806401f1bce616",
+   "spec": "drill-anim/specs/h-kneeling-thread-needle-vfix3.js",
+   "specSha256Lf": "019564f9a31ccb983146dde32a3f4f7a0d92a2cdec8b56a579d6b59c3bdf31bb",
+   "crotchFix": {
+    "version": "r2",
+    "by": "cli",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "0741b0001d0f082fed0433a53040daf6e06adee3a61e40f67625353a33bdeca2",
+    "seconds": 142.9,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v24",
+    "recipe": "catalog/production/remaining219-r1/recipes/h-kneeling-thread-needle.json",
+    "recipeSha256": "305eefaae06053be99a80eddadb22b08c89d758fca9dfcf68e4d92cc68f9aa32",
+    "renderCommit": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+    "spec": "drill-anim/specs/h-kneeling-thread-needle-r2-gc1-hp2.js",
+    "crotchFix": "r2",
+    "rhythm": {
+     "fps": 30,
+     "frames": 240,
+     "durationSeconds": 8,
+     "coverFrame": null
+    }
+   },
+   "scanHitFrames": null
+  },
+  {
+   "id": "h-sumo-pry",
+   "kind": "fixed",
+   "source": "d5df52f34cf57a68d21c08ec132792ce5c3c1f7f",
+   "renderer": "tools/v5/render-masters-v5-relaxed-hands-r1.mjs",
+   "args": [],
+   "frames": 240,
+   "recipe": "catalog/production/vision-fix-r1/recipes/h-sumo-pry.json",
+   "recipeSha256": "0cff35c48dcd2a147526afac850bab1a7e340c78d5376cb348bdda5a439da092",
+   "spec": "drill-anim/specs/h-sumo-pry-vfix2.js",
+   "specSha256Lf": "d00d2cf1579c5e8bf23df085ed561f047ae90bd2356102defb913ce4c4691efa",
+   "crotchFix": {
+    "version": "r2",
+    "by": "recipe",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "4f2e27b90895332985a79ba486fa22bef84acbc9d8dc28d6e245fa400e8761be",
+    "seconds": 151.9,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v24",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-sumo-pry.json",
+    "recipeSha256": "7f7de2e3235e8d6496a93d7f1894eb84083059946e694874bf1bf61f713d738e",
+    "renderCommit": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+    "spec": "drill-anim/specs/h-sumo-pry-lfx4.js",
+    "crotchFix": "r2",
+    "rhythm": {
+     "fps": 30,
+     "frames": 240,
+     "durationSeconds": 8,
+     "coverFrame": 174
+    }
+   },
+   "scanHitFrames": null
+  },
+  {
+   "id": "h-supine-bilateral-leg-raise",
+   "kind": "fixed",
+   "source": "d5df52f34cf57a68d21c08ec132792ce5c3c1f7f",
+   "renderer": "tools/v5/render-masters-v5-cf2.mjs",
+   "args": [
+    "--crotchfix",
+    "r2"
+   ],
+   "frames": 240,
+   "recipe": "catalog/production/vision-fix-r1/recipes/h-supine-bilateral-leg-raise.json",
+   "recipeSha256": "8266078538f19399fb0864bbc6cbe7fe7ffa4dfc643b653e6d15b136ba75b5eb",
+   "spec": "drill-anim/specs/h-supine-bilateral-leg-raise-vision1.js",
+   "specSha256Lf": "59486c43496bf880094806b3e3d46ea98b8bddc1b37689ce1f66a05fd96fe77a",
+   "crotchFix": {
+    "version": "r2",
+    "by": "cli",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "3766415803ee059a4c461187e76a072b8c53c8c5fe84352afaf74f5de3aaabcb",
+    "seconds": 145.7,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v24",
+    "recipe": "catalog/production/remaining219-r1/recipes/h-supine-bilateral-leg-raise.json",
+    "recipeSha256": "e0fc9e991321af0ee145fcec1e251ca2a80dc6e25e77c6af5ad3797f7cdad94d",
+    "renderCommit": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+    "spec": "drill-anim/specs/h-supine-bilateral-leg-raise-r2.js",
+    "crotchFix": "r2",
+    "rhythm": {
+     "fps": 30,
+     "frames": 240,
+     "durationSeconds": 8,
+     "coverFrame": null
+    }
+   },
+   "scanHitFrames": null
+  },
+  {
+   "id": "o-stand-quad",
+   "kind": "fixed",
+   "source": "d5df52f34cf57a68d21c08ec132792ce5c3c1f7f",
+   "renderer": "tools/v5/render-masters-v5-cf2.mjs",
+   "args": [
+    "--crotchfix",
+    "r2"
+   ],
+   "frames": 240,
+   "recipe": "catalog/production/vision-fix-r1/recipes/o-stand-quad.json",
+   "recipeSha256": "ba5d87f11d4e601ae25634ab844571338f379b80719650211b9e930cdaf8896e",
+   "spec": "drill-anim/specs/o-stand-quad-vision1.js",
+   "specSha256Lf": "716ce1ffb99432258f7f455e614ccf96c7bebe3f0d96402f5d7d716cb5059c9e",
+   "crotchFix": {
+    "version": "r2",
+    "by": "cli",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "8c04f02ba481b1eb8bf7d1cd6cdeb44c6687acee7eb82a8352b3662f3e3d7b0f",
+    "seconds": 121.9,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v24",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/o-stand-quad.json",
+    "recipeSha256": "63e5e7a26272545b1d694e5ac284dc5e9f2edfdc20cf2a3c38525c50acec2843",
+    "renderCommit": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+    "spec": "drill-anim/specs/o-stand-quad-lfx2.js",
+    "crotchFix": "r2",
+    "rhythm": {
+     "fps": 30,
+     "frames": 240,
+     "durationSeconds": 8,
+     "coverFrame": 114
+    }
+   },
+   "scanHitFrames": null
+  },
+  {
+   "id": "t-chair-support-hold",
+   "kind": "fixed",
+   "source": "d5df52f34cf57a68d21c08ec132792ce5c3c1f7f",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "args": [],
+   "frames": 240,
+   "recipe": "catalog/production/vision-fix-r1/recipes/t-chair-support-hold.json",
+   "recipeSha256": "951da7e6468486717350510e29f63867d11a22df92c2ec6af7484b8181a4e390",
+   "spec": "drill-anim/specs/t-chair-support-hold-vision1.js",
+   "specSha256Lf": "16ebf0110db05358fd9e113742875857403b4bbbed327295b8ac3bb6cf531cc4",
+   "crotchFix": {
+    "version": null,
+    "by": "absent",
+    "note": "该渲染源的 V5/V5r2 没有裆部补丁开关，母帧 v5 里没有 crotchFix 键"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "3b743f4eb693d29dd6bc5bb75f997ec60c08f3000879b9dc99cce1b8c6dd2a98",
+    "seconds": 127.9,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v20",
+    "recipe": "catalog/production/flare2-moves-r1/recipes/t-chair-support-hold.json",
+    "recipeSha256": "a1fa04ec40cb104b64bb90e1f250cb48532c4f9eed2871dc91c794dd56d40925",
+    "renderCommit": "3fbc22e555b4d88cdab5cc4a3eb051c4b1643435",
+    "spec": "drill-anim/specs/t-chair-support-hold.js",
+    "crotchFix": null,
+    "rhythm": {
+     "fps": 30,
+     "frames": 240,
+     "durationSeconds": 8,
+     "coverFrame": 129
+    }
+   },
+   "scanHitFrames": null
+  },
+  {
+   "id": "t-straight-arm-side-plank-switch",
+   "kind": "fixed",
+   "source": "d5df52f34cf57a68d21c08ec132792ce5c3c1f7f",
+   "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+   "args": [],
+   "frames": 360,
+   "recipe": "catalog/production/vision-fix-r1/recipes/t-straight-arm-side-plank-switch.json",
+   "recipeSha256": "c9d17bd5226a77831c88f0f68001ea0287c889a17c7f5dd3b41ed9eadb2e3e7b",
+   "spec": "drill-anim/specs/t-straight-arm-side-plank-switch-vision-r1.js",
+   "specSha256Lf": "02dc1353fc45bba38f09b6e3abcefb85d09176449957fecd89e6bf7033619f10",
+   "crotchFix": {
+    "version": null,
+    "by": "absent",
+    "note": "该渲染源的 V5/V5r2 没有裆部补丁开关，母帧 v5 里没有 crotchFix 键"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "d85ba45f92a37a11ee91e4075403b6bfeb9dbfe8a75691e93c175054a4d53228",
+    "seconds": 187.9,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v22",
+    "recipe": "catalog/production/flare2-moves-r3/recipes/t-straight-arm-side-plank-switch.json",
+    "recipeSha256": "083168614524c87e5556e80fd52d0183d42e7786e0713cb4a50911c00852bc0c",
+    "renderCommit": "a7a1fb7667b61b60c2e241d0575dba1d02ac3fb0",
+    "spec": "drill-anim/specs/t-straight-arm-side-plank-switch.js",
+    "crotchFix": null,
+    "rhythm": {
+     "fps": 30,
+     "frames": 360,
+     "durationSeconds": 12,
+     "coverFrame": 249
+    }
+   },
+   "scanHitFrames": null
+  },
+  {
+   "id": "h-chair-lat",
+   "kind": "toonOnly",
+   "source": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "args": [],
+   "frames": 240,
+   "recipe": "catalog/production/remaining219-r1/recipes/h-chair-lat.json",
+   "recipeSha256": "be5207aeb4b94e1348e090519c798f2a6761cfb7228367925488e43fa6f683a2",
+   "spec": "drill-anim/specs/h-chair-lat-kn1.js",
+   "specSha256Lf": "8e451f506b779864e8cce5bd74d2fe75d8bc26efc1d4dd545e80c8f27a87272a",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "c73fe53e0e1e4903e0030290e3ec778480c1a881d187c28513192a08273cf3ca",
+    "seconds": 134.7,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v24",
+    "recipe": "catalog/production/remaining219-r1/recipes/h-chair-lat.json",
+    "recipeSha256": "be5207aeb4b94e1348e090519c798f2a6761cfb7228367925488e43fa6f683a2",
+    "renderCommit": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+    "spec": "drill-anim/specs/h-chair-lat-kn1.js",
+    "crotchFix": "r2",
+    "rhythm": {
+     "fps": 30,
+     "frames": 240,
+     "durationSeconds": 8,
+     "coverFrame": 108
+    }
+   },
+   "scanHitFrames": 240
+  },
+  {
+   "id": "h-dd-shoulder",
+   "kind": "toonOnly",
+   "source": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "args": [],
+   "frames": 240,
+   "recipe": "catalog/production/remaining219-r1/recipes/h-dd-shoulder.json",
+   "recipeSha256": "93d18f35f14d52c0a3fdea76d80922a869f75e67056263daedddec244b64a1cf",
+   "spec": "drill-anim/specs/h-dd-shoulder.js",
+   "specSha256Lf": "f104d74a5c6db73fd769e5cff1bdbc5305d1dd4662c0eeacba3d171bcc2f7e1e",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "d54251f55968f5f4a5fefd04dcdceee30c3e8730ec92f141193d548192082462",
+    "seconds": 137.7,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v24",
+    "recipe": "catalog/production/remaining219-r1/recipes/h-dd-shoulder.json",
+    "recipeSha256": "93d18f35f14d52c0a3fdea76d80922a869f75e67056263daedddec244b64a1cf",
+    "renderCommit": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+    "spec": "drill-anim/specs/h-dd-shoulder.js",
+    "crotchFix": "r2",
+    "rhythm": {
+     "fps": 30,
+     "frames": 240,
+     "durationSeconds": 8,
+     "coverFrame": 66
+    }
+   },
+   "scanHitFrames": 240
+  },
+  {
+   "id": "h-good-morning",
+   "kind": "toonOnly",
+   "source": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "args": [],
+   "frames": 240,
+   "recipe": "catalog/production/remaining219-r1/recipes/h-good-morning.json",
+   "recipeSha256": "99a5b6f0bac3ccc413e0033d567d1ceac67fb29cdd00347b17f015b9d2acb3ed",
+   "spec": "drill-anim/specs/h-good-morning-r2-et1-kn1.js",
+   "specSha256Lf": "4077076dd4eb8da1ce2797d44a8efd6599ae7c7fefc0960ce8ce3f24cdb2ff42",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "32f48c4bc584f730c4e3aa5bd9a49b6b1583e165230ce3ac3674f58dd9ea7e16",
+    "seconds": 155.4,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v24",
+    "recipe": "catalog/production/remaining219-r1/recipes/h-good-morning.json",
+    "recipeSha256": "99a5b6f0bac3ccc413e0033d567d1ceac67fb29cdd00347b17f015b9d2acb3ed",
+    "renderCommit": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+    "spec": "drill-anim/specs/h-good-morning-r2-et1-kn1.js",
+    "crotchFix": "r2",
+    "rhythm": {
+     "fps": 30,
+     "frames": 240,
+     "durationSeconds": 8,
+     "coverFrame": 69
+    }
+   },
+   "scanHitFrames": 240
+  },
+  {
+   "id": "hip-flexors-A",
+   "kind": "toonOnly",
+   "source": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "args": [],
+   "frames": 240,
+   "recipe": "catalog/production/remaining219-r1/recipes/hip-flexors-A.json",
+   "recipeSha256": "8c04eb732525f35635c0424c02e752494e52c82225d758b2443ea8ace2aa404d",
+   "spec": "drill-anim/specs/hip-flexors-A-r2.js",
+   "specSha256Lf": "fe9ecc9b962157dc2b3e9fd4b335fafc68bf023f6e597c5e9c71d58861f76707",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "5e63e03fd259448e3f80a1277e59cf11650dd246836ebc451c240646dbd1da3a",
+    "seconds": 145.3,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v24",
+    "recipe": "catalog/production/remaining219-r1/recipes/hip-flexors-A.json",
+    "recipeSha256": "8c04eb732525f35635c0424c02e752494e52c82225d758b2443ea8ace2aa404d",
+    "renderCommit": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+    "spec": "drill-anim/specs/hip-flexors-A-r2.js",
+    "crotchFix": "r2",
+    "rhythm": {
+     "fps": 30,
+     "frames": 240,
+     "durationSeconds": 8,
+     "coverFrame": 57
+    }
+   },
+   "scanHitFrames": 240
+  },
+  {
+   "id": "obliques-A",
+   "kind": "toonOnly",
+   "source": "81e8ce3294187902845136b7794ef5c863c3b821",
+   "renderer": "tools/v5/render-masters-v5-cf2.mjs",
+   "args": [
+    "--crotchfix",
+    "r2"
+   ],
+   "frames": 240,
+   "recipe": "catalog/production/legacy-fix-r1/recipes/obliques-A.json",
+   "recipeSha256": "1d85e82b5996274a58eee03760e3c57633a4f944363e080f130e62b46cd66f25",
+   "spec": "drill-anim/specs/obliques-A-lfx1.js",
+   "specSha256Lf": "4b2c23b50807e788bf76b92d937486c3613889ab4b11321f8b6c7e297049c6f3",
+   "crotchFix": {
+    "version": "r2",
+    "by": "cli",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "53d2e7095df5969ee12460592c6fbaff38dbe81e32035f749a71ab1f1b0833c0",
+    "seconds": 186.2,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v23",
+    "recipe": "catalog/production/legacy-fix-r1/recipes/obliques-A.json",
+    "recipeSha256": "1d85e82b5996274a58eee03760e3c57633a4f944363e080f130e62b46cd66f25",
+    "renderCommit": "81e8ce3294187902845136b7794ef5c863c3b821",
+    "spec": "drill-anim/specs/obliques-A-lfx1.js",
+    "crotchFix": "r2",
+    "rhythm": {
+     "fps": 30,
+     "frames": 240,
+     "durationSeconds": 8,
+     "coverFrame": 180
+    }
+   },
+   "scanHitFrames": 240
+  },
+  {
+   "id": "s-seated-fold",
+   "kind": "toonOnly",
+   "source": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "args": [],
+   "frames": 240,
+   "recipe": "catalog/production/legacy-fix-r2/recipes/s-seated-fold.json",
+   "recipeSha256": "36a03314f3d2ae3dd2c5d2672f15e5b88f27d334b94d75b94004e3883cd41e91",
+   "spec": "drill-anim/specs/s-seated-fold-lfx1.js",
+   "specSha256Lf": "bb7ffedd36b0acd72fb17f81f69850392f2410da95d444d41b4cbf1921fc9478",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "c4eac90d53a2ab45e6b66c9e7f70737e86d5b3a41ba3b0170b9b94f45ee54e99",
+    "seconds": 513.3,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v24",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/s-seated-fold.json",
+    "recipeSha256": "36a03314f3d2ae3dd2c5d2672f15e5b88f27d334b94d75b94004e3883cd41e91",
+    "renderCommit": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+    "spec": "drill-anim/specs/s-seated-fold-lfx1.js",
+    "crotchFix": "r2",
+    "rhythm": {
+     "fps": 30,
+     "frames": 240,
+     "durationSeconds": 8,
+     "coverFrame": 114
+    }
+   },
+   "scanHitFrames": 240
+  },
+  {
+   "id": "t-lsit-tuck",
+   "kind": "toonOnly",
+   "source": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "args": [],
+   "frames": 240,
+   "recipe": "catalog/production/legacy-fix-r2/recipes/t-lsit-tuck.json",
+   "recipeSha256": "8e315649f453f3e5e5b420aa86e2aed1f10d02a8cb44f7fcdd3d3b979b8f8833",
+   "spec": "drill-anim/specs/t-lsit-tuck-lfx1.js",
+   "specSha256Lf": "b1d189e721f4bd0db3e0fc922e98cc948bce3512312415e9723b97a104311cd0",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "d54f5418718c48b9a9c1c5772fabc9152f3a15a778ae60ab5db2280b0e2d7335",
+    "seconds": 239.5,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v24",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/t-lsit-tuck.json",
+    "recipeSha256": "8e315649f453f3e5e5b420aa86e2aed1f10d02a8cb44f7fcdd3d3b979b8f8833",
+    "renderCommit": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+    "spec": "drill-anim/specs/t-lsit-tuck-lfx1.js",
+    "crotchFix": "r2",
+    "rhythm": {
+     "fps": 30,
+     "frames": 240,
+     "durationSeconds": 8,
+     "coverFrame": 165
+    }
+   },
+   "scanHitFrames": 240
+  },
+  {
+   "id": "t-lsit-vsit-circles",
+   "kind": "toonOnly",
+   "source": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "args": [],
+   "frames": 300,
+   "recipe": "catalog/production/legacy-fix-r2/recipes/t-lsit-vsit-circles.json",
+   "recipeSha256": "30965e7214be38f2ae96f75b4564e75f20f636112ca0505b691063b4eea68e0d",
+   "spec": "drill-anim/specs/t-lsit-vsit-circles-lfx1.js",
+   "specSha256Lf": "10155114deeb6a28463cad60d66bd40dfde31b8f6ea370ac8d4159f4d44eabaf",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "c46cb5782121c1cd65a3b3575a9efd0aa0330da355ba108f78b56ed1e441d600",
+    "seconds": 280.4,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v24",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/t-lsit-vsit-circles.json",
+    "recipeSha256": "30965e7214be38f2ae96f75b4564e75f20f636112ca0505b691063b4eea68e0d",
+    "renderCommit": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+    "spec": "drill-anim/specs/t-lsit-vsit-circles-lfx1.js",
+    "crotchFix": "r2",
+    "rhythm": {
+     "fps": 30,
+     "frames": 300,
+     "durationSeconds": 10,
+     "coverFrame": 150
+    }
+   },
+   "scanHitFrames": 300
+  },
+  {
+   "id": "t-pike-hold",
+   "kind": "toonOnly",
+   "source": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+   "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+   "args": [],
+   "frames": 240,
+   "recipe": "catalog/production/flare2-moves-r1/recipes/t-pike-hold.json",
+   "recipeSha256": "03841977056d68c907c83b7816e5af894d891b4573e5ad23f33da0fd5dc1c238",
+   "spec": "drill-anim/specs/t-pike-hold.js",
+   "specSha256Lf": "80192277b71170f3d7614423723820d5ff82062bb67ccad9581c7f8edec5d466",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "b3c4dd773971bb9e82bf0967d5988eb8a53cc56c875df4a2e2525328d2299678",
+    "seconds": 144.2,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v24",
+    "recipe": "catalog/production/flare2-moves-r1/recipes/t-pike-hold.json",
+    "recipeSha256": "03841977056d68c907c83b7816e5af894d891b4573e5ad23f33da0fd5dc1c238",
+    "renderCommit": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+    "spec": "drill-anim/specs/t-pike-hold.js",
+    "crotchFix": "r2",
+    "rhythm": {
+     "fps": 30,
+     "frames": 240,
+     "durationSeconds": 8,
+     "coverFrame": 135
+    }
+   },
+   "scanHitFrames": 240
+  },
+  {
+   "id": "t-seated-straddle-lifts",
+   "kind": "toonOnly",
+   "source": "81e8ce3294187902845136b7794ef5c863c3b821",
+   "renderer": "tools/v5/render-masters-v5-cf2.mjs",
+   "args": [
+    "--crotchfix",
+    "r2"
+   ],
+   "frames": 240,
+   "recipe": "catalog/production/remaining32-r4/groups/thomas/t-seated-straddle-lifts.json",
+   "recipeSha256": "dd8704dc2c31accb955f8b8f0c4bb16168c80b53927a45fc55139af5c417fc50",
+   "spec": "drill-anim/specs/t-seated-straddle-lifts-r10b-sc1.js",
+   "specSha256Lf": "6bbcbcd675694904f3f6af2123eb39f647ea2fc5e55c5f4d4e9b9436fadeedf1",
+   "crotchFix": {
+    "version": "r2",
+    "by": "cli",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "52390c98dffd3263468a7b6726525b3557c6475dc43678c89464612f71043f0b",
+    "seconds": 196.0,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v23",
+    "recipe": "catalog/production/remaining32-r4/groups/thomas/t-seated-straddle-lifts.json",
+    "recipeSha256": "dd8704dc2c31accb955f8b8f0c4bb16168c80b53927a45fc55139af5c417fc50",
+    "renderCommit": "81e8ce3294187902845136b7794ef5c863c3b821",
+    "spec": "drill-anim/specs/t-seated-straddle-lifts-r10b-sc1.js",
+    "crotchFix": "r2",
+    "rhythm": {
+     "fps": 30,
+     "frames": 240,
+     "durationSeconds": 8,
+     "coverFrame": 141
+    }
+   },
+   "scanHitFrames": 240
+  },
+  {
+   "id": "t-straddle-hold",
+   "kind": "toonOnly",
+   "source": "81e8ce3294187902845136b7794ef5c863c3b821",
+   "renderer": "tools/v5/render-masters-v5-cf2.mjs",
+   "args": [
+    "--crotchfix",
+    "r2"
+   ],
+   "frames": 240,
+   "recipe": "catalog/production/remaining32-r4/groups/thomas/t-straddle-hold.json",
+   "recipeSha256": "99ce7379a32916c15805932ae83a8ae13aad9f2c1974297ed6985f3cd361a460",
+   "spec": "drill-anim/specs/t-straddle-hold-r10b-sc1.js",
+   "specSha256Lf": "4f28689f52f10a10dc5f1d8836321bb851a67df3426a8d7e576a57b698dcad81",
+   "crotchFix": {
+    "version": "r2",
+    "by": "cli",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "0fa45afb7effe376e2e00db98c69fbfc98ad9638bdc06836e3bdc474cbbe49f4",
+    "seconds": 205.6,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v23",
+    "recipe": "catalog/production/remaining32-r4/groups/thomas/t-straddle-hold.json",
+    "recipeSha256": "99ce7379a32916c15805932ae83a8ae13aad9f2c1974297ed6985f3cd361a460",
+    "renderCommit": "81e8ce3294187902845136b7794ef5c863c3b821",
+    "spec": "drill-anim/specs/t-straddle-hold-r10b-sc1.js",
+    "crotchFix": "r2",
+    "rhythm": {
+     "fps": 30,
+     "frames": 240,
+     "durationSeconds": 8,
+     "coverFrame": 150
+    }
+   },
+   "scanHitFrames": 240
+  },
+  {
+   "id": "t-vsit",
+   "kind": "toonOnly",
+   "source": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "args": [],
+   "frames": 240,
+   "recipe": "catalog/production/legacy-fix-r2/recipes/t-vsit.json",
+   "recipeSha256": "028f396d56e8e768cac6eb5c1116d23b809914e850e4f05af2c139b42591052b",
+   "spec": "drill-anim/specs/t-vsit-lfx1.js",
+   "specSha256Lf": "439cd05af3943bf1a44910e96862dfbf99bfd86f94a7f07a3676d64e1fa7787e",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+   "sample": {
+    "sha256": "2ade08c657cc2d42fc52d7857b9f2347347d227b957b7c2f93c292a0b92f5494",
+    "seconds": 266.2,
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "prev": {
+    "mediaRevision": "r2-v24",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/t-vsit.json",
+    "recipeSha256": "028f396d56e8e768cac6eb5c1116d23b809914e850e4f05af2c139b42591052b",
+    "renderCommit": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+    "spec": "drill-anim/specs/t-vsit-lfx1.js",
+    "crotchFix": "r2",
+    "rhythm": {
+     "fps": 30,
+     "frames": 240,
+     "durationSeconds": 8,
+     "coverFrame": 120
+    }
+   },
+   "scanHitFrames": 240
+  }
+ ]
+}
