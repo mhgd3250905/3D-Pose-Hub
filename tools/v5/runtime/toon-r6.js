@@ -446,9 +446,10 @@ export function applyToon({ scene, root, bones, skinned, grid, floor, renderer, 
         hip.getWorldPosition(a); knee.getWorldPosition(b); ankle.getWorldPosition(c);
         // Folded knees (e.g. a knee hug) use the original hull. Only an extended
         // leg drawn across the shirt has the narrow exposed strip at issue.
+        // The taper starts at a 150-degree knee angle and reaches full strength at 165.
         c.sub(b).normalize();
         const alignment = b.sub(a).normalize().dot(c);
-        return THREE.MathUtils.smoothstep(alignment, 0.60, 0.90);
+        return THREE.MathUtils.smoothstep(alignment, 0.8660254, 0.9659258);
       };
       ol.material = mat;
       ol.onBeforeRender = (_renderer, _scene, view) => {
