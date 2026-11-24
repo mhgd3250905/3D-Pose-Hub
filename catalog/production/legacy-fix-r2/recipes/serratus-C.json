@@ -1,0 +1,153 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "serratus-C",
+  "nameZh": "吊环俯卧撑加前伸",
+  "spec": "drill-anim/specs/serratus-C-lfx4.js",
+  "specSha256Lf": "ef4ccbb0846b243df53ee83dd1c43e9e28a6ad876d36c68046dee54f59dbf4be",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "bar-grasp",
+    "right": "bar-grasp"
+  },
+  "camera": {
+    "dir": [
+      1.1,
+      0.35,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "leftShoulder",
+      "leftToe",
+      "pelvis",
+      "rightPalm",
+      "rightShoulder",
+      "rightToe"
+    ],
+    "pad": 0.25,
+    "k": 0.9,
+    "at": 0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static); k 0.6->0.9"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/serratus-C-r2.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedBarGrip": {
+    "bars": {
+      "left": {
+        "bar": [
+          -0.1,
+          0.17,
+          0.22
+        ],
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "palm": [
+          0,
+          0,
+          1
+        ]
+      },
+      "right": {
+        "bar": [
+          -0.1,
+          0.17,
+          -0.22
+        ],
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "palm": [
+          0,
+          0,
+          -1
+        ]
+      }
+    },
+    "note": "legacy-fix-r2 b3 (2026-11-23): b2 explicit ring bars moved with the rings 0.10 m toward the feet (x 0 -> -0.10)."
+  },
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/serratus-C.json",
+    "from": "drill-anim/specs/serratus-C-lfx1.js",
+    "to": "drill-anim/specs/serratus-C-lfx4.js",
+    "why": "第 3 批压腕：两只吊环握点沿推起方向往脚的方向移 0.10 m（吊带仍挂原锚点，偏垂直 <2°），配方 fixedBarGrip.bars 同步；直臂帧腕偏 35.5 → 23.5°，握环接触 0 / 穿入 0 不变",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；见 tools/legacy-fix-r2/b3/RESULTS-b3.md",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/serratus-C-r2.js",
+        "to": "drill-anim/specs/serratus-C-lfx1.js",
+        "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"] + scapulaShift。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/serratus-C-lfx1.js",
+        "to": "drill-anim/specs/serratus-C-lfx4.js",
+        "why": "第 3 批压腕：两只吊环握点沿推起方向往脚的方向移 0.10 m（吊带仍挂原锚点，偏垂直 <2°），配方 fixedBarGrip.bars 同步；直臂帧腕偏 35.5 → 23.5°，握环接触 0 / 穿入 0 不变",
+        "date": "2026-11-23"
+      }
+    ]
+  }
+}

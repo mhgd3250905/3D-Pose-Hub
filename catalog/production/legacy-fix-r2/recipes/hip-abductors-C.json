@@ -1,0 +1,108 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "hip-abductors-C",
+  "nameZh": "器械髋外展",
+  "spec": "drill-anim/specs/hip-abductors-C-lfx2.js",
+  "specSha256Lf": "8030b4820d9ecfc7d6d601915adb67abbb12d508e06136fdd0579526dd47f763",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0,
+      0.5,
+      0.87
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "rightKnee",
+      "leftKnee"
+    ],
+    "pad": 0.3,
+    "k": 1,
+    "at": 1.6,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static)"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/hip-abductors-C-r3.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/hip-abductors-C.json",
+    "from": "drill-anim/specs/hip-abductors-C-lfx1.js",
+    "to": "drill-anim/specs/hip-abductors-C-lfx2.js",
+    "why": "第 3 批压腕：双手仍钉在把手上（grip + grip2 不变），只把静态肘 pole 往内移 0.25 m，肘内收、前臂顺着把手；腕偏 29.7 → 17.0°，握把接触 0 / 穿入 4.4 mm 不变",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；见 tools/legacy-fix-r2/b3/RESULTS-b3.md",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/hip-abductors-C-r3.js",
+        "to": "drill-anim/specs/hip-abductors-C-lfx1.js",
+        "why": "b2 grip2（hark-sk 2026-11-23 批准，新增选项默认关，只开这两个动作）：两手握器械 32 mm 把手，V5 张开手 → v5.grip 右 + v5.grip2 左（grip1 常数）。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/hip-abductors-C-lfx1.js",
+        "to": "drill-anim/specs/hip-abductors-C-lfx2.js",
+        "why": "第 3 批压腕：双手仍钉在把手上（grip + grip2 不变），只把静态肘 pole 往内移 0.25 m，肘内收、前臂顺着把手；腕偏 29.7 → 17.0°，握把接触 0 / 穿入 4.4 mm 不变",
+        "date": "2026-11-23"
+      }
+    ]
+  }
+}

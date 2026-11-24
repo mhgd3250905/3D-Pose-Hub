@@ -1,3 +1,6 @@
+// [legacy-fix-r2 b1, 2026-11-23] crotch patch ON BY DEFAULT: after installV5 this renderer applies crotchfix-v5-r2 (weights only) unless
+// switched off for the action (CLI --crotchfix off|r1|r2|default, recipe v5CrotchFix, spec v5.crotchFix, tools/v5/crotchfix-off.json) or
+// globally (CROTCHFIX_DEFAULT = false in tools/v5/crotchfix-default.mjs = renders exactly as before). Manifest: v5.crotchFix.
 // Flare 2.0 moves r3 batch 2a (2026-11-21): copy of tools/flare2-moves-r2/v5/render-masters-v5r2.mjs with r3 paths only (same renderer).
 // Flare 2.0 moves r2 (2026-11-21): copy of tools/v5/render-masters-v5.mjs (that file and tools/v5/runtime are untouched) for the r2
 // actions only (tools/flare2-moves-r3/produce.mjs). Differences: after installV5 it installs the opt-in V5 extension
@@ -21,6 +24,7 @@ import {loadRecipe,openScene,stageAt,fail,freeGiB} from '../../action-package-v3
 import {key} from '../../action-package-v3/model-adapters.mjs';
 import {checkRecipe} from '../../preview-current-model.mjs';
 import {config,loadTheme} from '../../../drill-anim/lib/config.mjs';
+import {resolveCrotchFix,loadCrotchFix,CROTCHFIX_SOURCES,CROTCHFIX_MODULE} from '../../v5/crotchfix-default.mjs';
 
 const SELF=fileURLToPath(import.meta.url),HERE=path.dirname(SELF),REPO=path.resolve(HERE,'../../..');
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
@@ -32,7 +36,7 @@ const MODULES=['vendor/meshopt_decoder.module.js','wristfix-r2.js','toon-r6.js',
 const MODEL='model/coach-v3r3-wristfix.glb';
 const SOURCES=['tools/flare2-moves-r3/v5/render-masters-v5r2.mjs','tools/flare2-moves-r3/v5/v5r2-ext.js','tools/v5/render-masters-v5.mjs','tools/v5/profile-v5.json','tools/action-package-v3/skins/v5-toon.json',
   ...MODULES.map(m=>'tools/v5/runtime/'+m),'tools/v5/runtime/'+MODEL,
-  'tools/action-package-v3/render-masters.mjs','tools/action-package-v3/recipe-scene.mjs'];
+  'tools/action-package-v3/render-masters.mjs','tools/action-package-v3/recipe-scene.mjs',...CROTCHFIX_SOURCES];
 const SHADOW_MARGIN_PX=4,SHADOW_FRUSTUM_MARGIN_M=0.1;   // guard margins (px of a 1080 master; metres in light space)
 // Per-action view window (px of the recipe camera's own 1080 view): same camera position, fov and perspective; only the image
 // window moves/widens (camera.setViewOffset), i.e. a crop of a wider render, as the Thomas fix (d983e9d). Every action not listed
@@ -46,6 +50,9 @@ const v5HeadFlex=s=>{const d=s.v5?.headFlexDeg;if(d===undefined||d===0)return 0;
 // Grip (spec v5.grip = { side, dumbbell, ... }, opt-in per action; Thomas supplement r2 add-on 2026-11-19): fingers wrapped around a
 // handle + one-ended dumbbell on the V5 hand, see tools/v5/runtime/v5-hub.js header. Every action without that spec field installs V5 exactly as before.
 const v5Grip=s=>{const g=s.v5?.grip;if(g===undefined||g===null)return null;if(typeof g!=='object'||!['left','right'].includes(g.side))throw Error('bad v5.grip ({side:left|right,...})');return g;};
+// Grip2 (spec v5.grip2 = { side, ... } for the other hand, opt-in per action, default off; legacy-fix r2 b2 2026-11-23, only hip-abductors-C /
+// glute-max-C): the same wrap on the second hand, see tools/v5/runtime/v5-hub.js header. Every action without that spec field installs V5 exactly as before.
+const v5Grip2=s=>{const g=s.v5?.grip2;if(g===undefined||g===null)return null;if(typeof g!=='object'||!['left','right'].includes(g.side))throw Error('bad v5.grip2 ({side:left|right,...})');return g;};
 // Hub grasp hands (spec v5.hubGraspHands = ['left'|'right',...], opt-in per action; Thomas supplement r3 2026-11-19): the hub's accepted fixed
 // grasp fist (recipe hands bar-grasp / dumbbell-grasp / fixed-grasp) drawn in the V5 look instead of the V5 open hand on those sides,
 // see tools/v5/runtime/v5-hub.js header. Every action without that spec field installs V5 exactly as before.
@@ -72,6 +79,7 @@ export async function run(opts){
   const {prepared,source,adapter}=loaded,id=prepared.recipe.id;
   fail(key(adapter)===key(approved.approved.baseModel),'Recipe model differs from the approved base');
   fail(/^[a-z0-9][a-z0-9_-]*$/i.test(id),'Unsafe action id');
+  const cfr=resolveCrotchFix({id,recipe:prepared.recipe,source,cli:opts.crotchfix}),cf=loadCrotchFix(cfr.version);
   const fps=profile.masters.fps,size=Number(opts.size??profile.masters.size);
   fail(Number.isInteger(size)&&size>=128&&size<=2160,'Bad size');
   const plan=framePlan(source.timeline.duration,fps,opts.frames??'all');
@@ -83,7 +91,7 @@ export async function run(opts){
     recipe:{path:relative(recipeFile),sha256:prepared.recipeSha256},
     authoringModel:key(prepared.recipe.model),productionModel:'coach-v3r3-wristfix@v5-toon (pose solved on '+key(adapter)+')',
     profile:{id:profile.id,sha256:profile.sha256},sourceSha256:loaded.pinned.sha256,rendererSha256:hashes,
-    v5:{entry:relative(SELF),look:skin.look,model:'tools/v5/runtime/'+MODEL,wristTwistShareOnV5:0},
+    v5:{entry:relative(SELF),look:skin.look,model:'tools/v5/runtime/'+MODEL,wristTwistShareOnV5:0,crotchFix:cf?{version:cf.version,by:cfr.by,module:'tools/v5/runtime/'+CROTCHFIX_MODULE,patch:cf.patchFile,patchSha256:hashes[cf.patchFile]}:{version:false,by:cfr.by}},
     modelVersion:approved.version,handSelection:prepared.handSetup,
     size,fps,durationSeconds:source.timeline.duration,loopFrames:plan.loopFrames,complete:plan.complete,qaEndpointFrame:plan.endpoint,
     skins:[{id:skin.id,sha256:skin.sha256,status:skin.status}],layers:['body'],alphaMode:'straight',camera:'fixed (recipe camera, fitTimeline)',
@@ -104,7 +112,8 @@ export async function run(opts){
     const mods=Object.fromEntries(MODULES.map(m=>[m,fs.readFileSync(path.join(RT,m),'utf8')]));
     const r2opt=v5r2(source);if(r2opt)mods['v5r2-ext.js']=fs.readFileSync(EXT,'utf8');
     const glb=fs.readFileSync(path.join(RT,MODEL)).toString('base64');
-    report.v5.setup=await page.evaluate(async ({mods,glb,scapulaShift,headFlexDeg,noShadow,grip,hubGrasp,r2opt})=>{
+    if(cf)mods[CROTCHFIX_MODULE]=cf.module;const cfPatch=cf?cf.patch:null;
+    report.v5.setup=await page.evaluate(async ({mods,glb,scapulaShift,headFlexDeg,noShadow,grip,grip2,hubGrasp,r2opt,cfPatch,CF_MODULE})=>{
       const src=await (await fetch('/src/viewer.js')).text(),v=src.match(/three\.js\?v=(\w+)/)[1],O=location.origin;
       const map={'three':O+'/node_modules/.vite/deps/three.js?v='+v,'three/addons/loaders/GLTFLoader.js':O+'/node_modules/.vite/deps/three_addons_loaders_GLTFLoader__js.js?v='+v,
         'three/addons/GLTFLoader.js':O+'/node_modules/.vite/deps/three_addons_loaders_GLTFLoader__js.js?v='+v};
@@ -118,10 +127,12 @@ export async function run(opts){
         url[name]=URL.createObjectURL(new Blob([fixed],{type:'text/javascript'}));
       }
       const bin=Uint8Array.from(atob(glb),c=>c.charCodeAt(0)).buffer;
-      const m=await import(url['v5-hub.js']);const setup=await m.installV5(scapulaShift||headFlexDeg||noShadow||grip||hubGrasp?{glb:bin,...(scapulaShift?{scapulaShift}:{}),...(headFlexDeg?{headFlexDeg}:{}),...(noShadow?{groundShadow:false}:{}),...(grip?{grip}:{}),...(hubGrasp?{hubGraspHands:hubGrasp}:{})}:{glb:bin});
+      const m=await import(url['v5-hub.js']);const setup=await m.installV5(scapulaShift||headFlexDeg||noShadow||grip||grip2||hubGrasp?{glb:bin,...(scapulaShift?{scapulaShift}:{}),...(headFlexDeg?{headFlexDeg}:{}),...(noShadow?{groundShadow:false}:{}),...(grip?{grip}:{}),...(grip2?{grip2}:{}),...(hubGrasp?{hubGraspHands:hubGrasp}:{})}:{glb:bin});
       if(r2opt){const x=await import(url['v5r2-ext.js']);setup.v5r2=x.installR2(r2opt);}
+      if(cfPatch){const c=await import(url[CF_MODULE]);setup.crotchFix=c.applyCrotchFixV5({root:window.__v5.root,patch:cfPatch});}
       return setup;
-    },{mods,glb,scapulaShift:source.v5?.scapulaShift===true,headFlexDeg:v5HeadFlex(source),noShadow:source.v5?.groundShadow===false,grip:v5Grip(source),hubGrasp:v5HubGrasp(source),r2opt});
+    },{mods,glb,scapulaShift:source.v5?.scapulaShift===true,headFlexDeg:v5HeadFlex(source),noShadow:source.v5?.groundShadow===false,grip:v5Grip(source),grip2:v5Grip2(source),hubGrasp:v5HubGrasp(source),r2opt,cfPatch,CF_MODULE:CROTCHFIX_MODULE});
+    fail(!cf||report.v5.setup.crotchFix?.vertices>0,'crotchfix not applied');
     fail(report.v5.setup.hair==='none'&&report.v5.setup.wristSides.length===2,'V5 setup incomplete');
     const win=VIEW_WINDOW[id];
     if(win){
@@ -196,6 +207,7 @@ export async function run(opts){
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===SELF){
   const a=process.argv.slice(2),i=a.indexOf('--profile');let prof;if(i>=0){prof=a[i+1];a.splice(i,2);}
-  run({...parseArgs(a),profile:prof}).then(r=>console.log(JSON.stringify({event:'done',id:r.actionId,frames:r.frames.length,seconds:r.renderSeconds,v5:r.v5.summary})))
+  const j=a.indexOf('--crotchfix');let cfCli;if(j>=0){cfCli=a[j+1];if(!['off','r1','r2','default'].includes(cfCli))throw Error('--crotchfix off|r1|r2|default');a.splice(j,2);}
+  run({...parseArgs(a),profile:prof,crotchfix:cfCli}).then(r=>console.log(JSON.stringify({event:'done',id:r.actionId,frames:r.frames.length,seconds:r.renderSeconds,v5:r.v5.summary})))
     .catch(error=>{console.error(error);process.exitCode=1;});
 }

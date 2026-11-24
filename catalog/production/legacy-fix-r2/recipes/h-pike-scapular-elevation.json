@@ -1,0 +1,125 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-pike-scapular-elevation",
+  "nameZh": "派克位直臂肩带提压",
+  "spec": "drill-anim/specs/h-pike-scapular-elevation-lfx2.js",
+  "specSha256Lf": "a1240b30a6d9d8a9cfa4a0ba3bb308700d8b25db59c50f95aa8a45bde24e1597",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -0.45,
+      0.2,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.12,
+    "k": 0.9,
+    "at": 2.2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.38,
+        0,
+        0
+      ],
+      "size": [
+        1.4,
+        0.737,
+        0.006
+      ],
+      "yaw": 0,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static); k 0.8->0.9"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-pike-scapular-elevation.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-pike-scapular-elevation.json",
+    "from": "drill-anim/specs/h-pike-scapular-elevation.js",
+    "to": "drill-anim/specs/h-pike-scapular-elevation-lfx2.js",
+    "why": "b2 2c 第 2 轮：lfx1 双手贴地但腕背伸 82–86°（肩在手正上方、前臂竖直压平掌）→ 双手前移 13 cm（肩心钉点、脚、时间轴、肩胛轨不变），手臂前倾约 15°。量测：腕背伸 67–70.5°（≤75）、腕偏 ≤2°、手离地 ≤2.1 mm、入地 0。",
+    "audit": "tools/legacy-fix-r2/b2 (probe2.mjs + measure.py + handy.py, crotchfix r2)",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/h-pike-scapular-elevation.js",
+        "to": "drill-anim/specs/h-pike-scapular-elevation-lfx1.js",
+        "why": "b2 2c：撑地双手在 down 轨抬肩的 6/16 帧离地 32 mm（hub 用肩带平移，V5 只抄旋转）→ v5.scapulaShift true（abs-C lfx1 同法）。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/h-pike-scapular-elevation-lfx1.js",
+        "to": "drill-anim/specs/h-pike-scapular-elevation-lfx2.js",
+        "why": "b2 2c 第 2 轮：lfx1 双手贴地但腕背伸 82–86°（肩在手正上方、前臂竖直压平掌）→ 双手前移 13 cm（肩心钉点、脚、时间轴、肩胛轨不变），手臂前倾约 15°。量测：腕背伸 67–70.5°（≤75）、腕偏 ≤2°、手离地 ≤2.1 mm、入地 0。",
+        "date": "2026-11-23"
+      }
+    ]
+  }
+}

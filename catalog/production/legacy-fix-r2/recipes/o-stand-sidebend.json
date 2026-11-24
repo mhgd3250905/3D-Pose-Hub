@@ -1,0 +1,113 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "o-stand-sidebend",
+  "nameZh": "站姿举手侧屈",
+  "spec": "drill-anim/specs/o-stand-sidebend-lfx1.js",
+  "specSha256Lf": "13d659d97b23c5e10bb4a9036698f985663199f5ce993e5a52b4f7716e607230",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.15,
+      0.12,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "rightWrist",
+      "leftWrist"
+    ],
+    "pad": 0.16,
+    "k": 1.1,
+    "at": 3.8,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static)"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/o-stand-sidebend-r2-et1.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/o-stand-sidebend-r2.js",
+        "to": "drill-anim/specs/o-stand-sidebend-r2-et1.js",
+        "why": "pose-fix r9: fixed hand-vs-forearm twist 90-120 deg -> constant forearm roll {\"right\": 60}"
+      }
+    ]
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/o-stand-sidebend.json",
+    "from": "drill-anim/specs/o-stand-sidebend-r2-et1.js",
+    "to": "drill-anim/specs/o-stand-sidebend-lfx1.js",
+    "why": "第 3 批 b3b：手扶目标加性腕偏移；23–33 → 2.0 mm",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；见 tools/legacy-fix-r2/b3/RESULTS-b3.md §3b",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/o-stand-sidebend-r2-et1.js",
+        "to": "drill-anim/specs/o-stand-sidebend-lfx1.js",
+        "why": "第 3 批 b3b：手扶目标加性腕偏移；23–33 → 2.0 mm",
+        "date": "2026-11-23"
+      }
+    ]
+  }
+}

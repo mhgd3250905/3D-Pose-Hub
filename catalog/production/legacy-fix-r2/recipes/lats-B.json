@@ -1,0 +1,119 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "lats-B",
+  "nameZh": "弹力带直臂下拉",
+  "spec": "drill-anim/specs/lats-B-lfx1.js",
+  "specSha256Lf": "badab8f004dc33e1d1bdf849f44b77ff3eca050dd2ede2b5236b69dbd41cac8c",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "fixed-grasp",
+    "right": "fixed-grasp"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.15,
+      -0.35
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "rightPalm",
+      "leftPalm"
+    ],
+    "pad": 0.36,
+    "k": 1,
+    "at": 1.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static)"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/lats-B-r5.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedDHandle": true,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "elbowTwistFix": {
+    "branch": "codex/elbow-twist-r1",
+    "date": "2026-11-10",
+    "from": "drill-anim/specs/lats-B-r2.js",
+    "to": "drill-anim/specs/lats-B-r5.js",
+    "supersedes": "drill-anim/specs/lats-B-r4.js",
+    "why": "2026-11-10 ROM 修复（tools/rom-spec/ROM.md r1.1）：在 r4 上右臂 elbowTwist −30：htw 右 89°→74°（限 75），foreTot 119° 不变。肘部最小截面比 右 0.95→0.90；腕截面 右 0.89→0.94；R5、翻面、跨肩扭转不变；左侧未动（左 b+30 肘 0.78 不过）；关节/手掌漂移 0 mm，求解警告不增，近身计数 0（密集 81 帧）；配方指向 lats-B-r5，supersedes lats-B-r4，reviewed=false",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review",
+    "elbowTwistFix": "r2",
+    "romFix": "r1.1"
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/lats-B.json",
+    "from": "drill-anim/specs/lats-B-r5.js",
+    "to": "drill-anim/specs/lats-B-lfx1.js",
+    "why": "r2 b4: 抓握手模（v5.hubGraspHands 左右）握 D 把手：把手接触 0.8/1.4 → 0 mm，把手穿入 0，带子穿入 ≤4.8 mm，腕偏 10.1°（审计称插入 20 mm，r2 量法复现不出，见 RESULTS-b4.md）",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py (crotchfix r2); band/towel penetration by tools/legacy-fix-r2/b4/bandpen.py",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/lats-B-r5.js",
+        "to": "drill-anim/specs/lats-B-lfx1.js",
+        "why": "r2 b4: 抓握手模（v5.hubGraspHands 左右）握 D 把手：把手接触 0.8/1.4 → 0 mm，把手穿入 0，带子穿入 ≤4.8 mm，腕偏 10.1°（审计称插入 20 mm，r2 量法复现不出，见 RESULTS-b4.md）",
+        "date": "2026-11-23"
+      }
+    ]
+  }
+}

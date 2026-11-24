@@ -1,0 +1,4987 @@
+{
+ "format": "legacy-fix-r2-publish-actions@1",
+ "note": "旧动作修复 r2 正式发布（r2-v24）名单：CLOSEOUT-r2.md §5 里「已修并有样片」「已修无样片」涉及的动作。fixed = 有 r2 目录配方；crotchOnly = 只靠裆部补丁（默认开 / 按动作关 / 变体；配方 = 线上 r2-v23 同一配方）。另加 erectors-B（关补丁）、t-seated-straddle-lift-1leg（r2s-straddle1）两个（hark-sk 2026-11-23 22:15，listedBy）。每个动作用 renderer 字段的生产渲染器、不传 --crotchfix（渲染器按 tools/v5/crotchfix-default.mjs 解析，crotchFix 字段是预期结果）。其余动作不渲染、目录逐字节沿用 r2-v23。由 mk_actions.py 生成。",
+ "source": {
+  "closeout": "tools/legacy-fix-r2/CLOSEOUT-r2.md",
+  "closeoutBlob": "d2fa46510e1adda9ac82aec0bf18ee11661e364c",
+  "base": "r2-v23",
+  "baseCatalogSha256": "2d917caf4bdd4db33162ece69aceb238be311eaa27b851afba3b4a2e3db51b6d"
+ },
+ "counts": {
+  "total": 139,
+  "fixed": 89,
+  "crotchOnly": 50,
+  "withSample": 46,
+  "closeout": 137,
+  "extra": 2,
+  "untouched": 146,
+  "actions": 285,
+  "rendererV5R2": 14,
+  "crotchFix": {
+   "r2": 136,
+   "off": 1,
+   "r2s-squeeze": 1,
+   "r2s-straddle1": 1
+  }
+ },
+ "r2RecipesNotListed": {
+  "t-standing-wrist-flexor-stretch": [
+   "判误报"
+  ]
+ },
+ "renderOrder": [
+  "abs-B",
+  "abs-C",
+  "chest-B",
+  "chest-C",
+  "deltoids-B",
+  "forearms-A",
+  "forearms-B",
+  "forearms-C",
+  "glute-max-C",
+  "h-band-biceps-curl",
+  "h-band-chest-fly",
+  "h-band-face-pull",
+  "h-band-leg-out",
+  "h-band-pallof",
+  "h-band-pull-apart",
+  "h-band-row",
+  "h-band-shoulder-ir",
+  "h-band-stepout",
+  "h-band-triceps-pressdown",
+  "h-bent-knee-calf-raise",
+  "h-biceps-self",
+  "h-bilateral-farmer-hold-native",
+  "h-bilateral-upper-back-hug",
+  "h-chair-step-up",
+  "h-db-calf-raise",
+  "h-db-curl",
+  "h-db-floor-fly",
+  "h-db-floor-press",
+  "h-db-front-raise",
+  "h-db-hammer-curl",
+  "h-db-kickback",
+  "h-db-lateral",
+  "h-db-overhead-triceps-extension",
+  "h-db-press",
+  "h-db-rdl",
+  "h-db-reverse-curl",
+  "h-db-reverse-fly",
+  "h-db-row",
+  "h-db-split-squat",
+  "h-db-supported-calf-raise",
+  "h-db-zottman-curl",
+  "h-fixed-bar-vertical-pull",
+  "h-goblet-squat",
+  "h-half-kneeling-quad-stretch",
+  "h-hip-gate",
+  "h-kb-swing",
+  "h-knee-hug",
+  "h-overhead-triceps-stretch",
+  "h-pike-scapular-elevation",
+  "h-straight-arm-hang-native",
+  "h-suitcase-hold",
+  "h-suitcase-march",
+  "h-sumo-pry",
+  "h-towel-behind",
+  "h-towel-pass",
+  "h-towel-pulldown",
+  "hip-abductors-C",
+  "lats-B",
+  "lats-C",
+  "n-pelvis-circle",
+  "n-seated-squeeze",
+  "n-slider-lateral",
+  "n-squat-shift",
+  "n-thomas-test",
+  "n-wide-fold",
+  "o-seated-fig4",
+  "o-seated-ham",
+  "o-stand-quad",
+  "o-stand-sidebend",
+  "obliques-B",
+  "obliques-C",
+  "quadriceps-C",
+  "rotator-cuff-B",
+  "rotator-cuff-C",
+  "s-figure4",
+  "s-seated-fold",
+  "scapular-B",
+  "serratus-C",
+  "t-frog-stand",
+  "t-hanging-leg-raise",
+  "t-lsit-open-close",
+  "t-lsit-tuck",
+  "t-lsit-vsit-circles",
+  "t-lsit-wide",
+  "t-pbar-support-swing",
+  "t-standing-clasp-chest-opener",
+  "t-vsit",
+  "triceps-B",
+  "triceps-C",
+  "erectors-B",
+  "erectors-C",
+  "h-band-hip-ir",
+  "h-bear-plank",
+  "h-catcow-quad",
+  "h-chair-elbow-triceps-stretch",
+  "h-chair-lat",
+  "h-chair-single-leg-hip-thrust",
+  "h-chair-sit-to-stand",
+  "h-chair-tspine",
+  "h-close-stance-forward-fold-native",
+  "h-dd-shoulder",
+  "h-good-morning",
+  "h-kneeling-thread-needle",
+  "h-open-book",
+  "h-pike-pushup",
+  "h-quadruped-open",
+  "h-quadruped-rockback",
+  "h-reverse-crunch",
+  "h-supine-bilateral-leg-raise",
+  "h-supine-twist",
+  "h-tabletop",
+  "hip-flexors-A",
+  "hip-flexors-C",
+  "n-seated-knee-lift",
+  "n-windshield",
+  "o-chair-knee-extension",
+  "o-seated-calf-raise",
+  "o-seated-catcow",
+  "o-seated-hip-er",
+  "o-seated-sidebend",
+  "o-supported-hip-airplane",
+  "o-supported-single-leg-rdl",
+  "o-wall-hip-hinge-stretch",
+  "s-lizard",
+  "t-elevated-pike-hold",
+  "t-floor-tuck-hold",
+  "t-kneeling-wrist-flexor-stretch",
+  "t-pike-hold",
+  "t-seated-forearm-rotation",
+  "t-seated-shoulder-ext-slide",
+  "t-seated-straddle-lift-1leg",
+  "t-self-resisted-wrist-extension",
+  "t-self-resisted-wrist-flexion",
+  "t-straddle-active-lift",
+  "t-supine-straddle-open-close",
+  "t-tuck-lsit-hold",
+  "t-tuck-planche",
+  "t-wide-side-squat-shift",
+  "w-chair-hip-thrust"
+ ],
+ "actions": [
+  {
+   "id": "abs-B",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    1,
+    2,
+    3
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/abs-B.json",
+   "recipeSha256": "bd9013ecb25bc10a2604c8f15e21b8856a505448844a57d2017e8451f10ad2e1",
+   "spec": "drill-anim/specs/abs-B-lfx1.js",
+   "specSha256Lf": "15ab4ca30b38a78aaf0e19bb6398236c28add379053eb93f05452fa2f39bbfcb",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/abs-B.json",
+   "liveRecipeSha256": "10cb7ba1e5a355401f8b82b3c2fe829af04389264b4863103af06861cb06a237",
+   "liveSpec": "drill-anim/specs/abs-B.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b1",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b1",
+    "script": "tools/legacy-fix-r2/produce-r2-b1.mjs",
+    "render": "2e176f6b368fdeb0179355e0b16317659f9000ad",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/abs-B.json",
+    "specBlob": "5844074205be7ca281fd6be1438fbb5b0b18e27b"
+   }
+  },
+  {
+   "id": "abs-C",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片",
+    "已修无样片"
+   ],
+   "findings": [
+    4,
+    82,
+    83
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/abs-C.json",
+   "recipeSha256": "bac76b405adfab6e1a171659f85765b0afdc6c7010b6c8671b5d1140d9bc82a3",
+   "spec": "drill-anim/specs/abs-C-lfx2.js",
+   "specSha256Lf": "7013d2af8c37c24867377f8177977fc442026786886b9bedb6b1b665956708a8",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/abs-C.json",
+   "liveRecipeSha256": "2da5af99234e19e13df5158e34ad9de2452b6f2eac4def18e45d22c86c99c58b",
+   "liveSpec": "drill-anim/specs/abs-C-r2.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 int",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "int",
+    "script": "tools/legacy-fix-r2/produce-r2-int.mjs",
+    "render": "26ebc79161f295e2fb81c9000247245d24526765",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/abs-C.json",
+    "specBlob": "f28d56a241de0d948d239274f7f1fcd342611897"
+   }
+  },
+  {
+   "id": "chest-B",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    84,
+    85
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/chest-B.json",
+   "recipeSha256": "8dca0793ec37d4248547e71db1feac8baaa0c1dc6e07bff12482927efb2368fe",
+   "spec": "drill-anim/specs/chest-B-lfx5.js",
+   "specSha256Lf": "5875806725f1b8670c87ba053d900280053349ffaa469ce5b81c3987dcd697e2",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/chest-B.json",
+   "liveRecipeSha256": "cfd1167667123175443fbca2457de23e0e8295a9938e5bd08fec37401c3c27ae",
+   "liveSpec": "drill-anim/specs/chest-B-r2.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "chest-C",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    86
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/chest-C.json",
+   "recipeSha256": "11686a929d314932704cd87f6f6189e6d846b39be21a75e045d29f4ec3bf026d",
+   "spec": "drill-anim/specs/chest-C-lfx2.js",
+   "specSha256Lf": "5818c3c9a44d6ce9845354f32e6298bfad5e7eb7c81352da1000670a02a4e19e",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/chest-C.json",
+   "liveRecipeSha256": "9e2706737f60cd2c436fa07d6e366614e88c674aaa35758b53cb2ab95b1f43ee",
+   "liveSpec": "drill-anim/specs/chest-C-r2.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "deltoids-B",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    87
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/deltoids-B.json",
+   "recipeSha256": "7f0dd6f897689b1e04ec31f8988cf2308311408e48d9bed37578d8fadf70b121",
+   "spec": "drill-anim/specs/deltoids-B-lfx2.js",
+   "specSha256Lf": "835b87035c74a25dc16ea4a32f2f39e018c91aa2757035d060122dd9512bbc1c",
+   "liveRecipe": "catalog/production/legacy-fix-r1/recipes/deltoids-B.json",
+   "liveRecipeSha256": "991a41bc7e289a6e5bf567d99743f5f8d6a0684ad96ef096e7d3722808a3bb52",
+   "liveSpec": "drill-anim/specs/deltoids-B-lfx1.js",
+   "liveMediaRevision": "r2-v23",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "erectors-B",
+   "kind": "crotchOnly",
+   "listedBy": "hark-sk 2026-11-23 22:15",
+   "listedWhy": "裆部补丁按动作关（crotchfix-off.json）：开 r2 鼓包 10.2 → 14.2 mm，关后 10.2 mm",
+   "closeout": [],
+   "findings": [],
+   "findingClasses": [],
+   "recipe": "catalog/production/legacy-fix-r1/recipes/erectors-B.json",
+   "recipeSha256": "3243731a967dc62d4785789ff4d1979277ff76c1a0b391353dd3e817dbd1b3b3",
+   "spec": "drill-anim/specs/erectors-B-lfx2.js",
+   "specSha256Lf": "60254c7b1d9034de550e09c552b933099f34aefc64788f36db268174c57ce24d",
+   "liveRecipe": "catalog/production/legacy-fix-r1/recipes/erectors-B.json",
+   "liveRecipeSha256": "3243731a967dc62d4785789ff4d1979277ff76c1a0b391353dd3e817dbd1b3b3",
+   "liveSpec": "drill-anim/specs/erectors-B-lfx2.js",
+   "liveMediaRevision": "r2-v23",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 int",
+   "crotchFix": {
+    "version": false,
+    "by": "off-list",
+    "patch": null,
+    "patchSha256": null
+   },
+   "sample": {
+    "card": "int",
+    "script": "tools/legacy-fix-r2/produce-r2-int.mjs",
+    "render": "26ebc79161f295e2fb81c9000247245d24526765",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r1/recipes/erectors-B.json",
+    "specBlob": "96168fec2dee835b0427f83d6c5984bf9075bc14"
+   }
+  },
+  {
+   "id": "erectors-C",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    88
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/erectors-C.json",
+   "recipeSha256": "c6a6dbf9efb1cab95a1c2acc65c47f291926a6467f44bb404b2713c3d9594fcf",
+   "spec": "drill-anim/specs/erectors-C-et1.js",
+   "specSha256Lf": "79980427e7db728722fc2596436f6870aaab1dc3b176a5752c4b04c0131b71f3",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/erectors-C.json",
+   "liveRecipeSha256": "c6a6dbf9efb1cab95a1c2acc65c47f291926a6467f44bb404b2713c3d9594fcf",
+   "liveSpec": "drill-anim/specs/erectors-C-et1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "forearms-A",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    89,
+    90
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/forearms-A.json",
+   "recipeSha256": "1fb34d3aa4403ba5c4ac2e857675b0f74d0ccf2ce13691505b3f127fe13b64c3",
+   "spec": "drill-anim/specs/forearms-A-lfx1.js",
+   "specSha256Lf": "0378e4373b9910ab189d14e6c79955d1b6c1cf9a44c5e9960c44a6cd8f6136b6",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/forearms-A.json",
+   "liveRecipeSha256": "80e30fb94869c95e8621ef50312cd55d78a3028c80eca4f2688f33a59f2d0215",
+   "liveSpec": "drill-anim/specs/forearms-A-r5.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "forearms-B",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/forearms-B.json",
+   "recipeSha256": "671faa5dd87ff278f832400e99708b2caefa2af6de6151783c2fb9f9871d95b7",
+   "spec": "drill-anim/specs/forearms-B-lfx4.js",
+   "specSha256Lf": "2bfc4d15965c87eb6c2397d8ff67f3b5dd8d7a179f82baa9d45cf84bdf0526ae",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/forearms-B.json",
+   "liveRecipeSha256": "eb5a5f417d557eeba2da9e03232e3e0a4a3fc68b7d5fe7a03f1d158c74c506e7",
+   "liveSpec": "drill-anim/specs/forearms-B-r4.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b2b",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b2b",
+    "script": "tools/legacy-fix-r2/produce-r2-b2b.mjs",
+    "render": "024f36ec65d645484cc5b771acf81ae4f6028fa3",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/forearms-B.json",
+    "specBlob": "24ddcca089a368ff90b5b69689a3c1c2b1de6a83"
+   }
+  },
+  {
+   "id": "forearms-C",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    10
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/forearms-C.json",
+   "recipeSha256": "368766a1ccfcaed48b23e3f4020959e5f746b72af7cf01eb47ee30ea03156303",
+   "spec": "drill-anim/specs/forearms-C-lfx2.js",
+   "specSha256Lf": "529c6922dc620fd70928300f65a9a71f9e0ef0bafef8d8e7db35b18a349b6af7",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/forearms-C.json",
+   "liveRecipeSha256": "56f46ef3970cd36db699ed894b65e8b64225914507fef75c1b93a4409f24ee1c",
+   "liveSpec": "drill-anim/specs/forearms-C-r3-et1-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b2c",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b2c",
+    "script": "tools/legacy-fix-r2/produce-r2-b2c.mjs",
+    "render": "d012c96604cc87d3cd63a9567d8f5b537e87c8eb",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/forearms-C.json",
+    "specBlob": "3deb98728a4b0ed96ef8529ed323267a3976e527"
+   }
+  },
+  {
+   "id": "glute-max-C",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    11,
+    12
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/glute-max-C.json",
+   "recipeSha256": "319ddb0a7911421f037fe8fc96485d3f4dfae630d7fc26abc1ba520d8dbbd260",
+   "spec": "drill-anim/specs/glute-max-C-lfx4.js",
+   "specSha256Lf": "f9f40b2aa1163f78afd77baed9f5416efb8b8f54b05dec7915cf0adc207dd5dc",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/glute-max-C.json",
+   "liveRecipeSha256": "9bb6a8d8502b882b5c1d62d779be3592946fa43c78ea194f811ca71a42940c1e",
+   "liveSpec": "drill-anim/specs/glute-max-C-r3.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b3b",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b3b",
+    "script": "tools/legacy-fix-r2/produce-r2-b3b.mjs",
+    "render": "2fee8b15bffd82ca8a2301a997d8a61fd8225f2a",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/glute-max-C.json",
+    "specBlob": "ab7e5b5301a4f309f3c0a4759fbb777bc081c19f"
+   }
+  },
+  {
+   "id": "h-band-biceps-curl",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    259,
+    260
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-band-biceps-curl.json",
+   "recipeSha256": "4f64f319cde4f7ad595bcaab32f722532999443d41dd1807bf150e485fee8061",
+   "spec": "drill-anim/specs/h-band-biceps-curl-lfx3.js",
+   "specSha256Lf": "3d7fc10ba034914e9a008bedbda5ea8316ec5d2ba18871c44c171fed55d94ef0",
+   "liveRecipe": "catalog/production/remaining32-r4/groups/gap/h-band-biceps-curl.json",
+   "liveRecipeSha256": "fd7904b7935e81040112dfc71cd4f17c332d1da73c9a2e8d04819e44537a759d",
+   "liveSpec": "drill-anim/specs/h-band-biceps-curl-r6.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b4b",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b4b",
+    "script": "tools/legacy-fix-r2/produce-r2-b4b.mjs",
+    "render": "6bcb5da016faa2d241a0bd9e8c560170d645a276",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-band-biceps-curl.json",
+    "specBlob": "6a436a0f7438c91d7c0d0d52de87cce38b8d24b0"
+   }
+  },
+  {
+   "id": "h-band-chest-fly",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    91,
+    92
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-band-chest-fly.json",
+   "recipeSha256": "1ba0482feab88c41ca02c8359360bac816b62a483c64f323c1c12459170ec6db",
+   "spec": "drill-anim/specs/h-band-chest-fly-lfx1.js",
+   "specSha256Lf": "b1a07a88f3eda94d78ce99864312b2ca1d4cf330317401bb0f8842a222b4883e",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-band-chest-fly.json",
+   "liveRecipeSha256": "8328ff8b335fa81d428cdebba6e5c0c80cae2762cacb0ff0b4494f0f38f80cec",
+   "liveSpec": "drill-anim/specs/h-band-chest-fly-r2-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-band-face-pull",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    261,
+    262
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-band-face-pull.json",
+   "recipeSha256": "db73d85c064444bb6c8630ee6310e5556bcb4180f070867d3eed79eab7250225",
+   "spec": "drill-anim/specs/h-band-face-pull-lfx1.js",
+   "specSha256Lf": "68844527a2bb3083f427808661ea958d7a81d0a586af2e09f3584f9c2eb21739",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-band-face-pull.json",
+   "liveRecipeSha256": "a6cde27af7c838e55f8c0a4d4599c022a569595fe517fba8041f3cdfeaace439",
+   "liveSpec": "drill-anim/specs/h-band-face-pull-r3.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b4",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b4",
+    "script": "tools/legacy-fix-r2/produce-r2-b4.mjs",
+    "render": "e82430722595ad31be5d9f45e3a4d700fadca67d",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-band-face-pull.json",
+    "specBlob": "69c165000d036d8c7d56a17423e3eb000cfb239b"
+   }
+  },
+  {
+   "id": "h-band-hip-ir",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    93
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/h-band-hip-ir.json",
+   "recipeSha256": "0f9fc8de5e6207d61b994acbf3692fbbd7c04782b5507213522887c7ba5d20da",
+   "spec": "drill-anim/specs/h-band-hip-ir-sc1-et1-bf1.js",
+   "specSha256Lf": "aa6aee24616375a03af6e07c92fcb165763a6fd9770fd919733b24a7c0da034d",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-band-hip-ir.json",
+   "liveRecipeSha256": "0f9fc8de5e6207d61b994acbf3692fbbd7c04782b5507213522887c7ba5d20da",
+   "liveSpec": "drill-anim/specs/h-band-hip-ir-sc1-et1-bf1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-band-leg-out",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    263
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-band-leg-out.json",
+   "recipeSha256": "9aa18837682c6446576da1438181d3ce4b4468fe125403619cd65707fb99ee9a",
+   "spec": "drill-anim/specs/h-band-leg-out-lfx2.js",
+   "specSha256Lf": "d0db4d5ec9a815bcd23bf30e9435054df6f70f9e9467bea5c3fbc850a2cbdec4",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-band-leg-out.json",
+   "liveRecipeSha256": "8fb700e5f1854c7019a21e79ba501e1dda6d0bd12f46d8837c316c4477be67ec",
+   "liveSpec": "drill-anim/specs/h-band-leg-out-r3.js",
+   "liveMediaRevision": "r2-v23",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b4",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b4",
+    "script": "tools/legacy-fix-r2/produce-r2-b4.mjs",
+    "render": "e82430722595ad31be5d9f45e3a4d700fadca67d",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-band-leg-out.json",
+    "specBlob": "0948f1992f9e5b4aa21f06f4d0c972ca5e7727dd"
+   }
+  },
+  {
+   "id": "h-band-pallof",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    94,
+    95
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-band-pallof.json",
+   "recipeSha256": "6b2448f7c127fd46ee82daf90c51442c35c6984b79afee03eccb1be33e796427",
+   "spec": "drill-anim/specs/h-band-pallof-lfx2.js",
+   "specSha256Lf": "7ea81c7783e3d95aae0c941013b2201f3ccec1acd364cdf4e89a720703431969",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-band-pallof.json",
+   "liveRecipeSha256": "4ffb7fbf7dd6d127bde699f814fecbf416e282c450514173ea7ef2cc57486eba",
+   "liveSpec": "drill-anim/specs/h-band-pallof-r2.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 int",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "int",
+    "script": "tools/legacy-fix-r2/produce-r2-int.mjs",
+    "render": "26ebc79161f295e2fb81c9000247245d24526765",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-band-pallof.json",
+    "specBlob": "b447b8cb2f7a84c8762d797e6d0d8d04ce16714c"
+   }
+  },
+  {
+   "id": "h-band-pull-apart",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    264,
+    265
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-band-pull-apart.json",
+   "recipeSha256": "88516d6762cf35f9790787c2c7e44da68fa601823847f26b7b340b15954f9728",
+   "spec": "drill-anim/specs/h-band-pull-apart-lfx2.js",
+   "specSha256Lf": "82afe235cf67ab675960566024cd89d0c2de503e980d73c6a850d4cea1791287",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-band-pull-apart.json",
+   "liveRecipeSha256": "6d3884d3a99a909b0c92b0fc23824c2742933ed475160806fd681c59d7015b09",
+   "liveSpec": "drill-anim/specs/h-band-pull-apart-r3.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 int",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "int",
+    "script": "tools/legacy-fix-r2/produce-r2-int.mjs",
+    "render": "26ebc79161f295e2fb81c9000247245d24526765",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-band-pull-apart.json",
+    "specBlob": "5aead3b9ddee8b1f71ccb679516e4bab073835eb"
+   }
+  },
+  {
+   "id": "h-band-row",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    96,
+    266,
+    267
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-band-row.json",
+   "recipeSha256": "1b487bd6ef9e436ee8385e8e188436cbbe5e6156d73db70cae0fc83a99e2ee30",
+   "spec": "drill-anim/specs/h-band-row-lfx2.js",
+   "specSha256Lf": "16e69ab02bd4675e15067043062b4684b380679a96d46eb15253bad6fc8ca492",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-band-row.json",
+   "liveRecipeSha256": "c9d3d39174dc230ded7a7731b1be26fa847ecec0ea2a5fa4725ca00718d207ad",
+   "liveSpec": "drill-anim/specs/h-band-row.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b4",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b4",
+    "script": "tools/legacy-fix-r2/produce-r2-b4.mjs",
+    "render": "e82430722595ad31be5d9f45e3a4d700fadca67d",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-band-row.json",
+    "specBlob": "2e062fc040014141f76df437e11b74c576f43992"
+   }
+  },
+  {
+   "id": "h-band-shoulder-ir",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    97,
+    98
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-band-shoulder-ir.json",
+   "recipeSha256": "e4a230dabf91f1933db9d75c6920f05fb71c25d1e3e1e5bab2bc3b49d40e18e4",
+   "spec": "drill-anim/specs/h-band-shoulder-ir-lfx1.js",
+   "specSha256Lf": "27eeb5c6d7f74cce15225d955fb36b776fd421e9569bbc389d5283949ed9c6f5",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-band-shoulder-ir.json",
+   "liveRecipeSha256": "5dfbd5fe58865117db3d92e016b1d8fd2be684b4c0cfaf26ec894c46f4c58a15",
+   "liveSpec": "drill-anim/specs/h-band-shoulder-ir-r2.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-band-stepout",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    99,
+    100
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-band-stepout.json",
+   "recipeSha256": "80423dfcf6e203a160204182e66407be227bc2b5dde7491a73fe349e7e1a3c9e",
+   "spec": "drill-anim/specs/h-band-stepout-lfx1.js",
+   "specSha256Lf": "78b6c47341a50fc7a1542803acbf734732ab4a452865890357c53007dcd5c574",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-band-stepout.json",
+   "liveRecipeSha256": "052070bff94c429dcc3f9993eacc4f93887983750f686ac142f7fb6aa2355a86",
+   "liveSpec": "drill-anim/specs/h-band-stepout-r2.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-band-triceps-pressdown",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    101,
+    102
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-band-triceps-pressdown.json",
+   "recipeSha256": "2eddc5103121f31e1afa259eb7a5b05cf195780018a6e466b381289a9a1404de",
+   "spec": "drill-anim/specs/h-band-triceps-pressdown-lfx1.js",
+   "specSha256Lf": "00154499bf06d26e4b2b3998d8030d50147f3e29ea8893d72f886b72c731ec03",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-band-triceps-pressdown.json",
+   "liveRecipeSha256": "f3651d52c5e65976a818f4a4f84d96e522bc51865d8a3a61efebd6d6959f85f3",
+   "liveSpec": "drill-anim/specs/h-band-triceps-pressdown-r2.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-bear-plank",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    103
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining32-r4/groups/home/h-bear-plank.json",
+   "recipeSha256": "6193c933ea9865165c0f746e1d199e893207abfff19a70b27e41b1fb8398e998",
+   "spec": "drill-anim/specs/h-bear-plank-r4.js",
+   "specSha256Lf": "4a09d54fb820d778be6e7b0a1838b4ab5c32410e16029b11ee5879642122e541",
+   "liveRecipe": "catalog/production/remaining32-r4/groups/home/h-bear-plank.json",
+   "liveRecipeSha256": "6193c933ea9865165c0f746e1d199e893207abfff19a70b27e41b1fb8398e998",
+   "liveSpec": "drill-anim/specs/h-bear-plank-r4.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-bent-knee-calf-raise",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    104
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-bent-knee-calf-raise.json",
+   "recipeSha256": "24743a216545473c678f0b08790259af4ea8f6af2d2b2542c94f190cb559d4ad",
+   "spec": "drill-anim/specs/h-bent-knee-calf-raise-lfx1.js",
+   "specSha256Lf": "4ecda7bc7da7a5e7635f7870daebc785bfd7c11524df815eb7981d3a93c45a75",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-bent-knee-calf-raise.json",
+   "liveRecipeSha256": "6cac00394db99fd1e948946e6e6cd5091e39687c4ee79da22c302ce79815e443",
+   "liveSpec": "drill-anim/specs/h-bent-knee-calf-raise-rr7-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-biceps-self",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    13
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-biceps-self.json",
+   "recipeSha256": "f81395865b4aed9ec5ac0cf4c56a2d3ec8979292c8b978bf97e173982ce8aef7",
+   "spec": "drill-anim/specs/h-biceps-self-lfx1.js",
+   "specSha256Lf": "605f95fcb0344ce2d5e56a6b0233983dbd84e6a8304a5cc7b15ad3cd36678c5a",
+   "liveRecipe": "catalog/production/remaining32-r4/groups/home/h-biceps-self.json",
+   "liveRecipeSha256": "61565f6253cca4cc6b5cc71f9ee4d428bf9da53e42b2f4bec52faf771385a56c",
+   "liveSpec": "drill-anim/specs/h-biceps-self-r8.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b3b",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b3b",
+    "script": "tools/legacy-fix-r2/produce-r2-b3b.mjs",
+    "render": "2fee8b15bffd82ca8a2301a997d8a61fd8225f2a",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-biceps-self.json",
+    "specBlob": "4d722cd9372c052482f53bdb1f947befabd7ff13"
+   }
+  },
+  {
+   "id": "h-bilateral-farmer-hold-native",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    14,
+    15,
+    16,
+    17
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-bilateral-farmer-hold-native.json",
+   "recipeSha256": "b3111b965bba765270eb3b84d19ed7e7ab50954a6b0f9eb2ec8d648cce856277",
+   "spec": "drill-anim/specs/h-bilateral-farmer-hold-native-lfx2.js",
+   "specSha256Lf": "97434efd5e3608b9713574efcf705e1c2e877ad80a7833a4d383e680f80627ba",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-bilateral-farmer-hold-native.json",
+   "liveRecipeSha256": "3229b16e0a306bf5e57af3e1b16179031fe4a5c0d42c5d29e1148d100c93eb00",
+   "liveSpec": "drill-anim/specs/h-bilateral-farmer-hold-native-r2.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b2c",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b2c",
+    "script": "tools/legacy-fix-r2/produce-r2-b2c.mjs",
+    "render": "d012c96604cc87d3cd63a9567d8f5b537e87c8eb",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-bilateral-farmer-hold-native.json",
+    "specBlob": "b9a6707403cecf7a568c43a75b1b9a3b44d6c852"
+   }
+  },
+  {
+   "id": "h-bilateral-upper-back-hug",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    18,
+    19
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-bilateral-upper-back-hug.json",
+   "recipeSha256": "df6c416d2e0c4756d23bccf4b1486ea9991d538937a0bb25d02bb256bae07b1a",
+   "spec": "drill-anim/specs/h-bilateral-upper-back-hug-lfx3.js",
+   "specSha256Lf": "2bf3467efd5471f939c97eb2d811d5f330ed3d746609c92ba0e2b2ac65ff7307",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-bilateral-upper-back-hug.json",
+   "liveRecipeSha256": "83d647ddce320ba60ccad94ebd033cb77f72a5230cf95417841c0bca5f8f7950",
+   "liveSpec": "drill-anim/specs/h-bilateral-upper-back-hug-r3.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+   "rendererWhy": "样片卡 b2b",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b2b",
+    "script": "tools/legacy-fix-r2/produce-r2-b2b.mjs",
+    "render": "024f36ec65d645484cc5b771acf81ae4f6028fa3",
+    "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+    "sampleRenderer": "V5R2",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-bilateral-upper-back-hug.json",
+    "specBlob": "999dab60543e3485ff7cf3f844dd21c4313308cd"
+   }
+  },
+  {
+   "id": "h-catcow-quad",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    105
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/h-catcow-quad.json",
+   "recipeSha256": "bc9a697106d92bf5dc95e715138cb9f93b823021e0f3a958294245347f468c55",
+   "spec": "drill-anim/specs/h-catcow-quad-r2-gc1.js",
+   "specSha256Lf": "2ac096501761913056d3497a819cb3a42e0a99d6ea1a6f65a114a643963d5fa0",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-catcow-quad.json",
+   "liveRecipeSha256": "bc9a697106d92bf5dc95e715138cb9f93b823021e0f3a958294245347f468c55",
+   "liveSpec": "drill-anim/specs/h-catcow-quad-r2-gc1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-chair-elbow-triceps-stretch",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    106
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining32-r4/groups/gap/h-chair-elbow-triceps-stretch.json",
+   "recipeSha256": "9ea8a88a35763699a9c46ecd10489ef488617e9b709f59038489de22d51b58cb",
+   "spec": "drill-anim/specs/h-chair-elbow-triceps-stretch-r5.js",
+   "specSha256Lf": "a18d7a1c6b1ba18f42a165eac471804c068f6a45e7c533ddac6c82d359423bfd",
+   "liveRecipe": "catalog/production/remaining32-r4/groups/gap/h-chair-elbow-triceps-stretch.json",
+   "liveRecipeSha256": "9ea8a88a35763699a9c46ecd10489ef488617e9b709f59038489de22d51b58cb",
+   "liveSpec": "drill-anim/specs/h-chair-elbow-triceps-stretch-r5.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-chair-lat",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    107
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/h-chair-lat.json",
+   "recipeSha256": "be5207aeb4b94e1348e090519c798f2a6761cfb7228367925488e43fa6f683a2",
+   "spec": "drill-anim/specs/h-chair-lat-kn1.js",
+   "specSha256Lf": "8e451f506b779864e8cce5bd74d2fe75d8bc26efc1d4dd545e80c8f27a87272a",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-chair-lat.json",
+   "liveRecipeSha256": "be5207aeb4b94e1348e090519c798f2a6761cfb7228367925488e43fa6f683a2",
+   "liveSpec": "drill-anim/specs/h-chair-lat-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-chair-single-leg-hip-thrust",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    108
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/h-chair-single-leg-hip-thrust.json",
+   "recipeSha256": "5d5a48d618057af94589a6d6333d5e8e43c3d2aff797cf7dfbaa464f4877c4df",
+   "spec": "drill-anim/specs/h-chair-single-leg-hip-thrust-rr8-fa1.js",
+   "specSha256Lf": "86908e42c475c29c41eb0dd9295c2cb361bb767c9301df76bbef29295ad6e525",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-chair-single-leg-hip-thrust.json",
+   "liveRecipeSha256": "5d5a48d618057af94589a6d6333d5e8e43c3d2aff797cf7dfbaa464f4877c4df",
+   "liveSpec": "drill-anim/specs/h-chair-single-leg-hip-thrust-rr8-fa1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-chair-sit-to-stand",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    109
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/h-chair-sit-to-stand.json",
+   "recipeSha256": "fdd511b8d94d801150c75e07d606410c817631a7c5df9770510c32f1e83bd42d",
+   "spec": "drill-anim/specs/h-chair-sit-to-stand.js",
+   "specSha256Lf": "32298d1f62af5fa3de00b2c0d737c83a716e568a96b6cb644ac45d13872a3fe7",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-chair-sit-to-stand.json",
+   "liveRecipeSha256": "fdd511b8d94d801150c75e07d606410c817631a7c5df9770510c32f1e83bd42d",
+   "liveSpec": "drill-anim/specs/h-chair-sit-to-stand.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-chair-step-up",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    20
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-chair-step-up.json",
+   "recipeSha256": "825f92bd34224901c6b4e2799f5cd98178a1915a3ad551ea42cc36625f6d917b",
+   "spec": "drill-anim/specs/h-chair-step-up-lfx1.js",
+   "specSha256Lf": "c28abfd130047a3b614eb272aceddcdfc7d5112cec775ed9ad28cc9abb473640",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-chair-step-up.json",
+   "liveRecipeSha256": "c6afe5621efeb419ad396bc0fba84f042f40e74b82ff8ed75b68c54ff34739fb",
+   "liveSpec": "drill-anim/specs/h-chair-step-up-r2-sc1-kn1.js",
+   "liveMediaRevision": "r2-v23",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b3b",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b3b",
+    "script": "tools/legacy-fix-r2/produce-r2-b3b.mjs",
+    "render": "2fee8b15bffd82ca8a2301a997d8a61fd8225f2a",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-chair-step-up.json",
+    "specBlob": "3da776aeba880a0a91b5ae13266b7fddeb2c27a5"
+   }
+  },
+  {
+   "id": "h-chair-tspine",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    110
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/h-chair-tspine.json",
+   "recipeSha256": "8f3f60b5367e64e52336efd371ee3d7d8be28cb80ae488e074553ce3d75e7ed2",
+   "spec": "drill-anim/specs/h-chair-tspine.js",
+   "specSha256Lf": "3c0ec668f5139db529d6225bbef9c86183940c373f486255b6598591281d7f3c",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-chair-tspine.json",
+   "liveRecipeSha256": "8f3f60b5367e64e52336efd371ee3d7d8be28cb80ae488e074553ce3d75e7ed2",
+   "liveSpec": "drill-anim/specs/h-chair-tspine.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-close-stance-forward-fold-native",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    111
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/h-close-stance-forward-fold-native.json",
+   "recipeSha256": "38cc61c12c883b246179ec09c4f9e11079a20ce4cec9c0dfcde0fb460fbf8335",
+   "spec": "drill-anim/specs/h-close-stance-forward-fold-native-kn1.js",
+   "specSha256Lf": "b40bd73f3ae1778ad0563ce6e079248cfa0ab3cb8875177348a5f8226a10d2b2",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-close-stance-forward-fold-native.json",
+   "liveRecipeSha256": "38cc61c12c883b246179ec09c4f9e11079a20ce4cec9c0dfcde0fb460fbf8335",
+   "liveSpec": "drill-anim/specs/h-close-stance-forward-fold-native-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-db-calf-raise",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    112,
+    113
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-db-calf-raise.json",
+   "recipeSha256": "cc95c1a08dc303c69efcaa69e3af173a97ac58a0fbb32073f3894d41f2df6e03",
+   "spec": "drill-anim/specs/h-db-calf-raise-lfx1.js",
+   "specSha256Lf": "6bbea3f39a7cb86c9c95117fd3bc30e5aa2005f6befc185c290a1801f1fc3db6",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-db-calf-raise.json",
+   "liveRecipeSha256": "3dd664825ab6e590e7e37e7895d5c87b85520dc85b1b73ab10f740fc2291e8fb",
+   "liveSpec": "drill-anim/specs/h-db-calf-raise-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-db-curl",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    21,
+    22,
+    23,
+    24
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-db-curl.json",
+   "recipeSha256": "9b61dfbef535a3db8dc6f377a1d50761ee2d77ac426d753f185298c20b9e1188",
+   "spec": "drill-anim/specs/h-db-curl-lfx3.js",
+   "specSha256Lf": "09a2e1792ac54d58e45460c474c453aed1dabd3901b86903ed31ac7e448481d0",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-db-curl.json",
+   "liveRecipeSha256": "2acbb43c278092c7ae7e717803874c2c74a132fc2c8b3ed2ba34fa06aa9a19ed",
+   "liveSpec": "drill-anim/specs/h-db-curl-r4.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b3a",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b3a",
+    "script": "tools/legacy-fix-r2/produce-r2-b3a.mjs",
+    "render": "887aa53ddd8a599802b86af6eec4a39d5cf2c29d",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-db-curl.json",
+    "specBlob": "d0b7331fd615b62639b0cbc7f533f670d32353c3"
+   }
+  },
+  {
+   "id": "h-db-floor-fly",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    114,
+    115
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-db-floor-fly.json",
+   "recipeSha256": "b453644efc8d24c377b814fcef3428697358cc0672a8fbc99bfd5ae7cbdfda99",
+   "spec": "drill-anim/specs/h-db-floor-fly-lfx1.js",
+   "specSha256Lf": "09fe8b3c330b263c1945f9ce138df3346f9ddfc034a5b4780972a3e70c06fff8",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-db-floor-fly.json",
+   "liveRecipeSha256": "9ee39c1dcc30fd16ee4e815c2534b7bed1e8413ac56fc95b1258569c8032d7b1",
+   "liveSpec": "drill-anim/specs/h-db-floor-fly-rr1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-db-floor-press",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    116,
+    117
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-db-floor-press.json",
+   "recipeSha256": "148a1ea37992302ea3af7eea6f3b92437df6bb4a130702dc02e4f20eb7d1944f",
+   "spec": "drill-anim/specs/h-db-floor-press-lfx2.js",
+   "specSha256Lf": "16308870e9070a4e5321684c74b40eed058f53ea95cbb0ef7fc1323284d2fa7e",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-db-floor-press.json",
+   "liveRecipeSha256": "0469b5a73a2e731643918430a1975c88096416cded845de46375e37be512b1d4",
+   "liveSpec": "drill-anim/specs/h-db-floor-press.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-db-front-raise",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    118,
+    119
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-db-front-raise.json",
+   "recipeSha256": "d2507205625db3ff008b566ce33fd2300272a4f25cb1b2f97d38ce922c6cdf3b",
+   "spec": "drill-anim/specs/h-db-front-raise-lfx1.js",
+   "specSha256Lf": "b38f0fa667f1824469d5c337b6d1e25f8a12c1fadb26567f2403a6d68109920b",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-db-front-raise.json",
+   "liveRecipeSha256": "26cf82a49530244d74f38e18c0fa5def56e93de4460ee40a77ad3d564e5f1ad4",
+   "liveSpec": "drill-anim/specs/h-db-front-raise-r4.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-db-hammer-curl",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    120,
+    121
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-db-hammer-curl.json",
+   "recipeSha256": "0ce5b37bc1b3dbff787b08f9970af8efdd7821c14139a8d8a0fb8c6d7f8bf2b5",
+   "spec": "drill-anim/specs/h-db-hammer-curl-lfx1.js",
+   "specSha256Lf": "3c6e42d908607dadb5ee4afd07f72d89fd086b4b22663200d12b338ff4a5bef8",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-db-hammer-curl.json",
+   "liveRecipeSha256": "c5bfecfa53f70109ab33f42862089d4aec3acfe4a515eaec80370864bbaf5c9f",
+   "liveSpec": "drill-anim/specs/h-db-hammer-curl-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-db-kickback",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    122,
+    123,
+    124
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-db-kickback.json",
+   "recipeSha256": "811719f52b2c5f7b2af886f669f48b8fa654337b88c6c91763a7943879b51e38",
+   "spec": "drill-anim/specs/h-db-kickback-lfx1.js",
+   "specSha256Lf": "65a29256dea1319e0f72fa1a1721db2b606c4e48f51311283ee0460185c4f2dd",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-db-kickback.json",
+   "liveRecipeSha256": "3987486b48d5044a50a39de26bc70adad85e7726d0276f60606ef8d81586c113",
+   "liveSpec": "drill-anim/specs/h-db-kickback-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-db-lateral",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    125,
+    126
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-db-lateral.json",
+   "recipeSha256": "822ac277f873b546cc8802ae2e714c82bde46ec2dfcdf1b7ca0ae854a3e3d9f3",
+   "spec": "drill-anim/specs/h-db-lateral-lfx1.js",
+   "specSha256Lf": "e09bb9521be0c5ef5adee170241f29e6deb8ab5c19458ff0dea3a3e1ccf4cd60",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-db-lateral.json",
+   "liveRecipeSha256": "8f95f728c92bcfc307dd6edd9c92de587cdf70fe2f4d08c69e460f73388338c1",
+   "liveSpec": "drill-anim/specs/h-db-lateral-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-db-overhead-triceps-extension",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    127,
+    128
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-db-overhead-triceps-extension.json",
+   "recipeSha256": "2de0d6c67e45facb57432bc04f5e6776f3690bf2e42fb4f300c0481263360614",
+   "spec": "drill-anim/specs/h-db-overhead-triceps-extension-lfx3.js",
+   "specSha256Lf": "ae511815dd10634e0416a478f25a3444f1a739cc63c49f3892f5233ff281d399",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-db-overhead-triceps-extension.json",
+   "liveRecipeSha256": "79e91a0e9cfe93dbafea9838964632e37fbb8ea97b04994b51bfe3237711e887",
+   "liveSpec": "drill-anim/specs/h-db-overhead-triceps-extension-r5-ht1-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-db-press",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    129,
+    130
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-db-press.json",
+   "recipeSha256": "594b5f9c94dcdc92c4870fd293cf2363b2590a38546064b9f19dd38847e7a2a5",
+   "spec": "drill-anim/specs/h-db-press-lfx1.js",
+   "specSha256Lf": "70334e8df0753e34f32d439a0388f0045a652ec55cb7de0b0df882ed52f4aed5",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-db-press.json",
+   "liveRecipeSha256": "c1a5678f051df45020d2ee95e10420c9fce6a4bae99951289475fb62ea70d546",
+   "liveSpec": "drill-anim/specs/h-db-press-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-db-rdl",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    131,
+    132,
+    133
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-db-rdl.json",
+   "recipeSha256": "6036f970941581bd61188448066cfc014cd568d259ec7ae4e311915b8ad63f03",
+   "spec": "drill-anim/specs/h-db-rdl-lfx1.js",
+   "specSha256Lf": "4f4c8d3fd063ac773ef5cd93004c256bdefea3192bc6d0a16bd33d1198c0d69b",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-db-rdl.json",
+   "liveRecipeSha256": "e6d851c4e855ed431680b6fdcfafd14008b486d097904efa2cbe19bf38ba6c9b",
+   "liveSpec": "drill-anim/specs/h-db-rdl-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-db-reverse-curl",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    134,
+    135
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-db-reverse-curl.json",
+   "recipeSha256": "2fa66a31423b8f2f0c474b0043262cbc1590f2227cde94d2d9a26324c548e095",
+   "spec": "drill-anim/specs/h-db-reverse-curl-lfx1.js",
+   "specSha256Lf": "f77ca4c8572ee1044881e103a5fae004d266957383d9e5e6e42a7984c6a4543a",
+   "liveRecipe": "catalog/production/remaining32-r4/groups/gap/h-db-reverse-curl.json",
+   "liveRecipeSha256": "8c82c629c7c8c070d42a96c013789da350ae8a072b91baabccd293ecd43d307c",
+   "liveSpec": "drill-anim/specs/h-db-reverse-curl-r5.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-db-reverse-fly",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    136,
+    137,
+    138
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-db-reverse-fly.json",
+   "recipeSha256": "cbcffae05db548ca30975ea182fa323e39794281828b9e25066f8e996f65a176",
+   "spec": "drill-anim/specs/h-db-reverse-fly-lfx1.js",
+   "specSha256Lf": "c9927b291059f818b8fc64a9a34815a9c2620a92f32dad61559771529c37ecee",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-db-reverse-fly.json",
+   "liveRecipeSha256": "17fd49e812e86e3e9c3b455a1b54c7823970d64348e610a3e33d4a336caaad0b",
+   "liveSpec": "drill-anim/specs/h-db-reverse-fly-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-db-row",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    25,
+    26,
+    27,
+    28
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-db-row.json",
+   "recipeSha256": "4cfcce61e41f35bd0bd248687fee542f6769f964963b7bc1ecf33a821b5e8d8b",
+   "spec": "drill-anim/specs/h-db-row-lfx2.js",
+   "specSha256Lf": "41511efd1412b58e3caa23549a2829cab6fd3ec88cbb144e1dcb05bb97753b6c",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-db-row.json",
+   "liveRecipeSha256": "cd07b2b73e5a57667fabfc84854da15e533f61151038db6c70bd20a0457fb7cf",
+   "liveSpec": "drill-anim/specs/h-db-row-kn1.js",
+   "liveMediaRevision": "r2-v23",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b2",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b2",
+    "script": "tools/legacy-fix-r2/produce-r2-b2.mjs",
+    "render": "3836e06c0d27d19857790ef2efe5210c0a7a8f7a",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-db-row.json",
+    "specBlob": "293902723ae1c0a975f401b4f8f2832227ee3aec"
+   }
+  },
+  {
+   "id": "h-db-split-squat",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    139,
+    140
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-db-split-squat.json",
+   "recipeSha256": "5449c1a783f0b4b047a561f1d21749d05e08cb59b176a11c6b5e6ef6d6dacb59",
+   "spec": "drill-anim/specs/h-db-split-squat-lfx1.js",
+   "specSha256Lf": "ab59477032ff4d5df585515499602814cce949f921deecbb01d663dff5a94dfb",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-db-split-squat.json",
+   "liveRecipeSha256": "edfdc7bf4c736101899d1cb4438cfcbab4ab1385b3f1b5f2463e48605a252946",
+   "liveSpec": "drill-anim/specs/h-db-split-squat-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-db-supported-calf-raise",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    141,
+    142
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-db-supported-calf-raise.json",
+   "recipeSha256": "1253bf3541829965cebdf705a2bc89d2bae9369d84a4105d19dcc5ad0be9a7ee",
+   "spec": "drill-anim/specs/h-db-supported-calf-raise-lfx1.js",
+   "specSha256Lf": "21bf7fc5cf695fb63bf45ad3066542718dce7ef71b6ca1d80421a979dd1f5de9",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-db-supported-calf-raise.json",
+   "liveRecipeSha256": "258d4573acb2179dfb634fec29d8de157c9e6151554b116565ef7a2f15d9a8f4",
+   "liveSpec": "drill-anim/specs/h-db-supported-calf-raise-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-db-zottman-curl",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    143,
+    144
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-db-zottman-curl.json",
+   "recipeSha256": "a54a120b251fc8807306010e6fd6a08dc6f2c1a4da91a1d5ab4a9a9c797919e9",
+   "spec": "drill-anim/specs/h-db-zottman-curl-lfx1.js",
+   "specSha256Lf": "975dabaff6e28350989d4991304f0cfbf1451a4233dbf65c3f5e27199c4367fd",
+   "liveRecipe": "catalog/production/remaining32-r4/groups/gap/h-db-zottman-curl.json",
+   "liveRecipeSha256": "db4b42b66c6fffba1d4adef0121a891544e8ffe26549858336ad9157392dcf2f",
+   "liveSpec": "drill-anim/specs/h-db-zottman-curl-r5-ht1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-dd-shoulder",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    145
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/h-dd-shoulder.json",
+   "recipeSha256": "93d18f35f14d52c0a3fdea76d80922a869f75e67056263daedddec244b64a1cf",
+   "spec": "drill-anim/specs/h-dd-shoulder.js",
+   "specSha256Lf": "f104d74a5c6db73fd769e5cff1bdbc5305d1dd4662c0eeacba3d171bcc2f7e1e",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-dd-shoulder.json",
+   "liveRecipeSha256": "93d18f35f14d52c0a3fdea76d80922a869f75e67056263daedddec244b64a1cf",
+   "liveSpec": "drill-anim/specs/h-dd-shoulder.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-fixed-bar-vertical-pull",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    29,
+    30,
+    31,
+    32,
+    33
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-fixed-bar-vertical-pull.json",
+   "recipeSha256": "f7a16b38447a3c5518d9867008bb038e3adb916c11ff408b141862877aa71302",
+   "spec": "drill-anim/specs/h-fixed-bar-vertical-pull-lfx3.js",
+   "specSha256Lf": "bb7b636c9310f96dbc2f006f7223e2de08e7fa0b2d6f43a5a79e3b35625aa9eb",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-fixed-bar-vertical-pull.json",
+   "liveRecipeSha256": "23463c358b144b48469706b45774c1a0a0fc384521eff6e84cc3fe5fa9c4db7c",
+   "liveSpec": "drill-anim/specs/h-fixed-bar-vertical-pull-rr7.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b3a",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b3a",
+    "script": "tools/legacy-fix-r2/produce-r2-b3a.mjs",
+    "render": "887aa53ddd8a599802b86af6eec4a39d5cf2c29d",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-fixed-bar-vertical-pull.json",
+    "specBlob": "c4fcecac1694815d1ef51eb65d28b040b2ddf2a4"
+   }
+  },
+  {
+   "id": "h-goblet-squat",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    34,
+    35,
+    36,
+    37
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-goblet-squat.json",
+   "recipeSha256": "314a831feaba4d64a48e713c1d825aa80178d110bd8891000230c7d62535ea5b",
+   "spec": "drill-anim/specs/h-goblet-squat-lfx3.js",
+   "specSha256Lf": "eccb1069ee32c05de79d297708990155bc8325b32ecba88053f11d6d25805124",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-goblet-squat.json",
+   "liveRecipeSha256": "0e65240af558a39a2b50dfa659bdbd77652699194146ee0057178ea0fc80094f",
+   "liveSpec": "drill-anim/specs/h-goblet-squat-r4.js",
+   "liveMediaRevision": "r2-v23",
+   "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+   "rendererWhy": "样片卡 b2b",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b2b",
+    "script": "tools/legacy-fix-r2/produce-r2-b2b.mjs",
+    "render": "024f36ec65d645484cc5b771acf81ae4f6028fa3",
+    "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+    "sampleRenderer": "V5R2",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-goblet-squat.json",
+    "specBlob": "551321bf3aca975caa7b03b71a3243c8d524324b"
+   }
+  },
+  {
+   "id": "h-good-morning",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    146
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/h-good-morning.json",
+   "recipeSha256": "99a5b6f0bac3ccc413e0033d567d1ceac67fb29cdd00347b17f015b9d2acb3ed",
+   "spec": "drill-anim/specs/h-good-morning-r2-et1-kn1.js",
+   "specSha256Lf": "4077076dd4eb8da1ce2797d44a8efd6599ae7c7fefc0960ce8ce3f24cdb2ff42",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-good-morning.json",
+   "liveRecipeSha256": "99a5b6f0bac3ccc413e0033d567d1ceac67fb29cdd00347b17f015b9d2acb3ed",
+   "liveSpec": "drill-anim/specs/h-good-morning-r2-et1-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-half-kneeling-quad-stretch",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    147,
+    148
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-half-kneeling-quad-stretch.json",
+   "recipeSha256": "065ee3082156f268056315fce9e622a621b1535757c0bc5db1a5012a19dfaac6",
+   "spec": "drill-anim/specs/h-half-kneeling-quad-stretch-lfx2.js",
+   "specSha256Lf": "6ef5f48dd415e98e3406d955da3a613f98c95b17e4f9bd164657966560f25904",
+   "liveRecipe": "catalog/production/remaining32-r4/groups/gap/h-half-kneeling-quad-stretch.json",
+   "liveRecipeSha256": "08056d298231ef3fb512890002f36d839ad6d4d2df84e6f68d8e41f94508c5ac",
+   "liveSpec": "drill-anim/specs/h-half-kneeling-quad-stretch-r6-sc1.js",
+   "liveMediaRevision": "r2-v23",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-hip-gate",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    149,
+    150
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-hip-gate.json",
+   "recipeSha256": "f4d81b1c6ab93f8357d17ac6d63ce218bdff044369614451224109f1853b6333",
+   "spec": "drill-anim/specs/h-hip-gate-lfx1.js",
+   "specSha256Lf": "464c97dab3068adfb7d5f9f346af3127bb25e3480f45847e6261935326cef9c3",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-hip-gate.json",
+   "liveRecipeSha256": "d618c27cb8b24fbc716c030703f4b81061cc2c2353477efe7ff9fe3cab71bd50",
+   "liveSpec": "drill-anim/specs/h-hip-gate-r4.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-kb-swing",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    151,
+    152
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-kb-swing.json",
+   "recipeSha256": "ab7f999e97c4fae7e063eacfaa9f156a82a81683597e6e0871113bcee5e0186c",
+   "spec": "drill-anim/specs/h-kb-swing-lfx1.js",
+   "specSha256Lf": "25e97b61667bb4e3b80c940d663685440b2e3738e1bf63992d868ed614d94b42",
+   "liveRecipe": "catalog/production/remaining32-r4/groups/home/h-kb-swing.json",
+   "liveRecipeSha256": "5cf576842a7dbf2f0537e6dd5e11c2be033a781da129304a683044938dadc300",
+   "liveSpec": "drill-anim/specs/h-kb-swing-r7.js",
+   "liveMediaRevision": "r2-v23",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-knee-hug",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    153,
+    154
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-knee-hug.json",
+   "recipeSha256": "a19fa13b32feb1fc4ed3f3f6ba02fa63d5813e71a7d38e489bb9ad70d8968d12",
+   "spec": "drill-anim/specs/h-knee-hug-lfx5.js",
+   "specSha256Lf": "e4d793217e0d4fb84feaa94b582c3112f937d385384ad8f08d5e496a95f2aebb",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-knee-hug.json",
+   "liveRecipeSha256": "d4638da8185863813131abfe30d83db84aec3cc41e25ae87528be7de0c8da2d8",
+   "liveSpec": "drill-anim/specs/h-knee-hug-r3-sc1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+   "rendererWhy": "样片卡 int",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "int",
+    "script": "tools/legacy-fix-r2/produce-r2-int.mjs",
+    "render": "26ebc79161f295e2fb81c9000247245d24526765",
+    "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+    "sampleRenderer": "V5R2",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-knee-hug.json",
+    "specBlob": "69d86c5eb9d36e8a7160c574a73e822dcb5d01e6"
+   }
+  },
+  {
+   "id": "h-kneeling-thread-needle",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    155
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/h-kneeling-thread-needle.json",
+   "recipeSha256": "305eefaae06053be99a80eddadb22b08c89d758fca9dfcf68e4d92cc68f9aa32",
+   "spec": "drill-anim/specs/h-kneeling-thread-needle-r2-gc1-hp2.js",
+   "specSha256Lf": "8c5ede55dab7a749eb360d22d6a10d157d2fbde1a34ff3e71565564ea6c27664",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-kneeling-thread-needle.json",
+   "liveRecipeSha256": "305eefaae06053be99a80eddadb22b08c89d758fca9dfcf68e4d92cc68f9aa32",
+   "liveSpec": "drill-anim/specs/h-kneeling-thread-needle-r2-gc1-hp2.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-open-book",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    156
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining32-r4/groups/home/h-open-book.json",
+   "recipeSha256": "627acc396fe2fae3519cf87846e5a12db9880b52f3f50011390eaa45ba7599ca",
+   "spec": "drill-anim/specs/h-open-book-r12.js",
+   "specSha256Lf": "2cb82994e3c15d6f934afbba049dc70834bc217dc75e860da62d4aa4ce5d4dfb",
+   "liveRecipe": "catalog/production/remaining32-r4/groups/home/h-open-book.json",
+   "liveRecipeSha256": "627acc396fe2fae3519cf87846e5a12db9880b52f3f50011390eaa45ba7599ca",
+   "liveSpec": "drill-anim/specs/h-open-book-r12.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-overhead-triceps-stretch",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    157
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-overhead-triceps-stretch.json",
+   "recipeSha256": "5523cdff885d575e8d007dc3a81a34130f9f20d18cdca43810c1d4fc65cf0213",
+   "spec": "drill-anim/specs/h-overhead-triceps-stretch-lfx1.js",
+   "specSha256Lf": "4d3c6f4fbba69e68f60e7a892a4a55279da8b257fa82a4234c00030ba4764d05",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-overhead-triceps-stretch.json",
+   "liveRecipeSha256": "85c93b6cb9492094a9eee01c84d334c9afdd74e22e05bbbd7192b3267f746524",
+   "liveSpec": "drill-anim/specs/h-overhead-triceps-stretch-r4.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-pike-pushup",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    158
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining32-r4/groups/home/h-pike-pushup.json",
+   "recipeSha256": "6d29cf8c3e7da7265e8f1f932b381fbc31bbbad26ec946ca175c7d6db98ed298",
+   "spec": "drill-anim/specs/h-pike-pushup-r5.js",
+   "specSha256Lf": "9a27a66e7795e3938473b71b4c947fe1cfd817b3c05cc2f7ed97a4c098604e17",
+   "liveRecipe": "catalog/production/remaining32-r4/groups/home/h-pike-pushup.json",
+   "liveRecipeSha256": "6d29cf8c3e7da7265e8f1f932b381fbc31bbbad26ec946ca175c7d6db98ed298",
+   "liveSpec": "drill-anim/specs/h-pike-pushup-r5.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-pike-scapular-elevation",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    38,
+    39,
+    40
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-pike-scapular-elevation.json",
+   "recipeSha256": "0ffa5cb250cf1a0ba96e82ead4ccd955065451c95f302fe6fd080fc6c1dcb227",
+   "spec": "drill-anim/specs/h-pike-scapular-elevation-lfx2.js",
+   "specSha256Lf": "a1240b30a6d9d8a9cfa4a0ba3bb308700d8b25db59c50f95aa8a45bde24e1597",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-pike-scapular-elevation.json",
+   "liveRecipeSha256": "2b7d8ed87533ba4171faedd8c423b480152b03765e1fb78e24321debb684f529",
+   "liveSpec": "drill-anim/specs/h-pike-scapular-elevation.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b2",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b2",
+    "script": "tools/legacy-fix-r2/produce-r2-b2.mjs",
+    "render": "3836e06c0d27d19857790ef2efe5210c0a7a8f7a",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-pike-scapular-elevation.json",
+    "specBlob": "178e0612c9c81d5a0308bd19935509cd1e6e773a"
+   }
+  },
+  {
+   "id": "h-quadruped-open",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    159
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/h-quadruped-open.json",
+   "recipeSha256": "5739f0cda64b1059d4fc76ae8a5593d449e8bfcb92f174a5a5aab155b1cca448",
+   "spec": "drill-anim/specs/h-quadruped-open-gc2-ht1.js",
+   "specSha256Lf": "9256dab7719298b99bfd4c55331db481fdc940d907caa62da7bd92b660f08905",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-quadruped-open.json",
+   "liveRecipeSha256": "5739f0cda64b1059d4fc76ae8a5593d449e8bfcb92f174a5a5aab155b1cca448",
+   "liveSpec": "drill-anim/specs/h-quadruped-open-gc2-ht1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-quadruped-rockback",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    160
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/h-quadruped-rockback.json",
+   "recipeSha256": "70f2feb1ac684013b038898cf59d7ac4fd089cb483c380bf5ade1254b8758e89",
+   "spec": "drill-anim/specs/h-quadruped-rockback-gc2.js",
+   "specSha256Lf": "1b1e5b8dc7b6e77ea1ebc217fdfcc113c993515f48ff18a9376a3c76e0753222",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-quadruped-rockback.json",
+   "liveRecipeSha256": "70f2feb1ac684013b038898cf59d7ac4fd089cb483c380bf5ade1254b8758e89",
+   "liveSpec": "drill-anim/specs/h-quadruped-rockback-gc2.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-reverse-crunch",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    161
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/h-reverse-crunch.json",
+   "recipeSha256": "76262b5ada45606c296ae369674da4100090e45107363514395eebf90874fe6e",
+   "spec": "drill-anim/specs/h-reverse-crunch-r2.js",
+   "specSha256Lf": "3652f8973cf69d937c622e667cc79b6218dc87c1fc5a3cf7eb4985cb1bd58318",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-reverse-crunch.json",
+   "liveRecipeSha256": "76262b5ada45606c296ae369674da4100090e45107363514395eebf90874fe6e",
+   "liveSpec": "drill-anim/specs/h-reverse-crunch-r2.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-straight-arm-hang-native",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    41,
+    42,
+    43,
+    44,
+    45
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-straight-arm-hang-native.json",
+   "recipeSha256": "80d880a0a939de279c081494de91fb338dd3c21abc077cc59aec4d3fc642a583",
+   "spec": "drill-anim/specs/h-straight-arm-hang-native-lfx2.js",
+   "specSha256Lf": "9db658d57a12f66b5f8edeb5d7f24c068d21afd14bd1b7555e767353d77ef1cc",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-straight-arm-hang-native.json",
+   "liveRecipeSha256": "3a19f1eadccfd9a10210006cdd8fbdf7d05f35d216c0d08d78f3fa41a43f7485",
+   "liveSpec": "drill-anim/specs/h-straight-arm-hang-native.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b3a",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b3a",
+    "script": "tools/legacy-fix-r2/produce-r2-b3a.mjs",
+    "render": "887aa53ddd8a599802b86af6eec4a39d5cf2c29d",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-straight-arm-hang-native.json",
+    "specBlob": "b292c15ea0c19016c4ffe205eb871b971abd73e6"
+   }
+  },
+  {
+   "id": "h-suitcase-hold",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    162,
+    163
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-suitcase-hold.json",
+   "recipeSha256": "c3c2d55f8b03b1ca611f7adb19df9ba4c28d5ec89855da20f803016a57c00551",
+   "spec": "drill-anim/specs/h-suitcase-hold-lfx1.js",
+   "specSha256Lf": "307e4f10131961024a3326e7f5a92048d9c215f1392b743cd1790f268335a69f",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-suitcase-hold.json",
+   "liveRecipeSha256": "0ba9cca2915754d3297266387d8cdd8b42932dfe5f224ff49cc0e4b0bd144351",
+   "liveSpec": "drill-anim/specs/h-suitcase-hold-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-suitcase-march",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    164,
+    165
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-suitcase-march.json",
+   "recipeSha256": "64d40a101edfb8f4dcd218b1960912498d915a01449b64fa74b163cf671c7b69",
+   "spec": "drill-anim/specs/h-suitcase-march-lfx1.js",
+   "specSha256Lf": "96165e77b653e14547178634f7523c19b38b7e4fb661e27775c0805221656a26",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-suitcase-march.json",
+   "liveRecipeSha256": "91241df5a54519e0102b42ffe4f1b1cf9ea4747a4df5fb193b19c434936ae59a",
+   "liveSpec": "drill-anim/specs/h-suitcase-march-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-sumo-pry",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    46,
+    47
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-sumo-pry.json",
+   "recipeSha256": "7f7de2e3235e8d6496a93d7f1894eb84083059946e694874bf1bf61f713d738e",
+   "spec": "drill-anim/specs/h-sumo-pry-lfx4.js",
+   "specSha256Lf": "e7e7fc2f38918d122bf1f42b92403c79ac5248d60a39bdc8dda1c032c0c98a3d",
+   "liveRecipe": "catalog/production/legacy-fix-r1/recipes/h-sumo-pry.json",
+   "liveRecipeSha256": "b1cc0f7f0afbefe7bcfb154c850c9d5b8fccd97915c0cf3ef66c7871c3c0e95a",
+   "liveSpec": "drill-anim/specs/h-sumo-pry-lfx2.js",
+   "liveMediaRevision": "r2-v23",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b3b",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b3b",
+    "script": "tools/legacy-fix-r2/produce-r2-b3b.mjs",
+    "render": "2fee8b15bffd82ca8a2301a997d8a61fd8225f2a",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-sumo-pry.json",
+    "specBlob": "ad836b0dabd878f4908f1bee8156fe31bbe39214"
+   }
+  },
+  {
+   "id": "h-supine-bilateral-leg-raise",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    166
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/h-supine-bilateral-leg-raise.json",
+   "recipeSha256": "e0fc9e991321af0ee145fcec1e251ca2a80dc6e25e77c6af5ad3797f7cdad94d",
+   "spec": "drill-anim/specs/h-supine-bilateral-leg-raise-r2.js",
+   "specSha256Lf": "7112fd88ce349443d47f65311466d27d4d12ad59df95c4edc57bd2f4996593d5",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-supine-bilateral-leg-raise.json",
+   "liveRecipeSha256": "e0fc9e991321af0ee145fcec1e251ca2a80dc6e25e77c6af5ad3797f7cdad94d",
+   "liveSpec": "drill-anim/specs/h-supine-bilateral-leg-raise-r2.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-supine-twist",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    167
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/h-supine-twist.json",
+   "recipeSha256": "73d78c57ff886440a047bf3a082c34254abfd6e007cd000c0885da8069d5162f",
+   "spec": "drill-anim/specs/h-supine-twist-r4.js",
+   "specSha256Lf": "caecc610474db3e3883519635bd264f7977e24795b50b2c9c86cd8fc6f364248",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-supine-twist.json",
+   "liveRecipeSha256": "73d78c57ff886440a047bf3a082c34254abfd6e007cd000c0885da8069d5162f",
+   "liveSpec": "drill-anim/specs/h-supine-twist-r4.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-tabletop",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    168
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/h-tabletop.json",
+   "recipeSha256": "552b69977312ae2a2d527d953984ab64727ac19275ebfe0a174d786f24b885d2",
+   "spec": "drill-anim/specs/h-tabletop-r4.js",
+   "specSha256Lf": "59ba3c757aa779bdf635adc79a38c1b02134c5dea71af4c6a7383ec57b8a996f",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/h-tabletop.json",
+   "liveRecipeSha256": "552b69977312ae2a2d527d953984ab64727ac19275ebfe0a174d786f24b885d2",
+   "liveSpec": "drill-anim/specs/h-tabletop-r4.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "h-towel-behind",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    268,
+    269
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-towel-behind.json",
+   "recipeSha256": "12e2bb17e58d98ae1f7f7b77c426bf3dfbc917b60a7448b2a4ee60a2ce3c175c",
+   "spec": "drill-anim/specs/h-towel-behind-lfx1.js",
+   "specSha256Lf": "ea824b8a480b977c9add7bb07320555c63357fbbbb456a286bd0930f5346bba4",
+   "liveRecipe": "catalog/production/remaining32-r4/groups/home/h-towel-behind.json",
+   "liveRecipeSha256": "2bedc43bde9394ad559b5e7482b04a16c43218703793bc4994735ec9d5230d29",
+   "liveSpec": "drill-anim/specs/h-towel-behind-r7.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b4",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b4",
+    "script": "tools/legacy-fix-r2/produce-r2-b4.mjs",
+    "render": "e82430722595ad31be5d9f45e3a4d700fadca67d",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-towel-behind.json",
+    "specBlob": "00bdcb2219c6d0e71e0867dc1ece878a071e8d01"
+   }
+  },
+  {
+   "id": "h-towel-pass",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    270,
+    271
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-towel-pass.json",
+   "recipeSha256": "9ed5789de8ff4f1beccf17439bf82ad4349ccfac4670c2fe9abe2ed844971248",
+   "spec": "drill-anim/specs/h-towel-pass-lfx2.js",
+   "specSha256Lf": "4b15e0c172f9f66c11127659aceb70561de01b36e060817768861fef6245aebb",
+   "liveRecipe": "catalog/production/remaining32-r4/groups/home/h-towel-pass.json",
+   "liveRecipeSha256": "9eeca016364e71b26cd7a235aee59da580e082bdcc3d94f83949fdc64abd43cd",
+   "liveSpec": "drill-anim/specs/h-towel-pass-r11.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b4",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b4",
+    "script": "tools/legacy-fix-r2/produce-r2-b4.mjs",
+    "render": "e82430722595ad31be5d9f45e3a4d700fadca67d",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-towel-pass.json",
+    "specBlob": "e216020cf9fa8faa01879d0604563d24bbab08ff"
+   }
+  },
+  {
+   "id": "h-towel-pulldown",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    272,
+    273
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/h-towel-pulldown.json",
+   "recipeSha256": "de2dba709f70ac4e05db68f94cb889a524de39e0c27ea7a5c468f3ff5bb8ce23",
+   "spec": "drill-anim/specs/h-towel-pulldown-lfx2.js",
+   "specSha256Lf": "899047a9462a10ca49cd06d2f5db9e3719810d51d78147b849868ac6b43519f9",
+   "liveRecipe": "catalog/production/remaining32-r4/groups/home/h-towel-pulldown.json",
+   "liveRecipeSha256": "9b37412c81fe1564389303bf45876d80a9904c7fdd44e9c2506842684a78a1a7",
+   "liveSpec": "drill-anim/specs/h-towel-pulldown-r7.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b4",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b4",
+    "script": "tools/legacy-fix-r2/produce-r2-b4.mjs",
+    "render": "e82430722595ad31be5d9f45e3a4d700fadca67d",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/h-towel-pulldown.json",
+    "specBlob": "53f873bfa12be14bf4ce44661a3df06f1ce321ce"
+   }
+  },
+  {
+   "id": "hip-abductors-C",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    169,
+    170
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/hip-abductors-C.json",
+   "recipeSha256": "98c906ed09b9ff46d8d6eefaa3d8b6ccd747c0d3559b7945d9033945990a10d4",
+   "spec": "drill-anim/specs/hip-abductors-C-lfx2.js",
+   "specSha256Lf": "8030b4820d9ecfc7d6d601915adb67abbb12d508e06136fdd0579526dd47f763",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/hip-abductors-C.json",
+   "liveRecipeSha256": "538e6eda26fd7fbe62add5eebedebb4fd3f0029369794ea08b1f5c2d595fb8bb",
+   "liveSpec": "drill-anim/specs/hip-abductors-C-r3.js",
+   "liveMediaRevision": "r2-v23",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "hip-flexors-A",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    171
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/hip-flexors-A.json",
+   "recipeSha256": "8c04eb732525f35635c0424c02e752494e52c82225d758b2443ea8ace2aa404d",
+   "spec": "drill-anim/specs/hip-flexors-A-r2.js",
+   "specSha256Lf": "fe9ecc9b962157dc2b3e9fd4b335fafc68bf023f6e597c5e9c71d58861f76707",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/hip-flexors-A.json",
+   "liveRecipeSha256": "8c04eb732525f35635c0424c02e752494e52c82225d758b2443ea8ace2aa404d",
+   "liveSpec": "drill-anim/specs/hip-flexors-A-r2.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "hip-flexors-C",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    172
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/hip-flexors-C.json",
+   "recipeSha256": "08d1dee38d23d52cb77b1f9ee9f64d984eaa9b02a5c7a771e86c66f4a103bab3",
+   "spec": "drill-anim/specs/hip-flexors-C-kn1.js",
+   "specSha256Lf": "33cf2157092119300342beeb2bee404d7c6f5c4849600d8e89db9091c1bc7949",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/hip-flexors-C.json",
+   "liveRecipeSha256": "08d1dee38d23d52cb77b1f9ee9f64d984eaa9b02a5c7a771e86c66f4a103bab3",
+   "liveSpec": "drill-anim/specs/hip-flexors-C-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "lats-B",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    274,
+    275,
+    276,
+    277
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/lats-B.json",
+   "recipeSha256": "c8560f45a9779ce8e2d77f40462bd6e8f8531040d63725620358f4bb50bfff58",
+   "spec": "drill-anim/specs/lats-B-lfx1.js",
+   "specSha256Lf": "badab8f004dc33e1d1bdf849f44b77ff3eca050dd2ede2b5236b69dbd41cac8c",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/lats-B.json",
+   "liveRecipeSha256": "d9b62a8da2d47ef884a99d33c227b26f3943f28efd1f5734724fa839d0022dc2",
+   "liveSpec": "drill-anim/specs/lats-B-r5.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 int",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "int",
+    "script": "tools/legacy-fix-r2/produce-r2-int.mjs",
+    "render": "26ebc79161f295e2fb81c9000247245d24526765",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/lats-B.json",
+    "specBlob": "d042ee72cb7020a68029924c5882b7cb5e53cf68"
+   }
+  },
+  {
+   "id": "lats-C",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    173,
+    174,
+    175,
+    176
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/lats-C.json",
+   "recipeSha256": "7d625dfe2cd87aea4d1e25201a83e785b0cba860a6c7b822680de2d84347162f",
+   "spec": "drill-anim/specs/lats-C-lfx1.js",
+   "specSha256Lf": "9bdd9d68457a935d82c477694cbfa7c556dd4f1af874b01b1e306edbced198d9",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/lats-C.json",
+   "liveRecipeSha256": "fa7c59e0c67adb6f48c32b52efe8e8fd5b06ed1dd96eb91865b0fcb520c40262",
+   "liveSpec": "drill-anim/specs/lats-C.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "n-pelvis-circle",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    48
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/n-pelvis-circle.json",
+   "recipeSha256": "1bbc3b929861ce10ea574e5a903cc7482313f26468006e0025a636ced1317471",
+   "spec": "drill-anim/specs/n-pelvis-circle-lfx2.js",
+   "specSha256Lf": "e5b97934a1071482915d39f9230c0873ce10fe695cd98fb86d05697df16928e1",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/n-pelvis-circle.json",
+   "liveRecipeSha256": "b8fa3427978178c195886bd7fb64d37a99cb3e7f558eb7653b5b318c6e49df6f",
+   "liveSpec": "drill-anim/specs/n-pelvis-circle-r2-sc1-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b3b",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b3b",
+    "script": "tools/legacy-fix-r2/produce-r2-b3b.mjs",
+    "render": "2fee8b15bffd82ca8a2301a997d8a61fd8225f2a",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/n-pelvis-circle.json",
+    "specBlob": "6cd803c94e812f2bfe945194dc45cdf250ce1b64"
+   }
+  },
+  {
+   "id": "n-seated-knee-lift",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    177
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/n-seated-knee-lift.json",
+   "recipeSha256": "cc52e6825d0f48a967192ec092d4a5e0210b8914bf130ead2d69b3983f345e38",
+   "spec": "drill-anim/specs/n-seated-knee-lift-et1.js",
+   "specSha256Lf": "b307cc371adc1cd6c4ec150d4d50fd840f09f981ad885a87572fa1d352a9cb49",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/n-seated-knee-lift.json",
+   "liveRecipeSha256": "cc52e6825d0f48a967192ec092d4a5e0210b8914bf130ead2d69b3983f345e38",
+   "liveSpec": "drill-anim/specs/n-seated-knee-lift-et1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "n-seated-squeeze",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    178,
+    179
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/n-seated-squeeze.json",
+   "recipeSha256": "7cd61236d9c8973c484478ec8c00af609d3d80d4820b44321a3d375a3b3d5640",
+   "spec": "drill-anim/specs/n-seated-squeeze-lfx1.js",
+   "specSha256Lf": "cfac6527eeeb3f92d1558f1112b632f7aa7cdf8374c378791dee8da725844227",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/n-seated-squeeze.json",
+   "liveRecipeSha256": "82d8f277e628cc205bfa39b89436b09ca69ca84d5ccdf023c791f102a9522cf5",
+   "liveSpec": "drill-anim/specs/n-seated-squeeze-r2-sc1-et1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 int",
+   "crotchFix": {
+    "version": "r2s-squeeze",
+    "by": "variant-list",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2s-squeeze.weights.json",
+    "patchSha256": "80a0201278baac4fcfd016b5dcc1056cfc717af5056ace68e5a0c72f95c5091e"
+   },
+   "sample": {
+    "card": "int",
+    "script": "tools/legacy-fix-r2/produce-r2-int.mjs",
+    "render": "26ebc79161f295e2fb81c9000247245d24526765",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/n-seated-squeeze.json",
+    "specBlob": "6e97bab1a3a9308019a25ef14cff3e586ee2010a"
+   }
+  },
+  {
+   "id": "n-slider-lateral",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    180,
+    181
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/n-slider-lateral.json",
+   "recipeSha256": "828c0a0408fb8c54ae99180f5bfa85720a2acd2127bb837c1c49a80a36d7a2db",
+   "spec": "drill-anim/specs/n-slider-lateral-lfx1.js",
+   "specSha256Lf": "8a8c716792d96bf108ad687d0c185908d6e23413584ad0ee9c4bad952847b397",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/n-slider-lateral.json",
+   "liveRecipeSha256": "41f665011adb3d1711ae14ceff2191b68dff5d1d47badb9945e8dfe76d0b3551",
+   "liveSpec": "drill-anim/specs/n-slider-lateral-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "n-squat-shift",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    49,
+    50
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/n-squat-shift.json",
+   "recipeSha256": "d2af42568cef1d0796ec0d3be2bd6ba28ff8a719c7bc9c52cd8ec78a809a6f1c",
+   "spec": "drill-anim/specs/n-squat-shift-lfx2.js",
+   "specSha256Lf": "27303f5107f6d912f42755a3ad4a40087013a8347ea7991c038f4564a2362c10",
+   "liveRecipe": "catalog/production/legacy-fix-r1/recipes/n-squat-shift.json",
+   "liveRecipeSha256": "53591a2cde87ad00b13a3d901b617724dca7e5f8fbb2552a7e1cc6fbcef6d3f2",
+   "liveSpec": "drill-anim/specs/n-squat-shift-lfx1.js",
+   "liveMediaRevision": "r2-v23",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b3b",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b3b",
+    "script": "tools/legacy-fix-r2/produce-r2-b3b.mjs",
+    "render": "2fee8b15bffd82ca8a2301a997d8a61fd8225f2a",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/n-squat-shift.json",
+    "specBlob": "a4a41754ce9334ab517310a1be8ea355d4d91a15"
+   }
+  },
+  {
+   "id": "n-thomas-test",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    51
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/n-thomas-test.json",
+   "recipeSha256": "04aa33aa2aed5ae13c6019b5f5c516ea673a207a0509447542b54260c6d74526",
+   "spec": "drill-anim/specs/n-thomas-test-lfx6.js",
+   "specSha256Lf": "540981fce814e0587651ef1a641134569d33b8ddb31305804393b37d6fbc3ee7",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/n-thomas-test.json",
+   "liveRecipeSha256": "93bb259cd6d4c40d788825e326823db8fcf7d749c3d48ef215f5683724dc8bcb",
+   "liveSpec": "drill-anim/specs/n-thomas-test-r3-sc1.js",
+   "liveMediaRevision": "r2-v23",
+   "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+   "rendererWhy": "样片卡 b2b",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b2b",
+    "script": "tools/legacy-fix-r2/produce-r2-b2b.mjs",
+    "render": "024f36ec65d645484cc5b771acf81ae4f6028fa3",
+    "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+    "sampleRenderer": "V5R2",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/n-thomas-test.json",
+    "specBlob": "abee443eec40b8c4b0e13e15881cf9c80f741139"
+   }
+  },
+  {
+   "id": "n-wide-fold",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    52,
+    53,
+    54
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/n-wide-fold.json",
+   "recipeSha256": "62d661d8a9e57bdc28a4a738cc4d3890622a094a1522e353bea67f1fe090355a",
+   "spec": "drill-anim/specs/n-wide-fold-lfx1.js",
+   "specSha256Lf": "0315beca86fbaa362e695ebf8189f268d600cb924f0195d299daa3eeb023c6bc",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/n-wide-fold.json",
+   "liveRecipeSha256": "5c73cb442f494384d57964050a17053796baf5e883aaf1acc4364874663c556a",
+   "liveSpec": "drill-anim/specs/n-wide-fold-kn1.js",
+   "liveMediaRevision": "r2-v23",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b2",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b2",
+    "script": "tools/legacy-fix-r2/produce-r2-b2.mjs",
+    "render": "3836e06c0d27d19857790ef2efe5210c0a7a8f7a",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/n-wide-fold.json",
+    "specBlob": "c1509a8572c753405090b2f13bbc632480629f7a"
+   }
+  },
+  {
+   "id": "n-windshield",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    182
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/n-windshield.json",
+   "recipeSha256": "fbb3e9d5f0617bfdf1cf2419827d95c41245095ac7521978efcaadd1867602f4",
+   "spec": "drill-anim/specs/n-windshield-r4.js",
+   "specSha256Lf": "cc8db8e12c791f81bd3c0e4b1640c71f05f0e1c48856eaea7dd65e22dea3d2a7",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/n-windshield.json",
+   "liveRecipeSha256": "fbb3e9d5f0617bfdf1cf2419827d95c41245095ac7521978efcaadd1867602f4",
+   "liveSpec": "drill-anim/specs/n-windshield-r4.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "o-chair-knee-extension",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    183
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/o-chair-knee-extension.json",
+   "recipeSha256": "65d8cb9fff774e492290234329935dc778e56978e19c698f4b45c3f1f2419b02",
+   "spec": "drill-anim/specs/o-chair-knee-extension-rr1.js",
+   "specSha256Lf": "1a4b9aa124ea71d7fa51a49c38d40f9c918c2e483c1075cf882ba0cab109eebc",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/o-chair-knee-extension.json",
+   "liveRecipeSha256": "65d8cb9fff774e492290234329935dc778e56978e19c698f4b45c3f1f2419b02",
+   "liveSpec": "drill-anim/specs/o-chair-knee-extension-rr1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "o-seated-calf-raise",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    184
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/o-seated-calf-raise.json",
+   "recipeSha256": "330311e3fc92e803ba1361f9b61930ba27603c09eb2c39d2cde0d5c611d9767e",
+   "spec": "drill-anim/specs/o-seated-calf-raise-rr1.js",
+   "specSha256Lf": "b0c1ce8692c16201cc3997b1d8906867170b41221efaf96016ef895c89e083a1",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/o-seated-calf-raise.json",
+   "liveRecipeSha256": "330311e3fc92e803ba1361f9b61930ba27603c09eb2c39d2cde0d5c611d9767e",
+   "liveSpec": "drill-anim/specs/o-seated-calf-raise-rr1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "o-seated-catcow",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    185
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/o-seated-catcow.json",
+   "recipeSha256": "8240ea7537f48aea1eee90527fad1e7f6a62a4c2619aec778536fe0fd431f4c5",
+   "spec": "drill-anim/specs/o-seated-catcow.js",
+   "specSha256Lf": "732e8a213f1a4c851b48b9a157b537e79d5ec016f7fe3ee7ae15b7e293ade42a",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/o-seated-catcow.json",
+   "liveRecipeSha256": "8240ea7537f48aea1eee90527fad1e7f6a62a4c2619aec778536fe0fd431f4c5",
+   "liveSpec": "drill-anim/specs/o-seated-catcow.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "o-seated-fig4",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    186
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/o-seated-fig4.json",
+   "recipeSha256": "fc5d0c801678605e85fbd852a5355ee747f8cf8ebc1ccfaae8a30df5b21a913b",
+   "spec": "drill-anim/specs/o-seated-fig4-lfx4.js",
+   "specSha256Lf": "190dedc37aa3346686d6473152d06df58d5d75af1c8cad9ebaa979f02f92d425",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/o-seated-fig4.json",
+   "liveRecipeSha256": "33648c93802974ba78e2ec37ff07afe7ce154182d6ecd5202442e34e60b8007a",
+   "liveSpec": "drill-anim/specs/o-seated-fig4-sc1-ft1.js",
+   "liveMediaRevision": "r2-v23",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "o-seated-ham",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    55,
+    56
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/o-seated-ham.json",
+   "recipeSha256": "6a8873f55f5d7328b13270b411be87a771e45b3f15a2e1e53d98cc9b95ec63a0",
+   "spec": "drill-anim/specs/o-seated-ham-lfx1.js",
+   "specSha256Lf": "b108b53ba175886e9bdb6e43185670978d801b742a54ec3074c3ebd09c76f585",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/o-seated-ham.json",
+   "liveRecipeSha256": "db830fcfb23ab5d4d1847f31c26272557486f1e1ce51b3458258534dc372a091",
+   "liveSpec": "drill-anim/specs/o-seated-ham-r1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b3b",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b3b",
+    "script": "tools/legacy-fix-r2/produce-r2-b3b.mjs",
+    "render": "2fee8b15bffd82ca8a2301a997d8a61fd8225f2a",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/o-seated-ham.json",
+    "specBlob": "7690aa59824564c3924b67fea89e85d71fb15405"
+   }
+  },
+  {
+   "id": "o-seated-hip-er",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    187
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/o-seated-hip-er.json",
+   "recipeSha256": "9c7a1cef49e718ea4f723628663cc5f108e7842d5d68b2b953374e63a6b373ad",
+   "spec": "drill-anim/specs/o-seated-hip-er.js",
+   "specSha256Lf": "3f3bb63dccc9cb163cdaa7a30c59e9b4548ba9e8f4a67d2af4917601866e1167",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/o-seated-hip-er.json",
+   "liveRecipeSha256": "9c7a1cef49e718ea4f723628663cc5f108e7842d5d68b2b953374e63a6b373ad",
+   "liveSpec": "drill-anim/specs/o-seated-hip-er.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "o-seated-sidebend",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    188
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/o-seated-sidebend.json",
+   "recipeSha256": "6bb7553413157ced5ef4d3cc94e62119b0bb6e7e9c6ca03ddb63cd21eddd1a41",
+   "spec": "drill-anim/specs/o-seated-sidebend-r3.js",
+   "specSha256Lf": "2fbc8608ef444e2a22ab540ea334cbd949d9e90071a4a42c766d0510dea9c25a",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/o-seated-sidebend.json",
+   "liveRecipeSha256": "6bb7553413157ced5ef4d3cc94e62119b0bb6e7e9c6ca03ddb63cd21eddd1a41",
+   "liveSpec": "drill-anim/specs/o-seated-sidebend-r3.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "o-stand-quad",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    57,
+    58,
+    59
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/o-stand-quad.json",
+   "recipeSha256": "63e5e7a26272545b1d694e5ac284dc5e9f2edfdc20cf2a3c38525c50acec2843",
+   "spec": "drill-anim/specs/o-stand-quad-lfx2.js",
+   "specSha256Lf": "163c2fff8c658959adef8a74f3e0bfde223d28069384ec5c8a61aac4480f5871",
+   "liveRecipe": "catalog/production/legacy-fix-r1/recipes/o-stand-quad.json",
+   "liveRecipeSha256": "4c69fbda2b57b603e670f3270c3da738fa2e1df51a452a44a475aed7de3bbf3b",
+   "liveSpec": "drill-anim/specs/o-stand-quad-lfx1.js",
+   "liveMediaRevision": "r2-v23",
+   "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+   "rendererWhy": "样片卡 b2",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b2",
+    "script": "tools/legacy-fix-r2/produce-r2-b2.mjs",
+    "render": "3836e06c0d27d19857790ef2efe5210c0a7a8f7a",
+    "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+    "sampleRenderer": "V5R2",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/o-stand-quad.json",
+    "specBlob": "afa129c7d00b16a899ccecf32693b3a6118c95d9"
+   }
+  },
+  {
+   "id": "o-stand-sidebend",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    189
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/o-stand-sidebend.json",
+   "recipeSha256": "1bf9c8891f23b9bcc80efe2ae6be4d07e3530811690e279b759235c4d01e3279",
+   "spec": "drill-anim/specs/o-stand-sidebend-lfx1.js",
+   "specSha256Lf": "13d659d97b23c5e10bb4a9036698f985663199f5ce993e5a52b4f7716e607230",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/o-stand-sidebend.json",
+   "liveRecipeSha256": "54d3c793024c62eca286229e246919b397409734e53b5060e1dda18e33ff7a3f",
+   "liveSpec": "drill-anim/specs/o-stand-sidebend-r2-et1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "o-supported-hip-airplane",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    190
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/o-supported-hip-airplane.json",
+   "recipeSha256": "a776f90f57fe551549b3ce952a12118c30a8d7271df6463073fd055080868a3d",
+   "spec": "drill-anim/specs/o-supported-hip-airplane-kn1.js",
+   "specSha256Lf": "b2e69ffdcd71e5ef8fed4dafc47f32e4fad93e61eb54f1a4ae3baa0b11464c01",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/o-supported-hip-airplane.json",
+   "liveRecipeSha256": "a776f90f57fe551549b3ce952a12118c30a8d7271df6463073fd055080868a3d",
+   "liveSpec": "drill-anim/specs/o-supported-hip-airplane-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "o-supported-single-leg-rdl",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    191
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/o-supported-single-leg-rdl.json",
+   "recipeSha256": "eb912dad024dbec2f742a975bde70c292a9d0dbd66c64d1ecb7a2d214132a544",
+   "spec": "drill-anim/specs/o-supported-single-leg-rdl.js",
+   "specSha256Lf": "0b88ba087b42f6e42f1aa642ec8e6f5735ce250b52db7c1b852b58ba86107d22",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/o-supported-single-leg-rdl.json",
+   "liveRecipeSha256": "eb912dad024dbec2f742a975bde70c292a9d0dbd66c64d1ecb7a2d214132a544",
+   "liveSpec": "drill-anim/specs/o-supported-single-leg-rdl.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "o-wall-hip-hinge-stretch",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    192
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/o-wall-hip-hinge-stretch.json",
+   "recipeSha256": "b7edb782cc28b57c282cca07f3e2d77937ce939853557bea91bc3d3ea803bb5e",
+   "spec": "drill-anim/specs/o-wall-hip-hinge-stretch-kn1.js",
+   "specSha256Lf": "f24768d1a478551fd6b94f56b1dbe411d199b2bfbb8a58a609dfbf497c9b8636",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/o-wall-hip-hinge-stretch.json",
+   "liveRecipeSha256": "b7edb782cc28b57c282cca07f3e2d77937ce939853557bea91bc3d3ea803bb5e",
+   "liveSpec": "drill-anim/specs/o-wall-hip-hinge-stretch-kn1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "obliques-B",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    193,
+    194
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/obliques-B.json",
+   "recipeSha256": "eb85a58a6ddda98e04f616316435bfaeb1e4592a60c173d6c57feb9332b2d8f6",
+   "spec": "drill-anim/specs/obliques-B-lfx2.js",
+   "specSha256Lf": "72a14bafa96c2eed822738c0a504e229a4ecfb699756da519d948d2a8416a850",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/obliques-B.json",
+   "liveRecipeSha256": "2c462a1a292755b58092d69fcc809cc1b3cbbb62bac2f45475f35962761563a6",
+   "liveSpec": "drill-anim/specs/obliques-B-r2.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "obliques-C",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    195,
+    196
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/obliques-C.json",
+   "recipeSha256": "84514daf0c8ce41c328f39cd4169d865e9ba98b6121bb778e211b539f47f2db7",
+   "spec": "drill-anim/specs/obliques-C-lfx1.js",
+   "specSha256Lf": "b8e242a3327fd2e1779a1776e29151e5f08dd9f59a2937e59ac2e20c2b75a23c",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/obliques-C.json",
+   "liveRecipeSha256": "b9b39179b8bb974403e04a16f9a12af87028cc5dc0a50efe87b9b8b35e40e8da",
+   "liveSpec": "drill-anim/specs/obliques-C-r3.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "quadriceps-C",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    60,
+    61
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/quadriceps-C.json",
+   "recipeSha256": "08f91c2284da2d0a0b7b0ce7246164ddb93c72452f26b2b9390a62528819c156",
+   "spec": "drill-anim/specs/quadriceps-C-lfx1.js",
+   "specSha256Lf": "cfd6d0c85e757b417d1d88f4a4cf4b95034a14b04752f00bce8d0ed22ffbab4b",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/quadriceps-C.json",
+   "liveRecipeSha256": "6c3f4a3daf7b091961d8b5b973fb1edde7c9881d3fa05be383b43a6a4a886d50",
+   "liveSpec": "drill-anim/specs/quadriceps-C-r2.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b3b",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b3b",
+    "script": "tools/legacy-fix-r2/produce-r2-b3b.mjs",
+    "render": "2fee8b15bffd82ca8a2301a997d8a61fd8225f2a",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/quadriceps-C.json",
+    "specBlob": "7abe20c67b7604ff4bf7d056a5924477b403d4cd"
+   }
+  },
+  {
+   "id": "rotator-cuff-B",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    197,
+    198
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/rotator-cuff-B.json",
+   "recipeSha256": "2e11982ca8a85f9024d2224555c715be6df37346625401a53d736a66b847c168",
+   "spec": "drill-anim/specs/rotator-cuff-B-lfx1.js",
+   "specSha256Lf": "d422b522e773e5e4b69411c204236124f3750f8a230e1c87a6b1b2b1f325071f",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/rotator-cuff-B.json",
+   "liveRecipeSha256": "17f490adc06c9512ab0b741b90a0464661436c471a6695b2ef8c558cd72f9f0a",
+   "liveSpec": "drill-anim/specs/rotator-cuff-B-r3.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "rotator-cuff-C",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    199,
+    200
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/rotator-cuff-C.json",
+   "recipeSha256": "00dbcb2fcb924299397f6cf1722af39d6ed96ace8aa7b144aadb6996f972db1a",
+   "spec": "drill-anim/specs/rotator-cuff-C-lfx1.js",
+   "specSha256Lf": "7da2193a415cdcd5fbb80d4127dbe38b5d15d35c2761970f9ef4cf2730fdcdbe",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/rotator-cuff-C.json",
+   "liveRecipeSha256": "82b84d2e138ae326a1a31cb6ee632f69eef47a70d8ea78c54f04de9472d19520",
+   "liveSpec": "drill-anim/specs/rotator-cuff-C-r2.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "s-figure4",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    62,
+    63,
+    64
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/s-figure4.json",
+   "recipeSha256": "aa010f8f554de4335f45b86d1884bb175af4cb6b027b06196a215c801dbfcbc4",
+   "spec": "drill-anim/specs/s-figure4-lfx3.js",
+   "specSha256Lf": "6a43e1da9e976e73ba227884ff277cabc5fed9877af5005e049620848bf5c133",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/s-figure4.json",
+   "liveRecipeSha256": "be7e056f8f3360783ef10fa18fda5f4fd2ebf7dc6c1ca04e751a6833fe8b69d4",
+   "liveSpec": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak6.js",
+   "liveMediaRevision": "r2-v23",
+   "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+   "rendererWhy": "样片卡 b2",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b2",
+    "script": "tools/legacy-fix-r2/produce-r2-b2.mjs",
+    "render": "3836e06c0d27d19857790ef2efe5210c0a7a8f7a",
+    "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+    "sampleRenderer": "V5R2",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/s-figure4.json",
+    "specBlob": "67a463bc1704b536cd38abc2f162a8c6987ac7ec"
+   }
+  },
+  {
+   "id": "s-lizard",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    201
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/s-lizard.json",
+   "recipeSha256": "0d6628200e49ec9b82271727fa467f9ec9af5f415da68128fb5e2893b034e1f1",
+   "spec": "drill-anim/specs/s-lizard-gc1.js",
+   "specSha256Lf": "f6d34e73ed9e758d67953e0fd3a07e53a948c3d33f0f226c2ef74fe1f90dea23",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/s-lizard.json",
+   "liveRecipeSha256": "0d6628200e49ec9b82271727fa467f9ec9af5f415da68128fb5e2893b034e1f1",
+   "liveSpec": "drill-anim/specs/s-lizard-gc1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "s-seated-fold",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    65,
+    66,
+    67
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/s-seated-fold.json",
+   "recipeSha256": "36a03314f3d2ae3dd2c5d2672f15e5b88f27d334b94d75b94004e3883cd41e91",
+   "spec": "drill-anim/specs/s-seated-fold-lfx1.js",
+   "specSha256Lf": "bb7ffedd36b0acd72fb17f81f69850392f2410da95d444d41b4cbf1921fc9478",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/s-seated-fold.json",
+   "liveRecipeSha256": "f0f7cda2946798f90b9b155c0c547e63ccda7e378053a7e3f29856c37be0f336",
+   "liveSpec": "drill-anim/specs/s-seated-fold-r4.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b3a",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b3a",
+    "script": "tools/legacy-fix-r2/produce-r2-b3a.mjs",
+    "render": "887aa53ddd8a599802b86af6eec4a39d5cf2c29d",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/s-seated-fold.json",
+    "specBlob": "774545000cf0af72b5093a6664bb4317ea04db63"
+   }
+  },
+  {
+   "id": "scapular-B",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    202,
+    203,
+    204,
+    205
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/scapular-B.json",
+   "recipeSha256": "d440b453aca3718e5cb5705437d63347decaa694d209238ce07f8fe2f00e1f08",
+   "spec": "drill-anim/specs/scapular-B-lfx4.js",
+   "specSha256Lf": "09ed6d33a4c64462a03b564cfebc25b3057bc576799731fd0f6f452a874a616c",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/scapular-B.json",
+   "liveRecipeSha256": "3de6206ad23c47d92407bb75475f94fa5224609358f9a94f390fe66acf2fcbfa",
+   "liveSpec": "drill-anim/specs/scapular-B.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "serratus-C",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    206,
+    207,
+    208,
+    209
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/serratus-C.json",
+   "recipeSha256": "8e90ecb9f33138153d1bb80ebb56dd2358ed4fb657d809183e9ec7a20a2e46d3",
+   "spec": "drill-anim/specs/serratus-C-lfx4.js",
+   "specSha256Lf": "ef4ccbb0846b243df53ee83dd1c43e9e28a6ad876d36c68046dee54f59dbf4be",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/serratus-C.json",
+   "liveRecipeSha256": "028382587628c49ddfcaf391d869e25e7f62ee06c41ffc278d1ab7e6814921e5",
+   "liveSpec": "drill-anim/specs/serratus-C-r2.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "t-elevated-pike-hold",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    210
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/flare2-moves-r1/recipes/t-elevated-pike-hold.json",
+   "recipeSha256": "5baed6a558ed6c95d039851f5975181cf7425a40d991d1993881393558bd5497",
+   "spec": "drill-anim/specs/t-elevated-pike-hold.js",
+   "specSha256Lf": "625f66f67da6691234af9c924ac7afd9c4aa076b39e492c4f526b2cbf2739715",
+   "liveRecipe": "catalog/production/flare2-moves-r1/recipes/t-elevated-pike-hold.json",
+   "liveRecipeSha256": "5baed6a558ed6c95d039851f5975181cf7425a40d991d1993881393558bd5497",
+   "liveSpec": "drill-anim/specs/t-elevated-pike-hold.js",
+   "liveMediaRevision": "r2-v20",
+   "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+   "rendererWhy": "线上出自 codex/flare2-publish",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "t-floor-tuck-hold",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    68
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/flare2-moves-r3/recipes/t-floor-tuck-hold.json",
+   "recipeSha256": "94a9e3f5ec3ccfc487b02e97f51c9e69c4a13be98bc23385c6c2bf778bc6e853",
+   "spec": "drill-anim/specs/t-floor-tuck-hold.js",
+   "specSha256Lf": "309ce53660c2eb825313457cc4b75c6bd0d3c0e87329ae3a8a7379530e71b771",
+   "liveRecipe": "catalog/production/flare2-moves-r3/recipes/t-floor-tuck-hold.json",
+   "liveRecipeSha256": "94a9e3f5ec3ccfc487b02e97f51c9e69c4a13be98bc23385c6c2bf778bc6e853",
+   "liveSpec": "drill-anim/specs/t-floor-tuck-hold.js",
+   "liveMediaRevision": "r2-v22",
+   "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+   "rendererWhy": "样片卡 b1",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b1",
+    "script": "tools/legacy-fix-r2/produce-r2-b1.mjs",
+    "render": "2e176f6b368fdeb0179355e0b16317659f9000ad",
+    "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+    "sampleRenderer": "V5R2",
+    "recipe": "catalog/production/flare2-moves-r3/recipes/t-floor-tuck-hold.json",
+    "specBlob": "b0cb78b5f5f2739f12193c9292a7f688b11c2a03"
+   }
+  },
+  {
+   "id": "t-frog-stand",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    69,
+    70,
+    71
+   ],
+   "findingClasses": [
+    "B",
+    "C"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/t-frog-stand.json",
+   "recipeSha256": "9678bf26a19d771b6f34da643fd31ee1c31899d5f5af375c65b63adc1846b71b",
+   "spec": "drill-anim/specs/t-frog-stand-lfx2.js",
+   "specSha256Lf": "3e3f3faf7f50ade2229419a370f84b1e371063560e27a1b25e0d132158528c58",
+   "liveRecipe": "catalog/production/thomas-supplement-r1/recipes/t-frog-stand.json",
+   "liveRecipeSha256": "165ea52d1e2443944dce96375835bfd4cdcdd71037f6475c79b94c283b18ff35",
+   "liveSpec": "drill-anim/specs/t-frog-stand.js",
+   "liveMediaRevision": "r2-v19",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b3a",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b3a",
+    "script": "tools/legacy-fix-r2/produce-r2-b3a.mjs",
+    "render": "887aa53ddd8a599802b86af6eec4a39d5cf2c29d",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/t-frog-stand.json",
+    "specBlob": "d4189c4296253a0e669b4ad21c92a21c2b59b0a9"
+   }
+  },
+  {
+   "id": "t-hanging-leg-raise",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    72,
+    73,
+    74
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/t-hanging-leg-raise.json",
+   "recipeSha256": "3cad3965b515d71dc37f98e7ae8e88bf426ce43a40c0dd88cece775ff080d199",
+   "spec": "drill-anim/specs/t-hanging-leg-raise-lfx1.js",
+   "specSha256Lf": "c86dfb70ae8f49515eaae12a10a2b8013978c52844e70a76d4f4a53a2d17cbde",
+   "liveRecipe": "catalog/production/thomas-supplement-r1/recipes/t-hanging-leg-raise.json",
+   "liveRecipeSha256": "22fdac142e194d75b20f35230b71e829d4af9b03d5ccf9082f81f6600f95c649",
+   "liveSpec": "drill-anim/specs/t-hanging-leg-raise.js",
+   "liveMediaRevision": "r2-v19",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b3a",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b3a",
+    "script": "tools/legacy-fix-r2/produce-r2-b3a.mjs",
+    "render": "887aa53ddd8a599802b86af6eec4a39d5cf2c29d",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/t-hanging-leg-raise.json",
+    "specBlob": "c23a7c80f7c8ef7e826b663219408feb6f88c793"
+   }
+  },
+  {
+   "id": "t-kneeling-wrist-flexor-stretch",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    211
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/flare2-moves-r1/recipes/t-kneeling-wrist-flexor-stretch.json",
+   "recipeSha256": "f6a2dfb749a65118db0e2af032f2900bb553b9b12c45a43a4195b4c73c83c6e3",
+   "spec": "drill-anim/specs/t-kneeling-wrist-flexor-stretch.js",
+   "specSha256Lf": "29004a635eb35ab246a75f44d59dc62d96ae8159dd761277d7d1c57ccbd83024",
+   "liveRecipe": "catalog/production/flare2-moves-r1/recipes/t-kneeling-wrist-flexor-stretch.json",
+   "liveRecipeSha256": "f6a2dfb749a65118db0e2af032f2900bb553b9b12c45a43a4195b4c73c83c6e3",
+   "liveSpec": "drill-anim/specs/t-kneeling-wrist-flexor-stretch.js",
+   "liveMediaRevision": "r2-v20",
+   "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+   "rendererWhy": "线上出自 codex/flare2-publish",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "t-lsit-open-close",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    212,
+    213,
+    214
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/t-lsit-open-close.json",
+   "recipeSha256": "5bbf5bd40534a76684e048cbccaee769f9d75834a8bd1a2d1869ccee6a589c30",
+   "spec": "drill-anim/specs/t-lsit-open-close-lfx1.js",
+   "specSha256Lf": "75e041af9834dcb2dddd8f6eb7348c39cf35850a13baaf66ead982d9aff6640e",
+   "liveRecipe": "catalog/production/remaining32-r4/groups/thomas/t-lsit-open-close.json",
+   "liveRecipeSha256": "fe1a76eea4d0285159927013b8cd79703ce16af87778884f372e0bf95ab7a71b",
+   "liveSpec": "drill-anim/specs/t-lsit-open-close-r6.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "t-lsit-tuck",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    215,
+    216
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/t-lsit-tuck.json",
+   "recipeSha256": "8e315649f453f3e5e5b420aa86e2aed1f10d02a8cb44f7fcdd3d3b979b8f8833",
+   "spec": "drill-anim/specs/t-lsit-tuck-lfx1.js",
+   "specSha256Lf": "b1d189e721f4bd0db3e0fc922e98cc948bce3512312415e9723b97a104311cd0",
+   "liveRecipe": "catalog/production/remaining32-r4/groups/thomas/t-lsit-tuck.json",
+   "liveRecipeSha256": "cba67043d9e769aabfec4a3a567bec88e4c1aa9b90d38565111c9e5839fb3609",
+   "liveSpec": "drill-anim/specs/t-lsit-tuck-r5-sc1.js",
+   "liveMediaRevision": "r2-v23",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "t-lsit-vsit-circles",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    217,
+    218
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/t-lsit-vsit-circles.json",
+   "recipeSha256": "30965e7214be38f2ae96f75b4564e75f20f636112ca0505b691063b4eea68e0d",
+   "spec": "drill-anim/specs/t-lsit-vsit-circles-lfx1.js",
+   "specSha256Lf": "10155114deeb6a28463cad60d66bd40dfde31b8f6ea370ac8d4159f4d44eabaf",
+   "liveRecipe": "catalog/production/remaining32-r4/groups/thomas/t-lsit-vsit-circles.json",
+   "liveRecipeSha256": "7b653ebd3fc7976e8e209ee7d46c7369031f0a61fd59fcec23b9ae3773e013d2",
+   "liveSpec": "drill-anim/specs/t-lsit-vsit-circles-r6.js",
+   "liveMediaRevision": "r2-v23",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "t-lsit-wide",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    75
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/t-lsit-wide.json",
+   "recipeSha256": "5ea99a86cbf3f8b574050648e152f9d0e7eaff04fb49a7af762d0c94aed309fa",
+   "spec": "drill-anim/specs/t-lsit-wide-lfx1.js",
+   "specSha256Lf": "b5a677efeb29ff361b22d3396f90bd211eefcc9fd0764882744b21cad371524d",
+   "liveRecipe": "catalog/production/remaining32-r4/groups/thomas/t-lsit-wide.json",
+   "liveRecipeSha256": "376705477a49d280921cb048a270eb91f6274395c40a22fe364783f366637abf",
+   "liveSpec": "drill-anim/specs/t-lsit-wide-r6.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b3a",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b3a",
+    "script": "tools/legacy-fix-r2/produce-r2-b3a.mjs",
+    "render": "887aa53ddd8a599802b86af6eec4a39d5cf2c29d",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/t-lsit-wide.json",
+    "specBlob": "836ea3b40eaa66804ea042c5f979a5a84396c8cc"
+   }
+  },
+  {
+   "id": "t-pbar-support-swing",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    219,
+    220
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/t-pbar-support-swing.json",
+   "recipeSha256": "92de87666a50442645afc86ee1504cbdbc9285801980c2b4000f9e46e8979f92",
+   "spec": "drill-anim/specs/t-pbar-support-swing-lfx1.js",
+   "specSha256Lf": "9650ab6ed229f99cb6ef626bfe7b25cc52b72e940d670951ca27d75262a33fa8",
+   "liveRecipe": "catalog/production/thomas-supplement-r1/recipes/t-pbar-support-swing.json",
+   "liveRecipeSha256": "cdf20f737ed279fac0c4ffd5671e6a766a2f05222880af79aa08467daac230a8",
+   "liveSpec": "drill-anim/specs/t-pbar-support-swing.js",
+   "liveMediaRevision": "r2-v19",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "t-pike-hold",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    221
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/flare2-moves-r1/recipes/t-pike-hold.json",
+   "recipeSha256": "03841977056d68c907c83b7816e5af894d891b4573e5ad23f33da0fd5dc1c238",
+   "spec": "drill-anim/specs/t-pike-hold.js",
+   "specSha256Lf": "80192277b71170f3d7614423723820d5ff82062bb67ccad9581c7f8edec5d466",
+   "liveRecipe": "catalog/production/flare2-moves-r1/recipes/t-pike-hold.json",
+   "liveRecipeSha256": "03841977056d68c907c83b7816e5af894d891b4573e5ad23f33da0fd5dc1c238",
+   "liveSpec": "drill-anim/specs/t-pike-hold.js",
+   "liveMediaRevision": "r2-v20",
+   "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+   "rendererWhy": "线上出自 codex/flare2-publish",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "t-seated-forearm-rotation",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    222
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/thomas-supplement-r1/recipes/t-seated-forearm-rotation.json",
+   "recipeSha256": "be0c2bac583f78f190b2d5bf89c8b823f033cca7b4c26b5fa638a31cbd0cb62b",
+   "spec": "drill-anim/specs/t-seated-forearm-rotation.js",
+   "specSha256Lf": "16ce5135d871f886120df3d218c066f513ac6f0aca1919f68c4c2672fe7a48a6",
+   "liveRecipe": "catalog/production/thomas-supplement-r1/recipes/t-seated-forearm-rotation.json",
+   "liveRecipeSha256": "be0c2bac583f78f190b2d5bf89c8b823f033cca7b4c26b5fa638a31cbd0cb62b",
+   "liveSpec": "drill-anim/specs/t-seated-forearm-rotation.js",
+   "liveMediaRevision": "r2-v19",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "t-seated-shoulder-ext-slide",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    223
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/thomas-supplement-r1/recipes/t-seated-shoulder-ext-slide.json",
+   "recipeSha256": "64e2729762933c5d09758f078935848fc816460b7abdfc3fc471a57f8728314d",
+   "spec": "drill-anim/specs/t-seated-shoulder-ext-slide.js",
+   "specSha256Lf": "c5f4590fb064b81a67587244848a9ed7c98d86b22ccfd51e8e580eb36a664595",
+   "liveRecipe": "catalog/production/thomas-supplement-r1/recipes/t-seated-shoulder-ext-slide.json",
+   "liveRecipeSha256": "64e2729762933c5d09758f078935848fc816460b7abdfc3fc471a57f8728314d",
+   "liveSpec": "drill-anim/specs/t-seated-shoulder-ext-slide.js",
+   "liveMediaRevision": "r2-v19",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "t-seated-straddle-lift-1leg",
+   "kind": "crotchOnly",
+   "listedBy": "hark-sk 2026-11-23 22:15",
+   "listedWhy": "裆部补丁变体 r2s-straddle1（crotchfix-variants.json）：鼓包 23.1 → 15.3 mm，臀部入垫 +7.6 → +1.0 mm",
+   "closeout": [],
+   "findings": [],
+   "findingClasses": [],
+   "recipe": "catalog/production/remaining219-r1/recipes/t-seated-straddle-lift-1leg.json",
+   "recipeSha256": "a6251c6eda3863db8d224e92215478f920f9b656c755d31d186fa11f90346e83",
+   "spec": "drill-anim/specs/t-seated-straddle-lift-1leg-r5.js",
+   "specSha256Lf": "ccac2db20cc1b95a4baac2a4f20bc02fa31f5485f84d66c1f9c37c7aa27fd32b",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/t-seated-straddle-lift-1leg.json",
+   "liveRecipeSha256": "a6251c6eda3863db8d224e92215478f920f9b656c755d31d186fa11f90346e83",
+   "liveSpec": "drill-anim/specs/t-seated-straddle-lift-1leg-r5.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 int",
+   "crotchFix": {
+    "version": "r2s-straddle1",
+    "by": "variant-list",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2s-straddle1.weights.json",
+    "patchSha256": "7524efcc492c479e1e15d5c0bbbefcf0d5c01d70bf819df186888369b34a40d2"
+   },
+   "sample": {
+    "card": "int",
+    "script": "tools/legacy-fix-r2/produce-r2-int.mjs",
+    "render": "26ebc79161f295e2fb81c9000247245d24526765",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/remaining219-r1/recipes/t-seated-straddle-lift-1leg.json",
+    "specBlob": "1aae368fdeb47e71b5303782f20c588181318c17"
+   }
+  },
+  {
+   "id": "t-self-resisted-wrist-extension",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    224
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/thomas-supplement-r1/recipes/t-self-resisted-wrist-extension.json",
+   "recipeSha256": "6cd79e4fb0ba15e4ae67d0912635c4b6b8b17178eb0b1c62c0bff90bb50e29f6",
+   "spec": "drill-anim/specs/t-self-resisted-wrist-extension.js",
+   "specSha256Lf": "3403617f8561a6ccbdbd352ec89af9f26a10e1aa4a2691cfccd0948196f87b65",
+   "liveRecipe": "catalog/production/thomas-supplement-r1/recipes/t-self-resisted-wrist-extension.json",
+   "liveRecipeSha256": "6cd79e4fb0ba15e4ae67d0912635c4b6b8b17178eb0b1c62c0bff90bb50e29f6",
+   "liveSpec": "drill-anim/specs/t-self-resisted-wrist-extension.js",
+   "liveMediaRevision": "r2-v19",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "t-self-resisted-wrist-flexion",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    225
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/thomas-supplement-r1/recipes/t-self-resisted-wrist-flexion.json",
+   "recipeSha256": "02075d5fdfd6f5d515384753ac7613cba0178b38a91accbd225b2a92d035bd8f",
+   "spec": "drill-anim/specs/t-self-resisted-wrist-flexion.js",
+   "specSha256Lf": "44274bb346a1eb8f3c560617b0b77f05a377c8a927be7c2f17f7b60aca6f2294",
+   "liveRecipe": "catalog/production/thomas-supplement-r1/recipes/t-self-resisted-wrist-flexion.json",
+   "liveRecipeSha256": "02075d5fdfd6f5d515384753ac7613cba0178b38a91accbd225b2a92d035bd8f",
+   "liveSpec": "drill-anim/specs/t-self-resisted-wrist-flexion.js",
+   "liveMediaRevision": "r2-v19",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "t-standing-clasp-chest-opener",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    278,
+    279,
+    280
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/t-standing-clasp-chest-opener.json",
+   "recipeSha256": "fd745c68957a909679e4412245d7aeece6fd2a95e07335ebefb67532ac67dd3a",
+   "spec": "drill-anim/specs/t-standing-clasp-chest-opener-lfx4.js",
+   "specSha256Lf": "1e612e23b8f3c2ab95ec62cfc1bbcc9f824b0722f6c6e83c57025bbcd1ce2d7f",
+   "liveRecipe": "catalog/production/flare2-moves-r3/recipes/t-standing-clasp-chest-opener.json",
+   "liveRecipeSha256": "a8f76820d993e917ec13f0d5768944011c8549e83bcdf85a548fc87f8ef11b27",
+   "liveSpec": "drill-anim/specs/t-standing-clasp-chest-opener.js",
+   "liveMediaRevision": "r2-v22",
+   "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+   "rendererWhy": "样片卡 b4",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b4",
+    "script": "tools/legacy-fix-r2/produce-r2-b4.mjs",
+    "render": "e82430722595ad31be5d9f45e3a4d700fadca67d",
+    "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+    "sampleRenderer": "V5R2",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/t-standing-clasp-chest-opener.json",
+    "specBlob": "f0a5ddf15d5be1ba2082ab0d9ad3cc94e7c690bb"
+   }
+  },
+  {
+   "id": "t-straddle-active-lift",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    226
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/thomas-supplement-r1/recipes/t-straddle-active-lift.json",
+   "recipeSha256": "9fe757d93075d482522cbbe042f2fa7f40afe4300a583388f407f50f95f8efe4",
+   "spec": "drill-anim/specs/t-straddle-active-lift.js",
+   "specSha256Lf": "71bc53df9890ad7a78be37c08cb5fcce19f8726ca9e7b7d9ed1b757910808105",
+   "liveRecipe": "catalog/production/thomas-supplement-r1/recipes/t-straddle-active-lift.json",
+   "liveRecipeSha256": "9fe757d93075d482522cbbe042f2fa7f40afe4300a583388f407f50f95f8efe4",
+   "liveSpec": "drill-anim/specs/t-straddle-active-lift.js",
+   "liveMediaRevision": "r2-v19",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "t-supine-straddle-open-close",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    227
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/flare2-moves-r3/recipes/t-supine-straddle-open-close.json",
+   "recipeSha256": "ad2c89a95b5987e1a5e6f13a6350182308d1718cfb8d2948292b5880f2365def",
+   "spec": "drill-anim/specs/t-supine-straddle-open-close.js",
+   "specSha256Lf": "46b3c1c43971616b457b06e2192e00d5b2bf4a206e91bac4e4f19eb713d4d2dd",
+   "liveRecipe": "catalog/production/flare2-moves-r3/recipes/t-supine-straddle-open-close.json",
+   "liveRecipeSha256": "ad2c89a95b5987e1a5e6f13a6350182308d1718cfb8d2948292b5880f2365def",
+   "liveSpec": "drill-anim/specs/t-supine-straddle-open-close.js",
+   "liveMediaRevision": "r2-v22",
+   "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+   "rendererWhy": "线上出自 codex/flare2-r3-publish",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "t-tuck-lsit-hold",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    228
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/flare2-moves-r1/recipes/t-tuck-lsit-hold.json",
+   "recipeSha256": "8099b0daf5ce0c44ba6826248557fd29277263a2a01f3d8a449f3ae7db6dfa0b",
+   "spec": "drill-anim/specs/t-tuck-lsit-hold.js",
+   "specSha256Lf": "e8b5d434407de9ea1393758c8aec12b4fd5c4a819e8c381a29fb9f6030c2192e",
+   "liveRecipe": "catalog/production/flare2-moves-r1/recipes/t-tuck-lsit-hold.json",
+   "liveRecipeSha256": "8099b0daf5ce0c44ba6826248557fd29277263a2a01f3d8a449f3ae7db6dfa0b",
+   "liveSpec": "drill-anim/specs/t-tuck-lsit-hold.js",
+   "liveMediaRevision": "r2-v20",
+   "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+   "rendererWhy": "线上出自 codex/flare2-publish",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "t-tuck-planche",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    229
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining32-r4/groups/thomas/t-tuck-planche.json",
+   "recipeSha256": "e7c056cbb02cc4bba11847c5118bfb511a297a36aa28140106e3ddd861e2c934",
+   "spec": "drill-anim/specs/t-tuck-planche-r6.js",
+   "specSha256Lf": "55fcc6c79c294ec32ba935b15a2058139774cbf03106eb66af1be0da251c6c4b",
+   "liveRecipe": "catalog/production/remaining32-r4/groups/thomas/t-tuck-planche.json",
+   "liveRecipeSha256": "e7c056cbb02cc4bba11847c5118bfb511a297a36aa28140106e3ddd861e2c934",
+   "liveSpec": "drill-anim/specs/t-tuck-planche-r6.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "t-vsit",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    76,
+    77
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/t-vsit.json",
+   "recipeSha256": "028f396d56e8e768cac6eb5c1116d23b809914e850e4f05af2c139b42591052b",
+   "spec": "drill-anim/specs/t-vsit-lfx1.js",
+   "specSha256Lf": "439cd05af3943bf1a44910e96862dfbf99bfd86f94a7f07a3676d64e1fa7787e",
+   "liveRecipe": "catalog/production/remaining32-r4/groups/thomas/t-vsit.json",
+   "liveRecipeSha256": "213a0907655b40d276d706a01c003f656a81d34e6b61e835dae20d93351c573b",
+   "liveSpec": "drill-anim/specs/t-vsit-r7-sc1-et1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b3a",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b3a",
+    "script": "tools/legacy-fix-r2/produce-r2-b3a.mjs",
+    "render": "887aa53ddd8a599802b86af6eec4a39d5cf2c29d",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/t-vsit.json",
+    "specBlob": "aed5e4ff56f2a35ae50ac703b6cbc090d1c754b4"
+   }
+  },
+  {
+   "id": "t-wide-side-squat-shift",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    230
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/flare2-moves-r2/recipes/t-wide-side-squat-shift.json",
+   "recipeSha256": "bcce7de251143c1a8849b19b14c16de164204085ff0341673acb6b28a074ea81",
+   "spec": "drill-anim/specs/t-wide-side-squat-shift.js",
+   "specSha256Lf": "78758b5a494a45aac9280764210f30a8fd2f87ec8029aea4ac64b22f566d145c",
+   "liveRecipe": "catalog/production/flare2-moves-r2/recipes/t-wide-side-squat-shift.json",
+   "liveRecipeSha256": "bcce7de251143c1a8849b19b14c16de164204085ff0341673acb6b28a074ea81",
+   "liveSpec": "drill-anim/specs/t-wide-side-squat-shift.js",
+   "liveMediaRevision": "r2-v21",
+   "renderer": "tools/flare2-moves-r3/v5/render-masters-v5r2.mjs",
+   "rendererWhy": "线上出自 codex/flare2-r2-publish",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "triceps-B",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    231,
+    232,
+    233,
+    234,
+    235
+   ],
+   "findingClasses": [
+    "A",
+    "B"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/triceps-B.json",
+   "recipeSha256": "1651b6b479bc5ee09178ab14db45a40b53c3feb9f357fca7896d0c226cd7c650",
+   "spec": "drill-anim/specs/triceps-B-lfx1.js",
+   "specSha256Lf": "46b5dea5e0d8ed256b14906731b05c7a60616a3b493b3c3bc2ff724bd242e6af",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/triceps-B.json",
+   "liveRecipeSha256": "bd7485adb4a5b5c154a5cb666a82060bfb00bb5df2b6d7a32cc787b16f5e378f",
+   "liveSpec": "drill-anim/specs/triceps-B-r2.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  },
+  {
+   "id": "triceps-C",
+   "kind": "fixed",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修并有样片"
+   ],
+   "findings": [
+    78,
+    79,
+    80,
+    81
+   ],
+   "findingClasses": [
+    "A"
+   ],
+   "recipe": "catalog/production/legacy-fix-r2/recipes/triceps-C.json",
+   "recipeSha256": "bec1203287962cc44a01538091ae693ea925cb89e07662541b2ce4bc49c80955",
+   "spec": "drill-anim/specs/triceps-C-lfx1.js",
+   "specSha256Lf": "2a4f523cd19d002730d864a88edba9fc71e98f360ce7c27f3c4e7fb40d3a40c0",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/triceps-C.json",
+   "liveRecipeSha256": "1d5b049669ffe2780aa35f93d72c71bddc4935faef78b09c5e59e8be73b92747",
+   "liveSpec": "drill-anim/specs/triceps-C.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "样片卡 b2",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": {
+    "card": "b2",
+    "script": "tools/legacy-fix-r2/produce-r2-b2.mjs",
+    "render": "3836e06c0d27d19857790ef2efe5210c0a7a8f7a",
+    "renderer": "tools/v5/render-masters-v5.mjs",
+    "sampleRenderer": "V5",
+    "recipe": "catalog/production/legacy-fix-r2/recipes/triceps-C.json",
+    "specBlob": "c594446858d0a15f4a623df4e3d38664ef3ef170"
+   }
+  },
+  {
+   "id": "w-chair-hip-thrust",
+   "kind": "crotchOnly",
+   "listedBy": "CLOSEOUT-r2 §5",
+   "closeout": [
+    "已修无样片"
+   ],
+   "findings": [
+    236
+   ],
+   "findingClasses": [
+    "B"
+   ],
+   "recipe": "catalog/production/remaining219-r1/recipes/w-chair-hip-thrust.json",
+   "recipeSha256": "39d3a0c7f8d2c5de141ca2100cb372cc0ebe4cb76609cba3729d9bef7e40c523",
+   "spec": "drill-anim/specs/w-chair-hip-thrust-sc1.js",
+   "specSha256Lf": "e1a34035283f1cba6288f11950c6129fbb29909732cf0fb7a86e286fa5ccf509",
+   "liveRecipe": "catalog/production/remaining219-r1/recipes/w-chair-hip-thrust.json",
+   "liveRecipeSha256": "39d3a0c7f8d2c5de141ca2100cb372cc0ebe4cb76609cba3729d9bef7e40c523",
+   "liveSpec": "drill-anim/specs/w-chair-hip-thrust-sc1.js",
+   "liveMediaRevision": "r2-v18",
+   "renderer": "tools/v5/render-masters-v5.mjs",
+   "rendererWhy": "默认 V5",
+   "crotchFix": {
+    "version": "r2",
+    "by": "default",
+    "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+    "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+   },
+   "sample": null
+  }
+ ]
+}

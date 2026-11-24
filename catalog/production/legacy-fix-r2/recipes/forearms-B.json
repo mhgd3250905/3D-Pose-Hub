@@ -1,0 +1,143 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "forearms-B",
+  "nameZh": "哑铃腕屈 + 腕伸",
+  "spec": "drill-anim/specs/forearms-B-lfx4.js",
+  "specSha256Lf": "2bfc4d15965c87eb6c2397d8ff67f3b5dd8d7a179f82baa9d45cf84bdf0526ae",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.35,
+      0.55
+    ],
+    "fit": [
+      "head",
+      "rightToe",
+      "leftToe",
+      "pelvis",
+      "rightPalm",
+      "rightKnee"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 1.6,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static)"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/forearms-B-r4.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/forearms-B.js",
+        "to": "drill-anim/specs/forearms-B-et1.js",
+        "why": "forearm twist: constant elbowTwist split (pose-fix r2 et)"
+      }
+    ]
+  },
+  "elbowTwistFix": {
+    "branch": "codex/elbow-twist-r1",
+    "date": "2026-11-10",
+    "from": "drill-anim/specs/forearms-B-et1.js",
+    "to": "drill-anim/specs/forearms-B-r4.js",
+    "supersedes": "drill-anim/specs/forearms-B-r3.js",
+    "why": "2026-11-10 ROM 修复（tools/rom-spec/ROM.md r1.1）：在 r3 上左臂 upperArmTwist +15：前臂总扭转 foreTot 左 146°→132°（限 140）。htw 89° 不变（仍超 75，只能改手朝向，待验收）。肘部最小截面比 左 0.85→0.90；R5 左 0.81→0.78（−0.03，在判据内）；翻面 15→18；跨肩扭转 16°→31°（+15，在判据边界）；腕截面 0.97 不变；右侧未动；关节/手掌漂移 0 mm，求解警告不增，近身计数不变（密集 81 帧）；配方指向 forearms-B-r4，supersedes forearms-B-r3，reviewed=false",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review",
+    "elbowTwistFix": "r2",
+    "romFix": "r1.1"
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/forearms-B.json",
+    "from": "drill-anim/specs/forearms-B-r4.js",
+    "to": "drill-anim/specs/forearms-B-lfx4.js",
+    "why": "b2 补修第 2 轮（hark-sk 新口径 2026-11-23）：在 lfx3 上去掉左手 hub touch 解算，左腕 world 钉点改到解算位置再沿 offset.py 方向贴 V5 左大腿 2 mm：[0.11885,0.5861,0.36167]。沙箱 probe2 + measure：posErr 0（原 96 mm），右前臂贴右大腿 2.6 mm，右手握哑铃 0.1 mm、无穿入，左手撑左膝上方大腿 2.0 mm；腕背伸右 -54..2°，腕偏右 9° / 左 26°（左为修前原值 28°）。过线。数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+    "audit": "tools/legacy-fix-r2/b2 (probe2.mjs + measure.py, crotchfix r2)",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/forearms-B-r4.js",
+        "to": "drill-anim/specs/forearms-B-lfx1.js",
+        "why": "b2 2a 器械握持规则 grip1（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.grip right + 哑铃对准握槽。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/forearms-B-lfx1.js",
+        "to": "drill-anim/specs/forearms-B-lfx2.js",
+        "why": "b2 2d dev (see spec header); 数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/forearms-B-lfx2.js",
+        "to": "drill-anim/specs/forearms-B-lfx3.js",
+        "why": "b2 补修第 1 轮（hark-sk 新口径 2026-11-23：可改躯干前倾角）：前倾改成 hub 腰部弯曲 chest.waist 62°（原 chest.body 66° 绕骨盆原点，V5 脊柱在 spineLower 弯，拟合不上），V5 链能原样复制（posErr 96 → 0 mm）；右腕 world 钉点 [-0.11,0.518,0.46] → [-0.11,0.60,0.47]，前臂贴右大腿、腕仍在膝前。沙箱：前臂到右大腿 2.6 mm，哑铃握持 0.1 mm、无穿入；左手离膝 10.6 mm（hub 皮肤上的 touch 解算把它放高了）。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/forearms-B-lfx3.js",
+        "to": "drill-anim/specs/forearms-B-lfx4.js",
+        "why": "b2 补修第 2 轮（hark-sk 新口径 2026-11-23）：在 lfx3 上去掉左手 hub touch 解算，左腕 world 钉点改到解算位置再沿 offset.py 方向贴 V5 左大腿 2 mm：[0.11885,0.5861,0.36167]。沙箱 probe2 + measure：posErr 0（原 96 mm），右前臂贴右大腿 2.6 mm，右手握哑铃 0.1 mm、无穿入，左手撑左膝上方大腿 2.0 mm；腕背伸右 -54..2°，腕偏右 9° / 左 26°（左为修前原值 28°）。过线。数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      }
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "obliques-B",
+  "nameZh": "弹力带抗旋转推",
+  "spec": "drill-anim/specs/obliques-B-lfx2.js",
+  "specSha256Lf": "72a14bafa96c2eed822738c0a504e229a4ecfb699756da519d948d2a8416a850",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "fixed-grasp",
+    "right": "fixed-grasp"
+  },
+  "camera": {
+    "dir": [
+      0.45,
+      0.15,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "rightPalm",
+      "leftPalm",
+      "rightElbow",
+      "leftElbow"
+    ],
+    "pad": 0.35,
+    "k": 1,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static)"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/obliques-B-r2.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedDHandle": true,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/obliques-B.json",
+    "from": "drill-anim/specs/obliques-B-lfx1.js",
+    "to": "drill-anim/specs/obliques-B-lfx2.js",
+    "why": "第 3 批压腕：右手指绕掌法线逐帧转（加性 finger 轨，按逐 10 帧骨骼探针的腕偏量），右腕偏 28.8 → 23.6°；握持接触 0 / 穿入 0 不变",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；见 tools/legacy-fix-r2/b3/RESULTS-b3.md",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/obliques-B-r2.js",
+        "to": "drill-anim/specs/obliques-B-lfx1.js",
+        "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/obliques-B-lfx1.js",
+        "to": "drill-anim/specs/obliques-B-lfx2.js",
+        "why": "第 3 批压腕：右手指绕掌法线逐帧转（加性 finger 轨，按逐 10 帧骨骼探针的腕偏量），右腕偏 28.8 → 23.6°；握持接触 0 / 穿入 0 不变",
+        "date": "2026-11-23"
+      }
+    ]
+  }
+}

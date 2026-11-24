@@ -1,0 +1,112 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "abs-B",
+  "nameZh": "平行杆团身 L 撑",
+  "spec": "drill-anim/specs/abs-B-lfx1.js",
+  "specSha256Lf": "15ab4ca30b38a78aaf0e19bb6398236c28add379053eb93f05452fa2f39bbfcb",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "bar-grasp",
+    "right": "bar-grasp"
+  },
+  "camera": {
+    "dir": [
+      0.8,
+      0.25,
+      0.75
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.22,
+    "k": 1,
+    "at": 4.5,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static)"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/abs-B.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "fixedBarGrip": {
+    "profile": "fixed-bar-grip-r1",
+    "note": "Bars recovered from the source gripPose targets (lib/grip.mjs G)."
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/abs-B.json",
+    "from": "drill-anim/specs/abs-B.js",
+    "to": "drill-anim/specs/abs-B-lfx1.js",
+    "why": "平行杆团身 L 撑：配方双手是 bar-grasp（hub 专用抓握拳），但 V5 画的是自己的张开手，且源动作全程沉肩 3 cm（abs-B.js shoulders.shift [0, -0.03, 0]，hub 平移肩胛），V5 只拷骨骼旋转、不拷肩胛平移，肩高 3 cm，双手跟着离杆。改动只在 drill-anim/specs/abs-B-lfx1.js：v5.hubGraspHands ['left', 'right']（V5 换用 hub 抓握手模，手掌包杆）+ v5.scapulaShift true（V5 肩胛随 hub 平移，手臂 FK 落回杆上；与 t-pbar-support-swing 同一组开关）。姿势、时间线、道具、机位未改。测量（tools/legacy-fix-r2/probe：probe.mjs 导出世界坐标网格 + contact.py bar，杆 x=±0.26 m、高 0.34 m、半径 16 mm，帧 0/108/144，crotchfix r2）：修前 V5 张开手到杆 左 19.8 / 右 20.9 mm（悬空），腕背伸 6.3–6.7°、腕偏 17.9–21.1°；只换抓握拳不开 scapulaShift 时拳位偏 3 cm，入杆 15.6 mm；修后 两手到杆 −0.2 mm（入杆 0.2 mm，即贴合），每手 111 个顶点在杆面 3 mm 内，包杆 280°，V5 与 hub 关节最大误差 30 → 0 mm；腕背伸 6.3–6.7°、腕偏 17.9–21.1°（与修前相同，手腕角度不受本改动影响）。",
+    "audit": "tools/legacy-fix-r2/probe (probe.mjs + contact.py, crotchfix r2)",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/abs-B.js",
+        "to": "drill-anim/specs/abs-B-lfx1.js",
+        "why": "平行杆团身 L 撑：配方双手是 bar-grasp（hub 专用抓握拳），但 V5 画的是自己的张开手，且源动作全程沉肩 3 cm（abs-B.js shoulders.shift [0, -0.03, 0]，hub 平移肩胛），V5 只拷骨骼旋转、不拷肩胛平移，肩高 3 cm，双手跟着离杆。改动只在 drill-anim/specs/abs-B-lfx1.js：v5.hubGraspHands ['left', 'right']（V5 换用 hub 抓握手模，手掌包杆）+ v5.scapulaShift true（V5 肩胛随 hub 平移，手臂 FK 落回杆上；与 t-pbar-support-swing 同一组开关）。姿势、时间线、道具、机位未改。测量（tools/legacy-fix-r2/probe：probe.mjs 导出世界坐标网格 + contact.py bar，杆 x=±0.26 m、高 0.34 m、半径 16 mm，帧 0/108/144，crotchfix r2）：修前 V5 张开手到杆 左 19.8 / 右 20.9 mm（悬空），腕背伸 6.3–6.7°、腕偏 17.9–21.1°；只换抓握拳不开 scapulaShift 时拳位偏 3 cm，入杆 15.6 mm；修后 两手到杆 −0.2 mm（入杆 0.2 mm，即贴合），每手 111 个顶点在杆面 3 mm 内，包杆 280°，V5 与 hub 关节最大误差 30 → 0 mm；腕背伸 6.3–6.7°、腕偏 17.9–21.1°（与修前相同，手腕角度不受本改动影响）。",
+        "date": "2026-11-23"
+      }
+    ]
+  }
+}
