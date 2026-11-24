@@ -5,12 +5,17 @@
     python3 tools/vision-fix-r1/publish/test_publish.py [--keep <dir>]
 
 生成名单 21 个动作的小样「样片运行」（_attempts/<id>/<尝试>/ 下母帧 manifest + 成片包 + light 预览，外加一个 SHA 不同的干扰尝试），
-用 produce_final.adopt 收进 render 目录，再造 63 个成片（ffmpeg 1 帧 720×1440 h264 + 640/192 webp），然后：
+用 produce_final.adopt 收进 render 目录，再造换片 20 个的 60 个成片（ffmpeg 1 帧 720×1440 h264 + 640/192 webp；unchanged 的 h-good-morning 不造，
+渲染机上它的三个导出文件与 r2-v24 逐字节相同，小样造不出线上旧字节，用 build.check_unchanged 单测），然后：
   0. 收包：21 个都收进（渲染源 = d5df52f 的 9 片母帧记 CRLF 检出的 toon-r6 SHA，同渲染机实况）、干扰尝试不被选中、续跑跳过；
      反例：toon-r6 SHA 不对 / 是 db7454d 旧 toon-r6（LF 与 CRLF 检出都算）/ 裆部补丁不对 → 收不进；
-  1. 定稿构建 problemCount 0：285 个动作、不在名单的 264 个与 r2-v24 逐字节相同、63 成片 + 4 目录 = 上传清单（没有新语音）、
+  1. 定稿构建 problemCount 0：285 个动作、不在换片名单的 265 个（含沿用的 h-good-morning）与 r2-v24 逐字节相同、60 成片 + 4 目录 = 上传清单（没有新语音）、
      plan.json 没有 pack/channels/ 键、channels/ 只有 dev.json + dev.rollback.json（回滚 = 线上 dev 原字节 r2-v24）、dev 指针除 5 个键外与线上相同（plans、min_sdk 原样）；
-     21 个的语音 / voiceGuide 与 r2-v24 相同；fixed 9 个配方指向 vision-fix-r1、toonOnly 12 个配方与 rhythm 不变；
+     21 个的语音 / voiceGuide 与 r2-v24 相同；fixed 9 个配方指向 vision-fix-r1、换片 toonOnly 11 个配方与 rhythm 不变；
+  1b. 沿用（unchanged）：h-good-morning 不进 plan、目录条目 = r2-v24；导出目录里它的 r2-v25 文件与 r2-v24 不同 → 构建拒绝；$R 里它的母帧 toon-r6 不对 → 构建拒绝；
+      check_unchanged 单测：三个文件与旧片逐字节相同 → 通过；
+      same_as_prev 单测：toonOnly cover/thumbnail 且 peak = coverFrame → 放行；视频 / fixed / peak ≠ coverFrame / 没有 coverFrame → 拒绝；
+      端到端：一个换片 toonOnly 的 cover 与旧片相同（基线夹具改成该文件 SHA）且 peak = coverFrame → 通过并记备注；peak ≠ coverFrame → 拒绝；视频相同 → 拒绝；
   2. verify local 全部通过；verify --dry-run 通过；
   3. 反例必须被拦下：缺一个成片 → 构建拒绝；母帧 toon-r6 不是 d5df52f 版本 → 构建拒绝；裆部补丁与名单不同（有→无、无→有、权重 SHA 不对）→ 构建拒绝；
      渲染器不是名单渲染器 → 构建拒绝；定稿不带 --release → 构建拒绝且不写文件；report.json 没有放行记录 → verify absent 拒绝（不联网）；
@@ -83,6 +88,7 @@ def fixture(r):
             lp = os.path.join(d, "packages", i, "v5-toon", "light", "loop.720.mp4")
             open(lp, "wb").write(b"fixture-light-" + tag + i.encode())
             if tag == b"good": want[i] = sha(lp)
+        if i in {u["id"] for u in acts.get("unchanged", [])}: continue   # 沿用：不造导出文件（见文件头）
         od = os.path.join(r, "media", "media", i, B.PACK); os.makedirs(od, exist_ok=True)
         col = f"0x{(37 * n + 40) % 256:02x}{(91 * n + 80) % 256:02x}{(13 * n + 121) % 256:02x}"
         ff("-f", "lavfi", "-i", f"color=c={col}:s=720x1440:d=0.1:r=30", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-frames:v", "2", os.path.join(od, f"{i}.rgb-alpha.mp4"))
@@ -141,18 +147,23 @@ def main():
         cat = json.load(open(os.path.join(out, "catalog.json"), encoding="utf-8"))
         base = json.load(open(os.path.join(HERE, "base-r2-v24", "catalog.json"), encoding="utf-8"))
         same = sum(1 for x, y in zip(cat["actions"], base["actions"]) if x == y)
-        check("1 未改 264 个逐字节相同", same == 264 and len(cat["actions"]) == 285, {"same": same})
+        check("1 未改 265 个逐字节相同（含沿用）", same == 265 and len(cat["actions"]) == 285, {"same": same})
+        unch = {u["id"] for u in acts["unchanged"]}; repl = [i for i in acts["renderOrder"] if i not in unch]
+        check("1b 沿用 = h-good-morning，目录条目与 r2-v24 相同", unch == {"h-good-morning"} and
+              next(x for x in cat["actions"] if x["id"] == "h-good-morning") == next(y for y in base["actions"] if y["id"] == "h-good-morning"))
+        check("1b 构建输出 replaced 20 / untouched 265 / unchanged", j.get("replaced") == 20 and j.get("untouched") == 265 and j.get("unchanged") == ["h-good-morning"], j)
         plan = json.load(open(os.path.join(out, "plan.json"), encoding="utf-8"))
         nv = j.get("voiceFiles")
-        check("1 上传清单 = 63 成片 + 4 目录（无新语音）", len(plan) == 63 + 4 and j.get("mediaFiles") == 63 and nv == 0, {"plan": len(plan), "voice": nv})
+        check("1 上传清单 = 60 成片 + 4 目录（无新语音）", len(plan) == 60 + 4 and j.get("mediaFiles") == 60 and nv == 0, {"plan": len(plan), "voice": nv})
+        check("1b plan 里没有沿用动作", not any(e["id"] in unch for e in plan))
         bb = {y["id"]: y for y in base["actions"]}
         check("1 名单 21 个语音 / voiceGuide 不变", all(x.get("voice") == bb[x["id"]].get("voice") and x.get("voiceGuide") == bb[x["id"]].get("voiceGuide")
                                                     for x in cat["actions"] if x["id"] in acts["renderOrder"]))
         fx = {x["id"] for x in acts["actions"] if x["kind"] == "fixed"}
-        check("1 fixed 9 个配方指向 vision-fix-r1、toonOnly 12 个配方与 rhythm 不变",
+        check("1 fixed 9 个配方指向 vision-fix-r1、换片 toonOnly 11 个配方与 rhythm 不变",
               all((x["recipe"]["path"].startswith("catalog/production/vision-fix-r1/recipes/") if x["id"] in fx
                    else (x["recipe"] == bb[x["id"]]["recipe"] and x["rhythm"] == bb[x["id"]]["rhythm"]))
-                  for x in cat["actions"] if x["id"] in acts["renderOrder"]) and len(fx) == 9 and len(acts["renderOrder"]) - len(fx) == 12)
+                  for x in cat["actions"] if x["id"] in repl) and len(fx) == 9 and len(repl) - len(fx) == 11)
         check("1 fixed 的 rhythm 键集合不变（不新增 coverFrame）", all(set(x["rhythm"]) == set(bb[x["id"]]["rhythm"]) for x in cat["actions"] if x["id"] in fx))
         check("1 plan 无渠道指针", not any(e["objectKey"].startswith("pack/channels/") for e in plan))
         check("1 channels 只有 dev", sorted(os.listdir(os.path.join(out, "channels"))) == ["dev.json", "dev.rollback.json"])
@@ -164,11 +175,11 @@ def main():
               {k: v for k, v in d0.items() if k not in ("pack", "catalog", "catalog_sha256", "catalog_bytes", "published_at")} and dv["pack"] == "r2-v25"
               and dv.get("plans") == d0.get("plans") and d0.get("plans") and dv.get("min_sdk") == d0.get("min_sdk")
               and dv["catalog_sha256"] == sha(os.path.join(out, "catalog.json")) and dv["catalog_bytes"] == os.path.getsize(os.path.join(out, "catalog.json")))
-        check("1 名单 21 个成片都是 r2-v25 新键", all(f["path"].startswith(f"media/{x['id']}/r2-v25/") for x in cat["actions"] if x["id"] in acts["renderOrder"] for f in x["files"].values()))
+        check("1 换片 20 个成片都是 r2-v25 新键", all(f["path"].startswith(f"media/{x['id']}/r2-v25/") for x in cat["actions"] if x["id"] in repl for f in x["files"].values()))
         check("1 出处：toonOnly renderCommit = 归档源、toon = d5df52f", all(x["source"]["renderCommit"] == next(y for y in acts["actions"] if y["id"] == x["id"])["source"]
-              and x["source"]["toon"]["commit"] == acts["render"] for x in cat["actions"] if x["id"] in acts["renderOrder"]))
+              and x["source"]["toon"]["commit"] == acts["render"] for x in cat["actions"] if x["id"] in repl))
         rc2, j2 = run(V, "local", os.path.join(out, "catalog.json"), "--media-root", os.path.join(r, "media"))
-        check("2 verify local", rc2 == 0 and j2.get("ok") and j2.get("checked") == 63, j2)
+        check("2 verify local", rc2 == 0 and j2.get("ok") and j2.get("checked") == 60, j2)
         rc3, j3 = run(V, "--dry-run", os.path.join(out, "catalog.json"))
         check("2 verify --dry-run", rc3 == 0 and j3.get("ok"), j3)
         vid = os.path.join(r, "media", "media", acts["renderOrder"][0], "r2-v25", f"{acts['renderOrder'][0]}.rgb-alpha.mp4")
@@ -180,7 +191,12 @@ def main():
         json.dump(c2, open(bad, "w", encoding="utf-8"), ensure_ascii=False)
         rc5, j5 = run(V, "--dry-run", bad)
         check("3 未改动作被改 → verify 失败", rc5 != 0, j5)
-        c3 = json.loads(json.dumps(cat)); k = next(n for n, x in enumerate(c3["actions"]) if x["id"] in acts["renderOrder"])
+        c4 = json.loads(json.dumps(cat)); k = next(n for n, x in enumerate(c4["actions"]) if x["id"] == "h-good-morning")
+        c4["actions"][k]["files"]["cover"]["sha256"] = "0" * 64; bad3 = os.path.join(r, "bad-catalog3.json")
+        json.dump(c4, open(bad3, "w", encoding="utf-8"), ensure_ascii=False)
+        rc9, j9 = run(V, "--dry-run", bad3)
+        check("3 沿用动作的目录条目被改 → verify 失败", rc9 != 0, j9)
+        c3 = json.loads(json.dumps(cat)); k = next(n for n, x in enumerate(c3["actions"]) if x["id"] in repl)
         c3["actions"][k]["voice"]["files"][0]["text"] += "x"; bad2 = os.path.join(r, "bad-catalog2.json")
         json.dump(c3, open(bad2, "w", encoding="utf-8"), ensure_ascii=False)
         rc6, j6 = run(V, "--dry-run", bad2)
@@ -217,6 +233,73 @@ def main():
     neg("渲染器不是名单渲染器", mf(x0["id"]), edit(lambda m: m["v5"].update({"entry": "tools/v5/render-masters-v5-cf1.mjs"})))
     neg("toonOnly 时长变了", mf(x9["id"]), edit(lambda m: m.update({"durationSeconds": m["durationSeconds"] + 1})))
     neg("母帧配方不是名单配方", mf(x0["id"]), edit(lambda m: m["recipe"].update({"sha256": "0" * 64})))
+    # ---- 1b 沿用：导出目录里 h-good-morning 的 r2-v25 文件与 r2-v24 不同 → 拒绝；母帧 toon 不对 → 拒绝
+    unch_ids = {u["id"] for u in acts["unchanged"]}
+    gm = "h-good-morning"; gd = os.path.join(r, "media", "media", gm, B.PACK)
+    os.makedirs(gd, exist_ok=True); gv = os.path.join(gd, f"{gm}.rgb-alpha.mp4")
+    try:
+        ff("-f", "lavfi", "-i", "color=c=0x102030:s=720x1440:d=0.1:r=30", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-frames:v", "2", gv)
+        rc, jx = run(*(args[:2] + [os.path.join(r, "neg-unchanged-differs")] + args[3:]))
+        check("1b 沿用动作导出与 r2-v24 不同 → 构建拒绝", rc != 0, jx)
+    finally:
+        shutil.rmtree(gd, ignore_errors=True)
+    neg("沿用动作母帧 toon-r6 不是 d5df52f", mf(gm), edit(lambda m: m["rendererSha256"].update({TOON: old_shas[0]})))
+    # check_unchanged 单测：三个文件与旧片逐字节相同 → 通过
+    class NS: pass
+    ua = NS(); ua.render_root = rend; ua.media_root = os.path.join(r, "unit-media")
+    um = next(u for u in acts["unchanged"] if u["id"] == gm); xg = next(x for x in acts["actions"] if x["id"] == gm)
+    fake_old = json.loads(json.dumps(next(y for y in json.load(open(os.path.join(HERE, "base-r2-v24", "catalog.json"), encoding="utf-8"))["actions"] if y["id"] == gm)))
+    ud = os.path.join(ua.media_root, "media", gm, B.PACK); os.makedirs(ud, exist_ok=True)
+    for kind, suf in B.KINDS.items():
+        fp = os.path.join(ud, f"{gm}.{suf}"); open(fp, "wb").write(b"same-bytes-" + kind.encode())
+        fake_old["files"][kind].update({"sha256": sha(fp), "bytes": os.path.getsize(fp)})
+    um2 = json.loads(json.dumps(um)); um2["r2v24"]["files"] = {k: {"path": f["path"], "bytes": f["bytes"], "sha256": f["sha256"]} for k, f in fake_old["files"].items()}
+    tok = gitbytes.eol_shas(gitbytes.blob(TOON, acts["render"]))
+    pr_u, nt_u = B.check_unchanged(gm, um2, fake_old, ua, xg, tok)
+    check("1b check_unchanged：三个文件与旧片相同 → 通过", not pr_u and any("3/3" in n for n in nt_u), {"p": pr_u, "n": nt_u})
+    open(os.path.join(ud, f"{gm}.cover.alpha.webp"), "ab").write(b"x")
+    pr_u2, _ = B.check_unchanged(gm, um2, fake_old, ua, xg, tok)
+    check("1b check_unchanged：cover 改一个字节 → 拒绝", any("cover" in p for p in pr_u2), pr_u2)
+    # same_as_prev 单测
+    check("1b same_as_prev：toonOnly cover peak=coverFrame → 放行", B.same_as_prev("cover", False, 165, 165) is None and B.same_as_prev("thumbnail", False, 150, 150) is None)
+    check("1b same_as_prev：视频 / fixed / peak≠coverFrame / 无 coverFrame → 拒绝",
+          all(B.same_as_prev(*c) for c in (("video", False, 165, 165), ("cover", True, 165, 165), ("cover", False, 166, 165), ("thumbnail", False, 10, None))))
+    # 端到端（进程内跑 build main，基线夹具换成「该片旧 cover/thumbnail/视频 SHA = 小样导出文件」的副本，其余照旧）
+    xt = next(x for x in acts["actions"] if x["kind"] == "toonOnly" and x["id"] not in unch_ids and x["id"] != "h-good-morning")
+    xf = next(x for x in acts["actions"] if x["kind"] == "fixed")
+    def inproc(name, same_kinds, who, peak_eq):
+        raw0 = gitbytes.blob(os.path.join(HERE, "base-r2-v24", "catalog.json")); c0 = json.loads(raw0)
+        ent = next(y for y in c0["actions"] if y["id"] == who["id"])
+        for k in same_kinds:
+            fp = os.path.join(r, "media", "media", who["id"], B.PACK, f"{who['id']}.{B.KINDS[k]}")
+            ent["files"][k].update({"sha256": sha(fp), "bytes": os.path.getsize(fp)})
+        raw1 = (json.dumps(c0, ensure_ascii=False, indent=1) + "\n").encode()
+        pj = os.path.join(rend, "packages", who["id"], "package.json"); bk = open(pj, "rb").read(); pk = json.loads(bk)
+        if peak_eq: pk["keyframes"]["peak"] = ent["rhythm"].get("coverFrame"); json.dump(pk, open(pj, "w"))
+        ob, osha, oargv = B.blob, B.SRC_CATALOG_SHA, sys.argv
+        B.blob = lambda p_, rev="HEAD": raw1 if p_ == os.path.join(B.SRC, "catalog.json") else ob(p_, rev)
+        B.SRC_CATALOG_SHA = hashlib.sha256(raw1).hexdigest()
+        sys.argv = ["build_r2_v25.py"] + args[1:2] + [os.path.join(r, "inproc-" + name)] + args[3:]
+        import io, contextlib
+        buf = io.StringIO(); code = 0
+        try:
+            with contextlib.redirect_stdout(buf): B.main()
+        except SystemExit as e: code = e.code or 0
+        finally:
+            B.blob, B.SRC_CATALOG_SHA, sys.argv = ob, osha, oargv; os.chdir(ROOT); open(pj, "wb").write(bk)
+        out_ = buf.getvalue().strip().splitlines()
+        try: jj = json.loads(out_[-1])
+        except Exception: jj = {"raw": out_[-3:]}
+        return code, jj
+    c_, j_ = inproc("cover-same", ("cover", "thumbnail"), xt, True)
+    check("1b 端到端：toonOnly cover/thumbnail 与旧片相同且 peak = coverFrame → 通过并记备注",
+          c_ == 0 and j_.get("ok") and j_.get("sameAsPrevFrames") == 2 and sum("旧片字节相同" in n for n in j_.get("notes", [])) == 2, j_)
+    c_, j_ = inproc("cover-same-peak-off", ("cover",), xt, False)
+    check("1b 端到端：cover 与旧片相同但 peak ≠ coverFrame → 构建拒绝", c_ != 0, j_)
+    c_, j_ = inproc("video-same", ("video",), xt, True)
+    check("1b 端到端：toonOnly 视频与旧片相同 → 构建拒绝", c_ != 0, j_)
+    c_, j_ = inproc("fixed-cover-same", ("cover",), xf, True)
+    check("1b 端到端：fixed 的 cover 与旧片相同 → 构建拒绝", c_ != 0, j_)
     res = {"ok": not failed, "passed": passed, "failed": failed, "dir": r}
     if not a.keep: shutil.rmtree(r, ignore_errors=True)
     print(json.dumps(res, ensure_ascii=False))

@@ -89,7 +89,7 @@ python $PT prepare --out $V --pack-dir $P --work-dir $W
 ```
 退出码必须 0，最后一行 `"ok": true`。它核对：
 1. 线上 dev = `$P\channels\dev.json` 原字节（pack r2-v25，SHA = `$P\report.json` 的 `pointerFile.sha256`）；`$P` 的 dev 指针、report、catalog.json 三处 SHA / 字节数一致。
-2. 线上 `pack/r2-v25/catalog.json` 能读、SHA-256 与字节数 = dev 指针；用 `verify_vfx_media.py` 同一套结构核对（285 个、264 个与 r2-v24 逐字节相同、21 个都是 r2-v25 新键、语音不变）通过；`pack/r2-v25/catalog/catalog.json` 能读、SHA = report。
+2. 线上 `pack/r2-v25/catalog.json` 能读、SHA-256 与字节数 = dev 指针；用 `verify_vfx_media.py` 同一套结构核对（285 个、265 个与 r2-v24 逐字节相同（含沿用的 h-good-morning）、换片 20 个都是 r2-v25 新键、语音不变）通过；`pack/r2-v25/catalog/catalog.json` 能读、SHA = report。
 3. 线上 beta、stable 仍是 r2-v23 原字节（SHA `607fe216…`，= 夹具 blob）。
 4. `$W\pointer-rollback.json` = r2-v24 原字节（SHA `90a04001…`）。
 
@@ -125,7 +125,7 @@ foreach ($s in '0.8.0','1.0.1','1.0.2','1.0.3') {
 python $PT preflight beta --out $V --log "$V\preflight\beta-0.8.0.log" "$V\preflight\beta-1.0.1.log" "$V\preflight\beta-1.0.2.log" "$V\preflight\beta-1.0.3.log"
 ```
    判定（脚本逐版核）：`VFX_PREFLIGHT` 行 `sdk` 依次 = 0.8.0 / 1.0.1 / 1.0.2 / 1.0.3、`channel` = `beta`、`mode` = `online`、`outcome` = `updated`、`localPack` = `r2-v24`、`pack` = `r2-v25`、
-   `catalogSha256` = 新目录、`actions` 285、`untouchedFieldDiff` 0、`otherFieldDiff` 0、`changedMediaFiles` 63、`badMediaFiles` 0、`missingClips` 0、`textMismatch` 0、`guideSentences` 576、`problems` []、
+   `catalogSha256` = 新目录、`actions` 285、`untouchedFieldDiff` 0、`otherFieldDiff` 0、`changedMediaFiles` 60、`badMediaFiles` 0、`missingClips` 0、`textMismatch` 0、`guideSentences` 576、`problems` []、
    日志有 `All tests passed`、`FLUTTER_EXIT 0`。
    - `0`：beta 完成，进 E。
    - `3`：任一版任一项不过 → **按 R 节回滚 beta，然后停**（不切 stable）。

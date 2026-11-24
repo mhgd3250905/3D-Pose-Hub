@@ -4,7 +4,7 @@
 
   # 干跑：只做目录结构核对（不读成片、不联网），干跑目录用 catalog.draft.json：
   python tools/vision-fix-r1/publish/verify_vfx_media.py --dry-run <out>/catalog.draft.json
-  # 上传前，本地文件（63 个成片）字节数与 SHA-256 对目录：
+  # 上传前，本地文件（60 个成片）字节数与 SHA-256 对目录：
   python tools/vision-fix-r1/publish/verify_vfx_media.py local  <out>/catalog.json --media-root <导出目录>
   # 上传前，确认要上传的对象键在线上都还不存在（只追加，不覆盖）；同目录 report.json 必须有 build --release 写的放行记录（D′ 停顿点），没有就拒绝：
   python tools/vision-fix-r1/publish/verify_vfx_media.py absent <out>/catalog.json --plan <out>/plan.json
@@ -17,7 +17,8 @@
   python tools/vision-fix-r1/publish/verify_vfx_media.py channels <out>/catalog.json --before <切之前存的 channels-before.json>
 串行、每个间隔 0.2 秒；HTTP 429/5xx、网络错误、以及读正文时的 IncompleteRead / 连接被重置 / 超时 / 字节数与 Content-Length 不符，
 都按同一规则退避 2/4/8/16/32/60 秒重试（同 r2-v24）。
-每种模式都先做结构核对：pack = r2-v25、285 个动作、不在名单的 264 个与 r2-v24 基线逐字节相同、名单 21 个的成片都是 r2-v25 新键、
+每种模式都先做结构核对：pack = r2-v25、285 个动作、不在换片名单的 265 个（含 unchanged 沿用的 h-good-morning）与 r2-v24 基线逐字节相同、
+换片名单（actions-vfx.json replaceOrder = renderOrder 去掉 unchanged）20 个的成片都是 r2-v25 新键、
 语音与 voiceGuide 不变（本次没有文字改动）、voiceCommon 不变。
 最后一行打印 JSON：{"ok","mode","checked","failed","problemCount","problems":[前 30 条]}。全部通过退出码 0，否则 1。
 """
@@ -68,7 +69,9 @@ def fetch(url, method="GET"):
 def structure(c, problems):
     base = json.load(open(BASE, encoding="utf-8"))
     acts = json.load(open(os.path.join(HERE, "actions-vfx.json"), encoding="utf-8"))
-    plan = set(acts["renderOrder"])
+    unchanged = {u["id"] for u in acts.get("unchanged", [])}
+    plan = {i for i in acts["renderOrder"] if i not in unchanged}
+    if acts.get("replaceOrder") != [i for i in acts["renderOrder"] if i not in unchanged]: problems.append("actions-vfx.json replaceOrder ≠ renderOrder 去掉 unchanged")
     if c.get("pack") != PACK: problems.append(f"catalog pack {c.get('pack')} ≠ {PACK}")
     if c.get("previousPack") != PREV: problems.append(f"previousPack {c.get('previousPack')} ≠ {PREV}")
     xs = c.get("actions") or []

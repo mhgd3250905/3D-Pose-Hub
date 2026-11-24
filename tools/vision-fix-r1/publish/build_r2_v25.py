@@ -2,14 +2,20 @@
 """vision-fix-r1 正式发布：r2-v24 → r2-v25（hark-sk 2026-11-24 17:29 派单：只做准备；正式出片、上传、发 pack、切 dev 都等开哥批准、hark-sk 派卡）。
 照抄 tools/legacy-fix-r2/publish/build_r2_v24.py（codex/legacy-fix-r2-publish c3ca6145，r2-v23 → r2-v24）的做法与核对，换成 vision-fix-r1 名单。
 
-r2-v25 = 线上 r2-v24（285 个动作；2026-11-24 dev 指向它、beta/stable 仍 r2-v23）原样，只换 tools/vision-fix-r1/publish/actions-vfx.json 的 21 个动作：
-  - 21 个：files.video/cover/thumbnail 换成本次成片（成片包 = 名单里每个动作自己的渲染源 + 渲染器 + 参数，toon-r6 = d5df52f），
+r2-v25 = 线上 r2-v24（285 个动作；2026-11-24 dev 指向它、beta/stable 仍 r2-v23）原样，只换 tools/vision-fix-r1/publish/actions-vfx.json 的 replaceOrder 20 个动作
+（renderOrder 21 个都渲染 / 收包 / 导出过；其中 unchanged 1 个 h-good-morning 新渲染与 r2-v24 逐字节相同，改判沿用，见下）：
+  - 20 个：files.video/cover/thumbnail 换成本次成片（成片包 = 名单里每个动作自己的渲染源 + 渲染器 + 参数，toon-r6 = d5df52f），
     新对象键 media/<id>/r2-v25/<id>.{rgb-alpha.mp4,cover.alpha.webp,thumbnail.alpha.webp}（只追加，不覆盖旧片）；随之改媒体出处字段 source / mediaRevision / revision / repairReason。
   - fixed 9 个另改：recipe（指向 catalog/production/vision-fix-r1/recipes）、sourceRevision、latestOverrides、rhythm（fps/帧数/时长取新母帧；
     coverFrame 只在 r2-v24 本来有这个键时更新为新成片包 peak）、trainingSemantics.evidence 里的配方条目。
   - toonOnly 12 个配方不变（= r2-v24 同一配方），rhythm 必须与 r2-v24 相同（只换 toon-r6 描边，不改动作）。
   - 没有文字改动：目录文字、voiceGuide、语音一律原样（voice_vfx.py 核对）。
-  - 其余 264 个动作、voiceCommon、taxonomy、状态标志逐字节不变（脚本逐个核对）。
+  - 其余 265 个动作（含 unchanged 的 h-good-morning）、voiceCommon、taxonomy、状态标志逐字节不变（脚本逐个核对）。
+  - unchanged（沿用）：目录条目 = r2-v24 原样，不进 plan.json、不上传。定稿时仍核：$R 里它的母帧是名单渲染器 / 配方 / d5df52f toon-r6（= 已审样片那次运行），
+    导出目录 r2-v25 键下若有它的三个文件，必须与 r2-v24 旧片逐字节相同（不同 = 这片其实变了，拒绝）；没有就记一条备注。
+  - 首帧（cover / thumbnail）与旧片逐字节相同：只对 toonOnly、且成片包 peak = r2-v24 rhythm.coverFrame（同一帧）时放行并记备注
+    （依据：只换 toon-r6 描边、配方与动作不变，cover/thumbnail 只取 peak 这一帧，08-library.csv 显示该帧不在命中区间或命中但不改像素）；
+    视频与旧片相同、fixed 的任何文件与旧片相同，一律拒绝。
   - 只生成 channels/dev.json（= 线上 dev 指针原样，只换 pack/catalog/catalog_sha256/catalog_bytes/published_at；min_sdk、plans 原样）
     和 channels/dev.rollback.json（= 线上 dev 指针原字节 = r2-v24，回滚用）。不生成 beta/stable。plan.json 里没有任何 pack/channels/ 键。
 
@@ -18,7 +24,7 @@ r2-v25 = 线上 r2-v24（285 个动作；2026-11-24 dev 指向它、beta/stable 
   # 定稿（渲染机；D′ 停顿点：hark-sk 在话题里回复放行后才跑，--release 必填）：
   python tools/vision-fix-r1/publish/build_r2_v25.py --out F:/PoseHub-v3/app-pack/r2-v25 --source-commit <40 位> \
       --render-root <成片包目录 $R> --media-root F:/PoseHub-v3/app-pack/r2-v25 --release "<hark-sk 放行回复的时间与原文>"
-定稿写 catalog.json、catalog/catalog.json、report.json、media-receipts.json、plan.json（上传清单：63 个成片 + 最后 4 个目录文件）、
+定稿写 catalog.json、catalog/catalog.json、report.json、media-receipts.json、plan.json（上传清单：60 个成片 + 最后 4 个目录文件）、
 channels/dev.json、channels/dev.rollback.json。有问题列出并拒绝写目录（退出码 1）。最后一行打印 JSON（ok、problemCount 等）。
 """
 import argparse, copy, hashlib, json, os, subprocess, sys
@@ -111,6 +117,48 @@ def cf_ok(got, want):
     return isinstance(got, dict) and got.get("version") == want["version"] and got.get("patchSha256") == want["patchSha256"]
 
 
+def same_as_prev(kind, is_fixed, peak, cover_frame):
+    """新成片与 r2-v24 旧片逐字节相同时的判定：返回 None = 放行（记备注），否则返回问题原因。
+    只放行 toonOnly 的 cover / thumbnail，且成片包 peak（cover/thumbnail 取帧）= r2-v24 rhythm.coverFrame：同一配方同一帧，
+    只换 toon-r6 描边而这一帧像素不受影响时，导出器对同一帧像素出同样字节。视频必须变（toonOnly 渲染本来就是为了改描边）。"""
+    if kind == "video": return "视频"
+    if is_fixed: return "fixed 动作（新配方）"
+    if cover_frame is None or peak is None: return "没有 coverFrame / peak，无法确认是同一帧"
+    if peak != cover_frame: return f"成片包 peak {peak} ≠ {PREV} coverFrame {cover_frame}（不是同一帧）"
+    return None
+
+
+def check_unchanged(i, u, old, a, ent_a, TOON_OK):
+    """改判沿用的动作：目录条目不动；核 $R 母帧 = 已审样片那次运行，导出目录里若有 r2-v25 文件必须与 r2-v24 逐字节相同。返回 (problems, notes)。"""
+    pr, nt = [], []
+    for k, f in old["files"].items():
+        w = u["r2v24"]["files"].get(k) or {}
+        if (f["path"], f["bytes"], f["sha256"]) != (w.get("path"), w.get("bytes"), w.get("sha256")): pr.append(f"{i}: 名单 unchanged 记录的 {PREV} {k} 与基线目录不同")
+    if old["source"].get("renderCommit") != u["r2v24"]["renderCommit"] or old.get("mediaRevision") != u["r2v24"]["mediaRevision"]:
+        pr.append(f"{i}: 名单 unchanged 记录的 {PREV} 出处与基线目录不同")
+    if a.render_root:
+        mp = os.path.join(a.render_root, "masters", i, "layer-manifest.json")
+        if not os.path.isfile(mp): pr.append(f"{i}（沿用）: 缺 $R 母帧 masters/{i}/layer-manifest.json（应是 D 步收进的已审样片）")
+        else:
+            m = jl(mp)
+            if (m.get("rendererSha256") or {}).get(TOON) not in TOON_OK: pr.append(f"{i}（沿用）: 母帧 toon-r6 不是 d5df52f 版本")
+            if (m.get("recipe") or {}).get("sha256") != ent_a["recipeSha256"] or (m.get("recipe") or {}).get("path") != ent_a["recipe"]: pr.append(f"{i}（沿用）: 母帧配方不是名单配方")
+            if (m.get("v5") or {}).get("entry") != ent_a["renderer"]: pr.append(f"{i}（沿用）: 母帧渲染器不是名单渲染器")
+            if m.get("complete") is not True or m.get("loopFrames") != ent_a["frames"]: pr.append(f"{i}（沿用）: 母帧不完整或帧数不符")
+            if not cf_ok((m.get("v5") or {}).get("crotchFix"), ent_a["crotchFix"]): pr.append(f"{i}（沿用）: 母帧裆部补丁与名单不同")
+    if a.media_root:
+        seen = []
+        for kind, suffix in KINDS.items():
+            fp = os.path.join(a.media_root, f"media/{i}/{PACK}/{i}.{suffix}")
+            if not os.path.isfile(fp): continue
+            h, n = sha_file(fp); o = old["files"][kind]
+            if (h, n) != (o["sha256"], o["bytes"]): pr.append(f"{i}（沿用）: 导出的 {PACK} {kind} 与 {PREV} 旧片不同（{h[:12]} ≠ {o['sha256'][:12]}），这片其实变了，不能沿用")
+            else: seen.append(kind)
+        nt.append(f"{i}: 沿用 {PREV}（不换片、不上传）；导出目录里 {PACK} 键 {len(seen)}/3 个文件存在且与 {PREV} 逐字节相同" +
+                  ("" if len(seen) == 3 else "（其余没导出，不影响）") + "；这些文件不进 plan.json")
+    return pr, nt
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True); ap.add_argument("--source-commit", required=True)
@@ -136,22 +184,34 @@ def main():
     cat, sem, dev0 = json.loads(raw), json.loads(sraw), json.loads(devraw)
     before, sem_before = copy.deepcopy(cat), copy.deepcopy(sem)
     md = cat["mediaDistribution"]; base, prefix = md["baseUrl"], md["objectKeyPrefix"]
-    fixed = {x["id"]: x for x in plan_a["actions"] if x["kind"] == "fixed"}; cfo = {x["id"]: x for x in plan_a["actions"] if x["kind"] == "toonOnly"}
+    allp = {x["id"]: x for x in plan_a["actions"]}
+    unchanged = {u["id"]: u for u in plan_a.get("unchanged", [])}
+    fixed = {x["id"]: x for x in plan_a["actions"] if x["kind"] == "fixed" and x["id"] not in unchanged}
+    cfo = {x["id"]: x for x in plan_a["actions"] if x["kind"] == "toonOnly" and x["id"] not in unchanged}
     problems, notes, receipts, plan = [], [], [], []
-    stat = {"actions": 0, "fixed": 0, "toonOnly": 0, "mediaFiles": 0, "mediaBytes": 0, "pendingExport": 0, "untouched": 0}
+    stat = {"actions": 0, "fixed": 0, "toonOnly": 0, "mediaFiles": 0, "mediaBytes": 0, "pendingExport": 0, "untouched": 0, "unchanged": 0, "sameAsPrevFrames": 0}
     ids = [x["id"] for x in cat["actions"]]
     if len(ids) != N_ACTIONS or len(set(ids)) != N_ACTIONS: problems.append(f"{PREV} 动作数 {len(ids)} ≠ {N_ACTIONS}")
     pids = set(fixed) | set(cfo)
-    if len(pids) != N_PLAN or len(fixed) + len(cfo) != N_PLAN: problems.append(f"名单 {len(pids)} 个（应 {N_PLAN}，fixed 与 toonOnly 不重叠）")
+    if len(allp) != N_PLAN or sorted(plan_a["renderOrder"]) != sorted(allp): problems.append(f"渲染名单 {len(allp)} 个 / renderOrder 与 actions 不同（应 {N_PLAN}）")
+    if set(unchanged) - set(allp): problems.append(f"unchanged 里有不在名单的动作 {sorted(set(unchanged) - set(allp))}")
+    for i in unchanged:
+        if allp.get(i, {}).get("kind") != "toonOnly": problems.append(f"{i}: 只有 toonOnly 能改判沿用")
+    if len(pids) + len(unchanged) != N_PLAN: problems.append(f"换片 {len(pids)} + 沿用 {len(unchanged)} ≠ {N_PLAN}")
+    if plan_a.get("replaceOrder") != [i for i in plan_a["renderOrder"] if i not in unchanged]: problems.append("replaceOrder ≠ renderOrder 去掉 unchanged")
     if pids - set(ids): problems.append(f"名单里有 {PREV} 没有的动作 {sorted(pids - set(ids))}")
-    if sorted(plan_a["renderOrder"]) != sorted(pids): problems.append("renderOrder 与 fixed+toonOnly 不同")
     drills = {d["id"]: d for d in sem["drills"]}
     old_paths = {f["path"] for x in before["actions"] for f in list(x["files"].values()) + (x.get("voice") or {}).get("files", [])}
     old_paths |= {f["path"] for f in before["voiceCommon"]["files"]}
 
     for act in cat["actions"]:
         i = act["id"]
-        if i not in pids: stat["untouched"] += 1; continue
+        if i not in pids:
+            stat["untouched"] += 1
+            if i in unchanged:
+                pr, nt = check_unchanged(i, unchanged[i], before["actions"][ids.index(i)], a, allp[i], TOON_OK)
+                problems += pr; notes += nt; stat["unchanged"] += 1
+            continue
         old = before["actions"][ids.index(i)]
         is_fixed = i in fixed
         ent_a = fixed.get(i) or cfo.get(i)
@@ -171,7 +231,7 @@ def main():
             if old["source"]["spec"]["path"] != ent_a["spec"]: problems.append(f"{i}: 名单 spec {ent_a['spec']} ≠ {PREV} 目录 {old['source']['spec']['path']}")
             if old["source"].get("renderCommit") != src: problems.append(f"{i}: 渲染源 {src[:7]} ≠ {PREV} 母版 {old['source'].get('renderCommit')}")
         # ---- 正式母帧 / 成片包
-        model = None
+        model, pk = None, None
         if a.render_root:
             mp = os.path.join(a.render_root, "masters", i, "layer-manifest.json")
             pp = os.path.join(a.render_root, "packages", i, "package.json")
@@ -222,7 +282,12 @@ def main():
             if kind == "video":
                 f.update({"codec": pr.get("codec_name"), "pixelFormat": pr.get("pix_fmt")})
                 if (f["codec"], f["pixelFormat"]) != (o["codec"], o["pixelFormat"]): problems.append(f"{rel}: 编码 {f['codec']}/{f['pixelFormat']} ≠ {PREV}")
-            if h == o.get("sha256"): problems.append(f"{rel}: 与 {PREV} 旧片字节完全相同（没换成新渲染？）")
+            if h == o.get("sha256"):
+                why = same_as_prev(kind, is_fixed, ((pk or {}).get("keyframes") or {}).get("peak"), old["rhythm"].get("coverFrame"))
+                if why: problems.append(f"{rel}: 与 {PREV} 旧片字节完全相同（没换成新渲染？{why}不允许相同）")
+                else:
+                    stat["sameAsPrevFrames"] += 1
+                    notes.append(f"{rel}: 与 {PREV} 旧片字节相同（toonOnly，取帧 peak = coverFrame {old['rhythm'].get('coverFrame')}，该帧像素不受 toon-r6 改动影响；视频已换新），仍写 {PACK} 新键")
             act["files"][kind] = f
             pe = {"id": i, "kind": kind, "path": rel, "objectKey": prefix + rel, "source": fp, "contentType": CTYPE[kind], "bytes": n, "sha256": h, "inCatalog": True}
             plan.append(pe); receipts.append({k: pe[k] for k in pe if k != "source"})
@@ -292,19 +357,22 @@ def main():
     for e in plan:
         if e["path"] in old_paths: problems.append(f"上传对象与 {PREV} 已有对象重名 {e['path']}（只追加，不覆盖）")
         if not e["path"].startswith(f"media/{e['id']}/{PACK}/"): problems.append(f"{e['path']} 不是 {PACK} 新成片键")
-    if a.media_root and stat["mediaFiles"] != 3 * N_PLAN: problems.append(f"成片 {stat['mediaFiles']} ≠ {3 * N_PLAN}")
+    if a.media_root and stat["mediaFiles"] != 3 * len(pids): problems.append(f"成片 {stat['mediaFiles']} ≠ {3 * len(pids)}")
 
     # ---- 顶层
     allv = cat["voiceCommon"]["files"] + [f for x in cat["actions"] for f in (x.get("voice") or {}).get("files", [])]
     md.update({"mediaFiles": sum(len(x["files"]) for x in cat["actions"]),
                "mediaBytes": sum(f["bytes"] or 0 for x in cat["actions"] for f in x["files"].values()),
                "voiceFiles": len(allv), "voiceBytes": sum(f["bytes"] or 0 for f in allv), "version": f"posehub-app-pack-{PACK}",
-               "note": f"{PACK}：{PREV} 为基线，vision-fix-r1 换 {N_PLAN} 个动作的成片（新配方 {len(fixed)} + 只换 toon-r6 伸膝描边 {len(cfo)}；成片 media/<id>/{PACK}/），"
-                       f"文字、语音不变；其余 {N_ACTIONS - N_PLAN} 个动作、共用词原样沿用 {PREV}。只切 dev 渠道"})
+               "note": f"{PACK}：{PREV} 为基线，vision-fix-r1 换 {len(pids)} 个动作的成片（新配方 {len(fixed)} + 只换 toon-r6 伸膝描边 {len(cfo)}；成片 media/<id>/{PACK}/），"
+                       f"文字、语音不变；其余 {N_ACTIONS - len(pids)} 个动作、共用词原样沿用 {PREV}。只切 dev 渠道"})
+    rsrc = {}
+    for i in plan_a["renderOrder"]:
+        if i in pids: rsrc[allp[i]["source"][:7]] = rsrc.get(allp[i]["source"][:7], 0) + 1
     cat["sourceRuns"] = cat["sourceRuns"] + [{"batch": os.path.basename(os.path.normpath(a.render_root)) if a.render_root else "pending-render",
                                               "commit": RENDER_COMMIT, "selectedActions": stat["actions"],
-                                              "renderSources": plan_a["counts"]["sources"],
-                                              "replaces": f"{PREV} media of {N_PLAN} vision-fix-r1 actions (V5 toon, toon-r6 knee outline revision @ {RS}; {len(fixed)} vision-fix-r1 recipes + {len(cfo)} toon-only re-renders from their r2-v24 archive sources)"}]
+                                              "renderSources": rsrc,
+                                              "replaces": f"{PREV} media of {len(pids)} vision-fix-r1 actions (V5 toon, toon-r6 knee outline revision @ {RS}; {len(fixed)} vision-fix-r1 recipes + {len(cfo)} toon-only re-renders from their r2-v24 archive sources)"}]
     cat["pack"], cat["id"], cat["sourceCommit"], cat["previousPack"] = PACK, f"app-pack-{PACK}", a.source_commit, PREV
     sem["source"].update({"pack": PACK, "previousPack": PREV, "commit": a.source_commit})
     sem["generatedAt"] = a.published_at
@@ -323,9 +391,10 @@ def main():
     if cat["voiceCommon"] != before["voiceCommon"]: problems.append("voiceCommon 被改动")
 
     report = {"pack": PACK, "from": PREV, "fromCatalogSha256": SRC_CATALOG_SHA, "renderBranch": RENDER_BRANCH, "renderCommit": RENDER_COMMIT,
-              "renderSources": plan_a["counts"]["sources"], "toonSha256": TOON_SHA, "sampleQa": plan_a["sampleQa"],
+              "renderSources": rsrc, "toonSha256": TOON_SHA, "sampleQa": plan_a["sampleQa"],
               "skin": SKIN, "crotchfix": plan_a["counts"]["crotchFix"], "mediaPrefix": prefix, "catalogPrefix": f"pack/{PACK}/", "sourceCommit": a.source_commit,
-              "actions": len(cat["actions"]), "replaced": plan_a["renderOrder"], "untouched": stat["untouched"], "stats": stat,
+              "actions": len(cat["actions"]), "replaced": [i for i in plan_a["renderOrder"] if i in pids], "untouched": stat["untouched"],
+              "unchanged": [{"id": i, "from": u["from"], "reason": u["reason"]} for i, u in unchanged.items()], "stats": stat,
               "minSdk": dev0.get("min_sdk"), "notes": notes, "problems": problems,
               "channelsGenerated": ["channels/dev.json"], "betaStableUntouched": True,
               "release": None if a.draft else {"by": "hark-sk", "text": a.release.strip(), "gate": "D′ 停顿点（总览 qa/vision-fix-r1-publish）"}}
@@ -336,6 +405,7 @@ def main():
         report.update({"draft": True, "problemCount": len(problems), "catalogDraft": {"bytes": len(cb), "sha256": sha(cb)}})
         open(os.path.join(a.out, "report.json"), "wb").write(dump(report))
         print(json.dumps({"ok": not problems, "dryRun": True, "actions": len(cat["actions"]), "replaced": stat["actions"], "untouched": stat["untouched"],
+                          "unchanged": sorted(unchanged),
                           "fixed": stat["fixed"], "toonOnly": stat["toonOnly"], "stats": stat, "notes": notes, "problems": problems[:30], "problemCount": len(problems)}, ensure_ascii=False))
         sys.exit(1 if problems else 0)
     report["problemCount"] = len(problems)
@@ -366,7 +436,8 @@ def main():
         if e["objectKey"].startswith("pack/channels/"): raise SystemExit("plan.json 里出现了渠道指针（不允许；dev 指针在 G 步单独写）")
     open(os.path.join(a.out, "plan.json"), "wb").write(dump(plan))
     print(json.dumps({"ok": True, "problemCount": 0, "release": report["release"], "catalog": report["catalog"], "semantic": report["semantic"], "uploadFiles": len(plan),
-                      "mediaFiles": stat["mediaFiles"], "voiceFiles": 0, "untouched": stat["untouched"],
+                      "mediaFiles": stat["mediaFiles"], "voiceFiles": 0, "replaced": stat["actions"], "untouched": stat["untouched"],
+                      "unchanged": sorted(unchanged), "sameAsPrevFrames": stat["sameAsPrevFrames"], "notes": notes,
                       "pointer": ptr}, ensure_ascii=False))
 
 

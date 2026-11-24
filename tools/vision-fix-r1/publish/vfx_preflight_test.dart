@@ -1,4 +1,4 @@
-// r2-v25（vision-fix-r1：r2-v24 + 21 个动作换片，文字/语音不变）SDK 预检。照抄 tools/legacy-fix-r2/publish/lfx2_preflight_test.dart（r2-v24，c3ca6145），
+// r2-v25（vision-fix-r1：r2-v24 + 20 个动作换片，文字/语音不变；h-good-morning 新渲染与 r2-v24 逐字节相同，沿用）SDK 预检。照抄 tools/legacy-fix-r2/publish/lfx2_preflight_test.dart（r2-v24，c3ca6145），
 // 复制到 ugk-3d-pose-sdk 的 packages/ugk_trainer_runtime/test/ 下运行（SDK 0.8.0 / 1.0.1 / 1.0.2 / 1.0.3 四版各一遍）：
 //
 //   本地（上传前，fake http 读本地目录文件，线上指针不读不写；plans 等名单外的地址一律不给，SDK ≥1.0.2 的 plans 更新失败只记事件，不影响目录）：
@@ -10,12 +10,12 @@
 //
 // 两种模式都：把 r2-v24 注入为本地当前版 → PoseHubCatalogUpdater.checkNow() 必须 updated → 读回缓存的新目录：
 //   - pack = r2-v25（VPF_EXPECT_PACK 可改），285 个动作，顺序与 r2-v24 相同；
-//   - 不在名单的 264 个动作 raw JSON 与 r2-v24 逐字段相同（untouchedFieldDiff = 0，含媒体、语音）；
-//   - 名单 21 个：SDK 解析出的 video/cover/thumbnail 都在 media/<id>/r2-v25/ 下（changedMediaFiles = 63）；
+//   - 不在换片名单的 265 个动作（含 unchanged 的 h-good-morning）raw JSON 与 r2-v24 逐字段相同（untouchedFieldDiff = 0，含媒体、语音）；
+//   - 换片名单 20 个（actions-vfx.json renderOrder 去掉 unchanged）：SDK 解析出的 video/cover/thumbnail 都在 media/<id>/r2-v25/ 下（changedMediaFiles = 60）；
 //     除换片字段（files/source/mediaRevision/revision/repairReason）和 fixed 9 个的配方/节奏字段外与 r2-v24 相同（语音、voiceGuide、文字都不变）；
 //   - 每个动作 voiceGuide 可解析，讲解句中英都有 voice.files 且文字一致（missingClips = 0、textMismatch = 0），
 //     讲解句总数 = VPF_EXPECT_SENTENCES（默认 576 = r2-v24 原数，没有文字改动）；
-//   - 目录 + semantic catalog 用 SDK 的 fromBytes 严格校验（定义字段逐字一致）并能转成 AI catalog，21 个都在。
+//   - 目录 + semantic catalog 用 SDK 的 fromBytes 严格校验（定义字段逐字一致）并能转成 AI catalog，换片的 20 个都在。
 // 结果打印一行：VFX_PREFLIGHT {json}；不通过时测试失败。
 import 'dart:convert';
 import 'dart:io';
@@ -59,7 +59,13 @@ void main() {
       for (final x in plan['actions'] as List)
         if ((x as Map)['kind'] == 'fixed') x['id'] as String,
     };
-    final allIds = {for (final x in plan['renderOrder'] as List) x as String};
+    final unchangedIds = {
+      for (final x in (plan['unchanged'] as List? ?? const [])) (x as Map)['id'] as String,
+    };
+    final allIds = {
+      for (final x in plan['renderOrder'] as List)
+        if (!unchangedIds.contains(x)) x as String,
+    };
     final baseCatalog = await File('$baseDir/catalog.json').readAsBytes();
     final baseSemantic = await File('$baseDir/catalog/catalog.json').readAsBytes();
     final local = coach.PoseHubAppTestCatalog.fromBytes(baseCatalog, semanticCatalogBytes: baseSemantic);

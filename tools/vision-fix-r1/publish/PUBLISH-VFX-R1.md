@@ -23,12 +23,13 @@ A 步第 6 条语音核对不是 `"ok":true`、`"clips":0` 就不要往下做。
 | dev 指针 | 线上 dev 原样（r2-v24 那份），只换 `pack / catalog / catalog_sha256 / catalog_bytes / published_at` 5 个键；`min_sdk` 0.8.0、`plans` 原样保留 |
 | SDK 预检 | 0.8.0 `036b5fcdc8bbe3e7ed13e629accf2287c3004ad8`；1.0.1 `85b57fda632f1f25eb94514d44e00e214cf9f7f5`（tag `ugk_trainer-v1.0.1`）；1.0.2 `e23f3ba0eee763fa5fd00ac4b27ca177480a7d1b`（tag `ugk_trainer-v1.0.2`）；1.0.3 `473a42a6ac6f7376760428ee51513892e1c7a9d9`（「Bundle Pose-Hub r2-v24 in SDK 1.0.3」，分支 `codex/bundled-pack-r2-v24`，未打 tag、未合并；分支头 `c97e01b6` 与它同一棵树） |
 
-内容（仅供记录）：r2-v25 = 线上 r2-v24（285 个动作）原样，只换 21 个动作的成片（video `rgb-alpha.mp4` + cover + thumbnail 三个文件；SDK 的透明站姿首帧由 SDK 从视频第 0 帧抽，pack 里没有单独的首帧对象）：
+内容（仅供记录）：渲染 / 收包 / 导出 21 个动作；r2-v25 = 线上 r2-v24（285 个动作）原样，只换其中 20 个动作的成片（h-good-morning 改判沿用，见下「沿用」与附 6；video `rgb-alpha.mp4` + cover + thumbnail 三个文件；SDK 的透明站姿首帧由 SDK 从视频第 0 帧抽，pack 里没有单独的首帧对象）：
 - fixed 9 个（`catalog/production/vision-fix-r1/recipes/*`）：h-db-rdl、h-floor-nordic-hand-reset、h-kneeling-instep-stretch、h-kneeling-thread-needle、h-sumo-pry、h-supine-bilateral-leg-raise、o-stand-quad、t-chair-support-hold、t-straight-arm-side-plank-switch。换配方 / sourceRevision / latestOverrides / rhythm（帧数时长不变，coverFrame 只在原来有这个键的 5 个动作上更新为新 peak）/ evidence 配方条目 / 出处与成片。
 - toonOnly 12 个（`docs/qa/vision-fix-r1/08-library.md` 命中表）：h-chair-lat、h-dd-shoulder、h-good-morning、hip-flexors-A、obliques-A、s-seated-fold、t-lsit-tuck、t-lsit-vsit-circles、t-pike-hold、t-seated-straddle-lifts、t-straddle-hold、t-vsit。配方、rhythm 与 r2-v24 逐字相同，只换成片和出处字段。
 - 逐片配方 / 渲染源 / 渲染器 / 参数 / 帧数以 `tools/vision-fix-r1/sample-plan.json` 为准（名单 `actions-vfx.json` 由 `mk_actions_vfx.py` 从它生成，`--check` 与 produce_final 预检都核对一致）。裆部补丁：r2 17 个（cf2 `--crotchfix r2` 7、relaxed-hands 配方 r2 1、db7454d V5/V5r2 默认 r2 9；权重 SHA 都是 `d9cba301…`），无补丁 4 个（h-floor-nordic-hand-reset、h-kneeling-instep-stretch、t-chair-support-hold、t-straight-arm-side-plank-switch：渲染源 d5df52f 的 V5/V5r2 没有裆部开关，与它们在 r2-v24 里的旧片同样没有补丁）。
-- 文字、voiceGuide、语音都不变：0 段新语音（`voice_vfx.py` 核对 21 个动作 288 句）。其余 264 个动作、共用词、taxonomy、状态标志、semantic drills 逐字节不变（脚本、核对、SDK 预检三处都查）。
-- 新对象键只追加：成片 `pack/r2-v1/media/<id>/r2-v25/`（63 个）、目录 `pack/r2-v25/`（4 个文件），共 67。唯一覆盖写的对象是 J 步的 `pack/channels/dev.json`（回滚文件先存好）。
+- **沿用 1 个（`actions-vfx.json` 的 `unchanged`）：h-good-morning**。它照样在 21 个里渲染、收包、导出过，但新 toon-r6 渲染导出的 rgb-alpha / cover / thumbnail 与 r2-v24 旧片逐字节相同（2026-11-24 第一次 G 步实测），所以 r2-v25 目录里它的条目 = r2-v24 原样，不上传；build 仍核 `$R` 母帧是已审样片、`$P` 里它的 r2-v25 文件（若在）与 r2-v24 逐字节相同。换片名单 = `replaceOrder` 20 个（fixed 9 + toonOnly 11）。
+- 文字、voiceGuide、语音都不变：0 段新语音（`voice_vfx.py` 核对 21 个动作 288 句）。其余 265 个动作（含沿用的 h-good-morning）、共用词、taxonomy、状态标志、semantic drills 逐字节不变（脚本、核对、SDK 预检三处都查）。
+- 新对象键只追加：成片 `pack/r2-v1/media/<id>/r2-v25/`（60 个）、目录 `pack/r2-v25/`（4 个文件），共 64。唯一覆盖写的对象是 J 步的 `pack/channels/dev.json`（回滚文件先存好）。
 
 **D 步为什么不重渲、直接收样片运行的成片包（判断依据）**：
 1. `samples\<id>.720.mp4` 本身**不符合**发布规格：它是 light 底 720×720 H.264 预览（无 alpha）；r2-v24 成片是 720×1440 yuv420p H.264 rgb-alpha（rgb 在上、alpha 在下，x264 crf27 slow）+ 640×640 cover alpha webp + 192×192 thumbnail alpha webp。所以不能直接拿样片文件上传。
@@ -93,13 +94,13 @@ python tools/vision-fix-r1/publish/build_r2_v25.py --dry-run --out "$W\draft" --
 python tools/vision-fix-r1/publish/verify_vfx_media.py --dry-run "$W\draft\catalog.draft.json"
 ```
 四条最后一行都必须 `"ok":true`：
-- mk_actions --check：`counts` = `total 21、fixed 9、toonOnly 12、sources d5df52f 9 / db7454d 9 / 81e8ce3 3、frames 5220`。
+- mk_actions --check：`counts` = `total 21、fixed 9、toonOnly 12、sources d5df52f 9 / db7454d 9 / 81e8ce3 3、frames 5220、replaced 20、unchanged 1、replacedKinds fixed 9 / toonOnly 11`（total 等是渲染名单 21 个；换片 20 个）。
 - produce_final 干跑：`render` = `d5df52f3…`、`producer` = `545c2de8…`、`sampleQa` = `25925ce7…`、`total` 21、`kinds` = `fixed 9，toonOnly 12`、
   `renderers` = `render-masters-v5-cf2.mjs 7，render-masters-v5.mjs 11，render-masters-v5-relaxed-hands-r1.mjs 1，flare2-moves-r3/v5/render-masters-v5r2.mjs 2`、
   `crotchFix` = `r2/cli 7，None/absent 4，r2/recipe 1，r2/default 9`、`mode` = `adopt-sample-run`、`qaBranch` = `qa/vision-fix-r1-publish`、`pythonDeps` true、`problems` []。
   预检核：名单 = sample-plan.json（SHA `5f40468a…`）；渲染源提交都在本地；每个配方在渲染源里的 blob SHA = 名单；toon-r6 SHA；名单样片 SHA = 25925ce7 qa.json；样片总览 SHA。
-- build 干跑：`replaced` 21、`untouched` 264、`fixed` 9、`toonOnly` 12、`problemCount` 0、`stats.pendingExport` 63。
-- verify 干跑：`checked` 63（= 63 成片，没有新语音）。
+- build 干跑：`replaced` 20、`untouched` 265、`unchanged` ["h-good-morning"]、`fixed` 9、`toonOnly` 11、`problemCount` 0、`stats.pendingExport` 60。
+- verify 干跑：`checked` 60（= 60 成片，没有新语音）。
 - 所有仓库文件的 SHA 都按 git blob（`<提交>:<f>`）算，与检出行尾无关；工作区必须干净（A 步 `git status` 没有输出）。
 
 回报：四条最后一行（produce_final 的只贴 `ok`、`render`、`producer`、`sampleQa`、`total`、`kinds`、`renderers`、`crotchFix`、`mode`、`qaBranch`）。
@@ -132,6 +133,7 @@ cover 640 webp、thumbnail 192 webp、质量 80），只换输入、版本号和
   - `$P\media\<id>\r2-v25\<id>.cover.alpha.webp`
   - `$P\media\<id>\r2-v25\<id>.thumbnail.alpha.webp`
 - 已存在且非空的输出跳过（中断后原命令重跑）。x264 报 malloc/内存错误：该动作线程 1 重试一次；仍失败停下。约 5–10 分钟。
+- h-good-morning（沿用）也照常导出：它的 3 个文件留在 `$P\media\h-good-morning\r2-v25\`，**不删**；G 步 build 拿它们核「与 r2-v24 逐字节相同」，它们不进 plan.json、不上传。
 - 任一动作缺 `$R\packages\<id>\package.json` 或 `v5-toon` 成片：停下，回报缺了哪些。
 
 回报：导出文件数、耗时、失败数。
@@ -147,7 +149,9 @@ python tools/vision-fix-r1/publish/verify_vfx_media.py absent "$P\catalog.json" 
 (Get-FileHash -Algorithm SHA256 "$P\catalog.json").Hash.ToLower(); (Get-Item "$P\catalog.json").Length
 Get-Content "$P\channels\dev.json"
 ```
-- build 退出码 0，最后一行 `"ok":true`、`problemCount` 0、`release.text` = D′ 记下的放行回复、`uploadFiles` 67（= 63 成片 + 4 目录文件）、`mediaFiles` 63、`voiceFiles` 0、`untouched` 264。
+- build 退出码 0，最后一行 `"ok":true`、`problemCount` 0、`release.text` = D′ 记下的放行回复、`uploadFiles` 64（= 60 成片 + 4 目录文件）、`mediaFiles` 60、`voiceFiles` 0、`replaced` 20、`untouched` 265、`unchanged` ["h-good-morning"]、`sameAsPrevFrames` 6、
+  `notes` 7 条（h-good-morning「3/3 个文件存在且与 r2-v24 逐字节相同」1 条 + t-lsit-tuck / t-lsit-vsit-circles / t-straddle-hold 的 cover、thumbnail「与 r2-v24 旧片字节相同（toonOnly，取帧 peak = coverFrame …）」6 条）。
+  首帧放行规则：只有 toonOnly 的 cover / thumbnail、且成片包 peak = r2-v24 coverFrame 时允许与旧片字节相同（同一帧、只换描边）；视频与旧片相同、fixed 任何文件与旧片相同都拒绝。
   退出码 2 + `awaitingRelease`：没带 `--release`（$REL 为空）——停下，回到 D′。
   它逐个核母帧：complete、皮肤 v5-toon、profile v5、1080 / 30 fps、帧数 = 名单、渲染器 = 名单、母帧配方 SHA = 名单配方、toon-r6 SHA = d5df52f 版、裆部补丁版本与权重 SHA = 名单（无补丁的 4 个必须没有补丁）、toonOnly 的 fps/时长/循环帧数与 r2-v24 相同。
   不是：停下，回报 `$P\report.json` 里 `problems` 原文（前 50 条）。
@@ -156,10 +160,29 @@ Get-Content "$P\channels\dev.json"
   `$P\channels\dev.json` 的 `catalog_sha256` / `catalog_bytes`、`$P\plan.json` 里 `pack/r2-v25/catalog.json` 那一条。
   上面 `Get-FileHash` 打出的值必须与 `dev.json` 里 `catalog_sha256` 完全相同、字节数与 `catalog_bytes` 相同；不同就停下回报。
   `dev.json` 里 `min_sdk` 必须仍是 `0.8.0`、`plans` 必须与 `base-r2-v24\dev-pointer.json` 的 `plans` 逐字相同（build 已核，这里目视再看一眼）。
-- verify local 退出码 0（`checked` 63、`failed` 0）。
-- verify absent 退出码 0（`checked` 67 = 67 个对象键线上都还不存在；它也核 `$P\report.json` 里有放行记录）。不是 0：停下回报最后一行 JSON，不上传。
+- verify local 退出码 0（`checked` 60、`failed` 0）。
+- verify absent 退出码 0（`checked` 64 = 64 个对象键线上都还不存在；它也核 `$P\report.json` 里有放行记录）。不是 0：停下回报最后一行 JSON，不上传。
 
 回报：build 最后一行 JSON；两个 verify 的最后一行 JSON；Get-FileHash 值与字节数；`dev.json` 全文。
+
+## G 续跑（2026-11-24 第一次 G 步 build 退出码 1 之后）
+第一次 G 步报 9 个文件与 r2-v24 旧片逐字节相同（h-good-morning 三个；t-lsit-tuck、t-lsit-vsit-circles、t-straddle-hold 的 cover、thumbnail）。查明不是导出读了旧源（见附 6），
+分支已改：h-good-morning 改判沿用、首帧按上面规则放行。D、D′、E、F 的结果全部沿用，**不重跑 D / E、不删任何导出文件**，只换到新提交后从 G 步重来：
+```powershell
+cd E:\AII-3D\3D-Pose-Hub-worktrees\human-polish-v3-20261110
+git status --porcelain --untracked-files=no      # 必须没有输出
+git fetch origin codex/vision-fix-r1-publish
+git checkout --detach origin/codex/vision-fix-r1-publish
+git log --oneline -1                             # 应为续跑消息里写的新提交
+git merge-base --is-ancestor e02c977d HEAD; echo $LASTEXITCODE   # 必须 0
+python tools/vision-fix-r1/publish/mk_actions_vfx.py --check     # "ok":true，counts 里 replaced 20、unchanged 1
+$C = git rev-parse HEAD
+$R = "F:\PoseHub-v3\runs\2026-11-24_vision-fix-r1-final_d5df52f"
+$P = "F:\PoseHub-v3\app-pack\r2-v25"
+$W = "F:\PoseHub-v3\work\vision-fix-r1-v25-upload"
+$REL = "<D′ 记下的同一条 hark-sk 放行回复（时间 + 原文）>"
+```
+然后照上面 G 步原样跑（build → verify local → verify absent → Get-FileHash → dev.json），数字按 G 步写的新值核；之后 H、I、J 照常（H 用本提交的 `vfx_preflight_test.dart` 重新复制到四个 SDK worktree）。
 
 ## H. 本地 SDK 预检（上传前，四个 SDK 版本）
 在 ugk-3d-pose-sdk 仓库建四个临时 worktree（先 `git fetch origin --tags` 和 `git fetch origin codex/bundled-pack-r2-v24`）：
@@ -182,7 +205,7 @@ flutter test test/vfx_preflight_test.dart
 ```
 （只读本地文件，不联网、不读不写线上指针；fake http 只给 dev 指针和 r2-v25 两份目录，SDK ≥1.0.2 去拿 plans 会失败，只记在 `unrouted` / `events` 里，不影响目录结果。）
 四个都必须 `All tests passed`，且 `VFX_PREFLIGHT` 行里 `sdk` 依次 = `0.8.0` / `1.0.1` / `1.0.2` / `1.0.3`、`outcome` = `updated`、`localPack` = `r2-v24`、`pack` = `r2-v25`、
-`actions` = 285、`untouchedFieldDiff` = 0、`otherFieldDiff` = 0、`changedMediaFiles` = 63、`badMediaFiles` = 0、`missingClips` = 0、`textMismatch` = 0、`guideSentences` = 576、`problems` = []。
+`actions` = 285、`untouchedFieldDiff` = 0、`otherFieldDiff` = 0、`changedMediaFiles` = 60、`badMediaFiles` = 0、`missingClips` = 0、`textMismatch` = 0、`guideSentences` = 576、`problems` = []。
 SDK 0.8.0 和 1.0.1 的 `events` 只有 `pack.updated`、`unrouted` 为空；本地模式下 SDK 1.0.2 / 1.0.3 的 `events` 会多一条 `plans.update_failed`、`unrouted` = plans 地址，属正常
 （沙箱 2026-11-24 用 test_publish 小样包实测：四版都 `All tests passed`，数字同上）。
 任一不通过：停下，原样回报 `VFX_PREFLIGHT` 整行和报错，**不上传**。临时 worktree 先留着，J 步还要用。
@@ -191,7 +214,7 @@ SDK 0.8.0 和 1.0.1 的 `events` 只有 `pack.updated`、`unrouted` 为空；本
 
 ## I. 上传（限速、可续跑、只追加；只在 D′ 放行之后）
 前提：D′ hark-sk 已放行、G 步 build 带 `--release` 且 verify absent 通过、H 步四版 SDK 都通过。缺任何一条都不上传。
-用与 r2-v18…r2-v24 相同的上传方式，按 `$P\plan.json` 的顺序逐条处理，一次一个对象，不并发（63 个成片 + 最后 4 个 `pack/r2-v25/` 目录文件，共 67）：
+用与 r2-v18…r2-v24 相同的上传方式，按 `$P\plan.json` 的顺序逐条处理，一次一个对象，不并发（60 个成片 + 最后 4 个 `pack/r2-v25/` 目录文件，共 64）：
 - 先 HEAD/GET 该 objectKey：不存在（404）→ 上传（Content-Type 用条目里的 `contentType`），再回读核验字节数和 SHA-256 与清单一致；
 - 已存在且字节数和 SHA-256 一致 → 记为通过，跳过；
 - 已存在但不一致 → 停下，原样回报该 objectKey，**不覆盖**；
@@ -205,7 +228,7 @@ SDK 0.8.0 和 1.0.1 的 `events` 只有 `pack.updated`、`unrouted` 为空；本
 ```powershell
 python tools/vision-fix-r1/publish/verify_vfx_media.py online "$P\catalog.json" --plan "$P\plan.json"
 ```
-退出码必须 0（`checked` 88 = 新上传 67 + 抽查 6 个未改动作的 18 个旧成片 + 1 个被换片动作在 r2-v24 的 3 个旧片，`failed` 0）。不是 0：停下回报最后一行 JSON，**不切指针**。
+退出码必须 0（`checked` 85 = 新上传 64 + 抽查 6 个未改动作的 18 个旧成片 + 1 个被换片动作在 r2-v24 的 3 个旧片，`failed` 0）。不是 0：停下回报最后一行 JSON，**不切指针**。
 
 回报：新上传数 / 已存在跳过数 / 总数；online verify 最后一行 JSON。
 
@@ -245,7 +268,7 @@ flutter test test/vfx_preflight_test.dart
 | D | 同一条 `produce_final.py` 重跑，已收的动作按 SHA 跳过；只差总览就 `--overview-only` |
 | D′ | 等放行；放行前不做任何后续步骤 |
 | E | 导出器原命令重跑，已存在且非空的跳过 |
-| G | build 可重跑（覆盖 `$P` 里的目录文件，不碰成片）；verify 都只读 |
+| G | build 可重跑（覆盖 `$P` 里的目录文件，不碰成片）；verify 都只读。2026-11-24 第一次 G 退出码 1（9 个文件与 r2-v24 相同）的续跑见「G 续跑」 |
 | H / J4 | 只读，可重跑 |
 | I | 原规则从头重跑：已存在且一致的跳过，不覆盖 |
 | J2 之后 | 不要重写 dev；只跑 J3 / J4 核对 |
@@ -263,7 +286,7 @@ python -B tools/vision-fix-r1/publish/produce_final.py --render --resume   # 断
 ## 附：脚本与文件（本分支 `tools/vision-fix-r1/publish/`）
 | 文件 | 作用 |
 |---|---|
-| `actions-vfx.json` | 发布名单：21 个（kind fixed/toonOnly、渲染源、渲染器、参数、帧数、配方与 SHA、spec 与 specSha256Lf、预期裆部补丁与权重 SHA、toon-r6 SHA、已审样片 SHA、r2-v24 旧值）、renderOrder、counts |
+| `actions-vfx.json` | 发布名单：渲染 21 个（renderOrder）、换片 20 个（replaceOrder）、沿用 1 个（unchanged：h-good-morning 及依据 SHA）；逐片（kind fixed/toonOnly、渲染源、渲染器、参数、帧数、配方与 SHA、spec 与 specSha256Lf、预期裆部补丁与权重 SHA、toon-r6 SHA、已审样片 SHA、r2-v24 旧值）、renderOrder、counts |
 | `mk_actions_vfx.py` | 从 sample-plan.json + base-r2-v24 + 样片 QA + r2-v24 发布名单生成名单；`--check` 核对与当前提交一致 |
 | `produce_final.py` | D 步：收已审样片成片包进 `$R` + 总览推 `qa/vision-fix-r1-publish`；`--overview-only`；`--render`（hark-sk 要求时正式重渲）；`--dry-run` 预检 |
 | `build_r2_v25.py` | G 步生成 r2-v25 目录、plan.json、channels/dev.json + dev.rollback.json；逐字段核对；定稿必须 `--release`（没有 → 退出码 2、不写文件） |
@@ -280,4 +303,11 @@ python -B tools/vision-fix-r1/publish/produce_final.py --render --resume   # 断
 2. D 步复用已审样片运行的成片包、不重渲（判断依据见上）。若 hark-sk 坚持全部正式重渲，D 步直接跑附录 `--render`。
 3. 无裆部补丁的 4 个（h-floor-nordic-hand-reset、h-kneeling-instep-stretch、t-chair-support-hold、t-straight-arm-side-plank-switch）在 r2-v24 里也没有补丁；其余 17 个与 r2-v24 一样是 crotchfix-v5-r2（权重 SHA `d9cba301…`）。
 4. fixed 9 个里 4 个在 r2-v24 目录 rhythm 没有 `coverFrame`（h-floor-nordic-hand-reset、h-kneeling-instep-stretch、h-kneeling-thread-needle、h-supine-bilateral-leg-raise），build 不新增这个键；其余 5 个更新为新成片包 peak。
-5. SDK 1.0.3 没有 tag：用 `473a42a6`（版本号提交，分支 `codex/bundled-pack-r2-v24`，未合并；分支头 `c97e01b6` 同一棵树）。
+6. **h-good-morning 沿用 + 三片首帧与旧片相同的依据（2026-11-24 查）**：
+   - 渲染：r2-v24 这 4 片的母版都用旧 toon-r6（db7454de / 81e8ce3 里的 blob `84dd65b5`，SHA-256 `21ce3541…`）；本轮样片母帧 toon-r6 = d5df52f 版（blob `e8f16a56`，SHA-256 `0217d8d9…`），D 步收包时逐片核过（adopted：h-good-morning 尝试 `d89e65db0983`，light `32f48c4b…` = 25925ce7 qa.json）。所以导出器拿到的是新渲染，不是旧片。
+   - toon-r6 改动只在「伸直的腿贴近上身」时按顶点收窄裤膝描边（倍率 1 − 膝带×伸膝×贴近×朝内），其余顶点倍率恰为 1、像素不变。08 全库扫描（`docs/qa/vision-fix-r1/08-library.csv`）：
+     h-good-morning 命中 42 帧（左 59–78 / 179–198、右 58–78 / 178–198），08-collateral f72 实拍 50 个命中顶点、0 像素变化 → 整片像素不变，导出三个文件与 r2-v24 逐字节相同；
+     t-lsit-tuck 命中只有 f71 / 94 / 161 / 184，t-lsit-vsit-circles 命中 f76–113 / 187–224 → 视频有变化帧、但 cover/thumbnail 取的 peak（= r2-v24 coverFrame 165 / 150，compose.py 与 peaks.json 三个渲染源同一 blob，peak 不变）不在命中帧，像素不变；
+     t-straddle-hold 全片命中，但 08-collateral f120 只差 1 个抗锯齿像素，peak f150 导出到 640 / 192 webp 后字节相同。
+   - 结论：上线像素就是审过的样片像素；h-good-morning 不换片（换了也是同样的字节，只多一个对象键）。
+7. SDK 1.0.3 没有 tag：用 `473a42a6`（版本号提交，分支 `codex/bundled-pack-r2-v24`，未合并；分支头 `c97e01b6` 同一棵树）。

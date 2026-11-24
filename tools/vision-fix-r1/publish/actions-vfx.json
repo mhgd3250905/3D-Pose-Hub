@@ -1,6 +1,6 @@
 {
  "format": "pose-hub-vision-fix-r1-publish-actions@1",
- "note": "vision-fix-r1 正式发布（r2-v25）名单：r2-v24 原样，只换 21 个动作的成片（video/cover/thumbnail）。fixed 9 = vision-fix-r1 新配方；toonOnly 12 = 08 全库扫描伸膝描边命中、只换 toon-r6。逐片配方、渲染源、渲染器、参数以 tools/vision-fix-r1/sample-plan.json 为准；文字、语音、其余 264 个动作不动。",
+ "note": "vision-fix-r1 正式发布（r2-v25）名单：渲染 / 收包 / 导出 21 个（renderOrder；fixed 9 = vision-fix-r1 新配方，toonOnly 12 = 08 全库扫描伸膝描边命中、只换 toon-r6）。逐片配方、渲染源、渲染器、参数以 tools/vision-fix-r1/sample-plan.json 为准。其中 unchanged 1 个（h-good-morning）新渲染与 r2-v24 逐字节相同，改判沿用；r2-v25 = r2-v24 原样只换 replaceOrder 20 个动作的成片（video/cover/thumbnail）。文字、语音、其余 265 个动作不动。",
  "render": "d5df52f34cf57a68d21c08ec132792ce5c3c1f7f",
  "producer": "545c2de825d2ea5356a7bd172c2077bde543d732",
  "samplePlanSha256": "5f40468a0f9eaa6b44b46eb222c0b78f67001375d7ce44eceb520b7d6919e8c6",
@@ -30,6 +30,71 @@
   "t-straddle-hold",
   "t-vsit"
  ],
+ "replaceOrder": [
+  "h-db-rdl",
+  "h-floor-nordic-hand-reset",
+  "h-kneeling-instep-stretch",
+  "h-kneeling-thread-needle",
+  "h-sumo-pry",
+  "h-supine-bilateral-leg-raise",
+  "o-stand-quad",
+  "t-chair-support-hold",
+  "t-straight-arm-side-plank-switch",
+  "h-chair-lat",
+  "h-dd-shoulder",
+  "hip-flexors-A",
+  "obliques-A",
+  "s-seated-fold",
+  "t-lsit-tuck",
+  "t-lsit-vsit-circles",
+  "t-pike-hold",
+  "t-seated-straddle-lifts",
+  "t-straddle-hold",
+  "t-vsit"
+ ],
+ "unchanged": [
+  {
+   "id": "h-good-morning",
+   "from": "toonOnly",
+   "reason": "toon-r6 d5df52f 伸膝描边修订对这片没有像素影响：已审样片（新 toon-r6 渲染）导出的 rgb-alpha / cover / thumbnail 与 r2-v24 旧片逐字节相同，所以不换片，r2-v24 目录条目逐字节沿用（线上像素 = 审过的样片像素）。",
+   "r2v24": {
+    "mediaRevision": "r2-v24",
+    "renderCommit": "db7454de2825ddf849d9cf768fe0d673c0aa0374",
+    "mediaSet": "2026-11-23_legacy-fix-r2-final_db7454d",
+    "toonSha256": "21ce35419c424318aa39a7174a10205590fa7203cc8d3ea7fdd41c7472529300",
+    "coverFrame": 69,
+    "files": {
+     "video": {
+      "path": "media/h-good-morning/r2-v24/h-good-morning.rgb-alpha.mp4",
+      "bytes": 259921,
+      "sha256": "e76f30af8293d7e63cc075de98035c299eded1103a0f35c993001f2c63b52cd0"
+     },
+     "cover": {
+      "path": "media/h-good-morning/r2-v24/h-good-morning.cover.alpha.webp",
+      "bytes": 12740,
+      "sha256": "b4376c4513eda3b12ce26f88427c60bcb69e31b53527933432ca1b4de34b2fe0"
+     },
+     "thumbnail": {
+      "path": "media/h-good-morning/r2-v24/h-good-morning.thumbnail.alpha.webp",
+      "bytes": 3296,
+      "sha256": "1e3d6d9412e653f035d39a6ae191649cea44ea2991be27b6bdc70485bcc162e3"
+     }
+    }
+   },
+   "sample": {
+    "lightSha256": "32f48c4bc584f730c4e3aa5bd9a49b6b1583e165230ce3ac3674f58dd9ea7e16",
+    "toonSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+    "qa": "25925ce7183b7878905b79dbfb3376d4f89d949f"
+   },
+   "scan": {
+    "eitherFrames": 42,
+    "leftRanges": "59-78 179-198",
+    "rightRanges": "58-78 178-198"
+   },
+   "pixelCheck": "docs/qa/vision-fix-r1/08-collateral.md：f72（命中区间内、紧挨 coverFrame 69）50 个命中顶点，修前/修后 0 像素变化，逐像素相同",
+   "exportCheck": "渲染机 E 步（2026-11-24）：$R 里已审样片成片包导出的三个文件 SHA-256 = r2v24.files；build_r2_v25 定稿时再核（r2-v25 键下有这三个文件就必须与 r2-v24 逐字节相同）"
+  }
+ ],
  "counts": {
   "total": 21,
   "fixed": 9,
@@ -51,7 +116,13 @@
    "r2/recipe": 1,
    "r2/default": 9
   },
-  "frames": 5220
+  "frames": 5220,
+  "replaced": 20,
+  "unchanged": 1,
+  "replacedKinds": {
+   "fixed": 9,
+   "toonOnly": 11
+  }
  },
  "actions": [
   {

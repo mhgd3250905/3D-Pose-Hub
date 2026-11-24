@@ -79,7 +79,7 @@ class Env:
     def log(self, name, sdk, ch, ok=True, /, **over):
         j = {"mode": "online", "channel": ch, "sdk": sdk, "localPack": "r2-v24", "outcome": "updated", "events": [], "pack": "r2-v25",
              "catalogSha256": json.loads(self.dev25)["catalog_sha256"], "catalogBytes": json.loads(self.dev25)["catalog_bytes"],
-             "aiCatalogProblems": 0, "actions": 285, "untouchedFieldDiff": 0, "otherFieldDiff": 0, "changedMediaFiles": 63, "badMediaFiles": 0,
+             "aiCatalogProblems": 0, "actions": 285, "untouchedFieldDiff": 0, "otherFieldDiff": 0, "changedMediaFiles": 60, "badMediaFiles": 0,
              "voiceGuideActions": 285, "noVoiceGuide": [], "guideSentences": 576, "missingClips": 0, "textMismatch": 0, "problems": []}
         j.update({k: v for k, v in over.items() if not k.startswith("_")})
         body = ("" if over.get("_noline") else f"VFX_PREFLIGHT {json.dumps(j, ensure_ascii=False)}\n") + \

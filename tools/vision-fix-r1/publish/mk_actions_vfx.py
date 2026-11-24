@@ -26,6 +26,16 @@ R1_PUBLISH = "69e9cd27"                                       # r2-v23 发布名
 TOON = "tools/v5/runtime/toon-r6.js"
 CF_R2 = "tools/v5/runtime/model/crotchfix-v5-r2.weights.json"
 PLAN = "tools/vision-fix-r1/sample-plan.json"
+# 渲染后改判「沿用」（2026-11-24 渲染机 G 步：E 步由已审样片成片包导出的三个文件与 r2-v24 旧片逐字节相同）。
+# 这些动作照样在 renderOrder / actions 里（D 步收包、E 步导出都按 21 个做过），但 r2-v25 目录里与 r2-v24 逐字节相同、不上传。
+UNCHANGED = {
+    "h-good-morning": {
+        "reason": "toon-r6 d5df52f 伸膝描边修订对这片没有像素影响：已审样片（新 toon-r6 渲染）导出的 rgb-alpha / cover / thumbnail 与 r2-v24 旧片逐字节相同，"
+                  "所以不换片，r2-v24 目录条目逐字节沿用（线上像素 = 审过的样片像素）。",
+        "pixelCheck": "docs/qa/vision-fix-r1/08-collateral.md：f72（命中区间内、紧挨 coverFrame 69）50 个命中顶点，修前/修后 0 像素变化，逐像素相同",
+        "exportCheck": "渲染机 E 步（2026-11-24）：$R 里已审样片成片包导出的三个文件 SHA-256 = r2v24.files；build_r2_v25 定稿时再核（r2-v25 键下有这三个文件就必须与 r2-v24 逐字节相同）",
+    },
+}
 
 
 def git(*a): return subprocess.check_output(["git", *a], cwd=ROOT)
@@ -85,18 +95,36 @@ def build():
                      "rhythm": {k: old["rhythm"].get(k) for k in ("fps", "frames", "durationSeconds", "coverFrame")}},
             "scanHitFrames": hits.get(i)})
     order = [x["id"] for x in out]
+    byid = {x["id"]: x for x in out}
+    unchanged = []
+    for i, u in UNCHANGED.items():
+        x, old, row = byid[i], base[i], next(r for r in scan if r["actionId"] == i)
+        if x["kind"] != "toonOnly": raise SystemExit(f"{i}: 只有 toonOnly 能改判沿用")
+        old_toon = sha(show(old["source"]["renderCommit"], TOON))
+        if old_toon == toon_sha: raise SystemExit(f"{i}: r2-v24 母版的 toon-r6 已是 d5df52f 版（不该出现）")
+        unchanged.append({"id": i, "from": x["kind"], "reason": u["reason"],
+                          "r2v24": {"mediaRevision": old["mediaRevision"], "renderCommit": old["source"]["renderCommit"], "mediaSet": old["source"].get("mediaSet"),
+                                    "toonSha256": old_toon, "coverFrame": old["rhythm"].get("coverFrame"),
+                                    "files": {k: {"path": f["path"], "bytes": f["bytes"], "sha256": f["sha256"]} for k, f in old["files"].items()}},
+                          "sample": {"lightSha256": x["sample"]["sha256"], "toonSha256": toon_sha, "qa": SAMPLE_QA},
+                          "scan": {"eitherFrames": int(row["eitherFrames"]), "leftRanges": row["leftRangesInclusive"], "rightRanges": row["rightRangesInclusive"]},
+                          "pixelCheck": u["pixelCheck"], "exportCheck": u["exportCheck"]})
+    replace = [i for i in order if i not in UNCHANGED]
     counts = {"total": len(out), "fixed": sum(x["kind"] == "fixed" for x in out), "toonOnly": sum(x["kind"] == "toonOnly" for x in out),
               "sources": {s[:7]: sum(x["source"] == s for x in out) for s in dict.fromkeys(x["source"] for x in out)},
               "renderers": {r: sum(x["renderer"] == r for x in out) for r in dict.fromkeys(x["renderer"] for x in out)},
               "crotchFix": {str(v): sum(str(x["crotchFix"]["version"]) + "/" + x["crotchFix"]["by"] == v for x in out)
                             for v in dict.fromkeys(str(x["crotchFix"]["version"]) + "/" + x["crotchFix"]["by"] for x in out)},
-              "frames": sum(x["frames"] for x in out)}
+              "frames": sum(x["frames"] for x in out),
+              "replaced": len(replace), "unchanged": len(unchanged),
+              "replacedKinds": {k: sum(byid[i]["kind"] == k for i in replace) for k in ("fixed", "toonOnly")}}
     return {"format": "pose-hub-vision-fix-r1-publish-actions@1",
-            "note": "vision-fix-r1 正式发布（r2-v25）名单：r2-v24 原样，只换 21 个动作的成片（video/cover/thumbnail）。fixed 9 = vision-fix-r1 新配方；"
-                    "toonOnly 12 = 08 全库扫描伸膝描边命中、只换 toon-r6。逐片配方、渲染源、渲染器、参数以 tools/vision-fix-r1/sample-plan.json 为准；"
-                    "文字、语音、其余 264 个动作不动。",
+            "note": "vision-fix-r1 正式发布（r2-v25）名单：渲染 / 收包 / 导出 21 个（renderOrder；fixed 9 = vision-fix-r1 新配方，"
+                    "toonOnly 12 = 08 全库扫描伸膝描边命中、只换 toon-r6）。逐片配方、渲染源、渲染器、参数以 tools/vision-fix-r1/sample-plan.json 为准。"
+                    "其中 unchanged 1 个（h-good-morning）新渲染与 r2-v24 逐字节相同，改判沿用；r2-v25 = r2-v24 原样只换 replaceOrder 20 个动作的成片"
+                    "（video/cover/thumbnail）。文字、语音、其余 265 个动作不动。",
             "render": BASE_RENDER, "producer": PRODUCER, "samplePlanSha256": sha(plan_raw), "sampleQa": SAMPLE_QA, "toon": TOON, "toonSha256": toon_sha,
-            "renderOrder": order, "counts": counts, "actions": out}
+            "renderOrder": order, "replaceOrder": replace, "unchanged": unchanged, "counts": counts, "actions": out}
 
 
 def main():

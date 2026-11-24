@@ -45,7 +45,7 @@ STABLE_V23_SHA = BETA_V23_SHA                                                   
 BEFORE_SHA = {"dev": DEV_V24_SHA, "beta": BETA_V23_SHA, "stable": STABLE_V23_SHA}
 SDKS = ("0.8.0", "1.0.1", "1.0.2", "1.0.3")
 EXPECT_PF = {"mode": "online", "outcome": "updated", "pack": PACK, "localPack": "r2-v24", "actions": 285, "untouchedFieldDiff": 0,
-             "otherFieldDiff": 0, "changedMediaFiles": 63, "badMediaFiles": 0, "missingClips": 0, "textMismatch": 0, "guideSentences": 576}
+             "otherFieldDiff": 0, "changedMediaFiles": 60, "badMediaFiles": 0, "missingClips": 0, "textMismatch": 0, "guideSentences": 576}
 
 
 def sha(b): return hashlib.sha256(b).hexdigest()
