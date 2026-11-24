@@ -38,3 +38,15 @@ def blob(p, rev="HEAD"):
 
 def blob_sha(p, rev="HEAD"):
     return hashlib.sha256(blob(p, rev)).hexdigest()
+
+
+def eol_shas(b):
+    """同一份文本在 LF / CRLF 两种检出下的工作区 SHA-256（集合）。
+
+    渲染器把工作区里 toon-r6.js 的字节 SHA 写进母帧 rendererSha256；`* text=auto` 的仓库在 Windows（core.eol=native）检出后是 CRLF。
+    样片调度对渲染源 = 渲染内容提交（d5df52f）的那 9 片不改写 toon-r6（直接用检出的 CRLF 文件），对其他渲染源才写入 LF 原字节，
+    所以同一个 blob 会记下两种 SHA。只有 blob 本身不含 \r 时才接受 CRLF 版：那时 CRLF 文件与 blob 只差行尾（JS 模板串里 CRLF 也规范成 LF），渲染结果相同。
+    """
+    lf = hashlib.sha256(b).hexdigest()
+    if b"\r" in b: return {lf}
+    return {lf, hashlib.sha256(b.replace(b"\n", b"\r\n")).hexdigest()}

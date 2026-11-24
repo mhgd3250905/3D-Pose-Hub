@@ -83,9 +83,19 @@ def cf_ok(got, want):
     return isinstance(got, dict) and got.get("version") == want["version"] and got.get("patchSha256") == want["patchSha256"]
 
 
-def check_attempt(att, x):
-    """一次尝试目录里的母帧 manifest + 成片包是否就是名单这一片（同 render_samples.py 的出处核对 + 裆部补丁 / 皮肤 / profile）。返回问题列表。"""
+def toon_shas(acts):
+    """名单 toon-r6（acts["render"] 里的 blob，SHA = acts["toonSha256"]）在 LF / CRLF 检出下可能记进母帧的 SHA 集合（见 gitbytes.eol_shas）。"""
+    import gitbytes
+    b = git("show", f"{acts['render']}:{TOON}")
+    if sha_bytes(b) != acts["toonSha256"]: raise ValueError("名单 toonSha256 与渲染内容提交的 toon-r6 不同")
+    return gitbytes.eol_shas(b)
+
+
+def check_attempt(att, x, toon_ok=None):
+    """一次尝试目录里的母帧 manifest + 成片包是否就是名单这一片（同 render_samples.py 的出处核对 + 裆部补丁 / 皮肤 / profile）。返回问题列表。
+    toon_ok：可接受的 toon-r6 SHA 集合（= 名单 toon-r6 blob 的 LF / CRLF 两种检出）；None 时只认名单 LF SHA。"""
     i = x["id"]; pr = []
+    toon_ok = toon_ok or {x["toonSha256"]}
     mf, pf = att / "masters" / i / "layer-manifest.json", att / "packages" / i / "package.json"
     if not mf.is_file() or not pf.is_file(): return [f"{i}: {att.name} 缺母帧 manifest 或 package.json"]
     m, pk = jl(mf), jl(pf)
@@ -94,7 +104,7 @@ def check_attempt(att, x):
     if (m.get("v5") or {}).get("entry") != x["renderer"]: pr.append(f"{i}: 渲染器 {(m.get('v5') or {}).get('entry')} ≠ {x['renderer']}")
     if (m.get("recipe") or {}).get("path") != x["recipe"] or (m.get("recipe") or {}).get("sha256") != x["recipeSha256"]: pr.append(f"{i}: 母帧配方不是名单配方")
     if m.get("loopFrames") != x["frames"] or m.get("qaEndpointFrame") != x["frames"] or len(ent) != x["frames"] + 1: pr.append(f"{i}: 帧数不符")
-    if (m.get("rendererSha256") or {}).get(TOON) != x["toonSha256"]: pr.append(f"{i}: toon-r6 SHA 不是 d5df52f 的版本")
+    if (m.get("rendererSha256") or {}).get(TOON) not in toon_ok: pr.append(f"{i}: toon-r6 SHA 不是 d5df52f 的版本（LF / CRLF 检出都不符）")
     if (m.get("profile") or {}).get("id") != "v5": pr.append(f"{i}: profile 不是 v5")
     if [s.get("id") for s in m.get("skins", [{"id": "v5-toon"}])] != ["v5-toon"]: pr.append(f"{i}: 皮肤不是 v5-toon")
     if not cf_ok((m.get("v5") or {}).get("crotchFix"), x["crotchFix"]): pr.append(f"{i}: 裆部补丁与名单不同")
@@ -111,6 +121,7 @@ def adopt(src_run, want, acts, out):
     st = jl(stf) if stf.is_file() else {"sourceRun": str(src_run), "actions": {}}
     if st["sourceRun"] != str(src_run): raise ValueError(f"$R 里已有从 {st['sourceRun']} 收的包，不混收")
     problems, done = [], []
+    tok = toon_shas(acts)
     for x in acts["actions"]:
         i = x["id"]; dst = out / "packages" / i
         rec = st["actions"].get(i)
@@ -121,7 +132,7 @@ def adopt(src_run, want, acts, out):
                        if sha_file(p) == want[i])
         if not cands: problems.append(f"{i}: {src_run}\\_attempts 里找不到 light 预览 SHA = {want[i][:12]} 的尝试"); continue
         att = Path(cands[0]).parents[4]
-        pr = check_attempt(att, x)
+        pr = check_attempt(att, x, tok)
         if pr: problems += pr; continue
         for d in (dst, out / "masters" / i):
             if d.exists(): shutil.rmtree(d)   # 只删 $R 里自己上次没收完的残留，不碰样片目录
@@ -132,7 +143,8 @@ def adopt(src_run, want, acts, out):
         shutil.copytree(att / "packages" / i, tmp); tmp.replace(dst)
         if sha_file(dst / "v5-toon/light/loop.720.mp4") != want[i]: problems.append(f"{i}: 复制后 SHA 不符"); continue
         st["actions"][i] = {"attempt": str(att), "lightSha256": want[i], "source": x["source"], "renderer": x["renderer"],
-                            "recipeSha256": x["recipeSha256"], "crotchFix": x["crotchFix"]["version"]}
+                            "recipeSha256": x["recipeSha256"], "crotchFix": x["crotchFix"]["version"],
+                            "toonEol": "lf" if jl(out / "masters" / i / "layer-manifest.json")["rendererSha256"][TOON] == acts["toonSha256"] else "crlf"}
         write_json(stf, st); done.append(i)
     return done, problems
 

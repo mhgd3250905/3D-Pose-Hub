@@ -6,7 +6,8 @@
 
 生成名单 21 个动作的小样「样片运行」（_attempts/<id>/<尝试>/ 下母帧 manifest + 成片包 + light 预览，外加一个 SHA 不同的干扰尝试），
 用 produce_final.adopt 收进 render 目录，再造 63 个成片（ffmpeg 1 帧 720×1440 h264 + 640/192 webp），然后：
-  0. 收包：21 个都收进、干扰尝试不被选中、续跑跳过；反例：toon-r6 SHA 不对 / 裆部补丁不对 → 收不进；
+  0. 收包：21 个都收进（渲染源 = d5df52f 的 9 片母帧记 CRLF 检出的 toon-r6 SHA，同渲染机实况）、干扰尝试不被选中、续跑跳过；
+     反例：toon-r6 SHA 不对 / 是 db7454d 旧 toon-r6（LF 与 CRLF 检出都算）/ 裆部补丁不对 → 收不进；
   1. 定稿构建 problemCount 0：285 个动作、不在名单的 264 个与 r2-v24 逐字节相同、63 成片 + 4 目录 = 上传清单（没有新语音）、
      plan.json 没有 pack/channels/ 键、channels/ 只有 dev.json + dev.rollback.json（回滚 = 线上 dev 原字节 r2-v24）、dev 指针除 5 个键外与线上相同（plans、min_sdk 原样）；
      21 个的语音 / voiceGuide 与 r2-v24 相同；fixed 9 个配方指向 vision-fix-r1、toonOnly 12 个配方与 rhythm 不变；
@@ -53,9 +54,22 @@ def manifest(x, rh, toon_sha, cf=None):
             "v5": v5, "frames": [{"frame": f, "endpoint": f == N} for f in range(N + 1)], "fixture": True}
 
 
+TOON = "tools/v5/runtime/toon-r6.js"
+
+
+def toon_variants(acts):
+    """(LF SHA, CRLF SHA) of d5df52f toon-r6, and the two SHAs of the old db7454d toon-r6 (must be rejected)."""
+    b = gitbytes.blob(TOON, acts["render"]); old = gitbytes.blob(TOON, "db7454de2825ddf849d9cf768fe0d673c0aa0374")
+    assert hashlib.sha256(b).hexdigest() == acts["toonSha256"] and b"\r" not in b and old != b
+    crlf = hashlib.sha256(b.replace(b"\n", b"\r\n")).hexdigest()
+    return acts["toonSha256"], crlf, sorted(gitbytes.eol_shas(old))
+
+
 def fixture(r):
-    """小样样片运行 r/sample/_attempts/<id>/<尝试>/，返回 want（light 预览 SHA）。"""
+    """小样样片运行 r/sample/_attempts/<id>/<尝试>/，返回 want（light 预览 SHA）。
+    渲染源 = 渲染内容提交（d5df52f）的片：produce.py 不改写 toon-r6，Windows text=auto 检出是 CRLF → 母帧记 CRLF SHA；其余片写入 LF 原字节 → LF SHA。"""
     acts = json.load(open(os.path.join(HERE, "actions-vfx.json"), encoding="utf-8"))
+    lf, crlf, _ = toon_variants(acts)
     base = {x["id"]: x for x in json.load(open(os.path.join(HERE, "base-r2-v24", "catalog.json"), encoding="utf-8"))["actions"]}
     want = {}
     for n, x in enumerate(acts["actions"]):
@@ -63,7 +77,7 @@ def fixture(r):
         for att, tag in (("a1good", b"good"), ("a0decoy", b"decoy")):
             d = os.path.join(r, "sample", "_attempts", i, att)
             os.makedirs(os.path.join(d, "masters", i), exist_ok=True); os.makedirs(os.path.join(d, "packages", i, "v5-toon", "light"), exist_ok=True)
-            json.dump(manifest(x, rh, acts["toonSha256"]), open(os.path.join(d, "masters", i, "layer-manifest.json"), "w"), indent=1)
+            json.dump(manifest(x, rh, crlf if x["source"] == acts["render"] else lf), open(os.path.join(d, "masters", i, "layer-manifest.json"), "w"), indent=1)
             json.dump({"actionId": i, "framesUsed": x["frames"], "loopFrames": x["frames"], "keyframes": {"start": 0, "peak": (rh.get("coverFrame") or 100) + 1, "end": x["frames"] - 1},
                        "flags": {"sampledOnly": False}, "fixture": True}, open(os.path.join(d, "packages", i, "package.json"), "w"), indent=1)
             lp = os.path.join(d, "packages", i, "v5-toon", "light", "loop.720.mp4")
@@ -95,12 +109,20 @@ def main():
     done, pr = PF.adopt(Path(r, "sample"), want, acts, Path(rend))
     check("0 收包 21 个", len(done) == 21 and not pr, pr[:5])
     adopted = json.load(open(os.path.join(rend, "adopted.json"), encoding="utf-8"))["actions"]
+    nb = sum(x["source"] == acts["render"] for x in acts["actions"])
+    check("0 d5df52f 渲染源 9 片按 CRLF 检出收进、其余 12 片 LF", nb == 9 and all(adopted[x["id"]]["toonEol"] == ("crlf" if x["source"] == acts["render"] else "lf")
+                                                         for x in acts["actions"]), {k: v.get("toonEol") for k, v in adopted.items()})
     check("0 干扰尝试没被选中", all(v["attempt"].endswith("a1good") for v in adopted.values()))
     done2, pr2 = PF.adopt(Path(r, "sample"), want, acts, Path(rend))
     check("0 续跑跳过", len(done2) == 21 and not pr2, pr2[:5])
     x0 = acts["actions"][0]; x9 = next(x for x in acts["actions"] if x["kind"] == "toonOnly")
     xn = next(x for x in acts["actions"] if not x["crotchFix"]["version"])
+    xb = next(x for x in acts["actions"] if x["source"] == acts["render"])
+    _, _, old_shas = toon_variants(acts)
     for nm, x, mut in (("toon-r6 SHA 不对", x9, lambda m: m["rendererSha256"].update({"tools/v5/runtime/toon-r6.js": "0" * 64})),
+                       ("d5df52f 源片用了 db7454d 旧 toon-r6（检出一）", xb, lambda m: m["rendererSha256"].update({TOON: old_shas[0]})),
+                       ("d5df52f 源片用了 db7454d 旧 toon-r6（检出二）", xb, lambda m: m["rendererSha256"].update({TOON: old_shas[1]})),
+                       ("toonOnly 片用了 db7454d 旧 toon-r6", x9, lambda m: m["rendererSha256"].update({TOON: old_shas[0]})),
                        ("裆部补丁不对", xn, lambda m: m["v5"].update({"crotchFix": {"version": "r2", "patchSha256": "x"}}))):
         mp = os.path.join(r, "sample", "_attempts", x["id"], "a1good", "masters", x["id"], "layer-manifest.json")
         bk = open(mp, "rb").read(); m = json.loads(bk); mut(m); json.dump(m, open(mp, "w"))
@@ -187,6 +209,7 @@ def main():
         return go
     neg("缺成片", os.path.join(r, "media", "media", x0["id"], "r2-v25", f"{x0['id']}.cover.alpha.webp"), lambda p: os.remove(p))
     neg("toon-r6 不是 d5df52f 版本", mf(x9["id"]), edit(lambda m: m["rendererSha256"].update({"tools/v5/runtime/toon-r6.js": "1" * 64})))
+    neg("d5df52f 源片母帧是 db7454d 旧 toon-r6", mf(xb["id"]), edit(lambda m: m["rendererSha256"].update({TOON: old_shas[1]})))
     xr = next(x for x in acts["actions"] if x["crotchFix"]["version"])
     neg("应有裆部补丁却没有", mf(xr["id"]), edit(lambda m: m["v5"].pop("crotchFix")))
     neg("不该有裆部补丁却开了", mf(xn["id"]), edit(lambda m: m["v5"].update({"crotchFix": {"version": "r2", "patchSha256": xr["crotchFix"]["patchSha256"]}})))

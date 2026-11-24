@@ -132,6 +132,7 @@ def main():
     plan_a = json.loads(blob(os.path.join(HERE, ACTIONS)))
     RENDER_COMMIT = plan_a["render"]; RS = RENDER_COMMIT[:7]; TOON_SHA = plan_a["toonSha256"]
     if blob_sha(TOON, RENDER_COMMIT) != TOON_SHA: raise SystemExit("名单 toonSha256 与 d5df52f 的 toon-r6 不同")
+    TOON_OK = gitbytes.eol_shas(gitbytes.blob(TOON, RENDER_COMMIT))   # 母帧记的是工作区字节 SHA：同一 blob 的 LF / CRLF 检出都算 d5df52f 版
     cat, sem, dev0 = json.loads(raw), json.loads(sraw), json.loads(devraw)
     before, sem_before = copy.deepcopy(cat), copy.deepcopy(sem)
     md = cat["mediaDistribution"]; base, prefix = md["baseUrl"], md["objectKeyPrefix"]
@@ -182,7 +183,7 @@ def main():
             if (m.get("profile") or {}).get("id") != "v5": problems.append(f"{i}: 母帧 profile ≠ v5")
             if (m.get("recipe") or {}).get("sha256") != rsha or (m.get("recipe") or {}).get("path") != rp: problems.append(f"{i}: 母帧配方与名单配方不同（不是这次的成片？）")
             if (m.get("v5") or {}).get("entry") != ent_a["renderer"]: problems.append(f"{i}: 母帧渲染器 {(m.get('v5') or {}).get('entry')} ≠ 名单 {ent_a['renderer']}")
-            if (m.get("rendererSha256") or {}).get(TOON) != TOON_SHA: problems.append(f"{i}: 母帧 toon-r6 SHA ≠ d5df52f 的 toon-r6（描边没换？）")
+            if (m.get("rendererSha256") or {}).get(TOON) not in TOON_OK: problems.append(f"{i}: 母帧 toon-r6 SHA ≠ d5df52f 的 toon-r6（描边没换？）")
             if m.get("size") != 1080 or m.get("fps") != 30: problems.append(f"{i}: 母帧 size/fps {m.get('size')}/{m.get('fps')} ≠ 1080/30")
             if m.get("loopFrames") != ent_a["frames"] or pk.get("loopFrames", pk.get("framesUsed")) != ent_a["frames"]:
                 problems.append(f"{i}: 循环帧数 {m.get('loopFrames')} ≠ 名单 {ent_a['frames']}")
