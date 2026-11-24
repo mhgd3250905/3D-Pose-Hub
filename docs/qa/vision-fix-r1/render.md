@@ -17,6 +17,9 @@ foreach ($id in $otherActions) {
     node tools/v5/render-masters-v5.mjs --recipe "$recipeRoot/$id.json" --root $runRoot --profile tools/v5/profile-v5.json --size 1080 --frames all
     if ($LASTEXITCODE -ne 0) { throw "母帧生成失败 $id" }
 }
+$sumoRecipe = "$recipeRoot/h-sumo-pry.json"
+node tools/v5/render-masters-v5-relaxed-hands-r1.mjs --recipe $sumoRecipe --root $runRoot --profile tools/v5/profile-v5.json --size 1080 --frames all
+if ($LASTEXITCODE -ne 0) { throw '相扑深蹲母帧生成失败' }
 $switchRecipe = "$recipeRoot/t-straight-arm-side-plank-switch.json"
 node tools/flare2-moves-r3/v5/render-masters-v5r2.mjs --recipe $switchRecipe --root $runRoot --profile tools/v5/profile-v5.json --size 1080 --frames all
 if ($LASTEXITCODE -ne 0) { throw '侧桥换手母帧生成失败' }
