@@ -1,13 +1,13 @@
 # 下一版正式样片命令
 
-资源版本目标为 r2-v24 之后的下一版。下面的 PowerShell 命令供渲染机使用，从包含本分支提交的 Pose-Hub 仓库根目录运行。每个动作使用已固定源码指纹的配方。每次调用建立新的输出目录，六项顺序运行。默认生成 1080 × 1080、30 fps 的透明母帧。
+资源版本目标为 r2-v24 之后的下一版。下面的 PowerShell 命令供渲染机使用，从包含本分支提交的 Pose-Hub 仓库根目录运行。每个动作使用已固定源码指纹的配方。每次调用建立新的输出目录，各动作顺序运行。默认生成 1080 × 1080、30 fps 的透明母帧。
 
 ```powershell
 $ErrorActionPreference = 'Stop'
 $recipeRoot = 'catalog/production/vision-fix-r1/recipes'
 $runRoot = Join-Path 'F:/PoseHub-v3/runs' ('vision-fix-r1-' + [guid]::NewGuid().ToString('N'))
 $r2Actions = @('o-stand-quad', 'h-supine-bilateral-leg-raise', 'h-db-rdl')
-$otherActions = @('t-chair-support-hold', 'h-floor-nordic-hand-reset')
+$otherActions = @('t-chair-support-hold', 'h-floor-nordic-hand-reset', 'h-kneeling-instep-stretch')
 
 foreach ($id in $r2Actions) {
     node tools/v5/render-masters-v5-cf2.mjs --recipe "$recipeRoot/$id.json" --root $runRoot --profile tools/v5/profile-v5.json --size 1080 --frames all --crotchfix r2
