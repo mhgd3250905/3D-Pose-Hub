@@ -1,5 +1,13 @@
 # Pose-Hub 版本对齐台账
 
+## 2026-11-24 · vision-fix-r1 样片交接
+
+动作复核已通过 01–04、06、08–12。05 转交肘深屈蒙皮修正，07 转交换侧时的手腕侧折修正。两项均保留诊断。见 [05 肘部](qa/vision-fix-r1/05-blocked/README.md)、[07 手腕](qa/vision-fix-r1/07-blocked/README.md)。
+
+接手人从[渲染机任务卡](qa/vision-fix-r1/sample-card.md)开始。卡提交为 `394e66919e98eceb022f86f84c46eb8352c5b4a6`，调度脚本固定在 `545c2de825d2ea5356a7bd172c2077bde543d732`，本轮渲染内容固定在 `d5df52f34cf57a68d21c08ec132792ce5c3c1f7f`。范围为 9 个修复配方和 12 个描边命中动作，共 5,220 个播放帧。配方和调度预检已通过，样片出片与看样验收待接手人回报。
+
+本机样片目录为 `F:\PoseHub-v3\runs\2026-11-24_vision-fix-r1_d5df52f\samples`。出片完成后，按卡在 `qa/vision-fix-r1-samples` 核对 `overview.jpg` 和 `qa.json`。交接时 [PR #50](https://github.com/mhgd3250905/3D-Pose-Hub/pull/50) 为草稿。
+
 ## 2026-11-22 阶段保存 milestone-2026-11-thomas
 
 开哥 2026-11-22 22:14 批准阶段保存方案，23:40 确认 Hip 安卓 1.2.1+78 真机验收通过。四仓统一打轻量 tag `milestone-2026-11-thomas`，固定本阶段（托马斯补充、旧动作修复 r1、Flare 2.0 新动作、SDK 1.0.2、两 App 对齐）各仓版本。
