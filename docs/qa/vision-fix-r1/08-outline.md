@@ -6,6 +6,21 @@
 
 ![V 撑 f90 同帧描边对照](08-vsit.jpg)
 
+## 姿态触发条件
+
+V5 双层描边启用且原材质为裤子时，着色器按每条腿单独计算，再按裤子顶点计算。规则不读取动作名称。
+
+| 输入 | 开始参与衰减的条件 | 完整权重 |
+| --- | --- | --- |
+| 膝周顶点 | 绑定姿态下，顶点与膝的高度差小于小腿长的 30% | 高度差不超过 20% |
+| 伸膝程度 | 大腿与小腿沿髋→膝→踝方向的单位向量点积大于 0.60（膝内角约 127°） | 点积达到 0.90（约 154°） |
+| 到上躯干的距离 | 顶点至上躯干轴线段的距离小于 1.48 倍半肩宽 | 距离不超过 1.12 倍半肩宽 |
+| 顶点表面朝向 | 顶点法线与从躯干轴向外的单位向量点积小于 0.95 | 点积不超过 0.35 |
+
+躯干轴线段从骨盆与颈部的中点延伸到颈部，半肩宽取绑定姿态下两侧上臂骨起点距离的一半。四项权重都按 smoothstep 过渡。描边宽度乘以「1 减去四项权重的乘积」。只要一个裤膝顶点的宽度乘数在单精度下低于 1，该帧即计入姿态命中。被身体挡住的顶点也参与计算，因此姿态命中数和最终画面上有改变的帧数是两种测量。
+
+[285 片姿态扫描，含触发动作及帧数](08-library.md)
+
 ## V 撑局部
 
 f84–96 的 13 个 720 × 720 实拍帧，最终候选与飞书已认可候选的 RGBA 全部逐像素相同。对照原描边，每帧有 206–281 个像素改变，最远变化位于膝关节中心 27.47 像素内。f90 原三个圈内，脱离裤面的深色尖尾像素分别为 21、37、28，修后均为 0。两次绘制的世界骨矩阵相同，各帧骨盆位置及 20 根主姿态骨的局部四元数均与归档相同。
@@ -29,7 +44,7 @@ V 撑为 r2-v24 的冻结配方。正式样片使用该归档环境及本 PR 的
 ```powershell
 if ((git rev-parse HEAD) -ne 'db7454de2825ddf849d9cf768fe0d673c0aa0374') { throw '需要 r2-v24 独立归档检出' }
 $runRoot = Join-Path 'F:/PoseHub-v3/runs' ('vision-fix-r1-vsit-' + [guid]::NewGuid().ToString('N'))
-node tools/v5/render-masters-v5.mjs --recipe catalog/production/legacy-fix-r2/recipes/t-lsit-vsit-circles.json --root $runRoot --profile tools/v5/profile-v5.json --size 1080 --frames all
+node tools/v5/render-masters-v5-cf2.mjs --recipe catalog/production/legacy-fix-r2/recipes/t-lsit-vsit-circles.json --root $runRoot --profile tools/v5/profile-v5.json --size 1080 --frames all --crotchfix r2
 if ($LASTEXITCODE -ne 0) { throw 'V 撑母帧生成失败' }
 Write-Output $runRoot
 ```
