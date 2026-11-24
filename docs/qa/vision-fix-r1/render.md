@@ -27,3 +27,5 @@ Write-Output $runRoot
 ```
 
 姿态记录在输出目录的 `masters/<动作 id>/v5-pose.json`，透明母帧在 `masters/<动作 id>/v5-toon/body/`。每项沿用对应归档母版的裆部修正设置。
+
+08 V 撑使用独立的 r2-v24 归档配方。[正式样片命令与母帧目录](08-outline.md#渲染机复现)

@@ -154,6 +154,11 @@ vec4 ol2Clip(vec4 mv, vec3 nv, float mult) {
 }`;
 const outline2VS = /* glsl */`
 attribute float olW; attribute vec4 toonW; varying vec4 vW;
+#ifdef TORSO_KNEE_INK
+uniform vec3 uInkMidChest, uInkNeck;
+uniform vec2 uInkLegExtension;
+uniform vec3 uInkKneeBand; // knee height in bind space, shin length, half shoulder span
+#endif
 #include <common>
 #include <skinning_pars_vertex>
 ${ol2Pars}
@@ -165,7 +170,25 @@ void main() {
   #include <begin_vertex>
   #include <skinning_vertex>
   vec4 mv = modelViewMatrix * vec4(transformed, 1.0);
-  gl_Position = ol2Clip(mv, normalize(normalMatrix * objectNormal), olW);
+  vec3 viewNormal = normalize(normalMatrix * objectNormal);
+  float width = olW;
+  #ifdef TORSO_KNEE_INK
+    // When knee and shirt overlap, the displaced back faces can show through as
+    // needles. Taper the ink only on the knee surface facing the upper torso.
+    vec3 bindPosition = (bindMatrix * vec4(position, 1.0)).xyz;
+    float extension = bindPosition.x > 0.0 ? uInkLegExtension.x : uInkLegExtension.y;
+    float knee = 1.0 - smoothstep(0.20, 0.30, abs(bindPosition.y - uInkKneeBand.x) / uInkKneeBand.y);
+    if (knee * extension > 0.0) {
+      vec3 axis = uInkNeck - uInkMidChest;
+      float t = clamp(dot(mv.xyz - uInkMidChest, axis) / max(dot(axis, axis), 1e-8), 0.0, 1.0);
+      vec3 radial = mv.xyz - (uInkMidChest + t * axis);
+      float distanceToChest = length(radial);
+      float contact = 1.0 - smoothstep(1.12, 1.48, distanceToChest / uInkKneeBand.z);
+      float inward = 1.0 - smoothstep(0.35, 0.95, dot(viewNormal, radial / max(distanceToChest, 1e-5)));
+      width *= 1.0 - knee * extension * contact * inward;
+    }
+  #endif
+  gl_Position = ol2Clip(mv, viewNormal, width);
 }`;
 const outline2FS = /* glsl */`
 uniform vec3 uShade[4]; uniform vec3 uInk; varying vec4 vW;
@@ -354,6 +377,7 @@ export function applyToon({ scene, root, bones, skinned, grid, floor, renderer, 
   { const m = meshes[5]; if (m) { const R = restMatrix(m, 'torso'), P = m.geometry.attributes.position, v = new THREE.Vector3(), pts = [];
     for (let i = 0; i < P.count; i++) pts.push(v.fromBufferAttribute(P, i).applyMatrix4(R).clone()); collar = collarProfile(pts); } }
   const OF = OUTFITS[OUTFIT];
+  const trousers = meshes.filter(m => m.material?.name === 'pants');
   const toonMat = makeToonMaterial(OF), ribMat = makeToonMaterial(OF); ribMat.defines = { ...(ribMat.defines || {}), INFLATE: '0.0015' };
   let sockMat = null;
   if (OF.sock) { sockMat = makeToonMaterial({ base: OF.base.map((c, i) => i === 3 ? OF.sock[0] : c), shade: OF.shade.map((c, i) => i === 3 ? OF.sock[1] : c) }); }
@@ -404,6 +428,38 @@ export function applyToon({ scene, root, bones, skinned, grid, floor, renderer, 
   }
   for (const m of meshes) {
     const ol = new THREE.SkinnedMesh(m.geometry, olMat); ol.bind(m.skeleton, m.bindMatrix);
+    if (STYLE2 && trousers.includes(m) && ['pelvis', 'neck', 'leftUpperArm', 'rightUpperArm',
+        'leftThigh', 'leftShin', 'leftFoot', 'rightThigh', 'rightShin', 'rightFoot']
+        .every(name => m.skeleton.bones.includes(bones[name]))) {
+      const mat = olMat.clone(), u = mat.uniforms;
+      mat.defines = { ...mat.defines, TORSO_KNEE_INK: 1 };
+      const bindPoint = bone => new THREE.Vector3().setFromMatrixPosition(
+        m.skeleton.boneInverses[m.skeleton.bones.indexOf(bone)].clone().invert());
+      const knee = bindPoint(bones.leftShin);
+      u.uInkKneeBand = { value: new THREE.Vector3(knee.y, knee.distanceTo(bindPoint(bones.leftFoot)),
+        bindPoint(bones.leftUpperArm).distanceTo(bindPoint(bones.rightUpperArm)) * 0.5) };
+      u.uInkMidChest = { value: new THREE.Vector3() };
+      u.uInkNeck = { value: new THREE.Vector3() };
+      u.uInkLegExtension = { value: new THREE.Vector2() };
+      const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+      const extension = (hip, knee, ankle) => {
+        hip.getWorldPosition(a); knee.getWorldPosition(b); ankle.getWorldPosition(c);
+        // Folded knees (e.g. a knee hug) use the original hull. Only an extended
+        // leg drawn across the shirt has the narrow exposed strip at issue.
+        c.sub(b).normalize();
+        const alignment = b.sub(a).normalize().dot(c);
+        return THREE.MathUtils.smoothstep(alignment, 0.60, 0.90);
+      };
+      ol.material = mat;
+      ol.onBeforeRender = (_renderer, _scene, view) => {
+        u.uInkLegExtension.value.set(extension(bones.leftThigh, bones.leftShin, bones.leftFoot),
+          extension(bones.rightThigh, bones.rightShin, bones.rightFoot));
+        const mid = u.uInkMidChest.value, top = u.uInkNeck.value;
+        bones.neck.getWorldPosition(top).applyMatrix4(view.matrixWorldInverse);
+        bones.pelvis.getWorldPosition(mid).applyMatrix4(view.matrixWorldInverse).lerp(top, 0.5);
+        mat.uniformsNeedUpdate = true;
+      };
+    }
     ol.userData.__outline = true; ol.frustumCulled = false; ol.renderOrder = -1; ol.raycast = () => { };
     m.add(ol);
   }

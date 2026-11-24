@@ -23,3 +23,5 @@
 [动作配方](../../../catalog/production/vision-fix-r1/recipes) · [测量数据](measurements.json) · [正式样片命令与输出路径](render.md)
 
 07 已转入关节建模 P0。锁住腕路径后，换侧时尺偏达到约 75°。[单独诊断与全周期曲线](07-blocked/README.md)
+
+08 V 撑膝侧三处描边尖尾已消除，五类动作的对照帧逐像素相同。[主片、对照图和逐帧记录](08-outline.md)
