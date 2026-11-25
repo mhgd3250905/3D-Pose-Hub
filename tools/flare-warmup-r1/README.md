@@ -35,6 +35,7 @@ python3 tools/flare-warmup-r1/precision.py /tmp/<id>.json --table
 裆部另用 legacy-audit-r2 的 audit.mjs `--cf-compare` 量（crotchfix-v5-r2 下鼓包 < 28 mm）。
 
 ## 样片渲染（Windows 本机渲染机）
+当前任务卡：`cards/samples-bef5157.md`（RENDER `bef5157`）。
 ```powershell
 cd E:\AII-3D\3D-Pose-Hub-worktrees\human-polish-v3-20261110
 git status --short --untracked-files=no

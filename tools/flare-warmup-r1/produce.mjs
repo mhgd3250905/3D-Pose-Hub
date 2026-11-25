@@ -44,7 +44,7 @@ const args0=process.argv.slice(2),FINAL=args0.includes('--final');
 const SAMPLE_BATCH='warmup-r1';   // samples and --final: every action of the plan (all have this priority)
 const PLAN={actions:PLAN0.actions.filter(a=>FINAL||a.priority===SAMPLE_BATCH).map(a=>({id:a.id,recipe:`catalog/production/flare-warmup-r1/recipes/${a.id}.json`}))};
 // RENDER = the commit whose render content was reported (samples and --final both render exactly this content)
-const RENDER='0000000000000000000000000000000000000000',RS=RENDER.slice(0,7);
+const RENDER='bef51579498a30f912a1a61c56510965b7ce6f6d',RS=RENDER.slice(0,7);
 // paths that may differ from RENDER (none of them is read by the renderer)
 const RENDER_EXCLUDE=['tools/flare-warmup-r1/produce.mjs','tools/flare-warmup-r1/README.md','tools/flare-warmup-r1/cards','catalog/production/flare-warmup-r1/text'];
 const BASE='db760ba4abcb581ce1b51789579f1fb70d437761',QA_BRANCH=FINAL?'qa/flare-warmup-r1-final':'qa/flare-warmup-r1';
