@@ -1,7 +1,7 @@
 {
  "format": "flare-warmup-plan@1",
  "base": "origin/main db760ba4 (Merge PR #52: r2-v25)",
- "brief": "Flare 练前热身（开哥实战版）r1：5 个新热身动作（hark-mhgd 2026-11-25 19:49 派单，开哥 19:51 放行到样片）；全部新 id，徒手、瑜伽垫",
+ "brief": "Flare 练前热身（开哥实战版）r1：5 个新热身动作（hark-mhgd 2026-11-25 19:49 派单，开哥 19:51 放行到样片）；全部新 id，徒手、瑜伽垫；追加（2026-11-25 晚，开哥同意）：s-9090 按 t-9090-hip-switch-planted 修正（priority s9090-planted，样片只渲它）",
  "actions": [
   {
    "id": "t-quadruped-wrist-shift",
@@ -868,6 +868,157 @@
      "°"
     ]
    ]
+  },
+  {
+   "id": "s-9090",
+   "item": "练前热身：s-9090 90/90 坐姿换髋按 t-9090-hip-switch-planted 修正（双脚不动、坐实、上身直立；保留 id、文字、剂量）",
+   "priority": "s9090-planted",
+   "nameZh": "90/90 坐姿换髋",
+   "spec": "drill-anim/specs/s-9090-wu1.js",
+   "plans": "开哥 2026-11-25 同意：现有 s-9090（legacy-fix r1 换髋版 s-9090-lfx1，crotchfix r2）按 t-9090-hip-switch-planted 修正——双脚全程不动、坐实在垫上、上身直立（≤5°）；动作同 t-9090-hip-switch-planted（关键帧逐字相同），id、文字（catalog/production/legacy-fix-r1/text/s-9090.json）、剂量（8 s 一个左右往返）不变",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "camera": {
+    "dir": [
+     0.55,
+     0.7,
+     0.8
+    ],
+    "fit": [
+     "head",
+     "leftKnee",
+     "rightKnee",
+     "pelvis",
+     "leftToe",
+     "rightToe"
+    ],
+    "pad": 0.32,
+    "k": 1.15,
+    "at": 0
+   },
+   "matProp": {
+    "type": "mat",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     1.5,
+     1.6,
+     0.006
+    ],
+    "yaw": 0,
+    "source": "s-9090-lfx1 / s-9090-switch spec props (hark-4080-v1)"
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "thighL|shinL",
+     "thighR|shinR",
+     "shinR|thighL",
+     "shinL|thighR",
+     "footR|shinL",
+     "footL|shinR"
+    ]
+   },
+   "preview": [
+    15,
+    66,
+    120
+   ],
+   "phases": {
+    "holdA": [
+     [
+      0,
+      0.9
+     ],
+     [
+      7.0,
+      8
+     ]
+    ],
+    "holdB": [
+     [
+      3.4,
+      4.5
+     ]
+    ],
+    "mid": [
+     [
+      2.0,
+      2.27
+     ],
+     [
+      5.6,
+      5.87
+     ]
+    ],
+    "all": [
+     [
+      0,
+      8
+     ]
+    ]
+   },
+   "standard": "tools/flare-warmup-r1/standards/s-9090.md",
+   "reviewViews": "front:0,0.35,1;top:0,1,0.001:0,0,-1;feet:0,0.5,1:0,1,0:pelvis,0.55",
+   "reviewFrames": [
+    15,
+    66,
+    120
+   ],
+   "reviewKeys": [
+    [
+     "kneeL",
+     "kneeL",
+     "°"
+    ],
+    [
+     "kneeR",
+     "kneeR",
+     "°"
+    ],
+    [
+     "seatContactMm",
+     "seat",
+     "mm"
+    ],
+    [
+     "footClearMm",
+     "foot",
+     "mm"
+    ],
+    [
+     "thoraxTiltDeg",
+     "tilt",
+     "°"
+    ]
+   ],
+   "baseRecipe": "catalog/production/legacy-fix-r1/recipes/s-9090.json"
   }
  ],
  "deferred": []
