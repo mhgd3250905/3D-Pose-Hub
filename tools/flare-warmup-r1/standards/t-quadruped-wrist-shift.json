@@ -1,0 +1,163 @@
+{
+ "format": "flare-warmup-standard@1",
+ "id": "t-quadruped-wrist-shift",
+ "nameZh": "跪姿撑地三向移重（掌心）",
+ "doc": "tools/flare-warmup-r1/standards/t-quadruped-wrist-shift.md",
+ "series": [
+  "elbowMin",
+  "shoulderLeadCm",
+  "shLatFrac",
+  "wristExtMax",
+  "handFloorMm",
+  "fingerDevMax",
+  "hipOffsetKneeMm"
+ ],
+ "checks": [
+  {
+   "id": "locked",
+   "label": "全程手臂伸直（两肘最小角）",
+   "metric": "elbowMin",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 175
+  },
+  {
+   "id": "neutral_over",
+   "label": "回正：肩在手腕正上方（前后）",
+   "metric": "shoulderLeadCm",
+   "agg": "max",
+   "unit": "cm",
+   "phase": "neutral",
+   "min": -3,
+   "max": 3
+  },
+  {
+   "id": "fwd_lead",
+   "label": "前倾：肩超过手腕",
+   "metric": "shoulderLeadCm",
+   "agg": "min",
+   "unit": "cm",
+   "phase": "fwd",
+   "min": 6,
+   "max": 11
+  },
+  {
+   "id": "lat_left",
+   "label": "左倾：肩移向左手（0=右手,1=左手）",
+   "metric": "shLatFrac",
+   "agg": "min",
+   "unit": "",
+   "phase": "left",
+   "min": 0.62,
+   "max": 0.85
+  },
+  {
+   "id": "lat_right",
+   "label": "右倾：肩移向右手",
+   "metric": "shLatFrac",
+   "agg": "max",
+   "unit": "",
+   "phase": "right",
+   "min": 0.15,
+   "max": 0.38
+  },
+  {
+   "id": "lat_neutral",
+   "label": "前倾时不偏左右",
+   "metric": "shLatFrac",
+   "agg": "range",
+   "unit": "",
+   "phase": "fwd",
+   "max": 0.05
+  },
+  {
+   "id": "pins",
+   "label": "手、膝、脚不动（最大滑移）",
+   "kind": "pins",
+   "unit": "mm",
+   "max": 4
+  },
+  {
+   "id": "knees",
+   "label": "膝盖不动（胫骨端点最大滑移）",
+   "kind": "pins",
+   "which": "knees",
+   "unit": "mm",
+   "max": 4
+  },
+  {
+   "id": "hand_floor",
+   "label": "手掌贴地不悬空/不穿垫（手最低点）",
+   "metric": "handFloorMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2,
+   "max": 3
+  },
+  {
+   "id": "palm_flat",
+   "label": "掌心平贴地面（手骨掌面法线偏离竖直，较大者）",
+   "metric": "palmDownDegMax",
+   "agg": "max",
+   "unit": "°",
+   "phase": "all",
+   "max": 5
+  },
+  {
+   "id": "finger_fwd",
+   "label": "手指朝前、略外转（外转角最小，负=内扣）",
+   "metric": "fingerOutMin",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 0
+  },
+  {
+   "id": "finger_fwd_hi",
+   "label": "手指朝前、外转不超过 20°（外转角最大）",
+   "metric": "fingerOutMax",
+   "agg": "max",
+   "unit": "°",
+   "phase": "all",
+   "max": 20
+  },
+  {
+   "id": "thumb_in",
+   "label": "拇指在内侧",
+   "metric": "thumbMedMin",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": 5
+  },
+  {
+   "id": "knee_floor",
+   "label": "膝盖贴垫（最低点）",
+   "metric": "kneeFloorMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2,
+   "max": 4
+  },
+  {
+   "id": "back_flat",
+   "label": "背保持平直（胸廓相对骨盆屈伸变化幅度）",
+   "metric": "trunkFlexDeg",
+   "agg": "range",
+   "unit": "°",
+   "phase": "all",
+   "max": 8
+  },
+  {
+   "id": "self",
+   "label": "自身不穿插（胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "mm",
+   "min": -5
+  }
+ ]
+}

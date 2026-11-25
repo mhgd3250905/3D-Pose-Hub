@@ -1,0 +1,149 @@
+{
+ "format": "flare-warmup-standard@1",
+ "id": "t-9090-back-knee-lift",
+ "nameZh": "90/90 后腿膝盖抬起",
+ "doc": "tools/flare-warmup-r1/standards/t-9090-back-knee-lift.md",
+ "series": [
+  "kneeHeightMmL",
+  "legLowL",
+  "seatContactMm",
+  "footClearMm",
+  "handFloorMm",
+  "thoraxTiltDeg",
+  "elbowMin"
+ ],
+ "checks": [
+  {
+   "id": "knee_down",
+   "label": "起始：后腿膝盖贴垫（后腿大腿+小腿最低点）",
+   "metric": "legLowL",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "down",
+   "min": -2,
+   "max": 4
+  },
+  {
+   "id": "knee_lift",
+   "label": "顶端：后腿膝盖抬离地面（膝关节升高，顶端 − 起始）",
+   "kind": "diff",
+   "metric": "kneeHeightMmL",
+   "phase": "top",
+   "agg": "min",
+   "phase2": "down",
+   "agg2": "max",
+   "unit": "mm",
+   "min": 100,
+   "max": 220
+  },
+  {
+   "id": "knee_off",
+   "label": "顶端：膝盖整体离地（后腿最低点）",
+   "metric": "legLowL",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "top",
+   "min": 15
+  },
+  {
+   "id": "foot_pin",
+   "label": "后脚、前腿不动（最大滑移）",
+   "kind": "pins",
+   "unit": "mm",
+   "max": 3
+  },
+  {
+   "id": "foot_floor",
+   "label": "双脚贴地不悬空/不穿垫（脚最低点）",
+   "metric": "footClearMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2,
+   "max": 3
+  },
+  {
+   "id": "foot_floor_hi",
+   "label": "后脚全程踩地（脚最低点最大值）",
+   "metric": "footClearMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "all",
+   "max": 3
+  },
+  {
+   "id": "front_leg",
+   "label": "前腿小腿外侧贴垫（前腿小腿最低点）",
+   "metric": "shinLowR",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2,
+   "max": 8
+  },
+  {
+   "id": "seat",
+   "label": "坐稳：臀部/大腿根坐在垫上（臀、大腿最低点）",
+   "metric": "seatContactMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2,
+   "max": 4
+  },
+  {
+   "id": "seat_lo",
+   "label": "臀/大腿根不穿垫",
+   "metric": "seatContactMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2
+  },
+  {
+   "id": "tall",
+   "label": "上身坐直（胸廓偏离竖直）",
+   "metric": "thoraxTiltDeg",
+   "agg": "max",
+   "unit": "°",
+   "phase": "all",
+   "max": 15
+  },
+  {
+   "id": "still_trunk",
+   "label": "上身不跟着晃（胸廓倾角变化）",
+   "metric": "thoraxTiltDeg",
+   "agg": "range",
+   "unit": "°",
+   "phase": "all",
+   "max": 2
+  },
+  {
+   "id": "self",
+   "label": "自身不穿插（胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "mm",
+   "min": -5
+  },
+  {
+   "id": "gaze",
+   "label": "目视前方（视线高于/低于水平）",
+   "metric": "gazeBelowHorizDeg",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": -12,
+   "max": 25
+  },
+  {
+   "id": "hands_off",
+   "label": "双手前伸不碰垫（手最低点）",
+   "metric": "handFloorMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": 100
+  }
+ ]
+}

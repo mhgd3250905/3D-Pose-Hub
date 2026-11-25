@@ -1,0 +1,207 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "t-9090-back-knee-lift",
+ "reviewStatus": "draft-ai-needs-user-review",
+ "sources": [
+  "Flare 练前热身（开哥实战版）r1 2026-11-25（hark-mhgd 19:49 派单，开哥定稿 5 个动作，19:51 放行样片）：90/90 后腿膝盖抬起（脚踩地）",
+  "drill-anim/specs/t-9090-back-knee-lift.js",
+  "tools/flare-warmup-r1/standards/t-9090-back-knee-lift.md"
+ ],
+ "name": {
+  "zh": "90/90 后腿膝盖抬起",
+  "en": "90/90 Back-Knee Lift"
+ },
+ "purpose": {
+  "zh": "90/90 坐姿，后脚不动只抬后腿膝盖，活动后侧髋、为换髋和开胯热身",
+  "en": "In 90/90 with the back foot planted, lift only the back knee to warm up the back hip for switches and hip openers."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "后脚踩住不动，只把后腿膝盖抬起来",
+    "en": "Back foot stays, lift only the back knee"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "90/90 坐好：前腿小腿横在身前，后腿小腿朝后，上身坐直、双手往前伸。",
+    "en": "Sit in 90/90: front shin across, back shin pointing back, sit tall with your arms forward."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "后腿膝盖慢慢抬离地面，停一下再慢慢放回去。",
+    "en": "Slowly lift the back knee off the floor, pause, then lower it slowly."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "每侧 8 次，做完换另一侧。",
+    "en": "8 per side, then switch sides."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "后脚跟着离地或挪动",
+   "en": "Back foot lifting or sliding"
+  },
+  {
+   "zh": "身子歪向一边去抬膝盖",
+   "en": "Leaning to one side to get the knee up"
+  },
+  {
+   "zh": "抬得太快",
+   "en": "Lifting too fast"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "髋或膝盖不舒服就抬低一点，还疼就停",
+   "en": "If your hip or knee feels off, lift less. Stop if it still hurts."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "abductors"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "seated",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 1,
+  "reps": 8,
+  "restSeconds": 10
+ },
+ "doseRange": {
+  "sets": [
+   1,
+   2
+  ],
+  "reps": [
+   5,
+   12
+  ],
+  "restSeconds": [
+   0,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "后腿膝盖贴地",
+   "en": "Back knee down"
+  },
+  "peak": {
+   "zh": "膝盖抬起",
+   "en": "Knee up"
+  },
+  "end": {
+   "zh": "慢慢放下",
+   "en": "Lower slowly"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 2,
+  "perSide": "each-side-separately",
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.4
+   },
+   {
+    "id": "hold",
+    "seconds": 0.6
+   },
+   {
+    "id": "back",
+    "seconds": 1.4
+   },
+   {
+    "id": "rest",
+    "seconds": 0.6
+   }
+  ],
+  "source": "warmup r1 animation tempo (4 s per rep: 1.4 s up, 0.6 s top, 1.4 s down, 0.6 s); 开哥：慢速，每侧 8 次"
+ },
+ "flareWarmup": {
+  "version": "r1",
+  "item": "90/90 后腿膝盖抬起（脚踩地）",
+  "status": "draft-awaiting-user-review",
+  "doseStatus": "开哥定稿剂量（文字为 AI 草稿，未审）",
+  "camera": "前侧斜上方（看得到后腿膝盖抬离地面、后脚不动）",
+  "doseBrief": "开哥：每侧 8 次",
+  "note": "Animation r1: LEFT leg is the back leg (App mirrors for the other side). The back knee rises ~17 cm while the back foot stays planted; arms forward as s-9090 (the V5 arms cannot reach the mat behind from an upright sit).",
+  "standard": "tools/flare-warmup-r1/standards/t-9090-back-knee-lift.md"
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "后脚踩住，只抬膝盖",
+    "en": "Back foot planted, only the knee lifts",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "form",
+    "zh": "上身坐直，别歪",
+    "en": "Sit tall, don't lean",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.10"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

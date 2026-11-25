@@ -1,0 +1,228 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "t-quadruped-wrist-shift",
+ "reviewStatus": "draft-ai-needs-user-review",
+ "sources": [
+  "Flare 练前热身（开哥实战版）r1 2026-11-25（hark-mhgd 19:49 派单，开哥定稿 5 个动作，19:51 放行样片）：跪姿撑地三向移重（掌心）",
+  "drill-anim/specs/t-quadruped-wrist-shift.js",
+  "tools/flare-warmup-r1/standards/t-quadruped-wrist-shift.md"
+ ],
+ "name": {
+  "zh": "跪姿撑地三向移重（掌心）",
+  "en": "Quadruped Palm Weight Shift"
+ },
+ "purpose": {
+  "zh": "跪姿四点支撑，手掌不动，把重心慢慢压向前、左、右，让手腕在承重下热起来",
+  "en": "On hands and knees with the palms fixed, slowly shift your weight forward, left and right to warm up your wrists under load."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手掌贴地不动，只移重心",
+    "en": "Palms stay put, only your weight moves"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "跪姿四点支撑：手在肩膀正下方、掌心贴地、手指朝前，手臂伸直，膝盖在髋下方。",
+    "en": "On hands and knees: hands under the shoulders, palms flat, fingers forward, arms straight, knees under the hips."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "先慢慢往前压，肩膀超过手腕，再回正；前 5 次，然后左倾 5 次、右倾 5 次。",
+    "en": "Slowly lean forward until the shoulders pass the wrists, then come back. 5 forward, then 5 to the left and 5 to the right."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "背保持平，手肘不弯，幅度在不疼的范围内由小到大。",
+    "en": "Keep the back flat and the elbows straight; start small and go further as it feels fine."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "手掌跟着离地或挪动",
+   "en": "Palms lifting or sliding"
+  },
+  {
+   "zh": "弯手肘、塌腰去够幅度",
+   "en": "Bending the elbows or sagging the back to go further"
+  },
+  {
+   "zh": "移得太快",
+   "en": "Moving too fast"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "手腕刺疼就缩小幅度，还疼就停",
+   "en": "If your wrist hurts sharply, shift less. Stop if it still hurts."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "forearms"
+  ],
+  "synergistMuscles": [
+   "deltoids"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "kneeling",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 15,
+  "restSeconds": 20
+ },
+ "doseRange": {
+  "sets": [
+   1,
+   3
+  ],
+  "reps": [
+   9,
+   30
+  ],
+  "restSeconds": [
+   0,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "肩在手腕上方",
+   "en": "Shoulders over wrists"
+  },
+  "peak": {
+   "zh": "重心压过去",
+   "en": "Weight shifted"
+  },
+  "end": {
+   "zh": "回正",
+   "en": "Back to centre"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 2,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.4
+   },
+   {
+    "id": "hold",
+    "seconds": 0.6
+   },
+   {
+    "id": "back",
+    "seconds": 1.4
+   },
+   {
+    "id": "rest",
+    "seconds": 0.6
+   }
+  ],
+  "directions": [
+   {
+    "id": "forward",
+    "reps": 5
+   },
+   {
+    "id": "left",
+    "reps": 5
+   },
+   {
+    "id": "right",
+    "reps": 5
+   }
+  ],
+  "source": "warmup r1 animation tempo (4 s per shift: 1.4 s shift, 0.6 s hold, 1.4 s back, 0.6 s); 开哥：前 5 → 左 5 → 右 5，共 2 组（一组 15 次）"
+ },
+ "flareWarmup": {
+  "version": "r1",
+  "item": "跪姿撑地三向移重（掌心）",
+  "status": "draft-awaiting-user-review",
+  "doseStatus": "开哥定稿剂量（文字为 AI 草稿，未审）",
+  "camera": "侧前方（看得到前倾时肩过手腕、左右倾时肩移向一侧手、手掌不动）",
+  "doseBrief": "开哥：前 5 次 → 左倾 5 次 → 右倾 5 次，共 2 组",
+  "note": "Animation r1: 12 s loop = one slow shift each way (forward, left, right); the App counts 5 per direction. training.directions is a draft field (App not wired).",
+  "standard": "tools/flare-warmup-r1/standards/t-quadruped-wrist-shift.md"
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "手掌贴住垫子，只移重心",
+    "en": "Palms stay down, only the weight moves",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "transition",
+    "zh": "换成往左倾",
+    "en": "Now lean to the left",
+    "from": [
+     "cue3"
+    ]
+   },
+   {
+    "afterRep": 10,
+    "role": "transition",
+    "zh": "换成往右倾",
+    "en": "Now lean to the right",
+    "from": [
+     "cue3"
+    ]
+   },
+   {
+    "afterRep": 14,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.20"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}
