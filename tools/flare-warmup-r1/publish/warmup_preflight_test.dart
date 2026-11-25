@@ -2,8 +2,11 @@
 // 照抄 tools/flare2-moves-r3/publish/flare2_preflight_test.dart（r2-v22，新动作）与 tools/vision-fix-r1/publish/vfx_preflight_test.dart（r2-v25，换片）。
 // 复制到 ugk-3d-pose-sdk 的 packages/ugk_trainer_runtime/test/ 下运行（SDK 0.8.0 / 1.0.1 / 1.0.2 / 1.0.3 四版各一遍）：
 //
-//   本地（fake http 读本地目录文件；r2-v26 不切任何渠道指针，所以只有本地模式；线上指针不读不写）：
-//     WPF_PACK_DIR=<build_r2_v26 --out> WPF_BASE_DIR=<tools/flare-warmup-r1/publish/base-r2-v25> \
+//   本地（上传前；fake http 读本地目录文件，线上指针不读不写）：
+//     WPF_MODE=local（默认） WPF_PACK_DIR=<build_r2_v26 --out> WPF_BASE_DIR=<tools/flare-warmup-r1/publish/base-r2-v25> \
+//       flutter test test/warmup_preflight_test.dart
+//   线上（切某个渠道指针之后；真实网络读该渠道线上指针，只读；POINTER-WARMUP-R1.md 用）：
+//     WPF_MODE=online WPF_CHANNEL=dev|beta|stable WPF_BASE_DIR=<tools/flare-warmup-r1/publish/base-r2-v25> \
 //       flutter test test/warmup_preflight_test.dart
 //
 // 把 r2-v25（线上三个渠道当前版）注入为本地当前版 → 用 <out>/pointer-preview.json 当作 dev 渠道（只在 fake http 里）
@@ -58,7 +61,8 @@ class _FileHttp implements PoseHubCatalogHttpClient {
 void main() {
   final env = Platform.environment;
   final baseDir = env['WPF_BASE_DIR']!;
-  final dir = env['WPF_PACK_DIR']!;
+  final mode = env['WPF_MODE'] ?? 'local';
+  final dir = env['WPF_PACK_DIR'] ?? '';
   final expectPack = env['WPF_EXPECT_PACK'] ?? 'r2-v26';
 
   test('Flare warm-up r1 r2-v26 pack preflight', () async {
@@ -69,17 +73,27 @@ void main() {
     final baseRaw = {
       for (final a in (jsonDecode(utf8.decode(baseCatalog)) as Map)['actions'] as List) (a as Map)['id'] as String: a,
     };
-    final ptr = jsonDecode(await File('$dir/pointer-preview.json').readAsString()) as Map<String, Object?>;
-    final catUrl = ptr['catalog'] as String;
-    final http = _FileHttp({
-      'https://media.uuugk.win/pack/channels/dev.json': '$dir/pointer-preview.json',
-      catUrl: '$dir/catalog.json',
-      Uri.parse(catUrl).resolve('catalog/catalog.json').toString(): '$dir/catalog/catalog.json',
-    });
+    final PoseHubCatalogChannel channel;
+    _FileHttp? http;
+    String? semPath;
+    if (mode == 'local') {
+      final ptr = jsonDecode(await File('$dir/pointer-preview.json').readAsString()) as Map<String, Object?>;
+      final catUrl = ptr['catalog'] as String;
+      semPath = '$dir/catalog/catalog.json';
+      http = _FileHttp({
+        'https://media.uuugk.win/pack/channels/dev.json': '$dir/pointer-preview.json',
+        catUrl: '$dir/catalog.json',
+        Uri.parse(catUrl).resolve('catalog/catalog.json').toString(): semPath,
+      });
+      channel = PoseHubCatalogChannel.dev;
+    } else {
+      // 线上（切指针之后，真实网络读该渠道线上指针；只读）：WPF_MODE=online WPF_CHANNEL=dev|beta|stable
+      channel = PoseHubCatalogChannel.values.byName(env['WPF_CHANNEL'] ?? 'dev');
+    }
     final store = MemoryPoseHubCatalogStore();
     final events = <PoseHubCatalogUpdateEvent>[];
     final updater = PoseHubCatalogUpdater(
-      config: PoseHubCatalogUpdateConfig(channel: PoseHubCatalogChannel.dev),
+      config: PoseHubCatalogUpdateConfig(channel: channel),
       store: store,
       http: http,
       loadLocal: () async => local,
@@ -89,11 +103,13 @@ void main() {
     final loaded = await readVerifiedPoseHubCatalog(store);
 
     final result = <String, Object?>{
+      'mode': mode,
+      'channel': channel.name,
       'sdk': poseHubCatalogSdkVersion,
       'localPack': localPack,
       'outcome': outcome.name,
       'events': events.map((e) => e.toString()).toList(),
-      'unrouted': http.unrouted,
+      'unrouted': http?.unrouted ?? const <String>[],
     };
     final problems = <String>[];
     void p(String s) {
@@ -110,13 +126,17 @@ void main() {
       final catBytes = await store.read('packs/$pack/catalog.json');
       result['catalogSha256'] = sha256.convert(catBytes!).toString();
       result['catalogBytes'] = catBytes.length;
-      final semBytes = await File('$dir/catalog/catalog.json').readAsBytes();
-      final strict = coach.PoseHubAppTestCatalog.fromBytes(catBytes, semanticCatalogBytes: semBytes);
-      final ai = strict.toAiCatalog();
-      final aiMissing = [..._newIds, _replaced].where((id) => ai[id] == null).toList();
-      if (aiMissing.isNotEmpty) p('AI catalog 缺 $aiMissing');
-      result['aiCatalogProblems'] = ai.problems.length;
-      if (ai.problems.isNotEmpty) p('AI catalog problems ${ai.problems.take(5).toList()}');
+      final semBytes = semPath != null ? await File(semPath).readAsBytes() : await store.read('packs/$pack/semantic.json');
+      if (semBytes == null) {
+        p('读不到 semantic catalog');
+      } else {
+        final strict = coach.PoseHubAppTestCatalog.fromBytes(catBytes, semanticCatalogBytes: semBytes);
+        final ai = strict.toAiCatalog();
+        final aiMissing = [..._newIds, _replaced].where((id) => ai[id] == null).toList();
+        if (aiMissing.isNotEmpty) p('AI catalog 缺 $aiMissing');
+        result['aiCatalogProblems'] = ai.problems.length;
+        if (ai.problems.isNotEmpty) p('AI catalog problems ${ai.problems.take(5).toList()}');
+      }
 
       var untouchedDiff = 0, otherFieldDiff = 0, changedMedia = 0, newMedia = 0, badMedia = 0;
       var guides = 0, sentences = 0, newSentences = 0, missingClip = 0, textMismatch = 0;
