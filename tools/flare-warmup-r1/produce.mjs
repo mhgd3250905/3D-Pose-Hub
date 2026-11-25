@@ -49,7 +49,8 @@ const PLAN={actions:PLAN0.actions.filter(a=>FINAL||a.priority===SAMPLE_BATCH).ma
 // RENDER = the commit whose render content was reported (samples and --final both render exactly this content)
 const RENDER='6b9d73a04aa4197351bc10fa4d8edd11d014c224',RS=RENDER.slice(0,7);   // s9090-planted (samples of bef5157 = the 5 warm-up actions: commit f24ef77)
 // paths that may differ from RENDER (none of them is read by the renderer)
-const RENDER_EXCLUDE=['tools/flare-warmup-r1/produce.mjs','tools/flare-warmup-r1/README.md','tools/flare-warmup-r1/cards','catalog/production/flare-warmup-r1/text'];
+// tools/flare-warmup-r1/publish = r2-v26 publish tooling (codex/flare-warmup-r1-publish; build/voice/verify/preflight/task card), never read by the renderer
+const RENDER_EXCLUDE=['tools/flare-warmup-r1/produce.mjs','tools/flare-warmup-r1/README.md','tools/flare-warmup-r1/cards','tools/flare-warmup-r1/publish','catalog/production/flare-warmup-r1/text'];
 const BASE='db760ba4abcb581ce1b51789579f1fb70d437761',QA_BRANCH=FINAL?'qa/flare-warmup-r1-final':'qa/s9090-planted';
 const TOTAL=PLAN.actions.length;
 if(!/^[0-9a-f]{40}$/.test(RENDER)||/^0+$/.test(RENDER))throw Error('RENDER not pinned');
