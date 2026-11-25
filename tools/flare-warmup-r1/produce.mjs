@@ -41,16 +41,19 @@ import {spawn,spawnSync,execFileSync} from 'node:child_process';import {fileURLT
 const SELF=fileURLToPath(import.meta.url),HERE=path.dirname(SELF),ROOT=path.resolve(HERE,'../..');
 const PLAN0=JSON.parse(fs.readFileSync(path.join(HERE,'actions.json'),'utf8'));
 const args0=process.argv.slice(2),FINAL=args0.includes('--final');
-const SAMPLE_BATCH='warmup-r1';   // samples and --final: every action of the plan (all have this priority)
+// 2026-11-25 s9090-planted: samples render ONLY the current batch = s-9090 corrected to the planted version (actions.json priority
+// s9090-planted; the 5 warm-up actions were sampled from RENDER bef5157 at commit f24ef77, out ..._flare-warmup-r1_bef5157, QA qa/flare-warmup-r1);
+// --final renders every action of the plan (5 warm-up + s-9090).
+const SAMPLE_BATCH='s9090-planted';
 const PLAN={actions:PLAN0.actions.filter(a=>FINAL||a.priority===SAMPLE_BATCH).map(a=>({id:a.id,recipe:`catalog/production/flare-warmup-r1/recipes/${a.id}.json`}))};
 // RENDER = the commit whose render content was reported (samples and --final both render exactly this content)
-const RENDER='bef51579498a30f912a1a61c56510965b7ce6f6d',RS=RENDER.slice(0,7);
+const RENDER='6b9d73a04aa4197351bc10fa4d8edd11d014c224',RS=RENDER.slice(0,7);   // s9090-planted (samples of bef5157 = the 5 warm-up actions: commit f24ef77)
 // paths that may differ from RENDER (none of them is read by the renderer)
 const RENDER_EXCLUDE=['tools/flare-warmup-r1/produce.mjs','tools/flare-warmup-r1/README.md','tools/flare-warmup-r1/cards','catalog/production/flare-warmup-r1/text'];
-const BASE='db760ba4abcb581ce1b51789579f1fb70d437761',QA_BRANCH=FINAL?'qa/flare-warmup-r1-final':'qa/flare-warmup-r1';
+const BASE='db760ba4abcb581ce1b51789579f1fb70d437761',QA_BRANCH=FINAL?'qa/flare-warmup-r1-final':'qa/s9090-planted';
 const TOTAL=PLAN.actions.length;
 if(!/^[0-9a-f]{40}$/.test(RENDER)||/^0+$/.test(RENDER))throw Error('RENDER not pinned');
-const DEFAULT_OUT=FINAL?`F:/PoseHub-v3/runs/2026-11-25_flare-warmup-r1-final_${RS}`:`F:/PoseHub-v3/runs/2026-11-25_flare-warmup-r1_${RS}`;
+const DEFAULT_OUT=FINAL?`F:/PoseHub-v3/runs/2026-11-25_flare-warmup-r1-final_${RS}`:`F:/PoseHub-v3/runs/2026-11-25_s9090-planted_${RS}`;
 // files this branch adds on top of BASE; every other path must equal BASE (old actions, V5 runtime, engine, props byte-identical)
 // (actions.json "deferred" = new ids drafted on this branch but not rendered in this batch; their specs are new files too)
 const EXCLUDE=['tools/flare-warmup-r1','catalog/production/flare-warmup-r1',...PLAN0.actions.map(a=>a.spec),...(PLAN0.deferred||[]).map(a=>a.spec)];
@@ -189,12 +192,12 @@ if(!noPush){try{
   gq(['add','-A','.']);const tree=gq(['write-tree']);
   const remote=g(['ls-remote','origin','refs/heads/'+QA_BRANCH]).split(/\s+/)[0];
   if(remote)g(['fetch','-q','origin',`+refs/heads/${QA_BRANCH}:refs/remotes/origin/${QA_BRANCH}`]);
-  const c=gq(['commit-tree',tree,...(remote?['-p',remote]:[]),'-m',`qa: flare-warmup-r1 ${FINAL?'V5 final render':'V5 samples'} of ${RS} (${res.done.length} done, ${res.failed.length} failed; overview only)`]);
+  const c=gq(['commit-tree',tree,...(remote?['-p',remote]:[]),'-m',`qa: flare-warmup-r1 ${FINAL?'':'s9090-planted '}${FINAL?'V5 final render':'V5 samples'} of ${RS} (${res.done.length} done, ${res.failed.length} failed; overview only)`]);
   g(['push','origin',`${c}:refs/heads/${QA_BRANCH}`]);pushed=c;
   fs.rmSync(path.join(out,'_run','qa.index'),{force:true});
 }catch(e){pushErr=String(e.message||e).slice(0,300);log('push FAILED '+pushErr);}}
 fs.rmSync(LOCK,{force:true});
 res.ok=res.failed.length===0;res.finished=now();res.minutes=mins;res.allDone=allDone;res.total=TOTAL;res.freeGB=freeGB();res.qaCommit=pushed;
 const url=`https://github.com/mhgd3250905/3D-Pose-Hub/blob/${QA_BRANCH}/overview.jpg`;
-res.report=`Flare 练前热身 r1 新动作（${RS}）V5 ${KIND}完成：本次 ${list.length} 个，成功 ${res.done.length}${res.rerendered.length?'（其中配方已更新重渲 '+res.rerendered.length+' 个：'+res.rerendered.join('、')+'）':''}，跳过（已做过）${res.skipped.length}，失败 ${res.failed.length}${res.failed.length?'（'+res.failed.join('、')+'）':''}；用时 ${mins} 分钟；累计 ${allDone}/${TOTAL}；${FINAL?'成片包在 '+path.join(out,'packages'):'样片在 '+path.join(out,'samples')}；磁盘剩余 ${res.freeGB} GB。`+(pushed?`总览：${url}`:`总览推送失败：${pushErr??'未推送'}`);
+res.report=`Flare 练前热身 r1 ${FINAL?'新动作 + s-9090':'s-9090 双脚不动修正'}（${RS}）V5 ${KIND}完成：本次 ${list.length} 个，成功 ${res.done.length}${res.rerendered.length?'（其中配方已更新重渲 '+res.rerendered.length+' 个：'+res.rerendered.join('、')+'）':''}，跳过（已做过）${res.skipped.length}，失败 ${res.failed.length}${res.failed.length?'（'+res.failed.join('、')+'）':''}；用时 ${mins} 分钟；累计 ${allDone}/${TOTAL}；${FINAL?'成片包在 '+path.join(out,'packages'):'样片在 '+path.join(out,'samples')}；磁盘剩余 ${res.freeGB} GB。`+(pushed?`总览：${url}`:`总览推送失败：${pushErr??'未推送'}`);
 out1(res);process.exit(pushErr?4:(res.ok?0:3));

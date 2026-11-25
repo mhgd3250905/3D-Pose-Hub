@@ -17,6 +17,15 @@
 - t-9090-back-knee-lift 与 h-9090-liftoff（90/90 后腿主动抬起：膝贴地抬脚）不同：脚不动、抬膝。
 - 文字/剂量草稿 `catalog/production/flare-warmup-r1/text/<id>.json`（AI 草稿，未审；剂量按开哥定稿）。
 
+## s-9090 双脚不动修正（2026-11-25 晚，开哥同意）
+- 现有 s-9090（90/90 坐姿换髋，legacy-fix r1 换髋版 s-9090-lfx1，crotchfix r2）按 t-9090-hip-switch-planted 修正：双脚全程不动、坐实在垫上、上身直立（≤5°）。
+  新 spec `drill-anim/specs/s-9090-wu1.js`（动作与 t-9090-hip-switch-planted 逐字相同）、配方 `catalog/production/flare-warmup-r1/recipes/s-9090.json`
+  （线上 legacy-fix-r1 配方原样复制只换 spec），标准 `standards/s-9090.json/.md`。**id、文字（legacy-fix-r1/text/s-9090.json 未改）、剂量不变。**
+- **热身清单建议改用修好的 s-9090**（剂量 10 次在 doseRange 4–12 内），t-9090-hip-switch-planted 与它完全重复；t- 文件保留不删，用哪个由 hark-sk 与开哥定。
+- 样片：actions.json priority `s9090-planted`，`produce.mjs` 默认只渲 s-9090（RENDER 6b9d73a），输出 `F:/PoseHub-v3/runs/2026-11-25_s9090-planted_<RENDER 前 7 位>`，
+  QA 推 `qa/s9090-planted`；任务卡 `cards/samples-6b9d73a.md`。5 个热身新动作的样片已从 f24ef77（RENDER bef5157）出过。
+- `--final`（开哥审过样片后另发卡）渲 actions.json 全部 6 个（5 个热身 + s-9090）。
+
 ## 文件
 - `actions.json` 计划（机位、自检的接触窗口、阶段时间窗、预览帧）；`standards/<id>.json + .md` 每个动作的可量化标准；
 - `check.mjs`（tools/flare2-moves-r3/check.mjs 的副本，只改计划路径；V5 扩展直接读 tools/flare2-moves-r3/v5/v5r2-ext.js）；
@@ -35,7 +44,7 @@ python3 tools/flare-warmup-r1/precision.py /tmp/<id>.json --table
 裆部另用 legacy-audit-r2 的 audit.mjs `--cf-compare` 量（crotchfix-v5-r2 下鼓包 < 28 mm）。
 
 ## 样片渲染（Windows 本机渲染机）
-当前任务卡：`cards/samples-bef5157.md`（RENDER `bef5157`）。
+当前任务卡：`cards/samples-6b9d73a.md`（s-9090 修正样片，RENDER `6b9d73a`）；5 个热身新动作：`cards/samples-bef5157.md`（RENDER `bef5157`，在 f24ef77 上跑）。
 ```powershell
 cd E:\AII-3D\3D-Pose-Hub-worktrees\human-polish-v3-20261110
 git status --short --untracked-files=no
