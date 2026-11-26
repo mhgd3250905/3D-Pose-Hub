@@ -1,0 +1,147 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-tabletop-fingers-out",
+  "nameZh": "桌面式后撑抬髋（手指朝外）",
+  "spec": "drill-anim/specs/h-tabletop-fingers-out.js",
+  "specSha256Lf": "6357ea936c9c2e45f8fcabec760691078b29c1e6c82ee5c8d8444e21a7d3b854",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -0.35,
+      0.3,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.12,
+    "k": 0.9,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.422,
+        0,
+        0
+      ],
+      "size": [
+        1.4,
+        1.177,
+        0.006
+      ],
+      "yaw": 90,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static); k 0.75->0.9"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-tabletop-r4.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "wristTwist": {
+      "from": "hands-native-r5 (wrap +-180, uncapped)",
+      "to": "hands-native-r6 (continuous, cap 40 deg)"
+    },
+    "spec": [
+      {
+        "from": "drill-anim/specs/h-tabletop.js",
+        "to": "drill-anim/specs/h-tabletop-et1.js",
+        "why": "forearm twist: constant elbowTwist split (pose-fix r2 et)"
+      }
+    ]
+  },
+  "wristTwistRuntime": {
+    "version": "r6",
+    "capDeg": 40
+  },
+  "elbowTwistFix": {
+    "branch": "codex/elbow-twist-r1",
+    "date": "2026-11-10",
+    "from": "drill-anim/specs/h-tabletop-et1.js",
+    "to": "drill-anim/specs/h-tabletop-r4.js",
+    "supersedes": "drill-anim/specs/h-tabletop-r3.js",
+    "why": "2026-11-10 ROM 修复（tools/rom-spec/ROM.md r1.1）：在 r3 基础上上臂外旋 60°（左 upperArmTwist +60/右 -60）：前臂总扭转 foreTot 189°/190°→129°/129°（限 140）；htw 138°/162° 不变（上臂滚转改不了手对前臂扭转，仍超 75，待定）。肘部最小截面比 左 0.87→1.00/右 0.93→0.97；R5 0.49→0.47；翻面 左 44→25/右 29→15；跨肩扭转 左 |42|°→18°/右 62°→2°；腕截面 1.03/0.93 不变；关节/手掌漂移 0 mm，求解警告不增，近身计数 0（密集 81 帧）；配方指向 h-tabletop-r4，supersedes h-tabletop-r3，reviewed=false",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review",
+    "elbowTwistFix": "r2",
+    "romFix": "r1.1"
+  },
+  "fingersOutR1": {
+    "branch": "codex/fingers-out-r1",
+    "date": "2026-11-26",
+    "variantOf": "h-tabletop",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-tabletop.json",
+    "baseSpec": "drill-anim/specs/h-tabletop-r4.js",
+    "spec": "drill-anim/specs/h-tabletop-fingers-out.js",
+    "why": "h-tabletop 的变体（新 id，原动作不变）。唯一改动：撑在身后的双手各绕手腕（竖直轴）向外转约 90°，手指朝身体两侧（左手指向左外、右手指向右外），掌根仍在肩下略靠后、掌心全贴垫、手臂伸直不锁死；身体轨迹、时间、剂量、高亮、文字/语音与原动作完全相同。",
+    "request": "开哥 2026-11-26 19:07 提出、19:10 确认做成新 id 变体（原动作不动，只增不删）",
+    "standard": "tools/fingers-out-r1/standards/h-tabletop-fingers-out.md",
+    "reviewed": false
+  },
+  "reviewed": false
+}

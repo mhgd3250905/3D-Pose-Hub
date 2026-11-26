@@ -1,0 +1,180 @@
+{
+ "format": "flare-warmup-standard@1",
+ "id": "t-reverse-plank-hold-fingers-out",
+ "nameZh": "直腿后撑静态（反向平板）（手指朝外）",
+ "doc": "tools/fingers-out-r1/standards/t-reverse-plank-hold-fingers-out.md",
+ "series": [
+  "elbowMin",
+  "kneeAngMin",
+  "bodyLineDeg",
+  "hipOffsetMm",
+  "handFloorMm",
+  "heelFloorMm",
+  "seatClearMm",
+  "fingerOutMin",
+  "fingerOutMax",
+  "palmDownV5Max"
+ ],
+ "checks": [
+  {
+   "id": "elbows",
+   "label": "双臂伸直（肘角）",
+   "metric": "elbowMin",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 170
+  },
+  {
+   "id": "knees",
+   "label": "双腿伸直（膝角）",
+   "metric": "kneeAngMin",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 170
+  },
+  {
+   "id": "line",
+   "label": "肩—髋—脚跟一直线（髋偏离连线）",
+   "metric": "hipOffsetMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -30,
+   "max": 30
+  },
+  {
+   "id": "line_hi",
+   "label": "不顶髋过高（髋偏离连线最大值）",
+   "metric": "hipOffsetMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "all",
+   "max": 30
+  },
+  {
+   "id": "line_deg",
+   "label": "身体直线（胸—髋—踝夹角）",
+   "metric": "bodyLineDeg",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 168
+  },
+  {
+   "id": "hands",
+   "label": "双手掌心贴垫（手最低点）",
+   "metric": "handFloorMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2,
+   "max": 4
+  },
+  {
+   "id": "hands_hi",
+   "label": "双手全程贴垫",
+   "metric": "handFloorMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "all",
+   "max": 4
+  },
+  {
+   "id": "heels",
+   "label": "脚跟着地不穿垫（脚最低点）",
+   "metric": "heelFloorMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2,
+   "max": 4
+  },
+  {
+   "id": "heels_hi",
+   "label": "双脚跟全程着地",
+   "metric": "heelFloorMaxMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "all",
+   "max": 4
+  },
+  {
+   "id": "seat",
+   "label": "臀部离垫（躯干最低点）",
+   "metric": "seatClearMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": 80
+  },
+  {
+   "id": "still",
+   "label": "静态保持：髋不动（髋偏离变化）",
+   "metric": "hipOffsetMm",
+   "agg": "range",
+   "unit": "mm",
+   "phase": "all",
+   "max": 3
+  },
+  {
+   "id": "pins",
+   "label": "手脚不滑（最大滑移）",
+   "kind": "pins",
+   "unit": "mm",
+   "max": 3
+  },
+  {
+   "id": "self",
+   "label": "自身不穿插（胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "mm",
+   "min": -5
+  },
+  {
+   "id": "fingers_out",
+   "label": "手指朝外（V5 腕→中指根相对朝脚方向向外转，最小值；原动作同一量 13.5°，目标 13.5+90=103.5）",
+   "metric": "fingerOutMin",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 93.5,
+   "max": 113.5
+  },
+  {
+   "id": "fingers_out_hi",
+   "label": "手指朝外（最大值，不过度外转）",
+   "metric": "fingerOutMax",
+   "agg": "max",
+   "unit": "°",
+   "phase": "all",
+   "max": 113.5
+  },
+  {
+   "id": "fingers_sym",
+   "label": "左右手外转对称",
+   "metric": "fingerOutAsym",
+   "agg": "max",
+   "unit": "°",
+   "phase": "all",
+   "max": 10
+  },
+  {
+   "id": "palm_flat",
+   "label": "掌心平贴垫（V5 掌面三点法线偏离竖直向下；原动作同一量 h-tabletop 18.3° / t-reverse-plank-hold 16.1°，不变差）",
+   "metric": "palmDownV5Max",
+   "agg": "max",
+   "unit": "°",
+   "phase": "all",
+   "max": 20
+  }
+ ],
+ "variantOf": "tools/flare-warmup-r2/standards/t-reverse-plank-hold.json",
+ "baseline": {
+  "source": "same V5 check on the original action (check.mjs --stride 3, 2026-11-26)",
+  "fingerOutDeg": 13.5,
+  "palmDownV5Max": 16.1
+ }
+}
