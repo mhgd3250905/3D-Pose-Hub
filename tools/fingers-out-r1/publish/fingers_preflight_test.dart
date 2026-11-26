@@ -5,8 +5,10 @@
 //   本地（上传前；fake http 读本地目录文件，线上指针不读不写）：
 //     FPF_MODE=local（默认） FPF_PACK_DIR=<build_r2_v29 --out> FPF_BASE_DIR=<tools/fingers-out-r1/publish/base-r2-v28> \
 //       flutter test test/fingers_preflight_test.dart
-//   线上（将来切某个渠道指针之后；真实网络读该渠道线上指针，只读；本卡不用）：
+//   线上（切某个渠道指针之后；真实网络读该渠道线上指针，只读；POINTER-R2-V29-DEV.md 切 dev 后用，不设 FPF_PACK_DIR）：
 //     FPF_MODE=online FPF_CHANNEL=dev|beta|stable FPF_BASE_DIR=<…/base-r2-v28> flutter test test/fingers_preflight_test.dart
+//     线上模式同样注入 r2-v28 为本地当前版，期望值与本地模式完全相同（updated / r2-v29 / 295 / 608 …），semantic catalog 从 SDK 缓存
+//     packs/<pack>/semantic.json 读；SDK ≥1.0.2 会真实拉 plans，events 不判定。判定由 pointer_r2v29.py preflight 逐项核。
 //
 // 把 r2-v28 注入为本地当前版 → 用 <out>/pointer-preview.json 当作 dev 渠道（只在 fake http 里）
 // → PoseHubCatalogUpdater.checkNow() 必须 updated → 读回缓存的新目录：
@@ -67,6 +69,7 @@ void main() {
     final PoseHubCatalogChannel channel;
     _FileHttp? http;
     String? semPath;
+    if (mode != 'local' && mode != 'online') throw ArgumentError('FPF_MODE 只能 local / online：$mode');
     if (mode == 'local') {
       final ptr = jsonDecode(await File('$dir/pointer-preview.json').readAsString()) as Map<String, Object?>;
       final catUrl = ptr['catalog'] as String;
