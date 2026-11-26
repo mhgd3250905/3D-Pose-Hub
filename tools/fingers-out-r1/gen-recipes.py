@@ -31,6 +31,16 @@ for a in PLAN['actions']:
                          'baseSpec': a['baseSpec'], 'spec': a['spec'], 'why': a['plans'],
                          'request': '开哥 2026-11-26 19:07 提出、19:10 确认做成新 id 变体（原动作不动，只增不删）',
                          'standard': a['standard'], 'reviewed': False}
+    # mat r1b (2026-11-26 19:4x): the variant spec widens the inherited mat to 0.85 m (fingertips past the 0.61 m edge). A recipe that
+    # carries output.matProp (h-tabletop: the remote-rotation-r1 auto-footprint suggestion) never applies it while the spec has a mat
+    # (tools/action-completion-v3-r2/recipe.mjs adaptRecipe adds matProp only when spec.props has no mat), so it is set to mirror the
+    # spec mat (plan specMat) to keep recipe and spec consistent; recipes without matProp stay without it.
+    if 'matProp' in r.get('output', {}):
+        m = a['specMat']
+        r['output']['matProp'] = {'type': 'mat', 'at': m['at'], 'size': m['size'], 'yaw': m['yaw'],
+                                  'source': 'fingers-out-r1 = widened variant spec mat (spec has a mat, so adaptRecipe does not apply matProp); base: '
+                                            + r['output']['matProp'].get('source', '')}
+    r['fingersOutR1']['mat'] = {'spec': a['specMat'], 'why': '手指朝外后 V5 指尖 |z|≈0.356 m，原垫宽 0.61 m（边 0.305）不够；加宽到 0.85 m（边 0.425，余量 ≥6.9 cm），长度/位置不变，只改道具'}
     r['sampledOnly'] = True
     for k in ('reviewed', 'userAccepted', 'releaseEligible'): r[k] = False
     put(os.path.join(OUT, 'recipes', a['id'] + '.json'), r)
@@ -41,6 +51,28 @@ for a in PLAN['actions']:
     t['sources'] = ['fingers-out r1 2026-11-26（开哥 19:07/19:10）：' + a['baseId'] + ' 的手指朝外变体；文字为原动作草稿原样复制（' + a['baseText'] + '），只改 id/名称',
                     a['spec'], a['standard']]
     t['reviewStatus'] = 'draft-copied-from-' + a['baseId'] + '-needs-user-review'
+    # wording r1b (开哥 2026-11-26 19:41): only these zh phrases change (exact, counted over every string in the text incl. voiceGuide);
+    # en text is left as copied. A changed voiceGuide line means its voice clip must be re-synthesised for the formal render.
+    edits = a.get('textEdits', [])
+    voice_hit = []
+    def walk(o, path):
+        if isinstance(o, dict): return {k: walk(v, path + [k]) for k, v in o.items()}
+        if isinstance(o, list): return [walk(v, path + [str(i)]) for i, v in enumerate(o)]
+        if isinstance(o, str):
+            for e in edits:
+                n = o.count(e['from'])
+                if n:
+                    hits[e['from']] += n; o = o.replace(e['from'], e['to'])
+                    if path and path[0] == 'voiceGuide': voice_hit.append('.'.join(path))
+        return o
+    hits = {e['from']: 0 for e in edits}
+    t = walk(t, [])
+    for e in edits: assert hits[e['from']] == e['count'], (a['id'], e['from'], hits[e['from']])
+    if edits:
+        t['sources'].append('文字改法 开哥 2026-11-26 19:41 批准：' + '；'.join('「' + e['from'] + '」→「' + e['to'] + '」' for e in edits) + '（只改中文这几句，英文未改；原 id 文字不动）')
+        t['fingersOutR1'] = {'wordingApproved': '开哥 2026-11-26 19:41', 'edits': edits, 'enUpdated': False,
+                             'voiceResynthesisRequired': sorted(set(voice_hit)),
+                             'voiceNote': ('上列 voiceGuide 句子文字已改，正式渲染/发版前需重新合成这些语音（样片不涉及语音）' if voice_hit else 'voiceGuide 无改动，语音不用重合成')}
     put(os.path.join(OUT, 'text', a['id'] + '.json'), t)
 print(json.dumps({'actions': len(PLAN['actions']), 'changed': changed}, ensure_ascii=False))
 if check and changed: sys.exit(1)

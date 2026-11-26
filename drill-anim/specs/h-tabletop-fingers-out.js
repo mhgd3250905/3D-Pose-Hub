@@ -13,4 +13,9 @@ s.name = '桌面式后撑抬髋（手指朝外）';
 s.nameEn = 'Reverse Tabletop Bridge (Fingers Out)';
 s.pose.base.hands.left.finger = [0, -1];
 s.pose.base.hands.right.finger = [0, 1];
+// fingers-out r1 mat (2026-11-26 19:4x, prop only): with the fingers out the V5 fingertips reach |z| ~0.356 m, past the edge of the
+// inherited 0.61 m wide mat (z +-0.305). The mat is widened to 0.85 m (z +-0.425, >= 6.9 cm margin past the fingertips), same
+// length (1.83 m along X), same centre 'at', no yaw. Body, hands, timeline, highlight and camera are unchanged.
+const MAT_W = 0.85;
+s.props = s.props.map(p => (p.type === 'mat' && !p.block ? { ...p, size: [p.size[0], MAT_W, p.size[2]] } : p));
 export default s;

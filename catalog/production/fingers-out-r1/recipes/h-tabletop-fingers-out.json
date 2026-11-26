@@ -3,7 +3,7 @@
   "id": "h-tabletop-fingers-out",
   "nameZh": "桌面式后撑抬髋（手指朝外）",
   "spec": "drill-anim/specs/h-tabletop-fingers-out.js",
-  "specSha256Lf": "6357ea936c9c2e45f8fcabec760691078b29c1e6c82ee5c8d8444e21a7d3b854",
+  "specSha256Lf": "e535da0fbbbebb13fce91a2ef80a7da4b1469c7113b6e9b5266333e687096caf",
   "model": {
     "profile": "training-human-v3-armfix",
     "version": "0.1.0-r2"
@@ -48,17 +48,17 @@
     "matProp": {
       "type": "mat",
       "at": [
-        0.422,
+        0.45,
         0,
         0
       ],
       "size": [
-        1.4,
-        1.177,
+        1.83,
+        0.85,
         0.006
       ],
-      "yaw": 90,
-      "source": "remote-rotation-r1 auto footprint"
+      "yaw": 0,
+      "source": "fingers-out-r1 = widened variant spec mat (spec has a mat, so adaptRecipe does not apply matProp); base: remote-rotation-r1 auto footprint"
     }
   },
   "appearance": {
@@ -138,10 +138,26 @@
     "baseRecipe": "catalog/production/remaining219-r1/recipes/h-tabletop.json",
     "baseSpec": "drill-anim/specs/h-tabletop-r4.js",
     "spec": "drill-anim/specs/h-tabletop-fingers-out.js",
-    "why": "h-tabletop 的变体（新 id，原动作不变）。唯一改动：撑在身后的双手各绕手腕（竖直轴）向外转约 90°，手指朝身体两侧（左手指向左外、右手指向右外），掌根仍在肩下略靠后、掌心全贴垫、手臂伸直不锁死；身体轨迹、时间、剂量、高亮、文字/语音与原动作完全相同。",
+    "why": "h-tabletop 的变体（新 id，原动作不变）。唯一改动：撑在身后的双手各绕手腕（竖直轴）向外转约 90°，手指朝身体两侧（左手指向左外、右手指向右外），掌根仍在肩下略靠后、掌心全贴垫、手臂伸直不锁死；身体轨迹、时间、剂量、高亮与原动作完全相同；垫子加宽到 0.85 m 让指尖留在垫上（只改道具）；文字只按开哥 2026-11-26 19:41 定稿改「手指朝脚」相关几句中文（见 textEdits），其余与原动作相同。",
     "request": "开哥 2026-11-26 19:07 提出、19:10 确认做成新 id 变体（原动作不动，只增不删）",
     "standard": "tools/fingers-out-r1/standards/h-tabletop-fingers-out.md",
-    "reviewed": false
+    "reviewed": false,
+    "mat": {
+      "spec": {
+        "at": [
+          0.45,
+          0,
+          0
+        ],
+        "size": [
+          1.83,
+          0.85,
+          0.006
+        ],
+        "yaw": 0
+      },
+      "why": "手指朝外后 V5 指尖 |z|≈0.356 m，原垫宽 0.61 m（边 0.305）不够；加宽到 0.85 m（边 0.425，余量 ≥6.9 cm），长度/位置不变，只改道具"
+    }
   },
   "reviewed": false
 }

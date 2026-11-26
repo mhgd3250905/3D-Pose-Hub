@@ -3,7 +3,7 @@
   "id": "t-reverse-plank-hold-fingers-out",
   "nameZh": "直腿后撑静态（反向平板）（手指朝外）",
   "spec": "drill-anim/specs/t-reverse-plank-hold-fingers-out.js",
-  "specSha256Lf": "f3bd0fc627d389bd06e18075885d686e5a2dad62b61564c44984063bf7a575d3",
+  "specSha256Lf": "33f13a20789e1c355e570ced9c84cafc9dca0eb52ce69b02d9f4c35c6e8ee5cd",
   "r2DepsSha256Lf": {
     "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
     "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
@@ -80,9 +80,25 @@
     "baseRecipe": "catalog/production/flare-warmup-r2/recipes/t-reverse-plank-hold.json",
     "baseSpec": "drill-anim/specs/t-reverse-plank-hold.js",
     "spec": "drill-anim/specs/t-reverse-plank-hold-fingers-out.js",
-    "why": "t-reverse-plank-hold 的变体（新 id，原动作不变）。唯一改动：撑在身后的双手各绕手腕（竖直轴）向外转约 90°，手指朝身体两侧（左手指向左外、右手指向右外），掌根仍在肩下略靠后、掌心全贴垫、手臂伸直不锁死；身体轨迹、时间、剂量、高亮、文字/语音与原动作完全相同。",
+    "why": "t-reverse-plank-hold 的变体（新 id，原动作不变）。唯一改动：撑在身后的双手各绕手腕（竖直轴）向外转约 90°，手指朝身体两侧（左手指向左外、右手指向右外），掌根仍在肩下略靠后、掌心全贴垫、手臂伸直不锁死；身体轨迹、时间、剂量、高亮与原动作完全相同；垫子加宽到 0.85 m 让指尖留在垫上（只改道具）；文字只按开哥 2026-11-26 19:41 定稿改「手指朝脚」相关几句中文（见 textEdits），其余与原动作相同。",
     "request": "开哥 2026-11-26 19:07 提出、19:10 确认做成新 id 变体（原动作不动，只增不删）",
     "standard": "tools/fingers-out-r1/standards/t-reverse-plank-hold-fingers-out.md",
-    "reviewed": false
+    "reviewed": false,
+    "mat": {
+      "spec": {
+        "at": [
+          0.6,
+          0,
+          0
+        ],
+        "size": [
+          1.83,
+          0.85,
+          0.006
+        ],
+        "yaw": 0
+      },
+      "why": "手指朝外后 V5 指尖 |z|≈0.356 m，原垫宽 0.61 m（边 0.305）不够；加宽到 0.85 m（边 0.425，余量 ≥6.9 cm），长度/位置不变，只改道具"
+    }
   }
 }
