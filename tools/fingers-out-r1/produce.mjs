@@ -76,7 +76,9 @@ const PLAN={actions:PLAN0.actions.filter(a=>FINAL||a.priority===SAMPLE_BATCH).ma
 const RENDER='39df8e7c19b1c86277a6f55577fd45753c647bcc',RS=RENDER.slice(0,7);   // fingers-out r1b: mat widened 0.61->0.85 m (prop only; body 0 mm vs 8cef2dd) + approved variant wording; was 8cef2dd (r1, fingertips off the mat)
 // paths that may differ from RENDER (none of them is read by the renderer)
 // fingers-out r1: rom/ = ROM pre-check tooling and results (sandbox), text/ = copied text drafts; none of them is read by the renderer
-const RENDER_EXCLUDE=['tools/fingers-out-r1/produce.mjs','tools/fingers-out-r1/README.md','tools/fingers-out-r1/cards','tools/fingers-out-r1/rom','catalog/production/fingers-out-r1/text'];
+// r2-v29 publish (codex/fingers-out-r2-v29-publish): publish/ = pack tooling + task card; gen-recipes.py = generator only (its outputs, the
+// recipes, are still checked); text/ got the English twins of the approved zh edits. None of them is read by the renderer.
+const RENDER_EXCLUDE=['tools/fingers-out-r1/produce.mjs','tools/fingers-out-r1/README.md','tools/fingers-out-r1/cards','tools/fingers-out-r1/rom','catalog/production/fingers-out-r1/text','tools/fingers-out-r1/publish','tools/fingers-out-r1/gen-recipes.py'];
 const BASE='83f8096e1a1f0fbef3d66bff34c496369483fc0f',BS=BASE.slice(0,7),QA_BRANCH=FINAL?'qa/fingers-out-r1-final':'qa/fingers-out-r1';
 const TOTAL=PLAN.actions.length;
 if(!/^[0-9a-f]{40}$/.test(RENDER)||/^0+$/.test(RENDER))throw Error('RENDER not pinned');

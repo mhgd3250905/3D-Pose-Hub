@@ -53,3 +53,10 @@ node tools/fingers-out-r1/produce.mjs
 ```
 - 默认输出 `F:/PoseHub-v3/runs/2026-11-26_fingers-out-r1_39df8e7`，样片 `<out>\samples\<id>.720.mp4`，总览推孤立分支 `qa/fingers-out-r1`；视频、母帧、PNG 不进 Git。
 - 正式渲染（开哥审过同一 RENDER 的样片之后另发卡）：`--final`（QA 推 `qa/fingers-out-r1-final`）。
+
+## 正式渲染 + 发布 r2-v29（分支 `codex/fingers-out-r2-v29-publish`）
+开哥 2026-11-26 19:58 看过样片（qa/fingers-out-r1 63053c4d）同意：正式渲染、上传新对象、发布 pack r2-v29。**不切 dev/beta/stable 指针、不合并、不打 tag。**
+- r2-v29 = 线上 r2-v28（293 个，sha 5e472856…）逐字节不变 + 追加 `h-tabletop-fingers-out`、`t-reverse-plank-hold-fingers-out` = 295；新对象 40（6 成片 + 30 语音 + 4 目录）。
+- 变体英文按已批准中文同义改（`gen-recipes.py` 的 `EN_EDITS`，只改「fingers toward your feet」4 处）；RENDER 仍为 39df8e7（文字稿、生成脚本、publish/ 不被渲染器读取，已加入 `RENDER_EXCLUDE`）。
+- 语音：与原动作线上语音文字相同的 24 段沿用原字节，重合成 6 段（两个 name 中英 + t 的 g.set.2 中英）。
+- 任务卡 `publish/PUBLISH-R2-V29.md`；脚本见卡末附表；沙箱自测 `python3 tools/fingers-out-r1/publish/test_publish.py`。

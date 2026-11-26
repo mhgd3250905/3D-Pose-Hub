@@ -13,6 +13,21 @@ OUT = os.path.join(ROOT, 'catalog/production/fingers-out-r1')
 SUF_ZH, SUF_EN = '（手指朝外）', ' (Fingers Out)'
 lf = lambda p: hashlib.sha256(open(os.path.join(ROOT, p), 'rb').read().decode('utf-8').replace('\r\n', '\n').encode('utf-8')).hexdigest()
 check = '--check' in sys.argv
+# wording r2-v29 publish (2026-11-26): the English twins of the approved zh edits (开哥 19:41 approved the zh; 19:58 approved the
+# formal render / pack r2-v29). Only the phrases that said "fingers toward your feet" change, each to "fingers ... out to the sides",
+# matching the approved zh (「手指朝两侧外」, caution 「手指朝两侧外撑地，掌根在肩下」). Exact substrings, counted like textEdits.
+# Kept here (not in actions.json) so the render plan stays byte-identical to RENDER 39df8e7; text/ and this generator are not read by the renderer.
+EN_EDITS = {
+    'h-tabletop-fingers-out': [
+        {'from': 'Fingers point toward your feet, arms straight.', 'to': 'Fingers point out to the sides, arms straight.', 'count': 1},
+        {'from': 'Fingers toward your feet. If your wrists complain, turn them out.',
+         'to': 'Fingers pointing out to the sides, heels of your hands under your shoulders.', 'count': 1},
+    ],
+    't-reverse-plank-hold-fingers-out': [
+        {'from': 'palms flat and fingers toward your feet,', 'to': 'palms flat and fingers pointing out to the sides,', 'count': 1},
+        {'from': 'Elbows straight, fingers toward your feet', 'to': 'Elbows straight, fingers out to the sides', 'count': 1},
+    ],
+}
 changed = []
 def put(f, obj):
     text = json.dumps(obj, ensure_ascii=False, indent=2) + '\n'
@@ -53,7 +68,7 @@ for a in PLAN['actions']:
     t['reviewStatus'] = 'draft-copied-from-' + a['baseId'] + '-needs-user-review'
     # wording r1b (开哥 2026-11-26 19:41): only these zh phrases change (exact, counted over every string in the text incl. voiceGuide);
     # en text is left as copied. A changed voiceGuide line means its voice clip must be re-synthesised for the formal render.
-    edits = a.get('textEdits', [])
+    edits = a.get('textEdits', []) + EN_EDITS.get(a['id'], [])
     voice_hit = []
     def walk(o, path):
         if isinstance(o, dict): return {k: walk(v, path + [k]) for k, v in o.items()}
@@ -69,8 +84,12 @@ for a in PLAN['actions']:
     t = walk(t, [])
     for e in edits: assert hits[e['from']] == e['count'], (a['id'], e['from'], hits[e['from']])
     if edits:
-        t['sources'].append('文字改法 开哥 2026-11-26 19:41 批准：' + '；'.join('「' + e['from'] + '」→「' + e['to'] + '」' for e in edits) + '（只改中文这几句，英文未改；原 id 文字不动）')
-        t['fingersOutR1'] = {'wordingApproved': '开哥 2026-11-26 19:41', 'edits': edits, 'enUpdated': False,
+        zh_e, en_e = a.get('textEdits', []), EN_EDITS.get(a['id'], [])
+        t['sources'].append('文字改法 开哥 2026-11-26 19:41 批准：' + '；'.join('「' + e['from'] + '」→「' + e['to'] + '」' for e in zh_e) + '（只改中文这几句；原 id 文字不动）')
+        if en_e:
+            t['sources'].append('英文同义改（r2-v29 发布准备 2026-11-26，对应上面已批准的中文，只改「fingers toward your feet」几处）：'
+                                + '；'.join('"' + e['from'] + '" → "' + e['to'] + '"' for e in en_e))
+        t['fingersOutR1'] = {'wordingApproved': '开哥 2026-11-26 19:41', 'edits': zh_e, 'enUpdated': bool(en_e), 'enEdits': en_e,
                              'voiceResynthesisRequired': sorted(set(voice_hit)),
                              'voiceNote': ('上列 voiceGuide 句子文字已改，正式渲染/发版前需重新合成这些语音（样片不涉及语音）' if voice_hit else 'voiceGuide 无改动，语音不用重合成')}
     put(os.path.join(OUT, 'text', a['id'] + '.json'), t)
