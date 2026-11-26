@@ -1,0 +1,125 @@
+{
+ "format": "flare-warmup-standard@1",
+ "id": "t-standing-straddle-hands-floor",
+ "nameZh": "站姿分腿俯身双手撑地",
+ "doc": "tools/flare-warmup-r2/standards/t-standing-straddle-hands-floor.md",
+ "series": [
+  "kneeAngMin",
+  "elbowMin",
+  "handFloorMm",
+  "footClearMm",
+  "stanceCm",
+  "hipHeightMm",
+  "headHeightMm",
+  "trunkFromVertDeg"
+ ],
+ "checks": [
+  {
+   "id": "knees",
+   "label": "双膝伸直（膝角）",
+   "metric": "kneeAngMin",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 170
+  },
+  {
+   "id": "stance",
+   "label": "双脚大幅分开（踝间距）",
+   "metric": "stanceCm",
+   "agg": "min",
+   "unit": "cm",
+   "phase": "all",
+   "min": 110
+  },
+  {
+   "id": "fold",
+   "label": "从髋部俯身（躯干偏离竖直）",
+   "metric": "trunkFromVertDeg",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 80
+  },
+  {
+   "id": "hands",
+   "label": "双手掌心撑地（手最低点）",
+   "metric": "handFloorMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2,
+   "max": 4
+  },
+  {
+   "id": "hands_hi",
+   "label": "双手全程撑地（手最低点最大值）",
+   "metric": "handFloorMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "all",
+   "max": 4
+  },
+  {
+   "id": "feet",
+   "label": "双脚踩实不穿垫（脚最低点）",
+   "metric": "footClearMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2,
+   "max": 3
+  },
+  {
+   "id": "feet_hi",
+   "label": "双脚全程踩地（较高一只脚最低点）",
+   "metric": "feetBothDownMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "all",
+   "max": 4
+  },
+  {
+   "id": "arms",
+   "label": "手臂伸长（肘角）",
+   "metric": "elbowMin",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 165
+  },
+  {
+   "id": "still_hip",
+   "label": "静态：髋高度变化（呼吸下沉）",
+   "metric": "hipHeightMm",
+   "agg": "range",
+   "unit": "mm",
+   "phase": "all",
+   "max": 25
+  },
+  {
+   "id": "still_head",
+   "label": "静态：头高度变化",
+   "metric": "headHeightMm",
+   "agg": "range",
+   "unit": "mm",
+   "phase": "all",
+   "max": 40
+  },
+  {
+   "id": "pins",
+   "label": "手脚不滑（最大滑移）",
+   "kind": "pins",
+   "unit": "mm",
+   "max": 3
+  },
+  {
+   "id": "self",
+   "label": "自身不穿插（胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "mm",
+   "min": -5
+  }
+ ]
+}

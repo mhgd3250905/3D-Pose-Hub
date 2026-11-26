@@ -1,0 +1,208 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "t-quadruped-straight-leg-raise",
+ "reviewStatus": "draft-ai-needs-user-review",
+ "sources": [
+  "Flare 练前热身第二版 r2 2026-11-26（开哥 14:57 确认练前热身第二版，新做 3 个动作，只到样片）：四足直腿后上抬（徒手）",
+  "drill-anim/specs/t-quadruped-straight-leg-raise.js",
+  "tools/flare-warmup-r2/standards/t-quadruped-straight-leg-raise.md"
+ ],
+ "name": {
+  "zh": "四足直腿后上抬",
+  "en": "Quadruped Straight-Leg Raise"
+ },
+ "purpose": {
+  "zh": "跪姿四点支撑，一条腿伸直往后上方抬起再放下，徒手唤醒臀部和大腿后侧",
+  "en": "On hands and knees, raise one straight leg back and up, then lower it, to wake up the glutes and the backs of the thighs with no equipment."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "腿伸直，往后上方抬到和背差不多高",
+    "en": "Leg straight, lift it back to about the height of your back"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "跪姿四点支撑：手在肩膀正下方、掌心贴地，膝盖在髋下方，背放平。",
+    "en": "On hands and knees: hands under the shoulders, palms flat, knees under the hips, back flat."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "一条腿向后伸直，脚尖轻点垫子；用屁股的力量把整条腿往后上方抬，再放回脚尖轻点垫子。",
+    "en": "Stretch one leg straight back with the toes lightly on the mat; use your glute to lift the whole leg back and up, then return the toes to the mat."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "抬到腿和背差不多平就够了，腰不往下塌，两边胯一样高，不往一侧翻。",
+    "en": "Lifting to about level with your back is enough; don't sag your lower back, and keep both hips level without rolling to one side."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "膝盖弯了，做成驴踢",
+   "en": "Bending the knee into a donkey kick"
+  },
+  {
+   "zh": "抬太高，腰往下塌",
+   "en": "Lifting too high and sagging the lower back"
+  },
+  {
+   "zh": "胯往抬腿那一侧翻",
+   "en": "Hips rolling open toward the lifting leg"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "腰有不舒服就抬低一点，还不舒服就停",
+   "en": "If your lower back complains, lift lower. Stop if it still does."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "hamstrings"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "quadruped",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 1,
+  "reps": 10,
+  "restSeconds": 10
+ },
+ "doseRange": {
+  "sets": [
+   1,
+   2
+  ],
+  "reps": [
+   6,
+   15
+  ],
+  "restSeconds": [
+   0,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "脚尖点垫",
+   "en": "Toes on mat"
+  },
+  "peak": {
+   "zh": "直腿抬起",
+   "en": "Straight leg up"
+  },
+  "end": {
+   "zh": "脚尖点垫",
+   "en": "Toes on mat"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 2,
+  "perSide": "each-side-separately",
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.4
+   },
+   {
+    "id": "hold",
+    "seconds": 0.7
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   },
+   {
+    "id": "rest",
+    "seconds": 0.4
+   }
+  ],
+  "source": "warmup r2 animation tempo (4 s per rep: 1.4 s up, 0.7 s top, 1.5 s down, 0.4 s); 开哥：每侧 10 次"
+ },
+ "flareWarmup": {
+  "version": "r2",
+  "item": "四足直腿后上抬（徒手）",
+  "status": "draft-awaiting-user-review",
+  "doseStatus": "开哥定稿剂量（文字为 AI 草稿，未审）",
+  "camera": "侧后斜上方（看得到直腿全程伸直、抬到略高于髋、支撑膝和双手不动）",
+  "doseBrief": "开哥：每侧 10 次",
+  "note": "Animation r2: RIGHT leg works (startingSide right; the App mirrors for the left). Body = glute-max-B without the band (straight leg 12 deg above the hip line at the top, toe on the mat at rest).",
+  "standard": "tools/flare-warmup-r2/standards/t-quadruped-straight-leg-raise.md"
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "整条腿伸直，膝盖不弯",
+    "en": "Whole leg straight, knee never bends",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "form",
+    "zh": "抬到和背差不多平，腰不塌",
+    "en": "About level with your back, no sagging",
+    "from": [
+     "cue4",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.10"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "format": "flare-warmup-standard@1",
+ "id": "t-reverse-plank-hold",
+ "nameZh": "直腿后撑静态（反向平板）",
+ "doc": "tools/flare-warmup-r2/standards/t-reverse-plank-hold.md",
+ "series": [
+  "elbowMin",
+  "kneeAngMin",
+  "bodyLineDeg",
+  "hipOffsetMm",
+  "handFloorMm",
+  "heelFloorMm",
+  "seatClearMm"
+ ],
+ "checks": [
+  {
+   "id": "elbows",
+   "label": "双臂伸直（肘角）",
+   "metric": "elbowMin",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 170
+  },
+  {
+   "id": "knees",
+   "label": "双腿伸直（膝角）",
+   "metric": "kneeAngMin",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 170
+  },
+  {
+   "id": "line",
+   "label": "肩—髋—脚跟一直线（髋偏离连线）",
+   "metric": "hipOffsetMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -30,
+   "max": 30
+  },
+  {
+   "id": "line_hi",
+   "label": "不顶髋过高（髋偏离连线最大值）",
+   "metric": "hipOffsetMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "all",
+   "max": 30
+  },
+  {
+   "id": "line_deg",
+   "label": "身体直线（胸—髋—踝夹角）",
+   "metric": "bodyLineDeg",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 168
+  },
+  {
+   "id": "hands",
+   "label": "双手掌心贴垫（手最低点）",
+   "metric": "handFloorMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2,
+   "max": 4
+  },
+  {
+   "id": "hands_hi",
+   "label": "双手全程贴垫",
+   "metric": "handFloorMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "all",
+   "max": 4
+  },
+  {
+   "id": "heels",
+   "label": "脚跟着地不穿垫（脚最低点）",
+   "metric": "heelFloorMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2,
+   "max": 4
+  },
+  {
+   "id": "heels_hi",
+   "label": "双脚跟全程着地",
+   "metric": "heelFloorMaxMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "all",
+   "max": 4
+  },
+  {
+   "id": "seat",
+   "label": "臀部离垫（躯干最低点）",
+   "metric": "seatClearMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": 80
+  },
+  {
+   "id": "still",
+   "label": "静态保持：髋不动（髋偏离变化）",
+   "metric": "hipOffsetMm",
+   "agg": "range",
+   "unit": "mm",
+   "phase": "all",
+   "max": 3
+  },
+  {
+   "id": "pins",
+   "label": "手脚不滑（最大滑移）",
+   "kind": "pins",
+   "unit": "mm",
+   "max": 3
+  },
+  {
+   "id": "self",
+   "label": "自身不穿插（胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "mm",
+   "min": -5
+  }
+ ]
+}
