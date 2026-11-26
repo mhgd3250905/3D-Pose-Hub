@@ -62,7 +62,8 @@ const PLAN={actions:PLAN0.actions.filter(a=>FINAL||a.priority===SAMPLE_BATCH).ma
 const RENDER='47a31bab174ed280062ce660b30a1536cf9ab978',RS=RENDER.slice(0,7);   // warmup r2: content commit of the 3 new actions (sandbox self-check passed)
 // paths that may differ from RENDER (none of them is read by the renderer)
 // tools/flare-warmup-r2/publish = r2-v26 publish tooling (codex/flare-warmup-r1-publish; build/voice/verify/preflight/task card), never read by the renderer
-const RENDER_EXCLUDE=['tools/flare-warmup-r2/produce.mjs','tools/flare-warmup-r2/README.md','tools/flare-warmup-r2/cards','catalog/production/flare-warmup-r2/text'];
+// tools/flare-warmup-r2/publish = r2-v27 publish tooling (codex/flare-warmup-r2-publish; build/voice/verify/preflight/task card), never read by the renderer
+const RENDER_EXCLUDE=['tools/flare-warmup-r2/produce.mjs','tools/flare-warmup-r2/README.md','tools/flare-warmup-r2/cards','tools/flare-warmup-r2/publish','catalog/production/flare-warmup-r2/text'];
 const BASE='62444e3ef3c0fcb557c10ad8d2e29285b667cf33',BS=BASE.slice(0,7),QA_BRANCH=FINAL?'qa/flare-warmup-r2-final':'qa/flare-warmup-r2';
 const TOTAL=PLAN.actions.length;
 if(!/^[0-9a-f]{40}$/.test(RENDER)||/^0+$/.test(RENDER))throw Error('RENDER not pinned');

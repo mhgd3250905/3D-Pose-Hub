@@ -58,3 +58,8 @@ node tools/flare-warmup-r2/produce.mjs
 - 默认输出 `F:/PoseHub-v3/runs/2026-11-26_flare-warmup-r2_<RENDER 前 7 位>`，样片 `<out>\samples\<id>.720.mp4`，总览推孤立分支 `qa/flare-warmup-r2`；视频、母帧、PNG 不进 Git。
 - `--only id,id` 只重渲个别；Vite 504（Outdated Optimize Dep）：删 `node_modules\.vite` 后加 `--vite-force` 重试一次。
 - 正式渲染（开哥审过同一 RENDER 的样片之后另发卡）：`--final`（QA 推 `qa/flare-warmup-r2-final`）。
+
+## 发布 r2-v27（分支 `codex/flare-warmup-r2-publish`，开哥 2026-11-26 16:14 看过样片同意正式渲染、语音、上传、做新 pack；不切任何指针）
+- r2-v27 = 线上 r2-v26 的 290 个动作逐字节不变 + 追加 3 个热身 r2 新动作 = 293；上传 77 个新对象（9 成片 + 64 语音 + 4 目录）。
+- 工具与任务卡在 `publish/`：`PUBLISH-WARMUP-R2.md`（渲染机照抄）、`build_r2_v27.py`、`voice_warmup.py`、`verify_warmup_media.py`、`warmup_preflight_test.dart`、`REVIEW-DRAFTS.md`（文字全文，待开哥看）。
+- `produce.mjs` 的渲染内容排除列表加了 `tools/flare-warmup-r2/publish`（发布工具不被渲染读取）；RENDER 仍是 47a31ba。
