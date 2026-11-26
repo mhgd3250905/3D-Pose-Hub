@@ -43,3 +43,13 @@ node tools/fingers-out-r1/rom/ev.mjs --jobs tools/fingers-out-r1/rom/jobs.json -
 ## 文件
 `actions.json` 计划；`gen-recipes.py`（原配方复制 + 换 spec）；`standards/<id>.json + .md`；`check.mjs`、`precision.py`（flare-warmup-r2 副本，只换路径）；
 `rom/`（ROM 预检：ev.mjs、table.py、结果）；`produce.mjs`（flare-warmup-r2 副本，BASE 83f8096e，自己的 RENDER）；`cards/samples-<RENDER>.md` 样片任务卡。
+
+## 样片渲染（Windows 本机渲染机）
+任务卡：`cards/samples-8cef2dd.md`（RENDER `8cef2dd` = 内容提交 8cef2dd191d5131ddd99bf77f46b5861399a180c）。
+```powershell
+cd E:\AII-3D\3D-Pose-Hub-worktrees\human-polish-v3-20261110
+git fetch origin; git checkout codex/fingers-out-r1; git pull --ff-only
+node tools/fingers-out-r1/produce.mjs
+```
+- 默认输出 `F:/PoseHub-v3/runs/2026-11-26_fingers-out-r1_8cef2dd`，样片 `<out>\samples\<id>.720.mp4`，总览推孤立分支 `qa/fingers-out-r1`；视频、母帧、PNG 不进 Git。
+- 正式渲染（开哥审过同一 RENDER 的样片之后另发卡）：`--final`（QA 推 `qa/fingers-out-r1-final`）。
