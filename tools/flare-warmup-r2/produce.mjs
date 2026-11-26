@@ -59,7 +59,7 @@ const args0=process.argv.slice(2),FINAL=args0.includes('--final');
 const SAMPLE_BATCH='warmup-r2';
 const PLAN={actions:PLAN0.actions.filter(a=>FINAL||a.priority===SAMPLE_BATCH).map(a=>({id:a.id,recipe:`catalog/production/flare-warmup-r2/recipes/${a.id}.json`}))};
 // RENDER = the commit whose render content was reported (samples and --final both render exactly this content)
-const RENDER='0000000000000000000000000000000000000000',RS=RENDER.slice(0,7);   // warmup r2: pinned to the content commit in the next commit (task card)
+const RENDER='47a31bab174ed280062ce660b30a1536cf9ab978',RS=RENDER.slice(0,7);   // warmup r2: content commit of the 3 new actions (sandbox self-check passed)
 // paths that may differ from RENDER (none of them is read by the renderer)
 // tools/flare-warmup-r2/publish = r2-v26 publish tooling (codex/flare-warmup-r1-publish; build/voice/verify/preflight/task card), never read by the renderer
 const RENDER_EXCLUDE=['tools/flare-warmup-r2/produce.mjs','tools/flare-warmup-r2/README.md','tools/flare-warmup-r2/cards','catalog/production/flare-warmup-r2/text'];

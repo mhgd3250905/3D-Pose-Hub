@@ -45,7 +45,7 @@ python3 tools/flare-warmup-r2/precision.py /tmp/<id>.json --table
 ```
 
 ## 样片渲染（Windows 本机渲染机）
-任务卡：`cards/samples-<RENDER 前 7 位>.md`。
+任务卡：`cards/samples-47a31ba.md`（RENDER `47a31ba` = 内容提交 47a31bab174ed280062ce660b30a1536cf9ab978）。
 ```powershell
 cd E:\AII-3D\3D-Pose-Hub-worktrees\human-polish-v3-20261110
 git status --short --untracked-files=no
