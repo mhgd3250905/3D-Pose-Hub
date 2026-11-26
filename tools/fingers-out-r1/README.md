@@ -29,8 +29,8 @@
 | h-tabletop-fingers-out | 肘 176°；手 1.2 mm；手指朝外 103.5°/103.5°（原 13.5° + 90°）；掌面 18.3°（= 原）；滑移 0；自身最近 36 mm | 9/9 通过 |
 | t-reverse-plank-hold-fingers-out | 肘 178.5°、膝 178.0°；髋偏离 5.1 mm；手 1.9 mm、脚跟 0；臀离垫 258 mm；手指朝外 103.5°/103.6°；掌面 16.1°（= 原）；滑移 0；自身最近 65 mm | 17/17 通过 |
 
-**已知外观问题（未改，待开哥看样片定）**：两个动作的垫子都是 spec 里的 0.61 m 宽（z ±0.305 m）；手指朝外后中指根在 |z|≈0.28 m、指尖约 0.37 m，
-**手指约有一半伸出垫子边缘**（掌根仍在垫上）。如要改，可在变体 spec 里把垫子加宽（例如 0.61 → 0.85 m），这是道具改动、不动身体。
+**垫子（r1b，39df8e7）**：原垫 0.61 m 宽（z ±0.305 m）时手指朝外的指尖（V5 网格 |z| 最大 h 0.356 / t 0.361 m）伸出垫边；变体 spec 已把垫子加宽到 **0.85 m**（z ±0.425 m，长 1.83 m、中心不变，只改道具），指尖余量 6.9 / 6.4 cm。身体关节、四元数、手部点与 8cef2dd 逐帧 0 mm，自检数值逐项相同；ROM 只读姿态不读道具、姿态逐帧不变，结果沿用。h-tabletop 变体配方的 `output.matProp`（原 auto footprint，spec 有垫子时不生效）同步成该垫子。
+**文字（r1b）**：按开哥 2026-11-26 19:41 定稿只改变体中文里「手指朝脚」相关句（`actions.json` textEdits，`gen-recipes.py` 应用并计数）；英文未改；t-reverse-plank-hold-fingers-out 的 voiceGuide set[2]「手肘伸直，手指朝两侧外」已改，正式渲染/发版前需重合成该句语音（样片不涉及）。
 
 ```bash
 # 沙箱（hub 根目录起 Vite 8857；Linux 沙箱需 LD_LIBRARY_PATH=config.json ld_library_path）
@@ -45,11 +45,11 @@ node tools/fingers-out-r1/rom/ev.mjs --jobs tools/fingers-out-r1/rom/jobs.json -
 `rom/`（ROM 预检：ev.mjs、table.py、结果）；`produce.mjs`（flare-warmup-r2 副本，BASE 83f8096e，自己的 RENDER）；`cards/samples-<RENDER>.md` 样片任务卡。
 
 ## 样片渲染（Windows 本机渲染机）
-任务卡：`cards/samples-8cef2dd.md`（RENDER `8cef2dd` = 内容提交 8cef2dd191d5131ddd99bf77f46b5861399a180c）。
+任务卡：`cards/samples-39df8e7.md`（RENDER `39df8e7` = 内容提交 39df8e7c19b1c86277a6f55577fd45753c647bcc；r1 旧卡 `cards/samples-8cef2dd.md` 作废：指尖出垫）。
 ```powershell
 cd E:\AII-3D\3D-Pose-Hub-worktrees\human-polish-v3-20261110
 git fetch origin; git checkout codex/fingers-out-r1; git pull --ff-only
 node tools/fingers-out-r1/produce.mjs
 ```
-- 默认输出 `F:/PoseHub-v3/runs/2026-11-26_fingers-out-r1_8cef2dd`，样片 `<out>\samples\<id>.720.mp4`，总览推孤立分支 `qa/fingers-out-r1`；视频、母帧、PNG 不进 Git。
+- 默认输出 `F:/PoseHub-v3/runs/2026-11-26_fingers-out-r1_39df8e7`，样片 `<out>\samples\<id>.720.mp4`，总览推孤立分支 `qa/fingers-out-r1`；视频、母帧、PNG 不进 Git。
 - 正式渲染（开哥审过同一 RENDER 的样片之后另发卡）：`--final`（QA 推 `qa/fingers-out-r1-final`）。

@@ -73,7 +73,7 @@ const args0=process.argv.slice(2),FINAL=args0.includes('--final');
 const SAMPLE_BATCH='fingers-out-r1';
 const PLAN={actions:PLAN0.actions.filter(a=>FINAL||a.priority===SAMPLE_BATCH).map(a=>({id:a.id,recipe:`catalog/production/fingers-out-r1/recipes/${a.id}.json`}))};
 // RENDER = the commit whose render content was reported (samples and --final both render exactly this content)
-const RENDER='8cef2dd191d5131ddd99bf77f46b5861399a180c',RS=RENDER.slice(0,7);   // fingers-out r1: content commit of the 2 variants (ROM pre-check + sandbox self-check passed)
+const RENDER='39df8e7c19b1c86277a6f55577fd45753c647bcc',RS=RENDER.slice(0,7);   // fingers-out r1b: mat widened 0.61->0.85 m (prop only; body 0 mm vs 8cef2dd) + approved variant wording; was 8cef2dd (r1, fingertips off the mat)
 // paths that may differ from RENDER (none of them is read by the renderer)
 // fingers-out r1: rom/ = ROM pre-check tooling and results (sandbox), text/ = copied text drafts; none of them is read by the renderer
 const RENDER_EXCLUDE=['tools/fingers-out-r1/produce.mjs','tools/fingers-out-r1/README.md','tools/fingers-out-r1/cards','tools/fingers-out-r1/rom','catalog/production/fingers-out-r1/text'];
