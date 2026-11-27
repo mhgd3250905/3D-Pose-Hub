@@ -489,6 +489,9 @@ def metrics(s):
     sa = J[ot + 'Foot']; axs = unit(sub(sa, J['torso'])); hps = sub(hip, J['torso']); pps = sub(hps, mul(axs, dot(hps, axs)))
     ups = unit(sub([0, 1, 0], mul(axs, dot([0, 1, 0], axs)))); m['plankLineSupMm'] = round(dot(pps, ups) * 1000, 1)
     m['hipYmm'] = round(hip[1] * 1000, 1)
+    # warmup r4 split plank (2026-11-27 23:43): plank line in the SAGITTAL plane (x-y; the split support ankle projected onto the midline),
+    # hip height above (+ = pike) / below (- = sag) the thorax -> support-ankle line at the hip's x, mm
+    m['plankLineSagMm'] = round((hip[1] - (J['torso'][1] + (sa[1] - J['torso'][1]) * (hip[0] - J['torso'][0]) / ((sa[0] - J['torso'][0]) or 1e-9))) * 1000, 1)
     # pointed foot (绷脚背) of the kicking leg: angle between the shin (hub knee -> ankle) and the foot (hub ankle -> toe); ~90 = neutral,
     # larger = pointed (toes along the shin line)
     m['kickFootDeg'] = round(ang(H[wk + 'Knee'], H[wk + 'Ankle'], H[wk + 'Toe']), 1)
@@ -509,6 +512,26 @@ def metrics(s):
     m['crossMm'] = round((J['rightFoot'][0] - J['leftFoot'][0]) * 1000, 1)   # + = right ankle left of the left ankle (crossed over)
     m['standKneeL'] = s['ang']['leftKnee']
     m['swingFootLowMm'] = Y.get('footR', 1e9); m['standFootLowMm'] = Y.get('footL', 1e9)
+    # warmup r4 arc fix (2026-11-27 23:3x, 开哥 23:22 高位弧): right hip angles in the PELVIS frame as tools/rom-spec/rom.py (x = right ->
+    # left hip, y = up from the pelvis toward the spine, z = front): flexion = sagittal angle of the thigh from straight down, abduction (+)
+    # / adduction (-) = asin of its sideways component; ankle height relative to the hip (mm, + = above), the swinging leg's lowest wall
+    # clearance (thigh / shin / foot regions), the pointed foot angle (shin -> foot, ~90 neutral, larger = pointed)
+    px = unit(sub(J['leftThigh'], J['rightThigh'])); py_ = sub(J['spineLower'], J['pelvis']); py_ = unit(sub(py_, mul(px, dot(py_, px)))); pz = cross(px, py_)
+    tv = unit(sub(J['rightShin'], J['rightThigh'])); tl = [dot(tv, px), dot(tv, py_), dot(tv, pz)]
+    m['hipFlexR'] = round(deg(math.atan2(tl[2], -tl[1])), 1); m['hipAbdR'] = round(deg(math.asin(max(-1, min(1, -tl[0])))), 1)
+    m['hipAddR'] = round(-m['hipAbdR'], 1)
+    m['ankleRelHipMm'] = round((J['rightFoot'][1] - J['rightThigh'][1]) * 1000, 1)
+    wl_ = (s.get('fm') or {}).get('wall') or {}
+    if wl_: m['wallLegMinMm'] = min(wl_.get(k, 1e9) for k in ('thighR', 'shinR', 'footR'))
+    m['swingFootDeg'] = round(ang(H['rightKnee'], H['rightAnkle'], H['rightToe']), 1)
+    # warmup r4 split fix (开哥 2026-11-27 23:43 分腿平板 / 分腿俯卧): per leg, hip angles in the PELVIS frame (as above): abduction outward
+    # (+ = away from the midline), extension (+ = thigh behind the body plane), and the split = angle between the two thighs
+    for sd_, sn_ in (('left', 1), ('right', -1)):
+        tv_ = unit(sub(J[sd_ + 'Shin'], J[sd_ + 'Thigh'])); c_ = [dot(tv_, px), dot(tv_, py_), dot(tv_, pz)]
+        m['hipAbdOut' + sd_[0].upper()] = round(deg(math.asin(max(-1, min(1, sn_ * c_[0])))), 1)
+        m['hipExt' + sd_[0].upper()] = round(deg(math.atan2(-c_[2], -c_[1])), 1)
+    m['legSplitDeg'] = round(ang(J['leftShin'], mid(J['leftThigh'], J['rightThigh']), J['rightShin']), 1)
+    hl_ = sub(J['leftThigh'], J['rightThigh']); m['pelvisYawDeg'] = round(deg(math.atan2(-hl_[2], hl_[0])), 1)   # pelvis turn about the vertical, + = toward the body left
     # mesh-level self-clip pairs requested by the plan (check.mjs --mesh-clip / actions.json meshClip): depth of A inside B, mm (> 0 = inside)
     for kk, mv in (s.get('meshClip') or {}).items():
         if mv and mv.get('mm') is not None: m['mc_' + kk.replace('>', '_')] = mv['mm']

@@ -6,64 +6,104 @@
  "series": [
   "swingAzDeg",
   "swingFromDownDeg",
+  "ankleRelHipMm",
+  "hipFlexR",
+  "hipAbdR",
+  "pelvisYawDeg",
   "crossMm",
   "swingFootLowMm",
-  "wallFootMinMm",
+  "wallLegMinMm",
   "wallHandMinMm",
   "elbowMin",
   "kneeR",
+  "swingFootDeg",
   "standKneeL",
   "trunkFlexDeg",
   "thighMeshInMm"
  ],
  "checks": [
   {
-   "id": "cross_start",
-   "label": "起始：右腿在左腿前方交叉（右踝在左踝左侧）",
-   "metric": "crossMm",
-   "agg": "min",
-   "unit": "mm",
-   "phase": "start",
-   "min": 40
-  },
-  {
-   "id": "front_start",
-   "label": "起始：右腿在身前偏左（方位角）",
+   "id": "start_left_front",
+   "label": "起点：右腿在身体左前方（方位角，0 = 正前，− = 身体左侧）",
    "metric": "swingAzDeg",
    "agg": "max",
    "unit": "°",
    "phase": "start",
    "min": -70,
-   "max": -30
+   "max": -45
   },
   {
-   "id": "end_side_back",
-   "label": "终点：甩到侧后方（方位角）",
+   "id": "cross_start",
+   "label": "起点：右脚越过左腿前方（右踝在左踝左侧）",
+   "metric": "crossMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "start",
+   "min": 300
+  },
+  {
+   "id": "start_high",
+   "label": "起点高度：右踝相对右髋（0 = 与髋同高，− = 低于髋）",
+   "metric": "ankleRelHipMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "start",
+   "min": -150
+  },
+  {
+   "id": "start_flex",
+   "label": "起点屈髋（骨盆坐标，同 rom.py）",
+   "metric": "hipFlexR",
+   "agg": "min",
+   "unit": "°",
+   "phase": "start",
+   "min": 65
+  },
+  {
+   "id": "hip_add_rom",
+   "label": "内收不超 V5 ROM（硬上限 35°）",
+   "metric": "hipAddR",
+   "agg": "max",
+   "unit": "°",
+   "phase": "all",
+   "max": 33
+  },
+  {
+   "id": "end_side",
+   "label": "终点：右腿在身体右侧（方位角，90 = 正右）",
    "metric": "swingAzDeg",
    "agg": "min",
    "unit": "°",
    "phase": "end",
-   "min": 110,
-   "max": 160
+   "min": 70,
+   "max": 100
   },
   {
-   "id": "end_up",
-   "label": "终点：向上（腿离竖直向下的角度）",
-   "metric": "swingFromDownDeg",
+   "id": "end_high",
+   "label": "终点高度：右踝相对右髋",
+   "metric": "ankleRelHipMm",
    "agg": "min",
-   "unit": "°",
+   "unit": "mm",
    "phase": "end",
-   "min": 35,
-   "max": 60
+   "min": -150
+  },
+  {
+   "id": "hip_abd_rom",
+   "label": "外展不超 V5 ROM（硬上限 60°）",
+   "metric": "hipAbdR",
+   "agg": "max",
+   "unit": "°",
+   "phase": "all",
+   "max": 58
   },
   {
    "id": "big_arc",
-   "label": "大圆弧：从左往右扫过的方位角",
+   "label": "大弧：从左往右扫过的方位角",
    "metric": "swingAzDeg",
    "agg": "range",
    "unit": "°",
    "phase": "all",
-   "min": 150
+   "min": 120
   },
   {
    "id": "leg_straight",
@@ -75,6 +115,24 @@
    "min": 170
   },
   {
+   "id": "pointed_start",
+   "label": "绷脚背（小腿—脚夹角，约 90 = 中立）起点",
+   "metric": "swingFootDeg",
+   "agg": "min",
+   "unit": "°",
+   "phase": "start",
+   "min": 120
+  },
+  {
+   "id": "pointed_end",
+   "label": "绷脚背 终点",
+   "metric": "swingFootDeg",
+   "agg": "min",
+   "unit": "°",
+   "phase": "end",
+   "min": 120
+  },
+  {
    "id": "stand_straight",
    "label": "支撑腿伸直站稳（左膝角）",
    "metric": "standKneeL",
@@ -84,22 +142,22 @@
    "min": 172
   },
   {
-   "id": "foot_clear",
-   "label": "摆动脚不擦地（右脚最低点）",
+   "id": "swing_floor",
+   "label": "摆动脚不穿地（右脚最低点；落回时轻点地）",
    "metric": "swingFootLowMm",
    "agg": "min",
    "unit": "mm",
    "phase": "all",
-   "min": 15
+   "min": -2
   },
   {
-   "id": "wall_foot",
-   "label": "交叉时腿不碰墙（脚离墙最近）",
-   "metric": "wallFootMinMm",
+   "id": "wall_leg",
+   "label": "全程腿/脚不碰墙（右大腿、小腿、脚离墙最近）",
+   "metric": "wallLegMinMm",
    "agg": "min",
    "unit": "mm",
    "phase": "all",
-   "min": 30
+   "min": 20
   },
   {
    "id": "wall_body",
@@ -122,23 +180,23 @@
   },
   {
    "id": "arms",
-   "label": "离墙约一臂：手臂基本伸直、微屈（肘角）",
+   "label": "双臂伸直扶墙（肘角）",
    "metric": "elbowMin",
    "agg": "min",
    "unit": "°",
    "phase": "all",
-   "min": 150,
-   "max": 178
+   "min": 160,
+   "max": 179
   },
   {
    "id": "lean",
-   "label": "上身微前倾（躯干相对骨盆前屈）",
+   "label": "上身前倾（躯干相对骨盆前屈）",
    "metric": "trunkFlexDeg",
    "agg": "min",
    "unit": "°",
    "phase": "all",
-   "min": 5,
-   "max": 25
+   "min": 45,
+   "max": 65
   },
   {
    "id": "pelvis_level",
@@ -148,6 +206,16 @@
    "unit": "°",
    "phase": "all",
    "max": 3
+  },
+  {
+   "id": "pelvis_turn",
+   "label": "骨盆随腿转动幅度（+ 左转 / − 右转，起点约 +30、终点约 −25）",
+   "metric": "pelvisYawDeg",
+   "agg": "range",
+   "unit": "°",
+   "phase": "all",
+   "min": 40,
+   "max": 65
   },
   {
    "id": "stand_foot",
@@ -168,18 +236,18 @@
   },
   {
    "id": "reps",
-   "label": "每循环 3 次摆动",
+   "label": "每循环 2 次完整弧",
    "kind": "reps",
    "metric": "swingAzDeg",
    "ref": "max",
    "tol": 5,
    "unit": "次",
-   "min": 3,
-   "max": 3
+   "min": 2,
+   "max": 2
   },
   {
    "id": "self",
-   "label": "交叉时两腿不穿插（胶囊）",
+   "label": "两腿不穿插（胶囊）",
    "kind": "summary",
    "path": "selfClipWorst.mm",
    "unit": "mm",
@@ -187,7 +255,7 @@
   },
   {
    "id": "shin_mesh",
-   "label": "交叉时右小腿不插进左腿（网格穿入深度）",
+   "label": "右小腿不插进左腿（网格穿入深度）",
    "metric": "shinMeshInMm",
    "agg": "max",
    "unit": "mm",

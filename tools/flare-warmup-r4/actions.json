@@ -5,20 +5,20 @@
  "actions": [
   {
    "id": "t-wall-leg-arc-swing",
-   "item": "练前热身 r4 #1：面墙画弧摆腿（新 id，单侧右腿，App 镜像左腿）",
+   "item": "练前热身 r4 #1：面墙画弧摆腿（新 id，单侧右腿，App 镜像左腿；开哥 2026-11-27 23:22 改高位弧）",
    "priority": "warmup-r4",
    "nameZh": "面墙画弧摆腿",
    "spec": "drill-anim/specs/t-wall-leg-arc-swing.js",
-   "plans": "面对墙站立、双手扶墙、上身微前倾、核心收紧。右腿先放到左腿前方交叉，再像踢足球兜弧线一样从左往右、向侧后上方画大圆弧甩出，回到起始，反复。离墙约一臂，交叉时腿不碰墙。每侧 8 次；唤醒内收肌、臀中肌。动画做右腿，App 镜像出左腿（草案里「左腿贴地向内横扫」不做）",
+   "plans": "面对墙站立、双手扶墙（手臂几乎伸直）、上身前倾、核心收紧。右腿直腿、绷脚背，先向身体左前上方抬起（越过左腿前方，接近髋高），再画一条大弧从左前上方经过身前扫到右侧高抬腿（接近髋高），然后控制落回，每次一个完整弧，节奏有控制。每侧 8 次；唤醒内收肌、臀中肌。动画做右腿，App 镜像出左腿。面墙双手扶墙时腿+脚（约 1 m）比手臂够得到的距离长，经过正前方时脚必须低一些才不碰墙（弧线在身前离开墙面平面、略下沉），两端借骨盆随腿转动（起点向左转约 30°、终点向右转约 25°，上身保持正对墙）抬到接近髋高。（开哥 23:22：原版弧线太低，只在地面附近摆）",
    "hands": {
     "left": "native",
     "right": "native"
    },
    "camera": {
     "dir": [
-     -0.9,
-     0.4,
-     -0.5
+     0.75,
+     0.75,
+     -0.9
     ],
     "fit": [
      "head",
@@ -72,36 +72,52 @@
    },
    "preview": [
     6,
-    36,
-    43
+    39,
+    75
    ],
    "phases": {
-    "start": [
+    "rest": [
      [
       0,
-      0.2
+      0.3
      ],
      [
-      2.667,
-      2.867
+      3.7,
+      4.3
      ],
      [
-      5.333,
-      5.533
+      7.7,
+      8
+     ]
+    ],
+    "start": [
+     [
+      1.2,
+      1.3
+     ],
+     [
+      5.2,
+      5.3
      ]
     ],
     "end": [
      [
-      1.2,
-      1.45
+      2.5,
+      2.7
      ],
      [
-      3.867,
-      4.117
+      6.5,
+      6.7
+     ]
+    ],
+    "sweep": [
+     [
+      1.3,
+      2.5
      ],
      [
-      6.533,
-      6.783
+      5.3,
+      6.5
      ]
     ],
     "all": [
@@ -112,11 +128,11 @@
     ]
    },
    "standard": "tools/flare-warmup-r4/standards/t-wall-leg-arc-swing.md",
-   "reviewViews": "side:1,0.1,0;back:0.15,0.35,-1;top:0,1,0.001:0,0,1",
+   "reviewViews": "cam:0.75,0.75,-0.9;back:0,0.35,-1;top:0,1,0.001:0,0,1",
    "reviewFrames": [
-    6,
-    24,
-    36
+    39,
+    54,
+    75
    ],
    "reviewKeys": [
     [
@@ -130,18 +146,18 @@
      "°"
     ],
     [
-     "crossMm",
-     "cross",
+     "ankleRelHipMm",
+     "ank-hip",
      "mm"
     ],
     [
-     "swingFootLowMm",
-     "foot",
-     "mm"
+     "hipAbdR",
+     "abd",
+     "°"
     ],
     [
-     "wallFootMinMm",
-     "wallF",
+     "wallLegMinMm",
+     "wallLeg",
      "mm"
     ],
     [
@@ -154,20 +170,20 @@
   },
   {
    "id": "t-high-plank-back-kick",
-   "item": "练前热身 r4 #2：高平板侧后方直腿高踢（新 id）",
+   "item": "练前热身 r4 #2：宽分腿高平板直腿上抬（新 id；开哥 2026-11-27 23:43 改宽分腿、往上抬）",
    "priority": "warmup-r4",
-   "nameZh": "高平板侧后方直腿高踢",
+   "nameZh": "宽分腿平板直腿上抬",
    "spec": "drill-anim/specs/t-high-plank-back-kick.js",
-   "plans": "俯卧撑顶端姿势保持（双臂伸直，不做俯卧撑），手指张开推地、沉肩、上背微拱（肩胛前推），双脚略宽于肩、脚尖点地，双手一直撑地。一条腿膝伸直、绷脚背，向后上方并稍偏外侧抬起，抬到比臀部稍高，顶点停约 0.5 秒，控制放回；左右交替。允许骨盆小幅转动但不塌腰。节奏有控制的快速，不爆发甩。每侧 6–8 次（草稿写 8）",
+   "plans": "俯卧撑顶端姿势保持（双臂伸直，不做俯卧撑），手指张开推地、沉肩、上背微拱（肩胛前推），双手一直撑地。下半身双腿先大幅张开（宽分腿平板，每条腿外展约 40°，双脚明显宽于肩，脚尖点地、脚随腿朝外），一条腿在这个张开的位置上膝伸直、绷脚背，直腿朝天花板方向往上抬（髋后伸），抬到比臀部稍高，顶点停约 0.5 秒，控制放回；左右交替。不塌腰不撅臀。每侧 6–8 次（草稿写 8）。（开哥 23:43：原版窄站距往后上方踢不对）",
    "hands": {
     "left": "native",
     "right": "native"
    },
    "camera": {
     "dir": [
-     -0.55,
-     0.42,
-     1
+     0.4,
+     0.4,
+     -1
     ],
     "fit": [
      "head",
@@ -306,7 +322,7 @@
     ]
    },
    "standard": "tools/flare-warmup-r4/standards/t-high-plank-back-kick.md",
-   "reviewViews": "side:0,0.1,1;back:1,0.35,0.0;oblique:0.7,0.5,-0.8",
+   "reviewViews": "cam:0.4,0.4,-1;side:0,0.1,1;top:0,1,0.001:-1,0,0",
    "reviewFrames": [
     6,
     40,
@@ -319,22 +335,22 @@
      "°"
     ],
     [
-     "kickOutDeg",
-     "out",
+     "hipExtR",
+     "extR",
      "°"
     ],
     [
-     "kickKnee",
-     "knee",
+     "hipAbdOutR",
+     "abdR",
      "°"
     ],
     [
-     "kickFootDeg",
-     "foot",
+     "hipAbdOutL",
+     "abdL",
      "°"
     ],
     [
-     "plankLineSupMm",
+     "plankLineSagMm",
      "line",
      "mm"
     ],
@@ -472,19 +488,19 @@
   },
   {
    "id": "t-prone-straight-leg-raise",
-   "item": "练前热身 r4 #3：趴姿直腿后踢（新 id；n-prone-hip-ext 是屈膝版，不复用）",
+   "item": "练前热身 r4 #3：分腿趴姿直腿后踢（新 id；开哥 2026-11-27 23:43 改分腿俯卧）",
    "priority": "warmup-r4",
-   "nameZh": "趴姿直腿后踢",
+   "nameZh": "分腿趴姿直腿后踢",
    "spec": "drill-anim/specs/t-prone-straight-leg-raise.js",
-   "plans": "俯卧，双手叠放垫在额头下，双腿伸直绷脚背；膝伸直（不锁死），臀和腿后侧发力把一条腿直腿抬起，抬到胯骨快要离地为止（实际十几厘米，不夸张），顶点停 1 秒，慢放；胯骨贴地；每侧 8 次。动画做右腿，App 镜像左侧。不是屈膝版 n-prone-hip-ext",
+   "plans": "俯卧，双手叠放垫在额头下；双腿先大幅张开（分腿俯卧，每条腿外展约 37°），伸直绷脚背；在张开的位置上，臀和腿后侧发力把一条腿直腿往上抬（髋后伸，十几厘米，不夸张），胯骨贴地，顶点停 1 秒，慢放；每侧 8 次。动画做右腿，App 镜像左侧。不是屈膝版 n-prone-hip-ext（开哥 23:43：原版双腿并拢）",
    "hands": {
     "left": "native",
     "right": "native"
    },
    "camera": {
     "dir": [
-     -0.35,
-     0.45,
+     -0.4,
+     0.3,
      1
     ],
     "fit": [
@@ -582,7 +598,7 @@
     ]
    },
    "standard": "tools/flare-warmup-r4/standards/t-prone-straight-leg-raise.md",
-   "reviewViews": "side:0,0.1,1;front:1,0.3,0.05;head:1,0.15,0.4",
+   "reviewViews": "cam:-0.4,0.3,1;side:0,0.1,1;top:0,1,0.001:1,0,0",
    "reviewFrames": [
     5,
     60
@@ -594,8 +610,18 @@
      "mm"
     ],
     [
-     "kneeR",
-     "kneeR",
+     "hipExtR",
+     "extR",
+     "°"
+    ],
+    [
+     "hipAbdOutR",
+     "abdR",
+     "°"
+    ],
+    [
+     "legSplitDeg",
+     "split",
      "°"
     ],
     [
@@ -604,18 +630,8 @@
      "mm"
     ],
     [
-     "headFloorMm",
-     "head",
-     "mm"
-    ],
-    [
-     "handFloorMm",
-     "hand",
-     "mm"
-    ],
-    [
-     "kickOutDeg",
-     "out",
+     "kneeR",
+     "kneeR",
      "°"
     ]
    ]

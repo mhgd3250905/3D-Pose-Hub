@@ -12,11 +12,15 @@
 // mat, the RIGHT hand on top of it (fingers crossed over: left fingers toward the body right, right fingers toward the body left),
 // the forehead resting on the back of the top hand. Pelvis (hip bones) stays on the mat; no lumbar arch (waist as t-prone-t-w).
 // Loop 8 s = 2 reps of the right leg (the App mirrors for the left): each 0.3 s rest, 1.0 s up, 1.0 s hold, 1.5 s slow lower, 0.2 s.
+// 开哥 2026-11-27 23:43 看 c9c872e 样片：改成分腿俯卧——双腿先大幅张开（每条腿外展 SPLIT deg，绕 hub v3 静止髋、身体前后轴转），在张开的位置
+// 把右腿直腿往上抬（髋后伸 EXT deg，转轴 = 垂直于张开的腿、平行于垫子），胯骨贴地，顶点停 1 秒慢放。脚随腿转（整只脚的朝向逐帧合成一个
+// 轴角，世界坐标）。垫子加宽到 1.5 m，张开的双脚仍在垫上。
 import { build, keys, r4 } from '../lib/home-anim.mjs';
 import { rotAbout } from '../lib/ss-geo.mjs';
 import { perFrame, SHAPES } from '../lib/flare2-r3.mjs';
 const DUR = 8;
 const EXT = 9;                      // top hip extension of the right leg, deg (ankle rise ~ 12-14 cm)
+const SPLIT = 38;                   // abduction of each leg (split prone), deg; AAOS 45 / V5 ROM hard 60
 const rep = t0 => [[t0, 0], [t0 + 0.3, 0], [t0 + 1.3, 1], [t0 + 2.3, 1], [t0 + 3.8, 0]];
 const lift = keys([...rep(0), ...rep(4)], DUR);
 const HIP_R = [-0.0815, 0.9157, 0.0037];                  // v3 rig rest right hip
@@ -27,7 +31,24 @@ const LEGL = 0.8255, ank0 = s => { const H = [s * 0.0815, 0.9157, 0.0037], A = [
 // (toe tips ~0 mm; the straight V5 thighs still clear the mat by ~27 mm while the shins rest on it, as in t-prone-t-w)
 const LEGD = 0.3, PY = 0.137;
 const ANK_R = r4(rotAbout(ank0(-1), [-0.0815, 0.9157, 0.0037], [1, 0, 0], -LEGD)), ANK_L = r4(rotAbout(ank0(1), [0.0815, 0.9157, 0.0037], [1, 0, 0], -LEGD));
-const ankR = t => r4(rotAbout(ANK_R, HIP_R, [1, 0, 0], EXT * lift(t)));
+// split: each straight leg turned out about the rest front axis (+Z) through its hip (right leg -> -X, left -> +X)
+const HIP_L = [0.0815, 0.9157, 0.0037];
+const ANK_RS = r4(rotAbout(ANK_R, HIP_R, [0, 0, 1], -SPLIT)), ANK_LS = r4(rotAbout(ANK_L, HIP_L, [0, 0, 1], SPLIT));
+// lift axis: across the split leg, parallel to the mat (front x leg); + EXT = thigh up off the mat (hip extension)
+const legR = ANK_RS.map((x, i) => x - HIP_R[i]), xR = [0 * legR[2] - 1 * legR[1], 1 * legR[0] - 0 * legR[2], 0], nxR = Math.hypot(...xR);
+const LIFT_AX = xR.map(x => x / nxR);
+const ankR = t => r4(rotAbout(ANK_RS, HIP_R, LIFT_AX, EXT * lift(t)));
+// foot orientation (world frame; rest X -> world -Z, rest Y -> world +X, rest Z -> world -Y): the prone pointed foot (world Z, -80 +
+// LEGD), then the split (rest Z = world -Y), then the lift (LIFT_AX in world), composed into one axis-angle per frame
+const qAx = (ax, d) => { const n = Math.hypot(...ax), h = d * Math.PI / 360, s = Math.sin(h) / n; return [ax[0] * s, ax[1] * s, ax[2] * s, Math.cos(h)]; };
+const qMul = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
+  a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+const toW = v => [v[1], -v[2], -v[0]];   // rest-frame vector -> world (hips up = world +X, front = world -Y)
+const footQ = (sideSign, ext) => { let q = qAx([0, 0, 1], -80 + LEGD); q = qMul(qAx(toW([0, 0, 1]), sideSign * SPLIT), q);
+  if (ext) q = qMul(qAx(toW(LIFT_AX), ext), q); return q; };
+const qAxis = q => { const s = Math.hypot(q[0], q[1], q[2]); return s < 1e-9 ? [0, 0, 1] : r4([q[0] / s, q[1] / s, q[2] / s]); };
+const qDeg = q => { const s = Math.hypot(q[0], q[1], q[2]); return +(2 * Math.atan2(s, q[3]) * 180 / Math.PI).toFixed(4); };
+const QL = footQ(1, 0);
 // stacked hands under the forehead (world): wrists side by side under the forehead, fingers across (left -> body right +Z, right ->
 // body left -Z), palms down; the left hand flat on the mat, the right one on top of it. The elbow pole is solved so each elbow lies
 // out to the side on the mat (elbow joint ELY above it): two-bone circle about the shoulder -> wrist line, point at height ELY that is
@@ -55,15 +76,15 @@ const P = build(DUR, {
   chest: { waist: [[[0, 0, 1], 6]] },
   hands: { left: hand('left', HYL), right: hand('right', HYR) },
   feet: {
-    left: { mode: 'free', frame: 'hips', ankle: ANK_L, rot: [[[0, 0, 1], -80 + LEGD]], poleLow: [0.09, 0.5, -0.6] },
-    right: { mode: 'free', frame: 'hips', ankle: ankR, rot: [[[0, 0, 1], t => -80 + LEGD - EXT * lift(t)]], poleLow: [-0.09, 0.5, -0.6] },
+    left: { mode: 'free', frame: 'hips', ankle: ANK_LS, rot: [[qAxis(QL), qDeg(QL)]], poleLow: [0.09, 0.5, -0.6] },
+    right: { mode: 'free', frame: 'hips', ankle: ankR, rot: [[t => qAxis(footQ(-1, EXT * lift(t))), t => qDeg(footQ(-1, EXT * lift(t)))]], poleLow: [-0.09, 0.5, -0.6] },
   },
   constraints: [],
   solve: { vars: [], reg: {} },
 }, { lift });
 const flat = () => SHAPES.flat;
 export default {
-  id: 't-prone-straight-leg-raise', name: '趴姿直腿后踢', nameEn: 'Prone Straight-Leg Raise',
+  id: 't-prone-straight-leg-raise', name: '分腿趴姿直腿后踢', nameEn: 'Split Prone Straight-Leg Raise',
   modelProfile: 'training-human-v2plus', fps: 30, size: 1080, alignClavicles: false,
   v2plus: { outfit: 'compression', torso: 'base', limbs: 'base', hands: 'base', skin: 'realistic' },
   timeline: { duration: DUR, tracks: P.tracks },
@@ -71,11 +92,11 @@ export default {
   // head: 11 deg of neck extension (V5 v5r2 head, + = chin to chest) lifts the forehead onto the back of the top hand
   v5r2: { fps: 30, head: perFrame(DUR, () => [HEADX, 0, 0]), hands: { left: perFrame(DUR, flat), right: perFrame(DUR, flat) } },
   highlight: { groups: ['glute-max', 'hamstrings'], side: 'right', pulseTrack: 'lift', pulseBase: 0.3 },
-  camera: { dir: [-0.35, 0.45, 1], fit: ['head', 'leftPalm', 'rightPalm', 'leftToe', 'rightToe', 'pelvis', 'rightAnkle', 'leftElbow', 'rightElbow'], pad: 0.12, k: 0.9, drift: 0, at: 2.0, fitTimeline: true },
+  camera: { dir: [-0.4, 0.3, 1], fit: ['head', 'leftPalm', 'rightPalm', 'leftToe', 'rightToe', 'pelvis', 'rightAnkle', 'leftElbow', 'rightElbow'], pad: 0.12, k: 0.9, drift: 0, at: 2.0, fitTimeline: true },
   frame: { mode: 'fit', width: 880, height: 640, cx: 512, cy: 560 },
   stillAt: 2.0,
   shadow: { joints: ['pelvis', 'shoulderCenter', 'leftPalm', 'rightPalm', 'leftToe'], blobs: [], bands: [] },
-  props: [{ type: 'mat', at: [-0.5, 0, 0], size: [1.83, 0.61, 0.006] }],
+  props: [{ type: 'mat', at: [-0.5, 0, 0], size: [1.83, 1.5, 0.006] }],
   keyFrames: [0.15, 2.0, 3.2],
   qa: { pins: [], straight: [{ j: 'knee.right', min: 170 }], allowContact: ['thighL|thighR', 'shinL|shinR', 'handL|handR'] },
   flareWarmup: { version: 'r4', status: 'draft-awaiting-user-review', reviewed: false, releaseEligible: false },

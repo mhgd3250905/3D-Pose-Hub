@@ -1,27 +1,257 @@
 {
  "format": "flare-warmup-standard@1",
  "id": "t-high-plank-back-kick",
- "nameZh": "高平板侧后方直腿高踢",
+ "nameZh": "宽分腿平板直腿上抬",
  "doc": "tools/flare-warmup-r4/standards/t-high-plank-back-kick.md",
- "series": ["kickElevDeg", "kickOutDeg", "kickKnee", "kickFootDeg", "plankLineSupMm", "elbowMin", "handFloorMm", "ankleLiftMm", "pelvisRollDeg"],
+ "series": [
+  "kickElevDeg",
+  "kickOutDeg",
+  "kickKnee",
+  "kickFootDeg",
+  "elbowMin",
+  "handFloorMm",
+  "ankleLiftMm",
+  "pelvisRollDeg",
+  "plankLineSagMm",
+  "hipAbdOutL",
+  "hipAbdOutR",
+  "hipExtL",
+  "hipExtR",
+  "legSplitDeg",
+  "stanceCm"
+ ],
  "checks": [
-  {"id": "elbows", "label": "双臂伸直撑地，不做俯卧撑（肘角）", "metric": "elbowMin", "agg": "min", "unit": "°", "phase": "all", "min": 175},
-  {"id": "hands", "label": "双手掌心贴垫（手最低点）", "metric": "handFloorMm", "agg": "min", "unit": "mm", "phase": "all", "min": -2, "max": 4},
-  {"id": "hands_hi", "label": "双手全程撑地（手最低点最大）", "metric": "handFloorMm", "agg": "max", "unit": "mm", "phase": "all", "max": 4},
-  {"id": "pins", "label": "双手、支撑脚不滑（最大滑移）", "kind": "pins", "unit": "mm", "max": 3},
-  {"id": "kick_high", "label": "顶点：脚踝抬到比髋稍高（髋→踝仰角）", "metric": "kickElevDeg", "agg": "max", "unit": "°", "phase": "top", "min": 3, "max": 15},
-  {"id": "kick_out", "label": "稍偏外侧（顶点比起始多外展）", "kind": "diff", "metric": "kickOutDeg", "phase": "top", "agg": "max", "phase2": "rest", "agg2": "mean", "unit": "°", "min": 5, "max": 20},
-  {"id": "knee", "label": "踢腿膝伸直（膝角）", "metric": "kickKnee", "agg": "min", "unit": "°", "phase": "all", "min": 170},
-  {"id": "pointed", "label": "顶点绷脚背（小腿—脚夹角）", "metric": "kickFootDeg", "agg": "min", "unit": "°", "phase": "top", "min": 130},
-  {"id": "no_sag", "label": "不塌腰（髋偏离胸—支撑踝连线，最低）", "metric": "plankLineSupMm", "agg": "min", "unit": "mm", "phase": "all", "min": -20},
-  {"id": "no_pike", "label": "不撅臀（髋偏离胸—支撑踝连线，最高）", "metric": "plankLineSupMm", "agg": "max", "unit": "mm", "phase": "all", "max": 20},
-  {"id": "hold", "label": "顶点停约 0.5 秒（仰角在最高点 1.5° 内）", "metric": "kickElevDeg", "kind": "plateau", "ref": "max", "tol": 1.5, "unit": "s", "min": 0.4, "max": 0.9},
-  {"id": "not_explosive", "label": "不爆发甩：抬起 10%→90% 用时", "kind": "transition", "metric": "kickElevDeg", "dir": "up", "unit": "s", "min": 0.4},
-  {"id": "controlled_down", "label": "控制放回：放下 90%→10% 用时", "kind": "transition", "metric": "kickElevDeg", "dir": "down", "unit": "s", "min": 0.55},
-  {"id": "alternate", "label": "左右交替（每循环两次抬腿）", "kind": "reps", "metric": "ankleLiftMm", "ref": "max", "tol": 10, "unit": "次", "min": 2, "max": 2},
-  {"id": "feet_floor", "label": "脚不穿垫", "metric": "legFloorMin", "agg": "min", "unit": "mm", "phase": "all", "min": -2},
-  {"id": "self", "label": "自身不穿插（胶囊）", "kind": "summary", "path": "selfClipWorst.mm", "unit": "mm", "min": -5},
-  {"id": "posErr", "label": "V5 关节位置误差", "kind": "summary", "path": "maxPosErrMm", "unit": "mm", "max": 1},
-  {"id": "solver", "label": "求解警告帧（已知：同线上 t-pushup-plus 顶点，手腕亚毫米限位）", "kind": "summary", "path": "solverWarnFrames", "unit": "", "max": 0, "advisory": true}
+  {
+   "id": "elbows",
+   "label": "双臂伸直撑地，不做俯卧撑（肘角）",
+   "metric": "elbowMin",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 175
+  },
+  {
+   "id": "hands",
+   "label": "双手掌心贴垫（手最低点）",
+   "metric": "handFloorMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2,
+   "max": 4
+  },
+  {
+   "id": "hands_hi",
+   "label": "双手全程撑地（手最低点最大）",
+   "metric": "handFloorMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "all",
+   "max": 4
+  },
+  {
+   "id": "pins",
+   "label": "双手、支撑脚不滑（最大滑移）",
+   "kind": "pins",
+   "unit": "mm",
+   "max": 3
+  },
+  {
+   "id": "kick_high",
+   "label": "顶点：脚踝抬到比髋稍高（髋→踝仰角）",
+   "metric": "kickElevDeg",
+   "agg": "max",
+   "unit": "°",
+   "phase": "top",
+   "min": 3,
+   "max": 15
+  },
+  {
+   "id": "split_L",
+   "label": "宽分腿：左腿外展（骨盆坐标，接近 V5 外展舒适上限 45°）",
+   "metric": "hipAbdOutL",
+   "agg": "min",
+   "unit": "°",
+   "phase": "rest",
+   "min": 35,
+   "max": 45
+  },
+  {
+   "id": "split_R",
+   "label": "宽分腿：右腿外展",
+   "metric": "hipAbdOutR",
+   "agg": "min",
+   "unit": "°",
+   "phase": "rest",
+   "min": 35,
+   "max": 45
+  },
+  {
+   "id": "split_wide",
+   "label": "双脚明显宽于肩（两脚踝间距）",
+   "metric": "stanceCm",
+   "agg": "min",
+   "unit": "cm",
+   "phase": "rest",
+   "min": 100
+  },
+  {
+   "id": "lift_ext_R",
+   "label": "右腿抬起的髋后伸（顶点比起始多）",
+   "kind": "diff",
+   "metric": "hipExtR",
+   "agg": "max",
+   "phase": "topR",
+   "agg2": "min",
+   "phase2": "restR",
+   "unit": "°",
+   "min": 18,
+   "max": 30
+  },
+  {
+   "id": "lift_ext_L",
+   "label": "左腿抬起的髋后伸（顶点比起始多）",
+   "kind": "diff",
+   "metric": "hipExtL",
+   "agg": "max",
+   "phase": "topL",
+   "agg2": "min",
+   "phase2": "restL",
+   "unit": "°",
+   "min": 18,
+   "max": 30
+  },
+  {
+   "id": "lift_in_split_R",
+   "label": "在张开的位置上往上抬，不往外/内摆（右腿外展变化）",
+   "kind": "diff",
+   "metric": "hipAbdOutR",
+   "agg": "max",
+   "phase": "topR",
+   "agg2": "min",
+   "phase2": "restR",
+   "unit": "°",
+   "min": -6,
+   "max": 6
+  },
+  {
+   "id": "hip_ext_rom",
+   "label": "髋后伸不超 V5 ROM（硬上限 40°）",
+   "metric": "hipExtR",
+   "agg": "max",
+   "unit": "°",
+   "phase": "all",
+   "max": 38
+  },
+  {
+   "id": "knee",
+   "label": "踢腿膝伸直（膝角）",
+   "metric": "kickKnee",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 170
+  },
+  {
+   "id": "pointed",
+   "label": "顶点绷脚背（小腿—脚夹角）",
+   "metric": "kickFootDeg",
+   "agg": "min",
+   "unit": "°",
+   "phase": "top",
+   "min": 130
+  },
+  {
+   "id": "no_sag",
+   "label": "不塌腰（矢状面：髋偏离胸—支撑踝连线，最低）",
+   "metric": "plankLineSagMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -20
+  },
+  {
+   "id": "no_pike",
+   "label": "不撅臀（矢状面：髋偏离胸—支撑踝连线，最高）",
+   "metric": "plankLineSagMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "all",
+   "max": 20
+  },
+  {
+   "id": "hold",
+   "label": "顶点停约 0.5 秒（仰角在最高点 1.5° 内）",
+   "metric": "kickElevDeg",
+   "kind": "plateau",
+   "ref": "max",
+   "tol": 1.5,
+   "unit": "s",
+   "min": 0.4,
+   "max": 0.9
+  },
+  {
+   "id": "not_explosive",
+   "label": "不爆发甩：抬起 10%→90% 用时",
+   "kind": "transition",
+   "metric": "kickElevDeg",
+   "dir": "up",
+   "unit": "s",
+   "min": 0.4
+  },
+  {
+   "id": "controlled_down",
+   "label": "控制放回：放下 90%→10% 用时",
+   "kind": "transition",
+   "metric": "kickElevDeg",
+   "dir": "down",
+   "unit": "s",
+   "min": 0.55
+  },
+  {
+   "id": "alternate",
+   "label": "左右交替（每循环两次抬腿）",
+   "kind": "reps",
+   "metric": "ankleLiftMm",
+   "ref": "max",
+   "tol": 10,
+   "unit": "次",
+   "min": 2,
+   "max": 2
+  },
+  {
+   "id": "feet_floor",
+   "label": "脚不穿垫",
+   "metric": "legFloorMin",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2
+  },
+  {
+   "id": "self",
+   "label": "自身不穿插（胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "mm",
+   "min": -5
+  },
+  {
+   "id": "posErr",
+   "label": "V5 关节位置误差",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 1
+  },
+  {
+   "id": "solver",
+   "label": "求解警告帧（已知：同线上 t-pushup-plus 顶点，手腕亚毫米限位）",
+   "kind": "summary",
+   "path": "solverWarnFrames",
+   "unit": "",
+   "max": 0,
+   "advisory": true
+  }
  ]
 }

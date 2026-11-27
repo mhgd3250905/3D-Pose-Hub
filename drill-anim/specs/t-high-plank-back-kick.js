@@ -12,38 +12,43 @@
 // leg's legAlign (rigid plank line) is released during its kick; its reach (straight knee) stays. A small pelvis roll toward the
 // kicking side is allowed (h1). Loop 8 s = right kick (0-4 s) + left kick (4-8 s): each 0.35 s still, 0.75 s up, 0.5 s hold at the
 // top, 1.0 s controlled lower, 1.4 s still on both feet.
+// 开哥 2026-11-27 23:43 看 c9c872e 样片：改成宽分腿平板——下半身双腿先大幅张开（每条腿外展约 SPLIT deg，双脚明显宽于肩），踢腿在张开的位置上
+// 直腿往上抬（朝天花板的髋后伸，转轴 = 水平、垂直于张开的腿），不再是窄站距往后上方踢；双手一直撑地，顶点停约 0.5 秒，控制放回，左右交替。
+// The planted feet sit at [FX, +-FZ] with the foot turned out with the leg (heading -90 -+ FH); ANK / HIP below were re-measured on
+// this body with both feet planted (MEASURE = true). The mat is widened to 1.5 m so the split feet stay on it.
 import { build, keys, sg, r4 } from '../lib/home-anim.mjs';
 import { rotAbout } from '../lib/ss-geo.mjs';
 import { perFrame } from '../lib/flare2-r3.mjs';
 import base from './serratus-A.js';
 const DUR = 8;
-const FZ = 0.22, FX = 1.21, KE = 22, KA = 12, PT = 150;
+const FZ = 0.62, FX = 1.045, KE = 19, PT = 150, FH = 42, MEASURE = false;
 const kick = t0 => [[t0, 0], [t0 + 0.35, 0], [t0 + 1.1, 1], [t0 + 1.6, 1], [t0 + 2.6, 0]];
 const kR = keys([...kick(0), [4, 0]], DUR), kL = keys([[0, 0], ...kick(4)], DUR);
-// measured (sandbox, this spec with both feet planted): world ankle of each planted foot and the world hip joints
-const ANK = { left: [1.21, 0.2391, FZ], right: [1.21, 0.2391, -FZ] };
-const HIP = { left: [0.4165, 0.4236, 0.0815], right: [0.4165, 0.4236, -0.0815] };
-// kick path: the planted hip -> ankle vector turned up (about the horizontal axis across the leg) by KE*k and out by KA*k
+// measured (sandbox, this spec with both feet planted, MEASURE = true): world ankle of each planted foot and the world hip joints
+const ANK = { left: [1.0448, 0.2392, 0.6198], right: [1.0448, 0.2392, -0.6198] };
+const HIP = { left: [0.4403, 0.4064, 0.0815], right: [0.4403, 0.4064, -0.0815] };
+// kick path: the planted hip -> ankle vector turned straight up (hip extension toward the ceiling) about the horizontal axis across the
+// split leg (v x up), so the foot rises in the vertical plane of the open leg; no extra turn out
+const liftAx = s => { const v = ANK[s].map((x, i) => x - HIP[s][i]), a = [-v[2], 0, v[0]], n = Math.hypot(...a); return a.map(x => x / n); };
 function ankleAt(s, k) {
   const H = HIP[s], A = ANK[s], v = A.map((x, i) => x - H[i]);
-  const across = [0, 0, 1];   // world Z (body left); turning v about it lifts the foot (+Y) when v points +X
-  let w = rotAbout(v, [0, 0, 0], across, KE * k);
-  w = rotAbout(w, [0, 0, 0], [0, 1, 0], -sg(s) * KA * k);   // out to the side: left foot toward +Z, right toward -Z (v points +X)
+  const w = rotAbout(v, [0, 0, 0], liftAx(s), KE * k);
   return r4(H.map((x, i) => x + w[i]));
 }
-// planted foot orientation = floor mode heading -90, pitch 64 (toes tucked, pointing toward the head; rot list order X, Y = Ry(h) Rx(p)).
-// While kicking the foot turns with the leg (world Z, KE*k) and points (绷脚背): pitch 64 -> PT (toe direction (-cos p, -sin p) before the
-// leg turn; PT 150 = toes back along the shin with ~15 deg less than a straight line, a natural pointed foot)
-const footRot = (s, k) => [[[1, 0, 0], 64 + (PT - 64) * k], [[0, 1, 0], -90], [[0, 0, 1], KE * k]];
+// planted foot orientation = floor mode heading -90 -+ FH (turned out with the split leg), pitch 64 (toes tucked; rot list order X, Y =
+// Ry(h) Rx(p)). While kicking the foot turns with the leg (lift axis, KE*k) and points (绷脚背): pitch 64 -> PT
+const footRot = (s, k) => [[[1, 0, 0], 64 + (PT - 64) * k], [[0, 1, 0], -90 - sg(s) * FH], [liftAx(s), KE * k]];
 const kk = s => (s === 'right' ? kR : kL);
 const P = build(DUR, {
-  feet: {
+  feet: MEASURE ? {
+    left: { mode: 'floor', at: [FX, FZ], heading: -90 - FH, pitch: 64 }, right: { mode: 'floor', at: [FX, -FZ], heading: -90 + FH, pitch: 64 },
+  } : {
     left: { mode: 'free', frame: 'world', ankle: t => ankleAt('left', kL(t)), rot: footRot('left', 0).map(([ax, d], i) => [ax, t => footRot('left', kL(t))[i][1]]) },
     right: { mode: 'free', frame: 'world', ankle: t => ankleAt('right', kR(t)), rot: footRot('right', 0).map(([ax, d], i) => [ax, t => footRot('right', kR(t))[i][1]]) },
   },
 }, { kR, kL });
 const s = structuredClone(base);
-s.id = 't-high-plank-back-kick'; s.name = '高平板侧后方直腿高踢'; s.nameEn = 'High Plank Diagonal Straight-Leg Kick-Back';
+s.id = 't-high-plank-back-kick'; s.name = '宽分腿平板直腿上抬'; s.nameEn = 'Wide-Leg High Plank Straight-Leg Lift';
 s.modelProfile = 'training-human-v2plus'; s.fps = 30; s.size = 1080; s.alignClavicles = false;
 s.v2plus = { outfit: 'compression', torso: 'base', limbs: 'base', hands: 'base', skin: 'realistic' };
 s.v5 = { scapulaShift: true };
@@ -59,8 +64,8 @@ s.pose.deltas = { ...P.deltas, kR: { constraints: [{}, {}, {}, {}, { weight: 0 }
 const spread = [0, 0, 0, 14, 0, 0, 0, 3, 0, 0, 0, 11, 0, 0, 0, 20, 0, -22, 0];
 s.v5r2 = { fps: 30, hands: { left: perFrame(DUR, () => spread), right: perFrame(DUR, () => spread) } };
 s.highlight = { groups: ['glute-max'], side: 'both', pulseAt: [1.35, 5.35], pulseWidth: 0.8, pulseBase: 0.25 };
-s.camera = { dir: [-0.55, 0.42, 1], fit: ['head', 'leftPalm', 'rightPalm', 'leftToe', 'rightToe', 'pelvis', 'leftShoulder', 'rightShoulder', 'leftAnkle', 'rightAnkle'], pad: 0.12, k: 0.9, drift: 0, at: 1.35, fitTimeline: true };
-s.props = [{ type: 'mat', at: [0.55, 0, 0], size: [1.83, 0.61, 0.006] }];
+s.camera = { dir: [0.4, 0.4, -1], fit: ['head', 'leftPalm', 'rightPalm', 'leftToe', 'rightToe', 'pelvis', 'leftShoulder', 'rightShoulder', 'leftAnkle', 'rightAnkle'], pad: 0.12, k: 0.9, drift: 0, at: 1.35, fitTimeline: true };
+s.props = [{ type: 'mat', at: [0.55, 0, 0], size: [1.83, 1.5, 0.006] }];
 s.keyFrames = [0.2, 1.35, 5.35];
 s.stillAt = 1.35;
 s.qa = { ...s.qa, pins: [{ c: 'handR', when: 'always' }, { c: 'handL', when: 'always' }] };
