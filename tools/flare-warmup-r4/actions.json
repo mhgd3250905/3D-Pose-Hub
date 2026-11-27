@@ -1,0 +1,624 @@
+{
+ "format": "flare-warmup-plan@1",
+ "base": "origin/codex/fingers-out-r2-v29-pointer-stable bc7d83c2 (r2-v29 published, all three channels on r2-v29; origin/main = db760ba4, the r2-v26..v29 branches not merged yet)",
+ "brief": "Flare 练前热身 r4：开哥 2026-11-27 22:00 确认 4 个动作（3 个新 id + 单腿臀桥核对 glute-max-A），徒手、瑜伽垫，只到样片",
+ "actions": [
+  {
+   "id": "t-wall-leg-arc-swing",
+   "item": "练前热身 r4 #1：面墙画弧摆腿（新 id，单侧右腿，App 镜像左腿）",
+   "priority": "warmup-r4",
+   "nameZh": "面墙画弧摆腿",
+   "spec": "drill-anim/specs/t-wall-leg-arc-swing.js",
+   "plans": "面对墙站立、双手扶墙、上身微前倾、核心收紧。右腿先放到左腿前方交叉，再像踢足球兜弧线一样从左往右、向侧后上方画大圆弧甩出，回到起始，反复。离墙约一臂，交叉时腿不碰墙。每侧 8 次；唤醒内收肌、臀中肌。动画做右腿，App 镜像出左腿（草案里「左腿贴地向内横扫」不做）",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "camera": {
+    "dir": [
+     -0.9,
+     0.4,
+     -0.5
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftPalm",
+     "rightPalm",
+     "rightAnkle",
+     "leftAnkle"
+    ],
+    "pad": 0.14,
+    "k": 1,
+    "at": 1.3
+   },
+   "exerciseMat": false,
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ],
+    "allowContact": []
+   },
+   "preview": [
+    6,
+    36,
+    43
+   ],
+   "phases": {
+    "start": [
+     [
+      0,
+      0.2
+     ],
+     [
+      2.667,
+      2.867
+     ],
+     [
+      5.333,
+      5.533
+     ]
+    ],
+    "end": [
+     [
+      1.2,
+      1.45
+     ],
+     [
+      3.867,
+      4.117
+     ],
+     [
+      6.533,
+      6.783
+     ]
+    ],
+    "all": [
+     [
+      0,
+      8
+     ]
+    ]
+   },
+   "standard": "tools/flare-warmup-r4/standards/t-wall-leg-arc-swing.md",
+   "reviewViews": "side:1,0.1,0;back:0.15,0.35,-1;top:0,1,0.001:0,0,1",
+   "reviewFrames": [
+    6,
+    24,
+    36
+   ],
+   "reviewKeys": [
+    [
+     "swingAzDeg",
+     "az",
+     "°"
+    ],
+    [
+     "swingFromDownDeg",
+     "e",
+     "°"
+    ],
+    [
+     "crossMm",
+     "cross",
+     "mm"
+    ],
+    [
+     "swingFootLowMm",
+     "foot",
+     "mm"
+    ],
+    [
+     "wallFootMinMm",
+     "wallF",
+     "mm"
+    ],
+    [
+     "kneeR",
+     "kneeR",
+     "°"
+    ]
+   ],
+   "meshClip": "shinR:thighL,shinR:shinL,thighR:thighL,thighL:thighR"
+  },
+  {
+   "id": "t-high-plank-back-kick",
+   "item": "练前热身 r4 #2：高平板侧后方直腿高踢（新 id）",
+   "priority": "warmup-r4",
+   "nameZh": "高平板侧后方直腿高踢",
+   "spec": "drill-anim/specs/t-high-plank-back-kick.js",
+   "plans": "俯卧撑顶端姿势保持（双臂伸直，不做俯卧撑），手指张开推地、沉肩、上背微拱（肩胛前推），双脚略宽于肩、脚尖点地，双手一直撑地。一条腿膝伸直、绷脚背，向后上方并稍偏外侧抬起，抬到比臀部稍高，顶点停约 0.5 秒，控制放回；左右交替。允许骨盆小幅转动但不塌腰。节奏有控制的快速，不爆发甩。每侧 6–8 次（草稿写 8）",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "camera": {
+    "dir": [
+     -0.55,
+     0.42,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftShoulder",
+     "rightShoulder",
+     "leftAnkle",
+     "rightAnkle"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "at": 1.35
+   },
+   "checks": {
+    "lockElbows": [
+     [
+      0,
+      8
+     ]
+    ],
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        4
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        4,
+        8
+       ]
+      ]
+     }
+    ],
+    "allowContact": []
+   },
+   "preview": [
+    6,
+    40,
+    160
+   ],
+   "phases": {
+    "restR": [
+     [
+      0,
+      0.35
+     ],
+     [
+      2.6,
+      4.0
+     ]
+    ],
+    "restL": [
+     [
+      4.0,
+      4.35
+     ],
+     [
+      6.6,
+      8.0
+     ]
+    ],
+    "rest": [
+     [
+      0,
+      0.35
+     ],
+     [
+      2.6,
+      4.35
+     ],
+     [
+      6.6,
+      8
+     ]
+    ],
+    "topR": [
+     [
+      1.1,
+      1.6
+     ]
+    ],
+    "topL": [
+     [
+      5.1,
+      5.6
+     ]
+    ],
+    "top": [
+     [
+      1.1,
+      1.6
+     ],
+     [
+      5.1,
+      5.6
+     ]
+    ],
+    "all": [
+     [
+      0,
+      8
+     ]
+    ]
+   },
+   "standard": "tools/flare-warmup-r4/standards/t-high-plank-back-kick.md",
+   "reviewViews": "side:0,0.1,1;back:1,0.35,0.0;oblique:0.7,0.5,-0.8",
+   "reviewFrames": [
+    6,
+    40,
+    160
+   ],
+   "reviewKeys": [
+    [
+     "kickElevDeg",
+     "elev",
+     "°"
+    ],
+    [
+     "kickOutDeg",
+     "out",
+     "°"
+    ],
+    [
+     "kickKnee",
+     "knee",
+     "°"
+    ],
+    [
+     "kickFootDeg",
+     "foot",
+     "°"
+    ],
+    [
+     "plankLineSupMm",
+     "line",
+     "mm"
+    ],
+    [
+     "elbowMin",
+     "elbow",
+     "°"
+    ]
+   ]
+  },
+  {
+   "id": "glute-max-A-straight-line",
+   "item": "练前热身 r4 #4：仰卧单腿臀桥（库内 glute-max-A 核对不符 → 新 id 变体）",
+   "priority": "warmup-r4",
+   "nameZh": "单腿臀桥（顶点一直线）",
+   "spec": "drill-anim/specs/glute-max-A-straight-line.js",
+   "baseId": "glute-max-A",
+   "baseSpec": "drill-anim/specs/glute-max-A-r4.js",
+   "baseRecipe": "catalog/production/remaining219-r1/recipes/glute-max-A.json",
+   "plans": "glute-max-A 的变体（新 id，原动作不动）。仰卧，左腿屈膝踩地、脚跟靠近臀部，右腿伸直抬起与地面约 45°，双手放体侧掌心贴垫；左脚跟蹬地顶髋到肩—髋—膝一直线，顶点停 1 秒，控制放下；两侧骨盆水平；每侧 8 次，节奏有控制。原 glute-max-A 沙箱核对：顶点肩—髋—膝 162.5°（不成直线）、悬空腿顶点 36.5°/底部 7.5°（不是约 45°）、V5 手掌离垫 20 mm，故不复用。",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ],
+    "allowContact": []
+   },
+   "preview": [
+    5,
+    60,
+    96
+   ],
+   "phases": {
+    "rest": [
+     [
+      0,
+      0.3
+     ],
+     [
+      3.8,
+      4.3
+     ],
+     [
+      7.8,
+      8
+     ]
+    ],
+    "top": [
+     [
+      1.55,
+      2.45
+     ],
+     [
+      5.55,
+      6.45
+     ]
+    ],
+    "all": [
+     [
+      0,
+      8
+     ]
+    ]
+   },
+   "standard": "tools/flare-warmup-r4/standards/glute-max-A-straight-line.md",
+   "reviewViews": "side:0,0.1,1;front:1,0.35,0.05;top:0,1,0.001:-1,0,0",
+   "reviewFrames": [
+    5,
+    60
+   ],
+   "reviewKeys": [
+    [
+     "bridgeLineDeg",
+     "line",
+     "°"
+    ],
+    [
+     "freeLegElevDeg",
+     "leg",
+     "°"
+    ],
+    [
+     "kneeR",
+     "kneeR",
+     "°"
+    ],
+    [
+     "pelvisRollDeg",
+     "roll",
+     "°"
+    ],
+    [
+     "handFloorMm",
+     "hand",
+     "mm"
+    ],
+    [
+     "heelToHipCm",
+     "heel",
+     "cm"
+    ]
+   ]
+  },
+  {
+   "id": "t-prone-straight-leg-raise",
+   "item": "练前热身 r4 #3：趴姿直腿后踢（新 id；n-prone-hip-ext 是屈膝版，不复用）",
+   "priority": "warmup-r4",
+   "nameZh": "趴姿直腿后踢",
+   "spec": "drill-anim/specs/t-prone-straight-leg-raise.js",
+   "plans": "俯卧，双手叠放垫在额头下，双腿伸直绷脚背；膝伸直（不锁死），臀和腿后侧发力把一条腿直腿抬起，抬到胯骨快要离地为止（实际十几厘米，不夸张），顶点停 1 秒，慢放；胯骨贴地；每侧 8 次。动画做右腿，App 镜像左侧。不是屈膝版 n-prone-hip-ext",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "camera": {
+    "dir": [
+     -0.35,
+     0.45,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "rightAnkle",
+     "leftElbow",
+     "rightElbow"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "at": 2.0
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "handL|handR"
+    ]
+   },
+   "clash": [
+    "left",
+    "right"
+   ],
+   "gap": "handR:handL:up,head:handR:up",
+   "preview": [
+    5,
+    60,
+    96
+   ],
+   "phases": {
+    "rest": [
+     [
+      0,
+      0.3
+     ],
+     [
+      3.8,
+      4.3
+     ],
+     [
+      7.8,
+      8
+     ]
+    ],
+    "top": [
+     [
+      1.35,
+      2.25
+     ],
+     [
+      5.35,
+      6.25
+     ]
+    ],
+    "all": [
+     [
+      0,
+      8
+     ]
+    ]
+   },
+   "standard": "tools/flare-warmup-r4/standards/t-prone-straight-leg-raise.md",
+   "reviewViews": "side:0,0.1,1;front:1,0.3,0.05;head:1,0.15,0.4",
+   "reviewFrames": [
+    5,
+    60
+   ],
+   "reviewKeys": [
+    [
+     "ankleLiftMm",
+     "ankle",
+     "mm"
+    ],
+    [
+     "kneeR",
+     "kneeR",
+     "°"
+    ],
+    [
+     "pelvisFloorMm",
+     "pelvis",
+     "mm"
+    ],
+    [
+     "headFloorMm",
+     "head",
+     "mm"
+    ],
+    [
+     "handFloorMm",
+     "hand",
+     "mm"
+    ],
+    [
+     "kickOutDeg",
+     "out",
+     "°"
+    ]
+   ]
+  }
+ ]
+}

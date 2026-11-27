@@ -1,0 +1,141 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "glute-max-A-straight-line",
+  "nameZh": "单腿臀桥（顶点一直线）",
+  "spec": "drill-anim/specs/glute-max-A-straight-line.js",
+  "specSha256Lf": "65b64c60648c0b6b702be9a07c025eece0d90f68d4902e3cad37737ab2d5c99b",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.05,
+      0.13,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightAnkle",
+      "leftPalm"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "at": 2.1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.083,
+        0,
+        -0.001
+      ],
+      "size": [
+        1.4,
+        1.745,
+        0.006
+      ],
+      "yaw": 82.9,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static); k 0.7->0.9"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/glute-max-A-r4.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "groundContactFix": {
+    "r1m2": {
+      "from": "drill-anim/specs/glute-max-A-r2.js",
+      "to": "drill-anim/specs/glute-max-A-r2-gc1.js",
+      "date": "2026-11-04",
+      "branch": "fix/ground-contact-r1"
+    }
+  },
+  "poseFixR1": {
+    "branch": "fix/gc-overlap-limb-r1",
+    "base": "fix/ground-contact-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/glute-max-A-r2-gc1.js",
+        "to": "drill-anim/specs/glute-max-A-r2-gc1-et1.js",
+        "why": "forearm twist: constant elbowTwist split (pose-fix r8 et, on gc spec)"
+      }
+    ]
+  },
+  "poseFix1108": {
+    "branch": "codex/pose-fix-1108-r1",
+    "date": "2026-11-08",
+    "from": "drill-anim/specs/glute-max-A-r2-gc1-et1.js",
+    "to": "drill-anim/specs/glute-max-A-r4.js",
+    "why": "2026-11-08 用户复审：两侧肘部仍拧成糖纸状（r3 只用 elbowTwist ±120 对齐手与前臂，跨肘扭转 129–134°） -> 改在肩部转上臂 upperArmTwist ±60（肘窝朝上偏内），elbowTwist ±15，肘保持近纯铰链；肘部最小截面宽 L 39.6/R 39.7 mm（0.50/0.50）→ L 77.8/R 78.1 mm（0.98/0.98），跨肘扭转 →17–22°；手掌/肘位置不变，0 求解警告，无地面/自穿模",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review"
+  },
+  "flareWarmupR4": {
+    "branch": "codex/flare-warmup-r4",
+    "date": "2026-11-27",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/glute-max-A.json",
+    "variantOf": "glute-max-A",
+    "from": "drill-anim/specs/glute-max-A-r4.js",
+    "to": "drill-anim/specs/glute-max-A-straight-line.js",
+    "why": "glute-max-A 的变体（新 id，原动作不动）。仰卧，左腿屈膝踩地、脚跟靠近臀部，右腿伸直抬起与地面约 45°，双手放体侧掌心贴垫；左脚跟蹬地顶髋到肩—髋—膝一直线，顶点停 1 秒，控制放下；两侧骨盆水平；每侧 8 次，节奏有控制。原 glute-max-A 沙箱核对：顶点肩—髋—膝 162.5°（不成直线）、悬空腿顶点 36.5°/底部 7.5°（不是约 45°）、V5 手掌离垫 20 mm，故不复用。",
+    "standard": "tools/flare-warmup-r4/standards/glute-max-A-straight-line.json",
+    "reviewed": false
+  },
+  "reviewed": false
+}
