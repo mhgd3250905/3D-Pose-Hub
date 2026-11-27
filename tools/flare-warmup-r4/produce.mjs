@@ -84,7 +84,7 @@ const args0=process.argv.slice(2),FINAL=args0.includes('--final');
 const SAMPLE_BATCH='warmup-r4';
 const PLAN={actions:PLAN0.actions.filter(a=>FINAL||a.priority===SAMPLE_BATCH).map(a=>({id:a.id,recipe:`catalog/production/flare-warmup-r4/recipes/${a.id}.json`}))};
 // RENDER = the commit whose render content was reported (samples and --final both render exactly this content)
-const RENDER='0000000000000000000000000000000000000000',RS=RENDER.slice(0,7);   // warm-up r4 content commit (pinned in the card commit)
+const RENDER='c9c872eff5fd870358ec3f489e9d3c5de74db822',RS=RENDER.slice(0,7);   // warm-up r4 content commit c9c872e (4 actions, sandbox V5 self-check passed)
 // paths that may differ from RENDER (none of them is read by the renderer): this file, README, task cards, ROM pre-check, text drafts
 const RENDER_EXCLUDE=['tools/flare-warmup-r4/produce.mjs','tools/flare-warmup-r4/README.md','tools/flare-warmup-r4/cards','tools/flare-warmup-r4/rom','catalog/production/flare-warmup-r4/text'];
 const BASE='bc7d83c2cccfbacd3bb01d37e357d28ad795c2ba',BS=BASE.slice(0,7),QA_BRANCH=FINAL?'qa/flare-warmup-r4-final':'qa/flare-warmup-r4';
