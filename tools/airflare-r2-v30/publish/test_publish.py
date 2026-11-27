@@ -54,18 +54,18 @@ def main():
     c, j = run([S.format("build_r2_v30.py"), "--out", P, "--source-commit", head, "--render-root", os.path.join(fx, "render"), "--media-root", P])
     ok("1 build final ok", c == 0 and j.get("ok") and j.get("uploadFiles") == 8 and j.get("untouched") == 295, j)
     ok("1 no channels dir", not os.path.exists(os.path.join(P, "channels")))
-    plan = json.load(open(os.path.join(P, "plan.json")))
+    plan = json.load(open(os.path.join(P, "plan.json"), encoding="utf-8"))
     ok("1 plan kinds", [e["kind"] for e in plan] == ["video", "cover", "thumbnail", "track", "catalog", "catalog", "catalog", "catalog"], [e["kind"] for e in plan])
     ok("1 plan no pointer", not any(e["objectKey"].startswith("pack/channels/") for e in plan))
     ok("1 plan keys r2-v30", all(e["objectKey"].startswith(("pack/r2-v1/media/breaking-airflare/r2-v30/", "pack/r2-v30/")) for e in plan))
-    cat = json.load(open(os.path.join(P, "catalog.json")))
+    cat = json.load(open(os.path.join(P, "catalog.json"), encoding="utf-8"))
     a = cat["actions"][-1]
     ok("1 new entry flags", a["id"] == "breaking-airflare" and a["trainingDefinitionComplete"] is False and a["availableForTraining"] is False
        and a["trainingSemantics"]["status"].startswith("partial-") and set(a["files"]) == {"video", "cover", "thumbnail"})
     ok("1 motionTrack markers", [m["frame"] for m in a["motionTrack"]["markers"]["start"]] == [0, 72, 100, 150, 176]
        and [m["frame"] for m in a["motionTrack"]["markers"]["loopAngles"]["points"]] == [306, 324, 340, 354, 366, 378, 392, 410])
     ok("1 summary ids", cat["trainingSemantics"]["incompleteActionIds"] == ["breaking-airflare"] and cat["totalCount"] == cat["readyCount"] == 296)
-    rep = json.load(open(os.path.join(P, "report.json")))
+    rep = json.load(open(os.path.join(P, "report.json"), encoding="utf-8"))
     cs, cb = rep["catalog"]["sha256"], rep["catalog"]["bytes"]
     # 重建同一 published_at 结果同 SHA（续跑可重现）
     # ---- 2
@@ -113,7 +113,7 @@ def main():
                  "track": {"fileOk": True, "trackFrames": 621, "startMarkers": 5, "loopAngleMarkers": 8}, "problems": []}
             if bad == s: r["outcome"] = "failed"
             lp = os.path.join(V, "preflight", f"{ch}-{s}.log")
-            open(lp, "w").write(f"AIRFLARE_PREFLIGHT {json.dumps(r)}\nAIRFLARE_PREFLIGHT {json.dumps(r)}\n00:01 +1: All tests passed!\nFLUTTER_EXIT {1 if bad == s else 0}\n")
+            open(lp, "w", encoding="utf-8").write(f"AIRFLARE_PREFLIGHT {json.dumps(r)}\nAIRFLARE_PREFLIGHT {json.dumps(r)}\n00:01 +1: All tests passed!\nFLUTTER_EXIT {1 if bad == s else 0}\n")
             ls.append(lp)
         return ls
 

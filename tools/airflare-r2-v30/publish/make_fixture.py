@@ -27,9 +27,9 @@ def main(d):
            "profile": {"id": "v5"}, "size": 1080, "fps": 30, "durationSeconds": 310 / 30, "loopFrames": 310, "complete": True,
            "skins": [{"id": "v5-toon"}], "v5": {"window": {"x": 0, "y": 0, "w": 1080, "source": "fixture"},
                                                  "anim": {"fps": 120, "count": 621, "step": 2, "videoFrames": 310}}, "fixture": True}
-    json.dump(man, open(os.path.join(m, "layer-manifest.json"), "w"), ensure_ascii=False)
+    json.dump(man, open(os.path.join(m, "layer-manifest.json"), "w", encoding="utf-8"), ensure_ascii=False)
     json.dump({"loopFrames": 310, "framesUsed": 310, "keyframes": {"start": 0, "peak": 170, "end": 309}, "flags": {"sampledOnly": False}, "fixture": True},
-              open(os.path.join(k, "package.json"), "w"))
+              open(os.path.join(k, "package.json"), "w", encoding="utf-8"))
     ff(["-f", "lavfi", "-i", "color=c=red:s=720x1440:d=1:r=30", "-c:v", "libx264", "-pix_fmt", "yuv420p", os.path.join(md, f"{ID}.rgb-alpha.mp4")])
     ff(["-f", "lavfi", "-i", "color=c=blue:s=640x640:d=0.04", "-frames:v", "1", os.path.join(md, f"{ID}.cover.alpha.webp")])
     ff(["-f", "lavfi", "-i", "color=c=green:s=192x192:d=0.04", "-frames:v", "1", os.path.join(md, f"{ID}.thumbnail.alpha.webp")])
