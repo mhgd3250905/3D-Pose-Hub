@@ -55,12 +55,12 @@ node tools/flare-warmup-r4/rom/ev.mjs --jobs <jobs.json> --out /tmp/rom.jsonl &&
 
 ## 样片渲染（Windows 本机渲染机）
 - 第一轮：任务卡 `cards/samples-c9c872e.md`（RENDER `c9c872e`，4 个动作，已出片，开哥 23:22 / 23:43 看过）。
-- **第二轮（当前）**：任务卡 `cards/samples-8181a89.md`（RENDER `8181a89` = 内容提交 8181a89a24b49b83a2000083808f7cc8339f14c7），**只重出改过的 3 个**：
+- **第二轮（当前）**：任务卡 `cards/samples-c630af2.md`（RENDER `c630af2` = 内容提交 c630af2f1d56392ffcd1dd0e2914dd3873e4fcd9；8181a89 + 只改注释，8181a89 的卡已作废、改名为本卡），**只重出改过的 3 个**：
   t-wall-leg-arc-swing、t-high-plank-back-kick、t-prone-straight-leg-raise（`--only`）；glute-max-A-straight-line 不重出（内容未变，用第一轮样片）。
 ```powershell
 cd E:\AII-3D\3D-Pose-Hub-worktrees\human-polish-v3-20261110
 git fetch origin; git checkout codex/flare-warmup-r4; git pull --ff-only
 node tools/flare-warmup-r4/produce.mjs --only t-wall-leg-arc-swing,t-high-plank-back-kick,t-prone-straight-leg-raise
 ```
-- 默认输出 `F:/PoseHub-v3/runs/2026-11-27_flare-warmup-r4_8181a89`，样片 `<out>\samples\<id>.720.mp4`，总览推孤立分支 `qa/flare-warmup-r4`；视频、母帧、PNG 不进 Git。
+- 默认输出 `F:/PoseHub-v3/runs/2026-11-27_flare-warmup-r4_c630af2`，样片 `<out>\samples\<id>.720.mp4`，总览推孤立分支 `qa/flare-warmup-r4`；视频、母帧、PNG 不进 Git。
 - 正式渲染（开哥审过同一 RENDER 的样片之后另发卡）：`--final`（4 个动作一次跑完，QA 推 `qa/flare-warmup-r4-final`）。

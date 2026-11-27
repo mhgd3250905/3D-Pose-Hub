@@ -22,20 +22,20 @@ git log --oneline -1
 ```
 - 第 2 行如果列出了任何文件（有未提交的改动），停下，把那几行贴到话题里，不要往下做。
 - `git rev-parse HEAD` 和 `git rev-parse origin/codex/flare-warmup-r4` 两行必须**完全相同**，并且等于派单消息里给的 SHA；不同就停下回报，不要渲染。
-- 渲染内容提交（`produce.mjs` 里写死的 `RENDER`）= `8181a89`；HEAD 是它之后只改了任务卡 / `produce.mjs` / README 的提交，正常。
+- 渲染内容提交（`produce.mjs` 里写死的 `RENDER`）= `c630af2`；HEAD 是它之后只改了任务卡 / `produce.mjs` / README 的提交，正常。
 - 基准：本分支从 `origin/codex/fingers-out-r2-v29-pointer-stable` `bc7d83c` 开出（含 r2-v29 已发布内容；`origin/main` 仍是 `db760ba`），预检会逐字节比对 `bc7d83c`；本地没有就是没 fetch。
 
 ## 第二步：渲染
 ```powershell
 node tools/flare-warmup-r4/produce.mjs --only t-wall-leg-arc-swing,t-high-plank-back-kick,t-prone-straight-leg-raise
 ```
-- 默认输出 `F:/PoseHub-v3/runs/2026-11-27_flare-warmup-r4_8181a89`（新目录，和上一轮 `..._c9c872e` 分开，不要动上一轮的目录）。
+- 默认输出 `F:/PoseHub-v3/runs/2026-11-27_flare-warmup-r4_c630af2`（新目录，和上一轮 `..._c9c872e` 分开，不要动上一轮的目录）。
 - 只渲染 3 个动作：`t-wall-leg-arc-swing`、`t-high-plank-back-kick`、`t-prone-straight-leg-raise`。
 - python 不叫 `python` 时先 `$env:PYTHON='<python.exe 路径>'`；PATH 上要有 `ffmpeg`。
 - 中途断电/重启/卡死被关：重新打开 PowerShell，从第一步 `cd` 那行起再做一遍（含 fetch 与一致性确认），同一条命令会跳过已完成的动作。
 
 ## Vite 报 504（Outdated Optimize Dep）
-某个动作失败、它的日志 `F:\PoseHub-v3\runs\2026-11-27_flare-warmup-r4_8181a89\_run\logs\<id>.log` 里有 `504` / `Outdated Optimize Dep` 时，只重试**一次**：
+某个动作失败、它的日志 `F:\PoseHub-v3\runs\2026-11-27_flare-warmup-r4_c630af2\_run\logs\<id>.log` 里有 `504` / `Outdated Optimize Dep` 时，只重试**一次**：
 ```powershell
 cd E:\AII-3D\3D-Pose-Hub-worktrees\human-polish-v3-20261110
 Remove-Item -Recurse -Force node_modules\.vite
@@ -46,9 +46,9 @@ node tools/flare-warmup-r4/produce.mjs --only t-wall-leg-arc-swing,t-high-plank-
 ## 回报
 结束后在派任务的那条飞书话题里回复，@hark-sk，正文 = 「Flare 热身 r4 第二轮样片（3 个）」+ 最后一行 JSON 里 `report` 字段的文字（原样）+ `qaCommit` 字段（QA 提交 SHA）+ 第一步里 `git rev-parse HEAD` 的结果。
 `report` 里已含成功/失败数、用时、样片路径。样片文件：
-- `F:\PoseHub-v3\runs\2026-11-27_flare-warmup-r4_8181a89\samples\t-wall-leg-arc-swing.720.mp4`
-- `F:\PoseHub-v3\runs\2026-11-27_flare-warmup-r4_8181a89\samples\t-high-plank-back-kick.720.mp4`
-- `F:\PoseHub-v3\runs\2026-11-27_flare-warmup-r4_8181a89\samples\t-prone-straight-leg-raise.720.mp4`
+- `F:\PoseHub-v3\runs\2026-11-27_flare-warmup-r4_c630af2\samples\t-wall-leg-arc-swing.720.mp4`
+- `F:\PoseHub-v3\runs\2026-11-27_flare-warmup-r4_c630af2\samples\t-high-plank-back-kick.720.mp4`
+- `F:\PoseHub-v3\runs\2026-11-27_flare-warmup-r4_c630af2\samples\t-prone-straight-leg-raise.720.mp4`
 
 按退出码：
 - `0`：全部完成。
@@ -64,5 +64,5 @@ node tools/flare-warmup-r4/produce.mjs --only t-wall-leg-arc-swing,t-high-plank-
   - t-high-plank-back-kick 宽分腿平板直腿上抬（23:43）：双腿大幅张开（每条腿外展约 40°），在张开的位置直腿往上抬，左右交替；垫子加宽。
   - t-prone-straight-leg-raise 分腿趴姿直腿后踢（23:43）：分腿俯卧（每条腿外展约 37°），在张开的位置直腿往上抬；垫子加宽。
   - glute-max-A-straight-line 没改，不重出。
-- 预检：① 除本分支新增文件外与基准 `bc7d83c2` 逐字节一致（原动作、V5 运行时、引擎、道具都没改）；② 渲染内容必须等于 `RENDER` `8181a89`。
+- 预检：① 除本分支新增文件外与基准 `bc7d83c2` 逐字节一致（原动作、V5 运行时、引擎、道具都没改）；② 渲染内容必须等于 `RENDER` `c630af2`。
 - 产物留在本机：`<out>\masters\<id>\`、`<out>\packages\<id>\v5-toon\`、`<out>\samples\<id>.720.mp4`；总览 `<out>\_qa\overview.jpg` 等推孤立分支 `qa/flare-warmup-r4`，视频/母帧/PNG 不进 Git。
