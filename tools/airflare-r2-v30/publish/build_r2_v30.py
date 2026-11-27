@@ -5,7 +5,7 @@ tools/fingers-out-r1/publish/build_r2_v29.py（r2-v28 → r2-v29），只换版�
 
 r2-v30 = 线上 r2-v29（295 个动作；catalog sha a35c13e2…，6,193,373 B；2026-11-27 23:4x 读，dev / beta / stable 都指向 r2-v29）
   - 295 个动作逐字节不变（动作、语音、voiceGuide、共用词、taxonomy、latestOverrides 全部原样）；semantic catalog（catalog/catalog.json）逐字节不变；
-  - 末尾追加 1 个：breaking-airflare（Air Flare 大回环，PR #45 定稿 r7，621 帧 @120 fps，三圈；动作不改）。
+  - 末尾追加 1 个：breaking-airflare（空中托马斯 Air Flare，PR #45 定稿 r7，621 帧 @120 fps，三圈；动作不改）。
 新动作的登记方式（SDK 0.8.0 … 1.0.4 读法核过，见 PUBLISH-R2-V30.md「SDK 兼容」）：
   - 每个动作都必须有 files.video / cover / thumbnail（否则所有 SDK 版本整份目录 catalog_invalid）→ 渲染机用 V5 出成片（render-airflare.mjs），
     导出到 media/breaking-airflare/r2-v30/（与其他动作同名规则）；
@@ -59,7 +59,7 @@ TOP_CHANGED = ("pack", "id", "sourceCommit", "previousPack", "mediaDistribution"
 MD_CHANGED = ("version", "note", "mediaFiles", "mediaBytes", "motionTrackFiles", "motionTrackBytes")
 TS_CHANGED = ("updatedActionIds", "updatedActionCount", "incompleteActionIds")
 PTR_CHANGED = ("pack", "catalog", "catalog_sha256", "catalog_bytes", "published_at")
-REPAIR_NEW = ("Air Flare 大回环（breaking-airflare）首次进包：PR #45 codex/breaking-moves-pr @ 091e9057 定稿 r7（视频驱动，三圈，621 帧 @120 fps，动作不改）；"
+REPAIR_NEW = ("空中托马斯 Air Flare（breaking-airflare）首次进包：PR #45 codex/breaking-moves-pr @ 091e9057 定稿 r7（视频驱动，三圈，621 帧 @120 fps，动作不改）；"
               "成片 = V5 v5-toon（render-airflare.mjs，0.5x：视频帧 k = 轨道帧 2k）；轨道与教学标记在 motionTrack；训练说明待补。"
               "hark-mhgd 2026-11-27 23:40 转述开哥同意发布，开哥本人 23:42 授权")
 
@@ -283,7 +283,7 @@ def main():
     md.update({"mediaFiles": sum(len(x["files"]) for x in cat["actions"]),
                "mediaBytes": sum(f["bytes"] or 0 for x in cat["actions"] for f in x["files"].values()),
                "motionTrackFiles": 1, "motionTrackBytes": len(tb), "version": f"posehub-app-pack-{PACK}",
-               "note": f"{PACK}：{PREV} 为基线（{N_OLD} 个动作、语音、semantic catalog 全部不变）+ 追加 Air Flare 大回环 breaking-airflare 1 个"
+               "note": f"{PACK}：{PREV} 为基线（{N_OLD} 个动作、语音、semantic catalog 全部不变）+ 追加 空中托马斯 Air Flare breaking-airflare 1 个"
                        f"（PR #45 定稿 r7 轨道 + 教学标记在 motionTrack，轨道文件 media/{NEW_ID}/{PACK}/{NEW_ID}.track.json；V5 v5-toon 成片 media/{NEW_ID}/{PACK}/；"
                        f"训练说明待补：不进动作库 / AI 教练 / 训练播放器；无语音）。名称为 AI 草稿未审"})
     cat["sourceRuns"] = cat["sourceRuns"] + [{"batch": os.path.basename(os.path.normpath(a.render_root)) if a.render_root else "pending-render",

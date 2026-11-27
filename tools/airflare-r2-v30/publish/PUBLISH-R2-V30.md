@@ -19,7 +19,7 @@
 | 指针（2026-11-27 23:4x hark-sk 读） | dev / beta / stable 都 → r2-v29（原字节 = `live-before/<渠道>-pointer.json`，SHA dev `56ba45dd…`、beta `9f29536b…`、stable `a72350af…`）；`pack/r2-v30`、`pack/r2-v31` 的 catalog.json 都是 404。**本卡结束时必须还是这样** |
 | SDK 预检（六版） | 0.8.0 `036b5fcdc8bbe3e7ed13e629accf2287c3004ad8`；1.0.1 `85b57fda632f1f25eb94514d44e00e214cf9f7f5`；1.0.2 `e23f3ba0eee763fa5fd00ac4b27ca177480a7d1b`；1.0.3 `5570c93b1fd1573f59a18611ae2ffee3b482e860`；1.0.3-detail `e43d38323f35d9b3b70d741a922a711e9ecba78e`；1.0.4 `bc1055e8ef179110f014113dacee63657f9e0bc6`（= SDK main = tag `ugk_trainer-v1.0.4`，Flare vc2111 所用） |
 
-内容（仅供记录）：r2-v30 = 线上 r2-v29（295 个动作、语音、semantic catalog）**逐字节不变** + 末尾追加 1 个 `breaking-airflare`（Air Flare 大回环）= **296 个动作**。
+内容（仅供记录）：r2-v30 = 线上 r2-v29（295 个动作、语音、semantic catalog）**逐字节不变** + 末尾追加 1 个 `breaking-airflare`（空中托马斯 Air Flare）= **296 个动作**。
 新动作登记为「训练说明待补」（`trainingDefinitionComplete=false`、`availableForTraining=false`、`availableForApp=true`，无语音）：六版 SDK 都能解析，但不进动作库 / AI 教练 / 训练播放器；
 轨道 + 教学标记在新键 `motionTrack`（App 读 `catalog.tryGet('breaking-airflare').raw['motionTrack']`）。
 新对象键只追加，**共 8 个**：成片 `pack/r2-v1/media/breaking-airflare/r2-v30/` 3 个（`.rgb-alpha.mp4`、`.cover.alpha.webp`、`.thumbnail.alpha.webp`）+ 轨道 1 个（同目录 `breaking-airflare.track.json`，= 定稿 JSON 原字节）+ 目录 `pack/r2-v30/` 4 个（`catalog.json`、`catalog/catalog.json`、`report.json`、`media-receipts.json`）。
