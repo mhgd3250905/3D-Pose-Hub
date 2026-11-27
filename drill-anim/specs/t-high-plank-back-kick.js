@@ -1,21 +1,23 @@
-// t-high-plank-back-kick 高平板侧后方直腿高踢 (straight-arm plank, alternating straight-leg kick back, up and slightly out)
+// t-high-plank-back-kick 宽分腿平板直腿上抬 (wide-leg straight-arm plank, alternating straight-leg lift toward the ceiling; id kept, was 高平板侧后方直腿高踢)
 // · Flare 练前热身 r4 (2026-11-27, branch codex/flare-warmup-r4). Standard: tools/flare-warmup-r4/standards/t-high-plank-back-kick.md.
 // 开哥 2026-11-27 22:00：俯卧撑顶端姿势保持（双臂伸直，不做俯卧撑），手指张开推地、沉肩、上背微拱（肩胛前推），双脚略宽于肩、脚尖点地；
 // 双手一直撑地。一条腿膝伸直、绷脚背，向后上方并稍偏外侧抬起，抬到比臀部稍高，顶点停约 0.5 秒，控制放回；左右交替；允许骨盆小幅
 // 转动但不塌腰；节奏有控制的快速，不要爆发甩。每侧 6–8 次。
 // Body = t-pushup-plus top (serratus-A frame: head -X, body faces the floor, body left = +Z; hands flat under the shoulders, arms
 // locked, shoulder blades protracted = shoulders.shift +20 mm drawn by V5 v5.scapulaShift, held the whole loop: no push-up, no
-// scapular pumping). Feet wider than the shoulders (ankles +-FZ), toes on the mat. Fingers spread flat on the mat (V5 v5r2 hands).
+// scapular pumping). Legs split wide (ankles +-FZ, each leg ~40 deg out), toes on the mat. Fingers spread flat on the mat (V5 v5r2 hands).
 // Kick: the working foot is a WORLD-frame free foot that sits exactly on its planted pose (the floor pose of the toes-down foot,
-// heading -90 / pitch 64, measured on this body in the sandbox) between kicks, and during a kick travels on an exact arc about the
-// measured hip: hip extension (up) KE deg + abduction KA deg, knee straight, the foot plantar-flexed (pointed) as it rises. The kicking
+// heading -90 -+ FH / pitch 64, measured on this body in the sandbox) between kicks, and during a kick travels on an exact arc about the
+// measured hip: hip extension straight up KE deg in the split position (no extra turn out), knee straight, the foot plantar-flexed (pointed) as it rises. The kicking
 // leg's legAlign (rigid plank line) is released during its kick; its reach (straight knee) stays. A small pelvis roll toward the
 // kicking side is allowed (h1). Loop 8 s = right kick (0-4 s) + left kick (4-8 s): each 0.35 s still, 0.75 s up, 0.5 s hold at the
 // top, 1.0 s controlled lower, 1.4 s still on both feet.
-// 开哥 2026-11-27 23:43 看 c9c872e 样片：改成宽分腿平板——下半身双腿先大幅张开（每条腿外展约 SPLIT deg，双脚明显宽于肩），踢腿在张开的位置上
+// 开哥 2026-11-27 23:43 看 c9c872e 样片：改成宽分腿平板——下半身双腿先大幅张开（每条腿外展约 40°，双脚明显宽于肩），踢腿在张开的位置上
 // 直腿往上抬（朝天花板的髋后伸，转轴 = 水平、垂直于张开的腿），不再是窄站距往后上方踢；双手一直撑地，顶点停约 0.5 秒，控制放回，左右交替。
 // The planted feet sit at [FX, +-FZ] with the foot turned out with the leg (heading -90 -+ FH); ANK / HIP below were re-measured on
-// this body with both feet planted (MEASURE = true). The mat is widened to 1.5 m so the split feet stay on it.
+// this body with both feet planted (MEASURE = true). The mat is widened to 1.5 m so the split feet stay on it. Known: with the free feet
+// the plank re-solves the pelvis ~3 mm toward the head, so the hub reports 'ankle clamped to the real leg length' (sub-mm, posErr 0) on
+// every frame next to the wrist clamp of the protracted top (both reference items; pulling the ankles 2 / 6 mm in did not remove it).
 import { build, keys, sg, r4 } from '../lib/home-anim.mjs';
 import { rotAbout } from '../lib/ss-geo.mjs';
 import { perFrame } from '../lib/flare2-r3.mjs';
