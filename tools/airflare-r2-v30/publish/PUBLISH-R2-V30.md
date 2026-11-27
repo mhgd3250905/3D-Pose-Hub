@@ -116,12 +116,12 @@ git worktree add --detach $T['1.0.2']        e23f3ba0eee763fa5fd00ac4b27ca177480
 git worktree add --detach $T['1.0.3']        5570c93b1fd1573f59a18611ae2ffee3b482e860
 git worktree add --detach $T['1.0.3-detail'] e43d38323f35d9b3b70d741a922a711e9ecba78e
 git worktree add --detach $T['1.0.4']        bc1055e8ef179110f014113dacee63657f9e0bc6
-foreach ($v in $T.Keys) {
-  Copy-Item "$H\tools\airflare-r2-v30\publish\airflare_preflight_test.dart" "$($T[$v])\packages\ugk_trainer_runtime\test\"
-  Push-Location "$($T[$v])\packages\ugk_trainer_runtime"; flutter pub get
+foreach ($ver in $T.Keys) {
+  Copy-Item "$H\tools\airflare-r2-v30\publish\airflare_preflight_test.dart" "$($T[$ver])\packages\ugk_trainer_runtime\test\"
+  Push-Location "$($T[$ver])\packages\ugk_trainer_runtime"; flutter pub get
   $env:AFP_MODE='local'; $env:AFP_PACK_DIR=$P; $env:AFP_BASE_DIR="$H\tools\airflare-r2-v30\publish\base-r2-v29"
   $o = flutter test test/airflare_preflight_test.dart 2>&1 | Out-String; $x = $LASTEXITCODE
-  ($o + "`nFLUTTER_EXIT $x`n") | Set-Content -Encoding UTF8 "$W\local-$v.log"
+  ($o + "`nFLUTTER_EXIT $x`n") | Set-Content -Encoding UTF8 "$W\local-$ver.log"
   Pop-Location
 }
 cd $H
@@ -136,8 +136,8 @@ SDK 1.0.2 及以后的 `events` 多一条 `plans.update_failed`、`unrouted` = p
 
 清理（预检全部通过后马上做）：每个 worktree 先看改动，只允许 ` M …analysis_options.yaml` 与 `?? packages/ugk_trainer_runtime/test/airflare_preflight_test.dart` 两处（`pubspec.lock` 出现 M 也停下回报），多一处都停下回报、不删：
 ```powershell
-foreach ($v in $T.Keys) { "== $v"; git -C $T[$v] status --porcelain }
-cd $S; foreach ($v in $T.Keys) { git worktree remove --force $T[$v] }; git worktree prune; git worktree list; cd $H
+foreach ($ver in $T.Keys) { "== $ver"; git -C $T[$ver] status --porcelain }
+cd $S; foreach ($ver in $T.Keys) { git worktree remove --force $T[$ver] }; git worktree prune; git worktree list; cd $H
 ```
 回报：六行 `AIRFLARE_PREFLIGHT`（每个日志摘一行，原样）；六个 worktree 的 `status --porcelain` 原文；`git worktree list` 原文。
 
