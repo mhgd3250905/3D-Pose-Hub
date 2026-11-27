@@ -72,9 +72,9 @@ git worktree add --detach $T['1.0.2']        e23f3ba0eee763fa5fd00ac4b27ca177480
 git worktree add --detach $T['1.0.3']        5570c93b1fd1573f59a18611ae2ffee3b482e860
 git worktree add --detach $T['1.0.3-detail'] e43d38323f35d9b3b70d741a922a711e9ecba78e
 git worktree add --detach $T['1.0.4']        bc1055e8ef179110f014113dacee63657f9e0bc6
-foreach ($s in $T.Keys) {
-  Copy-Item "$H\tools\airflare-r2-v30\publish\airflare_preflight_test.dart" "$($T[$s])\packages\ugk_trainer_runtime\test\"
-  Push-Location "$($T[$s])\packages\ugk_trainer_runtime"; flutter pub get; Pop-Location
+foreach ($v in $T.Keys) {
+  Copy-Item "$H\tools\airflare-r2-v30\publish\airflare_preflight_test.dart" "$($T[$v])\packages\ugk_trainer_runtime\test\"
+  Push-Location "$($T[$v])\packages\ugk_trainer_runtime"; flutter pub get; Pop-Location
 }
 cd $H
 ```
@@ -101,12 +101,12 @@ python $PT prepare --out $V --pack-dir $P --expect-sha $CS --expect-bytes $CB
    - readback 同时核：已切完的渠道仍是新指针原字节、还没切的渠道仍是切换前原字节、按新指针读 r2-v30 目录 SHA 正确；不对退出 3 → 回滚 `$ch` 后停。
 4. 六版 SDK 线上预检（读 `$ch` 渠道，真实网络，只读；六版依次跑，不要并行）：
 ```powershell
-foreach ($s in '0.8.0','1.0.1','1.0.2','1.0.3','1.0.3-detail','1.0.4') {
-  Push-Location "$($T[$s])\packages\ugk_trainer_runtime"
+foreach ($v in '0.8.0','1.0.1','1.0.2','1.0.3','1.0.3-detail','1.0.4') {
+  Push-Location "$($T[$v])\packages\ugk_trainer_runtime"
   $env:AFP_MODE='online'; $env:AFP_CHANNEL=$ch; $env:AFP_BASE_DIR=$B
   Remove-Item Env:AFP_PACK_DIR -ErrorAction SilentlyContinue; Remove-Item Env:AFP_EXPECT_PACK -ErrorAction SilentlyContinue
   $o = flutter test test/airflare_preflight_test.dart 2>&1 | Out-String; $x = $LASTEXITCODE
-  ($o + "`nFLUTTER_EXIT $x`n") | Set-Content -Encoding UTF8 "$V\preflight\$ch-$s.log"
+  ($o + "`nFLUTTER_EXIT $x`n") | Set-Content -Encoding UTF8 "$V\preflight\$ch-$v.log"
   Pop-Location
 }
 python $PT preflight $ch --out $V --log "$V\preflight\$ch-0.8.0.log" "$V\preflight\$ch-1.0.1.log" "$V\preflight\$ch-1.0.2.log" "$V\preflight\$ch-1.0.3.log" "$V\preflight\$ch-1.0.3-detail.log" "$V\preflight\$ch-1.0.4.log"
@@ -133,8 +133,8 @@ python $PT status --out $V
 - report 必须退出码 0、`"ok": true`：三个渠道都是 r2-v30 新指针、阶段 done、六版预检通过。status `next` 应为 `report`，`live` 三个都是 `r2-v30(新)`。
 - 清理六个临时 SDK worktree（同 PUBLISH-R2-V30 E 步规则：先 `status --porcelain`，只允许 `analysis_options.yaml` 的 M 与 `airflare_preflight_test.dart` 的 ??，多一处都停下回报、不删）：
 ```powershell
-foreach ($s in $T.Keys) { "== $s"; git -C $T[$s] status --porcelain }
-cd $S; foreach ($s in $T.Keys) { git worktree remove --force $T[$s] }; git worktree prune; git worktree list; cd $H
+foreach ($v in $T.Keys) { "== $v"; git -C $T[$v] status --porcelain }
+cd $S; foreach ($v in $T.Keys) { git worktree remove --force $T[$v] }; git worktree prune; git worktree list; cd $H
 ```
 - `$P`、`$V` 全部保留（回滚原文在 `$V\rollback\`）；Pose-Hub 工作树保持在本卡提交不动。然后停下。
 
