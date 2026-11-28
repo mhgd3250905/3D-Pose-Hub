@@ -1,0 +1,1135 @@
+{
+  "schema_version": 1,
+  "dataset": "AF video r8",
+  "status": "data_extracted_and_integrity_checked_not_full_motion_accuracy_approval",
+  "git": {
+    "base_branch": "main",
+    "base_commit": "db760ba4abcb581ce1b51789579f1fb70d437761",
+    "delivery_branch": "data/af-video-r8",
+    "merge_or_pr_requested": false
+  },
+  "task_dispatch_at_utc": "2026-11-27T23:45:37.361000+00:00",
+  "delivery_built_at_utc": "2026-11-28T00:30:59.878804+00:00",
+  "elapsed_from_dispatch_seconds": 2722.5178039073944,
+  "actual_total_frames": 2612,
+  "notification_approximate_frames": 3112,
+  "frame_count_note": "All source files decoded and checked; actual total is 2612, no invented/resampled frames were added to meet the approximate notification count.",
+  "kp2d_metric": "Mean native RTMW confidence of joints 5,6,11,12 > 0.5. Native SimCC scores may exceed 1; this is not a correctness probability.",
+  "toolchain_source": "Reused installed precision models and weights; no new model installation. Data-only adapters retain model parameters and avoid full-map depth storage.",
+  "toolchain": [
+    "RTMW-x WholeBody-133 at 288x384, four rotations and eight-state continuity selection",
+    "GVHMR 1.6.1 with RTMPose-m COCO17, HMR2 and the supplied SMPL-X neutral body model",
+    "Video-Depth-Anything Small at 336, pinned official offline temporal-window/alignment algorithm",
+    "SAM2.1 Small at imgsz1024; binary target masks exported at 960x540"
+  ],
+  "runtime_resource_controls": {
+    "gpu_stages": "Sequential; existing external render jobs are checked before each GPU stage",
+    "wholebody_cpu_worker_count": 1,
+    "ORT_threads": "AF1 used existing defaults, AF2 used 4 intra/1 inter, subsequent new processes used 12 intra/1 inter; weight/threshold/input tensors unchanged.",
+    "hmr2": "Batch size 8, existing precision/autocast. AF3 onwards use one streamed PyAV decode; CPU crop equivalence check was bit-exact."
+  },
+  "used_checkpoint_integrity": {
+    "checked_at_utc": "2026-11-28T00:13:17.942859+00:00",
+    "checkpoints": [
+      {
+        "file": "E:\\AII-MotionLab\\Motion2MixamoRig\\weights\\gvhmr\\gvhmr_siga24_release.ckpt",
+        "sha256": "4fae7da2de388d5da3514cb27a2d003f364dacb280e9cf88972b710e589c6b91",
+        "bytes": 163508011,
+        "matches_historical_verified_checkpoint": true
+      },
+      {
+        "file": "E:\\AII-MotionLab\\Motion2MixamoRig\\weights\\hmr2\\epoch=10-step=25000.ckpt",
+        "sha256": "2dcf79638109781d1ae5f5c44fee5f55bc83291c210653feead9b7f04fa6f20e",
+        "bytes": 2709494041,
+        "matches_historical_verified_checkpoint": true
+      },
+      {
+        "file": "E:\\AII-MotionLab\\Motion2MixamoRig\\weights\\yolo\\yolov8x.pt",
+        "sha256": "c4d5a3f000d771762f03fc8b57ebd0aae324aeaefdd6e68492a9c4470f2d1e8b",
+        "bytes": 136867539,
+        "matches_historical_verified_checkpoint": true
+      },
+      {
+        "file": "E:\\AII-MotionLab\\Motion2MixamoRig\\assets\\body_models\\smplx\\SMPLX_NEUTRAL.npz",
+        "sha256": "376021446ddc86e99acacd795182bbef903e61d33b76b9d8b359c2b0865bd992",
+        "bytes": 108752058,
+        "kind": "user_supplied_body_model_not_distributed"
+      }
+    ],
+    "note": "Current used GVHMR/HMR2/YOLO bytes match the prior verified models; RTMW/SAM/VDA hashes are captured per dataset."
+  },
+  "AF4_target_spot_check": {
+    "checked_at_utc": "2026-11-28T00:13:06.856925+00:00",
+    "scope": "Read-only target identity and binary-mask spot check plus numeric tracking/cache checks; no GPU, rendering or overlay generation; no continuous full-clip human acceptance.",
+    "video": "AF4",
+    "source_video": "F:/大水杯宣传视频/AF/AF4.mp4",
+    "manually_viewed_primary_frames": [
+      0,
+      28,
+      70,
+      111,
+      153
+    ],
+    "additional_manually_viewed_frames": [
+      63,
+      97
+    ],
+    "target_description": "Foreground shirtless dancer wearing black shorts; not the white-shirt dark-trousers person standing/crouching beside the background railing.",
+    "first_frame_seed": {
+      "source_xyxy": [
+        560,
+        280,
+        1040,
+        940
+      ],
+      "recorded_target_box": [
+        560.0,
+        280.0,
+        1040.0,
+        940.0
+      ],
+      "chosen_candidate_index": 0,
+      "selected_box": [
+        574.5,
+        312.0,
+        1011.0,
+        907.5
+      ],
+      "selected_iou_with_seed": 0.8205042613636364,
+      "each_candidate_iou_with_seed": [
+        0.8205042613636364,
+        0.0
+      ]
+    },
+    "numeric_full_154_frame_check": {
+      "frames": 154,
+      "seed_box": [
+        560.0,
+        280.0,
+        1040.0,
+        940.0
+      ],
+      "seed_iou": 0.8205042613636364,
+      "center_step_max_px": 74.8125,
+      "center_step_max_transition": 31,
+      "consecutive_iou_min": 0.583009555812244,
+      "box_width_range": [
+        307.5,
+        706.5
+      ],
+      "box_height_range": [
+        387.0,
+        808.5
+      ],
+      "box_center_x_range": [
+        671.25,
+        1300.5
+      ],
+      "selected_all_matches_candidates": true,
+      "candidate_index_change_frames": [
+        19,
+        20
+      ],
+      "detected_frames": 154,
+      "background_candidate_measurements": 157,
+      "background_occupancy_max": 0.7902364607170099,
+      "background_highest_occupancy": [
+        {
+          "frame": 63,
+          "candidate_index": 2,
+          "candidate_box": [
+            1278.0,
+            544.5,
+            1323.0,
+            657.75
+          ],
+          "half_mask_occupancy_fraction_in_background_box": 0.7902364607170099
+        },
+        {
+          "frame": 97,
+          "candidate_index": 1,
+          "candidate_box": [
+            1375.5,
+            516.0,
+            1447.5,
+            630.0
+          ],
+          "half_mask_occupancy_fraction_in_background_box": 0.3484405458089669
+        },
+        {
+          "frame": 76,
+          "candidate_index": 1,
+          "candidate_box": [
+            1384.5,
+            477.0,
+            1453.5,
+            633.0
+          ],
+          "half_mask_occupancy_fraction_in_background_box": 0.2692307692307692
+        },
+        {
+          "frame": 45,
+          "candidate_index": 1,
+          "candidate_box": [
+            1353.0,
+            459.0,
+            1419.0,
+            636.75
+          ],
+          "half_mask_occupancy_fraction_in_background_box": 0.19217914438502673
+        },
+        {
+          "frame": 124,
+          "candidate_index": 1,
+          "candidate_box": [
+            1369.5,
+            525.75,
+            1441.5,
+            615.75
+          ],
+          "half_mask_occupancy_fraction_in_background_box": 0.1537037037037037
+        },
+        {
+          "frame": 138,
+          "candidate_index": 1,
+          "candidate_box": [
+            1366.5,
+            544.875,
+            1414.5,
+            608.625
+          ],
+          "half_mask_occupancy_fraction_in_background_box": 0.1484375
+        },
+        {
+          "frame": 84,
+          "candidate_index": 1,
+          "candidate_box": [
+            1390.5,
+            504.0,
+            1456.5,
+            630.0
+          ],
+          "half_mask_occupancy_fraction_in_background_box": 0.13227513227513227
+        },
+        {
+          "frame": 100,
+          "candidate_index": 1,
+          "candidate_box": [
+            1378.5,
+            513.0,
+            1444.5,
+            623.25
+          ],
+          "half_mask_occupancy_fraction_in_background_box": 0.09794372294372294
+        },
+        {
+          "frame": 137,
+          "candidate_index": 1,
+          "candidate_box": [
+            1377.0,
+            501.0,
+            1440.0,
+            597.0
+          ],
+          "half_mask_occupancy_fraction_in_background_box": 0.09440104166666667
+        },
+        {
+          "frame": 139,
+          "candidate_index": 1,
+          "candidate_box": [
+            1366.5,
+            492.75,
+            1441.5,
+            609.75
+          ],
+          "half_mask_occupancy_fraction_in_background_box": 0.09232827832292596
+        }
+      ],
+      "background_candidate_geometry_classification_note": "Secondary boxes selected only by location/size are not verified background identities; in particular frame63 candidate2 is a false split of dancer head/arm. Max occupancy.790 must not be described as white-shirt inclusion."
+    },
+    "numeric_full_154_frame_interpretation": "All selected boxes match the recorded chosen YOLO candidate and remain large foreground-person boxes (width307.5..706.5, height387..808.5). Candidate-array index changes at19/20 indicate detector ordering changes, not evidence by themselves of identity change. Largest center step74.8125px at31->32 and minimum consecutive IoU.583 are not a jump to the much smaller white-shirt background box. These are numeric consistency checks, not manual review of every frame.",
+    "spot_observations": [
+      {
+        "frame": 0,
+        "time_s": 0.0,
+        "selected_box": [
+          574.5,
+          312.0,
+          1011.0,
+          907.5
+        ],
+        "selected_candidate_index": 0,
+        "foreground_dancer_selected_in_spot_check": true,
+        "background_white_person_whole_body_included": false,
+        "visually_identified_background_person_box": [
+          1356.0,
+          469.5,
+          1434.0,
+          654.0
+        ],
+        "mask_occupancy_in_that_box": 0.0,
+        "mask_half_shape": [
+          540,
+          960
+        ],
+        "mask_half_exact_nearest_neighbor_of_full": true,
+        "observed": "Foreground shirtless black-shorts dancer is upright/bent forward. Mask follows that dancer and leaves the separate white-shirt person at the railing black.",
+        "source_png": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF4\\frames\\00000.png",
+        "mask_half": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF4\\mask\\00000.png",
+        "mask_full": "F:\\PoseHub-v3\\work\\af-video-r8\\_work\\AF4\\mask_full\\00000.png",
+        "source_png_sha256": "3b335f2f102c00eceb1248075cb786e1b6d43c5370b1c0077dd7bab3757868ad",
+        "mask_half_sha256": "f48394fb2645a797f0805c366c1dd718bc224c46761ef1e18ed3a06891a86fab"
+      },
+      {
+        "frame": 28,
+        "time_s": 0.9333333333333333,
+        "selected_box": [
+          540.75,
+          103.3125,
+          1065.75,
+          856.5
+        ],
+        "selected_candidate_index": 0,
+        "foreground_dancer_selected_in_spot_check": true,
+        "background_white_person_whole_body_included": false,
+        "visually_identified_background_person_box": [
+          1351.5,
+          465.375,
+          1425.0,
+          646.125
+        ],
+        "mask_occupancy_in_that_box": 0.0,
+        "mask_half_shape": [
+          540,
+          960
+        ],
+        "mask_half_exact_nearest_neighbor_of_full": true,
+        "observed": "Foreground dancer is inverted with one leg upright and a support hand down. Mask follows this upside-down body; white-shirt person stays excluded.",
+        "source_png": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF4\\frames\\00028.png",
+        "mask_half": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF4\\mask\\00028.png",
+        "mask_full": "F:\\PoseHub-v3\\work\\af-video-r8\\_work\\AF4\\mask_full\\00028.png",
+        "source_png_sha256": "ac4dec2ba6af375d95f80d28b347131a42c2a961c18e429d88f7dbe16cc8c9ed",
+        "mask_half_sha256": "6c04424263fdebbc6b64a67b698f21a353dad6af40116c7d740090200f538dba"
+      },
+      {
+        "frame": 70,
+        "time_s": 2.3333333333333335,
+        "selected_box": [
+          885.0,
+          169.6875,
+          1243.5,
+          810.0
+        ],
+        "selected_candidate_index": 0,
+        "foreground_dancer_selected_in_spot_check": true,
+        "background_white_person_whole_body_included": false,
+        "visually_identified_background_person_box": [
+          1390.5,
+          465.75,
+          1456.5,
+          632.25
+        ],
+        "mask_occupancy_in_that_box": 0.0,
+        "mask_half_shape": [
+          540,
+          960
+        ],
+        "mask_half_exact_nearest_neighbor_of_full": true,
+        "observed": "Foreground inverted dancer has legs extending upward/left and one arm down. Mask belongs to this body, with no separate white-shirt figure at the railing.",
+        "source_png": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF4\\frames\\00070.png",
+        "mask_half": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF4\\mask\\00070.png",
+        "mask_full": "F:\\PoseHub-v3\\work\\af-video-r8\\_work\\AF4\\mask_full\\00070.png",
+        "source_png_sha256": "9ff4a769ff178a7de6a096f0369962479ff4c79cf9a601a0a5aba4115568868e",
+        "mask_half_sha256": "6617fc422e4b7ac33d0d4d4e5f45662bac5978f6651c709c9f8d6dc1ec2f59c6"
+      },
+      {
+        "frame": 111,
+        "time_s": 3.7,
+        "selected_box": [
+          876.0,
+          138.0,
+          1344.0,
+          841.5
+        ],
+        "selected_candidate_index": 0,
+        "foreground_dancer_selected_in_spot_check": true,
+        "background_white_person_whole_body_included": false,
+        "visually_identified_background_person_box": [
+          1375.5,
+          510.0,
+          1441.5,
+          621.0
+        ],
+        "mask_occupancy_in_that_box": 0.0,
+        "mask_half_shape": [
+          540,
+          960
+        ],
+        "mask_half_exact_nearest_neighbor_of_full": true,
+        "observed": "Dancer is inverted with one vertical leg and hands near the grass. Mask follows the foreground athlete, while the crouching white-shirt background person remains black.",
+        "source_png": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF4\\frames\\00111.png",
+        "mask_half": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF4\\mask\\00111.png",
+        "mask_full": "F:\\PoseHub-v3\\work\\af-video-r8\\_work\\AF4\\mask_full\\00111.png",
+        "source_png_sha256": "55a92e8eb674435a3afa20df2da7fb8ffacfb75304520f3eef02f4fc0e5256af",
+        "mask_half_sha256": "9f6c22efc543fa231018c1ccae80d5ccd50c6e2b25eded0981f75449d48c932f"
+      },
+      {
+        "frame": 153,
+        "time_s": 5.1,
+        "selected_box": [
+          825.0,
+          374.25,
+          1287.0,
+          831.75
+        ],
+        "selected_candidate_index": 0,
+        "foreground_dancer_selected_in_spot_check": true,
+        "background_white_person_whole_body_included": false,
+        "visually_identified_background_person_box": [
+          1359.0,
+          499.5,
+          1437.0,
+          612.0
+        ],
+        "mask_occupancy_in_that_box": 0.0,
+        "mask_half_shape": [
+          540,
+          960
+        ],
+        "mask_half_exact_nearest_neighbor_of_full": true,
+        "observed": "Dancer is bent forward on exit. Mask follows head/torso/shorts/legs/arms of the foreground body; crouching background person is excluded.",
+        "source_png": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF4\\frames\\00153.png",
+        "mask_half": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF4\\mask\\00153.png",
+        "mask_full": "F:\\PoseHub-v3\\work\\af-video-r8\\_work\\AF4\\mask_full\\00153.png",
+        "source_png_sha256": "be5d730883d29ec5f7be0f3e61a5c7ae1f3521aa5069090218b9f48494044ce3",
+        "mask_half_sha256": "cfa93043bb9cd7adff1ec0ee845a8069b87dc67efff6e2415dae99f250623850"
+      }
+    ],
+    "additional_check_interpretation": [
+      {
+        "frame": 63,
+        "finding": "The geometry-only secondary-box audit found79% mask occupancy in candidate2 near x1278..1323, but direct source inspection shows that candidate is a false split on the dancer head/arm, not the separate white-shirt person. Mask follows the flying dancer silhouette and does not include the white-shirt person."
+      },
+      {
+        "frame": 97,
+        "finding": "Foreground dancer leg crosses the background-person bounding box in image space; the34.8% mask occupancy there is visibly the dancer leg. The visible white shirt above the leg and background-person body are not wholly included. Bounding-box overlap alone is not evidence of mask leakage."
+      }
+    ],
+    "conclusion": {
+      "target_switch_to_white_shirt_person_observed": false,
+      "whole_background_person_mask_inclusion_observed": false,
+      "first_frame_seed_binds_correct_visible_dancer": true,
+      "full_frame_target_identity_manually_verified": false,
+      "full_pose_or_segmentation_accuracy_accepted": false
+    },
+    "remaining_risks": [
+      "Fast airborne/inverted poses, self-occluded hands/feet and thin fingers can still have boundary or pose errors.",
+      "Foreground/background silhouettes may overlap in unreviewed frames; this spot check cannot prove no local mask leakage throughout all154 frames.",
+      "Secondary person detections may be false split boxes on dancer parts; they are not a ground-truth identity annotation."
+    ],
+    "evidence_files": {
+      "tracking": "F:\\PoseHub-v3\\work\\af-video-r8\\_work\\AF4\\track.npz",
+      "tracking_sha256": "efe4d34406d5c799ddeb32540cd23b01c26fde308d7b2f53d1b584b9e8476918",
+      "candidate_cache": "F:\\PoseHub-v3\\work\\af-video-r8\\_work\\AF4\\track_candidates.npz",
+      "candidate_cache_sha256": "6749ab0a6d6e2d19c43db7df99fbec0a86b72239b3f6d24658af9986432cce5c",
+      "automatic_numeric_check": "F:\\PoseHub-v3\\work\\af-video-r8\\_work\\AF4_target_numeric_checks.json"
+    },
+    "mask_counts_at_check": {
+      "half": 154,
+      "full": 154
+    }
+  },
+  "background_tracking_summary": {
+    "checked_at_utc": "2026-11-28T00:08:25.722340+00:00",
+    "total_frames": 2612,
+    "clips": [
+      {
+        "video": "AF1",
+        "frames": 308,
+        "csv": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF1\\labels\\background_tracking.csv",
+        "metadata": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF1\\labels\\background_tracking_meta.json",
+        "statuses": {
+          "ok": 307,
+          "reference": 1
+        },
+        "tracking_methods": {
+          "LK_or_reference": 308,
+          "untracked": 0
+        },
+        "max_center_drift_px": 12.645395755285676,
+        "holdout_median_p95_px": 0.8900167,
+        "csv_sha256": "1cb5e68322ecdb1b73ce9189983aa9202fd51eb32a47263bb67423bde8cef51a",
+        "metadata_sha256": "80b7f97b86a9a13fbfc4d3a30106b02ac0783855ba3aa1e05a0f2dca0583bab1",
+        "schema_rows_pts_inverse_and_no_fabricated_identity_checked": true
+      },
+      {
+        "video": "AF2",
+        "frames": 496,
+        "csv": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF2\\labels\\background_tracking.csv",
+        "metadata": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF2\\labels\\background_tracking_meta.json",
+        "statuses": {
+          "ok": 495,
+          "reference": 1
+        },
+        "tracking_methods": {
+          "LK_or_reference": 496,
+          "untracked": 0
+        },
+        "max_center_drift_px": 25.742056293537704,
+        "holdout_median_p95_px": 2.20390925,
+        "csv_sha256": "5223652a6c5494b0f6991194f4590daa7686c02eaa9e9d85b9ed2e12df9149a3",
+        "metadata_sha256": "d0520b2648b7b3e5ae8b15b8b9cdf6c2e99c62333811b0e514551bff3993901a",
+        "schema_rows_pts_inverse_and_no_fabricated_identity_checked": true
+      },
+      {
+        "video": "AF3",
+        "frames": 715,
+        "csv": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF3\\labels\\background_tracking.csv",
+        "metadata": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF3\\labels\\background_tracking_meta.json",
+        "statuses": {
+          "holdout_disagreement": 1,
+          "ok": 573,
+          "reference": 1,
+          "untracked": 140
+        },
+        "tracking_methods": {
+          "LK": 516,
+          "ORB_fallback": 58,
+          "reference": 1,
+          "untracked": 140
+        },
+        "max_center_drift_px": 167.3153116006868,
+        "holdout_median_p95_px": 1.9877038999999999,
+        "csv_sha256": "c8fdba9c94ddc997965b07883cb4dda5ca2bc40fe3632e42d369c81971db5803",
+        "metadata_sha256": "a2c9c5ad7d642d426af224c50beb00d7bc77b9ef1c3b3dcf57c5cb84ea0354df",
+        "schema_rows_pts_inverse_and_no_fabricated_identity_checked": true
+      },
+      {
+        "video": "AF4",
+        "frames": 154,
+        "csv": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF4\\labels\\background_tracking.csv",
+        "metadata": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF4\\labels\\background_tracking_meta.json",
+        "statuses": {
+          "ok": 153,
+          "reference": 1
+        },
+        "tracking_methods": {
+          "LK_or_reference": 154,
+          "untracked": 0
+        },
+        "max_center_drift_px": 48.07657357431166,
+        "holdout_median_p95_px": 1.0551354,
+        "csv_sha256": "a543c062b41b9db8c994a0382a0ed2c004782e50f17d49494fc5fb7b87d2b34d",
+        "metadata_sha256": "be9abde8be705f7e72f469541dc7b3eeeebc26b6359f96498d4ade59697b94c4",
+        "schema_rows_pts_inverse_and_no_fabricated_identity_checked": true
+      },
+      {
+        "video": "AF5",
+        "frames": 234,
+        "csv": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF5\\labels\\background_tracking.csv",
+        "metadata": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF5\\labels\\background_tracking_meta.json",
+        "statuses": {
+          "holdout_disagreement": 1,
+          "ok": 232,
+          "reference": 1
+        },
+        "tracking_methods": {
+          "LK_or_reference": 234,
+          "untracked": 0
+        },
+        "max_center_drift_px": 30.448370437825226,
+        "holdout_median_p95_px": 1.3120137,
+        "csv_sha256": "2756b8a5f42e9562202a2fdee4c37c4ea715a7efe410f09d06537da24175c404",
+        "metadata_sha256": "7b92d80da4280e05d4ffa79bc83b4ac931598865b5652a34ae3e84b9f1050ce9",
+        "schema_rows_pts_inverse_and_no_fabricated_identity_checked": true
+      },
+      {
+        "video": "AF6",
+        "frames": 405,
+        "csv": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF6\\labels\\background_tracking.csv",
+        "metadata": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF6\\labels\\background_tracking_meta.json",
+        "statuses": {
+          "ok": 404,
+          "reference": 1
+        },
+        "tracking_methods": {
+          "LK_or_reference": 405,
+          "untracked": 0
+        },
+        "max_center_drift_px": 75.52942393586041,
+        "holdout_median_p95_px": 0.8468683999999995,
+        "csv_sha256": "189f7cd7708d522f10d2bdf1a37ea18405bbe89299d16ce93291446a33a10d20",
+        "metadata_sha256": "f41aca9c11cb413871b5266d776aceae0db3f3098c61bfd1026caa1c93ee2951",
+        "schema_rows_pts_inverse_and_no_fabricated_identity_checked": true
+      },
+      {
+        "video": "AF7",
+        "frames": 300,
+        "csv": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF7\\labels\\background_tracking.csv",
+        "metadata": "F:\\PoseHub-v3\\work\\af-video-r8\\raw\\AF7\\labels\\background_tracking_meta.json",
+        "statuses": {
+          "holdout_insufficient": 1,
+          "ok": 297,
+          "reference": 1,
+          "untracked": 1
+        },
+        "tracking_methods": {
+          "LK_or_reference": 299,
+          "untracked": 1
+        },
+        "max_center_drift_px": 19.983559493313198,
+        "holdout_median_p95_px": 1.0133785499999999,
+        "csv_sha256": "8465ad6bb374d7908b26c0cd34911594b0682f658b54f9fed542f1f0f39c265e",
+        "metadata_sha256": "44d2dfa78eb70df4a4bfee585766302da5415bd4c82c32c947533fbeccde5830",
+        "schema_rows_pts_inverse_and_no_fabricated_identity_checked": true
+      }
+    ],
+    "source_input_verification": "F:\\PoseHub-v3\\work\\af-video-r8\\_work\\inputs_probe.json",
+    "strict_fixed_camera_assumption_verified": false,
+    "camera_note": "Measured static-background frame transforms show framing drift, notably AF3 167.315px and AF6 75.529px at image center. No hard scene cut observed in source spot checks. A task-assumed static-camera GVHMR run remains an uncalibrated model estimate.",
+    "original_region_outputs_retained": [
+      "AF3/background-original-regions",
+      "AF6/background-original-regions"
+    ],
+    "AF3_pre_ORB_retained": "AF3/background-before-orb",
+    "orb_fallback_scope": "Only original LK-untracked AF3 frames, accepted on independent static wall holdout; failed rows remain empty; tracking_method marks every row.",
+    "tools": {
+      "legacy_source": "E:/AII-MotionLab/incoming/b2000-precision/_review_b2000/background_tracking.py",
+      "wrapper": "F:\\PoseHub-v3\\work\\af-video-r8\\_work\\track_background.py",
+      "wrapper_sha256": "d3d38563f81844e078e5cee36c0bef558fdf610f027f62aa18870fcdd374d737",
+      "ORB_fallback": "F:\\PoseHub-v3\\work\\af-video-r8\\_work\\orb_background_fallback.py",
+      "ORB_fallback_sha256": "8ee814c0f3f6cd1a928e545b2176798235321fe08c89e5e28dd3292d352ee7f4"
+    }
+  },
+  "scope": "Data extraction and pushing this data branch only; no action edits, animation rendering, R2 uploads, production pointer changes or emulator use.",
+  "limitations": [
+    "Fixed camera was the requested GVHMR assumption. Measured background drift, especially AF3/AF6, means the source is not strictly stationary; estimated world coordinates remain uncalibrated.",
+    "AF3 retains explicitly failed affine rows; unknown transforms were not replaced by identity.",
+    "Depth is native relative inverse depth, not metres; invalid masked samples are null.",
+    "Left/right assignment is automatic; no full-frame manual identity/pose approval is implied."
+  ],
+  "videos": [
+    {
+      "id": "AF1",
+      "frames": 308,
+      "fps": 30.0,
+      "source_sha256": "e8dc513876db650c0970ec17a2b80409a51cfb64ce0aff9702b7ca86679ea650",
+      "kp2d_valid_frame_ratio": {
+        "torso_joint_ids": [
+          5,
+          6,
+          11,
+          12
+        ],
+        "torso_joint_names": [
+          "left_shoulder",
+          "right_shoulder",
+          "left_hip",
+          "right_hip"
+        ],
+        "criterion": "mean native confidence across the four torso keypoints > 0.5",
+        "valid_frames": 308,
+        "total_frames": 308,
+        "ratio": 1.0,
+        "score_scale": "Original uncalibrated RTMW SimCC responses can exceed 1; ratio is not a calibrated correctness probability"
+      },
+      "package": {
+        "kind": "single_zip",
+        "file": "AF1.zip",
+        "bytes": 4131283,
+        "sha256": "f7e078abb77b1c97fbfb849bdc392cfc0695b3e195284abc6efd54dd5b915e1a",
+        "zip_entries": 1238
+      },
+      "background_status_counts": {
+        "reference": 1,
+        "ok": 307
+      },
+      "depth_valid_samples": 39211,
+      "depth_null_samples": 1753,
+      "meta_json_sha256": "5e7d90fe39a35cc929f70793ef7368bcfe1d3f588a45e7096118d7b592c1ad35",
+      "gvhmr_diagnostics": {
+        "frames": 308,
+        "fps": 30.0,
+        "fx": 2202.9072265625,
+        "fy": 2202.9072265625,
+        "cx": 960.0,
+        "cy": 540.0,
+        "intrinsics_source": "GVHMR diagonal-FOV heuristic, not calibrated",
+        "static_camera": true,
+        "pose2d": "RTMPose-m body7 COCO17; existing GVHMR 1.6.1 pipeline",
+        "bbox_source": "F:\\PoseHub-v3\\work\\af-video-r8\\_work\\AF1\\track.npz",
+        "left_right_stabilization": "existing motion2mixamorig.extract cache stabilization; original backup retained when changed",
+        "stabilized_frames": [
+          147,
+          148,
+          149,
+          151,
+          168,
+          169,
+          171,
+          172,
+          173,
+          177,
+          179,
+          180
+        ],
+        "max_interframe_joint_step_model_m": 0.6075533628463745,
+        "limitations": "Monocular model scale, depth, hidden limbs and hand contact unverified; no rendering or action edits."
+      }
+    },
+    {
+      "id": "AF2",
+      "frames": 496,
+      "fps": 30.0,
+      "source_sha256": "97dd8d973e956d753c18a53bd82f645ad9a8a4e3457dff4238d54b05f479f574",
+      "kp2d_valid_frame_ratio": {
+        "torso_joint_ids": [
+          5,
+          6,
+          11,
+          12
+        ],
+        "torso_joint_names": [
+          "left_shoulder",
+          "right_shoulder",
+          "left_hip",
+          "right_hip"
+        ],
+        "criterion": "mean native confidence across the four torso keypoints > 0.5",
+        "valid_frames": 496,
+        "total_frames": 496,
+        "ratio": 1.0,
+        "score_scale": "Original uncalibrated RTMW SimCC responses can exceed 1; ratio is not a calibrated correctness probability"
+      },
+      "package": {
+        "kind": "single_zip",
+        "file": "AF2.zip",
+        "bytes": 6672870,
+        "sha256": "ee4ccdbc1b424493410e08b2cd8b282448e7af4926566c6b6cd833dce8fdda2e",
+        "zip_entries": 1990
+      },
+      "background_status_counts": {
+        "reference": 1,
+        "ok": 495
+      },
+      "depth_valid_samples": 63344,
+      "depth_null_samples": 2624,
+      "meta_json_sha256": "00017db5557774c5f6dc141c61990345dd20e4e421cd415fa2e5bf2729858326",
+      "gvhmr_diagnostics": {
+        "frames": 496,
+        "fps": 30.0,
+        "fx": 2202.9072265625,
+        "fy": 2202.9072265625,
+        "cx": 960.0,
+        "cy": 540.0,
+        "intrinsics_source": "GVHMR diagonal-FOV heuristic, not calibrated",
+        "static_camera": true,
+        "pose2d": "RTMPose-m body7 COCO17; existing GVHMR 1.6.1 pipeline",
+        "bbox_source": "F:\\PoseHub-v3\\work\\af-video-r8\\_work\\AF2\\track.npz",
+        "left_right_stabilization": "existing motion2mixamorig.extract cache stabilization; original backup retained when changed",
+        "stabilized_frames": [
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          106,
+          195,
+          196,
+          197,
+          198,
+          200,
+          296,
+          297,
+          298,
+          299,
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          395,
+          396
+        ],
+        "max_interframe_joint_step_model_m": 1.6475690603256226,
+        "limitations": "Monocular model scale, depth, hidden limbs and hand contact unverified; no rendering or action edits."
+      }
+    },
+    {
+      "id": "AF3",
+      "frames": 715,
+      "fps": 30.0,
+      "source_sha256": "c3ab06750d4d4c69c25e3d543b73aa3c9b97dd3b5040f90a096e575fd229703e",
+      "kp2d_valid_frame_ratio": {
+        "torso_joint_ids": [
+          5,
+          6,
+          11,
+          12
+        ],
+        "torso_joint_names": [
+          "left_shoulder",
+          "right_shoulder",
+          "left_hip",
+          "right_hip"
+        ],
+        "criterion": "mean native confidence across the four torso keypoints > 0.5",
+        "valid_frames": 715,
+        "total_frames": 715,
+        "ratio": 1.0,
+        "score_scale": "Original uncalibrated RTMW SimCC responses can exceed 1; ratio is not a calibrated correctness probability"
+      },
+      "package": {
+        "kind": "single_zip",
+        "file": "AF3.zip",
+        "bytes": 9790950,
+        "sha256": "88a938f530ac2b831ccc8a8b2fc1c915a6a78944c0055e2a5674356b94ee3a7d",
+        "zip_entries": 2866
+      },
+      "background_status_counts": {
+        "reference": 1,
+        "ok": 573,
+        "untracked": 140,
+        "holdout_disagreement": 1
+      },
+      "depth_valid_samples": 82024,
+      "depth_null_samples": 13071,
+      "meta_json_sha256": "55648124a1a0bc8dd9a17559992d50257498eb5b5bfcb7b9b712c0109c45d953",
+      "gvhmr_diagnostics": {
+        "frames": 715,
+        "fps": 30.0,
+        "fx": 2202.9072265625,
+        "fy": 2202.9072265625,
+        "cx": 960.0,
+        "cy": 540.0,
+        "intrinsics_source": "GVHMR diagonal-FOV heuristic, not calibrated",
+        "static_camera": true,
+        "pose2d": "RTMPose-m body7 COCO17; existing GVHMR 1.6.1 pipeline",
+        "bbox_source": "F:\\PoseHub-v3\\work\\af-video-r8\\_work\\AF3\\track.npz",
+        "left_right_stabilization": "existing motion2mixamorig.extract cache stabilization; original backup retained when changed",
+        "stabilized_frames": [
+          408,
+          682,
+          683,
+          684,
+          685,
+          686,
+          687,
+          688,
+          689,
+          690,
+          691,
+          694,
+          695,
+          696,
+          697
+        ],
+        "max_interframe_joint_step_model_m": 1.3666197061538696,
+        "limitations": "Monocular model scale, depth, hidden limbs and hand contact unverified; no rendering or action edits."
+      }
+    },
+    {
+      "id": "AF4",
+      "frames": 154,
+      "fps": 30.0,
+      "source_sha256": "6eba22ba1c4bc103b4492331090ca2c32e7d433feb4fb6ad9fbff33a5036ccd9",
+      "kp2d_valid_frame_ratio": {
+        "torso_joint_ids": [
+          5,
+          6,
+          11,
+          12
+        ],
+        "torso_joint_names": [
+          "left_shoulder",
+          "right_shoulder",
+          "left_hip",
+          "right_hip"
+        ],
+        "criterion": "mean native confidence across the four torso keypoints > 0.5",
+        "valid_frames": 154,
+        "total_frames": 154,
+        "ratio": 1.0,
+        "score_scale": "Original uncalibrated RTMW SimCC responses can exceed 1; ratio is not a calibrated correctness probability"
+      },
+      "package": {
+        "kind": "single_zip",
+        "file": "AF4.zip",
+        "bytes": 2080238,
+        "sha256": "f61e0df49838255937799395e2611612a8a1a8518d93eccff7b0c0e628774ca0",
+        "zip_entries": 622
+      },
+      "background_status_counts": {
+        "reference": 1,
+        "ok": 153
+      },
+      "depth_valid_samples": 19182,
+      "depth_null_samples": 1300,
+      "meta_json_sha256": "2d792497b474a78ca64120c403fbd9881dddc484f84b73fe2ec468fb3c6913fc",
+      "gvhmr_diagnostics": {
+        "frames": 154,
+        "fps": 30.0,
+        "fx": 2202.9072265625,
+        "fy": 2202.9072265625,
+        "cx": 960.0,
+        "cy": 540.0,
+        "intrinsics_source": "GVHMR diagonal-FOV heuristic, not calibrated",
+        "static_camera": true,
+        "pose2d": "RTMPose-m body7 COCO17; existing GVHMR 1.6.1 pipeline",
+        "bbox_source": "F:\\PoseHub-v3\\work\\af-video-r8\\_work\\AF4\\track.npz",
+        "left_right_stabilization": "existing motion2mixamorig.extract cache stabilization; original backup retained when changed",
+        "stabilized_frames": [
+          58,
+          60,
+          64,
+          65,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          83,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          115,
+          135,
+          136,
+          139
+        ],
+        "max_interframe_joint_step_model_m": 1.5377527475357056,
+        "limitations": "Monocular model scale, depth, hidden limbs and hand contact unverified; no rendering or action edits."
+      }
+    },
+    {
+      "id": "AF5",
+      "frames": 234,
+      "fps": 30.0,
+      "source_sha256": "1bf01553dd9f9cdb1a06f1298799a75d177e72281521c6e28e43f433bdb88cee",
+      "kp2d_valid_frame_ratio": {
+        "torso_joint_ids": [
+          5,
+          6,
+          11,
+          12
+        ],
+        "torso_joint_names": [
+          "left_shoulder",
+          "right_shoulder",
+          "left_hip",
+          "right_hip"
+        ],
+        "criterion": "mean native confidence across the four torso keypoints > 0.5",
+        "valid_frames": 234,
+        "total_frames": 234,
+        "ratio": 1.0,
+        "score_scale": "Original uncalibrated RTMW SimCC responses can exceed 1; ratio is not a calibrated correctness probability"
+      },
+      "package": {
+        "kind": "single_zip",
+        "file": "AF5.zip",
+        "bytes": 3190001,
+        "sha256": "5d1d6593137c1fa20bc89138597cff2c923e2769bbb4cc91d094b0e5a5401e9d",
+        "zip_entries": 942
+      },
+      "background_status_counts": {
+        "reference": 1,
+        "ok": 232,
+        "holdout_disagreement": 1
+      },
+      "depth_valid_samples": 28935,
+      "depth_null_samples": 2187,
+      "meta_json_sha256": "07ab644c001ff119eef477917696f33f4c75ab6fad9639275cc7dc3e6b78124a",
+      "gvhmr_diagnostics": {
+        "frames": 234,
+        "fps": 30.0,
+        "fx": 2202.9072265625,
+        "fy": 2202.9072265625,
+        "cx": 960.0,
+        "cy": 540.0,
+        "intrinsics_source": "GVHMR diagonal-FOV heuristic, not calibrated",
+        "static_camera": true,
+        "pose2d": "RTMPose-m body7 COCO17; existing GVHMR 1.6.1 pipeline",
+        "bbox_source": "F:\\PoseHub-v3\\work\\af-video-r8\\_work\\AF5\\track.npz",
+        "left_right_stabilization": "existing motion2mixamorig.extract cache stabilization; original backup retained when changed",
+        "stabilized_frames": [
+          20,
+          39,
+          68,
+          82,
+          110,
+          148,
+          150,
+          158,
+          172,
+          177,
+          196,
+          215,
+          216,
+          217,
+          218,
+          221,
+          222,
+          223,
+          224,
+          225
+        ],
+        "max_interframe_joint_step_model_m": 2.545224666595459,
+        "limitations": "Monocular model scale, depth, hidden limbs and hand contact unverified; no rendering or action edits."
+      }
+    },
+    {
+      "id": "AF6",
+      "frames": 405,
+      "fps": 30.0,
+      "source_sha256": "e622d71f8a49ecb54c10e37f4b72bb32dcf4c85068dda9df57c4d79eab64abe1",
+      "kp2d_valid_frame_ratio": {
+        "torso_joint_ids": [
+          5,
+          6,
+          11,
+          12
+        ],
+        "torso_joint_names": [
+          "left_shoulder",
+          "right_shoulder",
+          "left_hip",
+          "right_hip"
+        ],
+        "criterion": "mean native confidence across the four torso keypoints > 0.5",
+        "valid_frames": 405,
+        "total_frames": 405,
+        "ratio": 1.0,
+        "score_scale": "Original uncalibrated RTMW SimCC responses can exceed 1; ratio is not a calibrated correctness probability"
+      },
+      "package": {
+        "kind": "single_zip",
+        "file": "AF6.zip",
+        "bytes": 5662508,
+        "sha256": "6ce388ae5815d943a84faa8c9a6b49d5df428fab1019c37aaeff096a525a4700",
+        "zip_entries": 1626
+      },
+      "background_status_counts": {
+        "reference": 1,
+        "ok": 404
+      },
+      "depth_valid_samples": 49835,
+      "depth_null_samples": 4030,
+      "meta_json_sha256": "710951240951fae5e7fc1df640be794b35355f28023461ebaf44d3c7c27d1d8b",
+      "gvhmr_diagnostics": {
+        "frames": 405,
+        "fps": 30.0,
+        "fx": 2202.9072265625,
+        "fy": 2202.9072265625,
+        "cx": 960.0,
+        "cy": 540.0,
+        "intrinsics_source": "GVHMR diagonal-FOV heuristic, not calibrated",
+        "static_camera": true,
+        "pose2d": "RTMPose-m body7 COCO17; existing GVHMR 1.6.1 pipeline",
+        "bbox_source": "F:\\PoseHub-v3\\work\\af-video-r8\\_work\\AF6\\track.npz",
+        "left_right_stabilization": "existing motion2mixamorig.extract cache stabilization; original backup retained when changed",
+        "stabilized_frames": [
+          142,
+          143,
+          216,
+          217,
+          220,
+          221,
+          222,
+          223,
+          224,
+          248,
+          249,
+          250,
+          251,
+          252,
+          271
+        ],
+        "max_interframe_joint_step_model_m": 1.5804234743118286,
+        "limitations": "Monocular model scale, depth, hidden limbs and hand contact unverified; no rendering or action edits."
+      }
+    },
+    {
+      "id": "AF7",
+      "frames": 300,
+      "fps": 30.0,
+      "source_sha256": "2dff1d52c566b42e01b8b08c1054d6f33e6c1950e8427cb9cbc227a2a11a52fe",
+      "kp2d_valid_frame_ratio": {
+        "torso_joint_ids": [
+          5,
+          6,
+          11,
+          12
+        ],
+        "torso_joint_names": [
+          "left_shoulder",
+          "right_shoulder",
+          "left_hip",
+          "right_hip"
+        ],
+        "criterion": "mean native confidence across the four torso keypoints > 0.5",
+        "valid_frames": 300,
+        "total_frames": 300,
+        "ratio": 1.0,
+        "score_scale": "Original uncalibrated RTMW SimCC responses can exceed 1; ratio is not a calibrated correctness probability"
+      },
+      "package": {
+        "kind": "single_zip",
+        "file": "AF7.zip",
+        "bytes": 4029406,
+        "sha256": "58fdea714266f09584d1b19cd2fa9738bc9bb8e09ea11fd20fc2e888669b8359",
+        "zip_entries": 1206
+      },
+      "background_status_counts": {
+        "reference": 1,
+        "ok": 297,
+        "untracked": 1,
+        "holdout_insufficient": 1
+      },
+      "depth_valid_samples": 37394,
+      "depth_null_samples": 2506,
+      "meta_json_sha256": "e227b127a299616dc9ad5e826ea112924c9e9d4abe4c71d8db98192b5a7669d9",
+      "gvhmr_diagnostics": {
+        "frames": 300,
+        "fps": 30.0,
+        "fx": 2202.9072265625,
+        "fy": 2202.9072265625,
+        "cx": 960.0,
+        "cy": 540.0,
+        "intrinsics_source": "GVHMR diagonal-FOV heuristic, not calibrated",
+        "static_camera": true,
+        "pose2d": "RTMPose-m body7 COCO17; existing GVHMR 1.6.1 pipeline",
+        "bbox_source": "F:\\PoseHub-v3\\work\\af-video-r8\\_work\\AF7\\track.npz",
+        "left_right_stabilization": "existing motion2mixamorig.extract cache stabilization; original backup retained when changed",
+        "stabilized_frames": [
+          89,
+          90,
+          91,
+          92,
+          93,
+          211,
+          212,
+          213
+        ],
+        "max_interframe_joint_step_model_m": 1.2322192192077637,
+        "limitations": "Monocular model scale, depth, hidden limbs and hand contact unverified; no rendering or action edits."
+      }
+    }
+  ]
+}
