@@ -6,7 +6,7 @@ tools/airflare-r2-v30/publish/build_r2_v30.py（本分支的上一个发布）�
 
 r2-v31 = 线上 r2-v30（296 个动作；catalog sha 40eab909…，6,202,228 B；2026-11-28 22:5x 读，dev / beta / stable 都指向 r2-v30）
   - 296 个动作逐字节不变（含 breaking-airflare；动作、语音、voiceGuide、共用词、taxonomy、latestOverrides 全部原样）；
-  - 末尾追加 4 个（tools/flare-warmup-r4/actions.json 的顺序）：t-wall-leg-arc-swing、t-high-plank-back-kick、t-prone-straight-leg-raise、glute-max-A-straight-line。
+  - 末尾追加 4 个（tools/flare-warmup-r4/actions.json 的顺序）：t-wall-leg-arc-swing、t-high-plank-back-kick、glute-max-A-straight-line、t-prone-straight-leg-raise。
     训练说明完整（trainingDefinitionComplete=true，进 semantic catalog 的 drills，AI catalog 有它们）：Flare 的计划校验（validateTrainingPlan）要求计划里每个 drill
     都在 AI catalog 里，否则 UnknownTrainingDrills、整个热身不能开始，所以不能像 Air Flare 那样登记为「训练说明待补」。
     **没有语音**（本次不合成）：新动作不写 voice / voiceGuide 两个键（同 r2-v30 的 breaking-airflare；SDK 把没有 voice.files 的动作当「语音待补」，六版都能解析）。
@@ -64,7 +64,8 @@ RENDER_COMMIT = "c630af2f1d56392ffcd1dd0e2914dd3873e4fcd9"   # produce.mjs 的 R
 SKIN = "v5-toon"
 CROTCH = {"version": "r2", "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"}   # render-masters-v5r2 默认 crotchfix-v5-r2
 N_OLD = 296
-NEW_IDS = ["t-wall-leg-arc-swing", "t-high-plank-back-kick", "t-prone-straight-leg-raise", "glute-max-A-straight-line"]
+NEW_IDS = ["t-wall-leg-arc-swing", "t-high-plank-back-kick", "glute-max-A-straight-line", "t-prone-straight-leg-raise"]   # 目录追加顺序 = actions.json
+PLAN_NEW_ORDER = ["t-wall-leg-arc-swing", "t-high-plank-back-kick", "t-prone-straight-leg-raise", "glute-max-A-straight-line"]   # 计划里的顺序 = 开哥 22:50–22:51 说的顺序
 N_NEW = len(NEW_IDS)
 PENDING_IDS = ["breaking-airflare"]   # r2-v30 里唯一「训练说明待补」的动作（不变）
 KINDS = {"video": "rgb-alpha.mp4", "cover": "cover.alpha.webp", "thumbnail": "thumbnail.alpha.webp"}
@@ -214,7 +215,7 @@ def build_plans(texts, cat_ids, ai_ids, problems):
         if bool(it.get("perSide")) != bool(t["unilateral"]): problems.append(f"plans 新项 {i} perSide 与文字稿 unilateral 不一致")
         if it["voiceKey"] in voice_files or any(v.startswith(it["voiceKey"] + ".") for v in voice_files): problems.append(f"plans 新项 {i} voiceKey 撞上 manifest 里已有口播")
         activation.append(it)
-    if [x["drill"] for x in activation[3:]] != NEW_IDS: problems.append(f"plans 新项顺序 {[x['drill'] for x in activation[3:]]} ≠ {NEW_IDS}")
+    if [x["drill"] for x in activation[3:]] != PLAN_NEW_ORDER: problems.append(f"plans 新项顺序 {[x['drill'] for x in activation[3:]]} ≠ {PLAN_NEW_ORDER}")
     w["items"] = stretch + activation
     w["estimatedMinutes"] = F["estimatedMinutes"]
     # 核对：除 general-warmup 外逐字节不变；warmup 其他键不变；旧 21 项除加 section 外逐字段不变
