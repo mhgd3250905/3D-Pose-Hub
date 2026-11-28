@@ -48,6 +48,14 @@ def main():
     imp = subprocess.run([PY, "-c", "import sys;sys.path.insert(0,sys.argv[1]);import build_r2_v31,verify_r2_v31,pointer_r2v31,make_fixture,gitbytes", HERE],
                          cwd=ROOT, capture_output=True, text=True)
     ok("0 import all", imp.returncode == 0, imp.stderr[-300:])
+    # 两张卡的 PowerShell 变量：大小写不敏感，不能有只差大小写的两个名字（$s / $S、$v / $V 的教训）；环境变量 $env:X 不算
+    import re as _re
+    for card in ("PUBLISH-R2-V31.md", "POINTER-R2-V31-DEV.md"):
+        names = set(_re.findall(r"\$([A-Za-z_][A-Za-z0-9_]*)", open(os.path.join(HERE, card), encoding="utf-8").read())) - {"env", "LASTEXITCODE", "true", "false"}
+        low = {}
+        for n in names: low.setdefault(n.lower(), set()).add(n)
+        clash = {k: sorted(v) for k, v in low.items() if len(v) > 1}
+        ok(f"0 {card} no case-only variable clash", not clash, clash)
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     # ---- 1
     fx = os.path.join(t, "fx")
