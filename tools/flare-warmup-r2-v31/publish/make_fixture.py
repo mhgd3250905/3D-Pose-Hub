@@ -68,7 +68,7 @@ def main(d, real=False):
         json.dump(man, open(os.path.join(m, "layer-manifest.json"), "w", encoding="utf-8"), ensure_ascii=False)
         json.dump({"loopFrames": 240, "framesUsed": 240, "keyframes": {"start": 0, "peak": 120, "end": 239}, "flags": {"sampledOnly": False}, "fixture": True},
                   open(os.path.join(k, "package.json"), "w", encoding="utf-8"))
-        open(os.path.join(k, "v5-toon", "FIXTURE.txt"), "w").write("fixture\n")
+        open(os.path.join(k, "v5-toon", "FIXTURE.txt"), "w", encoding="utf-8").write("fixture\n")
         c = COLORS[i]
         ff(["-f", "lavfi", "-i", f"color=c={c}:s=720x1440:d=1:r=30", "-c:v", "libx264", "-pix_fmt", "yuv420p", os.path.join(md, f"{i}.rgb-alpha.mp4")])
         ff(["-f", "lavfi", "-i", f"color=c={c}:s=640x640:d=0.04", "-frames:v", "1", os.path.join(md, f"{i}.cover.alpha.webp")])
@@ -76,12 +76,13 @@ def main(d, real=False):
         if not real: fake_voice(d, i, IDS.index(i))
     py, pub = sys.executable, HERE
     env = dict(os.environ)
+    env.update({"PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"})
     if real:
-        v = subprocess.run([py, os.path.join(pub, "voice_warmup31.py"), "--render-root", r, "--out", os.path.join(d, "voice")], capture_output=True, text=True)
+        v = subprocess.run([py, os.path.join(pub, "voice_warmup31.py"), "--render-root", r, "--out", os.path.join(d, "voice")], capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
         if v.returncode != 0: raise SystemExit(f"voice_warmup31 失败 {v.stdout[-800:]} {v.stderr[-800:]}")
     else:
         env["W31_FAKE_TTS"] = "1"
-    pv = subprocess.run([py, os.path.join(pub, "voice_plan_r4.py"), "--work", os.path.join(d, "plan-voice")], capture_output=True, text=True, env=env)
+    pv = subprocess.run([py, os.path.join(pub, "voice_plan_r4.py"), "--work", os.path.join(d, "plan-voice")], capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
     if pv.returncode != 0: raise SystemExit(f"voice_plan_r4 失败 {pv.stdout[-800:]} {pv.stderr[-800:]}")
     print(json.dumps({"ok": True, "render": r, "pack": p, "voice": os.path.join(d, "voice"), "planVoice": os.path.join(d, "plan-voice"), "realVoice": real}))
 

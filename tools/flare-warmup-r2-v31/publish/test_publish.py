@@ -27,8 +27,8 @@ def ok(name, cond, info=""):
 
 
 def run(args, env=None):
-    e = dict(os.environ); e.update(env or {})
-    p = subprocess.run([PY] + args, cwd=ROOT, capture_output=True, text=True, env=e)
+    e = dict(os.environ); e.update({"PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}); e.update(env or {})
+    p = subprocess.run([PY] + args, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", env=e)
     last = (p.stdout.strip().splitlines() or [""])[-1]
     try: j = json.loads(last)
     except Exception: j = {"_raw": (p.stdout + p.stderr)[-400:]}
@@ -48,7 +48,7 @@ def main():
             try: py_compile.compile(os.path.join(HERE, f), doraise=True); ok(f"0 compile {f}", True)
             except Exception as e: ok(f"0 compile {f}", False, str(e))
     imp = subprocess.run([PY, "-c", "import sys;sys.path.insert(0,sys.argv[1]);import build_r2_v31,verify_r2_v31,pointer_r2v31,make_fixture,gitbytes,voice_warmup31,voice_plan_r4", HERE],
-                         cwd=ROOT, capture_output=True, text=True)
+                         cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     ok("0 import all", imp.returncode == 0, imp.stderr[-300:])
     # 两张卡的 PowerShell 变量：大小写不敏感，不能有只差大小写的两个名字（$s / $S、$v / $V 的教训）；环境变量 $env:X 不算
     import re as _re
@@ -58,7 +58,7 @@ def main():
         for n in names: low.setdefault(n.lower(), set()).add(n)
         clash = {k: sorted(v) for k, v in low.items() if len(v) > 1}
         ok(f"0 {card} no case-only variable clash", not clash, clash)
-    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.strip()
     # ---- 0b 语音工具
     c, j = run([S.format("voice_warmup31.py"), "--check-only"]); ok("0b voice_warmup31 check-only 56", c == 0 and j == {"checkProblems": [], "actions": 4, "clips": 56}, j)
     c, j = run([S.format("voice_plan_r4.py"), "--check-only"])
@@ -93,10 +93,10 @@ def main():
         R2 = os.path.join(t, "bad-" + mut); shutil.copytree(R, R2)
         i = NEW[1]
         if mut == "sampled":
-            pk = os.path.join(R2, "packages", i, "package.json"); d = json.load(open(pk)); d["flags"]["sampledOnly"] = True; json.dump(d, open(pk, "w"))
+            pk = os.path.join(R2, "packages", i, "package.json"); d = json.load(open(pk, encoding="utf-8")); d["flags"]["sampledOnly"] = True; json.dump(d, open(pk, "w", encoding="utf-8"))
         elif mut == "skin": shutil.rmtree(os.path.join(R2, "packages", i, "v5-toon"))
         else:
-            mp = os.path.join(R2, "masters", i, "layer-manifest.json"); d = json.load(open(mp)); d["recipe"]["sha256"] = "0" * 64; json.dump(d, open(mp, "w"))
+            mp = os.path.join(R2, "masters", i, "layer-manifest.json"); d = json.load(open(mp, encoding="utf-8")); d["recipe"]["sha256"] = "0" * 64; json.dump(d, open(mp, "w", encoding="utf-8"))
         c, j = run([S.format("build_r2_v31.py"), "--out", os.path.join(t, "bad-out-" + mut), "--source-commit", head, "--render-root", R2, "--media-root", P] + FIN)
         ok(f"1 build refuses {label}", c == 1 and not os.path.exists(os.path.join(t, "bad-out-" + mut, "catalog.json")), j)
     # 计划口播 / 语音被动过 → 拒绝

@@ -125,7 +125,7 @@ def sha_file(p):
 
 def probe(p):
     o = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,codec_name,pix_fmt",
-                        "-of", "json", p], capture_output=True, text=True)
+                        "-of", "json", p], capture_output=True, text=True, encoding="utf-8", errors="replace")
     return (json.loads(o.stdout or "{}").get("streams") or [{}])[0]
 
 
