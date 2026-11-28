@@ -1,0 +1,75 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-wall-leg-arc-swing",
+  "nameZh": "面墙画弧摆腿",
+  "spec": "drill-anim/specs/t-wall-leg-arc-swing.js",
+  "specSha256Lf": "ee8c33c777f04dcce96d0edc20aeca72e67f69411f87226e6ed0cf4bdbcf7721",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "tools/flare2-moves-r3/v5/v5r2-ext.js": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.75,
+      0.75,
+      -0.9
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "rightAnkle",
+      "leftAnkle"
+    ],
+    "at": 1.3
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "flare-warmup-r4-draft",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview); V5 720p sample render pending on the render machine."
+  },
+  "source": {
+    "brief": "Flare 练前热身 r4 2026-11-27（开哥 22:00 确认，只到样片）练前热身 r4 #1：面墙画弧摆腿（新 id，单侧右腿，App 镜像左腿；开哥 2026-11-27 23:22 改高位弧）",
+    "plans": "面对墙站立、双手扶墙（手臂几乎伸直）、上身前倾、核心收紧。右腿直腿、绷脚背，先向身体左前上方抬起（越过左腿前方，接近髋高），再画一条大弧从左前上方经过身前扫到右侧高抬腿（接近髋高），然后控制落回，每次一个完整弧，节奏有控制。每侧 8 次；唤醒内收肌、臀中肌。动画做右腿，App 镜像出左腿。面墙双手扶墙时腿+脚（约 1 m）比手臂够得到的距离长，经过正前方时脚必须低一些才不碰墙（弧线在身前离开墙面平面、略下沉），两端借骨盆随腿转动（起点向左转约 30°、终点向右转约 25°，上身保持正对墙）抬到接近髋高。（开哥 23:22：原版弧线太低，只在地面附近摆）"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
