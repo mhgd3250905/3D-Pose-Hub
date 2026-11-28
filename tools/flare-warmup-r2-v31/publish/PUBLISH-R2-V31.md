@@ -56,7 +56,7 @@ git merge-base --is-ancestor 5d000ba004ecaf2f1b9506f8eec439c0544a8d9e HEAD; echo
 git diff --quiet c630af2f1d56392ffcd1dd0e2914dd3873e4fcd9 HEAD -- catalog/production/flare-warmup-r4/recipes drill-anim/specs tools/flare-warmup-r4/actions.json; echo $LASTEXITCODE   # 必须 0（配方 / spec = 渲染内容）
 $C = git rev-parse HEAD
 New-Item -ItemType Directory -Force $W | Out-Null
-python tools/flare-warmup-r2-v31/publish/test_publish.py                    # 最后一行 {"passed": 82, "total": 82, "failed": []}；退出码 0（只用本机临时目录，不联网）
+python tools/flare-warmup-r2-v31/publish/test_publish.py                    # 最后一行 {"passed": 84, "total": 84, "failed": []}；退出码 0（只用本机临时目录，不联网）
 python tools/flare-warmup-r2-v31/publish/verify_r2_v31.py snapshot "$W\channels-before.json"
 ```
 - 渲染目录核对：`$R\masters\<id>\layer-manifest.json`、`$R\packages\<id>\package.json`、`$R\packages\<id>\v5-toon\` 四个动作都要有（缺就停下回报）。
@@ -198,5 +198,5 @@ curl.exe -s -o NUL -w "%{http_code} %{size_download}`n" https://media.uuugk.win/
 | `catalog31_check.dart` | 纯 Dart 目录 + 计划核对（不需要 Flutter 引擎；hark-sk 沙箱用它对六版 SDK 核过） |
 | `pack-fields.json`、`plans-r5-fields.json` | 新动作目录字段（AI 草稿）；plans r5 的分段与新项剂量（开哥定） |
 | `base-r2-v30/`、`base-plans-r4/`、`live-before/` | 线上 r2-v30 目录两份；线上 plans r4 与口播清单 r3；三个渠道切换前指针原字节（SHA 写死在脚本里） |
-| `make_fixture.py`、`test_publish.py` | 沙箱端到端自测（夹具成片是纯色占位；82 项） |
+| `make_fixture.py`、`test_publish.py` | 沙箱端到端自测（夹具成片是纯色占位；84 项） |
 | `pointer_r2v31.py`、`POINTER-R2-V31-DEV.md` | 下一张卡：只切 dev（beta / stable 以后另派） |

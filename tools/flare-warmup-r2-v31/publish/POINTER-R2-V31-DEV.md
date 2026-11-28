@@ -53,7 +53,7 @@ $CS = "<派卡消息里的 r2-v31 catalog sha256，64 位>"
 $CB = <派卡消息里的 r2-v31 catalog 字节数>
 $PS = "<派卡消息里的 flare-plans-r5 sha256，64 位>"
 $PB = <派卡消息里的 flare-plans-r5 字节数>
-python tools/flare-warmup-r2-v31/publish/test_publish.py     # 最后一行 {"passed": 82, "total": 82, "failed": []}；退出码 0（本机临时目录，不联网、不写线上）
+python tools/flare-warmup-r2-v31/publish/test_publish.py     # 最后一行 {"passed": 84, "total": 84, "failed": []}；退出码 0（本机临时目录，不联网、不写线上）
 python $PT status --out $V
 ```
 （本卡 PowerShell 变量：`$H $P $V $B $PT $CS $CB $PS $PB $S $T $ver $ch $o $x`，两两不同且不只差大小写。）
