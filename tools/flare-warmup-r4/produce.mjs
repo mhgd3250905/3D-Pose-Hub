@@ -84,7 +84,7 @@ const args0=process.argv.slice(2),FINAL=args0.includes('--final');
 const SAMPLE_BATCH='warmup-r4';
 const PLAN={actions:PLAN0.actions.filter(a=>FINAL||a.priority===SAMPLE_BATCH).map(a=>({id:a.id,recipe:`catalog/production/flare-warmup-r4/recipes/${a.id}.json`}))};
 // RENDER = the commit whose render content was reported (samples and --final both render exactly this content)
-const RENDER='c630af2f1d56392ffcd1dd0e2914dd3873e4fcd9',RS=RENDER.slice(0,7);   // warm-up r4 content commit c630af2 (开哥 2026-11-27 23:22/23:43 revisions of 3 actions: 8181a89 + a comment-only spec fix; was c9c872e; sandbox V5 self-check passed)
+const RENDER='5562c4bef229edc3a290010466c591525e47a782',RS=RENDER.slice(0,7);   // warm-up r5 content commit 5562c4b (branch codex/flare-warmup-r5; 开哥 2026-11-29 02:55: t-wall-leg-arc-swing sweep = one round arc; the other 3 actions byte-identical to c630af2; was c630af2, c9c872e; sandbox V5 self-check passed)
 // paths that may differ from RENDER (none of them is read by the renderer): this file, README, task cards, ROM pre-check, text drafts
 const RENDER_EXCLUDE=['tools/flare-warmup-r4/produce.mjs','tools/flare-warmup-r4/README.md','tools/flare-warmup-r4/cards','tools/flare-warmup-r4/rom','catalog/production/flare-warmup-r4/text'];
 const BASE='bc7d83c2cccfbacd3bb01d37e357d28ad795c2ba',BS=BASE.slice(0,7),QA_BRANCH=FINAL?'qa/flare-warmup-r4-final':'qa/flare-warmup-r4';
