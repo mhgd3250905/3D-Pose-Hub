@@ -7,15 +7,17 @@
 // rest orientation); the trunk leans toward the wall from the waist (WL deg); both palms flat on the wall near shoulder height,
 // shoulder-width, arms almost straight (elbows ~170). The wall is as far as straight arms reach (WZ): a straight leg + pointed foot
 // (~1 m) is longer than the arm reach, so straight in front the leg cannot reach hip height without hitting the wall; the arc is
-// therefore highest at the two ends (left-front and right side) and dips a little where it passes in front (the arc leaves the
-// wall plane), each point as high as the wall clearance (DW) and the V5 ROM hip limits (adduction ADDMAX, abduction ABDMAX) allow.
+// therefore highest at the two ends (left-front and right side), each as high as the wall clearance and the V5 ROM hip limits
+// (adduction ADDMAX, abduction ABDMAX) allow. c630af2 kept every point of the sweep at that limit, so the foot dropped down the wall
+// at the left, ran low along the wall and jumped up at the right (corners); r5 swings it low under the hips on one circle instead.
+// 开哥 2026-11-29 02:55 看 c630af2 样片：腿从左侧抬起来，画弧线再到右侧抬起来，应该是比较圆润的弧线；后半程是个不够圆润的角弧线 → r5。
 // Standing LEFT leg: foot flat under the left hip, knee straight (solver: pelvis height py so the left leg reaches 177 deg).
 // Swinging RIGHT leg: knee straight (~174 deg), a rigid leg on a cone about the hub v3 rest right hip: direction = angle E from
-// straight down + azimuth AZ (0 = forward +Z, + = toward the body right -X, 180 = straight back). One rep (4 s), phase p:
-//   p 0..1 rise: from hanging (E ~2) straight-leg up and across to the LEFT-FRONT high start (AZA, E(AZA)) in front of the left leg;
-//   p 1..2 sweep: azimuth AZA -> AZB (right side) along the high arc E(az);
-//   p 2..3 lower: controlled straight down at the right side back to hanging.
-// The foot turns with the leg and points (绷脚背, plantar flexion PF) as the leg leaves the floor. Loop 8 s = 2 reps:
+// straight down + azimuth AZ (0 = forward +Z, + = toward the body right -X, 180 = straight back). The two high ends are kept from
+// c630af2 (approved): left-front start (AZA, E(AZA)) with the pelvis turned left YAW_A, right-side end (AZB, E(AZB)) with the pelvis
+// turned right YAW_B, each as high as the wall clearance and the V5 ROM allow (eHigh). Between them the leg swings along one circle
+// (r5, see pathAt). One rep (4 s), phase p: 0..1 rise to the start, 1..2 sweep, 2..3 lower (details at pathAt).
+// The foot turns with the leg and points (绷脚背, plantar flexion PF; a little less at the bottom of the arc). Loop 8 s = 2 reps:
 // 0.3 s still, 0.9 s rise, 0.1 s at the start, 1.2 s sweep, 0.2 s at the right side, 1.0 s lower, 0.3 s still.
 import { build, keys, r4 } from '../lib/home-anim.mjs';
 const DUR = 8, REP = 4;
@@ -45,17 +47,46 @@ const romCap = (lim, f) => (f <= Math.sin(lim * D2R) ? 90 : Math.asin(Math.sin(l
 const softMin = xs => -2 * Math.log(xs.reduce((a, x) => a + Math.exp(-x / 2), 0));
 const eHigh = (az, yaw) => { const s = Math.sin(az * D2R); return softMin([EMAX, wallCap(az, yaw), s < 0 ? romCap(ADDMAX, -s) : 90, s > 0 ? romCap(ABDMAX, s) : 90]); };
 const EA = eHigh(AZA, YAW_A), EB = eHigh(AZB, YAW_B);
-// phase p -> [az, E, yaw] (az, E in the pelvis frame; yaw = pelvis turn, + = left): rise (the pelvis opens to the left by YAW_A so the
-// left-front start clears the wall), sweep (the pelvis turns through square to the right by YAW_B, so the high end lies out to the
-// right side while the hip stays inside its abduction limit), lower (straight down, the pelvis back to square)
+// r5 (开哥 2026-11-29 02:55 看 c630af2 样片：后半程是个角弧线，不够圆润 —— 脚从左前上方先贴墙下落、再沿墙低位横移、再拐上右侧): the sweep
+// is now ONE round crescent / pendulum swing. In the WORLD frame (pelvis yaw applied) the leg direction runs along the circle on the
+// unit sphere through three directions: the approved left-front high start A = (AZA, EA, yaw YAW_A), a low point B under / just in
+// front of the hips (world azimuth AZ_LOW, E_LOW from straight down: the foot swings low past the front of the standing foot) and the
+// approved right-side high end C = (AZB, EB, yaw YAW_B). A circle on the sphere = the foot (ankle) moves on a circular arc in space
+// (the hip itself only shifts ~4 cm as the pelvis turns), so the direction of travel turns evenly: no corner, no dwell low on the
+// left. The eased phase keys still stop the leg only at the two high ends (A, C); the speed is highest at the bottom.
+//   p 0..1 rise: from hanging, forward-up onto the circle near B and along it up to A (the same arc the sweep then comes back down);
+//   p 1..2 sweep: A -> B -> C along the circle;
+//   p 2..3 lower: back down along the circle from C, easing off it into hanging before B (no hook back at the bottom).
+// Pelvis yaw follows the position on the arc (YAW_A at A, 0 at B, YAW_B at C; monotone Hermite); the pointed foot stays pointed
+// along the arc and relaxes a little (PF - PF_DIP) at the bottom so the toes clear the floor.
+const AZ_LOW = 5, E_LOW = 25, PF_DIP = 25, W_LIFT = 0.6, U_LAG = 0.2, K_LOWER = 0.8, YAW_LOW = 10, YAW_K = 2.0;
+const vsub = (a, b) => a.map((x, i) => x - b[i]), vdot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const vcross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const vunit = a => { const n = Math.hypot(...a); return a.map(x => x / n); };
+const yawV = (v, yaw) => rotv(v, [0, 1, 0], yaw * D2R);   // pelvis turn about the vertical (+ = left, as hips.rot)
+const DA = yawV(dirOf(AZA, EA), YAW_A), DC = yawV(dirOf(AZB, EB), YAW_B), DB = dirOf(AZ_LOW, E_LOW), HANG = dirOf(0, E_REST);
+const CN = vunit(vcross(vsub(DB, DA), vsub(DC, DA))), CC = CN.map(x => x * vdot(CN, DA)), CR = Math.hypot(...vsub(DA, CC));
+const CU = vunit(vsub(DA, CC)), CV = vcross(CN, CU);
+const angOn = w => { const q = vsub(w, CC); let a = Math.atan2(vdot(q, CV), vdot(q, CU)); return a < 0 ? a + 2 * Math.PI : a; };
+const TC = angOn(DC), SB = angOn(DB) / TC;   // A at 0, B at SB (between), C at 1
+const circ = s => { const th = s * TC; return CC.map((c, i) => c + CR * (Math.cos(th) * CU[i] + Math.sin(th) * CV[i])); };
+const herm = (p0, p1, m0, m1, x) => { const x2 = x * x, x3 = x2 * x; return (2 * x3 - 3 * x2 + 1) * p0 + (x3 - 2 * x2 + x) * m0 + (-2 * x3 + 3 * x2) * p1 + (x3 - x2) * m1; };
+const yawOf = s => { const m = YAW_K * (YAW_B - YAW_A); return s <= SB ? herm(YAW_A, YAW_LOW, 0, m * SB, s / SB) : herm(YAW_LOW, YAW_B, m * (1 - SB), 0, (s - SB) / (1 - SB)); };
+const pfS = s => PF - PF_DIP * Math.sin(Math.PI * s) ** 2;
+const clip01 = x => Math.min(1, Math.max(0, x));
+// world leg direction + pelvis yaw -> [az, E] in the pelvis frame (as dirOf)
+const toPelvis = (dw, yaw) => { const d = yawV(dw, -yaw), e = Math.acos(Math.max(-1, Math.min(1, -d[1]))) / D2R;
+  return [Math.hypot(d[0], d[2]) > 1e-9 ? Math.atan2(-d[0], d[2]) / D2R : 0, e]; };
+const onArc = (s, w) => { const dw = vunit(HANG.map((h, i) => (1 - w) * h + w * circ(s)[i])), yaw = yawOf(s) * w; return [...toPelvis(dw, yaw), yaw, w * pfS(s)]; };
+// phase p -> [az, E, yaw, pf] (az, E in the pelvis frame; yaw = pelvis turn, + = left; pf = plantar flexion, deg)
 const pathAt = p => {
-  if (p <= 1) { const u = Math.max(0, p), az = AZA * Math.pow(u, 0.6), yaw = YAW_A * sm(u); return [az, softMin([E_REST + (EA - E_REST) * u, eHigh(az, yaw)]), yaw]; }
-  if (p <= 2) { const v = p - 1, az = AZA + (AZB - AZA) * v, yaw = YAW_A + (YAW_B - YAW_A) * sm(v); return [az, eHigh(az, yaw), yaw]; }
-  const u = Math.min(1, p - 2); return [AZB, EB + (E_REST - EB) * u, YAW_B * (1 - sm(u))];
+  if (p <= 1) { const u = Math.max(0, p), x = clip01((u - U_LAG) / (1 - U_LAG)); return onArc(SB * (1 - x * x), sm(u / W_LIFT)); }
+  if (p <= 2) return onArc(p - 1, 1);
+  const u = Math.min(1, p - 2), x = clip01(u / (1 - U_LAG)); return onArc(1 - K_LOWER * (1 - SB) * (1 - (1 - x) ** 2), sm((1 - u) / W_LIFT));
 };
 const cache = new Map(); const at = t => { const k = Math.round(t * 3000); if (!cache.has(k)) cache.set(k, pathAt(ph(t))); return cache.get(k); };
 const ankle = t => { const [az, e] = at(t), d = dirOf(az, e); return r4(HIP_R.map((x, i) => x + LEG * d[i])); };
-const pfAt = t => pfOf(at(t)[1]);
+const pfAt = t => at(t)[3];
 const footAxis = t => { const [az, e] = at(t), d = dirOf(az, e); const ax = [-d[2], 0, d[0]]; const n = Math.hypot(...ax); return n < 1e-6 ? [1, 0, 0] : r4(ax.map(x => x / n)); };
 const yawAt = t => at(t)[2];
 const wallHand = s => ({ mode: 'free', frame: 'world', wrist: [(s === 'left' ? 1 : -1) * HXW, HY, WZ - 0.030], finger: [0, 1, 0], normal: [0, 0, 1], poleUp: [(s === 'left' ? 1 : -1) * 0.55, 0.9, -0.15] });
