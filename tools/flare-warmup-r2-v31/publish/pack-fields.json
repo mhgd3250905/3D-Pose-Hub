@@ -1,0 +1,75 @@
+{
+ "format": "flare-warmup-pack-fields@1",
+ "status": "draft-ai-needs-user-review",
+ "note": "Flare 练前热身 r4 的 4 个新动作进 pack r2-v31 需要、而文字稿（catalog/production/flare-warmup-r4/text）里没有的目录字段，照 r2-v27（tools/flare-warmup-r2/publish/pack-fields.json）的做法填，值都在 r2-v30 semantic catalog 词表里：muscleGroups 取文字稿 tags.activeMuscles（+ 同类已有动作写法）换成目录词表：面墙画弧摆腿 adductors + hip-abductors（同 t-side-lying-straight-leg-abduction 的 hip-abductors）；宽分腿平板直腿上抬 glute-max（同 h-donkey-kick）；分腿趴姿直腿后踢 glute-max + hamstrings（同 n-prone-hip-ext）；单腿臀桥（顶点一直线）= glute-max-A 的变体，muscleGroups / equipment / category / position / contraindications / alternative 逐字照抄线上 glute-max-A（同 fingers-out 变体做法）。position：文字稿 plank 不在目录词表，改 prone（俯卧/俯撑，同 t-pushup-plus / serratus-A）；其余同文字稿 tags.position。category / equipment 同文字稿 tags。contraindications 取文字稿 cautions 写到且目录词表有的部位。alternative 除变体外一律 null（同 r2-v27）。doseRange 不在这里：直接用文字稿 doseRange；scenes 不在这里：build 按器械与体位推导。apps 一律 []（Flare 不读目录 apps/tags），tags [\"thomas\",\"flare2:warmup-r4\"]。",
+ "apps": [],
+ "tags": [
+  "thomas",
+  "flare2:warmup-r4"
+ ],
+ "actions": {
+  "t-wall-leg-arc-swing": {
+   "muscleGroups": [
+    "adductors",
+    "hip-abductors"
+   ],
+   "equipment": [
+    "wall"
+   ],
+   "category": "mobility",
+   "position": "standing",
+   "contraindications": [
+    "髋",
+    "大腿内侧"
+   ],
+   "alternative": null
+  },
+  "t-high-plank-back-kick": {
+   "muscleGroups": [
+    "glute-max"
+   ],
+   "equipment": [
+    "mat"
+   ],
+   "category": "mobility",
+   "position": "prone",
+   "contraindications": [
+    "手腕",
+    "肩"
+   ],
+   "alternative": null
+  },
+  "t-prone-straight-leg-raise": {
+   "muscleGroups": [
+    "glute-max",
+    "hamstrings"
+   ],
+   "equipment": [
+    "mat"
+   ],
+   "category": "mobility",
+   "position": "prone",
+   "contraindications": [
+    "腰"
+   ],
+   "alternative": null
+  },
+  "glute-max-A-straight-line": {
+   "variantOf": "glute-max-A",
+   "muscleGroups": [
+    "glute-max"
+   ],
+   "equipment": [
+    "mat"
+   ],
+   "category": "strength",
+   "position": "supine",
+   "contraindications": [
+    "腰",
+    "肩",
+    "颈"
+   ],
+   "alternative": "w-feet-on-chair-bridge"
+  }
+ }
+}
