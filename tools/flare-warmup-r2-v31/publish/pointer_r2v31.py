@@ -2,6 +2,7 @@
 """r2-v31 + flare-plans-r5 切指针工具（卡 POINTER-R2-V31-DEV.md 用）。由 tools/airflare-r2-v30/publish/pointer_r2v30.py 改：
 新指针除 pack / catalog / catalog_sha256 / catalog_bytes / published_at 外，plans 对象里的 version / url / bytes / sha256 换成 flare-plans-r5
 （plans.min_sdk 1.0.2 与其他键原样）；目录 / semantic / plans 的 SHA 由 PUBLISH-R2-V31 生成，prepare 用 --expect-* 传入，三处（派卡值、$P\\report.json、$P 文件）必须一致。
+plans r5 的计划口播清单是 flare-plan-voice-r4（r3 原样 + 4 个新项口播；字节数 / SHA 取 $P\\report.json 的 planVoice.manifest，并与 plans 文件里的 voice_manifest 一致）。
 顺序仍是 dev → beta → stable，一次一个；**本次只授权 dev**：卡只做 dev，然后 `report --upto dev` 收尾停下（beta / stable 以后另派卡，用同一个 $V 续）。
 
 每个渠道「门禁 → 写一个对象 → 回读 → 六版 SDK 线上目录预检 + 四版 plans 预检 → 不过就只回滚这个渠道并停下」。
@@ -42,8 +43,10 @@ PLAN_KEYS = ("version", "url", "bytes", "sha256")                               
 PLANS_VERSION, PLANS_PREV = "flare-plans-r5", "flare-plans-r4"
 PLANS_KEY = V.PLANS_KEY
 PLANS_URL = ORIGIN + PLANS_KEY
-VOICE_MANIFEST = ("https://media.uuugk.win/pack/r2-v1/plan-voice/flare-plan-voice-r3/manifest.json", 187154,
-                  "9c0ede5d98d55a50da426869b0d0eebc38dd9d63340591f1988fd9811c8283a8")   # r4 / r5 共用（不变）
+PV_VERSION = "flare-plan-voice-r4"
+PV_URL = f"{ORIGIN}pack/r2-v1/plan-voice/{PV_VERSION}/manifest.json"   # 字节数 / SHA 由 PUBLISH-R2-V31 生成（report.json planVoice.manifest）
+NEW_GUIDE_SENTENCES = 8   # 4 个新动作各 2 句 voiceGuide 自写句（中英各一段录音）
+NEW_VOICE_FILES = 56      # 4 × 14
 # 写死：切换前线上指针原字节（2026-11-28 22:5x hark-sk 只读核过，= live-before/<渠道>-pointer.json；三个同字节：r2-v30 + plans flare-plans-r4）
 BEFORE = {ch: ("de2e266a7cc379d72c6a844e905a111d30d98cffa475ba0f0a2df09911565402", PREV) for ch in ORDER}
 # 目录预检六版（日志顺序固定）；WARMUP31_PREFLIGHT 行里的 sdk 字段（临时锁 e43d383 与 1.0.4 = bc1055e8 也报 1.0.3）
@@ -109,6 +112,8 @@ class St:
     def cat(self): return self.s["catalog"]["sha256"], self.s["catalog"]["bytes"]
     @property
     def plans(self): return self.s["plans"]["sha256"], self.s["plans"]["bytes"]
+    @property
+    def pv(self): return self.s["planVoice"]["sha256"], self.s["planVoice"]["bytes"]
 
     def set(self, ch, **kw):
         c = self.s["channels"][ch]; c.update(kw); c["updatedAt"] = default_published_at()
@@ -167,8 +172,10 @@ def cmd_prepare(a):
         probs.append(f"$P/catalog/catalog.json 与 catalog.json 的 semanticCatalog / report.json 不符（{len(semb_local)} B {sha(semb_local)[:12]}）")
     pj = json.loads(plansb_local)
     if (pj.get("version"), pj.get("min_catalog_pack")) != (PLANS_VERSION, PACK): probs.append(f"plans 文件 version / min_catalog_pack {pj.get('version')} / {pj.get('min_catalog_pack')}")
-    vm = pj.get("voice_manifest") or {}
-    if (vm.get("url"), vm.get("bytes"), vm.get("sha256")) != VOICE_MANIFEST: probs.append("plans 的 voice_manifest 不是 flare-plan-voice-r3")
+    vm, pvm = pj.get("voice_manifest") or {}, ((rep.get("planVoice") or {}).get("manifest") or {})
+    pv_sha, pv_bytes = pvm.get("sha256"), pvm.get("bytes")
+    if not (isinstance(pv_sha, str) and re.fullmatch(r"[0-9a-f]{64}", pv_sha) and isinstance(pv_bytes, int)): probs.append(f"report.json 没有 planVoice.manifest（{pvm}）")
+    if (vm.get("url"), vm.get("bytes"), vm.get("sha256")) != (PV_URL, pv_bytes, pv_sha): probs.append(f"plans 的 voice_manifest {vm} 不是 {PV_VERSION}（report.json planVoice.manifest）")
     sp_ = []
     try: V.structure(catj, sp_)
     except Exception as e: sp_.append(f"{type(e).__name__}: {e}")
@@ -180,9 +187,9 @@ def cmd_prepare(a):
             online[key] = st
             if b is None: probs.append(f"线上 {key} 读不到（{st or err}）")
             elif b != want: probs.append(f"线上 {key} {len(b)}/{sha(b)[:12]} ≠ $P 原字节")
-        st, b, err = V.fetch(VOICE_MANIFEST[0])
+        st, b, err = V.fetch(PV_URL)
         online["voice_manifest"] = st
-        if b is None or (len(b), sha(b)) != VOICE_MANIFEST[1:]: probs.append(f"线上 flare-plan-voice-r3 manifest 读不到或不符（{st or err}）")
+        if b is None or (len(b), sha(b)) != (pv_bytes, pv_sha): probs.append(f"线上 {PV_VERSION} manifest 读不到或不符（{st or err}）")
     raws = {}
     for ch in ORDER:
         raw = live(ch); raws[ch] = raw
@@ -211,6 +218,7 @@ def cmd_prepare(a):
         open(os.path.join(a.out, "rollback", f"{ch}.json"), "wb").write(raws[ch])
     s = {"pack": PACK, "preparedAt": default_published_at(), "publishedAt": a.published_at, "catalog": {"sha256": a.expect_sha, "bytes": a.expect_bytes},
          "semantic": {"sha256": sha(semb_local), "bytes": len(semb_local)}, "plans": {"version": PLANS_VERSION, "sha256": a.expect_plans_sha, "bytes": a.expect_plans_bytes},
+         "planVoice": {"version": PV_VERSION, "url": PV_URL, "sha256": pv_sha, "bytes": pv_bytes},
          "channels": {ch: {"phase": "pending", "beforeSha256": sha(raws[ch]), "beforePack": BEFORE[ch][1], "afterSha256": sha(news[ch]),
                            "afterBytes": len(news[ch]), "preflight": None} for ch in ORDER}}
     open(sp, "w", encoding="utf-8", newline="\n").write(json.dumps(s, ensure_ascii=False, indent=1) + "\n")
@@ -257,6 +265,8 @@ def cmd_readback(a):
     if catb is None or sha(catb) != S.cat[0] or len(catb) != S.cat[1]: bad.append(f"按新指针读 {PACK} 目录失败或 SHA 不对（{st or err}）")
     st, pb, err = get(PLANS_KEY)
     if pb is None or sha(pb) != S.plans[0] or len(pb) != S.plans[1]: bad.append(f"按新指针读 {PLANS_VERSION} 失败或 SHA 不对（{st or err}）")
+    st, vb, err = V.fetch(PV_URL)
+    if vb is None or sha(vb) != S.pv[0] or len(vb) != S.pv[1]: bad.append(f"读 {PV_VERSION} manifest 失败或 SHA 不对（{st or err}）")
     if bad:
         S.set(ch, phase="readback-failed", readbackProblems=bad)
         out(False, 3, cmd="readback", channel=ch, problems=bad, next=f"rollback {ch}")
@@ -280,15 +290,17 @@ def parse_log(path, tag):
 def expect_pf(S, ch):
     return {"mode": "online", "channel": ch, "outcome": "updated", "localPack": PREV, "pack": PACK, "catalogSha256": S.cat[0], "catalogBytes": S.cat[1],
             "semanticSha256": S.s["semantic"]["sha256"], "actions": 300, "newPresent": True, "untouchedFieldDiff": 0, "newMediaFiles": 12,
-            "badMediaFiles": 0, "semanticComplete": 299, "pending": ["breaking-airflare"], "voiceGuideActions": 295,
-            "noVoiceGuide": ["breaking-airflare"] + list(NEW_IDS), "newGuideSentences": 0, "missingClips": 0, "textMismatch": 0,
+            "badMediaFiles": 0, "semanticComplete": 299, "pending": ["breaking-airflare"], "voiceGuideActions": 299,
+            "noVoiceGuide": ["breaking-airflare"], "newGuideSentences": NEW_GUIDE_SENTENCES, "newVoiceFiles": NEW_VOICE_FILES, "newVoiceReady": True,
+            "missingClips": 0, "textMismatch": 0,
             "aiCatalogProblems": 0, "aiHasNew": True, "problems": []}
 
 
 def expect_plans_pf(S, ch):
     return {"mode": "online", "channel": ch, "outcome": "updated", "pack": PACK, "pointerPlans": PLANS_VERSION, "plansVersion": PLANS_VERSION,
             "plansSha256": S.plans[0], "minCatalogPack": PACK, "warmupItems": 25, "sections": {"stretch": 18, "activation": 7},
-            "activation": ACTIVATION, "unknownDrills": [], "newVoiceKeyHits": [], "r2v30Snapshot": None, "problems": []}
+            "activation": ACTIVATION, "unknownDrills": [], "voiceFiles": 185, "newVoiceClips": [f"{d}:supplemental.general-warmup-r3.{d}" for d in PLAN_NEW_ORDER],
+            "newVoiceMissing": [], "r2v30Snapshot": None, "problems": []}
 
 
 def check_logs(ch, sdks, logs, tag, want, extra, probs, rows, kind):
@@ -321,7 +333,9 @@ def cmd_preflight(a):
     rows, probs = [], []
 
     def cat_extra(sdk, j, pr):
-        if j.get("guideSentences") != j.get("baseGuideSentences"): pr.append(f"catalog {sdk}: guideSentences {j.get('guideSentences')} ≠ 基线 {j.get('baseGuideSentences')}")
+        bg = j.get("baseGuideSentences")
+        if not isinstance(bg, int) or j.get("guideSentences") != bg + NEW_GUIDE_SENTENCES:
+            pr.append(f"catalog {sdk}: guideSentences {j.get('guideSentences')} ≠ 基线 {bg} + {NEW_GUIDE_SENTENCES}")
 
     def plans_extra(sdk, j, pr):
         ev = j.get("events") or []

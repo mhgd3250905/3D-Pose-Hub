@@ -2,17 +2,17 @@
 // 复制到 ugk-3d-pose-sdk 的 packages/ugk_trainer_runtime/test/ 下运行（0.8.0 / 1.0.1 没有 plans API，编译不过，不要跑）：
 //
 //   本地（上传前；fake http 读本地文件）：
-//     W31_MODE=local W31_PACK_DIR=<build_r2_v31 --out> W31_BASE_DIR=<…/base-r2-v30> W31_VOICE_MANIFEST=<…/base-plans-r4/flare-plan-voice-r3.manifest.json> \
+//     W31_MODE=local W31_PACK_DIR=<build_r2_v31 --out> W31_BASE_DIR=<…/base-r2-v30> W31_VOICE_MANIFEST=<计划口播目录>/manifest.json（flare-plan-voice-r4） \
 //       flutter test test/plans31_preflight_test.dart
 //   线上（切某个渠道指针之后；真实网络，只读）：
 //     W31_MODE=online W31_CHANNEL=dev|beta|stable W31_BASE_DIR=<…/base-r2-v30> flutter test test/plans31_preflight_test.dart
 //
 // PoseHubCatalogUpdater.checkNow()（r2-v30 为本地当前版）必须 updated，事件里有 plans.updated；然后
-//   - planSnapshotFor('flare', catalogPack: r2-v31) = 指针 plans.sha256 的那份（flare-plans-r5、min_catalog_pack r2-v31、voice manifest = flare-plan-voice-r3）；
+//   - planSnapshotFor('flare', catalogPack: r2-v31) = 指针 plans.sha256 的那份（flare-plans-r5、min_catalog_pack r2-v31、voice manifest = flare-plan-voice-r4，185 条）；
 //   - planSnapshotFor('flare', catalogPack: r2-v30) 不是它（SDK 按 min_catalog_pack 拦住旧目录）；
 //   - general-warmup 25 项、section 字段原样保留（18 stretch + 7 activation，SDK 不改写 App 的计划记录）；
 //   - 计划里所有 drill / trainingDrill / secondaryStretchDrill 都在 r2-v31 的 AI catalog 里（Flare validateTrainingPlan 的要求）；
-//   - 4 个新项的 voiceKey 在 voice manifest 里没有文件（不会误播旧口播）。
+//   - 4 个新项都有 voiceCue，voiceKey 在 voice manifest 里恰好有自己那 1 条录音（Flare 播开练要领），且这 4 条不会被其他任何一项选中。
 // 结果打印一行：PLANS31_PREFLIGHT {json}；不通过时测试失败。
 import 'dart:convert';
 import 'dart:io';
@@ -159,13 +159,34 @@ void main() {
         result['unknownDrills'] = unknown;
         if (unknown.isNotEmpty) p('plans drill 不在 AI catalog：$unknown');
         final keys = snap.voiceManifest.files.keys.map((x) => x.split('/').last.replaceFirst(RegExp(r'\.m4a$'), '')).toSet();
-        final hits = <String>[];
+        // Flare trainer_voice.dart：_guideKey = voiceKey ?? supplemental.<plan>.<序号>；_planVoicePaths 选 == key 或以 key. 开头的录音。
+        final clips = <String>[], missing = <String>[];
+        final newKeys = <String>{};
         for (final it in items.where((it) => _newIds.contains(it['drill']))) {
           final vk = it['voiceKey'] as String?;
-          if (vk == null || keys.contains(vk) || keys.any((k) => k.startsWith('$vk.'))) hits.add('${it['drill']}:$vk');
+          final sel = vk == null ? <String>[] : keys.where((k) => k == vk || k.startsWith('$vk.')).toList();
+          if (vk != null && sel.length == 1 && sel.first == vk && (it['voiceCue'] as String? ?? '').isNotEmpty) {
+            clips.add('${it['drill']}:$vk');
+            newKeys.add(vk);
+          } else {
+            missing.add('${it['drill']}:$vk:$sel');
+          }
         }
-        result['newVoiceKeyHits'] = hits;
-        if (hits.isNotEmpty) p('新项 voiceKey 缺失或撞上已有口播 $hits');
+        for (final pl in plans) {
+          final all = [...(pl['items'] as List), ...((pl['strengtheningItems'] as List?) ?? const [])];
+          for (var i = 0; i < all.length; i++) {
+            final it = all[i] as Map;
+            if (pl['id'] == 'general-warmup' && _newIds.contains(it['drill'])) continue;
+            final g = it['voiceKey'] as String? ?? 'supplemental.${pl['id']}.${i + 1}';
+            for (final k in newKeys) {
+              if (k == g || k.startsWith('$g.')) missing.add('${pl['id']}:${i + 1} 会选中新口播 $k');
+            }
+          }
+        }
+        result['newVoiceClips'] = clips;
+        result['newVoiceMissing'] = missing;
+        if (missing.isNotEmpty || clips.length != _newIds.length) p('新项口播缺失或串项 $missing');
+        if (snap.voiceManifest.files.length != 185) p('voice manifest ${snap.voiceManifest.files.length} 条 ≠ 185');
       }
       result['r2v30Snapshot'] = old?.version;
       if (old != null && old.id == snap?.id) p('r2-v30 目录也选中了 ${old.version}（min_catalog_pack 没拦住）');

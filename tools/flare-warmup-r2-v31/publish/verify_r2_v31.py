@@ -7,17 +7,18 @@
   python tools/flare-warmup-r2-v31/publish/verify_r2_v31.py snapshot <file>
   # 干跑（不读成片、不联网），干跑目录用 catalog.draft.json：
   python tools/flare-warmup-r2-v31/publish/verify_r2_v31.py --dry-run <out>/catalog.draft.json
-  # 上传前，本地文件（12 个成片 + 1 个 plans）字节数与 SHA-256 对目录 / report：
-  python tools/flare-warmup-r2-v31/publish/verify_r2_v31.py local  <out>/catalog.json --media-root <导出目录>
+  # 上传前，本地文件（12 个成片 + 56 段语音 + 4 段计划口播 + 口播 manifest + 1 个 plans = 74）字节数与 SHA-256 对目录 / report：
+  python tools/flare-warmup-r2-v31/publish/verify_r2_v31.py local  <out>/catalog.json --media-root <导出目录> --voice-root <语音目录> --plan-voice <计划口播目录>
   # 上传前，确认要上传的对象键在线上都还不存在（只追加，不覆盖）：
   python tools/flare-warmup-r2-v31/publish/verify_r2_v31.py absent <out>/catalog.json --plan <out>/plan.json
-  # 上传后，公网 CDN 回读（新对象 17 个全部 + 抽查 6 个未改动作 18 个旧成片 = 35；--spot 改抽查数）：
+  # 上传后，公网 CDN 回读（新对象 78 个全部 + 抽查 6 个未改动作 18 个旧成片 = 96；--spot 改抽查数）：
   python tools/flare-warmup-r2-v31/publish/verify_r2_v31.py online <out>/catalog.json --plan <out>/plan.json
   # 收尾，三个指针回读（只读）：与 snapshot 存下的原文逐字相同（发布卡不切任何指针）：
   python tools/flare-warmup-r2-v31/publish/verify_r2_v31.py channels <out>/catalog.json --before <snapshot 存的文件>
 串行、每个间隔 0.2 秒；HTTP 429/5xx、网络错误、IncompleteRead / 连接被重置 / 超时 / 字节数与 Content-Length 不符，按 2/4/8/16/32/60 秒退避重试。
 local / absent / online / dry-run 都先做结构核对：pack = r2-v31、300 个动作、前 296 个与 r2-v30 基线逐字节相同、新 4 个训练说明完整、成片都是 r2-v31 新键、
-无 voice / voiceGuide、voiceCommon 不变；plans = flare-plans-r5（report.json 里的 SHA）。
+新 4 个都有 voiceGuide 与 ready 的 voice（每个 14 段，都是 voice/<id>/r2-v31/ 新键）、voiceCommon 不变；plans = flare-plans-r5（report.json 里的 SHA），
+其 voice_manifest = flare-plan-voice-r4（report.json planVoice 的 SHA；manifest 与 4 段录音键都在 pack/r2-v1/plan-voice/flare-plan-voice-r4/）。
 最后一行打印 JSON：{"ok","mode","checked","failed","problemCount","problems":[前 30 条]}。全部通过退出码 0，否则 1。
 测试与干跑：环境变量 W31_ORIGIN=<本地目录> 时从该目录读「线上」对象（不联网），见 test_publish.py。
 """
@@ -41,6 +42,9 @@ ORIGIN = "https://media.uuugk.win/"
 BACKOFF = (2, 4, 8, 16, 32, 60)
 SPOT_UNTOUCHED = 6
 N_CATALOG_FILES = 4
+N_VOICE_PER_ACTION = 14            # 中英各 5 句基础（name / primaryCue / 三句相位）+ 2 句 voiceGuide 自写句
+PV_PREFIX = "pack/r2-v1/plan-voice/flare-plan-voice-r4/"
+N_PLAN_VOICE = 5                   # 4 段计划口播 + manifest.json
 
 
 def sha_file(p):
@@ -79,7 +83,7 @@ def fetch(url, method="GET"):
     return None, None, last
 
 
-def structure(c, problems):
+def structure(c, problems, draft=False):
     base = json.loads(gitbytes.blob(BASE).decode("utf-8"))
     if c.get("pack") != PACK: problems.append(f"catalog pack {c.get('pack')} ≠ {PACK}")
     if c.get("previousPack") != PREV: problems.append(f"previousPack {c.get('previousPack')} ≠ {PREV}")
@@ -101,7 +105,12 @@ def structure(c, problems):
             if not f["path"].startswith(f"media/{a['id']}/{PACK}/"): problems.append(f"{a['id']}.{k} 不是 {PACK} 新键：{f['path']}")
         if a.get("trainingDefinitionComplete") is not True or a.get("availableForTraining") is not True or a.get("availableForApp") is not True:
             problems.append(f"{a['id']}: 应为训练说明完整 / 可训练 / App 可见")
-        if "voice" in a or "voiceGuide" in a: problems.append(f"{a['id']}: 本包不配语音，不应有 voice / voiceGuide")
+        v = a.get("voice") or {}
+        if not a.get("voiceGuide") or (a["voiceGuide"].get("status") != "ready"): problems.append(f"{a['id']}: 应有 ready 的 voiceGuide")
+        if draft and v.get("status") == "pending-voice" and not v.get("files"): pass   # 草稿没有语音
+        elif v.get("status") != "ready" or len(v.get("files") or []) != N_VOICE_PER_ACTION: problems.append(f"{a['id']}: 语音 {v.get('status')} {len(v.get('files') or [])} 段 ≠ ready {N_VOICE_PER_ACTION}")
+        for f in v.get("files") or []:
+            if not f["path"].startswith(f"voice/{a['id']}/{PACK}/"): problems.append(f"{a['id']} 语音不是 {PACK} 新键：{f['path']}")
     ts = c.get("trainingSemantics") or {}
     if ts.get("incompleteActionIds") != ["breaking-airflare"]: problems.append(f"incompleteActionIds {ts.get('incompleteActionIds')}")
     if ts.get("definitionCompleteIds", [])[-len(NEW_IDS):] != NEW_IDS: problems.append("definitionCompleteIds 末尾不是 4 个新动作")
@@ -116,7 +125,23 @@ def plans_entry(catalog_path):
 
 
 def new_files(new):
-    return [(x["id"], f) for x in new for f in x["files"].values()]
+    return [(x["id"], f) for x in new for f in list(x["files"].values()) + (x.get("voice") or {}).get("files", [])]
+
+
+def plan_voice_entries(catalog_path, problems):
+    """report.json 的 planVoice.files（4 段录音 + manifest）；并核 plans 文件的 voice_manifest = 这份 manifest。"""
+    d = os.path.dirname(os.path.abspath(catalog_path))
+    rep = json.load(open(os.path.join(d, "report.json"), encoding="utf-8"))
+    pv = rep.get("planVoice") or {}
+    files = pv.get("files") or []
+    if len(files) != N_PLAN_VOICE or any(not f["objectKey"].startswith(PV_PREFIX) for f in files): problems.append(f"report.json planVoice.files {len(files)} 条 / 键不对")
+    try:
+        pj = json.load(open(os.path.join(d, PLANS_REL), encoding="utf-8"))
+        vm, man = pj.get("voice_manifest") or {}, pv.get("manifest") or {}
+        if (vm.get("url"), vm.get("bytes"), vm.get("sha256")) != ("https://media.uuugk.win/" + PV_PREFIX + "manifest.json", man.get("bytes"), man.get("sha256")):
+            problems.append(f"plans 的 voice_manifest {vm} 与 report planVoice.manifest 不符")
+    except OSError as e: problems.append(f"读不到 plans 文件 {e}")
+    return files
 
 
 def snapshot(a):
@@ -153,14 +178,14 @@ def snapshot(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("mode", nargs="?", choices=("local", "absent", "online", "channels", "snapshot")); ap.add_argument("catalog")
-    ap.add_argument("--media-root"); ap.add_argument("--plan"); ap.add_argument("--before")
+    ap.add_argument("--media-root"); ap.add_argument("--voice-root"); ap.add_argument("--plan-voice"); ap.add_argument("--plan"); ap.add_argument("--before")
     ap.add_argument("--interval", type=float, default=0.2); ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--spot", type=int, default=SPOT_UNTOUCHED, help="online 抽查未改动作个数（默认 6；自测用 0）")
     ap.add_argument("--check-only", action="store_true", help="snapshot 只读核对，不写文件（hark-sk 沙箱用）")
     a = ap.parse_args()
     mode = "dry-run" if a.dry_run else a.mode
     if not mode: raise SystemExit("要写模式 snapshot|local|absent|online|channels，或 --dry-run")
-    if mode == "local" and not a.media_root: raise SystemExit("local 需要 --media-root")
+    if mode == "local" and not (a.media_root and a.voice_root and a.plan_voice): raise SystemExit("local 需要 --media-root --voice-root --plan-voice")
     if mode in ("absent", "online") and not a.plan: raise SystemExit(f"{mode} 需要 --plan")
     if mode == "channels" and not a.before: raise SystemExit("channels 需要 --before")
     if mode == "snapshot": return snapshot(a)
@@ -177,17 +202,21 @@ def main():
                "packs": {r["channel"]: r.get("pack") for r in rows}, "problemCount": len(problems), "problems": problems[:30]}
         print(json.dumps(out, ensure_ascii=False)); sys.exit(0 if out["ok"] else 1)
     c = json.load(open(a.catalog, encoding="utf-8"))
-    base, new = structure(c, problems)
+    base, new = structure(c, problems, draft=(mode == "dry-run"))
     files = new_files(new)
     pe = None if mode == "dry-run" else plans_entry(a.catalog)
     if pe is not None:
         if pe["version"] != PLANS_VERSION or not pe["sha256"]: problems.append(f"report.json plans {pe}")
-        files = files + [(None, pe)]
+        files = files + [(None, f) for f in plan_voice_entries(a.catalog, problems)] + [(None, pe)]
     if mode == "dry-run":
         rows = [{"path": f["path"], "ok": True} for _, f in files]
     elif mode == "local":
         for i, f in files:
-            fp = os.path.join(a.media_root, f["path"])
+            if f["path"].startswith("voice/"): fp = os.path.join(a.voice_root, "packages", i, f["sourcePath"].split(f"packages/{i}/", 1)[1])
+            elif f["path"].startswith("plan-voice/"):
+                rel = f["path"].split("/", 2)[2]
+                fp = os.path.join(a.plan_voice, "manifest.json") if rel == "manifest.json" else os.path.join(a.plan_voice, "synth", "clips", rel)
+            else: fp = os.path.join(a.media_root, f["path"])
             if not os.path.isfile(fp): problems.append(f"缺文件 {f['path']}"); rows.append({"path": f["path"], "ok": False}); continue
             h, n = sha_file(fp); ok = (n == f["bytes"] and h == f["sha256"])
             if not ok: problems.append(f"不一致 {f['path']}：{n}/{h[:12]} ≠ 目录 {f['bytes']}/{(f['sha256'] or '')[:12]}")

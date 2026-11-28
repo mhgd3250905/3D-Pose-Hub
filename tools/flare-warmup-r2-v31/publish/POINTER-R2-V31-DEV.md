@@ -12,8 +12,8 @@
 | 项 | 值 |
 |---|---|
 | 分支 | `codex/flare-warmup-r2-v31-publish`（与 PUBLISH-R2-V31 同一提交，派卡消息给 40 位） |
-| 新 pack | `r2-v31`：`pack/r2-v31/catalog.json` 字节数 / SHA = PUBLISH-R2-V31 H 步回报值（派卡消息里写成 `$CS` / `$CB`）；300 个动作 = r2-v30 的 296 + 4 个热身 r4 |
-| 新 plans | `flare-plans-r5`：`pack/r2-v1/plans/flare-plans-r5/flare-plans.json` 字节数 / SHA = H 步回报值（派卡消息里写成 `$PS` / `$PB`）；`min_catalog_pack` r2-v31；口播清单仍 `flare-plan-voice-r3`（187,154 B `9c0ede5d…`） |
+| 新 pack | `r2-v31`：`pack/r2-v31/catalog.json` 字节数 / SHA = PUBLISH-R2-V31 H 步回报值（派卡消息里写成 `$CS` / `$CB`）；300 个动作 = r2-v30 的 296 + 4 个热身 r4（配语音 + voiceGuide） |
+| 新 plans | `flare-plans-r5`：`pack/r2-v1/plans/flare-plans-r5/flare-plans.json` 字节数 / SHA = H 步回报值（派卡消息里写成 `$PS` / `$PB`）；`min_catalog_pack` r2-v31；口播清单 `flare-plan-voice-r4`（`pack/r2-v1/plan-voice/flare-plan-voice-r4/manifest.json`，185 条 = r3 原样 181 + 4 个新项口播；字节数 / SHA = H 步回报值，脚本从 `$P\report.json` 的 `planVoice.manifest` 读，不用另传） |
 | 切换前线上原字节（写死，= `live-before/<渠道>-pointer.json`，2026-11-28 22:5x hark-sk 只读核过） | dev / beta / stable 同字节：r2-v30 + plans flare-plans-r4，`de2e266a7cc379d72c6a844e905a111d30d98cffa475ba0f0a2df09911565402`（551 B） |
 | 新 dev 指针 | dev 线上原文 dict 原样，只换 `pack / catalog / catalog_sha256 / catalog_bytes / published_at` 5 个键，和 `plans` 里 `version / url / bytes / sha256` 4 个键；`schema` 1、`min_sdk` 0.8.0、`plans.min_sdk` 1.0.2 原样；约 551 B |
 | 写入方式 | 与 r2-v30 切 dev 相同：先只读 GET `pack/channels/dev.json` 取 ETag（R2 弱 ETag `W/"…"` 属正常，**非空即可**），再带 `If-Match` 用该 ETag PUT **一次**；字节原样，Content-Type `application/json`。412 或任何失败**不重试**，停下回报；GET 无 ETag 就停下不写 |
@@ -53,7 +53,7 @@ $CS = "<派卡消息里的 r2-v31 catalog sha256，64 位>"
 $CB = <派卡消息里的 r2-v31 catalog 字节数>
 $PS = "<派卡消息里的 flare-plans-r5 sha256，64 位>"
 $PB = <派卡消息里的 flare-plans-r5 字节数>
-python tools/flare-warmup-r2-v31/publish/test_publish.py     # 最后一行 {"passed": 84, "total": 84, "failed": []}；退出码 0（本机临时目录，不联网、不写线上）
+python tools/flare-warmup-r2-v31/publish/test_publish.py     # 最后一行 {"passed": 102, "total": 102, "failed": []}；退出码 0（本机临时目录，不联网、不写线上）
 python $PT status --out $V
 ```
 （本卡 PowerShell 变量：`$H $P $V $B $PT $CS $CB $PS $PB $S $T $ver $ch $o $x`，两两不同且不只差大小写。）
@@ -90,9 +90,10 @@ cd $H
 ```powershell
 python $PT prepare --out $V --pack-dir $P --expect-sha $CS --expect-bytes $CB --expect-plans-sha $PS --expect-plans-bytes $PB
 ```
-退出码必须 0，最后一行 `"next": "gate dev"`。它核对：`$P\catalog.json` / `report.json` = `$CS` / `$CB`；`$P` plans 文件 / `report.json` = `$PS` / `$PB`（flare-plans-r5、min_catalog_pack r2-v31、口播清单 r3）；
-`$P\catalog\catalog.json` = 目录里 semanticCatalog 的 SHA；目录结构（verify_r2_v31 同一套：300 个、前 296 个与 r2-v30 逐字节相同、新 4 个训练说明完整无语音、都是 r2-v31 新键）；
-线上 `pack/r2-v31/catalog.json`、`catalog/catalog.json`、plans r5 = `$P` 原字节，口播清单 r3 可读且 SHA 对；线上 dev / beta / stable 仍是上表原字节。
+退出码必须 0，最后一行 `"next": "gate dev"`。它核对：`$P\catalog.json` / `report.json` = `$CS` / `$CB`；`$P` plans 文件 / `report.json` = `$PS` / `$PB`（flare-plans-r5、min_catalog_pack r2-v31、口播清单 r4）；
+`$P\catalog\catalog.json` = 目录里 semanticCatalog 的 SHA；目录结构（verify_r2_v31 同一套：300 个、前 296 个与 r2-v30 逐字节相同、新 4 个训练说明完整、语音 ready 14 段 + voiceGuide、都是 r2-v31 新键）；
+plans 的 `voice_manifest` = flare-plan-voice-r4（= `$P\report.json` planVoice.manifest）；
+线上 `pack/r2-v31/catalog.json`、`catalog/catalog.json`、plans r5 = `$P` 原字节，口播清单 r4 可读且 SHA 对；线上 dev / beta / stable 仍是上表原字节。
 - 退出码 1：停下原样回报 `problems`，不写任何文件。退出码 2（`state.json` 已存在）：不要删 `$V`，按「续跑规则」走。
 
 回报：最后一行 JSON。
@@ -106,7 +107,7 @@ $ch = 'dev'
    回报：GET 的 HTTP 状态与 ETag 原文、PUT 的 HTTP 状态与返回原文。
 3. `python $PT readback $ch --out $V`
    - `0`：继续。`1` 且 problems 是「线上 dev 仍是切换前原文（还没写或没生效）」：等 60 秒原命令再跑，最多 3 次；仍 1 就停下回报（不回滚）。其他 `1`：停下回报。`3`：按 R 节回滚 dev。
-   - readback 同时核：beta / stable 仍是切换前原字节、按新指针读 r2-v31 目录与 flare-plans-r5 的 SHA 正确；不对退出 3 → 回滚 dev 后停。
+   - readback 同时核：beta / stable 仍是切换前原字节、按新指针读 r2-v31 目录与 flare-plans-r5、flare-plan-voice-r4 manifest 的 SHA 正确；不对退出 3 → 回滚 dev 后停。
 4. SDK 线上预检（读 dev 渠道，真实网络，只读；依次跑，不要并行）：
 ```powershell
 foreach ($ver in '0.8.0','1.0.1','1.0.2','1.0.3','1.0.3-detail','1.0.4') {
@@ -126,9 +127,11 @@ python $PT preflight $ch --out $V --log "$V\preflight\$ch-0.8.0.log" "$V\preflig
    判定（脚本逐版核，任一项不符即退出 3）：
    - `WARMUP31_PREFLIGHT`（六版）：`sdk` 依次 0.8.0 / 1.0.1 / 1.0.2 / 1.0.3 / 1.0.3 / 1.0.3、`mode` online、`channel` dev、`outcome` updated、`localPack` r2-v30、`pack` r2-v31、
      `catalogSha256` = `$CS`、`catalogBytes` = `$CB`、`semanticSha256` = PUBLISH 报告值、`actions` 300、`untouchedFieldDiff` 0、`newMediaFiles` 12、`semanticComplete` 299、`pending` ["breaking-airflare"]、
-     `voiceGuideActions` 295、`noVoiceGuide` = breaking-airflare + 4 个新动作、`guideSentences` = `baseGuideSentences`、`newGuideSentences` 0、`missingClips` 0、`textMismatch` 0、`aiCatalogProblems` 0、`aiHasNew` true、`problems` []；
+     `voiceGuideActions` 299、`noVoiceGuide` ["breaking-airflare"]、`guideSentences` = `baseGuideSentences` + 8、`newGuideSentences` 8、`newVoiceFiles` 56、`newVoiceReady` true、
+     `missingClips` 0、`textMismatch` 0、`aiCatalogProblems` 0、`aiHasNew` true、`problems` []；
    - `PLANS31_PREFLIGHT`（四版）：`outcome` updated、`events` 含 `plans.updated`、`pointerPlans` / `plansVersion` flare-plans-r5、`plansSha256` = `$PS`、`minCatalogPack` r2-v31、`warmupItems` 25、
-     `sections` {"stretch":18,"activation":7}、`activation` = 第 15/16/17 项 + 4 个新动作、`unknownDrills` []、`newVoiceKeyHits` []、`r2v30Snapshot` null、`problems` []；
+     `sections` {"stretch":18,"activation":7}、`activation` = 第 15/16/17 项 + 4 个新动作、`unknownDrills` []、`voiceFiles` 185、
+     `newVoiceClips` = 4 条（`<drill>:supplemental.general-warmup-r3.<drill>`，按 画弧摆腿 / 宽分腿平板 / 分腿趴姿 / 单腿臀桥）、`newVoiceMissing` []、`r2v30Snapshot` null、`problems` []；
    - 每个日志都有 `All tests passed`、`FLUTTER_EXIT 0`。（flutter 会把结果行打两遍，属正常。）
    - `0`：dev 完成（`next` 会是 `gate beta` —— **本卡不做**），进 G。`3`：**按 R 节回滚 dev，然后停**。
 

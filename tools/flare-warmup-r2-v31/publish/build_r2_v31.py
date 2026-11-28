@@ -1,36 +1,43 @@
 #!/usr/bin/env python3
 """Flare 练前热身 r4 进包 + 热身分段：pack r2-v30 → r2-v31（追加 4 个动作）与 plans flare-plans-r4 → flare-plans-r5（练前拉伸 / 肌群激活分段）。
 依据：开哥 2026-11-28 22:50–22:52 主聊天：肌群激活第一版 = r4 第 15/16/17 项 + 4 个热身 r4 新动作，其余 18 项为练前拉伸；正式渲染 4 个新动作、发新包、只切 dev。
-做法：动作部分照抄 tools/flare-warmup-r2/publish/build_r2_v27.py（r2-v26 → r2-v27：只追加训练说明完整的新动作），基线 / 指针预览 / 只追加核对照抄
-tools/airflare-r2-v30/publish/build_r2_v30.py（本分支的上一个发布）。
+做法：动作部分（含语音、voiceGuide）照抄 tools/flare-warmup-r2/publish/build_r2_v27.py（r2-v26 → r2-v27：只追加训练说明完整、配好语音的新动作），
+基线 / 指针预览 / 只追加核对照抄 tools/airflare-r2-v30/publish/build_r2_v30.py（本分支的上一个发布）。
+开哥 2026-11-28 23:37：全部弄好，新动作口播都要做好（渲染机合成已放行）→ 4 个新动作与已有热身动作一样配齐两层口播：
+  ① 目录语音（同 r2-v27）：voice_warmup31.py 合成，每个动作 name / primaryCue / 三句相位 + voiceGuide 自写句，中英；
+  ② 计划口播：voice_plan_r4.py（调用 tools/flare-plan-voice-r1/voice_plan.py 同一流程）合成 4 条开练要领，flare-plan-voice-r4 = r3 原样 + 4 条。
 
 r2-v31 = 线上 r2-v30（296 个动作；catalog sha 40eab909…，6,202,228 B；2026-11-28 22:5x 读，dev / beta / stable 都指向 r2-v30）
   - 296 个动作逐字节不变（含 breaking-airflare；动作、语音、voiceGuide、共用词、taxonomy、latestOverrides 全部原样）；
   - 末尾追加 4 个（tools/flare-warmup-r4/actions.json 的顺序）：t-wall-leg-arc-swing、t-high-plank-back-kick、glute-max-A-straight-line、t-prone-straight-leg-raise。
     训练说明完整（trainingDefinitionComplete=true，进 semantic catalog 的 drills，AI catalog 有它们）：Flare 的计划校验（validateTrainingPlan）要求计划里每个 drill
     都在 AI catalog 里，否则 UnknownTrainingDrills、整个热身不能开始，所以不能像 Air Flare 那样登记为「训练说明待补」。
-    **没有语音**（本次不合成）：新动作不写 voice / voiceGuide 两个键（同 r2-v30 的 breaking-airflare；SDK 把没有 voice.files 的动作当「语音待补」，六版都能解析）。
+    **配语音**（同 r2-v27 的 t-quadruped-straight-leg-raise 等热身新动作）：voice（status ready、files = 中英各 5 句基础 + voiceGuide 自写句，键
+    voice/<id>/r2-v31/<lang>/<clip>.m4a）与 voiceGuide（文字稿 voiceGuide，status ready、自写句加 clipId；共用词沿用 r2-v30 的 voiceCommon，不重合成）。
     成片 media/<id>/r2-v31/ 3 个（video / cover / thumbnail，SDK 0.8.0 起每个动作必须恰好有这三个，否则整份目录 catalog_invalid）。
   - semantic catalog（catalog/catalog.json）= r2-v30 原样 + 追加 4 个 drill（source / generatedAt 更新），旧 drill 逐字节不变。
 新动作的内容来源（都在本分支，脚本只搬运、不编写）：文字 catalog/production/flare-warmup-r4/text/<id>.json（AI 草稿，剂量 = 开哥定）；
 目录字段 tools/flare-warmup-r2-v31/publish/pack-fields.json；配方 catalog/production/flare-warmup-r4/recipes/（必须 = 渲染内容 c630af2 里的）；
-节奏（fps、帧数、时长、封面帧）取正式渲染母帧 / 成片包 <render-root>/masters|packages/<id>/。
+节奏（fps、帧数、时长、封面帧）取正式渲染母帧 / 成片包 <render-root>/masters|packages/<id>/；语音取 <voice-root>（voice_warmup31.py 的输出），
+计划口播取 <plan-voice>（voice_plan_r4.py 的 --work）。
 
 flare-plans-r5 = 线上 flare-plans-r4（38,347 B，sha 99895ef1…）只改 version / min_catalog_pack（r2-v31）/ general-warmup（见 plans-r5-fields.json）；
-冷身 3 个计划逐字节不变、voice_manifest 不变（flare-plan-voice-r3，不加口播）。写到 <out>/plans/flare-plans-r5/flare-plans.json，上传键
-pack/r2-v1/plans/flare-plans-r5/flare-plans.json（与 r3 / r4 同一规则）。
+冷身 3 个计划逐字节不变；4 个新项带 voiceCue + voiceKey（plans-r5-fields.json）；voice_manifest 换成 flare-plan-voice-r4（url / bytes / sha256 =
+<plan-voice>/manifest.json；r3 的 181 条逐条原样在里面，旧 21 项与冷身的口播一条不变）。写到 <out>/plans/flare-plans-r5/flare-plans.json，上传键
+pack/r2-v1/plans/flare-plans-r5/flare-plans.json（与 r3 / r4 同一规则）；计划口播上传键 pack/r2-v1/plan-voice/flare-plan-voice-r4/（4 段录音 + manifest.json）。
 
 **不生成任何渠道指针**（没有 channels/ 目录）。只写 pointer-preview.json（= 线上 dev 指针原样，只换 pack / catalog / catalog_sha256 / catalog_bytes / published_at
 与 plans 的 version / url / bytes / sha256；给 SDK 本地预检当 dev 渠道用），不上传、不在 plan.json 里。
 仓库里的文字 / 配方 / 名单 / 夹具一律按 HEAD 的 git blob 原字节取（gitbytes.py），工作区有未提交改动就退出。
 
-  # 草稿（沙箱，没有成片）：
+  # 草稿（沙箱，没有成片和语音）：
   python3 tools/flare-warmup-r2-v31/publish/build_r2_v31.py --out <dir> --source-commit <40 位> --draft
   # 定稿（渲染机）：
   python tools/flare-warmup-r2-v31/publish/build_r2_v31.py --out F:/PoseHub-v3/app-pack/r2-v31 --source-commit <40 位> \
-      --render-root <正式渲染目录> --media-root F:/PoseHub-v3/app-pack/r2-v31
-定稿写 catalog.json、catalog/catalog.json、report.json、media-receipts.json、plans/flare-plans-r5/flare-plans.json、plan.json（上传清单：12 个成片 + 1 个 plans
-+ 最后 4 个目录文件 = 17）、pointer-preview.json。有问题列出并拒绝写目录（退出码 1）。最后一行打印 JSON。
+      --render-root <正式渲染目录> --media-root F:/PoseHub-v3/app-pack/r2-v31 --voice-root <语音目录> --plan-voice <计划口播目录>
+定稿写 catalog.json、catalog/catalog.json、report.json、media-receipts.json、plans/flare-plans-r5/flare-plans.json、plan.json、pointer-preview.json。
+上传清单 plan.json 顺序：每个动作 3 个成片 + 14 段语音（共 12 + 56）→ 4 段计划口播 → 计划口播 manifest.json → plans → 最后 4 个目录文件，共 78。
+有问题列出并拒绝写目录（退出码 1）。最后一行打印 JSON。
 """
 import argparse, copy, hashlib, json, os, re, subprocess, sys
 
@@ -73,17 +80,23 @@ CTYPE = {"video": "video/mp4", "cover": "image/webp", "thumbnail": "image/webp"}
 SPEC = {"video": (720, 1440, "h264", "yuv420p"), "cover": (640, 640), "thumbnail": (192, 192)}
 DEFINITION_FIELDS = ["purpose", "category", "muscles", "muscleGroups", "equipment", "position", "unilateral", "level", "scenes",
                      "defaultDose", "doseRange", "cues", "primaryCue", "cautions", "contraindications", "alternative"]
-TEMPLATE_ID = "t-quadruped-straight-leg-raise"   # r2-v27 热身新动作的键集合（单侧多 startingSide）；新动作去掉 voice / voiceGuide
-NO_VOICE_KEYS = ("voice", "voiceGuide")
+TEMPLATE_ID = "t-quadruped-straight-leg-raise"   # r2-v27 热身新动作的键集合（含 voice / voiceGuide；单侧多 startingSide）
+BASE_CLIPS = ["name", "primaryCue", "phase.start", "phase.peak", "phase.end"]
+LANGS = ["zh", "en"]
+VG_SECTIONS = (("set", "set"), ("reminders", "rem"), ("steps", "step"))   # voiceGuide 自写句 clipId 规则（同 build_r2_v27 的 SECTIONS）
+PV_VERSION, PV_BASE = "flare-plan-voice-r4", "flare-plan-voice-r3"
+PV_REL = f"plan-voice/{PV_VERSION}/"                       # 相对 objectKeyPrefix（pack/r2-v1/）
+PV_FILE_DIR = "assets/flutter_assets/assets/trainer_voice/_common/voice/zh/"
+PV_BASE_LINES = 181
 TOP_CHANGED = ("pack", "id", "sourceCommit", "previousPack", "mediaDistribution", "sourceRuns", "semanticCatalog", "actions",
                "latestOverrides", "trainingSemantics", "readyCount", "totalCount")
-MD_CHANGED = ("version", "note", "mediaFiles", "mediaBytes")
+MD_CHANGED = ("version", "note", "mediaFiles", "mediaBytes", "voiceFiles", "voiceBytes")
 TS_CHANGED = ("updatedActionIds", "updatedActionCount", "definitionCompleteIds", "definitionCompleteCount")
 PTR_CHANGED = ("pack", "catalog", "catalog_sha256", "catalog_bytes", "published_at", "plans")
 PLANS_PTR_CHANGED = ("version", "url", "bytes", "sha256")   # plans.min_sdk 不变（1.0.2）
 SECTIONS = ("stretch", "activation")
 REPAIR_NEW = ("Flare 练前热身 r4 新动作（V5 日漫 v5-toon，crotchfix-v5-r2；渲染内容 c630af2，样片 qa/flare-warmup-r4 30c1299 / b6bfbea；"
-              "开哥 2026-11-28 22:50–22:52 定肌群激活第一版并同意正式渲染、发新包、只切 dev）；本包不配语音")
+              "开哥 2026-11-28 22:50–22:52 定肌群激活第一版并同意正式渲染、发新包、只切 dev；23:37 要求新动作口播做好）")
 
 
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -119,6 +132,28 @@ def probe(p):
 def exec_phases(phases):
     if not phases: return ""
     return "; ".join(f"{p['id']}={p['seconds']:g}s" + (f"@{p['cue']}" if p.get("cue") else "") for p in phases)
+
+
+def voice_guide(t):
+    """文字稿 voiceGuide → 目录 voiceGuide（同 build_r2_v27 / build_r2_v22）：status ready、自写句加 clipId；phaseCues none 写成 first-2-reps。"""
+    g = copy.deepcopy(t["voiceGuide"]); g["status"] = "ready"; ids = []
+    if g.get("phaseCues") == "none": g["phaseCues"] = "first-2-reps"
+    for sec, short in VG_SECTIONS:
+        for k, x in enumerate(g.get(sec) or []):
+            if isinstance(x, dict) and "zh" in x and "en" in x and "key" not in x:
+                x["clipId"] = f"g.{short}.{k}"; ids.append((x["clipId"], x))
+    return g, ids
+
+
+def common_keys(g):
+    ks = set()
+    for sec in ("set", "reminders", "steps", "before"):
+        for x in g.get(sec) or []:
+            if isinstance(x, str): ks.add(x)
+            elif isinstance(x, dict) and "key" in x: ks.add(x["key"])
+    for v in (g.get("afterSet") or {}).values(): ks.update(v)
+    if (g.get("count") or {}).get("key", "").startswith("n."): ks.add("n.1")
+    return ks
 
 
 def scenes_for(equipment, position, tax):
@@ -174,8 +209,61 @@ def media_file(i, kind, a, base, o, problems):
     return f, ent
 
 
+# ---------------------------------------------------------------- 计划口播 flare-plan-voice-r4
+def load_plan_voice(pv_dir, base, prefix, problems):
+    """<plan-voice>/manifest.json（voice_plan_r4.py 的产物）核对 → (voice_manifest 字典, 上传条目 [4 段录音 + manifest], 摘要)。
+    pv_dir 为 None（草稿）时 voice_manifest 只有 url（bytes / sha256 = None，不能上传）。"""
+    r3raw = blob(VOICE_MANIFEST)
+    if sha(r3raw) != VOICE_MANIFEST_SHA: raise SystemExit("base-plans-r4/flare-plan-voice-r3.manifest.json 不是线上原字节")
+    r3 = json.loads(r3raw)
+    F = jb(PLANS_FIELDS)
+    want = [(n["drill"], n.get("voiceKey"), n.get("voiceCue")) for n in F["newItems"]]
+    url = base + PV_REL + "manifest.json"
+    if pv_dir is None:
+        return {"url": url, "bytes": None, "sha256": None}, [], {"version": PV_VERSION, "draft": True}
+    mp = os.path.join(pv_dir, "manifest.json")
+    if not os.path.isfile(mp): problems.append(f"缺计划口播清单 {mp}（先跑 voice_plan_r4.py）"); return {"url": url, "bytes": None, "sha256": None}, [], {}
+    mb = rd(mp); m = json.loads(mb)
+    if dump(m) != mb: problems.append("计划口播 manifest.json 不是 voice_plan_r4.py 的原样输出（格式变了）")
+    if (m.get("format"), m.get("version"), m.get("app"), m.get("objectPrefix")) != ("pose-hub-plan-voice@1", PV_VERSION, "flare", prefix + PV_REL):
+        problems.append(f"计划口播清单头 {m.get('format')} / {m.get('version')} / {m.get('objectPrefix')} 不对")
+    for k in set(r3) | set(m):
+        if k in ("version", "objectPrefix", "count", "lines", "sourceManifestSha256", "baseManifest"): continue
+        if r3.get(k) != m.get(k): problems.append(f"计划口播清单 {k} 与 {PV_BASE} 不同（合成环境 / 声音不是同一套？）")
+    lines = m.get("lines") or []
+    if m.get("count") != len(lines) or len(lines) != PV_BASE_LINES + len(want): problems.append(f"计划口播 count {m.get('count')} / lines {len(lines)} ≠ {PV_BASE_LINES + len(want)}")
+    if lines[:PV_BASE_LINES] != r3["lines"]: problems.append(f"计划口播前 {PV_BASE_LINES} 条与 {PV_BASE} 不是逐条原样（旧口播不许变）")
+    ents, clips = [], []
+    for (d, vk, cue), l in zip(want, lines[PV_BASE_LINES:]):
+        f = PV_FILE_DIR + f"{vk}.m4a"
+        if l.get("file") != f: problems.append(f"计划口播 {d}: file {l.get('file')} ≠ {f}"); continue
+        if l.get("text") != cue: problems.append(f"计划口播 {d}: 文字 {l.get('text')!r} ≠ voiceCue {cue!r}")
+        if l.get("objectKey") != prefix + PV_REL + f: problems.append(f"计划口播 {d}: objectKey {l.get('objectKey')}")
+        if (l.get("audit") or {}).get("status") != "passed": problems.append(f"计划口播 {d}: 审核 {(l.get('audit') or {}).get('fails')}")
+        if (l.get("provenance") or {}).get("voice") != r3["voiceProfile"]["voice"] or (l.get("provenance") or {}).get("rate") != r3["voiceProfile"]["rate"]:
+            problems.append(f"计划口播 {d}: 声音 {l.get('provenance')} ≠ {r3['voiceProfile']}")
+        cp = os.path.join(pv_dir, "synth", "clips", *f.split("/"))
+        if not os.path.isfile(cp): problems.append(f"缺计划口播录音 {cp}"); continue
+        h, n = sha_file(cp)
+        if (h, n) != (l.get("sha256"), l.get("bytes")): problems.append(f"计划口播 {d}: 录音与清单 SHA / 字节数不符")
+        ents.append({"id": None, "kind": "plan-voice", "path": PV_REL + f, "objectKey": prefix + PV_REL + f, "source": cp, "contentType": "audio/mp4",
+                     "bytes": n, "sha256": h, "inCatalog": False, "voiceKey": vk, "text": l.get("text")})
+        clips.append({"drill": d, "voiceKey": vk, "text": l.get("text"), "bytes": n, "sha256": h, "durationSeconds": l.get("durationSeconds")})
+    ents.append({"id": None, "kind": "plan-voice-manifest", "path": PV_REL + "manifest.json", "objectKey": prefix + PV_REL + "manifest.json", "source": mp,
+                 "contentType": "application/json", "bytes": len(mb), "sha256": sha(mb), "inCatalog": False})
+    vm = {"url": url, "bytes": len(mb), "sha256": sha(mb)}
+    return vm, ents, {"version": PV_VERSION, "manifest": {**vm, "objectKey": prefix + PV_REL + "manifest.json", "count": len(lines)},
+                      "baseLines": PV_BASE_LINES, "newClips": clips,
+                      "files": [{k: e[k] for k in ("kind", "path", "objectKey", "bytes", "sha256")} for e in ents]}
+
+
+def voice_keys_hit(keys, vk):
+    """Flare _planVoicePaths 的匹配规则：口播文件名 == voiceKey 或以 voiceKey + '.' 开头。"""
+    return sorted(k for k in keys if k == vk or k.startswith(vk + "."))
+
+
 # ---------------------------------------------------------------- plans r5
-def build_plans(texts, cat_ids, ai_ids, problems):
+def build_plans(texts, cat_ids, ai_ids, vm, problems):
     """flare-plans-r4 原字节 → flare-plans-r5 字节。只改 version / min_catalog_pack / general-warmup。返回 (bytes, summary)。"""
     raw = blob(PLANS_SRC)
     if sha(raw) != PLANS_SRC_SHA: raise SystemExit("base-plans-r4/flare-plans.json 不是线上 flare-plans-r4 原字节")
@@ -184,10 +272,12 @@ def build_plans(texts, cat_ids, ai_ids, problems):
     if dump(r4) != raw: raise SystemExit("flare-plans-r4 按 indent=1 重写不能逐字节还原（格式变了，停下）")
     F = jb(PLANS_FIELDS)
     if r4.get("version") != PLANS_PREV: problems.append(f"plans 基线 version {r4.get('version')} ≠ {PLANS_PREV}")
-    vm = r4["voice_manifest"]
-    if (vm.get("sha256"), vm.get("bytes")) != (VOICE_MANIFEST_SHA, len(blob(VOICE_MANIFEST))): problems.append("r4 voice_manifest 不是 flare-plan-voice-r3")
+    vm4 = r4["voice_manifest"]
+    if (vm4.get("sha256"), vm4.get("bytes")) != (VOICE_MANIFEST_SHA, len(blob(VOICE_MANIFEST))): problems.append("r4 voice_manifest 不是 flare-plan-voice-r3")
     r5 = copy.deepcopy(r4)
     r5["version"] = F["version"]; r5["min_catalog_pack"] = F["minCatalogPack"]
+    if list(vm) != list(vm4): problems.append(f"voice_manifest 键 {list(vm)} ≠ r4 {list(vm4)}")
+    r5["voice_manifest"] = dict(vm)
     if F["version"] != PLANS_VERSION or F["minCatalogPack"] != PACK: problems.append("plans-r5-fields.json version / minCatalogPack 不对")
     wi = [k for k, p in enumerate(r5["plans"]) if p.get("id") == "general-warmup"]
     if len(wi) != 1: problems.append("plans 里 general-warmup 不是恰好 1 个"); return dump(r5), {}
@@ -203,17 +293,18 @@ def build_plans(texts, cat_ids, ai_ids, problems):
         o.update({k: v for k, v in it.items() if k != "drill"}); return o
     stretch = [tag(it, "stretch") for k, it in enumerate(old, 1) if k not in act_pos]
     activation = [tag(old[p - 1], "activation") for p in act_pos]
-    voice_files = {l["file"].split("/")[-1][:-4] for l in json.loads(blob(VOICE_MANIFEST))["lines"]}
+    voice_files = {l["file"].split("/")[-1][:-4] for l in json.loads(blob(VOICE_MANIFEST))["lines"]}   # r3 的 181 条
     for n in F["newItems"]:
         i = n["drill"]; t = texts.get(i)
         if t is None: problems.append(f"plans 新项 {i} 不是本批新动作"); continue
         it = {"drill": i, "section": "activation"}
         it.update({k: n[k] for k in ("sets", "reps", "perSide", "restSeconds") if k in n})
-        it.update({"displayName": t["name"]["zh"], "displayNameEn": t["name"]["en"], "voiceKey": f"supplemental.general-warmup-r3.{i}"})
+        it.update({"displayName": t["name"]["zh"], "displayNameEn": t["name"]["en"], "voiceCue": n["voiceCue"], "voiceKey": n["voiceKey"]})
+        if n["voiceKey"] != f"supplemental.general-warmup-r3.{i}": problems.append(f"plans 新项 {i} voiceKey {n['voiceKey']} 不是 supplemental.general-warmup-r3.{i}")
         dd = t["defaultDose"]
         if (it["sets"], it["reps"]) != (dd["sets"], dd["reps"]): problems.append(f"plans 新项 {i} 剂量 {it['sets']}×{it['reps']} ≠ 文字稿 defaultDose {dd['sets']}×{dd['reps']}")
         if bool(it.get("perSide")) != bool(t["unilateral"]): problems.append(f"plans 新项 {i} perSide 与文字稿 unilateral 不一致")
-        if it["voiceKey"] in voice_files or any(v.startswith(it["voiceKey"] + ".") for v in voice_files): problems.append(f"plans 新项 {i} voiceKey 撞上 manifest 里已有口播")
+        if voice_keys_hit(voice_files, it["voiceKey"]): problems.append(f"plans 新项 {i} voiceKey 撞上 {PV_BASE} 里已有口播")
         activation.append(it)
     if [x["drill"] for x in activation[3:]] != PLAN_NEW_ORDER: problems.append(f"plans 新项顺序 {[x['drill'] for x in activation[3:]]} ≠ {PLAN_NEW_ORDER}")
     w["items"] = stretch + activation
@@ -224,7 +315,8 @@ def build_plans(texts, cat_ids, ai_ids, problems):
     if {k: v for k, v in w.items() if k not in ("items", "estimatedMinutes")} != {k: v for k, v in r4["plans"][wi[0]].items() if k not in ("items", "estimatedMinutes")}:
         problems.append("general-warmup 除 items / estimatedMinutes 外被改动")
     for k in set(r4) | set(r5):
-        if k not in ("version", "min_catalog_pack", "plans") and r4.get(k) != r5.get(k): problems.append(f"plans 顶层 {k} 被改动")
+        if k not in ("version", "min_catalog_pack", "plans", "voice_manifest") and r4.get(k) != r5.get(k): problems.append(f"plans 顶层 {k} 被改动")
+    if r5["voice_manifest"]["url"] != "https://media.uuugk.win/pack/r2-v1/" + PV_REL + "manifest.json": problems.append(f"voice_manifest url {r5['voice_manifest']['url']}")
     oldmap = {it["drill"]: it for it in old}
     for it in w["items"]:
         if it.get("section") not in SECTIONS: problems.append(f"plans {it['drill']} section {it.get('section')}")
@@ -242,7 +334,8 @@ def build_plans(texts, cat_ids, ai_ids, problems):
                 if d not in cat_ids: problems.append(f"plans {p['id']} 的 {k} {d} 不在 {PACK} 目录")
                 elif d not in ai_ids: problems.append(f"plans {p['id']} 的 {k} {d} 在 {PACK} 里不是训练说明完整（不在 AI catalog）")
     b = dump(r5)
-    return b, {"version": r5["version"], "minCatalogPack": r5["min_catalog_pack"], "bytes": len(b), "sha256": sha(b),
+    voice = {"newItemsVoiceCue": {x["drill"]: x.get("voiceCue") for x in activation[3:]}}
+    return b, {**voice, "version": r5["version"], "minCatalogPack": r5["min_catalog_pack"], "bytes": len(b), "sha256": sha(b),
                "warmupItems": len(w["items"]), "stretch": [x["drill"] for x in stretch], "activation": [x["drill"] for x in activation],
                "estimatedMinutes": w["estimatedMinutes"], "voiceManifest": r5["voice_manifest"]}
 
@@ -250,11 +343,12 @@ def build_plans(texts, cat_ids, ai_ids, problems):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True); ap.add_argument("--source-commit", required=True)
-    ap.add_argument("--render-root"); ap.add_argument("--media-root")
+    ap.add_argument("--render-root"); ap.add_argument("--media-root"); ap.add_argument("--voice-root"); ap.add_argument("--plan-voice")
     ap.add_argument("--published-at", type=published_at, default=default_published_at())
     ap.add_argument("--draft", "--dry-run", dest="draft", action="store_true")
     a = ap.parse_args()
-    if not a.draft and not (a.render_root and a.media_root): raise SystemExit("定稿需要 --render-root --media-root")
+    if not a.draft and not (a.render_root and a.media_root and a.voice_root and a.plan_voice):
+        raise SystemExit("定稿需要 --render-root --media-root --voice-root --plan-voice")
     if len(a.source_commit) != 40: raise SystemExit("--source-commit 要 40 位完整提交号")
     os.chdir(ROOT)
     raw, sraw, devraw = blob(os.path.join(SRC, "catalog.json")), blob(os.path.join(SRC, "catalog", "catalog.json")), blob(DEV_PTR)
@@ -272,12 +366,14 @@ def main():
     old_ids = [x["id"] for x in cat["actions"]]
     tmpl = next(x for x in cat["actions"] if x["id"] == TEMPLATE_ID)
     problems, notes, receipts, plan = [], [], [], []
-    stat = {"actions": 0, "untouched": 0, "mediaFiles": 0, "mediaBytes": 0, "pendingExport": 0}
+    stat = {"actions": 0, "untouched": 0, "mediaFiles": 0, "mediaBytes": 0, "voiceFiles": 0, "voiceBytes": 0, "pendingExport": 0, "pendingVoice": 0}
     if len(old_ids) != N_OLD or len(set(old_ids)) != N_OLD: problems.append(f"{PREV} 动作数 {len(old_ids)} ≠ {N_OLD}")
     new_ids = [x["id"] for x in plan_all]
     if new_ids != NEW_IDS: problems.append(f"热身 r4 新动作名单 {new_ids} ≠ 预期 {NEW_IDS}")
     if set(new_ids) & set(old_ids): problems.append(f"新动作 id 已在 {PREV}：{sorted(set(new_ids) & set(old_ids))}")
     if set(fields["actions"]) != set(new_ids): problems.append("pack-fields.json 动作集合与 actions.json 不同")
+    vc_keys = {}
+    for f in cat["voiceCommon"]["files"]: vc_keys.setdefault(f["language"], set()).add(f["key"])
     new_actions, new_drills, texts = [], [], {}
 
     for p in plan_all:
@@ -294,6 +390,7 @@ def main():
         if rec.get("specSha256Lf") != spec_lf(spec): problems.append(f"{i}: 配方 specSha256Lf 与 spec 文件不符")
         if blob(rp, RENDER_COMMIT) != rb: problems.append(f"{i}: 配方与渲染内容 {RENDER_COMMIT[:7]} 里的不同")
         if blob(spec, RENDER_COMMIT) != blob(spec): problems.append(f"{i}: spec 与渲染内容 {RENDER_COMMIT[:7]} 里的不同")
+        if not t.get("voiceGuide"): problems.append(f"{i}: 文字稿没有 voiceGuide"); continue
         cues = t["cues"]; prim = [k for k, c in enumerate(cues) if c.get("primary")]
         if len(prim) != 1: problems.append(f"{i}: primary cue 数量 {len(prim)}"); continue
         tags = t["tags"]; dd = t["defaultDose"]; tr = t["training"]; dr = t.get("doseRange")
@@ -366,13 +463,18 @@ def main():
             "recipe": {"path": rp, "sha256": rsha, "fingerprint": "sha256:" + rsha},
             "doseRangeSource": "flare-warmup-r4-text-draft-2026-11-27", "scenesSource": "inferred-from-equipment-and-position",
             "poseHubText": {k: v for k, v in t.items() if k not in ("voiceGuide", "review")},
-            "status": "active",
+            "voice": None, "status": "active",
         }
         if t["unilateral"]:
             if t.get("startingSide") not in ("left", "right"): problems.append(f"{i}: 单侧动作缺 startingSide")
             act["startingSide"] = t["startingSide"]
-        want = (set(tmpl) - set(NO_VOICE_KEYS) - {"startingSide"}) | ({"startingSide"} if t["unilateral"] else set())
-        if set(act) != want: problems.append(f"{i}: 字段集合与 {TEMPLATE_ID}（去掉 voice / voiceGuide）不同 {sorted(set(act) ^ want)}")
+        g, gids = voice_guide(t)
+        act["voiceGuide"] = g
+        for lang in LANGS:
+            miss = common_keys(g) - vc_keys.get(lang, set())
+            if miss: problems.append(f"{i}: voiceGuide 用到 {PREV} 共用词没有的 {lang} {sorted(miss)}")
+        want = (set(tmpl) - {"startingSide"}) | ({"startingSide"} if t["unilateral"] else set())
+        if set(act) != want: problems.append(f"{i}: 字段集合与 {TEMPLATE_ID} 不同 {sorted(set(act) ^ want)}")
         for kind in KINDS:
             f, ent = media_file(i, kind, a, base, tmpl["files"][kind], problems)
             act["files"][kind] = f
@@ -380,6 +482,47 @@ def main():
                 ent["objectKey"] = prefix + ent["path"]; plan.append(ent); receipts.append({k: ent[k] for k in ent if k != "source"})
                 stat["mediaFiles"] += 1; stat["mediaBytes"] += ent["bytes"]
             elif not a.media_root: stat["pendingExport"] += 1
+        # ---- 语音（基础 5 句 + 自写引导句，中英；同 build_r2_v27）
+        if not a.voice_root:
+            act["voice"] = {"status": "pending-voice", "revision": PACK, "files": []}; stat["pendingVoice"] += 1
+        else:
+            pdir = os.path.join(a.voice_root, "packages", i)
+            try:
+                mb, gb = rd(os.path.join(pdir, "voice-manifest.json")), rd(os.path.join(pdir, "voice-guide-manifest.json"))
+            except OSError as e:
+                problems.append(f"{i}: 缺语音清单 {e.filename}"); mb = gb = None
+            if mb is not None:
+                vm, gm = json.loads(mb), json.loads(gb)
+                if vm.get("status") != "technical-passed": problems.append(f"{i}: 基础语音 {vm.get('status')} {vm.get('summary', {}).get('auditFailed')}")
+                if gm.get("status") != "technical-passed": problems.append(f"{i}: 引导语音 {gm.get('status')} {gm.get('summary', {}).get('auditFailed')}")
+                if gm.get("text", {}).get("sha256") != tsha: problems.append(f"{i}: 引导语音清单的文字稿 SHA 与本分支不同（文字改过要重合成）")
+                vs = {"name": t["name"], "primaryCue": cues[prim[0]]["text"], **{f"phase.{k}": t["phases"][k] for k in ("start", "peak", "end")}}
+                files = []
+                for lang in LANGS:
+                    for clip in BASE_CLIPS + [c for c, _ in gids]:
+                        src = (vm if clip in BASE_CLIPS else gm)["lines"][lang].get(clip)
+                        if not src: problems.append(f"{i}: 缺语音 {lang}/{clip}"); continue
+                        want_text = vs[clip][lang] if clip in BASE_CLIPS else dict(gids)[clip][lang]
+                        if src["text"] != want_text: problems.append(f"{i}: 语音 {lang}/{clip} 文字 {src['text']!r} ≠ 文字稿 {want_text!r}")
+                        fp = os.path.join(pdir, "voice", lang, f"{clip}.m4a")
+                        if not os.path.isfile(fp): problems.append(f"{i}: 缺文件 {fp}"); continue
+                        h, n = sha_file(fp)
+                        if h != src["ref"]["sha256"]: problems.append(f"{fp}: 与清单 SHA 不符")
+                        rel = f"voice/{i}/{PACK}/{lang}/{clip}.m4a"
+                        ent = {"id": i, "kind": "voice", "path": rel, "objectKey": prefix + rel, "source": fp, "contentType": "audio/mp4",
+                               "bytes": n, "sha256": h, "language": lang, "clipId": clip, "text": src["text"], "inCatalog": True}
+                        plan.append(ent); receipts.append({k: ent[k] for k in ent if k != "source"})
+                        files.append({"language": lang, "clipId": clip, "role": src.get("role", "guide"), "path": rel,
+                                      "sourcePath": f"packages/{i}/voice/{lang}/{clip}.m4a", "bytes": n, "sha256": h,
+                                      "durationSeconds": src["ref"]["durationSeconds"], "assetName": f"{clip}.m4a",
+                                      "downloadUrl": base + rel, "contentType": "audio/mp4", "text": src["text"]})
+                        stat["voiceFiles"] += 1; stat["voiceBytes"] += n
+                act["voice"] = {"status": "ready", "sourceBatch": os.path.basename(os.path.normpath(a.voice_root)), "revision": PACK,
+                                "sourceManifest": {"path": f"packages/{i}/voice-manifest.json", "sha256": sha(mb), "status": vm["status"]},
+                                "guideManifest": {"path": f"packages/{i}/voice-guide-manifest.json", "sha256": sha(gb), "status": gm["status"]},
+                                "manualListening": "pending", "files": files}
+                if list(act["voice"]) != list(tmpl["voice"]): problems.append(f"{i}: voice 键 {list(act['voice'])} ≠ {TEMPLATE_ID} {list(tmpl['voice'])}")
+                if files and list(files[0]) != list(tmpl["voice"]["files"][0]): problems.append(f"{i}: voice.files 条目键与 {TEMPLATE_ID} 不同")
         drill = {"id": i, "name": t["name"], "purpose": act["purpose"], "category": act["category"], "muscles": muscles,
                  "muscleGroups": act["muscleGroups"], "equipment": act["equipment"], "position": act["position"], "unilateral": act["unilateral"],
                  "level": act["level"], "scenes": scenes, "defaultDose": dd, "doseRange": dr, "cues": act["cues"], "primaryCue": prim[0],
@@ -427,25 +570,45 @@ def main():
         if x.get("motionTrack"): old_paths.add(x["motionTrack"]["path"])
     for e in plan:
         if e["path"] in old_paths: problems.append(f"上传对象与 {PREV} 已有对象重名 {e['path']}（只追加，不覆盖）")
-        if not re.match(rf"^media/{re.escape(e['id'])}/{PACK}/", e["path"]): problems.append(f"{e['path']} 不是 {PACK} 新键")
+        if not re.match(rf"^(media|voice)/{re.escape(e['id'])}/{PACK}/", e["path"]): problems.append(f"{e['path']} 不是 {PACK} 新键")
     if a.media_root and stat["mediaFiles"] != 3 * N_NEW: problems.append(f"成片 {stat['mediaFiles']} ≠ {3 * N_NEW}")
+    want_v = sum(2 * (len(BASE_CLIPS) + len(voice_guide(jb(f'{TEXT_DIR}/{x}.json'))[1])) for x in NEW_IDS)
+    if a.voice_root and stat["voiceFiles"] != want_v: problems.append(f"新语音 {stat['voiceFiles']} ≠ {want_v}")
 
     # ---- plans r5（drill 必须在 r2-v31、训练说明完整）
     cat_ids = {x["id"] for x in cat["actions"]}
     ai_ids = {x["id"] for x in cat["actions"] if x.get("trainingDefinitionComplete") and x["id"] in drills}
-    plans_bytes, plans_sum = build_plans(texts, cat_ids, ai_ids, problems)
+    pvm, pv_ents, pv_sum = load_plan_voice(a.plan_voice, base, prefix, problems)
+    for e in pv_ents:
+        if not e["objectKey"].startswith(prefix + PV_REL) or e["path"] in old_paths: problems.append(f"计划口播对象键 {e['objectKey']} 不是 {PV_VERSION} 新键")
+    plans_bytes, plans_sum = build_plans(texts, cat_ids, ai_ids, pvm, problems)
     plans_url = base + PLANS_REL
+    if a.plan_voice:   # Flare 选口播的规则（trainer_voice.dart _planVoicePaths / _guideKey）：新加的 4 条只能被它自己那一项选中，旧项选中的口播与 r3 相同
+        r5j = json.loads(plans_bytes)
+        new_keys = {c["voiceKey"] for c in pv_sum.get("newClips", [])}
+        r3_keys = {l["file"].split("/")[-1][:-4] for l in json.loads(blob(VOICE_MANIFEST))["lines"]}
+        for p_ in r5j["plans"]:
+            its = p_["items"] + p_.get("strengtheningItems", [])
+            for k_, it in enumerate(its):
+                gk = it.get("voiceKey") or f"supplemental.{p_['id']}.{k_ + 1}"
+                hits = voice_keys_hit(new_keys, gk)
+                mine = [it["voiceKey"]] if (p_["id"] == "general-warmup" and it.get("drill") in PLAN_NEW_ORDER and it.get("section") == "activation") else []
+                if hits != mine: problems.append(f"plans {p_['id']} 第 {k_ + 1} 项（{it.get('drill')}）会选中新口播 {hits}（应 {mine}）")
+                if mine and not it.get("voiceCue"): problems.append(f"plans {p_['id']} {it.get('drill')} 有新口播但没有 voiceCue（Flare 不播）")
+        if new_keys & r3_keys: problems.append(f"新口播键与 {PV_BASE} 重名 {sorted(new_keys & r3_keys)}")
 
     # ---- 顶层
+    allv = cat["voiceCommon"]["files"] + [f for x in cat["actions"] for f in (x.get("voice") or {}).get("files", [])]
     md.update({"mediaFiles": sum(len(x["files"]) for x in cat["actions"]),
                "mediaBytes": sum(f["bytes"] or 0 for x in cat["actions"] for f in x["files"].values()),
+               "voiceFiles": len(allv), "voiceBytes": sum(f["bytes"] or 0 for f in allv),
                "version": f"posehub-app-pack-{PACK}",
                "note": f"{PACK}：{PREV} 为基线（{N_OLD} 个动作、语音、共用词不变）+ 追加 Flare 练前热身 r4 新动作 {N_NEW} 个"
-                       f"（V5 v5-toon 成片 media/<id>/{PACK}/；训练说明完整、进 semantic catalog；本包不配语音）。新动作文字为 AI 草稿，未经开哥审核；"
-                       f"计划 {PLANS_VERSION}（练前拉伸 / 肌群激活分段）另发 {PLANS_REL}"})
+                       f"（V5 v5-toon 成片 media/<id>/{PACK}/、语音 voice/<id>/{PACK}/；训练说明完整、进 semantic catalog；共用词沿用 {PREV}）。新动作文字与语音为 AI 草稿，未经开哥审核；"
+                       f"计划 {PLANS_VERSION}（练前拉伸 / 肌群激活分段，计划口播 {PV_VERSION}）另发 {PLANS_REL}"})
     cat["sourceRuns"] = cat["sourceRuns"] + [{"batch": os.path.basename(os.path.normpath(a.render_root)) if a.render_root else "pending-render",
                                               "commit": RENDER_COMMIT, "selectedActions": len(new_actions),
-                                              "replaces": f"none ({PREV} unchanged) + {N_NEW} new Flare warm-up r4 actions (V5 toon, crotchfix-v5-r2, no voice)"}]
+                                              "replaces": f"none ({PREV} unchanged) + {N_NEW} new Flare warm-up r4 actions (V5 toon, crotchfix-v5-r2, voice + voiceGuide)"}]
     cat["pack"], cat["id"], cat["sourceCommit"], cat["previousPack"] = PACK, f"app-pack-{PACK}", a.source_commit, PREV
     sem["source"].update({"pack": PACK, "previousPack": PREV, "commit": a.source_commit})
     sem["generatedAt"] = a.published_at
@@ -469,7 +632,7 @@ def main():
               "skin": SKIN, "crotchfix": f"crotchfix-v5-{CROTCH['version']}", "mediaPrefix": prefix, "catalogPrefix": f"pack/{PACK}/",
               "sourceCommit": a.source_commit, "actions": len(cat["actions"]), "replaced": [], "newActions": [x["id"] for x in new_actions],
               "stats": stat, "minSdk": dev0.get("min_sdk"), "textReviewStatus": sorted({x["reviewStatus"] for x in new_actions}),
-              "voiceFilesAdded": 0, "plans": {**plans_sum, "url": plans_url, "objectKey": prefix + PLANS_REL},
+              "voiceFilesAdded": stat["voiceFiles"], "planVoice": pv_sum, "plans": {**plans_sum, "url": plans_url, "objectKey": prefix + PLANS_REL},
               "notes": notes, "problems": problems, "channelsGenerated": [], "pointersUntouched": True}
     os.makedirs(os.path.join(a.out, "catalog"), exist_ok=True)
     pdir = os.path.join(a.out, os.path.dirname(PLANS_REL)); os.makedirs(pdir, exist_ok=True)
@@ -480,6 +643,7 @@ def main():
         report.update({"draft": True, "problemCount": len(problems), "catalogDraft": {"bytes": len(cb), "sha256": sha(cb)}})
         open(os.path.join(a.out, "report.json"), "wb").write(dump(report))
         print(json.dumps({"ok": not problems, "draft": True, "actions": len(cat["actions"]), "new": stat["actions"],
+                          "pendingVoice": stat["pendingVoice"],
                           "untouched": stat["untouched"], "stats": stat, "plans": {k: plans_sum.get(k) for k in ("version", "bytes", "sha256", "warmupItems")},
                           "problems": problems[:30], "problemCount": len(problems)}, ensure_ascii=False))
         sys.exit(1 if problems else 0)
@@ -504,6 +668,7 @@ def main():
     report.update({"catalog": {"bytes": len(cb), "sha256": sha(cb)}, "semantic": {"bytes": len(sem_bytes), "sha256": sha(sem_bytes)},
                    "receipts": {"files": len(receipts), "totalBytes": sum(r["bytes"] for r in receipts)}, "pointerPreview": ptr})
     open(os.path.join(a.out, "report.json"), "wb").write(dump(report))
+    plan.extend(pv_ents)
     plan.append({"id": None, "kind": "plans", "path": PLANS_REL, "objectKey": prefix + PLANS_REL, "source": pp,
                  "contentType": "application/json", "bytes": len(plans_bytes), "sha256": sha(plans_bytes), "inCatalog": False})
     for nme in ("catalog.json", "catalog/catalog.json", "report.json", "media-receipts.json"):
@@ -515,7 +680,8 @@ def main():
     if os.path.isdir(os.path.join(a.out, "channels")): raise SystemExit(f"{a.out}/channels 目录存在（本发布不生成任何指针），停下")
     open(os.path.join(a.out, "plan.json"), "wb").write(dump(plan))
     print(json.dumps({"ok": True, "problemCount": 0, "catalog": report["catalog"], "semantic": report["semantic"], "uploadFiles": len(plan),
-                      "mediaFiles": stat["mediaFiles"], "plansFiles": 1, "new": stat["actions"], "untouched": stat["untouched"],
+                      "mediaFiles": stat["mediaFiles"], "voiceFiles": stat["voiceFiles"], "planVoiceFiles": len(pv_ents), "plansFiles": 1,
+                      "planVoiceManifest": {k: pvm[k] for k in ("bytes", "sha256")}, "new": stat["actions"], "untouched": stat["untouched"],
                       "plans": {k: plans_sum[k] for k in ("version", "bytes", "sha256", "warmupItems")}, "notes": notes,
                       "pointerPreview": {k: ptr[k] for k in ("pack", "catalog_sha256", "catalog_bytes")}}, ensure_ascii=False))
 

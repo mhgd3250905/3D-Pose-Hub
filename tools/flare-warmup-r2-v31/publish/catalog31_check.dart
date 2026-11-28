@@ -3,6 +3,7 @@
 // （catalog_invalid / semantic_invalid 都出自这里）。指针、SHA、下载、缓存、plans 安装那一层由 warmup31_preflight_test.dart /
 // plans31_preflight_test.dart（flutter test）在渲染机核。plans 这里只按 App 的读法核：计划里每个 drill 都在本目录的 AI catalog 里
 // （Flare validateTrainingPlan：不在就 UnknownTrainingDrills，整个热身不能开始），section 只取 stretch / activation。
+// 新 4 个动作配语音（voiceGuide + voice ready 14 段，voice/<id>/r2-v31/），voiceGuide 动作数 = 基线 + 4。
 //
 //   在 SDK worktree 外建一个临时包：pubspec 写 dependencies: ugk_coach: {path: <SDK worktree 根>}，把本文件放进 bin/，dart pub get，然后：
 //   dart run bin/catalog31_check.dart <base-r2-v30 目录> <r2-v31 目录（含 catalog.json、catalog/catalog.json、plans/flare-plans-r5/flare-plans.json）> <sdk 标签>
@@ -41,7 +42,7 @@ Future<void> main(List<String> args) async {
     r['aiDrills'] = ai.drills.length;
     if (ai.problems.isNotEmpty) problems.add('AI catalog problems ${ai.problems.take(5).toList()}');
     final newFlags = <String, Object?>{};
-    var newMedia = 0;
+    var newMedia = 0, newVoice = 0;
     for (final id in _newIds) {
       final a = c.tryGet(id);
       if (a == null) {
@@ -60,7 +61,14 @@ Future<void> main(List<String> args) async {
       };
       if (!a.trainingDefinitionComplete || !a.availableForTraining || !a.availableForApp) problems.add('$id 标志不对');
       if (d == null) problems.add('$id 不在 AI catalog');
-      if (a.voiceGuide != null) problems.add('$id 不该有 voiceGuide（本包不配语音）');
+      if (a.voiceGuide == null) problems.add('$id 没有 voiceGuide（新动作要配语音）');
+      final v = a.raw['voice'];
+      final vf = v is Map ? (v['files'] as List? ?? const []) : const [];
+      if (v is! Map || v['status'] != 'ready' || vf.length != 14) problems.add('$id 语音不是 ready 14 段');
+      for (final f in vf) {
+        if (!((f as Map)['path'] as String).startsWith('voice/$id/r2-v31/')) problems.add('$id 语音路径 ${f['path']}');
+      }
+      newVoice += vf.length;
       for (final f in [a.video, a.cover, a.thumbnail]) {
         if (f.path.startsWith('media/$id/r2-v31/')) {
           newMedia++;
@@ -71,6 +79,8 @@ Future<void> main(List<String> args) async {
     }
     r['new'] = newFlags;
     r['newMediaFiles'] = newMedia;
+    r['newVoiceFiles'] = newVoice;
+    if (newVoice != 56) problems.add('新语音 $newVoice ≠ 56');
     final oldById = {for (final x in old.allActions) x.id: x};
     var diff = 0, guides = 0, baseGuides = 0;
     for (final x in c.allActions) {
@@ -83,7 +93,7 @@ Future<void> main(List<String> args) async {
     r['untouchedFieldDiff'] = diff;
     r['voiceGuideActions'] = guides;
     if (diff != 0) problems.add('$diff 个旧动作 raw 与 r2-v30 不同');
-    if (guides != baseGuides) problems.add('voiceGuide 动作数 $guides ≠ 基线 $baseGuides');
+    if (guides != baseGuides + _newIds.length) problems.add('voiceGuide 动作数 $guides ≠ 基线 $baseGuides + ${_newIds.length}');
     if (c.allActions.length != old.allActions.length + _newIds.length) problems.add('动作数 ${c.allActions.length}');
     if (c.semanticCompleteActions.length != old.semanticCompleteActions.length + _newIds.length) problems.add('semanticComplete 数 ${c.semanticCompleteActions.length}');
     if ((r['pending'] as List).join(',') != _pending.join(',')) problems.add('pending ${r['pending']}');

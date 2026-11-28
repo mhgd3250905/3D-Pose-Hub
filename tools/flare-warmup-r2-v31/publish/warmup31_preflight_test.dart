@@ -1,10 +1,11 @@
-// r2-v31（r2-v30 + 4 个热身 r4 动作，训练说明完整、无语音）SDK 目录预检。由 tools/airflare-r2-v30/publish/airflare_preflight_test.dart（r2-v30）改：
-// 只换版本、名单、环境变量前缀；去掉 motionTrack 核对；新动作改核「训练说明完整、进 AI catalog、无 voiceGuide」。plans r5 另见 plans31_preflight_test.dart（1.0.2 起）。
+// r2-v31（r2-v30 + 4 个热身 r4 动作，训练说明完整、配语音）SDK 目录预检。由 tools/airflare-r2-v30/publish/airflare_preflight_test.dart（r2-v30）改：
+// 只换版本、名单、环境变量前缀；去掉 motionTrack 核对；新动作改核「训练说明完整、进 AI catalog、有 voiceGuide 与 ready 的语音（同 r2-v27 热身新动作）」。
+// plans r5 另见 plans31_preflight_test.dart（1.0.2 起）。
 // 复制到 ugk-3d-pose-sdk 的 packages/ugk_trainer_runtime/test/ 下运行（六版各一遍：0.8.0 / 1.0.1 / 1.0.2 / 1.0.3 / 1.0.3-detail / 1.0.4）：
 //
 //   本地（上传前；fake http 读本地目录文件，线上指针不读不写）：
 //     W31_MODE=local（默认） W31_PACK_DIR=<build_r2_v31 --out> W31_BASE_DIR=<tools/flare-warmup-r2-v31/publish/base-r2-v30> \
-//       W31_VOICE_MANIFEST=<…/base-plans-r4/flare-plan-voice-r3.manifest.json> flutter test test/warmup31_preflight_test.dart
+//       W31_VOICE_MANIFEST=<计划口播目录>/manifest.json（voice_plan_r4.py 产出的 flare-plan-voice-r4） flutter test test/warmup31_preflight_test.dart
 //   线上（切某个渠道指针之后；真实网络读该渠道线上指针，只读）：
 //     W31_MODE=online W31_CHANNEL=dev|beta|stable W31_BASE_DIR=<…/base-r2-v30> flutter test test/warmup31_preflight_test.dart
 //
@@ -12,8 +13,9 @@
 // 或真实读线上渠道 → PoseHubCatalogUpdater.checkNow() 必须 updated → 读回缓存的新目录：
 //   - pack = r2-v31，300 个动作；前 296 个顺序与 r2-v30 相同、raw JSON 逐字段相同（untouchedFieldDiff = 0，含媒体、语音、breaking-airflare 的 motionTrack）；
 //   - 新 4 个：video/cover/thumbnail 在 media/<id>/r2-v31/ 下（newMediaFiles = 12）；训练说明完整、可训练（在 semanticCompleteActions、AI catalog 里）；
-//     没有 voiceGuide / voice（本包不配语音）；pendingActions 仍只有 breaking-airflare；
-//   - 其余 295 个有 voiceGuide 的动作讲解句中英都有 voice.files 且文字一致；讲解句总数 = r2-v30 基线（newGuideSentences = 0）；
+//     有 voiceGuide、voice.status ready、voice.files 14 段都在 voice/<id>/r2-v31/ 下（newVoiceFiles = 56）；pendingActions 仍只有 breaking-airflare；
+//   - 299 个有 voiceGuide 的动作（只有 breaking-airflare 没有）讲解句中英都有 voice.files 且文字一致；讲解句总数 = r2-v30 基线 + 8（newGuideSentences = 8，
+//     W31_EXPECT_NEW_SENTENCES 可改）；
 //   - 目录 + semantic catalog 用 SDK 的 fromBytes 严格校验并能转成 AI catalog（新 4 个都在）。
 // 结果打印一行：WARMUP31_PREFLIGHT {json}；不通过时测试失败。
 import 'dart:convert';
@@ -27,6 +29,7 @@ import 'package:ugk_trainer_runtime/ugk_trainer_runtime.dart';
 const _newIds = ['t-wall-leg-arc-swing', 't-high-plank-back-kick', 'glute-max-A-straight-line', 't-prone-straight-leg-raise'];
 const _pendingIds = ['breaking-airflare'];
 const _oldCount = 296;
+const _voicePerNew = 14;
 
 class _FileHttp implements PoseHubCatalogHttpClient {
   _FileHttp(this.routes);
@@ -65,6 +68,7 @@ void main() {
   final mode = env['W31_MODE'] ?? 'local';
   final dir = env['W31_PACK_DIR'] ?? '';
   final expectPack = env['W31_EXPECT_PACK'] ?? 'r2-v31';
+  final expectNewSentences = int.parse(env['W31_EXPECT_NEW_SENTENCES'] ?? '8');
 
   test('warm-up r4 r2-v31 pack preflight', () async {
     final baseCatalog = await File('$baseDir/catalog.json').readAsBytes();
@@ -155,7 +159,8 @@ void main() {
         if (aiNew != _newIds.length) p('AI catalog 只有 $aiNew / ${_newIds.length} 个新动作（计划里的 drill 必须都在 AI catalog）');
       }
 
-      var untouchedDiff = 0, newMedia = 0, badMedia = 0;
+      var untouchedDiff = 0, newMedia = 0, badMedia = 0, newVoice = 0;
+      var newVoiceReady = true;
       var guides = 0, sentences = 0, newSentences = 0, missingClip = 0, textMismatch = 0;
       final noGuide = <String>[];
       final ids = loaded.allActions.map((a) => a.id).toList();
@@ -185,7 +190,21 @@ void main() {
           if (!a.trainingDefinitionComplete || !a.availableForTraining || !a.availableForApp) {
             p('${a.id} 应为训练说明完整、可训练、App 可见（complete=${a.trainingDefinitionComplete} training=${a.availableForTraining} app=${a.availableForApp}）');
           }
-          if (a.raw.containsKey('voice') || a.raw.containsKey('voiceGuide')) p('${a.id} 不应有 voice / voiceGuide（本包不配语音）');
+          final v = a.raw['voice'];
+          final vf = v is Map ? (v['files'] as List? ?? const []) : const [];
+          if (v is! Map || v['status'] != 'ready' || vf.length != _voicePerNew) {
+            newVoiceReady = false;
+            p('${a.id} 语音应 ready、$_voicePerNew 段（${v is Map ? v['status'] : v} ${vf.length}）');
+          }
+          for (final f in vf) {
+            final path = (f as Map)['path'] as String? ?? '';
+            if (path.startsWith('voice/${a.id}/$expectPack/')) {
+              newVoice++;
+            } else {
+              p('${a.id} 语音路径 $path');
+            }
+          }
+          if (a.voiceGuide == null) p('${a.id} 没有 voiceGuide');
         }
         final g = a.voiceGuide;
         if (g == null) {
@@ -235,6 +254,8 @@ void main() {
         'guideSentences': sentences,
         'baseGuideSentences': baseSentences,
         'newGuideSentences': newSentences,
+        'newVoiceFiles': newVoice,
+        'newVoiceReady': newVoiceReady,
         'missingClips': missingClip,
         'textMismatch': textMismatch,
       });
@@ -244,8 +265,11 @@ void main() {
       if (ids.skip(_oldCount).join(',') != _newIds.join(',')) p('新动作 ${ids.skip(_oldCount).toList()}');
       if (newMedia != 12) p('新媒体 $newMedia ≠ 12');
       if (complete.length != _oldCount - _pendingIds.length + _newIds.length) p('semanticComplete ${complete.length}');
-      if (noGuide.join(',') != [..._pendingIds, ..._newIds].join(',')) p('voiceGuide 为空的动作 $noGuide');
-      if (sentences != baseSentences || newSentences != 0) p('讲解句 $sentences ≠ 基线 $baseSentences');
+      if (noGuide.join(',') != _pendingIds.join(',')) p('voiceGuide 为空的动作 $noGuide（应只有 $_pendingIds）');
+      if (newSentences != expectNewSentences || sentences != baseSentences + newSentences) {
+        p('讲解句 $sentences ≠ 基线 $baseSentences + 新 $expectNewSentences（新动作实际 $newSentences）');
+      }
+      if (newVoice != _newIds.length * _voicePerNew) p('新语音 $newVoice ≠ ${_newIds.length * _voicePerNew}');
     }
     result['problems'] = problems;
     // ignore: avoid_print
