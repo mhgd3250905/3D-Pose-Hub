@@ -76,9 +76,21 @@ def main():
     import make_af_plans as AFP
     F = jload(os.path.join(HERE, "airflare-r2v34-fields.json"))
     lfb = lambda rel: open(os.path.join(ROOT, rel), "rb").read()
-    ok("0 approved body files = preview original bytes", all((sha(lfb(x["file"]).replace(b"\r\n", b"\n") if x["file"].endswith(".js") else lfb(x["file"])), x["bytes"]) == (x["sha256"], len(lfb(x["file"])))
-                                                             for x in F["body"]["files"])
-       and [x["sha256"][:8] for x in F["body"]["files"]] == ["ce9b7f1f", "49e49946", "4ddb1edf", "6236b03d", "0eabfa49", "c08ec4b6"])
+    # 离线、确定：只比本地字节与 page/SOURCE.md 记下的完整 SHA（不联网；在线比对不在本测试里）。
+    # 文本文件（非 .glb）按 LF 比：Windows 上 core.autocrlf 会把 text=auto 的 tools/v5/runtime/fx.js 检出成 CRLF
+    # （仓库 blob 是 LF，渲染脚本也按 LF 核 SHA）；d3d5caa8 版本拿原始字节数比，Windows 上 fx 必然不等 → 95/96。
+    src_md = open(os.path.join(HERE, "..", "page", "SOURCE.md"), encoding="utf-8").read()
+    def body_bytes(f):
+        b = lfb(f)
+        return b if f.endswith(".glb") else b.replace(b"\r\n", b"\n")
+    bad_body = []
+    for x in F["body"]["files"]:
+        b = body_bytes(x["file"])
+        if (sha(b), len(b)) != (x["sha256"], x["bytes"]) or f"`{x['sha256']}`" not in src_md:
+            bad_body.append({"name": x["name"], "file": x["file"], "sha256": sha(b), "bytes": len(b), "want": [x["sha256"], x["bytes"]],
+                             "inSOURCE.md": f"`{x['sha256']}`" in src_md, "rawHasCR": b"\r\n" in lfb(x["file"])})
+    ok("0 approved body files = preview original bytes (offline, LF-normalised text, = page/SOURCE.md)", not bad_body
+       and [x["sha256"][:8] for x in F["body"]["files"]] == ["ce9b7f1f", "49e49946", "4ddb1edf", "6236b03d", "0eabfa49", "c08ec4b6"], bad_body)
     ok("0 render script body constants = fields", all(f"sha256:'{x['sha256']}'" in src and f"bytes:{x['bytes']}" in src for x in F["body"]["files"]))
     shp = subprocess.run(["git", "diff", "--quiet", "1d689bdc08c0a25b7baa1d9f4e918485f5351269", "--", "tools/v5", "drill-anim/lib", "tools/action-package-v3", "tools/app-pack"], cwd=ROOT)
     ok("0 shared render code / runtime untouched since r2-v33 (1d689bdc)", shp.returncode == 0)
