@@ -16,7 +16,9 @@
     → 接缝处姿态与速度都连续。
 输出：同 schema（cams / id / name / model / fps / count / source / phases / frames[{p,q,lock}]）+ loop 元数据块；
 count = 248（无重复端点帧；第 248 帧 ≡ 第 0 帧），fps 120；渲染 = 每 2 帧取 1（0.5x）30 fps → 124 帧 4.13 s 循环。
-用法：python3 tools/airflare-loop/make_loop.py [--src <r9f.json>] [--out <loop.json>] [--scan]"""
+用法：python3 tools/airflare-loop/make_loop.py [--src <r9f.json>] [--out <loop.json>] [--scan]
+后续轨道（r2-v39 起）：同一算法 / 参数，只换输入身份与出处标签：
+  --src-sha <源 SHA> --src-label r9g --version airflare-r9g-loop-r1 --src-path <loop.srcPath>（默认值 = r9f 样片，逐字节复现 a9226989…）"""
 import argparse, hashlib, json, math, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -32,12 +34,13 @@ MARGIN = 2                 # 腾空段离撑地帧至少 MARGIN 帧才计入修�
 VERSION = 'airflare-loop-sample-r1'
 
 
-def load_src(path):
+def load_src(path, want=None):
+    want = want or SRC_SHA
     b = Path(path).read_bytes()
     sha = hashlib.sha256(b).hexdigest()
-    if sha != SRC_SHA and hashlib.sha256(b.replace(b'\r\n', b'\n')).hexdigest() != SRC_SHA:
-        raise SystemExit(f'{path} 不是 r9f（SHA {sha[:12]} ≠ {SRC_SHA[:12]}）')
-    return json.loads(b.decode('utf8')), SRC_SHA
+    if sha != want and hashlib.sha256(b.replace(b'\r\n', b'\n')).hexdigest() != want:
+        raise SystemExit(f'{path} 不是指定源轨（SHA {sha[:12]} ≠ {want[:12]}）')
+    return json.loads(b.decode('utf8')), want
 
 
 def fit_yaw(A, B):
@@ -147,8 +150,10 @@ def scan(src):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument('--src', default=str(SRC)); ap.add_argument('--out', default=str(OUT)); ap.add_argument('--scan', action='store_true')
+    ap.add_argument('--src-sha', default=SRC_SHA); ap.add_argument('--src-label', default='r9f'); ap.add_argument('--version', default=VERSION)
+    ap.add_argument('--src-path', default='tools/v5/breaking/release/breaking-airflare-r9f.json')
     a = ap.parse_args(argv)
-    src, sha = load_src(a.src)
+    src, sha = load_src(a.src, a.src_sha); L, V = a.src_label, a.version
     if a.scan: scan(src); return
     frames, info = build(src)
     off = rest_offsets()
@@ -156,11 +161,11 @@ def main(argv=None):
     naive = [src['frames'][S + u] for u in range(P)]
     before = summarize(seam_stats(naive, off), P - 1, (P - 1, 0))
     phases = sorted(({'n': ph['n'], 'f': (ph['f'] - S) % P, 'srcF': ph['f']} for ph in src['phases'] if S <= ph['f'] < S + P), key=lambda x: x['f'])
-    doc = {'cams': src['cams'], 'id': src['id'], 'name': 'Air Flare 首页永续循环（r9f 两圈：圈1 后半 + 圈2 + 圈3 前半，去起势）样片 ' + VERSION,
+    doc = {'cams': src['cams'], 'id': src['id'], 'name': f'Air Flare 首页永续循环（{L} 两圈：圈1 后半 + 圈2 + 圈3 前半，去起势）样片 ' + V,
            'model': src['model'], 'fps': src['fps'], 'count': P,
-           'source': f'{VERSION} (= r9f 轨道帧 {S}–{S + P - 1} 两圈循环；终点 {S + P} ≡ 起点 {S}；腾空帧内绕竖直轴刚体修正 α={info["alphaDeg"]}° 闭合朝向 / 位置，接缝 ±{H} 帧 slerp+smootherstep 融合) | ' + src['source'],
+           'source': f'{V} (= {L} 轨道帧 {S}–{S + P - 1} 两圈循环；终点 {S + P} ≡ 起点 {S}；腾空帧内绕竖直轴刚体修正 α={info["alphaDeg"]}° 闭合朝向 / 位置，接缝 ±{H} 帧 slerp+smootherstep 融合) | ' + src['source'],
            'phases': phases,
-           'loop': {'version': VERSION, 'srcSha256': sha, 'srcPath': 'tools/v5/breaking/release/breaking-airflare-r9f.json', 'srcCount': src['count'],
+           'loop': {'version': V, 'srcSha256': sha, 'srcPath': a.src_path, 'srcCount': src['count'],
                     'srcRange': [S, S + P - 1], 'period': P, 'seamSrcFrames': [S + P - 1, S], 'endpoint': 'none (frame count ≡ frame 0)',
                     'seam': {'method': 'rigid-yaw-in-flight + quaternion slerp crossfade', 'blendHalfWindow': H, 'blendWeight': 'quintic smootherstep, 0.5 at loop frame 0',
                              'blendSrcFrames': {'tail': [S + P - H, S + P - 1], 'towards': [S - H, S - 1], 'head': [S, S + H - 1], 'from': [S + P, S + P + H - 1]},
