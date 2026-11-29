@@ -1,0 +1,327 @@
+{
+  "suite": "original",
+  "variant": "palm",
+  "poses": 42,
+  "source": {
+    "modelSha256": "3f57e05305df4e04dcbf2cb5b44a30020eea6001943083d8e51a21fc865f5c77",
+    "inputsSha256": "932631a86305b4fcdefc6792c0eadecb19bb162750fc994a7753ce210522bddd",
+    "rulesSha256": "64d21674d7db2cdd75a5a94efb8742d0d36f77349d9c0a49a7e610165008b200",
+    "runtimeSha256": "4bd9d3e2dfdbc1bfa56a700f4eb7d701304f5c119fb21ccd4106bf72d375524e",
+    "r7Sha256": "6236b03de42e760fd2c5700129707521d28eb9f014a88254fca420c70716f434",
+    "v31Sha256": "0eabfa49d0ad98c24b7e3bb4826eb7321b4cda08ce1f52aa6750a6f06091359c"
+  },
+  "measurementSha256": {
+    "geometry.py": "f959bdbd85014ed2040438d0b84bdd051698e3065f741867e5ced4299df5e266",
+    "measure.py": "cc0f15d743672619cdaad825415937849419e259470b6986c4d730953d7c34d8",
+    "r2/audit/compare.py": "4d34f2878cd3d1eecc28eaac63e2f794feae7ec57f517cdf3058973e028e51f8",
+    "export-geometry.mjs": "17e660b74877bdb5b1650e16d85f1f8c8d3fc1cfd33fc3d7f15124fc0c1d42e6"
+  },
+  "topologies": {
+    "common": {
+      "regional": {
+        "passed": 1512,
+        "total": 1512
+      },
+      "regionalByMetric": {
+        "protectedNonWrist": {
+          "volumeLossPct": {
+            "passed": 420,
+            "total": 420
+          },
+          "newIntersectingFacePct": {
+            "passed": 420,
+            "total": 420
+          },
+          "flippedPct": {
+            "passed": 420,
+            "total": 420
+          }
+        },
+        "left_wrist": {
+          "edgeP99": {
+            "passed": 42,
+            "total": 42
+          },
+          "volumeLossPct": {
+            "passed": 42,
+            "total": 42
+          },
+          "sectionAreaMinRatio": {
+            "passed": 42,
+            "total": 42
+          }
+        },
+        "right_wrist": {
+          "edgeP99": {
+            "passed": 42,
+            "total": 42
+          },
+          "volumeLossPct": {
+            "passed": 42,
+            "total": 42
+          },
+          "sectionAreaMinRatio": {
+            "passed": 42,
+            "total": 42
+          }
+        }
+      },
+      "nonWristPairs": {
+        "intersectingPairs": {
+          "passed": 420,
+          "total": 420
+        },
+        "newIntersectingPairs": {
+          "passed": 420,
+          "total": 420
+        }
+      },
+      "wrists": [
+        {
+          "joint": "left_wrist",
+          "metric": "volumeLossPct",
+          "approved_worst": 29.006559663717024,
+          "approved_pose": "t-prone-t-w f132",
+          "candidate_worst": 3.9542705352322183,
+          "candidate_pose": "flare-arm8legs f41",
+          "topology": "common"
+        },
+        {
+          "joint": "left_wrist",
+          "metric": "edgeP99",
+          "approved_worst": 1.9071881187298265,
+          "approved_pose": "t-prone-t-w f132",
+          "candidate_worst": 1.9381278354867029,
+          "candidate_pose": "breaking-airflare f573",
+          "topology": "common"
+        },
+        {
+          "joint": "left_wrist",
+          "metric": "sectionAreaMinRatio",
+          "approved_worst": 0.5856903491420751,
+          "approved_pose": "t-prone-t-w f132",
+          "candidate_worst": 0.9565499816581023,
+          "candidate_pose": "o-stand-quad f114",
+          "topology": "common"
+        },
+        {
+          "joint": "right_wrist",
+          "metric": "volumeLossPct",
+          "approved_worst": 29.334076196975232,
+          "approved_pose": "t-prone-t-w f132",
+          "candidate_worst": 3.781258393596687,
+          "candidate_pose": "flare-arm8legs f121",
+          "topology": "common"
+        },
+        {
+          "joint": "right_wrist",
+          "metric": "edgeP99",
+          "approved_worst": 1.9123672698588474,
+          "approved_pose": "t-standing-wrist-flexor-stretch f54",
+          "candidate_worst": 1.9597729860638844,
+          "candidate_pose": "breaking-airflare f75",
+          "topology": "common"
+        },
+        {
+          "joint": "right_wrist",
+          "metric": "sectionAreaMinRatio",
+          "approved_worst": 0.24210375752177524,
+          "approved_pose": "t-prone-t-w f132",
+          "candidate_worst": 0.919648587294932,
+          "candidate_pose": "h-kneeling-thread-needle f90",
+          "topology": "common"
+        }
+      ],
+      "passed": true,
+      "metricsSha256": {
+        "approved": "7ac39df17f8527c23df0d326ac99ecbf5c3aa60338de432df7333db36a42f08d",
+        "candidate": "356b41ed87a33c888b7943c74f62462183b8c9a8b06809db82ec65d9fe7c1800"
+      }
+    },
+    "native": {
+      "regional": {
+        "passed": 1512,
+        "total": 1512
+      },
+      "regionalByMetric": {
+        "protectedNonWrist": {
+          "volumeLossPct": {
+            "passed": 420,
+            "total": 420
+          },
+          "newIntersectingFacePct": {
+            "passed": 420,
+            "total": 420
+          },
+          "flippedPct": {
+            "passed": 420,
+            "total": 420
+          }
+        },
+        "left_wrist": {
+          "edgeP99": {
+            "passed": 42,
+            "total": 42
+          },
+          "volumeLossPct": {
+            "passed": 42,
+            "total": 42
+          },
+          "sectionAreaMinRatio": {
+            "passed": 42,
+            "total": 42
+          }
+        },
+        "right_wrist": {
+          "edgeP99": {
+            "passed": 42,
+            "total": 42
+          },
+          "volumeLossPct": {
+            "passed": 42,
+            "total": 42
+          },
+          "sectionAreaMinRatio": {
+            "passed": 42,
+            "total": 42
+          }
+        }
+      },
+      "nonWristPairs": {
+        "intersectingPairs": {
+          "passed": 420,
+          "total": 420
+        },
+        "newIntersectingPairs": {
+          "passed": 420,
+          "total": 420
+        }
+      },
+      "wrists": [
+        {
+          "joint": "left_wrist",
+          "metric": "volumeLossPct",
+          "approved_worst": 29.006559663717024,
+          "approved_pose": "t-prone-t-w f132",
+          "candidate_worst": 3.954267790330812,
+          "candidate_pose": "flare-arm8legs f41",
+          "topology": "native"
+        },
+        {
+          "joint": "left_wrist",
+          "metric": "edgeP99",
+          "approved_worst": 1.9071881187298265,
+          "approved_pose": "t-prone-t-w f132",
+          "candidate_worst": 1.938127595824632,
+          "candidate_pose": "breaking-airflare f573",
+          "topology": "native"
+        },
+        {
+          "joint": "left_wrist",
+          "metric": "sectionAreaMinRatio",
+          "approved_worst": 0.5856903491420751,
+          "approved_pose": "t-prone-t-w f132",
+          "candidate_worst": 0.9565500495096357,
+          "candidate_pose": "o-stand-quad f114",
+          "topology": "native"
+        },
+        {
+          "joint": "right_wrist",
+          "metric": "volumeLossPct",
+          "approved_worst": 29.334076196975232,
+          "approved_pose": "t-prone-t-w f132",
+          "candidate_worst": 3.7812887056767885,
+          "candidate_pose": "flare-arm8legs f121",
+          "topology": "native"
+        },
+        {
+          "joint": "right_wrist",
+          "metric": "edgeP99",
+          "approved_worst": 1.9123672698588474,
+          "approved_pose": "t-standing-wrist-flexor-stretch f54",
+          "candidate_worst": 1.959748123042764,
+          "candidate_pose": "breaking-airflare f75",
+          "topology": "native"
+        },
+        {
+          "joint": "right_wrist",
+          "metric": "sectionAreaMinRatio",
+          "approved_worst": 0.24210375752177524,
+          "approved_pose": "t-prone-t-w f132",
+          "candidate_worst": 0.9196490486450768,
+          "candidate_pose": "h-kneeling-thread-needle f90",
+          "topology": "native"
+        }
+      ],
+      "passed": true,
+      "metricsSha256": {
+        "approved": "8e106fef1808eba5280d2ceabd9c09f689bb84d5ab85df7e2fbc86653b706a7c",
+        "candidate": "84553c09743d84457bd4677931e98d9a2778b6ac7d695013a0c7dd23d51d6624"
+      }
+    }
+  },
+  "failedRegionalAndPairRows": 0,
+  "failedPoses": [],
+  "af": [
+    {
+      "action": "breaking-airflare",
+      "frame": 122,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 178,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 348,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 368,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 426,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    }
+  ],
+  "bones": {
+    "matricesCompared": 946,
+    "elementsCompared": 15136,
+    "maxAbsoluteDifference": 0.0,
+    "identical": true,
+    "modelSha256": "3f57e05305df4e04dcbf2cb5b44a30020eea6001943083d8e51a21fc865f5c77",
+    "sourceEvidenceSha256": "1b56759783a6bb71c7131e83a7e507bb245e2f0e368a7f6e33cce2512123c6b7"
+  },
+  "passed": true,
+  "baseR3RuntimeSha256": "8f2d7179b85808e74562a4268d6ae6e2d9b6e1a1627aff54ea8c416262471f8b"
+}

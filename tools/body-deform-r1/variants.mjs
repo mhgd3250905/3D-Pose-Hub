@@ -23,6 +23,8 @@ export const variants = {
   },
 };
 
+variants.palm = {...variants.r3, runtime:'round4/palm/runtime.mjs'};
+
 export async function createDriver(key, THREE, root, readRules) {
   const {rules, runtime} = variants[key];
   if (!runtime) return null;

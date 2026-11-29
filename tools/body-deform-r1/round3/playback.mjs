@@ -11,7 +11,7 @@ async function asset(file) {
   return response;
 }
 
-export async function loadActor(key, renderer, camera) {
+export async function loadActor(key, renderer, camera, {baked=false}={}) {
   if (!Object.hasOwn(variants, key)) throw Error('未知模型版本 ' + key);
   const config = variants[key];
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
@@ -26,8 +26,8 @@ export async function loadActor(key, renderer, camera) {
     applyApprovedOutline(rig.meshes, await (await asset(config.outline)).arrayBuffer());
   }
   await toon.hairReady;
-  const driver = await createDriver(key, THREE, root, async file => (await asset(file)).json());
-  const layers = config.layers ? await installLayers(rig, scene) : [];
+  const driver = baked ? null : await createDriver(key, THREE, root, async file => (await asset(file)).json());
+  const layers = config.layers && !baked ? await installLayers(rig, scene) : [];
   return {scene, rig, driver, layers};
 }
 

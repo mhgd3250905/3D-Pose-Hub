@@ -8,7 +8,9 @@ url.searchParams.set('hair', 'spiky');
 history.replaceState(null, '', url);
 const key = url.searchParams.get('model') || 'r3';
 $('variant').value = key;
-$('holdout').href = './index.html?' + new URLSearchParams({set:'holdout',model:key});
+const baked = key==='baked' || key==='baked-palm';
+const sourceModel = key==='baked-palm' ? 'palm' : key==='baked' ? 'r3' : key;
+$('holdout').href = './index.html?' + new URLSearchParams({set:'holdout',model:sourceModel});
 const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(640,640,false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -17,8 +19,15 @@ const camera = new THREE.PerspectiveCamera(30,1,.02,50);
 const orbit = new OrbitControls(camera,renderer.domElement);
 
 async function start() {
-  const [track, actor] = await Promise.all([loadAirFlare(), loadActor(key,renderer,camera)]);
-  const player = bindTrack(actor,track);
+  const [track, actor] = await Promise.all([loadAirFlare(), loadActor(sourceModel,renderer,camera,{baked})]);
+  let player;
+  if (baked) {
+    const {openBakedStream} = await import('../round4/stream.mjs');
+    const manifest = new URL('../round4/bake/assets/af-r9f-'+sourceModel+'.json',import.meta.url);
+    player = await openBakedStream(actor.rig,track,manifest);
+  } else {
+    player = bindTrack(actor,track);
+  }
   const cam = track.cams.v0;
   camera.fov = cam.f;
   camera.updateProjectionMatrix();
@@ -30,41 +39,80 @@ async function start() {
     renderer.render(actor.scene,camera);
     for (const layer of actor.layers) if (layer.stats.err) throw Error(layer.stats.err);
   };
-  let timer = null, origin = 0;
+  let timer = null, origin = 0, playRun=0, request=0, playing=false;
   function draw(frame) {
-    player.advance(frame);
-    render();
-    $('frame').value = frame;
-    $('time').textContent = 'f' + frame + ' · ' + (frame / track.fps).toFixed(2) + ' s';
+    const token=++request;
+    function apply() {
+      if (token!==request) return;
+      player.advance(frame);
+      render();
+      $('frame').value = frame;
+      $('time').textContent = 'f' + frame + ' · ' + (frame / track.fps).toFixed(2) + ' s';
+    }
+    if (player.ready && !player.ready(frame)) {
+      return player.prepare(frame).then(ok=>{ if (ok) apply(); });
+    }
+    apply();
   }
   function pause() {
+    playRun++; request++; playing=false;
     if (timer !== null) cancelAnimationFrame(timer);
     timer = null;
     $('play').textContent = player.frame === last ? '重播' : '播放';
   }
-  function tick(now) {
-    const next = Math.min(last, Math.max(0,Math.floor((now-origin)*track.fps/1000)));
-    if (player.frame !== next) draw(next);
-    if (next === last) pause();
-    else timer = requestAnimationFrame(tick);
+  function fail(error) {
+    pause();
+    $('status').textContent=String(error);
+    console.error(error);
   }
-  $('play').onclick = () => {
-    if (timer !== null) return pause();
-    if (player.frame === last) draw(0);
+  async function tick(now) {
+    const run=playRun;
+    const next = Math.min(last, Math.max(0,Math.floor((now-origin)*track.fps/1000)));
+    const waiting=player.ready && !player.ready(next);
+    const startTime=waiting ? performance.now() : 0;
+    try { if (player.frame !== next) await draw(next); }
+    catch (error) { fail(error); return; }
+    if (run!==playRun) return;
+    if (waiting) origin+=performance.now()-startTime;
+    if (next === last && !$('loop').checked) return pause();
+    if (next === last) origin = now;
+    timer = requestAnimationFrame(tick);
+  }
+  $('play').onclick = async () => {
+    if (playing) return pause();
+    const run=++playRun;
+    playing=true;
+    try { if (player.frame === last) await draw(0); }
+    catch (error) { fail(error); return; }
+    if (run!==playRun) return;
     origin = performance.now() - player.frame*1000/track.fps;
     $('play').textContent = '暂停';
     timer = requestAnimationFrame(tick);
   };
-  $('frame').oninput = () => { draw(Number($('frame').value)); pause(); };
+  $('frame').oninput = () => {
+    pause();
+    Promise.resolve(draw(Number($('frame').value))).catch(fail);
+  };
   $('variant').onchange = () => {
     pause(); url.searchParams.set('model',$('variant').value); location.assign(url);
   };
   document.addEventListener('visibilitychange',() => { if (document.hidden) pause(); });
+  window.addEventListener('pagehide',event=>{
+    pause();
+    if (!event.persisted) player.dispose?.();
+  });
   orbit.addEventListener('change',render);
   $('frame').max = last;
   draw(0);
-  $('play').disabled = $('frame').disabled = false;
-  $('status').textContent = track.frames.length + ' 帧，可拖动时间轴或旋转模型。';
+  $('frame').disabled = false;
+  const readyText=track.frames.length + ' 帧，可拖动时间轴或旋转模型。';
+  if (player.bufferNetworkTrack) {
+    const update=(n,total)=>{ $('status').textContent='正在缓存全片 '+n+' / '+total+' 块，可先拖动查看。'; };
+    update(0,player.manifest.chunks.length);
+    await player.bufferNetworkTrack(update);
+  }
+  $('play').disabled = false;
+  $('status').textContent = readyText;
   window.afReview = {track,actor,player,renderer,camera,draw,pause};
 }
 start().catch(e => { $('status').textContent = String(e); console.error(e); });

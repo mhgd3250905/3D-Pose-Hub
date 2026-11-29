@@ -1,5 +1,7 @@
 # 教练人体关节变形体检
 
+[第四轮 Redmi 实时性能与烘焙结果](round4/RESULTS.md) · [播放烘焙 AF 全片](af-player.html?model=baked) · [查看桌式 f42 掌根](index.html?set=holdout&model=palm&action=h-tabletop&frame=42)
+
 [第三轮留出验证与运行开销](round3/RESULTS.md) · [播放 AF r9f 全片](af-player.html) · [查看新增 96 个姿态](index.html?set=holdout&model=r3)
 
 预览可在同一动作帧切换原始蒙皮、r7 + v3.1 定稿及 candidate-r1、r2、r3。五个模式均用 toon-r5 和 hair-v3r5。三维页可旋转查看原 42 个姿态与新 96 个姿态，同帧对照页可并排看 14 帧的原色或热图。原色图使用相同相机，省略健身器械与运动特效。定稿参照 AF r2-v34 的 `coach-v3r3.glb` 及其两层修正，其他动作的双层模式也启用同一修正，作为对照。
