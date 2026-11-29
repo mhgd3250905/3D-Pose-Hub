@@ -1,0 +1,224 @@
+{
+ "id": "breaking-airflare",
+ "pack": "r2-v37",
+ "previousPack": "r2-v36",
+ "kind": "deformation-add",
+ "authority": "hark-mhgd 2026-11-29 派给 hark-sk：AF dev 掌根形变包 af-dev-r5-r1（Codex-3D-PoseHub 交付）进 r2-v37，只到 dev；AF 相关由 hark-mhgd 派的要求视同开哥授权（开哥 2026-11-27 23:42）。beta / stable 仍 r2-v32 不动",
+ "change": "只在 breaking-airflare 的 motionTrack 最后加 deformation（文件描述，形状同 files.cover：path / bytes / sha256 / assetName / contentType / downloadUrl / status）；其余 299 个动作、AF 的其他所有字段（含 files / rhythm / revision / packRevision / motionTrack 其余键 / motionTrack.loop 含 segments）、semantic catalog、voiceCommon、sourceRuns、mediaDistribution 计数一个字节都不改；不渲染，成片 / 封面 / 缩略图 / 轨道 / 循环轨道 / 阶段封面仍是线上 r2-v35 / r2-v34 / r2-v33 对象",
+ "topLevelChanged": [
+  "pack",
+  "id",
+  "previousPack",
+  "sourceCommit",
+  "mediaDistribution.version",
+  "mediaDistribution.note"
+ ],
+ "deformation": {
+  "package": "af-dev-r5-r1",
+  "sourceBranch": "codex/body-deform-r1",
+  "sourceCommit": "cdee0a13d0a9979ae779ed90cd4619441328e6fb",
+  "packageDir": "tools/body-deform-r1/af-dev-r5-r1/",
+  "manifest": {
+   "repoPath": "tools/body-deform-r1/af-dev-r5-r1/manifest.json",
+   "bytes": 9059,
+   "sha256": "dba7590aeea9ad112f3c899d28f54e655328a7fc946d39fa1f758dafbba9e9cf",
+   "format": "posehub.af-dev-deformation-package/1"
+  },
+  "sha256sums": {
+   "repoPath": "tools/body-deform-r1/af-dev-r5-r1/SHA256SUMS",
+   "bytes": 2537,
+   "sha256": "61e79a6aa7bd5d7e347061db561bb284cd3e275148b065e7d4d21d8481dce52c"
+  },
+  "capability": "posehub.motion-deformation/1",
+  "objectKeyPrefix": "pack/r2-v1/media/breaking-airflare/r2-v37/af-dev-r5-r1/",
+  "catalogPathPrefix": "media/breaking-airflare/r2-v37/af-dev-r5-r1/",
+  "mapping": "对象键 = objectKeyPrefix + 包内相对路径；catalog path = catalogPathPrefix + 包内相对路径（从 pack/r2-v1/ 起算）",
+  "descriptor": {
+   "path": "media/breaking-airflare/r2-v37/af-dev-r5-r1/af-r5-deformation.json",
+   "bytes": 7306,
+   "sha256": "a254e2a43bfd7c5dc1a5cbc5feb305190f85662c44b6f488de0347d9ea457ac3",
+   "assetName": "af-r5-deformation.json",
+   "contentType": "application/json",
+   "downloadUrl": "https://media.uuugk.win/pack/r2-v1/media/breaking-airflare/r2-v37/af-dev-r5-r1/af-r5-deformation.json",
+   "status": "ready"
+  },
+  "files": [
+   {
+    "path": "af-r5-deformation.json",
+    "bytes": 7306,
+    "sha256": "a254e2a43bfd7c5dc1a5cbc5feb305190f85662c44b6f488de0347d9ea457ac3",
+    "contentType": "application/json"
+   },
+   {
+    "path": "integration.md",
+    "bytes": 5485,
+    "sha256": "85a50dd3240ccb22fcd15d4ad23eb20fe8ae042e76745bed4bc743a98a8634f2",
+    "contentType": "text/markdown"
+   },
+   {
+    "path": "assets/af-r5-coach-palm.glb",
+    "bytes": 5930880,
+    "sha256": "3f57e05305df4e04dcbf2cb5b44a30020eea6001943083d8e51a21fc865f5c77",
+    "contentType": "model/gltf-binary"
+   },
+   {
+    "path": "assets/af-r5-hair-v3r5.glb",
+    "bytes": 473200,
+    "sha256": "4ddb1edfc51210b3787bca740879a898d039ef6b3147047f8d0610beb23fef2b",
+    "contentType": "model/gltf-binary"
+   },
+   {
+    "path": "assets/af-r5-r7-solver.wasm",
+    "bytes": 7210,
+    "sha256": "cbc8454dc7c6b96cb069a042cb4ba5bec0826bfce889eb53f6bf7a181893881e",
+    "contentType": "application/wasm"
+   },
+   {
+    "path": "assets/af-r5-r7-topology.bin",
+    "bytes": 94699,
+    "sha256": "405026bb7f5d897fb2ad07f77abd5726f06e375577d090969e4b02782af565d2",
+    "contentType": "application/octet-stream"
+   },
+   {
+    "path": "assets/af-r5-r7-topology.json",
+    "bytes": 959,
+    "sha256": "ad640acee68572132b228bfb398805aac956a0154f055e36a4a722c47a49a55e",
+    "contentType": "application/json"
+   },
+   {
+    "path": "assets/af-r5-toon-outline.bin",
+    "bytes": 15028,
+    "sha256": "9b3f85127733548bc5752e4f551bed7fe148884fe20dc92d2ce8dd3521f60958",
+    "contentType": "application/octet-stream"
+   },
+   {
+    "path": "assets/breaking-airflare-r9f-loop-r1-r5.helper.bin",
+    "bytes": 85265,
+    "sha256": "23870d73fb068d5720ce3bf48c43ed80695701ad8eb08931e4a238340ed41412",
+    "contentType": "application/octet-stream"
+   },
+   {
+    "path": "assets/breaking-airflare-r9f-loop-r1-r5.helper.json",
+    "bytes": 812,
+    "sha256": "22a765b61f419a8573d95fd98e2b7dc4f632ebfad479f8a623e2865282fef43f",
+    "contentType": "application/json"
+   },
+   {
+    "path": "assets/breaking-airflare-r9f-loop-r1-r5.source.json",
+    "bytes": 262571,
+    "sha256": "a92269893eee861232a5e2a2f36248b990e05318c1c620e6cd0f532f6b4735b1",
+    "contentType": "application/json"
+   },
+   {
+    "path": "assets/breaking-airflare-r9f-r5.helper.bin",
+    "bytes": 181631,
+    "sha256": "ab60467006299aab1cf0f0ab90f811df34d6cead9729efd600ddd6133eae5861",
+    "contentType": "application/octet-stream"
+   },
+   {
+    "path": "assets/breaking-airflare-r9f-r5.helper.json",
+    "bytes": 805,
+    "sha256": "60e95dc80027d5a1d85fa4ae5377a37b7f92e059df56b63c1ce345e1f83f7cf1",
+    "contentType": "application/json"
+   },
+   {
+    "path": "assets/breaking-airflare-r9f-r5.source.json",
+    "bytes": 686997,
+    "sha256": "5cdead11b0a3d8614b885350292c6cef121994399c758a322e6bdebd785c1351",
+    "contentType": "application/json"
+   },
+   {
+    "path": "runtime/index.mjs",
+    "bytes": 8172,
+    "sha256": "dbd575ef3de7a60443502fcca7594854572a3a2ce4e80dad891f11eb593282e9",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/outline.mjs",
+    "bytes": 1168,
+    "sha256": "c0303b7a6854f6c0d8cf8d2ff1864664e79741fe953bb5c12a8a08e9706f3daa",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/r7.mjs",
+    "bytes": 5014,
+    "sha256": "b2387fc28a58985cf81e177aa5aba90c83eaf5699e1d8c35dc2a0daf18142f19",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/resources.mjs",
+    "bytes": 2865,
+    "sha256": "b6070e0502d565873c3df5e4780cfd94b5fb38937ac91c50dd32541b4997e752",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/rig.mjs",
+    "bytes": 1974,
+    "sha256": "4fbf01db810ee014345758e4919be33eb9e8039ca5274368f7be4ae995e17f38",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/toon.mjs",
+    "bytes": 29356,
+    "sha256": "81ea2ce9731dec2a477ad22cf5c64d026a7904b2c13f651466e6e2e1ee00cff3",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/track.mjs",
+    "bytes": 2383,
+    "sha256": "e1e162ea3facc057006c691f467bea5b5021de6640077b6861bfc1bd9c97988d",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/v31/exact.mjs",
+    "bytes": 18445,
+    "sha256": "ee9a2967e9049148b5145fe0bb477f232605e7b699c5186c2ac91bca6443fb00",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/v31/history.mjs",
+    "bytes": 4435,
+    "sha256": "979853211fc5cda87a05ec649e3e6b3a7a9bda4219539afb6aa19fe7dca1698b",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/v31/precision.mjs",
+    "bytes": 2872,
+    "sha256": "5680ccd5558b3eff5561d085682356e559f254dc68cd14e8f28bb14d33c2a401",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/v31/runtime.mjs",
+    "bytes": 9353,
+    "sha256": "85355918f2e90e91059153f292728f4bf99662634f5f49beacdbdde1d41d9240",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/v31/shader.mjs",
+    "bytes": 3433,
+    "sha256": "38f4680c9aba9c7b4f81af53abeb9a38dc3aa6c58b5528e0953468c15a3f6c07",
+    "contentType": "text/javascript"
+   }
+  ],
+  "payloadBytes": 7842318,
+  "notUploaded": "manifest.json、SHA256SUMS、qa/ 不在 manifest.files 里，不上传（integration.md 里指向 manifest.json / SHA256SUMS 的相对链接在 CDN 上会 404）",
+  "sameBytesAsLive": {
+   "assets/breaking-airflare-r9f-r5.source.json": "= r2-v33 r9f 轨道 5cdead11…（motionTrack 本体）",
+   "assets/breaking-airflare-r9f-loop-r1-r5.source.json": "= r2-v35 循环轨道 a9226989…（motionTrack.loop）"
+  },
+  "sdk": {
+   "typedReader": null,
+   "proposedFirstSdkReaderVersion": "1.1.0",
+   "rule": "旧 SDK 不认识 motionTrack.deformation，只当原始 JSON 保留；min_sdk 不变（0.8.0）"
+  }
+ },
+ "afPlans": {
+  "version": "af-plans-r1",
+  "objectKey": "pack/r2-v1/plans/af-plans-r1/af-plans.json",
+  "repoPath": "tools/airflare-r2-v34/publish/af-plans-r1/af-plans.json",
+  "bytes": 111351,
+  "sha256": "650c5621c9764f7848498d1da85298b17d870801b05398d4bdaee3081928e4ae",
+  "minCatalogPack": "r2-v34",
+  "rule": "原字节沿用、不重传；min_catalog_pack r2-v34 ≤ r2-v37 → 放行"
+ }
+}
