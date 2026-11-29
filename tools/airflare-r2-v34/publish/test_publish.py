@@ -2,7 +2,7 @@
 """r2-v34（r2-v33 只改 breaking-airflare：定稿身体新成片 + motionTrack.phaseCovers / onboardingFigure；新增 AF 计划包 af-plans-r1 与 AF 渠道指针）发布脚本沙箱自测。
 不联网、不写线上（「线上」= 本机临时目录，AF34_ORIGIN）。正式成片还没出来，用 make_fixture.py 的夹具。
   0 每个 .py 编译 + import；三张卡 PowerShell 变量名不只差大小写；渲染脚本 node --check + 写死常量；AF 页 = 共用页 + 6 段标记块（make_page.py --check）；
-    定稿身体文件原字节；共用渲染页 / runtime 一个字节都没改；本分支只加 tools/airflare-r2-v34/；af-plans 由 PR #5 源文件原样生成；
+    定稿身体文件原字节；共用渲染页 / runtime 一个字节都没改；本分支只加 tools/airflare-r2-v34/；af-plans 由 AirFlare-App cad2a39 源文件原样生成；
   1 夹具 → render_check、build 草稿 / 定稿（300 个、299 个逐字节不变、AF 只改允许字段、motionTrack 只加 phaseCovers + onboardingFigure、轨道仍 r2-v33 对象、
     上传清单 14 = 3 成片 + 6 静帧 + 1 AF 计划包 + 4 目录；两个指针预览）；篡改输入 → build 拒绝；同 published-at 重建同 SHA；
   2 verify dry-run / local / 篡改 → 不过；
@@ -69,6 +69,13 @@ def main():
     ok("0 render script syntax + constants", nc.returncode == 0 and "ANIM_SHA='5cdead11b0a3d8614b885350292c6cef121994399c758a322e6bdebd785c1351'" in src
        and "ANIM_COUNT=661" in src and "COVER_TRACK=368" in src and "qa/airflare-r2-v34" in src
        and all(f"trackFrame:{f}" in src for f in (122, 178, 348, 426)) and "key:'onboarding',kind:'onboarding',trackFrame:368" in src, nc.stderr[-300:])
+    # 渲染机在 82691983 出的成片 / 静帧照样能进本卡：渲染依赖与 82691983 一字不差；渲染脚本只改了最后一行报告里的 ${pdir}（块内变量，渲染全做完后报 ReferenceError）
+    R0 = "826919832aacb34e133eeab04b1169d495f3f71d"
+    rq = subprocess.run(["git", "diff", "--quiet", R0, "--", "tools/airflare-r2-v34/page", "tools/airflare-r2-v34/make_stills.py", "tools/v5", "drill-anim/lib", "tools/action-package-v3"], cwd=ROOT)
+    rd = subprocess.run(["git", "diff", "-U0", "--no-color", R0, "--", "tools/airflare-r2-v34/render-airflare-r2v34.mjs"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
+    rm_ = [x[1:] for x in rd.splitlines() if x.startswith("-") and not x.startswith("---")]; ad_ = [x[1:] for x in rd.splitlines() if x.startswith("+") and not x.startswith("+++")]
+    ok("0 render @82691983 accepted (deps identical; script = only report pdir fix)", rq.returncode == 0 and (not rd or (len(rm_) == len(ad_) == 1
+       and rm_[0].replace("${pdir}", "${path.join(out,'packages',ID)}") == ad_[0])), rd[-400:])
     mp = subprocess.run([PY, os.path.join(HERE, "..", "page", "make_page.py"), "--check"], cwd=ROOT, capture_output=True, text=True)
     ok("0 AF page = shared page + 6 marked blocks (make_page --check)", mp.returncode == 0, mp.stdout[-300:])
     sys.path.insert(0, HERE)
@@ -100,11 +107,12 @@ def main():
     ok("0 AF page js eol=lf", at.count(": eol: lf") == 3, at)
     gb = git("check-attr", "binary", "tools/airflare-r2-v34/page/model/coach-v3r3.glb").stdout.decode()
     ok("0 coach-v3r3.glb binary", gb.strip().endswith("set"), gb)
-    c, j = run([S.format("make_af_plans.py"), "--check"]); ok("0 af-plans = PR #5 source regenerated", c == 0 and j.get("sha256") == sha(lfb("tools/airflare-r2-v34/publish/af-plans-r1/af-plans.json")), j)
+    c, j = run([S.format("make_af_plans.py"), "--check"]); ok("0 af-plans = cad2a39 source regenerated", c == 0 and j.get("sha256") == sha(lfb("tools/airflare-r2-v34/publish/af-plans-r1/af-plans.json")), j)
     src_pl = jload(os.path.join(HERE, "af-plans-src", "af-local-plans.json")); afj = jload(os.path.join(HERE, "af-plans-r1", "af-plans.json"))
-    ok("0 af-plans verbatim + SDK fields", afj["plans"] == src_pl["plans"] and afj["pendingWarmupTiers"] == src_pl["pendingWarmupTiers"] and afj["note"] == src_pl["note"]
-       and (afj["schema"], afj["app"], afj["version"], afj["min_catalog_pack"]) == (1, "af-plans", "af-plans-r1", "r2-v34") and len(afj["plans"]) == 94
-       and afj["source"]["commit"] == "42bc45962b521ba410acb543266ec193bd088a81" and afj["voice_manifest"]["sha256"] == BM.PV_SHA)
+    ok("0 af-plans verbatim + SDK fields", afj["plans"] == src_pl["plans"] and "pendingWarmupTiers" not in afj and "pendingWarmupTiers" not in src_pl and afj["note"] == src_pl["note"]
+       and [f"{p['id']}:{p.get('tier')}" for p in afj["plans"] if p["kind"] == "warmup"] == ["af-warmup-t1:1", "af-warmup:2", "af-warmup-t3:3"]
+       and (afj["schema"], afj["app"], afj["version"], afj["min_catalog_pack"]) == (1, "af-plans", "af-plans-r1", "r2-v34") and len(afj["plans"]) == 96
+       and afj["source"]["commit"] == "cad2a39ab65eb2737f5904eee3d79ff56f162d96" and afj["voice_manifest"]["sha256"] == BM.PV_SHA)
     head = git("rev-parse", "HEAD").stdout.decode().strip()
     base = jload(os.path.join(HERE, "base-r2-v33", "catalog.json"))
     old = next(x for x in base["actions"] if x["id"] == AF)
@@ -116,7 +124,7 @@ def main():
     ok("1 render_check ok", c == 0 and j.get("ok") and j.get("cover") == 184 and len(j.get("stills") or {}) == 6
        and j.get("body") == ["model:ce9b7f1f", "toon:49e49946", "hair:4ddb1edf", "r7:6236b03d", "v3.1:0eabfa49", "fx:c08ec4b6"], j)
     c, j = run([B, "--out", os.path.join(t, "draft"), "--source-commit", head, "--draft"])
-    ok("1 build draft ok", c == 0 and j.get("ok") and j.get("untouched") == 299 and j["afPlans"]["plans"] == 94, j)
+    ok("1 build draft ok", c == 0 and j.get("ok") and j.get("untouched") == 299 and j["afPlans"]["plans"] == 96 and j["afPlans"]["warmupTiers"] == ["af-warmup-t1:1", "af-warmup:2", "af-warmup-t3:3"], j)
 
     def bad_render(label, fn, media=None, want=None):
         R2 = os.path.join(t, "bad-r-" + label); shutil.copytree(R, R2); fn(R2)

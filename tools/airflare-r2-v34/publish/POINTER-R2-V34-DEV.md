@@ -16,7 +16,7 @@ Flare / Hip 读的共享指针 plans 仍是 flare-plans-r5）。
 | 分支 | `codex/airflare-r2-v34-publish`（与 PUBLISH-R2-V34 同一提交，派卡消息给 40 位） |
 | 新 pack | `r2-v34`：`pack/r2-v34/catalog.json` 字节数 / SHA = PUBLISH-R2-V34 H 步回报值（派卡消息写成 `$CS` / `$CB`） |
 | 对象 1：`pack/channels/dev.json` | 切换前（写死，= `live-before/dev-pointer.json`，2026-11-29 16:02 读）：r2-v33 + flare-plans-r5，`96391b177fd946073d25071780aa719d72813dd52393068a31af3f63ba3e091e`。新内容 = 原文只换 `pack / catalog / catalog_sha256 / catalog_bytes / published_at` 5 个键，`plans`（flare-plans-r5，min_sdk 1.0.2）原样 |
-| 对象 2：`pack/channels/af-plans/dev.json` | 切换前 **404**。新内容 = 对象 1 的新内容原样，只把 `plans` 换成 `{"version": "af-plans-r1", "url": "https://media.uuugk.win/pack/r2-v1/plans/af-plans-r1/af-plans.json", "bytes": 111894, "sha256": "48fc1e715dd3f300315a47f69679e55576471cdc8a924b70473f7b9235494a52", "min_sdk": "1.0.2"}`（键顺序同 Flare 描述） |
+| 对象 2：`pack/channels/af-plans/dev.json` | 切换前 **404**。新内容 = 对象 1 的新内容原样，只把 `plans` 换成 `{"version": "af-plans-r1", "url": "https://media.uuugk.win/pack/r2-v1/plans/af-plans-r1/af-plans.json", "bytes": 111351, "sha256": "650c5621c9764f7848498d1da85298b17d870801b05398d4bdaee3081928e4ae", "min_sdk": "1.0.2"}`（键顺序同 Flare 描述） |
 | 不动 | `pack/channels/beta.json`、`stable.json`（r2-v32 + flare-plans-r5，`ed8e6443…`）；`pack/channels/af-plans/beta.json`、`stable.json`（404，保持 404）。脚本每步都核 |
 | 写入方式 | 对象 1：先只读 GET 取 ETag（R2 弱 ETag `W/"…"` 正常，**非空即可**），再带 `If-Match` PUT **一次**。对象 2（新建）：带 `If-None-Match: *` PUT **一次**（已存在会 412）。都是字节原样、Content-Type `application/json`；412 或任何失败**不重试**，停下回报 |
 | SDK 预检 | 对象 1：目录六版（0.8.0 / 1.0.1 / 1.0.2 / 1.0.3 / 1.0.3-detail / 1.0.4，40 位见 PUBLISH-R2-V34 E 步）+ Flare plans 四版（1.0.2 起）；对象 2：1.0.4（bc1055e8 = AirFlare-App 锁的 SDK）一版 `afplans34_preflight_test.dart` |
@@ -89,7 +89,7 @@ cd $H
 ```powershell
 python $PT prepare --out $V --pack-dir $P --expect-sha $CS --expect-bytes $CB
 ```
-退出码必须 0，最后一行 `"next": "gate dev"`、`channels.af-dev.before` `"404"`、`afPlans.sha256` `48fc1e71…`。它核：`$P` 产物 = `$CS` / `$CB`、report 的 afPlans = 仓库 af-plans、目录结构（verify_r2_v34 同一套）；
+退出码必须 0，最后一行 `"next": "gate dev"`、`channels.af-dev.before` `"404"`、`afPlans.sha256` `650c5621…`。它核：`$P` 产物 = `$CS` / `$CB`、report 的 afPlans = 仓库 af-plans、目录结构（verify_r2_v34 同一套）；
 线上 `pack/r2-v34/catalog.json`、`catalog/catalog.json` = `$P` 原字节；plans r5、口播清单 r4、r2-v33 r9f 轨道、AF 计划包对象可读且 SHA 对；线上 dev = 上表原字节、af-plans/dev 404、beta / stable 未动。
 - 退出码 1：停下原样回报 `problems`，不写任何文件。退出码 2（`state.json` 已存在）：不要删 `$V`，按「续跑规则」走。
 

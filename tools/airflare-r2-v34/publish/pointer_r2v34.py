@@ -330,7 +330,7 @@ def expect_af_pf(S):
     return {"mode": "online", "channel": "dev", "channelBase": "https://media.uuugk.win/pack/channels/af-plans/",
             "pointerUri": "https://media.uuugk.win/pack/channels/af-plans/dev.json", "sdk": "1.0.3", "outcome": "updated", "pack": PACK,
             "catalogSha256": S.cat[0], "pointerPlans": AFP.VERSION, "plansApp": AFP.APP, "plansVersion": AFP.VERSION, "plansSha256": ap["sha256"],
-            "minCatalogPack": PACK, "planCount": 94, "unknownDrills": [], "requiredPlansMissing": [], "pendingWarmupTiers": ["af-warmup-t1", "af-warmup-t3"],
+            "minCatalogPack": PACK, "planCount": 96, "unknownDrills": [], "requiredPlansMissing": [], "pendingWarmupTiers": None, "warmupTiers": ["af-warmup-t1:1", "af-warmup:2", "af-warmup-t3:3"],
             "voiceFiles": 185, "olderCatalogBlocked": True, "phaseCoverFilesOk": 5, "onboardingFileOk": True, "problems": []}
 
 

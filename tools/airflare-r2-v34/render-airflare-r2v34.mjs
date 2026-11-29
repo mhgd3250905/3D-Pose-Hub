@@ -241,4 +241,4 @@ if(!noPush&&!pushErr){try{
 const SM=JSON.parse(fs.readFileSync(stillsMan,'utf8'));
 const url=`https://github.com/mhgd3250905/3D-Pose-Hub/blob/${QA_BRANCH}/${ID}.jpg`;
 done({ok:true,out,id:ID,minutes:mins,window:WIN??(fs.existsSync(winFile)?JSON.parse(fs.readFileSync(winFile,'utf8')):null),stills:SM.files.map(f=>`${f.key}:${f.variant}:${f.width}x${f.height}:${f.sha256.slice(0,12)}`),qaCommit:pushed,error:pushErr,
-  report:`Air Flare r2-v34 完成（定稿身体 coach-v3r3 ce9b7f1f + toon-r5 49e49946 + hair-v3r5 4ddb1edf + 裆部 r7 6236b03d + v3.1 0eabfa49）：成片 ${N} 帧（30fps，${(N/30).toFixed(2)} s，0.5x），封面帧 ${COVER}；静帧 ${SM.files.length} 个文件（5 阶段封面 + 首启图，webp 900×1000），用时 ${mins} 分钟；成片在 ${pdir}，静帧在 ${sdir}。`+(pushed?`预览：${url}`:`预览推送：${pushErr??'未推送'}`)},pushErr&&!noPush?4:0);
+  report:`Air Flare r2-v34 完成（定稿身体 coach-v3r3 ce9b7f1f + toon-r5 49e49946 + hair-v3r5 4ddb1edf + 裆部 r7 6236b03d + v3.1 0eabfa49）：成片 ${N} 帧（30fps，${(N/30).toFixed(2)} s，0.5x），封面帧 ${COVER}；静帧 ${SM.files.length} 个文件（5 阶段封面 + 首启图，webp 900×1000），用时 ${mins} 分钟；成片在 ${path.join(out,'packages',ID)}，静帧在 ${sdir}。`+(pushed?`预览：${url}`:`预览推送：${pushErr??'未推送'}`)},pushErr&&!noPush?4:0);

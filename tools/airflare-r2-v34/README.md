@@ -11,7 +11,7 @@
 - **目录字段**（16:18 mhgd：字段名由 AirFlare-App 定死）：`motionTrack.phaseCovers = {"122": 文件描述, "178", "348", "368", "426"}`（值 = 与 `files.cover`
   同一套收据键 path / bytes / sha256 / width / height / alpha / assetName / downloadUrl / status）；`motionTrack.onboardingFigure`（同一套键 + trackFrame）。
   与 Flare 不同：Flare 的角度封面是 App 内置资源（按 phase.source 编号命名，另有 459×510 png 给「上次训练」卡），不在目录里；AF 只出 webp。
-- **AF 计划包**（16:18）：AirFlare-App PR #5（qua/af-content-r2 @42bc4596）`app/assets/data/af-local-plans.json` 原样 → `publish/af-plans-r1/af-plans.json`
+- **AF 计划包**（16:18；17:00 来源换新）：AirFlare-App `codex/af-home-hub-r3` @cad2a39a `app/assets/data/af-local-plans.json` 原样（96 个计划，热身三档 af-warmup-t1 / af-warmup / af-warmup-t3 都在 plans，没有 pendingWarmupTiers；111,351 B，650c5621…） → `publish/af-plans-r1/af-plans.json`
   （`make_af_plans.py`；schema 1 / app af-plans / version af-plans-r1 / min_catalog_pack r2-v34 / voice_manifest = flare-plan-voice-r4），
   对象 `pack/r2-v1/plans/af-plans-r1/af-plans.json`；AF App 读自己的渠道指针 `pack/channels/af-plans/<渠道>.json`（现在 404 → 退回共享指针并丢掉 plans），
   本批新建 `pack/channels/af-plans/dev.json` = 新共享 dev 指针原样、只把 plans 换成 AF 描述（没有新键）。共享 dev 的 plans 仍是 flare-plans-r5。

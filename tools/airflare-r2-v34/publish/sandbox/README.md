@@ -9,7 +9,7 @@ flutter test 在 hark-sk 沙箱里起不来（引擎报错），所以上传前�
 2. `af34plans_sdk_check.dart`：SDK bc1055e8（= AirFlare-App 锁的版本）的 plan pack / plan voice / catalog channel 源码复制到临时包 `lib/v/`（同 r2-v33 的 plans33_sdk_check），
    `dart run bin/af34plans_sdk_check.dart <af-plans.json> <flare-plan-voice-r4 manifest> <pointer-preview-af.json> <pointer-preview.json>`：
    AF 指针 `PoseHubCatalogPointer.fromBytes` 通过、plans 描述 bytes / sha 对、App 的 `_isAfDescriptor` 认它（共享指针的 flare-plans-r5 不认）、
-   `PoseHubPlanSnapshot.fromBytes` → app af-plans / version af-plans-r1 / 94 个计划 / 口播 185 条 / pendingWarmupTiers 原样保留在 raw；
+   `PoseHubPlanSnapshot.fromBytes` → app af-plans / version af-plans-r1 / 96 个计划 / 口播 185 条 / 热身三档在 plans（af-warmup-t1:1 / af-warmup:2 / af-warmup-t3:3）、没有 pendingWarmupTiers；
    isCompatible：r2-v34@1.0.2 / 1.0.3 放行，r2-v33 任何版本拦住，SDK 1.0.1 拦住。
 3. `af34_preflight_test.dart` / `plans34_preflight_test.dart` / `afplans34_preflight_test.dart` 在沙箱只做 `dart analyze`（SDK 1.0.4 worktree：No issues found）。
 

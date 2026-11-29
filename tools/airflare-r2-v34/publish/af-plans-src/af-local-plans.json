@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Air Flare 本地计划初稿（draft-unreviewed）。kind=angle 的计划按 phaseKey 归属到 5 个阶段（start1/start2/loop1/loop2/loop3）；target 保留旧分相编号（1–8 循环角度，51–55 起步 S1–S5）供追溯。kind=muscle 的计划按肌群组织，不归属单一阶段（见 af-phase-muscles.json unassignedPlans）。缺口动作已从可执行项中省略。 kind=warmup（af-warmup，items[].section 区分拉伸/激活）与 kind=cooldown（af-cooldown-t1..t3，A 专项补强 + B 全身拉伸）为练前/练后计划，格式照 Flare flare-plans。",
+ "note": "Air Flare 本地计划初稿（draft-unreviewed）。kind=angle 的计划按 phaseKey 归属到 5 个阶段（start1/start2/loop1/loop2/loop3）；target 保留旧分相编号（1–8 循环角度，51–55 起步 S1–S5）供追溯。kind=muscle 的计划按肌群组织，不归属单一阶段（见 af-phase-muscles.json unassignedPlans）。缺口动作已从可执行项中省略。 kind=warmup（af-warmup-t1、af-warmup、af-warmup-t3 三档，items[].section 区分拉伸/激活）与 kind=cooldown（af-cooldown-t1..t3，A 专项补强 + B 全身拉伸）为练前/练后计划，格式照 Flare flare-plans。",
  "plans": [
   {
    "id": "af-angle-51-t1",
@@ -4351,8 +4351,111 @@
    ]
   },
   {
+   "id": "af-warmup-t1",
+   "kind": "warmup",
+   "tier": 1,
+   "estimatedMinutes": 12,
+   "items": [
+    {
+     "drill": "t-step-jack-arm-circles",
+     "sets": 1,
+     "restSeconds": 0,
+     "seconds": 90
+    },
+    {
+     "drill": "t-neck-wrist-finger-wakeup",
+     "sets": 1,
+     "restSeconds": 0,
+     "seconds": 45
+    },
+    {
+     "drill": "h-standing-forearm-rotation",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 8
+    },
+    {
+     "drill": "t-quadruped-wrist-shift",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 6
+    },
+    {
+     "drill": "forearms-A",
+     "sets": 1,
+     "restSeconds": 0,
+     "seconds": 40
+    },
+    {
+     "drill": "h-catcow-quad",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 6
+    },
+    {
+     "drill": "h-kneeling-thread-needle",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 3,
+     "perSide": true
+    },
+    {
+     "drill": "n-pelvis-circle",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 10
+    },
+    {
+     "drill": "h-quad-cars",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 3,
+     "perSide": true,
+     "movement": "bothCircleDirections"
+    },
+    {
+     "drill": "h-adductor-rock",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 5,
+     "perSide": true
+    },
+    {
+     "drill": "t-kneeling-scap-pushup",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 8,
+     "section": "activation"
+    },
+    {
+     "drill": "h-wall-palm-lift",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 6,
+     "section": "activation"
+    },
+    {
+     "drill": "w-clamshell",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 8,
+     "perSide": true,
+     "section": "activation"
+    },
+    {
+     "drill": "h-tabletop",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 6,
+     "holdSeconds": 1,
+     "section": "activation"
+    }
+   ]
+  },
+  {
    "id": "af-warmup",
    "kind": "warmup",
+   "tier": 2,
    "estimatedMinutes": 16,
    "items": [
     {
@@ -4486,6 +4589,160 @@
      "restSeconds": 0,
      "reps": 6,
      "holdSeconds": 1,
+     "section": "activation"
+    }
+   ]
+  },
+  {
+   "id": "af-warmup-t3",
+   "kind": "warmup",
+   "tier": 3,
+   "estimatedMinutes": 19,
+   "items": [
+    {
+     "drill": "t-step-jack-arm-circles",
+     "sets": 1,
+     "restSeconds": 0,
+     "seconds": 90
+    },
+    {
+     "drill": "t-neck-wrist-finger-wakeup",
+     "sets": 1,
+     "restSeconds": 0,
+     "seconds": 45
+    },
+    {
+     "drill": "h-standing-forearm-rotation",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 8
+    },
+    {
+     "drill": "t-quadruped-wrist-shift",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 8
+    },
+    {
+     "drill": "t-quadruped-wrist-circle",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 8
+    },
+    {
+     "drill": "t-quadruped-backhand-press",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 6
+    },
+    {
+     "drill": "forearms-A",
+     "sets": 1,
+     "restSeconds": 0,
+     "seconds": 60
+    },
+    {
+     "drill": "h-catcow-quad",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 6
+    },
+    {
+     "drill": "h-kneeling-thread-needle",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 4,
+     "perSide": true
+    },
+    {
+     "drill": "n-pelvis-circle",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 10
+    },
+    {
+     "drill": "h-quad-cars",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 3,
+     "perSide": true,
+     "movement": "bothCircleDirections"
+    },
+    {
+     "drill": "s-9090",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 4,
+     "perSide": true,
+     "movement": "alternatingHipSwitch"
+    },
+    {
+     "drill": "h-adductor-rock",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 5,
+     "perSide": true
+    },
+    {
+     "drill": "t-kneeling-scap-pushup",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 10,
+     "section": "activation"
+    },
+    {
+     "drill": "h-wall-palm-lift",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 10,
+     "section": "activation"
+    },
+    {
+     "drill": "rotator-cuff-A",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 5,
+     "perSide": true,
+     "section": "activation"
+    },
+    {
+     "drill": "h-9090-liftoff",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 5,
+     "perSide": true,
+     "holdSeconds": 1,
+     "section": "activation"
+    },
+    {
+     "drill": "t-side-lying-straight-leg-abduction",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 8,
+     "perSide": true,
+     "section": "activation"
+    },
+    {
+     "drill": "h-plank-side-step",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 6,
+     "perSide": true,
+     "section": "activation"
+    },
+    {
+     "drill": "h-tabletop-fingers-out",
+     "sets": 1,
+     "restSeconds": 0,
+     "reps": 8,
+     "holdSeconds": 1,
+     "section": "activation"
+    },
+    {
+     "drill": "t-planche-lean-hold",
+     "sets": 1,
+     "restSeconds": 0,
+     "seconds": 10,
      "section": "activation"
     }
    ]
@@ -5894,266 +6151,5 @@
     }
    ]
   }
- ],
- "pendingWarmupTiers": {
-  "note": "练前热身初/高档（af-warmup-t1 / af-warmup-t3），格式同 Flare general-warmup 并带 tier。当前 Dart 规定 kind=warmup 不得带 tier 且只能有一条，故暂不放入 plans；plans 中的 af-warmup 为中档。待 Win-AF 让热身支持分档后移入 plans。",
-  "plans": [
-   {
-    "id": "af-warmup-t1",
-    "kind": "warmup",
-    "tier": 1,
-    "estimatedMinutes": 12,
-    "items": [
-     {
-      "drill": "t-step-jack-arm-circles",
-      "sets": 1,
-      "restSeconds": 0,
-      "seconds": 90
-     },
-     {
-      "drill": "t-neck-wrist-finger-wakeup",
-      "sets": 1,
-      "restSeconds": 0,
-      "seconds": 45
-     },
-     {
-      "drill": "h-standing-forearm-rotation",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 8
-     },
-     {
-      "drill": "t-quadruped-wrist-shift",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 6
-     },
-     {
-      "drill": "forearms-A",
-      "sets": 1,
-      "restSeconds": 0,
-      "seconds": 40
-     },
-     {
-      "drill": "h-catcow-quad",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 6
-     },
-     {
-      "drill": "h-kneeling-thread-needle",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 3,
-      "perSide": true
-     },
-     {
-      "drill": "n-pelvis-circle",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 10
-     },
-     {
-      "drill": "h-quad-cars",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 3,
-      "perSide": true,
-      "movement": "bothCircleDirections"
-     },
-     {
-      "drill": "h-adductor-rock",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 5,
-      "perSide": true
-     },
-     {
-      "drill": "t-kneeling-scap-pushup",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 8,
-      "section": "activation"
-     },
-     {
-      "drill": "h-wall-palm-lift",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 6,
-      "section": "activation"
-     },
-     {
-      "drill": "w-clamshell",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 8,
-      "perSide": true,
-      "section": "activation"
-     },
-     {
-      "drill": "h-tabletop",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 6,
-      "holdSeconds": 1,
-      "section": "activation"
-     }
-    ]
-   },
-   {
-    "id": "af-warmup-t3",
-    "kind": "warmup",
-    "tier": 3,
-    "estimatedMinutes": 19,
-    "items": [
-     {
-      "drill": "t-step-jack-arm-circles",
-      "sets": 1,
-      "restSeconds": 0,
-      "seconds": 90
-     },
-     {
-      "drill": "t-neck-wrist-finger-wakeup",
-      "sets": 1,
-      "restSeconds": 0,
-      "seconds": 45
-     },
-     {
-      "drill": "h-standing-forearm-rotation",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 8
-     },
-     {
-      "drill": "t-quadruped-wrist-shift",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 8
-     },
-     {
-      "drill": "t-quadruped-wrist-circle",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 8
-     },
-     {
-      "drill": "t-quadruped-backhand-press",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 6
-     },
-     {
-      "drill": "forearms-A",
-      "sets": 1,
-      "restSeconds": 0,
-      "seconds": 60
-     },
-     {
-      "drill": "h-catcow-quad",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 6
-     },
-     {
-      "drill": "h-kneeling-thread-needle",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 4,
-      "perSide": true
-     },
-     {
-      "drill": "n-pelvis-circle",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 10
-     },
-     {
-      "drill": "h-quad-cars",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 3,
-      "perSide": true,
-      "movement": "bothCircleDirections"
-     },
-     {
-      "drill": "s-9090",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 4,
-      "perSide": true,
-      "movement": "alternatingHipSwitch"
-     },
-     {
-      "drill": "h-adductor-rock",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 5,
-      "perSide": true
-     },
-     {
-      "drill": "t-kneeling-scap-pushup",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 10,
-      "section": "activation"
-     },
-     {
-      "drill": "h-wall-palm-lift",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 10,
-      "section": "activation"
-     },
-     {
-      "drill": "rotator-cuff-A",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 5,
-      "perSide": true,
-      "section": "activation"
-     },
-     {
-      "drill": "h-9090-liftoff",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 5,
-      "perSide": true,
-      "holdSeconds": 1,
-      "section": "activation"
-     },
-     {
-      "drill": "t-side-lying-straight-leg-abduction",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 8,
-      "perSide": true,
-      "section": "activation"
-     },
-     {
-      "drill": "h-plank-side-step",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 6,
-      "perSide": true,
-      "section": "activation"
-     },
-     {
-      "drill": "h-tabletop-fingers-out",
-      "sets": 1,
-      "restSeconds": 0,
-      "reps": 8,
-      "holdSeconds": 1,
-      "section": "activation"
-     },
-     {
-      "drill": "t-planche-lean-hold",
-      "sets": 1,
-      "restSeconds": 0,
-      "seconds": 10,
-      "section": "activation"
-     }
-    ]
-   }
-  ]
- }
+ ]
 }

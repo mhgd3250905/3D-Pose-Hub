@@ -25,7 +25,8 @@ void main(List<String> a) {
   final pk = PoseHubPlanPack.fromBytes(plan);
   final s = PoseHubPlanSnapshot.fromBytes(plan, voice, minSdk: d.minSdk);
   out['snapshot'] = {'app': s.app, 'version': s.version, 'minCatalogPack': s.minCatalogPack, 'plans': pk.plans.length, 'versionMatchesDescriptor': pk.version == d.version,
-    'byteLength': pk.byteLength == d.bytes, 'voiceFiles': s.voiceManifest.files.length, 'pendingWarmupTiersKept': (pk.raw['pendingWarmupTiers'] as Map?)?.containsKey('plans')};
+    'byteLength': pk.byteLength == d.bytes, 'voiceFiles': s.voiceManifest.files.length, 'pendingWarmupTiers': pk.raw.containsKey('pendingWarmupTiers'),
+    'warmupTiers': [for (final p in pk.plans) if ((p as Map)['kind'] == 'warmup') '${p['id']}:${p['tier']}']};
   out['compat'] = {
     for (final c in ['r2-v33', 'r2-v34', 'r2-v35'])
       for (final v in ['1.0.1', '1.0.2', '1.0.3']) '$c@$v': s.isCompatible(catalogPack: c, sdkVersion: v)

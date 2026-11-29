@@ -1,5 +1,5 @@
 // AF 渠道（pack/channels/af-plans/<渠道>.json）+ AF 计划包 af-plans-r1 在 r2-v34 上的 SDK 预检，只跑 SDK 1.0.4（bc1055e8 = AirFlare-App 锁的版本）。
-// AirFlare-App（qua/af-content-r2 @42bc4596）读法：PoseHubCatalogUpdateConfig(channel, channelBaseUri: 'https://media.uuugk.win/pack/channels/af-plans/')
+// AirFlare-App（qua/af-content-r2 @42bc4596；计划来源 codex/af-home-hub-r3 @cad2a39）读法：PoseHubCatalogUpdateConfig(channel, channelBaseUri: 'https://media.uuugk.win/pack/channels/af-plans/')
 // → 指针 plans 是 AF 描述（version 以 af-plans- 开头、url 文件名 af-plans.json）就原样交给 SDK → planSnapshotFor('af-plans', catalogPack: <当前目录>)
 // → Catalog.readSnapshotPlans（snapshot.app 必须是 af-plans）。本测试走同一个 PoseHubCatalogUpdater：
 //   本地（上传前；fake http 读本地文件，线上指针不读不写）：
@@ -7,8 +7,8 @@
 //   线上（写 pack/channels/af-plans/dev.json 之后；真实网络只读）：
 //     AF34_MODE=online AF34_CHANNEL=dev AF34_BASE_DIR=<…/base-r2-v33> flutter test test/afplans34_preflight_test.dart
 // 核：outcome updated、events 有 plans.updated、pack r2-v34、指针 plans = af-plans-r1；快照 app af-plans / version af-plans-r1 / sha = 指针 / min_catalog_pack r2-v34 /
-// 94 个计划、必需的 af-warmup + af-cooldown-t1..t3 + 5 个新肌群 × 3 档都在、所有 drill / trainingDrill / secondaryStretchDrill 都在 r2-v34 AI catalog、
-// pendingWarmupTiers 原样（af-warmup-t1 / t3）、口播清单 185 条；r2-v33 目录不会选中它；phaseCovers 5 个 + onboardingFigure 文件可读且 SHA 对。
+// 96 个计划、必需的 af-warmup-t1 / af-warmup / af-warmup-t3 + af-cooldown-t1..t3 + 5 个新肌群 × 3 档都在、所有 drill / trainingDrill / secondaryStretchDrill 都在 r2-v34 AI catalog、
+// 热身三档在 plans 里（kind warmup，tier 1/2/3 依次 af-warmup-t1 / af-warmup / af-warmup-t3）、没有 pendingWarmupTiers、口播清单 185 条；r2-v33 目录不会选中它；phaseCovers 5 个 + onboardingFigure 文件可读且 SHA 对。
 // 结果打印一行：AFPLANS34_PREFLIGHT {json}；不通过时测试失败。
 import 'dart:convert';
 import 'dart:io';
@@ -21,7 +21,7 @@ import 'package:ugk_trainer_runtime/ugk_trainer_runtime.dart';
 const _afBase = 'https://media.uuugk.win/pack/channels/af-plans/';
 const _afId = 'breaking-airflare';
 final _required = [
-  'af-warmup', 'af-cooldown-t1', 'af-cooldown-t2', 'af-cooldown-t3',
+  'af-warmup-t1', 'af-warmup', 'af-warmup-t3', 'af-cooldown-t1', 'af-cooldown-t2', 'af-cooldown-t3',
   for (final g in ['rotator-cuff', 'chest', 'lats', 'quadriceps', 'hamstrings']) for (final t in [1, 2, 3]) 'af-muscle-$g-t$t',
 ];
 
@@ -145,7 +145,7 @@ void main() {
         final ids = plans.map((x) => x['id'] as String).toList();
         result['planCount'] = plans.length;
         result['requiredPlansMissing'] = [for (final r in _required) if (!ids.contains(r)) r];
-        if (plans.length != 94 || (result['requiredPlansMissing'] as List).isNotEmpty) p('计划 ${plans.length} 个，缺 ${result['requiredPlansMissing']}');
+        if (plans.length != 96 || (result['requiredPlansMissing'] as List).isNotEmpty) p('计划 ${plans.length} 个，缺 ${result['requiredPlansMissing']}');
         final unknown = <String>[];
         for (final pl in plans) {
           for (final it in [...(pl['items'] as List), ...((pl['strengtheningItems'] as List?) ?? const [])]) {
@@ -159,6 +159,10 @@ void main() {
         if (unknown.isNotEmpty) p('af-plans drill 不在 AI catalog：$unknown');
         final pend = snap.planPack.raw['pendingWarmupTiers'];
         result['pendingWarmupTiers'] = pend is Map ? [for (final x in (pend['plans'] as List)) (x as Map)['id']] : null;
+        if (pend != null) p('还带 pendingWarmupTiers（cad2a39 已移进 plans）');
+        final warm = [for (final pl in plans) if (pl['kind'] == 'warmup') '${pl['id']}:${pl['tier']}'];
+        result['warmupTiers'] = warm;
+        if (warm.join(',') != 'af-warmup-t1:1,af-warmup:2,af-warmup-t3:3') p('热身三档 $warm');
         if (snap.voiceManifest.files.length != 185) p('voice manifest ${snap.voiceManifest.files.length} 条 ≠ 185');
       }
       // phaseCovers / onboardingFigure（AirFlare-App 读 raw['motionTrack']）

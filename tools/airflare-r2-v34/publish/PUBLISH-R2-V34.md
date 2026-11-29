@@ -17,7 +17,7 @@
 | 换的动作 | `breaking-airflare`：`files` 换 `media/breaking-airflare/r2-v34/` 新成片（定稿身体）；`motionTrack` 只加 `phaseCovers`（键 "122" "178" "348" "368" "426"）与 `onboardingFigure`；轨道 / 标记 / 分段 / sourceRevision 不变（轨道仍是 r2-v33 对象 `pack/r2-v1/media/breaking-airflare/r2-v33/breaking-airflare.track.json`，**不重传**） |
 | 线上基线 | `pack/r2-v33/catalog.json` 6,303,427 B，SHA `7e494348e4137f2a61f895bf4fa63c74ed0ffc12ede54b3ec41c49025192609f`；`catalog/catalog.json` 389,838 B `562bdf67…`（= 本分支 `base-r2-v33/`）；plans `flare-plans-r5` 40,530 B `319e497a…`、口播清单 `flare-plan-voice-r4` 191,599 B `4d237b25…`（= `base-plans-r5/`） |
 | 指针（2026-11-29 16:02 hark-sk 读，= `live-before/`） | dev = r2-v33 + flare-plans-r5，`96391b177fd946073d25071780aa719d72813dd52393068a31af3f63ba3e091e`；beta / stable = r2-v32 + flare-plans-r5，`ed8e644378593185718e94602f70bcff128fb9785070358bb013711eccd6bfbd`；`pack/channels/af-plans/dev.json` **404**；`pack/r2-v34`、`pack/r2-v35`、`pack/r2-v1/plans/af-plans-r1/af-plans.json` 都 404。**本卡结束时必须还是这样**（除本卡上传的 14 个对象） |
-| AF 计划包 | `af-plans-r1`：仓库 `tools/airflare-r2-v34/publish/af-plans-r1/af-plans.json` 111,894 B，SHA `48fc1e715dd3f300315a47f69679e55576471cdc8a924b70473f7b9235494a52`（= AirFlare-App PR #5 `qua/af-content-r2` @`42bc4596` 的 `af-local-plans.json` 原样 + SDK 头；94 个计划 + `pendingWarmupTiers`），上传到 `pack/r2-v1/plans/af-plans-r1/af-plans.json`；build 复制到 `$P\af-plans\af-plans-r1\af-plans.json` |
+| AF 计划包 | `af-plans-r1`：仓库 `tools/airflare-r2-v34/publish/af-plans-r1/af-plans.json` 111,351 B，SHA `650c5621c9764f7848498d1da85298b17d870801b05398d4bdaee3081928e4ae`（= AirFlare-App `codex/af-home-hub-r3` @`cad2a39a` 的 `af-local-plans.json` 原样 + SDK 头；96 个计划，热身三档 af-warmup-t1 / af-warmup / af-warmup-t3 都在 plans 里，没有 `pendingWarmupTiers`），上传到 `pack/r2-v1/plans/af-plans-r1/af-plans.json`；build 复制到 `$P\af-plans\af-plans-r1\af-plans.json` |
 | SDK 预检 | 目录六版：0.8.0 `036b5fcdc8bbe3e7ed13e629accf2287c3004ad8`；1.0.1 `85b57fda632f1f25eb94514d44e00e214cf9f7f5`；1.0.2 `e23f3ba0eee763fa5fd00ac4b27ca177480a7d1b`；1.0.3 `5570c93b1fd1573f59a18611ae2ffee3b482e860`；1.0.3-detail `e43d38323f35d9b3b70d741a922a711e9ecba78e`；1.0.4 `bc1055e8ef179110f014113dacee63657f9e0bc6`。Flare plans 四版：1.0.2 起。AF 计划包：只 1.0.4（= AirFlare-App 锁的 SDK） |
 
 新对象键只追加，**共 14 个**：成片 3 + 静帧 6（`pack/r2-v1/media/breaking-airflare/r2-v34/`）+ AF 计划包 1（`pack/r2-v1/plans/af-plans-r1/af-plans.json`）+ 目录 `pack/r2-v34/` 4 个（`catalog.json`、`catalog/catalog.json`、`report.json`、`media-receipts.json`）。
@@ -55,13 +55,14 @@ git merge-base --is-ancestor 1d689bdc08c0a25b7baa1d9f4e918485f5351269 HEAD; echo
 $C = git rev-parse HEAD
 New-Item -ItemType Directory -Force $W | Out-Null
 python tools/airflare-r2-v34/publish/test_publish.py                     # 最后一行 {"passed": N, "total": N, "failed": []}，N 见派卡消息；退出码 0
-python tools/airflare-r2-v34/publish/make_af_plans.py --check            # "ok": true、sha256 48fc1e715dd3…
+python tools/airflare-r2-v34/publish/make_af_plans.py --check            # "ok": true、sha256 650c5621c976…
 python tools/airflare-r2-v34/publish/render_check.py $R                  # 退出码 0，"ok": true（同 RENDER 卡 C 步）
 python tools/airflare-r2-v34/publish/verify_r2_v34.py snapshot "$W\channels-before.json"
 ```
 - snapshot 最后一行必须 `"ok": true`、`packs` = dev `r2-v33` / beta `r2-v32` / stable `r2-v32`、`plans` 都 `flare-plans-r5`、`r2v34Status` 404、`r2v35Status` 404、`afPointerStatus` 404、`afPlansStatus` 404、
   `r2v33Catalog` = 200 / 6303427 / `7e494348e413`、`plansR5` 200、`planVoiceR4` 200。它把三个指针原文存进 `$W\channels-before.json`（G 步核对用，存了就不要动它）。不是 `"ok": true`：停下回报。
 - `$P` 不应已存在（中断后续跑例外）；已存在就停下回报。F 盘剩余不少于 2 GB。
+- 渲染在 `82691983` 出的 `$R` 照用：本卡只按内容核成片 / 静帧（render_check、build），不比渲染时的 HEAD；渲染依赖与 82691983 一字不差，渲染脚本只修了最后一行报告的 `${pdir}`（渲染全部完成后才报 ReferenceError、退出码 1，成片 / 静帧 / QA 推送不受影响），test_publish「render @82691983 accepted」一项核这一点。
 
 回报：`git log --oneline -1` 原文、merge-base 退出码、test_publish / make_af_plans / render_check / snapshot 最后一行、F 盘剩余 GB。
 
@@ -88,11 +89,11 @@ Test-Path "$P\channels"; Test-Path "$P\plans"    # 都必须 False
 ```
 - build 退出码 0，最后一行 `"ok": true`、`problemCount` 0、`uploadFiles` 14、`mediaFiles` 3、`stillFiles` 6、`afPlansFiles` 1、`trackFiles` 0、`replaced` 1、`untouched` 299、
   `rhythm` = `{"frames": 330, "durationSeconds": 11.0, "coverFrame": 184}`、`track.kept` true、`phaseCovers` 键 = "122" "178" "348" "368" "426"、
-  `afPlans` = `{"objectKey": "pack/r2-v1/plans/af-plans-r1/af-plans.json", "bytes": 111894, "sha256": "48fc1e71…", "plans": 94}`、`plans.version` flare-plans-r5、`semantic.sha256` `562bdf67…`。
+  `afPlans` = `{"objectKey": "pack/r2-v1/plans/af-plans-r1/af-plans.json", "bytes": 111351, "sha256": "650c5621…", "plans": 96}`、`plans.version` flare-plans-r5、`semantic.sha256` `562bdf67…`。
   它核：母帧 / 静帧清单记的身体 = 定稿身体 6 个文件 SHA、AF r2-v34 渲染页、裆部两层逐帧生效、封面 184；静帧 6 个尺寸 900×1000 透明、SHA = 清单、帧号 = 分段 coverFrame；
-  299 个动作逐字节不变、AF 只改允许字段、motionTrack 除 phaseCovers / onboardingFigure 外与 r2-v33 一字不差；af-plans = PR #5 源文件重新生成的字节、188 个 drill 都在 r2-v34 AI catalog。
+  299 个动作逐字节不变、AF 只改允许字段、motionTrack 除 phaseCovers / onboardingFigure 外与 r2-v33 一字不差；af-plans = AirFlare-App cad2a39 源文件重新生成的字节、引用的 drill 都在 r2-v34 AI catalog。
   不是 0：停下，回报 build 输出原文（前 50 行）和 `$P\report.json` 里 `problems`。
-- 第一个 Get-FileHash = build 最后一行 `catalog.sha256`、字节数 = `catalog.bytes`（约 6.31 MB）；第二个 = `562bdf67747c37f0f3c77ee3c7d8974e542b417838f7bab1d8d012e11add975a` / 389838；第三个 = `48fc1e715dd3f300315a47f69679e55576471cdc8a924b70473f7b9235494a52`。
+- 第一个 Get-FileHash = build 最后一行 `catalog.sha256`、字节数 = `catalog.bytes`（约 6.31 MB）；第二个 = `562bdf67747c37f0f3c77ee3c7d8974e542b417838f7bab1d8d012e11add975a` / 389838；第三个 = `650c5621c9764f7848498d1da85298b17d870801b05398d4bdaee3081928e4ae`。
 - verify local 退出码 0（`checked` 10 = 3 成片 + 6 静帧 + 1 AF 计划包）；verify absent 退出码 0（`checked` 14）。不是 0：停下回报最后一行 JSON，不上传。
 
 回报：build 最后一行 JSON；两个 verify 的最后一行 JSON；三组 Get-FileHash 值与字节数。
@@ -137,7 +138,7 @@ cd $H
 - 四个 `PLANS34_PREFLIGHT` 行（1.0.2 起）：`outcome` updated、`events` 含 `plans.updated`、`pointerPlans` / `plansVersion` flare-plans-r5、`plansSha256` 319e497a…、`minCatalogPack` r2-v31、`warmupItems` 25、
   `unknownDrills` []、`voiceFiles` 185、`newVoiceMissing` []、`fixCueMatchesCatalog` true、`problems` []（与 r2-v33 相同判定）。
 - 一个 `AFPLANS34_PREFLIGHT` 行（1.0.4）：`channelBase` `https://media.uuugk.win/pack/channels/af-plans/`、`outcome` updated、`events` 含 `plans.updated`、`pack` r2-v34、`pointerPlans` / `plansVersion` af-plans-r1、
-  `plansApp` af-plans、`plansSha256` 48fc1e71…、`minCatalogPack` r2-v34、`planCount` 94、`requiredPlansMissing` []、`unknownDrills` []、`pendingWarmupTiers` ["af-warmup-t1","af-warmup-t3"]、`voiceFiles` 185、
+  `plansApp` af-plans、`plansSha256` 650c5621…、`minCatalogPack` r2-v34、`planCount` 96、`requiredPlansMissing` []、`unknownDrills` []、`pendingWarmupTiers` null、`warmupTiers` ["af-warmup-t1:1","af-warmup:2","af-warmup-t3:3"]、`voiceFiles` 185、
   `olderCatalogBlocked` true、`phaseCoverFilesOk` 5、`onboardingFileOk` true、`problems` []。
 任一不通过：停下，原样回报那一整行和报错，**不上传**（临时 worktree 先留着，等指示）。
 

@@ -435,14 +435,14 @@ def main():
                 if d == AF: problems.append(f"plans {p['id']} 引用了 {AF}（本批不该影响计划）")
                 if d not in cat_ids: problems.append(f"plans {p['id']} 的 {k} {d} 不在 {PACK} 目录")
                 elif d not in ai_ids: problems.append(f"plans {p['id']} 的 {k} {d} 在 {PACK} 里不是训练说明完整")
-    # ---- AF 计划包 af-plans-r1（hark-mhgd 16:18）：提交的字节 = 由 PR #5 源文件重新生成；drill 都在 r2-v34 AI catalog；SDK 必需字段
+    # ---- AF 计划包 af-plans-r1（hark-mhgd 16:18 / 17:00）：提交的字节 = 由 AirFlare-App cad2a39 源文件重新生成；drill 都在 r2-v34 AI catalog；SDK 必需字段
     afb = blob(AF_PLANS_FILE)
     afgen, afsrc = AFP.build()
-    if afb != afgen: problems.append("af-plans-r1/af-plans.json ≠ make_af_plans.py 由 PR #5 源文件生成的字节（被手改过？）")
+    if afb != afgen: problems.append("af-plans-r1/af-plans.json ≠ make_af_plans.py 由 cad2a39 源文件生成的字节（被手改过？）")
     afj = json.loads(afb)
     if (afj.get("schema"), afj.get("app"), afj.get("version"), afj.get("min_catalog_pack")) != (1, AFP.APP, AFP.VERSION, PACK): problems.append("af-plans schema / app / version / min_catalog_pack 不对")
     if afj.get("voice_manifest") != {"url": f"https://media.uuugk.win/pack/r2-v1/plan-voice/flare-plan-voice-r4/manifest.json", "bytes": len(pvb), "sha256": PV_SHA}: problems.append("af-plans voice_manifest 不是 flare-plan-voice-r4")
-    if afj.get("plans") != afsrc["plans"] or afj.get("pendingWarmupTiers") != afsrc["pendingWarmupTiers"] or afj.get("note") != afsrc["note"]: problems.append("af-plans 内容不是 PR #5 原样")
+    if afj.get("plans") != afsrc["plans"] or afj.get("note") != afsrc["note"] or "pendingWarmupTiers" in afj: problems.append("af-plans 内容不是 cad2a39 原样（或还带 pendingWarmupTiers）")
     af_refs = set()
     for p in afj["plans"]:
         for it in p.get("items", []) + p.get("strengtheningItems", []):
@@ -454,10 +454,12 @@ def main():
     for p in afj["plans"]: kinds[p["kind"]] = kinds.get(p["kind"], 0) + 1
     af_ids = [p["id"] for p in afj["plans"]]
     if len(af_ids) != len(set(af_ids)): problems.append("af-plans 计划 id 重复")
-    need = {"af-warmup", "af-cooldown-t1", "af-cooldown-t2", "af-cooldown-t3"} | {f"af-muscle-{g}-t{t}" for g in ("rotator-cuff", "chest", "lats", "quadriceps", "hamstrings") for t in (1, 2, 3)}
+    need = {"af-warmup-t1", "af-warmup", "af-warmup-t3", "af-cooldown-t1", "af-cooldown-t2", "af-cooldown-t3"} | {f"af-muscle-{g}-t{t}" for g in ("rotator-cuff", "chest", "lats", "quadriceps", "hamstrings") for t in (1, 2, 3)}
     if not need <= set(af_ids): problems.append(f"af-plans 缺 {sorted(need - set(af_ids))}")
+    warm = [f"{p['id']}:{p.get('tier')}" for p in afj["plans"] if p["kind"] == "warmup"]
+    if warm != ["af-warmup-t1:1", "af-warmup:2", "af-warmup-t3:3"]: problems.append(f"af-plans 热身三档 {warm} ≠ af-warmup-t1:1 / af-warmup:2 / af-warmup-t3:3")
     af_sum = {"version": AFP.VERSION, "app": AFP.APP, "objectKey": AFP.OBJECT_KEY, "url": AFP.URL, "bytes": len(afb), "sha256": sha(afb), "minCatalogPack": PACK,
-              "minSdk": AF_PLANS_MIN_SDK, "plans": len(af_ids), "kinds": kinds, "drills": len(af_refs), "pendingWarmupTiers": [p["id"] for p in afj["pendingWarmupTiers"]["plans"]],
+              "minSdk": AF_PLANS_MIN_SDK, "plans": len(af_ids), "kinds": kinds, "drills": len(af_refs), "warmupTiers": warm,
               "source": afj["source"], "pointer": "pack/channels/af-plans/dev.json"}
     plans_sum = {"version": PLANS_VERSION, "kept": True, "bytes": len(pb), "sha256": PLANS_SHA, "minCatalogPack": pj.get("min_catalog_pack"),
                  "compare": {"rule": "SDK comparePoseHubPacks r(\\d+)-v(\\d+) 数字比较", f"{PACK} vs {pj.get('min_catalog_pack')}": order},
@@ -497,7 +499,7 @@ def main():
         open(os.path.join(a.out, "report.json"), "wb").write(dump(report))
         print(json.dumps({"ok": not problems, "draft": True, "actions": len(cat["actions"]), "replaced": stat["replaced"], "untouched": stat["untouched"],
                           "catalogDraftBytes": len(cb), "stills": "ready" if sgot else "pending", "plans": {k: plans_sum[k] for k in ("version", "kept", "sha256")},
-                          "afPlans": {k: af_sum[k] for k in ("version", "bytes", "sha256", "plans", "drills")},
+                          "afPlans": {k: af_sum[k] for k in ("version", "bytes", "sha256", "plans", "drills", "warmupTiers")},
                           "problems": problems[:30], "problemCount": len(problems)}, ensure_ascii=False))
         sys.exit(1 if problems else 0)
     report["problemCount"] = len(problems)
