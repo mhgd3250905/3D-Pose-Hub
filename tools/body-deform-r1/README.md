@@ -1,6 +1,18 @@
 # 教练人体关节变形体检
 
-[第五轮体积、逐帧误差与 Redmi 对照](round5/RESULTS.md) · [播放轻量掌根版](af-player.html?model=compact) · [SDK / App 接入清单](round5/integration.md)
+## 当前 AF 开发接入
+
+Air Flare 的新开发使用 **`af-dev-r6-r1`**。包内含 r5 掌根与裤装形变、r6 外观、661 帧教学全轨和 248 帧首页闭环。AF 原生场景已有 r5 播放器，可在其上安装 r6 外观，继续使用原有的小数帧和飞渡混合。[r6 接入指南](af-dev-r6-r1/integration.md) · [r6 包清单](af-dev-r6-r1/manifest.json) · [AF 桌面宿主验证](af-dev-r6-r1/qa/af-host-result.json)
+
+**`af-dev-r5-r1` 是固定兼容对照。** 核对旧宿主、资源指纹及降级到 r5 的行为时，使用同版 r5 包和清单。[r5 包清单](af-dev-r5-r1/manifest.json) · [r5 接入记录](af-dev-r5-r1/integration.md)
+
+## 历史候选与测量范围
+
+第六轮验证了 candidate-r6 的外观与几何。Redmi Chrome 实测的帧间隔 P95 略高于 r5，未达到当轮的严格性能条件。AF 开发接入进度与手机 WebView 待验项见[版本台账](../../docs/version-ledger.md#af-dev)。[第六轮候选结果](round6/RESULTS.md) · [Redmi 测量回执](round6/evidence/redmi-presentation.json)
+
+### 第一至五轮回放与对照
+
+[第五轮体积、逐帧误差与 Redmi 对照](round5/RESULTS.md) · [播放轻量掌根版](af-player.html?model=compact) · [第五轮 SDK / App 接入方案存档](round5/integration.md)
 
 [第四轮 Redmi 实时性能与烘焙结果](round4/RESULTS.md) · [播放烘焙 AF 全片](af-player.html?model=baked) · [查看桌式 f42 掌根](index.html?set=holdout&model=palm&action=h-tabletop&frame=42)
 
@@ -20,7 +32,7 @@
 
 [全库选帧与接地测量](motion-notes.md) · [Blender 生成和实时成本](candidate-notes.md) · [体检算法与复现](evidence/README.md)
 
-## 本地打开三维预览
+## 本地打开历史三维预览
 
 在仓库根目录运行以下命令。预览支持在 42 个姿态上切换模型、转动镜头和缩放。服务仅监听本机，打开 [本地预览](http://127.0.0.1:8943/) 即可。
 
@@ -30,7 +42,7 @@ node tools/body-deform-r1/verify-reference.mjs
 python tools/body-deform-r1/serve.py
 ```
 
-## 对新候选重复体检
+## 复用第一轮工具体检新候选
 
 本次使用 Node 24、Three.js r170 和 Python 3.14。Python 体检依赖可用 `python -m pip install numpy scipy numba Pillow` 安装。截图使用 Playwright 和 Chrome。已提交的 42 个姿态可独立执行几何测量。只在需要重新从全库选帧时使用生产档案。
 
@@ -60,7 +72,7 @@ node "$toolDir/motion-contact.mjs" "$qaDir/contact.json"
 python "$toolDir/motion.py" --catalog F:/PoseHub-v3/app-pack/r2-v34/catalog.json --runs F:/PoseHub-v3/runs --out "$qaDir/selection"
 ```
 
-## 固定来源与边界
+## 第一轮体检的固定来源与测量范围
 
 身体、r7、v3.1、toon-r5 从 Pose-Hub 提交 `758cacf7a397b01a3d06b62b377e505b86f1b5e8` 的 `tools/airflare-r2-v34/page/` 逐字节提取，发型来自仓库的 `tools/v5/runtime/model/`。五份 SHA-256 由 `verify-reference.mjs` 核对。[生产来源记录](https://github.com/mhgd3250905/3D-Pose-Hub/blob/758cacf7a397b01a3d06b62b377e505b86f1b5e8/tools/airflare-r2-v34/page/SOURCE.md)
 

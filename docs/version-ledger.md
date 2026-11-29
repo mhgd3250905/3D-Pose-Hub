@@ -1,5 +1,20 @@
 # Pose-Hub 版本对齐台账
 
+<a id="af-dev"></a>
+
+## 2026-11-29 · AF 实时人体开发包
+
+`breaking-airflare` 的开发接入选用 **`af-dev-r6-r1`**。当晚已在飞书原话题向 hark-mhgd 交付 ZIP。此条记录功能分支交付；AF 手机 WebView 仍待接入验收，本次交付没有发布 App、上传 R2 或切换频道。
+
+| 查什么 | 固定版本与证据 |
+| --- | --- |
+| 从哪一版接入 | Pose-Hub 分支 `codex/body-deform-r1`，外观源码 `8fe59d660404e5eff05f1ab649bdb7fc4ba0dbad`，包交付提交 [`be1f8fa4660c8c44156dbbe66f711f6bf7ab14b6`](https://github.com/mhgd3250905/3D-Pose-Hub/commit/be1f8fa4660c8c44156dbbe66f711f6bf7ab14b6)。AF 端接入说明对应 `codex/af-body-r5@8835a619`。[接入说明](../tools/body-deform-r1/af-dev-r6-r1/integration.md) |
+| 如何验包 | [固定提交的 manifest](https://raw.githubusercontent.com/mhgd3250905/3D-Pose-Hub/be1f8fa4660c8c44156dbbe66f711f6bf7ab14b6/tools/body-deform-r1/af-dev-r6-r1/manifest.json) 逐项列出 36 个载荷。加上清单和校验表，ZIP 共 38 项、4,209,067 字节，SHA-256 为 `5482efbf9161f5c028a7d21ca8546190de071569a596da901a6ca474450ea218`。[ZIP 回执](../tools/body-deform-r1/af-dev-r6-r1/qa/zip-receipt.json) |
+| 与 r5 的关系 | 身体、发型、661 帧正片与 248 帧首页循环的原轨和辅助骨轨均逐字节复用。r6 增加外观表，随包提供解码器和更新的加载模块。`af-dev-r5-r1` 保留供已有接入复现。[r5 清单](../tools/body-deform-r1/af-dev-r5-r1/manifest.json) · [r6 描述符](../tools/body-deform-r1/af-dev-r6-r1/af-r6-deformation.json) |
+| 已验证到哪一步 | 桌面 Chrome 绘制 926 次，22 根主骨和 64 根辅助骨的矩阵全部一致。925 次与冻结 r6 逐像素相同，正片第 44 帧有 1 个重叠描边像素不同。AF 固定场景另测 8 个样本，覆盖循环接缝、训练过渡和卸载还原。AF 锁定的 SDK 可读新清单样例，原有 300 个动作解析通过。[浏览器回执](../tools/body-deform-r1/af-dev-r6-r1/qa/browser-evidence.json) · [AF 宿主回执](../tools/body-deform-r1/af-dev-r6-r1/qa/af-host-result.json) · [SDK 回执](../tools/body-deform-r1/af-dev-r6-r1/qa/sdk-compat.json) |
+
+第六轮 Redmi Chrome 同场实测帧间隔 P95 为 r5 16.760384 ms、r6 16.761846 ms，r6 高出 0.001462 ms，原定严格性能条件仍未通过。包清单将 `pack/r2-v1/media/breaking-airflare/r2-v37/af-dev-r6-r1/` 标为建议前缀（`proposal-only`）。[第六轮测量记录](../tools/body-deform-r1/round6/RESULTS.md)
+
 ## 2026-11-22 阶段保存 milestone-2026-11-thomas
 
 开哥 2026-11-22 22:14 批准阶段保存方案，23:40 确认 Hip 安卓 1.2.1+78 真机验收通过。四仓统一打轻量 tag `milestone-2026-11-thomas`，固定本阶段（托马斯补充、旧动作修复 r1、Flare 2.0 新动作、SDK 1.0.2、两 App 对齐）各仓版本。
@@ -11,7 +26,7 @@
 | 3D-Body（Flare 安卓） | `master` `0fdfce5fc056b0cbd1fd93bfb3601f3e62ed39bb`（PR #141） | `app-v1.0.15-build2096` | 1.0.15，versionCode 2096，锁 SDK 1.0.2；开哥真机验收通过（22:09） |
 | HipLab（安卓） | `main` `9357246bd877625654f7a9f5bde125ee36e708f5`（PR #41，源 `1c54e9d6`） | `v1.2.1+78` | 1.2.1+78，versionCode 2078，锁 SDK 1.0.2；全量 704 过 / 0 失败 / 69 跳过；开哥真机验收通过（23:40） |
 
-### 线上素材指针
+### 11 月 22 日的线上素材指针快照
 
 dev、beta、stable 三渠道均指向 r2-v23（dev 16:10、beta 18:36、stable 18:52 切换），pack 提交 sha `607fe216…`。回滚文件位于渲染机 `F:\PoseHub-v3\work\legacy-fix-r2-v23-upload\`（`pointer-rollback.json`、`beta-rollback.json`、`stable-rollback.json`，stable 原为 r2-v18）。
 

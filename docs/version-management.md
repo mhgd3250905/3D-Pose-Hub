@@ -1,6 +1,6 @@
 # Pose-Hub 版本管理
 
-版本号必须带上所属对象。AI 目录、动作规格修订、人物模型和媒体发布分别管理；本页规定记录方式，实际版本与接入状态集中在[版本对齐台账](version-ledger.md)。
+版本号必须带上所属对象。AI 目录、动作规格、人物模型、实时接入包和公开成片分别管理。各版本的交付状态和接入证据集中在[版本对齐台账](version-ledger.md)。
 
 ## 事实源与版本对象
 
@@ -11,6 +11,7 @@
 | 动作规格 | `drill-anim/specs/`，源哈希由 `drill-anim/verify.mjs` 与候选表固定 | `<id>-r2.js`、`-r3.js` 等修订文件及 LF SHA-256 | 原版不覆盖；[spec 总表](drill-catalog.md)含历史修订，文件数不等于稳定动作数 |
 | 人物模型 | [当前生产配置](../drill-anim/models/current-production.json)、[v2plus 清单](../drill-anim/models/training-human-v2plus.json)；[v2 冻结清单](../drill-anim/models/training-human-v2.json)保留 | 生产配方、profile id、模型 `version`、各固定源 SHA-256 | 改固定源须建新模型版本；配方只影响新任务，旧批次按其原 manifest 续作 |
 | 独立动作模型修订 | 新修订目录的 `manifest.json`、限定的 spec / loader 及候选登记表 | 各自的 profile、`version`、固定源 SHA-256 和 `scope` | 仅用于明确列出的动作；保留失败版与旧版，不自动升级全局生产配方；用户确认范围另由台账引用原确认记录 |
+| AF 实时人体接入包 | [AF 工具入口](../tools/body-deform-r1/README.md)所列版本目录中的 `manifest.json`、形变描述符及 `qa/zip-receipt.json` | 包 ID、外观源码提交、包交付提交、ZIP SHA-256 | 按描述符取模型、外观和两套动作轨。开发包交付、AF 手机 WebView 验收、R2 上传及频道切换分别凭各自回执登记。 |
 | App 媒体 ZIP | [media/manifest.json](../media/manifest.json)、`media/releases/<版本>.md` | 独立媒体版本、ZIP SHA-256 | `published` 条目及 ZIP 固定，内容变化另发版本 |
 | 制作素材云端归档 | [同步规则](material-cloud-sync.md) | 动作 id、变体与内容指纹 | 不是 App 发布版本；上传校验与制作 QA 分开记录，后续同步由用户请求触发 |
 
@@ -39,7 +40,7 @@ PR15 的 native-r3 手部及握持、过头臂屈伸、脚背拉伸、低位穿�
 - 合入提交：经审核、用户同意后进入 main 的完整 SHA。
 - 发布引用：实际建立的目录 tag 或固定提交；未建立 tag 时明确记为“未打 tag”，不能把合入写成已发布或已接入。
 
-目录发布 tag 如另行安排，应使用与媒体、模型可区分的名称，并把确切 tag、内容 SHA 和消费端兼容性登记到台账；本次收束只提交文档，不创建 tag 或发布包。
+创建目录发布 tag 时，名称应能与媒体和模型区分，并在台账登记 tag、内容提交和消费端兼容性。
 
 ## 更新与验收
 

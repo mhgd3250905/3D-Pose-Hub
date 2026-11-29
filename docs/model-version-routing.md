@@ -25,7 +25,8 @@ node tools/model-version.mjs --recipe catalog/production/remaining219-r1/recipes
 | 人体及骨架兼容 | `tools/action-package-v3/models.json`、recipe 的 `model`、对应 loader 和 manifest |
 | 场景手型 | recipe 的 `hands`，经生产 adapter 选择 native 或固定握持与腕部组合 |
 | 动作修订 | recipe 的 `spec` 与 `specSha256Lf` |
-| 人体外观 | 已确认底座走 `current-approved-look.json`，五皮肤修复走 `current-skin-coverage.json`，各自按上方入口核验 |
+| 通用动作配方的人体外观 | 已确认底座走 `current-approved-look.json`，五皮肤修复走 `current-skin-coverage.json`，各自按上方入口核验 |
+| AF dev 实时角色 | [开发包描述符](../tools/body-deform-r1/af-dev-r6-r1/af-r6-deformation.json)固定模型、动作轨道和可选外观。版本与验收范围见 [AF dev 台账](version-ledger.md#af-dev) |
 | 已发布素材 | 对应发布包的 catalog、sources/receipts 和母版 source-manifest |
 | 本地正在修改的版本 | 当前 checkout 的 recipe、Git 提交及源指纹，需另记是否待验收 |
 

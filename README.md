@@ -8,7 +8,7 @@
 
 [动作包 v2](catalog/v2/README.md) 的稳定 ID 与六层合同、历史批次及 AI [action-library](catalog/action-library/index.md) 保留。现有 App 尚在使用的 [catalog/catalog.json](catalog/catalog.json) 为 0.3.0 历史兼容目录，其完整度不等于新版发布资格。版本规则见 [版本管理](docs/version-management.md)，当前版本、PR 合入与接入待办见 [版本对齐台账](docs/version-ledger.md)。
 
-Pose-Hub 是 FlareLab（托马斯训练助手）和 HipLab（开胯训练助手）共用的**动作库**：动作渲染工具 drill-anim、训练人物模型及其制作工具、每个动作的规格（spec）、以及成片素材清单都在这里。各 App 不再自己改动作，只按固定版本从这里取成片。
+Pose-Hub 是 FlareLab（托马斯训练助手）和 HipLab（开胯训练助手）共用的**动作库**：动作渲染工具 drill-anim、训练人物模型及其制作工具、每个动作的规格（spec）、以及成片素材清单都在这里。动作规格在本仓库维护，各 App 按固定版本取成片。AF dev 实时播放使用独立开发包，接入方式见[包内说明](tools/body-deform-r1/af-dev-r6-r1/integration.md)，版本和验收范围见 [AF dev 台账](docs/version-ledger.md#af-dev)。
 
 2026-10-17 从 [3D-Body](https://github.com/mhgd3250905/3D-Body) `master@66067a6` 迁来，保留了相关文件的 Git 历史。迁移细节、路径对照和验证结果见 [MIGRATION.md](MIGRATION.md)；协作规则见 [AGENTS.md](AGENTS.md)。
 
@@ -109,7 +109,7 @@ ZIP 内按清单 `file` 命名，只有媒体，不含清单。上传后在版�
 
 ## App 怎么取
 
-App 保存固定版本的 lock、`media/tools/sync.py` 的单文件副本，以及同一发布提交的清单副本。下载 ZIP、核对 SHA-256 并解压后：
+接入成片时，App 保存固定版本的 lock、`media/tools/sync.py` 的单文件副本，以及同一发布提交的清单副本。下载 ZIP、核对 SHA-256 并解压后：
 
 ```bash
 python tools/pose_hub_sync.py --lock pose-hub.lock.json --from-dir ./pose-hub-media-v0.2.0
