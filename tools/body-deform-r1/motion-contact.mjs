@@ -7,12 +7,14 @@ import {fileURLToPath} from 'node:url';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {prepare, applySample} from './rig.mjs';
-import {createCandidateDriver} from './candidate-runtime.mjs';
+import {prepare, applySample, installLayers} from './rig.mjs';
+import {variants as entryPoints, createDriver} from './variants.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const [output, afFile] = process.argv.slice(2);
-if (!output) throw Error('Usage: node motion-contact.mjs <report.json> [pinned-af-track.json]');
+const args = process.argv.slice(2);
+const includeR2=args.includes('--r2');
+const [output, afFile] = args.filter(arg=>arg!=='--r2');
+if (!output) throw Error('Usage: node motion-contact.mjs <report.json> [pinned-af-track.json] [--r2]');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const af = afFile ? fs.readFileSync(afFile) : execFileSync('git',
   ['show','1d689bdc08c0a25b7baa1d9f4e918485f5351269:tools/v5/breaking/release/breaking-airflare-r9f.json'],
@@ -28,12 +30,14 @@ const vertex = (point, out = new THREE.Vector3()) =>
 const read = rel => fs.readFileSync(path.join(here, rel));
 
 async function load(variant) {
-  const data = read(variant === 'candidate' ? 'assets/coach-v4-candidate.glb' : 'model/coach-v3r3.glb');
+  const key=variant==='v3r3'?'bare':variant, config=entryPoints[key];
+  const data = read(config.model);
   const {scene} = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
     .parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'');
   const rig = prepare(scene);
-  const driver = variant === 'candidate' ? createCandidateDriver(THREE,scene,JSON.parse(read('assets/coach-v4-candidate.rules.json'))) : null;
-  return {rig,driver,sha256:sha(data),hands:sideNames.map((s,i)=>landmarks(rig,s,i===0?1:-1))};
+  const driver=await createDriver(key,THREE,scene,p=>JSON.parse(read(p)));
+  const layers=config.layers?await installLayers(rig,scene):[];
+  return {rig,driver,layers,sha256:sha(data),hands:sideNames.map((s,i)=>landmarks(rig,s,i===0?1:-1))};
 }
 
 function landmarks(rig, side, sign) {
@@ -146,7 +150,8 @@ function statistics(records) {
 }
 
 const variants={};
-for(const variant of ['v3r3','candidate']) variants[variant]=await load(variant);
+globalThis.window={}; globalThis.location={search:''};
+for(const variant of includeR2?['v3r3','layers','candidate','r2']:['v3r3','candidate']) variants[variant]=await load(variant);
 const report={units:'mm, degrees; ground plane y = 0; n counts frame-side observations',
   groundReference:{worldY:0,visibleFloorDiscY:-0.001,transparentRenderHidesDisc:true,
     source:'758cacf7 tools/airflare-r2-v34/page/move-airflare.js; tools/v5/runtime/fx.js shadowVS',
@@ -159,6 +164,20 @@ const report={units:'mm, degrees; ground plane y = 0; n counts frame-side observ
   upperLimbDriveScale:JSON.parse(read('assets/coach-v4-candidate.rules.json')).upperLimbDriveScale,
   method:'All rendered hand vertices distal to each wrist, all shoe vertices, six ventral palm landmarks. Palm direction uses their cross product. Wrist skin roll uses two opposite wrist-band vertices in forearm coordinates. Per-frame excess roll = positive part of absolute skin roll step minus the input hand-relative-to-forearm quaternion step. Motion input is preserved. Legacy AF layers only affect pants; hands and shoes are identical with or without those layers.',
   tracks:{}};
+if(includeR2){
+  const {runtime,rules}=entryPoints.r2;
+  report.r2={rulesSha256:sha(read(rules)),runtimeSha256:sha(read(runtime)),
+    crotchfixR7Sha256:sha(read('reference/crotchfix.js')),crotchfixV31Sha256:sha(read('reference/crotchfix-v31.js'))};
+}
+const crossModelDeltas=(tested,baseline)=>{
+  const deltas={};
+  for(const key of ['tilt','palmMin','palmMax','handMin','shoeMin','rollStep','localSurfaceStep']){
+    const rows=tested.map((r,i)=>({frame:r.frame,side:r.side,delta:r[key]-baseline[i][key]})).filter(r=>Number.isFinite(r.delta));
+    const peak=rows.reduce((a,b)=>Math.abs(a.delta)>Math.abs(b.delta)?a:b);
+    deltas[key]={...peak,delta:round(peak.delta)};
+  }
+  return deltas;
+};
 for(const [id,bytes] of [['AF-r9f',af],['Flare',flare]]) {
   const {frames,fps}=JSON.parse(bytes);
   if(frames.some(f=>!Array.isArray(f.lock)||f.lock.length!==2)) throw Error(id+' lacks contact flags');
@@ -169,6 +188,7 @@ for(const [id,bytes] of [['AF-r9f',af],['Flare',flare]]) {
     for(const [i,sample] of frames.entries()){
       applySample(model.rig,sample);
       model.driver?.update({discontinuity:i===0});
+      for(const layer of model.layers){layer.update();if(layer.stats.err)throw Error(layer.stats.err);}
       for(const [side,lm] of model.hands.entries()) {
         const o=observe(model.rig,lm,[0,5,37,122,144,165,193,536].includes(i)), old=previous[side];
         const r={frame:i,side:lm.side,group:classify(frames,i,side),locked:!!sample.lock[side],
@@ -186,13 +206,21 @@ for(const [id,bytes] of [['AF-r9f',af],['Flare',flare]]) {
     results[variant]=Object.fromEntries(['all','locked','singleSupport','doubleSupport','touchdown','release','unloaded'].map(group=>
       [group,statistics(records.filter(r=>group==='all' || (group==='locked'?r.locked:r.group===group)))]));
   }
-  const deltas={};
-  for(const key of ['tilt','palmMin','palmMax','handMin','shoeMin','rollStep','localSurfaceStep']){
-    const rows=raw.candidate.map((r,i)=>({frame:r.frame,side:r.side,delta:r[key]-raw.v3r3[i][key]})).filter(r=>Number.isFinite(r.delta));
-    const peak=rows.reduce((a,b)=>Math.abs(a.delta)>Math.abs(b.delta)?a:b);
-    deltas[key]={...peak,delta:round(peak.delta)};
+  const track={sha256:sha(bytes),fps,frames:frames.length,results,largestCandidateMinusBaselineDelta:crossModelDeltas(raw.candidate,raw.v3r3)};
+  if(includeR2){
+    track.largestR2MinusProductionDelta=crossModelDeltas(raw.r2,raw.layers);
+    track.newLoadedHandBelowMinus5mm=raw.r2.flatMap((r,i)=>{
+      const reference=raw.layers[i];
+      return r.locked && r.handMin < -5 && reference.handMin >= -5
+        ? [{frame:r.frame,side:r.side,phase:r.group,approvedMm:round(reference.handMin),r2Mm:round(r.handMin)}]
+        : [];
+    });
+    track.witnessFrames=Object.fromEntries(Object.entries(raw).map(([model,rows])=>[
+      model,rows.filter(r=> id==='AF-r9f' ? r.side==='right' && [165,536].includes(r.frame) : r.side==='left' && r.frame===5)
+        .map(r=>Object.fromEntries(Object.entries(r).map(([key,value])=>[key,typeof value==='number'?round(value):value])))
+    ]));
   }
-  report.tracks[id]={sha256:sha(bytes),fps,frames:frames.length,results,largestCandidateMinusBaselineDelta:deltas};
+  report.tracks[id]=track;
 }
 fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');
 console.log(Object.entries(report.tracks).map(([id,t])=>id+': '+t.frames+' frames').join(', '));

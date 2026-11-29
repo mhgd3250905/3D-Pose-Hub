@@ -13,13 +13,14 @@ a{color:#2b508e}.controls{align-items:flex-end}button{padding:6px 12px;min-heigh
 </style></head>
 <body><main><header><h1>关节变形对照</h1><span>同一轨道帧 · 同一机位</span></header>
 <section class="controls"><label>动作与帧<select id="pose" aria-label="动作与帧"></select></label>
-<label>基线<select id="baseline"><option value="layers">v3r3 · r7 + v3.1</option><option value="bare">v3r3 · 原始蒙皮</option></select></label>
+<label>基线<select id="baseline"><option value="layers">v3r3 · r7 + v3.1</option><option value="bare">v3r3 · 原始蒙皮</option><option value="candidate">candidate-r1 · 第一轮</option></select></label>
+<label>候选<select id="candidate"><option value="r2">candidate-r2 · 第二轮</option><option value="candidate">candidate-r1 · 第一轮</option></select></label>
 <label>视图<select id="style"><option value="toon">原色</option><option value="heat">网格热图</option></select></label>
 <button id="prev" type="button">上一帧</button><button id="next" type="button">下一帧</button></section>
 <section class="pair"><figure><figcaption id="refLabel">v3r3 · r7 + v3.1</figcaption><img id="ref" alt="基线身体在所选姿态的图像"></figure>
-<figure><figcaption>v4 · 候选</figcaption><img id="new" alt="候选身体在同一姿态和机位的图像"></figure></section>
+<figure><figcaption id="candidateLabel">candidate-r2 · 第二轮</figcaption><img id="new" alt="候选身体在同一姿态和机位的图像"></figure></section>
 <p id="status" role="status">正在载入对照图…</p>
-<nav class="links"><a href="./index.html">旋转三维模型</a><a href="./evidence/joint-comparison-common.csv">每关节指标 CSV</a><a href="./evidence/acceptance-frames.csv">指定帧指标 CSV</a></nav></main>
+<nav class="links"><a id="live" href="./index.html?model=r2">旋转三维模型</a><a href="./index.html?model=r2&amp;action=s-pigeon&amp;frame=114">查看鸽子式 f114 右髋</a><a href="./r2/RESULTS.md">第二轮验收记录</a><a href="./RESULTS.md">第一轮验收记录</a></nav></main>
 <script type="module">
 const get=id=>document.getElementById(id);
 const data=await fetch('./motion-samples.json').then(response=>response.json());
@@ -29,15 +30,17 @@ items.forEach(({actionId,frame},i)=>get('pose').add(new Option(actions[actionId]
 function update(){
  const {actionId,frame}=items[Number(get('pose').value)];const key=actionId+'-'+frame;
  const heat=get('style').value==='heat';
- for(const [id,variant] of [['ref',get('baseline').value],['new','candidate']]){
+ for(const [id,variant] of [['ref',get('baseline').value],['new',get('candidate').value]]){
   const img=get(id);
-  img.src=heat?'./evidence/'+variant+'/'+key+'.jpg':'./evidence/toon/'+key+'-'+variant+'.jpg';
+  if(variant==='r2') img.src=heat?'./r2/evidence/heat/'+key+'.jpg':'./r2/evidence/toon/'+key+'-r2.jpg';
+  else img.src=heat?'./evidence/'+variant+'/'+key+'.jpg':'./evidence/toon/'+key+'-'+variant+'.jpg';
  }
  get('refLabel').textContent=get('baseline').selectedOptions[0].text;
+ get('candidateLabel').textContent=get('candidate').selectedOptions[0].text;
  get('status').textContent=heat?'红色表示边长至少翻倍或减半、翻面或新增自交。':'点击“旋转三维模型”可从侧面和背面检查同一姿态。';
- document.querySelector('.links a').href='./index.html?action='+encodeURIComponent(actionId)+'&frame='+frame;
+ get('live').href='./index.html?'+new URLSearchParams({action:actionId,frame,model:get('candidate').value});
 }
-for(const id of ['pose','style','baseline'])get(id).onchange=update;
+for(const id of ['pose','style','baseline','candidate'])get(id).onchange=update;
 for(const [id,delta] of [['prev',-1],['next',1]])get(id).onclick=()=>{
  get('pose').selectedIndex=(get('pose').selectedIndex+delta+items.length)%items.length;update();
 };

@@ -1,8 +1,10 @@
 # 教练人体关节变形体检
 
-本目录在同一条轨道的同一帧比较三种身体。原体是 AF r2-v34 定稿的 `coach-v3r3.glb`。第二组在原体上按顺序运行 r7 与 v3.1，第三组加载独立候选和角度驱动规则。三个模式都使用 toon-r5 和 hair-v3r5。预览只显示人物，健身器械省略。原色图采用相同相机，不加载运动特效。对 AF 以外的动作，双层模式表示对照实验中也启用这两层。
+预览可在同一动作帧切换原始蒙皮、r7 + v3.1 定稿、candidate-r1 和 candidate-r2。四个模式均用 toon-r5 和 hair-v3r5。三维页可旋转查看 42 个姿态，同帧对照页可并排看 14 帧的原色或热图。原色图使用相同相机，省略健身器械与运动特效。定稿参照 AF r2-v34 的 `coach-v3r3.glb` 及其两层修正；其他动作的双层模式也启用同一修正，作为对照。
 
-[验收记录](RESULTS.md) · [候选模型](assets/coach-v4-candidate.glb) · [角度驱动规则](assets/coach-v4-candidate.rules.json) · [每关节对照 CSV](evidence/joint-comparison.csv) · [相同原三角面的对照 CSV](evidence/joint-comparison-common.csv) · [全库极值来源](motion-inventory.json)
+[第二轮替换判定与实测](r2/RESULTS.md) · [并排看样](review.html) · [旋转查看 candidate-r2](index.html?model=r2)
+
+[第一轮验收记录](RESULTS.md) · [第一轮模型](assets/coach-v4-candidate.glb) · [第一轮角度驱动规则](assets/coach-v4-candidate.rules.json) · [第一轮每关节对照 CSV](evidence/joint-comparison.csv) · [相同原三角面的第一轮对照 CSV](evidence/joint-comparison-common.csv) · [全库极值来源](motion-inventory.json)
 
 | 同帧图 | 原色 | 几何热图 |
 |---|---|---|

@@ -13,7 +13,7 @@ map.textContent = JSON.stringify({imports:{
 }});
 document.head.appendChild(map);
 </script></head>
-<body><main><header><h1>关节变形对照</h1><span>coach-v3r3 / v4 candidate</span></header>
-<section class="controls"><label>动作与帧 <select id="pose"></select></label><label>模型 <select id="model"><option value="layers">v3r3 · 双层修正</option><option value="bare">v3r3 · 原始蒙皮</option><option value="candidate">v4 · 候选</option></select></label><label>观察角度 <select id="angle"><option value="front">正面</option><option value="side">侧面</option><option value="back">背面</option></select></label></section>
-<div id="stage"></div><p id="status" role="status">正在载入人体…</p><nav aria-label="同帧对照图"><a href="./evidence/airflare-board.jpg">Air Flare 同帧图</a> · <a href="./evidence/flare-board.jpg">Flare 同帧图</a> · <a href="./evidence/fitness-board.jpg">健身动作同帧图</a></nav></main>
+<body><main><header><h1>关节变形对照</h1><span>coach-v3r3 / candidate-r1 / candidate-r2</span></header>
+<section class="controls"><label>动作与帧 <select id="pose"></select></label><label>模型 <select id="model"><option value="layers">v3r3 · r7 + v3.1 定稿</option><option value="bare">v3r3 · 原始蒙皮</option><option value="candidate">candidate-r1 · 第一轮</option><option value="r2">candidate-r2 · 第二轮</option></select></label><label>观察角度 <select id="angle"><option value="front">正面</option><option value="side">侧面</option><option value="back">背面</option></select></label></section>
+<div id="stage"></div><p id="status" role="status">正在载入人体…</p><nav aria-label="审阅"><a href="./review.html">并排查看同帧原色与热图</a></nav></main>
 <script type="module" src="./viewer.mjs"></script></body></html>

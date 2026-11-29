@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {prepare,applySample,installLayers} from './rig.mjs';
+import {prepare,applySample,installLayers,primaryJointNames} from './rig.mjs';
+import {variants,createDriver} from './variants.mjs';
 
 const url = new URL(location);
 url.searchParams.set('hair','spiky');
@@ -23,25 +24,25 @@ const actors=new Map();
 let current,version=0;
 async function actor(key){
  const scene=new THREE.Scene();
- const {scene:root}=await loader.loadAsync(key==='candidate'?'./assets/coach-v4-candidate.glb':'./model/coach-v3r3.glb');
+ if (!Object.hasOwn(variants,key)) throw Error('未知模型版本 '+key);
+ const {scene:root}=await loader.loadAsync(variants[key].model);
  scene.add(root);
  const rig=prepare(root);
  const toon=applyToon({scene,...rig,skinned:rig.meshes,renderer,camera});
- await toon.hairReady;
- let driver;
- const layers=key==='layers'?await installLayers(rig,scene):[];
- if(key==='candidate'){
-   const {createCandidateDriver}=await import('./candidate-runtime.mjs');
-   const rules=await(await fetch('./assets/coach-v4-candidate.rules.json')).json();
-   driver=createCandidateDriver(THREE,root,rules);
+ if (key==='r2' && rig.meshes[0].geometry.hasAttribute('olW')) {
+   const {applyApprovedOutline}=await import('./r2/toon-outline.mjs');
+   const ink=await fetch('./r2/assets/toon-r5-outline.bin');
+   if (!ink.ok) throw Error('无法载入定稿描边数据');
+   applyApprovedOutline(rig.meshes,await ink.arrayBuffer());
  }
+ await toon.hairReady;
+ const driver=await createDriver(key,THREE,root,async file=>(await fetch(file)).json());
+ const layers=variants[key].layers?await installLayers(rig,scene):[];
  return {scene,rig,driver,layers};
 }
 function fit(rig,side){
  const bounds=new THREE.Box3();
- for(const [n,b] of Object.entries(rig.bones)){
-  if(!/Twist|Bend|Deform|Helper|RollR1/i.test(n)) bounds.expandByPoint(b.getWorldPosition(new THREE.Vector3()));
- }
+ for(const name of primaryJointNames) bounds.expandByPoint(rig.bones[name].getWorldPosition(new THREE.Vector3()));
  const center=bounds.getCenter(new THREE.Vector3());
  const size=bounds.getSize(new THREE.Vector3());
  const horizontal=side==='side'?size.z:size.x;
@@ -64,7 +65,9 @@ async function show(key,index,side='front',reset=true){
  if(a.layers.some(l=>l.stats.err)) throw Error(a.layers.map(l=>l.stats.err).join(' '));
  model.value=key;pose.value=String(index);angle.value=side;
  status.textContent='拖动旋转，滚轮缩放。';
- return {mode:key,action:sample.actionId,frame:sample.frame,meshes:a.rig.meshes.length,hair:!!a.rig.bones.head.getObjectByName('hair-spiky')};
+ return {mode:key,action:sample.actionId,frame:sample.frame,meshes:a.rig.meshes.length,
+   hair:!!a.rig.bones.head.getObjectByName('hair-spiky'),
+   camera:new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).toArray()};
 }
 for(const [i,s] of samples.entries()){
  pose.add(new Option(s.actionId+' · f'+s.frame,String(i)));
@@ -78,5 +81,7 @@ const requestedAction=url.searchParams.get('action') || 'breaking-airflare';
 const requestedFrame=Number(url.searchParams.get('frame') ?? 122);
 const first=samples.findIndex(s=>s.actionId===requestedAction&&s.frame===requestedFrame);
 pose.value=String(Math.max(0,first));
+const requestedModel=url.searchParams.get('model');
+if ([...model.options].some(option=>option.value===requestedModel)) model.value=requestedModel;
 await request(true);
 window.review={show,samples};

@@ -39,7 +39,7 @@ def capture(url,variants,out):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url",default="http://127.0.0.1:8943/")
-    parser.add_argument("--modes",nargs="+",choices=["bare","layers","candidate"],default=["bare","layers","candidate"])
+    parser.add_argument("--modes",nargs="+",choices=["bare","layers","candidate","r2"],default=["bare","layers","candidate"])
     parser.add_argument("--out",type=Path,default=HERE/"evidence"/"toon")
     args=parser.parse_args()
     capture(args.url,args.modes,args.out)

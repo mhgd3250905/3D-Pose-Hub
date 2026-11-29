@@ -1,0 +1,187 @@
+{
+  "schema": "posehub.wrist-strip/2",
+  "sourceSha256": "ce9b7f1fcde5a780a1ef48af93ab558ef71a135ff582009f51d905b548a54e52",
+  "chains": [
+    {
+      "source": "leftForearm",
+      "target": "leftHand",
+      "axis": [
+        0.9960716910768597,
+        -0.0539574077665737,
+        0.07021242327677331
+      ],
+      "intervalM": [
+        -0.034,
+        0.05
+      ],
+      "angleDegrees": [
+        -180,
+        180
+      ],
+      "helpers": [
+        {
+          "name": "leftWristStripR2_01",
+          "twist": 0.07142857142857142,
+          "bend": 0.07142857142857142
+        },
+        {
+          "name": "leftWristStripR2_02",
+          "twist": 0.14285714285714285,
+          "bend": 0.14285714285714285
+        },
+        {
+          "name": "leftWristStripR2_03",
+          "twist": 0.21428571428571427,
+          "bend": 0.21428571428571427
+        },
+        {
+          "name": "leftWristStripR2_04",
+          "twist": 0.2857142857142857,
+          "bend": 0.2857142857142857
+        },
+        {
+          "name": "leftWristStripR2_05",
+          "twist": 0.35714285714285715,
+          "bend": 0.35714285714285715
+        },
+        {
+          "name": "leftWristStripR2_06",
+          "twist": 0.42857142857142855,
+          "bend": 0.42857142857142855
+        },
+        {
+          "name": "leftWristStripR2_07",
+          "twist": 0.5,
+          "bend": 0.5
+        },
+        {
+          "name": "leftWristStripR2_08",
+          "twist": 0.5714285714285714,
+          "bend": 0.5714285714285714
+        },
+        {
+          "name": "leftWristStripR2_09",
+          "twist": 0.6428571428571429,
+          "bend": 0.6428571428571429
+        },
+        {
+          "name": "leftWristStripR2_10",
+          "twist": 0.7142857142857143,
+          "bend": 0.7142857142857143
+        },
+        {
+          "name": "leftWristStripR2_11",
+          "twist": 0.7857142857142857,
+          "bend": 0.7857142857142857
+        },
+        {
+          "name": "leftWristStripR2_12",
+          "twist": 0.8571428571428571,
+          "bend": 0.8571428571428571
+        },
+        {
+          "name": "leftWristStripR2_13",
+          "twist": 0.9285714285714286,
+          "bend": 0.9285714285714286
+        }
+      ]
+    },
+    {
+      "source": "rightForearm",
+      "target": "rightHand",
+      "axis": [
+        -0.9960716086627265,
+        -0.05395657379557335,
+        0.07021423331697903
+      ],
+      "intervalM": [
+        -0.034,
+        0.05
+      ],
+      "angleDegrees": [
+        -180,
+        180
+      ],
+      "helpers": [
+        {
+          "name": "rightWristStripR2_01",
+          "twist": 0.07142857142857142,
+          "bend": 0.07142857142857142
+        },
+        {
+          "name": "rightWristStripR2_02",
+          "twist": 0.14285714285714285,
+          "bend": 0.14285714285714285
+        },
+        {
+          "name": "rightWristStripR2_03",
+          "twist": 0.21428571428571427,
+          "bend": 0.21428571428571427
+        },
+        {
+          "name": "rightWristStripR2_04",
+          "twist": 0.2857142857142857,
+          "bend": 0.2857142857142857
+        },
+        {
+          "name": "rightWristStripR2_05",
+          "twist": 0.35714285714285715,
+          "bend": 0.35714285714285715
+        },
+        {
+          "name": "rightWristStripR2_06",
+          "twist": 0.42857142857142855,
+          "bend": 0.42857142857142855
+        },
+        {
+          "name": "rightWristStripR2_07",
+          "twist": 0.5,
+          "bend": 0.5
+        },
+        {
+          "name": "rightWristStripR2_08",
+          "twist": 0.5714285714285714,
+          "bend": 0.5714285714285714
+        },
+        {
+          "name": "rightWristStripR2_09",
+          "twist": 0.6428571428571429,
+          "bend": 0.6428571428571429
+        },
+        {
+          "name": "rightWristStripR2_10",
+          "twist": 0.7142857142857143,
+          "bend": 0.7142857142857143
+        },
+        {
+          "name": "rightWristStripR2_11",
+          "twist": 0.7857142857142857,
+          "bend": 0.7857142857142857
+        },
+        {
+          "name": "rightWristStripR2_12",
+          "twist": 0.8571428571428571,
+          "bend": 0.8571428571428571
+        },
+        {
+          "name": "rightWristStripR2_13",
+          "twist": 0.9285714285714286,
+          "bend": 0.9285714285714286
+        }
+      ]
+    }
+  ],
+  "volumeGain": 0.018,
+  "volumeCurve": "sin(pi * station) * smoothstep(volumeTwistDegrees, absTwist) * min(1, squared half-angle sine of swing plus squared half-angle sine of twist)",
+  "volumeTwistDegrees": [
+    30,
+    100
+  ],
+  "palmDrive": {
+    "endM": 0.02,
+    "twistDegrees": [
+      30,
+      85
+    ]
+  }
+}

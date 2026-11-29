@@ -8,6 +8,7 @@ for (const s of ['left','right']) {
     [s+'Thigh']:'pelvis', [s+'Shin']:s+'Thigh', [s+'Patella']:s+'Shin', [s+'Foot']:s+'Shin'
   });
 }
+export const primaryJointNames = ['pelvis', ...Object.keys(parent)];
 export function prepare(root) {
   const bones = {}, meshes = [];
   root.updateMatrixWorld(true);
@@ -18,13 +19,13 @@ export function prepare(root) {
   for (const [child, par] of Object.entries(parent)) {
     if (bones[child].parent !== bones[par]) bones[par].attach(bones[child]);
   }
-  for (const name of ['pelvis',...Object.keys(parent)]) bones[name].quaternion.identity();
+  for (const name of primaryJointNames) bones[name].quaternion.identity();
   root.updateMatrixWorld(true);
   const base = Object.fromEntries(Object.entries(bones).map(([n,b]) => [n,b.position.clone()]));
   return {root,bones,meshes,base,pants:meshes.find(m=>m.material.name === 'pants')};
 }
 export function applySample(rig, sample) {
-  for (const n of ['pelvis',...Object.keys(parent)]) {
+  for (const n of primaryJointNames) {
     const bone=rig.bones[n];
     bone.position.copy(rig.base[n]);
     if (sample.offsets?.[n]) bone.position.add(new THREE.Vector3().fromArray(sample.offsets[n]));
