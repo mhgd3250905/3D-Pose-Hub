@@ -52,6 +52,10 @@ PLANS_VERSION, PLANS_MIN_PACK = "flare-plans-r5", "r2-v31"
 FIELDS = os.path.join(HERE, "airflare-r9f-fields.json")
 RENDER_SCRIPT = "tools/airflare-r2-v33/render-airflare-r9f.mjs"
 RENDER_BRANCH = "codex/airflare-r2-v33-publish"
+# AF 裆部两层（hark-mhgd 2026-11-29 13:04：成片 = 开哥看过的 af-crotch-preview；原字节拷在 tools/airflare-r2-v33/page/，见 SOURCE.md）
+RENDER_PAGE = "tools/airflare-r2-v33/page/move-airflare.html"
+CF_LAYERS = (("r7", "tools/airflare-r2-v33/page/crotchfix.js", "6236b03de42e760fd2c5700129707521d28eb9f014a88254fca420c70716f434"),
+             ("v3.1", "tools/airflare-r2-v33/page/crotchfix-v31.js", "0eabfa49d0ad98c24b7e3bb4826eb7321b4cda08ce1f52aa6750a6f06091359c"))
 SKIN = "v5-toon"
 N_ACTIONS = 300
 AF = "breaking-airflare"
@@ -75,7 +79,7 @@ TOP_CHANGED = ("pack", "id", "sourceCommit", "previousPack", "mediaDistribution"
 MD_CHANGED = ("version", "note", "mediaBytes", "motionTrackBytes")
 PTR_CHANGED = ("pack", "catalog", "catalog_sha256", "catalog_bytes", "published_at")
 REPAIR = ("空中托马斯 Air Flare（breaking-airflare）换轨 r9f：661 帧 @120 fps（起步 + 三圈 + 收势，7 段视频多机位拟合融合；= 预览 af-crotch-preview 的 r9f 原字节，姿势不改）；"
-          "成片 = V5 v5-toon（render-airflare-r9f.mjs，0.5x：视频帧 k = 轨道帧 2k，330 帧，封面 = 轨道帧 368）；motionTrack 换 r9f 轨道、13 个教学标记新帧号，另加 segments（起步1/2、循环1–3 各两圈）；"
+          "成片 = V5 v5-toon + 裆部两层 r7 crotchfix + crotchfix-v3.1（= 开哥看过的 af-crotch-preview，AF 专用渲染页；render-airflare-r9f.mjs，0.5x：视频帧 k = 轨道帧 2k，330 帧，封面 = 轨道帧 368）；motionTrack 换 r9f 轨道、13 个教学标记新帧号，另加 segments（起步1/2、循环1–3 各两圈）；"
           "训练说明待补。hark-mhgd 转述开哥 2026-11-29 12:26 锁定 AF 角度、12:28 交 Hark；只切 dev")
 _PACK_ORDER = re.compile(r"^r(\d+)-v(\d+)$")
 
@@ -205,6 +209,13 @@ def master_checks(a, F, problems):
     if (pk.get("keyframes") or {}).get("peak") != COVER_VIDEO: problems.append(f"成片包 keyframes.peak {(pk.get('keyframes') or {}).get('peak')} ≠ 封面帧 {COVER_VIDEO}")
     if (pk.get("flags") or {}).get("sampledOnly"): problems.append("成片包 sampledOnly")
     if not os.path.isdir(os.path.join(a.render_root, "packages", AF, SKIN)): problems.append(f"缺成片包皮肤目录 packages/{AF}/{SKIN}/（导出器输入）")
+    cf = (m.get("v5") or {}).get("crotchfix") or {}
+    got = [(x.get("name"), x.get("file"), x.get("sha256")) for x in cf.get("layers") or []]
+    if cf.get("page") != RENDER_PAGE or got != [tuple(x) for x in CF_LAYERS]:
+        problems.append(f"母帧 v5.crotchfix 不是 AF 页 + r7/v3.1 两层（page={cf.get('page')}，layers={[(n, str(h)[:12]) for n, _, h in got]}；不是本版 render-airflare-r9f.mjs 渲的？）")
+    ap_ = cf.get("applied") or {}
+    if not (ap_.get("frames") == VIDEO_FRAMES and (ap_.get("r7Frames") or 0) > 0 and (ap_.get("v31Frames") or 0) > 0):
+        problems.append(f"母帧 v5.crotchfix.applied {ap_} ：两层没有逐帧生效记录")
     return m, pk
 
 
@@ -311,6 +322,8 @@ def main():
     rh = act["rhythm"]; rh.update({"frames": frames, "durationSeconds": dur, "coverFrame": cover_frame})
     T = F["track"]
     act["source"] = {**old["source"], "branch": RENDER_BRANCH, "commit": a.source_commit, "renderScript": RENDER_SCRIPT,
+                     "model": "coach-v3r3-wristfix@v5-toon + hair spiky + fx.js + AF 裆部两层 r7 crotchfix.js (6236b03d) + crotchfix-v3.1 (0eabfa49)"
+                              f"（{RENDER_PAGE} = tools/v5/breaking/move.html + AF 标记块；= af-crotch-preview）",
                      "track": {"path": T["repoPath"], "sha256": T["sha256"], "commit": a.source_commit},
                      "mediaSet": mediaset, "window": window}
     act["revision"] = f"{AF}-{PACK}"; act["sourceRevision"] = f"{AF}-{F['revision']}"

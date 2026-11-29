@@ -198,7 +198,8 @@ curl.exe -s -o NUL -w "%{http_code} %{size_download}`n" https://media.uuugk.win/
 ## 附：脚本与文件（本分支 `tools/airflare-r2-v33/`）
 | 文件 | 作用 |
 |---|---|
-| `render-airflare-r9f.mjs` | 渲染（上一张卡）：r2-v30 的 render-airflare.mjs 改 4 处（r9f 轨道、330 帧、封面 184、QA 分支） |
+| `render-airflare-r9f.mjs` | 渲染（上一张卡）：r2-v30 的 render-airflare.mjs 改 5 处（r9f 轨道、330 帧、封面 184、QA 分支、AF 专用页 + 裆部两层 r7 + v3.1） |
+| `page/`（move-airflare.html/.js、crotchfix.js、crotchfix-v31.js、SOURCE.md） | AF 专用渲染页 + 预览原字节的两层裆部修正（只给 breaking-airflare） |
 | `publish/airflare-r9f-fields.json` | AF 名称、r9f 轨道来源 / SHA、13 个标记帧号、segments（5 段 phaseKey、中英名、8 段帧号）、封面选择 |
 | `publish/build_r2_v33.py` | D 步生成 r2-v33 目录（只换 breaking-airflare）、轨道对象、plan.json（8 个）、pointer-preview.json（不上传）；逐字段核对；不生成任何 channels / plans |
 | `publish/verify_r2_v33.py` | snapshot / --dry-run / local / absent / online / channels 核对（只读） |

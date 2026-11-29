@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Air Flare（breaking-airflare）r9f 换轨重渲（r2-v33）。由 tools/airflare-r2-v30/render-airflare.mjs（r2-v30 成片所用，@16b148a3）改出；
-// 渲染页 / 模型 / 合成 / 打包 / 取景探测 / QA 推送一律不变（V5 日漫画风：coach-v3r3-wristfix + toon-r6 + 刺猬头 + fx.js，无 crotchfix，同 r2-v30），只改 4 处：
+// 模型 / 合成 / 打包 / 取景探测 / QA 推送不变（V5 日漫画风：coach-v3r3-wristfix + wristfix-r2 + toon-r6 + 刺猬头 + fx.js，同 r2-v30），改 5 处：
 //   1) 动画固定 = tools/v5/breaking/release/breaking-airflare-r9f.json（r9f，686,997 B，SHA 5cdead11…，661 帧 @120 fps；= 预览 af-crotch-preview
 //      anim/breaking-airflare-r9f.json 原字节，本分支首次提交，**不改姿势**）。r9f 每帧多一个 `lock` 键，渲染页 move.js 只读 q / p，不受影响；
 //   2) 帧数：0.5x 规则同 r2-v30（N = floor((count-1)/STEP)，视频帧 k = 轨道帧 2k）：661 帧 → N = 330，渲 k = 0…330（= 轨道帧 0…660，覆盖全程），
@@ -8,7 +8,11 @@
 //   3) 封面帧固定 = 视频帧 184（= 轨道帧 368 = 开哥 loop2「推地腾空」第 2 圈的 coverFrame，腾空展开）。compose.py 的封面 / 缩略图 / 关键帧 peak
 //      取「pulse 最大」那帧（pulse 只用于选 peak，不影响画面），r2-v30 让 pulse = 两脚张开度 → 自动选中了视频帧 224。这里母帧清单补记时把第 184 帧的
 //      pulse 设为 1、其余封顶 0.999（真实张开度另存 _airflare-work/spread.json 与清单 v5.cover.autoPeak），compose 于是选 184；
-//   4) QA 总览推孤立分支 qa/airflare-r2-v33；母帧清单 recipe / authoringModel / v5.anim 记 r9f。
+//   4) QA 总览推孤立分支 qa/airflare-r2-v33；母帧清单 recipe / authoringModel / v5.anim 记 r9f；
+//   5) 裆部两层（hark-mhgd 2026-11-29 13:04：成片要与开哥看过的预览一致）：渲染页换成 AF 专用 tools/airflare-r2-v33/page/move-airflare.html
+//      = 共用渲染页 tools/v5/breaking/move.html / move.js 原样 + 两段标记块（AF-CROTCHFIX），按预览 app.js 的顺序 toon → r7 crotchfix.js → crotchfix-v3.1 → fx 叠上
+//      两层（两个文件从预览 Worker 原字节拷来，见 page/SOURCE.md；参数全用默认 = 预览 URL 没带任何 cf 参数）。共用渲染页 / runtime / 其他 299 个动作一个字节都不改；
+//      开渲前核：两层 SHA = 下面常量、AF 页去掉标记块后 = 共用 move.js / move.html（SHA 常量），页面加载后两层都在、逐帧无报错；母帧清单 v5.crotchfix 记两层 SHA 与逐帧生效统计。
 // 用法（渲染机，Pose-Hub 工作树在发布分支上）：
 //   node tools/airflare-r2-v33/render-airflare-r9f.mjs --out <run-dir> [--size 1080] [--win x,y,w] [--no-push] [--probe-only]
 // 可续跑：母帧已完成（masters/breaking-airflare/layer-manifest.json）跳过渲染；packages/breaking-airflare/package.json 存在 = 完成。
@@ -21,6 +25,12 @@ const ANIM_SHA='5cdead11b0a3d8614b885350292c6cef121994399c758a322e6bdebd785c1351
 const ANIM_COUNT=661,ANIM_FPS=120,N=Math.floor((ANIM_COUNT-1)/STEP);              // 330
 const COVER_TRACK=368,COVER=COVER_TRACK/STEP;                                       // 184（开哥 loop2 第 2 圈 coverFrame）
 const QA_BRANCH='qa/airflare-r2-v33',PROBE_EVERY=5,MARGIN=30;
+// 5) AF 专用渲染页 + 两层裆部修正（预览 https://af-crotch-preview.294851575.workers.dev/ 默认开启的两层，原字节）
+const PAGE='tools/airflare-r2-v33/page/move-airflare.html',PAGE_JS='tools/airflare-r2-v33/page/move-airflare.js';
+const CF_LAYERS=[{name:'r7',file:'tools/airflare-r2-v33/page/crotchfix.js',sha256:'6236b03de42e760fd2c5700129707521d28eb9f014a88254fca420c70716f434',bytes:15971,url:'https://af-crotch-preview.294851575.workers.dev/crotchfix.js'},
+  {name:'v3.1',file:'tools/airflare-r2-v33/page/crotchfix-v31.js',sha256:'0eabfa49d0ad98c24b7e3bb4826eb7321b4cda08ce1f52aa6750a6f06091359c',bytes:21380,url:'https://af-crotch-preview.294851575.workers.dev/crotchfix-v31.js'}];
+const SHARED_JS='tools/v5/breaking/move.js',SHARED_JS_SHA='96b0002689ecefcebc835e8ce0ba54df23cb805cc34f181fe5f44ea60401b43c';   // 共用渲染页（r2-v30 所用 @091e9057，LF）
+const SHARED_HTML='tools/v5/breaking/move.html',SHARED_HTML_SHA='9967108bc9d69419e2984509f067596f11520ddd1327ffede403f52694f06f2a';
 const args=process.argv.slice(2),opt=k=>{const i=args.indexOf(k);return i>=0?args[i+1]:undefined;};
 const done=(o,code)=>{console.log(JSON.stringify(o));process.exit(code);};
 if(!opt('--out'))done({ok:false,report:'用法: node tools/airflare-r2-v33/render-airflare-r9f.mjs --out <run-dir> [--size 1080] [--win x,y,w] [--no-push] [--probe-only]'},1);
@@ -31,6 +41,14 @@ const animBytes=fs.readFileSync(path.join(ROOT,ANIM));
 if(sha(animBytes)!==ANIM_SHA&&sha(Buffer.from(animBytes.toString('utf8').replace(/\r\n/g,'\n')))!==ANIM_SHA)
   done({ok:false,report:`Air Flare：${ANIM} 不是 r9f（SHA ${sha(animBytes).slice(0,12)} ≠ ${ANIM_SHA.slice(0,12)}），停下`},1);
 const animJ=JSON.parse(animBytes.toString('utf8'));
+// 5) 两层原字节 + AF 页 = 共用页 + 标记块（行尾无关：.gitattributes text=auto，Windows 检出可能是 CRLF）
+const lf=f=>fs.readFileSync(path.join(ROOT,f),'utf8').replace(/\r\n/g,'\n');
+for(const L of CF_LAYERS){const b=fs.readFileSync(path.join(ROOT,L.file));
+  if(sha(b)!==L.sha256&&sha(Buffer.from(lf(L.file)))!==L.sha256)done({ok:false,report:`Air Flare：裆部层 ${L.file} SHA ${sha(b).slice(0,12)} ≠ ${L.sha256.slice(0,12)}（不是预览原字节），停下`},1);}
+if(sha(Buffer.from(lf(SHARED_JS)))!==SHARED_JS_SHA||sha(Buffer.from(lf(SHARED_HTML)))!==SHARED_HTML_SHA)done({ok:false,report:`Air Flare：共用渲染页 ${SHARED_JS} / ${SHARED_HTML} 变了（AF 页是按旧版拷的），停下`},1);
+{const js=lf(PAGE_JS),blocks=js.match(/\/\/ >>> AF-CROTCHFIX[\s\S]*?\/\/ <<< AF-CROTCHFIX\n/g)||[];
+  if(blocks.length!==2||sha(Buffer.from(js.replace(/\/\/ >>> AF-CROTCHFIX[\s\S]*?\/\/ <<< AF-CROTCHFIX\n/g,'')))!==SHARED_JS_SHA||sha(Buffer.from(lf(PAGE).replace('src="./move-airflare.js"','src="./move.js"')))!==SHARED_HTML_SHA)
+    done({ok:false,report:`Air Flare：AF 渲染页 ${PAGE_JS} 不是「共用 move.js + 2 段 AF-CROTCHFIX 标记块」（标记块 ${blocks.length} 段），停下`},1);}
 if(animJ.count!==ANIM_COUNT||animJ.fps!==ANIM_FPS||animJ.frames.length!==ANIM_COUNT)done({ok:false,report:`Air Flare：动画 count/fps ${animJ.count}/${animJ.fps} ≠ ${ANIM_COUNT}/${ANIM_FPS}`},1);
 const {config}=await import(pathToFileURL(path.join(ROOT,'drill-anim/lib/config.mjs')).href);const C=config();
 const PY=process.env.PYTHON||(process.platform==='win32'?'python':'python3');
@@ -40,8 +58,8 @@ const mdir=path.join(out,'masters',ID),work=path.join(out,'_airflare-work');
 const t0=Date.now();
 const {light:TH_L,dark:TH_D}=JSON.parse(fs.readFileSync(path.join(ROOT,'tools/v5/profile-v5.json'),'utf8')).derivatives.themes;
 const MIME={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.glb':'model/gltf-binary'};
-async function withPage(qs,fn){
-  const srv=http.createServer((q,r)=>{const u=decodeURIComponent(new URL(q.url,'http://x').pathname).replace('/tools/v5/breaking/model/','/tools/v5/runtime/model/');const f=path.join(ROOT,u);
+async function withPage(qs,fn){   // 静态服务：toon-r6 按页面相对路径读 model/hair-v3r5.glb，AF 页在 page/ 下 → 也改写到 runtime/model
+  const srv=http.createServer((q,r)=>{const u=decodeURIComponent(new URL(q.url,'http://x').pathname).replace('/tools/v5/breaking/model/','/tools/v5/runtime/model/').replace('/tools/airflare-r2-v33/page/model/','/tools/v5/runtime/model/');const f=path.join(ROOT,u);
     if(!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end();}
     r.writeHead(200,{'Content-Type':MIME[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);});
   await new Promise(ok=>srv.listen(0,'127.0.0.1',ok));
@@ -53,9 +71,11 @@ async function withPage(qs,fn){
   try{
     const p=await b.newPage({viewport:{width:size,height:size},deviceScaleFactor:1});
     p.on('pageerror',e=>errs.push(String(e)));p.on('console',m=>{if(m.type()==='error'&&!/GPU stall|GL Driver/.test(m.text()))errs.push(m.text());});
-    await p.goto(`http://127.0.0.1:${srv.address().port}/tools/v5/breaking/move.html?anim=/${ANIM}&hair=spiky&size=${size}&bgL=${encodeURIComponent(TH_L)}&bgD=${encodeURIComponent(TH_D)}&${qs}`);
+    await p.goto(`http://127.0.0.1:${srv.address().port}/${PAGE}?anim=/${ANIM}&hair=spiky&size=${size}&bgL=${encodeURIComponent(TH_L)}&bgD=${encodeURIComponent(TH_D)}&${qs}`);
     await p.waitForFunction(()=>window.__T?.ready,null,{timeout:170000});
-    const info=await p.evaluate(()=>({...__T.info,count:__T.count,fps:__T.fps}));
+    const info=await p.evaluate(()=>({...__T.info,count:__T.count,fps:__T.fps,crotchfix:{pants:__AFCF.pants,r7:!!__AFCF.r7,v31:!!__AFCF.v31,v31version:__AFCF.v31version,err:__AFCF.err,
+      r7verts:__AFCF.r7?.stats.verts,v31verts:__AFCF.v31?.stats.verts,v31volVerts:__AFCF.v31?.stats.volVerts}}));
+    const cf=info.crotchfix;if(!cf.pants||!cf.r7||!cf.v31||cf.v31version!=='v3.1'||cf.err.length)throw Error('crotchfix layers not active '+JSON.stringify(cf));
     if(info.count!==ANIM_COUNT||info.fps!==ANIM_FPS||info.hair!=='spiky'||!info.shadow||info.wrist?.length!==2)throw Error('unexpected page state '+JSON.stringify(info));
     return await fn(p,info,errs);
   }finally{await b.close();srv.close();}
@@ -104,13 +124,24 @@ if(!fs.existsSync(path.join(mdir,'layer-manifest.json'))){
       for(let k=0;k<=N;k++){const f=k*STEP;
         for(const pass of ['bodyL','bodyD','shadow']){const fn=path.join(work,`${pass}-${String(k).padStart(4,'0')}.png`);
           const url=await p.evaluate(([f,pass])=>__T.frame(f,pass),[f,pass]);fs.writeFileSync(fn,Buffer.from(url.split(',')[1],'base64'));}
-        poses.push({frame:k,anim:f,...await p.evaluate(f=>__T.pose(f),f)});
+        // 5) 本帧（三遍同一姿势）两层的生效统计：s = 姿态门强度，maxLift / maxOff = 最大位移（米）
+        const cfs=await p.evaluate(()=>({r7:{theta:+__AFCF.r7.stats.theta.toFixed(2),s:+__AFCF.r7.stats.s.toFixed(4),maxLift:+__AFCF.r7.stats.maxLift.toFixed(5),moved:__AFCF.r7.stats.moved,err:__AFCF.r7.stats.err||null},
+          v31:{s:+(+__AFCF.v31.stats.s).toFixed(4),maxOff:+__AFCF.v31.stats.maxOff||0,err:__AFCF.v31.stats.err||null}}));
+        if(cfs.r7.err||cfs.v31.err)throw Error('crotchfix error '+JSON.stringify(cfs));
+        poses.push({frame:k,anim:f,crotchfix:cfs,...await p.evaluate(f=>__T.pose(f),f)});
         if(errs.length)throw Error('page errors: '+errs.join(' | '));
         console.log(JSON.stringify({event:'frame',id:ID,frame:k,ms:Date.now()-t0}));}
     });
   }catch(e){done({ok:false,report:'Air Flare：渲染失败 '+String(e.message||e).slice(0,300)},3);}
   const mx=Math.max(...poses.map(x=>x.spread));fs.writeFileSync(path.join(work,'spread.json'),JSON.stringify(poses.map(x=>+(x.spread/mx).toFixed(6))));
   fs.writeFileSync(path.join(work,'pose.json'),JSON.stringify({format:'pose-hub-v5-pose@1',actionId:ID,fps:FPS,frames:poses}));
+  const info0=JSON.parse(fs.readFileSync(path.join(work,'info.json'),'utf8')),live=poses.filter(x=>x.frame<N);
+  const CF={page:PAGE,order:'toon-r6 → r7 crotchfix.js → crotchfix-v3.1 → fx.js（= af-crotch-preview app.js L144–160）',params:'defaults（预览 URL 未带任何 cf 参数）',
+    source:'https://af-crotch-preview.294851575.workers.dev/?model=v3r3&skin=toon&hair=spiky&anim=breaking-airflare-r9f（hark-mhgd 2026-11-29 13:04）',
+    layers:CF_LAYERS.map(L=>({name:L.name,file:L.file,sha256:L.sha256,bytes:L.bytes,url:L.url})),
+    init:{r7verts:info0.crotchfix.r7verts,v31verts:info0.crotchfix.v31verts,v31volVerts:info0.crotchfix.v31volVerts,v31version:info0.crotchfix.v31version},
+    applied:{frames:live.length,r7Frames:live.filter(x=>x.crotchfix.r7.s>0).length,v31Frames:live.filter(x=>x.crotchfix.v31.s>0).length,
+      r7MaxLiftM:Math.max(...live.map(x=>x.crotchfix.r7.maxLift)),v31MaxOffM:Math.max(...live.map(x=>x.crotchfix.v31.maxOff))}};
   const m=spawnSync(PY,[path.join(ROOT,'tools/v5/thomas/merge-shadow.py'),'--work',work,'--bg-light',TH_L,'--bg-dark',TH_D,'--root',out,'--id',ID,'--frames',String(N),'--size',String(size)],{encoding:'utf8',stdio:['ignore','pipe','pipe']});
   if(m.status!==0)done({ok:false,report:'Air Flare：合成投影失败 '+(m.stderr||'').slice(-300)},3);
   // ---- 4) 母帧清单补记真实来源（merge-shadow 写死的是托马斯动画）
@@ -122,7 +153,7 @@ if(!fs.existsSync(path.join(mdir,'layer-manifest.json'))){
   const autoPeak=plat[Math.floor(plat.length/2)];
   if(!loop.some(f=>f.frame===COVER))done({ok:false,report:`Air Flare：封面帧 ${COVER} 不在成片帧 0…${N-1}`},3);
   for(const f of man.frames)f.pulse=f.frame===COVER?1:Math.min(f.pulse,0.999);
-  man.v5={...man.v5,look:'Pose Studio v3r7 default entry (spiky hair, fx on) + v3r8b wristfix; video frame k = anim frame 2k (0.5x)',
+  man.v5={...man.v5,look:'Pose Studio v3r7 default entry (spiky hair, fx on) + v3r8b wristfix + AF crotchfix r7 + v3.1 (af-crotch-preview); video frame k = anim frame 2k (0.5x)',crotchfix:CF,
     window:WIN,anim:{fps:ANIM_FPS,count:ANIM_COUNT,step:STEP,videoFrames:N},
     cover:{videoFrame:COVER,trackFrame:COVER_TRACK,rule:'开哥 segments loop2 lap2 coverFrame（推地腾空）',autoPeak:{videoFrame:autoPeak,trackFrame:autoPeak*STEP,rule:'max leg spread (middle of plateau)'}}};
   fs.writeFileSync(lm+'.tmp',JSON.stringify(man,null,1)+'\n');fs.renameSync(lm+'.tmp',lm);
@@ -150,4 +181,4 @@ if(!noPush&&!pushErr){try{
   g(['push','origin',`${cm}:refs/heads/${QA_BRANCH}`]);pushed=cm;fs.rmSync(path.join(work,'qa.index'),{force:true});
 }catch(e){pushErr=String(e.message||e).slice(0,300);}}
 const url=`https://github.com/mhgd3250905/3D-Pose-Hub/blob/${QA_BRANCH}/${ID}.jpg`;
-done({ok:true,out,id:ID,minutes:mins,window:WIN,qaCommit:pushed,error:pushErr,report:`Air Flare r9f 成片完成：${N} 帧（30fps，${(N/30).toFixed(2)} s，0.5x），封面帧 ${COVER}，窗口 ${WIN.x},${WIN.y},${WIN.w}，用时 ${mins} 分钟；成片在 ${pdir}。`+(pushed?`预览：${url}`:`预览推送失败：${pushErr??'未推送'}`)},pushErr&&!noPush?4:0);
+done({ok:true,out,id:ID,minutes:mins,window:WIN,qaCommit:pushed,error:pushErr,report:`Air Flare r9f 成片完成：${N} 帧（30fps，${(N/30).toFixed(2)} s，0.5x），封面帧 ${COVER}，裆部 r7 ${CF_LAYERS[0].sha256.slice(0,8)} + v3.1 ${CF_LAYERS[1].sha256.slice(0,8)}，窗口 ${WIN.x},${WIN.y},${WIN.w}，用时 ${mins} 分钟；成片在 ${pdir}。`+(pushed?`预览：${url}`:`预览推送失败：${pushErr??'未推送'}`)},pushErr&&!noPush?4:0);

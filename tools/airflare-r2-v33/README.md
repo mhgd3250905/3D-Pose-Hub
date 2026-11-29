@@ -15,5 +15,9 @@ SDK（0.8.0 … 1.0.4）没有 motionTrack 的模型：不认识的键原样留�
 沙箱用 `publish/af33_catalog_check.dart` 对六版逐一解析 r2-v33 夹具目录：全部通过，并按 App 读法从 `raw['motionTrack']` 读出 13 个标记与 8 段。
 
 ## 成片
-`render-airflare-r9f.mjs` = r2-v30 的 `render-airflare.mjs` 改 4 处（r9f 轨道、0.5x 帧数 330、封面固定视频帧 184 = 轨道帧 368（开哥 loop2「推地腾空」第 2 圈 coverFrame）、QA 分支 `qa/airflare-r2-v33`），
-渲染页 / 模型 / 合成 / 打包不变（V5 日漫画风，无 crotchfix，同 r2-v30）。
+`render-airflare-r9f.mjs` = r2-v30 的 `render-airflare.mjs` 改 5 处（第 5 处见下；前 4 处：r9f 轨道、0.5x 帧数 330、封面固定视频帧 184 = 轨道帧 368（开哥 loop2「推地腾空」第 2 圈 coverFrame）、QA 分支 `qa/airflare-r2-v33`），
+模型 / 合成 / 打包不变（V5 日漫画风，同 r2-v30）；
+另加第 5 处（hark-mhgd 2026-11-29 13:04，成片 = 开哥看过的 af-crotch-preview）：裆部两层 r7 `crotchfix.js`（SHA-256 `6236b03d…`）+ `crotchfix-v31.js`（crotchfix-v3.1，`0eabfa49…`），
+原字节拷在 `page/`（来源与差别见 `page/SOURCE.md`），只在 AF 专用渲染页 `page/move-airflare.html`（= 共用 `tools/v5/breaking/move.html` / `move.js` + 两段 `AF-CROTCHFIX` 标记块）里按预览顺序 toon → r7 → v3.1 → fx 叠上；
+共用渲染页、`tools/v5/runtime/`、其他 299 个动作、托马斯 / 健身展示都不动。模型 / 皮肤保持 r2-v30（coach-v3r3-wristfix + toon-r6；预览是 coach-v3r3 + toon-r5，非渲染页参数）。
+开渲前脚本核两层 SHA 与 AF 页来源；母帧清单 `v5.crotchfix` 记两层 SHA 与逐帧生效统计，`render_check.py` / `build_r2_v33.py` 缺这一项就拒收。

@@ -15,6 +15,9 @@ render-airflare-r9f.mjs 写、build 读的文件：
 """
 import json, os, subprocess, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_r2_v33 as B  # noqa: E402  （AF 页 / 裆部两层常量）
+
 PACK, AF = "r2-v33", "breaking-airflare"
 TRACK = {"path": "tools/v5/breaking/release/breaking-airflare-r9f.json", "sha256": "5cdead11b0a3d8614b885350292c6cef121994399c758a322e6bdebd785c1351"}
 
@@ -30,7 +33,9 @@ def main(d):
     man = {"format": "pose-hub-package-masters@1", "actionId": AF, "recipe": dict(TRACK), "profile": {"id": "v5"},
            "size": 1080, "fps": 30, "durationSeconds": 11.0, "loopFrames": 330, "complete": True, "skins": [{"id": "v5-toon"}],
            "v5": {"window": {"x": 86, "y": -134, "w": 1188, "source": "probe"}, "anim": {"fps": 120, "count": 661, "step": 2, "videoFrames": 330},
-                  "cover": {"videoFrame": 184, "trackFrame": 368, "autoPeak": {"videoFrame": 120, "trackFrame": 240}}},
+                  "cover": {"videoFrame": 184, "trackFrame": 368, "autoPeak": {"videoFrame": 120, "trackFrame": 240}},
+                  "crotchfix": {"page": B.RENDER_PAGE, "layers": [{"name": n, "file": f, "sha256": h} for n, f, h in B.CF_LAYERS],
+                                "applied": {"frames": 330, "r7Frames": 300, "v31Frames": 290, "r7MaxLiftM": 0.03, "v31MaxOffM": 0.06}}},
            "fixture": True}
     json.dump(man, open(os.path.join(m, "layer-manifest.json"), "w", encoding="utf-8"), ensure_ascii=False)
     json.dump({"loopFrames": 330, "framesUsed": 330, "keyframes": {"start": 0, "peak": 184, "end": 329}, "flags": {"sampledOnly": False}, "fixture": True},

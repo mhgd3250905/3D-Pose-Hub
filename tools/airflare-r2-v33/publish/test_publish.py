@@ -71,6 +71,29 @@ def main():
     src = open(rs, encoding="utf-8").read()
     ok("0 render script syntax + constants", nc.returncode == 0 and f"ANIM_SHA='{TRACK_SHA}'" in src and "ANIM_COUNT=661" in src
        and f"ANIM='{TRACK_PATH}'" in src and "COVER_TRACK=368" in src and "qa/airflare-r2-v33" in src, nc.stderr[-300:])
+    # ---- 0 裆部两层（hark-mhgd 2026-11-29 13:04：成片 = af-crotch-preview）：原字节、AF 专用页 = 共用页 + 标记块、共用代码一个字节都没改
+    sys.path.insert(0, HERE)
+    import build_r2_v33 as BM0
+    lfb = lambda rel: open(os.path.join(ROOT, rel), "rb").read().replace(b"\r\n", b"\n")
+    ok("0 crotchfix layers = preview original bytes", [(n, sha(lfb(f))) for n, f, _ in BM0.CF_LAYERS] == [(n, h) for n, _, h in BM0.CF_LAYERS]
+       and [len(lfb(f)) for _, f, _ in BM0.CF_LAYERS] == [15971, 21380]
+       and [h[:8] for _, _, h in BM0.CF_LAYERS] == ["6236b03d", "0eabfa49"])
+    ok("0 render script crotchfix constants", all(f"sha256:'{h}'" in src and f"file:'{f}'" in src for _, f, h in BM0.CF_LAYERS)
+       and f"PAGE='{BM0.RENDER_PAGE}'" in src and "/tools/v5/breaking/move.html?anim=" not in src)
+    mk = re.compile(rb"// >>> AF-CROTCHFIX[\s\S]*?// <<< AF-CROTCHFIX\n")
+    pj = lfb("tools/airflare-r2-v33/page/move-airflare.js"); shared_js = lfb("tools/v5/breaking/move.js")
+    ok("0 AF page = shared move.js + 2 marked blocks", len(mk.findall(pj)) == 2 and mk.sub(b"", pj) == shared_js
+       and sha(shared_js) == "96b0002689ecefcebc835e8ce0ba54df23cb805cc34f181fe5f44ea60401b43c" and f"SHARED_JS_SHA='{sha(shared_js)}'" in src
+       and b"import('./crotchfix.js')" in pj and b"import('./crotchfix-v31.js')" in pj and pj.index(b"applyToon(") < pj.index(b"./crotchfix.js") < pj.index(b"./crotchfix-v31.js") < pj.index(b"applyFx("))
+    ph = lfb("tools/airflare-r2-v33/page/move-airflare.html"); shared_html = lfb("tools/v5/breaking/move.html")
+    ok("0 AF page html = shared move.html (script src only)", ph.replace(b'src="./move-airflare.js"', b'src="./move.js"') == shared_html
+       and f"SHARED_HTML_SHA='{sha(shared_html)}'" in src)
+    sh_ = subprocess.run(["git", "diff", "--quiet", "091e9057a3dcfd987badba6949941128aa736fea", "--", "tools/v5/breaking/move.js", "tools/v5/breaking/move.html"], cwd=ROOT)
+    ok("0 shared render page untouched (= r2-v30 @091e9057)", sh_.returncode == 0)
+    chg = subprocess.run(["git", "diff", "--name-only", "c0234a50279ba6815e7342a9f808a47f66d722d2", "--"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    ok("0 only AF-only paths changed since r2-v32 branch", chg and all(x.startswith("tools/airflare-r2-v33/") or x == TRACK_PATH for x in chg), [x for x in chg if not x.startswith("tools/airflare-r2-v33/")])
+    at = git("check-attr", "eol", "tools/airflare-r2-v33/page/crotchfix.js", "tools/airflare-r2-v33/page/crotchfix-v31.js", "tools/airflare-r2-v33/page/move-airflare.js").stdout.decode()
+    ok("0 AF page files eol=lf", at.count(": eol: lf") == 3, at)
     tb = git("cat-file", "blob", f"HEAD:{TRACK_PATH}").stdout
     ok("0 r9f blob = original bytes", sha(tb) == TRACK_SHA and len(tb) == 686997 and open(os.path.join(ROOT, TRACK_PATH), "rb").read() == tb)
     attr = git("check-attr", "text", TRACK_PATH).stdout.decode()
@@ -89,6 +112,10 @@ def main():
     Rb = os.path.join(t, "rc-bad"); shutil.copytree(R, Rb)
     pj_ = os.path.join(Rb, "packages", AF, "package.json"); d_ = jload(pj_); d_["keyframes"]["peak"] = 224; jsave(pj_, d_)
     c, j = run([S.format("render_check.py"), Rb]); ok("1 render_check refuses auto cover", c == 1, j)
+    c, j = run([S.format("render_check.py"), R]); ok("1 render_check reports crotchfix layers", j.get("crotchfix", {}).get("layers") == ["r7:6236b03d", "v3.1:0eabfa49"], j)
+    Rc = os.path.join(t, "rc-nocf"); shutil.copytree(R, Rc)
+    mp_ = os.path.join(Rc, "masters", AF, "layer-manifest.json"); d_ = jload(mp_); d_["v5"].pop("crotchfix"); jsave(mp_, d_)
+    c, j = run([S.format("render_check.py"), Rc]); ok("1 render_check refuses render without crotchfix", c == 1 and any("crotchfix" in x for x in j.get("problems", [])), j)
     c, j = run([B, "--out", os.path.join(t, "draft"), "--source-commit", head, "--draft"])
     ok("1 build draft ok", c == 0 and j.get("ok") and j.get("actions") == 300 and j.get("untouched") == 299 and j.get("replaced") == 1, j)
 
@@ -112,6 +139,11 @@ def main():
     bad_render("sampledOnly", mut(PKG, lambda d: d["flags"].update(sampledOnly=True)))
     bad_render("incomplete", mut(MAN, lambda d: d.update(complete=False)))
     bad_render("masters missing", lambda R2: shutil.rmtree(os.path.join(R2, "masters", AF)))
+    bad_render("no crotchfix (r2-v30 page)", mut(MAN, lambda d: d["v5"].pop("crotchfix")))
+    bad_render("crotchfix v3.1 sha", mut(MAN, lambda d: d["v5"]["crotchfix"]["layers"][1].update(sha256="0" * 64)))
+    bad_render("crotchfix only r7", mut(MAN, lambda d: d["v5"]["crotchfix"].update(layers=d["v5"]["crotchfix"]["layers"][:1])))
+    bad_render("crotchfix not applied", mut(MAN, lambda d: d["v5"]["crotchfix"]["applied"].update(v31Frames=0)))
+    bad_render("crotchfix shared page", mut(MAN, lambda d: d["v5"]["crotchfix"].update(page="tools/v5/breaking/move.html")))
 
     def extra_media(P2):
         d = os.path.join(P2, "media", "t-wall-leg-arc-swing", "r2-v33"); os.makedirs(d); open(os.path.join(d, "x.webp"), "wb").write(b"x")
@@ -171,6 +203,9 @@ def main():
     ok("1 af rhythm / revisions", new["rhythm"]["frames"] == 330 and new["rhythm"]["coverFrame"] == 184 and new["rhythm"]["policy"] == old["rhythm"]["policy"]
        and new["revision"] == f"{AF}-r2-v33" and new["sourceRevision"] == f"{AF}-r9f" and new["mediaRevision"] == new["packRevision"] == "r2-v33"
        and new["source"]["branch"] == "codex/airflare-r2-v33-publish" and new["source"]["track"]["sha256"] == TRACK_SHA and list(new["source"]) == list(old["source"]))
+    ok("1 af source.model = AF page + both crotchfix layers", "6236b03d" in new["source"]["model"] and "0eabfa49" in new["source"]["model"]
+       and "tools/airflare-r2-v33/page/move-airflare.html" in new["source"]["model"] and "无 crotchfix" not in new["source"]["model"]
+       and "crotchfix-v3.1" in new["repairReason"])
     ok("1 top-level", cat["pack"] == "r2-v33" and cat["previousPack"] == "r2-v32" and cat["voiceCommon"] == base["voiceCommon"]
        and cat["trainingSemantics"] == base["trainingSemantics"] and cat["semanticCatalog"] == base["semanticCatalog"]
        and cat["latestOverrides"][AF] == f"{AF}-r9f" and {k: v for k, v in cat["latestOverrides"].items() if k != AF} == {k: v for k, v in base["latestOverrides"].items() if k != AF}

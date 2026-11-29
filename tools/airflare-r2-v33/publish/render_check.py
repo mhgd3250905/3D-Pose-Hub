@@ -3,7 +3,8 @@
 渲染机渲完就能先知道这份成片包能不能进 r2-v33（不用等 PUBLISH 卡）。
 
   python tools/airflare-r2-v33/publish/render_check.py <render-root>
-最后一行打印 JSON：{"ok", "loopFrames", "durationSeconds", "cover", "autoPeak", "window", "recipe", "problems"}；通过退出码 0，否则 1。
+最后一行打印 JSON：{"ok", "loopFrames", "durationSeconds", "cover", "autoPeak", "window", "recipe", "crotchfix", "problems"}；
+裆部两层（r7 + v3.1，SHA 与 AF 专用渲染页）及逐帧生效记录由 master_checks 一并核；通过退出码 0，否则 1。
 """
 import json, os, sys
 
@@ -27,7 +28,9 @@ def main():
         out.update({"loopFrames": m.get("loopFrames"), "durationSeconds": m.get("durationSeconds"), "cover": v5.get("cover", {}).get("videoFrame"),
                     "coverTrackFrame": v5.get("cover", {}).get("trackFrame"), "autoPeak": (v5.get("cover") or {}).get("autoPeak"),
                     "peak": (pk.get("keyframes") or {}).get("peak"), "window": v5.get("window"), "anim": v5.get("anim"),
-                    "recipe": {"path": (m.get("recipe") or {}).get("path"), "sha256": str((m.get("recipe") or {}).get("sha256"))[:12]}})
+                    "recipe": {"path": (m.get("recipe") or {}).get("path"), "sha256": str((m.get("recipe") or {}).get("sha256"))[:12]},
+                    "crotchfix": {"layers": [f"{x.get('name')}:{str(x.get('sha256'))[:8]}" for x in (v5.get("crotchfix") or {}).get("layers") or []],
+                                  "applied": (v5.get("crotchfix") or {}).get("applied")}})
         qa = os.path.join(root, "_qa", f"{B.AF}.jpg")
         out["qaSheet"] = os.path.isfile(qa)
     out["problems"] = problems
