@@ -1,0 +1,1008 @@
+{
+  "candidateSources": {
+    "af-dev-r5-r1/manifest.json": "dba7590aeea9ad112f3c899d28f54e655328a7fc946d39fa1f758dafbba9e9cf",
+    "motion-samples.json": "932631a86305b4fcdefc6792c0eadecb19bb162750fc994a7753ce210522bddd",
+    "rig.mjs": "a730dd0f2073faab12fe8280b0559ee4ef2c02dcf03084e76becadbe5e6b5689",
+    "round3/holdout-samples.json": "6aa7df77c3aa35f23b4760c699339fe165a03cca1473446d3485a7832e61df48",
+    "round4/audit/vertex-check.mjs": "6aeab01dbf9444d6e3ad94d224622cb4a7e99a00d5fddefa646c984286cab97b",
+    "round5/audit/compact-check.mjs": "3d41cadacbc496e28c54ed3a10c3c8bd298c435466d8e163e30ee4bae33a6220",
+    "round6/model/candidate-r6.surface.zst": "935e9708892fbf8c4d95328cf41d9a31333649102b009cce9bc235a47f8abdce",
+    "round6/model/surface-layout.mjs": "610513cb1b47e8b0f31e1c589f93461cdf4e86aa85dbe144ceaf262723eceb42",
+    "round6/qa/geometry-browser.mjs": "d51a6d2bde1972e04bc4fecb043fdf3b7fb72a21b1ed194568d50227c8754379",
+    "round6/qa/geometry-fixture.py": "9568619d7198833c9e47ab282988c0aeaaace493917871a3813a16129148d801",
+    "round6/runtime/candidate-r6.mjs": "4cf1382906748abf2c2d69560ea587988b4977be091bfbf9fd25ae0d48174306",
+    "round6/runtime/surface-shader.mjs": "87148e41db5a46d8d425230e6536c208bd377bcfff5abedfc6d0700e0c3aa167"
+  },
+  "modelBuilder": {
+    "captureTimeSha256": "8a4b4e3df541ac1724180ec69cceb55a0c40b07a26932b126d79b3ce269427e3",
+    "rebuildTimeSha256": "8a4b4e3df541ac1724180ec69cceb55a0c40b07a26932b126d79b3ce269427e3",
+    "independentlyRebuiltFiles": {
+      "candidate-r6.surface.zst": "935e9708892fbf8c4d95328cf41d9a31333649102b009cce9bc235a47f8abdce",
+      "surface-layout.mjs": "610513cb1b47e8b0f31e1c589f93461cdf4e86aa85dbe144ceaf262723eceb42"
+    }
+  },
+  "geometricReference": "042107bfa54c6fc90b6aececbd65ebfa804acbba",
+  "shippedR5Reference": "cdee0a13d0a9979ae779ed90cd4619441328e6fb",
+  "gateCount": 15456,
+  "failedGates": 0,
+  "capturedPoints": 18648768,
+  "suites": {
+    "original": {
+      "poses": 42,
+      "verticesPerPose": 135136,
+      "allGeometryByteIdentical": true,
+      "restAndMappingIdentical": true,
+      "newCaptureSha256": "1e86dc06a24aea5beca3dc883d5298c400e5b65569eb3cb81c8ef6a63e7a3995",
+      "baselineCaptureSha256": "22cc0fa446a71a439fbab839ce1528d4d8b12baeb4e17aa52125b6e7b61d2a84",
+      "frozenSummarySha256": "bb1cfdc75d1db76eef7b3a569e2e842e4c8c5bf0294959cab6377009a91d5a9e",
+      "matrixPeak": {
+        "main": 0,
+        "helpers": 0,
+        "mainTranslationMm": 0,
+        "helperTranslationMm": 0
+      },
+      "afCrotchChecks": [
+        {
+          "action": "breaking-airflare",
+          "frame": 122,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 0.00012293457984924316,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        },
+        {
+          "action": "breaking-airflare",
+          "frame": 178,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 0.00012377834115800374,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        },
+        {
+          "action": "breaking-airflare",
+          "frame": 348,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 5.9604644775390625e-05,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        },
+        {
+          "action": "breaking-airflare",
+          "frame": 368,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 3.0034250573435984e-05,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        },
+        {
+          "action": "breaking-airflare",
+          "frame": 426,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 6.109930376282604e-05,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        }
+      ],
+      "topologies": {
+        "common": {
+          "regional": {
+            "passed": 1512,
+            "total": 1512
+          },
+          "rawPairs": {
+            "intersectingPairs": {
+              "passed": 420,
+              "total": 420
+            },
+            "newIntersectingPairs": {
+              "passed": 420,
+              "total": 420
+            }
+          },
+          "wrists": [
+            {
+              "joint": "left_wrist",
+              "metric": "volumeLossPct",
+              "approved_worst": 29.006559663717024,
+              "approved_pose": "t-prone-t-w f132",
+              "candidate_worst": 3.9542768464666866,
+              "candidate_pose": "flare-arm8legs f41",
+              "topology": "common"
+            },
+            {
+              "joint": "left_wrist",
+              "metric": "edgeP99",
+              "approved_worst": 1.9071881187298265,
+              "approved_pose": "t-prone-t-w f132",
+              "candidate_worst": 1.9381277082333197,
+              "candidate_pose": "breaking-airflare f573",
+              "topology": "common"
+            },
+            {
+              "joint": "left_wrist",
+              "metric": "sectionAreaMinRatio",
+              "approved_worst": 0.5856903491420751,
+              "approved_pose": "t-prone-t-w f132",
+              "candidate_worst": 0.9565501583155436,
+              "candidate_pose": "o-stand-quad f114",
+              "topology": "common"
+            },
+            {
+              "joint": "right_wrist",
+              "metric": "volumeLossPct",
+              "approved_worst": 29.334076196975232,
+              "approved_pose": "t-prone-t-w f132",
+              "candidate_worst": 3.7812594104016717,
+              "candidate_pose": "flare-arm8legs f121",
+              "topology": "common"
+            },
+            {
+              "joint": "right_wrist",
+              "metric": "edgeP99",
+              "approved_worst": 1.9123672698588474,
+              "approved_pose": "t-standing-wrist-flexor-stretch f54",
+              "candidate_worst": 1.9597729860638844,
+              "candidate_pose": "breaking-airflare f75",
+              "topology": "common"
+            },
+            {
+              "joint": "right_wrist",
+              "metric": "sectionAreaMinRatio",
+              "approved_worst": 0.24210375752177524,
+              "approved_pose": "t-prone-t-w f132",
+              "candidate_worst": 0.9196486356186102,
+              "candidate_pose": "h-kneeling-thread-needle f90",
+              "topology": "common"
+            }
+          ],
+          "metricsSha256": {
+            "approved": "7ac39df17f8527c23df0d326ac99ecbf5c3aa60338de432df7333db36a42f08d",
+            "candidate": "0a3050f2881033d45b78e364cbf879f391d140064d59c4d28af30a7e3e25ac09"
+          }
+        },
+        "native": {
+          "regional": {
+            "passed": 1512,
+            "total": 1512
+          },
+          "rawPairs": {
+            "intersectingPairs": {
+              "passed": 420,
+              "total": 420
+            },
+            "newIntersectingPairs": {
+              "passed": 420,
+              "total": 420
+            }
+          },
+          "wrists": [
+            {
+              "joint": "left_wrist",
+              "metric": "volumeLossPct",
+              "approved_worst": 29.006559663717024,
+              "approved_pose": "t-prone-t-w f132",
+              "candidate_worst": 3.954274101565458,
+              "candidate_pose": "flare-arm8legs f41",
+              "topology": "native"
+            },
+            {
+              "joint": "left_wrist",
+              "metric": "edgeP99",
+              "approved_worst": 1.9071881187298265,
+              "approved_pose": "t-prone-t-w f132",
+              "candidate_worst": 1.9381274685712486,
+              "candidate_pose": "breaking-airflare f573",
+              "topology": "native"
+            },
+            {
+              "joint": "left_wrist",
+              "metric": "sectionAreaMinRatio",
+              "approved_worst": 0.5856903491420751,
+              "approved_pose": "t-prone-t-w f132",
+              "candidate_worst": 0.9565502261670176,
+              "candidate_pose": "o-stand-quad f114",
+              "topology": "native"
+            },
+            {
+              "joint": "right_wrist",
+              "metric": "volumeLossPct",
+              "approved_worst": 29.334076196975232,
+              "approved_pose": "t-prone-t-w f132",
+              "candidate_worst": 3.7812897224814512,
+              "candidate_pose": "flare-arm8legs f121",
+              "topology": "native"
+            },
+            {
+              "joint": "right_wrist",
+              "metric": "edgeP99",
+              "approved_worst": 1.9123672698588474,
+              "approved_pose": "t-standing-wrist-flexor-stretch f54",
+              "candidate_worst": 1.959748123042764,
+              "candidate_pose": "breaking-airflare f75",
+              "topology": "native"
+            },
+            {
+              "joint": "right_wrist",
+              "metric": "sectionAreaMinRatio",
+              "approved_worst": 0.24210375752177524,
+              "approved_pose": "t-prone-t-w f132",
+              "candidate_worst": 0.9196490969684761,
+              "candidate_pose": "h-kneeling-thread-needle f90",
+              "topology": "native"
+            }
+          ],
+          "metricsSha256": {
+            "approved": "8e106fef1808eba5280d2ceabd9c09f689bb84d5ab85df7e2fbc86653b706a7c",
+            "candidate": "40fd67c8937c27660cbaf34a8e9cda91269d9ce17853f37557bd60910075a9a0"
+          }
+        }
+      },
+      "passed": true,
+      "independentGateSummarySha256": "20f2c609c7b7492a88230dd7ccb9296bf88fce51be66716fe76760d128b21328",
+      "fullTableComparison": {
+        "joint-frames.csv": {
+          "r5Rows": 1176,
+          "r6Rows": 1176,
+          "fields": 21,
+          "rowsDifferent": 0
+        },
+        "hotspots.csv": {
+          "r5Rows": 204,
+          "r6Rows": 204,
+          "fields": 7,
+          "rowsDifferent": 0
+        },
+        "failures.csv": {
+          "r5Rows": 0,
+          "r6Rows": 0,
+          "fields": 0,
+          "rowsDifferent": 0
+        },
+        "af-crotch.csv": {
+          "r5Rows": 5,
+          "r6Rows": 5,
+          "fields": 8,
+          "rowsDifferent": 0
+        }
+      },
+      "inputFilesSha256": {
+        "fixture.json": "2e89e4e0445ba83980704451145c35b974bbb91835b9403bc115bada79059574",
+        "helpers.bin": "e9bb729be64026dbffccdcd03810bc7e79df095cdaa1e4c4333532dfe16eec12",
+        "helpers.json": "ba81df88b2bf1dc096097150d1eab2bb8c566557bcd28f353e7e42103d4b16fb",
+        "track.json": "8e2702dabd414ac64a1ccbeabd679e424a9fdf800b5de0f282eff17dc7ac3352"
+      },
+      "visibleBaseSurfaceMaxMm": 0,
+      "surfaceCaptureSha256": "585d7d28e9a512d9478278c9f80dd232c53a0f46cac5555d4302cac66b090bd7"
+    },
+    "holdout": {
+      "poses": 96,
+      "verticesPerPose": 135136,
+      "allGeometryByteIdentical": true,
+      "restAndMappingIdentical": true,
+      "newCaptureSha256": "121e941e8cf0c797f26a9922bf717b864af048fb31db135bf78a71ae7084f76e",
+      "baselineCaptureSha256": "445e4e2036367d653ad5c12ab1ca1bdc3e13edb29a313d5c1a8b0df073d89346",
+      "frozenSummarySha256": "49b201879272c1304745a238803f7180088bc6191d9dc203435e129d4e5e49b2",
+      "matrixPeak": {
+        "main": 0,
+        "helpers": 0,
+        "mainTranslationMm": 0,
+        "helperTranslationMm": 0
+      },
+      "afCrotchChecks": [
+        {
+          "action": "breaking-airflare",
+          "frame": 37,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 0.00013328003749250113,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        },
+        {
+          "action": "breaking-airflare",
+          "frame": 82,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 6.664001874625056e-05,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        },
+        {
+          "action": "breaking-airflare",
+          "frame": 115,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 3.0321666218526113e-05,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        },
+        {
+          "action": "breaking-airflare",
+          "frame": 145,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 6.155189738369847e-05,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        },
+        {
+          "action": "breaking-airflare",
+          "frame": 188,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 6.674406255472047e-05,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        },
+        {
+          "action": "breaking-airflare",
+          "frame": 248,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 0.00012079311237349347,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        },
+        {
+          "action": "breaking-airflare",
+          "frame": 290,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 5.996010677076829e-05,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        },
+        {
+          "action": "breaking-airflare",
+          "frame": 310,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 2.9802322387695312e-05,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        },
+        {
+          "action": "breaking-airflare",
+          "frame": 333,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 6.188917057900187e-05,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        },
+        {
+          "action": "breaking-airflare",
+          "frame": 403,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 1.4901161193847656e-05,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        },
+        {
+          "action": "breaking-airflare",
+          "frame": 415,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 3.514431838712321e-05,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        },
+        {
+          "action": "breaking-airflare",
+          "frame": 468,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 2.9802322387695312e-05,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        },
+        {
+          "action": "breaking-airflare",
+          "frame": 528,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 5.9604644775390625e-05,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        },
+        {
+          "action": "breaking-airflare",
+          "frame": 550,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 6.322027276634104e-05,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        },
+        {
+          "action": "breaking-airflare",
+          "frame": 583,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 6.537857940340133e-05,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        },
+        {
+          "action": "breaking-airflare",
+          "frame": 625,
+          "vertices": 4159,
+          "p95mm": 0.0,
+          "maxMm": 5.972094663188382e-05,
+          "inwardP05mm": 0.0,
+          "outwardP95mm": 0.0,
+          "passed": true
+        }
+      ],
+      "topologies": {
+        "common": {
+          "regional": {
+            "passed": 3456,
+            "total": 3456
+          },
+          "rawPairs": {
+            "intersectingPairs": {
+              "passed": 960,
+              "total": 960
+            },
+            "newIntersectingPairs": {
+              "passed": 960,
+              "total": 960
+            }
+          },
+          "wrists": [
+            {
+              "joint": "left_wrist",
+              "metric": "volumeLossPct",
+              "approved_worst": 29.296602593662058,
+              "approved_pose": "h-band-biceps-curl f79",
+              "candidate_worst": 4.833906877108807,
+              "candidate_pose": "deltoids-C f28",
+              "topology": "common"
+            },
+            {
+              "joint": "left_wrist",
+              "metric": "edgeP99",
+              "approved_worst": 1.982799254678197,
+              "approved_pose": "h-tabletop f42",
+              "candidate_worst": 1.9075657706291294,
+              "candidate_pose": "chest-A f178",
+              "topology": "common"
+            },
+            {
+              "joint": "left_wrist",
+              "metric": "sectionAreaMinRatio",
+              "approved_worst": 0.5833419555936412,
+              "approved_pose": "h-band-biceps-curl f79",
+              "candidate_worst": 0.946077025106533,
+              "candidate_pose": "h-chair-progressive-front-split-native f0",
+              "topology": "common"
+            },
+            {
+              "joint": "right_wrist",
+              "metric": "volumeLossPct",
+              "approved_worst": 29.609628317746008,
+              "approved_pose": "h-band-biceps-curl f79",
+              "candidate_worst": 4.791624863983324,
+              "candidate_pose": "h-tabletop f42",
+              "topology": "common"
+            },
+            {
+              "joint": "right_wrist",
+              "metric": "edgeP99",
+              "approved_worst": 1.9416866822764558,
+              "approved_pose": "h-tabletop f42",
+              "candidate_worst": 1.8837479559727615,
+              "candidate_pose": "breaking-airflare f82",
+              "topology": "common"
+            },
+            {
+              "joint": "right_wrist",
+              "metric": "sectionAreaMinRatio",
+              "approved_worst": 0.24206074263074112,
+              "approved_pose": "h-band-biceps-curl f79",
+              "candidate_worst": 0.9005195505879864,
+              "candidate_pose": "o-stand-lunge f107",
+              "topology": "common"
+            }
+          ],
+          "metricsSha256": {
+            "approved": "e914bbbcfef50b395e25fbb7f2d178df0a9bd84978b24dccadb3cf9291fe468a",
+            "candidate": "6ccdd0a0785230e8ab66a668482f8dd19f8dbf8769d74c06fa89acfca6de05b6"
+          }
+        },
+        "native": {
+          "regional": {
+            "passed": 3456,
+            "total": 3456
+          },
+          "rawPairs": {
+            "intersectingPairs": {
+              "passed": 960,
+              "total": 960
+            },
+            "newIntersectingPairs": {
+              "passed": 960,
+              "total": 960
+            }
+          },
+          "wrists": [
+            {
+              "joint": "left_wrist",
+              "metric": "volumeLossPct",
+              "approved_worst": 29.296602593662058,
+              "approved_pose": "h-band-biceps-curl f79",
+              "candidate_worst": 4.8339041573466135,
+              "candidate_pose": "deltoids-C f28",
+              "topology": "native"
+            },
+            {
+              "joint": "left_wrist",
+              "metric": "edgeP99",
+              "approved_worst": 1.982799254678197,
+              "approved_pose": "h-tabletop f42",
+              "candidate_worst": 1.9075843491342006,
+              "candidate_pose": "chest-A f178",
+              "topology": "native"
+            },
+            {
+              "joint": "left_wrist",
+              "metric": "sectionAreaMinRatio",
+              "approved_worst": 0.5833419555936412,
+              "approved_pose": "h-band-biceps-curl f79",
+              "candidate_worst": 0.9460771032023475,
+              "candidate_pose": "h-chair-progressive-front-split-native f0",
+              "topology": "native"
+            },
+            {
+              "joint": "right_wrist",
+              "metric": "volumeLossPct",
+              "approved_worst": 29.609628317746008,
+              "approved_pose": "h-band-biceps-curl f79",
+              "candidate_worst": 4.791654857764637,
+              "candidate_pose": "h-tabletop f42",
+              "topology": "native"
+            },
+            {
+              "joint": "right_wrist",
+              "metric": "edgeP99",
+              "approved_worst": 1.9416866822764558,
+              "approved_pose": "h-tabletop f42",
+              "candidate_worst": 1.883728841038464,
+              "candidate_pose": "breaking-airflare f82",
+              "topology": "native"
+            },
+            {
+              "joint": "right_wrist",
+              "metric": "sectionAreaMinRatio",
+              "approved_worst": 0.24206074263074112,
+              "approved_pose": "h-band-biceps-curl f79",
+              "candidate_worst": 0.9005199722491027,
+              "candidate_pose": "o-stand-lunge f107",
+              "topology": "native"
+            }
+          ],
+          "metricsSha256": {
+            "approved": "958a24e55fd04988a988680c700a3718aa43a4e1425e88e9ac44e0546445e960",
+            "candidate": "4ae7c8ef45c66cf134e42b5e4dcd64b6613bbd6fc3b14eb5088f98fc6605929c"
+          }
+        }
+      },
+      "passed": true,
+      "independentGateSummarySha256": "f12adb63bb4d46ba86ee3364c110b547480d2bc562c9b6afe3f9605c91c619a1",
+      "fullTableComparison": {
+        "joint-frames.csv": {
+          "r5Rows": 2688,
+          "r6Rows": 2688,
+          "fields": 21,
+          "rowsDifferent": 0
+        },
+        "hotspots.csv": {
+          "r5Rows": 204,
+          "r6Rows": 204,
+          "fields": 7,
+          "rowsDifferent": 0
+        },
+        "failures.csv": {
+          "r5Rows": 0,
+          "r6Rows": 0,
+          "fields": 0,
+          "rowsDifferent": 0
+        },
+        "af-crotch.csv": {
+          "r5Rows": 16,
+          "r6Rows": 16,
+          "fields": 8,
+          "rowsDifferent": 0
+        }
+      },
+      "inputFilesSha256": {
+        "fixture.json": "7239b87dbfa62789eddda998ef1022a064edea47bc2dee65923f5928af0230bf",
+        "helpers.bin": "d23b6b77acb9c5c8b5fae5a19fc4d13692ef4d0790341d98d109e79b4797a9ec",
+        "helpers.json": "f77f250e27f980c2c1c7a8c65d4f2d32908df7574626cca6802c71c6e0fdf507",
+        "track.json": "3c8e6da14e20832aa26ed9a0571273bd72709702d1b380668039d6d194d05585"
+      },
+      "visibleBaseSurfaceMaxMm": 0,
+      "surfaceCaptureSha256": "709afca207e776dc176d48f0e70f4dbded7c0b43e3819fc8e49b0747cb5ff70c"
+    }
+  },
+  "bodyChanges": [
+    {
+      "mesh": "CoachV3r3_1",
+      "vertices": 25861,
+      "triangles": 50703,
+      "changedAttributes": [
+        "r6Feature",
+        "toonN"
+      ],
+      "otherChangedFields": [
+        "vertexShader",
+        "fragmentShader"
+      ]
+    },
+    {
+      "mesh": "CoachV3r3_2",
+      "vertices": 28571,
+      "triangles": 55928,
+      "changedAttributes": [
+        "r6Feature",
+        "toonN"
+      ],
+      "otherChangedFields": [
+        "vertexShader",
+        "fragmentShader"
+      ]
+    },
+    {
+      "mesh": "CoachV3r3_3",
+      "vertices": 39501,
+      "triangles": 78364,
+      "changedAttributes": [
+        "r6Feature",
+        "toonN"
+      ],
+      "otherChangedFields": [
+        "vertexShader",
+        "fragmentShader"
+      ]
+    },
+    {
+      "mesh": "CoachV3r3_4",
+      "vertices": 2247,
+      "triangles": 4042,
+      "changedAttributes": [
+        "toonN"
+      ],
+      "otherChangedFields": [
+        "vertexShader",
+        "fragmentShader"
+      ]
+    },
+    {
+      "mesh": "CoachV3r3_5",
+      "vertices": 13398,
+      "triangles": 26726,
+      "changedAttributes": [
+        "r6Feature",
+        "toonN"
+      ],
+      "otherChangedFields": [
+        "vertexShader",
+        "fragmentShader"
+      ]
+    },
+    {
+      "mesh": "CoachV3r3_6",
+      "vertices": 12006,
+      "triangles": 21528,
+      "changedAttributes": [
+        "r6Feature",
+        "toonN"
+      ],
+      "otherChangedFields": [
+        "vertexShader",
+        "fragmentShader"
+      ]
+    },
+    {
+      "mesh": "CoachV3r3_7",
+      "vertices": 9414,
+      "triangles": 18080,
+      "changedAttributes": [
+        "r6Feature",
+        "toonN"
+      ],
+      "otherChangedFields": [
+        "vertexShader",
+        "fragmentShader"
+      ]
+    },
+    {
+      "mesh": "CoachV3r3_8",
+      "vertices": 4138,
+      "triangles": 7928,
+      "changedAttributes": [
+        "r6Feature",
+        "toonN"
+      ],
+      "otherChangedFields": [
+        "vertexShader",
+        "fragmentShader"
+      ]
+    }
+  ],
+  "triangles": {
+    "bodyTriangles": {
+      "r5": 263299,
+      "r6": 263299,
+      "increasePct": 0.0
+    },
+    "visibleSurfaceTriangles": {
+      "r5": 273751,
+      "r6": 273751,
+      "increasePct": 0.0
+    },
+    "visibleTriangles": {
+      "r5": 544862,
+      "r6": 523334,
+      "increasePct": -3.9510922031633697
+    }
+  },
+  "trackVerification": {
+    "fullFrames": 661,
+    "loopFrames": 248,
+    "primaryBones": 22,
+    "auxiliaryBones": 64,
+    "inputFilesSha256": {
+      "breaking-airflare-r9f-loop-r1-r5.helper.bin": "23870d73fb068d5720ce3bf48c43ed80695701ad8eb08931e4a238340ed41412",
+      "breaking-airflare-r9f-loop-r1-r5.helper.json": "22a765b61f419a8573d95fd98e2b7dc4f632ebfad479f8a623e2865282fef43f",
+      "breaking-airflare-r9f-loop-r1-r5.source.json": "a92269893eee861232a5e2a2f36248b990e05318c1c620e6cd0f532f6b4735b1",
+      "breaking-airflare-r9f-r5.helper.bin": "ab60467006299aab1cf0f0ab90f811df34d6cead9729efd600ddd6133eae5861",
+      "breaking-airflare-r9f-r5.helper.json": "60e95dc80027d5a1d85fa4ae5377a37b7f92e059df56b63c1ce345e1f83f7cf1",
+      "breaking-airflare-r9f-r5.source.json": "5cdead11b0a3d8614b885350292c6cef121994399c758a322e6bdebd785c1351"
+    },
+    "matrixPeak": {
+      "main": 0,
+      "helpers": 0,
+      "mainTranslationMm": 0,
+      "helperTranslationMm": 0
+    },
+    "captureSha256": "86c42c361b119b71bf035ec87cf07b0b823b49b9f15ce1ed409965163b766c2e",
+    "rendered": [
+      {
+        "clip": "full",
+        "frame": 0,
+        "r5Draws": 22,
+        "r6Draws": 21,
+        "bodyMaxMm": 0,
+        "perBodyMeshMm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "clip": "full",
+        "frame": 69,
+        "r5Draws": 22,
+        "r6Draws": 21,
+        "bodyMaxMm": 0,
+        "perBodyMeshMm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "clip": "full",
+        "frame": 178,
+        "r5Draws": 22,
+        "r6Draws": 21,
+        "bodyMaxMm": 0,
+        "perBodyMeshMm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "clip": "full",
+        "frame": 247,
+        "r5Draws": 22,
+        "r6Draws": 21,
+        "bodyMaxMm": 0,
+        "perBodyMeshMm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "clip": "full",
+        "frame": 516,
+        "r5Draws": 22,
+        "r6Draws": 21,
+        "bodyMaxMm": 0,
+        "perBodyMeshMm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "clip": "full",
+        "frame": 552,
+        "r5Draws": 22,
+        "r6Draws": 21,
+        "bodyMaxMm": 0,
+        "perBodyMeshMm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "clip": "full",
+        "frame": 660,
+        "r5Draws": 22,
+        "r6Draws": 21,
+        "bodyMaxMm": 0,
+        "perBodyMeshMm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "clip": "loop",
+        "frame": 0,
+        "r5Draws": 22,
+        "r6Draws": 21,
+        "bodyMaxMm": 0,
+        "perBodyMeshMm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "clip": "loop",
+        "frame": 69,
+        "r5Draws": 22,
+        "r6Draws": 21,
+        "bodyMaxMm": 0,
+        "perBodyMeshMm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "clip": "loop",
+        "frame": 178,
+        "r5Draws": 22,
+        "r6Draws": 21,
+        "bodyMaxMm": 0,
+        "perBodyMeshMm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "clip": "loop",
+        "frame": 247,
+        "r5Draws": 22,
+        "r6Draws": 21,
+        "bodyMaxMm": 0,
+        "perBodyMeshMm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "actualR6Requests": [
+    "round6/model/candidate-r6.surface.zst",
+    "round6/model/surface-layout.mjs",
+    "round6/runtime/candidate-r6.mjs",
+    "round6/runtime/surface-shader.mjs"
+  ],
+  "appearance": {
+    "version": "candidate-r6",
+    "stats": {
+      "surfaceBytes": 463813,
+      "attributeBytes": 945952,
+      "addedTriangles": 0,
+      "savedOutlineTriangles": 21528,
+      "omittedOutlineDraws": 1,
+      "modifiedSurfaces": 8,
+      "modifiedHairMaterials": 1
+    }
+  },
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 Laptop GPU (0x000027A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": "158.0.8127.88",
+  "passed": true
+}
