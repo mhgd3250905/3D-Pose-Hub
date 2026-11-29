@@ -2,6 +2,8 @@
 
 AF 单轨从 88.264 MiB 降至 **0.174 MiB**。建议接入只烘辅助骨、现场生成裤装目标的版本。源轨仍驱动 22 根主骨。[播放 661 帧](../af-player.html?model=compact) · [检查 96 个留出姿态](../index.html?set=holdout&model=compact) · [SDK 与 AF App 文件、字段及加载顺序](integration.md)
 
+固定提交的公网预览已用 Chrome 验证倒拖、跨结尾循环及留出姿态切换。页面加载一个辅助骨文件，未请求第四轮的裤装动画块。[打开已验证的预览](https://raw.githack.com/mhgd3250905/3D-Pose-Hub/042107bfa54c6fc90b6aececbd65ebfa804acbba/tools/body-deform-r1/af-player.html?model=compact) · [公网回执](evidence/public-preview.json)
+
 ## Redmi 实际播放
 
 同一台 REDMI Turbo 5 Max，Android 17、Chrome 158、Mali-G925，画布为 640 × 640。每个模式都使用相同 AF 轨道、机位与人物外观。先跑定稿再跑轻量版，然后交换顺序复测。实际呈现取 Android SurfaceFlinger FrameTimeline；提交耗时取页面开始处理源帧至向 WebGL 提交绘制返回；播放 PSS 取独立页面渲染进程连续播放三轮后的采样。[真机测量方法](../round4/phone/README.md)
