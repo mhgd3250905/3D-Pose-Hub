@@ -1,0 +1,201 @@
+{
+ "format": "airflare-pack-fields@2",
+ "note": "breaking-airflare 在 r2-v33 的目录字段（build_r2_v33.py 只搬运这里的值）。轨道 = r9f（af-crotch-preview 预览 anim/breaking-airflare-r9f.json，本分支 tools/v5/breaking/release/breaking-airflare-r9f.json 原字节，不改姿势）；661 帧 @120 fps，起步 + 三圈 + 收势。教学标记 13 个与分段帧号 = 开哥定稿（2026-11-29 12:26 锁定 AF 角度，12:28 交 Hark；hark-mhgd 转述），单位是轨道帧（120 fps）。名称沿用 r2-v30（空中托马斯 / Air Flare）。训练定义仍按『训练说明待补』登记（trainingDefinitionComplete=false）。",
+ "id": "breaking-airflare",
+ "nameZh": "空中托马斯",
+ "nameEn": "Air Flare",
+ "revision": "r9f",
+ "track": {
+  "repoPath": "tools/v5/breaking/release/breaking-airflare-r9f.json",
+  "previewUrl": "https://af-crotch-preview.294851575.workers.dev/anim/breaking-airflare-r9f.json",
+  "sha256": "5cdead11b0a3d8614b885350292c6cef121994399c758a322e6bdebd785c1351",
+  "md5": "206a21c055dd7e5a75939f7ada72fecc",
+  "bytes": 686997,
+  "fps": 120,
+  "frames": 661,
+  "laps": 3,
+  "replaces": {
+   "revision": "r7",
+   "path": "media/breaking-airflare/r2-v30/breaking-airflare.track.json",
+   "sha256": "648c6b10c7c1266a07868195eb0a83574c7fe9fac21b6afed7a825ea767bf505",
+   "bytes": 635671
+  }
+ },
+ "markers": {
+  "start": [
+   {
+    "id": "S1",
+    "frame": 0
+   },
+   {
+    "id": "S2",
+    "frame": 72
+   },
+   {
+    "id": "S3",
+    "frame": 95
+   },
+   {
+    "id": "S4",
+    "frame": 129
+   },
+   {
+    "id": "S5",
+    "frame": 178
+   }
+  ],
+  "loopAngles": {
+   "lap": 2,
+   "points": [
+    {
+     "id": 1,
+     "frame": 303
+    },
+    {
+     "id": 2,
+     "frame": 315
+    },
+    {
+     "id": 3,
+     "frame": 335
+    },
+    {
+     "id": 4,
+     "frame": 345
+    },
+    {
+     "id": 5,
+     "frame": 369
+    },
+    {
+     "id": 6,
+     "frame": 388
+    },
+    {
+     "id": 7,
+     "frame": 401
+    },
+    {
+     "id": 8,
+     "frame": 418
+    }
+   ]
+  },
+  "source": "开哥定稿（2026-11-29，hark-mhgd 转述；r9f 帧号）"
+ },
+ "segments": {
+  "format": "airflare-segments@1",
+  "unit": "trackFrame",
+  "fps": 120,
+  "boundary": "endFrame 与下一段 startFrame 是同一帧（段与段首尾相接，无空隙）；coverFrame 在 [startFrame, endFrame] 内",
+  "source": "开哥定稿（2026-11-29 12:26 锁定 AF 角度，hark-mhgd 转述）",
+  "phases": [
+   {
+    "phaseKey": "start1",
+    "nameZh": "起步1",
+    "nameEn": "Start 1",
+    "segments": [
+     {
+      "lap": 1,
+      "startFrame": 0,
+      "endFrame": 122,
+      "coverFrame": 122
+     }
+    ]
+   },
+   {
+    "phaseKey": "start2",
+    "nameZh": "起步2",
+    "nameEn": "Start 2",
+    "segments": [
+     {
+      "lap": 1,
+      "startFrame": 122,
+      "endFrame": 178,
+      "coverFrame": 178
+     }
+    ]
+   },
+   {
+    "phaseKey": "loop1",
+    "nameZh": "循环1 左手单撑",
+    "nameEn": "Loop 1 · Left-hand support",
+    "segments": [
+     {
+      "lap": 1,
+      "startFrame": 178,
+      "endFrame": 223,
+      "coverFrame": 223
+     },
+     {
+      "lap": 2,
+      "startFrame": 304,
+      "endFrame": 348,
+      "coverFrame": 348
+     }
+    ]
+   },
+   {
+    "phaseKey": "loop2",
+    "nameZh": "循环2 推地腾空",
+    "nameEn": "Loop 2 · Push off & airborne",
+    "segments": [
+     {
+      "lap": 1,
+      "startFrame": 223,
+      "endFrame": 264,
+      "coverFrame": 241
+     },
+     {
+      "lap": 2,
+      "startFrame": 348,
+      "endFrame": 388,
+      "coverFrame": 368
+     }
+    ]
+   },
+   {
+    "phaseKey": "loop3",
+    "nameZh": "循环3 右手单撑接回",
+    "nameEn": "Loop 3 · Right-hand support & return",
+    "segments": [
+     {
+      "lap": 1,
+      "startFrame": 264,
+      "endFrame": 304,
+      "coverFrame": 304
+     },
+     {
+      "lap": 2,
+      "startFrame": 388,
+      "endFrame": 426,
+      "coverFrame": 426
+     }
+    ]
+   }
+  ]
+ },
+ "cover": {
+  "trackFrame": 368,
+  "videoFrame": 184,
+  "reason": "开哥 loop2（推地腾空）第 2 圈的 coverFrame 368（偶数帧 → 视频帧 184 精确对应）：腾空展开的代表帧，与 App 分段封面一致"
+ },
+ "missingRequiredFields": [
+  "purpose",
+  "category",
+  "muscles",
+  "muscleGroups",
+  "equipment",
+  "position",
+  "unilateral",
+  "level",
+  "scenes",
+  "defaultDose",
+  "doseRange",
+  "cues",
+  "primaryCue",
+  "cautions",
+  "contraindications",
+  "alternative"
+ ]
+}
