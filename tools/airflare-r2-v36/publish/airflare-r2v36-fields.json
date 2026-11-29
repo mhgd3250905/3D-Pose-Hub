@@ -1,0 +1,58 @@
+{
+ "id": "breaking-airflare",
+ "pack": "r2-v36",
+ "previousPack": "r2-v35",
+ "kind": "catalog-only",
+ "authority": "hark-mhgd 2026-11-29 20:40（飞书）定：首页进度条 6 段等宽，标签循环1/2/3 轮转 —— 开哥 20:38 要求 AF 首页进度条跟托马斯一样均匀分段；AF 相关由 hark-mhgd 派给 hark-sk 的要求视同开哥授权（开哥 2026-11-27 23:42）。本批只到 dev：beta / stable 仍 r2-v32 不动",
+ "change": "只在 breaking-airflare 的 motionTrack.loop 最后加 segments（循环轨道的 6 段播放顺序分段）；其余 299 个动作、AF 的其他所有字段（含 files / rhythm / revision / packRevision / source / trainingSemantics / motionTrack 其余键与 motionTrack.loop 其余键）、semantic catalog、voiceCommon、sourceRuns 一个字节都不改；没有新媒体对象，成片 / 循环轨道 / 阶段封面仍是 r2-v35 / r2-v34 / r2-v33 已上传的对象",
+ "topLevelChanged": ["pack", "id", "previousPack", "sourceCommit", "mediaDistribution.version", "mediaDistribution.note"],
+ "loopTrack": {
+  "repoPath": "tools/airflare-loop/breaking-airflare-r9f-loop.json",
+  "bytes": 262571,
+  "sha256": "a92269893eee861232a5e2a2f36248b990e05318c1c620e6cd0f532f6b4735b1",
+  "objectPath": "media/breaking-airflare/r2-v35/breaking-airflare.loop-track.json",
+  "fps": 120,
+  "frames": 248,
+  "revision": "r9f-loop-r1",
+  "sourceOffset": 246
+ },
+ "loopSegments": {
+  "format": "airflare-segments@1",
+  "unit": "loopTrackFrame",
+  "fps": 120,
+  "frames": 248,
+  "revision": "r9f-loop-r1",
+  "display": "equal-width",
+  "displayRule": "进度条 6 段等宽（每段 1/6，不按帧长比例），按 segments 顺序从左到右；段内进度 = (循环帧 − startFrame) / (endFrame − startFrame)，跨接缝段的循环帧 < startFrame 时先加 frames（248）",
+  "order": "playback",
+  "boundary": "unit = 循环轨道帧（motionTrack.loop 那条 248 帧 @120 的轨道，循环帧 i ↔ r9f 轨道帧 246+i；成片 files.video 视频帧 k = 循环帧 2k）。按循环成片播放顺序排列，index 0…5；endFrame 与下一段 startFrame 是同一帧（首尾相接，无空隙、无重叠），最后一段的 endFrame 266 ≡ 第一段的 startFrame 18（266 − 248）。coverFrame 在 [startFrame, endFrame] 内（跨接缝段按展开帧号）；对应 r9f 分段有 coverFrame 且减 246 后落在本段内的照搬，否则取段中点",
+  "seam": "循环无端点：第 248 帧 ≡ 第 0 帧。最后一段（loop2 推地腾空）跨过接缝：startFrame 226、endFrame 266（展开写法，> frames 248；266 ≡ 18），wraps true，parts [[226,248],[0,18]] = 同一段按循环帧拆成先 226→248、再 0→18 两截。其余 5 段 wraps false，parts 只有一截 [[startFrame,endFrame]]。读法任选其一：按 parts 逐截判断；或 u = (帧 − startFrame) mod 248，u ≤ endFrame − startFrame 即在本段",
+  "source": "hark-mhgd 2026-11-29 20:40 定：6 段等宽，标签循环1/2/3 轮转（开哥 20:38 要求首页进度条跟托马斯一样均匀分段）",
+  "segments": [
+   {"index": 0, "phaseKey": "loop3", "startFrame": 18, "endFrame": 58},
+   {"index": 1, "phaseKey": "loop1", "startFrame": 58, "endFrame": 102},
+   {"index": 2, "phaseKey": "loop2", "startFrame": 102, "endFrame": 142},
+   {"index": 3, "phaseKey": "loop3", "startFrame": 142, "endFrame": 180},
+   {"index": 4, "phaseKey": "loop1", "startFrame": 180, "endFrame": 226},
+   {"index": 5, "phaseKey": "loop2", "startFrame": 226, "endFrame": 266, "wraps": true, "parts": [[226, 248], [0, 18]]}
+  ],
+  "verification": "边界由 hark-mhgd 给出、hark-sk 核：(1) 段 0–3 换算到 r9f（+246）= motionTrack.segments 里同 phaseKey 的那一段（loop3 圈1 264–304、loop1 圈2 304–348、loop2 圈2 348–388、loop3 圈2 388–426）；段 4 起点 180 = r9f 426（loop3 圈2 终点）；(2) 循环轨道锁地标记：loop2 起点（102、226）是双手离地 [false,false] 的第一帧，loop3 起点（18、142）处在右手撑地 [false,true]，loop1 起点（58、180）处在双手撑地 [true,true]。build_r2_v36.py 每次都重核这两条"
+ },
+ "coverRule": {
+  "0": "loop3 18–58：r9f loop3 圈1 coverFrame 304 − 246 = 58",
+  "1": "loop1 58–102：r9f loop1 圈2 coverFrame 348 − 246 = 102",
+  "2": "loop2 102–142：r9f loop2 圈2 coverFrame 368 − 246 = 122（= 成片封面视频帧 61 = 循环帧 122）",
+  "3": "loop3 142–180：r9f loop3 圈2 coverFrame 426 − 246 = 180",
+  "4": "loop1 180–226：r9f 没有圈3 的 loop1 分段（对应 r9f 426–472）→ 段中点 203",
+  "5": "loop2 226–266（跨接缝）：对应 r9f loop2 圈1 coverFrame 241 − 246 = −5 不在段内 → 段中点 246（展开帧号 = 循环帧 246）"
+ },
+ "afPlans": {
+  "version": "af-plans-r1",
+  "objectKey": "pack/r2-v1/plans/af-plans-r1/af-plans.json",
+  "repoPath": "tools/airflare-r2-v34/publish/af-plans-r1/af-plans.json",
+  "bytes": 111351,
+  "sha256": "650c5621c9764f7848498d1da85298b17d870801b05398d4bdaee3081928e4ae",
+  "minCatalogPack": "r2-v34",
+  "rule": "原字节沿用、不重传；min_catalog_pack r2-v34 ≤ r2-v36（SDK comparePoseHubPacks 数字比较）→ r2-v36 放行"
+ }
+}
