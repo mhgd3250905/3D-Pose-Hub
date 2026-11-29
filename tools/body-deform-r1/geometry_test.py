@@ -1,4 +1,7 @@
 """Regression fixtures for reusable geometry metrics. Run python geometry_test.py."""
+import argparse
+import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -76,5 +79,33 @@ class GeometryTests(unittest.TestCase):
             self.audit.measure(np.zeros((9,3)))
 
 
-if __name__=='__main__':
-    unittest.main()
+def float32_rigid_check(dump):
+    rest = np.fromfile(dump/'rest.f32','<f4').reshape(-1,3)
+    faces = np.fromfile(dump/'faces.i32','<i4').reshape(-1,3)
+    audit = MeshAudit(rest,faces,{})
+    rotation = Rotation.from_rotvec([2.1,-1.03,.4])
+    pose = (rotation.apply(rest)+[.23,.41,-.83]).astype(np.float32).astype(float)
+    pose_normals = triangle_normals(pose,faces)
+    results = []
+    for relative in [1e-9,2e-7]:
+        audit.tolerance = relative * float(np.max(np.ptp(rest,axis=0)))
+        before = audit._intersections(audit.rest,audit.rest_normals)
+        after = audit._intersections(pose,pose_normals)
+        results.append(dict(toleranceSpanFraction=relative,toleranceMetres=audit.tolerance,
+                            before=len(before),after=len(after),
+                            addedPairs=len(np.setdiff1d(after,before)),
+                            removedPairs=len(np.setdiff1d(before,after))))
+    return dict(triangleCount=len(faces),vertexCount=len(rest),rotationVectorRad=[2.1,-1.03,.4],
+                translationM=[.23,.41,-.83],poseStorage="float32",results=results)
+
+
+if __name__=="__main__":
+    if "--rigid-dump" in sys.argv:
+        parser=argparse.ArgumentParser(description="Measure contact noise under rigid float32 round-trip")
+        parser.add_argument("--rigid-dump",type=Path,required=True)
+        parser.add_argument("--out",type=Path,required=True)
+        args=parser.parse_args()
+        args.out.parent.mkdir(exist_ok=True,parents=True)
+        args.out.write_text(json.dumps(float32_rigid_check(args.rigid_dump),indent=2)+"\n",encoding="utf-8")
+    else:
+        unittest.main()

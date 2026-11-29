@@ -267,7 +267,7 @@ class MeshAudit:
         valid = self.rest_lengths > 1e-12
         self.edges, self.rest_lengths = self.edges[valid], self.rest_lengths[valid]
         self.order = _morton_order(self.rest[self.faces].mean(axis=1))
-        self.tolerance = max(float(np.max(np.ptp(self.rest,axis=0))) * 1e-9,1e-12)
+        self.tolerance = max(float(np.max(np.ptp(self.rest,axis=0))) * 2e-7,1e-12)
         self.bind_hits = self._intersections(self.rest, self.rest_normals)
         self.regions = {}
         self.sections = {}

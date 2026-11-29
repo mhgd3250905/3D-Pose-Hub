@@ -128,7 +128,12 @@ def scores(frames, rest, action_id):
         shift = np.array([f.get("scapulaShift", {}).get(bone, [0, 0, 0]) for f in frames])
         world[bone] = world[parent] * local[bone]
         xyz[bone] = xyz[parent] + world[parent].apply(rest[bone] - rest[parent] + shift)
-    values = {}
+    values, support_upper_bounds = {}, {}
+    # Unarchived stretch is only a translation. It cannot change angles or palm
+    # orientation. Bound each side's ground-gated wrist winner by also admitting
+    # every pose that *could* pass when translated by the recorded stretch.
+    margin = np.array([f.get("spine", {}).get("stretch", 0) for f in frames])
+    margin = np.where(margin > 0, margin + 0.000005, 0)
     # Magnitude in either direction; left/right hip and forearm twist are reported separately.
     values["spine.axialTwist"] = abs(twist_degrees(world["pelvis"].inv() * world["torso"], [0, 1, 0]))
     for side, sign in SIDES.items():
@@ -170,6 +175,13 @@ def scores(frames, rest, action_id):
         support_exercise = any(k in action_id for k in ("pushup", "plank", "quadruped",
                                   "handstand", "bear-", "catcow", "bird-dog", "wrist-shift"))
         support = locked | (near_floor & support_exercise)
+        possible = (locked | (support_exercise & (abs(palm_height) < 0.065 + margin) &
+                    (abs(hand_tip[:, 1]) < 0.09 + margin) & (abs(wrist[:, 1]) < 0.12 + margin) &
+                    (hand_world.apply([0, -1, 0])[:, 1] < -0.45)))
+        if np.any(possible):
+            indices = np.flatnonzero(possible)
+            i = indices[np.argmax(wrist_extension[indices])]
+            support_upper_bounds[side] = (float(wrist_extension[i]), action_id, int(i))
         side_scores = {
             "hipFlex": hip_flex, "hipAbduction": hip_abduct,
             "hipInternalTwist": twist_degrees(local[bone("Thigh")], thigh_axis) * sign,
@@ -182,7 +194,7 @@ def scores(frames, rest, action_id):
             "forearmTwist": abs(twist_degrees(hand, forearm_axis)),
         }
         values.update({f"{side}.{name}": value for name, value in side_scores.items()})
-    return values
+    return values, support_upper_bounds
 
 
 def candidates(values):
@@ -200,6 +212,57 @@ def external_track(data):
                          "sourceFrames": d["count"], "sourceFps": d["fps"]}
 
 
+def restore_spine(samples, actions, sources, runs, rest):
+    """Recover both local translation offsets using the exact published descriptor."""
+    requests, world_rot, raw_spines = [], [], []
+    selected = [s for s in samples if s["unresolvedSpineStretchM"] > 0]
+    if not selected:
+        return []
+    for s in selected:
+        aid, i = s["actionId"], s["frame"]
+        action = actions[aid]["source"]
+        archived = json.loads((runs / sources[aid]["path"]).read_bytes())["frames"][i]
+        world = {}
+        for n in ("pelvis", "spineLower", "spineUpper", "torso"):
+            local = Rotation.from_quat(s["q"][n])
+            world[n] = world[PARENT[n]] * local if PARENT[n] else local
+        world_rot.append(world)
+        raw_spines.append(archived["spine"])
+        requests.append({"actionId": aid, "frame": i, "fps": sources[aid]["fps"],
+                         "spec": action["spec"], "renderCommit": action["renderCommit"],
+                         "pelvisQ": world["pelvis"].as_quat().tolist(),
+                         "torsoQ": world["torso"].as_quat().tolist()})
+    payload = {"requests": requests, "rest": {k: v.tolist() for k, v in rest.items()}}
+    derived = json.loads(subprocess.check_output(
+        ["node", str(HERE / "motion-spine.mjs")], input=json.dumps(payload).encode()))
+    evidence = []
+    for s, req, world, archive_spine, body in zip(selected, requests, world_rot, raw_spines, derived, strict=True):
+        if (s["actionId"], s["frame"]) != (body["actionId"], body["frame"]):
+            raise ValueError("descriptor response mismatch")
+        axis = rest["torso"] - rest["pelvis"]
+        # coach-motion.js upperOffset: 30% of the trunk follows body rotation,
+        # 70% follows the upper torso. fitSpine targets this hub pivot.
+        target = Rotation.from_quat(body["bodyQ"]).apply(0.30 * axis) + world["torso"].apply(0.70 * axis)
+        fk = sum(world[PARENT[n]].apply(rest[n] - rest[PARENT[n]]) for n in ("spineLower", "spineUpper", "torso"))
+        residual = target - fk
+        distance = np.linalg.norm(residual)
+        error = abs(distance - archive_spine["eRot"])
+        if error > 0.000001:
+            raise ValueError(f"{s['actionId']} f{s['frame']}: spine residual differs by {error:g} metres")
+        half_delta = unit(residual) * min(distance, 0.03) / 2
+        for n in ("spineUpper", "torso"):
+            s["offsets"][n] = world[PARENT[n]].inv().apply(half_delta).tolist()
+        s["unresolvedSpineStretchM"] = 0
+        evidence.append({
+            "actionId": s["actionId"], "frame": s["frame"], "renderCommit": req["renderCommit"],
+            "spec": req["spec"], "archiveERotM": archive_spine["eRot"], "derivedERotM": distance,
+            "differenceM": error, "upperQResidualRad": body["upperQResidualRad"],
+            "appliedStretchM": min(distance, 0.03),
+            "offsets": {n: s["offsets"][n] for n in ("spineUpper", "torso")},
+        })
+    return evidence
+
+
 def select(args):
     raw = args.catalog.read_bytes()
     catalog = json.loads(raw)
@@ -209,6 +272,7 @@ def select(args):
     rest = pivots(args.model)
     sources, samples, winners, per_action = {}, {}, {}, {}
     frame_count = 0
+    wrist_bounds = {}
     def pick(action_id, frames, index, reason):
         key = (action_id, index)
         sample = samples.setdefault(key, {"actionId": action_id, "frame": index,
@@ -239,7 +303,10 @@ def select(args):
                 pick(aid, frames, index, "AF requested original-track frame")
         sources[aid] = info
         frame_count += len(frames)
-        values = scores(frames, rest, aid)
+        values, support_bounds = scores(frames, rest, aid)
+        for side, item in support_bounds.items():
+            if side not in wrist_bounds or item[0] > wrist_bounds[side][0]:
+                wrist_bounds[side] = item
         extremes = {}
         for metric, index, degree in candidates(values):
             extremes[metric] = [index, round(degree, 4)]
@@ -266,6 +333,7 @@ def select(args):
         pick(f"standard-{name}", [{"p": rest["pelvis"].tolist(), "q": q}], 0, "synthetic stress pose")
 
     ordered = list(samples.values())
+    spine = restore_spine(ordered, {a["id"]: a for a in catalog["actions"]}, sources, args.runs, rest)
     shortlist = [{"actionId": s["actionId"], "frame": s["frame"]} for s in ordered
                  if any(r.startswith(("fitness comparison", "Flare reference", "AF requested")) for r in s["reasons"])]
     return {
@@ -275,7 +343,9 @@ def select(args):
         "shortlist": shortlist, "samples": ordered,
         "extremes": {metric: {"actionId": aid, "frame": index, "degrees": round(deg, 4)}
                      for metric, (deg, aid, index, _) in winners.items()},
-    }, {"sources": sources, "perActionPeaks": per_action}
+    }, {"sources": sources, "perActionPeaks": per_action,
+        "supportWristStretchSensitivity": {side: {"upperBoundDegrees": round(v[0], 4),
+            "actionId": v[1], "frame": v[2]} for side, v in wrist_bounds.items()}}, spine
 
 
 def main():
@@ -286,9 +356,10 @@ def main():
     parser.add_argument("--af-track", type=Path, help="catalog-pinned raw AF track, or read from local git")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    samples, inventory = select(args)
+    samples, inventory, offsets = select(args)
     args.out.mkdir(parents=True, exist_ok=True)
-    for name, contents in (("motion-samples.json", samples), ("motion-inventory.json", inventory)):
+    for name, contents in (("motion-samples.json", samples), ("motion-inventory.json", inventory),
+                           ("motion-offsets.json", offsets)):
         (args.out / name).write_text(json.dumps(contents, ensure_ascii=False, separators=(",", ":")) + "\n",
                                      encoding="utf-8")
     print(f"{samples['catalogActions']} actions, {samples['scoredFrames']} frames, {len(samples['samples'])} samples")
