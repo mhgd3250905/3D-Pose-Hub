@@ -12,9 +12,10 @@ import {variants as entryPoints, createDriver} from './variants.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
-const includeR2=args.includes('--r2');
-const [output, afFile] = args.filter(arg=>arg!=='--r2');
-if (!output) throw Error('Usage: node motion-contact.mjs <report.json> [pinned-af-track.json] [--r2]');
+const corrected=args.includes('--r3')?'r3':'r2';
+const includeCorrected=args.includes('--r2') || args.includes('--r3');
+const [output, afFile] = args.filter(arg=>!['--r2','--r3'].includes(arg));
+if (!output) throw Error('Usage: node motion-contact.mjs <report.json> [pinned-af-track.json] [--r2|--r3]');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const af = afFile ? fs.readFileSync(afFile) : execFileSync('git',
   ['show','1d689bdc08c0a25b7baa1d9f4e918485f5351269:tools/v5/breaking/release/breaking-airflare-r9f.json'],
@@ -151,7 +152,7 @@ function statistics(records) {
 
 const variants={};
 globalThis.window={}; globalThis.location={search:''};
-for(const variant of includeR2?['v3r3','layers','candidate','r2']:['v3r3','candidate']) variants[variant]=await load(variant);
+for(const variant of includeCorrected?['v3r3','layers','candidate',corrected]:['v3r3','candidate']) variants[variant]=await load(variant);
 const report={units:'mm, degrees; ground plane y = 0; n counts frame-side observations',
   groundReference:{worldY:0,visibleFloorDiscY:-0.001,transparentRenderHidesDisc:true,
     source:'758cacf7 tools/airflare-r2-v34/page/move-airflare.js; tools/v5/runtime/fx.js shadowVS',
@@ -164,9 +165,9 @@ const report={units:'mm, degrees; ground plane y = 0; n counts frame-side observ
   upperLimbDriveScale:JSON.parse(read('assets/coach-v4-candidate.rules.json')).upperLimbDriveScale,
   method:'All rendered hand vertices distal to each wrist, all shoe vertices, six ventral palm landmarks. Palm direction uses their cross product. Wrist skin roll uses two opposite wrist-band vertices in forearm coordinates. Per-frame excess roll = positive part of absolute skin roll step minus the input hand-relative-to-forearm quaternion step. Motion input is preserved. Legacy AF layers only affect pants; hands and shoes are identical with or without those layers.',
   tracks:{}};
-if(includeR2){
-  const {runtime,rules}=entryPoints.r2;
-  report.r2={rulesSha256:sha(read(rules)),runtimeSha256:sha(read(runtime)),
+if(includeCorrected){
+  const {runtime,rules}=entryPoints[corrected];
+  report[corrected]={rulesSha256:sha(read(rules)),runtimeSha256:sha(read(runtime)),
     crotchfixR7Sha256:sha(read('reference/crotchfix.js')),crotchfixV31Sha256:sha(read('reference/crotchfix-v31.js'))};
 }
 const crossModelDeltas=(tested,baseline)=>{
@@ -207,12 +208,12 @@ for(const [id,bytes] of [['AF-r9f',af],['Flare',flare]]) {
       [group,statistics(records.filter(r=>group==='all' || (group==='locked'?r.locked:r.group===group)))]));
   }
   const track={sha256:sha(bytes),fps,frames:frames.length,results,largestCandidateMinusBaselineDelta:crossModelDeltas(raw.candidate,raw.v3r3)};
-  if(includeR2){
-    track.largestR2MinusProductionDelta=crossModelDeltas(raw.r2,raw.layers);
-    track.newLoadedHandBelowMinus5mm=raw.r2.flatMap((r,i)=>{
+  if(includeCorrected){
+    track['largest'+corrected.toUpperCase()+'MinusProductionDelta']=crossModelDeltas(raw[corrected],raw.layers);
+    track.newLoadedHandBelowMinus5mm=raw[corrected].flatMap((r,i)=>{
       const reference=raw.layers[i];
       return r.locked && r.handMin < -5 && reference.handMin >= -5
-        ? [{frame:r.frame,side:r.side,phase:r.group,approvedMm:round(reference.handMin),r2Mm:round(r.handMin)}]
+        ? [{frame:r.frame,side:r.side,phase:r.group,approvedMm:round(reference.handMin),[corrected+'Mm']:round(r.handMin)}]
         : [];
     });
     track.witnessFrames=Object.fromEntries(Object.entries(raw).map(([model,rows])=>[

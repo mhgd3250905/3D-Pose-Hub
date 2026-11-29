@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./viewer.css">
+<title>Air Flare r9f · 实时播放</title><script src="./import-map.js"></script>
+<style>
+.timeline{display:flex;align-items:center;gap:12px;margin:16px 0}.timeline input{flex:1;min-width:40px}
+button{padding:6px 14px;font:inherit}.timeline output{min-width:6em;font-variant-numeric:tabular-nums}
+</style></head>
+<body><main><header><h1>Air Flare r9f</h1><span>实时三维 · 原轨 120 fps</span></header>
+<section class="controls"><label>模型<select id="variant">
+<option value="r3">candidate-r3</option><option value="r2">candidate-r2</option><option value="layers">r7 + v3.1 定稿</option>
+<option value="candidate">candidate-r1（含修正形）</option></select></label></section>
+<div id="stage"></div>
+<div class="timeline"><button id="play" disabled>播放</button>
+<input id="frame" aria-label="原轨帧" type="range" min="0" max="660" value="0" disabled>
+<output id="time" for="frame"></output></div>
+<p id="status" role="status">正在载入模型与原轨…</p>
+<nav><a id="holdout" href="./index.html?set=holdout&amp;model=r3">检查 96 个留出姿态</a> · <a href="./review.html">同帧对照</a></nav>
+</main><script type="module" src="./round3/player-page.mjs"></script></body></html>

@@ -11,6 +11,14 @@ export const variants = {
     model: 'r2/assets/coach-v4-candidate-r2.glb',
     rules: 'r2/assets/coach-v4-candidate-r2.rules.json',
     runtime: 'r2/runtime.mjs',
+    outline: 'r2/assets/toon-r5-outline.bin',
+    layers: true,
+  },
+  r3: {
+    model: 'round3/r3/assets/coach-v4-candidate-r3.glb',
+    rules: 'round3/r3/assets/coach-v4-candidate-r3.rules.json',
+    runtime: 'round3/r3/runtime.mjs',
+    outline: 'round3/r3/assets/toon-r5-outline.bin',
     layers: true,
   },
 };
