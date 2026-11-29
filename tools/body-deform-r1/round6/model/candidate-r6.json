@@ -1,0 +1,125 @@
+{
+  "format": "posehub.optional-appearance/1",
+  "id": "candidate-r6",
+  "base": "af-dev-r5-r1",
+  "pathsRelativeTo": "tools/body-deform-r1/",
+  "three": "0.170.0",
+  "install": {
+    "module": "round6/runtime/candidate-r6.mjs",
+    "export": "installR6",
+    "arguments": [
+      "actor",
+      "renderer"
+    ],
+    "dispose": "await installR6(player, renderer), then call the returned handle's dispose() before disposing player"
+  },
+  "shared": [
+    {
+      "path": "af-dev-r5-r1/manifest.json",
+      "bytes": 9059,
+      "sha256": "dba7590aeea9ad112f3c899d28f54e655328a7fc946d39fa1f758dafbba9e9cf"
+    },
+    {
+      "path": "af-dev-r5-r1/assets/af-r5-coach-palm.glb",
+      "bytes": 5930880,
+      "sha256": "3f57e05305df4e04dcbf2cb5b44a30020eea6001943083d8e51a21fc865f5c77"
+    },
+    {
+      "path": "af-dev-r5-r1/assets/af-r5-hair-v3r5.glb",
+      "bytes": 473200,
+      "sha256": "4ddb1edfc51210b3787bca740879a898d039ef6b3147047f8d0610beb23fef2b"
+    },
+    {
+      "path": "af-dev-r5-r1/runtime/toon.mjs",
+      "bytes": 29356,
+      "sha256": "81ea2ce9731dec2a477ad22cf5c64d026a7904b2c13f651466e6e2e1ee00cff3"
+    },
+    {
+      "path": "af-dev-r5-r1/af-r5-deformation.json",
+      "bytes": 7306,
+      "sha256": "a254e2a43bfd7c5dc1a5cbc5feb305190f85662c44b6f488de0347d9ea457ac3"
+    }
+  ],
+  "additionalRuntimeFiles": [
+    {
+      "path": "round6/runtime/candidate-r6.mjs",
+      "bytes": 5870,
+      "sha256": "4cf1382906748abf2c2d69560ea587988b4977be091bfbf9fd25ae0d48174306"
+    },
+    {
+      "path": "round6/runtime/surface-shader.mjs",
+      "bytes": 5160,
+      "sha256": "87148e41db5a46d8d425230e6536c208bd377bcfff5abedfc6d0700e0c3aa167"
+    },
+    {
+      "path": "round6/model/surface-layout.mjs",
+      "bytes": 1735,
+      "sha256": "610513cb1b47e8b0f31e1c589f93461cdf4e86aa85dbe144ceaf262723eceb42"
+    },
+    {
+      "path": "round6/model/candidate-r6.surface.zst",
+      "bytes": 463813,
+      "sha256": "935e9708892fbf8c4d95328cf41d9a31333649102b009cce9bc235a47f8abdce"
+    }
+  ],
+  "existingLibraryImport": {
+    "specifier": "three/addons/libs/zstddec.module.js",
+    "package": "three@0.170.0",
+    "bytes": 39754,
+    "sha256": "5cbf818e842628a4464e748594a6deae18ceddda3c2f541e7b3a0ff5fc7611e2"
+  },
+  "increment": {
+    "runtimeSourceAndAssetsBytes": 476578,
+    "ifDecoderAlsoFetchedUncompressedBytes": 516332,
+    "decodedStaticAttributesBytes": 945952,
+    "primaryVertices": 135136,
+    "shadingNormalDeltasNonzero": 64225,
+    "additionalPrimaryVertices": 0,
+    "additionalPrimaryTriangles": 0,
+    "primaryTriangles": 263299,
+    "draws": {
+      "r5": 22,
+      "r6": 21
+    },
+    "renderedTrianglesIncludingShells": {
+      "r5": 544862,
+      "r6": 523334
+    },
+    "perActorPrecomputedLightingNormalBytes": 1621632
+  },
+  "rebuild": {
+    "script": "round6/model/build-candidate.mjs",
+    "generatorSha256": "8a4b4e3df541ac1724180ec69cceb55a0c40b07a26932b126d79b3ce269427e3",
+    "decodedSha256": "adfa7ea66ddcad0eb0c2df8ad996d5d8a7478ec27d96c43d05b7ded5dee5450f",
+    "cleanDirectoryMatchesFor": [
+      "round6/model/candidate-r6.surface.zst",
+      "round6/model/surface-layout.mjs"
+    ]
+  },
+  "lifecycleCheck": "round6/model/lifecycle.json",
+  "fixedPaletteAndNormals": {
+    "previousR6RuntimeSha256": "555e14b10e38aa3ec88a6498ad1835393734aa3be130c22e980f9bf8edef62a6",
+    "previousR6ShaderSha256": "989890a77af4f811e634e8e1f1b935004185f8a7c718dd83273a8dceaf43214b",
+    "comparedOn": "RTX 4080 Laptop, Chrome/ANGLE D3D11",
+    "realLinkedShaderInputsRemoved": {
+      "bodyEightAndOutlineSeven": [
+        "toonW"
+      ],
+      "bodyEight": [
+        "r6NormalDelta"
+      ],
+      "sockAndUpperBody": [
+        "r6Feature"
+      ]
+    },
+    "logicalBytesRemovedForOneReadPerUniqueVertexPerVisiblePass": 4584308,
+    "visualDeltaAcross17Views": {
+      "identicalFrames": 16,
+      "onlyOtherFrame": "AF f348",
+      "pixelsChanged": 1,
+      "channelsChanged": 1,
+      "maxEightBitChannelDifference": 1,
+      "identicalDetailCrops": 10
+    }
+  }
+}

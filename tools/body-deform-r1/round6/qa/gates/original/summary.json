@@ -1,0 +1,845 @@
+{
+  "suite": "original",
+  "poses": 42,
+  "variant": "r6",
+  "sourceSha256": {
+    "af-dev-r5-r1/manifest.json": "dba7590aeea9ad112f3c899d28f54e655328a7fc946d39fa1f758dafbba9e9cf",
+    "motion-samples.json": "932631a86305b4fcdefc6792c0eadecb19bb162750fc994a7753ce210522bddd",
+    "rig.mjs": "a730dd0f2073faab12fe8280b0559ee4ef2c02dcf03084e76becadbe5e6b5689",
+    "round3/holdout-samples.json": "6aa7df77c3aa35f23b4760c699339fe165a03cca1473446d3485a7832e61df48",
+    "round4/audit/vertex-check.mjs": "6aeab01dbf9444d6e3ad94d224622cb4a7e99a00d5fddefa646c984286cab97b",
+    "round5/audit/compact-check.mjs": "3d41cadacbc496e28c54ed3a10c3c8bd298c435466d8e163e30ee4bae33a6220",
+    "round6/model/build-candidate.mjs": "8a4b4e3df541ac1724180ec69cceb55a0c40b07a26932b126d79b3ce269427e3",
+    "round6/model/candidate-r6.surface.zst": "935e9708892fbf8c4d95328cf41d9a31333649102b009cce9bc235a47f8abdce",
+    "round6/model/surface-layout.mjs": "610513cb1b47e8b0f31e1c589f93461cdf4e86aa85dbe144ceaf262723eceb42",
+    "round6/qa/geometry-browser.mjs": "d51a6d2bde1972e04bc4fecb043fdf3b7fb72a21b1ed194568d50227c8754379",
+    "round6/qa/geometry-fixture.py": "9568619d7198833c9e47ab282988c0aeaaace493917871a3813a16129148d801",
+    "round6/runtime/candidate-r6.mjs": "4cf1382906748abf2c2d69560ea587988b4977be091bfbf9fd25ae0d48174306",
+    "round6/runtime/surface-shader.mjs": "87148e41db5a46d8d425230e6536c208bd377bcfff5abedfc6d0700e0c3aa167"
+  },
+  "captureSha256": "715f36008643923315c61a7658f238ccc7144aba296985a655c519c0a3da9f78",
+  "algorithmSha256": {
+    "geometry.py": "f959bdbd85014ed2040438d0b84bdd051698e3065f741867e5ced4299df5e266",
+    "measure.py": "cc0f15d743672619cdaad825415937849419e259470b6986c4d730953d7c34d8",
+    "r2/audit/compare.py": "4d34f2878cd3d1eecc28eaac63e2f794feae7ec57f517cdf3058973e028e51f8",
+    "round3/audit/report.py": "7ddb0d2fea935646401d6c64e8cb5e21770af51d3f66aa85aa872a93b9b60ca4",
+    "round5/audit/static_score.py": "5c49b1ff1f11f090524a1ddbcc577a5b791acba6e271ed1351e37c5f54a5e3a0"
+  },
+  "topologies": {
+    "common": {
+      "regional": {
+        "passed": 1512,
+        "total": 1512
+      },
+      "regionalByMetric": {
+        "protectedNonWrist": {
+          "volumeLossPct": {
+            "passed": 420,
+            "total": 420
+          },
+          "newIntersectingFacePct": {
+            "passed": 420,
+            "total": 420
+          },
+          "flippedPct": {
+            "passed": 420,
+            "total": 420
+          }
+        },
+        "left_wrist": {
+          "edgeP99": {
+            "passed": 42,
+            "total": 42
+          },
+          "volumeLossPct": {
+            "passed": 42,
+            "total": 42
+          },
+          "sectionAreaMinRatio": {
+            "passed": 42,
+            "total": 42
+          }
+        },
+        "right_wrist": {
+          "edgeP99": {
+            "passed": 42,
+            "total": 42
+          },
+          "volumeLossPct": {
+            "passed": 42,
+            "total": 42
+          },
+          "sectionAreaMinRatio": {
+            "passed": 42,
+            "total": 42
+          }
+        }
+      },
+      "nonWristPairs": {
+        "intersectingPairs": {
+          "passed": 420,
+          "total": 420
+        },
+        "newIntersectingPairs": {
+          "passed": 420,
+          "total": 420
+        }
+      },
+      "wrists": [
+        {
+          "joint": "left_wrist",
+          "metric": "volumeLossPct",
+          "approved_worst": 29.006559663717024,
+          "approved_pose": "t-prone-t-w f132",
+          "candidate_worst": 3.9542768464666866,
+          "candidate_pose": "flare-arm8legs f41",
+          "topology": "common"
+        },
+        {
+          "joint": "left_wrist",
+          "metric": "edgeP99",
+          "approved_worst": 1.9071881187298265,
+          "approved_pose": "t-prone-t-w f132",
+          "candidate_worst": 1.9381277082333197,
+          "candidate_pose": "breaking-airflare f573",
+          "topology": "common"
+        },
+        {
+          "joint": "left_wrist",
+          "metric": "sectionAreaMinRatio",
+          "approved_worst": 0.5856903491420751,
+          "approved_pose": "t-prone-t-w f132",
+          "candidate_worst": 0.9565501583155436,
+          "candidate_pose": "o-stand-quad f114",
+          "topology": "common"
+        },
+        {
+          "joint": "right_wrist",
+          "metric": "volumeLossPct",
+          "approved_worst": 29.334076196975232,
+          "approved_pose": "t-prone-t-w f132",
+          "candidate_worst": 3.7812594104016717,
+          "candidate_pose": "flare-arm8legs f121",
+          "topology": "common"
+        },
+        {
+          "joint": "right_wrist",
+          "metric": "edgeP99",
+          "approved_worst": 1.9123672698588474,
+          "approved_pose": "t-standing-wrist-flexor-stretch f54",
+          "candidate_worst": 1.9597729860638844,
+          "candidate_pose": "breaking-airflare f75",
+          "topology": "common"
+        },
+        {
+          "joint": "right_wrist",
+          "metric": "sectionAreaMinRatio",
+          "approved_worst": 0.24210375752177524,
+          "approved_pose": "t-prone-t-w f132",
+          "candidate_worst": 0.9196486356186102,
+          "candidate_pose": "h-kneeling-thread-needle f90",
+          "topology": "common"
+        }
+      ],
+      "passed": true,
+      "metricsSha256": {
+        "approved": "7ac39df17f8527c23df0d326ac99ecbf5c3aa60338de432df7333db36a42f08d",
+        "candidate": "0a3050f2881033d45b78e364cbf879f391d140064d59c4d28af30a7e3e25ac09"
+      }
+    },
+    "native": {
+      "regional": {
+        "passed": 1512,
+        "total": 1512
+      },
+      "regionalByMetric": {
+        "protectedNonWrist": {
+          "volumeLossPct": {
+            "passed": 420,
+            "total": 420
+          },
+          "newIntersectingFacePct": {
+            "passed": 420,
+            "total": 420
+          },
+          "flippedPct": {
+            "passed": 420,
+            "total": 420
+          }
+        },
+        "left_wrist": {
+          "edgeP99": {
+            "passed": 42,
+            "total": 42
+          },
+          "volumeLossPct": {
+            "passed": 42,
+            "total": 42
+          },
+          "sectionAreaMinRatio": {
+            "passed": 42,
+            "total": 42
+          }
+        },
+        "right_wrist": {
+          "edgeP99": {
+            "passed": 42,
+            "total": 42
+          },
+          "volumeLossPct": {
+            "passed": 42,
+            "total": 42
+          },
+          "sectionAreaMinRatio": {
+            "passed": 42,
+            "total": 42
+          }
+        }
+      },
+      "nonWristPairs": {
+        "intersectingPairs": {
+          "passed": 420,
+          "total": 420
+        },
+        "newIntersectingPairs": {
+          "passed": 420,
+          "total": 420
+        }
+      },
+      "wrists": [
+        {
+          "joint": "left_wrist",
+          "metric": "volumeLossPct",
+          "approved_worst": 29.006559663717024,
+          "approved_pose": "t-prone-t-w f132",
+          "candidate_worst": 3.954274101565458,
+          "candidate_pose": "flare-arm8legs f41",
+          "topology": "native"
+        },
+        {
+          "joint": "left_wrist",
+          "metric": "edgeP99",
+          "approved_worst": 1.9071881187298265,
+          "approved_pose": "t-prone-t-w f132",
+          "candidate_worst": 1.9381274685712486,
+          "candidate_pose": "breaking-airflare f573",
+          "topology": "native"
+        },
+        {
+          "joint": "left_wrist",
+          "metric": "sectionAreaMinRatio",
+          "approved_worst": 0.5856903491420751,
+          "approved_pose": "t-prone-t-w f132",
+          "candidate_worst": 0.9565502261670176,
+          "candidate_pose": "o-stand-quad f114",
+          "topology": "native"
+        },
+        {
+          "joint": "right_wrist",
+          "metric": "volumeLossPct",
+          "approved_worst": 29.334076196975232,
+          "approved_pose": "t-prone-t-w f132",
+          "candidate_worst": 3.7812897224814512,
+          "candidate_pose": "flare-arm8legs f121",
+          "topology": "native"
+        },
+        {
+          "joint": "right_wrist",
+          "metric": "edgeP99",
+          "approved_worst": 1.9123672698588474,
+          "approved_pose": "t-standing-wrist-flexor-stretch f54",
+          "candidate_worst": 1.959748123042764,
+          "candidate_pose": "breaking-airflare f75",
+          "topology": "native"
+        },
+        {
+          "joint": "right_wrist",
+          "metric": "sectionAreaMinRatio",
+          "approved_worst": 0.24210375752177524,
+          "approved_pose": "t-prone-t-w f132",
+          "candidate_worst": 0.9196490969684761,
+          "candidate_pose": "h-kneeling-thread-needle f90",
+          "topology": "native"
+        }
+      ],
+      "passed": true,
+      "metricsSha256": {
+        "approved": "8e106fef1808eba5280d2ceabd9c09f689bb84d5ab85df7e2fbc86653b706a7c",
+        "candidate": "40fd67c8937c27660cbaf34a8e9cda91269d9ce17853f37557bd60910075a9a0"
+      }
+    }
+  },
+  "spotChecks": [
+    {
+      "action": "h-db-press",
+      "frame": 48,
+      "comparedVertices": 135136,
+      "changedVertices": 1043,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.00012288165240034867
+    },
+    {
+      "action": "h-kneeling-pushup",
+      "frame": 63,
+      "comparedVertices": 135136,
+      "changedVertices": 1766,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 3.026440145312235e-05
+    },
+    {
+      "action": "h-squat",
+      "frame": 57,
+      "comparedVertices": 135136,
+      "changedVertices": 247,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 6.143906154658885e-05
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 122,
+      "comparedVertices": 135136,
+      "changedVertices": 2521,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 2056,
+      "pantsMaxMm": 0.00012561466768449072,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.00012561466768449072
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 178,
+      "comparedVertices": 135136,
+      "changedVertices": 3195,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 1887,
+      "pantsMaxMm": 0.00012377834115800374,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.00012377834115800374
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 348,
+      "comparedVertices": 135136,
+      "changedVertices": 3980,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 2321,
+      "pantsMaxMm": 0.00012338530392705794,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.00012338530392705794
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 368,
+      "comparedVertices": 135136,
+      "changedVertices": 2130,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 1834,
+      "pantsMaxMm": 0.0001210576058124894,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.0001210576058124894
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 426,
+      "comparedVertices": 135136,
+      "changedVertices": 3240,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 1834,
+      "pantsMaxMm": 7.300048299977714e-05,
+      "controlMaxMm": 0.0,
+      "maxMm": 7.300048299977714e-05
+    },
+    {
+      "action": "flare-arm8legs",
+      "frame": 0,
+      "comparedVertices": 135136,
+      "changedVertices": 1538,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 3.1223622363508144e-05
+    },
+    {
+      "action": "flare-arm8legs",
+      "frame": 41,
+      "comparedVertices": 135136,
+      "changedVertices": 691,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.0001264405455326821
+    },
+    {
+      "action": "flare-arm8legs",
+      "frame": 62,
+      "comparedVertices": 135136,
+      "changedVertices": 737,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 8.429369702178807e-05
+    },
+    {
+      "action": "flare-arm8legs",
+      "frame": 81,
+      "comparedVertices": 135136,
+      "changedVertices": 1550,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 2.9860473315941913e-05
+    },
+    {
+      "action": "flare-arm8legs",
+      "frame": 121,
+      "comparedVertices": 135136,
+      "changedVertices": 1204,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.00011920928955078125
+    },
+    {
+      "action": "flare-arm8legs",
+      "frame": 161,
+      "comparedVertices": 135136,
+      "changedVertices": 1531,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 2.9997879397186646e-05
+    },
+    {
+      "action": "h-kneeling-thread-needle",
+      "frame": 90,
+      "comparedVertices": 135136,
+      "changedVertices": 1353,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 3.0719530773294425e-05
+    },
+    {
+      "action": "t-lsit-vsit-circles",
+      "frame": 93,
+      "comparedVertices": 135136,
+      "changedVertices": 1422,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 3.378532295528251e-05
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 576,
+      "comparedVertices": 135136,
+      "changedVertices": 3642,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 2445,
+      "pantsMaxMm": 0.00012377834115800374,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.00012377834115800374
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 0,
+      "comparedVertices": 135136,
+      "changedVertices": 598,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 406,
+      "pantsMaxMm": 0.00010323827311807139,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.0001228781230931777
+    },
+    {
+      "action": "h-chair-tspine",
+      "frame": 12,
+      "comparedVertices": 135136,
+      "changedVertices": 378,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 1,
+      "pantsMaxMm": 0.0193531682319135,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.0193531682319135
+    },
+    {
+      "action": "erectors-A",
+      "frame": 39,
+      "comparedVertices": 135136,
+      "changedVertices": 1911,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 1,
+      "pantsMaxMm": 0.019353300084719718,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.019353300084719718
+    },
+    {
+      "action": "t-standing-neck-side-stretch",
+      "frame": 463,
+      "comparedVertices": 135136,
+      "changedVertices": 1562,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 1,
+      "pantsMaxMm": 0.01933336570360163,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.01933336570360163
+    },
+    {
+      "action": "t-tuck-planche",
+      "frame": 0,
+      "comparedVertices": 135136,
+      "changedVertices": 1602,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 1,
+      "pantsMaxMm": 0.01935643712778717,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.01935643712778717
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 573,
+      "comparedVertices": 135136,
+      "changedVertices": 3698,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 2505,
+      "pantsMaxMm": 0.00012377834115800374,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.00012377834115800374
+    },
+    {
+      "action": "t-prone-t-w",
+      "frame": 132,
+      "comparedVertices": 135136,
+      "changedVertices": 1089,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 6.146728992462158e-05
+    },
+    {
+      "action": "t-seated-straddle-lift-1leg",
+      "frame": 0,
+      "comparedVertices": 135136,
+      "changedVertices": 781,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 6.143906154658885e-05
+    },
+    {
+      "action": "s-9090",
+      "frame": 42,
+      "comparedVertices": 135136,
+      "changedVertices": 3129,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 2449,
+      "pantsMaxMm": 4.470348358154297e-05,
+      "controlMaxMm": 0.0,
+      "maxMm": 8.462232866585662e-05
+    },
+    {
+      "action": "abs-A",
+      "frame": 21,
+      "comparedVertices": 135136,
+      "changedVertices": 316,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 6.143906154658885e-05
+    },
+    {
+      "action": "t-standing-neck-side-stretch",
+      "frame": 223,
+      "comparedVertices": 135136,
+      "changedVertices": 946,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.00011926748300777467
+    },
+    {
+      "action": "o-stand-quad",
+      "frame": 114,
+      "comparedVertices": 135136,
+      "changedVertices": 1277,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.00012310379476739692
+    },
+    {
+      "action": "s-pigeon",
+      "frame": 114,
+      "comparedVertices": 135136,
+      "changedVertices": 2864,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 2321,
+      "pantsMaxMm": 4.280032699210963e-05,
+      "controlMaxMm": 0.0,
+      "maxMm": 4.280032699210963e-05
+    },
+    {
+      "action": "t-standing-wrist-flexor-stretch",
+      "frame": 54,
+      "comparedVertices": 135136,
+      "changedVertices": 944,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.0001228781230931777
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 75,
+      "comparedVertices": 135136,
+      "changedVertices": 856,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 421,
+      "pantsMaxMm": 8.940696716308594e-05,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.00013328003749250113
+    },
+    {
+      "action": "standard-hip-flex",
+      "frame": 0,
+      "comparedVertices": 135136,
+      "changedVertices": 664,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.00013328003749250113
+    },
+    {
+      "action": "standard-straddle",
+      "frame": 0,
+      "comparedVertices": 135136,
+      "changedVertices": 664,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.00013328003749250113
+    },
+    {
+      "action": "standard-hip-internal-rotation",
+      "frame": 0,
+      "comparedVertices": 135136,
+      "changedVertices": 3079,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 2415,
+      "pantsMaxMm": 2.9802322387695312e-05,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.00013328003749250113
+    },
+    {
+      "action": "standard-overhead",
+      "frame": 0,
+      "comparedVertices": 135136,
+      "changedVertices": 652,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.0001228781230931777
+    },
+    {
+      "action": "standard-shoulder-extension",
+      "frame": 0,
+      "comparedVertices": 135136,
+      "changedVertices": 352,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.0001228781230931777
+    },
+    {
+      "action": "standard-elbow-flex",
+      "frame": 0,
+      "comparedVertices": 135136,
+      "changedVertices": 783,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.00012013700229374392
+    },
+    {
+      "action": "standard-knee-flex",
+      "frame": 0,
+      "comparedVertices": 135136,
+      "changedVertices": 664,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.00013328003749250113
+    },
+    {
+      "action": "standard-wrist-extension",
+      "frame": 0,
+      "comparedVertices": 135136,
+      "changedVertices": 685,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.00011921292747407888
+    },
+    {
+      "action": "standard-forearm-twist",
+      "frame": 0,
+      "comparedVertices": 135136,
+      "changedVertices": 1055,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.00013333208984265686
+    },
+    {
+      "action": "standard-spine-twist",
+      "frame": 0,
+      "comparedVertices": 135136,
+      "changedVertices": 350,
+      "headPointsFromUnstyledReference": 1344,
+      "changedPantsVertices": 0,
+      "pantsMaxMm": 0.0,
+      "controlMaxMm": 0.0,
+      "maxMm": 0.00011920928955078125
+    }
+  ],
+  "af": [
+    {
+      "action": "breaking-airflare",
+      "frame": 122,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.00012293457984924316,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 178,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.00012377834115800374,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 348,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 5.9604644775390625e-05,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 368,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 3.0034250573435984e-05,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 426,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 6.109930376282604e-05,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    }
+  ],
+  "matrixPeak": {
+    "main": 0,
+    "helpers": 0,
+    "mainTranslationMm": 0,
+    "helperTranslationMm": 0
+  },
+  "failedRegionalAndPairRows": 0,
+  "passed": true,
+  "r6CaptureSha256": "1e86dc06a24aea5beca3dc883d5298c400e5b65569eb3cb81c8ef6a63e7a3995",
+  "scoredFromNewR6Positions": true,
+  "regionAndRawPairsPerTopology": 2352,
+  "tableComparisonToFrozenR5": {
+    "joint-frames.csv": {
+      "r5Rows": 1176,
+      "r6Rows": 1176,
+      "fields": 21,
+      "rowsDifferent": 0
+    },
+    "hotspots.csv": {
+      "r5Rows": 204,
+      "r6Rows": 204,
+      "fields": 7,
+      "rowsDifferent": 0
+    },
+    "failures.csv": {
+      "r5Rows": 0,
+      "r6Rows": 0,
+      "fields": 0,
+      "rowsDifferent": 0
+    },
+    "af-crotch.csv": {
+      "r5Rows": 5,
+      "r6Rows": 5,
+      "fields": 8,
+      "rowsDifferent": 0
+    }
+  },
+  "measures": {
+    "common": {
+      "dumpSha256": "c6f42f14397ea3e1717939f0acdb92929139f890210f44b4fb093d00cef11e8a",
+      "referenceSha256": "deed9276cbed21acd54658c709632d662a52698aee0ef78a2cd80687d490e70f",
+      "algorithm": {
+        "geometry.py": "f959bdbd85014ed2040438d0b84bdd051698e3065f741867e5ced4299df5e266",
+        "measure.py": "cc0f15d743672619cdaad825415937849419e259470b6986c4d730953d7c34d8"
+      },
+      "metricsSha256": "0a3050f2881033d45b78e364cbf879f391d140064d59c4d28af30a7e3e25ac09"
+    },
+    "native": {
+      "dumpSha256": "c6f42f14397ea3e1717939f0acdb92929139f890210f44b4fb093d00cef11e8a",
+      "referenceSha256": null,
+      "algorithm": {
+        "geometry.py": "f959bdbd85014ed2040438d0b84bdd051698e3065f741867e5ced4299df5e266",
+        "measure.py": "cc0f15d743672619cdaad825415937849419e259470b6986c4d730953d7c34d8"
+      },
+      "metricsSha256": "40fd67c8937c27660cbaf34a8e9cda91269d9ce17853f37557bd60910075a9a0"
+    }
+  }
+}

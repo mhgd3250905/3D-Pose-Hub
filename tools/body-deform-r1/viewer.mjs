@@ -31,7 +31,7 @@ function fit(rig,side){
  orbit.update();
 }
 async function loadReviewActor(key) {
- if (key!=='compact') return loadActor(key,renderer,camera);
+ if (key!=='compact' && key!=='r6') return loadActor(key,renderer,camera);
  const [{installCompact},{createDriver},actor]=await Promise.all([
   import('./round5/compact.mjs'),import('./variants.mjs'),loadActor('palm',renderer,camera,{baked:true})
  ]);
@@ -50,7 +50,12 @@ async function loadReviewActor(key) {
    bone.position.fromArray(packed,0); bone.quaternion.fromArray(packed,3); bone.scale.fromArray(packed,7);
   }
  }};
- return installCompact(actor,renderer);
+ await installCompact(actor,renderer);
+ if (key==='r6') {
+  const {installR6}=await import('./round6/runtime/candidate-r6.mjs');
+  actor.appearance=await installR6(actor,renderer);
+ }
+ return actor;
 }
 async function show(key,index,side='front',reset=true){
  const token=++version;

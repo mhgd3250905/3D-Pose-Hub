@@ -6,14 +6,14 @@ const $ = id => document.getElementById(id);
 const url = new URL(location);
 url.searchParams.set('hair', 'spiky');
 history.replaceState(null, '', url);
-const key = url.searchParams.get('model') || 'r3';
+let key = url.searchParams.get('model') || 'r3';
 const gpuTrial = key==='compact-gpu';
 if (gpuTrial) $('variant').add(new Option('GPU 迭代实验 · 掌根版',key));
 $('variant').value = key;
 const baked = key==='baked' || key==='baked-palm';
-const compact = key==='compact' || gpuTrial;
+const compact = key==='compact' || key==='r6' || gpuTrial;
 const sourceModel = key==='baked-palm' || compact ? 'palm' : key==='baked' ? 'r3' : key;
-$('holdout').href = './index.html?' + new URLSearchParams({set:'holdout',model:compact?'compact':sourceModel});
+$('holdout').href = './index.html?' + new URLSearchParams({set:'holdout',model:key==='r6'?'r6':compact?'compact':sourceModel});
 if (gpuTrial) $('holdout').textContent='查看轻量掌根版的 96 个留出姿态';
 const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(640,640,false);
@@ -31,6 +31,10 @@ async function start() {
       const {installGPUExperiment}=await import('../round5/v31/experiment/actor.mjs');
       await installGPUExperiment(actor,renderer,{mode:'accurate190',shadow:true});
     } else await installCompact(actor,renderer);
+    if (key==='r6') {
+      const {installR6}=await import('../round6/runtime/candidate-r6.mjs');
+      actor.appearance=await installR6(actor,renderer);
+    }
     player=await loadCompactTrack(actor,track);
   } else if (baked) {
     const {openBakedStream} = await import('../round4/stream.mjs');
@@ -44,6 +48,11 @@ async function start() {
   camera.updateProjectionMatrix();
   camera.position.fromArray(cam.p);
   orbit.target.fromArray(cam.t);
+  const view = url.searchParams.get('view')?.split(',').map(Number);
+  if (view?.length===6 && view.every(Number.isFinite)) {
+    camera.position.fromArray(view);
+    orbit.target.fromArray(view,3);
+  }
   orbit.update();
   const last = track.frames.length - 1;
   const render = () => {
@@ -104,17 +113,47 @@ async function start() {
     pause();
     Promise.resolve(draw(Number($('frame').value))).catch(fail);
   };
-  $('variant').onchange = () => {
-    pause(); url.searchParams.set('model',$('variant').value); location.assign(url);
+  $('variant').onchange = async () => {
+    pause();
+    const next=$('variant').value;
+    url.searchParams.set('model',next);
+    url.searchParams.set('frame',String(player.frame));
+    url.searchParams.set('view',[...camera.position.toArray(),...orbit.target.toArray()].join(','));
+    url.searchParams.set('loop',$('loop').checked?'1':'0');
+    if (!['r6','compact'].includes(key) || !['r6','compact'].includes(next)) return location.assign(url);
+    $('variant').disabled=true;
+    try {
+      if (next==='r6') {
+        const {installR6}=await import('../round6/runtime/candidate-r6.mjs');
+        actor.appearance=await installR6(actor,renderer);
+      } else {
+        actor.appearance.dispose();
+        actor.appearance=null;
+      }
+      render();
+      key=next;
+      history.replaceState(null,'',url);
+      $('holdout').href='./index.html?' + new URLSearchParams({set:'holdout',model:next});
+    } catch (error) {
+      $('variant').value=key;
+      fail(error);
+    } finally {
+      $('variant').disabled=false;
+    }
   };
   document.addEventListener('visibilitychange',() => { if (document.hidden) pause(); });
   window.addEventListener('pagehide',event=>{
     pause();
-    if (!event.persisted) player.dispose?.();
+    if (!event.persisted) {
+      actor.appearance?.dispose();
+      player.dispose?.();
+    }
   });
   orbit.addEventListener('change',render);
   $('frame').max = last;
-  draw(0);
+  const requestedFrame=Number(url.searchParams.get('frame'));
+  await draw(Number.isInteger(requestedFrame)?Math.max(0,Math.min(last,requestedFrame)):0);
+  $('loop').checked=url.searchParams.get('loop')==='1';
   $('frame').disabled = false;
   const readyText=track.frames.length + ' 帧，可拖动时间轴或旋转模型。';
   if (player.bufferNetworkTrack) {
