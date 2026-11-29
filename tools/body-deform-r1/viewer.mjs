@@ -30,10 +30,32 @@ function fit(rig,side){
  orbit.target.copy(center); camera.position.copy(center).addScaledVector(dir.normalize(),dist*1.19);
  orbit.update();
 }
+async function loadReviewActor(key) {
+ if (key!=='compact') return loadActor(key,renderer,camera);
+ const [{installCompact},{createDriver},actor]=await Promise.all([
+  import('./round5/compact.mjs'),import('./variants.mjs'),loadActor('palm',renderer,camera,{baked:true})
+ ]);
+ // A static pose has no surrounding action. Use the frozen helper driver's discontinuity convention.
+ const driver=await createDriver('palm',THREE,actor.rig.root,async file=>{
+  const response=await fetch(new URL(file,import.meta.url));
+  if (!response.ok) throw Error('掌根配置 HTTP '+response.status);
+  return response.json();
+ });
+ const helpers=Object.entries(actor.rig.bones).filter(([name])=>!primaryJointNames.includes(name)).map(([,bone])=>bone);
+ const packed=new Float32Array(10);
+ actor.driver={update(options){
+  driver.update(options);
+  for(const bone of helpers) {
+   bone.position.toArray(packed,0); bone.quaternion.toArray(packed,3); bone.scale.toArray(packed,7);
+   bone.position.fromArray(packed,0); bone.quaternion.fromArray(packed,3); bone.scale.fromArray(packed,7);
+  }
+ }};
+ return installCompact(actor,renderer);
+}
 async function show(key,index,side='front',reset=true){
  const token=++version;
  status.textContent='正在载入人体…';
- if(!actors.has(key)) actors.set(key,loadActor(key,renderer,camera));
+ if(!actors.has(key)) actors.set(key,loadReviewActor(key));
  const a=await actors.get(key);
  if(token!==version) return;
  current=a;

@@ -7,10 +7,14 @@ const url = new URL(location);
 url.searchParams.set('hair', 'spiky');
 history.replaceState(null, '', url);
 const key = url.searchParams.get('model') || 'r3';
+const gpuTrial = key==='compact-gpu';
+if (gpuTrial) $('variant').add(new Option('GPU 迭代实验 · 掌根版',key));
 $('variant').value = key;
 const baked = key==='baked' || key==='baked-palm';
-const sourceModel = key==='baked-palm' ? 'palm' : key==='baked' ? 'r3' : key;
-$('holdout').href = './index.html?' + new URLSearchParams({set:'holdout',model:sourceModel});
+const compact = key==='compact' || gpuTrial;
+const sourceModel = key==='baked-palm' || compact ? 'palm' : key==='baked' ? 'r3' : key;
+$('holdout').href = './index.html?' + new URLSearchParams({set:'holdout',model:compact?'compact':sourceModel});
+if (gpuTrial) $('holdout').textContent='查看轻量掌根版的 96 个留出姿态';
 const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(640,640,false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -19,9 +23,16 @@ const camera = new THREE.PerspectiveCamera(30,1,.02,50);
 const orbit = new OrbitControls(camera,renderer.domElement);
 
 async function start() {
-  const [track, actor] = await Promise.all([loadAirFlare(), loadActor(sourceModel,renderer,camera,{baked})]);
+  const [track, actor] = await Promise.all([loadAirFlare(), loadActor(sourceModel,renderer,camera,{baked:baked||compact})]);
   let player;
-  if (baked) {
+  if (compact) {
+    const {installCompact,loadCompactTrack}=await import('../round5/compact.mjs');
+    if (gpuTrial) {
+      const {installGPUExperiment}=await import('../round5/v31/experiment/actor.mjs');
+      await installGPUExperiment(actor,renderer,{mode:'accurate190',shadow:true});
+    } else await installCompact(actor,renderer);
+    player=await loadCompactTrack(actor,track);
+  } else if (baked) {
     const {openBakedStream} = await import('../round4/stream.mjs');
     const manifest = new URL('../round4/bake/assets/af-r9f-'+sourceModel+'.json',import.meta.url);
     player = await openBakedStream(actor.rig,track,manifest);

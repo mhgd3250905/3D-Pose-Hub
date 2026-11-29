@@ -1,5 +1,7 @@
 # 教练人体关节变形体检
 
+[第五轮体积、逐帧误差与 Redmi 对照](round5/RESULTS.md) · [播放轻量掌根版](af-player.html?model=compact) · [SDK / App 接入清单](round5/integration.md)
+
 [第四轮 Redmi 实时性能与烘焙结果](round4/RESULTS.md) · [播放烘焙 AF 全片](af-player.html?model=baked) · [查看桌式 f42 掌根](index.html?set=holdout&model=palm&action=h-tabletop&frame=42)
 
 [第三轮留出验证与运行开销](round3/RESULTS.md) · [播放 AF r9f 全片](af-player.html) · [查看新增 96 个姿态](index.html?set=holdout&model=r3)
