@@ -36,8 +36,8 @@ def main():
         raise RuntimeError("Preview failed to load")
     adb=["adb","-s",args.serial]
     def foreground_chrome():
-        active=subprocess.check_output(adb+["shell","dumpsys","activity","activities"],text=True)
-        return any("topResumedActivity=" in s and "com.android.chrome/" in s for s in active.splitlines())
+        active=subprocess.check_output(adb+["shell","dumpsys","activity","activities"])
+        return any(b"topResumedActivity=" in s and b"com.android.chrome/" in s for s in active.splitlines())
     if not foreground_chrome():
         raise RuntimeError("Chrome is not the foreground activity")
     remote="/data/local/tmp/posehub-preview-"+uuid.uuid4().hex+".mp4"
