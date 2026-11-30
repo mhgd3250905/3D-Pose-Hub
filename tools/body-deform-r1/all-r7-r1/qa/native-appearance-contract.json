@@ -1,0 +1,28 @@
+{
+  "format": "posehub.r7-native-appearance-contract/1",
+  "passed": true,
+  "baselineModelSha256": "06fb4e73e82a7f47ccc9b42cb16a736feb110f2ff64aa4126f89aedf06372899",
+  "appearanceTableSha256": "935e9708892fbf8c4d95328cf41d9a31333649102b009cce9bc235a47f8abdce",
+  "runtimeTest": "qa/verify-v5-appearance.mjs",
+  "matchesArchivedToon": [
+    {
+      "lfSha256": "21ce35419c424318aa39a7174a10205590fa7203cc8d3ea7fdd41c7472529300",
+      "crlfSha256": "fb71c6588cdbf6444861c5458657ff71f04037519d66193a410a08366f1f537a",
+      "catalogActions": 265
+    },
+    {
+      "lfSha256": "0217d8d9feccf99e055253fd1222e23a2a20ea9bac5b055a76a496f177631fff",
+      "crlfSha256": "78172d4abc8f323f97a728a1194872c095d61b08642f49474adbefdc695e8bc3",
+      "catalogActions": 34
+    }
+  ],
+  "checks": {
+    "allEightSurfacesInstalledAndRestored": true,
+    "positionNormalSkinIndexWeightAndTriangleBuffersIdentical": true,
+    "olderAndNewerOutlineUniformsPreserved": true,
+    "newerKneeInkUpdatesAndHookRestored": true,
+    "orderedSubsetCutAccepted": true,
+    "reorderedTriangleRejected": true
+  },
+  "scope": "Node material lifecycle and geometry-array check. The triangle-cut case is a subset contract test, not a substituted hand replay."
+}
