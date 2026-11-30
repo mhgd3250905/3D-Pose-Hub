@@ -1,7 +1,7 @@
-// r2-v40（r2-v39 + 视觉审核修复：36 个动作换成片 / 封面 / 缩略图与出处字段，h-forward-lunge、t-lsit-open-close 换封面 / 缩略图与 coverFrame，
-// h-bulgarian 只改 coverFrame；新媒体对象在 media/<id>/r2-v40/）SDK 目录预检。
+// r2-v40（r2-v39 + 视觉审核修复：32 个动作换成片 / 封面 / 缩略图与出处字段，4 个只换成片与出处字段（封面 / 缩略图沿用 r2-v39），h-forward-lunge、t-lsit-open-close 换封面 / 缩略图与 coverFrame，
+// h-bulgarian 只改 coverFrame；新媒体对象 104 个，在 media/<id>/r2-v40/）SDK 目录预检。
 // 由 tools/airflare-r2-v39/publish/af39_preflight_test.dart 改：基线 r2-v39、pack r2-v40、环境变量前缀 R40_、结果行 R40_PREFLIGHT；
-// 「改了什么」换成：变了的动作 = 名单 39 个，每个只在允许的顶层键上变（render：files / source / mediaRevision / revision / repairReason；
+// 「改了什么」换成：变了的动作 = 名单 39 个，每个只在允许的顶层键上变（render / render-video：files / source / mediaRevision / revision / repairReason；
 // cover：files / rhythm；metadata：rhythm），其余 261 个动作（含 breaking-airflare）原始 JSON 与 r2-v39 相同。
 // 旧 SDK 兼容 —— 基线与新目录都由本 SDK 解析出 300 个动作；SDK 解析出的成片 / 封面 / 缩略图（PoseHubPackFile）= 原始 JSON；
 // 新媒体：local 读 R40_PACK_DIR/media/…，online 按 downloadUrl 下载，逐个核字节 / SHA；路径都在 media/<id>/r2-v40/。语音 / 讲解句数不变。
@@ -23,13 +23,15 @@ const _prev = 'r2-v39';
 const _pack = 'r2-v40';
 // 名单（= tools/r2-v40/publish/actions-r2v40.json；id → 允许 / 必须变化的顶层键）
 const _render = [
-  'h-kneeling-pushup', 'n-leg-circles', 'w-bird-dog', 'n-straddle-fold', 'o-chair-knee-extension', 'h-band-leg-out', 'abs-B', 'erectors-C',
-  'hip-abductors-B', 'n-half-split', 'o-seated-ham', 'quadriceps-C', 'h-wall-straddle', 'h-chair-sit-to-stand', 'h-knee-wall-dorsiflexion-native',
-  'erectors-A', 'h-good-morning', 'h-band-face-pull', 's-pigeon', 'o-seated-twist', 't-forearm-side-plank', 't-9090-back-knee-lift',
+  'n-leg-circles', 'w-bird-dog', 'n-straddle-fold', 'o-chair-knee-extension', 'h-band-leg-out', 'erectors-C',
+  'hip-abductors-B', 'n-half-split', 'o-seated-ham', 'quadriceps-C', 'h-wall-straddle', 'h-knee-wall-dorsiflexion-native',
+  'erectors-A', 'h-good-morning', 's-pigeon', 'o-seated-twist', 't-forearm-side-plank', 't-9090-back-knee-lift',
   't-straddle-active-lift', 'h-db-overhead-triceps-extension', 'adductors-C', 'o-supported-ankle-inversion', 'o-supported-ankle-eversion',
   'h-unsupported-star-reach-native', 'o-supported-star-reach', 'h-chair-kickback', 'triceps-B', 't-wall-handstand-hold', 'h-db-supported-calf-raise',
   'h-db-split-squat', 'hip-flexors-B', 't-wall-leg-arc-swing',
 ];
+// render-video：只换成片（新封面 / 缩略图与 r2-v39 现行逐字节相同，沿用现行描述符）；允许变的顶层键与 render 相同
+const _renderVideo = ['h-kneeling-pushup', 'abs-B', 'h-chair-sit-to-stand', 'h-band-face-pull'];
 const _cover = {'h-forward-lunge': 75, 't-lsit-open-close': 60};
 const _metadata = {'h-bulgarian': 180};
 const _renderKeys = ['files', 'mediaRevision', 'repairReason', 'revision', 'source'];
@@ -215,6 +217,7 @@ void main() {
       final ids = loaded.allActions.map((a) => a.id).toList();
       final allowed = <String, List<String>>{
         for (final i in _render) i: _renderKeys,
+        for (final i in _renderVideo) i: _renderKeys,
         for (final i in _cover.keys) i: _coverKeys,
         for (final i in _metadata.keys) i: _metadataKeys,
       };
@@ -269,7 +272,7 @@ void main() {
               p('${a.id}.$kind SDK 解析值 ≠ 原始 JSON');
             }
             final changedFile = jsonEncode(raw) != jsonEncode(oldFiles[kind]);
-            final shouldChange = _render.contains(a.id) || (_cover.containsKey(a.id) && kind != 'video');
+            final shouldChange = _render.contains(a.id) || (_renderVideo.contains(a.id) && kind == 'video') || (_cover.containsKey(a.id) && kind != 'video');
             if (changedFile != shouldChange) p('${a.id}.$kind 变化 = $changedFile（应 $shouldChange）');
             if (shouldChange) await mediaOk(a.id, kind, f, raw);
           }
@@ -318,7 +321,7 @@ void main() {
       final pending = loaded.pendingActions.map((a) => a.id).toList();
       final afNow = loaded.tryGet(_afId)?.raw;
       final afUnchanged = afNow != null && jsonEncode(afNow) == jsonEncode(baseRaw[_afId]);
-      final expectChanged = [..._render, ..._cover.keys, ..._metadata.keys]..sort();
+      final expectChanged = [..._render, ..._renderVideo, ..._cover.keys, ..._metadata.keys]..sort();
       final changedSorted = [...changed]..sort();
       result.addAll({
         'actions': ids.length,
@@ -346,7 +349,8 @@ void main() {
       if (loaded.allActions.length != _count || baseParsed != _count) p('动作数 ${loaded.allActions.length} / 基线 $baseParsed ≠ $_count');
       if (ids.join(',') != baseRaw.keys.join(',')) p('动作顺序与 $_prev 不同');
       if (changedSorted.join(',') != expectChanged.join(',')) p('变了的动作 ${changedSorted.length} 个 ≠ 名单 ${expectChanged.length} 个');
-      if (newMedia != _render.length * 3 + _cover.length * 2 || newMediaOk != newMedia) p('新媒体 $newMediaOk/$newMedia ≠ ${_render.length * 3 + _cover.length * 2}');
+      final wantMedia = _render.length * 3 + _renderVideo.length + _cover.length * 2; // 32 × 3 + 4 + 2 × 2 = 104
+      if (newMedia != wantMedia || newMediaOk != newMedia) p('新媒体 $newMediaOk/$newMedia ≠ $wantMedia');
       if (!afUnchanged) p('$_afId 与 $_prev 不同');
       if (complete.length != _count - 1) p('semanticComplete ${complete.length}');
       if (pending.join(',') != _afId) p('pendingActions = $pending（应只有 $_afId）');

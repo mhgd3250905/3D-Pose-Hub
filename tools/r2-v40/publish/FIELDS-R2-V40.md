@@ -2,29 +2,31 @@
 
 - 「现行」= r2-v39 目录里该动作的成片 / 封面 / 缩略图所在版本目录（`media/<id>/<版本>/`）与 `rhythm.coverFrame`（`None` = 没有这个键）。
 - 新对象键一律 `media/<id>/r2-v40/<id>.{rgb-alpha.mp4,cover.alpha.webp,thumbnail.alpha.webp}`（只追加；旧对象留着）。
+- 分类：render 32（video + cover + thumbnail）、**render-video 4**（h-kneeling-pushup、abs-B、h-chair-sit-to-stand、h-band-face-pull：只换 video；渲染机 B 步 scan 实测新封面 / 缩略图与 r2-v39 现行逐字节相同，`files.cover / thumbnail` 沿用现行描述符）、cover 2、metadata 1。新媒体共 104 个（32 × 3 + 4 + 2 × 2），上传 108 个（+ 4 个目录文件）。
+- s-pigeon：候选有 `s-pigeon`（原机位）与 `s-pigeon-camera`（32.6° 低前斜）两版，按审核总表取 `s-pigeon-camera`（卡里 `--pick s-pigeon=s-pigeon-camera` 写死）。
 - **没有任何一个动作带 `motionTrack`**（r2-v39 里只有 breaking-airflare 有），所以「动作」类改动全部体现在新成片里，不换任何轨道字段。
 - 不改：`recipe`、`sourceRevision`、`latestOverrides`、`trainingSemantics`、`rhythm`（除 3 个封面帧项的 coverFrame）、文字、语音、`source.spec` / `source.model`。通过配方（下表）记在 `repairReason`、`report.json`、`media-receipts.json`。
 
 | # | 动作 | 改动类型 | 候选批次 | 现行 | 换的文件 | 其他字段 | 通过配方（c88477c2） | 固定值 |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `h-kneeling-pushup` | motion | batch1 | r2-v18（coverFrame None） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `h-kneeling-pushup-visual-r1.json` dece1c65 |  |
+| 1 | `h-kneeling-pushup` | motion | batch1 | r2-v18（coverFrame None） | **video**（render-video：新封面 / 缩略图与 r2-v39 现行逐字节相同，沿用现行描述符） | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `h-kneeling-pushup-visual-r1.json` dece1c65 |  |
 | 2 | `n-leg-circles` | motion | batch1 | r2-v23（coverFrame 189） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `n-leg-circles-va1.json` 64d55adc |  |
 | 3 | `w-bird-dog` | motion | batch1 | r2-v23（coverFrame None） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `w-bird-dog-va1.json` c3ecac20 |  |
 | 4 | `n-straddle-fold` | motion | batch1 | r2-v23（coverFrame None） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `n-straddle-fold-va1.json` c9dcda67 |  |
 | 5 | `o-chair-knee-extension` | motion | batch1 | r2-v24（coverFrame 111） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `o-chair-knee-extension-va1.json` 50cdd260 |  |
 | 6 | `h-band-leg-out` | motion | batch1 | r2-v24（coverFrame 123） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `h-band-leg-out-va1.json` 4ba1414b |  |
-| 7 | `abs-B` | motion | batch1 | r2-v24（coverFrame 72） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `abs-B-va1.json` cec521a3 |  |
+| 7 | `abs-B` | motion | batch1 | r2-v24（coverFrame 72） | **video**（render-video：新封面 / 缩略图与 r2-v39 现行逐字节相同，沿用现行描述符） | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `abs-B-va1.json` cec521a3 |  |
 | 8 | `erectors-C` | motion | batch1 | r2-v24（coverFrame 15） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `erectors-C-va1.json` d1f0fb91 |  |
 | 9 | `hip-abductors-B` | motion | batch1 | r2-v23（coverFrame 66） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `hip-abductors-B-va1.json` 4e9f0d94 |  |
 | 10 | `n-half-split` | motion | batch1 | r2-v23（coverFrame None） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `n-half-split-va2.json` 8fb67349 |  |
 | 11 | `o-seated-ham` | motion | batch1 | r2-v24（coverFrame 114） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `o-seated-ham-va1.json` e761cf4f |  |
 | 12 | `quadriceps-C` | motion | batch1 | r2-v24（coverFrame 78） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `quadriceps-C-va1.json` f2267bba |  |
 | 13 | `h-wall-straddle` | motion | batch1 | r2-v23（coverFrame 135） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `h-wall-straddle-va1.json` f5d03d2a |  |
-| 14 | `h-chair-sit-to-stand` | motion | batch1 | r2-v24（coverFrame 99） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `h-chair-sit-to-stand-va1.json` dfec39aa |  |
+| 14 | `h-chair-sit-to-stand` | motion | batch1 | r2-v24（coverFrame 99） | **video**（render-video：新封面 / 缩略图与 r2-v39 现行逐字节相同，沿用现行描述符） | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `h-chair-sit-to-stand-va1.json` dfec39aa |  |
 | 15 | `h-knee-wall-dorsiflexion-native` | prop+camera(wall-rim-off rerender) | batch2-rerender | r2-v18（coverFrame 113） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `h-knee-wall-dorsiflexion-native-wall-rim-off-va1.json` de04eb85 | pin：目录 batch2-rerender/h-knee-wall-dorsiflexion-native-wall-no-rim；video 128852 B 1636ab6b、cover 14990 B e77da456、thumbnail 4044 B 1a951d79 |
 | 16 | `erectors-A` | motion(head-neck) | batch1 | r2-v18（coverFrame 78） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `erectors-A-neutral-candidate.json` 725e338c |  |
 | 17 | `h-good-morning` | motion | batch1 | r2-v24（coverFrame 69） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `h-good-morning-va2.json` 3a0359fb |  |
-| 18 | `h-band-face-pull` | motion | batch1 | r2-v24（coverFrame 180） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `h-band-face-pull-va3.json` 2788c1f4 |  |
+| 18 | `h-band-face-pull` | motion | batch1 | r2-v24（coverFrame 180） | **video**（render-video：新封面 / 缩略图与 r2-v39 现行逐字节相同，沿用现行描述符） | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `h-band-face-pull-va3.json` 2788c1f4 |  |
 | 19 | `s-pigeon` | motion+camera | batch1 | r2-v23（coverFrame None） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `s-pigeon-rear-knee-va3.json` 49b9eb4b |  |
 | 20 | `o-seated-twist` | camera | batch1 | r2-v23（coverFrame 114） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `o-seated-twist-camera-va1.json` 034ab6ad |  |
 | 21 | `t-forearm-side-plank` | camera | batch1 | r2-v22（coverFrame 180） | video + cover + thumbnail | source.{branch,commit,renderCommit,mediaSet}、mediaRevision、revision、repairReason | `t-forearm-side-plank-camera-va1.json` 23dbdc40 |  |

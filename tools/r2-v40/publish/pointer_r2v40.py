@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """r2-v40 切指针工具（卡 POINTER-R2-V40-DEV.md 用）。由 tools/airflare-r2-v39/publish/pointer_r2v39.py 改（只换版本、切换前原字节、预检期望值；
-不再核 AF 新对象 —— r2-v40 不动 breaking-airflare，改核本批 112 个新媒体对象在线）。
+不再核 AF 新对象 —— r2-v40 不动 breaking-airflare，改核本批 104 个新媒体对象在线）。
 本次只授权 dev 与 af-plans/dev（开哥本人 2026-11-30 15:45 主聊天「同意 我授权了」：r2-v40 只切 dev 与 af-plans/dev，beta / stable 不动），
 两个对象依次切，**两个都是覆盖已有对象**（If-Match）：
   1) dev     = pack/channels/dev.json（共享指针，Flare / Hip / AF 都读）：线上原文（r2-v39）只换 pack / catalog / catalog_sha256 / catalog_bytes / published_at 5 个键，
@@ -9,7 +9,7 @@
                结果 = 第 1 步新 dev 指针原样、只有 plans 是 AF 描述。
 beta / stable（共享，r2-v32 ed8e6443…）一律不动，也不在本工具里；af-plans/beta、stable 必须保持 404。
 每个对象「门禁 → 写一个对象 → 回读 → SDK 线上预检 → 不过就只回滚这个对象并停下」：
-  dev 预检 = 六版 SDK 目录预检（R40_PREFLIGHT：旧 SDK 照样解析 300/300；名单 39 个只在允许的键上变；112 个新媒体按 downloadUrl 下载核字节）
+  dev 预检 = 六版 SDK 目录预检（R40_PREFLIGHT：旧 SDK 照样解析 300/300；名单 39 个只在允许的键上变；104 个新媒体按 downloadUrl 下载核字节）
              + 四版 plans 预检（PLANS40_PREFLIGHT，flare-plans-r5）；
   af-dev 预检 = SDK bc1055e8（1.0.4）读 AF 渠道（AFPLANS40_PREFLIGHT：目录 r2-v40 + plans.updated + af-plans-r1 + AF 阶段封面 / 轨道 / 循环 / 形变包可下载，与 r2-v39 相同）。
 回滚：两个对象都写回切换前线上原文（rollback/dev.json = d8dcc7d3…、rollback/af-dev.json = 3fbc3fa0…，= live-before 原字节；If-Match 覆盖，不删除任何对象）；回滚后停下等 hark-sk。

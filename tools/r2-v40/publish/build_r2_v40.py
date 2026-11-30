@@ -6,9 +6,12 @@
 与 tools/airflare-r2-v39/publish/build_r2_v39.py（基线 / 指针预览 / plans 核对 / 换回旧值 = 上一版原字节）。
 
 名单与每个动作要换的字段写死在 actions-r2v40.json（39 个）：
-  render 36 个   files.video / cover / thumbnail → media/<id>/r2-v40/<id>.{rgb-alpha.mp4,cover.alpha.webp,thumbnail.alpha.webp}；
+  render 32 个   files.video / cover / thumbnail → media/<id>/r2-v40/<id>.{rgb-alpha.mp4,cover.alpha.webp,thumbnail.alpha.webp}；
                  source.branch / commit / renderCommit / mediaSet、mediaRevision（r2-v40）、revision（<id>-r2-v40）、repairReason 随之改；
                  recipe / sourceRevision / rhythm / trainingSemantics / latestOverrides / 文字 / 语音一律不改（通过配方 path + SHA 记在 repairReason、report、media-receipts）。
+  render-video 4 个  h-kneeling-pushup、abs-B、h-chair-sit-to-stand、h-band-face-pull：只换 files.video（+ 同上出处字段）；
+                 渲染机 B 步 scan 实测这 4 个的新封面 / 新缩略图与 r2-v39 现行对象逐字节相同 → files.cover / thumbnail 沿用 r2-v39 现行描述符不动。
+                 只有名单里明确标 render-video 的动作才这样处理；render 动作的封面 / 缩略图与现行相同仍报错（通用规则不放宽）。
   cover 2 个     h-forward-lunge（225 → 75）、t-lsit-open-close（175 → 60）：files.cover / thumbnail + rhythm.coverFrame；成片与出处字段不改。
   metadata 1 个  h-bulgarian：rhythm.coverFrame 6 → 180，沿用现有封面 / 缩略图（封面提案 videoMustRemainByteIdentical、newStaticMediaKeysNeeded false）。
 其余 261 个动作（含 breaking-airflare）逐字节不变；顶层只改 pack / id / sourceCommit / previousPack / mediaDistribution.{version,note,mediaBytes}；
@@ -24,8 +27,8 @@ semantic catalog 沿用 r2-v39 原字节；plans r5、AF 计划包 af-plans-r1 �
 
   python build_r2_v40.py scan  --candidates <根目录> [--pick id=reldir …]                     # 只读：列出每个动作的候选与选择，最后一行 JSON
   python build_r2_v40.py build --candidates <根目录> --out <P> --source-commit <40 位> [--pick …] [--check-only] [--published-at <ISO>]
-build 写 <P>/media/<id>/r2-v40/…（复制候选文件，112 个）、catalog.json、catalog/catalog.json、report.json、media-receipts.json（112 条）、
-plan.json（上传清单：112 个媒体 + 最后 4 个 pack/r2-v40/ 目录文件 = 116）、pointer-preview.json、pointer-preview-af.json（只给本地 SDK 预检，不上传）。
+build 写 <P>/media/<id>/r2-v40/…（复制候选文件，104 个 = render 32 × 3 + render-video 4 × 1 + cover 2 × 2）、catalog.json、catalog/catalog.json、report.json、media-receipts.json（104 条）、
+plan.json（上传清单：104 个媒体 + 最后 4 个 pack/r2-v40/ 目录文件 = 108）、pointer-preview.json、pointer-preview-af.json（只给本地 SDK 预检，不上传）。
 --check-only：全部核对，不写 <P>。有问题列出并拒绝（退出码 1；歧义 3）。最后一行打印 JSON。
 """
 import argparse, copy, json, os, re, shutil, subprocess, sys
@@ -139,7 +142,8 @@ def select(root, F, picks, problems, notes, probe=True):
     """在候选根目录里为每个动作选文件。返回 {id: {kind: {...}}} 与扫描明细。"""
     want = {}
     for e in F["actions"]:
-        for k in e["renderFiles"]: want[f"{e['id']}.{KINDS[k]}".lower()] = (e["id"], k)
+        # render-video：封面 / 缩略图也收进来，只用于核「成片目录里的封面 / 缩略图 = r2-v39 现行」（不选、不传）
+        for k in (("video", "cover", "thumbnail") if e["mode"] == "render-video" else e["renderFiles"]): want[f"{e['id']}.{KINDS[k]}".lower()] = (e["id"], k)
     found = {}
     for d, _, fs in os.walk(root):
         for n in fs:
@@ -209,6 +213,17 @@ def select(root, F, picks, problems, notes, probe=True):
                 notes.append(f"{i}.{k}：同一内容有 {len([x for x in per[k] if x['sha256'] == h])} 个副本（{', '.join(sorted({x['rel'] for x in per[k] if x['sha256'] == h}))[:300]}），取 {pick[k]['rel']}")
         info["status"] = "ok"; info["chosen"] = {k: {"rel": v["rel"], "sha256": v["sha256"], "bytes": v["bytes"]} for k, v in pick.items()}
         chosen[i] = pick
+        if e["mode"] == "render-video":
+            # 只换成片的前提：选中成片所在目录里的封面 / 缩略图（有的话）必须与 r2-v39 现行逐字节相同；不同 = 有新封面，不该只换成片 → 报错
+            vdir = pick["video"]["dir"]; kept = {}
+            for k in ("cover", "thumbnail"):
+                xs = [x for x in found.get((i, k), []) if x["dir"] == vdir]
+                kept[k] = {"inVideoDir": len(xs), "sameAsCurrent": sum(1 for x in xs if x["sha256"] == e["old"][k]["sha256"])}
+                for x in xs:
+                    if x["sha256"] != e["old"][k]["sha256"]:
+                        problems.append(f"{i}.{k}：mode render-video（只换成片），但成片目录里的 {x['rel']}（{x['sha256'][:12]}）≠ {PREV} 现行 {e['old'][k]['sha256'][:12]}")
+                if not xs: notes.append(f"{i}.{k}：成片目录 {vdir or '.'} 里没有 {k}；按 render-video 沿用 {PREV} 现行")
+            info["stillsKept"] = kept
     amb = {i: v["candidates"] for i, v in scan.items() if v.get("status") == "ambiguous"}
     # 逐文件：清单记录 / pin 字节 / 规格
     for e in F["actions"]:
@@ -244,6 +259,18 @@ def select(root, F, picks, problems, notes, probe=True):
     return chosen, scan, amb
 
 
+_RENDER_META = ["source.branch", "source.commit", "source.renderCommit", "source.mediaSet", "mediaRevision", "revision", "repairReason"]
+# mode → (changes 必须逐字等于, renderFiles 必须逐字等于)
+MODE_RULES = {
+    "render": (["files.video", "files.cover", "files.thumbnail"] + _RENDER_META, ["video", "cover", "thumbnail"]),
+    # 只换成片：新封面 / 缩略图与 r2-v39 现行逐字节相同（渲染机 B 步 scan 实测），封面 / 缩略图沿用现行描述符
+    "render-video": (["files.video"] + _RENDER_META, ["video"]),
+    "cover": (["files.cover", "files.thumbnail", "rhythm.coverFrame"], ["cover", "thumbnail"]),
+    "metadata": (["rhythm.coverFrame"], []),
+}
+MODES = tuple(MODE_RULES)
+
+
 def load_actions(cat, problems):
     tp = os.environ.get("R40_TEST_ACTIONS") if os.environ.get("R40_TEST") == "1" else None   # 只给 test_publish.py：假候选的 pin / 清单 SHA
     F = json.load(open(tp, encoding="utf-8")) if tp else json.loads(blob(K.ACTIONS_FILE))
@@ -267,12 +294,13 @@ def load_actions(cat, problems):
         if x["rhythm"].get("coverFrame") != e["oldCoverFrame"]: problems.append(f"{i}：rhythm.coverFrame {x['rhythm'].get('coverFrame')} ≠ 名单 {e['oldCoverFrame']}")
         if "coverFrame" in e and e["coverFrame"]["old"] != x["rhythm"].get("coverFrame"): problems.append(f"{i}：coverFrame 旧值不对")
         if "motionTrack" in x: problems.append(f"{i} 带 motionTrack（本批名单假定没有）")
-        want = {"render": ["files.video", "files.cover", "files.thumbnail", "source.branch", "source.commit", "source.renderCommit", "source.mediaSet",
-                           "mediaRevision", "revision", "repairReason"],
-                "cover": ["files.cover", "files.thumbnail", "rhythm.coverFrame"], "metadata": ["rhythm.coverFrame"]}[e["mode"]]
+        if e["mode"] not in MODE_RULES: problems.append(f"{i}：未知 mode {e['mode']}"); continue
+        want, want_files = MODE_RULES[e["mode"]]
         if e["changes"] != want: problems.append(f"{i}：changes {e['changes']} ≠ {e['mode']} 规则")
+        if e["renderFiles"] != want_files: problems.append(f"{i}：renderFiles {e['renderFiles']} ≠ {e['mode']} 规则 {want_files}")
         if e["mode"] in ("cover", "metadata") and "coverFrame" not in e: problems.append(f"{i}：封面帧项缺 coverFrame")
-        if e["mode"] == "render" and not re.fullmatch(r"[0-9a-f]{40}", e.get("reviewCommit") or ""): problems.append(f"{i}：reviewCommit 不是 40 位")
+        if e["mode"] in ("render", "render-video") and "coverFrame" in e: problems.append(f"{i}：{e['mode']} 不改 coverFrame")
+        if e["mode"] in ("render", "render-video") and not re.fullmatch(r"[0-9a-f]{40}", e.get("reviewCommit") or ""): problems.append(f"{i}：reviewCommit 不是 40 位")
         # 通过配方与证据：c88477c2 里的 blob 原字节 SHA
         for r in [e["approvedRecipe"]] + e.get("evidence", []):
             if sha(blob(r["path"], HANDOFF_COMMIT)) != r["sha256"]: problems.append(f"{i}：{r['path']} 在 {HANDOFF_COMMIT[:8]} 的 SHA ≠ 交接记录")
@@ -285,7 +313,8 @@ def load_actions(cat, problems):
 
 def repair_text(e):
     r = e["approvedRecipe"]
-    return (f"r2-v40 视觉审核修复（{e['kind']}）：{e['summary']} 通过配方 {r['path']}（SHA-256 {r['sha256'][:12]}）；"
+    kept = f"只换成片，封面 / 缩略图沿用 {PREV} 现行（新渲染的与现行逐字节相同）；" if e["mode"] == "render-video" else ""
+    return (f"r2-v40 视觉审核修复（{e['kind']}）：{e['summary']} {kept}通过配方 {r['path']}（SHA-256 {r['sha256'][:12]}）；"
             f"审核交接 {HANDOFF_BRANCH} @ {HANDOFF_COMMIT[:8]}；候选成片 {MEDIA_SET}（{e['batch']}）；开哥 2026-11-30 15:45 同意，只切 dev 与 af-plans/dev")
 
 
@@ -361,7 +390,7 @@ def main():
             ent = {"id": i, "kind": k, "path": p_, "objectKey": OBJ_MEDIA_PREFIX + p_, "contentType": CTYPE[k], "bytes": x["bytes"], "sha256": x["sha256"],
                    "candidate": x["rel"], "listedInSums": x.get("listed"), "replaces": e["old"][k], "approvedRecipe": e["approvedRecipe"]}
             receipts.append(ent); media_plan.append((ent, x["abs"]))
-        if e["mode"] == "render":
+        if e["mode"] in ("render", "render-video"):
             s = act["source"]
             s.update({"branch": HANDOFF_BRANCH, "commit": HANDOFF_COMMIT, "renderCommit": e["reviewCommit"], "mediaSet": f"{MEDIA_SET}/{e['batch']}"})
             act["mediaRevision"] = PACK; act["revision"] = f"{i}-{PACK}"; act["repairReason"] = repair_text(e)
@@ -390,7 +419,8 @@ def main():
     md.update({"version": f"posehub-app-pack-{PACK}",
                "mediaBytes": sum(f["bytes"] or 0 for x in cat["actions"] for f in x["files"].values()),
                "note": f"{PACK}：{PREV} 为基线：视觉审核修复（交接 {HANDOFF_BRANCH} @ {HANDOFF_COMMIT[:8]}，开哥 2026-11-30 15:45 同意、只切 dev 与 af-plans/dev）—— "
-                       f"36 个动作换成片 / 封面 / 缩略图（新对象 media/<id>/{PACK}/，{MEDIA_SET}），h-forward-lunge、t-lsit-open-close 换封面 / 缩略图与 coverFrame（225→75、175→60），"
+                       f"32 个动作换成片 / 封面 / 缩略图、h-kneeling-pushup、abs-B、h-chair-sit-to-stand、h-band-face-pull 只换成片（封面 / 缩略图沿用 {PREV} 现行）"
+                       f"（新对象 media/<id>/{PACK}/，{MEDIA_SET}），h-forward-lunge、t-lsit-open-close 换封面 / 缩略图与 coverFrame（225→75、175→60），"
                        f"h-bulgarian 只改 coverFrame 6→180；旧对象留着不动；文字、语音、recipe / rhythm（除 coverFrame）/ trainingSemantics、semantic catalog、其余 261 个动作（含 {AF}）、"
                        f"mediaFiles / voice 计数都 = {PREV}；共享计划仍 {PLANS_VERSION}；AF 计划包仍 {AF_PLANS['version']}。—— {PREV} 说明：" + before["mediaDistribution"]["note"]})
     if md["mediaFiles"] != sum(len(x["files"]) for x in cat["actions"]): problems.append("mediaFiles 计数不对")
@@ -437,7 +467,7 @@ def main():
               "publishBranch": PUBLISH_BRANCH, "sourceCommit": a.source_commit, "handoff": F["handoff"], "authority": F["authority"],
               "candidatesRoot": a.candidates, "picks": picks, "mediaPrefix": OBJ_MEDIA_PREFIX, "catalogPrefix": f"pack/{PACK}/",
               "actions": len(cat["actions"]), "changed": [e["id"] for e in F["actions"]],
-              "modes": {m: [e["id"] for e in F["actions"] if e["mode"] == m] for m in ("render", "cover", "metadata")},
+              "modes": {m: [e["id"] for e in F["actions"] if e["mode"] == m] for m in MODES},
               "changedKeys": {e["id"]: e["changes"] for e in F["actions"]}, "untouched": stat["untouched"], "excluded": F["excluded"],
               "topLevelChanged": ["pack", "id", "previousPack", "sourceCommit", "mediaDistribution.version", "mediaDistribution.note", "mediaDistribution.mediaBytes"],
               "revertEqualsPrev": revert_ok, "newMediaObjects": len(receipts), "scan": scan, "notes": notes, "problems": problems,

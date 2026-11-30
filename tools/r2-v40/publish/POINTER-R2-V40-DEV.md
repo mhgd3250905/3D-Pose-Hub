@@ -1,10 +1,10 @@
 # 任务卡：r2-v40 **只切 dev 与 af-plans/dev**：共享 `pack/channels/dev.json` → r2-v40，再把 AF 渠道 `pack/channels/af-plans/dev.json` → r2-v40（每个对象写一次 → 回读 → SDK 预检，不过就只回滚这个对象并停下；beta / stable 不动）（Windows 本机渲染机器人 Codex-3D-渲染 照抄）
 
 依据：开哥本人 2026-11-30 15:45 主聊天「同意 我授权了」：视觉审核修复发 r2-v40，**只切 dev 与 af-plans/dev**；beta / stable 不动（仍 r2-v32），合并、tag 仍先问。
-前提：`PUBLISH-R2-V40.md`（同目录）已做完，H 步回报了 `catalog.sha256` / `catalog.bytes`，十一个本地预检全过，线上 online / channels 核对通过（112 个新媒体 + 4 个目录文件已在线上）；hark-sk 看过回报后派本卡。
+前提：`PUBLISH-R2-V40.md`（同目录）已做完，H 步回报了 `catalog.sha256` / `catalog.bytes`，十一个本地预检全过，线上 online / channels 核对通过（104 个新媒体 + 4 个目录文件已在线上）；hark-sk 看过回报后派本卡。
 结构照抄 `tools/airflare-r2-v39/publish/POINTER-R2-V39-DEV.md`，只换版本、切换前原字节和预检期望值：两个对象都是**覆盖**（If-Match），都只换 `pack / catalog / catalog_sha256 / catalog_bytes / published_at` 5 个键，
 `plans` 原样（共享 = flare-plans-r5；AF = af-plans-r1，其 min_catalog_pack r2-v34 ≤ r2-v40，SDK 放行）。回滚两个对象都写回切换前原文（= r2-v39；不删除任何对象）。
-r2-v40 不动 breaking-airflare（AF 的轨道 / 循环 / 形变包仍是 r2-v39 对象），只换 39 个动作的成片 / 封面 / 缩略图 / 封面帧（Flare、HipLab 共用 pack，切 dev 后它们的 dev 版本也会读到新片）。
+r2-v40 不动 breaking-airflare（AF 的轨道 / 循环 / 形变包仍是 r2-v39 对象），只换 39 个动作的成片 / 封面 / 缩略图 / 封面帧（32 个三样全换、4 个只换成片、2 个换封面 / 缩略图与封面帧、1 个只改封面帧；Flare、HipLab 共用 pack，切 dev 后它们的 dev 版本也会读到新片）。
 
 只照抄下面的命令，不判断好坏，不改任何代码、配置、文字。遇到本卡没写的情况：停下，把最后一行输出原文贴到话题里。
 每做完一步在派任务的那条飞书话题里回复并 @hark-sk，正文 = 「r2-v40 切 dev 第 X 步」+ 该步要求回报的内容（原样，不加评价）。**只回报，不评价。**
@@ -43,6 +43,7 @@ r2-v40 不动 breaking-airflare（AF 的轨道 / 循环 / 形变包仍是 r2-v39
 
 ## 0 / A. Git 基线 + 变量 + 测试
 ```powershell
+$env:PYTHONUTF8="1"; $env:PYTHONIOENCODING="utf-8"
 $H  = "E:\AII-3D\3D-Pose-Hub-worktrees\human-polish-v3-20261110"
 $P  = "F:\PoseHub-v3\app-pack\r2-v40"
 $V  = "F:\PoseHub-v3\work\r2-v40-pointer"
@@ -51,7 +52,6 @@ $PT = "tools/r2-v40/publish/pointer_r2v40.py"
 $CS = "<派卡消息里的 r2-v40 catalog sha256，64 位>"
 $CB = <派卡消息里的 r2-v40 catalog 字节数>
 $NL = [Environment]::NewLine
-$env:PYTHONIOENCODING = 'utf-8'
 Remove-Item Env:R40_TEST -ErrorAction SilentlyContinue; Remove-Item Env:R40_TEST_ACTIONS -ErrorAction SilentlyContinue; Remove-Item Env:R40_ORIGIN -ErrorAction SilentlyContinue
 cd $H
 git status --porcelain --untracked-files=no      # 必须没有输出，否则停下回报
@@ -98,8 +98,8 @@ cd $H
 python $PT prepare --out $V --pack-dir $P --expect-sha $CS --expect-bytes $CB
 ```
 退出码必须 0，最后一行 `"next": "gate dev"`、`channels.dev.before` `d8dcc7d3324d`、`channels.af-dev.before` `3fbc3fa0bee7`、`channels.dev.plans` `flare-plans-r5`、`channels.af-dev.plans` `af-plans-r1`、`afPlans.sha256` `650c5621…`。
-它核：`$P` 产物 = `$CS` / `$CB`、report = 「名单 39 个动作换媒体、新媒体 112 个、未改 261、换回 = r2-v39」、afPlans = 「沿用 af-plans-r1」、目录结构（verify_r2_v40 同一套）；线上 `pack/r2-v40/catalog.json`、`catalog/catalog.json` = `$P` 原字节；
-112 个新媒体线上字节 / SHA 对；plans r5、口播清单 r4、AF 计划包可读且 SHA 对；线上 dev / af-plans/dev = 上表原字节、beta / stable 未动、af-plans/beta、stable 404。
+它核：`$P` 产物 = `$CS` / `$CB`、report = 「名单 39 个动作换媒体、新媒体 104 个、未改 261、换回 = r2-v39」、afPlans = 「沿用 af-plans-r1」、目录结构（verify_r2_v40 同一套）；线上 `pack/r2-v40/catalog.json`、`catalog/catalog.json` = `$P` 原字节；
+104 个新媒体线上字节 / SHA 对；plans r5、口播清单 r4、AF 计划包可读且 SHA 对；线上 dev / af-plans/dev = 上表原字节、beta / stable 未动、af-plans/beta、stable 404。
 - 退出码 1：停下原样回报 `problems`，不写任何文件。退出码 2（`state.json` 已存在）：不要删 `$V`，按「续跑规则」走。
 
 回报：最后一行 JSON。
@@ -111,7 +111,7 @@ $ch = 'dev'
 1. `python $PT gate $ch --out $V` — `0`：做第 2 步；`4`：跳过第 2 步；`1` / `2`：停下回报，**不写**；`3`：按 R 节回滚。
 2. 写 `pack/channels/dev.json`，内容原样用 `$V\channels\dev.json`（SHA 应 = gate 输出的 `sha256`）；写法 = 固定值「写入方式」（GET 取 ETag → If-Match PUT 一次）。回报 GET 状态与 ETag 原文、PUT 状态与返回原文。
 3. `python $PT readback $ch --out $V` — `0` 继续；`1` 且是「仍是切换前（还没写或没生效）」：等 60 秒重跑，最多 3 次，仍 1 停下（不回滚）；其他 `1` 停下；`3` 按 R 节回滚。
-4. SDK 线上预检（真实网络只读；依次跑，不要并行；目录预检要下载 112 个新媒体核字节，每版约 1–3 分钟）：
+4. SDK 线上预检（真实网络只读；依次跑，不要并行；目录预检要下载 104 个新媒体核字节，每版约 1–3 分钟）：
 ```powershell
 foreach ($ver in '0.8.0','1.0.1','1.0.2','1.0.3','1.0.3-detail','1.0.4') {
   Push-Location "$($T[$ver])\packages\ugk_trainer_runtime"
@@ -128,7 +128,7 @@ foreach ($ver in '0.8.0','1.0.1','1.0.2','1.0.3','1.0.3-detail','1.0.4') {
 }
 python $PT preflight dev --out $V --log "$V\preflight\dev-0.8.0.log" "$V\preflight\dev-1.0.1.log" "$V\preflight\dev-1.0.2.log" "$V\preflight\dev-1.0.3.log" "$V\preflight\dev-1.0.3-detail.log" "$V\preflight\dev-1.0.4.log" --plans-log "$V\preflight\dev-plans-1.0.2.log" "$V\preflight\dev-plans-1.0.3.log" "$V\preflight\dev-plans-1.0.3-detail.log" "$V\preflight\dev-plans-1.0.4.log"
 ```
-   判定（脚本逐版核）：`R40_PREFLIGHT` 六版 = PUBLISH E 步同一套值（`changedCount` 39、`newMediaFiles` / `newMediaFilesOk` 112、`afUnchanged` true、`coverFrames` 三项、`parsedActions` 300 …），
+   判定（脚本逐版核）：`R40_PREFLIGHT` 六版 = PUBLISH E 步同一套值（`changedCount` 39、`newMediaFiles` / `newMediaFilesOk` 104、`afUnchanged` true、`coverFrames` 三项、`parsedActions` 300 …），
    但 `mode` online、`channel` dev、`catalogSha256` = `$CS`、新媒体按 downloadUrl 真实下载；`PLANS40_PREFLIGHT` 四版同 PUBLISH E 步（`mode` online）；每个日志 `All tests passed`、`FLUTTER_EXIT 0`。
    `0`：对象 1 完成（`next` = `gate af-dev`）。`3`：**按 R 节回滚 dev，然后停**。
 

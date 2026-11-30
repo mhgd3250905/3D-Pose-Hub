@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""r2-v40（r2-v39 + 视觉审核修复 39 个动作：36 个换成片 / 封面 / 缩略图、2 个换封面 / 缩略图与 coverFrame、h-bulgarian 只改 coverFrame）核对。
+"""r2-v40（r2-v39 + 视觉审核修复 39 个动作：32 个换成片 / 封面 / 缩略图、4 个只换成片、2 个换封面 / 缩略图与 coverFrame、h-bulgarian 只改 coverFrame）核对。
+（render 32 个换成片 / 封面 / 缩略图；render-video 4 个 h-kneeling-pushup、abs-B、h-chair-sit-to-stand、h-band-face-pull 只换成片，封面 / 缩略图沿用 r2-v39 现行；新媒体共 104 个。）
 照抄 tools/airflare-r2-v39/publish/verify_r2_v39.py 的取数与退避规则，只换版本、基线与「改了什么」的核法（名单 actions-r2v40.json；新媒体以 build 生成的 media-receipts 为准）。
 只读：不上传、不改任何对象、不写任何指针（结果另存 <catalog 目录>/verify-<mode>.json；snapshot 只写本机文件）。
 
   # 上传前只读快照：四个指针原文存进 <file>。dev / af-plans/dev / beta / stable 必须 = live-before/ 原字节（2026-11-30 15:5x CST 读：
   # dev = r2-v39 + flare-plans-r5，af-plans/dev = r2-v39 + af-plans-r1，beta / stable = r2-v32 + flare-plans-r5）；af-plans/beta、stable 404；
-  # pack/r2-v40、pack/r2-v41 不存在；r2-v39 目录 / semantic = 本分支基线；39 个动作的 r2-v39 现行媒体 117 个对象可读且 = 基线（被替换的也必须仍在）；plans r5 / 口播清单 r4 / af-plans-r1 可读：
+  # pack/r2-v40、pack/r2-v41 不存在；r2-v39 目录 / semantic = 本分支基线；39 个动作的 r2-v39 现行媒体 117 个对象可读且 = 基线（其中 104 个被替换、也必须仍在；13 个 r2-v40 继续引用）；plans r5 / 口播清单 r4 / af-plans-r1 可读：
   python tools/r2-v40/publish/verify_r2_v40.py snapshot <file>
   # 上传前，本地：目录结构（只名单 39 个动作在允许的路径上变、换回 = r2-v39 原字节、新描述 = media-receipts）+ semantic 原字节 + plan.json（新媒体 + 4 个目录文件）= 本地文件：
   python tools/r2-v40/publish/verify_r2_v40.py local  <P>/catalog.json
@@ -136,7 +137,8 @@ def structure(c, problems, receipts=None):
 
 
 def old_objects(base, F):
-    """被替换但必须仍在的 r2-v39 现行对象（名单 39 个动作的成片 / 封面 / 缩略图，共 117 个）。"""
+    """必须仍在的 r2-v39 现行对象：名单 39 个动作的成片 / 封面 / 缩略图共 117 个（104 个被 r2-v40 新对象替换；
+    13 个 r2-v40 继续引用 = render-video 4 × 封面 / 缩略图 + cover 2 × 成片 + h-bulgarian 3 个）。"""
     pref = base["mediaDistribution"]["objectKeyPrefix"]
     A = {x["id"]: x for x in base["actions"]}
     return [(pref + f["path"], f["bytes"], f["sha256"]) for e in F["actions"] for f in A[e["id"]]["files"].values()]

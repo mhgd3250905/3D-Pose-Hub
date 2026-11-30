@@ -4,6 +4,9 @@
   scan（s-pigeon 两版 → 歧义退出码 3）→ build --pick → verify local / absent / online（假线上目录 R40_ORIGIN）→ pointer prepare / gate / readback / rollback-verify / report；
   并逐个证明：名单外 261 个动作（含 breaking-airflare）逐字节 = r2-v39；名单内只在允许的路径上变；39 个条目换回 = r2-v39 原字节；semantic 原字节；
   负例：缺关墙边光成片、清单 SHA 不符、帧数不对、--pick 指错、输出目录有别的文件、视频 = 旧片、指针多改键。
+  render-video（h-kneeling-pushup、abs-B、h-chair-sit-to-stand、h-band-face-pull 只换成片）：端到端里封面 / 缩略图沿用 r2-v39 描述符、不进 plan；
+  另用 select() 直接复现渲染机 B 步实况（成片目录里的新封面 / 缩略图 = 现行 SHA）：render-video 通过；同样文件按 render 仍报「找不到完整的一组 … 已排除 2 个」；
+  render-video 但封面与现行不同 → 报错；名单 mode / renderFiles / changes 与规则不符 → 报错。
 测试模式用 R40_TEST=1 + R40_TEST_ACTIONS（把名单里的 pin / 清单 SHA 换成假文件的值；其余与正式名单逐字相同，本测试核对这一点）。
   python tools/r2-v40/publish/test_publish.py      → 最后一行 {"passed": N, "total": N, "failed": []}
 """
@@ -54,7 +57,7 @@ def make_webp(path, size, idx):
 
 def build_fixture(root, F):
     """伪造候选目录：首批在根下 <id>/，第二批 batch2/<id>/，重渲 batch2-rerender/<id>-wall-no-rim/；
-    s-pigeon 两版（s-pigeon-orig、s-pigeon-326）；过头臂屈伸原版（被拒）+ 重渲子目录；封面提案两项在 batch2/candidate-media/<id>/；
+    s-pigeon 两版（s-pigeon 原机位、s-pigeon-camera）；render-video 4 个只放成片；过头臂屈伸原版（被拒）+ 重渲子目录；封面提案两项在 batch2/candidate-media/<id>/；
     首批 manifest.json、第二批 SHA256SUMS.txt（重渲两项不在任何清单里，只靠 pin）。返回测试用名单（pin / 清单 SHA 换成假文件值）。"""
     T = copy.deepcopy(F)
     sums1, sums2 = [], []
@@ -66,7 +69,7 @@ def build_fixture(root, F):
         if e["batch"] == "batch1": dirs = [i]
         elif e["batch"] == "batch2": dirs = [f"batch2/candidate-media/{i}" if e["mode"] == "cover" else f"batch2/{i}"]
         else: dirs = [f"batch2-rerender/{i}-wall-no-rim"]
-        if i == "s-pigeon": dirs = ["s-pigeon-orig", "s-pigeon-326"]
+        if i == "s-pigeon": dirs = ["s-pigeon", "s-pigeon-camera"]   # = 渲染机实况：原机位 / 32.6° 低前斜
         if i == "h-db-overhead-triceps-extension": dirs = [i, f"{i}/rerender-head-clearance"]
         for d in dirs:
             for k in e["renderFiles"]:
@@ -91,6 +94,54 @@ def build_fixture(root, F):
     T["listings"] = [{"path": "manifest.json", "sha256": sha(open(os.path.join(root, "manifest.json"), "rb").read()), "what": "fixture"},
                      {"path": "batch2/SHA256SUMS.txt", "sha256": sha(open(os.path.join(root, "batch2", "SHA256SUMS.txt"), "rb").read()), "what": "fixture"}]
     return T
+
+
+RV = ("h-kneeling-pushup", "abs-B", "h-chair-sit-to-stand", "h-band-face-pull")
+
+
+def rv_select_tests(tmp, T2):
+    """渲染机 B 步实况：batch1/<id>/ 里有新成片（≠ 现行）+ 新封面 / 缩略图（= r2-v39 现行 SHA）。
+    这里把 4 个动作的 old.cover / old.thumbnail SHA 设成候选目录里那两张图的 SHA（只喂给 select()，不经 load_actions），逐项证明规则。"""
+    import build_r2_v40 as BM
+    root = os.path.join(tmp, "cand-rv"); os.makedirs(root)
+    G = copy.deepcopy(T2); G["actions"] = [copy.deepcopy(e) for e in T2["actions"] if e["id"] in RV]
+    outs = []
+    for n, e in enumerate(G["actions"]):
+        i = e["id"]
+        for k in ("video", "cover", "thumbnail"):
+            p = os.path.join(root, i, f"{i}.{K.KINDS[k]}")
+            if k == "video": make_video(p, 7000 + n)
+            else: make_webp(p, K.SIZE[k][0], 7000 + n * 3 + len(k))
+            h = sha(open(p, "rb").read())
+            if k != "video": e["old"][k]["sha256"] = h          # 「新封面 / 缩略图 = 现行」
+            outs.append({"path": f"{i}/{i}.{K.KINDS[k]}", "sha256": h})
+    open(os.path.join(root, "manifest.json"), "w", encoding="utf-8").write(json.dumps({"outputs": outs}, indent=1))
+    G["listings"] = [{"path": "manifest.json", "sha256": sha(open(os.path.join(root, "manifest.json"), "rb").read()), "what": "fixture"}]
+    G["optionalListingShas"] = {}
+    # a) render-video：通过，只选成片，stillsKept 1 / 1
+    pr, no = [], []
+    ch, sc, amb = BM.select(root, copy.deepcopy(G), {}, pr, no, probe=False)
+    check("select：render-video 4 个、成片目录里封面 / 缩略图 = 现行 SHA → 通过，只选 video",
+          not pr and not amb and sorted(ch) == sorted(RV) and all(sorted(ch[i]) == ["video"] for i in RV)
+          and all(sc[i]["stillsKept"] == {"cover": {"inVideoDir": 1, "sameAsCurrent": 1}, "thumbnail": {"inVideoDir": 1, "sameAsCurrent": 1}} for i in RV), (pr, amb, {i: sc[i].get("stillsKept") for i in sc}))
+    # b) 同样的文件按 render（三样都换）→ 仍报「找不到完整的一组 … 已排除 2 个」（通用规则没放宽）
+    H = copy.deepcopy(G)
+    for e in H["actions"]: e["mode"] = "render"; e["renderFiles"] = ["video", "cover", "thumbnail"]
+    pr, no = [], []
+    ch, sc, amb = BM.select(root, H, {}, pr, no, probe=False)
+    check("select：同样文件按 render → 4 个都报找不到完整的一组、已排除与现行同 SHA 的 2 个",
+          not ch and len(pr) == 4 and all("找不到完整的一组" in x and "已排除与 r2-v39 现行同 SHA 的 2 个" in x for x in pr), pr)
+    # c) render-video 但成片目录里的封面与现行不同 → 报错
+    J = copy.deepcopy(G); J["actions"][0]["old"]["cover"]["sha256"] = "0" * 64
+    pr, no = [], []
+    ch, sc, amb = BM.select(root, J, {}, pr, no, probe=False)
+    check("select：render-video 但成片目录里的封面 ≠ 现行 → 报错（只换成片的前提不成立）",
+          len(pr) == 1 and J["actions"][0]["id"] + ".cover：mode render-video" in pr[0], pr)
+    # d) render-video、成片目录里没有封面 / 缩略图 → 通过并记 note
+    os.remove(os.path.join(root, "abs-B", "abs-B.cover.alpha.webp"))
+    pr, no = [], []
+    ch, sc, amb = BM.select(root, copy.deepcopy(G), {}, pr, no, probe=False)
+    check("select：render-video 成片目录里没有封面 → 通过并记 note", not pr and "abs-B" in ch and any(x.startswith("abs-B.cover：成片目录") for x in no), (pr, no))
 
 
 def strip_test(F):
@@ -129,7 +180,10 @@ def main():
         rc, j, o = run([B, "scan", "--candidates", root], envm)
         check("scan 退出码 3（歧义）", rc == 3, o[-800:])
         check("scan 歧义只有 s-pigeon", j and j.get("ambiguous") == ["s-pigeon"], j)
-        check("scan 已解析 37 个（39 - h-bulgarian - s-pigeon）", j and j.get("resolvedCount") == 37, j)
+        check("scan 已解析 37 个（要文件的 38 个 - s-pigeon）", j and j.get("resolvedCount") == 37, j)
+        # 1b) 发布卡 B 步：带 --pick s-pigeon=s-pigeon-camera → 退出码 0、resolvedCount 38
+        rc, j, o = run([B, "scan", "--candidates", root, "--pick", "s-pigeon=s-pigeon-camera"], envm)
+        check("scan --pick s-pigeon=s-pigeon-camera 退出码 0、resolvedCount 38、无歧义", rc == 0 and j and j.get("resolvedCount") == 38 and j.get("ambiguous") == [] and j.get("problemCount") == 0, o[-800:])
         # 2) build 不带 pick → 3
         out = os.path.join(tmp, "P")
         rc, j, o = run([B, "build", "--candidates", root, "--out", out, "--source-commit", commit], envm)
@@ -138,16 +192,16 @@ def main():
         rc, j, o = run([B, "build", "--candidates", root, "--out", out, "--source-commit", commit, "--check-only", "--pick", "s-pigeon=nope"], envm)
         check("--pick 指错目录 → 退出码 1（找不到）", rc == 1 and "s-pigeon：在 batch1 下找不到" in o, o[-500:])
         # 4) check-only 通过
-        pick = ["--pick", "s-pigeon=s-pigeon-326"]
+        pick = ["--pick", "s-pigeon=s-pigeon-camera"]
         rc, j, o = run([B, "build", "--candidates", root, "--out", out, "--source-commit", commit, "--check-only"] + pick, envm)
         check("build --check-only 通过且不写", rc == 0 and j and j["ok"] and not os.path.exists(out), o[-1500:])
         # 5) build
         rc, j, o = run([B, "build", "--candidates", root, "--out", out, "--source-commit", commit, "--published-at", "2026-11-30T16:00:00+08:00"] + pick, envm)
         check("build 通过", rc == 0 and j and j["ok"], o[-2500:])
         if not (j and j.get("ok")): raise SystemExit(1)
-        check("build 数字：uploadFiles 116 / mediaFiles 112 / changed 39 / untouched 261 / revertEqualsPrev",
+        check("build 数字：uploadFiles 108 / mediaFiles 104 / changed 39 / untouched 261 / revertEqualsPrev / modes",
               (j["uploadFiles"], j["mediaFiles"], j["changed"], j["untouched"], j["revertEqualsPrev"], j["modes"]) ==
-              (116, 112, 39, 261, True, {"render": 36, "cover": 2, "metadata": 1}), j)
+              (108, 104, 39, 261, True, {"render": 32, "render-video": 4, "cover": 2, "metadata": 1}), j)
         check("build 报 testMode true（正式卡要求 false）", j.get("testMode") is True, j)
         cb = open(os.path.join(out, "catalog.json"), "rb").read(); cat = json.loads(cb)
         E = {e["id"]: e for e in F["actions"]}
@@ -167,8 +221,20 @@ def main():
         check("h-forward-lunge 成片不变、封面 / 缩略图换 r2-v40、coverFrame 75",
               hf["files"]["video"] == hfb["files"]["video"] and hf["files"]["cover"]["path"] == "media/h-forward-lunge/r2-v40/h-forward-lunge.cover.alpha.webp" and hf["rhythm"]["coverFrame"] == 75
               and hf["source"] == hfb["source"] and hf["mediaRevision"] == hfb["mediaRevision"])
+        badrv = []
+        for i in RV:
+            x, y = cat["actions"][E[i]["index"]], base["actions"][E[i]["index"]]
+            ok = (x["files"]["cover"] == y["files"]["cover"] and x["files"]["thumbnail"] == y["files"]["thumbnail"]
+                  and x["files"]["video"]["path"] == f"media/{i}/r2-v40/{i}.rgb-alpha.mp4" and x["files"]["video"]["sha256"] != y["files"]["video"]["sha256"]
+                  and x["rhythm"] == y["rhythm"] and x["source"]["commit"] == K.HANDOFF_COMMIT and x["mediaRevision"] == "r2-v40" and x["revision"] == f"{i}-r2-v40"
+                  and "封面 / 缩略图沿用 r2-v39 现行" in x["repairReason"])
+            if not ok: badrv.append(i)
+        check("render-video 4 个：只换成片 + 出处字段，封面 / 缩略图 = r2-v39 描述符原样、coverFrame 不变", not badrv, badrv)
+        rec_ = json.load(open(os.path.join(out, "media-receipts.json"), encoding="utf-8"))
+        check("media-receipts：render-video 4 个只有 video 一条（共 104 条）",
+              len(rec_) == 104 and all(sorted(r["kind"] for r in rec_ if r["id"] == i) == ["video"] for i in RV), [(r["id"], r["kind"]) for r in rec_ if r["id"] in RV])
         sp = cat["actions"][E["s-pigeon"]["index"]]
-        check("s-pigeon 取 --pick 那一版", json.load(open(os.path.join(out, "report.json"), encoding="utf-8"))["scan"]["s-pigeon"]["chosen"]["video"]["rel"].startswith("s-pigeon-326/"))
+        check("s-pigeon 取 --pick 那一版（s-pigeon-camera）", json.load(open(os.path.join(out, "report.json"), encoding="utf-8"))["scan"]["s-pigeon"]["chosen"]["video"]["rel"].startswith("s-pigeon-camera/"))
         check("render 项出处：source.commit = c88477c2、mediaRevision r2-v40、revision <id>-r2-v40",
               sp["source"]["commit"] == K.HANDOFF_COMMIT and sp["mediaRevision"] == "r2-v40" and sp["revision"] == "s-pigeon-r2-v40" and sp["source"]["spec"] == base["actions"][E["s-pigeon"]["index"]]["source"]["spec"])
         tr = json.load(open(os.path.join(out, "report.json"), encoding="utf-8"))["scan"]["h-db-overhead-triceps-extension"]["chosen"]
@@ -180,15 +246,16 @@ def main():
         check("39 个条目与顶层换回 = r2-v39 原字节（独立重算）", K.dump(back) == base_raw)
         check("semantic = r2-v39 原字节", open(os.path.join(out, "catalog", "catalog.json"), "rb").read() == gitbytes.blob(os.path.join(K.BASE_DIR, "catalog", "catalog.json")))
         plan = json.load(open(os.path.join(out, "plan.json"), encoding="utf-8"))
-        check("plan.json：112 个 pack/r2-v1/media/<id>/r2-v40/ + 最后 4 个 pack/r2-v40/，无渠道键",
-              len(plan) == 116 and all(e["objectKey"].startswith("pack/r2-v1/media/") and "/r2-v40/" in e["objectKey"] for e in plan[:112])
-              and [e["objectKey"] for e in plan[112:]] == [f"pack/r2-v40/{n}" for n in ("catalog.json", "catalog/catalog.json", "report.json", "media-receipts.json")]
+        check("plan.json：104 个 pack/r2-v1/media/<id>/r2-v40/ + 最后 4 个 pack/r2-v40/，无渠道键",
+              len(plan) == 108 and all(e["objectKey"].startswith("pack/r2-v1/media/") and "/r2-v40/" in e["objectKey"] for e in plan[:104])
+              and [e["objectKey"] for e in plan[104:]] == [f"pack/r2-v40/{n}" for n in ("catalog.json", "catalog/catalog.json", "report.json", "media-receipts.json")]
               and not any("channels" in e["objectKey"] for e in plan))
         pv = json.load(open(os.path.join(out, "pointer-preview.json"), encoding="utf-8")); d0 = json.loads(gitbytes.blob(os.path.join(K.LIVE_BEFORE, "dev-pointer.json")))
         check("指针预览只换 5 个键", sorted(k for k in pv if pv[k] != d0.get(k)) == sorted(K.PTR_CHANGED) and pv["catalog_sha256"] == sha(cb))
         # 6) verify local / absent / online
         rc, j, o = run([V, "local", os.path.join(out, "catalog.json")], envm)
         check("verify local 通过", rc == 0 and j and j["ok"], o[-1500:])
+        jl = j
         origin = os.path.join(tmp, "origin")
         for ch, f in (("pack/channels/dev.json", "dev-pointer.json"), ("pack/channels/beta.json", "beta-pointer.json"), ("pack/channels/stable.json", "stable-pointer.json"),
                       ("pack/channels/af-plans/dev.json", "af-dev-pointer.json")):
@@ -204,13 +271,23 @@ def main():
         rc, j, o = run([V, "snapshot", snapf, "--interval", "0", "--no-old"], envo)
         check("verify snapshot（假线上）通过并写文件", rc == 0 and j and j["ok"] and os.path.isfile(snapf), o[-800:])
         rc, j, o = run([V, "absent", os.path.join(out, "catalog.json"), "--plan", os.path.join(out, "plan.json"), "--interval", "0"], envo)
-        check("verify absent 通过（116 个都不存在）", rc == 0 and j and j["checked"] == 116, o[-800:])
+        check("verify local checked 110（semantic + plan 108 + AF 计划包）", jl and jl.get("checked") == 110, jl)
+        check("verify absent 通过（108 个都不存在）", rc == 0 and j and j["checked"] == 108, o[-800:])
         for e in plan:   # 「上传」
             dst = os.path.join(origin, *e["objectKey"].split("/")); os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copyfile(e["source"], dst)
         rc, j, o = run([V, "absent", os.path.join(out, "catalog.json"), "--plan", os.path.join(out, "plan.json"), "--interval", "0"], envo)
         check("上传后 verify absent 拒绝", rc == 1, o[-300:])
         rc, j, o = run([V, "online", os.path.join(out, "catalog.json"), "--plan", os.path.join(out, "plan.json"), "--interval", "0", "--spot", "0", "--no-old"], envo)
-        check("verify online 通过（116）", rc == 0 and j and j["checked"] == 116, o[-800:])
+        check("verify online 通过（108）", rc == 0 and j and j["checked"] == 108, o[-800:])
+        # online 不带 --no-old：被替换 / 继续引用的 r2-v39 现行 117 个 + 沿用 3 + 抽查 6 动作 18 个 → 108 + 117 + 3 + 18 = 246（假线上放进这些对象的假字节，按基线描述的 SHA 核不过 → 只核计数与失败项都是旧对象）
+        rc, j, o = run([V, "online", os.path.join(out, "catalog.json"), "--plan", os.path.join(out, "plan.json"), "--interval", "0"], envo)
+        vo = json.load(open(os.path.join(out, "verify-online.json"), encoding="utf-8"))
+        oldkeys = {k for k, _, _ in __import__("verify_r2_v40").old_objects(base, F)}
+        spot = [x for x in base["actions"] if x["id"] not in set(E) | {K.AF}][:6]
+        spotkeys = {base["mediaDistribution"]["objectKeyPrefix"] + f["path"] for y in spot for f in y["files"].values()}
+        failed_keys = {r["objectKey"] for r in vo["rows"] if not r["ok"]}
+        check("verify online 正式口径 checked 246 = 108 + 117 + 3 + 18（假线上没有旧对象，失败的只有 117 个现行 + 18 个抽查）",
+              vo["checked"] == 246 and len(oldkeys) == 117 and failed_keys == oldkeys | spotkeys, (vo["checked"], len(oldkeys), len(failed_keys)))
         rc, j, o = run([V, "channels", os.path.join(out, "catalog.json"), "--before", snapf, "--interval", "0"], envo)
         check("verify channels 通过（指针未动）", rc == 0 and j and j["checked"] == 6, o[-800:])
         # 7) pointer：prepare / gate / 写 / readback / （模拟预检失败）rollback-verify / 再走一遍到 report
@@ -276,7 +353,7 @@ def main():
         open(vp, "wb").write(vb); open(os.path.join(root, "manifest.json"), "w", encoding="utf-8").write(json.dumps(m1o, indent=1)); del e0
         # 排除「现行」副本：名单旧 SHA = 某个同名文件 → 它被排除（build 会另报名单旧值 ≠ 目录，这里只看 scan 的排除计数）
         scf = os.path.join(tmp, "scan.json")
-        rc, j, o = run([B, "scan", "--candidates", root, "--pick", "s-pigeon=s-pigeon-326", "--report", scf], env)
+        rc, j, o = run([B, "scan", "--candidates", root, "--pick", "s-pigeon=s-pigeon-camera", "--report", scf], env)
         sc = json.load(open(scf, encoding="utf-8")) if os.path.isfile(scf) else {}
         hw = (sc.get("scan") or {}).get("h-wall-straddle") or {}
         check("与 r2-v39 现行同 SHA 的同名副本被排除", hw.get("excludedCurrent") == 1 and hw.get("status") == "ok", hw)
@@ -287,6 +364,16 @@ def main():
         ta4 = os.path.join(tmp, "actions-old.json"); open(ta4, "w", encoding="utf-8").write(json.dumps(T4, ensure_ascii=False))
         rc, j, o = run([B, "build", "--candidates", root, "--out", out, "--source-commit", commit, "--check-only"] + pick, {"R40_TEST": "1", "R40_TEST_ACTIONS": ta4})
         check("候选视频 = r2-v39 旧片 → 不收（报找不到 / 名单旧值不符）", rc == 1 and "abs-B" in o, o[-400:])
+        # render-video：直接调 build 的 select()，复现渲染机 B 步实况（4 个动作的成片目录里，新封面 / 缩略图 = r2-v39 现行 SHA）
+        rv_select_tests(tmp, T2)
+        # render-video 名单规则：mode / renderFiles / changes 不符 → load_actions 报错（scan 退出码 1）
+        for lab, mut, want in (("renderFiles 三样", lambda e: e.__setitem__("renderFiles", ["video", "cover", "thumbnail"]), "renderFiles"),
+                               ("changes 含 files.cover", lambda e: e["changes"].insert(1, "files.cover"), "changes"),
+                               ("未知 mode", lambda e: e.__setitem__("mode", "render-stills"), "未知 mode")):
+            T5 = copy.deepcopy(T2); mut(next(e for e in T5["actions"] if e["id"] == "abs-B"))
+            ta5 = os.path.join(tmp, "actions-rv-bad.json"); open(ta5, "w", encoding="utf-8").write(json.dumps(T5, ensure_ascii=False))
+            rc, j, o = run([B, "scan", "--candidates", root, "--pick", "s-pigeon=s-pigeon-camera"], {"R40_TEST": "1", "R40_TEST_ACTIONS": ta5})
+            check(f"render-video 名单不合规则（{lab}）→ scan 退出码 1", rc == 1 and "abs-B" in o and want in o, o[-400:])
         # 正式名单 + 真实 c88477c2 配方 SHA（build 的 load_actions 已核；这里直接再核一次通过配方）
         badr = [e["id"] for e in F["actions"] if sha(gitbytes.blob(e["approvedRecipe"]["path"], K.HANDOFF_COMMIT)) != e["approvedRecipe"]["sha256"]]
         check("39 个通过配方在 c88477c2 的 SHA = 交接记录", not badr, badr)

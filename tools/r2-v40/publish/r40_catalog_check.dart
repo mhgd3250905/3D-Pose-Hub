@@ -2,7 +2,7 @@
 // 由 tools/airflare-r2-v39/publish/af39_catalog_check.dart 的思路改：只用 ugk_coach（SDK 根包）的 PoseHubAppTestCatalog 与 PoseHubPackFile。
 //   dart run bin/r40_catalog_check.dart <base-r2-v39 目录> <r2-v40 目录> <sdk 标签>
 // 核：两份目录都由本 SDK 解析出 300 个动作；变了的动作 = 名单 39 个、每个只在允许的顶层键上变；SDK 解析出的成片 / 封面 / 缩略图 = 原始 JSON；
-// 新媒体路径在 media/<id>/r2-v40/，<r2-v40 目录>/media/… 下字节 / SHA 对；breaking-airflare 原始 JSON 不变；AI catalog problems 0、AI catalog 不含 AF；
+// 新媒体 104 个（render 32 × 3 + render-video 4 × 1 + cover 2 × 2），路径在 media/<id>/r2-v40/，<r2-v40 目录>/media/… 下字节 / SHA 对；breaking-airflare 原始 JSON 不变；AI catalog problems 0、AI catalog 不含 AF；
 // 讲解句数不变。最后一行打印 R40_CATALOG_CHECK {json}；有问题退出码 1。
 import 'dart:convert';
 import 'dart:io';
@@ -13,13 +13,15 @@ import 'package:ugk_coach/ugk_coach.dart' as coach;
 const _afId = 'breaking-airflare';
 const _pack = 'r2-v40';
 const _render = [
-  'h-kneeling-pushup', 'n-leg-circles', 'w-bird-dog', 'n-straddle-fold', 'o-chair-knee-extension', 'h-band-leg-out', 'abs-B', 'erectors-C',
-  'hip-abductors-B', 'n-half-split', 'o-seated-ham', 'quadriceps-C', 'h-wall-straddle', 'h-chair-sit-to-stand', 'h-knee-wall-dorsiflexion-native',
-  'erectors-A', 'h-good-morning', 'h-band-face-pull', 's-pigeon', 'o-seated-twist', 't-forearm-side-plank', 't-9090-back-knee-lift',
+  'n-leg-circles', 'w-bird-dog', 'n-straddle-fold', 'o-chair-knee-extension', 'h-band-leg-out', 'erectors-C',
+  'hip-abductors-B', 'n-half-split', 'o-seated-ham', 'quadriceps-C', 'h-wall-straddle', 'h-knee-wall-dorsiflexion-native',
+  'erectors-A', 'h-good-morning', 's-pigeon', 'o-seated-twist', 't-forearm-side-plank', 't-9090-back-knee-lift',
   't-straddle-active-lift', 'h-db-overhead-triceps-extension', 'adductors-C', 'o-supported-ankle-inversion', 'o-supported-ankle-eversion',
   'h-unsupported-star-reach-native', 'o-supported-star-reach', 'h-chair-kickback', 'triceps-B', 't-wall-handstand-hold', 'h-db-supported-calf-raise',
   'h-db-split-squat', 'hip-flexors-B', 't-wall-leg-arc-swing',
 ];
+// render-video：只换成片（新封面 / 缩略图与 r2-v39 现行逐字节相同，沿用现行描述符）；允许变的顶层键与 render 相同
+const _renderVideo = ['h-kneeling-pushup', 'abs-B', 'h-chair-sit-to-stand', 'h-band-face-pull'];
 const _cover = {'h-forward-lunge': 75, 't-lsit-open-close': 60};
 const _metadata = {'h-bulgarian': 180};
 
@@ -51,6 +53,7 @@ Future<void> main(List<String> args) async {
   final baseRaw = {for (final a in (jsonDecode(utf8.decode(baseBytes)) as Map)['actions'] as List) (a as Map)['id'] as String: a};
   final allowed = <String, List<String>>{
     for (final i in _render) i: const ['files', 'mediaRevision', 'repairReason', 'revision', 'source'],
+    for (final i in _renderVideo) i: const ['files', 'mediaRevision', 'repairReason', 'revision', 'source'],
     for (final i in _cover.keys) i: const ['files', 'rhythm'],
     for (final i in _metadata.keys) i: const ['rhythm'],
   };
@@ -77,7 +80,7 @@ Future<void> main(List<String> args) async {
       final f = typed[kind]!;
       final raw = files[kind] as Map;
       if (f.path != raw['path'] || f.sha256 != raw['sha256'] || f.bytes != raw['bytes']) typedMismatch++;
-      final shouldChange = _render.contains(a.id) || (_cover.containsKey(a.id) && kind != 'video');
+      final shouldChange = _render.contains(a.id) || (_renderVideo.contains(a.id) && kind == 'video') || (_cover.containsKey(a.id) && kind != 'video');
       if ((jsonEncode(raw) != jsonEncode(oldFiles[kind])) != shouldChange) p('${a.id}.$kind 变化不符');
       if (!shouldChange) continue;
       newMedia++;
@@ -93,13 +96,13 @@ Future<void> main(List<String> args) async {
   }
   final ai = cat.toAiCatalog();
   final afSame = jsonEncode(cat.tryGet(_afId)?.raw) == jsonEncode(baseRaw[_afId]);
-  final expect = [..._render, ..._cover.keys, ..._metadata.keys]..sort();
+  final expect = [..._render, ..._renderVideo, ..._cover.keys, ..._metadata.keys]..sort();
   changed.sort();
   if (cat.allActions.length != 300 || base.allActions.length != 300) p('解析动作数 ${cat.allActions.length} / ${base.allActions.length}');
   if (changed.join(',') != expect.join(',')) p('变了的动作 ${changed.length} ≠ 名单 ${expect.length}');
   if (untouchedDiff != 0) p('未改动作有 $untouchedDiff 个字段变了');
   if (typedMismatch != 0) p('SDK 解析值 ≠ 原始 JSON $typedMismatch 处');
-  if (newMedia != 112 || newMediaOk != 112) p('新媒体 $newMediaOk/$newMedia ≠ 112');
+  if (newMedia != 104 || newMediaOk != 104) p('新媒体 $newMediaOk/$newMedia ≠ 104'); // 32 × 3 + 4 + 2 × 2
   if (!afSame) p('$_afId 变了');
   if (ai.problems.isNotEmpty) p('AI catalog problems ${ai.problems.take(5).toList()}');
   if (ai[_afId] != null) p('AI catalog 含 $_afId');

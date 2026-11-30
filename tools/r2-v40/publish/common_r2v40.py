@@ -1,8 +1,10 @@
 """r2-v40 发布共用常量与小工具（build / verify / pointer / test 共用）。
 
 r2-v40 = 线上 r2-v39 原样，只换 actions-r2v40.json 里 39 个动作的媒体 / 封面帧（视觉审核修复，交接 codex/r2-v39-visual-audit @ c88477c2）：
-  - render 36 个：files.video / cover / thumbnail 换成 r2-v40 新对象（media/<id>/r2-v40/<id>.{rgb-alpha.mp4,cover.alpha.webp,thumbnail.alpha.webp}），
+  - render 32 个：files.video / cover / thumbnail 换成 r2-v40 新对象（media/<id>/r2-v40/<id>.{rgb-alpha.mp4,cover.alpha.webp,thumbnail.alpha.webp}），
     随之改出处 source.branch / commit / renderCommit / mediaSet、mediaRevision、revision、repairReason；
+  - render-video 4 个（h-kneeling-pushup、abs-B、h-chair-sit-to-stand、h-band-face-pull）：只换 files.video + 同上出处字段；
+    新封面 / 缩略图与 r2-v39 现行逐字节相同（渲染机 B 步 scan 实测），沿用现行描述符；
   - cover 2 个（h-forward-lunge、t-lsit-open-close）：只换 files.cover / thumbnail + rhythm.coverFrame（成片不动）；
   - metadata 1 个（h-bulgarian）：只改 rhythm.coverFrame 6 → 180（沿用现有封面 / 缩略图，不传任何对象）。
 其余 261 个动作（含 breaking-airflare）、语音、semantic catalog、plans 逐字节不变。只切 dev 与 af-plans/dev；beta / stable 不动。
