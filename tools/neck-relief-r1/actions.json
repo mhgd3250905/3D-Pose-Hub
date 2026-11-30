@@ -1,0 +1,620 @@
+{
+ "format": "flare2-moves-plan@1",
+ "base": "codex/body-routing b15d716c41d482da2bc3acdb05da403c778d66b2",
+ "brief": "颈肩放松备用动作 r1（用户 2026-12-01：脖子和斜方肌/肩胛提肌放松，B-boy 头顶/支撑后颈部抽筋；做 1-5 存进 Pose-Hub 备用，不接入 App，渲染以后统一规划）",
+ "status": "backlog-not-in-app",
+ "actions": [
+  {
+   "id": "t-standing-levator-stretch",
+   "item": "颈肩放松：站姿肩胛提肌拉伸",
+   "priority": "neck-relief-r1",
+   "nameZh": "站姿肩胛提肌拉伸",
+   "spec": "drill-anim/specs/t-standing-levator-stretch.js",
+   "plans": "颈肩放松（徒手，站姿）：脸转向对侧约 40°再低头（鼻子看对侧腋窝），对侧手轻搭后脑不拉，同侧肩下沉，左右各一次静态保持",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "exerciseMat": false,
+   "camera": {
+    "dir": [
+     0.2,
+     0.15,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftPalm",
+     "rightPalm"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 4
+   },
+   "checks": {
+    "lockElbows": [
+     [
+      0,
+      0.2
+     ]
+    ],
+    "pins": [
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        16
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        16
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "thighL|thighR",
+     "upperArmL|torso",
+     "upperArmR|torso"
+    ]
+   },
+   "preview": [
+    12,
+    120,
+    360
+   ],
+   "phases": {
+    "holdR": [
+     [
+      2.1,
+      5.9
+     ]
+    ],
+    "holdL": [
+     [
+      10.1,
+      13.9
+     ]
+    ],
+    "stand": [
+     [
+      0,
+      0.25
+     ],
+     [
+      7.9,
+      8.2
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-standing-levator-stretch.md",
+   "reviewViews": "front:0,0.1,1;side:1,0.1,0.15;head:0.3,0.4,1:0,1,0:head,0.2",
+   "reviewFrames": [
+    12,
+    120,
+    360
+   ],
+   "reviewKeys": [
+    [
+     "headFlex",
+     "flex",
+     "°"
+    ],
+    [
+     "headRot",
+     "rot",
+     "°"
+    ],
+    [
+     "headLat",
+     "lat",
+     "°"
+    ],
+    [
+     "scapUpR",
+     "scapUpR",
+     "mm"
+    ]
+   ],
+   "gap": "handL:head:auto,handR:head:auto"
+  },
+  {
+   "id": "t-standing-neck-extensor-stretch",
+   "item": "颈肩放松：站姿抱头低头",
+   "priority": "neck-relief-r1",
+   "nameZh": "站姿抱头低头",
+   "spec": "drill-anim/specs/t-standing-neck-extensor-stretch.js",
+   "plans": "颈肩放松（徒手，站姿）：双手放在后脑两侧，下巴慢慢靠向胸口，手只给重量不拉，静态保持",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "exerciseMat": false,
+   "camera": {
+    "dir": [
+     0.55,
+     0.15,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftPalm",
+     "rightPalm",
+     "leftElbow",
+     "rightElbow"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 4
+   },
+   "checks": {
+    "lockElbows": [
+     [
+      0,
+      0.2
+     ]
+    ],
+    "pins": [
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "thighL|thighR",
+     "upperArmL|torso",
+     "upperArmR|torso"
+    ]
+   },
+   "preview": [
+    6,
+    150,
+    354
+   ],
+   "phases": {
+    "hold": [
+     [
+      3.2,
+      8.6
+     ]
+    ],
+    "stand": [
+     [
+      0,
+      0.25
+     ],
+     [
+      11.6,
+      11.95
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-standing-neck-extensor-stretch.md",
+   "reviewViews": "front:0,0.1,1;side:1,0.1,0.15;head:0.5,0.3,-1:0,1,0:head,0.22",
+   "reviewFrames": [
+    6,
+    150,
+    354
+   ],
+   "reviewKeys": [
+    [
+     "headFlex",
+     "flex",
+     "°"
+    ],
+    [
+     "headRot",
+     "rot",
+     "°"
+    ],
+    [
+     "headLat",
+     "lat",
+     "°"
+    ]
+   ],
+   "gap": "handL:head:auto,handR:head:auto",
+   "clash": [
+    "left",
+    "right"
+   ]
+  },
+  {
+   "id": "t-standing-chin-tuck",
+   "item": "颈肩放松：站姿收下巴",
+   "priority": "neck-relief-r1",
+   "nameZh": "站姿收下巴",
+   "spec": "drill-anim/specs/t-standing-chin-tuck.js",
+   "plans": "颈肩放松/颈前深层肌激活（徒手，站姿）：头平着往后收（做出双下巴），脸不低不仰，保持约 2 秒后放松，重复",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "exerciseMat": false,
+   "camera": {
+    "dir": [
+     0.9,
+     0.12,
+     0.55
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftPalm",
+     "rightPalm"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 4
+   },
+   "checks": {
+    "lockElbows": [
+     [
+      0,
+      0.2
+     ]
+    ],
+    "pins": [
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "thighL|thighR",
+     "upperArmL|torso",
+     "upperArmR|torso"
+    ]
+   },
+   "preview": [
+    6,
+    60,
+    114
+   ],
+   "phases": {
+    "hold": [
+     [
+      1.3,
+      2.7
+     ],
+     [
+      5.3,
+      6.7
+     ],
+     [
+      9.3,
+      10.7
+     ]
+    ],
+    "neutral": [
+     [
+      0,
+      0.3
+     ],
+     [
+      3.7,
+      4.3
+     ],
+     [
+      7.7,
+      8.3
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-standing-chin-tuck.md",
+   "reviewViews": "side:1,0.1,0.05;front:0,0.1,1;head:1,0.15,0.2:0,1,0:head,0.2",
+   "reviewFrames": [
+    6,
+    60,
+    114
+   ],
+   "reviewKeys": [
+    [
+     "headFwdMm",
+     "fwd",
+     "mm"
+    ],
+    [
+     "headFlex",
+     "flex",
+     "°"
+    ]
+   ]
+  },
+  {
+   "id": "t-standing-shrug-release",
+   "item": "颈肩放松：耸肩-沉肩放松",
+   "priority": "neck-relief-r1",
+   "nameZh": "耸肩-沉肩放松",
+   "spec": "drill-anim/specs/t-standing-shrug-release.js",
+   "plans": "颈肩放松（徒手，站姿）：吸气耸肩到顶停住，呼气放下再把肩膀轻轻往下沉，停住，回中立，重复",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "exerciseMat": false,
+   "camera": {
+    "dir": [
+     0.35,
+     0.12,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftPalm",
+     "rightPalm"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 4
+   },
+   "checks": {
+    "lockElbows": [
+     [
+      0,
+      0.2
+     ]
+    ],
+    "pins": [
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "thighL|thighR",
+     "upperArmL|torso",
+     "upperArmR|torso"
+    ]
+   },
+   "preview": [
+    6,
+    60,
+    132
+   ],
+   "phases": {
+    "up": [
+     [
+      1.4,
+      2.9
+     ],
+     [
+      7.4,
+      8.9
+     ]
+    ],
+    "down": [
+     [
+      3.9,
+      4.9
+     ],
+     [
+      9.9,
+      10.9
+     ]
+    ],
+    "neutral": [
+     [
+      0,
+      0.25
+     ],
+     [
+      5.9,
+      6.25
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-standing-shrug-release.md",
+   "reviewViews": "front:0,0.1,1;side:1,0.1,0.15",
+   "reviewFrames": [
+    6,
+    60,
+    132
+   ],
+   "reviewKeys": [
+    [
+     "scapUp",
+     "scapUp",
+     "mm"
+    ],
+    [
+     "headTilt",
+     "tilt",
+     "°"
+    ]
+   ]
+  },
+  {
+   "id": "t-standing-neck-isometric",
+   "item": "颈肩放松：颈部等长抗阻（四方向）",
+   "priority": "neck-relief-r1",
+   "nameZh": "颈部等长抗阻",
+   "spec": "drill-anim/specs/t-standing-neck-isometric.js",
+   "plans": "颈部力量/预防（徒手，站姿）：手分别抵住额头、右侧头、左侧头、后脑，头用力对抗但不动，每个方向 5-10 秒",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "exerciseMat": false,
+   "camera": {
+    "dir": [
+     0.4,
+     0.15,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftPalm",
+     "rightPalm",
+     "leftElbow",
+     "rightElbow"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 4
+   },
+   "checks": {
+    "lockElbows": [
+     [
+      0,
+      0.2
+     ]
+    ],
+    "pins": [
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        24
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        24
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "thighL|thighR",
+     "upperArmL|torso",
+     "upperArmR|torso"
+    ]
+   },
+   "preview": [
+    90,
+    270,
+    450,
+    630
+   ],
+   "phases": {
+    "holdF": [
+     [
+      1.5,
+      4.5
+     ]
+    ],
+    "holdR": [
+     [
+      7.5,
+      10.5
+     ]
+    ],
+    "holdL": [
+     [
+      13.5,
+      16.5
+     ]
+    ],
+    "holdB": [
+     [
+      19.5,
+      22.5
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-standing-neck-isometric.md",
+   "reviewViews": "front:0,0.1,1;side:1,0.1,0.15;back:0.3,0.2,-1",
+   "reviewFrames": [
+    90,
+    270,
+    450,
+    630
+   ],
+   "reviewKeys": [
+    [
+     "headTilt",
+     "tilt",
+     "°"
+    ],
+    [
+     "headRot",
+     "rot",
+     "°"
+    ]
+   ],
+   "gap": "handL:head:auto,handR:head:auto",
+   "clash": [
+    "left",
+    "right"
+   ]
+  }
+ ]
+}

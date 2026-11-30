@@ -1,0 +1,41 @@
+# 渲染任务卡（草稿）：颈肩放松备用 r1 —— 5 个动作 V5 样片
+
+**本卡是草稿，尚未派发。** 用户 2026-12-01 决定这 5 个动作先存备用，渲染以后统一规划。派发前由用户确认批次、输出目录和是否需要先出样片。
+
+## 红线
+- 只出样片。不合并、不推 main、不打 tag、不上传媒体、不发布 pack、不切任何指针。
+- 不删除 `F:\PoseHub-v3\runs\` 下任何东西。
+- 整机同时只跑一个渲染。
+- 只用本目录的 `v5/render-masters-v5r2.mjs`。不要用 `tools/flare2-moves-r3/` 的渲染器：它不认收下巴用的 5 元组头部数据，会直接报错。
+
+## 命令（PowerShell，每个动作一次，在本分支提交上执行）
+```powershell
+cd <Pose-Hub 工作树>
+git status --short --untracked-files=no      # 有输出就停下
+$out = 'F:/PoseHub-v3/runs/<日期>_neck-relief-r1-samples'
+foreach ($id in 't-standing-levator-stretch','t-standing-neck-extensor-stretch','t-standing-chin-tuck','t-standing-shrug-release','t-standing-neck-isometric') {
+  node tools/neck-relief-r1/v5/render-masters-v5r2.mjs --recipe catalog/production/neck-relief-r1/recipes/$id.json --root $out --profile tools/v5/profile-v5.json
+  if ($LASTEXITCODE -ne 0) { throw "masters failed: $id" }
+  python tools/action-package-v3/compose.py --root $out --id $id --profile tools/v5/profile-v5.json
+  if ($LASTEXITCODE -ne 0) { throw "compose failed: $id" }
+}
+```
+- 渲染器需要 `drill-anim/config.json` 端口上的 Vite，自己不会启动。先另开窗口在仓库根目录运行 `node node_modules/vite/bin/vite.js --host 127.0.0.1 --port <app_port> --strictPort`。
+- 输出目录不能已存在同名动作（产物不可覆盖）；中断后换一个新的 `$out` 重跑。
+- 样片：`$out/packages/<id>/v5-toon/light/loop.720.mp4`。
+
+## 帧数
+| 动作 | 时长 | 帧数（30 fps） |
+|---|---|---|
+| t-standing-levator-stretch | 16 s | 480 |
+| t-standing-neck-extensor-stretch | 12 s | 360 |
+| t-standing-chin-tuck | 12 s | 360 |
+| t-standing-shrug-release | 12 s | 360 |
+| t-standing-neck-isometric | 24 s | 720 |
+
+## 看样重点
+- 肩胛提肌拉伸：手绕到后脑的路线不穿头、不穿躯干（f200–230、f440–470）；保持时手贴在后脑偏被拉一侧。
+- 抱头低头：两手不互相穿插；低头时手跟着头走。
+- 收下巴：侧面看头是平着后移，不是点头。
+- 耸肩：正面能看出肩膀上下。
+- 等长抗阻：四个方向手都贴在头上，头完全不动。
