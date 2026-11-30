@@ -1,5 +1,7 @@
 # all-r7-r1 人体开发候选
 
+> **搁置：不用于健身演示**　此候选及以下验收记录供历史查阅。当前人体使用规则见 [人体使用路由](https://github.com/mhgd3250905/3D-Pose-Hub/blob/codex/body-routing/docs/BODY-ROUTING.md)。
+
 默认方案在非 AF 的 299 个动作上使用各自定稿的 V5 人体、动作解算、手部适配器和裤装静态权重，只在同一个演员上安装原 R6 外观表。AF 继续读取逐文件校验的 `af-dev-r6-r2`。这让正式接入可以先保住定稿的几何和接触，再单独验收新腕部的影响。[开发清单](manifest.json) · [固定划分](qa/validation-split.json)
 
 ## 裤装差异来源
