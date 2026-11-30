@@ -1,5 +1,7 @@
 # 教练人体关节变形体检
 
+> **制作用途见 [AF 与健身演示的人体路由](../../docs/BODY-ROUTING.md)。** 本工具的 AF 形变身体供 breaking 动作接入。下文的健身样本是历史体检，健身演示继续使用现行 V5。
+
 [第五轮体积、逐帧误差与 Redmi 对照](round5/RESULTS.md) · [播放轻量掌根版](af-player.html?model=compact) · [SDK / App 接入清单](round5/integration.md)
 
 [第四轮 Redmi 实时性能与烘焙结果](round4/RESULTS.md) · [播放烘焙 AF 全片](af-player.html?model=baked) · [查看桌式 f42 掌根](index.html?set=holdout&model=palm&action=h-tabletop&frame=42)

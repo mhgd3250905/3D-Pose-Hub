@@ -1,5 +1,7 @@
 # Pose-Hub · 动作库
 
+> **制作用人体先看 [AF 与健身演示的人体路由](docs/BODY-ROUTING.md)。** 空中托马斯及后续经审核的 breaking 动作用 AF 形变身体。Flare、HipLab 等健身演示沿用现行 V5 成片。
+
 > 本地人体外观和五皮肤修复的版本与入口见 [人体版本路由](docs/model-version-routing.md)，技术验证和接手范围见 [版本台账](docs/version-ledger.md)。
 
 > **第一次来？先读 [docs/START-HERE.md](docs/START-HERE.md)**（半小时上手、低配机验证、贡献流程）；动作总表见 [docs/drill-catalog.md](docs/drill-catalog.md)，审核标准见 [docs/review-rubric.md](docs/review-rubric.md)。
