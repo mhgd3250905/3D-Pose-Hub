@@ -5,7 +5,7 @@
 批次清单为 `F:/动作产物/r2-v40-candidates/manifest.json`，SHA-256 `c02b36ef976d8979b9d82926ff9b4ae47aa33aaa8a190c391f0759c7e2b91cff`。26 份母版清单、130 个候选输出文件和 78 个现行媒体文件的指纹均已回读核对。
 
 - `t-straddle-planche` 沿用 r2-v19 发布版。旧机位方向 `[1, 0.2, 0.3]`，比例 `1.15`。旧配方 SHA-256 `847da774e97bfdd77b04a620e5a81a612335fc5f498f147fe9b7f78685fbc4d9`。[旧机位配方](../../../catalog/production/thomas-supplement-r1/recipes/t-straddle-planche.json)
-- `h-db-overhead-triceps-extension` 采用确认的后侧机位。机位配方 SHA-256 `40653a039efda4dab839694c2103004ab84868c056243d88b13ea4116cd5c55b`。原版发现相交。修正候选已通过 240 帧网格复测，提交同帧对照供复审。
+- `h-db-overhead-triceps-extension` 采用确认的后侧机位。机位配方 SHA-256 `40653a039efda4dab839694c2103004ab84868c056243d88b13ea4116cd5c55b`。原版发现相交。Hark 已通过右臂外移 10° 方案，待单独重渲该动作。
 
 ## 过头臂屈伸 V5 逐帧实测
 
@@ -22,13 +22,17 @@
 
 修正候选的 240 个播放帧均达到 10 mm，握拳与哑铃也无相交。右臂绕肩向外约 10°，实际肘点向外约 44 mm、上移约 7 mm。肘屈伸角最大变化 0.012°，下放时哑铃仍在头后。后侧机位和裁切沿用首批设置，检查了 10 个实际渲染样帧。
 
-候选配方 SHA-256 `78fcce2448a170ab3e410b6e1fcfe7e5eac442a67ad9869c7a18716cd1281504`，规格 SHA-256 `2d1c2a8c47f57f451041c6835fd6fc8d125d1097a9c9aaa34a645aea5c02bedd`。[候选配方](../../../catalog/production/legacy-fix-r2/visual-audit-candidates/h-db-overhead-triceps-extension-head-clearance-va1.json)
+通过配方 SHA-256 `78fcce2448a170ab3e410b6e1fcfe7e5eac442a67ad9869c7a18716cd1281504`，规格 SHA-256 `2d1c2a8c47f57f451041c6835fd6fc8d125d1097a9c9aaa34a645aea5c02bedd`。[通过配方](../../../catalog/production/legacy-fix-r2/visual-audit-candidates/h-db-overhead-triceps-extension-head-clearance-va1.json)
 
 [同机位对照](first-render-review/same-rear-camera-10deg.jpg) · [原版逐帧数据](first-render-review/baseline-arm-head-240.json) · [修正版逐帧数据](first-render-review/candidate-arm-head-240.json) · [动作要领核验](first-render-review/movement-cue-validation.json)
 
 候选规格及模型来源核对通过，便携性 7 项通过。仓库全量检查仍停在既有 `_thomas-sup-wrist-r2.mjs` 哈希差异。
 
-## 本轮认可的 24 个整片版本
+## 过头臂屈伸单项重渲
+
+按通过配方单独重渲 `h-db-overhead-triceps-extension`，30 fps、240 个播放帧。用复测中锁定的后侧机位位置、目标、视角与裁切。交付该动作的整片、封面、缩略图和校验记录。[复测与机位参数](first-render-review/native-replay-validation.json)
+
+## 首批认可的 24 个整片版本
 
 以下是该批次的整片版本。鸽子式在首批中有原机位和已认可的新机位两个版本，交接使用包含 VA3 动作和 32.6° 机位的版本。
 首批移墙背屈使用原机位，侧视合成配方继续按第二份清单验收。

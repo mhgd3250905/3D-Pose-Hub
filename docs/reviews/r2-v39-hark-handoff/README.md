@@ -22,7 +22,7 @@
 | [t-forearm-side-plank](camera-final-7/t-forearm-side-plank/same-frame.jpg) | 主对照 f65，人物最长边 67.1% | `ab8215e8` | `23dbdc40fbffb042afde945c0390a29404eed86f82197855fd4e6311a1f41fa9` |
 | [t-9090-back-knee-lift](camera-final-7/t-9090-back-knee-lift/same-frame.jpg) | 主对照 f65，人物最长边 64.8% | `7d9c7e29` | `26fd9a99f2c3679fa306d190044244110ccb495b7096018c995674e2164151ab` |
 | [t-straddle-active-lift](camera-final-7/t-straddle-active-lift/same-frame.jpg) | 主对照 f65，人物最长边 54.4% | `ab8215e8` | `ae30145d24d7deacf8dee1609b9b3d87f61635fb28f025dcd69cbe7b80280655` |
-| [h-db-overhead-triceps-extension](first-render-review.md) | 后侧机位获认可。动作修正待复审 | `ab8215e8` | `40653a039efda4dab839694c2103004ab84868c056243d88b13ea4116cd5c55b` |
+| [h-db-overhead-triceps-extension](first-render-review.md) | 后侧机位与右臂外移 10° 方案已通过，待单项重渲 | `ab8215e8` | `40653a039efda4dab839694c2103004ab84868c056243d88b13ea4116cd5c55b` |
 
 后膝抬起的规格与渲染入口固定在 `6b9d73a04aa4197351bc10fa4d8edd11d014c224`，可从远端 `codex/flare-warmup-r1` 的历史取得。把所附 [候选配方](camera-final-7/t-9090-back-knee-lift/recipe.json) 放到该宿主的 `catalog/production/flare-warmup-r1/visual-audit-candidates/` 后按配方核对。
 
