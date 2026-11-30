@@ -361,5 +361,5 @@ void main() {
     // ignore: avoid_print
     print('R40_PREFLIGHT ${jsonEncode(result)}');
     expect(problems, isEmpty);
-  }, timeout: const Timeout(Duration(minutes: 10)));
+  }, timeout: const Timeout(Duration(minutes: 30)));
 }

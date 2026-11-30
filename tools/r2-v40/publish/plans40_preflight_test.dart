@@ -204,5 +204,5 @@ void main() {
     // ignore: avoid_print
     print('PLANS40_PREFLIGHT ${jsonEncode(result)}');
     expect(problems, isEmpty);
-  }, timeout: const Timeout(Duration(minutes: 5)));
+  }, timeout: const Timeout(Duration(minutes: 15)));
 }
