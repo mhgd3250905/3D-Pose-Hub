@@ -1,0 +1,29 @@
+diff --git a/drill-anim/page/props.js b/drill-anim/page/props.js
+--- a/drill-anim/page/props.js
++++ b/drill-anim/page/props.js
+@@ -29,8 +29,10 @@
+     return g; },
+   // ---- stubs below: geometry only
+   dumbbell(th, s) { const t = T(); const g = new t.Group(); const len = s.length || 0.30, r = s.plate || 0.055;
+-    const h = new t.Mesh(new t.CylinderGeometry(0.016, 0.016, len * 0.55, 16), toonMat(th)); h.rotation.z = Math.PI / 2; g.add(h);
+-    for (const sg of [-1, 1]) { const p = new t.Mesh(new t.CylinderGeometry(r, r, len * 0.2, 6), toonMat(th)); p.rotation.z = Math.PI / 2; p.position.x = sg * len * 0.37; g.add(p); } return g; },
++    const shaft = s.shaftColour ? { base: s.shaftColour } : undefined;
++    const plate = s.plateColour ? { base: s.plateColour } : undefined;
++    const h = new t.Mesh(new t.CylinderGeometry(0.016, 0.016, len * 0.55, 16), toonMat(th, shaft)); h.rotation.z = Math.PI / 2; g.add(h);
++    for (const sg of [-1, 1]) { const p = new t.Mesh(new t.CylinderGeometry(r, r, len * 0.2, 6), toonMat(th, plate)); p.rotation.z = Math.PI / 2; p.position.x = sg * len * 0.37; g.add(p); } return g; },
+   kettlebell(th, s) { const t = T(); const g = new t.Group(); const r = s.r || 0.09;
+     const b = new t.Mesh(new t.SphereGeometry(r, 24, 16), toonMat(th)); g.add(b);
+     const hd = new t.Mesh(new t.TorusGeometry(r * 0.62, 0.014, 10, 24, Math.PI), toonMat(th)); hd.position.y = r * 0.75; g.add(hd); return g; },
+@@ -39,9 +41,10 @@
+   // parallettes (B-tier): per side a grip bar along Z at height H (bar centre; s.gap = centre-to-centre in X), two uprights bent
+   // down to the floor and a flat base foot along X under each upright. s.r = grip radius (default 0.016).
+   parallettes(th, s) { const t = T(); const g = new t.Group(); const L = s.length || 0.42, H = s.height || 0.26, gap = s.gap || 0.52, r = s.r || 0.016;
+-    const tube = (a, b, rr) => { const A = new t.Vector3(...a), B = new t.Vector3(...b); const m = new t.Mesh(new t.CylinderGeometry(rr, rr, A.distanceTo(B), 20), toonMat(th));
++    const finish = s.tubeColour ? { base: s.tubeColour } : undefined;
++    const tube = (a, b, rr) => { const A = new t.Vector3(...a), B = new t.Vector3(...b); const m = new t.Mesh(new t.CylinderGeometry(rr, rr, A.distanceTo(B), 20), toonMat(th, finish));
+       m.position.copy(A).lerp(B, 0.5); m.quaternion.setFromUnitVectors(new t.Vector3(0, 1, 0), B.clone().sub(A).normalize()); g.add(m); };
+-    const ball = (p, rr) => { const m = new t.Mesh(new t.SphereGeometry(rr, 20, 14), toonMat(th)); m.position.set(...p); g.add(m); };
++    const ball = (p, rr) => { const m = new t.Mesh(new t.SphereGeometry(rr, 20, 14), toonMat(th, finish)); m.position.set(...p); g.add(m); };
+     const ez = L / 2, fz = ez + 0.035, fw = s.footW || 0.21, fr = 0.014;
+     for (const sg of [-1, 1]) { const x = sg * gap / 2;
+       tube([x, H, -ez], [x, H, ez], r);                                   // grip bar

@@ -25,7 +25,7 @@
 | [t-straddle-planche](camera-final-7/t-straddle-planche/same-frame.jpg) | 主对照 f65，人物最长边 74.4% | `ab8215e8` | `bfc26f7b38437a60a95d77d83a4f3cabf7d37cb0688b0567526cfd4f36e6cd0b` |
 | [h-db-overhead-triceps-extension](camera-final-7/h-db-overhead-triceps-extension/same-frame.jpg) | 主对照 f152，人物最长边 72.7% | `ab8215e8` | `40653a039efda4dab839694c2103004ab84868c056243d88b13ea4116cd5c55b` |
 
-后膝抬起候选来自独立历史渲染分支，配方已随 [后膝抬起对照](camera-final-7/t-9090-back-knee-lift/recipe.json) 收入，按配方的模型与源规格固定值复现。
+后膝抬起的规格与渲染入口固定在 `6b9d73a04aa4197351bc10fa4d8edd11d014c224`，可从远端 `codex/flare-warmup-r1` 的历史取得。把所附 [候选配方](camera-final-7/t-9090-back-knee-lift/recipe.json) 放到该宿主的 `catalog/production/flare-warmup-r1/visual-audit-candidates/` 后按配方核对。
 
 触肩保留现行机位并记录为 P2。对比范围内的固定机位会遮住其中一次触肩的腕掌。[f26、f87 同帧对照](known-limitations/P2-rotator-cuff-A/fixed-camera-handoff.jpg)
 
@@ -40,3 +40,7 @@
 7. [扶椅星形点地](next-round-7/07-o-supported-star-reach/same-frame.jpg)。仍可见扶椅掌，前后探脚的轮廓更清楚。
 
 样帧位置、原图校验值和裁剪参数随同图 JSON 记录。Git 中的 JPEG 为审核对照板。仓库全量校验停在既有的 Thomas 辅助脚本哈希差异，便携性 7 项与新增配方核对已通过。
+
+## P2 识别问题
+
+[道具、封面与脚部同帧对照](p2/README.md)
