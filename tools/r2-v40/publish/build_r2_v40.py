@@ -107,7 +107,7 @@ def batch_ok(rel, batch):
 def probe_video(fp):
     ff = os.environ.get("FFPROBE", "ffprobe")
     r = subprocess.run([ff, "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries",
-                        "stream=codec_name,pix_fmt,width,height,r_frame_rate,nb_read_packets", "-of", "json", fp], capture_output=True, text=True)
+                        "stream=codec_name,pix_fmt,width,height,r_frame_rate,nb_read_packets", "-of", "json", fp], capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0: return None, r.stderr.strip()[-300:]
     s = (json.loads(r.stdout).get("streams") or [{}])[0]
     num, _, den = (s.get("r_frame_rate") or "0/1").partition("/")

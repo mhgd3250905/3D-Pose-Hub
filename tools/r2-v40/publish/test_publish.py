@@ -26,7 +26,8 @@ def check(name, cond, detail=""):
 
 def run(args, env=None, cwd=None):
     e = dict(os.environ); e.update(env or {})
-    r = subprocess.run([PY] + args, capture_output=True, text=True, env=e, cwd=cwd or K.ROOT)
+    e["PYTHONUTF8"] = "1"; e["PYTHONIOENCODING"] = "utf-8"
+    r = subprocess.run([PY] + args, capture_output=True, text=True, encoding="utf-8", errors="replace", env=e, cwd=cwd or K.ROOT)
     last = r.stdout.strip().splitlines()[-1] if r.stdout.strip() else ""
     try: j = json.loads(last)
     except Exception: j = None
@@ -122,7 +123,7 @@ def main():
         ta2 = os.path.join(tmp, "actions-main.json"); open(ta2, "w", encoding="utf-8").write(json.dumps(T2, ensure_ascii=False, indent=1))
         envm = {"R40_TEST": "1", "R40_TEST_ACTIONS": ta2}
         B = os.path.join(HERE, "build_r2_v40.py"); V = os.path.join(HERE, "verify_r2_v40.py"); P_ = os.path.join(HERE, "pointer_r2v40.py")
-        commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=K.ROOT).stdout.strip()
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=K.ROOT).stdout.strip()
 
         # 1) scan：s-pigeon 歧义
         rc, j, o = run([B, "scan", "--candidates", root], envm)
