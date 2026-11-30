@@ -1,12 +1,12 @@
 # Pose-Hub r2-v39 审核交接
 
-截至 2026-11-30，Hark 已通过 **19 项动作修复**。请先核对 [19 项配方与轨道指纹](release-checklist.md)。整片由 Codex-3D-渲染负责，输出目录是 `F:/动作产物/r2-v40-candidates/`。这些原生样帧是本轮审核依据，整片仍需验收。
+截至 2026-11-30，审核已收尾。请从 [最终总表](final-review-summary.md) 查阅 40 个动作的最终入口，以及 [第一份 19 项](release-checklist.md) 和 [第二份 16 项](release-checklist-02.md) 的配方指纹。整片由 Codex-3D-渲染负责，输出目录是 `F:/动作产物/r2-v40-candidates/`。这些原生样帧是本轮审核依据，整片仍需验收。
 
 动作候选源码在分支的 `catalog/production/*/visual-audit-candidates/` 和 `drill-anim/specs/`。清单中的 Git 提交和配方 SHA-256 固定了审核版本。样帧记录使用历史渲染宿主，内含本机路径以标识证据来源。
 
 反向平板的固定入口、配置和 240 帧姿态随 [中立颈线复现资料](erectors-A-neutral/erectors-A-neutral-candidate.json) 放在本目录。起立满伸对照见 [椅子起立](approved-proof/h-chair-sit-to-stand.jpg)。
 
-## 本次通过的两项动作
+## 第一份中的两项复审
 
 - [h-band-face-pull](../../../catalog/production/legacy-fix-r2/visual-audit-candidates/h-band-face-pull-va3.json) · 8 秒两轮。每轮回程 1.20 秒，伸直停 0.67 秒。V5 腕部回程峰值 13.23 mm/帧，低于现行 17.31 mm/帧。
   [face-pull-va3-phase-compare](approved-reworks/h-band-face-pull/face-pull-va3-phase-compare.jpg) · [face-pull-va3-return-pace](approved-reworks/h-band-face-pull/face-pull-va3-return-pace.jpg)
@@ -29,7 +29,9 @@
 
 触肩保留现行机位并记录为 P2。对比范围内的固定机位会遮住其中一次触肩的腕掌。[f26、f87 同帧对照](known-limitations/P2-rotator-cuff-A/fixed-camera-handoff.jpg)
 
-## 下一轮 7 项待审核
+## 下一轮 7 项审核记录
+
+6 项通过，扶椅弓步保留现行机位。[通过项及指纹](release-checklist-02.md)
 
 1. [内收肌前扫](next-round-7/01-adductors-C/original-vs-candidate.jpg)。先对照动作候选，原机位能看清左脚从支撑脚前扫过。
 2. [移墙后的脚踝背屈](next-round-7/02-h-knee-wall-dorsiflexion-native/same-frame.jpg)。墙前移 55.56 mm，侧面能看清膝触墙和前脚跟。
