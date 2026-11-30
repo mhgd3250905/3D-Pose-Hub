@@ -1,6 +1,6 @@
 # Pose-Hub r2-v39 审核交接
 
-截至 2026-11-30，首批整片已复核。请从 [最终总表](final-review-summary.md) 查阅 39 个动作的交接入口，以及 [第一份 19 项](release-checklist.md) 和 [第二份 16 项](release-checklist-02.md) 的配方指纹。整片由 Codex-3D-渲染负责，输出目录是 `F:/动作产物/r2-v40-candidates/`。这些原生样帧是本轮审核依据，整片仍需验收。
+截至 2026-11-30，首批和第二批整片已复核。请从 [最终总表](final-review-summary.md) 查阅 39 个动作的交接入口，以及 [第一份 19 项](release-checklist.md) 和 [第二份 16 项](release-checklist-02.md) 的配方指纹。整片由 Codex-3D-渲染负责，输出目录是 `F:/动作产物/r2-v40-candidates/`。整片通过情况见 [首批复核](first-render-review.md) 和 [第二批复核](second-render-review.md)。
 
 动作候选源码在分支的 `catalog/production/*/visual-audit-candidates/` 和 `drill-anim/specs/`。清单中的 Git 提交和配方 SHA-256 固定了审核版本。样帧记录使用历史渲染宿主，内含本机路径以标识证据来源。
 
@@ -22,7 +22,7 @@
 | [t-forearm-side-plank](camera-final-7/t-forearm-side-plank/same-frame.jpg) | 主对照 f65，人物最长边 67.1% | `ab8215e8` | `23dbdc40fbffb042afde945c0390a29404eed86f82197855fd4e6311a1f41fa9` |
 | [t-9090-back-knee-lift](camera-final-7/t-9090-back-knee-lift/same-frame.jpg) | 主对照 f65，人物最长边 64.8% | `7d9c7e29` | `26fd9a99f2c3679fa306d190044244110ccb495b7096018c995674e2164151ab` |
 | [t-straddle-active-lift](camera-final-7/t-straddle-active-lift/same-frame.jpg) | 主对照 f65，人物最长边 54.4% | `ab8215e8` | `ae30145d24d7deacf8dee1609b9b3d87f61635fb28f025dcd69cbe7b80280655` |
-| [h-db-overhead-triceps-extension](first-render-review.md) | 后侧机位与右臂外移 10° 方案已通过，待单项重渲 | `ab8215e8` | `40653a039efda4dab839694c2103004ab84868c056243d88b13ea4116cd5c55b` |
+| [h-db-overhead-triceps-extension](first-render-review.md) | 右臂外移 10° 的后侧机位重渲整片已获认可 | `ab8215e8` | `40653a039efda4dab839694c2103004ab84868c056243d88b13ea4116cd5c55b` |
 
 后膝抬起的规格与渲染入口固定在 `6b9d73a04aa4197351bc10fa4d8edd11d014c224`，可从远端 `codex/flare-warmup-r1` 的历史取得。把所附 [候选配方](camera-final-7/t-9090-back-knee-lift/recipe.json) 放到该宿主的 `catalog/production/flare-warmup-r1/visual-audit-candidates/` 后按配方核对。
 

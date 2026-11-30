@@ -5,7 +5,7 @@
 批次清单为 `F:/动作产物/r2-v40-candidates/manifest.json`，SHA-256 `c02b36ef976d8979b9d82926ff9b4ae47aa33aaa8a190c391f0759c7e2b91cff`。26 份母版清单、130 个候选输出文件和 78 个现行媒体文件的指纹均已回读核对。
 
 - `t-straddle-planche` 沿用 r2-v19 发布版。旧机位方向 `[1, 0.2, 0.3]`，比例 `1.15`。旧配方 SHA-256 `847da774e97bfdd77b04a620e5a81a612335fc5f498f147fe9b7f78685fbc4d9`。[旧机位配方](../../../catalog/production/thomas-supplement-r1/recipes/t-straddle-planche.json)
-- `h-db-overhead-triceps-extension` 采用确认的后侧机位。机位配方 SHA-256 `40653a039efda4dab839694c2103004ab84868c056243d88b13ea4116cd5c55b`。原版发现相交。Hark 已通过右臂外移 10° 方案，待单独重渲该动作。
+- `h-db-overhead-triceps-extension` 采用确认的后侧机位。机位配方 SHA-256 `40653a039efda4dab839694c2103004ab84868c056243d88b13ea4116cd5c55b`。原版发现相交。右臂外移 10° 后单项重渲，开哥 14:58 已认可整片。
 
 ## 过头臂屈伸 V5 逐帧实测
 
@@ -30,7 +30,7 @@
 
 ## 过头臂屈伸单项重渲
 
-按通过配方单独重渲 `h-db-overhead-triceps-extension`，30 fps、240 个播放帧。用复测中锁定的后侧机位位置、目标、视角与裁切。交付该动作的整片、封面、缩略图和校验记录。[复测与机位参数](first-render-review/native-replay-validation.json)
+已使用通过配方和锁定的后侧机位单独重渲 `h-db-overhead-triceps-extension`，30 fps、240 个播放帧。开哥 14:58 认可该整片。重渲清单 SHA-256 `1f3fa3ca3a8ce09bf3d9ab3f36d9a8c57d5af3765945182112191059801c230b`，视频 SHA-256 `ec17c34a7ca67e27a0939a4b81f02f04e44c8e04c2059100cfdf72c9d4ca927b`。[复测与机位参数](first-render-review/native-replay-validation.json)
 
 ## 首批认可的 24 个整片版本
 

@@ -1,8 +1,8 @@
 # r2-v39 最终审核总表
 
-开哥 14:35 首批整片复核之后，第一份 19 项、已确认 6 项机位和第二份 16 项，合计 41 条审核记录，涉及 **39 个动作**。鸽子式和移墙背屈各自合并交接。过头臂屈伸已确认后侧机位和右臂外移 10° 方案，待单项重渲。 [首批整片复核](first-render-review.md)
+开哥 14:58 完成第二批整片复核。第一份 19 项、已确认 6 项机位和第二份 16 项，合计 41 条审核记录，涉及 **39 个动作**。鸽子式和移墙背屈各自合并交接。首批 24 个版本、第二批 15 个版本和过头臂屈伸重渲版已获认可，共 40 个成片版本，归并为 38 个动作。扶墙高抬膝等待单项重渲验收。[首批复核](first-render-review.md) · [第二批复核](second-render-review.md)
 
-完整成片由 Codex-3D-渲染负责，输出目录为 `F:/动作产物/r2-v40-candidates/`。本表锁定审核通过的内容和输入，成片与发布仍待后续验收。
+完整成片由 Codex-3D-渲染负责，输出目录为 `F:/动作产物/r2-v40-candidates/`。本表锁定获认可的成片和需单项重渲的输入。
 
 | 动作 ID | 最终审核结论 | 渲染和发布核对入口 |
 | --- | --- | --- |
@@ -29,7 +29,7 @@
 | `t-forearm-side-plank` | 镜头。主对照 f65，人物最长边 67.1%。 | [候选配方](../../../catalog/production/flare2-moves-r3/visual-audit-candidates/t-forearm-side-plank-camera-va1.json) · [机位对照](camera-final-7/t-forearm-side-plank/same-frame.jpg) |
 | `t-9090-back-knee-lift` | 镜头。主对照 f65，人物最长边 64.8%。 | [候选配方](camera-final-7/t-9090-back-knee-lift/recipe.json) · [机位对照](camera-final-7/t-9090-back-knee-lift/same-frame.jpg) |
 | `t-straddle-active-lift` | 镜头。主对照 f65，人物最长边 54.4%。 | [候选配方](../../../catalog/production/thomas-supplement-r1/visual-audit-candidates/t-straddle-active-lift-camera-va1.json) · [机位对照](camera-final-7/t-straddle-active-lift/same-frame.jpg) |
-| `h-db-overhead-triceps-extension` | 后侧机位和右臂外移 10° 方案通过。240 帧相交 0 帧，最小间距 11.62 mm，待单项重渲。 | [通过配方](../../../catalog/production/legacy-fix-r2/visual-audit-candidates/h-db-overhead-triceps-extension-head-clearance-va1.json) · [首批整片复核](first-render-review.md) |
+| `h-db-overhead-triceps-extension` | 后侧机位和右臂外移 10° 方案通过。240 帧相交 0 帧，最小间距 11.62 mm，重渲整片已获认可。 | [通过配方](../../../catalog/production/legacy-fix-r2/visual-audit-candidates/h-db-overhead-triceps-extension-head-clearance-va1.json) · [首批整片复核](first-render-review.md) |
 | `adductors-C` | 动作。采用左腿从支撑脚前方扫过的轨迹。 | [候选配方](../../../catalog/production/remaining219-r1/visual-audit-candidates/adductors-C-visual-r1.json) · [第二份清单](release-checklist-02.md) |
 | `o-supported-ankle-inversion` | 镜头。沿用全身比例和原机位，在画面内放大工作右脚。 | [局部放大参数](next-round-7/04-o-supported-ankle-inversion/o-supported-ankle-inversion-outsideThreeQuarter.json) · [第二份清单](release-checklist-02.md) |
 | `o-supported-ankle-eversion` | 镜头。沿用全身比例和原机位，在画面内放大工作右脚。 | [局部放大参数](next-round-7/05-o-supported-ankle-eversion/o-supported-ankle-eversion-outsideThreeQuarter.json) · [第二份清单](release-checklist-02.md) |
@@ -43,7 +43,7 @@
 | `h-forward-lunge` | 封面帧。用现有同机位 f75 生成封面和缩略图，原 f225 两脚重叠较多。 | [封面提案](p2/cover/h-forward-lunge-patch-proposal.json) · [第二份清单](release-checklist-02.md) |
 | `t-lsit-open-close` | 封面帧。用 f60 生成封面和缩略图，小图也能看见双手及双脚。 | [封面提案](p2/cover/t-lsit-open-close-patch-proposal.json) · [第二份清单](release-checklist-02.md) |
 | `h-db-split-squat` | 镜头。采用后脚近侧视角，便于看清后脚尖着地。 | [候选配方](p2/foot/h-db-split-squat/candidate-recipe.json) · [第二份清单](release-checklist-02.md) |
-| `hip-flexors-B` | 镜头。采用人体侧视角，同时看清扶墙手掌和抬起的鞋尖。 | [候选配方](p2/foot/hip-flexors-B/candidate-recipe.json) · [第二份清单](release-checklist-02.md) |
+| `hip-flexors-B` | 沿用已审侧机位，墙板横移 103 mm 并向扶墙手靠近 5 mm。双鞋 240 帧零相交，最小 10.74 mm，单项重渲待验收。 | [重渲配方](../../../catalog/production/remaining219-r1/visual-audit-candidates/hip-flexors-B-wall-clearance-va1.json) · [第二批复核](second-render-review.md) |
 | `t-wall-leg-arc-swing` | 镜头。采用近正后方位，完整保留墙板并展开摆腿的投影。 | [候选配方](p2/foot/t-wall-leg-arc-swing/candidate-recipe.json) · [第二份清单](release-checklist-02.md) |
 
 移墙背屈的渲染入口是第二份清单中的合成配方，包含墙的位置和侧视参数。鸽子式以 VA3 为动作和道具输入，取景读取已通过配方的 `camera` 和 `cameraScale`。合成样帧核验方向为 `[0.62, 0.73, 0.96]`，比例为 `1.40903766528435`。完整成片再核对人物占比与裁切。[VA3 配方](../../../catalog/production/remaining219-r1/visual-audit-candidates/s-pigeon-rear-knee-va3.json) · [32.6° 机位配方](../../../catalog/production/remaining219-r1/visual-audit-candidates/s-pigeon-camera-va2.json)
