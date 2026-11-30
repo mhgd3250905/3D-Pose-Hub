@@ -1,6 +1,6 @@
 # r2-v40 第二批整片复核
 
-开哥 14:58 审看 16 项，认可其中 15 项。扶墙高抬膝的鞋与墙板需修正并单项重渲。过头臂屈伸的单项重渲也获认可。
+开哥 14:58 审看 16 项，当时认可其中 15 项，并要求修正扶墙高抬膝的鞋与墙板。过头臂屈伸的单项重渲也获认可。
 
 第二批整片来自 `F:/动作产物/r2-v40-candidates/batch2/`，`SHA256SUMS.txt` 的 85 项已回读核对。该校验表 SHA-256 为 `6601b34103fb7a270663187e82e5c8ffbbba7cda2a521fca21cdf1ac4d7511d4`。
 
@@ -21,9 +21,18 @@
 
 [同帧对照](second-render-review/hip-flexors-B-same-frame.jpg) · [逐帧数据](second-render-review/hip-flexors-B-shoe-wall-240.json) · [固定侧视机位与裁切](second-render-review/hip-flexors-B-fixed-side-camera.json)
 
-单项重渲使用 [修正配方](../../../catalog/production/remaining219-r1/visual-audit-candidates/hip-flexors-B-wall-clearance-va1.json)，SHA-256 `29d8495d06c73b68deebf30257dfefd8a36f35424479360466cb77c0567dce47`。整片由渲染机器人2号继续处理。
+墙板避让重渲使用 [修正配方](../../../catalog/production/remaining219-r1/visual-audit-candidates/hip-flexors-B-wall-clearance-va1.json)，SHA-256 `29d8495d06c73b68deebf30257dfefd8a36f35424479360466cb77c0567dce47`。关边光版沿用该墙位。
 
-## 本轮认可的第二批 15 项
+## 15:34 关边光版整片复核
+
+| 动作 ID | 整片验收 |
+| --- | --- |
+| `hip-flexors-B` | 已认可（开哥 15:34，关边光版）。封面帧保留 f66。 |
+| `h-knee-wall-dorsiflexion-native` | 已认可（开哥 15:34，关边光版）。 |
+
+两项通过的配方见 [墙板边光清单](wall-rim-off/checklist.md)。首批与第二批合计按动作 ID 归并，已认可 **39 个动作**。
+
+## 14:58 认可的第二批 15 项
 
 | 动作 ID | 改动 |
 | --- | --- |

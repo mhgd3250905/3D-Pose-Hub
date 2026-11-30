@@ -1,8 +1,8 @@
 # r2-v39 最终审核总表
 
-开哥 14:58 完成第二批整片复核。第一份 19 项、已确认 6 项机位和第二份 16 项，合计 41 条审核记录，涉及 **39 个动作**。鸽子式和移墙背屈各自合并交接。首批 24 个版本、第二批 15 个版本和过头臂屈伸重渲版已获认可，共 40 个成片版本，归并为 38 个动作。扶墙高抬膝等待单项重渲验收。[首批复核](first-render-review.md) · [第二批复核](second-render-review.md)
+第一份 19 项、已确认 6 项机位和第二份 16 项，合计 41 条审核记录。鸽子式和移墙背屈各自合并交接。截至开哥 15:34 的整片复核，已认可 **39 个动作**，按动作 ID 计数。[首批复核](first-render-review.md) · [第二批复核](second-render-review.md)
 
-完整成片由 Codex-3D-渲染负责，输出目录为 `F:/动作产物/r2-v40-candidates/`。本表锁定获认可的成片和需单项重渲的输入。
+完整成片由 Codex-3D-渲染负责，输出目录为 `F:/动作产物/r2-v40-candidates/`。本表记录获认可的成片及对应配方。
 
 | 动作 ID | 最终审核结论 | 渲染和发布核对入口 |
 | --- | --- | --- |
@@ -20,7 +20,7 @@
 | `quadriceps-C` | 按新版腿长重建绕支撑膝轴的脚踝弧线，滚轮随原逻辑移动。顶端约 177.7°，回程底部保留约 92° 屈膝。 | [第一份清单](release-checklist.md#quadriceps-c) |
 | `h-wall-straddle` | 脚踝沿墙面向外延长，保持垂直墙面的深度与鞋朝向。240 帧双膝约 174.3°。 | [第一份清单](release-checklist.md#h-wall-straddle) |
 | `h-chair-sit-to-stand` | 站起顶端骨盆抬高 70.7 mm。f99–129 双膝约 174.3°，f99 和 f129 的实渲对照可辨站直。坐下与双脚支撑保持。 | [第一份清单](release-checklist.md#h-chair-sit-to-stand) |
-| `h-knee-wall-dorsiflexion-native` | 侧视和墙前移 55.56 mm 已批准。关闭墙板边光的同帧样片已核对，整片待复核。 | [重渲配方](../../../catalog/production/remaining219-r1/visual-audit-candidates/h-knee-wall-dorsiflexion-native-wall-rim-off-va1.json) · [墙板边光清单](wall-rim-off/checklist.md) |
+| `h-knee-wall-dorsiflexion-native` | 沿用已审侧视和墙前移 55.56 mm。整片已认可（开哥 15:34，关边光版）。 | [通过配方](../../../catalog/production/remaining219-r1/visual-audit-candidates/h-knee-wall-dorsiflexion-native-wall-rim-off-va1.json) · [墙板边光清单](wall-rim-off/checklist.md) |
 | `erectors-A` | f0、f78、f180 同机位复核。全 240 帧颈线与躯干约差 0.4°，头颈之外的骨骼姿态与根位置逐帧匹配原轨。 | [第一份清单](release-checklist.md#erectors-a) |
 | `h-good-morning` | 手指扶耳后、肘尖侧开，10 个实渲取样均未检出手臂与头部穿插。 | [第一份清单](release-checklist.md#h-good-morning) |
 | `h-band-face-pull` | 8 秒两轮。每轮回程 1.20 秒，伸直停 0.67 秒。V5 腕部回程峰值 13.23 mm/帧，低于现行 17.31 mm/帧。 | [第一份清单](release-checklist.md#h-band-face-pull) |
@@ -43,10 +43,10 @@
 | `h-forward-lunge` | 封面帧。用现有同机位 f75 生成封面和缩略图，原 f225 两脚重叠较多。 | [封面提案](p2/cover/h-forward-lunge-patch-proposal.json) · [第二份清单](release-checklist-02.md) |
 | `t-lsit-open-close` | 封面帧。用 f60 生成封面和缩略图，小图也能看见双手及双脚。 | [封面提案](p2/cover/t-lsit-open-close-patch-proposal.json) · [第二份清单](release-checklist-02.md) |
 | `h-db-split-squat` | 镜头。采用后脚近侧视角，便于看清后脚尖着地。 | [候选配方](p2/foot/h-db-split-squat/candidate-recipe.json) · [第二份清单](release-checklist-02.md) |
-| `hip-flexors-B` | 沿用已审侧机位，墙板横移 103 mm 并向扶墙手靠近 5 mm。双鞋 240 帧零相交，最小 10.74 mm。关闭墙板边光的同帧样片已核对，整片待复核。 | [重渲配方](../../../catalog/production/remaining219-r1/visual-audit-candidates/hip-flexors-B-wall-rim-off-va1.json) · [墙板边光清单](wall-rim-off/checklist.md) |
+| `hip-flexors-B` | 沿用已审侧机位，墙板横移 103 mm 并向扶墙手靠近 5 mm。双鞋 240 帧零相交，最小 10.74 mm。整片已认可（开哥 15:34，关边光版）。封面帧保留 f66。 | [通过配方](../../../catalog/production/remaining219-r1/visual-audit-candidates/hip-flexors-B-wall-rim-off-va1.json) · [墙板边光清单](wall-rim-off/checklist.md) |
 | `t-wall-leg-arc-swing` | 镜头。采用近正后方位，完整保留墙板并展开摆腿的投影。 | [候选配方](p2/foot/t-wall-leg-arc-swing/candidate-recipe.json) · [第二份清单](release-checklist-02.md) |
 
-移墙背屈的渲染入口是第二份清单中的合成配方，包含墙的位置和侧视参数。鸽子式以 VA3 为动作和道具输入，取景读取已通过配方的 `camera` 和 `cameraScale`。合成样帧核验方向为 `[0.62, 0.73, 0.96]`，比例为 `1.40903766528435`。完整成片再核对人物占比与裁切。[VA3 配方](../../../catalog/production/remaining219-r1/visual-audit-candidates/s-pigeon-rear-knee-va3.json) · [32.6° 机位配方](../../../catalog/production/remaining219-r1/visual-audit-candidates/s-pigeon-camera-va2.json)
+鸽子式以 VA3 为动作和道具输入，取景读取已通过配方的 `camera` 和 `cameraScale`。合成样帧核验方向为 `[0.62, 0.73, 0.96]`，比例为 `1.40903766528435`。完整成片再核对人物占比与裁切。[VA3 配方](../../../catalog/production/remaining219-r1/visual-audit-candidates/s-pigeon-rear-knee-va3.json) · [32.6° 机位配方](../../../catalog/production/remaining219-r1/visual-audit-candidates/s-pigeon-camera-va2.json)
 
 ## 保留现行与未列入本批通过项
 
