@@ -63,7 +63,7 @@ git rev-parse HEAD                               # 必须 = 派卡消息里的 4
 git rev-parse origin/codex/r2-v40-publish        # 必须同上
 git merge-base --is-ancestor f7a436c7d95da3b2665695efeec13e559d1435e0 HEAD; echo $LASTEXITCODE      # 必须 0
 git cat-file -t c88477c24e45d3e23b191005fe3a6c4a1ca82616                                           # 必须 commit
-python tools/r2-v40/publish/test_publish.py      # 最后一行 {"passed": 45, "total": 45, "failed": []}；退出码 0
+python tools/r2-v40/publish/test_publish.py      # 最后一行 {"passed": 57, "total": 57, "failed": []}；退出码 0
 python $PT status --out $V
 ```
 （本卡 PowerShell 变量：`$H $P $V $BD $PT $CS $CB $NL $S $T $ver $ch $o $x`，两两不同且不只差大小写。）
