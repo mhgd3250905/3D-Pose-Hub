@@ -1,5 +1,7 @@
 # all-r6-r1 离线形变包
 
+> **搁置：不用于健身演示**　此包及以下验收记录供历史查阅。当前人体使用规则见 [人体使用路由](https://github.com/mhgd3250905/3D-Pose-Hub/blob/codex/body-routing/docs/BODY-ROUTING.md)。
+
 覆盖 r2-v39 的 300 个动作和 AF 的独立首页闭环，总计 301 条轨、74,319 帧。AF 的 r9g 正片和闭环跟 `af-dev-r6-r2` 使用相同的源和辅助骨字节。其余动作使用各自定稿的 V5 母帧姿态，恢复归档对应的肩胛和脊柱局部位移。25 个动作另有归档的逐帧 V5 手指或头部控制，头部姿态已计入骨轨，手指数据由原渲染桥使用。[文件清单](manifest.json) · [归档来源](source-index.json)
 
 整个包共用一个 r6 模型和一张外观表。按动作加载描述符，`breaking-airflare` 使用 `af-r7+v3.1` 动态裆部层，其余动作使用 `pantsLayers: "off"`。逐项核对旧 V5 裆部静态权重、握持手、接触及外观兼容后再考虑替换成片。发布对象键仅作为建议。[渲染接入](render-integration.md) · [六个试点](pilots.json) · [逐动作 QA](qa/action-qa-summary.json)

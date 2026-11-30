@@ -1,5 +1,7 @@
 # Pose-Hub · 动作库
 
+> **搁置：不用于健身演示**　`all-r6-r1` 作为历史开发包保留。当前人体使用规则见 [人体使用路由](https://github.com/mhgd3250905/3D-Pose-Hub/blob/codex/body-routing/docs/BODY-ROUTING.md)。
+
 > 本地人体外观和五皮肤修复的版本与入口见 [人体版本路由](docs/model-version-routing.md)，技术验证和接手范围见 [版本台账](docs/version-ledger.md)。
 
 > **第一次来？先读 [docs/START-HERE.md](docs/START-HERE.md)**（半小时上手、低配机验证、贡献流程）；动作总表见 [docs/drill-catalog.md](docs/drill-catalog.md)，审核标准见 [docs/review-rubric.md](docs/review-rubric.md)。
