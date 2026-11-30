@@ -85,8 +85,8 @@ def build_fixture(root, F):
                 pf["sha256"] = sha(b)
                 if "bytes" in pf: pf["bytes"] = len(b)
     # 一份「现行媒体对照」副本：同名但 SHA = r2-v39 旧值的文件要被排除（这里用名单把某项旧 SHA 换成假文件值来模拟）
-    open(os.path.join(root, "manifest.json"), "w").write(json.dumps({"outputs": sums1}, indent=1))
-    open(os.path.join(root, "batch2", "SHA256SUMS.txt"), "w").write("\n".join(sums2) + "\n")
+    open(os.path.join(root, "manifest.json"), "w", encoding="utf-8").write(json.dumps({"outputs": sums1}, indent=1))
+    open(os.path.join(root, "batch2", "SHA256SUMS.txt"), "w", encoding="utf-8").write("\n".join(sums2) + "\n")
     T["listings"] = [{"path": "manifest.json", "sha256": sha(open(os.path.join(root, "manifest.json"), "rb").read()), "what": "fixture"},
                      {"path": "batch2/SHA256SUMS.txt", "sha256": sha(open(os.path.join(root, "batch2", "SHA256SUMS.txt"), "rb").read()), "what": "fixture"}]
     return T
@@ -113,13 +113,13 @@ def main():
         cur = os.path.join(root, "_current", "h-wall-straddle", "h-wall-straddle.rgb-alpha.mp4"); make_video(cur, 9999)
         for e in T["actions"]:
             if e["id"] == "h-wall-straddle": e["old"]["video"]["sha256"] = sha(open(cur, "rb").read())
-        ta = os.path.join(tmp, "actions-test.json"); open(ta, "w").write(json.dumps(T, ensure_ascii=False, indent=1))
+        ta = os.path.join(tmp, "actions-test.json"); open(ta, "w", encoding="utf-8").write(json.dumps(T, ensure_ascii=False, indent=1))
         env = {"R40_TEST": "1", "R40_TEST_ACTIONS": ta}
         # 名单旧值被改的那项会在 build 里报「名单旧值 ≠ r2-v39」→ 用另一份名单只测排除逻辑；主流程用未改旧值的名单
         T2 = copy.deepcopy(T)
         for e in T2["actions"]:
             if e["id"] == "h-wall-straddle": e["old"]["video"]["sha256"] = next(x for x in F["actions"] if x["id"] == "h-wall-straddle")["old"]["video"]["sha256"]
-        ta2 = os.path.join(tmp, "actions-main.json"); open(ta2, "w").write(json.dumps(T2, ensure_ascii=False, indent=1))
+        ta2 = os.path.join(tmp, "actions-main.json"); open(ta2, "w", encoding="utf-8").write(json.dumps(T2, ensure_ascii=False, indent=1))
         envm = {"R40_TEST": "1", "R40_TEST_ACTIONS": ta2}
         B = os.path.join(HERE, "build_r2_v40.py"); V = os.path.join(HERE, "verify_r2_v40.py"); P_ = os.path.join(HERE, "pointer_r2v40.py")
         commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=K.ROOT).stdout.strip()
@@ -167,10 +167,10 @@ def main():
               hf["files"]["video"] == hfb["files"]["video"] and hf["files"]["cover"]["path"] == "media/h-forward-lunge/r2-v40/h-forward-lunge.cover.alpha.webp" and hf["rhythm"]["coverFrame"] == 75
               and hf["source"] == hfb["source"] and hf["mediaRevision"] == hfb["mediaRevision"])
         sp = cat["actions"][E["s-pigeon"]["index"]]
-        check("s-pigeon 取 --pick 那一版", json.load(open(os.path.join(out, "report.json")))["scan"]["s-pigeon"]["chosen"]["video"]["rel"].startswith("s-pigeon-326/"))
+        check("s-pigeon 取 --pick 那一版", json.load(open(os.path.join(out, "report.json"), encoding="utf-8"))["scan"]["s-pigeon"]["chosen"]["video"]["rel"].startswith("s-pigeon-326/"))
         check("render 项出处：source.commit = c88477c2、mediaRevision r2-v40、revision <id>-r2-v40",
               sp["source"]["commit"] == K.HANDOFF_COMMIT and sp["mediaRevision"] == "r2-v40" and sp["revision"] == "s-pigeon-r2-v40" and sp["source"]["spec"] == base["actions"][E["s-pigeon"]["index"]]["source"]["spec"])
-        tr = json.load(open(os.path.join(out, "report.json")))["scan"]["h-db-overhead-triceps-extension"]["chosen"]
+        tr = json.load(open(os.path.join(out, "report.json"), encoding="utf-8"))["scan"]["h-db-overhead-triceps-extension"]["chosen"]
         check("过头臂屈伸取重渲子目录（按视频 SHA pin，封面同目录）", all(v["rel"].startswith("h-db-overhead-triceps-extension/rerender-head-clearance/") for v in tr.values()), tr)
         back = copy.deepcopy(cat)
         for e in F["actions"]: back["actions"][e["index"]] = base["actions"][e["index"]]
@@ -178,12 +178,12 @@ def main():
         for k in K.MD_CHANGED: back["mediaDistribution"][k] = base["mediaDistribution"][k]
         check("39 个条目与顶层换回 = r2-v39 原字节（独立重算）", K.dump(back) == base_raw)
         check("semantic = r2-v39 原字节", open(os.path.join(out, "catalog", "catalog.json"), "rb").read() == gitbytes.blob(os.path.join(K.BASE_DIR, "catalog", "catalog.json")))
-        plan = json.load(open(os.path.join(out, "plan.json")))
+        plan = json.load(open(os.path.join(out, "plan.json"), encoding="utf-8"))
         check("plan.json：112 个 pack/r2-v1/media/<id>/r2-v40/ + 最后 4 个 pack/r2-v40/，无渠道键",
               len(plan) == 116 and all(e["objectKey"].startswith("pack/r2-v1/media/") and "/r2-v40/" in e["objectKey"] for e in plan[:112])
               and [e["objectKey"] for e in plan[112:]] == [f"pack/r2-v40/{n}" for n in ("catalog.json", "catalog/catalog.json", "report.json", "media-receipts.json")]
               and not any("channels" in e["objectKey"] for e in plan))
-        pv = json.load(open(os.path.join(out, "pointer-preview.json"))); d0 = json.loads(gitbytes.blob(os.path.join(K.LIVE_BEFORE, "dev-pointer.json")))
+        pv = json.load(open(os.path.join(out, "pointer-preview.json"), encoding="utf-8")); d0 = json.loads(gitbytes.blob(os.path.join(K.LIVE_BEFORE, "dev-pointer.json")))
         check("指针预览只换 5 个键", sorted(k for k in pv if pv[k] != d0.get(k)) == sorted(K.PTR_CHANGED) and pv["catalog_sha256"] == sha(cb))
         # 6) verify local / absent / online
         rc, j, o = run([V, "local", os.path.join(out, "catalog.json")], envm)
@@ -232,10 +232,10 @@ def main():
         check("readback dev 通过", rc == 0, o[-600:])
         logs = []
         for s_ in ("0.8.0", "1.0.1", "1.0.2", "1.0.3", "1.0.3-detail", "1.0.4"):
-            lp = os.path.join(tmp, f"dev-{s_}.log"); open(lp, "w").write("R40_PREFLIGHT {}\nsome tests failed\nFLUTTER_EXIT 1\n"); logs.append(lp)
+            lp = os.path.join(tmp, f"dev-{s_}.log"); open(lp, "w", encoding="utf-8").write("R40_PREFLIGHT {}\nsome tests failed\nFLUTTER_EXIT 1\n"); logs.append(lp)
         plogs = []
         for s_ in ("1.0.2", "1.0.3", "1.0.3-detail", "1.0.4"):
-            lp = os.path.join(tmp, f"dev-plans-{s_}.log"); open(lp, "w").write("PLANS40_PREFLIGHT {}\nFLUTTER_EXIT 1\n"); plogs.append(lp)
+            lp = os.path.join(tmp, f"dev-plans-{s_}.log"); open(lp, "w", encoding="utf-8").write("PLANS40_PREFLIGHT {}\nFLUTTER_EXIT 1\n"); plogs.append(lp)
         rc, j, o = run([P_, "preflight", "dev", "--out", V_, "--log"] + logs + ["--plans-log"] + plogs, envo)
         check("预检日志不过 → 退出码 3（要回滚）", rc == 3, o[-300:])
         open(os.path.join(origin, "pack", "channels", "dev.json"), "wb").write(open(os.path.join(V_, "rollback", "dev.json"), "rb").read())
@@ -255,24 +255,24 @@ def main():
         check("缺 hip-flexors-B 关边光封面 → 报错停止", rc == 1 and "hip-flexors-B" in o, o[-500:])
         os.rename(hv + ".bak", hv)
         # 负例：清单 SHA 不符
-        s2 = os.path.join(root, "batch2", "SHA256SUMS.txt"); sv = open(s2).read()
-        first = sv.splitlines()[0]; open(s2, "w").write(sv.replace(first, "0" * 64 + first[64:]))
+        s2 = os.path.join(root, "batch2", "SHA256SUMS.txt"); sv = open(s2, encoding="utf-8").read()
+        first = sv.splitlines()[0]; open(s2, "w", encoding="utf-8").write(sv.replace(first, "0" * 64 + first[64:]))
         rc, j, o = run([B, "build", "--candidates", root, "--out", out, "--source-commit", commit, "--check-only"] + pick, envm)
         check("SHA256SUMS 被改 → 清单 SHA ≠ 交接记录 + 文件 SHA ≠ 清单", rc == 1 and "≠ 交接记录" in o and "≠ 清单" in o, o[-500:])
-        open(s2, "w").write(sv)
+        open(s2, "w", encoding="utf-8").write(sv)
         # 负例：帧数不对（换一个 239 帧的视频，并同步清单）
         e0 = next(e for e in T2["actions"] if e["id"] == "n-leg-circles")
         vp = os.path.join(root, "n-leg-circles", "n-leg-circles.rgb-alpha.mp4"); vb = open(vp, "rb").read()
         make_video(vp, 4242, frames=239)
-        m1 = json.load(open(os.path.join(root, "manifest.json"))); m1o = copy.deepcopy(m1)
+        m1 = json.load(open(os.path.join(root, "manifest.json"), encoding="utf-8")); m1o = copy.deepcopy(m1)
         for x in m1["outputs"]:
             if x["path"] == "n-leg-circles/n-leg-circles.rgb-alpha.mp4": x["sha256"] = sha(open(vp, "rb").read())
-        open(os.path.join(root, "manifest.json"), "w").write(json.dumps(m1, indent=1))
+        open(os.path.join(root, "manifest.json"), "w", encoding="utf-8").write(json.dumps(m1, indent=1))
         T3 = copy.deepcopy(T2); T3["listings"][0]["sha256"] = sha(open(os.path.join(root, "manifest.json"), "rb").read())
-        ta3 = os.path.join(tmp, "actions-frames.json"); open(ta3, "w").write(json.dumps(T3, ensure_ascii=False))
+        ta3 = os.path.join(tmp, "actions-frames.json"); open(ta3, "w", encoding="utf-8").write(json.dumps(T3, ensure_ascii=False))
         rc, j, o = run([B, "build", "--candidates", root, "--out", out, "--source-commit", commit, "--check-only"] + pick, {"R40_TEST": "1", "R40_TEST_ACTIONS": ta3})
         check("视频 239 帧 → 帧数 ≠ rhythm.frames", rc == 1 and "n-leg-circles.video：帧数 239" in o, o[-500:])
-        open(vp, "wb").write(vb); open(os.path.join(root, "manifest.json"), "w").write(json.dumps(m1o, indent=1)); del e0
+        open(vp, "wb").write(vb); open(os.path.join(root, "manifest.json"), "w", encoding="utf-8").write(json.dumps(m1o, indent=1)); del e0
         # 排除「现行」副本：名单旧 SHA = 某个同名文件 → 它被排除（build 会另报名单旧值 ≠ 目录，这里只看 scan 的排除计数）
         scf = os.path.join(tmp, "scan.json")
         rc, j, o = run([B, "scan", "--candidates", root, "--pick", "s-pigeon=s-pigeon-326", "--report", scf], env)
@@ -283,7 +283,7 @@ def main():
         T4 = copy.deepcopy(T2)
         e4 = next(e for e in T4["actions"] if e["id"] == "abs-B")
         e4["old"]["video"]["sha256"] = sha(open(os.path.join(root, "abs-B", "abs-B.rgb-alpha.mp4"), "rb").read())
-        ta4 = os.path.join(tmp, "actions-old.json"); open(ta4, "w").write(json.dumps(T4, ensure_ascii=False))
+        ta4 = os.path.join(tmp, "actions-old.json"); open(ta4, "w", encoding="utf-8").write(json.dumps(T4, ensure_ascii=False))
         rc, j, o = run([B, "build", "--candidates", root, "--out", out, "--source-commit", commit, "--check-only"] + pick, {"R40_TEST": "1", "R40_TEST_ACTIONS": ta4})
         check("候选视频 = r2-v39 旧片 → 不收（报找不到 / 名单旧值不符）", rc == 1 and "abs-B" in o, o[-400:])
         # 正式名单 + 真实 c88477c2 配方 SHA（build 的 load_actions 已核；这里直接再核一次通过配方）
