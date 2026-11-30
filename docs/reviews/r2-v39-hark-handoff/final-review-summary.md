@@ -1,6 +1,6 @@
 # r2-v39 最终审核总表
 
-审核已收尾。第一份 19 项、此前 7 项镜头终版和第二份 16 项，合计 42 条通过记录，涉及 **40 个动作**。鸽子式和移墙背屈各在两份记录中出现，按下表作为同一个动作交接。
+开哥 14:35 首批整片复核之后，第一份 19 项、已确认 6 项机位和第二份 16 项，合计 41 条审核记录，涉及 **39 个动作**。鸽子式和移墙背屈各自合并交接。过头臂屈伸的机位已确认，动作修正仍待复审。 [首批整片复核](first-render-review.md)
 
 完整成片由 Codex-3D-渲染负责，输出目录为 `F:/动作产物/r2-v40-candidates/`。本表锁定审核通过的内容和输入，成片与发布仍待后续验收。
 
@@ -29,8 +29,7 @@
 | `t-forearm-side-plank` | 镜头。主对照 f65，人物最长边 67.1%。 | [候选配方](../../../catalog/production/flare2-moves-r3/visual-audit-candidates/t-forearm-side-plank-camera-va1.json) · [机位对照](camera-final-7/t-forearm-side-plank/same-frame.jpg) |
 | `t-9090-back-knee-lift` | 镜头。主对照 f65，人物最长边 64.8%。 | [候选配方](camera-final-7/t-9090-back-knee-lift/recipe.json) · [机位对照](camera-final-7/t-9090-back-knee-lift/same-frame.jpg) |
 | `t-straddle-active-lift` | 镜头。主对照 f65，人物最长边 54.4%。 | [候选配方](../../../catalog/production/thomas-supplement-r1/visual-audit-candidates/t-straddle-active-lift-camera-va1.json) · [机位对照](camera-final-7/t-straddle-active-lift/same-frame.jpg) |
-| `t-straddle-planche` | 镜头。主对照 f65，人物最长边 74.4%。 | [候选配方](../../../catalog/production/thomas-supplement-r1/visual-audit-candidates/t-straddle-planche-camera-va1.json) · [机位对照](camera-final-7/t-straddle-planche/same-frame.jpg) |
-| `h-db-overhead-triceps-extension` | 镜头。主对照 f152，人物最长边 72.7%。 | [候选配方](../../../catalog/production/legacy-fix-r2/visual-audit-candidates/h-db-overhead-triceps-extension-camera-va1.json) · [机位对照](camera-final-7/h-db-overhead-triceps-extension/same-frame.jpg) |
+| `h-db-overhead-triceps-extension` | 后侧机位获认可。原版右肘、右前臂全段相交，右臂向外 10° 的动作候选已通过 240 帧网格复测，待同帧复审。 | [首批整片复核](first-render-review.md) |
 | `adductors-C` | 动作。采用左腿从支撑脚前方扫过的轨迹。 | [候选配方](../../../catalog/production/remaining219-r1/visual-audit-candidates/adductors-C-visual-r1.json) · [第二份清单](release-checklist-02.md) |
 | `o-supported-ankle-inversion` | 镜头。沿用全身比例和原机位，在画面内放大工作右脚。 | [局部放大参数](next-round-7/04-o-supported-ankle-inversion/o-supported-ankle-inversion-outsideThreeQuarter.json) · [第二份清单](release-checklist-02.md) |
 | `o-supported-ankle-eversion` | 镜头。沿用全身比例和原机位，在画面内放大工作右脚。 | [局部放大参数](next-round-7/05-o-supported-ankle-eversion/o-supported-ankle-eversion-outsideThreeQuarter.json) · [第二份清单](release-checklist-02.md) |
@@ -53,6 +52,7 @@
 
 | 动作 ID | 结论 |
 | --- | --- |
+| `t-straddle-planche` | 沿用 r2-v19 发布整片及旧机位。[旧机位配方](../../../catalog/production/thomas-supplement-r1/recipes/t-straddle-planche.json) |
 | `o-stand-lunge` | 保留现行机位。 |
 | `t-floor-tuck-hold` | 保留现行机位和 f123。 |
 | `rotator-cuff-A` | 保留现行机位，P2 局限沿用已有记录。 |
