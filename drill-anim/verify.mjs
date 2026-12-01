@@ -88,6 +88,11 @@ for (const [file, expected] of Object.entries({
   // (replaces _thomas-sup-wrist-r1.mjs, removed: hip-hinge lean the V5 spine can follow, close-up camera).
   '_thomas-sup-wrist-r2.mjs': '3fa5b9004423ac82cc6e00e5892417b1aa78c48d318a05b2751961d984972f7f',
 })) assert.equal(textHash(path.join(root, 'specs', file)), expected, `Thomas helper changed: ${file}`);
+// Push-up library r1 motion builders, shared by the individually pinned recipes.
+for (const [file, expected] of Object.entries({
+  '_floor-pushup-r1.mjs': '7635ecc61f85b4b191df790fd1a30108108327e864efb00219b90d45ac032a1d',
+  '_pushup-advanced-r1.mjs': 'd68f6ca9f9bbd794aa7b0adaf975bc88d88937fab2e9381d5fa2fd5f4ce3c1ab',
+})) assert.equal(textHash(path.join(root, 'specs', file)), expected, `Push-up helper changed: ${file}`);
 // Shared helpers of the HipLab media-fix r2 revisions (PR #121); their importers are hashed above.
 for (const [file, expected] of Object.entries({
   'specs/_9090-feet.mjs': '3e9d1a0bc673d7b1e35e37a3e45d1aac5b7e2c910152b61bdf443358ef88af12',

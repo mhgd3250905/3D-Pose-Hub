@@ -1,0 +1,93 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-clap-pushup",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-clap-pushup.js"
+  ],
+  "name": {
+    "zh": "击掌俯卧撑",
+    "en": "Clap Push-Up"
+  },
+  "purpose": {
+    "zh": "用快速推地让双手同时离开地面，在空中合掌，再落回支撑位。",
+    "en": "Press explosively so both hands leave the ground, clap, then land in the support position."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "推地腾空后合掌，双手分开落地。",
+        "en": "Press off the ground, clap in the air and separate the hands to land."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "落掌后顺势弯肘缓冲，肩和髋一起下降。",
+        "en": "Bend the elbows on landing and let the shoulders and hips descend together."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "手臂伸直僵硬着地。",
+      "en": "Landing with rigid elbows."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "chest",
+      "triceps",
+      "deltoids"
+    ],
+    "synergistMuscles": [
+      "abs"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "prone",
+    "difficulty": 3
+  },
+  "unilateral": false,
+  "alternative": "h-standard-pushup",
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 4,
+    "restSeconds": 90
+  },
+  "phases": {
+    "start": {
+      "zh": "屈肘下放",
+      "en": "Lower"
+    },
+    "peak": {
+      "zh": "腾空合掌",
+      "en": "Clap in the air"
+    },
+    "end": {
+      "zh": "落掌缓冲",
+      "en": "Land softly"
+    }
+  },
+  "training": {
+    "kind": "rep_cycle",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2
+      },
+      {
+        "id": "back",
+        "seconds": 2
+      }
+    ],
+    "source": "draft training cadence"
+  }
+}

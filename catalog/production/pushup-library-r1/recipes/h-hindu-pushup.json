@@ -1,0 +1,85 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-hindu-pushup",
+  "nameZh": "印度式俯卧撑",
+  "spec": "drill-anim/specs/h-hindu-pushup.js",
+  "specSha256Lf": "9bf384dd606fc099b007b3e323bb0ce7c038b03ff835c89393af39411611f8a6",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_floor-pushup-r1.mjs": "7635ecc61f85b4b191df790fd1a30108108327e864efb00219b90d45ac032a1d",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -0.22,
+      0.23,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "drift": 0,
+    "at": 2.45,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.49,
+        0,
+        0
+      ],
+      "size": [
+        1.93,
+        0.69,
+        0.006
+      ]
+    }
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "candidate",
+    "method": "Anchored wrists and toes, high pike, low forward chest sweep, chest extension and hip-led return."
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

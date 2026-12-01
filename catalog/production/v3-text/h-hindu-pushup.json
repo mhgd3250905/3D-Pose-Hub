@@ -1,0 +1,101 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-hindu-pushup",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-hindu-pushup.js"
+  ],
+  "name": {
+    "zh": "印度式俯卧撑",
+    "en": "Hindu Push-Up"
+  },
+  "purpose": {
+    "zh": "从臀高的倒 V 字开始，让胸口向前画弧，抬胸后再把臀部向后上方送回。",
+    "en": "From an inverted V, sweep the chest forward in an arc, lift the chest and send the hips up and back."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "臀部抬高，弯肘让胸口贴近垫面向前。",
+        "en": "Start with the hips high and sweep the chest low and forward."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "推直双臂抬胸，然后向后抬髋，回到起始位置。",
+        "en": "Straighten the arms as the chest rises, then send the hips back and up."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "只把头向前探，胸口没有沿弧线移动。",
+      "en": "Reaching with the chin while the chest stays in place."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "chest",
+      "triceps",
+      "deltoids"
+    ],
+    "synergistMuscles": [
+      "abs"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "prone",
+    "difficulty": 3
+  },
+  "unilateral": false,
+  "alternative": "h-standard-pushup",
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 6,
+    "restSeconds": 60
+  },
+  "phases": {
+    "start": {
+      "zh": "臀部抬高",
+      "en": "Lift the hips"
+    },
+    "peak": {
+      "zh": "向前抬胸",
+      "en": "Sweep forward and up"
+    },
+    "end": {
+      "zh": "向后抬髋",
+      "en": "Send the hips back"
+    }
+  },
+  "training": {
+    "kind": "rep_cycle",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 3.5
+      },
+      {
+        "id": "hold",
+        "seconds": 0.65
+      },
+      {
+        "id": "back",
+        "seconds": 2.75
+      },
+      {
+        "id": "rest",
+        "seconds": 1.1
+      }
+    ],
+    "source": "draft training cadence"
+  }
+}
