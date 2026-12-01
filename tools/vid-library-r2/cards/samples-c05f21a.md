@@ -28,7 +28,7 @@ Test-Path F:\PoseHub-v3\runs\2026-12-01_vid-library-r1\masters
 - `git status` 那行如果列出了任何文件（有未提交的改动），停下，把那几行贴到话题里，不要往下做。
 - `git rev-parse HEAD` 和 `git rev-parse origin/codex/vid-library-r2` 两行必须**完全相同**，并且等于派单消息里给的 40 位 SHA（= 推送的分支最终提交）；不同就停下回报，不要渲染。
 - 最后两行 `Test-Path` 都必须是 `True`（r1 样片已跑完、母帧还在）；有 `False` 就停下回报「r1 目录不全」，不要往下做。
-- 渲染内容提交（`produce.mjs` 里写死的 `RENDER`）= `RENDER_SHORT`；HEAD 是它之后只改了任务卡 / `produce.mjs` 的提交，正常。
+- 渲染内容提交（`produce.mjs` 里写死的 `RENDER`）= `c05f21a`；HEAD 是它之后只改了任务卡 / `produce.mjs` 的提交，正常。
 - 基准：本分支从 `codex/vid-library-r1`（`7430e03`）开出，r1 文件一个字节都没改；预检逐字节比对 `2168c28`（= 线上 r2-v40 动作集）和 r1 渲染提交 `d8cc403`，本地没有就是没 fetch。
 - python 不叫 `python` 时先 `$env:PYTHON="<python.exe 路径>"`（要带 numpy + Pillow）；PATH 上要有 `ffmpeg`。
 
