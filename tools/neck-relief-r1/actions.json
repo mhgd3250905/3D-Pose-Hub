@@ -1,7 +1,7 @@
 {
  "format": "flare2-moves-plan@1",
  "base": "codex/body-routing b15d716c41d482da2bc3acdb05da403c778d66b2",
- "brief": "颈肩放松备用动作 r1（用户 2026-12-01：脖子和斜方肌/肩胛提肌放松，B-boy 头顶/支撑后颈部抽筋；做 1-5 存进 Pose-Hub 备用，不接入 App，渲染以后统一规划）",
+ "brief": "颈肩放松备用动作 r1（用户 2026-12-01：脖子和斜方肌/肩胛提肌放松，B-boy 头顶/支撑后颈部抽筋；做 1-5 存进 Pose-Hub 备用，不接入 App，渲染以后统一规划）；b2（同日）：仰卧收下巴抬头、仰卧缓慢转头、俯卧 Y 字抬臂、站姿斜角肌拉伸、四点支撑颈部控制",
  "status": "backlog-not-in-app",
  "actions": [
   {
@@ -614,6 +614,636 @@
    "clash": [
     "left",
     "right"
+   ]
+  },
+  {
+   "id": "t-supine-chin-tuck-head-lift",
+   "item": "颈肩放松 b2：仰卧收下巴抬头",
+   "priority": "neck-relief-r1-b2",
+   "nameZh": "仰卧收下巴抬头",
+   "spec": "drill-anim/specs/t-supine-chin-tuck-head-lift.js",
+   "plans": "颈前深层肌耐力（徒手，仰卧屈膝）：先轻轻收下巴，保持收住再把头抬离垫子 1-2 厘米，停住，放下",
+   "hands": {
+    "left": "support",
+    "right": "support"
+   },
+   "exerciseMat": true,
+   "camera": {
+    "dir": [
+     0.15,
+     0.25,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee"
+    ],
+    "pad": 0.12,
+    "k": 0.8,
+    "at": 3.0
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "upperArmL|torso",
+     "upperArmR|torso"
+    ]
+   },
+   "preview": [
+    6,
+    30,
+    90
+   ],
+   "phases": {
+    "hold": [
+     [
+      1.8,
+      4.5
+     ],
+     [
+      7.8,
+      10.5
+     ]
+    ],
+    "rest": [
+     [
+      0,
+      0.25
+     ],
+     [
+      5.85,
+      6.25
+     ],
+     [
+      11.85,
+      12
+     ]
+    ],
+    "nod": [
+     [
+      0.95,
+      1.0
+     ],
+     [
+      6.95,
+      7.0
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-supine-chin-tuck-head-lift.md",
+   "reviewViews": "side:0,0.25,1;head:0.1,0.3,1:0,1,0:head,0.22",
+   "reviewFrames": [
+    6,
+    30,
+    90
+   ],
+   "reviewKeys": [
+    [
+     "headLowMm",
+     "headY",
+     "mm"
+    ],
+    [
+     "headFlex",
+     "flex",
+     "°"
+    ]
+   ],
+   "deps": [
+    "drill-anim/lib/neck-relief-floor-r1.mjs"
+   ]
+  },
+  {
+   "id": "t-supine-head-rotation",
+   "item": "颈肩放松 b2：仰卧缓慢转头",
+   "priority": "neck-relief-r1-b2",
+   "nameZh": "仰卧缓慢转头",
+   "spec": "drill-anim/specs/t-supine-head-rotation.js",
+   "plans": "颈部放松（徒手，仰卧屈膝）：头在垫子上慢慢左右转，脖子不承重，适合刚抽过筋比较疼的时候",
+   "hands": {
+    "left": "support",
+    "right": "support"
+   },
+   "exerciseMat": true,
+   "camera": {
+    "dir": [
+     0.1,
+     0.9,
+     0.4
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee"
+    ],
+    "pad": 0.12,
+    "k": 0.8,
+    "at": 4.0
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        16
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        16
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        16
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        16
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "upperArmL|torso",
+     "upperArmR|torso"
+    ]
+   },
+   "preview": [
+    12,
+    120,
+    360
+   ],
+   "phases": {
+    "holdR": [
+     [
+      3.1,
+      4.9
+     ]
+    ],
+    "holdL": [
+     [
+      11.1,
+      12.9
+     ]
+    ],
+    "rest": [
+     [
+      0,
+      0.4
+     ],
+     [
+      7.6,
+      8.4
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-supine-head-rotation.md",
+   "reviewViews": "top:0.1,1,0.3;head:-0.3,1,0.2:0,1,0:head,0.22",
+   "reviewFrames": [
+    12,
+    120,
+    360
+   ],
+   "reviewKeys": [
+    [
+     "headRot",
+     "rot",
+     "°"
+    ],
+    [
+     "headLowMm",
+     "headY",
+     "mm"
+    ]
+   ],
+   "deps": [
+    "drill-anim/lib/neck-relief-floor-r1.mjs"
+   ]
+  },
+  {
+   "id": "t-prone-y-raise",
+   "item": "颈肩放松 b2：俯卧 Y 字抬臂",
+   "priority": "neck-relief-r1-b2",
+   "nameZh": "俯卧 Y 字抬臂",
+   "spec": "drill-anim/specs/t-prone-y-raise.js",
+   "plans": "下斜方肌（徒手，俯卧）：双臂伸直举过头呈 Y 字，拇指朝上，肩胛往下往后收，手臂抬离垫子，停住，放下",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "exerciseMat": true,
+   "camera": {
+    "dir": [
+     -0.35,
+     0.85,
+     0.55
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftElbow",
+     "rightElbow"
+    ],
+    "pad": 0.12,
+    "k": 0.8,
+    "at": 2.0
+   },
+   "checks": {
+    "pins": [],
+    "allowContact": [
+     "thighL|thighR",
+     "shinL|shinR"
+    ]
+   },
+   "preview": [
+    6,
+    60,
+    180
+   ],
+   "phases": {
+    "hold": [
+     [
+      1.2,
+      2.9
+     ],
+     [
+      5.2,
+      6.9
+     ]
+    ],
+    "rest": [
+     [
+      0,
+      0.25
+     ],
+     [
+      3.8,
+      4.2
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-prone-y-raise.md",
+   "reviewViews": "side:0,0.3,1;front:1,0.35,0.001;top:0.001,1,0:1,0,0",
+   "reviewFrames": [
+    6,
+    60,
+    180
+   ],
+   "reviewKeys": [
+    [
+     "elbowMin",
+     "elbow",
+     "°"
+    ],
+    [
+     "handLowL",
+     "handY",
+     "mm"
+    ]
+   ],
+   "deps": [
+    "drill-anim/lib/neck-relief-floor-r1.mjs"
+   ]
+  },
+  {
+   "id": "t-standing-scalene-stretch",
+   "item": "颈肩放松 b2：站姿斜角肌拉伸",
+   "priority": "neck-relief-r1-b2",
+   "nameZh": "站姿斜角肌拉伸",
+   "spec": "drill-anim/specs/t-standing-scalene-stretch.js",
+   "plans": "颈侧前方（徒手，站姿）：对侧手按住要拉一侧的锁骨下方，头往另一边倒，下巴微微抬起，静态保持，左右各一次",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "exerciseMat": false,
+   "camera": {
+    "dir": [
+     0.15,
+     0.12,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftPalm",
+     "rightPalm",
+     "leftElbow",
+     "rightElbow"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 4
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        16
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        16
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "thighL|thighR",
+     "upperArmL|torso",
+     "upperArmR|torso",
+     "forearmL|torso",
+     "forearmR|torso"
+    ]
+   },
+   "preview": [
+    12,
+    120,
+    360
+   ],
+   "phases": {
+    "holdR": [
+     [
+      2.1,
+      5.9
+     ]
+    ],
+    "holdL": [
+     [
+      10.1,
+      13.9
+     ]
+    ],
+    "stand": [
+     [
+      0,
+      0.25
+     ],
+     [
+      7.9,
+      8.2
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-standing-scalene-stretch.md",
+   "reviewViews": "front:0,0.1,1;side:1,0.1,0.15;head:0.3,0.3,1:0,1,0:head,0.22",
+   "reviewFrames": [
+    12,
+    120,
+    360
+   ],
+   "reviewKeys": [
+    [
+     "headLat",
+     "lat",
+     "°"
+    ],
+    [
+     "headFlex",
+     "flex",
+     "°"
+    ]
+   ],
+   "deps": [],
+   "gap": "handL:torso:auto,handR:torso:auto,forearmL:torso:auto,forearmR:torso:auto"
+  },
+  {
+   "id": "t-quadruped-neck-control",
+   "item": "颈肩放松 b2：四点支撑颈部控制",
+   "priority": "neck-relief-r1-b2",
+   "nameZh": "四点支撑颈部控制",
+   "spec": "drill-anim/specs/t-quadruped-neck-control.js",
+   "plans": "颈后控制（徒手，四点支撑）：头和背一条线，慢慢低头看膝盖，再回到一条线，不抬头",
+   "hands": {
+    "left": "support",
+    "right": "support"
+   },
+   "exerciseMat": true,
+   "camera": {
+    "dir": [
+     -0.2,
+     0.35,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee"
+    ],
+    "pad": 0.12,
+    "k": 0.8,
+    "at": 2.5
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "leftShin",
+      "hub": "leftKnee",
+      "label": "knee",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "rightShin",
+      "hub": "rightKnee",
+      "label": "knee",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "thighL|shinL",
+     "thighR|shinR"
+    ]
+   },
+   "preview": [
+    6,
+    75,
+    165
+   ],
+   "phases": {
+    "hold": [
+     [
+      2.1,
+      2.9
+     ],
+     [
+      8.1,
+      8.9
+     ]
+    ],
+    "neutral": [
+     [
+      0,
+      0.4
+     ],
+     [
+      4.6,
+      6.4
+     ],
+     [
+      10.6,
+      12
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-quadruped-neck-control.md",
+   "reviewViews": "side:0,0.2,1;front:1,0.2,0.1",
+   "reviewFrames": [
+    6,
+    75,
+    165
+   ],
+   "reviewKeys": [
+    [
+     "headFlex",
+     "flex",
+     "°"
+    ]
+   ],
+   "deps": [
+    "drill-anim/lib/neck-relief-floor-r1.mjs"
    ]
   }
  ]

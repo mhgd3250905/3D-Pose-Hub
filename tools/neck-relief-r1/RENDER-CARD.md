@@ -1,6 +1,6 @@
-# 渲染任务卡（草稿）：颈肩放松备用 r1 —— 5 个动作 V5 样片
+# 渲染任务卡（草稿）：颈肩放松备用 r1 —— 10 个动作 V5 样片
 
-**本卡是草稿，尚未派发。** 用户 2026-12-01 决定这 5 个动作先存备用，渲染以后统一规划。派发前由用户确认批次、输出目录和是否需要先出样片。
+**本卡是草稿，尚未派发。** 用户 2026-12-01 决定这些动作先存备用，渲染以后统一规划。派发前由用户确认批次、输出目录和是否需要先出样片。
 
 ## 红线
 - 只出样片。不合并、不推 main、不打 tag、不上传媒体、不发布 pack、不切任何指针。
@@ -13,7 +13,9 @@
 cd <Pose-Hub 工作树>
 git status --short --untracked-files=no      # 有输出就停下
 $out = 'F:/PoseHub-v3/runs/<日期>_neck-relief-r1-samples'
-foreach ($id in 't-standing-levator-stretch','t-standing-neck-extensor-stretch','t-standing-chin-tuck','t-standing-shrug-release','t-standing-neck-isometric') {
+$ids = 't-standing-levator-stretch','t-standing-neck-extensor-stretch','t-standing-chin-tuck','t-standing-shrug-release','t-standing-neck-isometric',
+        't-supine-chin-tuck-head-lift','t-supine-head-rotation','t-prone-y-raise','t-standing-scalene-stretch','t-quadruped-neck-control'
+foreach ($id in $ids) {
   node tools/neck-relief-r1/v5/render-masters-v5r2.mjs --recipe catalog/production/neck-relief-r1/recipes/$id.json --root $out --profile tools/v5/profile-v5.json
   if ($LASTEXITCODE -ne 0) { throw "masters failed: $id" }
   python tools/action-package-v3/compose.py --root $out --id $id --profile tools/v5/profile-v5.json
@@ -32,6 +34,11 @@ foreach ($id in 't-standing-levator-stretch','t-standing-neck-extensor-stretch',
 | t-standing-chin-tuck | 12 s | 360 |
 | t-standing-shrug-release | 12 s | 360 |
 | t-standing-neck-isometric | 24 s | 720 |
+| t-supine-chin-tuck-head-lift | 12 s | 360 |
+| t-supine-head-rotation | 16 s | 480 |
+| t-prone-y-raise | 8 s | 240 |
+| t-standing-scalene-stretch | 16 s | 480 |
+| t-quadruped-neck-control | 12 s | 360 |
 
 ## 看样重点
 - 肩胛提肌拉伸：手绕到后脑的路线不穿头、不穿躯干（f200–230、f440–470）；保持时手贴在后脑偏被拉一侧。
@@ -39,3 +46,8 @@ foreach ($id in 't-standing-levator-stretch','t-standing-neck-extensor-stretch',
 - 收下巴：侧面看头是平着后移，不是点头。
 - 耸肩：正面能看出肩膀上下。
 - 等长抗阻：四个方向手都贴在头上，头完全不动。
+- 仰卧收下巴抬头：侧面看先点头、后脑不离垫，再整个头离垫一点点。
+- 仰卧转头：后脑全程贴垫，不悬空也不陷进垫子。
+- 俯卧 Y 字：双臂成 Y，抬起时低于肩高，脸不压进垫子。
+- 斜角肌拉伸：手按在锁骨下方（不是脖子上），下巴只微抬。
+- 四点支撑：膝盖贴垫，低头后回到和背一条线就停。

@@ -300,6 +300,7 @@ def metrics(s):
     if m.get('elbowPitAbsL') is not None and m.get('elbowPitAbsR') is not None: m['elbowPitAbsMax'] = max(m['elbowPitAbsL'], m['elbowPitAbsR'])
     if 'handTwistL' in m and 'handTwistR' in m: m['handTwistAbsMax'] = max(abs(m['handTwistL']), abs(m['handTwistR']))
     m['handLowL'] = Y.get('handL', 1e9); m['handLowR'] = Y.get('handR', 1e9)
+    m['headLowMm'] = Y.get('head', 1e9)   # neck-relief r1 b2: lowest head skin above the floor / mat top (mm)
     fm = s.get('fm') or {}
     bx = fm.get('box') or {}; wl = fm.get('wall') or {}
     if bx:

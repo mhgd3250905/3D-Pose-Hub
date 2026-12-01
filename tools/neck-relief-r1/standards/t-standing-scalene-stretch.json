@@ -1,0 +1,150 @@
+{
+ "format": "flare2-moves-standard@1",
+ "id": "t-standing-scalene-stretch",
+ "nameZh": "站姿斜角肌拉伸",
+ "doc": "tools/neck-relief-r1/standards/t-standing-scalene-stretch.md",
+ "phases": {
+  "holdR": "拉右侧：头倒向左、下巴微抬，左手按右锁骨下",
+  "holdL": "镜像"
+ },
+ "series": [
+  "headLat",
+  "headFlex"
+ ],
+ "checks": [
+  {
+   "id": "tilt_R",
+   "label": "拉右侧：头向左倒（负）",
+   "metric": "headLat",
+   "agg": "max",
+   "unit": "°",
+   "phase": "holdR",
+   "min": -38,
+   "max": -22
+  },
+  {
+   "id": "tilt_L",
+   "label": "拉左侧：头向右倒（正）",
+   "metric": "headLat",
+   "agg": "min",
+   "unit": "°",
+   "phase": "holdL",
+   "min": 22,
+   "max": 38
+  },
+  {
+   "id": "chin_up_R",
+   "label": "拉右侧：下巴微抬（后仰 ≤ 10°）",
+   "metric": "headExt",
+   "agg": "max",
+   "unit": "°",
+   "phase": "holdR",
+   "min": 3,
+   "max": 10
+  },
+  {
+   "id": "chin_up_L",
+   "label": "拉左侧：下巴微抬（后仰 ≤ 10°）",
+   "metric": "headExt",
+   "agg": "max",
+   "unit": "°",
+   "phase": "holdL",
+   "min": 3,
+   "max": 10
+  },
+  {
+   "id": "no_turn",
+   "label": "头不转",
+   "metric": "headTwist",
+   "agg": "max",
+   "unit": "°",
+   "max": 5
+  },
+  {
+   "id": "no_turn2",
+   "label": "头不转（最小）",
+   "metric": "headTwist",
+   "agg": "min",
+   "unit": "°",
+   "min": -5
+  },
+  {
+   "id": "hand_on_chest_L_R",
+   "label": "holdR：左手贴锁骨下方（手-躯干间距最大）",
+   "metric": "gap_handL_torso",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "holdR",
+   "min": -4,
+   "max": 8
+  },
+  {
+   "id": "hand_not_press_L_R",
+   "label": "holdR：左手不压进胸口",
+   "metric": "gap_handL_torso",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "holdR",
+   "min": -4
+  },
+  {
+   "id": "hand_on_chest_R_L",
+   "label": "holdL：右手贴锁骨下方（手-躯干间距最大）",
+   "metric": "gap_handR_torso",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "holdL",
+   "min": -4,
+   "max": 8
+  },
+  {
+   "id": "hand_not_press_R_L",
+   "label": "holdL：右手不压进胸口",
+   "metric": "gap_handR_torso",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "holdL",
+   "min": -4
+  },
+  {
+   "id": "knees",
+   "label": "站直（膝角）",
+   "metric": "kneeMin",
+   "agg": "min",
+   "unit": "°",
+   "min": 165
+  },
+  {
+   "id": "self_clip",
+   "label": "不穿模（关节胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "",
+   "min": -5
+  },
+  {
+   "id": "pos_err",
+   "label": "V5 与求解姿态一致",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 2
+  },
+  {
+   "id": "forearm_L_not_in_chest",
+   "label": "左前臂不穿进胸口（网格间距最小）",
+   "metric": "gap_forearmL_torso",
+   "agg": "min",
+   "unit": "mm",
+   "min": -4
+  },
+  {
+   "id": "forearm_R_not_in_chest",
+   "label": "右前臂不穿进胸口（网格间距最小）",
+   "metric": "gap_forearmR_torso",
+   "agg": "min",
+   "unit": "mm",
+   "min": -4
+  }
+ ]
+}

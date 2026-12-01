@@ -20,7 +20,7 @@ for a in PLAN['actions']:
         'specSha256Lf': hashlib.sha256(raw).hexdigest(),
         # r2: the specs import drill-anim/lib/flare2-r3.mjs and V5 draws them with v5/v5r2-ext.js; their hashes are part of the recipe
         # so produce.mjs re-renders an action when either changes (resume compares the recipe sha256)
-        'r2DepsSha256Lf': {d: hashlib.sha256(open(os.path.join(ROOT, d), 'rb').read().decode('utf-8').replace('\r\n', '\n').encode('utf-8')).hexdigest() for d in DEPS},
+        'r2DepsSha256Lf': {d: hashlib.sha256(open(os.path.join(ROOT, d), 'rb').read().decode('utf-8').replace('\r\n', '\n').encode('utf-8')).hexdigest() for d in DEPS + a.get('deps', [])},
         'model': {'profile': 'training-human-v3-armfix', 'version': '0.1.0-r2'},
         'hands': a['hands'],
         'camera': {**{'pad': 0.12, 'k': 0.9, 'drift': 0, 'fitTimeline': True, 'orbitDegrees': 0, 'frontSweepDegrees': 0}, **a['camera']},

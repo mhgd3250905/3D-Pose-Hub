@@ -16,7 +16,10 @@ export const PALM_OFF = 0.041;   // palm joint off the head surface (hand thickn
 // head surface contacts in the standing scene at rest: point p, outward normal n, finger direction f (tangent to the surface).
 // Measured 2026-12-01 on the GLB (rays from the skull centre, normals averaged over 15 mm), then rotated 2 deg about +X and moved
 // from the GLB head pivot onto HEADP.
+// clavR / clavL (batch 2): shirt surface just below each collarbone, rigid with the chest; use with a zero head row.
 export const CONTACT = {
+  clavR: { p: [-0.0715, 1.3681, 0.1088], n: [-0.142, 0.533, 0.834], f: [-0.982, 0.03, -0.186] },
+  clavL: { p: [0.0672, 1.3696, 0.1087], n: [0.113, 0.55, 0.828], f: [0.986, 0.04, -0.161] },
   forehead: { p: [0.0001, 1.6619, 0.1409], n: [0, 0.363, 0.932], f: [0.161, 0.92, -0.358] },
   sideR: { p: [-0.082, 1.652, 0.0482], n: [-0.991, 0.107, 0.08], f: [0.117, 0.985, 0.126] },
   sideL: { p: [0.0823, 1.6519, 0.0482], n: [0.991, 0.107, 0.079], f: [-0.116, 0.985, 0.126] },
@@ -68,8 +71,10 @@ const pathN = (P, k) => { const n = P.length - 1, i = Math.min(n - 1, Math.floor
 // no longer matches the solved pose)
 const REACH = 0.44;
 const reach = (s, p) => { const S = REST.shoulder(s), d = V.sub(p, S), l = Math.hypot(...d); return l <= REACH ? p : V.add(S, V.mul(d, REACH / l)); };
-// rising: hang A -> lateral swing -> side waypoint B -> extra (around the head) -> C next to the contact; lowering: the same in reverse
-const path3 = (A, B, C, k, s, rising, extra = []) => pathN(rising ? [A, SWING(s), B, ...extra, C] : [A, ...extra.slice().reverse(), B, SWING(s), C], k);
+// rising: hang A -> lateral swing -> side waypoint B -> extra (around the head) -> C next to the contact; lowering: the same in reverse.
+// swing false (episode e.swing === false, batch 2): no lateral raise, for a hand that crosses in front of the body (B = e.via)
+const path3 = (A, B, C, k, s, rising, extra = [], swing = true) => { const S = swing ? [SWING(s)] : [];
+  return pathN(rising ? [A, ...S, B, ...extra, C] : [A, ...extra.slice().reverse(), B, ...S, C], k); };
 export function handTrack(s, episodes, rowAt, hangAt = () => hang(s), poleHang = [sg(s) * 0.5, 1.2, -0.4]) {
   const place = (e, row) => { const o = onHead(e.c, row), d = (e.off ?? PALM_OFF) - PALM_OFF; return d ? { ...o, palm: V.add(o.palm, V.mul(o.out, d)) } : o; };
   const at = t => {
@@ -80,9 +85,10 @@ export function handTrack(s, episodes, rowAt, hangAt = () => hang(s), poleHang =
       // round the head instead of through it (a hand reaching to the far side of the back of the head)
       const HX = headXf(row), extra = (e.around ?? []).map(p => ({ w: reach(s, HX.pt(p)), f: wp.f, n: wp.n }));
       const pole = e.pole;
-      if (t < t1) { const k = (t - t0) / (t1 - t0); return { w: 0, plant: path3(H, M, wp, k, s, true, extra), o, pole: V.norm(lerp(poleHang, pole, win(t, t0, t1))) }; }
+      const sw = e.swing !== false;
+      if (t < t1) { const k = (t - t0) / (t1 - t0); return { w: 0, plant: path3(H, M, wp, k, s, true, extra, sw), o, pole: V.norm(lerp(poleHang, pole, win(t, t0, t1))) }; }
       if (t < t4) { const k = win(t, t1, t2) * (1 - win(t, t3, t4)); return { w: k, plant: wp, o, pole }; }
-      const k = (t - t4) / (t5 - t4); return { w: 0, plant: path3(wp, M, H, k, s, false, extra), o, pole: V.norm(lerp(pole, poleHang, win(t, t4, t5))) };
+      const k = (t - t4) / (t5 - t4); return { w: 0, plant: path3(wp, M, H, k, s, false, extra, sw), o, pole: V.norm(lerp(pole, poleHang, win(t, t4, t5))) };
     }
     const H = hangAt(t); return { w: 0, plant: H, o: null, pole: poleHang };
   };
