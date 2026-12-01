@@ -89,15 +89,18 @@ async function ensureServer(appUrl){
 }
 function stopServer(){if(server&&server.exitCode===null){try{if(process.platform==='win32')spawnSync('taskkill',['/T','/F','/PID',String(server.pid)]);else process.kill(server.pid);}catch{}}}
 const TIMEOUT_MIN=+(process.env.V5_ACTION_TIMEOUT_MIN||25),STALL_MIN=+(process.env.V5_STALL_MIN||6);
+// keypoints-v5r2.mjs prints nothing until it is done (masters print every frame), so its stall guard is the timeout, not STALL_MIN:
+// the r4 sandbox run of vr4-pelvis-circle-q34 (heavy solver, ~1.8 s/frame) was killed by the 6 min stall guard while working.
+const KP_STALL_MIN=Math.max(STALL_MIN,+(process.env.V5_KP_STALL_MIN||TIMEOUT_MIN));
 const RENDER_LOCK=path.join(config().work_dir,'package-v3-render.lock');
 function clearStaleLock(pid){try{if(fs.existsSync(RENDER_LOCK)&&JSON.parse(fs.readFileSync(RENDER_LOCK,'utf8')).pid===pid){fs.unlinkSync(RENDER_LOCK);log(`removed stale render lock of PID ${pid}`);}}catch(e){log('stale lock check failed: '+e);}}
 function killTree(pid){try{if(process.platform==='win32')spawnSync('taskkill',['/T','/F','/PID',String(pid)]);else process.kill(pid,'SIGKILL');}catch{}}
-function run(cmd,a,lf){return new Promise(res=>{const fd=fs.openSync(lf,'a');fs.writeSync(fd,`\n# ${now()} ${cmd} ${a.join(' ')}\n`);
+function run(cmd,a,lf,stallMin=STALL_MIN){return new Promise(res=>{const fd=fs.openSync(lf,'a');fs.writeSync(fd,`\n# ${now()} ${cmd} ${a.join(' ')}\n`);
   const c=spawn(cmd,a,{cwd:ROOT,stdio:['ignore',fd,fd],windowsHide:true,env:{...process.env,NO_PROXY:['127.0.0.1','localhost',process.env.NO_PROXY].filter(Boolean).join(',')}});
   let killed=false;const kill=why=>{if(killed)return;killed=true;log(`${why}, killing PID ${c.pid}`);killTree(c.pid);};
   const timer=setTimeout(()=>kill(`timeout ${TIMEOUT_MIN} min`),TIMEOUT_MIN*60000);
   let size=-1,since=Date.now();const watch=setInterval(()=>{let n=-1;try{n=fs.statSync(lf).size;}catch{}
-    if(n!==size){size=n;since=Date.now();}else if(Date.now()-since>STALL_MIN*60000)kill(`no output for ${STALL_MIN} min`);},15000);
+    if(n!==size){size=n;since=Date.now();}else if(Date.now()-since>stallMin*60000)kill(`no output for ${stallMin} min`);},15000);
   const end=code=>{clearTimeout(timer);clearInterval(watch);try{fs.closeSync(fd);}catch{}if(killed)clearStaleLock(c.pid);res({code:code??-1,killed});};
   c.on('error',()=>end(-1));c.on('exit',code=>end(code));});}
 function quarantine(id,why){const s=path.join(out,'masters',id);if(!fs.existsSync(s))return;const q=path.join(out,'_quarantine',`${id}_${stamp()}`);
@@ -117,7 +120,7 @@ async function keypoints(r,recipe,base,mroot){const id=r.id,lf=path.join(out,'_r
     ?[path.join(ROOT,'tools/vid-library-r2/keypoints-v5r2.mjs'),'--recipe',recipe,'--root',base,'--profile',path.join(ROOT,'tools/v5/profile-v5.json'),'--size',size]
     :[path.join(HERE,'keypoints-move.mjs'),'--root',base,'--id',id,'--anim',r.anim,'--cam',typeof r.cam==='string'?r.cam:[...r.cam.p,...r.cam.t,r.cam.f].join(','),
       '--step',String(r.step),'--hair',r.hair,'--fx',r.fx,...(r.win?['--win',r.win.join(',')]:[]),'--size',size];
-  let x=await run(process.execPath,a,lf);if(!kDone(base,id)){kQuarantine(base,id);x=await run(process.execPath,a,lf);}
+  let x=await run(process.execPath,a,lf,KP_STALL_MIN);if(!kDone(base,id)){kQuarantine(base,id);x=await run(process.execPath,a,lf,KP_STALL_MIN);}
   return kDone(base,id)?'done':'failed:'+x.code;}
 const t0=Date.now();const res={ok:false,head,base:BASE,r3Head:R3_HEAD,renderCommit:RENDER,out,renders:list.map(r=>r.id),done:[],skipped:[],failed:[],rerendered:[],started:now()};
 try{

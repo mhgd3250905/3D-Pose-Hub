@@ -5,7 +5,7 @@
 
 - 分支 `codex/vid-library-r4`，从 `codex/vid-library-r3` @ `fd770ee2` 开出（基准仍是 `codex/r2-v40-publish` `2168c283` = 线上 r2-v40 动作集）。r1–r3 文件一个字节都没改（produce.mjs 预检逐字节比对 `fd770ee2`）。
 - 规格、命名、两层 clips.json、合成、关键点与 r2 相同（`tools/vid-library-r2/README.md`）：720×1440 30fps 上 RGB 下 alpha，V5 日漫平涂 + 描边，光头，hub 片段取母帧 [1, N]，每段 `<clip>.keypoints.json`（髋 / 膝 / 踝 / 肩 / 腕左右逐帧 2D 像素，与成片上半 RGB 同坐标系），index.json 引用。
-- 本批 **14 段 / 14 套母帧**，全部 hub 渲染（需要 Vite）。为给四字错对腾位置删去 `vid-h-hip-gate-q34r`（次要 H 复用）；`vid-h-shoulder-claspchest-side` 因线上 t-standing-clasp-chest-opener 自带 forearmL|forearmR −12.1 mm 负间隙撤出（PLAN 标注）。本批刻意不做：需要撑地手 IK、倒立动画、新道具（桌子 / 手机）的项（见 `PLAN.md` 第 4 节）。
+- 本批 **13 段 / 13 套母帧**，全部 hub 渲染（需要 Vite）。为给四字错对腾位置删去 `vid-h-hip-gate-q34r`（次要 H 复用）；`vid-h-shoulder-claspchest-side` 因线上 t-standing-clasp-chest-opener 自带 forearmL|forearmR −12.1 mm 负间隙撤出（PLAN 标注）；`vid-h-hip-pelviscircle-q34`（线上 n-pelvis-circle 求解重，沙箱关键点两次 6 分钟无输出被看门狗杀，撤出顺延 r5）。本批刻意不做：需要撑地手 IK、倒立动画、新道具（桌子 / 手机）的项（见 `PLAN.md` 第 4 节）。
 
 ## 框架（复用 r2，未改 r2 文件）
 | 文件 | 作用 |

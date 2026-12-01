@@ -9,7 +9,7 @@
 - 表中「r4」= r2 规划时排在 r3、r3 改为只做托马斯后顺延的项。
 - 优先级：P0 29、P1 31、P2 18。来源：复用线上动作只换机位 / 裁切 40，基于线上动作改设定点的错对变体 8，新编 30。
 - r2 做了其中 9 项 = 10 段；原计划的 `vid-h-desk-fig4-q34r` 因线上动作自带穿模撤出，改 P1「需先修动作」。
-- **r4 做了 14 段 / 14 套母帧**（见第 3c 节）：B 坐姿四字错对 1 对（qua EP.03 P0，最高优先），H 练法腕 / 肩 / 髋复用 6 段（其中 3 项为 r4 新入表：腕侧摆、前臂旋转、转胯画圈；另新入表扶椅开髋门因腾位置顺延 r5，入表后清单共 83 项），F 点头 / 指向，C 揉后腰 / 得意叉腰，A/B 低头看手机空手错对 1 对。撤出：`vid-h-shoulder-claspchest-side`（线上 t-standing-clasp-chest-opener 自带 forearmL|forearmR −12.1 mm 负间隙 + 27 个求解警告帧，需先修动作）。
+- **r4 做了 13 段 / 13 套母帧**（见第 3c 节）：B 坐姿四字错对 1 对（qua EP.03 P0，最高优先），H 练法腕 / 肩复用 5 段（其中 3 项为 r4 新入表：腕侧摆、前臂旋转、转胯画圈；另新入表扶椅开髋门因腾位置顺延 r5，入表后清单共 83 项），F 点头 / 指向，C 揉后腰 / 得意叉腰，A/B 低头看手机空手错对 1 对。撤出：`vid-h-shoulder-claspchest-side`（线上 t-standing-clasp-chest-opener 自带 forearmL|forearmR −12.1 mm 负间隙 + 27 个求解警告帧，需先修动作）；`vid-h-hip-pelviscircle-q34`（线上 n-pelvis-circle 求解重，沙箱关键点两次 6 分钟无输出被看门狗杀，撤出顺延 r5）。
 - **r3 做了 D 托马斯三段（1 项 = 12 段）+ B 托马斯错对 2 组（4 段）= 16 段 / 9 套母帧**（见第 3b 节）；本批无撤出项、无穿模项。
 - 排序原则：① qua 点名的 bboy 主线（托马斯三段）最先；② 能用线上动作直接复用的先做（只换机位，质量已过线上验收、成本最低）；③ 错对与常见错误优先于单段练法（科普视频最缺）；④ 需要新道具 / 新手型的往后，等框架补齐。
 
@@ -112,7 +112,7 @@
 | P1 | `vid-h-wrist-extensor-q34r` | 站姿前臂背侧拉伸（腕伸肌） | 复用 h-standing-wrist-extensor-stretch | q34r | — | **r4 本批** |
 | P0 | `vid-h-wrist-deviation-front` | 站姿手腕左右侧摆（热身，r4 新入表） | 复用 h-standing-wrist-deviation | front | — | **r4 本批** |
 | P0 | `vid-h-wrist-forearmrotation-q34r` | 站姿屈肘前臂旋转（热身，r4 新入表） | 复用 h-standing-forearm-rotation | q34r | — | **r4 本批** |
-| P0 | `vid-h-hip-pelviscircle-q34` | 站姿转胯画圈（髋热身，r4 新入表） | 复用 n-pelvis-circle | q34 | — | **r4 本批** |
+| P0 | `vid-h-hip-pelviscircle-q34` | 站姿转胯画圈（髋热身，r4 新入表） | 复用 n-pelvis-circle | q34 | — | r5（r4 撤出：关键点求解超时） |
 | P0 | `vid-h-hip-gate-q34r` | 扶椅站姿开髋门（髋主动活动，r4 新入表） | 复用 h-hip-gate | q34r | 椅 | r5（r4 为四字错对腾位置删去） |
 | P1 | `vid-h-shoulder-crossbody-q34` | 手臂交叉拉肩后侧 | 复用 h-crossbody（配方在 remaining32-r4/groups，先核对格式） | q34 | — | r4 |
 | P1 | `vid-h-chest-wall-q34` | 靠墙单臂胸肌拉伸 | 复用 h-wall-pec | bq34 | 墙 | r4 |
@@ -196,7 +196,7 @@
 | `vid-b-thomas-sagtuck-{wrong,right}-side` | 塌腰缩腿 vs 线上原样，2 圈 | 循环 + 常量设定点 | 5.4 | side |
 | `vid-b-thomas-hipclosed-{wrong,right}-side` | 髋不展 vs 线上原样，2 圈 | 循环 + 常量设定点 | 5.4 | side |
 
-## 3c. 本批 r4（14 段 / 14 套母帧）
+## 3c. 本批 r4（13 段 / 13 套母帧；转胯画圈撤出顺延 r5）
 
 **qua 14:09 追加 P0（EP.03 定稿，最高优先）**：`vid-b-sit-fig4-{wrong,right}-side`（见下表首两行）；为此删去次要 H 复用 `vid-h-hip-gate-q34r`（顺延 r5），`vid-h-shoulder-claspchest-side` 因负间隙撤出。
 
@@ -211,7 +211,7 @@
 | `vid-h-wrist-deviation-front` | 站姿手腕左右侧摆（热身） | 复用 `h-standing-wrist-deviation` | 8 | front |
 | `vid-h-wrist-forearmrotation-q34r` | 站姿屈肘前臂旋转（热身） | 复用 `h-standing-forearm-rotation` | 8 | q34r |
 | `vid-h-shoulder-overhead-triceps-q34r` | 站姿过头手臂后侧拉伸，末端停住 | 复用 `h-overhead-triceps-stretch` | 8 | q34r |
-| `vid-h-hip-pelviscircle-q34` | 站姿转胯画圈（髋热身） | 复用 `n-pelvis-circle` | 8 | q34 |
+| `vid-h-hip-pelviscircle-q34` | 站姿转胯画圈（髋热身） | 复用 `n-pelvis-circle` | 8 | q34（**撤出 → r5**） |
 | `vid-f-nod-q34` | 站立点头两次 | 新编 `vid-f-nod` | 4 | q34 |
 | `vid-f-point-side-q34` | 侧举手掌指向讲解（摊掌） | 新编 `vid-f-point-side` | 6 | q34 |
 | `vid-c-rub-lowback-q34` | 站着揉后腰 | 新编 `vid-c-rub-lowback` | 8 | q34 |
