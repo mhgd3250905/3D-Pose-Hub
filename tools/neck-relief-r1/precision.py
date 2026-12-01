@@ -301,6 +301,12 @@ def metrics(s):
     if 'handTwistL' in m and 'handTwistR' in m: m['handTwistAbsMax'] = max(abs(m['handTwistL']), abs(m['handTwistR']))
     m['handLowL'] = Y.get('handL', 1e9); m['handLowR'] = Y.get('handR', 1e9)
     m['headLowMm'] = Y.get('head', 1e9)   # neck-relief r1 b2: lowest head skin above the floor / mat top (mm)
+    m['torsoLowMm'] = Y.get('torso', 1e9)   # b-boy r1 b3 (t-plyo-pushup): lowest trunk skin above the mat (mm)
+    # b-boy r1 b3 (t-tripod-headstand-prep): world X of the pelvis and the shoulders (mm; the crown is at x = 0, the hands at x = 180)
+    # t-spanish-squat: shin tilt from vertical and thigh angle below horizontal (deg), left leg
+    _sh = sub(J['leftFoot'], J['leftShin']); m['shinFromVertDeg'] = round(deg(math.atan2(math.hypot(_sh[0], _sh[2]), -_sh[1])), 1)
+    _th = sub(J['leftShin'], J['leftThigh']); m['thighBelowHorizDeg'] = round(deg(math.atan2(-_th[1], math.hypot(_th[0], _th[2]))), 1)
+    m['pelvisXmm'] = round(J['pelvis'][0] * 1000, 1); m['shoulderXmm'] = round(J['leftUpperArm'][0] * 500 + J['rightUpperArm'][0] * 500, 1)
     fm = s.get('fm') or {}
     bx = fm.get('box') or {}; wl = fm.get('wall') or {}
     if bx:

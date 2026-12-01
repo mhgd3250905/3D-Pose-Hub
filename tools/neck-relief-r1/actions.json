@@ -1,7 +1,7 @@
 {
  "format": "flare2-moves-plan@1",
  "base": "codex/body-routing b15d716c41d482da2bc3acdb05da403c778d66b2",
- "brief": "颈肩放松备用动作 r1（用户 2026-12-01：脖子和斜方肌/肩胛提肌放松，B-boy 头顶/支撑后颈部抽筋；做 1-5 存进 Pose-Hub 备用，不接入 App，渲染以后统一规划）；b2（同日）：仰卧收下巴抬头、仰卧缓慢转头、俯卧 Y 字抬臂、站姿斜角肌拉伸、四点支撑颈部控制",
+ "brief": "颈肩放松备用动作 r1（用户 2026-12-01：脖子和斜方肌/肩胛提肌放松，B-boy 头顶/支撑后颈部抽筋；做 1-5 存进 Pose-Hub 备用，不接入 App，渲染以后统一规划）；b2（同日）：仰卧收下巴抬头、仰卧缓慢转头、俯卧 Y 字抬臂、站姿斜角肌拉伸、四点支撑颈部控制；b3（同日）：b-boy 专项（三点头倒立预备、西班牙深蹲、爆发推）",
  "status": "backlog-not-in-app",
  "actions": [
   {
@@ -1245,6 +1245,357 @@
    "deps": [
     "drill-anim/lib/neck-relief-floor-r1.mjs"
    ]
+  },
+  {
+   "id": "t-tripod-headstand-prep",
+   "item": "b-boy 专项：三点头倒立预备",
+   "priority": "bboy-r1-b3",
+   "nameZh": "三点头倒立预备",
+   "spec": "drill-anim/specs/t-tripod-headstand-prep.js",
+   "plans": "头倒立/头转基础（徒手，瑜伽垫）：双手撑地与头顶成三角，肘在手腕正上方，脚踩近处，从屈膝把腿推直，髋升到头手三角上方，重量主要在手上，脖子中立",
+   "hands": {
+    "left": "support",
+    "right": "support"
+   },
+   "exerciseMat": true,
+   "camera": {
+    "dir": [
+     0.25,
+     0.2,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftElbow",
+     "rightElbow"
+    ],
+    "pad": 0.12,
+    "k": 0.8,
+    "at": 5.0
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     }
+    ],
+    "allowContact": []
+   },
+   "preview": [
+    6,
+    150,
+    345
+   ],
+   "phases": {
+    "hold": [
+     [
+      3.6,
+      7.8
+     ]
+    ],
+    "out": [
+     [
+      0,
+      0.4
+     ],
+     [
+      11.0,
+      12
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-tripod-headstand-prep.md",
+   "reviewViews": "side:0.1,0.2,1;front:1,0.2,0.1",
+   "reviewFrames": [
+    6,
+    150,
+    345
+   ],
+   "reviewKeys": [
+    [
+     "headLowMm",
+     "headY",
+     "mm"
+    ],
+    [
+     "elbowMin",
+     "elbow",
+     "°"
+    ]
+   ],
+   "deps": []
+  },
+  {
+   "id": "t-spanish-squat",
+   "item": "b-boy 专项：西班牙深蹲",
+   "priority": "bboy-r1-b3",
+   "nameZh": "西班牙深蹲",
+   "spec": "drill-anim/specs/t-spanish-squat.js",
+   "plans": "膝盖保护（弹力带，固定柱）：粗弹力带一端固定在前方，套在两膝后侧，身体后靠拉住弹力带，小腿保持接近竖直，臀部往后往下坐到大腿接近水平，保持",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "exerciseMat": false,
+   "camera": {
+    "dir": [
+     1,
+     0.2,
+     0.55
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee",
+     "leftPalm",
+     "rightPalm"
+    ],
+    "pad": 0.14,
+    "k": 0.85,
+    "at": 4.5
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        10
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        10
+       ]
+      ]
+     }
+    ],
+    "allowContact": []
+   },
+   "preview": [
+    9,
+    135,
+    285
+   ],
+   "phases": {
+    "hold": [
+     [
+      2.8,
+      6.4
+     ]
+    ],
+    "stand": [
+     [
+      0,
+      0.5
+     ],
+     [
+      8.8,
+      10
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-spanish-squat.md",
+   "reviewViews": "side:1,0.15,0.05;front:0.3,0.15,1",
+   "reviewFrames": [
+    9,
+    135,
+    285
+   ],
+   "reviewKeys": [
+    [
+     "kneeMin",
+     "knee",
+     "°"
+    ]
+   ],
+   "deps": []
+  },
+  {
+   "id": "t-plyo-pushup",
+   "item": "b-boy 专项：爆发推（离地俯卧撑）",
+   "priority": "bboy-r1-b3",
+   "nameZh": "爆发推（离地俯卧撑）",
+   "spec": "drill-anim/specs/t-plyo-pushup.js",
+   "plans": "上肢爆发力（徒手，瑜伽垫）：俯卧撑底部用力推，双手短暂离地，屈肘落回缓冲，身体保持一直线",
+   "hands": {
+    "left": "support",
+    "right": "support"
+   },
+   "exerciseMat": true,
+   "camera": {
+    "dir": [
+     -0.55,
+     0.35,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftShoulder",
+     "rightShoulder"
+    ],
+    "pad": 0.22,
+    "k": 0.8,
+    "at": 1.95
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        6
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        6
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "upperArmR|torso",
+     "upperArmL|torso"
+    ]
+   },
+   "preview": [
+    30,
+    54,
+    58,
+    90
+   ],
+   "phases": {
+    "air": [
+     [
+      1.84,
+      2.06
+     ],
+     [
+      4.84,
+      5.06
+     ]
+    ],
+    "plant": [
+     [
+      0,
+      1.6
+     ],
+     [
+      2.35,
+      4.6
+     ],
+     [
+      5.35,
+      6
+     ]
+    ],
+    "bottom": [
+     [
+      1.0,
+      1.05
+     ],
+     [
+      4.0,
+      4.05
+     ]
+    ],
+    "top": [
+     [
+      0.05,
+      0.25
+     ],
+     [
+      3.05,
+      3.25
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-plyo-pushup.md",
+   "reviewViews": "side:0,0.2,1;front:-1,0.25,0.15",
+   "reviewFrames": [
+    30,
+    54,
+    58,
+    90
+   ],
+   "reviewKeys": [
+    [
+     "handLowL",
+     "handY",
+     "mm"
+    ],
+    [
+     "elbowMin",
+     "elbow",
+     "°"
+    ]
+   ],
+   "deps": []
   }
  ]
 }

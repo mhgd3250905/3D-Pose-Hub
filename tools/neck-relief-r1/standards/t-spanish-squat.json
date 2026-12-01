@@ -1,0 +1,78 @@
+{
+ "format": "flare2-moves-standard@1",
+ "id": "t-spanish-squat",
+ "nameZh": "西班牙深蹲",
+ "doc": "tools/neck-relief-r1/standards/t-spanish-squat.md",
+ "phases": {
+  "hold": "后坐保持：大腿接近水平，小腿接近竖直",
+  "stand": "站直"
+ },
+ "series": [
+  "kneeMin",
+  "shinFromVertDeg",
+  "thighBelowHorizDeg"
+ ],
+ "checks": [
+  {
+   "id": "knee_hold",
+   "label": "保持：屈膝角",
+   "metric": "kneeMin",
+   "agg": "mean",
+   "unit": "°",
+   "phase": "hold",
+   "min": 80,
+   "max": 100
+  },
+  {
+   "id": "thigh_level",
+   "label": "保持：大腿接近水平（低于水平角）",
+   "metric": "thighBelowHorizDeg",
+   "agg": "mean",
+   "unit": "°",
+   "phase": "hold",
+   "min": 0,
+   "max": 20
+  },
+  {
+   "id": "shin_upright",
+   "label": "保持：小腿接近竖直（离竖直角）",
+   "metric": "shinFromVertDeg",
+   "agg": "max",
+   "unit": "°",
+   "phase": "hold",
+   "max": 18
+  },
+  {
+   "id": "stand_straight",
+   "label": "站立：腿伸直",
+   "metric": "kneeMin",
+   "agg": "min",
+   "unit": "°",
+   "phase": "stand",
+   "min": 170
+  },
+  {
+   "id": "pins",
+   "label": "双脚不动",
+   "kind": "pins",
+   "unit": "mm",
+   "max": 5
+  },
+  {
+   "id": "self_clip",
+   "label": "不穿模（关节胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "",
+   "min": -5
+  },
+  {
+   "id": "pos_err",
+   "label": "V5 与求解姿态一致",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 2
+  }
+ ]
+}

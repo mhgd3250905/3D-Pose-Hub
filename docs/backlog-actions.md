@@ -5,8 +5,11 @@
 | 批次 | 动作 | 状态 | 入口 |
 |---|---|---|---|
 | 颈肩放松 r1 第 1 批（2026-12-01） | 站姿肩胛提肌拉伸 `t-standing-levator-stretch`、站姿抱头低头 `t-standing-neck-extensor-stretch`、站姿收下巴 `t-standing-chin-tuck`、耸肩-沉肩放松 `t-standing-shrug-release`、颈部等长抗阻 `t-standing-neck-isometric` | spec、配方、文案草稿已完成；沙箱 V5 自检通过；未渲染、未看样 | [tools/neck-relief-r1/README.md](../tools/neck-relief-r1/README.md)、[渲染任务卡](../tools/neck-relief-r1/RENDER-CARD.md) |
+| b-boy 专项 r1 第 3 批（2026-12-01） | 三点头倒立预备 `t-tripod-headstand-prep`、西班牙深蹲 `t-spanish-squat`、爆发推 `t-plyo-pushup` | 同上 | 同上 |
 | 颈肩放松 r1 第 2 批（2026-12-01） | 仰卧收下巴抬头 `t-supine-chin-tuck-head-lift`、仰卧缓慢转头 `t-supine-head-rotation`、俯卧 Y 字抬臂 `t-prone-y-raise`、站姿斜角肌拉伸 `t-standing-scalene-stretch`、四点支撑颈部控制 `t-quadruped-neck-control` | 同上 | 同上 |
 
 颈肩放松这一批的来由：用户跳 breaking，头顶和撑地动作会让颈后持续发力，常在脖子和肩胛骨上角之间抽痛。库里原有的颈部动作只有站姿颈侧拉伸（`t-standing-neck-side-stretch`）和颈-腕-指唤醒（`t-neck-wrist-finger-wakeup`），缺肩胛提肌拉伸、颈后放松和颈前深层肌激活。第 2 批补的是长期效果更好的支撑力量（颈前深层肌耐力、下斜方肌）、现有拉伸拉不到的斜角肌，以及刚抽过筋时可以做的不承重活动。
+
+第 3 批针对 breaking 本身：三点头倒立预备是头转和头部定格的基础（重量放在手上，脖子不扛），和颈部系列配套；西班牙深蹲保护地板动作和跪地落地常伤的膝前侧；爆发推是风车、1990 起手的推力。
 
 建议组合（草稿，待用户定）：练前 颈-腕-指唤醒 → 站姿收下巴 → 颈部等长抗阻 → 四点支撑颈部控制；练后 耸肩-沉肩 → 肩胛提肌拉伸 → 颈侧拉伸 → 斜角肌拉伸 → 抱头低头；每周 2–3 次 仰卧收下巴抬头、俯卧 Y 字抬臂（可配库里已有的 `t-prone-t-w`）；刚抽过筋 仰卧缓慢转头。
