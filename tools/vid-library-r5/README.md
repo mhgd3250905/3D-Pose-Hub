@@ -1,7 +1,7 @@
 # 视频素材库 r5（vid-library-r5）——世界最伟大拉伸
 
 第五批先做一个标杆动作：**世界最伟大拉伸（World's Greatest Stretch，右腿在前）**，`vid-c-worlds-greatest-stretch`，斜前 3/4（q34）+ 正侧面（side）两机位，带瑜伽垫，光头 V5 平涂同库（hark-qua 需求；开哥 2026-12-01 10:06 / 11:12 授权 hark-sk 负责素材库）。
-**只在 Pose-Hub 本地建档，不进线上 pack、不改任何训练动作 / 配方 / 成片 / 共用代码。** 本批只出了沙箱关键姿态样帧和自检；**还没有渲染机卡、没出整段**。合并 main、tag、发 pack、切指针仍先问开哥。
+**只在 Pose-Hub 本地建档，不进线上 pack、不改任何训练动作 / 配方 / 成片 / 共用代码。** v8 样帧已交 qua；v9 备好渲染机 `produce.mjs` + 卡片（未派、未出整段）。合并 main、tag、发 pack、切指针仍先问开哥。
 
 - 分支 `codex/vid-library-r5-wgs`，从 `codex/vid-library-r4` @ `6a22e620` 开出；r1–r4 文件一个字节没改。
 - 规格、命名、两层 clips.json 与 r2–r4 相同（720×1440 30fps 上 RGB 下 alpha，V5 日漫平涂 + 描边，光头；hub 片段取母帧 [1, N]）。本动作 12 秒 = 360 帧一整节，`loop: true`，第 360 帧 = 第 0 帧。
@@ -28,11 +28,19 @@
 |---|---|
 | `clips.json` | r5 的 render + clip 定义（`vr5-wgs-q34` / `vr5-wgs-side` 两个 render，同一 spec；clip `vid-c-worlds-greatest-stretch-q34` / `-side`，`loop: true`，`keyPoses` 关键帧） |
 | `gen-recipes.py [--check]` | r4 同名脚本的拷贝（r5 路径 + r5 spec 依赖）→ `catalog/production/vid-library-r5/recipes/`（配方骨架借 `flare-warmup-r4/t-high-plank-back-kick`：瑜伽垫、V5 原生手） |
-| `check-wgs.mjs` | `tools/flare2-moves-r3/check.mjs` 的拷贝，只多一项逐帧 `contact`（手掌分掌根 / 掌指关节 / 手指三段的离地高度与 4 mm 内顶点数，脚的贴地范围） |
+| `check-wgs.mjs` | `tools/flare2-moves-r3/check.mjs` 的拷贝，多两项逐帧量测：`contact`（手掌分掌根 / 掌指关节 / 手指三段的离地高度与 4 mm 内顶点数，脚的贴地范围）与 v9 的 `headNeck`（头相对胸椎屈伸、颈线、贴棍测试、视线落点、头↔上臂 / 前臂最小间隙、头相对手臂平面） |
 | `selfcheck-wgs.py` | 由 check-wgs 输出算本动作的自检数值（手脚离地、腕在肩下、腕背伸角、前小腿竖直度、后腿直线度、躯干角、P4 胸椎相对骨盆旋转 / 两臂共线 / 骨盆侧翻、P5 前膝与躯干角、胶囊自穿模、撑地点漂移） |
 | `SELFCHECK-R5.md` / `selfcheck-r5.json` | 沙箱自检结果（文字表 / selfcheck-wgs.py 原始输出） |
 
 机位（r5 地面动作沿用 serratus-A 坐标：人物头朝 −X、俯身、左手 +Z，所以向量与站姿约定不同）：q34 = `[-0.62, 0.38, -0.69]`（人物右前方 45°、略俯，P4 胸口朝右打开时正对镜头），side = `[0, 0.1, -1]`（人物右侧正侧）。两机位都 `fitTimeline`（整节固定构图，含 P4 举手）。
 
-## 还没做
-- 渲染机卡与整段出片：将来需要一个 r5 版 `produce.mjs`（r4 的拷贝改 r5 路径，加 r1–r4 文件不变预检），本批未写、未派。
+## 渲染机出整段（已备，未派）
+- `produce.mjs`：r4 同名脚本的拷贝，只改 r5 路径 / 批次（`clips.json` 两条 `vid-c-worlds-greatest-stretch-q34` / `-side`，720×1440 30fps 上 RGB 下 Alpha，360 帧可循环，带瑜伽垫，光头 V5，带关键点，写 `clips/index.json`），预检多一条「r1–r4 素材库文件与 `6a22e62` 逐字节一致」，交付只写 `qa/vid-library-r1` 的 `deliver/r5/`（只加不删），回报里每段带帧数与 sha256。看门狗同 r4：母帧 6 分钟无输出 / 25 分钟上限，关键点 25 分钟。
+- 卡片 `cards/wgs-<RENDER>.md`（r4 卡格式）。
+- **P5 头颈未定稿**（v9 两次修改未同时满足三条要求，见 `SELFCHECK-R5.md`「v9」节）：当前 spec 与卡片渲染的是 v8 头颈。若 qua / 开哥选了新的 P5 头，只改 spec 里 `HEAD` 第 5 项，重跑 `gen-recipes.py`，提交后重固定 `RENDER`、重生成卡片。
+
+## 文件（v9 新增）
+| 文件 | 作用 |
+|---|---|
+| `produce.mjs` | 渲染机整段（见上） |
+| `cards/wgs-<RENDER>.md` | 渲染机任务卡 |
