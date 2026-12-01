@@ -1,0 +1,91 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "vr5-wgs-side",
+  "nameZh": "宽分腿平板直腿上抬（素材库 vr5-wgs-side）",
+  "spec": "drill-anim/specs/vid-c-worlds-greatest-stretch.js",
+  "specSha256Lf": "c08db58c40590edd75df370bafaaf8fab29b38a223033877d5e8f4602c85bb17",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "tools/flare2-moves-r3/v5/v5r2-ext.js": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0,
+      0.1,
+      -1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder",
+      "rightWrist",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 7.0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "flare-warmup-r4-draft",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview); V5 720p sample render pending on the render machine."
+  },
+  "source": {
+    "brief": "Flare 练前热身 r4 2026-11-27（开哥 22:00 确认，只到样片）练前热身 r4 #2：宽分腿高平板直腿上抬（新 id；开哥 2026-11-27 23:43 改宽分腿、往上抬）",
+    "plans": "俯卧撑顶端姿势保持（双臂伸直，不做俯卧撑），手指张开推地、沉肩、上背微拱（肩胛前推），双手一直撑地。下半身双腿先大幅张开（宽分腿平板，每条腿外展约 40°，双脚明显宽于肩，脚尖点地、脚随腿朝外），一条腿在这个张开的位置上膝伸直、绷脚背，直腿朝天花板方向往上抬（髋后伸），抬到比臀部稍高，顶点停约 0.5 秒，控制放回；左右交替。不塌腰不撅臀。每侧 6–8 次（草稿写 8）。（开哥 23:43：原版窄站距往后上方踢不对）"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "vidDepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "tools/flare2-moves-r3/v5/v5r2-ext.js": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6"
+  },
+  "vid": {
+    "library": "vid-library-r5",
+    "render": "vr5-wgs-side",
+    "baseRecipe": "catalog/production/flare-warmup-r4/recipes/t-high-plank-back-kick.json",
+    "baseRecipeSha256Lf": "4e247fadeb8cd521f1158276c537e634c4be5e13f732476e56d357895a0217a0",
+    "why": "新编 vid-c-worlds-greatest-stretch（世界最伟大拉伸，右腿在前，12 秒一整节：高平板→深弓步→沉肘→转体指天→后坐→弓步→平板）；q34 与 side 同一 spec，两机位逐帧一致；配方骨架借 t-high-plank-back-kick（瑜伽垫、V5 原生手）"
+  }
+}
