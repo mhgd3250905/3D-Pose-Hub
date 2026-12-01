@@ -2518,6 +2518,212 @@
    "deps": [
     "drill-anim/lib/foam-roller-r1.mjs"
    ]
+  },
+  {
+   "id": "t-roll-glutes",
+   "item": "泡沫轴：臀部",
+   "priority": "foam-roller-r1",
+   "nameZh": "泡沫轴滚压臀部",
+   "spec": "drill-anim/specs/t-roll-glutes.js",
+   "plans": "泡沫轴放松（瑜伽垫）：坐在横放的泡沫轴上，双手在身后撑地，一侧脚踝搭在另一侧膝盖上方成 4 字，身体往搭腿一侧倾，从臀部上方滚到坐骨上方",
+   "hands": {
+    "left": "support",
+    "right": "support"
+   },
+   "exerciseMat": true,
+   "camera": {
+    "dir": [
+     0.35,
+     0.35,
+     -1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee"
+    ],
+    "pad": 0.12,
+    "k": 0.8,
+    "at": 3.0
+   },
+   "checks": {
+    "pins": [],
+    "allowContact": [
+     "footL|shinR",
+     "footL|thighR",
+     "shinL|thighR"
+    ]
+   },
+   "gap": "shinL:thighR:up",
+   "preview": [
+    6,
+    90,
+    180
+   ],
+   "phases": {
+    "low": [
+     [
+      0,
+      0.4
+     ],
+     [
+      5.6,
+      6.4
+     ]
+    ],
+    "high": [
+     [
+      3.0,
+      3.4
+     ],
+     [
+      9.0,
+      9.4
+     ]
+    ],
+    "all": [
+     [
+      0,
+      12
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-roll-glutes.md",
+   "reviewViews": "side:0.35,0.35,-1;front:1,0.3,0.1",
+   "reviewFrames": [
+    6,
+    90,
+    180
+   ],
+   "reviewKeys": [
+    [
+     "rollerSeatMin",
+     "seat",
+     "mm"
+    ]
+   ],
+   "deps": [
+    "drill-anim/lib/foam-roller-r1.mjs",
+    "drill-anim/lib/foam-roller-place-r1.mjs"
+   ]
+  },
+  {
+   "id": "t-roll-adductors",
+   "item": "泡沫轴：大腿内侧",
+   "priority": "foam-roller-r1",
+   "nameZh": "泡沫轴滚压大腿内侧",
+   "spec": "drill-anim/specs/t-roll-adductors.js",
+   "plans": "泡沫轴放松（瑜伽垫）：俯卧前臂撑，泡沫轴纵放在身体一侧，同侧腿屈膝外展成蛙式、大腿内侧搭在轴上，另一条腿伸直贴垫，髋左右平移，从膝盖内侧上方滚到离腹股沟一掌宽",
+   "hands": {
+    "left": "support",
+    "right": "support"
+   },
+   "exerciseMat": true,
+   "camera": {
+    "dir": [
+     0.55,
+     0.9,
+     -0.75
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftElbow",
+     "rightElbow",
+     "rightKnee"
+    ],
+    "pad": 0.12,
+    "k": 0.8,
+    "at": 3.0
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "upperArmL|torso",
+     "upperArmR|torso"
+    ]
+   },
+   "preview": [
+    6,
+    90,
+    180
+   ],
+   "phases": {
+    "groin": [
+     [
+      0,
+      0.4
+     ],
+     [
+      5.6,
+      6.4
+     ]
+    ],
+    "knee": [
+     [
+      3.0,
+      3.4
+     ],
+     [
+      9.0,
+      9.4
+     ]
+    ],
+    "all": [
+     [
+      0,
+      12
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-roll-adductors.md",
+   "reviewViews": "main:0.55,0.9,-0.75;top:0.05,1,-0.2",
+   "reviewFrames": [
+    6,
+    90,
+    180
+   ],
+   "reviewKeys": [
+    [
+     "roller_thighR",
+     "thighR",
+     "mm"
+    ]
+   ],
+   "deps": [
+    "drill-anim/lib/foam-roller-r1.mjs",
+    "drill-anim/lib/foam-roller-place-r1.mjs"
+   ]
   }
  ]
 }

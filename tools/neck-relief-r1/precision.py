@@ -308,6 +308,12 @@ def metrics(s):
     m['rollerOtherMin'] = min([v for r, v in (s.get('prop') or {}).items() if not r.startswith('thigh')] or [1e9])
     m['feetLowMm'] = min(Y.get('footL', 1e9), Y.get('footR', 1e9))
     m['rollerNonTorsoMin'] = min([v for r, v in (s.get('prop') or {}).items() if r != 'torso'] or [1e9])
+    # foam roller r1 (t-roll-glutes, 2026-12-02): seat on the roller = lowest of trunk / thighs to the roller surface; both hands on the mat
+    m['rollerSeatMin'] = min([v for r, v in (s.get('prop') or {}).items() if r in ('torso', 'thighL', 'thighR')] or [1e9])
+    m['handLowMin'] = min(Y.get('handL', 1e9), Y.get('handR', 1e9))
+    # foam roller r1 (t-roll-adductors, 2026-12-02): sideways slide of the pelvis; lowest forearm skin above the floor
+    m['pelvisZmm'] = round(J['pelvis'][2] * 1000, 1)
+    m['forearmLowMm'] = min(Y.get('forearmL', 1e9), Y.get('forearmR', 1e9))
     m['pelvisYmm'] = round(J['pelvis'][1] * 1000, 1)
     # face direction above the horizontal (deg; + = looking up, - = looking down), world frame
     _fd = qrot(Q['head'], [0, 0, 1]); m['faceUpDeg'] = round(deg(math.atan2(_fd[1], math.hypot(_fd[0], _fd[2]))), 1)
