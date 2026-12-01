@@ -20,7 +20,8 @@ for (const id of ids) {
   const definition = readJson('catalog/production/v3-text/' + id + '.json');
   const { default: spec } = await import(pathToFileURL(path.join(repo, recipe.spec)));
   const signature = sha(recipe.spec);
-  assert.equal(spec.id, id);
+  assert.ok(spec.id === id || spec.id === path.basename(recipe.spec, '.js') && spec.id.startsWith(id + '-r'), id + ': spec revision');
+  assert.ok(definition.sources.includes(recipe.spec), id + ': coaching text must cite the selected spec');
   assert.equal(recipe.id, id);
   assert.equal(definition.id, id);
   assert.equal(definition.name.zh, recipe.nameZh);

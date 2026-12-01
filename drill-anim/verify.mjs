@@ -92,6 +92,7 @@ for (const [file, expected] of Object.entries({
 for (const [file, expected] of Object.entries({
   '_floor-pushup-r1.mjs': '7635ecc61f85b4b191df790fd1a30108108327e864efb00219b90d45ac032a1d',
   '_pushup-advanced-r1.mjs': 'd68f6ca9f9bbd794aa7b0adaf975bc88d88937fab2e9381d5fa2fd5f4ce3c1ab',
+  '_pushup-supported-leg-r2.mjs': 'f76e82c02494c250cea80f657d45c06c64033b9ccdef5651fdff0a501b4d0d17',
 })) assert.equal(textHash(path.join(root, 'specs', file)), expected, `Push-up helper changed: ${file}`);
 // Shared helpers of the HipLab media-fix r2 revisions (PR #121); their importers are hashed above.
 for (const [file, expected] of Object.entries({
