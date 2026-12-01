@@ -1,0 +1,691 @@
+{
+ "format": "pose-hub-vid-index@1",
+ "library": "vid-library-r3",
+ "commit": "8708775496b847a4621454f9221d559a35bc7e5a",
+ "spec": {
+  "video": "720x1440 30fps H.264 yuv420p；上半 720x720 = RGB（直通色，未预乘），下半 720x720 = alpha 灰度（白=不透明）；透明底，无背景",
+  "loop": "循环段 4-8 秒首尾无缝；r3 起有衔接段（loop=false）：托马斯 准备 → 发力 → 定格 三段按同一机位 / 同一裁切首尾相接（准备末帧的下一帧 = 发力首帧，发力末帧的下一帧 = 定格首帧，定格末帧 = 准备首帧），可单独用也可连成一条；index.json 的 loop / next 字段标明",
+  "look": "V5 日漫平涂 + 粗描边（coach-v3r3-wristfix + toon r6），光头无特效（托马斯同 r1 vid-d-thomas-loop：关火焰拖尾 / 星点 / 撑地圈，只留硬边地面投影）",
+  "cameras": {
+   "q34": "斜前 3/4：机位方向 [0.7, 0.2, 0.7]（人物正面 +Z、左手 +X；从人物左前方 45°、略俯）",
+   "side": "正侧：[1, 0.1, 0]（从人物左侧）或 [-1, 0.1, 0]（右侧，道具在左侧时）",
+   "front": "正前：[0, 0.12, 1]",
+   "top": "俯视（只给托马斯/风车轨迹，r1 未出）",
+   "q34r": "右前 3/4：[-0.7, 0.2, 0.7]（q34 的镜像，动作朝右转 / 右侧做时用）",
+   "bq34": "后斜 3/4：沿用线上机位（如门框胸肌拉伸 [0.8, 0.3, -1]，门框在身前，只能从背后斜看）"
+  },
+  "keypoints": "<clip-id>.keypoints.json：髋/膝/踝/肩/腕（左右）逐帧 2D 像素坐标，与成片上半 RGB 同坐标系（r2 起）"
+ },
+ "clips": [
+  {
+   "id": "vid-d-thomas-prep-q34",
+   "file": "vid-d-thomas-prep-q34.mp4",
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "seconds": 2.867,
+   "frames": 86,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": false,
+   "next": "vid-d-thomas-drive-q34",
+   "camera": "q34",
+   "cameraZh": "斜前3/4（左前）",
+   "slow": false,
+   "commit": "8708775496b847a4621454f9221d559a35bc7e5a",
+   "note": "托马斯准备：分腿撑地站定（双手撑地、双腿伸直分开、脚掌踩地）→ 甩腿起势进圈，接发力段（App 默认速度 = r1 托马斯循环同速）",
+   "source": {
+    "render": "vr3-thomas-prep-q34",
+    "kind": "move",
+    "anim": "tools/vid-library-r3/anim/thomas-prep.json",
+    "step": 1,
+    "masterFrames": [
+     0,
+     172
+    ],
+    "every": 2,
+    "repeat": 1
+   },
+   "keypoints": "vid-d-thomas-prep-q34.keypoints.json",
+   "sha256": "ce5465f70b7972e01aea0edf984bddf94c8d8d4cf19dc3a2eec584d1175e83c8",
+   "reviewed": false
+  },
+  {
+   "id": "vid-d-thomas-prep-q34-slow",
+   "file": "vid-d-thomas-prep-q34-slow.mp4",
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "seconds": 5.733,
+   "frames": 172,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": false,
+   "next": "vid-d-thomas-drive-q34-slow",
+   "camera": "q34",
+   "cameraZh": "斜前3/4（左前）",
+   "slow": true,
+   "commit": "8708775496b847a4621454f9221d559a35bc7e5a",
+   "note": "托马斯准备：分腿撑地站定（双手撑地、双腿伸直分开、脚掌踩地）→ 甩腿起势进圈，接发力段（慢放 0.5 倍）",
+   "source": {
+    "render": "vr3-thomas-prep-q34",
+    "kind": "move",
+    "anim": "tools/vid-library-r3/anim/thomas-prep.json",
+    "step": 1,
+    "masterFrames": [
+     0,
+     172
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-d-thomas-prep-q34-slow.keypoints.json",
+   "sha256": "ae951ab2ebb56df85e1330583a8d33d5e413abbd7867516dddd6da4cef7bb21c",
+   "reviewed": false
+  },
+  {
+   "id": "vid-d-thomas-drive-q34",
+   "file": "vid-d-thomas-drive-q34.mp4",
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "seconds": 3.967,
+   "frames": 119,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": false,
+   "next": "vid-d-thomas-hold-q34",
+   "camera": "q34",
+   "cameraZh": "斜前3/4（左前）",
+   "slow": false,
+   "commit": "8708775496b847a4621454f9221d559a35bc7e5a",
+   "note": "托马斯发力：从右手单撑（换手帧 41）起整圈 + 半圈到腿张开最大前（循环 41→161→0→116），接定格段（App 默认速度 = r1 托马斯循环同速）",
+   "source": {
+    "render": "vr3-thomas-drive-q34",
+    "kind": "move",
+    "anim": "tools/vid-library-r3/anim/thomas-drive.json",
+    "step": 1,
+    "masterFrames": [
+     0,
+     238
+    ],
+    "every": 2,
+    "repeat": 1
+   },
+   "keypoints": "vid-d-thomas-drive-q34.keypoints.json",
+   "sha256": "66bf2181a6f0d31b63aa5a5a439e9f9d332688f6e85b7b3ec1ae74f70e937a2a",
+   "reviewed": false
+  },
+  {
+   "id": "vid-d-thomas-drive-q34-slow",
+   "file": "vid-d-thomas-drive-q34-slow.mp4",
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "seconds": 7.933,
+   "frames": 238,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": false,
+   "next": "vid-d-thomas-hold-q34-slow",
+   "camera": "q34",
+   "cameraZh": "斜前3/4（左前）",
+   "slow": true,
+   "commit": "8708775496b847a4621454f9221d559a35bc7e5a",
+   "note": "托马斯发力：从右手单撑（换手帧 41）起整圈 + 半圈到腿张开最大前（循环 41→161→0→116），接定格段（慢放 0.5 倍）",
+   "source": {
+    "render": "vr3-thomas-drive-q34",
+    "kind": "move",
+    "anim": "tools/vid-library-r3/anim/thomas-drive.json",
+    "step": 1,
+    "masterFrames": [
+     0,
+     238
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-d-thomas-drive-q34-slow.keypoints.json",
+   "sha256": "2e131abce7100102d5d195990e410b0272cba62e1e8943736ad8a090a70c0200",
+   "reviewed": false
+  },
+  {
+   "id": "vid-d-thomas-hold-q34",
+   "file": "vid-d-thomas-hold-q34.mp4",
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "seconds": 4.0,
+   "frames": 120,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": false,
+   "next": "vid-d-thomas-prep-q34",
+   "camera": "q34",
+   "cameraZh": "斜前3/4（左前）",
+   "slow": false,
+   "commit": "8708775496b847a4621454f9221d559a35bc7e5a",
+   "note": "托马斯定格：从循环 117 减速收圈，停在双手撑地，双腿落回分腿撑地站姿并定住；末帧 = 准备段首帧（App 默认速度 = r1 托马斯循环同速）",
+   "source": {
+    "render": "vr3-thomas-hold-q34",
+    "kind": "move",
+    "anim": "tools/vid-library-r3/anim/thomas-hold.json",
+    "step": 1,
+    "masterFrames": [
+     0,
+     240
+    ],
+    "every": 2,
+    "repeat": 1
+   },
+   "keypoints": "vid-d-thomas-hold-q34.keypoints.json",
+   "sha256": "5124757ae81f3d29dc99021dc33c11605e158ba24c0d125206309d1dc41a275a",
+   "reviewed": false
+  },
+  {
+   "id": "vid-d-thomas-hold-q34-slow",
+   "file": "vid-d-thomas-hold-q34-slow.mp4",
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "seconds": 8.0,
+   "frames": 240,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": false,
+   "next": "vid-d-thomas-prep-q34-slow",
+   "camera": "q34",
+   "cameraZh": "斜前3/4（左前）",
+   "slow": true,
+   "commit": "8708775496b847a4621454f9221d559a35bc7e5a",
+   "note": "托马斯定格：从循环 117 减速收圈，停在双手撑地，双腿落回分腿撑地站姿并定住；末帧 = 准备段首帧（慢放 0.5 倍）",
+   "source": {
+    "render": "vr3-thomas-hold-q34",
+    "kind": "move",
+    "anim": "tools/vid-library-r3/anim/thomas-hold.json",
+    "step": 1,
+    "masterFrames": [
+     0,
+     240
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-d-thomas-hold-q34-slow.keypoints.json",
+   "sha256": "5afa797bed583e1493d01309e974649c67f5d2d3b185d14d44559517959047fe",
+   "reviewed": false
+  },
+  {
+   "id": "vid-d-thomas-prep-side",
+   "file": "vid-d-thomas-prep-side.mp4",
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "seconds": 2.867,
+   "frames": 86,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": false,
+   "next": "vid-d-thomas-drive-side",
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": false,
+   "commit": "8708775496b847a4621454f9221d559a35bc7e5a",
+   "note": "托马斯准备：分腿撑地站定（双手撑地、双腿伸直分开、脚掌踩地）→ 甩腿起势进圈，接发力段（App 默认速度 = r1 托马斯循环同速）",
+   "source": {
+    "render": "vr3-thomas-prep-side",
+    "kind": "move",
+    "anim": "tools/vid-library-r3/anim/thomas-prep.json",
+    "step": 1,
+    "masterFrames": [
+     0,
+     172
+    ],
+    "every": 2,
+    "repeat": 1
+   },
+   "keypoints": "vid-d-thomas-prep-side.keypoints.json",
+   "sha256": "7099fa3bac1e2051dd465cf4946382b243dac0f11a5051ba0fa9b69a4ec2c2cd",
+   "reviewed": false
+  },
+  {
+   "id": "vid-d-thomas-prep-side-slow",
+   "file": "vid-d-thomas-prep-side-slow.mp4",
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "seconds": 5.733,
+   "frames": 172,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": false,
+   "next": "vid-d-thomas-drive-side-slow",
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": true,
+   "commit": "8708775496b847a4621454f9221d559a35bc7e5a",
+   "note": "托马斯准备：分腿撑地站定（双手撑地、双腿伸直分开、脚掌踩地）→ 甩腿起势进圈，接发力段（慢放 0.5 倍）",
+   "source": {
+    "render": "vr3-thomas-prep-side",
+    "kind": "move",
+    "anim": "tools/vid-library-r3/anim/thomas-prep.json",
+    "step": 1,
+    "masterFrames": [
+     0,
+     172
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-d-thomas-prep-side-slow.keypoints.json",
+   "sha256": "6ce4d213f1134f0a155c09d9d636016a7c0672d1a2cbfb777cd3f7af15e00a1f",
+   "reviewed": false
+  },
+  {
+   "id": "vid-d-thomas-drive-side",
+   "file": "vid-d-thomas-drive-side.mp4",
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "seconds": 3.967,
+   "frames": 119,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": false,
+   "next": "vid-d-thomas-hold-side",
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": false,
+   "commit": "8708775496b847a4621454f9221d559a35bc7e5a",
+   "note": "托马斯发力：从右手单撑（换手帧 41）起整圈 + 半圈到腿张开最大前（循环 41→161→0→116），接定格段（App 默认速度 = r1 托马斯循环同速）",
+   "source": {
+    "render": "vr3-thomas-drive-side",
+    "kind": "move",
+    "anim": "tools/vid-library-r3/anim/thomas-drive.json",
+    "step": 1,
+    "masterFrames": [
+     0,
+     238
+    ],
+    "every": 2,
+    "repeat": 1
+   },
+   "keypoints": "vid-d-thomas-drive-side.keypoints.json",
+   "sha256": "a271c82d4997cae7d91c7ecd187db01c6e34c3ba8f4b2a83af3652ab92f037cd",
+   "reviewed": false
+  },
+  {
+   "id": "vid-d-thomas-drive-side-slow",
+   "file": "vid-d-thomas-drive-side-slow.mp4",
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "seconds": 7.933,
+   "frames": 238,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": false,
+   "next": "vid-d-thomas-hold-side-slow",
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": true,
+   "commit": "8708775496b847a4621454f9221d559a35bc7e5a",
+   "note": "托马斯发力：从右手单撑（换手帧 41）起整圈 + 半圈到腿张开最大前（循环 41→161→0→116），接定格段（慢放 0.5 倍）",
+   "source": {
+    "render": "vr3-thomas-drive-side",
+    "kind": "move",
+    "anim": "tools/vid-library-r3/anim/thomas-drive.json",
+    "step": 1,
+    "masterFrames": [
+     0,
+     238
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-d-thomas-drive-side-slow.keypoints.json",
+   "sha256": "c1f0bd12d35538ab23dc736f986511c09d9ee3f6838bf80705be3332666374d8",
+   "reviewed": false
+  },
+  {
+   "id": "vid-d-thomas-hold-side",
+   "file": "vid-d-thomas-hold-side.mp4",
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "seconds": 4.0,
+   "frames": 120,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": false,
+   "next": "vid-d-thomas-prep-side",
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": false,
+   "commit": "8708775496b847a4621454f9221d559a35bc7e5a",
+   "note": "托马斯定格：从循环 117 减速收圈，停在双手撑地，双腿落回分腿撑地站姿并定住；末帧 = 准备段首帧（App 默认速度 = r1 托马斯循环同速）",
+   "source": {
+    "render": "vr3-thomas-hold-side",
+    "kind": "move",
+    "anim": "tools/vid-library-r3/anim/thomas-hold.json",
+    "step": 1,
+    "masterFrames": [
+     0,
+     240
+    ],
+    "every": 2,
+    "repeat": 1
+   },
+   "keypoints": "vid-d-thomas-hold-side.keypoints.json",
+   "sha256": "05d893b0534a5d47d8eac60d3d1c279ddb0daa181ca641db7f7f94a38cd13706",
+   "reviewed": false
+  },
+  {
+   "id": "vid-d-thomas-hold-side-slow",
+   "file": "vid-d-thomas-hold-side-slow.mp4",
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "seconds": 8.0,
+   "frames": 240,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": false,
+   "next": "vid-d-thomas-prep-side-slow",
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": true,
+   "commit": "8708775496b847a4621454f9221d559a35bc7e5a",
+   "note": "托马斯定格：从循环 117 减速收圈，停在双手撑地，双腿落回分腿撑地站姿并定住；末帧 = 准备段首帧（慢放 0.5 倍）",
+   "source": {
+    "render": "vr3-thomas-hold-side",
+    "kind": "move",
+    "anim": "tools/vid-library-r3/anim/thomas-hold.json",
+    "step": 1,
+    "masterFrames": [
+     0,
+     240
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-d-thomas-hold-side-slow.keypoints.json",
+   "sha256": "1ad2d169b08aa9ba3d696ad7701ce86d10c13c71d92ec05cf41ddf799c1ca4e4",
+   "reviewed": false
+  },
+  {
+   "id": "vid-b-thomas-sagtuck-wrong-side",
+   "file": "vid-b-thomas-sagtuck-wrong-side.mp4",
+   "category": "B",
+   "technique": "thomas",
+   "parts": [
+    "髋",
+    "核心",
+    "膝"
+   ],
+   "seconds": 5.4,
+   "frames": 162,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": false,
+   "pair": "vid-b-thomas-sagtuck",
+   "half": "wrong",
+   "commit": "8708775496b847a4621454f9221d559a35bc7e5a",
+   "note": "错：托马斯塌腰缩腿——髋往下塌、膝弯着收腿，腿扫得低、圈画不圆（2 圈 / 5.4 秒）",
+   "source": {
+    "render": "vr3-thomas-sagtuck-side",
+    "kind": "move",
+    "anim": "tools/vid-library-r3/anim/thomas-sagtuck.json",
+    "step": 1,
+    "masterFrames": [
+     0,
+     162
+    ],
+    "every": 2,
+    "repeat": 2
+   },
+   "keypoints": "vid-b-thomas-sagtuck-wrong-side.keypoints.json",
+   "sha256": "880dee30acc087caa00aca2037af82eed873782c37a7db38d59468d84e722f5f",
+   "reviewed": false
+  },
+  {
+   "id": "vid-b-thomas-sagtuck-right-side",
+   "file": "vid-b-thomas-sagtuck-right-side.mp4",
+   "category": "B",
+   "technique": "thomas",
+   "parts": [
+    "髋",
+    "核心",
+    "膝"
+   ],
+   "seconds": 5.4,
+   "frames": 162,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": false,
+   "pair": "vid-b-thomas-sagtuck",
+   "half": "right",
+   "commit": "8708775496b847a4621454f9221d559a35bc7e5a",
+   "note": "对：髋顶住、双腿伸直，整圈腿在髋的高度以上画大圈（= 线上托马斯，2 圈 / 5.4 秒）",
+   "source": {
+    "render": "vr3-thomas-loop-side",
+    "kind": "move",
+    "anim": "tools/v5/runtime/anim/flare-arm8legs-v3r3.json",
+    "step": 1,
+    "masterFrames": [
+     0,
+     162
+    ],
+    "every": 2,
+    "repeat": 2
+   },
+   "keypoints": "vid-b-thomas-sagtuck-right-side.keypoints.json",
+   "sha256": "8cfd9fa809fd6a0ffd36d2a0e855f16eabfe2328fafa1c35ff2c7e54b29e2baf",
+   "reviewed": false
+  },
+  {
+   "id": "vid-b-thomas-hipclosed-wrong-side",
+   "file": "vid-b-thomas-hipclosed-wrong-side.mp4",
+   "category": "B",
+   "technique": "thomas",
+   "parts": [
+    "髋",
+    "内收肌"
+   ],
+   "seconds": 5.4,
+   "frames": 162,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": false,
+   "pair": "vid-b-thomas-hipclosed",
+   "half": "wrong",
+   "commit": "8708775496b847a4621454f9221d559a35bc7e5a",
+   "note": "错：托马斯髋不展——两腿夹着打不开，圈小、甩不起来（2 圈 / 5.4 秒）",
+   "source": {
+    "render": "vr3-thomas-hipclosed-side",
+    "kind": "move",
+    "anim": "tools/vid-library-r3/anim/thomas-hipclosed.json",
+    "step": 1,
+    "masterFrames": [
+     0,
+     162
+    ],
+    "every": 2,
+    "repeat": 2
+   },
+   "keypoints": "vid-b-thomas-hipclosed-wrong-side.keypoints.json",
+   "sha256": "6c89ebfd1ff0893ba47dda0ca04b161b06ef79184a09a8e145a2769e3c573cc9",
+   "reviewed": false
+  },
+  {
+   "id": "vid-b-thomas-hipclosed-right-side",
+   "file": "vid-b-thomas-hipclosed-right-side.mp4",
+   "category": "B",
+   "technique": "thomas",
+   "parts": [
+    "髋",
+    "内收肌"
+   ],
+   "seconds": 5.4,
+   "frames": 162,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": false,
+   "pair": "vid-b-thomas-hipclosed",
+   "half": "right",
+   "commit": "8708775496b847a4621454f9221d559a35bc7e5a",
+   "note": "对：髋打开、两腿分到最大（= 线上托马斯，2 圈 / 5.4 秒）",
+   "source": {
+    "render": "vr3-thomas-loop-side",
+    "kind": "move",
+    "anim": "tools/v5/runtime/anim/flare-arm8legs-v3r3.json",
+    "step": 1,
+    "masterFrames": [
+     0,
+     162
+    ],
+    "every": 2,
+    "repeat": 2
+   },
+   "keypoints": "vid-b-thomas-hipclosed-right-side.keypoints.json",
+   "sha256": "8cfd9fa809fd6a0ffd36d2a0e855f16eabfe2328fafa1c35ff2c7e54b29e2baf",
+   "reviewed": false
+  }
+ ]
+}
