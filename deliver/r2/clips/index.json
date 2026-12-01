@@ -1,0 +1,414 @@
+{
+ "format": "pose-hub-vid-index@1",
+ "library": "vid-library-r2",
+ "commit": "c05f21af46bd8e3bd89abed4c6f763d941f63ea4",
+ "spec": {
+  "video": "720x1440 30fps H.264 yuv420p；上半 720x720 = RGB（直通色，未预乘），下半 720x720 = alpha 灰度（白=不透明）；透明底，无背景",
+  "loop": "4-8 秒，首尾无缝（最后一帧的下一帧 = 第一帧）；r2 起 hub 片段取母帧 [1, N]（母帧 0 冷启动求解与 N 号母帧有几个像素差，N 号 = 同一时刻的热启动求解，循环更顺）",
+  "look": "V5 日漫平涂 + 粗描边（coach-v3r3-wristfix + toon r6），光头，同一太阳光与硬边地面投影；道具（瑜伽垫/椅子/墙）进渲染",
+  "cameras": {
+   "q34": "斜前 3/4：机位方向 [0.7, 0.2, 0.7]（人物正面 +Z、左手 +X；从人物左前方 45°、略俯）",
+   "side": "正侧：[1, 0.1, 0]（从人物左侧）或 [-1, 0.1, 0]（右侧，道具在左侧时）",
+   "front": "正前：[0, 0.12, 1]",
+   "top": "俯视（只给托马斯/风车轨迹，r1 未出）",
+   "q34r": "右前 3/4：[-0.7, 0.2, 0.7]（q34 的镜像，动作朝右转 / 右侧做时用）",
+   "bq34": "后斜 3/4：沿用线上机位（如门框胸肌拉伸 [0.8, 0.3, -1]，门框在身前，只能从背后斜看）"
+  },
+  "keypoints": "<clip-id>.keypoints.json：髋/膝/踝/肩/腕（左右）逐帧 2D 像素坐标，与成片上半 RGB 同坐标系（r2 起）"
+ },
+ "clips": [
+  {
+   "id": "vid-b-sit-slouch-wrong-side",
+   "file": "vid-b-sit-slouch-wrong-side.mp4",
+   "category": "B",
+   "technique": "desk",
+   "parts": [
+    "腰",
+    "胸椎",
+    "颈",
+    "肩"
+   ],
+   "seconds": 6.0,
+   "frames": 180,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": false,
+   "pair": "vid-b-sit-slouch",
+   "half": "wrong",
+   "commit": "c05f21af46bd8e3bd89abed4c6f763d941f63ea4",
+   "note": "错：久坐驼背——骨盆后倾坐在尾骨上、整个背弓起、圆肩、头往前伸（看屏幕的样子），6 秒呼吸循环",
+   "source": {
+    "render": "vr-sit-slouch-side",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/o-seated-catcow.json",
+    "spec": "drill-anim/specs/vid-b-sit-slouch.js",
+    "masterFrames": [
+     1,
+     181
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-b-sit-slouch-wrong-side.keypoints.json",
+   "sha256": "f07e068f209d9d96409624c244f10a99a0bc0b880b0f2482ddca88e3941be192",
+   "reviewed": false
+  },
+  {
+   "id": "vid-b-sit-slouch-right-side",
+   "file": "vid-b-sit-slouch-right-side.mp4",
+   "category": "B",
+   "technique": "desk",
+   "parts": [
+    "腰",
+    "胸椎",
+    "颈",
+    "肩"
+   ],
+   "seconds": 6.0,
+   "frames": 180,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": false,
+   "pair": "vid-b-sit-slouch",
+   "half": "right",
+   "commit": "c05f21af46bd8e3bd89abed4c6f763d941f63ea4",
+   "note": "对：坐在坐骨上、骨盆立起、腰有自然弧度、胸口打开、耳朵在肩膀正上方，6 秒呼吸循环",
+   "source": {
+    "render": "vr-sit-right-side",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/o-seated-catcow.json",
+    "spec": "drill-anim/specs/vid-b-sit-upright.js",
+    "masterFrames": [
+     1,
+     181
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-b-sit-slouch-right-side.keypoints.json",
+   "sha256": "eb647d36466076e6bd70ea1a8a9de79888d2ca47c3e7700b58caac9891bf48b7",
+   "reviewed": false
+  },
+  {
+   "id": "vid-a-desk-standupback-q34",
+   "file": "vid-a-desk-standupback-q34.mp4",
+   "category": "A",
+   "technique": "desk",
+   "parts": [
+    "腰",
+    "下背"
+   ],
+   "seconds": 8.0,
+   "frames": 240,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "q34",
+   "cameraZh": "斜前3/4（左前）",
+   "slow": false,
+   "commit": "c05f21af46bd8e3bd89abed4c6f763d941f63ea4",
+   "note": "日常：久坐后从办公椅站起来，双手扶后腰轻轻往后仰一下，再坐回去，8 秒循环",
+   "source": {
+    "render": "vr-standup-back-q34",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/o-seated-catcow.json",
+    "spec": "drill-anim/specs/vid-a-desk-standup-backache.js",
+    "masterFrames": [
+     1,
+     241
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-a-desk-standupback-q34.keypoints.json",
+   "sha256": "61c597ceb06edd9129fa8623d44b97ab31ce8fe043d0b552f4b5c250e843321e",
+   "reviewed": false
+  },
+  {
+   "id": "vid-c-stretch-yawn-q34",
+   "file": "vid-c-stretch-yawn-q34.mp4",
+   "category": "C",
+   "technique": null,
+   "parts": [
+    "肩",
+    "胸椎",
+    "全身"
+   ],
+   "seconds": 6.0,
+   "frames": 180,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "q34",
+   "cameraZh": "斜前3/4（左前）",
+   "slow": false,
+   "commit": "c05f21af46bd8e3bd89abed4c6f763d941f63ea4",
+   "note": "反应：站着伸懒腰——双臂举过头、手指张开、微微抬头挺胸，再放下，6 秒循环",
+   "source": {
+    "render": "vr-yawn-q34",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/o-stand-sidebend.json",
+    "spec": "drill-anim/specs/vid-c-stretch-yawn.js",
+    "masterFrames": [
+     1,
+     181
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-c-stretch-yawn-q34.keypoints.json",
+   "sha256": "5ef5ddb34f22ceb0bbe24bac0a35a51f12736db51d721a5805835ac9ffa0c0ca",
+   "reviewed": false
+  },
+  {
+   "id": "vid-h-desk-catcow-side",
+   "file": "vid-h-desk-catcow-side.mp4",
+   "category": "H",
+   "technique": "desk",
+   "parts": [
+    "胸椎",
+    "腰",
+    "竖脊肌"
+   ],
+   "seconds": 8.0,
+   "frames": 240,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": false,
+   "commit": "c05f21af46bd8e3bd89abed4c6f763d941f63ea4",
+   "note": "练法：坐姿猫牛（= 线上 o-seated-catcow），办公椅上弓背—挺胸一次 8 秒；与坐姿错对同机位",
+   "source": {
+    "render": "vr-desk-catcow-side",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/o-seated-catcow.json",
+    "masterFrames": [
+     1,
+     241
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-h-desk-catcow-side.keypoints.json",
+   "sha256": "73d636d2ad1694ff5d55e1df306b50ab8a67f1d6076b89aeb7394d49df5e87d1",
+   "reviewed": false
+  },
+  {
+   "id": "vid-h-desk-twist-q34r",
+   "file": "vid-h-desk-twist-q34r.mp4",
+   "category": "H",
+   "technique": "desk",
+   "parts": [
+    "胸椎",
+    "腹斜肌"
+   ],
+   "seconds": 8.0,
+   "frames": 240,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "q34r",
+   "cameraZh": "斜前3/4（右前）",
+   "slow": false,
+   "commit": "c05f21af46bd8e3bd89abed4c6f763d941f63ea4",
+   "note": "练法：坐姿扶椅背转体（= 线上 o-seated-twist），向右转、右手扶椅背，8 秒",
+   "source": {
+    "render": "vr-desk-twist-q34r",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/legacy-fix-r1/recipes/o-seated-twist.json",
+    "masterFrames": [
+     1,
+     241
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-h-desk-twist-q34r.keypoints.json",
+   "sha256": "eade1541d0f1be69e2ebf26157dd088027f4c2482eb68ec751fc01b298462750",
+   "reviewed": false
+  },
+  {
+   "id": "vid-h-hipflex-chairlunge-side",
+   "file": "vid-h-hipflex-chairlunge-side.mp4",
+   "category": "H",
+   "technique": "stretch",
+   "parts": [
+    "髋屈肌",
+    "股四"
+   ],
+   "seconds": 8.0,
+   "frames": 240,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": false,
+   "commit": "c05f21af46bd8e3bd89abed4c6f763d941f63ea4",
+   "note": "练法：扶椅弓步拉髋前侧（= 线上 o-stand-lunge），8 秒",
+   "source": {
+    "render": "vr-chair-lunge-side",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/o-stand-lunge.json",
+    "masterFrames": [
+     1,
+     241
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-h-hipflex-chairlunge-side.keypoints.json",
+   "sha256": "0f859d840c74f7b7c2bbb7a986c7f60a63492c1a94ba35ca124fd20ded6bea08",
+   "reviewed": false
+  },
+  {
+   "id": "vid-h-chest-doorframe-bq34",
+   "file": "vid-h-chest-doorframe-bq34.mp4",
+   "category": "H",
+   "technique": "stretch",
+   "parts": [
+    "胸",
+    "肩前"
+   ],
+   "seconds": 8.0,
+   "frames": 240,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "bq34",
+   "cameraZh": "后斜3/4",
+   "slow": false,
+   "commit": "c05f21af46bd8e3bd89abed4c6f763d941f63ea4",
+   "note": "练法：门框双前臂胸部拉伸（= 线上 h-doorframe-forearms-pec-native-r3），8 秒（门框 / 墙比画面高，道具在画面上沿被裁，属正常）",
+   "source": {
+    "render": "vr-chest-doorframe-bq34",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-doorframe-forearms-pec-native-r3.json",
+    "masterFrames": [
+     1,
+     241
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-h-chest-doorframe-bq34.keypoints.json",
+   "sha256": "320cbb7aef1d65c2fc0c1669c209c26d25c5621d51572d746e429c103af53c45",
+   "reviewed": false
+  },
+  {
+   "id": "vid-h-calf-wall-side",
+   "file": "vid-h-calf-wall-side.mp4",
+   "category": "H",
+   "technique": "stretch",
+   "parts": [
+    "小腿"
+   ],
+   "seconds": 8.0,
+   "frames": 240,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": false,
+   "commit": "c05f21af46bd8e3bd89abed4c6f763d941f63ea4",
+   "note": "练法：靠墙小腿拉伸（= 线上 h-wall-calf），8 秒（墙比画面高，在画面上沿被裁，属正常）",
+   "source": {
+    "render": "vr-calf-wall-side",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-wall-calf.json",
+    "masterFrames": [
+     1,
+     241
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-h-calf-wall-side.keypoints.json",
+   "sha256": "00542073a98504b538573900466225b4c99b9c4e70d239c242f3db0d20a725f0",
+   "reviewed": false
+  },
+  {
+   "id": "vid-h-quad-stand-q34r",
+   "file": "vid-h-quad-stand-q34r.mp4",
+   "category": "H",
+   "technique": "stretch",
+   "parts": [
+    "股四",
+    "髋屈肌"
+   ],
+   "seconds": 8.0,
+   "frames": 240,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "q34r",
+   "cameraZh": "斜前3/4（右前）",
+   "slow": false,
+   "commit": "c05f21af46bd8e3bd89abed4c6f763d941f63ea4",
+   "note": "练法：扶椅站姿拉大腿前侧（= 线上 o-stand-quad），8 秒",
+   "source": {
+    "render": "vr-quad-stand-q34r",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/vision-fix-r1/recipes/o-stand-quad.json",
+    "masterFrames": [
+     1,
+     241
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-h-quad-stand-q34r.keypoints.json",
+   "sha256": "61fe5760ce292b5307da6403f4ad6005b897ce8ee84801fb9a9f52e1c0077987",
+   "reviewed": false
+  }
+ ]
+}

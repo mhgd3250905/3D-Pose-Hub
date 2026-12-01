@@ -1,0 +1,424 @@
+{
+ "format": "pose-hub-vid-index@1",
+ "library": "vid-library-r1",
+ "commit": "d8cc4034d2aaa6fd10f5a724d7cc8a0148876ed8",
+ "spec": {
+  "video": "720x1440 30fps H.264 yuv420p；上半 720x720 = RGB（直通色，未预乘），下半 720x720 = alpha 灰度（白=不透明）；透明底，无背景",
+  "loop": "4-8 秒，首尾无缝（最后一帧的下一帧 = 第一帧）",
+  "look": "V5 日漫平涂 + 粗描边（coach-v3r3-wristfix + toon r6），光头，同一太阳光与硬边地面投影；道具（瑜伽垫/椅子/墙）进渲染",
+  "cameras": {
+   "q34": "斜前 3/4：机位方向 [0.7, 0.2, 0.7]（人物正面 +Z、左手 +X；从人物左前方 45°、略俯）",
+   "side": "正侧：[1, 0.1, 0]（训练动作）；托马斯为水平机位（见 renders）",
+   "front": "正前：[0, 0.12, 1]",
+   "top": "俯视（只给托马斯/风车轨迹，r1 未出）"
+  },
+  "keypoints": "<clip-id>.keypoints.json：髋/膝/踝/肩/腕（左右）逐帧 2D 像素坐标，与成片上半 RGB 同坐标系（r2 起）"
+ },
+ "clips": [
+  {
+   "id": "vid-b-squat-kneein-wrong-q34",
+   "file": "vid-b-squat-kneein-wrong-q34.mp4",
+   "category": "B",
+   "technique": "squat",
+   "parts": [
+    "膝",
+    "髋",
+    "踝"
+   ],
+   "seconds": 8.0,
+   "frames": 240,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "q34",
+   "cameraZh": "斜前3/4",
+   "slow": false,
+   "pair": "vid-b-squat-kneein",
+   "half": "wrong",
+   "commit": "d8cc4034d2aaa6fd10f5a724d7cc8a0148876ed8",
+   "note": "错：徒手深蹲下蹲时两膝往里扣（膝盖跑到脚尖内侧），2 次 / 8 秒",
+   "source": {
+    "render": "vr-squat-kneein-q34",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/legacy-fix-r1/recipes/h-squat.json",
+    "spec": "drill-anim/specs/vid-b-squat-knee-valgus.js",
+    "masterFrames": [
+     0,
+     240
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "sha256": "f7e501ebdba4b7a682ec281d472ee82ce16869767d42272ca9b71dcf7f0cbd71",
+   "reviewed": false,
+   "keypoints": "vid-b-squat-kneein-wrong-q34.keypoints.json"
+  },
+  {
+   "id": "vid-b-squat-kneein-right-q34",
+   "file": "vid-b-squat-kneein-right-q34.mp4",
+   "category": "B",
+   "technique": "squat",
+   "parts": [
+    "膝",
+    "髋",
+    "踝"
+   ],
+   "seconds": 8.0,
+   "frames": 240,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "q34",
+   "cameraZh": "斜前3/4",
+   "slow": false,
+   "pair": "vid-b-squat-kneein",
+   "half": "right",
+   "commit": "d8cc4034d2aaa6fd10f5a724d7cc8a0148876ed8",
+   "note": "对：膝盖始终对准第 2-3 脚趾方向（= 线上 h-squat），2 次 / 8 秒",
+   "source": {
+    "render": "vr-squat-right-q34",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/legacy-fix-r1/recipes/h-squat.json",
+    "masterFrames": [
+     0,
+     240
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "sha256": "d06c7de1c0fc2299128caaa9bc9e155a4c2dd1f503e3f44bfce37e89ebbaa4f0",
+   "reviewed": false,
+   "keypoints": "vid-b-squat-kneein-right-q34.keypoints.json"
+  },
+  {
+   "id": "vid-b-squat-kneein-wrong-front",
+   "file": "vid-b-squat-kneein-wrong-front.mp4",
+   "category": "B",
+   "technique": "squat",
+   "parts": [
+    "膝",
+    "髋",
+    "踝"
+   ],
+   "seconds": 8.0,
+   "frames": 240,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "front",
+   "cameraZh": "正面",
+   "slow": false,
+   "pair": "vid-b-squat-kneein",
+   "half": "wrong",
+   "commit": "d8cc4034d2aaa6fd10f5a724d7cc8a0148876ed8",
+   "note": "错（正面）：下蹲时两膝往里扣，正面最清楚",
+   "source": {
+    "render": "vr-squat-kneein-front",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/legacy-fix-r1/recipes/h-squat.json",
+    "spec": "drill-anim/specs/vid-b-squat-knee-valgus.js",
+    "masterFrames": [
+     0,
+     240
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "sha256": "00950f5e748914fe64acbed4fbf2ceb68aa6d7625f6e094526eefe2ee3f38141",
+   "reviewed": false,
+   "keypoints": "vid-b-squat-kneein-wrong-front.keypoints.json"
+  },
+  {
+   "id": "vid-b-squat-kneein-right-front",
+   "file": "vid-b-squat-kneein-right-front.mp4",
+   "category": "B",
+   "technique": "squat",
+   "parts": [
+    "膝",
+    "髋",
+    "踝"
+   ],
+   "seconds": 8.0,
+   "frames": 240,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "front",
+   "cameraZh": "正面",
+   "slow": false,
+   "pair": "vid-b-squat-kneein",
+   "half": "right",
+   "commit": "d8cc4034d2aaa6fd10f5a724d7cc8a0148876ed8",
+   "note": "对（正面）：膝盖跟着脚尖方向",
+   "source": {
+    "render": "vr-squat-right-front",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/legacy-fix-r1/recipes/h-squat.json",
+    "masterFrames": [
+     0,
+     240
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "sha256": "091f2c804fce34957c0b5eb7403e5ad6562c6f4353807dadab538ae49095d4bd",
+   "reviewed": false,
+   "keypoints": "vid-b-squat-kneein-right-front.keypoints.json"
+  },
+  {
+   "id": "vid-d-thomas-loop-q34",
+   "file": "vid-d-thomas-loop-q34.mp4",
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "seconds": 5.4,
+   "frames": 162,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "q34",
+   "cameraZh": "斜前3/4",
+   "slow": false,
+   "commit": "d8cc4034d2aaa6fd10f5a724d7cc8a0148876ed8",
+   "note": "托马斯全旋整圈，App 默认速度（2.7 秒一圈 × 2 圈 = 5.4 秒）",
+   "source": {
+    "render": "vr-thomas-q34",
+    "kind": "move",
+    "anim": "tools/v5/runtime/anim/flare-arm8legs-v3r3.json",
+    "step": 1,
+    "masterFrames": [
+     0,
+     162
+    ],
+    "every": 2,
+    "repeat": 2
+   },
+   "sha256": "ace3754747af8402170f14672c160af483a8e5b60f845e29623f968ac4360ddc",
+   "reviewed": false,
+   "keypoints": "vid-d-thomas-loop-q34.keypoints.json"
+  },
+  {
+   "id": "vid-d-thomas-loop-q34-slow",
+   "file": "vid-d-thomas-loop-q34-slow.mp4",
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "seconds": 5.4,
+   "frames": 162,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "q34",
+   "cameraZh": "斜前3/4",
+   "slow": true,
+   "commit": "d8cc4034d2aaa6fd10f5a724d7cc8a0148876ed8",
+   "note": "托马斯全旋整圈慢放（0.5 倍 = 5.4 秒一圈）",
+   "source": {
+    "render": "vr-thomas-q34",
+    "kind": "move",
+    "anim": "tools/v5/runtime/anim/flare-arm8legs-v3r3.json",
+    "step": 1,
+    "masterFrames": [
+     0,
+     162
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "sha256": "6010f8f428059b394ea37fa704313afed19976a72fa6e89f0f2f86b650f9ca87",
+   "reviewed": false,
+   "keypoints": "vid-d-thomas-loop-q34-slow.keypoints.json"
+  },
+  {
+   "id": "vid-d-thomas-loop-side",
+   "file": "vid-d-thomas-loop-side.mp4",
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "seconds": 5.4,
+   "frames": 162,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": false,
+   "commit": "d8cc4034d2aaa6fd10f5a724d7cc8a0148876ed8",
+   "note": "托马斯全旋整圈，平视机位，看腿高和髋展开",
+   "source": {
+    "render": "vr-thomas-side",
+    "kind": "move",
+    "anim": "tools/v5/runtime/anim/flare-arm8legs-v3r3.json",
+    "step": 1,
+    "masterFrames": [
+     0,
+     162
+    ],
+    "every": 2,
+    "repeat": 2
+   },
+   "sha256": "6af991684599e61e59895908e2f7334a771d66e00fc83781e2459ef89a8486ce",
+   "reviewed": false,
+   "keypoints": "vid-d-thomas-loop-side.keypoints.json"
+  },
+  {
+   "id": "vid-d-thomas-loop-side-slow",
+   "file": "vid-d-thomas-loop-side-slow.mp4",
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "seconds": 5.4,
+   "frames": 162,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": true,
+   "commit": "d8cc4034d2aaa6fd10f5a724d7cc8a0148876ed8",
+   "note": "托马斯全旋整圈慢放，平视机位",
+   "source": {
+    "render": "vr-thomas-side",
+    "kind": "move",
+    "anim": "tools/v5/runtime/anim/flare-arm8legs-v3r3.json",
+    "step": 1,
+    "masterFrames": [
+     0,
+     162
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "sha256": "49746733a48652f0b570f0f74fd49ae8a019c5ed73f979f92c0490cac5fae282",
+   "reviewed": false,
+   "keypoints": "vid-d-thomas-loop-side-slow.keypoints.json"
+  },
+  {
+   "id": "vid-h-hip-lizard-q34",
+   "file": "vid-h-hip-lizard-q34.mp4",
+   "category": "H",
+   "technique": "thomas",
+   "parts": [
+    "髋",
+    "髋屈肌",
+    "内收肌"
+   ],
+   "seconds": 8.0,
+   "frames": 240,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "q34",
+   "cameraZh": "斜前3/4",
+   "slow": false,
+   "commit": "d8cc4034d2aaa6fd10f5a724d7cc8a0148876ed8",
+   "note": "练法：蜥蜴式低弓步（= 线上 s-lizard，双手撑瑜伽砖），8 秒；打开前侧髋与后腿髋屈肌，对应托马斯“髋打不开”",
+   "source": {
+    "render": "vr-lizard-q34",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/s-lizard.json",
+    "masterFrames": [
+     0,
+     240
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "sha256": "c05c94a025ad3c2dbfeec6b91cc095709ea0a53d72afc72ff15cdf451bb58fb9",
+   "reviewed": false,
+   "keypoints": "vid-h-hip-lizard-q34.keypoints.json"
+  },
+  {
+   "id": "vid-f-idle-stand-q34",
+   "file": "vid-f-idle-stand-q34.mp4",
+   "category": "F",
+   "technique": null,
+   "parts": [],
+   "seconds": 4.0,
+   "frames": 120,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "q34",
+   "cameraZh": "斜前3/4",
+   "slow": false,
+   "commit": "d8cc4034d2aaa6fd10f5a724d7cc8a0148876ed8",
+   "note": "串场：站立待机循环（呼吸 + 轻微重心左右移），4 秒无缝",
+   "source": {
+    "render": "vr-idle-q34",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-squat.json",
+    "spec": "drill-anim/specs/vid-f-idle-stand.js",
+    "masterFrames": [
+     0,
+     120
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "sha256": "c9df7c158747b9a450045b9582e601174f51bea925c4fbeb356edbef9a49fbf6",
+   "reviewed": false,
+   "keypoints": "vid-f-idle-stand-q34.keypoints.json"
+  }
+ ]
+}
