@@ -1,0 +1,265 @@
+{
+  "actionId": "t-quadruped-straddle-hands-floor-limited",
+  "technicalValidation": {
+    "frames": 165,
+    "checkedClosingFrame": 165,
+    "fps": 30,
+    "durationSeconds": 5.5,
+    "holdFirstFrame": 45,
+    "holdEndFrameExclusive": 105,
+    "holdSeconds": 2.0,
+    "minimumSkinnedSurfaceHeightMm": {
+      "rightArm": 3.92,
+      "chest": 350.6,
+      "head": 344.14,
+      "leftArm": 3.8,
+      "abdomen": 369.07,
+      "rightLeg": 97.97,
+      "seat": 390.41,
+      "leftLeg": 98.5,
+      "rightFoot": 1.96,
+      "leftFoot": 2.0,
+      "leftHand": 1.23,
+      "rightHand": 2.06
+    },
+    "support": {
+      "leftFoot": {
+        "jointDriftMm": 0.0,
+        "lowestMeshMm": 2.0,
+        "highestFloorGapMm": 2.0,
+        "medialContactLocalXmm": [
+          -57.47,
+          -57.47
+        ]
+      },
+      "leftHand": {
+        "jointDriftMm": 0.0,
+        "lowestMeshMm": 1.23,
+        "highestFloorGapMm": 1.23
+      },
+      "rightFoot": {
+        "jointDriftMm": 0.0,
+        "lowestMeshMm": 1.96,
+        "highestFloorGapMm": 1.96,
+        "medialContactLocalXmm": [
+          57.52,
+          57.52
+        ]
+      },
+      "rightHand": {
+        "jointDriftMm": 0.0,
+        "lowestMeshMm": 2.06,
+        "highestFloorGapMm": 2.06
+      }
+    },
+    "minimumKneeAngleDegrees": 177.0,
+    "minimumElbowAngleDegrees": 174.0,
+    "kneeAnteriorAxes": {
+      "leftThigh": {
+        "up": [
+          0.243,
+          0.246
+        ],
+        "forward": [
+          0.94,
+          0.959
+        ]
+      },
+      "leftShin": {
+        "up": [
+          0.269,
+          0.273
+        ],
+        "forward": [
+          0.945,
+          0.959
+        ]
+      },
+      "rightThigh": {
+        "up": [
+          0.243,
+          0.246
+        ],
+        "forward": [
+          0.94,
+          0.959
+        ]
+      },
+      "rightShin": {
+        "up": [
+          0.269,
+          0.273
+        ],
+        "forward": [
+          0.945,
+          0.959
+        ]
+      }
+    },
+    "legOpening3DDegrees": [
+      119.426,
+      119.427
+    ],
+    "legOpeningFrontProjectedDegrees": [
+      119.428,
+      120.145
+    ],
+    "legDeviationFromVerticalSideDegrees": [
+      0.507,
+      9.721
+    ],
+    "trunkLegAngleSideDegrees": [
+      88.362,
+      99.982
+    ],
+    "trunkDeviationFromHorizontalDegrees": [
+      0.004,
+      2.146
+    ],
+    "holdPelvisHeightMm": [
+      505.39,
+      505.39
+    ],
+    "pelvisSinkMm": 3.06,
+    "holdPelvisTravelMm": 0.0,
+    "retryPelvisHeightsMm": [
+      505.39,
+      508.05,
+      505.4
+    ],
+    "meshModel": "coach-v3r3-wristfix@v5-toon (pose solved on training-human-v3-armfix@0.1.0-r2)",
+    "crotchCorrection": {
+      "version": "r2",
+      "by": "recipe",
+      "module": "tools/v5/runtime/crotchfix-v5-r1.js",
+      "patch": "tools/v5/runtime/model/crotchfix-v5-r2.weights.json",
+      "patchSha256": "d9cba3010f778c5c499d9ed84242f107198e07ef6e3c4cafe5c4155a71016d5e"
+    },
+    "handModes": {
+      "left": "native",
+      "right": "native"
+    },
+    "endpointMeanPixelDelta": 0.00049,
+    "alphaSamples": [
+      {
+        "frame": 0,
+        "averageAlphaErrorOn255": 0.0853,
+        "opaqueMaskIoU": 0.999589
+      },
+      {
+        "frame": 82,
+        "averageAlphaErrorOn255": 0.0782,
+        "opaqueMaskIoU": 0.999336
+      },
+      {
+        "frame": 164,
+        "averageAlphaErrorOn255": 0.1105,
+        "opaqueMaskIoU": 0.99909
+      }
+    ]
+  },
+  "files": {
+    "rigSourceManifest": {
+      "path": "ep02-5e-masters-r1/masters/t-quadruped-straddle-hands-floor-limited/source-manifest.json",
+      "sha256": "207feb9a70603f63e2c4e1864765e5b8b7e2399326283561ba5bc28280914ecd",
+      "bytes": 56067
+    },
+    "masterManifest": {
+      "path": "ep02-5e-masters-r1/masters/t-quadruped-straddle-hands-floor-limited/layer-manifest.json",
+      "sha256": "66e1017f3096a7945be1fedb40f5f0e8427d0e5f2cf3cb2c43e29f03e73458a6",
+      "bytes": 1231022
+    },
+    "nativePackage": {
+      "path": "ep02-5e-masters-r1/packages/t-quadruped-straddle-hands-floor-limited/package.json",
+      "sha256": "fe85e713770c40dde4d05ab6741c08de5072e2e07a72fa976c498dd0d087f0a5",
+      "bytes": 7592
+    },
+    "definition": {
+      "path": "ep02-5e-masters-r1/packages/t-quadruped-straddle-hands-floor-limited/definition.json",
+      "sha256": "9f172278956b47121c5c3f4971162d8ab4e3055b1aab1f2488394a88b105cc76",
+      "bytes": 5368
+    },
+    "ep02Media": {
+      "path": "delivery/EP02-5E-quadruped-straddle-stuck.rgb-alpha.mp4",
+      "sha256": "53500a57e5cb2219aa15dc3b55079ee7ae06e1423e1a6bec86e7d253508bfb0b",
+      "bytes": 193344
+    },
+    "ep02MediaReceipt": {
+      "path": "delivery/EP02-5E-quadruped-straddle-stuck.receipt.json",
+      "sha256": "87bd5dfa77bebebae55207bd591d2120431d34f1012c7549a49330778a662104",
+      "bytes": 1377
+    }
+  },
+  "alternateViews": [
+    {
+      "frame": 0,
+      "view": "front",
+      "path": "ep02-5e-masters-r1/masters/t-quadruped-straddle-hands-floor-limited/qa-views/front/m-0000.png",
+      "sha256": "4e50bc4751ad1496c725dc7fa9d91acea99bd1adafe5a9c0f91b3a0a284bb109",
+      "bytes": 57975
+    },
+    {
+      "frame": 0,
+      "view": "side",
+      "path": "ep02-5e-masters-r1/masters/t-quadruped-straddle-hands-floor-limited/qa-views/side/m-0000.png",
+      "sha256": "ce1908ddd9258c65b1a632d6cee0f618f5457a36209e8f4a34d2ee2796ad626a",
+      "bytes": 50563
+    },
+    {
+      "frame": 45,
+      "view": "front",
+      "path": "ep02-5e-masters-r1/masters/t-quadruped-straddle-hands-floor-limited/qa-views/front/m-0045.png",
+      "sha256": "9a78b2ce95d42060d1270aa899d87333eefd961065f04bac8a35c3f0f7498aa9",
+      "bytes": 57252
+    },
+    {
+      "frame": 45,
+      "view": "side",
+      "path": "ep02-5e-masters-r1/masters/t-quadruped-straddle-hands-floor-limited/qa-views/side/m-0045.png",
+      "sha256": "c6cc02492972d76581c9e142db067a19d4b6b0ae8dd097009d7d788185196b79",
+      "bytes": 49925
+    },
+    {
+      "frame": 75,
+      "view": "front",
+      "path": "ep02-5e-masters-r1/masters/t-quadruped-straddle-hands-floor-limited/qa-views/front/m-0075.png",
+      "sha256": "9a78b2ce95d42060d1270aa899d87333eefd961065f04bac8a35c3f0f7498aa9",
+      "bytes": 57252
+    },
+    {
+      "frame": 75,
+      "view": "side",
+      "path": "ep02-5e-masters-r1/masters/t-quadruped-straddle-hands-floor-limited/qa-views/side/m-0075.png",
+      "sha256": "ac9929882f23f0ca555cd6c985548a610bd32d93fa2556d7a1aa2ae43c296a4f",
+      "bytes": 49928
+    },
+    {
+      "frame": 125,
+      "view": "front",
+      "path": "ep02-5e-masters-r1/masters/t-quadruped-straddle-hands-floor-limited/qa-views/front/m-0125.png",
+      "sha256": "bca53685a93b8ff0fb40b6486ec979a254958496306bf3842d983500100d1d13",
+      "bytes": 57307
+    },
+    {
+      "frame": 125,
+      "view": "side",
+      "path": "ep02-5e-masters-r1/masters/t-quadruped-straddle-hands-floor-limited/qa-views/side/m-0125.png",
+      "sha256": "39d5681623f813a2c0b517205fc6bdd5543d8b288096353bbb90c983c3d488e4",
+      "bytes": 49899
+    },
+    {
+      "frame": 164,
+      "view": "front",
+      "path": "ep02-5e-masters-r1/masters/t-quadruped-straddle-hands-floor-limited/qa-views/front/m-0164.png",
+      "sha256": "d314bdff985e4b21c64dbc282a9071b7e92bdd85818d5abc19ef9158e8e53366",
+      "bytes": 57957
+    },
+    {
+      "frame": 164,
+      "view": "side",
+      "path": "ep02-5e-masters-r1/masters/t-quadruped-straddle-hands-floor-limited/qa-views/side/m-0164.png",
+      "sha256": "78defa0ef0753a78d8bf1c8374d137e17fdbb25e67b7ea6733b4885206e9c446",
+      "bytes": 50566
+    }
+  ]
+}
