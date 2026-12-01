@@ -30,7 +30,8 @@
         "path": "masters-r1/packages/n-passive-middle-split/package.json",
         "bytes": 7213,
         "sha256": "7a047fd8410fca11079e84af48d087f1c77435babd4618bff5913696363436b4"
-      }
+      },
+      "archiveStatus": "saved"
     },
     {
       "id": "n-seated-straddle-active-fold",
@@ -55,7 +56,8 @@
         "path": "masters-r1/packages/n-seated-straddle-active-fold/package.json",
         "bytes": 7360,
         "sha256": "62be1fab05836a35ff92582b8735b1bcf8833c71a8834b52e3dcd58070a8ca73"
-      }
+      },
+      "archiveStatus": "saved"
     },
     {
       "id": "n-passive-straddle-forward-fold",
@@ -81,7 +83,8 @@
         "sha256": "0bfe25b1a5db4ab302c68e01fe6c963540dbdff7c84f37d76089e4ab349944a2",
         "bytes": 7403
       },
-      "episodeStatus": "superseded"
+      "episodeStatus": "archived",
+      "archiveStatus": "saved"
     },
     {
       "id": "t-standing-straddle-hands-floor-limited",
@@ -106,20 +109,67 @@
         "path": "ep02-5c-standing-masters-r1/packages/t-standing-straddle-hands-floor-limited/package.json",
         "sha256": "d8dbdc23c2439b9dd3c44190bd9ebe28084b699c8f741e502cf32284ccb5dc79",
         "bytes": 7576
-      }
+      },
+      "archiveStatus": "saved"
     }
   ],
   "episodeSequence": [
     {
-      "take": "5C",
+      "take": "5D",
       "actionId": "t-standing-straddle-hands-floor-limited",
       "replacesTake": "5A",
       "replacesActionId": "n-passive-middle-split",
-      "supersedesActionId": "n-passive-straddle-forward-fold"
+      "supersedesActionId": "n-passive-straddle-forward-fold",
+      "videoId": "vid-B-standing-straddle-stuck-34",
+      "supersedesTake": "5C"
     },
     {
       "take": "5B",
       "actionId": "n-seated-straddle-active-fold"
     }
-  ]
+  ],
+  "videoArchive": {
+    "retentionPolicy": "同类试做的成片、动作规格、配方和校验记录按版本留档。换片时更新剪辑索引，保留旧文件、编号和原提交。",
+    "assets": [
+      {
+        "id": "vid-H-straddle-pancake-fold-34",
+        "actionId": "n-passive-straddle-forward-fold",
+        "titleZh": "分腿坐被动前趴（胸贴地，已开胯标准版）",
+        "tags": [
+          "被动柔韧性",
+          "开胯",
+          "拉伸"
+        ],
+        "originalTake": "5C",
+        "sourceCommit": "d8071da1b998ab720334069fc8f963d4c6926331",
+        "media": {
+          "path": "delivery/EP02-5C-passive-straddle-forward-fold.rgb-alpha.mp4",
+          "sha256": "670869206ea7bb4698aafaa809dd11996031943ff43a42c63d82e2e0a8f07f1b",
+          "bytes": 294196
+        }
+      },
+      {
+        "id": "vid-B-standing-straddle-stuck-34",
+        "actionId": "t-standing-straddle-hands-floor-limited",
+        "titleZh": "站姿小分腿撑地（压不下去受限版）",
+        "tags": [
+          "被动柔韧性",
+          "开胯",
+          "受限示范"
+        ],
+        "take": "5D",
+        "sourceCommit": "376a26370fab6306a556f8152e6726252d1a3626",
+        "media": {
+          "path": "delivery/EP02-5D-limited-standing-straddle.rgb-alpha.mp4",
+          "sha256": "14f96710ec67940e47ad534672d1aa50dab6bb224a73b2f80e3fc7102d6abd65",
+          "bytes": 289377
+        },
+        "originalMedia": {
+          "path": "delivery/EP02-5C-limited-standing-straddle.rgb-alpha.mp4",
+          "sha256": "14f96710ec67940e47ad534672d1aa50dab6bb224a73b2f80e3fc7102d6abd65",
+          "bytes": 289377
+        }
+      }
+    ]
+  }
 }
