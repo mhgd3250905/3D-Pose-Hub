@@ -264,6 +264,10 @@ const floorMats=props.filter(p=>p.type==='mat'&&!p.block);   // flare2: mats wit
 const matTop=floorMats.length?Math.max(...floorMats.map(p=>(p.at?.[1]??0))):0;
   const caps=await page.evaluate(()=>{const out=[];try{const q=__props.qaPrims?.()??[];for(const c of q)if(c.a&&c.b&&c.r)out.push({a:c.a,b:c.b,r:c.r});}catch{}return out;});
   for(const p of props)if(p.type==='pullupBar'&&p.capsule)caps.push(p.capsule);
+  // neck-relief r1 (foam roller batch, 2026-12-01): a foamRoller prop (drill-anim/page/props.js: cylinder of radius r, length L, axis along X
+  // at yaw 0, centred on at) is measured as a capsule along its axis; per region the lowest signed distance of the V5 skin to its surface
+  for(const p of props)if(p.type==='foamRoller'){const r=p.r||0.075,L=p.length||0.9,a=p.at||[0,0,0],y=(p.yaw||0)*Math.PI/180,ax=[Math.cos(y),0,-Math.sin(y)];
+    caps.push({a:a.map((v,i)=>v-ax[i]*(L/2-r)),b:a.map((v,i)=>v+ax[i]*(L/2-r)),r});}
   // r3 (2026-11-19): a pull-up bar without an explicit capsule = its drawn bar (drill-anim/page/props.js pullupBar: radius 16 mm, along X)
   for(const p of props)if(p.type==='pullupBar'&&!p.capsule&&!p.yaw){const W=p.width||1.0,H=p.height||2.2,a=p.at||[0,0,0];caps.push({a:[a[0]-W/2,a[1]+H,a[2]],b:[a[0]+W/2,a[1]+H,a[2]],r:0.016});}
   res.floorY=matTop;res.propCapsules=caps.length;

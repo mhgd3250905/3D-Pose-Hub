@@ -1,0 +1,77 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-roll-hamstrings",
+  "nameZh": "泡沫轴滚压大腿后侧",
+  "spec": "drill-anim/specs/t-roll-hamstrings.js",
+  "specSha256Lf": "b5da49800f233a281ccd1d2741593908c1b84bb2bfaebc22f7fb14afe787568c",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/neck-relief-r1.mjs": "c3e70b436e2c38d7effa468d2d3c412155eaa6e78607e836b08c4e4249f9ac30",
+    "tools/neck-relief-r1/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b",
+    "drill-anim/lib/foam-roller-r1.mjs": "7b2eba4faf4997a093e169b655ab4c1509db9c154aa313049b5a35d654e603b1"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 0.72,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.3,
+      0.35,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder",
+      "leftKnee"
+    ],
+    "at": 3.0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "neck-relief-r1-backlog",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview); V5 render not scheduled (backlog; rendering planned later by the user)."
+  },
+  "source": {
+    "brief": "颈肩放松备用动作 r1（用户 2026-12-01，备用、未接入 App）泡沫轴：大腿后侧",
+    "plans": "泡沫轴放松（瑜伽垫）：坐姿，泡沫轴横放在大腿下，双手在髋后撑地把臀部抬起，用手推着身体，从坐骨下方慢慢滚到膝窝上方"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

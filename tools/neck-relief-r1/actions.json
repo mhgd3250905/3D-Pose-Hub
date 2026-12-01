@@ -1,7 +1,7 @@
 {
  "format": "flare2-moves-plan@1",
  "base": "codex/body-routing b15d716c41d482da2bc3acdb05da403c778d66b2",
- "brief": "颈肩放松备用动作 r1（用户 2026-12-01：脖子和斜方肌/肩胛提肌放松，B-boy 头顶/支撑后颈部抽筋；做 1-5 存进 Pose-Hub 备用，不接入 App，渲染以后统一规划）；b2（同日）：仰卧收下巴抬头、仰卧缓慢转头、俯卧 Y 字抬臂、站姿斜角肌拉伸、四点支撑颈部控制；b3（同日）：b-boy 专项（三点头倒立预备、西班牙深蹲、爆发推）",
+ "brief": "颈肩放松备用动作 r1（用户 2026-12-01：脖子和斜方肌/肩胛提肌放松，B-boy 头顶/支撑后颈部抽筋；做 1-5 存进 Pose-Hub 备用，不接入 App，渲染以后统一规划）；b2（同日）：仰卧收下巴抬头、仰卧缓慢转头、俯卧 Y 字抬臂、站姿斜角肌拉伸、四点支撑颈部控制；b3（同日）：b-boy 专项（三点头倒立预备、西班牙深蹲、爆发推）；foam-roller-r1（同日）：泡沫轴放松系列（大腿前/后/外/内侧、臀、上背、背阔肌、纵向开胸）",
  "status": "backlog-not-in-app",
  "actions": [
   {
@@ -1855,6 +1855,669 @@
     ]
    ],
    "deps": []
+  },
+  {
+   "id": "t-roll-quads",
+   "item": "泡沫轴：大腿前侧（连髋前侧）",
+   "priority": "foam-roller-r1",
+   "nameZh": "泡沫轴滚压大腿前侧",
+   "spec": "drill-anim/specs/t-roll-quads.js",
+   "plans": "泡沫轴放松（瑜伽垫）：前臂撑地，泡沫轴横放在大腿下，收腹夹臀腰背平，用手臂拉推身体，从膝盖上方慢慢滚到髋前侧",
+   "hands": {
+    "left": "support",
+    "right": "support"
+   },
+   "exerciseMat": true,
+   "camera": {
+    "dir": [
+     -0.3,
+     0.35,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftElbow",
+     "rightElbow",
+     "leftKnee"
+    ],
+    "pad": 0.12,
+    "k": 0.7,
+    "at": 3.0
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "upperArmR|torso",
+     "upperArmL|torso",
+     "forearmL|forearmR",
+     "handL|handR",
+     "thighL|thighR"
+    ]
+   },
+   "preview": [
+    6,
+    90,
+    180
+   ],
+   "phases": {
+    "top": [
+     [
+      0,
+      0.4
+     ],
+     [
+      5.6,
+      6.4
+     ]
+    ],
+    "bottom": [
+     [
+      3.0,
+      3.4
+     ],
+     [
+      9.0,
+      9.4
+     ]
+    ],
+    "all": [
+     [
+      0,
+      12
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-roll-quads.md",
+   "reviewViews": "side:0,0.2,1;front:-1,0.3,0.15",
+   "reviewFrames": [
+    6,
+    90,
+    180
+   ],
+   "reviewKeys": [
+    [
+     "rollerThighMin",
+     "thigh",
+     "mm"
+    ],
+    [
+     "rollerOtherMin",
+     "other",
+     "mm"
+    ]
+   ],
+   "deps": [
+    "drill-anim/lib/foam-roller-r1.mjs"
+   ]
+  },
+  {
+   "id": "t-roll-hamstrings",
+   "item": "泡沫轴：大腿后侧",
+   "priority": "foam-roller-r1",
+   "nameZh": "泡沫轴滚压大腿后侧",
+   "spec": "drill-anim/specs/t-roll-hamstrings.js",
+   "plans": "泡沫轴放松（瑜伽垫）：坐姿，泡沫轴横放在大腿下，双手在髋后撑地把臀部抬起，用手推着身体，从坐骨下方慢慢滚到膝窝上方",
+   "hands": {
+    "left": "support",
+    "right": "support"
+   },
+   "exerciseMat": true,
+   "camera": {
+    "dir": [
+     -0.3,
+     0.35,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftShoulder",
+     "rightShoulder",
+     "leftKnee"
+    ],
+    "pad": 0.12,
+    "k": 0.72,
+    "at": 3.0
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "thighL|thighR",
+     "shinL|shinR"
+    ]
+   },
+   "preview": [
+    6,
+    90,
+    180
+   ],
+   "phases": {
+    "top": [
+     [
+      0,
+      0.4
+     ],
+     [
+      5.6,
+      6.4
+     ]
+    ],
+    "bottom": [
+     [
+      3.0,
+      3.4
+     ],
+     [
+      9.0,
+      9.4
+     ]
+    ],
+    "all": [
+     [
+      0,
+      12
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-roll-hamstrings.md",
+   "reviewViews": "side:0,0.2,1;front:-1,0.3,0.15",
+   "reviewFrames": [
+    6,
+    90,
+    180
+   ],
+   "reviewKeys": [
+    [
+     "rollerThighMin",
+     "thigh",
+     "mm"
+    ]
+   ],
+   "deps": [
+    "drill-anim/lib/foam-roller-r1.mjs"
+   ]
+  },
+  {
+   "id": "t-roll-upper-back",
+   "item": "泡沫轴：上背",
+   "priority": "foam-roller-r1",
+   "nameZh": "泡沫轴滚压上背",
+   "spec": "drill-anim/specs/t-roll-upper-back.js",
+   "plans": "泡沫轴放松（瑜伽垫）：仰卧屈膝，泡沫轴横放在上背下，双手托住后脑，抬起臀部，用腿推着身体，从肩胛骨下方滚到肩胛骨上缘，不滚腰",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "exerciseMat": true,
+   "camera": {
+    "dir": [
+     0.2,
+     0.3,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee",
+     "leftElbow",
+     "rightElbow"
+    ],
+    "pad": 0.12,
+    "k": 0.8,
+    "at": 3.0
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "upperArmL|torso",
+     "upperArmR|torso"
+    ]
+   },
+   "gap": "handL:head:auto,handR:head:auto",
+   "preview": [
+    6,
+    90,
+    180
+   ],
+   "phases": {
+    "low": [
+     [
+      0,
+      0.4
+     ],
+     [
+      5.6,
+      6.4
+     ]
+    ],
+    "high": [
+     [
+      3.0,
+      3.4
+     ],
+     [
+      9.0,
+      9.4
+     ]
+    ],
+    "all": [
+     [
+      0,
+      12
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-roll-upper-back.md",
+   "reviewViews": "side:0,0.2,1;front:-1,0.3,0.15",
+   "reviewFrames": [
+    6,
+    90,
+    180
+   ],
+   "reviewKeys": [
+    [
+     "roller_torso",
+     "back",
+     "mm"
+    ]
+   ],
+   "deps": [
+    "drill-anim/lib/foam-roller-r1.mjs"
+   ]
+  },
+  {
+   "id": "t-roll-chest-opener",
+   "item": "泡沫轴：纵向开胸",
+   "priority": "foam-roller-r1",
+   "nameZh": "纵向泡沫轴开胸",
+   "spec": "drill-anim/specs/t-roll-chest-opener.js",
+   "plans": "泡沫轴放松（瑜伽垫）：纵向躺在泡沫轴上，从尾骨到后脑都在轴上，屈膝踩地，双臂向两侧打开成 W 再慢慢滑到仙人掌位，胸口打开，呼吸保持",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "exerciseMat": true,
+   "camera": {
+    "dir": [
+     0.35,
+     0.7,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftElbow",
+     "rightElbow",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee"
+    ],
+    "pad": 0.12,
+    "k": 0.8,
+    "at": 4.0
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        10
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        10
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "upperArmL|torso",
+     "upperArmR|torso"
+    ]
+   },
+   "preview": [
+    6,
+    120,
+    270
+   ],
+   "phases": {
+    "w": [
+     [
+      0,
+      0.5
+     ],
+     [
+      9.0,
+      10
+     ]
+    ],
+    "open": [
+     [
+      2.5,
+      7.0
+     ]
+    ],
+    "all": [
+     [
+      0,
+      10
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-roll-chest-opener.md",
+   "reviewViews": "top:0.05,1,0.2;side:0,0.2,1",
+   "reviewFrames": [
+    6,
+    120,
+    270
+   ],
+   "reviewKeys": [
+    [
+     "armAbdMin",
+     "abd",
+     "°"
+    ]
+   ],
+   "deps": [
+    "drill-anim/lib/foam-roller-r1.mjs"
+   ]
+  },
+  {
+   "id": "t-roll-lateral-thigh",
+   "item": "泡沫轴：大腿外侧",
+   "priority": "foam-roller-r1",
+   "nameZh": "泡沫轴滚压大腿外侧",
+   "spec": "drill-anim/specs/t-roll-lateral-thigh.js",
+   "plans": "泡沫轴放松（瑜伽垫）：侧卧，下方前臂撑地、肘在肩下，泡沫轴横放在下方大腿外侧，下方腿伸直，上方腿跨到前面脚踩地帮忙推，从髋骨下方滚到膝盖外侧上方",
+   "hands": {
+    "left": "support",
+    "right": "native"
+   },
+   "exerciseMat": true,
+   "camera": {
+    "dir": [
+     0.18,
+     0.3,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftElbow",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "at": 3.0
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "forearmR|torso",
+     "handR|torso",
+     "shinL|shinR",
+     "shinL|thighR",
+     "thighL|thighR"
+    ]
+   },
+   "gap": "handR:torso:auto,handR:thighR:auto",
+   "preview": [
+    6,
+    90,
+    180
+   ],
+   "phases": {
+    "top": [
+     [
+      0,
+      0.4
+     ],
+     [
+      5.6,
+      6.4
+     ]
+    ],
+    "bottom": [
+     [
+      3.0,
+      3.4
+     ],
+     [
+      9.0,
+      9.4
+     ]
+    ],
+    "all": [
+     [
+      0,
+      12
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-roll-lateral-thigh.md",
+   "reviewViews": "front:0.18,0.2,1;top:0.05,1,0.2",
+   "reviewFrames": [
+    6,
+    90,
+    180
+   ],
+   "reviewKeys": [
+    [
+     "roller_thighL",
+     "thighL",
+     "mm"
+    ]
+   ],
+   "deps": [
+    "drill-anim/lib/foam-roller-r1.mjs"
+   ]
+  },
+  {
+   "id": "t-roll-lats",
+   "item": "泡沫轴：背阔肌",
+   "priority": "foam-roller-r1",
+   "nameZh": "泡沫轴滚压背阔肌",
+   "spec": "drill-anim/specs/t-roll-lats.js",
+   "plans": "泡沫轴放松（瑜伽垫）：侧卧，泡沫轴横放在腋下稍下方的侧背，下方手臂伸直举过头贴地，屈膝叠腿，慢慢上下滚动，从肋骨下缘滚到腋下附近，不滚进腋窝",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "exerciseMat": true,
+   "camera": {
+    "dir": [
+     0.2,
+     0.35,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee"
+    ],
+    "pad": 0.14,
+    "k": 0.85,
+    "at": 3.0
+   },
+   "checks": {
+    "pins": [],
+    "allowContact": [
+     "forearmR|torso",
+     "handR|torso",
+     "shinL|shinR",
+     "shinL|thighR",
+     "thighL|thighR",
+     "upperArmL|torso"
+    ]
+   },
+   "gap": "handR:torso:auto",
+   "preview": [
+    6,
+    90,
+    180
+   ],
+   "phases": {
+    "low": [
+     [
+      0,
+      0.4
+     ],
+     [
+      5.6,
+      6.4
+     ]
+    ],
+    "high": [
+     [
+      3.0,
+      3.4
+     ],
+     [
+      9.0,
+      9.4
+     ]
+    ],
+    "all": [
+     [
+      0,
+      12
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-roll-lats.md",
+   "reviewViews": "front:0.2,0.3,1;top:0.05,1,0.2",
+   "reviewFrames": [
+    6,
+    90,
+    180
+   ],
+   "reviewKeys": [
+    [
+     "roller_torso",
+     "side",
+     "mm"
+    ]
+   ],
+   "deps": [
+    "drill-anim/lib/foam-roller-r1.mjs"
+   ]
   }
  ]
 }

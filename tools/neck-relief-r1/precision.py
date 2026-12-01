@@ -302,6 +302,15 @@ def metrics(s):
     m['handLowL'] = Y.get('handL', 1e9); m['handLowR'] = Y.get('handR', 1e9)
     m['headLowMm'] = Y.get('head', 1e9)   # neck-relief r1 b2: lowest head skin above the floor / mat top (mm)
     m['torsoLowMm'] = Y.get('torso', 1e9)   # b-boy r1 b3 (t-plyo-pushup): lowest trunk skin above the mat (mm)
+    # foam roller batch: lowest signed distance of each body region's skin to the roller surface (mm; < 0 = pressed into it)
+    for _r, _v in (s.get('prop') or {}).items(): m['roller_' + _r] = _v
+    m['rollerThighMin'] = min([v for r, v in (s.get('prop') or {}).items() if r.startswith('thigh')] or [1e9])
+    m['rollerOtherMin'] = min([v for r, v in (s.get('prop') or {}).items() if not r.startswith('thigh')] or [1e9])
+    m['feetLowMm'] = min(Y.get('footL', 1e9), Y.get('footR', 1e9))
+    m['rollerNonTorsoMin'] = min([v for r, v in (s.get('prop') or {}).items() if r != 'torso'] or [1e9])
+    m['pelvisYmm'] = round(J['pelvis'][1] * 1000, 1)
+    # face direction above the horizontal (deg; + = looking up, - = looking down), world frame
+    _fd = qrot(Q['head'], [0, 0, 1]); m['faceUpDeg'] = round(deg(math.atan2(_fd[1], math.hypot(_fd[0], _fd[2]))), 1)
     # b-boy r1 b3 (t-tripod-headstand-prep): world X of the pelvis and the shoulders (mm; the crown is at x = 0, the hands at x = 180)
     # t-spanish-squat: shin tilt from vertical and thigh angle below horizontal (deg), left leg
     _sh = sub(J['leftFoot'], J['leftShin']); m['shinFromVertDeg'] = round(deg(math.atan2(math.hypot(_sh[0], _sh[2]), -_sh[1])), 1)
