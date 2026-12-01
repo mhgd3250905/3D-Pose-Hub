@@ -1,4 +1,5 @@
-// Video clip library r5 (2026-12-01): copy of tools/flare2-moves-r3/check.mjs (unchanged file) with ONE addition for the
+// Video clip library r5 (2026-12-01): copy of tools/flare2-moves-r3/check.mjs (unchanged file) with two additions (v9 added the
+// second: per sample 'headNeck' = P5 head / neck vs thorax, dowel test, gaze, head <-> arm gaps, see window.__wgsHead) and, first, for the
 // world's-greatest-stretch self-check: per sample 'contact' = how each V5 palm / foot sits on the floor (mat top):
 //   hands: per segment along the hand (bind-pose axis wrist -> middle fingertip: heel of the palm 0-35 %, knuckles 35-60 %, fingers
 //          60-100 % of the hand length) the lowest skinned vertex height and the number of vertices within 4 mm of the floor (mm);
@@ -180,6 +181,49 @@ try{
       window.__fmHands=()=>{const out={};for(const s in HL){const h=HL[s],W=V.bones[s+'Hand'].getWorldPosition(new T.Vector3()).toArray().map(x=>+x.toFixed(5));
         out[s]={W,K:cen(h.K),T:cen([h.T]),nK:h.K.length,LhMm:+(h.Lh*1000).toFixed(1)};}return out;};
     }
+    // r5 v9 (2026-12-01, P5 head / neck): head vs thorax and head vs arms, on the V5 body.
+    //   flexDeg     = head bone up axis vs torso bone up axis in the torso sagittal plane (+ = flexion, chin toward the chest; 0 = head in
+    //                 line with the thorax); neckDeg = neck joint -> head joint vs the thoracic axis (spineUpper -> neck), same sign;
+    //   gaze        = head front axis: degrees below the horizontal and where it meets the floor (world x, z) from the head centroid;
+    //   gapMm       = smallest distance between head vertices (dominant bone = head or a child of it) and the upper-arm / forearm vertices;
+    //   armPlane    = signed distance of head vertices to the plane through both shoulders and the elbows' midpoint, + = dorsal (above
+    //                 the arms, toward the back), - = ventral (sunk between / below the arms): centroid, lowest, share of vertices below.
+    {
+      const B=V.bones,hb=B.head,under=b=>{while(b){if(b===hb)return true;b=b.parent;}return false;};
+      const S={head:[],upperArmL:[],upperArmR:[],forearmL:[],forearmR:[]};
+      for(const {o,reg,n} of per){const g=o.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight;
+        for(let i=0;i<n;i++){let bw=-1,bi=0;for(let k=0;k<4;k++){const w=sw.getComponent(i,k);if(w>bw){bw=w;bi=si.getComponent(i,k);}}
+          if(under(o.skeleton.bones[bi]))S.head.push([o,i]);else if(S[reg[i]])S[reg[i]].push([o,i]);}}
+      const pv=new T.Vector3();
+      window.__wgsHead=(floorY)=>{const P={};for(const k in S){const a=new Float64Array(S[k].length*3);S[k].forEach(([o,i],j)=>{o.getVertexPosition(i,pv);pv.applyMatrix4(o.matrixWorld);a[3*j]=pv.x;a[3*j+1]=pv.y;a[3*j+2]=pv.z;});P[k]=a;}
+        const q=b=>b.getWorldQuaternion(new T.Quaternion()),ax=(b,v)=>new T.Vector3(...v).applyQuaternion(q(b)),wp=b=>b.getWorldPosition(new T.Vector3());
+        const tu=ax(B.torso,[0,1,0]),tf=ax(B.torso,[0,0,1]),hu=ax(hb,[0,1,0]),hf=ax(hb,[0,0,1]);
+        const sag=v=>Math.atan2(v.dot(tf),v.dot(tu))*180/Math.PI;
+        const flexDeg=sag(hu),neckDeg=sag(wp(hb).sub(wp(B.neck)))-sag(wp(B.neck).sub(wp(B.spineUpper)));
+        const H=P.head,nH=H.length/3,c=[0,0,0];for(let j=0;j<nH;j++){c[0]+=H[3*j];c[1]+=H[3*j+1];c[2]+=H[3*j+2];}c.forEach((x,i)=>c[i]=x/nH);
+        let hit=null;if(hf.y<-1e-3){const t=(c[1]-floorY)/(-hf.y);hit=[c[0]+hf.x*t,c[2]+hf.z*t].map(x=>+x.toFixed(4));}
+        const gap={};for(const k of ['upperArmL','upperArmR','forearmL','forearmR']){const A=P[k];let mn=1e9;
+          for(let j=0;j<nH;j++){const x=H[3*j],y=H[3*j+1],z=H[3*j+2];for(let i=0;i<A.length;i+=3){const dx=A[i]-x;if(dx>mn||-dx>mn)continue;const dy=A[i+1]-y;if(dy>mn||-dy>mn)continue;const dz=A[i+2]-z;const d=dx*dx+dy*dy+dz*dz;if(d<mn*mn)mn=Math.sqrt(d);}}
+          gap[k]=+(mn*1000).toFixed(1);}
+        const LS=wp(B.leftUpperArm),RS=wp(B.rightUpperArm),E=wp(B.leftForearm).add(wp(B.rightForearm)).multiplyScalar(0.5);
+        const nrm=RS.clone().sub(LS).cross(E.clone().sub(LS)).normalize();if(nrm.dot(tf)>0)nrm.negate();
+        let dc=0,dmin=1e9,below=0;for(let j=0;j<nH;j++){const d=(H[3*j]-LS.x)*nrm.x+(H[3*j+1]-LS.y)*nrm.y+(H[3*j+2]-LS.z)*nrm.z;dc+=d;if(d<dmin)dmin=d;if(d<0)below++;}
+        // dowel (broomstick) test, on the side silhouette (all torso / head vertices projected on the sagittal plane): a straight edge laid on the back touching the sacrum
+        // (highest torso point in the pelvis half) and the thoracic back (upper hull tangent from it); dowelHeadMm = how far the back
+        // of the head pokes above (+) or stays below (-) that edge (0 = head on the spine's extension line, like the wall / dowel test)
+        let dowel=null;{const nk=wp(B.neck),pl=wp(B.pelvis),a=nk.clone().sub(pl).normalize(),dd=tf.clone().negate();dd.sub(a.clone().multiplyScalar(dd.dot(a))).normalize();const lat=a.clone().cross(dd);
+          const T2=[],H2=[];const put=(arr,x,y,z)=>{const vx=x-nk.x,vy=y-nk.y,vz=z-nk.z;arr.push([vx*a.x+vy*a.y+vz*a.z,vx*dd.x+vy*dd.y+vz*dd.z]);};
+          for(const {o,reg,n} of per)for(let i=0;i<n;i++){if(reg[i]!=='torso')continue;o.getVertexPosition(i,pv);pv.applyMatrix4(o.matrixWorld);put(T2,pv.x,pv.y,pv.z);}
+          for(let j=0;j<nH;j++)put(H2,H[3*j],H[3*j+1],H[3*j+2]);
+          const sP=pl.clone().sub(nk).dot(a);
+          if(T2.length&&H2.length){const lower=T2.filter(q=>q[0]<sP*0.5),A=lower.reduce((m,q)=>q[1]>m[1]?q:m,lower[0]);
+            let best=null;for(const q of T2){if(q[0]<=A[0]+0.05)continue;const k=(q[1]-A[1])/(q[0]-A[0]);if(!best||k>best.k)best={k,q};}
+            const line=sv=>A[1]+best.k*(sv-A[0]);let mx=-1e9,at=null;for(const q of H2){const o2=q[1]-line(q[0]);if(o2>mx){mx=o2;at=q;}}
+            const env=arr=>{const m=new Map();for(const q of arr){const k=Math.round(q[0]*100);if(!(m.get(k)>=q[1]))m.set(k,q[1]);}return [...m].sort((x,y)=>x[0]-y[0]).map(([k,v])=>[k,+(v*1000).toFixed(0)]);};
+            dowel={profile:{torso:env(T2),head:env(H2)},dowelHeadMm:+(mx*1000).toFixed(1),sacrumS:+A[0].toFixed(3),thoracicS:+best.q[0].toFixed(3),headS:+at[0].toFixed(3),slabTorso:T2.length,slabHead:H2.length};}}
+        return {...(dowel??{}),flexDeg:+flexDeg.toFixed(2),neckDeg:+neckDeg.toFixed(2),gazeBelowHorizDeg:+(Math.asin(Math.max(-1,Math.min(1,-hf.y)))*180/Math.PI).toFixed(2),gazeFloorXZ:hit,
+          headCentroid:c.map(x=>+x.toFixed(4)),headVerts:nH,gapMm:gap,armPlane:{centroidMm:+(dc/nH*1000).toFixed(1),lowestMm:+(dmin*1000).toFixed(1),belowShare:+(below/nH).toFixed(3)}};};
+    }
     window.__fmProps=()=>{const boxes=[],walls=[];
       for(const o of (window.__props?.list||[])){o.updateMatrixWorld(true);const sp=o.userData.spec||{};
         if(sp.type==='wall'){const n=new T.Vector3(0,0,1).applyQuaternion(o.getWorldQuaternion(new T.Quaternion()));walls.push({p:o.getWorldPosition(new T.Vector3()),n});continue;}
@@ -289,7 +333,7 @@ const matTop=floorMats.length?Math.max(...floorMats.map(p=>(p.at?.[1]??0))):0;
   for(const f of frames){
     fail(freeGiB()>=.5,'Low free memory');
     const st=await stageAt(page,source,f/fps,warm);warm=st.x;
-    const r=await page.evaluate(([fl,caps,render,mc,gp,t,cl])=>{if(window.__v5r2)window.__v5r2.setTime(t);const d=window.__v5.pose();const m=window.__tsMeasure(fl,caps);if(mc.length)m.meshClip=window.__tsMeshClip(mc);if(gp.length)m.gap=window.__tsGap(gp);m.arm=window.__tsArm();m.fm=window.__fmProps();m.hands=window.__fmHands();m.contact=window.__wgsContact(fl);if(cl)m.clash=window.__v5r2.clash(cl[0],cl[1]);const url=render?window.__v5.render():null;return {d,m,url};},[matTop,caps,want.has(f),meshPairs,gapPairs,f/fps,clashPair]);
+    const r=await page.evaluate(([fl,caps,render,mc,gp,t,cl])=>{if(window.__v5r2)window.__v5r2.setTime(t);const d=window.__v5.pose();const m=window.__tsMeasure(fl,caps);if(mc.length)m.meshClip=window.__tsMeshClip(mc);if(gp.length)m.gap=window.__tsGap(gp);m.arm=window.__tsArm();m.fm=window.__fmProps();m.hands=window.__fmHands();m.contact=window.__wgsContact(fl);m.headNeck=window.__wgsHead(fl);if(cl)m.clash=window.__v5r2.clash(cl[0],cl[1]);const url=render?window.__v5.render():null;return {d,m,url};},[matTop,caps,want.has(f),meshPairs,gapPairs,f/fps,clashPair]);
     if(r.url&&pngDir)fs.writeFileSync(path.join(pngDir,`${String(f).padStart(4,'0')}.png`),Buffer.from(r.url.split(',')[1],'base64'));
     // review views (r2, 2026-11-19): the same V5 frame from fixed directions around the body (camera restored by the next stageAt)
     if(want.has(f)&&pngDir&&views.length)for(const vw of views){
@@ -303,7 +347,7 @@ const matTop=floorMats.length?Math.max(...floorMats.map(p=>(p.at?.[1]??0))):0;
         c.up.set(...up);c.position.copy(cen).addScaledVector(dir,dist);c.lookAt(cen);c.updateMatrixWorld();const u=V.render();c.up.set(0,1,0);return u;},[vw.dir,vw.up,vw.focus??null]);
       fs.writeFileSync(path.join(pngDir,`${String(f).padStart(4,'0')}-${vw.name}.png`),Buffer.from(url.split(',')[1],'base64'));
     }
-    res.samples.push({...(r.m.clash?{clash:r.m.clash}:{}),...(r.d.v5r2Head?{v5r2Head:r.d.v5r2Head}:{}),...(r.d.v5r2Hands?{v5r2Hands:r.d.v5r2Hands}:{}),...(r.m.grip?{grip:r.m.grip}:{}),...(r.m.hubGrasp?{hubGrasp:r.m.hubGrasp}:{}),f,t:+(f/fps).toFixed(3),spine:r.d.spine,warn:st.warn?.length??0,warnText:(st.warn??[]).slice(0,3).map(w=>typeof w==='string'?w:JSON.stringify(w)).join(' | ').slice(0,300),ang:r.d.angV5,angHub:r.d.angHub,posErr:r.d.posErr,posErrBone:r.d.posErrBone,H:Object.fromEntries(['leftPalm','rightPalm','leftWrist','rightWrist','leftToe','rightToe','leftAnkle','rightAnkle','leftKnee','rightKnee','leftShoulder','rightShoulder','leftElbow','rightElbow','pelvis','head','leftHip','rightHip','neck','shoulderCenter','waist','leftHeel','rightHeel','leftFingertip','rightFingertip'].map(n=>[n,st.joints[n]])),minY:r.m.minY,minP:r.m.minP,prop:r.m.prop,J:r.m.J,Q:r.m.Q,...(r.m.meshClip?{meshClip:r.m.meshClip}:{}),...(r.m.gap?{gap:r.m.gap}:{}),arm:r.m.arm,hands:r.m.hands,contact:r.m.contact,wrist:r.d.wrist,...(r.m.fm?{fm:r.m.fm}:{})});
+    res.samples.push({...(r.m.clash?{clash:r.m.clash}:{}),...(r.d.v5r2Head?{v5r2Head:r.d.v5r2Head}:{}),...(r.d.v5r2Hands?{v5r2Hands:r.d.v5r2Hands}:{}),...(r.m.grip?{grip:r.m.grip}:{}),...(r.m.hubGrasp?{hubGrasp:r.m.hubGrasp}:{}),f,t:+(f/fps).toFixed(3),spine:r.d.spine,warn:st.warn?.length??0,warnText:(st.warn??[]).slice(0,3).map(w=>typeof w==='string'?w:JSON.stringify(w)).join(' | ').slice(0,300),ang:r.d.angV5,angHub:r.d.angHub,posErr:r.d.posErr,posErrBone:r.d.posErrBone,H:Object.fromEntries(['leftPalm','rightPalm','leftWrist','rightWrist','leftToe','rightToe','leftAnkle','rightAnkle','leftKnee','rightKnee','leftShoulder','rightShoulder','leftElbow','rightElbow','pelvis','head','leftHip','rightHip','neck','shoulderCenter','waist','leftHeel','rightHeel','leftFingertip','rightFingertip'].map(n=>[n,st.joints[n]])),minY:r.m.minY,minP:r.m.minP,prop:r.m.prop,J:r.m.J,Q:r.m.Q,...(r.m.meshClip?{meshClip:r.m.meshClip}:{}),...(r.m.gap?{gap:r.m.gap}:{}),arm:r.m.arm,hands:r.m.hands,contact:r.m.contact,headNeck:r.m.headNeck,wrist:r.d.wrist,...(r.m.fm?{fm:r.m.fm}:{})});
   }
   res.pageErrors=report.pageErrors;
 }finally{await scene.browser.close();}

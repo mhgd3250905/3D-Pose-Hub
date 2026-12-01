@@ -15,6 +15,10 @@ Measured on the V5 body the renderer draws (bone world positions J / world quate
             roll = tilt of the hip axis vs horizontal (deg); arms: angle between left arm (wrist->shoulder) and right arm
             (shoulder->wrist), right arm vs vertical, both-wrist line vs vertical (deg), shoulder line vs vertical;
   P5        front (right) knee angle, trunk angle, right ankle dorsiflexion (foot pitch), back knee height;
+  P5 head   (v9, check-wgs headNeck) head vs thorax flexion (deg, + = chin toward the chest, - = extension) and neck joint line vs the
+            thoracic axis; dowel test (back of the head above + / below - the straight edge on the sacrum and upper back, mm); gaze
+            (deg below horizontal, floor point vs the head centroid along X: - = ahead toward the hands); smallest gap head <-> upper
+            arms / forearms (mm); head vertices vs the plane through both shoulders and the elbows (centroid mm, share below = sunk);
   clip      capsule self-clip (qa.py radii, mm; < 0 = overlap) per pair, worst over the given frames.
 """
 import json, math, sys
@@ -116,6 +120,11 @@ for name, f in KEY.items():
     fq = Q['rightFoot']; toe = qrot(fq, [0, 0, 1]); r['rightFootPitchDeg'] = round(math.degrees(math.atan2(toe[1], math.hypot(toe[0], toe[2]))), 1)
     r['clip'] = clips(J)
     r['head'] = s.get('v5r2Head')
+    hn = s.get('headNeck')
+    if hn:
+        r['headNeck'] = {k: hn.get(k) for k in ('flexDeg', 'neckDeg', 'dowelHeadMm', 'gazeBelowHorizDeg', 'gapMm', 'armPlane')}
+        if hn.get('gazeFloorXZ'):
+            r['headNeck']['gazeFloorAheadOfHeadMm'] = round((hn['headCentroid'][0] - hn['gazeFloorXZ'][0]) * 1000, 1)
     res['key'][name] = r
 # whole-run (all frames in the files)
 allc = {}
@@ -135,6 +144,13 @@ def drift(pts):
 res['drift'] = {'leftWristMm': drift([S[f]['J']['leftHand'] for f in S]),
                 'leftToePatchMm': drift([S[f]['minP']['footLPatch'] for f in S if 'footLPatch' in S[f]['minP']]),
                 'rightFootPatchFlatMm': drift([S[f]['minP']['footRPatch'] for f in S if 'footRPatch' in S[f]['minP'] and 51 <= f <= 234])}
+# P5 window (hold 270-300 and the transitions 234-345): head <-> arm gaps over every sampled frame
+hw = {}
+for f, s in S.items():
+    if 234 <= f <= 345 and s.get('headNeck'):
+        for k, v in s['headNeck']['gapMm'].items():
+            if k not in hw or v < hw[k][0]: hw[k] = (v, f)
+if hw: res['p5HeadArmGapMinMm'] = hw
 res['warnFrames'] = [(f, s['warnText'][:80]) for f, s in sorted(S.items()) if s['warn']]
 res['posErrMaxMm'] = round(max(s['posErr'] for s in S.values()) * 1000, 2)
 txt = json.dumps(res, ensure_ascii=False, indent=1)
