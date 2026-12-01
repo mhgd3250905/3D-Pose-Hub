@@ -80,15 +80,42 @@
         "path": "ep02-5c-masters-r1/packages/n-passive-straddle-forward-fold/package.json",
         "sha256": "0bfe25b1a5db4ab302c68e01fe6c963540dbdff7c84f37d76089e4ab349944a2",
         "bytes": 7403
+      },
+      "episodeStatus": "superseded"
+    },
+    {
+      "id": "t-standing-straddle-hands-floor-limited",
+      "spec": "drill-anim/specs/t-standing-straddle-hands-floor-limited.js",
+      "specSha256Lf": "17ca744a59f54873fbba508d1d5055c166bfd1f7df2da1b21121bd145f39d5e5",
+      "recipe": {
+        "path": "catalog/production/ep02-straddle-r1/recipes/t-standing-straddle-hands-floor-limited.json",
+        "sha256": "bd3a07e028108c24f8119eea41d17528250302c5a0db893cf070703ec60f47a3",
+        "bytes": 1502
+      },
+      "text": {
+        "path": "catalog/production/ep02-straddle-r1/text/t-standing-straddle-hands-floor-limited.json",
+        "sha256": "9f45120046a220d87214be5d45b365a0a08940d744b4f9aad2a3f68414a3e9f7",
+        "bytes": 3480
+      },
+      "technicalQA": {
+        "path": "catalog/production/ep02-straddle-r1/qa/t-standing-straddle-hands-floor-limited.json",
+        "sha256": "72bee0f49d8c965455fa02f876ed86d23964405eb6ce2f000d67bafde281e903",
+        "bytes": 6275
+      },
+      "localPackage": {
+        "path": "ep02-5c-standing-masters-r1/packages/t-standing-straddle-hands-floor-limited/package.json",
+        "sha256": "d8dbdc23c2439b9dd3c44190bd9ebe28084b699c8f741e502cf32284ccb5dc79",
+        "bytes": 7576
       }
     }
   ],
   "episodeSequence": [
     {
       "take": "5C",
-      "actionId": "n-passive-straddle-forward-fold",
+      "actionId": "t-standing-straddle-hands-floor-limited",
       "replacesTake": "5A",
-      "replacesActionId": "n-passive-middle-split"
+      "replacesActionId": "n-passive-middle-split",
+      "supersedesActionId": "n-passive-straddle-forward-fold"
     },
     {
       "take": "5B",

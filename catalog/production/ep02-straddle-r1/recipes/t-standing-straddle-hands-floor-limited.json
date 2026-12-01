@@ -1,0 +1,67 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-standing-straddle-hands-floor-limited",
+  "nameZh": "站姿小分腿撑地受限示范",
+  "spec": "drill-anim/specs/t-standing-straddle-hands-floor-limited.js",
+  "specSha256Lf": "17ca744a59f54873fbba508d1d5055c166bfd1f7df2da1b21121bd145f39d5e5",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "camera": {
+    "dir": [
+      0.66,
+      0.34,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.14,
+    "k": 1,
+    "drift": 0,
+    "at": 2.55,
+    "fitTimeline": true,
+    "fov": 32,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.16,
+  "v5CrotchFix": "r2",
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "source": {
+    "batch": "catalog/production/ep02-straddle-r1",
+    "basedOn": "drill-anim/specs/t-standing-straddle-hands-floor.js",
+    "brief": "EP.02 5C limited-range standing straddle revision, 2026-12-01"
+  },
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
