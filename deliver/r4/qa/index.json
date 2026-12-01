@@ -1,0 +1,528 @@
+{
+ "format": "pose-hub-vid-index@1",
+ "library": "vid-library-r4",
+ "commit": "6ca43b97d5133032c340ff5338d693a9f841365b",
+ "spec": {
+  "video": "720x1440 30fps H.264 yuv420p；上半 720x720 = RGB（直通色，未预乘），下半 720x720 = alpha 灰度（白=不透明）；透明底，无背景",
+  "loop": "4-8 秒，首尾无缝（最后一帧的下一帧 = 第一帧）；r2 起（r4 同） hub 片段取母帧 [1, N]（母帧 0 冷启动求解与 N 号母帧有几个像素差，N 号 = 同一时刻的热启动求解，循环更顺）",
+  "look": "V5 日漫平涂 + 粗描边（coach-v3r3-wristfix + toon r6），光头，同一太阳光与硬边地面投影；道具（瑜伽垫/椅子/墙）进渲染",
+  "cameras": {
+   "q34": "斜前 3/4：机位方向 [0.7, 0.2, 0.7]（人物正面 +Z、左手 +X；从人物左前方 45°、略俯）",
+   "side": "正侧：[1, 0.1, 0]（从人物左侧）或 [-1, 0.1, 0]（右侧，道具在左侧时）",
+   "front": "正前：[0, 0.12, 1]",
+   "top": "俯视（只给托马斯/风车轨迹，r1 未出）",
+   "q34r": "右前 3/4：[-0.7, 0.2, 0.7]（q34 的镜像，动作朝右转 / 右侧做时用）",
+   "bq34": "后斜 3/4：沿用线上机位（如门框胸肌拉伸 [0.8, 0.3, -1]，门框在身前，只能从背后斜看）"
+  },
+  "keypoints": "<clip-id>.keypoints.json：髋/膝/踝/肩/腕（左右）逐帧 2D 像素坐标，与成片上半 RGB 同坐标系（r2 起）"
+ },
+ "clips": [
+  {
+   "id": "vid-b-sit-fig4-wrong-side",
+   "file": "vid-b-sit-fig4-wrong-side.mp4",
+   "category": "B",
+   "technique": "desk",
+   "parts": [
+    "臀",
+    "梨状肌",
+    "髋",
+    "胸椎",
+    "颈"
+   ],
+   "seconds": 5.0,
+   "frames": 150,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": false,
+   "pair": "vid-b-sit-fig4",
+   "half": "wrong",
+   "commit": "6ca43b97d5133032c340ff5338d693a9f841365b",
+   "note": "错：坐姿四字拉伸时髋不动，靠弓背低头往下趴（胸背明显圆、头垂向膝盖），5 秒：前趴→停 2 秒→回正",
+   "source": {
+    "render": "vr4-fig4-wrong-side",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/o-seated-fig4.json",
+    "spec": "drill-anim/specs/vid-b-sit-fig4-wrong.js",
+    "masterFrames": [
+     1,
+     151
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-b-sit-fig4-wrong-side.keypoints.json",
+   "sha256": "8aa523504759d75c43ec5c9b30fc6cbf5bbcf703752a882894d7fee772b9f9c2",
+   "reviewed": false
+  },
+  {
+   "id": "vid-b-sit-fig4-right-side",
+   "file": "vid-b-sit-fig4-right-side.mp4",
+   "category": "B",
+   "technique": "desk",
+   "parts": [
+    "臀",
+    "梨状肌",
+    "髋",
+    "胸椎",
+    "颈"
+   ],
+   "seconds": 5.0,
+   "frames": 150,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": false,
+   "pair": "vid-b-sit-fig4",
+   "half": "right",
+   "commit": "6ca43b97d5133032c340ff5338d693a9f841365b",
+   "note": "对：坐姿四字拉伸（右踝搭左膝、右膝自然下落、双手轻放右小腿），背挺直从髋前倾约 30°、头与脊柱一条线，5 秒：前倾→停 2 秒→回正",
+   "source": {
+    "render": "vr4-fig4-right-side",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/o-seated-fig4.json",
+    "spec": "drill-anim/specs/vid-b-sit-fig4-right.js",
+    "masterFrames": [
+     1,
+     151
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-b-sit-fig4-right-side.keypoints.json",
+   "sha256": "c785a7e7cf55cc714bd75717ce8371748e2f5c97c8c07526b92004725714bba6",
+   "reviewed": false
+  },
+  {
+   "id": "vid-h-wrist-flexor-q34r",
+   "file": "vid-h-wrist-flexor-q34r.mp4",
+   "category": "H",
+   "technique": "wrist",
+   "parts": [
+    "腕",
+    "前臂屈肌"
+   ],
+   "seconds": 8.0,
+   "frames": 240,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "q34r",
+   "cameraZh": "斜前3/4（右前）",
+   "slow": false,
+   "commit": "6ca43b97d5133032c340ff5338d693a9f841365b",
+   "note": "练法：站姿屈腕拉伸（= 线上 t-standing-wrist-flexor-stretch），手臂前伸、另一手把手指往回拉，末端停住，8 秒",
+   "source": {
+    "render": "vr4-wrist-flexor-q34r",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/flare2-moves-r2/recipes/t-standing-wrist-flexor-stretch.json",
+    "masterFrames": [
+     1,
+     241
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-h-wrist-flexor-q34r.keypoints.json",
+   "sha256": "d9fca4159ca437bcd841dbcb7073b4d9fbf9cf75220beef341fa76d32ebdd987",
+   "reviewed": false
+  },
+  {
+   "id": "vid-h-wrist-extensor-q34r",
+   "file": "vid-h-wrist-extensor-q34r.mp4",
+   "category": "H",
+   "technique": "wrist",
+   "parts": [
+    "腕",
+    "前臂伸肌"
+   ],
+   "seconds": 8.0,
+   "frames": 240,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "q34r",
+   "cameraZh": "斜前3/4（右前）",
+   "slow": false,
+   "commit": "6ca43b97d5133032c340ff5338d693a9f841365b",
+   "note": "练法：站姿前臂背侧拉伸（= 线上 h-standing-wrist-extensor-stretch），手背朝前屈腕、另一手加压，末端停住，8 秒",
+   "source": {
+    "render": "vr4-wrist-extensor-q34r",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-standing-wrist-extensor-stretch.json",
+    "masterFrames": [
+     1,
+     241
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-h-wrist-extensor-q34r.keypoints.json",
+   "sha256": "38ef35ca24692f51cd1ce2ef033c66c8fba9866feb49ca849029593bea97d553",
+   "reviewed": false
+  },
+  {
+   "id": "vid-h-wrist-deviation-front",
+   "file": "vid-h-wrist-deviation-front.mp4",
+   "category": "H",
+   "technique": "wrist",
+   "parts": [
+    "腕"
+   ],
+   "seconds": 8.0,
+   "frames": 240,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "front",
+   "cameraZh": "正面",
+   "slow": false,
+   "commit": "6ca43b97d5133032c340ff5338d693a9f841365b",
+   "note": "练法 / 热身：站姿手腕左右侧摆（= 线上 h-standing-wrist-deviation），8 秒",
+   "source": {
+    "render": "vr4-wrist-deviation-front",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-standing-wrist-deviation.json",
+    "masterFrames": [
+     1,
+     241
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-h-wrist-deviation-front.keypoints.json",
+   "sha256": "635e6f5fb2d928c892d5ee910ba4957ab229eb51456c7638189cffd79226d90b",
+   "reviewed": false
+  },
+  {
+   "id": "vid-h-wrist-forearmrotation-q34r",
+   "file": "vid-h-wrist-forearmrotation-q34r.mp4",
+   "category": "H",
+   "technique": "wrist",
+   "parts": [
+    "前臂",
+    "腕"
+   ],
+   "seconds": 8.0,
+   "frames": 240,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "q34r",
+   "cameraZh": "斜前3/4（右前）",
+   "slow": false,
+   "commit": "6ca43b97d5133032c340ff5338d693a9f841365b",
+   "note": "练法 / 热身：站姿屈肘前臂旋转（= 线上 h-standing-forearm-rotation，掌心上下翻），8 秒",
+   "source": {
+    "render": "vr4-forearm-rotation-q34r",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-standing-forearm-rotation.json",
+    "masterFrames": [
+     1,
+     241
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-h-wrist-forearmrotation-q34r.keypoints.json",
+   "sha256": "96af9192fe496e7d811378a6e2ef4c6f995bcfbfefd7ca6376457af4de215df8",
+   "reviewed": false
+  },
+  {
+   "id": "vid-h-shoulder-overhead-triceps-q34r",
+   "file": "vid-h-shoulder-overhead-triceps-q34r.mp4",
+   "category": "H",
+   "technique": "shoulder",
+   "parts": [
+    "肩",
+    "肱三头"
+   ],
+   "seconds": 8.0,
+   "frames": 240,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "q34r",
+   "cameraZh": "斜前3/4（右前）",
+   "slow": false,
+   "commit": "6ca43b97d5133032c340ff5338d693a9f841365b",
+   "note": "练法：站姿过头手臂后侧拉伸（= 线上 h-overhead-triceps-stretch），一手屈肘过头、另一手压肘，末端停住，8 秒",
+   "source": {
+    "render": "vr4-triceps-overhead-q34r",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-overhead-triceps-stretch.json",
+    "masterFrames": [
+     1,
+     241
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-h-shoulder-overhead-triceps-q34r.keypoints.json",
+   "sha256": "f941ee6a504694eb9299dbd87a0f1180aab7c70a201f90326998ea65b91ea61c",
+   "reviewed": false
+  },
+  {
+   "id": "vid-f-nod-q34",
+   "file": "vid-f-nod-q34.mp4",
+   "category": "F",
+   "technique": null,
+   "parts": [],
+   "seconds": 4.0,
+   "frames": 120,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "q34",
+   "cameraZh": "斜前3/4（左前）",
+   "slow": false,
+   "commit": "6ca43b97d5133032c340ff5338d693a9f841365b",
+   "note": "串场：站立点头两次（= 站立待机 + 点头），4 秒无缝",
+   "source": {
+    "render": "vr4-nod-q34",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-squat.json",
+    "spec": "drill-anim/specs/vid-f-nod.js",
+    "masterFrames": [
+     1,
+     121
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-f-nod-q34.keypoints.json",
+   "sha256": "50826d3f4ed91dfa7362fcd74cf5e6b8264c974d59202b6de0ead4bf8c180d87",
+   "reviewed": false
+  },
+  {
+   "id": "vid-f-point-side-q34",
+   "file": "vid-f-point-side-q34.mp4",
+   "category": "F",
+   "technique": null,
+   "parts": [],
+   "seconds": 6.0,
+   "frames": 180,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "q34",
+   "cameraZh": "斜前3/4（左前）",
+   "slow": false,
+   "commit": "6ca43b97d5133032c340ff5338d693a9f841365b",
+   "note": "串场：侧举手掌指向讲解（左手往身体左侧一摊、头跟着转，停 2.4 秒再放下），6 秒无缝",
+   "source": {
+    "render": "vr4-point-q34",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-squat.json",
+    "spec": "drill-anim/specs/vid-f-point-side.js",
+    "masterFrames": [
+     1,
+     181
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-f-point-side-q34.keypoints.json",
+   "sha256": "962b0c6f5366fb27ddfd7797225ea2035a3bee9a330957bd15be01e6a898ac4c",
+   "reviewed": false
+  },
+  {
+   "id": "vid-c-rub-lowback-q34",
+   "file": "vid-c-rub-lowback-q34.mp4",
+   "category": "C",
+   "technique": null,
+   "parts": [
+    "腰"
+   ],
+   "seconds": 8.0,
+   "frames": 240,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "q34",
+   "cameraZh": "斜前3/4（左前）",
+   "slow": false,
+   "commit": "6ca43b97d5133032c340ff5338d693a9f841365b",
+   "note": "反应：站着揉后腰（腰酸），双手放到后腰画圈揉、轻轻后仰，8 秒无缝",
+   "source": {
+    "render": "vr4-rublowback-q34",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-squat.json",
+    "spec": "drill-anim/specs/vid-c-rub-lowback.js",
+    "masterFrames": [
+     1,
+     241
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-c-rub-lowback-q34.keypoints.json",
+   "sha256": "5c7e5b622cc9f32476dd8c4f3c356afa8ed589a8c591ffac9f3d0a72bf23879a",
+   "reviewed": false
+  },
+  {
+   "id": "vid-c-proud-handsonhips-q34",
+   "file": "vid-c-proud-handsonhips-q34.mp4",
+   "category": "C",
+   "technique": null,
+   "parts": [],
+   "seconds": 6.0,
+   "frames": 180,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "q34",
+   "cameraZh": "斜前3/4（左前）",
+   "slow": false,
+   "commit": "6ca43b97d5133032c340ff5338d693a9f841365b",
+   "note": "反应：得意叉腰（挺胸、抬下巴、轻点头两下，无表情、用姿态表达），6 秒无缝",
+   "source": {
+    "render": "vr4-proud-q34",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-squat.json",
+    "spec": "drill-anim/specs/vid-c-proud-handsonhips.js",
+    "masterFrames": [
+     1,
+     181
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-c-proud-handsonhips-q34.keypoints.json",
+   "sha256": "9789e3e5736217b6c81816916964de7539c8b8304d02dc5091b05f1d9701fcab",
+   "reviewed": false
+  },
+  {
+   "id": "vid-b-phone-neck-right-side",
+   "file": "vid-b-phone-neck-right-side.mp4",
+   "category": "B",
+   "technique": "desk",
+   "parts": [
+    "颈",
+    "肩",
+    "胸椎"
+   ],
+   "seconds": 6.0,
+   "frames": 180,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": false,
+   "pair": "vid-b-phone-neck",
+   "half": "right",
+   "commit": "6ca43b97d5133032c340ff5338d693a9f841365b",
+   "note": "对：看手机时把「手机」抬到眼前，坐正、耳朵在肩膀正上方（无手机模型，空手示意），6 秒呼吸循环",
+   "source": {
+    "render": "vr4-phone-right-side",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/o-seated-catcow.json",
+    "spec": "drill-anim/specs/vid-b-phone-upright.js",
+    "masterFrames": [
+     1,
+     181
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-b-phone-neck-right-side.keypoints.json",
+   "sha256": "91aeea4cf4014c0b97b8ce40eede2f824c89ca90c22acf36b7bc9c0517286c81",
+   "reviewed": false
+  },
+  {
+   "id": "vid-b-phone-neck-wrong-side",
+   "file": "vid-b-phone-neck-wrong-side.mp4",
+   "category": "B",
+   "technique": "desk",
+   "parts": [
+    "颈",
+    "肩",
+    "胸椎"
+   ],
+   "seconds": 6.0,
+   "frames": 180,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": false,
+   "pair": "vid-b-phone-neck",
+   "half": "wrong",
+   "commit": "6ca43b97d5133032c340ff5338d693a9f841365b",
+   "note": "错：低头看腿上的「手机」——下巴往下 35°、圆肩驼背（低头族），6 秒呼吸循环",
+   "source": {
+    "render": "vr4-phone-wrong-side",
+    "kind": "hub",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/o-seated-catcow.json",
+    "spec": "drill-anim/specs/vid-b-phone-neck.js",
+    "masterFrames": [
+     1,
+     181
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-b-phone-neck-wrong-side.keypoints.json",
+   "sha256": "6b98374b20365b178b0894f289047c7a7d8f0184253c1439ed4029ad56ab425e",
+   "reviewed": false
+  }
+ ]
+}
