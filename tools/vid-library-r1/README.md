@@ -45,7 +45,7 @@
 | `produce.mjs` | 渲染机一条命令跑完（预检、续跑、隔离半成品、QA 推孤立分支 `qa/vid-library-r1`） |
 | `selfcheck-pose.py` | 沙箱姿态自检（check.mjs 输出 → 接地、穿模、首尾接缝、错对逐关节差） |
 | `SELFCHECK-R1.md` | r1 沙箱自检结果 |
-| `cards/` | 渲染机任务卡 |
+| `cards/samples-d8cc403.md` | 渲染机样片卡（RENDER = d8cc403） |
 
 ## r1 样片（10 段 / 8 套母帧）
 见 `clips.json`；概要：
