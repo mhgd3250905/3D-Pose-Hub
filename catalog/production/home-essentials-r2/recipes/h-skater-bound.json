@@ -1,0 +1,72 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-skater-bound",
+  "nameZh": "滑冰侧跳",
+  "spec": "drill-anim/specs/h-skater-bound.js",
+  "specSha256Lf": "cdd2daa853b95a89219ebb9bb2b380f0adfce50c77a95aeeb539ca4be64d2d34",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      0.32,
+      0.18,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftWrist",
+      "rightWrist",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.19,
+    "k": 1,
+    "drift": 0,
+    "at": 1,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.05,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "Alternating lateral flights and opposed arm swing, with a single landing foot and a free trailing leg."
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-skater-bound.js"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

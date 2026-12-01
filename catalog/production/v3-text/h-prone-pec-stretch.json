@@ -1,0 +1,101 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-prone-pec-stretch",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-prone-pec-stretch.js"
+  ],
+  "name": {
+    "zh": "俯卧单臂开胸拉伸",
+    "en": "Prone Single-Arm Chest Stretch"
+  },
+  "purpose": {
+    "zh": "用垫子托住张开的手臂，拉伸一侧胸口和肩膀前面。",
+    "en": "Stretch one side of your chest and the front of your shoulder with your arm supported by the floor."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "右手贴地，左掌轻推，把左肩慢慢转向上方。",
+        "en": "Keep your right palm down and gently lift your left shoulder by pressing with your left palm."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "俯卧，右臂向旁边打开到肩高附近，右肘留一点弯。左掌放在左胸旁。",
+        "en": "Lie face down. Reach your right arm out near shoulder height with a soft elbow. Place your left palm beside your chest."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "右胸有轻微拉感就停住。两腿放长，缓缓呼吸，回到俯卧后换边。",
+        "en": "Pause when you feel a gentle stretch in your right chest. Keep your legs long, breathe, and roll back before switching sides."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "右手跟着身体拖动，胸口也一起滑走。",
+      "en": "Letting the right hand slide as you turn."
+    },
+    {
+      "zh": "左手猛推地面，把身体一下子翻过去。",
+      "en": "Pushing hard with the left hand and rolling over abruptly."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "从很小的转身开始。如果肩关节前面有夹痛，缓缓转回并停止。",
+      "en": "Begin with a small turn. If the front of your shoulder pinches, roll back slowly and stop."
+    }
+  ],
+  "tags": {
+    "category": "stretch",
+    "activeMuscles": [
+      "chest"
+    ],
+    "synergistMuscles": [
+      "deltoids"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "prone",
+    "difficulty": 1
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "alternative": "h-wall-pec",
+  "defaultDose": {
+    "mode": "time",
+    "sets": 2,
+    "seconds": 20,
+    "restSeconds": 15
+  },
+  "phases": {
+    "start": {
+      "zh": "手臂侧伸",
+      "en": "Reach to the side"
+    },
+    "peak": {
+      "zh": "胸口轻转",
+      "en": "Gently turn your chest"
+    },
+    "end": {
+      "zh": "缓缓转回",
+      "en": "Roll back slowly"
+    }
+  },
+  "training": {
+    "kind": "hold",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "sideSwitchSeconds": 8
+  }
+}

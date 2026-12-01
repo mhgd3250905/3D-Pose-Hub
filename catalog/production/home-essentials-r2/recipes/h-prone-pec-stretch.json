@@ -1,0 +1,84 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-prone-pec-stretch",
+  "nameZh": "俯卧单臂开胸拉伸",
+  "spec": "drill-anim/specs/h-prone-pec-stretch.js",
+  "specSha256Lf": "9680dd7827fa9245e3b8f4dfbdc8f8a4b374df6cbdc5e04eec64e933dc97936b",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      0.56,
+      0.72,
+      0.73
+    ],
+    "fit": [
+      "head",
+      "leftShoulder",
+      "rightShoulder",
+      "pelvis",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.13,
+    "k": 1,
+    "drift": 0,
+    "at": 5,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        -0.15,
+        0,
+        -0.11
+      ],
+      "size": [
+        1.35,
+        2.06,
+        0.006
+      ]
+    }
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "candidate",
+    "method": "Right-side prone stretch with two palms fixed and a controlled rib-cage roll."
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

@@ -1,0 +1,108 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-march-in-place",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-march-in-place.js",
+    "https://www.nhs.uk/live-well/exercise/how-to-warm-up-before-exercising/"
+  ],
+  "name": {
+    "zh": "原地踏步摆臂",
+    "en": "March in Place with Arm Swing"
+  },
+  "purpose": {
+    "zh": "双脚轮流踩地，练习抬膝时摆动另一侧手臂。",
+    "en": "Coordinate alternating knee lifts with a natural opposing arm swing."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "右膝抬起时左手向前摆，换脚也换手。",
+        "en": "Bring your left hand forward as your right knee lifts, then alternate."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "身体立直，手肘微弯，脚落回原来的位置。",
+        "en": "Stand tall, keep your elbows bent, and return each foot to its starting spot."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "一只脚落稳再抬另一只，两步合起来算一次。",
+        "en": "Plant one foot before lifting the other. Two steps make one pair."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "同一侧的手脚一起向前，或者越踏越往前走。",
+      "en": "Swinging the arm on the same side as the lifting knee or traveling forward."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "抬膝高度以能平稳交替踏步为准。",
+      "en": "Choose a knee height that lets you step evenly."
+    }
+  ],
+  "tags": {
+    "category": "cardio",
+    "activeMuscles": [
+      "hip-flexors",
+      "quadriceps"
+    ],
+    "synergistMuscles": [
+      "calves",
+      "deltoids"
+    ],
+    "equipment": [],
+    "position": "standing",
+    "difficulty": 1
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "alternative": "o-supported-march",
+  "phases": {
+    "start": {
+      "zh": "抬右膝摆左臂",
+      "en": "Right knee, left arm"
+    },
+    "peak": {
+      "zh": "落脚换重心",
+      "en": "Plant and shift"
+    },
+    "end": {
+      "zh": "抬左膝摆右臂",
+      "en": "Left knee, right arm"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 15,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "perSide": "alternate",
+    "repUnit": "left+right",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 0.333
+      },
+      {
+        "id": "back",
+        "seconds": 0.334
+      }
+    ]
+  }
+}
