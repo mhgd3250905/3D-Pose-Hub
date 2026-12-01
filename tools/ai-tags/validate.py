@@ -1,21 +1,17 @@
 #!/usr/bin/env python3
-"""Validate catalog/ai-tags/actions/*.json against vocabulary.json and the 249 finalized actions.
+"""Validate the case-sensitive action IDs, metadata and pinned text sources.
 
-python tools/ai-tags/validate.py            # 校验已有标签文件；缺标签只报告数量，不判失败
-python tools/ai-tags/validate.py --strict   # 批量完成后用：缺标签也判失败
-python tools/ai-tags/validate.py --json     # 机器可读结果
-
-Only the Python standard library. Errors (exit 1): value not in vocabulary, missing required field,
-bad type, related action id not in the finalized list, id/filename mismatch, schema enums out of sync
-with vocabulary. Warnings (exit 0): cross-checks against v3 text (laterality, cautions, source hash) and
-scene plausibility (office + floor, high impact in hotel/office ...).
+Use --strict to require full coverage and --json for machine-readable results.
+The check is local and uses only the Python standard library.
 """
 import argparse, glob, hashlib, json, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 TAGS = os.path.join(ROOT, 'catalog', 'ai-tags')
 TEXT = os.path.join(ROOT, 'catalog', 'production', 'v3-text')
-RECIPES = ['catalog/production/remaining219-r1/recipes/*.json', 'catalog/production/remaining32-r4/groups/*/*.json']
+RELEASE = os.path.join(TAGS, 'release-text')
+PUBLISHED = os.path.join(TAGS, 'published-r2-v40.json')
+CANDIDATE_FAMILIES = ('pushup-library-r1', 'full-body-gaps-r1', 'home-essentials-r2', 'home-essentials-r3')
 CAUTION_WORDS = {'knee': ['膝'], 'lumbar': ['腰', '下背'], 'shoulder': ['肩'], 'wrist': ['手腕', '腕'], 'neck': ['脖子', '颈'], 'ankle': ['脚踝', '踝'], 'hip': ['髋']}
 ORDER = {'none': 0, 'low': 1, 'moderate': 2}
 
@@ -30,13 +26,39 @@ def sha_lf(p):
         return hashlib.sha256(f.read().replace(b'\r\n', b'\n')).hexdigest()
 
 
-def finalized_ids():
-    text_ids = {os.path.basename(p)[:-5] for p in glob.glob(os.path.join(TEXT, '*.json'))}
-    recipe_ids = set()
-    for g in RECIPES:
-        for p in glob.glob(os.path.join(ROOT, g)):
-            recipe_ids.add(load(p).get('id'))
-    return text_ids, recipe_ids
+def library_sources(errs):
+    local = {os.path.basename(p)[:-5]: p for p in glob.glob(os.path.join(TEXT, '*.json'))}
+    supplemental = {os.path.basename(p)[:-5]: p for p in glob.glob(os.path.join(RELEASE, '*.json'))}
+    manifest = load(PUBLISHED)
+    published = set(manifest['actionIds'])
+    if len(published) != len(manifest['actionIds']):
+        errs.append('duplicate IDs in the published catalog snapshot')
+    showcase = set(manifest['showcaseOnlyIds'])
+    if showcase - published or showcase & local.keys():
+        errs.append('showcase-only IDs must come from the published supplemental source')
+    if set(supplemental) != published - local.keys() or set(supplemental) != set(manifest['supplementalTextIds']):
+        errs.append('supplemental text must match published IDs without a local definition')
+    candidates = set()
+    for family in CANDIDATE_FAMILIES:
+        root = os.path.join(ROOT, 'catalog', 'production', family)
+        family_ids = [i for group in load(os.path.join(root, 'family.json'))['groups'] for i in group['newIds']]
+        recipes = {os.path.basename(p)[:-5] for p in glob.glob(os.path.join(root, 'recipes', '*.json'))}
+        if set(family_ids) != recipes or len(family_ids) != len(recipes) or recipes & candidates:
+            errs.append(f'{family}: duplicate or mismatched family and recipe IDs')
+        candidates.update(recipes)
+    if candidates != local.keys() - published:
+        errs.append('local-only text IDs must match the four production candidate families')
+    paths = {**local, **supplemental}
+    for action_id, path in paths.items():
+        definition = load(path)
+        if definition.get('id') != action_id or not all((definition.get('name') or {}).get(k) for k in ('zh', 'en')):
+            errs.append(f'{action_id}: mismatched definition ID or missing bilingual name')
+        if action_id in showcase:
+            if definition.get('training') or definition.get('defaultDose') or definition.get('trainingDefinitionComplete') is not False:
+                errs.append(f'{action_id}: showcase entries cannot supply training or a default dose')
+        elif not all((definition.get('purpose') or {}).get(k) for k in ('zh', 'en')) or not definition.get('cues') or not definition.get('defaultDose') or not definition.get('training'):
+            errs.append(f'{action_id}: training entry missing description, cues, dose or rhythm')
+    return paths, published, showcase
 
 
 def enums(voc):
@@ -73,7 +95,7 @@ def schema_sync(voc, schema, errs):
         errs.append('schema: jointStress keys differ from vocabulary')
 
 
-def check_file(path, voc, schema, E, ids, errs, warns):
+def check_file(path, voc, schema, E, sources, showcase, errs, warns):
     fid = os.path.basename(path)[:-5]
     try:
         t = load(path)
@@ -90,7 +112,8 @@ def check_file(path, voc, schema, E, ids, errs, warns):
             e(f'unknown field {k}')
     if t.get('format') != 'pose-hub-ai-tags@1': e('format must be pose-hub-ai-tags@1')
     if t.get('id') != fid: e(f'id {t.get("id")!r} != filename')
-    if fid not in ids: e('id is not one of the finalized actions')
+    if fid not in sources: e('ID is not in the published catalog or local design sources')
+    if (t.get('catalogUse') == 'showcase-only') != (fid in showcase): e('catalogUse must match the published showcase list')
     if t.get('vocabularyVersion') != voc['version']: w(f'vocabularyVersion {t.get("vocabularyVersion")} != {voc["version"]}')
 
     def one(field, key=None):
@@ -137,7 +160,7 @@ def check_file(path, voc, schema, E, ids, errs, warns):
             if r not in E['popReason']: e(f'populationNotes reason {r!r} not in vocabulary')
     for f in ('alternatives', 'regressions', 'progressions'):
         for x in t.get(f, []) or []:
-            if x not in ids: e(f'{f}: {x!r} is not a finalized action id')
+            if x not in sources or x in showcase: e(f'{f}: {x!r} is not a training action ID')
             if x == fid: e(f'{f}: references itself')
     s = t.get('aiSummary') or {}
     if not (isinstance(s, dict) and s.get('zh') and s.get('en')): e('aiSummary needs zh and en')
@@ -157,22 +180,39 @@ def check_file(path, voc, schema, E, ids, errs, warns):
     gym_only = {k for k, v in voc['dimensions']['equipment']['values'].items() if v['defaultScenes'] == ['gym']}
     if sc - {'gym'} and set(t.get('requiredEquipment', [])) & gym_only and not t.get('substitutes'): w('non-gym scene but requires gym-only equipment without substitutes')
 
-    # cross-check with v3 text
-    tp = os.path.join(TEXT, fid + '.json')
-    if os.path.exists(tp):
-        v3 = load(tp)
-        src = t.get('source', {})
-        if src.get('textSha256Lf') and src['textSha256Lf'] != sha_lf(tp): w('v3 text changed since tagging (textSha256Lf mismatch); re-check')
+    tp = sources.get(fid)
+    if tp:
+        definition = load(tp)
+        src = t.get('source') or {}
+        if src.get('text') != os.path.relpath(tp, ROOT).replace(os.sep, '/'):
+            e('source.text is not the canonical definition for this ID')
+        if src.get('textSha256Lf') != sha_lf(tp):
+            e('source text fingerprint changed; review affected tags before updating it')
         lat = t.get('laterality')
-        if lat and (lat != 'bilateral') != bool(v3.get('unilateral')): w(f'laterality={lat} vs v3 unilateral={v3.get("unilateral")}')
-        kind = (v3.get('training') or {}).get('kind')
-        if lat == 'unilateral' and kind == 'rep_alternate': w('laterality=unilateral but v3 training.kind=rep_alternate (alternating?)')
-        # cautions follow 'X 时 Y'; only the condition X names the stressed joint
-        caut = ' '.join(c.get('zh', '').split('时')[0] for c in v3.get('cautions', []))
+        training = definition.get('training') or {}
+        kind = training.get('kind')
+        alternates = kind == 'rep_alternate' or training.get('perSide') == 'alternate'
+        # A timed moving drill can alternate with unilateral=false. That flag describes per-side dosage.
+        if definition.get('unilateral') is True and lat == 'bilateral':
+            w('definition is unilateral but the label is bilateral')
+        if alternates and lat != 'alternating':
+            w('training alternates but laterality is not alternating')
+        cautions = definition.get('cautions') or []
+        zh = cautions.get('zh', []) if isinstance(cautions, dict) else [c.get('zh', '') if isinstance(c, dict) else c for c in cautions]
+        # Check the trigger, not the suggested easier form after it.
+        # Notes may explain that a caution is about discomfort without loading the joint.
+        triggers = [re.split(r'就|时|可以|请|[；。]', line, maxsplit=1)[0] for line in zh]
+        symptoms = ('疼', '痛', '不舒服', '不适', '酸', '发紧', '夹')
         for k, words in CAUTION_WORDS.items():
-            if any(x in caut for x in words) and ORDER.get(jst.get(k), 0) == 0: w(f'v3 cautions mention {k} but jointStress.{k}=none')
-        if v3['tags'].get('difficulty') and isinstance(d, int) and abs(d - v3['tags']['difficulty']) >= 2 and not t.get('notes'):
-            w(f'difficulty {d} differs from v3 {v3["tags"]["difficulty"]} by >=2 without notes')
+            flagged = any(any(word in line for word in words) and any(symptom in line for symptom in symptoms)
+                          for line in triggers)
+            justified = any(note.get('field') == f'jointStress.{k}' and note.get('chosen') == 'none' and note.get('reason')
+                            for note in t.get('notes') or [])
+            if flagged and ORDER.get(jst.get(k), 0) == 0 and not justified:
+                w(f'definition mentions discomfort at {k} but jointStress.{k}=none')
+        difficulty = (definition.get('tags') or {}).get('difficulty')
+        if difficulty and isinstance(d, int) and abs(d - difficulty) >= 2 and not t.get('notes'):
+            w(f'difficulty {d} differs from definition {difficulty} by >=2 without notes')
     return t
 
 
@@ -186,23 +226,21 @@ def main():
     schema = load(os.path.join(TAGS, 'ai-tags.schema.json'))
     schema_sync(voc, schema, errs)
     E = enums(voc)
-    text_ids, recipe_ids = finalized_ids()
-    if text_ids != recipe_ids:
-        warns.append(f'finalized list: v3-text {len(text_ids)} vs recipes {len(recipe_ids)}; diff {sorted(text_ids ^ recipe_ids)[:10]}')
-    ids = text_ids
+    sources, published, showcase = library_sources(errs)
+    ids = set(sources)
     files = sorted(glob.glob(os.path.join(TAGS, 'actions', '*.json')))
     tagged = set()
     for p in files:
-        if check_file(p, voc, schema, E, ids, errs, warns) is not None:
+        if check_file(p, voc, schema, E, sources, showcase, errs, warns) is not None:
             tagged.add(os.path.basename(p)[:-5])
     missing = sorted(ids - tagged)
     if a.strict and missing:
-        errs.append(f'{len(missing)} finalized actions have no tag file')
-    res = {'finalized': len(ids), 'tagged': len(tagged & ids), 'missing': len(missing), 'errors': errs, 'warnings': warns}
+        errs.append(f'{len(missing)} library actions have no tag file')
+    res = {'total': len(ids), 'published': len(published), 'showcaseOnly': len(showcase), 'designCandidates': len(ids - published), 'tagged': len(tagged & ids), 'missing': len(missing), 'errors': errs, 'warnings': warns}
     if a.json:
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
-        print(f'finalized actions: {len(ids)}  tagged: {len(tagged & ids)}  missing: {len(missing)}' + ('' if a.strict else '  (missing not failing; use --strict after batch)'))
+        print(f'library actions: {len(ids)}  tagged: {len(tagged & ids)}  missing: {len(missing)}' + ('' if a.strict else '  (use --strict to require full coverage)'))
         for x in errs: print('ERROR', x)
         for x in warns: print('WARN ', x)
         print('OK' if not errs else f'{len(errs)} error(s)')

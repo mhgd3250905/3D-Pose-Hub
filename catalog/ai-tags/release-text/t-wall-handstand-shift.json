@@ -1,0 +1,115 @@
+{
+  "id": "t-wall-handstand-shift",
+  "name": {
+    "zh": "靠墙倒立移重",
+    "en": "Chest-to-Wall Handstand Weight Shift"
+  },
+  "purpose": {
+    "zh": "练倒立时把重心移到单手、支撑臂锁直，为托马斯单手支撑打底",
+    "en": "Trains shifting your handstand weight onto one locked arm, a base for one-arm support in flairs."
+  },
+  "cues": {
+    "zh": [
+      "支撑手臂锁直，重心慢慢移到这只手上",
+      "胸腹朝墙倒立，手离墙约一掌长、手指背离墙，肩往上顶。",
+      "另一只手掌根抬起，只留指尖点地；停一下再回中间换边。",
+      "肩累了就下墙休息。"
+    ],
+    "en": [
+      "Support arm locked, slowly bring your weight over that hand",
+      "Chest-to-wall handstand, hands about a hand length from the wall, fingers pointing away from it, push tall.",
+      "Let the other palm lift so only the fingertips touch; pause, back to the middle, then switch.",
+      "When your shoulders tire, come down and rest."
+    ]
+  },
+  "commonErrors": [
+    {
+      "zh": "支撑臂弯了",
+      "en": "The support arm bends."
+    },
+    {
+      "zh": "只是歪头歪身子，重心没移过去",
+      "en": "Leaning your head or hips without actually moving your weight."
+    },
+    {
+      "zh": "塌腰",
+      "en": "Arching your lower back."
+    }
+  ],
+  "cautions": {
+    "zh": [
+      "先能稳定保持面墙倒立 30 秒再练；手腕或肩疼就停"
+    ],
+    "en": [
+      "Hold a 30 s chest-to-wall handstand first; stop if your wrists or shoulders hurt."
+    ]
+  },
+  "alternative": "t-wall-handstand-hold",
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "deltoids",
+      "triceps",
+      "scapular"
+    ],
+    "synergistMuscles": [
+      "abs",
+      "forearms",
+      "serratus",
+      "obliques"
+    ],
+    "equipment": [
+      "wall",
+      "mat"
+    ],
+    "position": "prone",
+    "difficulty": 3,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "left",
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 4,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 3,
+    "phases": [
+      {
+        "id": "center",
+        "seconds": 0.5
+      },
+      {
+        "id": "shift",
+        "seconds": 1.5
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 1.0
+      }
+    ],
+    "perSide": "alternate",
+    "repUnit": "left+right",
+    "source": "flare2 r1 animation tempo (4 s per side: 0.5 s centre, 1.5 s shift, 1 s pause, 1 s back); 表：左右各一次计 1 次，剂量标「每侧」"
+  },
+  "reviewStatus": "draft-ai-needs-user-review",
+  "trainingDefinitionComplete": true,
+  "releaseSource": {
+    "commit": "4dde699290bc9abe2603caaed0b26c5c0dd15e83",
+    "renderCommit": "3fbc22e555b4d88cdab5cc4a3eb051c4b1643435",
+    "spec": {
+      "path": "drill-anim/specs/t-wall-handstand-shift.js",
+      "sha256": "4d95fe39c614df3ecdb5b3505e4877eca8fe5a0a152e5e18b8e293078406eab0"
+    }
+  }
+}

@@ -5,7 +5,7 @@
   "status": "ai-draft",
   "source": {
     "text": "catalog/production/v3-text/h-reverse-crunch.json",
-    "textSha256Lf": "c5085693b0cb6abce095aa1b5dc1fc8d5e24b67a335a9bb42787a74834c19d28",
+    "textSha256Lf": "ea69e2c4df9fda4626f1fd3ba0fd0649d0799a7b872a4084e373868f0e90be46",
     "spec": "drill-anim/specs/h-reverse-crunch.js",
     "catalogV1": "catalog/catalog.json"
   },
@@ -61,7 +61,9 @@
   ],
   "difficulty": 2,
   "intensity": "low",
-  "prerequisites": [],
+  "prerequisites": [
+    "floor-transfer"
+  ],
   "laterality": "bilateral",
   "jointStress": {
     "knee": "none",
@@ -96,9 +98,7 @@
     "strength",
     "hypertrophy"
   ],
-  "alternatives": [
-    "h-crunch"
-  ],
+  "alternatives": [],
   "regressions": [
     "h-crunch"
   ],
@@ -140,6 +140,16 @@
       "existing": 1,
       "chosen": 2,
       "reason": "r3 动作包核对（开哥 2026-11-13）：逐个重定，与 v3 tags.difficulty 同值。要用肚子把屁股卷起来，入门者常甩腿借劲；ai-tags 原 2。退阶写进注意事项。"
+    },
+    {
+      "field": "jointStress.knee",
+      "existing": {
+        "cautions": [
+          "腰不舒服就卷小点，还疼就停；卷不起来就只把膝盖往胸口收"
+        ]
+      },
+      "chosen": "none",
+      "reason": "仰躺卷起骨盆；减小难度时双膝往胸口收，双膝不承重。"
     }
   ],
   "reviewNotes": []

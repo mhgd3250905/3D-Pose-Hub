@@ -1,6 +1,8 @@
-# 动作目录（自动生成）
+# 历史规格文件目录（自动生成快照）
 
-> 由 `node drill-anim/tools/catalog.mjs` 从 specs、`data/drills.json`、`data/home-pr-candidates.json`、`verify.mjs`、`media/manifest.json`、`media/releases/*.sources.json`、2026-10-13 批次 `job-catalog.json` 只读汇总生成，**不要手改**；改了 spec / 清单 / 文档后重新运行。“已知问题”一列只收文档里查得到的记录，并注明出处；没有记录 ≠ 没有问题。
+按稳定动作 ID 查询当前的发布状态、文案和 AI 标签，请读[动作库总表](../catalog/ai-tags/library-index.md)。下表的 520 是生成该快照时的规格文件数，包含同一动作的多份修订。
+
+> 原表由 `node drill-anim/tools/catalog.mjs` 从规格、登记表、媒体清单和当时的批次记录生成。表中“已知问题”列记录有文档出处的发现。
 
 ## 统计
 

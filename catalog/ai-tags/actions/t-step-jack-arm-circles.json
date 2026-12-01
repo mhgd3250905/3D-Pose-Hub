@@ -1,0 +1,120 @@
+{
+  "format": "pose-hub-ai-tags@1",
+  "id": "t-step-jack-arm-circles",
+  "vocabularyVersion": "0.1.0",
+  "status": "ai-draft",
+  "source": {
+    "text": "catalog/ai-tags/release-text/t-step-jack-arm-circles.json",
+    "textSha256Lf": "bca30a54c597b75896cc252abdf2b85888774d8ce4e209baae80b8103bf51df8",
+    "spec": "drill-anim/specs/t-step-jack-arm-circles.js"
+  },
+  "scenes": [
+    "home",
+    "gym"
+  ],
+  "space": "in-place",
+  "floorRequired": false,
+  "impact": "low",
+  "sweat": "light",
+  "requiredEquipment": [],
+  "optionalEquipment": [],
+  "substitutes": [],
+  "trainingType": [
+    "cardio"
+  ],
+  "movementPattern": [
+    "gait"
+  ],
+  "contraction": [
+    "dynamic"
+  ],
+  "plane": [
+    "frontal",
+    "sagittal"
+  ],
+  "bodyRegion": [
+    "full"
+  ],
+  "primaryMuscles": [
+    "deltoids",
+    "hip-abductors"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "scapular"
+  ],
+  "stabilizers": [],
+  "joints": [
+    {
+      "joint": "shoulder",
+      "actions": [
+        "circumduction",
+        "flexion"
+      ]
+    },
+    {
+      "joint": "hip",
+      "actions": [
+        "abduction",
+        "adduction"
+      ]
+    },
+    {
+      "joint": "ankle",
+      "actions": [
+        "dorsiflexion",
+        "plantarflexion"
+      ]
+    }
+  ],
+  "difficulty": 1,
+  "intensity": "low",
+  "prerequisites": [],
+  "laterality": "alternating",
+  "jointStress": {
+    "knee": "none",
+    "lumbar": "none",
+    "shoulder": "low",
+    "wrist": "none",
+    "neck": "none",
+    "ankle": "none",
+    "hip": "none"
+  },
+  "populationNotes": [],
+  "sessionRole": [
+    "warmup"
+  ],
+  "goals": [
+    "performance"
+  ],
+  "alternatives": [],
+  "regressions": [],
+  "progressions": [],
+  "aiSummary": {
+    "zh": "双脚轮流侧踏，双臂先上举再绕环，全程留一只脚着地。",
+    "en": "Step side to side and switch from overhead reaches to arm circles, keeping one foot on the floor."
+  },
+  "confidence": "medium",
+  "notes": [
+    {
+      "field": "contraction",
+      "existing": "training.kind=hold",
+      "chosen": "dynamic",
+      "reason": "按时完成一串连续动作，计时不表示静止保持。"
+    },
+    {
+      "field": "scenes",
+      "existing": [
+        "home",
+        "office",
+        "gym"
+      ],
+      "chosen": [
+        "home",
+        "gym"
+      ],
+      "reason": "公开场景含办公室；AI 词表的 office 限无冲击。本动作有脚步落地，impact 为 low。"
+    }
+  ],
+  "reviewNotes": []
+}

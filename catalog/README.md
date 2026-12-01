@@ -1,12 +1,14 @@
 # 统一动作目录（catalog）
 
-**新生产入口已改为 [`action-package@2`](v2/README.md)**，按动作稳定 ID 管理六层数据；schema 在 [`action-package-v2.schema.json`](action-package-v2.schema.json)，试点源包在 `v2/actions/`，AI 索引和详情由工具生成到 `action-library/`。旧 `training-human-v2` 已弃用，不得用于新生产。
+按稳定 ID 查动作、AI 标签、单动作中英文说明和可用状态，请读[动作库总表](ai-tags/library-index.md)。[仓库制作文案](production/v3-text/)与[公开目录补充文案](ai-tags/release-text/)共同覆盖总表，公开动作和本地设计候选可分别筛选。App 按渠道固定的公开 pack 与语义目录消费素材和训练定义。[版本与渠道台账](../docs/version-ledger.md)
 
-**当前审片修订为 r2：`F:/PoseHub-v2-pilot/neck-fix-r2/`。** 颈部漏色已修正，六动作五皮肤完整母版与派生已重做并逐项校验；六包 draft.2、媒体 SHA、QA 证据及 AI 详情已重新接合。r1 保留历史。结果见[六动作试制记录](../docs/action-package-v2-pilot-20261021.md)与[颈部漏色记录](../docs/neck-material-fix-20261021.md)。
+## 2026-10 动作包 v2 试点
 
-以下命令绑定 r2 实际媒体；动作源、母版和派生技术层各 6/6 通过。开哥已确认样片并授权合入，内容已进入 main，见[试制确认](../docs/pilot-approval-20261021.md)。编辑、语音内容与人工试听、发布前综合审核仍待完成，发布门禁为 0/6；未发布新素材版本。
+[`action-package@2`](v2/README.md) 按稳定动作 ID 管理六层数据，其 [schema](action-package-v2.schema.json)、`v2/actions/`、[历史 AI 索引](action-library/index.md)及相关命令供该试点复现。
 
-下文 `catalog.json`、`catalog.schema.json`、旧 completeness 与三个 App 的 v1 包格式仅用于历史迁移/兼容复现，保持已发布记录不变。旧目录“全齐”不等于 v2 发布合格，英文语音、所有生产皮肤和六层逐项审核都必须通过。新生产检查运行：
+六动作五皮肤试制的 r2 文件存放于 `F:/PoseHub-v2-pilot/neck-fix-r2/`，六包 draft.2 在修正颈部漏色后重新核对了媒体 SHA 和 QA 来源。用户确认并授权合入的是样片，该次试制单独登记编辑、语音试听及发布前综合审核。[试制记录](../docs/action-package-v2-pilot-20261021.md) · [颈部修复](../docs/neck-material-fix-20261021.md) · [确认范围](../docs/pilot-approval-20261021.md)
+
+以下命令绑定这六项试点的实际媒体。
 
 ```powershell
 python catalog/tools/validate_catalog.py --v2 --release --media-root media=F:/PoseHub-v2-pilot/neck-fix-r2
@@ -14,11 +16,11 @@ python catalog/tools/report.py --v2 --check-files --media-root media=F:/PoseHub-
 python catalog/tools/action_package_v2.py generate --check-files --media-root media=F:/PoseHub-v2-pilot/neck-fix-r2
 ```
 
-当前六个试点均为待审核草稿，缺项照实阻断；只有带 `--release` 的完整 gate 通过的动作才可进入新发布包。v1 生成工具保留原有路径和行为；不运行 v1 build/report 来覆盖冻结材料。
+该批冻结时发布门禁为 0/6，六项均为待审核草稿。
 
-三个 App（托马斯 FlareLab、开胯 HipLab、智能健身 SmartFit）和共用 SDK `ugk_coach` 的动作数据源。Pose-Hub 只放数据；SDK、AI 提示词、App profile 在 SDK 仓库（mhgd3250905/ugk-3d-pose-sdk）。
+## 旧 `catalog.json` 兼容格式
 
-当前目录版本与合入记录见 [版本对齐台账](../docs/version-ledger.md)，版本号、固定提交和消费端接入规则见 [版本管理](../docs/version-management.md)。目录版本独立于 `media/` 的成片 ZIP 版本；`docs/drill-catalog.md` 是包含历史修订的 spec 开发总表。
+以下各节说明 FlareLab、HipLab、SmartFit 和 `ugk_coach` 的历史兼容目录 0.3.0 / formatVersion 1。数据范围、旧工具与已知限制均以当时固定的三个 App 输入为准。[兼容目录](catalog.json) · [版本规则](../docs/version-management.md)
 
 “一个动作”是最小单位：**动作定义 + 封面静帧 + 示范视频 + 建模源（spec）+ 语音**。目录里每条 drill 给一个 Pose-Hub id，带齐定义字段，`assets` 段列出这个 id 的各类素材在哪、齐不齐。
 
@@ -38,7 +40,7 @@ python catalog/tools/action_package_v2.py generate --check-files --media-root me
 
 工具只用 Python 标准库（Schema 校验可选 `pip install jsonschema`）。
 
-## 收录规则
+## 0.3.0 收录规则
 
 - 只收**至少一个 App 里有可播放视频**的动作：SmartFit `assets/packs/*`（93）、HipLab `assets/action_kits/*`（46）、FlareLab `app/assets/drill_media/*`（51）。合并后 142 个。
 - id 用 Pose-Hub 基础 id（不带 `-r2/-r3`）；实际渲染用的修订写在 `assets.spec.path`（如 `s-frog` → `drill-anim/specs/s-frog-r2.js`）。
@@ -47,7 +49,7 @@ python catalog/tools/action_package_v2.py generate --check-files --media-root me
 - 剂量语义以可执行动作包为准：HipLab 动作的 `defaultDose.mode`（计次/计时）及 rep_hold 停留必须与 HipLab action-kit `training` 一致。冲突由 `overrides.json` 的 `doses` 段裁定（`source: hiplab` = 整组采用动作包 defaults）；未裁定的冲突自动标 `review.status=doubt`。只比语义不比数值（各 App 默认量本来不同）。
 - `defaultDose.holdSeconds`（仅 `mode=reps`）：每次到位后停留秒数，如 `{mode: reps, reps: 3, holdSeconds: 10}` = 3 次、每次停 10 秒；单侧动作每侧都如此。消费端执行时每次多停 `holdSeconds`，时长估算同样计入；不支持的消费端至少把「每次停 N 秒」显示出来，不得丢弃。
 - 注意部位：SmartFit `cautions` 与 HipLab `display.cautions`（词表归一：内收肌根→大腿内侧、髋前侧夹痛→髋）取并集，只增不减。
-- 节奏 `rhythm`（0.3.0 起，可选）：全部 App 动作节奏的**唯一来源**（决定 C），格式即 ugk_trainer `Rhythm.fromJson` 读取的 `{kind, leadSeconds, phases[{id, seconds, cue, cueAt}], holdSeconds, reps, source}`。HipLab 46 个取 action-kit `training`（6 种 kind：rep_updown/rep_cycle/rep_alternate/rep_hold/rep_breath/hold，相位秒数与提示词键原样）；其余 SmartFit 动作由 `media.repSeconds` 推导（rep_updown、无前导、单相 go、无提示词，`source: repSeconds`）；都没有的不写，SDK 按剂量缺省（time→hold，reps→self_paced）。`cue` 是 HipLab 语音源的键，其他 App 没有这些音频时应静默。
+- 节奏 `rhythm`（0.3.0 起，可选）：该兼容格式中记录动作节奏的字段（决定 C），格式即 ugk_trainer `Rhythm.fromJson` 读取的 `{kind, leadSeconds, phases[{id, seconds, cue, cueAt}], holdSeconds, reps, source}`。HipLab 46 个取 action-kit `training`（6 种 kind：rep_updown/rep_cycle/rep_alternate/rep_hold/rep_breath/hold，相位秒数与提示词键原样）；其余 SmartFit 动作由 `media.repSeconds` 推导（rep_updown、无前导、单相 go、无提示词，`source: repSeconds`）；都没有的不写，SDK 按剂量缺省（time→hold，reps→self_paced）。`cue` 是 HipLab 语音源的键，其他 App 没有这些音频时应静默。
 - 场所：`home` / `office` / `gym`。健身房请求同时接受 `scenes` 含 `home` 的动作；办公室请求不接受地面体位（`taxonomy.positions.*.floor`）。
 
 ## 素材解析（id → 整套素材）
@@ -60,9 +62,9 @@ python catalog/tools/action_package_v2.py generate --check-files --media-root me
 - `voice`：drill-pack 台词（name/intro/cue/side_switch/rest/finish，含实测时长 ms）与音频路径模板（SmartFit `assets/packs/<id>/voice/{lang}/{line}.m4a`；HipLab `assets/voice/{lang}/{line}.m4a` + 键 `drill.<id>`、`point.<id>`）
 - `drillPack`：现成的 drill-pack@1 落地包（SmartFit）。drill-pack 是“一个动作”的落地格式，缺包的动作（FlareLab 独有 49 个）后续按同格式补包
 
-`completeness.complete` = 定义 + 封面 + 视频 + spec + 中文语音 + 进入 Pose-Hub 发布版本全齐（不要求英文语音）。当前 46 个全齐，缺项见 `MISSING.md`。
+`completeness.complete` = 定义 + 封面 + 视频 + spec + 中文语音 + 进入 Pose-Hub 发布版本全齐（不要求英文语音）。该版 46 个全齐，缺项见 `MISSING.md`。
 
-## 更新流程
+## 历史兼容目录更新流程
 
 ```bash
 # 在 Pose-Hub 根目录；三个 App 仓库路径按本机调整

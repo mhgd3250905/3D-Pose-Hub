@@ -5,7 +5,7 @@
   "status": "ai-draft",
   "source": {
     "text": "catalog/production/v3-text/o-supported-march.json",
-    "textSha256Lf": "bd1c0a0ca8b49a62fc66d78c760d1d25080dbfdff31b712f4b254a864c70f3ab",
+    "textSha256Lf": "2fbafd15d3b49b163bc598423743fe59ec50675f363cb2f1c8d8fdccb639d904",
     "spec": "drill-anim/specs/o-supported-march.js",
     "catalogV1": null
   },
@@ -77,7 +77,7 @@
   "prerequisites": [],
   "laterality": "alternating",
   "jointStress": {
-    "knee": "none",
+    "knee": "low",
     "lumbar": "none",
     "shoulder": "none",
     "wrist": "none",
@@ -161,6 +161,12 @@
       "existing": 1,
       "chosen": 1,
       "reason": "r3 动作包核对（开哥 2026-11-13）：逐个重定，与 v3 tags.difficulty 同值。"
+    },
+    {
+      "field": "jointStress.knee",
+      "existing": "none",
+      "chosen": "low",
+      "reason": "扶稳椅背交替抬膝，在每次抬腿时由另一侧腿站稳承重。"
     }
   ],
   "reviewNotes": []
