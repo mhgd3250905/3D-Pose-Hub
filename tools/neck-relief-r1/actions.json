@@ -1596,6 +1596,265 @@
     ]
    ],
    "deps": []
+  },
+  {
+   "id": "t-squat-jump",
+   "item": "b-boy 专项：深蹲跳",
+   "priority": "bboy-r1-b4",
+   "nameZh": "深蹲跳",
+   "spec": "drill-anim/specs/t-squat-jump.js",
+   "plans": "下肢爆发力（徒手）：半蹲摆臂蓄力，向上跳起，前脚掌着地屈膝缓冲，连续做",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "exerciseMat": false,
+   "camera": {
+    "dir": [
+     1,
+     0.15,
+     0.7
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee",
+     "leftPalm",
+     "rightPalm"
+    ],
+    "pad": 0.16,
+    "k": 0.85,
+    "at": 1.7
+   },
+   "checks": {
+    "pins": [],
+    "allowContact": []
+   },
+   "preview": [
+    33,
+    51,
+    66
+   ],
+   "phases": {
+    "air": [
+     [
+      1.62,
+      1.78
+     ],
+     [
+      4.62,
+      4.78
+     ]
+    ],
+    "ground": [
+     [
+      0,
+      1.45
+     ],
+     [
+      1.95,
+      4.45
+     ],
+     [
+      4.95,
+      6
+     ]
+    ],
+    "stand": [
+     [
+      0,
+      0.25
+     ],
+     [
+      2.97,
+      3.25
+     ]
+    ],
+    "dip": [
+     [
+      1.1,
+      1.25
+     ],
+     [
+      4.1,
+      4.25
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-squat-jump.md",
+   "reviewViews": "side:1,0.15,0.05;front:0.3,0.15,1",
+   "reviewFrames": [
+    33,
+    51,
+    66
+   ],
+   "reviewKeys": [
+    [
+     "kneeMin",
+     "knee",
+     "°"
+    ],
+    [
+     "feetBothDownMm",
+     "feetY",
+     "mm"
+    ]
+   ],
+   "deps": []
+  },
+  {
+   "id": "t-crab-reach",
+   "item": "b-boy 专项：蟹式单手过头伸展",
+   "priority": "bboy-r1-b4",
+   "nameZh": "蟹式单手过头伸展",
+   "spec": "drill-anim/specs/t-crab-reach.js",
+   "plans": "肩前侧和髋前侧打开（徒手，瑜伽垫）：反向桌面式撑起，一只手离地经头上方伸展，胸口朝天打开，保持，换边",
+   "hands": {
+    "left": "support",
+    "right": "support"
+   },
+   "exerciseMat": true,
+   "camera": {
+    "dir": [
+     -0.35,
+     0.3,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftShoulder",
+     "rightShoulder",
+     "leftKnee",
+     "rightKnee"
+    ],
+    "pad": 0.14,
+    "k": 0.75,
+    "at": 3.0
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        6.45
+       ],
+       [
+        10.55,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        0.45
+       ],
+       [
+        4.55,
+        12
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "thighL|shinL",
+     "thighR|shinR"
+    ]
+   },
+   "preview": [
+    9,
+    90,
+    270
+   ],
+   "phases": {
+    "holdR": [
+     [
+      2.1,
+      2.9
+     ]
+    ],
+    "holdL": [
+     [
+      8.1,
+      8.9
+     ]
+    ],
+    "both": [
+     [
+      0,
+      0.45
+     ],
+     [
+      4.55,
+      6.45
+     ],
+     [
+      10.55,
+      12
+     ]
+    ],
+    "reachR": [
+     [
+      0.7,
+      4.3
+     ]
+    ],
+    "reachL": [
+     [
+      6.7,
+      10.3
+     ]
+    ]
+   },
+   "standard": "tools/neck-relief-r1/standards/t-crab-reach.md",
+   "reviewViews": "side:-0.35,0.3,1;front:-1,0.3,0.2",
+   "reviewFrames": [
+    9,
+    90,
+    270
+   ],
+   "reviewKeys": [
+    [
+     "elbowMin",
+     "elbow",
+     "°"
+    ]
+   ],
+   "deps": []
   }
  ]
 }

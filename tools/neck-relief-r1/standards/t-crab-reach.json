@@ -1,0 +1,107 @@
+{
+ "format": "flare2-moves-standard@1",
+ "id": "t-crab-reach",
+ "nameZh": "蟹式单手过头伸展",
+ "doc": "tools/neck-relief-r1/standards/t-crab-reach.md",
+ "phases": {
+  "reachR": "右手离地伸展",
+  "reachL": "左手离地伸展",
+  "holdR": "右手在头上方保持",
+  "holdL": "左手在头上方保持",
+  "both": "双手撑地"
+ },
+ "series": [
+  "elbowL",
+  "elbowR",
+  "handLowL",
+  "handLowR"
+ ],
+ "checks": [
+  {
+   "id": "reach_R_straight",
+   "label": "右手伸展全程手臂伸直",
+   "metric": "elbowR",
+   "agg": "min",
+   "unit": "°",
+   "phase": "reachR",
+   "min": 160
+  },
+  {
+   "id": "reach_L_straight",
+   "label": "左手伸展全程手臂伸直",
+   "metric": "elbowL",
+   "agg": "min",
+   "unit": "°",
+   "phase": "reachL",
+   "min": 160
+  },
+  {
+   "id": "hold_R_up",
+   "label": "右手保持：手在高处（离垫）",
+   "metric": "handLowR",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "holdR",
+   "min": 500
+  },
+  {
+   "id": "hold_L_up",
+   "label": "左手保持：手在高处（离垫）",
+   "metric": "handLowL",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "holdL",
+   "min": 500
+  },
+  {
+   "id": "support_R",
+   "label": "右手伸展时左臂撑直",
+   "metric": "elbowL",
+   "agg": "min",
+   "unit": "°",
+   "phase": "reachR",
+   "min": 168
+  },
+  {
+   "id": "support_L",
+   "label": "左手伸展时右臂撑直",
+   "metric": "elbowR",
+   "agg": "min",
+   "unit": "°",
+   "phase": "reachL",
+   "min": 168
+  },
+  {
+   "id": "both_planted",
+   "label": "双手撑地时手不穿垫",
+   "metric": "handLowL",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "both",
+   "min": -2
+  },
+  {
+   "id": "pins",
+   "label": "撑地的手和双脚不动",
+   "kind": "pins",
+   "unit": "mm",
+   "max": 5
+  },
+  {
+   "id": "self_clip",
+   "label": "不穿模（关节胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "",
+   "min": -5
+  },
+  {
+   "id": "pos_err",
+   "label": "V5 与求解姿态一致",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 2
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-# 渲染任务卡（草稿）：颈肩放松备用 r1 —— 13 个动作 V5 样片
+# 渲染任务卡（草稿）：颈肩放松备用 r1 —— 15 个动作 V5 样片
 
 **本卡是草稿，尚未派发。** 用户 2026-12-01 决定这些动作先存备用，渲染以后统一规划。派发前由用户确认批次、输出目录和是否需要先出样片。
 
@@ -15,7 +15,7 @@ git status --short --untracked-files=no      # 有输出就停下
 $out = 'F:/PoseHub-v3/runs/<日期>_neck-relief-r1-samples'
 $ids = 't-standing-levator-stretch','t-standing-neck-extensor-stretch','t-standing-chin-tuck','t-standing-shrug-release','t-standing-neck-isometric',
         't-supine-chin-tuck-head-lift','t-supine-head-rotation','t-prone-y-raise','t-standing-scalene-stretch','t-quadruped-neck-control',
-        't-tripod-headstand-prep','t-spanish-squat','t-plyo-pushup'
+        't-tripod-headstand-prep','t-spanish-squat','t-plyo-pushup','t-squat-jump','t-crab-reach'
 foreach ($id in $ids) {
   node tools/neck-relief-r1/v5/render-masters-v5r2.mjs --recipe catalog/production/neck-relief-r1/recipes/$id.json --root $out --profile tools/v5/profile-v5.json
   if ($LASTEXITCODE -ne 0) { throw "masters failed: $id" }
@@ -43,6 +43,8 @@ foreach ($id in $ids) {
 | t-tripod-headstand-prep | 12 s | 360 |
 | t-spanish-squat | 10 s | 300 |
 | t-plyo-pushup | 6 s | 180 |
+| t-squat-jump | 6 s | 180 |
+| t-crab-reach | 12 s | 360 |
 
 ## 看样重点
 - 肩胛提肌拉伸：手绕到后脑的路线不穿头、不穿躯干（f200–230、f440–470）；保持时手贴在后脑偏被拉一侧。
@@ -58,3 +60,5 @@ foreach ($id in $ids) {
 - 三点头倒立预备：头顶贴垫不陷，手和头成三角，肘在手腕上方。
 - 西班牙深蹲：弹力带绕在膝后、跟着腿走，不穿过腿；立柱不被身体挡住。
 - 爆发推：动态里能看出双手离垫；落地时手掌贴回原处，不穿垫。
+- 深蹲跳：腾空时双脚同时离地，落地前脚掌先着地、不滑。
+- 蟹式单手过头伸展：伸展的手臂全程伸直，不擦过身体；放回时手落回原处。
