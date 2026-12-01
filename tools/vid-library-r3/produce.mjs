@@ -25,7 +25,7 @@ import {spawn,spawnSync,execFileSync} from 'node:child_process';import {fileURLT
 const SELF=fileURLToPath(import.meta.url),HERE=path.dirname(SELF),ROOT=path.resolve(HERE,'../..');
 const LIB=JSON.parse(fs.readFileSync(path.join(HERE,'clips.json'),'utf8'));
 const BASE='2168c283f24b476de2c146d8a6d8f252c9d5045a';   // codex/r2-v40-publish head (r2-v40 = the live pack's action set)
-const RENDER='';   // content commit (clips, anims, tools) reported in SELFCHECK-R3.md
+const RENDER='8708775496b847a4621454f9221d559a35bc7e5a';   // content commit (clips, anims, tools) reported in SELFCHECK-R3.md
 const RENDER_EXCLUDE=['tools/vid-library-r3/produce.mjs','tools/vid-library-r3/README.md','tools/vid-library-r3/PLAN.md','tools/vid-library-r3/cards'];
 // paths this branch adds (all new; preflight checks none of them exists in BASE)
 const ADDED=['tools/vid-library-r1','catalog/production/vid-library-r1','drill-anim/specs/vid-f-idle-stand.js','drill-anim/specs/vid-b-squat-knee-valgus.js',
