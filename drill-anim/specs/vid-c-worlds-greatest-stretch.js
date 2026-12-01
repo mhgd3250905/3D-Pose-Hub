@@ -11,8 +11,10 @@
 //   P5 rock back (v10, plan D): both palms drawn back beside the front foot (inner side), fingertips level with its toe tip; hips back,
 //      left knee down on the mat, right knee straight, right heel down / toes up, flat back (no waist flexion), shoulders up, neck in
 //      line with the spine, eyes on the floor ahead. Hold 1 s. Then back through P2 to P1; frame 360 == frame 0 (12 s loop).
+//   v11 return P5 -> P2: one hand at a time, never both off the mat (right palm back to its P1 spot first, then the left).
 //   Timeline (s): P1 0-0.4 | step 0.4-1.7 | P2 1.7-2.7 | ->P3 2.7-3.7 | P3 3.7-4.7 | ->P4 4.7-6.3 | P4 6.3-7.8 | ->P5 7.8-9.0 (WD) |
-//   P5 9.0-10.0 | ->P2 10.0-10.7 (WD) | ->P1 10.7-11.8 | P1 11.8-12. Every move is cosine-eased (slow in / slow out).
+//   P5 9.0-10.0 | ->P2 10.0-11.0 (WD, v11) | ->P1 11.0-12.0 (v11; v10 10.7-11.8 + P1 hold 11.8-12, same path). Every move is
+//   cosine-eased (slow in / slow out).
 // Frame (serratus-A / t-high-plank-back-kick): head -X, body faces the floor, body left = +Z, floor y = 0 (mat top).
 //
 // How it is built: every pose value is computed HERE per frame (build() turns each function leaf into an exact per-frame track) from
@@ -132,7 +134,7 @@ export const TAU5 = bisect(tau => armPitchAt(K5H, tau, TGT5) - PD.PITCH5, -30, 4
 const K5 = { H: K5H, tau: TAU5, lp: 64 };
 
 // ---- timeline: u = pose index (0 P1, 1 P2, 2 P3, 3 P4, 4 P5, 5 P2', 6 P1'), cosine-eased between keys (slow in, slow out)
-const UK = [[0, 0], [0.4, 0], [1.7, 1], [2.7, 1], [3.7, 2], [4.7, 2], [6.3, 3], [7.8, 3], [9.0, 4], [10.0, 4], [10.7, 5], [11.8, 6], [12, 6]];
+const UK = [[0, 0], [0.4, 0], [1.7, 1], [2.7, 1], [3.7, 2], [4.7, 2], [6.3, 3], [7.8, 3], [9.0, 4], [10.0, 4], [11.0, 5], [12, 6]];
 export function phase(t) {
   t = ((t % DUR) + DUR) % DUR;
   for (let i = 0; i < UK.length - 1; i++) { const [ta, ua] = UK[i], [tb, ub] = UK[i + 1];
@@ -145,22 +147,27 @@ const at = (vals, t) => { const p = phase(t); const a = vals[POSE(p.seg)], b = p
 const KP = [K1, K2, K2, K2, K5];
 export const TW3 = -30, TW4 = 88;           // thorax twist about waist->left shoulder (deg; + = chest opens to the right / ceiling)
 const TWIST = [0, 0, TW3, TW4, 0];
-// ---- v10 plan D window 7.8-10.7 s (P4 -> P5 -> P2'; everything outside it is v8 frame for frame). Schedule WD (s):
+// ---- v10 plan D window 7.8-11.0 s (P4 -> P5 -> P2'; v11 return 10.0-11.0; P1-P4 are v8 frame for frame). Schedule WD (s):
 //   tw / down  the chest turns back (twist 88 -> 0) while the right arm swings down onto RW5 (landing at down[1]); its direction
 //              passes through RW5 + DWAY (up and out to the right: a path through a point ahead of the spot swept the arm across the
 //              face, v10 c3 head <-> upper arm 2.8 mm);
 //   back       hips K2 -> K5 (right leg straightens, left knee onto the mat, right foot rolls onto the heel with them); KO swings the
 //              bending knee further out (sine over the hip move) so the shin passes outside the right arm;
 //   hops       [side, from, to, t0, t1, height, air]: a hop = the palm leaves the mat on a sine arc, cosine-eased position, its
-//              straight-line target stays in the trunk solve; air = a free flight (left out of the solve) on a Bezier through the
+//              straight-line target stays in the trunk solve; air = a free flight (v11: its straight-line target 'line' also stays in
+//              the solve; v10 left it out) on a Bezier through the
 //              mid-point + FWAY, elbow bending toward FPOLE (up / back / in, away from the leg);
-//   P5 hold 9.0-10.0; fwd = hips K5 -> K2 (foot flat again), ending at 10.7 = P2'.
+//   P5 hold 9.0-10.0; fwd = hips K5 -> K2 (foot flat again) 10.0-10.8; P2' at 11.0.
 // Order (sandbox v10): the left palm moves back only after the right one has landed on RW5 and forward only while the right arm is in
 // the air, so the trunk never sinks while the right palm is on RW5 (a lower trunk with the right palm by the foot put the right upper
-// arm onto the shin: v10 c1, mesh up to 19.5 mm); the right palm comes off RW5 in a free flight (lands on RW at 10.7, = P2').
-const WD = { a0: 7.8, d1: 10.7, tw: [7.8, 8.4], down: [7.8, 8.4], DWAY: [0.0, 0.2, -0.2], RLAND: 'RW5', back: [7.8, 9.0], fwd: [10.0, 10.7],
+// arm onto the shin: v10 c1, mesh up to 19.5 mm); the right palm comes off RW5 in a free flight.
+// v11 return, one hand at a time (v10 had ~0.4 s with both palms off the mat): the right palm flies RW5 -> RW over 10.0-10.55 while
+// the left stays on LW5; the flight's straight-line target (WD hop 'line') stays in the trunk solve, so the trunk follows the
+// landing smoothly (left out of the solve the pitch jumped ~1.8 deg at the touch-down); the right palm settles (both palms down ~0.15 s), then the
+// left hops LW5 -> LW over 10.7-11.0 while the right holds RW. P2' at 11.0, then P2' -> P1 over 11.0-12.0 (the v10 path, 1.0 s instead of 1.1).
+const WD = { a0: 7.8, d1: 11.0, tw: [7.8, 8.4], down: [7.8, 8.4], DWAY: [0.0, 0.2, -0.2], RLAND: 'RW5', back: [7.8, 9.0], fwd: [10.0, 10.8],
   KO: 0.35, FWAY: [-0.10, 0.15, 0.0], FPOLE: [0.25, 0.2, 0.25],
-  hops: [['L', 'LW', 'LW5', 8.45, 8.8, 0.05, 0], ['L', 'LW5', 'LW', 10.2, 10.6, 0.05, 0], ['R', 'RW5', 'RW', 10.0, 10.7, 0, 1]] };
+  hops: [['L', 'LW', 'LW5', 8.45, 8.8, 0.05, 0], ['R', 'RW5', 'RW', 10.0, 10.55, 0, 1], ['L', 'LW5', 'LW', 10.7, 11.0, 0.05, 0]] };
 const SPOT = { LW, RW, LW5, RW5 };
 const inD = t => { t = ((t % DUR) + DUR) % DUR; return t >= WD.a0 && t < WD.d1; };
 const ez = (t, a, b) => { const s = Math.min(1, Math.max(0, (t - a) / (b - a))); return (1 - Math.cos(Math.PI * s)) / 2; };
@@ -173,7 +180,7 @@ function handOf(side, t) {   // {tgt, lift, air} for a palm on / moving between 
     if (t >= t0) { const e = ez(t, t0, t1), s2 = (t - t0) / (t1 - t0), tgt = lerp(SPOT[A], SPOT[B], e);
       if (air && WD.FWAY) {   // free flight: quadratic Bezier through mid-point + FWAY (up and in, clear of the rising knee)
         const M = add(lerp(SPOT[A], SPOT[B], 0.5), WD.FWAY), C = sub(mul(M, 2), mul(add(SPOT[A], SPOT[B]), 0.5));
-        const W = add(add(mul(SPOT[A], (1 - e) ** 2), mul(C, 2 * e * (1 - e))), mul(SPOT[B], e * e)); return { tgt: W, lift: 0, air, s: s2 }; }
+        const W = add(add(mul(SPOT[A], (1 - e) ** 2), mul(C, 2 * e * (1 - e))), mul(SPOT[B], e * e)); return { tgt: W, line: tgt, lift: 0, air, s: s2 }; }
       return { tgt, lift: hh * Math.sin(Math.PI * s2), air }; }
     break; }
   return { tgt: SPOT[spot], lift: 0, air: 0 };
@@ -207,7 +214,7 @@ export const pose = t => {
   // both palms down (no twist): the longer of the two arms decides (P5's shifted hips make them differ by a few mm)
   const both = twistAt(t) === 0;
   const hp = inD(t) ? handPlan(t) : null;
-  const pitch = hp ? pitchSolve(pt => Math.max(len(sub(LSof(pt), hp.L.tgt)), hp.R && !hp.R.air ? len(sub(RSof(pt), hp.R.tgt)) : 0) - ARM)
+  const pitch = hp ? pitchSolve(pt => Math.max(len(sub(LSof(pt), hp.L.tgt)), hp.R ? len(sub(RSof(pt), hp.R.air ? hp.R.line : hp.R.tgt)) : 0) - ARM)
     : pitchSolve(pt => Math.max(len(sub(LSof(pt), LW)), both ? len(sub(RSof(pt), RW)) : 0) - ARM);
   const LS = LSof(pitch), Wst = low(P, tau, R.waist), axis = nrm(sub(LS, Wst));
   // twist sign: + opens the chest to the right (right shoulder up); rotation by -twist about the axis toward the head/left

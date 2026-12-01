@@ -143,9 +143,22 @@ def drift(pts):
     if len(pts) < 2: return None
     m = [sum(p[i] for p in pts) / len(pts) for i in range(3)]
     return round(max(norm(sub(p, m)) for p in pts) * 1000, 1)
-# v10 plan D: the palms re-plant around P5 (spec WD: right lands on RW5 at 8.4 s and flies back to RW over 10.0-10.7 s; left hops
-# LW -> LW5 at 8.45-8.8 s and back at 10.2-10.6 s), so the palm drift is taken per planted spot (frames where that palm rests on it)
-PLANT = {'leftHand': {'LW': [(0, 253), (318, 360)], 'LW5': [(264, 306)]}, 'rightHand': {'RW': [(0, 80), (321, 360)], 'RW5': [(252, 300)]}}
+# v10 plan D: the palms re-plant around P5 (spec WD: right lands on RW5 at 8.4 s, left hops LW -> LW5 at 8.45-8.8 s), so the palm
+# drift is taken per planted spot (frames where that palm rests on it). v11 return, one hand at a time: right flies RW5 -> RW over
+# 10.0-10.55 s (f300-316.5) while the left stays on LW5, then the left hops LW5 -> LW over 10.7-11.0 s (f321-330)
+PLANT = {'leftHand': {'LW': [(0, 253), (330, 360)], 'LW5': [(264, 320)]}, 'rightHand': {'RW': [(0, 80), (317, 360)], 'RW5': [(252, 300)]}}
+# v11 hands off the mat: a palm is OFF when its lowest vertex (heel / knuckles / fingers, check-wgs contact) is > 5 mm above the mat
+OFF_MM = 5.0
+def palmMin(s, sd): return min(s['contact'][sd][k]['minMm'] for k in ('heel', 'knuckle', 'finger'))
+ho = {'thresholdMm': OFF_MM, 'frames': len(S), 'bothOff': [], 'leftOff': [], 'rightOff': []}
+for f, s in sorted(S.items()):
+    if 'contact' not in s: continue
+    l, r = palmMin(s, 'hand_left') > OFF_MM, palmMin(s, 'hand_right') > OFF_MM
+    if l and r: ho['bothOff'].append(f)
+    if l: ho['leftOff'].append(f)
+    if r: ho['rightOff'].append(f)
+ho['bothOffCount'] = len(ho['bothOff'])
+res['handsOff'] = ho
 inw = lambda f, ws: any(a <= f <= b for a, b in ws)
 res['palmDriftMm'] = {b + ':' + k: drift([S[f]['J'][b] for f in S if inw(f, ws)]) for b, spots in PLANT.items() for k, ws in spots.items()}
 # loop seam: frame 360 vs frame 0 (every bone position, mm; head v5r2 angles)
