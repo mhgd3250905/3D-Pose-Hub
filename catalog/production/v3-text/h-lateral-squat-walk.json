@@ -1,0 +1,109 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-lateral-squat-walk",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-lateral-squat-walk.js"
+  ],
+  "name": {
+    "zh": "半蹲侧向走",
+    "en": "Lateral Squat Walk"
+  },
+  "purpose": {
+    "zh": "保持半蹲，在侧移时练习用一条腿撑住身体，让另一条腿迈步。",
+    "en": "Stay in a partial squat while shifting sideways, supporting your weight on one leg as the other steps."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "先半蹲，脚尖朝前，保持这个高度往右走。",
+        "en": "Half squat with your toes forward and stay low as you move right."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "右脚迈开，左脚跟进，始终留出约髋宽的脚距。",
+        "en": "Step out with your right foot, then bring the left after it, keeping about hip-width between your feet."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "向右迈开、跟进两次，再向左原路走回，算一次。",
+        "en": "Take two step-together pairs to the right, then two back to the left to complete one repetition."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "跟进时把两脚并拢，或把脚交叉。",
+      "en": "Bringing the feet together or crossing them on the following step."
+    },
+    {
+      "zh": "每迈一步就伸直膝盖站起来。",
+      "en": "Standing upright between steps."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "地面留出左右各两小步的空位，膝盖跟着脚尖方向。",
+      "en": "Leave enough space for two steps to either side and let your knees track with your toes."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "abductors",
+      "glutes",
+      "quadriceps"
+    ],
+    "synergistMuscles": [
+      "core",
+      "adductors"
+    ],
+    "equipment": [],
+    "position": "standing",
+    "difficulty": 1
+  },
+  "unilateral": false,
+  "alternative": "h-squat",
+  "phases": {
+    "start": {
+      "zh": "保持半蹲",
+      "en": "Stay low"
+    },
+    "peak": {
+      "zh": "横迈，后脚跟上",
+      "en": "Step out, then follow"
+    },
+    "end": {
+      "zh": "原路走回",
+      "en": "Walk back"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 5,
+    "restSeconds": 45
+  },
+  "training": {
+    "kind": "rep_cycle",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 4
+      },
+      {
+        "id": "back",
+        "seconds": 4
+      }
+    ]
+  }
+}

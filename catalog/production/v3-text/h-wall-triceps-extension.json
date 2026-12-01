@@ -1,0 +1,114 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-wall-triceps-extension",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-wall-triceps-extension.js",
+    "https://www.youtube.com/watch?v=PxtPjBXrtY8"
+  ],
+  "name": {
+    "zh": "扶墙徒手臂屈伸",
+    "en": "Wall Triceps Extension"
+  },
+  "purpose": {
+    "zh": "双手撑在墙上，伸直手肘，练上臂后侧。",
+    "en": "Strengthen the backs of your arms by straightening your elbows against the wall."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双掌撑墙，手指朝上，弯肘让前臂靠近墙面。",
+        "en": "Plant your palms on the wall, fingers up, and bend your elbows toward it."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "两肘大致与肩同宽，双脚踩实，肩和髋一起向墙靠。",
+        "en": "Keep your elbows shoulder-width apart and your feet planted as your shoulders and hips move together."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "手掌推墙，伸直双臂回到起点。",
+        "en": "Press through the palms and straighten both elbows to return."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "两肘向外张开，胸口先贴向墙。",
+      "en": "Flaring the elbows and leading toward the wall with the chest."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "双脚靠近墙面一些，就能减少双臂承担的重量。",
+      "en": "Step closer to the wall to reduce the load on your arms."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "triceps"
+    ],
+    "synergistMuscles": [
+      "deltoids",
+      "core"
+    ],
+    "equipment": [
+      "wall"
+    ],
+    "position": "standing",
+    "difficulty": 1
+  },
+  "unilateral": false,
+  "alternative": "h-wall-pushup",
+  "phases": {
+    "start": {
+      "zh": "掌心撑墙",
+      "en": "Set the palms"
+    },
+    "peak": {
+      "zh": "屈肘靠墙",
+      "en": "Bend the elbows"
+    },
+    "end": {
+      "zh": "推墙伸肘",
+      "en": "Straighten the arms"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 45
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.4
+      },
+      {
+        "id": "hold",
+        "seconds": 0.4
+      },
+      {
+        "id": "back",
+        "seconds": 1.4
+      },
+      {
+        "id": "rest",
+        "seconds": 0.8
+      }
+    ]
+  }
+}
