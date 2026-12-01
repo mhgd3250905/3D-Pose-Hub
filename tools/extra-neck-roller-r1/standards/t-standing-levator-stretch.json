@@ -1,0 +1,153 @@
+{
+ "format": "flare2-moves-standard@1",
+ "id": "t-standing-levator-stretch",
+ "nameZh": "站姿肩胛提肌拉伸",
+ "doc": "tools/neck-relief-r1/standards/t-standing-levator-stretch.md",
+ "phases": {
+  "holdR": "拉右侧：脸转左约 38°、低头约 30°、左手搭后脑、右肩下沉",
+  "holdL": "镜像"
+ },
+ "series": [
+  "headFlex",
+  "headRot",
+  "headLat",
+  "scapUpL",
+  "scapUpR"
+ ],
+ "checks": [
+  {
+   "id": "rot_R",
+   "label": "拉右侧：脸转向左（+）",
+   "metric": "headRot",
+   "agg": "min",
+   "unit": "°",
+   "phase": "holdR",
+   "min": 25,
+   "max": 50
+  },
+  {
+   "id": "rot_L",
+   "label": "拉左侧：脸转向右（-）",
+   "metric": "headRot",
+   "agg": "max",
+   "unit": "°",
+   "phase": "holdL",
+   "min": -50,
+   "max": -25
+  },
+  {
+   "id": "flex_R",
+   "label": "拉右侧：低头",
+   "metric": "headFlex",
+   "agg": "min",
+   "unit": "°",
+   "phase": "holdR",
+   "min": 20,
+   "max": 40
+  },
+  {
+   "id": "flex_L",
+   "label": "拉左侧：低头",
+   "metric": "headFlex",
+   "agg": "min",
+   "unit": "°",
+   "phase": "holdL",
+   "min": 20,
+   "max": 40
+  },
+  {
+   "id": "hand_on_head_L_R",
+   "label": "holdR：左手掌轻贴头（手-头表面间距最大，≤ 8 mm 算贴着）",
+   "metric": "gap_handL_head",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "holdR",
+   "min": -4,
+   "max": 8
+  },
+  {
+   "id": "hand_not_press_L_R",
+   "label": "holdR：左手不压进头（最小间距）",
+   "metric": "gap_handL_head",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "holdR",
+   "min": -4
+  },
+  {
+   "id": "hand_on_head_R_L",
+   "label": "holdL：右手掌轻贴头（手-头表面间距最大，≤ 8 mm 算贴着）",
+   "metric": "gap_handR_head",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "holdL",
+   "min": -4,
+   "max": 8
+  },
+  {
+   "id": "hand_not_press_R_L",
+   "label": "holdL：右手不压进头（最小间距）",
+   "metric": "gap_handR_head",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "holdL",
+   "min": -4
+  },
+  {
+   "id": "shoulder_down_R",
+   "label": "拉右侧：右肩下沉（保持减站立）",
+   "kind": "diff",
+   "metric": "scapUpR",
+   "phase": "holdR",
+   "agg": "mean",
+   "phase2": "stand",
+   "agg2": "mean",
+   "max": -12,
+   "unit": "mm"
+  },
+  {
+   "id": "shoulder_down_L",
+   "label": "拉左侧：左肩下沉",
+   "kind": "diff",
+   "metric": "scapUpL",
+   "phase": "holdL",
+   "agg": "mean",
+   "phase2": "stand",
+   "agg2": "mean",
+   "max": -12,
+   "unit": "mm"
+  },
+  {
+   "id": "knees",
+   "label": "站直（膝角）",
+   "metric": "kneeMin",
+   "agg": "min",
+   "unit": "°",
+   "min": 165
+  },
+  {
+   "id": "self_clip",
+   "label": "不穿模（关节胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "",
+   "min": -5
+  },
+  {
+   "id": "pos_err",
+   "label": "V5 与求解姿态一致",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 2
+  },
+  {
+   "id": "no_extension",
+   "label": "全程不后仰（头后仰角）",
+   "metric": "headExt",
+   "agg": "max",
+   "unit": "°",
+   "max": 2
+  }
+ ]
+}

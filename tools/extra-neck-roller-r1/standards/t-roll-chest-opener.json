@@ -1,0 +1,115 @@
+{
+ "format": "flare2-moves-standard@1",
+ "id": "t-roll-chest-opener",
+ "nameZh": "纵向泡沫轴开胸",
+ "doc": "tools/neck-relief-r1/standards/t-roll-chest-opener.md",
+ "phases": {
+  "w": "双臂低位 W",
+  "open": "仙人掌位保持",
+  "all": "全程"
+ },
+ "series": [
+  "armAbdMin",
+  "roller_torso",
+  "roller_head"
+ ],
+ "checks": [
+  {
+   "id": "back_on",
+   "label": "全程背部躺在泡沫轴上（背-轴面间距）",
+   "metric": "roller_torso",
+   "agg": "max",
+   "unit": "mm",
+   "max": 4
+  },
+  {
+   "id": "back_not_through",
+   "label": "全程背不压穿泡沫轴",
+   "metric": "roller_torso",
+   "agg": "min",
+   "unit": "mm",
+   "min": -4
+  },
+  {
+   "id": "head_on",
+   "label": "后脑也在泡沫轴上（头-轴面间距）",
+   "metric": "roller_head",
+   "agg": "max",
+   "unit": "mm",
+   "max": 10
+  },
+  {
+   "id": "head_not_through",
+   "label": "后脑不压穿泡沫轴",
+   "metric": "roller_head",
+   "agg": "min",
+   "unit": "mm",
+   "min": -4
+  },
+  {
+   "id": "open",
+   "label": "打开：上臂外展到接近肩高",
+   "metric": "armAbdMin",
+   "agg": "min",
+   "unit": "°",
+   "phase": "open",
+   "min": 75
+  },
+  {
+   "id": "w_start",
+   "label": "起始：低位 W（上臂外展）",
+   "metric": "armAbdMax",
+   "agg": "max",
+   "unit": "°",
+   "phase": "w",
+   "max": 60
+  },
+  {
+   "id": "hands_floor",
+   "label": "手不穿进地面",
+   "metric": "handLowL",
+   "agg": "min",
+   "unit": "mm",
+   "min": -2
+  },
+  {
+   "id": "hands_floor_r",
+   "label": "右手不穿进地面",
+   "metric": "handLowR",
+   "agg": "min",
+   "unit": "mm",
+   "min": -2
+  },
+  {
+   "id": "no_neck_ext",
+   "label": "脖子不后仰（头相对躯干后仰角）",
+   "metric": "headExt",
+   "agg": "max",
+   "unit": "°",
+   "max": 2
+  },
+  {
+   "id": "pins",
+   "label": "双脚不动",
+   "kind": "pins",
+   "unit": "mm",
+   "max": 5
+  },
+  {
+   "id": "self_clip",
+   "label": "不穿模（关节胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "",
+   "min": -5
+  },
+  {
+   "id": "pos_err",
+   "label": "V5 与求解姿态一致",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 2
+  }
+ ]
+}

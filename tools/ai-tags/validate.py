@@ -11,7 +11,10 @@ TAGS = os.path.join(ROOT, 'catalog', 'ai-tags')
 TEXT = os.path.join(ROOT, 'catalog', 'production', 'v3-text')
 RELEASE = os.path.join(TAGS, 'release-text')
 PUBLISHED = os.path.join(TAGS, 'published-r2-v40.json')
-CANDIDATE_FAMILIES = ('pushup-library-r1', 'full-body-gaps-r1', 'home-essentials-r2', 'home-essentials-r3')
+CANDIDATE_FAMILIES = (
+    'pushup-library-r1', 'full-body-gaps-r1', 'home-essentials-r2', 'home-essentials-r3',
+    'extra-neck-roller-r1', 'extra-straddle-r1', 'extra-bboy-r1',
+)
 CAUTION_WORDS = {'knee': ['膝'], 'lumbar': ['腰', '下背'], 'shoulder': ['肩'], 'wrist': ['手腕', '腕'], 'neck': ['脖子', '颈'], 'ankle': ['脚踝', '踝'], 'hip': ['髋']}
 ORDER = {'none': 0, 'low': 1, 'moderate': 2}
 
@@ -47,7 +50,7 @@ def library_sources(errs):
             errs.append(f'{family}: duplicate or mismatched family and recipe IDs')
         candidates.update(recipes)
     if candidates != local.keys() - published:
-        errs.append('local-only text IDs must match the four production candidate families')
+        errs.append('local-only text IDs must match the registered production candidate families')
     paths = {**local, **supplemental}
     for action_id, path in paths.items():
         definition = load(path)

@@ -1,0 +1,106 @@
+{
+ "format": "flare2-moves-standard@1",
+ "id": "t-standing-chin-tuck",
+ "nameZh": "站姿收下巴",
+ "doc": "tools/neck-relief-r1/standards/t-standing-chin-tuck.md",
+ "phases": {
+  "hold": "头平着往后收",
+  "neutral": "中立"
+ },
+ "series": [
+  "headFwdMm",
+  "headFlex"
+ ],
+ "checks": [
+  {
+   "id": "glide_back",
+   "label": "收下巴：头往后收的距离（中立减保持）",
+   "kind": "diff",
+   "metric": "headFwdMm",
+   "phase": "neutral",
+   "agg": "mean",
+   "phase2": "hold",
+   "agg2": "mean",
+   "min": 15,
+   "max": 35,
+   "unit": "mm"
+  },
+  {
+   "id": "face_level",
+   "label": "保持：脸基本平（不低头）",
+   "metric": "headFlex",
+   "agg": "max",
+   "unit": "°",
+   "phase": "hold",
+   "max": 8
+  },
+  {
+   "id": "face_level2",
+   "label": "保持：脸基本平（不仰头）",
+   "metric": "headFlex",
+   "agg": "min",
+   "unit": "°",
+   "phase": "hold",
+   "min": -3
+  },
+  {
+   "id": "no_turn",
+   "label": "头不转",
+   "metric": "headRot",
+   "agg": "max",
+   "unit": "°",
+   "max": 3
+  },
+  {
+   "id": "no_turn2",
+   "label": "头不转（最小）",
+   "metric": "headRot",
+   "agg": "min",
+   "unit": "°",
+   "min": -3
+  },
+  {
+   "id": "reps",
+   "label": "每循环 3 次",
+   "kind": "reps",
+   "metric": "headFwdMm",
+   "ref": "min",
+   "tol": 2,
+   "min": 3,
+   "max": 3,
+   "unit": ""
+  },
+  {
+   "id": "knees",
+   "label": "站直（膝角）",
+   "metric": "kneeMin",
+   "agg": "min",
+   "unit": "°",
+   "min": 165
+  },
+  {
+   "id": "self_clip",
+   "label": "不穿模（关节胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "",
+   "min": -5
+  },
+  {
+   "id": "pos_err",
+   "label": "V5 与求解姿态一致",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 2
+  },
+  {
+   "id": "no_extension",
+   "label": "全程不后仰（头后仰角）",
+   "metric": "headExt",
+   "agg": "max",
+   "unit": "°",
+   "max": 2
+  }
+ ]
+}

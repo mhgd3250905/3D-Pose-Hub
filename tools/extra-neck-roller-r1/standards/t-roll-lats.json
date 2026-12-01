@@ -1,0 +1,126 @@
+{
+ "format": "flare2-moves-standard@1",
+ "id": "t-roll-lats",
+ "nameZh": "泡沫轴滚压背阔肌",
+ "doc": "tools/neck-relief-r1/standards/t-roll-lats.md",
+ "phases": {
+  "low": "泡沫轴在肋骨下缘",
+  "high": "泡沫轴靠近腋下",
+  "all": "全程"
+ },
+ "series": [
+  "roller_torso",
+  "pelvisXmm"
+ ],
+ "checks": [
+  {
+   "id": "on_roller",
+   "label": "全程侧背压在泡沫轴上（侧背-轴面间距）",
+   "metric": "roller_torso",
+   "agg": "max",
+   "unit": "mm",
+   "max": 6
+  },
+  {
+   "id": "not_through",
+   "label": "全程侧背不压穿泡沫轴",
+   "metric": "roller_torso",
+   "agg": "min",
+   "unit": "mm",
+   "min": -5
+  },
+  {
+   "id": "arm_clear",
+   "label": "下方手臂不压进泡沫轴",
+   "metric": "roller_upperArmL",
+   "agg": "min",
+   "unit": "mm",
+   "min": -3
+  },
+  {
+   "id": "travel",
+   "label": "滚动距离（髋在两端的位移）",
+   "kind": "diff",
+   "metric": "pelvisXmm",
+   "phase": "low",
+   "agg": "mean",
+   "phase2": "high",
+   "agg2": "mean",
+   "min": 70,
+   "unit": "mm"
+  },
+  {
+   "id": "body_floor",
+   "label": "身体不穿进地面",
+   "metric": "torsoLowMm",
+   "agg": "min",
+   "unit": "mm",
+   "min": -3
+  },
+  {
+   "id": "legs_floor",
+   "label": "腿和脚不穿进地面",
+   "metric": "feetLowMm",
+   "agg": "min",
+   "unit": "mm",
+   "min": -3
+  },
+  {
+   "id": "thigh_floor",
+   "label": "下方大腿不穿进地面",
+   "metric": "thighLowMm",
+   "agg": "min",
+   "unit": "mm",
+   "min": -3
+  },
+  {
+   "id": "arm_overhead",
+   "label": "下方手臂伸直",
+   "metric": "elbowL",
+   "agg": "min",
+   "unit": "°",
+   "min": 160
+  },
+  {
+   "id": "hand_floor",
+   "label": "下方手不穿地",
+   "metric": "handLowL",
+   "agg": "min",
+   "unit": "mm",
+   "min": -3
+  },
+  {
+   "id": "hand_on_hip",
+   "label": "上方手搭在腰侧",
+   "metric": "gap_handR_torso",
+   "agg": "max",
+   "unit": "mm",
+   "min": -5,
+   "max": 14
+  },
+  {
+   "id": "hand_not_in",
+   "label": "上方手不压进身体",
+   "metric": "gap_handR_torso",
+   "agg": "min",
+   "unit": "mm",
+   "min": -5
+  },
+  {
+   "id": "self_clip",
+   "label": "不穿模（关节胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "",
+   "min": -5
+  },
+  {
+   "id": "pos_err",
+   "label": "V5 与求解姿态一致",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 2
+  }
+ ]
+}

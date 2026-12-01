@@ -1,0 +1,124 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "t-standing-shrug-release",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/t-standing-shrug-release.js",
+    "tools/extra-neck-roller-r1/standards/t-standing-shrug-release.json"
+  ],
+  "name": {
+    "zh": "耸肩-沉肩放松",
+    "en": "Standing Shrug and Release"
+  },
+  "purpose": {
+    "zh": "双肩一起上提再下沉，练习肩胛骨上下移动。",
+    "en": "Raise and lower both shoulders to practice moving the shoulder blades up and down."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "吸气耸肩到顶，呼气放下再下沉",
+        "en": "Breathe in, shrug up; breathe out, drop and sink"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "站直，手臂自然垂在体侧。",
+        "en": "Stand tall, arms hanging at your sides."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "吸气，两肩往耳朵方向耸到最高，停 2 秒。",
+        "en": "Breathe in and lift both shoulders toward your ears; hold 2 seconds."
+      }
+    },
+    {
+      "id": "cue4",
+      "primary": false,
+      "text": {
+        "zh": "呼气，让肩膀落下，再轻轻往下沉一点，停 1 秒。",
+        "en": "Breathe out, let them drop, then gently press them a little lower; hold 1 second."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "头往前伸",
+      "en": "Poking the head forward."
+    },
+    {
+      "zh": "耸肩时弯手肘",
+      "en": "Bending the elbows while shrugging."
+    },
+    {
+      "zh": "动作太快、甩肩",
+      "en": "Bouncing the shoulders."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "动作保持轻柔。如果出现疼痛、手臂麻木或头晕，停下。",
+      "en": "Keep the movement gentle. Stop if you feel pain, arm numbness or dizziness."
+    }
+  ],
+  "tags": {
+    "category": "mobility",
+    "activeMuscles": [
+      "traps"
+    ],
+    "position": "standing",
+    "difficulty": 1,
+    "synergistMuscles": [],
+    "equipment": []
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 1,
+    "reps": 10,
+    "restSeconds": 10
+  },
+  "phases": {
+    "start": {
+      "zh": "站好",
+      "en": "Stand tall"
+    },
+    "peak": {
+      "zh": "耸到顶停住",
+      "en": "Shrug up, hold"
+    },
+    "end": {
+      "zh": "放下再下沉",
+      "en": "Drop and sink"
+    }
+  },
+  "training": {
+    "kind": "rep_cycle",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.2
+      },
+      {
+        "id": "hold",
+        "seconds": 2
+      },
+      {
+        "id": "back",
+        "seconds": 1.6
+      },
+      {
+        "id": "rest",
+        "seconds": 1.2
+      }
+    ]
+  }
+}

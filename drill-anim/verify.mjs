@@ -94,6 +94,12 @@ for (const [file, expected] of Object.entries({
   '_pushup-advanced-r1.mjs': 'd68f6ca9f9bbd794aa7b0adaf975bc88d88937fab2e9381d5fa2fd5f4ce3c1ab',
   '_pushup-supported-leg-r2.mjs': 'f76e82c02494c250cea80f657d45c06c64033b9ccdef5651fdff0a501b4d0d17',
 })) assert.equal(textHash(path.join(root, 'specs', file)), expected, `Push-up helper changed: ${file}`);
+// Shared motion helpers for the reviewed neck, roller and breaking candidates.
+for (const [file, expected] of Object.entries({
+  'lib/foam-roller-r1.mjs': '7b2eba4faf4997a093e169b655ab4c1509db9c154aa313049b5a35d654e603b1',
+  'lib/neck-relief-floor-r1.mjs': '6e8614d4de1a0c95979a8ec8e9ac96e7a46583914da074e694bfc25fe44f5e3b',
+  'lib/neck-relief-r1.mjs': 'c3e70b436e2c38d7effa468d2d3c412155eaa6e78607e836b08c4e4249f9ac30',
+})) assert.equal(textHash(path.join(root, file)), expected, `Additional action helper changed: ${file}`);
 // Shared helpers of the HipLab media-fix r2 revisions (PR #121); their importers are hashed above.
 for (const [file, expected] of Object.entries({
   'specs/_9090-feet.mjs': '3e9d1a0bc673d7b1e35e37a3e45d1aac5b7e2c910152b61bdf443358ef88af12',

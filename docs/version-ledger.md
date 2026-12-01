@@ -1,5 +1,19 @@
 # Pose-Hub 版本对齐台账
 
+## 2026-12-02 本地分支补录 `action-library-20261202-r2`
+
+基于 `action-library-20261202-r1` 的提交 `52db8f7c3ed2623a88dbe977795007537f88b197`，对本地分支的独立训练设计逐项去重、复核并补录 **21 项**。总表共 **356 项**，含 300 个固定公开目录条目和 56 个设计候选。[动作库总表](../catalog/ai-tags/library-index.md)
+
+| 来源分支 | 纳入设计候选 | 复核记录 |
+| --- | --- | --- |
+| `drill/neck-relief-r1@13f8d91d` | 颈肩 10 项、泡沫轴 6 项 | [颈肩与泡沫轴](../catalog/production/extra-neck-roller-r1/README.md) |
+| `codex/ep02-straddle-actions@6725a193`，对照后续 `codex/ep02-passive-straddle@3e12162b` | 手撑被动横叉、分腿坐主动前屈 | [分腿坐姿](../catalog/production/extra-straddle-r1/README.md) |
+| `drill/neck-relief-r1@13f8d91d` 的专项部分 | 蟹式单手过头伸展、双手离地俯卧撑、弹力带西班牙深蹲 | [专项力量](../catalog/production/extra-bboy-r1/README.md) |
+
+入选项附配方、双语说明、标签及技术复核。泡沫轴外侧大腿、上背、纵向开胸和俯卧 Y 字抬臂另存 r2 规格，修正垫面支撑高度和可见接触。深蹲跳沿用 `o-squat-jump-stick`。三点头倒立预备留在原专项分支，现有几何记录无法确定头颈实际承重。EP.02 的深幅、窄距和受限对照版本随源分支保存。其他本地分支新增的科普镜头和旧修订沿各自用途管理。
+
+动作库严格检查覆盖 356 个标签，305 份本地文案通过，新增动作的次数、计时和侧别已复核。三个候选批次的配方与依赖指纹均通过。旧全量校验仍由 Thomas 历史辅助模块指纹拦截。成片和用户验收按各批次记录，r2-v40 发布口径查下方固定来源。
+
 ## 2026-12-02 动作库源码版本 `action-library-20261202-r1`
 
 该源码版本以 `drill/full-body-gaps-r1` 上包含本节的 Git 提交为准。2026-12-02 核对的远端 `main` 为 `db760ba4abcb581ce1b51789579f1fb70d437761`，对应 11 月 24 日 PR #52 与 r2-v25 的合入。动作按稳定 ID 汇总，文案、标签、来源及发布状态见[动作库总表](../catalog/ai-tags/library-index.md)。
