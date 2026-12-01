@@ -12,9 +12,9 @@
 //   2. python tools/vid-library-r2/compose-vid.py --lib tools/vid-library-r5/clips.json (unchanged r2 file) -> <out>/clips/<clip>.mp4
 //      (720x1440 top RGB / bottom alpha) + <clip>.keypoints.json + clips/index.json, <out>/preview/<clip>.light.mp4,
 //      <out>/_qa/selfcheck.json + clips-overview.jpg;
-//   D. deliver: <out>/clips (mp4 + *.keypoints.json + index.json) -> deliver/r5/clips/, <out>/_qa -> deliver/r5/qa/ on the orphan branch
+//   D. deliver: <out>/clips (mp4 + *.keypoints.json + index.json) -> deliver/r5-wgs/clips/, <out>/_qa -> deliver/r5-wgs/qa/ on the orphan branch (only when nothing failed)
 //      qa/vid-library-r1, one commit on top of its tip, ADD ONLY: an existing path with other content stops the push (nothing deleted
-//      or overwritten); identical files are skipped. Only deliver/r5/ paths are written (deliver/r1-r4 untouched).
+//      or overwritten); identical files are skipped. Only deliver/r5-wgs/ paths are written (deliver/r5/ = empty leftovers of failed run 1, untouched) (deliver/r1-r4 untouched).
 // Preflight: clean tree; every path except the ones the library branches ADD (r1-r5) equals BASE (codex/r2-v40-publish head) byte for byte,
 // so no training action, renderer, model or pack file differs; the r1-r4 library files equal R4_HEAD (r5 changes none of them); render
 // content == RENDER (only README / SELFCHECK-R5.md / selfcheck-r5.json / cards / this file may differ after it).
@@ -83,13 +83,17 @@ const LOG=path.join(out,'_run','progress.log');const log=m=>fs.appendFileSync(LO
 const cfg=JSON.parse(fs.readFileSync(path.join(ROOT,'drill-anim/config.json'),'utf8'));
 async function reachable(u){try{return (await fetch(u+'/src/viewer.js')).ok;}catch{return false;}}
 let server=null;
+const OWN_PROBE='/@fs/'+ROOT.replace(/\\/g,'/')+'/drill-anim/models/head-neck-fragment-r3/loader.mjs';
+async function ours(u){try{return (await fetch(u+OWN_PROBE)).ok;}catch{return false;}}
 async function ensureServer(appUrl){
-  if(await reachable(appUrl))return;
+  // r5 run 1 (2026-12-02 00:40): 8848 was held by another worktree's Vite, reused silently -> @fs 404 on both cameras. Refuse instead.
+  if(await reachable(appUrl)){if(!(await ours(appUrl)))pre(`${appUrl} 已被别的 Vite 占用（不是本工作树 ${ROOT} 的服务，不要关它）：把本工作树 drill-anim/config.json 的 app_url 与 app_port 改成空闲端口再跑`);return;}
   const u=new URL(appUrl);if(!['127.0.0.1','localhost'].includes(u.hostname))pre('开发服务器 '+appUrl+' 不可达且不是本机');
   const vite=path.join(ROOT,'node_modules/vite/bin/vite.js');if(!fs.existsSync(vite))pre('缺 node_modules/vite：先 npm install');
   const lf=fs.openSync(path.join(out,'_run','vite.log'),'a');
   server=spawn(process.execPath,[vite,'--host',u.hostname,'--port',u.port||'80','--strictPort',...(viteForce?['--force']:[])],{cwd:ROOT,stdio:['ignore',lf,lf],windowsHide:true});
   const t0=Date.now();while(!(await reachable(appUrl))){if(server.exitCode!==null)pre('Vite 退出（端口被占？）');if(Date.now()-t0>180000)pre('Vite 180 秒内未就绪');await new Promise(r=>setTimeout(r,500));}
+  if(!(await ours(appUrl)))pre('新启动的 Vite 读不到本工作树文件（'+OWN_PROBE+'）');
 }
 function stopServer(){if(server&&server.exitCode===null){try{if(process.platform==='win32')spawnSync('taskkill',['/T','/F','/PID',String(server.pid)]);else process.kill(server.pid);}catch{}}}
 const TIMEOUT_MIN=+(process.env.V5_ACTION_TIMEOUT_MIN||25),STALL_MIN=+(process.env.V5_STALL_MIN||6);
@@ -163,13 +167,17 @@ fs.writeFileSync(path.join(qa,'run.json'),JSON.stringify({...res,compose:comp,fi
 fs.copyFileSync(LOG,path.join(qa,'progress.log'));
 // D: deliver to qa/vid-library-r1 (add only)
 let pushed=null,pushErr=null,added=0,same=0;
-if(!noPush){try{
+// deliver/r5/ already holds the empty index + qa of failed run 1 (e9ab43a, 0 clips); add only, so this run delivers to deliver/r5-wgs/,
+// and only when nothing failed (run 1 pushed an empty batch on exit 3).
+const SUB='r5-wgs';
+if(!noPush&&res.failed.length){pushErr='有失败项，未交付（不推空批次）';log('deliver skipped: failures');}
+else if(!noPush){try{
   const files=[];const walk=(dir,pre,keep)=>{if(!fs.existsSync(dir))return;for(const f of fs.readdirSync(dir).sort()){const fp=path.join(dir,f);
     if(fs.statSync(fp).isFile()&&keep(f))files.push([`${DELIVER}/${pre}/${f}`,fp]);}};
-  walk(path.join(out,'clips'),'r5/clips',f=>/\.(mp4|json)$/.test(f));
-  walk(qa,'r5/qa',f=>/\.(jpg|json|log)$/.test(f));
-  if(files.some(([p])=>!p.startsWith(DELIVER+'/r5/')))throw Error('交付路径不在 deliver/r5/ 下');
-  if(!files.some(([p])=>p.endsWith('r5/clips/index.json')))throw Error('nothing to deliver (no clips/index.json)');
+  walk(path.join(out,'clips'),SUB+'/clips',f=>/\.(mp4|json)$/.test(f));
+  walk(qa,SUB+'/qa',f=>/\.(jpg|json|log)$/.test(f));
+  if(files.some(([p])=>!p.startsWith(DELIVER+'/'+SUB+'/')))throw Error('交付路径不在 deliver/'+SUB+'/ 下');
+  if(!files.some(([p])=>p.endsWith(SUB+'/clips/index.json')))throw Error('nothing to deliver (no clips/index.json)');
   const env={...process.env,GIT_INDEX_FILE:path.join(out,'_run','deliver.index')};fs.rmSync(env.GIT_INDEX_FILE,{force:true});
   const G=path.resolve(ROOT,g(['rev-parse','--git-common-dir']));
   const gd=(x,o={})=>execFileSync('git',['--git-dir',G,...x],{cwd:ROOT,encoding:'utf8',env,maxBuffer:1<<28,...o}).trim();
@@ -186,7 +194,7 @@ if(!noPush){try{
 fs.rmSync(LOCK,{force:true});
 const mins=Math.round((Date.now()-t0)/60000);
 res.ok=res.failed.length===0;res.finished=now();res.minutes=mins;res.clips=comp?.clips??0;res.freeGB=freeGB();res.qaCommit=pushed;
-const url=`https://github.com/mhgd3250905/3D-Pose-Hub/tree/${QA_BRANCH}/${DELIVER}/r5`;
+const url=`https://github.com/mhgd3250905/3D-Pose-Hub/tree/${QA_BRANCH}/${DELIVER}/${SUB}`;
 // per clip: sha256 + frame count of the delivered mp4 (from clips/index.json, sha256 re-hashed from the file)
 let perClip=[];try{const ix=JSON.parse(fs.readFileSync(path.join(out,'clips','index.json'),'utf8'));
   perClip=ix.clips.map(c=>{const f=path.join(out,'clips',c.file);return {id:c.id,frames:c.frames,sha256:fs.existsSync(f)?sha256(fs.readFileSync(f)):null,keypoints:!!c.keypoints};});}catch{}
