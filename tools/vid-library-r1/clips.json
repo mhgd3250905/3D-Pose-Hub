@@ -1,0 +1,391 @@
+{
+ "format": "pose-hub-vid-library@1",
+ "library": "vid-library-r1",
+ "brief": "视频素材库 r1 第一批样片（开哥 2026-12-01 10:06 放行；使用方 hark-qua，Breaking 科普短视频）。只在 Pose-Hub 本地建档，不进线上 pack。",
+ "spec": {
+  "video": "720x1440 30fps H.264 yuv420p；上半 720x720 = RGB（直通色，未预乘），下半 720x720 = alpha 灰度（白=不透明）；透明底，无背景",
+  "loop": "4-8 秒，首尾无缝（最后一帧的下一帧 = 第一帧）",
+  "look": "V5 日漫平涂 + 粗描边（coach-v3r3-wristfix + toon r6），光头，同一太阳光与硬边地面投影；道具（瑜伽垫/椅子/墙）进渲染",
+  "cameras": {
+   "q34": "斜前 3/4：机位方向 [0.7, 0.2, 0.7]（人物正面 +Z、左手 +X；从人物左前方 45°、略俯）",
+   "side": "正侧：[1, 0.1, 0]（训练动作）；托马斯为水平机位（见 renders）",
+   "front": "正前：[0, 0.12, 1]",
+   "top": "俯视（只给托马斯/风车轨迹，r1 未出）"
+  }
+ },
+ "renders": [
+  {
+   "id": "vr-squat-right-q34",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/legacy-fix-r1/recipes/h-squat.json",
+   "camera": {
+    "dir": [
+     0.7,
+     0.2,
+     0.7
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftPalm",
+     "rightPalm"
+    ]
+   },
+   "why": "正确：线上 h-squat（r2-v40 = h-squat-lfx1）原样，只换机位；fit 去掉膝盖，错对两版取景逐帧相同"
+  },
+  {
+   "id": "vr-squat-kneein-q34",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/legacy-fix-r1/recipes/h-squat.json",
+   "spec": "drill-anim/specs/vid-b-squat-knee-valgus.js",
+   "camera": {
+    "dir": [
+     0.7,
+     0.2,
+     0.7
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftPalm",
+     "rightPalm"
+    ]
+   },
+   "why": "错误：h-squat-lfx1 + 一条 vg 轨（膝极点随下蹲深度从脚尖方向（外开 20°）转到正前方再往里 4°，蹲底膝在踝内侧约 6 cm），其余逐帧相同"
+  },
+  {
+   "id": "vr-squat-right-front",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/legacy-fix-r1/recipes/h-squat.json",
+   "camera": {
+    "dir": [
+     0,
+     0.12,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftPalm",
+     "rightPalm"
+    ]
+   }
+  },
+  {
+   "id": "vr-squat-kneein-front",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/legacy-fix-r1/recipes/h-squat.json",
+   "spec": "drill-anim/specs/vid-b-squat-knee-valgus.js",
+   "camera": {
+    "dir": [
+     0,
+     0.12,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftPalm",
+     "rightPalm"
+    ]
+   }
+  },
+  {
+   "id": "vr-lizard-q34",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/remaining219-r1/recipes/s-lizard.json",
+   "camera": {
+    "dir": [
+     0.7,
+     0.2,
+     0.7
+    ]
+   },
+   "why": "线上 s-lizard（r2-v40 = s-lizard-gc1，瑜伽垫 + 两块瑜伽砖）原样，只换机位（线上 [0.85,0.25,0.55]）。原计划的 s-kneel-hipflex 在沙箱 SwiftShader 下建场景即崩、无法自检，且 11-23 有「半跪髋屈肌拉伸手往后反折」反馈未确认修复，换成蜥蜴式"
+  },
+  {
+   "id": "vr-idle-q34",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/remaining219-r1/recipes/h-squat.json",
+   "spec": "drill-anim/specs/vid-f-idle-stand.js",
+   "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+   },
+   "output": {
+    "exerciseMat": false
+   },
+   "camera": {
+    "dir": [
+     0.7,
+     0.2,
+     0.7
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftPalm",
+     "rightPalm"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 0
+   },
+   "why": "新编 4 秒待机循环；配方骨架（模型、关节修正、手型）借 h-squat，不铺垫子"
+  },
+  {
+   "id": "vr-thomas-q34",
+   "kind": "move",
+   "anim": "tools/v5/runtime/anim/flare-arm8legs-v3r3.json",
+   "cam": "v0",
+   "step": 1,
+   "hair": "none",
+   "fx": "shadow",
+   "why": "线上托马斯全旋（V5 托马斯 = flare-arm8legs-v3r3，一圈 162 动画帧 @120fps）。step 1 = 0.25x 一圈 162 帧；正常速度片段隔帧取（= App 0.5x，81 帧一圈）。光头、关掉火焰拖尾/星点/撑地圈，只留硬边投影，和训练片段同一角色",
+   "win": [
+    24,
+    60,
+    1160
+   ]
+  },
+  {
+   "id": "vr-thomas-side",
+   "kind": "move",
+   "anim": "tools/v5/runtime/anim/flare-arm8legs-v3r3.json",
+   "cam": {
+    "p": [
+     0.0022,
+     1.05,
+     5.6
+    ],
+    "t": [
+     0.0022,
+     0.62,
+     0.0482
+    ],
+    "f": 30
+   },
+   "step": 1,
+   "hair": "none",
+   "fx": "shadow",
+   "why": "水平低机位（略高于髋），看腿的高度和髋是否打开；托马斯在转，所以“侧面”= 平视机位，不是人体正侧",
+   "win": [
+    40,
+    -40,
+    1120
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "id": "vid-b-squat-kneein-wrong-q34",
+   "render": "vr-squat-kneein-q34",
+   "frames": [
+    0,
+    240
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "B",
+   "technique": "squat",
+   "parts": [
+    "膝",
+    "髋",
+    "踝"
+   ],
+   "pair": "vid-b-squat-kneein",
+   "half": "wrong",
+   "note": "错：徒手深蹲下蹲时两膝往里扣（膝盖跑到脚尖内侧），2 次 / 8 秒",
+   "cropGroup": "squat-kneein-q34"
+  },
+  {
+   "id": "vid-b-squat-kneein-right-q34",
+   "render": "vr-squat-right-q34",
+   "frames": [
+    0,
+    240
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "B",
+   "technique": "squat",
+   "parts": [
+    "膝",
+    "髋",
+    "踝"
+   ],
+   "pair": "vid-b-squat-kneein",
+   "half": "right",
+   "note": "对：膝盖始终对准第 2-3 脚趾方向（= 线上 h-squat），2 次 / 8 秒",
+   "cropGroup": "squat-kneein-q34"
+  },
+  {
+   "id": "vid-b-squat-kneein-wrong-front",
+   "render": "vr-squat-kneein-front",
+   "frames": [
+    0,
+    240
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "B",
+   "technique": "squat",
+   "parts": [
+    "膝",
+    "髋",
+    "踝"
+   ],
+   "pair": "vid-b-squat-kneein",
+   "half": "wrong",
+   "note": "错（正面）：下蹲时两膝往里扣，正面最清楚",
+   "cropGroup": "squat-kneein-front"
+  },
+  {
+   "id": "vid-b-squat-kneein-right-front",
+   "render": "vr-squat-right-front",
+   "frames": [
+    0,
+    240
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "B",
+   "technique": "squat",
+   "parts": [
+    "膝",
+    "髋",
+    "踝"
+   ],
+   "pair": "vid-b-squat-kneein",
+   "half": "right",
+   "note": "对（正面）：膝盖跟着脚尖方向",
+   "cropGroup": "squat-kneein-front"
+  },
+  {
+   "id": "vid-d-thomas-loop-q34",
+   "render": "vr-thomas-q34",
+   "frames": [
+    0,
+    162
+   ],
+   "every": 2,
+   "repeat": 2,
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "note": "托马斯全旋整圈，App 默认速度（2.7 秒一圈 × 2 圈 = 5.4 秒）",
+   "cropGroup": "vr-thomas-q34"
+  },
+  {
+   "id": "vid-d-thomas-loop-q34-slow",
+   "render": "vr-thomas-q34",
+   "frames": [
+    0,
+    162
+   ],
+   "every": 1,
+   "repeat": 1,
+   "slow": true,
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "note": "托马斯全旋整圈慢放（0.5 倍 = 5.4 秒一圈）",
+   "cropGroup": "vr-thomas-q34"
+  },
+  {
+   "id": "vid-d-thomas-loop-side",
+   "render": "vr-thomas-side",
+   "frames": [
+    0,
+    162
+   ],
+   "every": 2,
+   "repeat": 2,
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "note": "托马斯全旋整圈，平视机位，看腿高和髋展开",
+   "cropGroup": "vr-thomas-side"
+  },
+  {
+   "id": "vid-d-thomas-loop-side-slow",
+   "render": "vr-thomas-side",
+   "frames": [
+    0,
+    162
+   ],
+   "every": 1,
+   "repeat": 1,
+   "slow": true,
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "note": "托马斯全旋整圈慢放，平视机位",
+   "cropGroup": "vr-thomas-side"
+  },
+  {
+   "id": "vid-h-hip-lizard-q34",
+   "render": "vr-lizard-q34",
+   "frames": [
+    0,
+    240
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "H",
+   "technique": "thomas",
+   "parts": [
+    "髋",
+    "髋屈肌",
+    "内收肌"
+   ],
+   "note": "练法：蜥蜴式低弓步（= 线上 s-lizard，双手撑瑜伽砖），8 秒；打开前侧髋与后腿髋屈肌，对应托马斯“髋打不开”",
+   "cropGroup": "vr-lizard-q34"
+  },
+  {
+   "id": "vid-f-idle-stand-q34",
+   "render": "vr-idle-q34",
+   "frames": [
+    0,
+    120
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "F",
+   "technique": null,
+   "parts": [],
+   "note": "串场：站立待机循环（呼吸 + 轻微重心左右移），4 秒无缝",
+   "cropGroup": "vr-idle-q34"
+  }
+ ]
+}
