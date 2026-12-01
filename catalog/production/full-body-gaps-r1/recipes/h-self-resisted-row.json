@@ -1,0 +1,72 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-self-resisted-row",
+  "nameZh": "站姿徒手自阻划船",
+  "spec": "drill-anim/specs/h-self-resisted-row.js",
+  "specSha256Lf": "e01e684f84037324bb455b9ee6d81907f53ba70af2232fe465d4c2f2c0e977bc",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "assist",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      -0.86,
+      0.16,
+      0.68
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftElbow",
+      "rightElbow",
+      "leftWrist",
+      "rightWrist",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "drift": 0,
+    "at": 1.85,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.12,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "design-only"
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-self-resisted-row.js"
+  },
+  "sampledOnly": false,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  }
+}

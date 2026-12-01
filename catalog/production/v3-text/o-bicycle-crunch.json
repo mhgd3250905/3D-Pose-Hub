@@ -1,0 +1,154 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "o-bicycle-crunch",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/o-bicycle-crunch.js",
+    "https://www.acefitness.org/resources/everyone/exercise-library/241/supine-bicycle-crunches/"
+  ],
+  "name": {
+    "zh": "仰卧自行车卷腹",
+    "en": "Bicycle Crunch"
+  },
+  "purpose": {
+    "zh": "练腹部带动胸口左右转动，同时让双腿轮流伸出、收回。",
+    "en": "Train the abdominal muscles to rotate the rib cage while the legs pedal alternately."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "右肩转向左膝，右腿伸远，再换另一侧。",
+        "en": "Turn your right shoulder toward your left knee, reach your right leg out, then alternate."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "肩膀始终卷起，手指轻放耳侧。胸口带着肩膀转。",
+        "en": "Keep your shoulders curled up and your fingertips light beside your ears. Rotate through your chest."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "腰背贴垫，双脚一直悬空。左、右两边各完成一次算一组交替，计 1 次。",
+        "en": "Keep your lower back against the mat and both feet off the floor. Count one rep after completing both sides."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "只有肘尖在摆，肩膀始终平躺。",
+      "en": "Swinging the elbows while keeping the shoulders flat."
+    },
+    {
+      "zh": "伸腿时腰弓起，或用双手拉头。",
+      "en": "Arching the lower back as the leg extends or pulling on the head."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "伸腿到能维持腰背贴垫的位置。",
+      "en": "Extend each leg only as far as you can keep your lower back on the mat."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "abs",
+      "obliques"
+    ],
+    "synergistMuscles": [
+      "hip-flexors"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "supine",
+    "difficulty": 2
+  },
+  "unilateral": false,
+  "alternative": "h-crunch",
+  "phases": {
+    "start": {
+      "zh": "右肩转向左膝",
+      "en": "Rotate toward your left knee"
+    },
+    "peak": {
+      "zh": "保持卷肩换腿",
+      "en": "Change legs"
+    },
+    "end": {
+      "zh": "左肩转向右膝",
+      "en": "Rotate toward your right knee"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1
+      },
+      {
+        "id": "back",
+        "seconds": 1
+      }
+    ],
+    "perSide": "alternate",
+    "repUnit": "left+right",
+    "source": "full-body-gaps-r1 authored cycle"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4,
+    "repUnit": "left+right",
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "手指轻放耳侧",
+        "en": "Keep fingertips light by your ears",
+        "from": [
+          "cue2"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

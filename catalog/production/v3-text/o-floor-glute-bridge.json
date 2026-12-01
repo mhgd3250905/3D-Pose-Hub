@@ -1,0 +1,158 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "o-floor-glute-bridge",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/o-floor-glute-bridge.js",
+    "https://contentcdn.eacefitness.com/continuingeducation/courses/support_items/OLC-RESISTANCE-PHASE1-10/Content.pdf"
+  ],
+  "name": {
+    "zh": "双腿地面臀桥",
+    "en": "Floor Glute Bridge"
+  },
+  "purpose": {
+    "zh": "双脚踩地抬髋，练臀部伸髋的力量。",
+    "en": "Strengthen the glutes by lifting the hips with both feet planted."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双脚与髋同宽，踩稳垫子，收紧臀部抬髋。",
+        "en": "Plant both feet hip-width apart and squeeze your glutes to lift your hips."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "仰卧屈膝。抬到顶端时，从侧面看肩、髋、膝接近一条直线，两边髋一样高。",
+        "en": "Lie on your back with your knees bent. At the top, keep your hips level and line up your shoulders, hips, and knees when seen from the side."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "肩背和双脚留在垫上，顶端停一下，再慢慢落下臀部。抬起再落下算 1 次。",
+        "en": "Keep your upper back and feet on the mat, pause at the top, and lower your hips slowly. One lift and return is one rep."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "为了抬得更高而挺腰、翻起肋骨。",
+      "en": "Lifting the ribs and arching the lower back to gain height."
+    },
+    {
+      "zh": "膝盖倒向内侧，或一边髋先抬起。",
+      "en": "Letting the knees fall inward or leading with one hip."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "把重量放在上背和双脚，颈部保持放松。",
+      "en": "Rest your weight on your upper back and feet and keep your neck relaxed."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "glutes"
+    ],
+    "synergistMuscles": [
+      "hamstrings",
+      "core"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "supine",
+    "difficulty": 1
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "双脚踩稳抬髋",
+      "en": "Lift your hips"
+    },
+    "peak": {
+      "zh": "顶端停稳",
+      "en": "Hold the bridge"
+    },
+    "end": {
+      "zh": "慢慢落下",
+      "en": "Lower your hips"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 10,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.2
+      },
+      {
+        "id": "hold",
+        "seconds": 1
+      },
+      {
+        "id": "back",
+        "seconds": 1.3
+      },
+      {
+        "id": "rest",
+        "seconds": 0.5
+      }
+    ],
+    "source": "full-body-gaps-r1 authored cycle"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "两边髋一起抬",
+        "en": "Lift both hips together",
+        "from": [
+          "cue2"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}
