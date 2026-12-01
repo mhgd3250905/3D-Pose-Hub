@@ -1,4 +1,4 @@
-// Video clip library r5 (2026-12-01): copy of tools/flare2-moves-r3/check.mjs (unchanged file) with two additions (v9 added the
+// Video clip library r5 (2026-12-01; v10 adds contact.tip = front-most point of each hand / foot): copy of tools/flare2-moves-r3/check.mjs (unchanged file) with two additions (v9 added the
 // second: per sample 'headNeck' = P5 head / neck vs thorax, dowel test, gaze, head <-> arm gaps, see window.__wgsHead) and, first, for the
 // world's-greatest-stretch self-check: per sample 'contact' = how each V5 palm / foot sits on the floor (mat top):
 //   hands: per segment along the hand (bind-pose axis wrist -> middle fingertip: heel of the palm 0-35 %, knuckles 35-60 %, fingers
@@ -177,6 +177,11 @@ try{
           for(const {o,reg,n:cnt} of per)for(let i=0;i<cnt;i++){if(reg[i]!==r)continue;o.getVertexPosition(i,pv2);pv2.applyMatrix4(o.matrixWorld);const y=(pv2.y-floorY)*1000;if(y<mn)mn=y;
             if(y<4){n++;x0=Math.min(x0,pv2.x);x1=Math.max(x1,pv2.x);z0=Math.min(z0,pv2.z);z1=Math.max(z1,pv2.z);}}
           out[r]={minMm:+mn.toFixed(1),contact4mm:n,extentX:n?+(x1-x0).toFixed(3):0,extentZ:n?+(z1-z0).toFixed(3):0};}
+        // v10 (2026-12-01, P5 plan D): front-most point (smallest world x = toward the head) of each hand / foot, its z and height (m):
+        // fingertips vs the front toe tip in P5
+        out.tip={};for(const r of ['handL','handR','footL','footR']){let bx=1e9,bp=null;
+          for(const {o,reg,n:cnt} of per)for(let i=0;i<cnt;i++){if(reg[i]!==r)continue;o.getVertexPosition(i,pv2);pv2.applyMatrix4(o.matrixWorld);if(pv2.x<bx){bx=pv2.x;bp=[pv2.x,pv2.y-floorY,pv2.z];}}
+          out.tip[r]=bp?bp.map(x=>+x.toFixed(4)):null;}
         return out;};
       window.__fmHands=()=>{const out={};for(const s in HL){const h=HL[s],W=V.bones[s+'Hand'].getWorldPosition(new T.Vector3()).toArray().map(x=>+x.toFixed(5));
         out[s]={W,K:cen(h.K),T:cen([h.T]),nK:h.K.length,LhMm:+(h.Lh*1000).toFixed(1)};}return out;};

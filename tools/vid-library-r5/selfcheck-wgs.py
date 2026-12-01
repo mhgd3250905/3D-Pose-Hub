@@ -19,6 +19,8 @@ Measured on the V5 body the renderer draws (bone world positions J / world quate
             thoracic axis; dowel test (back of the head above + / below - the straight edge on the sacrum and upper back, mm); gaze
             (deg below horizontal, floor point vs the head centroid along X: - = ahead toward the hands); smallest gap head <-> upper
             arms / forearms (mm); head vertices vs the plane through both shoulders and the elbows (centroid mm, share below = sunk);
+  v10       plan D P5: fingertips vs the front toe tip (mm), palm drift per planted spot (palms re-plant around P5), loop seam
+            (frame 360 vs 0, needs both frames in the input);
   clip      capsule self-clip (qa.py radii, mm; < 0 = overlap) per pair, worst over the given frames.
 """
 import json, math, sys
@@ -141,7 +143,23 @@ def drift(pts):
     if len(pts) < 2: return None
     m = [sum(p[i] for p in pts) / len(pts) for i in range(3)]
     return round(max(norm(sub(p, m)) for p in pts) * 1000, 1)
-res['drift'] = {'leftWristMm': drift([S[f]['J']['leftHand'] for f in S]),
+# v10 plan D: the palms re-plant around P5 (spec WD: right lands on RW5 at 8.4 s and flies back to RW over 10.0-10.7 s; left hops
+# LW -> LW5 at 8.45-8.8 s and back at 10.2-10.6 s), so the palm drift is taken per planted spot (frames where that palm rests on it)
+PLANT = {'leftHand': {'LW': [(0, 253), (318, 360)], 'LW5': [(264, 306)]}, 'rightHand': {'RW': [(0, 80), (321, 360)], 'RW5': [(252, 300)]}}
+inw = lambda f, ws: any(a <= f <= b for a, b in ws)
+res['palmDriftMm'] = {b + ':' + k: drift([S[f]['J'][b] for f in S if inw(f, ws)]) for b, spots in PLANT.items() for k, ws in spots.items()}
+# loop seam: frame 360 vs frame 0 (every bone position, mm; head v5r2 angles)
+if 0 in S and 360 in S:
+    res['loopSeam'] = {'boneMaxMm': round(max(norm(sub(S[360]['J'][k], S[0]['J'][k])) for k in S[0]['J']) * 1000, 3),
+                       'headSame': S[360].get('v5r2Head') == S[0].get('v5r2Head')}
+# P5 (plan D): fingertips vs the front toe tip along X (front-most vertices, check-wgs contact.tip; + = fingertips behind the toe tip)
+s5 = S.get(KEY['P5'])
+if s5 and s5['contact'].get('tip'):
+    tp = s5['contact']['tip']
+    res['key']['P5']['fingertipVsToeTipMm'] = {'left': round((tp['handL'][0] - tp['footR'][0]) * 1000, 1), 'right': round((tp['handR'][0] - tp['footR'][0]) * 1000, 1)}
+    res['key']['P5']['tips'] = tp
+    res['key']['P5']['leftKneeOffMatMm'] = s5['minY'].get('shinL')
+res['drift'] = {'leftWristMm': drift([S[f]['J']['leftHand'] for f in S if inw(f, PLANT['leftHand']['LW'])]),
                 'leftToePatchMm': drift([S[f]['minP']['footLPatch'] for f in S if 'footLPatch' in S[f]['minP']]),
                 'rightFootPatchFlatMm': drift([S[f]['minP']['footRPatch'] for f in S if 'footRPatch' in S[f]['minP'] and 51 <= f <= 234])}
 # P5 window (hold 270-300 and the transitions 234-345): head <-> arm gaps over every sampled frame

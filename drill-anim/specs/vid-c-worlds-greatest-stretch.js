@@ -8,10 +8,11 @@
 //      inner ankle (no floor contact), right knee pressed slightly out. Hold 1 s.
 //   P4 rotate / reach: the chest opens to the right, right arm straight to the ceiling, both arms ~one vertical line, head follows the
 //      right hand; the turn comes from the thorax (pelvis keeps facing the floor); left palm flat, left arm straight. Hold 1.5 s.
-//   P5 rock back: right palm back on its spot, hips back (and toward the back knee, P5Z), left knee down on the mat, right knee straight,
-//      right heel down / toes up, flat back. Hold 1 s. Then back through P2 to P1; frame 360 == frame 0 (12 s loop).
-//   Timeline (s): P1 0-0.4 | step 0.4-1.7 | P2 1.7-2.7 | ->P3 2.7-3.7 | P3 3.7-4.7 | ->P4 4.7-6.3 | P4 6.3-7.8 | ->P5 7.8-9.0 |
-//   P5 9.0-10.0 | ->P2 10.0-10.7 | ->P1 10.7-11.8 | P1 11.8-12. Every move is cosine-eased (slow in / slow out).
+//   P5 rock back (v10, plan D): both palms drawn back beside the front foot (inner side), fingertips level with its toe tip; hips back,
+//      left knee down on the mat, right knee straight, right heel down / toes up, flat back (no waist flexion), shoulders up, neck in
+//      line with the spine, eyes on the floor ahead. Hold 1 s. Then back through P2 to P1; frame 360 == frame 0 (12 s loop).
+//   Timeline (s): P1 0-0.4 | step 0.4-1.7 | P2 1.7-2.7 | ->P3 2.7-3.7 | P3 3.7-4.7 | ->P4 4.7-6.3 | P4 6.3-7.8 | ->P5 7.8-9.0 (WD) |
+//   P5 9.0-10.0 | ->P2 10.0-10.7 (WD) | ->P1 10.7-11.8 | P1 11.8-12. Every move is cosine-eased (slow in / slow out).
 // Frame (serratus-A / t-high-plank-back-kick): head -X, body faces the floor, body left = +Z, floor y = 0 (mat top).
 //
 // How it is built: every pose value is computed HERE per frame (build() turns each function leaf into an exact per-frame track) from
@@ -102,16 +103,33 @@ const rightAnkleHeel = p => { const [y, dx] = footAt(p); const a = sub(HEEL, mul
 const K2 = { H: [p2x, P2Y, 0], tau: -24, lp: P2LP };
 // P5 rock back: left foot pitch 64 (toe tip fixed), left knee on the mat (knee joint KNEE_Y up), right heel pivot pitch -25,
 // right leg straight (176 deg): solve the left thigh angle phi (from vertical, + = hips forward toward the head)
-// The hips also shift toward the back (left) knee by P5Z: with the pelvis centred the straight right leg runs exactly where the right
-// shoulder / upper arm are (hands stay on their P1 spots), so the trunk sits to the left of (inside) the front leg, weight over the
-// back knee; the left knee is under the left hip.
-const KNEE_Y = 0.033, P5RP = -25, P5Z = 0.10;
+// P5Z = trunk lane (z of the hips and shoulders centre; v8 had 0.10 with the palms on their P1 spots, plan D 0.0 with the palms drawn
+// back by the foot, see PD); the left knee is under the left hip.
+const KNEE_Y = 0.033, P5RP = -25;
+// v10 plan D (2026-12-01, qua final): P5 palms drawn back beside the front (right) foot, fingertips ~level with its toe tip; shoulders
+// higher, flat back (no waist flexion: chest pitch vs pelvis = PITCH5, the pelvis tilt tau5 is solved so the arms just reach), neck in
+// line with the spine, eyes on the floor ahead. Both palms stay on the INNER side of the front foot (see SELFCHECK-R5 v10): the
+// straight front leg has to run beside the trunk (under it the belly would sit in the thigh), so a right hand outside the foot would
+// put the right arm across the leg.
+//   XH5: wrist x; the V5 middle fingertip is 0.159 m ahead of the planted wrist and the P5 right toe tip (toes up) at x -0.070
+//   (sandbox v10 contact.tip), so XH5 = 0.089 puts the fingertips level with the toe tip. ZR5: right palm just inside the foot.
+//   P5Z: trunk lane (hips and shoulders centre, z); the hands are symmetric about it, so both arms are equally long.
+export const PD = { XH5: 0.089, ZR5: -0.20, P5Z: 0.0, PITCH5: 0, HEAD5: -18 };
+const P5Z = PD.P5Z;
+export const RW5 = [PD.XH5, 0.0290, PD.ZR5], LW5 = [PD.XH5, 0.0290, 2 * P5Z - PD.ZR5];
 const LA5 = leftAnkle(64);
 const K5knee = (() => { const dy = LA5[1] - KNEE_Y, dz = P5Z + 0.0815 - LA5[2]; return [LA5[0] - Math.sqrt(SH * SH - dy * dy - dz * dz), KNEE_Y, P5Z + 0.0815]; })();
 const hip5 = phi => add(K5knee, mul([-Math.sin(phi * Math.PI / 180), Math.cos(phi * Math.PI / 180), 0], TH));   // left hip
 export const KR5 = 176;   // P5 right knee (deg)
 const phi5 = bisect(phi => { const h = hip5(phi); return len(sub(rightAnkleHeel(P5RP), [h[0], h[1], P5Z - 0.0815])) - reach(TH, SH, KR5); }, -30, 40);
-const K5 = { H: [hip5(phi5)[0], hip5(phi5)[1], P5Z], tau: 20, lp: 64 };
+const K5H = [hip5(phi5)[0], hip5(phi5)[1], P5Z];
+// tau5: pelvis tilt at which the trunk (chest pitch PITCH5 vs the pelvis, i.e. no waist flexion) is the highest one that still reaches
+// both P5 palms with straight arms (the pitch solve below returns PITCH5 there)
+const armPitchAt = (H, tau, tgts) => { const P = pelvisFromMidHip(H, tau);
+  return pitchSolve(pt => Math.max(...tgts.map(([src, W]) => len(sub(upper(P, tau, pt, [1, 0, 0], 0, src), W)))) - ARM); };
+const TGT5 = [[R.leftShoulder, LW5], [R.rightShoulder, RW5]];
+export const TAU5 = bisect(tau => armPitchAt(K5H, tau, TGT5) - PD.PITCH5, -30, 40);
+const K5 = { H: K5H, tau: TAU5, lp: 64 };
 
 // ---- timeline: u = pose index (0 P1, 1 P2, 2 P3, 3 P4, 4 P5, 5 P2', 6 P1'), cosine-eased between keys (slow in, slow out)
 const UK = [[0, 0], [0.4, 0], [1.7, 1], [2.7, 1], [3.7, 2], [4.7, 2], [6.3, 3], [7.8, 3], [9.0, 4], [10.0, 4], [10.7, 5], [11.8, 6], [12, 6]];
@@ -127,7 +145,43 @@ const at = (vals, t) => { const p = phase(t); const a = vals[POSE(p.seg)], b = p
 const KP = [K1, K2, K2, K2, K5];
 export const TW3 = -30, TW4 = 88;           // thorax twist about waist->left shoulder (deg; + = chest opens to the right / ceiling)
 const TWIST = [0, 0, TW3, TW4, 0];
-const twistAt = t => at(TWIST, t);
+// ---- v10 plan D window 7.8-10.7 s (P4 -> P5 -> P2'; everything outside it is v8 frame for frame). Schedule WD (s):
+//   tw / down  the chest turns back (twist 88 -> 0) while the right arm swings down onto RW5 (landing at down[1]); its direction
+//              passes through RW5 + DWAY (up and out to the right: a path through a point ahead of the spot swept the arm across the
+//              face, v10 c3 head <-> upper arm 2.8 mm);
+//   back       hips K2 -> K5 (right leg straightens, left knee onto the mat, right foot rolls onto the heel with them); KO swings the
+//              bending knee further out (sine over the hip move) so the shin passes outside the right arm;
+//   hops       [side, from, to, t0, t1, height, air]: a hop = the palm leaves the mat on a sine arc, cosine-eased position, its
+//              straight-line target stays in the trunk solve; air = a free flight (left out of the solve) on a Bezier through the
+//              mid-point + FWAY, elbow bending toward FPOLE (up / back / in, away from the leg);
+//   P5 hold 9.0-10.0; fwd = hips K5 -> K2 (foot flat again), ending at 10.7 = P2'.
+// Order (sandbox v10): the left palm moves back only after the right one has landed on RW5 and forward only while the right arm is in
+// the air, so the trunk never sinks while the right palm is on RW5 (a lower trunk with the right palm by the foot put the right upper
+// arm onto the shin: v10 c1, mesh up to 19.5 mm); the right palm comes off RW5 in a free flight (lands on RW at 10.7, = P2').
+const WD = { a0: 7.8, d1: 10.7, tw: [7.8, 8.4], down: [7.8, 8.4], DWAY: [0.0, 0.2, -0.2], RLAND: 'RW5', back: [7.8, 9.0], fwd: [10.0, 10.7],
+  KO: 0.35, FWAY: [-0.10, 0.15, 0.0], FPOLE: [0.25, 0.2, 0.25],
+  hops: [['L', 'LW', 'LW5', 8.45, 8.8, 0.05, 0], ['L', 'LW5', 'LW', 10.2, 10.6, 0.05, 0], ['R', 'RW5', 'RW', 10.0, 10.7, 0, 1]] };
+const SPOT = { LW, RW, LW5, RW5 };
+const inD = t => { t = ((t % DUR) + DUR) % DUR; return t >= WD.a0 && t < WD.d1; };
+const ez = (t, a, b) => { const s = Math.min(1, Math.max(0, (t - a) / (b - a))); return (1 - Math.cos(Math.PI * s)) / 2; };
+function handOf(side, t) {   // {tgt, lift, air} for a palm on / moving between spots, null = right arm still coming down;
+  // air = 1: a free flight (not a support, left out of the trunk solve), else a hop (straight-line target kept in the solve)
+  if (side === 'R' && t < WD.down[1]) return null;
+  let spot = side === 'L' ? 'LW' : WD.RLAND;
+  for (const [sd, A, B, t0, t1, hh, air] of WD.hops) { if (sd !== side) continue;
+    if (t >= t1) { spot = B; continue; }
+    if (t >= t0) { const e = ez(t, t0, t1), s2 = (t - t0) / (t1 - t0), tgt = lerp(SPOT[A], SPOT[B], e);
+      if (air && WD.FWAY) {   // free flight: quadratic Bezier through mid-point + FWAY (up and in, clear of the rising knee)
+        const M = add(lerp(SPOT[A], SPOT[B], 0.5), WD.FWAY), C = sub(mul(M, 2), mul(add(SPOT[A], SPOT[B]), 0.5));
+        const W = add(add(mul(SPOT[A], (1 - e) ** 2), mul(C, 2 * e * (1 - e))), mul(SPOT[B], e * e)); return { tgt: W, lift: 0, air, s: s2 }; }
+      return { tgt, lift: hh * Math.sin(Math.PI * s2), air }; }
+    break; }
+  return { tgt: SPOT[spot], lift: 0, air: 0 };
+}
+function handPlan(t) { t = ((t % DUR) + DUR) % DUR; return { L: handOf('L', t), R: handOf('R', t) }; }
+const hipE = t => { t = ((t % DUR) + DUR) % DUR; return t < 9.5 ? ez(t, WD.back[0], WD.back[1]) : 1 - ez(t, WD.fwd[0], WD.fwd[1]); };   // 0 = K2, 1 = K5
+export const planD = { WD, handPlan, hipE };
+const twistAt = t => inD(t) ? TW4 * (1 - ez(((t % DUR) + DUR) % DUR, WD.tw[0], WD.tw[1])) : at(TWIST, t);
 // trunk pitch: the FIRST pitch (scanning from an upright trunk toward more flexion) at which the left arm is exactly ARM long, i.e.
 // the highest trunk that still reaches the planted hand with a straight arm; if no pitch reaches (P5 hips far back: the distance
 // curve's minimum sits a few mm above ARM), the pitch of the closest approach. Both are continuous in t.
@@ -140,7 +194,8 @@ function pitchSolve(f) {
 }
 export const pose = t => {
   const p = phase(t);
-  const H = at(KP.map(k => k.H), t), tau = at(KP.map(k => k.tau), t), lp = at(KP.map(k => k.lp), t);
+  let H = at(KP.map(k => k.H), t), tau = at(KP.map(k => k.tau), t), lp = at(KP.map(k => k.lp), t);
+  if (inD(t)) { const e = hipE(t); H = lerp(K2.H, K5.H, e); tau = lerp(K2.tau, K5.tau, e); lp = lerp(K2.lp, K5.lp, e); }
   // (the hips stay on their straight P1 <-> P2 path while the right foot swings: lifting them over-stretched the straight left leg)
   const swing = (p.seg === 0 || p.seg === 5) && !p.hold ? Math.sin(Math.PI * p.e) : 0;
   const Hs = H;
@@ -151,7 +206,9 @@ export const pose = t => {
   const RSof = pitch => upper(P, tau, pitch, [1, 0, 0], 0, R.rightShoulder);
   // both palms down (no twist): the longer of the two arms decides (P5's shifted hips make them differ by a few mm)
   const both = twistAt(t) === 0;
-  const pitch = pitchSolve(pt => Math.max(len(sub(LSof(pt), LW)), both ? len(sub(RSof(pt), RW)) : 0) - ARM);
+  const hp = inD(t) ? handPlan(t) : null;
+  const pitch = hp ? pitchSolve(pt => Math.max(len(sub(LSof(pt), hp.L.tgt)), hp.R && !hp.R.air ? len(sub(RSof(pt), hp.R.tgt)) : 0) - ARM)
+    : pitchSolve(pt => Math.max(len(sub(LSof(pt), LW)), both ? len(sub(RSof(pt), RW)) : 0) - ARM);
   const LS = LSof(pitch), Wst = low(P, tau, R.waist), axis = nrm(sub(LS, Wst));
   // twist sign: + opens the chest to the right (right shoulder up); rotation by -twist about the axis toward the head/left
   const tw = -twist;
@@ -183,8 +240,28 @@ const B3 = nrm(perp(sub(P3V, U3), U3));   // P3 elbow bend direction (forearm si
 const B4 = [1, 0, 0];                     // P4 straight arm: elbow would fold toward the feet (palm faces the head side)
 const bez = (A, M, B, e) => { const C = sub(mul(M, 2), mul(add(A, B), 0.5)); return nrm(add(add(mul(A, (1 - e) ** 2), mul(C, 2 * e * (1 - e))), mul(B, e * e))); };
 const UM = nrm([-0.72, 0.24, -0.64]), VM = nrm([-0.2, 0.95, -0.2]), BM = nrm(perp(sub(VM, UM), UM));   // P3->P4 waypoint (elbow forward of the knee)
+const qLand = pose(WD.down[1]), RL = SPOT[WD.RLAND], DL = (() => { const E = elbowOf(qLand.RS, RL, plantPole(qLand)); return { u: nrm(sub(E, qLand.RS)), v: nrm(sub(RL, E)) }; })();
+const BL = bendOf(qLand.RS, add(qLand.RS, mul(DL.u, UA)), RL);
 export function rightArm(t) {
   const q = pose(t), p = q.p;
+  if (inD(t)) {
+    const hp = handPlan(t);
+    if (hp.R) { const W = add(hp.R.tgt, [0, hp.R.lift, 0]);
+      // free flight: the elbow bends up / back / inward (WD.FPOLE from the shoulder), away from the right leg; blended in and out
+      const pole = hp.R.air ? lerp(plantPole(q), add(q.RS, WD.FPOLE), Math.sqrt(Math.sin(Math.PI * hp.R.s))) : plantPole(q);
+      return { wrist: W, pole, finger: HF.plant[0], normal: HF.plant[1], k: hp.R.air ? 'air' : hp.R.lift > 0 ? 'hop' : 'plant' }; }
+    // down from the ceiling onto RLAND (landing at WD.down[1]), direction through (spot + DWAY); elbow bend direction turns from the
+    // P4 one to the planted one
+    const tt = ((t % DUR) + DUR) % DUR, e = ez(tt, WD.down[0], WD.down[1]);
+    const hf = [slerpV(HF.p4[0], HF.plant[0], e), slerpV(HF.p4[1], HF.plant[1], e)], b = slerpV(B4, BL, e);
+    // direction shoulder -> wrist: normalised Bezier from straight up through (spot + DWAY) onto the spot; length from the straight
+    // arm to the shoulder-spot distance (the arm swings down nearly straight, as v8, instead of folding past the shoulder)
+    const dEnd = sub(RL, q.RS), dir = bez(UP, nrm(sub(add(RL, WD.DWAY), qLand.RS)), nrm(dEnd), e);
+    let W = add(q.RS, mul(dir, lerp(UA + FA - 0.00015, len(dEnd), e)));
+    { const d = sub(W, q.RS), L = len(d), Lmax = UA + FA - 0.00015; if (L > Lmax) W = add(q.RS, mul(d, Lmax / L)); }
+    const E = elbowOf(q.RS, W, add(q.RS, mul(nrm(perp(b, sub(W, q.RS))), 0.3)));
+    return { wrist: W, pole: add(E, mul(nrm(perp(b, sub(W, q.RS))), 0.1)), finger: hf[0], normal: hf[1], k: 'down', E };
+  }
   let u, v, hf, b, k = 'plant';
   const sl = (a, c) => slerpV(a, c, p.e), sl2 = (a, c) => [slerpV(a[0], c[0], p.e), slerpV(a[1], c[1], p.e)];
   if (p.seg === 1 && !p.hold) { u = sl(D2.u, U3); v = sl(D2.v, P3V); hf = sl2(HF.plant, HF.p3); b = sl(B2, B3); k = 'lift'; }
@@ -212,6 +289,7 @@ export function rightFoot(t) {
   const plank = RF_PLANK, flat = { ankle: rightAnkleHeel(0), heading: HR, pitch: 0 }, back = { ankle: rightAnkleHeel(P5RP), heading: HR, pitch: P5RP };
   const F = [plank, flat, flat, flat, back, flat, plank];
   const a = F[p.seg], b = p.hold ? a : F[p.seg + 1];
+  if (inD(t)) { const pt = P5RP * hipE(t); return { ankle: rightAnkleHeel(pt), heading: HR, pitch: pt }; }   // plan D: rolls with the hips
   if (!p.hold && (p.seg === 3 || p.seg === 4)) { const pt = lerp(a.pitch, b.pitch, p.e); return { ankle: rightAnkleHeel(pt), heading: HR, pitch: pt }; }
   // swing (seg 0 forward, seg 5 back): ankle on a raised arc, the foot turns from toes-tucked to flat; toe clearance kept by lifting
   const e = p.e, ank = lerp(a.ankle, b.ankle, e);
@@ -219,8 +297,11 @@ export function rightFoot(t) {
   return { ankle: ank, heading: lerp(a.heading, b.heading, e), pitch: lerp(a.pitch, b.pitch, e) };
 }
 // right knee pole: over / slightly outside the knee (P3 presses the knee out)
-function rightKneePole(t) { const f = rightFoot(t), q = pose(t), p = q.p, hip = low(q.P, q.tau, R.rightHip);
-  const out = at([0.0, 0.0, 0.06, 0.03, 0.0], t);
+export function rightKneePole(t) { const f = rightFoot(t), q = pose(t), p = q.p, hip = low(q.P, q.tau, R.rightHip);
+  let out = at([0.0, 0.0, 0.06, 0.03, 0.0], t);
+  // plan D: while the knee bends / straightens the knee swings further out (KO, sine over the hip move) so the shin passes outside
+  // the right arm planted on RW5
+  if (inD(t)) { const e = hipE(t), tt = ((t % DUR) + DUR) % DUR; out = (tt < 9.5 ? 0.03 * (1 - e) : 0) + WD.KO * Math.sin(Math.PI * e); }
   const planted = add(lerp(hip, f.ankle, 0.5), [-0.25, 0.25, -0.18 - out]);
   if (p.hold || !(p.seg === 0 || p.seg === 5)) return planted;
   // swing: the knee drives forward / up under the body and a little out (passes outside the right arm)
@@ -228,16 +309,19 @@ function rightKneePole(t) { const f = rightFoot(t), q = pose(t), p = q.p, hip = 
   return lerp(planted, sw, k);
 }
 // ---- head (v5r2 [flex, lat, rot] deg in the torso frame) and fingers
-const HEAD = [[0, 0, 0], [-22, 0, 0], [-12, 0, -14], [-12, 0, -52], [-32, 0, 0]];
+const HEAD = [[0, 0, 0], [-22, 0, 0], [-12, 0, -14], [-12, 0, -52], [PD.HEAD5, 0, 0]];   // P5 = plan D (v10)
 const SPREAD = [0, 0, 0, 14, 0, 0, 0, 3, 0, 0, 0, 11, 0, 0, 0, 20, 0, -22, 0];   // t-high-plank-back-kick planted hand
 const RH = [SPREAD, SPREAD, mix({ relax: 0.75 }), mix({ relax: 0.15 }), SPREAD];
+
+// left palm: v8 fixed on LW; plan D window: LW5 in P5 with hops (see handPlan)
+const leftWrist = t => { if (!inD(t)) return LW; const L = handPlan(t).L; return add(L.tgt, [0, L.lift, 0]); };
 
 const P = build(DUR, {
   pelvis: t => r4(pose(t).P),
   hips: { up: HIPS_UP, front: HIPS_FRONT, rot: [[[0, 0, 1], t => +pose(t).tau.toFixed(4)]] },
   chest: { waist: [[[0, 0, 1], t => +pose(t).pitch.toFixed(4)], [t => r4(pose(t).axis), t => +pose(t).tw.toFixed(4)]] },
   hands: {
-    left: { mode: 'free', frame: 'world', relax: 0, wrist: LW, finger: FING('left'), normal: [0, -1, 0], poleUp: [0.30, 0.95, 0.10] },
+    left: { mode: 'free', frame: 'world', relax: 0, wrist: t => r4(leftWrist(t)), finger: FING('left'), normal: [0, -1, 0], poleUp: [0.30, 0.95, 0.10] },
     right: { mode: 'free', frame: 'world', relax: 0, wrist: t => r4(rightArm(t).wrist), finger: t => r4(rightArm(t).finger), normal: t => r4(rightArm(t).normal), pole: t => r4(rightArm(t).pole) },
   },
   feet: {
