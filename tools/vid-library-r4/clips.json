@@ -1,0 +1,613 @@
+{
+ "format": "pose-hub-vid-library@1",
+ "library": "vid-library-r4",
+ "brief": "视频素材库 r4（开哥 2026-12-01 10:06 / 11:12 授权 hark-sk 负责；缺口清单见 tools/vid-library-r4/PLAN.md）：练法库腕 / 肩 / 髋复用线上动作换机位 + 串场点头 / 指向 + 反应揉腰 / 叉腰 + 低头看手机空手错对。只在 Pose-Hub 本地建档，不进线上 pack。",
+ "spec": {
+  "video": "720x1440 30fps H.264 yuv420p；上半 720x720 = RGB（直通色，未预乘），下半 720x720 = alpha 灰度（白=不透明）；透明底，无背景",
+  "loop": "4-8 秒，首尾无缝（最后一帧的下一帧 = 第一帧）；r2 起（r4 同） hub 片段取母帧 [1, N]（母帧 0 冷启动求解与 N 号母帧有几个像素差，N 号 = 同一时刻的热启动求解，循环更顺）",
+  "look": "V5 日漫平涂 + 粗描边（coach-v3r3-wristfix + toon r6），光头，同一太阳光与硬边地面投影；道具（瑜伽垫/椅子/墙）进渲染",
+  "cameras": {
+   "q34": "斜前 3/4：机位方向 [0.7, 0.2, 0.7]（人物正面 +Z、左手 +X；从人物左前方 45°、略俯）",
+   "side": "正侧：[1, 0.1, 0]（从人物左侧）或 [-1, 0.1, 0]（右侧，道具在左侧时）",
+   "front": "正前：[0, 0.12, 1]",
+   "top": "俯视（只给托马斯/风车轨迹，r1 未出）",
+   "q34r": "右前 3/4：[-0.7, 0.2, 0.7]（q34 的镜像，动作朝右转 / 右侧做时用）",
+   "bq34": "后斜 3/4：沿用线上机位（如门框胸肌拉伸 [0.8, 0.3, -1]，门框在身前，只能从背后斜看）"
+  }
+ },
+ "renders": [
+  {
+   "id": "vr4-fig4-right-side",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/legacy-fix-r2/recipes/o-seated-fig4.json",
+   "camera": {
+    "dir": [
+     -1,
+     0.1,
+     0
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 2.5
+   },
+   "spec": "drill-anim/specs/vid-b-sit-fig4-right.js",
+   "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+   },
+   "why": "正确：新编 vid-b-sit-fig4-right（坐椅前半段、右踝搭左膝成 4、双手轻放右小腿，从髋前倾 30° 停 2 秒回正，5 秒循环）；腿 / 交叉脚沿用线上 o-seated-fig4（配方骨架借它，办公椅无扶手），交叉脚踝抬高外移修掉线上 shinR|thighL 穿模",
+   "seatY": 0.43
+  },
+  {
+   "id": "vr4-fig4-wrong-side",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/legacy-fix-r2/recipes/o-seated-fig4.json",
+   "camera": {
+    "dir": [
+     -1,
+     0.1,
+     0
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 2.5
+   },
+   "spec": "drill-anim/specs/vid-b-sit-fig4-wrong.js",
+   "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+   },
+   "why": "错误：同一 fig4() 生成，腿 / 手 / 椅 / 时间 / 机位逐帧相同，只差脊柱和头（髋 5°、腰屈 62°、圆肩、低头 45°）",
+   "seatY": 0.43
+  },
+  {
+   "id": "vr4-wrist-flexor-q34r",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/flare2-moves-r2/recipes/t-standing-wrist-flexor-stretch.json",
+   "camera": {
+    "dir": [
+     -0.7,
+     0.2,
+     0.7
+    ]
+   },
+   "why": "线上 t-standing-wrist-flexor-stretch 原样，只换机位（线上 [-1,0.15,0.55] → 右前 3/4）"
+  },
+  {
+   "id": "vr4-wrist-extensor-q34r",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/remaining219-r1/recipes/h-standing-wrist-extensor-stretch.json",
+   "camera": {
+    "dir": [
+     -0.7,
+     0.2,
+     0.7
+    ]
+   },
+   "why": "线上 h-standing-wrist-extensor-stretch 原样，只换机位（线上 [-1,0.12,0.4] → 右前 3/4）"
+  },
+  {
+   "id": "vr4-wrist-deviation-front",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/remaining219-r1/recipes/h-standing-wrist-deviation.json",
+   "camera": {
+    "dir": [
+     0,
+     0.12,
+     1
+    ]
+   },
+   "why": "线上 h-standing-wrist-deviation 原样，只换机位（线上 [-0.6,0.65,1] 高机位 → 正前）"
+  },
+  {
+   "id": "vr4-forearm-rotation-q34r",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/remaining219-r1/recipes/h-standing-forearm-rotation.json",
+   "camera": {
+    "dir": [
+     -0.7,
+     0.2,
+     0.7
+    ]
+   },
+   "why": "线上 h-standing-forearm-rotation 原样，只换机位（线上 [-0.75,0.3,1] → 右前 3/4）"
+  },
+  {
+   "id": "vr4-triceps-overhead-q34r",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-overhead-triceps-stretch.json",
+   "camera": {
+    "dir": [
+     -0.7,
+     0.2,
+     0.7
+    ]
+   },
+   "why": "线上 h-overhead-triceps-stretch 原样，只换机位（线上 [-0.65,0.12,1] → 右前 3/4）"
+  },
+  {
+   "id": "vr4-pelvis-circle-q34",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/legacy-fix-r2/recipes/n-pelvis-circle.json",
+   "camera": {
+    "dir": [
+     0.7,
+     0.2,
+     0.7
+    ]
+   },
+   "why": "线上 n-pelvis-circle 原样，只换机位（线上 [0.75,0.35,1] → 标准 q34）"
+  },
+  {
+   "id": "vr4-nod-q34",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/remaining219-r1/recipes/h-squat.json",
+   "camera": {
+    "dir": [
+     0.7,
+     0.2,
+     0.7
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftPalm",
+     "rightPalm"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 1.15
+   },
+   "spec": "drill-anim/specs/vid-f-nod.js",
+   "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+   },
+   "why": "新编 vid-f-nod = r1 vid-f-idle-stand 原样 + 两次点头（只改 V5 头部轨）；配方骨架同 r1 vr-idle-q34（借 h-squat，关瑜伽垫）",
+   "output": {
+    "exerciseMat": false
+   }
+  },
+  {
+   "id": "vr4-point-q34",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/remaining219-r1/recipes/h-squat.json",
+   "camera": {
+    "dir": [
+     0.7,
+     0.2,
+     0.7
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftPalm",
+     "rightPalm"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 2.8
+   },
+   "spec": "drill-anim/specs/vid-f-point-side.js",
+   "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+   },
+   "why": "新编 vid-f-point-side：左臂侧举、掌心转上「看这边」停 2.4 秒、头转向手再放下（V5 无食指指向手型，用摊掌示意）；配方骨架同 r1 vr-idle-q34",
+   "output": {
+    "exerciseMat": false
+   }
+  },
+  {
+   "id": "vr4-rublowback-q34",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/remaining219-r1/recipes/h-squat.json",
+   "camera": {
+    "dir": [
+     0.7,
+     0.2,
+     0.7
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftElbow",
+     "rightElbow",
+     "leftPalm",
+     "rightPalm"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 4
+   },
+   "spec": "drill-anim/specs/vid-c-rub-lowback.js",
+   "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+   },
+   "why": "新编 vid-c-rub-lowback：站立，双手绕过髋放到后腰、画两个小圈揉、轻后仰抬下巴，再放下；后腰手位同 r2 vid-a-desk-standup-backache；配方骨架同 r1 vr-idle-q34",
+   "output": {
+    "exerciseMat": false
+   }
+  },
+  {
+   "id": "vr4-proud-q34",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/remaining219-r1/recipes/h-squat.json",
+   "camera": {
+    "dir": [
+     0.7,
+     0.2,
+     0.7
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftElbow",
+     "rightElbow",
+     "leftPalm",
+     "rightPalm"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 3
+   },
+   "spec": "drill-anim/specs/vid-c-proud-handsonhips.js",
+   "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+   },
+   "why": "新编 vid-c-proud-handsonhips：双手叉腰、挺胸沉肩、抬下巴、轻点头两下，再放下；配方骨架同 r1 vr-idle-q34",
+   "output": {
+    "exerciseMat": false
+   }
+  },
+  {
+   "id": "vr4-phone-right-side",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/remaining219-r1/recipes/o-seated-catcow.json",
+   "camera": {
+    "dir": [
+     1,
+     0.1,
+     0
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee",
+     "leftPalm",
+     "rightPalm"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 0
+   },
+   "spec": "drill-anim/specs/vid-b-phone-upright.js",
+   "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+   },
+   "why": "正确：新编 vid-b-phone-upright（坐正、空手「手机」抬到眼前、耳肩一线，右拇指点 3 下，6 秒一次呼吸）；椅子 / 脚位同 r2 vid-b-sit-upright（配方骨架借 o-seated-catcow）",
+   "seatY": 0.43
+  },
+  {
+   "id": "vr4-phone-wrong-side",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/remaining219-r1/recipes/o-seated-catcow.json",
+   "camera": {
+    "dir": [
+     1,
+     0.1,
+     0
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee",
+     "leftPalm",
+     "rightPalm"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 0
+   },
+   "spec": "drill-anim/specs/vid-b-phone-neck.js",
+   "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+   },
+   "why": "错误：vid-b-phone-upright + 一条常量 neck 轨（「手机」落到腿上、低头 35°、骨盆后倾、背弓、圆肩），呼吸 / 拇指 / 脚 / 椅 / 机位逐帧相同",
+   "seatY": 0.43
+  }
+ ],
+ "clips": [
+  {
+   "id": "vid-b-sit-fig4-wrong-side",
+   "render": "vr4-fig4-wrong-side",
+   "frames": [
+    1,
+    151
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "B",
+   "technique": "desk",
+   "parts": [
+    "臀",
+    "梨状肌",
+    "髋",
+    "胸椎",
+    "颈"
+   ],
+   "pair": "vid-b-sit-fig4",
+   "half": "wrong",
+   "note": "错：坐姿四字拉伸时髋不动，靠弓背低头往下趴（胸背明显圆、头垂向膝盖），5 秒：前趴→停 2 秒→回正",
+   "cropGroup": "sit-fig4-side"
+  },
+  {
+   "id": "vid-b-sit-fig4-right-side",
+   "render": "vr4-fig4-right-side",
+   "frames": [
+    1,
+    151
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "B",
+   "technique": "desk",
+   "parts": [
+    "臀",
+    "梨状肌",
+    "髋",
+    "胸椎",
+    "颈"
+   ],
+   "pair": "vid-b-sit-fig4",
+   "half": "right",
+   "note": "对：坐姿四字拉伸（右踝搭左膝、右膝自然下落、双手轻放右小腿），背挺直从髋前倾约 30°、头与脊柱一条线，5 秒：前倾→停 2 秒→回正",
+   "cropGroup": "sit-fig4-side"
+  },
+  {
+   "id": "vid-h-wrist-flexor-q34r",
+   "render": "vr4-wrist-flexor-q34r",
+   "frames": [
+    1,
+    241
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "H",
+   "technique": "wrist",
+   "parts": [
+    "腕",
+    "前臂屈肌"
+   ],
+   "note": "练法：站姿屈腕拉伸（= 线上 t-standing-wrist-flexor-stretch），手臂前伸、另一手把手指往回拉，末端停住，8 秒",
+   "cropGroup": "vr4-wrist-flexor-q34r"
+  },
+  {
+   "id": "vid-h-wrist-extensor-q34r",
+   "render": "vr4-wrist-extensor-q34r",
+   "frames": [
+    1,
+    241
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "H",
+   "technique": "wrist",
+   "parts": [
+    "腕",
+    "前臂伸肌"
+   ],
+   "note": "练法：站姿前臂背侧拉伸（= 线上 h-standing-wrist-extensor-stretch），手背朝前屈腕、另一手加压，末端停住，8 秒",
+   "cropGroup": "vr4-wrist-extensor-q34r"
+  },
+  {
+   "id": "vid-h-wrist-deviation-front",
+   "render": "vr4-wrist-deviation-front",
+   "frames": [
+    1,
+    241
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "H",
+   "technique": "wrist",
+   "parts": [
+    "腕"
+   ],
+   "note": "练法 / 热身：站姿手腕左右侧摆（= 线上 h-standing-wrist-deviation），8 秒",
+   "cropGroup": "vr4-wrist-deviation-front"
+  },
+  {
+   "id": "vid-h-wrist-forearmrotation-q34r",
+   "render": "vr4-forearm-rotation-q34r",
+   "frames": [
+    1,
+    241
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "H",
+   "technique": "wrist",
+   "parts": [
+    "前臂",
+    "腕"
+   ],
+   "note": "练法 / 热身：站姿屈肘前臂旋转（= 线上 h-standing-forearm-rotation，掌心上下翻），8 秒",
+   "cropGroup": "vr4-forearm-rotation-q34r"
+  },
+  {
+   "id": "vid-h-shoulder-overhead-triceps-q34r",
+   "render": "vr4-triceps-overhead-q34r",
+   "frames": [
+    1,
+    241
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "H",
+   "technique": "shoulder",
+   "parts": [
+    "肩",
+    "肱三头"
+   ],
+   "note": "练法：站姿过头手臂后侧拉伸（= 线上 h-overhead-triceps-stretch），一手屈肘过头、另一手压肘，末端停住，8 秒",
+   "cropGroup": "vr4-triceps-overhead-q34r"
+  },
+  {
+   "id": "vid-h-hip-pelviscircle-q34",
+   "render": "vr4-pelvis-circle-q34",
+   "frames": [
+    1,
+    241
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "H",
+   "technique": "hip",
+   "parts": [
+    "髋",
+    "下背"
+   ],
+   "note": "热身：站姿转胯画圈（= 线上 n-pelvis-circle），双手叉腰，8 秒",
+   "cropGroup": "vr4-pelvis-circle-q34"
+  },
+  {
+   "id": "vid-f-nod-q34",
+   "render": "vr4-nod-q34",
+   "frames": [
+    1,
+    121
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "F",
+   "technique": null,
+   "parts": [],
+   "note": "串场：站立点头两次（= 站立待机 + 点头），4 秒无缝",
+   "cropGroup": "vr4-nod-q34"
+  },
+  {
+   "id": "vid-f-point-side-q34",
+   "render": "vr4-point-q34",
+   "frames": [
+    1,
+    181
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "F",
+   "technique": null,
+   "parts": [],
+   "note": "串场：侧举手掌指向讲解（左手往身体左侧一摊、头跟着转，停 2.4 秒再放下），6 秒无缝",
+   "cropGroup": "vr4-point-q34"
+  },
+  {
+   "id": "vid-c-rub-lowback-q34",
+   "render": "vr4-rublowback-q34",
+   "frames": [
+    1,
+    241
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "C",
+   "technique": null,
+   "parts": [
+    "腰"
+   ],
+   "note": "反应：站着揉后腰（腰酸），双手放到后腰画圈揉、轻轻后仰，8 秒无缝",
+   "cropGroup": "vr4-rublowback-q34"
+  },
+  {
+   "id": "vid-c-proud-handsonhips-q34",
+   "render": "vr4-proud-q34",
+   "frames": [
+    1,
+    181
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "C",
+   "technique": null,
+   "parts": [],
+   "note": "反应：得意叉腰（挺胸、抬下巴、轻点头两下，无表情、用姿态表达），6 秒无缝",
+   "cropGroup": "vr4-proud-q34"
+  },
+  {
+   "id": "vid-b-phone-neck-right-side",
+   "render": "vr4-phone-right-side",
+   "frames": [
+    1,
+    181
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "B",
+   "technique": "desk",
+   "parts": [
+    "颈",
+    "肩",
+    "胸椎"
+   ],
+   "note": "对：看手机时把「手机」抬到眼前，坐正、耳朵在肩膀正上方（无手机模型，空手示意），6 秒呼吸循环",
+   "cropGroup": "phone-neck-side",
+   "pair": "vid-b-phone-neck",
+   "half": "right"
+  },
+  {
+   "id": "vid-b-phone-neck-wrong-side",
+   "render": "vr4-phone-wrong-side",
+   "frames": [
+    1,
+    181
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "B",
+   "technique": "desk",
+   "parts": [
+    "颈",
+    "肩",
+    "胸椎"
+   ],
+   "note": "错：低头看腿上的「手机」——下巴往下 35°、圆肩驼背（低头族），6 秒呼吸循环",
+   "cropGroup": "phone-neck-side",
+   "pair": "vid-b-phone-neck",
+   "half": "wrong"
+  }
+ ]
+}
