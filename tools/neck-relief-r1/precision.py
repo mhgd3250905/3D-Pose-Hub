@@ -321,6 +321,13 @@ def metrics(s):
     # t-spanish-squat: shin tilt from vertical and thigh angle below horizontal (deg), left leg
     _sh = sub(J['leftFoot'], J['leftShin']); m['shinFromVertDeg'] = round(deg(math.atan2(math.hypot(_sh[0], _sh[2]), -_sh[1])), 1)
     _th = sub(J['leftShin'], J['leftThigh']); m['thighBelowHorizDeg'] = round(deg(math.atan2(-_th[1], math.hypot(_th[0], _th[2]))), 1)
+    # b-boy r1 b3 r8 (t-tripod-headstand-prep, 2026-12-02): knee bend direction. Vertical distance of each knee below the straight hip-ankle
+    # line at the knee's x (mm; + = knee below the line, toward the floor; - = the knee bent backward). Lower of the two legs.
+    _kb = []
+    for _sd in ('left', 'right'):
+        _h, _a, _k = J[_sd + 'Thigh'], J[_sd + 'Foot'], J[_sd + 'Shin']
+        if abs(_a[0] - _h[0]) > 1e-6: _kb.append(((_h[1] + (_k[0] - _h[0]) / (_a[0] - _h[0]) * (_a[1] - _h[1])) - _k[1]) * 1000)
+    if _kb: m['kneeBelowHipAnkleMm'] = round(min(_kb), 1)
     m['pelvisXmm'] = round(J['pelvis'][0] * 1000, 1); m['shoulderXmm'] = round(J['leftUpperArm'][0] * 500 + J['rightUpperArm'][0] * 500, 1)
     fm = s.get('fm') or {}
     bx = fm.get('box') or {}; wl = fm.get('wall') or {}

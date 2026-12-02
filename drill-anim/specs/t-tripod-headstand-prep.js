@@ -29,7 +29,10 @@ const CROWN = [0, 1.722, 0.045];
 // 10.8 s, rest.
 const up = t => win(t, 0.6, 3.4) * (1 - win(t, 8.0, 10.8));
 const KNEE0 = 145, KNEE1 = 176;
-const foot = (s) => ({ mode: 'floor', at: [FX_IN, s === 'left' ? FZ : -FZ], heading: -90, pitch: 48, lift: MAT });
+// Round 8 (2026-12-02 user review of the r7 sample): with no pole the knees bent backward (knee 20-178 mm above the hip-ankle line,
+// i.e. hyperextended). Knee flexion must carry the knee toward the hands and the floor, so a pole below the hip-ankle line.
+const KNEE_POLE = [0.30, 0.20];
+const foot = (s) => ({ mode: 'floor', at: [FX_IN, s === 'left' ? FZ : -FZ], heading: -90, pitch: 48, lift: MAT, pole: [KNEE_POLE[0], KNEE_POLE[1], s === 'left' ? FZ : -FZ] });
 const hand = (s) => ({ mode: 'floor', at: [HX, s === 'left' ? HZ : -HZ], finger: [-1, s === 'left' ? 0.12 : -0.12], poleUp: [s === 'left' ? 0.25 : -0.25, 0.9, 0.2], clear: MAT });   // rest-frame point: elbows bend toward the feet, slightly out
 const P = build(DUR, {
   pelvis: [0.20, 0.80, 0],

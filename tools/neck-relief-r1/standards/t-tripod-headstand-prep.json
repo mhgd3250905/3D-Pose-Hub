@@ -11,7 +11,8 @@
   "headLowMm",
   "elbowMin",
   "pelvisXmm",
-  "shoulderXmm"
+  "shoulderXmm",
+  "kneeBelowHipAnkleMm"
  ],
  "checks": [
   {
@@ -78,6 +79,14 @@
    "unit": "°",
    "phase": "hold",
    "min": 168
+  },
+  {
+   "id": "knee_dir",
+   "label": "全程膝盖往地面一侧弯、不反折（膝在髋-踝连线下方）",
+   "metric": "kneeBelowHipAnkleMm",
+   "agg": "min",
+   "unit": "mm",
+   "min": 5
   },
   {
    "id": "feet_down",
