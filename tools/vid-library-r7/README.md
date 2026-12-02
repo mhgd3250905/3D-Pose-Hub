@@ -13,6 +13,13 @@
 
 数字见 `SELFCHECK-R7.md` / `selfcheck-r7.json`。
 
+## 第二版：open baby（spec `drill-anim/specs/vid-d-baby-freeze-open.js`，2026-12-02）
+开哥反馈上一版「膝盖放胳膊肘的缩成一团」，要舒展、轮廓清楚、适合科普视频演示。上肢 / 头 / 手 / 肘点旋钮与上一版完全相同，只改腿型（两腿都不搁在肘上）：
+- 下侧右腿：向前下方伸出接近伸直（髋屈 50°、外展 20°、膝角 165°），脚尖绷。
+- 上侧左腿：屈膝 90°，膝向上 / 后提起（伸髋 10°、外展 45°、外旋 55°），侧视是「膝向上、小腿横搭在下侧腿上方」。
+- 两大腿夹角 82.3°（侧视 89.6°）；双脚离地（右脚尖 81 mm、左脚 844 mm）；重心投影在支撑多边形内 37.5 mm。
+数字见 `SELFCHECK-R7-OPEN.md` / `selfcheck-r7-open.json`。上一版文件均未改。
+
 ## 文件
 | 文件 | 作用 |
 |---|---|
@@ -23,6 +30,10 @@
 | `still-deliver.py` | 由 check-freeze 输出生成交付：两机位透明 PNG、keypoints.json、浅色底预览拼图 |
 | `selfcheck-r7.json` / `SELFCHECK-R7.md` | 沙箱自检结果 |
 | `vid-d-baby-freeze.keypoints.json` | 两机位 2D 关键点（0..1，原点左上）+ 相机 + 3D 世界坐标 |
+| `gen-recipes-open.py [--check]` | 第二版配方 `vr7-baby-freeze-open-{q34,side}.json`（gen-recipes.py 的拷贝，只换 spec / id / 名称） |
+| `selfcheck-r7-open.py` | `selfcheck-r7.py` + 腿型数字（膝角、两腿夹角 3D / 侧视、足—胫夹角、膝踝高度） |
+| `still-deliver-open.py` | 第二版交付：两机位透明 PNG、keypoints、预览拼图（两面板都标支撑范围 + 重心投影）、上一版 vs 新版 side 同比例对比图 |
+| `selfcheck-r7-open.json` / `SELFCHECK-R7-OPEN.md` / `vid-d-baby-freeze-open.keypoints.json` | 第二版自检与关键点 |
 
 ## 复现（沙箱）
 ```
@@ -32,4 +43,5 @@ node tools/vid-library-r7/check-freeze.mjs --recipe catalog/production/vid-libra
 python3 tools/vid-library-r7/selfcheck-r7.py <dir>/res.json 0 > <dir>/selfcheck.json
 python3 tools/vid-library-r7/still-deliver.py <dir>/res.json <dir>/selfcheck.json <dir> <out> [font.otf]
 ```
-样帧 PNG 不入库（沙箱 `/workspace/work/vidr7/deliv/`）。
+第二版同上，换 `gen-recipes-open.py`、配方 `vr7-baby-freeze-open-q34.json`、`selfcheck-r7-open.py`、`still-deliver-open.py <res> <selfcheck> <png-dir> <out> <font> [<上一版 res.json> <上一版 side png>]`。
+样帧 PNG 不入库（沙箱 `/workspace/work/vidr7/deliv/`，第二版文件名带 open）。
