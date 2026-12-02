@@ -39,6 +39,11 @@
 - 已知：右大腿入腹 67.9 mm（远端，v4 79.0），没有「去掉 / 大幅降低」；新增裆部 thighR>thighL 28.8 mm、左膝窝 31 mm。数字、原因与可选方向见 `SELFCHECK-R7-V5.md`。
 - 交付：q34 / side 透明 PNG、keypoints、预览、与参考图 1 的对比（ref 机位）、与 v4 的 side 对比。v1–v4 文件均未改。
 
+## 第六版：左腿屈髋朝前（spec `drill-anim/specs/vid-d-baby-freeze-v6.js`，2026-12-02）
+开哥对 v5 的反馈：右腿对，左膝折角对，左大腿朝向错，整个左腿应朝镜头方向。v6 只改 LEG_L（其余从 -v5.js 导入，逐点同 v5）：左髋由后伸 48° / 外展 38° 改为屈 58.7° / 外展 46.0° / 内旋 13.6°（大腿朝身体前侧 = q34 / side 镜头方向），膝 85°、勾脚不变。`design-v6.py` 给候选的离线几何与重心代理，定稿按浏览器实测。
+- 代价：重心余量 14.6 mm（v5 52.1，仍在支撑多边形内）；左大腿根入腹 torso>thighL 26.9 mm（v5 10.8，腹股沟混合区）；裆部 thighR>thighL 降到 8.1 mm（v5 28.8）。ref 对比机位从背侧看，左大腿朝远离镜头一侧。见 `SELFCHECK-R7-V6.md`。
+- 交付：同 v5 + 与 v5 的 ref 机位对比、左大腿两种理解（身体前侧 / 朝 ref 镜头）的并排图。v1–v5 文件均未改。
+
 ## 文件
 | 文件 | 作用 |
 |---|---|
@@ -68,6 +73,11 @@
 | `selfcheck-r7-v5.py` | `selfcheck-r7-v4.py` + V5 脊柱逐关节角（屈 / 侧屈 / 旋）、左腿方向与高度、右髋角 |
 | `still-deliver-v5.py` | 第五版交付：同第四版 + 与 v4 的 side 同比例对比图 |
 | `selfcheck-r7-v5.json` / `SELFCHECK-R7-V5.md` / `vid-d-baby-freeze-v5.keypoints.json` | 第五版自检与关键点 |
+| `design-v6.py` | 第六版：左腿候选的离线几何（髋屈 / 外展、大腿 / 小腿世界方向、膝踝高度、朝 q34 镜头余弦、重心代理） |
+| `gen-recipes-v6.py [--check]` | 第六版配方 `vr7-baby-freeze-v6-{q34,side}.json`（gen-recipes-v5.py 的拷贝） |
+| `selfcheck-r7-v6.py` | `selfcheck-r7-v5.py` + 双髋解剖角（屈 / 外展 / 旋，旋用 swing-twist）、大腿朝各机位余弦、脚高 |
+| `still-deliver-v6.py` | 第六版交付：同第五版，改为与 v5 的 ref 机位对比，另出左大腿两种理解的并排图 |
+| `selfcheck-r7-v6.json` / `SELFCHECK-R7-V6.md` / `vid-d-baby-freeze-v6.keypoints.json` | 第六版自检与关键点 |
 
 ## 复现（沙箱）
 ```
@@ -81,4 +91,5 @@ python3 tools/vid-library-r7/still-deliver.py <dir>/res.json <dir>/selfcheck.jso
 第三版：`gen-recipes-cross.py`、配方 `vr7-baby-freeze-cross{,-alt}-q34.json`、check-freeze 加 `--view-radius 1.01155`（同 v2 比例）、`selfcheck-r7-cross.py`、`still-deliver-cross.py <res> <selfcheck> <png-dir> <out> <font> <id> [<v2 res.json> <v2 side png>]`。
 第四版：`gen-recipes-v4.py`、配方 `vr7-baby-freeze-v4-q34.json`、check-freeze `--view-radius 1.01155 --views "q34:-0.62,0.38,0.69;side:0,0.02,1;ref:0,0.05,-1"`（meshpairs 同第三版）、`selfcheck-r7-v4.py`、`still-deliver-v4.py <res> <selfcheck> <png-dir> <out> <font> vid-d-baby-freeze-v4 <参考图 1>`。
 第五版：`gen-recipes-v5.py`、配方 `vr7-baby-freeze-v5-q34.json`、check-freeze 参数同第四版、`selfcheck-r7-v5.py`、`still-deliver-v5.py <res> <selfcheck> <png-dir> <out> <font> vid-d-baby-freeze-v5 <参考图 1> <v4 side png>`。
-样帧 PNG 不入库（沙箱 `/workspace/work/vidr7/deliv/`，第二版文件名带 open，第三版带 cross / cross-alt，第四版带 v4，第五版带 v5）。
+第六版：`gen-recipes-v6.py`、配方 `vr7-baby-freeze-v6-q34.json`、check-freeze 参数同第四版（meshpairs 同），帧 0,15、`selfcheck-r7-v6.py`、`still-deliver-v6.py <res> <selfcheck> <png-dir> <out> <font> vid-d-baby-freeze-v6 <参考图 1> <v5 ref png> [<方案 B png 目录> <帧> <方案 B selfcheck>]`。
+样帧 PNG 不入库（沙箱 `/workspace/work/vidr7/deliv/`，第二版文件名带 open，第三版带 cross / cross-alt，第四版带 v4，第五版带 v5，第六版带 v6）。
