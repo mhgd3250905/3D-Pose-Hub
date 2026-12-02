@@ -1,0 +1,119 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-doorframe-assisted-pistol-squat",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-doorframe-assisted-pistol-squat.js",
+    "https://www.youtube.com/watch?v=PkToneYECnY"
+  ],
+  "name": {
+    "zh": "扶稳手枪蹲",
+    "en": "Assisted Pistol Squat"
+  },
+  "purpose": {
+    "zh": "练单腿蹲低和站起的力量，用门框帮助保持平衡。",
+    "en": "Build single-leg strength through a deep squat with a doorframe for balance."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "扶稳门框，支撑脚全掌踩地，另一条腿往前举。",
+        "en": "Use a sturdy doorframe for balance, plant your whole standing foot, and reach the free leg forward."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "髋往后坐，支撑膝盖顺着脚尖方向。空腿向前伸长，脚跟保持离地。",
+        "en": "Sit your hips back and track the standing knee over your toes. Keep the free leg long and its heel lifted."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "靠踩地腿站起来，再把空脚落地。左右分别做。",
+        "en": "Press through the standing leg to rise, then set the free foot down. Train both sides separately."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "支撑脚跟翘起、膝盖往内扣，或用扶门框的手把自己拉起来。",
+      "en": "Lifting the standing heel, letting the knee cave in, or pulling yourself up with the hand that holds the frame."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "选稳固的门框，蹲到还能站回来的深度。",
+      "en": "Use a sturdy doorframe and choose a squat depth you can rise from."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "quadriceps",
+      "glute-max"
+    ],
+    "synergistMuscles": [
+      "adductors",
+      "hip-abductors",
+      "calves"
+    ],
+    "equipment": [
+      "doorframe"
+    ],
+    "position": "standing",
+    "difficulty": 3
+  },
+  "phases": {
+    "start": {
+      "zh": "单脚踩稳",
+      "en": "Plant one foot"
+    },
+    "peak": {
+      "zh": "低位稳住",
+      "en": "Find the bottom position"
+    },
+    "end": {
+      "zh": "单腿站起",
+      "en": "Stand up on one leg"
+    }
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "alternative": "h-single-leg-balance-hold",
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 5,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_updown",
+    "perSide": "each-side-separately",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2
+      },
+      {
+        "id": "hold",
+        "seconds": 0.5
+      },
+      {
+        "id": "back",
+        "seconds": 3
+      },
+      {
+        "id": "rest",
+        "seconds": 0.5
+      }
+    ],
+    "source": "spec-timeline manual r2"
+  }
+}
