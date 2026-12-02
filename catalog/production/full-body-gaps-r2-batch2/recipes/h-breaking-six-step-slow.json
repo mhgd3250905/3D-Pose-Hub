@@ -1,0 +1,80 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "id": "h-breaking-six-step-slow",
+  "nameZh": "Breaking 六步慢练",
+  "spec": "drill-anim/specs/h-breaking-six-step-slow.js",
+  "specSha256Lf": "e9fa33a9318f87fd8210f25e228130bff509f5015e763fc1ed7bfb1f88e353bf",
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      0.64,
+      0.37,
+      1
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.16,
+    "at": 4.5,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.09,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "adaptation": {
+    "status": "source-designed",
+    "method": "Six right-first alternating floor placements pass from front support through the open-knee crouch and mirrored hook back to the exact start. Left palm lands before right palm lifts. Both palms are established for the fifth and sixth steps.",
+    "progression": "Keep the footprint order and support positions. Reduce cadence for an easier level and increase cadence for the next level."
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-breaking-six-step-slow.js",
+    "techniqueReferences": [
+      "https://biblioteca.danza.co/?biblioteca_pdf=10830#page=43",
+      "https://www.youtube.com/watch?v=GDQA0SRcBAo"
+    ]
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

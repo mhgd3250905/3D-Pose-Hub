@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 371 个动作。公开 r2-v40 有 299 项训练、1 项展示，另有 71 个设计候选。
+本表按稳定 ID 收录 372 个动作。公开 r2-v40 有 299 项训练、1 项展示，另有 72 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -219,7 +219,7 @@
 | [俯卧游泳式](actions/w-prone-swimmer.json)<br>Prone Swimmers | [双语说明](../production/v3-text/w-prone-swimmer.json) | r2-v40 已收录 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 趴着划臂练上背和肩活动，圆肩、肩活动差时选。 |
 | [靠墙静蹲](actions/w-wall-sit.json)<br>Wall Sit | [双语说明](../production/v3-text/w-wall-sit.json) | r2-v40 已收录 | 下肢 | 墙 | 居家、办公室、健身房、户外、酒店 | 靠墙静蹲练大腿耐力，任何有墙的地方都能做，不出声。 |
 
-## 核心与稳定（28）
+## 核心与稳定（29）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -229,6 +229,7 @@
 | [弹力带抗旋转侧步](actions/h-band-stepout.json)<br>Band Anti-Rotation Step-Out | [双语说明](../production/v3-text/h-band-stepout.json) | r2-v40 已收录 | 核心 | 长弹力带 | 居家、健身房、酒店 | 在抗旋转推基础上加侧步，练移动中的核心稳定。 |
 | [熊式支撑](actions/h-bear-plank.json)<br>Bear Plank | [双语说明](../production/v3-text/h-bear-plank.json) | r2-v40 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 四足位膝盖离地的核心稳定保持，比平板支撑对腰更友好。 |
 | [双哑铃农夫站姿保持](actions/h-bilateral-farmer-hold-native.json)<br>Dumbbell Farmer Hold | [双语说明](../production/v3-text/h-bilateral-farmer-hold-native.json) | r2-v40 已收录 | 全身 | 哑铃 | 居家、健身房 | 双手持重站立练握力和站姿稳定，入门负重保持。 |
+| [Breaking 六步慢练](actions/h-breaking-six-step-slow.json)<br>Slow Breaking Six-Step | [双语说明](../production/v3-text/h-breaking-six-step-slow.json) | 设计候选 | 上肢、核心、下肢 | 徒手 | 居家 | 从前撑出发，按固定的六步顺序交替换脚，第 3 拍开膝低蹲，换掌后绕回前撑。 |
 | [前臂平板支撑](actions/h-forearm-plank.json)<br>Forearm Plank | [双语说明](../production/v3-text/h-forearm-plank.json) | r2-v40 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 在垫子上练腹部抗塌腰的经典静态核心动作，适合练核心稳定和体态。 |
 | [低位双脚辅助肘撑移重](actions/h-low-foot-assisted-elbow-support-shift.json)<br>Feet-Assisted Low Elbow Support Shift | [双语说明](../production/v3-text/h-low-foot-assisted-elbow-support-shift.json) | 设计候选 | 全身 | 徒手 | 居家、健身房 | 双掌撑地，慢慢把肩向前移，双肘贴近腰腹。 |
 | [慢速登山跑](actions/h-mountain-climber.json)<br>Slow Mountain Climber | [双语说明](../production/v3-text/h-mountain-climber.json) | r2-v40 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 慢速登山跑，直臂俯撑练核心稳定，比平板多一点心率。 |
