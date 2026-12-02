@@ -55,7 +55,7 @@ if(!SANDBOX){
   if(spawnSync('git',['diff','--quiet',BASE,'HEAD','--','.',...ADDED.map(p=>':(exclude)'+p)],{cwd:ROOT}).status!==0)pre('当前提交除 tools/vid-library-r8/ 外与基准 main 21272aa 不一致');
   if(spawnSync('git',['diff','--quiet',RENDER,'HEAD','--','.',...RENDER_EXCLUDE.map(p=>':(exclude)'+p)],{cwd:ROOT}).status!==0)pre(`渲染内容与 ${RENDER.slice(0,7)} 不一致（只能渲染已报告的提交）`);
 }
-for(const r of LIB.renders)if(r.kind!=='af-loop'||r.track!=='r9g'||r.step!==2||r.hair!=='none'||r.fx!=='shadow'||!r.win)pre('clips.json render 字段不对：'+r.id);
+for(const r of LIB.renders)if(r.kind!=='af-loop'||r.track!=='r9f'||r.step!==2||r.hair!=='none'||r.fx!=='shadow'||!r.win)pre('clips.json render 字段不对：'+r.id);
 if(spawnSync(PY,['-c','import numpy,PIL;print("ok")'],{encoding:'utf8'}).stdout?.trim()!=='ok')pre('找不到带 numpy+Pillow 的 python（设 $env:PYTHON）');
 if(spawnSync('ffmpeg',['-version'],{encoding:'utf8'}).status!==0)pre('PATH 上没有 ffmpeg');
 fs.mkdirSync(path.join(out,'_run','logs'),{recursive:true});
