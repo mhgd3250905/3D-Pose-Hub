@@ -1,0 +1,99 @@
+{
+ "format": "pose-hub-vid-index@1",
+ "library": "vid-library-r8",
+ "commit": "fd7740d3fea9b428f989ac1927de443bb2f884af",
+ "spec": {
+  "video": "720x1440 30fps H.264 yuv420p；上半 720x720 = RGB（直通色，未预乘），下半 720x720 = alpha 灰度（白=不透明）；透明底，无背景",
+  "loop": "124 帧 4.13 秒，首尾无缝（第 123 帧的下一帧 = 第 0 帧）= 线上循环轨道 0.5x（视频帧 k = 循环轨道帧 2k，同 App / r2-v35 循环成片）",
+  "look": "AF 定稿身体（= 线上 r2-v35 AF 循环成片：coach-v3r3 + toon-r5 + 裆部 crotchfix r7 + v3.1，无 wristfix），素材库统一光头、关掉火焰拖尾 / 星点 / 撑地圈，只留硬边地面投影（同 r1 托马斯片段）",
+  "cameras": {
+   "q34": "斜前 3/4：机位方向 [0.7, 0.2, 0.7]（世界 +X+Z 方向、略俯 11.4°；= 素材库 q34 定义；线上成片相机 cams.v0 在 +Z 方向）",
+   "side": "平视侧机位：方向 [1, 0.1, 0]（世界 +X 方向，俯 5.7°，相机高 1.51 m）= 素材库训练动作 side 定义；AF 在原地转，所以「侧」是世界方向，不是人体正侧"
+  },
+  "keypoints": "<clip-id>.keypoints.json：髋/膝/踝/肩/腕（左右）逐帧 2D 像素坐标，与成片上半 RGB 同坐标系（r2 起）"
+ },
+ "clips": [
+  {
+   "id": "vid-d-airflare-loop-q34",
+   "file": "vid-d-airflare-loop-q34.mp4",
+   "category": "D",
+   "technique": "airflare",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "seconds": 4.133,
+   "frames": 124,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "q34",
+   "cameraZh": "斜前3/4（左前）",
+   "slow": false,
+   "commit": "fd7740d3fea9b428f989ac1927de443bb2f884af",
+   "note": "空中托马斯 Air Flare 永续循环（线上 r2-v40 循环轨道 r9g-loop-r1，两圈 = 一个无缝循环，App 0.5x 速度 4.13 秒），斜前 3/4",
+   "source": {
+    "render": "vr8-airflare-loop-q34",
+    "kind": "af-loop",
+    "anim": "tools/airflare-loop/breaking-airflare-r9f-loop.json",
+    "step": 2,
+    "masterFrames": [
+     0,
+     124
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-d-airflare-loop-q34.keypoints.json",
+   "sha256": "b3d872b8ba47f0491a5dfd2b92a22917cbc794a2a5fc14a8fabee5ad5037a729",
+   "reviewed": false
+  },
+  {
+   "id": "vid-d-airflare-loop-side",
+   "file": "vid-d-airflare-loop-side.mp4",
+   "category": "D",
+   "technique": "airflare",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "seconds": 4.133,
+   "frames": 124,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "camera": "side",
+   "cameraZh": "侧面/平视",
+   "slow": false,
+   "commit": "fd7740d3fea9b428f989ac1927de443bb2f884af",
+   "note": "空中托马斯 Air Flare 永续循环（同上），平视侧机位，看腿高和髋展开",
+   "source": {
+    "render": "vr8-airflare-loop-side",
+    "kind": "af-loop",
+    "anim": "tools/airflare-loop/breaking-airflare-r9f-loop.json",
+    "step": 2,
+    "masterFrames": [
+     0,
+     124
+    ],
+    "every": 1,
+    "repeat": 1
+   },
+   "keypoints": "vid-d-airflare-loop-side.keypoints.json",
+   "sha256": "4d673a1782a0c7cc4a319ca20e62e03e3494af287cd60ae3281f1886e5f42c38",
+   "reviewed": false
+  }
+ ]
+}
