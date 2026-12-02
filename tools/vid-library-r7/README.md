@@ -44,6 +44,12 @@
 - 代价：重心余量 14.6 mm（v5 52.1，仍在支撑多边形内）；左大腿根入腹 torso>thighL 26.9 mm（v5 10.8，腹股沟混合区）；裆部 thighR>thighL 降到 8.1 mm（v5 28.8）。ref 对比机位从背侧看，左大腿朝远离镜头一侧。见 `SELFCHECK-R7-V6.md`。
 - 交付：同 v5 + 与 v5 的 ref 机位对比、左大腿两种理解（身体前侧 / 朝 ref 镜头）的并排图。v1–v5 文件均未改。
 
+## 第七版：左大腿前侧正对正面机位（spec `drill-anim/specs/vid-d-baby-freeze-v7.js`，2026-12-02）
+开哥对 v6 的反馈：方向对；从正面看，左大腿前侧应正对镜头、小腿几乎被大腿挡住。v7 只改 LEG_L（其余从 -v6.js 导入，逐点同 v6）：`[40, 95, -70, -20]` → `[27, 120, 24, -54]`，左髋屈 20.1° / 内收 21.2° / 外旋 61.6°，左膝夹角 60°，勾脚不变。正面机位 = 骨盆前向去掉朝下分量（腹面朝地）：(0.388, 0.02, 0.921)，与 side 夹 22.8°，另交 `-front.png`。`design-v7.py` 按「大腿轴在画面平面内、膝弯背离镜头」求解（front 与 side 的角平分方向），定稿按浏览器实测。
+- 结果：front 里左小腿+脚被左大腿挡住 92.8 %（side 82.8 %），大腿前侧法向·镜头 front / side 0.98；重心余量 37.4 mm（v6 14.6）。
+- 代价：髋外旋 61.6°；屈髋降到 20°、内收 21°；左大腿根入腹 45.9 mm、裆部 23.6 / 17.2 mm（均在大腿根混合区）；左膝窝挤压 50 mm（夹角 60°）。见 `SELFCHECK-R7-V7.md`。
+- 交付：q34 / side / front 透明图、预览、关键点、与参考图 1 的 ref 机位对比、与 v6 的 front 机位对比（标出看得见 / 被大腿挡住的小腿+脚）。v1–v6 文件均未改。
+
 ## 文件
 | 文件 | 作用 |
 |---|---|
@@ -78,6 +84,13 @@
 | `selfcheck-r7-v6.py` | `selfcheck-r7-v5.py` + 双髋解剖角（屈 / 外展 / 旋，旋用 swing-twist）、大腿朝各机位余弦、脚高 |
 | `still-deliver-v6.py` | 第六版交付：同第五版，改为与 v5 的 ref 机位对比，另出左大腿两种理解的并排图 |
 | `selfcheck-r7-v6.json` / `SELFCHECK-R7-V6.md` / `vid-d-baby-freeze-v6.keypoints.json` | 第六版自检与关键点 |
+| `design-v7.py` | 第七版：给定机位与画面内角度，解出让左大腿轴落在画面平面内、膝弯背离镜头的 LEG_L |
+| `gen-recipes-v7.py [--check]` | 第七版配方 `vr7-baby-freeze-v7-{q34,side}.json`（gen-recipes-v6.py 的拷贝；front 只是自检机位，无配方） |
+| `check-freeze-v7.mjs` | check-freeze.mjs 的拷贝 + `--mesh-dump <dir>`：每个渲染帧导出蒙皮网格（世界坐标、三角形、顶点所属部位） |
+| `occlusion-v7.py` | 用 mesh dump 和渲染相机做软件 z-buffer：某部位（默认左小腿+左脚）被另一部位（默认左大腿）挡住的像素比例 |
+| `selfcheck-r7-v7.py` | `selfcheck-r7-v6.py` + 正面机位定义、左大腿轴 / 前侧法向与各机位余弦、遮挡比例 |
+| `still-deliver-v7.py` | 第七版交付：三机位（q34 / side / front），与 v6 的 front 机位对比图 |
+| `selfcheck-r7-v7.json` / `SELFCHECK-R7-V7.md` / `vid-d-baby-freeze-v7.keypoints.json` | 第七版自检与关键点 |
 
 ## 复现（沙箱）
 ```
@@ -92,4 +105,5 @@ python3 tools/vid-library-r7/still-deliver.py <dir>/res.json <dir>/selfcheck.jso
 第四版：`gen-recipes-v4.py`、配方 `vr7-baby-freeze-v4-q34.json`、check-freeze `--view-radius 1.01155 --views "q34:-0.62,0.38,0.69;side:0,0.02,1;ref:0,0.05,-1"`（meshpairs 同第三版）、`selfcheck-r7-v4.py`、`still-deliver-v4.py <res> <selfcheck> <png-dir> <out> <font> vid-d-baby-freeze-v4 <参考图 1>`。
 第五版：`gen-recipes-v5.py`、配方 `vr7-baby-freeze-v5-q34.json`、check-freeze 参数同第四版、`selfcheck-r7-v5.py`、`still-deliver-v5.py <res> <selfcheck> <png-dir> <out> <font> vid-d-baby-freeze-v5 <参考图 1> <v4 side png>`。
 第六版：`gen-recipes-v6.py`、配方 `vr7-baby-freeze-v6-q34.json`、check-freeze 参数同第四版（meshpairs 同），帧 0,15、`selfcheck-r7-v6.py`、`still-deliver-v6.py <res> <selfcheck> <png-dir> <out> <font> vid-d-baby-freeze-v6 <参考图 1> <v5 ref png> [<方案 B png 目录> <帧> <方案 B selfcheck>]`。
-样帧 PNG 不入库（沙箱 `/workspace/work/vidr7/deliv/`，第二版文件名带 open，第三版带 cross / cross-alt，第四版带 v4，第五版带 v5，第六版带 v6）。
+第七版：`gen-recipes-v7.py`、配方 `vr7-baby-freeze-v7-q34.json`、`check-freeze-v7.mjs`（参数同第六版，`--views` 加 `front:0.388,0.02,0.921`，另加 `--mesh-dump <dir>/mesh`）、`selfcheck-r7-v7.py <res> 0 <dir>/mesh`、`still-deliver-v7.py <res> <selfcheck> <png-dir> <mesh-dir> <out> <font> vid-d-baby-freeze-v7 <参考图 1> <v6 res.json> <v6 png 目录> <v6 mesh 目录> <v6 selfcheck-v7>`（v6 用同样参数对 `vr7-baby-freeze-v6-q34.json` 跑一次）。
+样帧 PNG 不入库（沙箱 `/workspace/work/vidr7/deliv/`，第二版文件名带 open，第三版带 cross / cross-alt，第四版带 v4，第五版带 v5，第六版带 v6，第七版带 v7）。
