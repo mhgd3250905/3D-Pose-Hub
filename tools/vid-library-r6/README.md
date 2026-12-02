@@ -30,3 +30,6 @@ v11 spec 的拷贝（v11 文件一个字节没动），只在 5.2–8.4 s（P3�
 | `selfcheck-r6.py` | 由 `tools/vid-library-r5/check-wgs.mjs` 输出算本批自检数字 |
 | `SELFCHECK-R6.md` / `selfcheck-r6.json` | 沙箱自检结果 |
 | `cards/wgs-p4-<RENDER>.md` | 渲染机任务卡（未派） |
+
+## 当前
+RENDER = `4a3dc87`（`4a3dc87c454eca26fd6460dbadcac271dc3bb515`），卡片 `cards/wgs-p4-4a3dc87.md`（未派）。再改动作：改 spec（沙箱里由 mkspec 生成的同一份），重跑 `gen-recipes.py`，提交后重固定 `RENDER`、重生成卡片。

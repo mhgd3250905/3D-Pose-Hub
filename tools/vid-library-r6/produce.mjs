@@ -29,7 +29,7 @@ import {spawn,spawnSync,execFileSync} from 'node:child_process';import {fileURLT
 const SELF=fileURLToPath(import.meta.url),HERE=path.dirname(SELF),ROOT=path.resolve(HERE,'../..');
 const LIB=JSON.parse(fs.readFileSync(path.join(HERE,'clips.json'),'utf8'));
 const BASE='21272aaf64d680c490ffbe5252e68e6741cece7d';   // main at the start of this branch (PR #55 merge; WGS v11 merged in PR #53)
-const RENDER='__RENDER__';   // content commit (clips, spec, recipes, tools)
+const RENDER='4a3dc87c454eca26fd6460dbadcac271dc3bb515';   // content commit (clips, spec, recipes, tools)
 const RENDER_EXCLUDE=['tools/vid-library-r6/produce.mjs','tools/vid-library-r6/README.md','tools/vid-library-r6/SELFCHECK-R6.md','tools/vid-library-r6/selfcheck-r6.json','tools/vid-library-r6/cards','catalog/vid-library'];
 // paths this branch adds (all new; preflight checks none of them exists in BASE)
 // paths this branch adds (all new; preflight checks none of them exists in BASE) + the local registry it edits (catalog/vid-library)
