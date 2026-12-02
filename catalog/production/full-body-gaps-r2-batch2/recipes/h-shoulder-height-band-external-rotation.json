@@ -1,0 +1,86 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-shoulder-height-band-external-rotation",
+  "nameZh": "肩高 90/90 弹力带外旋",
+  "spec": "drill-anim/specs/h-shoulder-height-band-external-rotation.js",
+  "specSha256Lf": "c8063e6a78600ce48cae1d08f82d81bceacbe2c507074f421a479957231129c9",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/rotator-cuff-C-r2.js": "e3dad693e9efe0b2b8eefe88911e6647585be10d3db9e129db50cd5ea536be99"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "fixed-grasp",
+    "right": "fixed-grasp"
+  },
+  "camera": {
+    "dir": [
+      -0.43,
+      0.24,
+      0.89
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm",
+      "rightElbow",
+      "rightShoulder"
+    ],
+    "pad": 0.25,
+    "k": 1,
+    "at": 1.5,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "fixedDHandle": true,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "adaptation": {
+    "status": "source-designed",
+    "method": "Keep the right elbow at shoulder height and bent 90 degrees, with the upper arm slightly forward. Turn the forearm up and ease it back against a light band secured to a closed door with a dedicated hinge-side anchor.",
+    "progression": "Keep the anchor height, stance, cadence and arm motion the same. Use a lighter band to reduce the load or a stronger band to increase it."
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-shoulder-height-band-external-rotation.js",
+    "relatedRecipe": "catalog/production/legacy-fix-r2/recipes/rotator-cuff-C.json",
+    "relatedRecipeSha256Lf": "00dbcb2fcb924299397f6cf1722af39d6ed96ace8aa7b144aadb6996f972db1a",
+    "doorAnchorReference": "catalog/production/full-body-gaps-r2-batch2/recipes/h-split-stance-single-arm-band-row.json"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

@@ -1,0 +1,102 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-shoulder-height-band-external-rotation",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-shoulder-height-band-external-rotation.js",
+    "catalog/production/legacy-fix-r2/recipes/rotator-cuff-C.json"
+  ],
+  "name": {
+    "zh": "肩高 90/90 弹力带外旋",
+    "en": "Shoulder-Height 90/90 Band External Rotation"
+  },
+  "purpose": {
+    "zh": "练手臂抬高时让肩膀稳住的力量。",
+    "en": "Build shoulder strength with your arm raised."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "右肘抬到肩高，弯成直角，只把小臂往上转。",
+        "en": "Keep your right elbow at shoulder height and bent 90 degrees. Turn only your forearm up."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "门锚略低于肩，右大臂稍靠前，手腕伸直。",
+        "en": "Set the anchor just below shoulder height. Keep your upper arm slightly forward and wrist straight."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "小臂接近竖直后慢慢放回，做完一组再换手。",
+        "en": "Turn nearly upright, then lower slowly. Switch arms after the set."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "转小臂时耸肩、垂肘或向后仰。",
+      "en": "Shrugging, letting your elbow drop, or leaning back as you turn."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "用专用门锚，站在拉力会把门拉紧的一侧，先轻拉确认门锚固定。",
+      "en": "Use a door anchor on the side where pulling keeps the door shut. Test it gently first."
+    },
+    {
+      "zh": "从轻一点的弹力带开始，肩膀疼就停。",
+      "en": "Start with a light band. Stop if your shoulder hurts."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": ["rotator-cuff"],
+    "synergistMuscles": ["deltoids", "upper-back"],
+    "equipment": ["band", "door-anchor"],
+    "position": "standing",
+    "difficulty": 2
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "alternative": "rotator-cuff-B",
+  "phases": {
+    "start": {
+      "zh": "小臂往上转",
+      "en": "Turn forearm up"
+    },
+    "peak": {
+      "zh": "小臂接近竖直",
+      "en": "Forearm nearly vertical"
+    },
+    "end": {
+      "zh": "慢慢转回",
+      "en": "Turn back slowly"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 45
+  },
+  "training": {
+    "kind": "rep_updown",
+    "perSide": "each-side-separately",
+    "leadSeconds": 1,
+    "phases": [
+      { "id": "go", "seconds": 1.05 },
+      { "id": "hold", "seconds": 0.47 },
+      { "id": "back", "seconds": 1.93 },
+      { "id": "rest", "seconds": 0.55 }
+    ],
+    "source": "real-tempo r3"
+  }
+}
