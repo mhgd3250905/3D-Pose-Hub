@@ -1,0 +1,96 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "t-hollow-rock",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/t-hollow-rock-r2.js"
+  ],
+  "name": {
+    "zh": "空心体摇摆",
+    "en": "Hollow Body Rock"
+  },
+  "purpose": {
+    "zh": "维持空心体弧线，让身体沿背部前后摇动。",
+    "en": "Keep a hollow body shape while gently rocking along your back."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "保持身体弯成一条弧线，轻轻前后摇。",
+        "en": "Hold the same curved shape as you gently rock."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "整个摇摆过程都让下背贴垫。手脚随身体前后移动。",
+        "en": "Keep the lower back against the mat throughout the rock. Let the arms and legs move with the body."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "甩腿借力或抬起下背。",
+      "en": "Swinging your legs or lifting your lower back away from the mat."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "背或脖子不舒服就停下。",
+      "en": "Stop if you feel pain in your back or neck."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "abs"
+    ],
+    "synergistMuscles": [
+      "hip-flexors",
+      "obliques"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "supine",
+    "difficulty": 3
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "摆好空心体",
+      "en": "Set the hollow shape"
+    },
+    "peak": {
+      "zh": "腿随身体摇起",
+      "en": "Rock the legs up"
+    },
+    "end": {
+      "zh": "沿背轻轻摇回",
+      "en": "Rock back gently"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 6,
+    "restSeconds": 50
+  },
+  "training": {
+    "kind": "rep_cycle",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1
+      },
+      {
+        "id": "back",
+        "seconds": 1
+      }
+    ],
+    "source": "fourth-batch draft movement standard"
+  }
+}

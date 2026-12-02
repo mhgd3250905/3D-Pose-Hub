@@ -114,7 +114,15 @@ export async function run(opts){
     const r2opt=v5r2(source);if(r2opt)mods['v5r2-ext.js']=fs.readFileSync(EXT,'utf8');
     const glb=fs.readFileSync(path.join(RT,MODEL)).toString('base64');
     if(cf)mods[CROTCHFIX_MODULE]=cf.module;const cfPatch=cf?cf.patch:null;
-    report.v5.setup=await page.evaluate(async ({mods,glb,scapulaShift,headFlexDeg,noShadow,grip,grip2,hubGrasp,r2opt,cfPatch,CF_MODULE})=>{
+    const spine = source.v5?.segmentedSpine === true ? {
+      segmentedSpine: true,
+      segmentedSpineAnchor: source.v5.segmentedSpineAnchor ?? 'chest',
+      segmentedSpineTimeline: source.timeline.tracks?.segmentedSpine ? {
+        duration: source.timeline.duration,
+        tracks: { segmentedSpine: source.timeline.tracks.segmentedSpine },
+      } : null,
+    } : {};
+    report.v5.setup=await page.evaluate(async ({mods,glb,scapulaShift,headFlexDeg,noShadow,grip,grip2,hubGrasp,spine,r2opt,cfPatch,CF_MODULE})=>{
       const src=await (await fetch('/src/viewer.js')).text(),v=src.match(/three\.js\?v=(\w+)/)[1],O=location.origin;
       const map={'three':O+'/node_modules/.vite/deps/three.js?v='+v,'three/addons/loaders/GLTFLoader.js':O+'/node_modules/.vite/deps/three_addons_loaders_GLTFLoader__js.js?v='+v,
         'three/addons/GLTFLoader.js':O+'/node_modules/.vite/deps/three_addons_loaders_GLTFLoader__js.js?v='+v};
@@ -128,11 +136,12 @@ export async function run(opts){
         url[name]=URL.createObjectURL(new Blob([fixed],{type:'text/javascript'}));
       }
       const bin=Uint8Array.from(atob(glb),c=>c.charCodeAt(0)).buffer;
-      const m=await import(url['v5-hub.js']);const setup=await m.installV5(scapulaShift||headFlexDeg||noShadow||grip||grip2||hubGrasp?{glb:bin,...(scapulaShift?{scapulaShift}:{}),...(headFlexDeg?{headFlexDeg}:{}),...(noShadow?{groundShadow:false}:{}),...(grip?{grip}:{}),...(grip2?{grip2}:{}),...(hubGrasp?{hubGraspHands:hubGrasp}:{})}:{glb:bin});
+      const m=await import(url['v5-hub.js']);
+      const setup=await m.installV5({glb:bin,scapulaShift,headFlexDeg,groundShadow:!noShadow,grip,grip2,hubGraspHands:hubGrasp,...spine});
       if(r2opt){const x=await import(url['v5r2-ext.js']);setup.v5r2=x.installR2(r2opt);}
       if(cfPatch){const c=await import(url[CF_MODULE]);setup.crotchFix=c.applyCrotchFixV5({root:window.__v5.root,patch:cfPatch});}
       return setup;
-    },{mods,glb,scapulaShift:source.v5?.scapulaShift===true,headFlexDeg:v5HeadFlex(source),noShadow:source.v5?.groundShadow===false,grip:v5Grip(source),grip2:v5Grip2(source),hubGrasp:v5HubGrasp(source),r2opt,cfPatch,CF_MODULE:CROTCHFIX_MODULE});
+    },{mods,glb,scapulaShift:source.v5?.scapulaShift===true,headFlexDeg:v5HeadFlex(source),noShadow:source.v5?.groundShadow===false,grip:v5Grip(source),grip2:v5Grip2(source),hubGrasp:v5HubGrasp(source),spine,r2opt,cfPatch,CF_MODULE:CROTCHFIX_MODULE});
     fail(!cf||report.v5.setup.crotchFix?.vertices>0,'crotchfix not applied');
     fail(report.v5.setup.hair==='none'&&report.v5.setup.wristSides.length===2,'V5 setup incomplete');
     const win=VIEW_WINDOW[id];
@@ -148,10 +157,10 @@ export async function run(opts){
       const time=frame/fps,staged=await stageAt(page,source,time,warm);warm=staged.x;
       const record={frame,time,endpoint:frame===plan.endpoint,pulse:staged.pulse,warn:staged.warn??null,files:{}};
       const mg=SHADOW_MARGIN_PX*size/1080;
-      const r=await page.evaluate(([size,mg,t])=>{if(window.__v5r2)window.__v5r2.setTime(t);const d=window.__v5.pose();const ext=window.__v5.extent(size,mg);const url=window.__v5.render();
+      const r=await page.evaluate(([size,mg,t,solved])=>{if(window.__v5r2)window.__v5r2.setTime(t);if(solved)window.__v5.stageSpineFrame(solved);const d=window.__v5.pose();const ext=window.__v5.extent(size,mg);const url=window.__v5.render();
         // the border lines (and the lines 3 px in) of the frame just rendered, only for the sides the shadow reaches
         const border={};for(const k of Object.keys(ext.edgeSpan))border[k]=[window.__v5.borderAlpha(k,0),window.__v5.borderAlpha(k,3)];
-        return {d,ext,border,edge:window.__v5.edge,url,view:(c=>c.view&&c.view.enabled?{...c.view}:null)(flareInspector.viewer.camera),contextLost:flareInspector.viewer.renderer.getContext().isContextLost()};},[size,mg,time]);
+        return {d,ext,border,edge:window.__v5.edge,url,view:(c=>c.view&&c.view.enabled?{...c.view}:null)(flareInspector.viewer.camera),contextLost:flareInspector.viewer.renderer.getContext().isContextLost()};},[size,mg,time,spine.segmentedSpine ? {x:staged.x,time} : null]);
       fail(!r.contextLost,'WebGL context lost');
       fail(JSON.stringify(r.view)===JSON.stringify(report.v5.viewWindow?.view??null),'Camera view window changed at frame '+frame);
       // shadow guard: the whole ground shadow (analytic: every sampled caster vertex projected along the V5 sun onto the shadow

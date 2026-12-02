@@ -10,6 +10,9 @@
  *     pivots coincide), except spineLower/spineUpper, which are re-fitted so the torso pivot lands on the hub torso pivot
  *     (the hub torso pivot does not follow spine FK; up to 7 cm off on bridges),
  *  3) drives the wrist helper bones from the full hand-vs-forearm twist (hub wrist-twist share is never applied to V5 bones = 0).
+ * segmentedSpine (opt-in per action): preserve the solved pelvis and lower-spine orientations, distribute the
+ * authored waist bend over two remaining joints. Chest anchor is preserved by default. An airborne upper body
+ * can opt into segmentedSpineAnchor: "rig" for native V5 segment lengths and shoulder travel.
  * Shadow: only the V5 sun casts. The hub viewer's key light also has castShadow (ortho frustum ±1.9) and, once the shadow map is on,
  * threw a second long shadow onto the V5 plane, cut hard at its frustum edge and off the canvas; it is muted (2026-11-17).
  * extent() gives the analytic shadow/body screen box and light-space reach per frame; render-masters-v5.mjs fails a frame whose
@@ -65,7 +68,9 @@ for (const s of ['left', 'right']) for (let k = 1; k <= 8; k++) { PARENT[s + 'Fo
 export const NAMES = ['pelvis', 'spineLower', 'spineUpper', 'torso', 'neck', 'head', 'leftScapula', 'leftUpperArm', 'leftForearm', 'leftHand', 'rightScapula', 'rightUpperArm', 'rightForearm', 'rightHand', 'leftThigh', 'leftShin', 'leftFoot', 'rightThigh', 'rightShin', 'rightFoot'];
 const SHADOW = { color: 0x2a1a12, opacity: 0.14, mapSize: 2048, half: 2.4, sun: [0.6, 5, 1.2] };   // sample geometry (2026-11-16); colour = warm near-black at 0.14 so it reads like the sample on the light theme and does not glow on the dark theme
 
-export async function installV5({ glb, scapulaShift = false, headFlexDeg = 0, groundShadow = true, grip = null, hubGraspHands = null, grip2 = null }) {
+export async function installV5({ glb, scapulaShift = false, headFlexDeg = 0, groundShadow = true, grip = null, hubGraspHands = null, grip2 = null, segmentedSpine = false, segmentedSpineTimeline = null, segmentedSpineAnchor = 'chest' }) {
+  if (!['chest', 'rig'].includes(segmentedSpineAnchor)) throw Error('Segmented V5 spine anchor must be chest or rig');
+  const useRigSpineLength = segmentedSpine && segmentedSpineAnchor === 'rig';
   const v = flareInspector.viewer, scene = v.scene, renderer = v.renderer, camera = v.camera;
   // ---- model
   const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(glb, '');
@@ -159,15 +164,64 @@ export async function installV5({ glb, scapulaShift = false, headFlexDeg = 0, gr
       stretchOff.torso = r.clone().multiplyScalar(0.5).applyQuaternion(W.spineUpper.clone().invert()); }
     return { e0, eRot: e, e: Math.max(0, e - stretch), stretch: +stretch.toFixed(5), fitted: true, blend: +sw.toFixed(4), a: best.a, b: best.b };
   }
+  function spineEndpoint(W, P, offsets = {}) {
+    const lower = REST.spineUpper.clone();
+    const upper = REST.torso.clone();
+    if (offsets.spineUpper) lower.add(offsets.spineUpper);
+    if (offsets.torso) upper.add(offsets.torso);
+    return P.clone().add(REST.spineLower.clone().applyQuaternion(W.pelvis))
+      .add(lower.applyQuaternion(W.spineLower)).add(upper.applyQuaternion(W.spineUpper));
+  }
+
+  function fitSegmentedSpine(W, P, T, solved) {
+    const engine = window.__drill;
+    const lower = solved ? engine.body(engine.currentDescriptor, solved.x).qB : engine?.segmentedSpineLower;
+    const blend = solved
+      ? (segmentedSpineTimeline ? engine.sample(segmentedSpineTimeline, solved.time).segmentedSpine : undefined)
+      : engine?.segmentedSpineBlend;
+    if (!lower) throw Error('Segmented V5 spine requires a solved lower-spine orientation');
+    const upper = new THREE.Quaternion().slerpQuaternions(lower, W.torso, useRigSpineLength ? 0.75 : 0.5);
+    let target = T;
+    if (blend === undefined) {
+      W.spineLower.copy(lower);
+      W.spineUpper.copy(upper);
+    } else {
+      if (!Number.isFinite(blend) || blend < 0 || blend > 1) throw Error('Segmented V5 spine blend must be within [0, 1]');
+      // A blend track protects authored contacts at selected phases. Keep the legacy fit
+      // history and chest endpoint on those actions, including any existing anchor offset.
+      const legacy = fitSpine(W, P, T);
+      if (blend === 0) return legacy;
+      target = spineEndpoint(W, P, stretchOff);
+      W.spineLower.slerp(lower, blend);
+      W.spineUpper.slerp(upper, blend);
+    }
+
+    // The authoring and V5 rigs use different pivots. Distribute the remaining
+    // translation over the two joints so the fitted arms and head keep their anchor.
+    const endpoint = spineEndpoint(W, P);
+    if (useRigSpineLength) {
+      target = blend === undefined ? endpoint : target.lerp(endpoint, blend);
+    }
+    const correction = target.clone().sub(endpoint);
+    const half = correction.clone().multiplyScalar(0.5);
+    stretchOff.spineUpper = half.clone().applyQuaternion(W.spineLower.clone().invert());
+    stretchOff.torso = half.applyQuaternion(W.spineUpper.clone().invert());
+    const length = correction.length();
+    return { e0: length, eRot: length, e: target.distanceTo(T), stretch: +length.toFixed(5), fitted: true, segmented: true };
+  }
   const wp = n => bones[n].getWorldPosition(new THREE.Vector3());
   const ang = (a, b, c) => a.clone().sub(b).angleTo(c.clone().sub(b)) * 180 / Math.PI;
   /** Pose V5 from the hub's current solved pose (call after stageAt), drive wrist helpers. Returns per-frame diagnostics. */
-  function pose() {
+  // The pinned neck-and-hands extension wraps pose() with no arguments.
+  let stagedSpineFrame;
+  function stageSpineFrame(frame) { stagedSpineFrame = frame; }
+  function pose(solved = stagedSpineFrame) {
+    stagedSpineFrame = undefined;
     v.coach.updateMatrixWorld(true);
     const W = {}, HP = {};
     for (const n of NAMES) { W[n] = hubBones[n].getWorldQuaternion(new THREE.Quaternion()).normalize(); HP[n] = hubBones[n].getWorldPosition(new THREE.Vector3()); }
     for (const k in stretchOff) delete stretchOff[k];
-    const sp = fitSpine(W, HP.pelvis, HP.torso);
+    const sp = segmentedSpine ? fitSegmentedSpine(W, HP.pelvis, HP.torso, solved) : fitSpine(W, HP.pelvis, HP.torso);
     for (const n of ['spineUpper', 'torso']) bones[n].position.copy(REST[n]).add(stretchOff[n] || new THREE.Vector3());
     for (const n of NAMES) { const p = PARENT[n]; bones[n].quaternion.copy(p ? _q.copy(W[p]).invert().multiply(W[n]) : W[n]); }
     if (headFlexDeg) bones.head.quaternion.multiply(_q.setFromAxisAngle(new THREE.Vector3(1, 0, 0), headFlexDeg * Math.PI / 180));   // opt-in (see header)
@@ -175,7 +229,7 @@ export async function installV5({ glb, scapulaShift = false, headFlexDeg = 0, gr
     root.updateMatrixWorld(true);
     let scap = null;
     if (scapulaShift) {   // opt-in: scapula translation (see header). Torso pivot of V5 already sits on the hub's (fitSpine).
-      const tp = wp('torso'), tqi = W.torso.clone().invert(); scap = {};
+      const tp = useRigSpineLength && sp.segmented ? HP.torso : wp('torso'), tqi = W.torso.clone().invert(); scap = {};
       for (const n of ['leftScapula', 'rightScapula']) { bones[n].position.copy(HP[n].clone().sub(tp).applyQuaternion(tqi)); scap[n] = bones[n].position.clone().sub(REST[n]).toArray().map(x => +x.toFixed(5)); }
       root.updateMatrixWorld(true);
     }
@@ -252,7 +306,7 @@ export async function installV5({ glb, scapulaShift = false, headFlexDeg = 0, gr
     const n = vert ? h : w, b = new Uint8Array(n * 4); gl.readPixels(x, y, vert ? 1 : w, vert ? h : 1, gl.RGBA, gl.UNSIGNED_BYTE, b);
     const a = new Array(n); for (let i = 0; i < n; i++) a[i] = b[(vert ? n - 1 - i : i) * 4 + 3]; return a;
   }
-  window.__v5 = { pose, render, extent, borderAlpha, get edge() { return edge; }, sun, plane, bones, root, toon, hidden, ...(gripInfo ? { grip: gripInfo } : {}), ...(grip2Info ? { grip2: grip2Info } : {}), ...(hubGrasp ? { hubGrasp } : {}), info: { hiddenHub: hidden.slice(), mutedShadowLights: otherShadowLights.slice(), shadowPlaneY: plane.position.y, matTop, outlines: toon.outlines, hair: toon.hair, outfit: toon.outfit, toonN: toon.toonN, wristSides: wf.sides, ...(scapulaShift ? { scapulaShift: true } : {}), ...(headFlexDeg ? { headFlexDeg } : {}), ...(groundShadow === false ? { groundShadow: false } : {}), ...(gripInfo ? { grip: gripInfo.info } : {}), ...(grip2Info ? { grip2: grip2Info.info } : {}), ...(hubGrasp ? { hubGraspHands: hubGrasp.info } : {}) } };
+  window.__v5 = { pose, ...(segmentedSpine ? { stageSpineFrame } : {}), render, extent, borderAlpha, get edge() { return edge; }, sun, plane, bones, root, toon, hidden, ...(gripInfo ? { grip: gripInfo } : {}), ...(grip2Info ? { grip2: grip2Info } : {}), ...(hubGrasp ? { hubGrasp } : {}), info: { hiddenHub: hidden.slice(), mutedShadowLights: otherShadowLights.slice(), shadowPlaneY: plane.position.y, matTop, outlines: toon.outlines, hair: toon.hair, outfit: toon.outfit, toonN: toon.toonN, wristSides: wf.sides, ...(scapulaShift ? { scapulaShift: true } : {}), ...(headFlexDeg ? { headFlexDeg } : {}), ...(groundShadow === false ? { groundShadow: false } : {}), ...(gripInfo ? { grip: gripInfo.info } : {}), ...(grip2Info ? { grip2: grip2Info.info } : {}), ...(hubGrasp ? { hubGraspHands: hubGrasp.info } : {}) } };
   return window.__v5.info;
 }
 
