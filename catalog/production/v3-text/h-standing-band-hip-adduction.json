@@ -1,0 +1,118 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-standing-band-hip-adduction",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-standing-band-hip-adduction.js"
+  ],
+  "name": {
+    "zh": "低位门锚站姿弹力带髋内收",
+    "en": "Low-Anchor Standing Band Hip Adduction"
+  },
+  "purpose": {
+    "zh": "用弹力带练大腿内侧，同时练单腿站稳。",
+    "en": "Train the inner thigh against a band while balancing on one leg."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "左脚站稳，右腿从身体外侧往里带，脚尖大致朝前。",
+        "en": "Plant your left foot. Draw your right leg in from the side, keeping your toes roughly forward."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "门关牢，把弹力带接在门铰侧低位和右脚踝绑带上。",
+        "en": "Close the door securely. Connect the band to a low hinge-side door anchor and the right ankle cuff."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "两边胯一样高，右脚从左脚前方经过，再慢慢放回。做完换边。",
+        "en": "Keep your hips level. Pass your right foot in front of your left, then return slowly. Switch sides after the set."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "身体侧倒借力、支撑脚转动，或脚尖跟着转出去。",
+      "en": "Leaning, swiveling the planted foot, or letting the moving toes turn outward."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "用专用门锚，扣好脚踝绑带，先拉一下确认门和带子固定。",
+      "en": "Use a purpose-made door anchor. Fasten the cuff and gently test the setup before starting."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "adductors"
+    ],
+    "synergistMuscles": [
+      "core",
+      "hip-abductors"
+    ],
+    "equipment": [
+      "band",
+      "door-anchor",
+      "ankle-strap"
+    ],
+    "position": "standing",
+    "difficulty": 2
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "alternative": "h-band-standing-adduction",
+  "phases": {
+    "start": {
+      "zh": "腿往里带",
+      "en": "Draw your leg in"
+    },
+    "peak": {
+      "zh": "胯保持水平",
+      "en": "Keep the hips level"
+    },
+    "end": {
+      "zh": "慢慢放回",
+      "en": "Return slowly"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 10,
+    "restSeconds": 45
+  },
+  "training": {
+    "kind": "rep_hold",
+    "perSide": "each-side-separately",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.2
+      },
+      {
+        "id": "hold",
+        "seconds": 0.8
+      },
+      {
+        "id": "back",
+        "seconds": 1.2
+      },
+      {
+        "id": "rest",
+        "seconds": 0.8
+      }
+    ],
+    "source": "real-tempo r3"
+  }
+}
