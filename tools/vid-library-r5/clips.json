@@ -1,0 +1,239 @@
+{
+ "format": "pose-hub-vid-library@1",
+ "library": "vid-library-r5",
+ "brief": "视频素材库 r5（开哥 2026-12-01 10:06 / 11:12 授权 hark-sk 负责；hark-qua 标杆级需求）：世界最伟大拉伸（vid-c-worlds-greatest-stretch，右腿在前）q34 + side 两机位。只在 Pose-Hub 本地建档，不进线上 pack。v8 关键姿态样帧已交 qua；v9 备渲染机整段（produce.mjs + 卡片，未派）；v10 P5 改为 qua 定稿方案 D（双手收回前脚旁、指尖齐前脚尖、肩高背平、颈顺脊柱看前方地面；进出 P5 双手换撑点，P1–P4 与 v8 逐帧相同，见 SELFCHECK-R5.md）。",
+ "spec": {
+  "video": "720x1440 30fps H.264 yuv420p；上半 720x720 = RGB（直通色，未预乘），下半 720x720 = alpha 灰度（白=不透明）；透明底，无背景",
+  "loop": "r5 世界最伟大拉伸 12 秒（360 帧）一整节可循环（第 360 帧 = 第 0 帧）；hub 片段取母帧 [1, N]（同 r2–r4）",
+  "look": "V5 日漫平涂 + 粗描边（coach-v3r3-wristfix + toon r6），光头，同一太阳光与硬边地面投影；道具（瑜伽垫/椅子/墙）进渲染",
+  "cameras": {
+   "q34": "斜前 3/4：机位方向 [0.7, 0.2, 0.7]（人物正面 +Z、左手 +X；从人物左前方 45°、略俯）",
+   "side": "正侧：[1, 0.1, 0]（从人物左侧）或 [-1, 0.1, 0]（右侧，道具在左侧时）",
+   "front": "正前：[0, 0.12, 1]",
+   "top": "俯视（只给托马斯/风车轨迹，r1 未出）",
+   "q34r": "右前 3/4：[-0.7, 0.2, 0.7]（q34 的镜像，动作朝右转 / 右侧做时用）",
+   "bq34": "后斜 3/4：沿用线上机位（如门框胸肌拉伸 [0.8, 0.3, -1]，门框在身前，只能从背后斜看）",
+   "note-r5": "r5 的地面动作沿用 serratus-A / t-high-plank 的世界坐标（人物头朝 -X、俯身朝地、左手 +Z），所以机位向量与上面站姿约定不同：q34 = [-0.62, 0.38, -0.69]（人物右前方 45°、略俯；P4 胸口朝右打开时正对镜头），side = [0, 0.1, -1]（人物右侧正侧）"
+  }
+ },
+ "renders": [
+  {
+   "id": "vr5-wgs-q34",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/flare-warmup-r4/recipes/t-high-plank-back-kick.json",
+   "camera": {
+    "dir": [
+     -0.62,
+     0.38,
+     -0.69
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftShoulder",
+     "rightShoulder",
+     "rightWrist",
+     "leftKnee",
+     "rightKnee"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 7.0
+   },
+   "spec": "drill-anim/specs/vid-c-worlds-greatest-stretch.js",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "why": "新编 vid-c-worlds-greatest-stretch（世界最伟大拉伸，右腿在前，12 秒一整节：高平板→深弓步→沉肘→转体指天→后坐→弓步→平板）；q34 与 side 同一 spec，两机位逐帧一致；配方骨架借 t-high-plank-back-kick（瑜伽垫、V5 原生手）",
+   "output": {
+    "exerciseMat": true
+   }
+  },
+  {
+   "id": "vr5-wgs-side",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/flare-warmup-r4/recipes/t-high-plank-back-kick.json",
+   "camera": {
+    "dir": [
+     0,
+     0.1,
+     -1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftShoulder",
+     "rightShoulder",
+     "rightWrist",
+     "leftKnee",
+     "rightKnee"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 7.0
+   },
+   "spec": "drill-anim/specs/vid-c-worlds-greatest-stretch.js",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "why": "新编 vid-c-worlds-greatest-stretch（世界最伟大拉伸，右腿在前，12 秒一整节：高平板→深弓步→沉肘→转体指天→后坐→弓步→平板）；q34 与 side 同一 spec，两机位逐帧一致；配方骨架借 t-high-plank-back-kick（瑜伽垫、V5 原生手）",
+   "output": {
+    "exerciseMat": true
+   }
+  }
+ ],
+ "clips": [
+  {
+   "id": "vid-c-worlds-greatest-stretch-q34",
+   "render": "vr5-wgs-q34",
+   "frames": [
+    1,
+    361
+   ],
+   "every": 1,
+   "repeat": 1,
+   "loop": true,
+   "category": "C",
+   "technique": "mobility",
+   "parts": [
+    "髋屈肌",
+    "腘绳肌",
+    "内收肌",
+    "胸椎",
+    "肩"
+   ],
+   "keyPoses": {
+    "P1": {
+     "t": 0.25,
+     "frame": 8,
+     "hold": [
+      0,
+      12
+     ]
+    },
+    "P2": {
+     "t": 2.2,
+     "frame": 66,
+     "hold": [
+      51,
+      81
+     ]
+    },
+    "P3": {
+     "t": 4.2,
+     "frame": 126,
+     "hold": [
+      111,
+      141
+     ]
+    },
+    "P4": {
+     "t": 7.0,
+     "frame": 210,
+     "hold": [
+      189,
+      234
+     ]
+    },
+    "P5": {
+     "t": 9.5,
+     "frame": 285,
+     "hold": [
+      270,
+      300
+     ]
+    }
+   },
+   "keyPoseNames": {
+    "P1": "高平板",
+    "P2": "深弓步（右脚在右手外侧）",
+    "P3": "沉肘（右肘沿右脚内侧下沉）",
+    "P4": "转体指天（胸椎旋转，右臂指天花板）",
+    "P5": "后坐（右腿伸直、勾脚，背平）"
+   },
+   "note": "世界最伟大拉伸（右腿在前，左侧不做）：高平板→右脚跨到右手外侧深弓步停 1 秒→右肘沿脚内侧下沉停 1 秒→胸椎转体右臂指天停 1.5 秒→右手回地髋后坐、右腿伸直勾脚停 1 秒→回弓步→回平板，12 秒首尾相接可循环；带瑜伽垫",
+   "cropGroup": "vr5-wgs-q34"
+  },
+  {
+   "id": "vid-c-worlds-greatest-stretch-side",
+   "render": "vr5-wgs-side",
+   "frames": [
+    1,
+    361
+   ],
+   "every": 1,
+   "repeat": 1,
+   "loop": true,
+   "category": "C",
+   "technique": "mobility",
+   "parts": [
+    "髋屈肌",
+    "腘绳肌",
+    "内收肌",
+    "胸椎",
+    "肩"
+   ],
+   "keyPoses": {
+    "P1": {
+     "t": 0.25,
+     "frame": 8,
+     "hold": [
+      0,
+      12
+     ]
+    },
+    "P2": {
+     "t": 2.2,
+     "frame": 66,
+     "hold": [
+      51,
+      81
+     ]
+    },
+    "P3": {
+     "t": 4.2,
+     "frame": 126,
+     "hold": [
+      111,
+      141
+     ]
+    },
+    "P4": {
+     "t": 7.0,
+     "frame": 210,
+     "hold": [
+      189,
+      234
+     ]
+    },
+    "P5": {
+     "t": 9.5,
+     "frame": 285,
+     "hold": [
+      270,
+      300
+     ]
+    }
+   },
+   "keyPoseNames": {
+    "P1": "高平板",
+    "P2": "深弓步（右脚在右手外侧）",
+    "P3": "沉肘（右肘沿右脚内侧下沉）",
+    "P4": "转体指天（胸椎旋转，右臂指天花板）",
+    "P5": "后坐（右腿伸直、勾脚，背平）"
+   },
+   "note": "世界最伟大拉伸（右腿在前，左侧不做）：高平板→右脚跨到右手外侧深弓步停 1 秒→右肘沿脚内侧下沉停 1 秒→胸椎转体右臂指天停 1.5 秒→右手回地髋后坐、右腿伸直勾脚停 1 秒→回弓步→回平板，12 秒首尾相接可循环；带瑜伽垫",
+   "cropGroup": "vr5-wgs-side"
+  }
+ ]
+}

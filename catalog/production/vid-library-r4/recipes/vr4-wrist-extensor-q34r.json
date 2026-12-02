@@ -1,0 +1,102 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "vr4-wrist-extensor-q34r",
+  "nameZh": "站姿主动腕伸肌拉伸（素材库 vr4-wrist-extensor-q34r）",
+  "spec": "drill-anim/specs/h-standing-wrist-extensor-stretch-kn1.js",
+  "specSha256Lf": "aa5a48f02063e477ea207ed31a46e1cf0d58adf53638302ac36b8cd39507e356",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.7,
+      0.2,
+      0.7
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "rightElbow"
+    ],
+    "pad": 0.17,
+    "k": 0.9,
+    "at": 3.5,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static)"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-standing-wrist-extensor-stretch-kn1.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "kneeFix": {
+    "r1": {
+      "from": "drill-anim/specs/h-standing-wrist-extensor-stretch.js",
+      "to": "drill-anim/specs/h-standing-wrist-extensor-stretch-kn1.js",
+      "date": "2026-11-06",
+      "branch": "codex/knee-fix-r1",
+      "note": "knee fix r1 (2026-11-06) of h-standing-wrist-extensor-stretch.js: pelvis height rescaled to the v3 leg (kn-lib g); per-frame pelvis-y correction kn1y (standing leg straight ~5 deg)"
+    }
+  },
+  "vid": {
+    "library": "vid-library-r4",
+    "render": "vr4-wrist-extensor-q34r",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-standing-wrist-extensor-stretch.json",
+    "baseRecipeSha256Lf": "576bd10605d7806e56c2992f159882f10ebb839d571a5b661a804fcef080b049",
+    "why": "线上 h-standing-wrist-extensor-stretch 原样，只换机位（线上 [-1,0.12,0.4] → 右前 3/4）"
+  },
+  "reviewed": false
+}

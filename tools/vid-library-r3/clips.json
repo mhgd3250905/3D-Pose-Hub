@@ -1,0 +1,581 @@
+{
+ "format": "pose-hub-vid-library@1",
+ "library": "vid-library-r3",
+ "brief": "视频素材库 r3（hark-qua 定稿 P0：托马斯准备 / 发力 / 定格 + 托马斯错对）。只在 Pose-Hub 本地建档，不进线上 pack。缺口清单见 tools/vid-library-r3/PLAN.md。",
+ "spec": {
+  "video": "720x1440 30fps H.264 yuv420p；上半 720x720 = RGB（直通色，未预乘），下半 720x720 = alpha 灰度（白=不透明）；透明底，无背景",
+  "loop": "循环段 4-8 秒首尾无缝；r3 起有衔接段（loop=false）：托马斯 准备 → 发力 → 定格 三段按同一机位 / 同一裁切首尾相接（准备末帧的下一帧 = 发力首帧，发力末帧的下一帧 = 定格首帧，定格末帧 = 准备首帧），可单独用也可连成一条；index.json 的 loop / next 字段标明",
+  "look": "V5 日漫平涂 + 粗描边（coach-v3r3-wristfix + toon r6），光头无特效（托马斯同 r1 vid-d-thomas-loop：关火焰拖尾 / 星点 / 撑地圈，只留硬边地面投影）",
+  "cameras": {
+   "q34": "斜前 3/4：机位方向 [0.7, 0.2, 0.7]（人物正面 +Z、左手 +X；从人物左前方 45°、略俯）",
+   "side": "正侧：[1, 0.1, 0]（从人物左侧）或 [-1, 0.1, 0]（右侧，道具在左侧时）",
+   "front": "正前：[0, 0.12, 1]",
+   "top": "俯视（只给托马斯/风车轨迹，r1 未出）",
+   "q34r": "右前 3/4：[-0.7, 0.2, 0.7]（q34 的镜像，动作朝右转 / 右侧做时用）",
+   "bq34": "后斜 3/4：沿用线上机位（如门框胸肌拉伸 [0.8, 0.3, -1]，门框在身前，只能从背后斜看）"
+  }
+ },
+ "renders": [
+  {
+   "id": "vr3-thomas-prep-q34",
+   "kind": "move",
+   "anim": "tools/vid-library-r3/anim/thomas-prep.json",
+   "cam": "v0",
+   "step": 1,
+   "hair": "none",
+   "fx": "shadow",
+   "win": [
+    24,
+    60,
+    1160
+   ],
+   "why": "托马斯准备段（tools/vid-library-r3/thomas/author-thomas.py 由线上 flare-arm8legs-v3r3 生成，172 动画帧）；机位 = r1 vr-thomas-q34（anim.cams.v0 + 同一窗口）；光头关特效只留投影"
+  },
+  {
+   "id": "vr3-thomas-drive-q34",
+   "kind": "move",
+   "anim": "tools/vid-library-r3/anim/thomas-drive.json",
+   "cam": "v0",
+   "step": 1,
+   "hair": "none",
+   "fx": "shadow",
+   "win": [
+    24,
+    60,
+    1160
+   ],
+   "why": "托马斯发力段（tools/vid-library-r3/thomas/author-thomas.py 由线上 flare-arm8legs-v3r3 生成，238 动画帧）；机位 = r1 vr-thomas-q34（anim.cams.v0 + 同一窗口）；光头关特效只留投影"
+  },
+  {
+   "id": "vr3-thomas-hold-q34",
+   "kind": "move",
+   "anim": "tools/vid-library-r3/anim/thomas-hold.json",
+   "cam": "v0",
+   "step": 1,
+   "hair": "none",
+   "fx": "shadow",
+   "win": [
+    24,
+    60,
+    1160
+   ],
+   "why": "托马斯定格段（tools/vid-library-r3/thomas/author-thomas.py 由线上 flare-arm8legs-v3r3 生成，240 动画帧）；机位 = r1 vr-thomas-q34（anim.cams.v0 + 同一窗口）；光头关特效只留投影"
+  },
+  {
+   "id": "vr3-thomas-prep-side",
+   "kind": "move",
+   "anim": "tools/vid-library-r3/anim/thomas-prep.json",
+   "cam": {
+    "p": [
+     0.0022,
+     1.05,
+     5.6
+    ],
+    "t": [
+     0.0022,
+     0.62,
+     0.0482
+    ],
+    "f": 30
+   },
+   "step": 1,
+   "hair": "none",
+   "fx": "shadow",
+   "win": [
+    40,
+    -40,
+    1120
+   ],
+   "why": "托马斯准备段（tools/vid-library-r3/thomas/author-thomas.py 由线上 flare-arm8legs-v3r3 生成，172 动画帧）；机位 = r1 vr-thomas-side（水平低机位，平视）；光头关特效只留投影"
+  },
+  {
+   "id": "vr3-thomas-drive-side",
+   "kind": "move",
+   "anim": "tools/vid-library-r3/anim/thomas-drive.json",
+   "cam": {
+    "p": [
+     0.0022,
+     1.05,
+     5.6
+    ],
+    "t": [
+     0.0022,
+     0.62,
+     0.0482
+    ],
+    "f": 30
+   },
+   "step": 1,
+   "hair": "none",
+   "fx": "shadow",
+   "win": [
+    40,
+    -40,
+    1120
+   ],
+   "why": "托马斯发力段（tools/vid-library-r3/thomas/author-thomas.py 由线上 flare-arm8legs-v3r3 生成，238 动画帧）；机位 = r1 vr-thomas-side（水平低机位，平视）；光头关特效只留投影"
+  },
+  {
+   "id": "vr3-thomas-hold-side",
+   "kind": "move",
+   "anim": "tools/vid-library-r3/anim/thomas-hold.json",
+   "cam": {
+    "p": [
+     0.0022,
+     1.05,
+     5.6
+    ],
+    "t": [
+     0.0022,
+     0.62,
+     0.0482
+    ],
+    "f": 30
+   },
+   "step": 1,
+   "hair": "none",
+   "fx": "shadow",
+   "win": [
+    40,
+    -40,
+    1120
+   ],
+   "why": "托马斯定格段（tools/vid-library-r3/thomas/author-thomas.py 由线上 flare-arm8legs-v3r3 生成，240 动画帧）；机位 = r1 vr-thomas-side（水平低机位，平视）；光头关特效只留投影"
+  },
+  {
+   "id": "vr3-thomas-loop-side",
+   "kind": "move",
+   "anim": "tools/v5/runtime/anim/flare-arm8legs-v3r3.json",
+   "cam": {
+    "p": [
+     0.0022,
+     1.05,
+     5.6
+    ],
+    "t": [
+     0.0022,
+     0.62,
+     0.0482
+    ],
+    "f": 30
+   },
+   "step": 1,
+   "hair": "none",
+   "fx": "shadow",
+   "win": [
+    40,
+    -40,
+    1120
+   ],
+   "why": "对：线上托马斯循环原样（= r1 vr-thomas-side 同动画同机位同窗口），错对两组共用"
+  },
+  {
+   "id": "vr3-thomas-sagtuck-side",
+   "kind": "move",
+   "anim": "tools/vid-library-r3/anim/thomas-sagtuck.json",
+   "cam": {
+    "p": [
+     0.0022,
+     1.05,
+     5.6
+    ],
+    "t": [
+     0.0022,
+     0.62,
+     0.0482
+    ],
+    "f": 30
+   },
+   "step": 1,
+   "hair": "none",
+   "fx": "shadow",
+   "win": [
+    40,
+    -40,
+    1120
+   ],
+   "why": "错：塌腰缩腿 = 循环 + 一个常量设定点（骨盆绕自身 x 轴 -20°（腿往下塌，以腰椎根为支点、上身 / 双手逐帧不动）+ 双膝屈 45°）"
+  },
+  {
+   "id": "vr3-thomas-hipclosed-side",
+   "kind": "move",
+   "anim": "tools/vid-library-r3/anim/thomas-hipclosed.json",
+   "cam": {
+    "p": [
+     0.0022,
+     1.05,
+     5.6
+    ],
+    "t": [
+     0.0022,
+     0.62,
+     0.0482
+    ],
+    "f": 30
+   },
+   "step": 1,
+   "hair": "none",
+   "fx": "shadow",
+   "win": [
+    40,
+    -40,
+    1120
+   ],
+   "why": "错：髋不展 = 循环 + 一个常量设定点（双腿在骨盆坐标系内各向中线内收 25°），上身 / 双手逐帧不动"
+  }
+ ],
+ "clips": [
+  {
+   "id": "vid-d-thomas-prep-q34",
+   "render": "vr3-thomas-prep-q34",
+   "frames": [
+    0,
+    172
+   ],
+   "every": 2,
+   "repeat": 1,
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "loop": false,
+   "next": "vid-d-thomas-drive-q34",
+   "note": "托马斯准备：分腿撑地站定（双手撑地、双腿伸直分开、脚掌踩地）→ 甩腿起势进圈，接发力段（App 默认速度 = r1 托马斯循环同速）",
+   "cropGroup": "thomas3-q34"
+  },
+  {
+   "id": "vid-d-thomas-prep-q34-slow",
+   "render": "vr3-thomas-prep-q34",
+   "frames": [
+    0,
+    172
+   ],
+   "every": 1,
+   "repeat": 1,
+   "slow": true,
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "loop": false,
+   "next": "vid-d-thomas-drive-q34-slow",
+   "note": "托马斯准备：分腿撑地站定（双手撑地、双腿伸直分开、脚掌踩地）→ 甩腿起势进圈，接发力段（慢放 0.5 倍）",
+   "cropGroup": "thomas3-q34"
+  },
+  {
+   "id": "vid-d-thomas-drive-q34",
+   "render": "vr3-thomas-drive-q34",
+   "frames": [
+    0,
+    238
+   ],
+   "every": 2,
+   "repeat": 1,
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "loop": false,
+   "next": "vid-d-thomas-hold-q34",
+   "note": "托马斯发力：从右手单撑（换手帧 41）起整圈 + 半圈到腿张开最大前（循环 41→161→0→116），接定格段（App 默认速度 = r1 托马斯循环同速）",
+   "cropGroup": "thomas3-q34"
+  },
+  {
+   "id": "vid-d-thomas-drive-q34-slow",
+   "render": "vr3-thomas-drive-q34",
+   "frames": [
+    0,
+    238
+   ],
+   "every": 1,
+   "repeat": 1,
+   "slow": true,
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "loop": false,
+   "next": "vid-d-thomas-hold-q34-slow",
+   "note": "托马斯发力：从右手单撑（换手帧 41）起整圈 + 半圈到腿张开最大前（循环 41→161→0→116），接定格段（慢放 0.5 倍）",
+   "cropGroup": "thomas3-q34"
+  },
+  {
+   "id": "vid-d-thomas-hold-q34",
+   "render": "vr3-thomas-hold-q34",
+   "frames": [
+    0,
+    240
+   ],
+   "every": 2,
+   "repeat": 1,
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "loop": false,
+   "next": "vid-d-thomas-prep-q34",
+   "note": "托马斯定格：从循环 117 减速收圈，停在双手撑地，双腿落回分腿撑地站姿并定住；末帧 = 准备段首帧（App 默认速度 = r1 托马斯循环同速）",
+   "cropGroup": "thomas3-q34"
+  },
+  {
+   "id": "vid-d-thomas-hold-q34-slow",
+   "render": "vr3-thomas-hold-q34",
+   "frames": [
+    0,
+    240
+   ],
+   "every": 1,
+   "repeat": 1,
+   "slow": true,
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "loop": false,
+   "next": "vid-d-thomas-prep-q34-slow",
+   "note": "托马斯定格：从循环 117 减速收圈，停在双手撑地，双腿落回分腿撑地站姿并定住；末帧 = 准备段首帧（慢放 0.5 倍）",
+   "cropGroup": "thomas3-q34"
+  },
+  {
+   "id": "vid-d-thomas-prep-side",
+   "render": "vr3-thomas-prep-side",
+   "frames": [
+    0,
+    172
+   ],
+   "every": 2,
+   "repeat": 1,
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "loop": false,
+   "next": "vid-d-thomas-drive-side",
+   "note": "托马斯准备：分腿撑地站定（双手撑地、双腿伸直分开、脚掌踩地）→ 甩腿起势进圈，接发力段（App 默认速度 = r1 托马斯循环同速）",
+   "cropGroup": "thomas3-side"
+  },
+  {
+   "id": "vid-d-thomas-prep-side-slow",
+   "render": "vr3-thomas-prep-side",
+   "frames": [
+    0,
+    172
+   ],
+   "every": 1,
+   "repeat": 1,
+   "slow": true,
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "loop": false,
+   "next": "vid-d-thomas-drive-side-slow",
+   "note": "托马斯准备：分腿撑地站定（双手撑地、双腿伸直分开、脚掌踩地）→ 甩腿起势进圈，接发力段（慢放 0.5 倍）",
+   "cropGroup": "thomas3-side"
+  },
+  {
+   "id": "vid-d-thomas-drive-side",
+   "render": "vr3-thomas-drive-side",
+   "frames": [
+    0,
+    238
+   ],
+   "every": 2,
+   "repeat": 1,
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "loop": false,
+   "next": "vid-d-thomas-hold-side",
+   "note": "托马斯发力：从右手单撑（换手帧 41）起整圈 + 半圈到腿张开最大前（循环 41→161→0→116），接定格段（App 默认速度 = r1 托马斯循环同速）",
+   "cropGroup": "thomas3-side"
+  },
+  {
+   "id": "vid-d-thomas-drive-side-slow",
+   "render": "vr3-thomas-drive-side",
+   "frames": [
+    0,
+    238
+   ],
+   "every": 1,
+   "repeat": 1,
+   "slow": true,
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "loop": false,
+   "next": "vid-d-thomas-hold-side-slow",
+   "note": "托马斯发力：从右手单撑（换手帧 41）起整圈 + 半圈到腿张开最大前（循环 41→161→0→116），接定格段（慢放 0.5 倍）",
+   "cropGroup": "thomas3-side"
+  },
+  {
+   "id": "vid-d-thomas-hold-side",
+   "render": "vr3-thomas-hold-side",
+   "frames": [
+    0,
+    240
+   ],
+   "every": 2,
+   "repeat": 1,
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "loop": false,
+   "next": "vid-d-thomas-prep-side",
+   "note": "托马斯定格：从循环 117 减速收圈，停在双手撑地，双腿落回分腿撑地站姿并定住；末帧 = 准备段首帧（App 默认速度 = r1 托马斯循环同速）",
+   "cropGroup": "thomas3-side"
+  },
+  {
+   "id": "vid-d-thomas-hold-side-slow",
+   "render": "vr3-thomas-hold-side",
+   "frames": [
+    0,
+    240
+   ],
+   "every": 1,
+   "repeat": 1,
+   "slow": true,
+   "category": "D",
+   "technique": "thomas",
+   "parts": [
+    "手腕",
+    "肩",
+    "髋",
+    "核心"
+   ],
+   "loop": false,
+   "next": "vid-d-thomas-prep-side-slow",
+   "note": "托马斯定格：从循环 117 减速收圈，停在双手撑地，双腿落回分腿撑地站姿并定住；末帧 = 准备段首帧（慢放 0.5 倍）",
+   "cropGroup": "thomas3-side"
+  },
+  {
+   "id": "vid-b-thomas-sagtuck-wrong-side",
+   "render": "vr3-thomas-sagtuck-side",
+   "frames": [
+    0,
+    162
+   ],
+   "every": 2,
+   "repeat": 2,
+   "category": "B",
+   "technique": "thomas",
+   "parts": [
+    "髋",
+    "核心",
+    "膝"
+   ],
+   "pair": "vid-b-thomas-sagtuck",
+   "half": "wrong",
+   "note": "错：托马斯塌腰缩腿——髋往下塌、膝弯着收腿，腿扫得低、圈画不圆（2 圈 / 5.4 秒）",
+   "cropGroup": "thomas-b-side"
+  },
+  {
+   "id": "vid-b-thomas-sagtuck-right-side",
+   "render": "vr3-thomas-loop-side",
+   "frames": [
+    0,
+    162
+   ],
+   "every": 2,
+   "repeat": 2,
+   "category": "B",
+   "technique": "thomas",
+   "parts": [
+    "髋",
+    "核心",
+    "膝"
+   ],
+   "pair": "vid-b-thomas-sagtuck",
+   "half": "right",
+   "note": "对：髋顶住、双腿伸直，整圈腿在髋的高度以上画大圈（= 线上托马斯，2 圈 / 5.4 秒）",
+   "cropGroup": "thomas-b-side"
+  },
+  {
+   "id": "vid-b-thomas-hipclosed-wrong-side",
+   "render": "vr3-thomas-hipclosed-side",
+   "frames": [
+    0,
+    162
+   ],
+   "every": 2,
+   "repeat": 2,
+   "category": "B",
+   "technique": "thomas",
+   "parts": [
+    "髋",
+    "内收肌"
+   ],
+   "pair": "vid-b-thomas-hipclosed",
+   "half": "wrong",
+   "note": "错：托马斯髋不展——两腿夹着打不开，圈小、甩不起来（2 圈 / 5.4 秒）",
+   "cropGroup": "thomas-b-side"
+  },
+  {
+   "id": "vid-b-thomas-hipclosed-right-side",
+   "render": "vr3-thomas-loop-side",
+   "frames": [
+    0,
+    162
+   ],
+   "every": 2,
+   "repeat": 2,
+   "category": "B",
+   "technique": "thomas",
+   "parts": [
+    "髋",
+    "内收肌"
+   ],
+   "pair": "vid-b-thomas-hipclosed",
+   "half": "right",
+   "note": "对：髋打开、两腿分到最大（= 线上托马斯，2 圈 / 5.4 秒）",
+   "cropGroup": "thomas-b-side"
+  }
+ ]
+}
