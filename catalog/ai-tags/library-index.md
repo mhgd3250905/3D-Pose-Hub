@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 362 个动作。公开 r2-v40 有 299 项训练、1 项展示，另有 62 个设计候选。
+本表按稳定 ID 收录 363 个动作。公开 r2-v40 有 299 项训练、1 项展示，另有 63 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v40 原目录](https://media.uuugk.win/pack/r2-v40/catalog.json)
 
-## 力量（199）
+## 力量（200）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -88,6 +88,7 @@
 | [前跨步弓步蹲](actions/h-forward-lunge.json)<br>Forward Lunge | [双语说明](../production/v3-text/h-forward-lunge.json) | r2-v40 已收录 | 下肢 | 徒手 | 居家、健身房、户外、酒店 | 零器械交替前弓步，适合已会深蹲的人练大腿臀部和单腿控制。 |
 | [壶铃高脚杯深蹲](actions/h-goblet-squat.json)<br>Kettlebell Goblet Squat | [双语说明](../production/v3-text/h-goblet-squat.json) | r2-v40 已收录 | 下肢 | 壶铃 | 健身房、居家 | 有壶铃或哑铃时的负重深蹲首选，适合会徒手深蹲后加负重练腿臀。 |
 | [徒手早安式](actions/h-good-morning.json)<br>Bodyweight Good Morning | [双语说明](../production/v3-text/h-good-morning.json) | r2-v40 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 零器械学髋铰链的站姿动作，适合新手练大腿后侧和下背、也可工间做。 |
+| [半跪单臂屈肘弹力带下拉](actions/h-half-kneeling-single-arm-band-pulldown.json)<br>Half-Kneeling Single-Arm Band Pulldown | [双语说明](../production/v3-text/h-half-kneeling-single-arm-band-pulldown.json) | 设计候选 | 上肢、核心 | 长弹力带、弹力带门锚 | 居家 | 用专用门锚固定长弹力带。半跪保持身体朝前，单侧屈肘下拉到肋骨旁。 |
 | [臀桥脚跟走出走回](actions/h-hamstring-bridge-walkout.json)<br>Hamstring Bridge Walkout | [双语说明](../production/v3-text/h-hamstring-bridge-walkout.json) | 设计候选 | 下肢、核心 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧抬髋，右、左脚跟交替走远再走回，双脚复位后才落髋，一趟算一次。 |
 | [离手俯卧撑](actions/h-hand-release-pushup.json)<br>Hand-Release Push-Up | [双语说明](../production/v3-text/h-hand-release-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 胸口落垫再短暂抬掌，两手重新撑稳后才推起，练习从垫面重新发力。 |
 | [印度式俯卧撑](actions/h-hindu-pushup.json)<br>Hindu Push-Up | [双语说明](../production/v3-text/h-hindu-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 从倒 V 形屈肘，让胸口贴近地面向前画弧，再抬胸，把髋送回高位。 |
