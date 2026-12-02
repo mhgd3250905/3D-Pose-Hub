@@ -1,0 +1,66 @@
+{
+ "format": "pose-hub-vid-library@1",
+ "library": "vid-library-r8",
+ "brief": "视频素材库 r8：Breaking 科普用 Air Flare（breaking-airflare）首页永续循环，两机位透明底 + 逐帧关键点（3D 世界坐标 + 两机位 0..1 屏幕坐标）。需求方 hark-mhgd，开哥 2026-12-02 15:49 定：用现有 AF 循环动画，不调整动作。只在 Pose-Hub 本地建档，不进线上 pack。",
+ "spec": {
+  "video": "720x1440 30fps H.264 yuv420p；上半 720x720 = RGB（直通色，未预乘），下半 720x720 = alpha 灰度（白=不透明）；透明底，无背景",
+  "loop": "124 帧 4.13 秒，首尾无缝（第 123 帧的下一帧 = 第 0 帧）= 线上循环轨道 0.5x（视频帧 k = 循环轨道帧 2k，同 App / r2-v35 循环成片）",
+  "look": "AF 定稿身体（= 线上 r2-v35 AF 循环成片：coach-v3r3 + toon-r5 + 裆部 crotchfix r7 + v3.1，无 wristfix），素材库统一光头、关掉火焰拖尾 / 星点 / 撑地圈，只留硬边地面投影（同 r1 托马斯片段）",
+  "cameras": {
+   "q34": "斜前 3/4：机位方向 [0.7, 0.2, 0.7]（世界 +X+Z 方向、略俯 11.4°；= 素材库 q34 定义；线上成片相机 cams.v0 在 +Z 方向）",
+   "side": "平视侧机位：方向 [1, 0.1, 0]（世界 +X 方向，俯 5.7°，相机高 1.51 m）= 素材库训练动作 side 定义；AF 在原地转，所以「侧」是世界方向，不是人体正侧"
+  }
+ },
+ "renders": [
+  {
+   "id": "vr8-airflare-loop-q34",
+   "kind": "af-loop",
+   "track": "r9g",
+   "anim": "tools/airflare-r2-v39/loop/breaking-airflare-r9g-loop.json",
+   "cam": {"p": [3.821, 2.059, 3.791], "t": [-0.06, 0.95, -0.09], "f": 30},
+   "step": 2,
+   "hair": "none",
+   "fx": "shadow",
+   "win": [99, 45, 1020],
+   "why": "目标点 = 整圈关节包围盒中心（-0.06, 0.95, -0.09），距离 5.6 m，fov 30；取景窗 = 沙箱 360 px 全 124 帧（身体 + 投影）alpha 包围盒 + 约 50 px 余量（1080 视图 px）"
+  },
+  {
+   "id": "vr8-airflare-loop-side",
+   "kind": "af-loop",
+   "track": "r9g",
+   "anim": "tools/airflare-r2-v39/loop/breaking-airflare-r9g-loop.json",
+   "cam": {"p": [5.512, 1.507, -0.09], "t": [-0.06, 0.95, -0.09], "f": 30},
+   "step": 2,
+   "hair": "none",
+   "fx": "shadow",
+   "win": [145, 40, 1000],
+   "why": "同上目标点与距离；平视（俯 5.7°）看腿高与髋展开"
+  }
+ ],
+ "clips": [
+  {
+   "id": "vid-d-airflare-loop-q34",
+   "render": "vr8-airflare-loop-q34",
+   "frames": [0, 124],
+   "every": 1,
+   "repeat": 1,
+   "category": "D",
+   "technique": "airflare",
+   "parts": ["手腕", "肩", "髋", "核心"],
+   "note": "空中托马斯 Air Flare 永续循环（线上 r2-v40 循环轨道 r9g-loop-r1，两圈 = 一个无缝循环，App 0.5x 速度 4.13 秒），斜前 3/4",
+   "cropGroup": "vr8-airflare-loop-q34"
+  },
+  {
+   "id": "vid-d-airflare-loop-side",
+   "render": "vr8-airflare-loop-side",
+   "frames": [0, 124],
+   "every": 1,
+   "repeat": 1,
+   "category": "D",
+   "technique": "airflare",
+   "parts": ["手腕", "肩", "髋", "核心"],
+   "note": "空中托马斯 Air Flare 永续循环（同上），平视侧机位，看腿高和髋展开",
+   "cropGroup": "vr8-airflare-loop-side"
+  }
+ ]
+}
