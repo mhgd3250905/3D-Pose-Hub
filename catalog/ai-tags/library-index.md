@@ -107,7 +107,7 @@
 | [后撤步弓步蹲](actions/h-reverse-lunge.json)<br>Reverse Lunge | [双语说明](../production/v3-text/h-reverse-lunge.json) | r2-v40 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 零器械后撤步弓步，对膝更友好，练腿臀和单腿稳定，任何场地都可做。 |
 | [俄罗斯转体](actions/h-russian-twist.json)<br>Russian Twist with Feet Down | [双语说明](../production/v3-text/h-russian-twist.json) | r2-v40 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 坐在垫子上脚踩地的转体，练侧腹旋转控制。 |
 | [站姿徒手自阻划船](actions/h-self-resisted-row.json)<br>Standing Self-Resisted Row | [双语说明](../production/v3-text/h-self-resisted-row.json) | 设计候选 | 上肢 | 徒手 | 居家、办公室、健身房、酒店 | 右肘沿身侧后拉，左掌在右腕附近向前施力。整组后交换双手，徒手练背。 |
-| [肩高 90/90 弹力带外旋](actions/h-shoulder-height-band-external-rotation.json)<br>Shoulder-Height 90/90 Band External Rotation | [双语说明](../production/v3-text/h-shoulder-height-band-external-rotation.json) | 设计候选 | 上肢 | 长弹力带、弹力带门锚 | 居家、健身房、酒店 | 把弹力带固定在关牢的门上，抬肘到肩高，只把小臂往上转，再慢慢放回。 |
+| [肩高 90/90 弹力带外旋](actions/h-shoulder-height-band-external-rotation.json)<br>Shoulder-Height 90/90 Band External Rotation | [双语说明](../production/v3-text/h-shoulder-height-band-external-rotation.json) | 设计候选 | 上肢 | 长弹力带、弹力带门锚 | 居家、健身房、酒店 | 面对门锚，右肘保持肩高和直角，小臂从水平朝前转到竖直。 |
 | [侧卧手臂向外转](actions/h-side-er.json)<br>Side-Lying Arm Turn-Out | [双语说明](../production/v3-text/h-side-er.json) | r2-v40 已收录 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 侧躺练肩袖外旋，适合肩不稳或推拉训练前热身。 |
 | [站姿侧抬腿](actions/h-side-leg-raise.json)<br>Standing Side Leg Raise | [双语说明](../production/v3-text/h-side-leg-raise.json) | r2-v40 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 站姿侧抬腿练臀部外侧，可扶椅墙，工间也能做。 |
 | [单腿俯卧撑](actions/h-single-leg-pushup.json)<br>Single-Leg Push-Up | [双语说明](../production/v3-text/h-single-leg-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 先抬左脚，以右脚和双掌支撑完成俯卧撑，再换脚。骨盆朝向地面。 |
