@@ -20,12 +20,19 @@
 - 两大腿夹角 82.3°（侧视 89.6°）；双脚离地（右脚尖 81 mm、左脚 844 mm）；重心投影在支撑多边形内 37.5 mm。
 数字见 `SELFCHECK-R7-OPEN.md` / `selfcheck-r7-open.json`。上一版文件均未改。
 
+## 第三版：crossed-knee baby（spec `drill-anim/specs/vid-d-baby-freeze-cross.js` + `-cross-alt.js`，2026-12-02）
+开哥看 open baby 后：「如果是腿放在肘部的话 那么好看一点的freeze是 右手主支撑的话 就是右腿膝盖放在左手的支撑肘部」。按字面做：右手主撑、右肘顶右侧腹、右颞侧着地、双掌平贴（右臂 / 头 / 躯干旋钮同 v1/v2），**右膝搭在左肘外后侧**（网格 0.0 mm 接触），左腿不搭任何东西。
+- 沿用 v2 左臂时右髋—左肘 515.8 mm，大腿 + 膝肘皮肤只有 476.2 mm，够不到；最近改法：左腕向髋部移 40 mm、向背侧 20 mm，左肘绕肩—腕线外摆 15°，左手指外旋 17°（`design-cross.py`）。
+- 默认 `cross`：左腿屈膝叠放在右腿上方（不碰）；备选 `cross-alt`：左腿伸直向上后打开（`LEG_L` 不同，其余同）。
+- 重心投影在支撑多边形内：默认 67.3 mm、备选 46.7 mm。
+- 已知：右髋屈 ~124° 时右大腿压进腹部网格 88 mm（两机位被大腿挡住，看不到）；两轮尝试降不下来，按规则停下报告。数字见 `SELFCHECK-R7-CROSS.md`。
+
 ## 文件
 | 文件 | 作用 |
 |---|---|
 | `design.py` + `calib-head.json` | 离线解算 BF 里的 P / PITCH / FLEX / LAT / HEAD（同 spec 的刚体数学 + V5 头部顶点，`calib-head.json` 为沙箱实测的 V5 头部顶点、颈 / 头枢轴） |
 | `gen-recipes.py [--check]` | 生成 `catalog/production/vid-library-r7/recipes/vr7-baby-freeze-{q34,side}.json`（v11 WGS q34 配方骨架：模型 / V5 原生手 / 关节修正；只换 id、spec、机位、无垫子） |
-| `check-freeze.mjs` | `tools/vid-library-r5/check-wgs.mjs` 的拷贝（原文件未改）+ 静态定格自检：地面接触点（支撑多边形）、头部接触在头骨坐标中的位置、肘—躯干距离 / 压入、肢体入躯干深度；`--views` 多机位共用同一取景半径（同比例）并输出 2D 关键点；`--mesh-clip` 可用 torso 作 A |
+| `check-freeze.mjs` | `tools/vid-library-r5/check-wgs.mjs` 的拷贝（原文件未改）+ 静态定格自检（第三版加 `--view-radius <m>`：固定取景半径，不传时行为不变）：地面接触点（支撑多边形）、头部接触在头骨坐标中的位置、肘—躯干距离 / 压入、肢体入躯干深度；`--views` 多机位共用同一取景半径（同比例）并输出 2D 关键点；`--mesh-clip` 可用 torso 作 A |
 | `selfcheck-r7.py` | 由 check-freeze 输出算交付自检数字（含重心：Dempster / Winter 分段质量模型） |
 | `still-deliver.py` | 由 check-freeze 输出生成交付：两机位透明 PNG、keypoints.json、浅色底预览拼图 |
 | `selfcheck-r7.json` / `SELFCHECK-R7.md` | 沙箱自检结果 |
@@ -34,6 +41,11 @@
 | `selfcheck-r7-open.py` | `selfcheck-r7.py` + 腿型数字（膝角、两腿夹角 3D / 侧视、足—胫夹角、膝踝高度） |
 | `still-deliver-open.py` | 第二版交付：两机位透明 PNG、keypoints、预览拼图（两面板都标支撑范围 + 重心投影）、上一版 vs 新版 side 同比例对比图 |
 | `selfcheck-r7-open.json` / `SELFCHECK-R7-OPEN.md` / `vid-d-baby-freeze-open.keypoints.json` | 第二版自检与关键点 |
+| `design-cross.py` | 第三版离线解算：够不够得着（髋—肘距离）、左肘外摆后的左臂、右膝落点（肘外后侧、膝—肘关节 66.5 mm）、LEG_R |
+| `gen-recipes-cross.py [--check]` | 第三版配方 `vr7-baby-freeze-cross{,-alt}-{q34,side}.json`（gen-recipes-open.py 的拷贝，两个 spec） |
+| `selfcheck-r7-cross.py` | `selfcheck-r7-open.py` + 右膝—左肘（网格深度、关节距、在肘的哪一侧）、髋解剖角、左腿与右腿 / 左臂间距 |
+| `still-deliver-cross.py` | 第三版交付（id 作参数）：两机位透明 PNG、keypoints、预览拼图（支撑范围 + 重心）、与 v2 open 的 side 同比例对比图 |
+| `selfcheck-r7-cross{,-alt}.json` / `SELFCHECK-R7-CROSS.md` / `vid-d-baby-freeze-cross{,-alt}.keypoints.json` | 第三版自检与关键点 |
 
 ## 复现（沙箱）
 ```
@@ -44,4 +56,5 @@ python3 tools/vid-library-r7/selfcheck-r7.py <dir>/res.json 0 > <dir>/selfcheck.
 python3 tools/vid-library-r7/still-deliver.py <dir>/res.json <dir>/selfcheck.json <dir> <out> [font.otf]
 ```
 第二版同上，换 `gen-recipes-open.py`、配方 `vr7-baby-freeze-open-q34.json`、`selfcheck-r7-open.py`、`still-deliver-open.py <res> <selfcheck> <png-dir> <out> <font> [<上一版 res.json> <上一版 side png>]`。
-样帧 PNG 不入库（沙箱 `/workspace/work/vidr7/deliv/`，第二版文件名带 open）。
+第三版：`gen-recipes-cross.py`、配方 `vr7-baby-freeze-cross{,-alt}-q34.json`、check-freeze 加 `--view-radius 1.01155`（同 v2 比例）、`selfcheck-r7-cross.py`、`still-deliver-cross.py <res> <selfcheck> <png-dir> <out> <font> <id> [<v2 res.json> <v2 side png>]`。
+样帧 PNG 不入库（沙箱 `/workspace/work/vidr7/deliv/`，第二版文件名带 open，第三版带 cross / cross-alt）。

@@ -53,6 +53,8 @@ const recipeFile=path.resolve(opt('--recipe')),stride=+opt('--stride',3),size=+o
 fail(size>=128&&size<=480,'preview size must be 128..480');
 const renderFrames=(opt('--render','')||'').split(',').filter(Boolean).map(Number);
 const pngDir=opt('--png-dir');
+// --view-radius <m> (r7 cross, 2026-12-02): fixed shared view radius instead of the per-frame fit (stills of different poses at one scale)
+const viewRadFix=opt('--view-radius')?+opt('--view-radius'):null;
 // --mesh-clip 'forearmR:thighR,thighR:forearmR' = mesh-level self-clip pairs (A inside B), regions as in __tsMeasure
 const meshPairs=(opt('--mesh-clip','')||'').split(',').filter(Boolean).map(p=>p.split(':'));
 // --gap 'forearmR:thighR:up,handL:handR' = surface gap of region A over region B (r4, 2026-11-19; see __tsGap)
@@ -399,7 +401,7 @@ const matTop=floorMats.length?Math.max(...floorMats.map(p=>(p.at?.[1]??0))):0;
     const r=await page.evaluate(([fl,caps,render,mc,gp,t,cl,dmp])=>{if(window.__v5r2)window.__v5r2.setTime(t);const d=window.__v5.pose();const m=window.__tsMeasure(fl,caps);if(mc.length)m.meshClip=window.__tsMeshClip(mc);if(gp.length)m.gap=window.__tsGap(gp);m.arm=window.__tsArm();m.fm=window.__fmProps();m.hands=window.__fmHands();m.contact=window.__wgsContact(fl);m.headNeck=window.__wgsHead(fl);m.bf=window.__bfMeasure(fl,dmp);if(cl)m.clash=window.__v5r2.clash(cl[0],cl[1]);const url=render?window.__v5.render():null;return {d,m,url};},[matTop,caps,want.has(f),meshPairs,gapPairs,f/fps,clashPair,dmpNow]);
     if(r.url&&pngDir)fs.writeFileSync(path.join(pngDir,`${String(f).padStart(4,'0')}.png`),Buffer.from(r.url.split(',')[1],'base64'));
     // review views (r2, 2026-11-19): the same V5 frame from fixed directions around the body (camera restored by the next stageAt)
-    let viewRad=null;if(want.has(f)&&pngDir&&views.length)viewRad=await page.evaluate(()=>{const T=window.__toonT,V=window.__v5,P=[];
+    let viewRad=null;if(want.has(f)&&pngDir&&views.length)viewRad=viewRadFix??await page.evaluate(()=>{const T=window.__toonT,V=window.__v5,P=[];
       for(const n of ['pelvis','torso','head','leftHand','rightHand','leftFoot','rightFoot','leftShin','rightShin','leftForearm','rightForearm'])P.push(V.bones[n].getWorldPosition(new T.Vector3()));
       return new T.Box3().setFromPoints(P).getSize(new T.Vector3()).length()/2+0.22;});
     if(want.has(f)&&pngDir&&views.length)for(const vw of views){
