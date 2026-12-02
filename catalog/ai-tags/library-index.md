@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 356 个动作。公开 r2-v40 有 299 项训练、1 项展示，另有 56 个设计候选。
+本表按稳定 ID 收录 358 个动作。公开 r2-v40 有 299 项训练、1 项展示，另有 58 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -259,7 +259,7 @@
 | [低冲击开合跳](actions/h-step-jack.json)<br>Low-Impact Step Jack | [双语说明](../production/v3-text/h-step-jack.json) | r2-v40 已收录 | 全身 | 徒手 | 居家、健身房、户外、酒店 | 不跳的开合跳，楼下听不到，适合酒店或居家热身提心率。 |
 | [低冲击开合踏步+大绕环](actions/t-step-jack-arm-circles.json)<br>Step Jack with Arm Circles | [双语说明](release-text/t-step-jack-arm-circles.json) | r2-v40 已收录 | 全身 | 徒手 | 居家、健身房 | 双脚轮流侧踏，双臂先上举再绕环，全程留一只脚着地。 |
 
-## 活动度（56）
+## 活动度（58）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -307,6 +307,8 @@
 | [四足直腿后上抬](actions/t-quadruped-straight-leg-raise.json)<br>Quadruped Straight-Leg Raise | [双语说明](release-text/t-quadruped-straight-leg-raise.json) | r2-v40 已收录 | 下肢、核心 | 瑜伽垫 | 居家、健身房 | 跪姿四点支撑，一条腿伸直往后上方抬起再放下，徒手唤醒臀部和大腿后侧 |
 | [跪姿撑地上身绕圈（掌心）](actions/t-quadruped-wrist-circle.json)<br>Quadruped Palm Circles | [双语说明](release-text/t-quadruped-wrist-circle.json) | r2-v40 已收录 | 上肢 | 瑜伽垫 | 居家、健身房 | 跪姿撑地、双手不动，用上半身带着重心画圈，手腕在承重下转一圈各个角度 |
 | [跪姿撑地三向移重（掌心）](actions/t-quadruped-wrist-shift.json)<br>Quadruped Palm Weight Shift | [双语说明](release-text/t-quadruped-wrist-shift.json) | r2-v40 已收录 | 上肢 | 瑜伽垫 | 居家、健身房 | 跪姿四点支撑，手掌不动，把重心慢慢压向前、左、右，让手腕在承重下热起来 |
+| [泡沫轴滚压大腿内侧](actions/t-roll-adductors.json)<br>Foam Roller Adductors | [双语说明](../production/v3-text/t-roll-adductors.json) | 设计候选 | 下肢 | 泡沫轴、瑜伽垫 | 居家、健身房 | 俯卧前臂撑，一腿蛙式搭在纵放的泡沫轴上，髋左右平移滚大腿内侧。 |
+| [泡沫轴滚压臀部](actions/t-roll-glutes.json)<br>Foam Roller Glutes | [双语说明](../production/v3-text/t-roll-glutes.json) | 设计候选 | 下肢 | 泡沫轴、瑜伽垫 | 居家、健身房 | 坐在泡沫轴上，一脚搭到对侧膝上成 4 字，身体偏向一侧慢滚臀部。 |
 | [泡沫轴滚压大腿后侧](actions/t-roll-hamstrings.json)<br>Foam Roller Hamstrings | [双语说明](../production/v3-text/t-roll-hamstrings.json) | 设计候选 | 下肢 | 泡沫轴、瑜伽垫 | 居家、健身房 | 坐姿用手撑地，泡沫轴在大腿后侧软组织间慢慢滚动。 |
 | [泡沫轴滚压大腿外侧](actions/t-roll-lateral-thigh.json)<br>Foam Roller Outer Thigh | [双语说明](../production/v3-text/t-roll-lateral-thigh.json) | 设计候选 | 下肢 | 泡沫轴、瑜伽垫 | 居家、健身房 | 侧撑控制重量，泡沫轴小幅滚过大腿外侧软组织。 |
 | [泡沫轴滚压背阔肌](actions/t-roll-lats.json)<br>Foam Roller Lats | [双语说明](../production/v3-text/t-roll-lats.json) | 设计候选 | 上肢 | 泡沫轴、瑜伽垫 | 居家、健身房 | 侧卧，下侧手臂贴垫伸过头，泡沫轴沿腋下方的侧背小幅移动。 |

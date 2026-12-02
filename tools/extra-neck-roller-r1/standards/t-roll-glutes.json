@@ -1,0 +1,118 @@
+{
+ "format": "flare2-moves-standard@1",
+ "id": "t-roll-glutes",
+ "nameZh": "泡沫轴滚压臀部",
+ "doc": "tools/neck-relief-r1/standards/t-roll-glutes.md",
+ "phases": {
+  "low": "泡沫轴在左臀下部（坐骨上方）",
+  "high": "泡沫轴在左臀上部（髋骨下方）",
+  "all": "全程"
+ },
+ "series": [
+  "rollerSeatMin",
+  "pelvisXmm"
+ ],
+ "checks": [
+  {
+   "id": "on_roller",
+   "label": "全程臀部压在泡沫轴上（臀-轴面间距）",
+   "metric": "rollerSeatMin",
+   "agg": "max",
+   "unit": "mm",
+   "max": 6
+  },
+  {
+   "id": "not_through",
+   "label": "全程臀部不压穿泡沫轴",
+   "metric": "rollerSeatMin",
+   "agg": "min",
+   "unit": "mm",
+   "min": -5
+  },
+  {
+   "id": "travel",
+   "label": "滚动距离（髋在两端的位移）",
+   "kind": "diff",
+   "metric": "pelvisXmm",
+   "phase": "high",
+   "agg": "mean",
+   "phase2": "low",
+   "agg2": "mean",
+   "min": 70,
+   "unit": "mm"
+  },
+  {
+   "id": "shin_on_thigh",
+   "label": "搭腿：左小腿架在右大腿上（不悬空）",
+   "metric": "gap_shinL_thighR",
+   "agg": "max",
+   "unit": "mm",
+   "max": 8
+  },
+  {
+   "id": "shin_not_in",
+   "label": "搭腿：左小腿不压进右大腿",
+   "metric": "gap_shinL_thighR",
+   "agg": "min",
+   "unit": "mm",
+   "min": -5
+  },
+  {
+   "id": "hands_floor",
+   "label": "双手不穿地",
+   "metric": "handLowMin",
+   "agg": "min",
+   "unit": "mm",
+   "min": -3
+  },
+  {
+   "id": "arms_long",
+   "label": "撑地手臂基本伸直",
+   "metric": "elbowMin",
+   "agg": "min",
+   "unit": "°",
+   "min": 150
+  },
+  {
+   "id": "feet_floor",
+   "label": "脚不穿地",
+   "metric": "feetLowMm",
+   "agg": "min",
+   "unit": "mm",
+   "min": -3
+  },
+  {
+   "id": "chin_tucked",
+   "label": "下巴微收、看向脚的方向（脸朝向高于水平的角度）",
+   "metric": "faceUpDeg",
+   "agg": "max",
+   "unit": "°",
+   "min": 0,
+   "max": 30
+  },
+  {
+   "id": "shoulders_down",
+   "label": "沉肩（肩关节相对胸廓高度，负 = 下沉）",
+   "metric": "scapUp",
+   "agg": "max",
+   "unit": "mm",
+   "max": -12
+  },
+  {
+   "id": "self_clip",
+   "label": "不穿模（关节胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "",
+   "min": -5
+  },
+  {
+   "id": "pos_err",
+   "label": "V5 与求解姿态一致",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 2
+  }
+ ]
+}

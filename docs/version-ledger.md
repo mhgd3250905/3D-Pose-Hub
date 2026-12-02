@@ -13,6 +13,7 @@
 | 来源分支 | 纳入设计候选 | 复核记录 |
 | --- | --- | --- |
 | `drill/neck-relief-r1@13f8d91d` | 颈肩 10 项、泡沫轴 6 项 | [颈肩与泡沫轴](../catalog/production/extra-neck-roller-r1/README.md) |
+| `drill/neck-relief-r1@25eec08d` | 泡沫轴臀部、大腿内侧（闭式摆放重做） | [颈肩与泡沫轴](../catalog/production/extra-neck-roller-r1/README.md) |
 | `codex/ep02-straddle-actions@6725a193`，对照后续 `codex/ep02-passive-straddle@3e12162b` | 手撑被动横叉、分腿坐主动前屈 | [分腿坐姿](../catalog/production/extra-straddle-r1/README.md) |
 | `drill/neck-relief-r1@13f8d91d` 的专项部分 | 蟹式单手过头伸展、双手离地俯卧撑、弹力带西班牙深蹲 | [专项力量](../catalog/production/extra-bboy-r1/README.md) |
 

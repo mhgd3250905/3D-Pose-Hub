@@ -1,6 +1,6 @@
 # 颈肩训练与泡沫轴练习
 
-这批收录 10 项徒手颈肩动作和 6 项使用泡沫轴与地垫的练习。配方记录原始规格、选定修订、渲染工具和 LF 规范化 SHA-256，来源提交为 `drill/neck-relief-r1@13f8d91df2c5bdaa2f099fe3a6543f40867e4b0a`。双语说明与标签仍待人工审核。[动作分组和 ID](family.json) · [配方](recipes) · [版本台账](../../../docs/version-ledger.md)
+这批收录 10 项徒手颈肩动作和 8 项使用泡沫轴与地垫的练习（臀部、大腿内侧两项于 2026-12-02 补收）。配方记录原始规格、选定修订、渲染工具和 LF 规范化 SHA-256，来源提交为 `drill/neck-relief-r1@13f8d91df2c5bdaa2f099fe3a6543f40867e4b0a`。双语说明与标签仍待人工审核。[动作分组和 ID](family.json) · [配方](recipes) · [版本台账](../../../docs/version-ledger.md)
 
 | 分组 | 稳定 ID | 示范内容 |
 | --- | --- | --- |
@@ -8,6 +8,7 @@
 | 站姿控制与抗阻 | `t-standing-chin-tuck`、`t-standing-shrug-release`、`t-standing-neck-isometric` | 分别练习下巴水平后收、耸肩后下沉、用手从前后及两侧给头部轻阻力。 |
 | 垫上颈肩训练 | `t-supine-chin-tuck-head-lift`、`t-supine-head-rotation`、`t-prone-y-raise`、`t-quadruped-neck-control` | 仰卧收下巴后抬头、仰卧左右转头、俯卧 Y 字抬臂、四点支撑低头及回正。仰卧转头从右侧开始，每侧转出并回正计一次。 |
 | 下肢泡沫轴 | `t-roll-quads`、`t-roll-hamstrings`、`t-roll-lateral-thigh` | 分别滚动大腿前面、后面、外侧的肌肉。外侧采用下方前臂和上方脚支撑，示范左侧，可分侧练习。 |
+| 下肢泡沫轴（补收） | `t-roll-glutes`、`t-roll-adductors` | 臀部：坐在横放的泡沫轴上，4 字搭腿、身体偏向搭腿侧，示范左侧。大腿内侧：俯卧前臂撑，一腿蛙式搭在纵放的泡沫轴上、另一膝跪垫，示范右侧。两项按皮肤接触闭式摆放（`drill-anim/lib/foam-roller-place-r1.mjs`），来源 `drill/neck-relief-r1@25eec08d`（备份 `backup/local-20261202/drill/neck-relief-r1-final`），待人工审核。 |
 | 上身泡沫轴 | `t-roll-upper-back`、`t-roll-lats`、`t-roll-chest-opener` | 分别以横放泡沫轴滚动上背、侧卧滚动腋后下方的背阔肌区域、纵放泡沫轴托住背部及头部做双臂开合。背阔肌动作示范左侧。 |
 
 ## 既有运动证据
