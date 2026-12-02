@@ -13,7 +13,7 @@ RELEASE = os.path.join(TAGS, 'release-text')
 PUBLISHED = os.path.join(TAGS, 'published-r2-v40.json')
 CANDIDATE_FAMILIES = (
     'pushup-library-r1', 'full-body-gaps-r1', 'home-essentials-r2', 'home-essentials-r3',
-    'full-body-gaps-r2', 'extra-neck-roller-r1', 'extra-straddle-r1', 'extra-bboy-r1',
+    'full-body-gaps-r2', 'full-body-gaps-r2-batch2', 'extra-neck-roller-r1', 'extra-straddle-r1', 'extra-bboy-r1',
 )
 CAUTION_WORDS = {'knee': ['膝'], 'lumbar': ['腰', '下背'], 'shoulder': ['肩'], 'wrist': ['手腕', '腕'], 'neck': ['脖子', '颈'], 'ankle': ['脚踝', '踝'], 'hip': ['髋']}
 ORDER = {'none': 0, 'low': 1, 'moderate': 2}
