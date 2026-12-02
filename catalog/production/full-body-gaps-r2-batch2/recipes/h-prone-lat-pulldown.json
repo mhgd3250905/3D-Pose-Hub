@@ -1,0 +1,80 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-prone-lat-pulldown",
+  "nameZh": "俯卧屈肘下拉",
+  "spec": "drill-anim/specs/h-prone-lat-pulldown.js",
+  "specSha256Lf": "158ce5244335d7d3f95eca3d34e147f1ec027323bd115ef765fa5b90240da5a0",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/neck-relief-floor-r1.mjs": "6e8614d4de1a0c95979a8ec8e9ac96e7a46583914da074e694bfc25fe44f5e3b"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      -0.24,
+      0.7,
+      0.72
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "Keep the torso and legs low and still. Lift the hands slightly, bend the elbows toward the ribs, then reach forward along the same path with the palms facing down.",
+    "progression": "Keep body position, hand height and speed the same. Shorten the elbow travel to make it easier. Increase the controlled elbow travel to make it harder."
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-prone-lat-pulldown.js",
+    "proneBodyReference": "drill-anim/specs/t-prone-y-raise-r2.js",
+    "comparisonSpec": "drill-anim/specs/w-prone-swimmer-r2.js"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
