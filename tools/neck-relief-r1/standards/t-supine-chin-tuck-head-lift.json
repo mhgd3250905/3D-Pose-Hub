@@ -1,0 +1,93 @@
+{
+ "format": "flare2-moves-standard@1",
+ "id": "t-supine-chin-tuck-head-lift",
+ "nameZh": "仰卧收下巴抬头",
+ "doc": "tools/neck-relief-r1/standards/t-supine-chin-tuck-head-lift.md",
+ "phases": {
+  "rest": "头平放垫上",
+  "nod": "收下巴、后脑贴垫",
+  "hold": "保持收下巴，头离垫 1-2 cm"
+ },
+ "series": [
+  "headLowMm",
+  "headFlex"
+ ],
+ "checks": [
+  {
+   "id": "rest_on_mat",
+   "label": "休息：后脑贴垫（头最低点离垫）",
+   "metric": "headLowMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "rest",
+   "min": -3,
+   "max": 3
+  },
+  {
+   "id": "nod_on_mat",
+   "label": "收下巴：后脑仍贴垫",
+   "metric": "headLowMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "nod",
+   "min": -3,
+   "max": 4
+  },
+  {
+   "id": "lift_clear",
+   "label": "抬头：头离垫（最小）",
+   "metric": "headLowMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "hold",
+   "min": 10,
+   "max": 30
+  },
+  {
+   "id": "nod_kept",
+   "label": "抬头时下巴仍收着（头相对躯干前屈，保持减休息；休息时颈部略伸、头平放垫上）",
+   "kind": "diff",
+   "metric": "headFlex",
+   "phase": "hold",
+   "agg": "mean",
+   "phase2": "rest",
+   "agg2": "mean",
+   "min": 8,
+   "unit": "°"
+  },
+  {
+   "id": "reps",
+   "label": "每循环 2 次",
+   "kind": "reps",
+   "metric": "headLowMm",
+   "ref": "max",
+   "tol": 3,
+   "min": 2,
+   "max": 2,
+   "unit": ""
+  },
+  {
+   "id": "pins",
+   "label": "手脚不动",
+   "kind": "pins",
+   "unit": "mm",
+   "max": 5
+  },
+  {
+   "id": "self_clip",
+   "label": "不穿模（关节胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "",
+   "min": -5
+  },
+  {
+   "id": "pos_err",
+   "label": "V5 与求解姿态一致",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 2
+  }
+ ]
+}

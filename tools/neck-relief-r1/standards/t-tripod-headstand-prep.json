@@ -1,0 +1,132 @@
+{
+ "format": "flare2-moves-standard@1",
+ "id": "t-tripod-headstand-prep",
+ "nameZh": "三点头倒立预备",
+ "doc": "tools/neck-relief-r1/standards/t-tripod-headstand-prep.md",
+ "phases": {
+  "hold": "腿推直后保持：头顶着垫，髋在头手三角上方",
+  "out": "屈膝、髋低"
+ },
+ "series": [
+  "headLowMm",
+  "elbowMin",
+  "pelvisXmm",
+  "shoulderXmm",
+  "kneeBelowHipAnkleMm"
+ ],
+ "checks": [
+  {
+   "id": "head_on_mat",
+   "label": "保持：头顶贴垫（头最低点离垫）",
+   "metric": "headLowMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "hold",
+   "min": -3,
+   "max": 3
+  },
+  {
+   "id": "head_not_sunk",
+   "label": "全程头不陷进垫子",
+   "metric": "headLowMm",
+   "agg": "min",
+   "unit": "mm",
+   "min": -3
+  },
+  {
+   "id": "head_touch_all",
+   "label": "全程头顶不离垫（最高）",
+   "metric": "headLowMm",
+   "agg": "max",
+   "unit": "mm",
+   "max": 6
+  },
+  {
+   "id": "elbows",
+   "label": "保持：屈肘（肘角）",
+   "metric": "elbowMin",
+   "agg": "min",
+   "unit": "°",
+   "phase": "hold",
+   "min": 80,
+   "max": 115
+  },
+  {
+   "id": "hips_over",
+   "label": "保持：髋在头手三角重心附近（髋 x，头 0、手 180 mm，重心约 120）",
+   "metric": "pelvisXmm",
+   "agg": "mean",
+   "unit": "mm",
+   "phase": "hold",
+   "min": 100,
+   "max": 140
+  },
+  {
+   "id": "shoulders_over",
+   "label": "保持：肩从头顶正上方移向手（肩 x）",
+   "metric": "shoulderXmm",
+   "agg": "mean",
+   "unit": "mm",
+   "phase": "hold",
+   "min": 10,
+   "max": 120
+  },
+  {
+   "id": "knees",
+   "label": "保持：腿伸直（膝角）",
+   "metric": "kneeMin",
+   "agg": "min",
+   "unit": "°",
+   "phase": "hold",
+   "min": 168
+  },
+  {
+   "id": "knee_dir",
+   "label": "全程膝盖往地面一侧弯、不反折（膝在髋-踝连线下方）",
+   "metric": "kneeBelowHipAnkleMm",
+   "agg": "min",
+   "unit": "mm",
+   "min": 5
+  },
+  {
+   "id": "feet_down",
+   "label": "保持：双脚踩垫",
+   "metric": "feetBothDownMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "hold",
+   "max": 8
+  },
+  {
+   "id": "feet_pins",
+   "label": "双脚不动",
+   "kind": "pins",
+   "unit": "mm",
+   "max": 5
+  },
+  {
+   "id": "pins",
+   "label": "双手不动",
+   "kind": "pins",
+   "which": "hands",
+   "unit": "mm",
+   "max": 5
+  },
+  {
+   "id": "self_clip",
+   "label": "不穿模（关节胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "",
+   "min": -5
+  },
+  {
+   "id": "pos_err",
+   "label": "V5 与求解姿态一致",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 2
+  }
+ ]
+}

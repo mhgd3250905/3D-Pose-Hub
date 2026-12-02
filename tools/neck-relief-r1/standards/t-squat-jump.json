@@ -1,0 +1,90 @@
+{
+ "format": "flare2-moves-standard@1",
+ "id": "t-squat-jump",
+ "nameZh": "深蹲跳",
+ "doc": "tools/neck-relief-r1/standards/t-squat-jump.md",
+ "phases": {
+  "air": "腾空",
+  "ground": "着地",
+  "stand": "站直",
+  "dip": "蓄力半蹲"
+ },
+ "series": [
+  "kneeMin",
+  "feetBothDownMm"
+ ],
+ "checks": [
+  {
+   "id": "air",
+   "label": "腾空：双脚离地高度（两脚同步，按较高一只脚的最低点计）",
+   "metric": "feetBothDownMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "air",
+   "min": 60,
+   "max": 160
+  },
+  {
+   "id": "ground",
+   "label": "着地：双脚不穿地（两脚同步）",
+   "metric": "feetBothDownMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "ground",
+   "min": -2
+  },
+  {
+   "id": "ground2",
+   "label": "着地：双脚踩地（不悬空）",
+   "metric": "feetBothDownMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "ground",
+   "max": 8
+  },
+  {
+   "id": "dip",
+   "label": "蓄力：半蹲屈膝",
+   "metric": "kneeMin",
+   "agg": "max",
+   "unit": "°",
+   "phase": "dip",
+   "min": 80,
+   "max": 110
+  },
+  {
+   "id": "air_legs",
+   "label": "腾空：腿基本伸直",
+   "metric": "kneeMin",
+   "agg": "min",
+   "unit": "°",
+   "phase": "air",
+   "min": 155
+  },
+  {
+   "id": "stand",
+   "label": "站立：腿伸直",
+   "metric": "kneeMin",
+   "agg": "min",
+   "unit": "°",
+   "phase": "stand",
+   "min": 170
+  },
+  {
+   "id": "self_clip",
+   "label": "不穿模（关节胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "",
+   "min": -5
+  },
+  {
+   "id": "pos_err",
+   "label": "V5 与求解姿态一致",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 2
+  }
+ ]
+}

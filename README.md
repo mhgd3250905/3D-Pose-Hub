@@ -6,6 +6,8 @@
 
 制作健身演示时按 V5 路由，为动作选用配方指定的人体、手型和镜头。空中托马斯等经审核的 breaking 动作有独立的 AF 形变路由。[人体路由](docs/BODY-ROUTING.md) · [动作配方与外观](docs/model-version-routing.md)
 
+已做好规格但未接入 App 的动作登记在[备用动作](docs/backlog-actions.md)。
+
 Pose-Hub 为 FlareLab、HipLab、SmartFit 维护训练动作规格、人物模型和成片来源。首次贡献可查[入门说明](docs/START-HERE.md)与[动作审核标准](docs/review-rubric.md)。
 
 2026-10-17 从 [3D-Body](https://github.com/mhgd3250905/3D-Body) `master@66067a6` 迁来，保留了相关文件的 Git 历史。迁移细节、路径对照和验证结果见 [MIGRATION.md](MIGRATION.md)；协作规则见 [AGENTS.md](AGENTS.md)。

@@ -1,0 +1,75 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-standing-neck-isometric",
+  "nameZh": "颈部等长抗阻",
+  "spec": "drill-anim/specs/t-standing-neck-isometric.js",
+  "specSha256Lf": "d0a5da694026c4431dc6d73a90f3dd781f52500ec9d403e4531d907f63e2632f",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/neck-relief-r1.mjs": "c3e70b436e2c38d7effa468d2d3c412155eaa6e78607e836b08c4e4249f9ac30",
+    "tools/neck-relief-r1/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.4,
+      0.15,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "at": 4
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "neck-relief-r1-backlog",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview); V5 render not scheduled (backlog; rendering planned later by the user)."
+  },
+  "source": {
+    "brief": "颈肩放松备用动作 r1（用户 2026-12-01，备用、未接入 App）颈肩放松：颈部等长抗阻（四方向）",
+    "plans": "颈部力量/预防（徒手，站姿）：手分别抵住额头、右侧头、左侧头、后脑，头用力对抗但不动，每个方向 5-10 秒"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

@@ -1,0 +1,109 @@
+{
+ "format": "flare2-moves-standard@1",
+ "id": "t-roll-quads",
+ "nameZh": "泡沫轴滚压大腿前侧",
+ "doc": "tools/neck-relief-r1/standards/t-roll-quads.md",
+ "phases": {
+  "top": "泡沫轴在髋前侧",
+  "bottom": "泡沫轴在膝盖上方",
+  "all": "全程"
+ },
+ "series": [
+  "rollerThighMin",
+  "pelvisXmm"
+ ],
+ "checks": [
+  {
+   "id": "on_roller",
+   "label": "全程大腿压在泡沫轴上（大腿-轴面间距最小值的最大）",
+   "metric": "rollerThighMin",
+   "agg": "max",
+   "unit": "mm",
+   "max": 4
+  },
+  {
+   "id": "not_through",
+   "label": "全程大腿不压穿泡沫轴",
+   "metric": "rollerThighMin",
+   "agg": "min",
+   "unit": "mm",
+   "min": -4
+  },
+  {
+   "id": "others_clear",
+   "label": "其他部位不穿进泡沫轴",
+   "metric": "rollerOtherMin",
+   "agg": "min",
+   "unit": "mm",
+   "min": -3
+  },
+  {
+   "id": "travel",
+   "label": "滚动距离（髋在两端的前后位移）",
+   "kind": "diff",
+   "metric": "pelvisXmm",
+   "phase": "top",
+   "agg": "mean",
+   "phase2": "bottom",
+   "agg2": "mean",
+   "min": 180,
+   "unit": "mm"
+  },
+  {
+   "id": "legs_straight",
+   "label": "腿伸直",
+   "metric": "kneeMin",
+   "agg": "min",
+   "unit": "°",
+   "min": 170
+  },
+  {
+   "id": "head_neutral",
+   "label": "头与身体一条线、看向垫子（脸朝向低于水平的角度）",
+   "metric": "faceUpDeg",
+   "agg": "max",
+   "unit": "°",
+   "max": -45
+  },
+  {
+   "id": "no_neck_ext",
+   "label": "脖子不后仰（头相对躯干后仰角）",
+   "metric": "headExt",
+   "agg": "max",
+   "unit": "°",
+   "max": 2
+  },
+  {
+   "id": "feet_up",
+   "label": "脚离地（不拖地）",
+   "metric": "feetLowMm",
+   "agg": "min",
+   "unit": "mm",
+   "min": 10
+  },
+  {
+   "id": "pins",
+   "label": "手不动",
+   "kind": "pins",
+   "which": "hands",
+   "unit": "mm",
+   "max": 5
+  },
+  {
+   "id": "self_clip",
+   "label": "不穿模（关节胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "",
+   "min": -5
+  },
+  {
+   "id": "pos_err",
+   "label": "V5 与求解姿态一致",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 2
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-roll-adductors",
+  "nameZh": "泡沫轴滚压大腿内侧",
+  "spec": "drill-anim/specs/t-roll-adductors.js",
+  "specSha256Lf": "cf742392fe75591e08ee6fbe6e22defab6f994fef7eb35e878414145fc5bb943",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/neck-relief-r1.mjs": "c3e70b436e2c38d7effa468d2d3c412155eaa6e78607e836b08c4e4249f9ac30",
+    "tools/neck-relief-r1/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b",
+    "drill-anim/lib/foam-roller-r1.mjs": "7b2eba4faf4997a093e169b655ab4c1509db9c154aa313049b5a35d654e603b1",
+    "drill-anim/lib/foam-roller-place-r1.mjs": "65c9ae0dbee8e793679d5441de6255d1e78d367d147820b9983432fdfa1c5d2f"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 0.8,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.55,
+      0.9,
+      -0.75
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftElbow",
+      "rightElbow",
+      "rightKnee"
+    ],
+    "at": 3.0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "neck-relief-r1-backlog",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview); V5 render not scheduled (backlog; rendering planned later by the user)."
+  },
+  "source": {
+    "brief": "颈肩放松备用动作 r1（用户 2026-12-01，备用、未接入 App）泡沫轴：大腿内侧",
+    "plans": "泡沫轴放松（瑜伽垫）：俯卧前臂撑，泡沫轴纵放在身体一侧，同侧腿屈膝外展成蛙式、大腿内侧搭在轴上，另一条腿伸直贴垫，髋左右平移，从膝盖内侧上方滚到离腹股沟一掌宽"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
