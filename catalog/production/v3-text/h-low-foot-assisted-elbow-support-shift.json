@@ -1,0 +1,121 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-low-foot-assisted-elbow-support-shift",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-low-foot-assisted-elbow-support-shift.js"
+  ],
+  "name": {
+    "zh": "低位双脚辅助肘撑移重",
+    "en": "Feet-Assisted Low Elbow Support Shift"
+  },
+  "purpose": {
+    "zh": "练低位撑地时的左右移重，给街舞定格打基础。",
+    "en": "Practice shifting weight in a low support as preparation for Breaking freezes."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双掌和脚尖撑地，把重心慢慢移到一侧弯肘上。",
+        "en": "With palms and toes down, shift your weight slowly toward one bent elbow."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "手肘贴近同侧腰部，另一侧手和双脚留在原地。头颈悬空。",
+        "en": "Bring the elbow close to your waist. Keep the other hand and both feet in place. Keep your head and neck clear of the floor."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "先回到两手之间，再移向另一侧。左右各做一次算一组动作。",
+        "en": "Return between your hands before shifting to the other side. One shift to each side counts as one rep."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "抬起一只手或脚太早，或低头顶地。",
+      "en": "Lifting a hand or foot early, or pressing the head into the floor."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "手腕或肩膀疼就停，用不打滑的平地。",
+      "en": "Stop if the wrist or shoulder hurts. Use a flat, nonslip surface."
+    }
+  ],
+  "tags": {
+    "category": "stability",
+    "activeMuscles": [
+      "deltoids",
+      "triceps",
+      "obliques"
+    ],
+    "synergistMuscles": [
+      "forearms",
+      "core"
+    ],
+    "equipment": [],
+    "position": "prone",
+    "difficulty": 3,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "left",
+  "alternative": "t-straight-arm-side-plank-switch",
+  "phases": {
+    "start": {
+      "zh": "移向一侧",
+      "en": "Shift to one side"
+    },
+    "peak": {
+      "zh": "稳住",
+      "en": "Hold steady"
+    },
+    "end": {
+      "zh": "回到中间",
+      "en": "Return to center"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 3,
+    "restSeconds": 45
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "perSide": "alternate",
+    "repUnit": "left+right",
+    "leadSeconds": 0.65,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.5
+      },
+      {
+        "id": "hold",
+        "seconds": 1
+      },
+      {
+        "id": "back",
+        "seconds": 1.7
+      },
+      {
+        "id": "rest",
+        "seconds": 0.8
+      }
+    ],
+    "source": "spec-timeline, 5 s per side"
+  }
+}
