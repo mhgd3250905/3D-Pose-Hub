@@ -1,0 +1,20 @@
+--- app.js (r7/r8 预览版，含 crotchfix.js 钩子)
++++ app.js (crotchfix-v2 钩子)
+@@ -127,6 +127,7 @@
+     if (o.isSkinnedMesh) { skinned.push(o); o.frustumCulled = false; }
+   });
+   const pantsMesh = skinned.find(o => o.material && o.material.name === 'pants'); // r7 裆部校正用
++  window.__pantsMesh = pantsMesh; // crotchfix-v2 调试/回归用
+   // 1) 修正枢轴：移动骨骼并补偿绑定逆矩阵，使静止网格不变
+   if (!MODEL) for (const [id, p] of Object.entries(PIVOT_FIX)) {
+     const b = bones[id]; if (!b) continue;
+@@ -144,6 +145,9 @@
+   if (TOON) { try { const { applyToon } = await import((new URLSearchParams(location.search).get('model') === 'v3r3') ? './toon-r5.js' : './toon.js'); toon = applyToon({ scene, root, bones, skinned, grid, floor, renderer, camera }); if (toon.hairReady) { try { await toon.hairReady; } catch (e) { console.error('hair failed', e); } } window.__toonInfo = { counts: toon.counts, prims: toon.prims, faceFix: toon.faceFix, face: toon.face, outlines: toon.outlines, hair: toon.hair, outfit: toon.outfit, hairInfo: toon.hairInfo, toonN: toon.toonN }; } catch (e) { console.error('toon skin failed', e); } }
+   // Air Flare r7（仅 b2000 预览）：张腿时裆部绷平校正；静止/小角度为 0；?cf=0 关闭
+   if (MODEL === 'v3r3' && pantsMesh && new URLSearchParams(location.search).get('cf') !== '0') { try { const { applyCrotchFix } = await import('./crotchfix.js'); window.__crotchFix = applyCrotchFix({ scene, mesh: pantsMesh }); } catch (e) { console.error('crotchfix failed', e); } }
++  // crotchfix-v2（胯根体积修正，2026-11-28）：默认关闭，只在 Air Flare 动画（anim id / 文件名含 airflare）自动启用；?cf2=1 强制开、?cf2=0 强制关
++  { const v2q = new URLSearchParams(location.search).get('cf2'); const isAF = /airflare/.test(ANIM_FILE) || /airflare/.test(((await animP) || {}).id || '');
++    if (MODEL === 'v3r3' && pantsMesh && v2q !== '0' && (v2q === '1' || isAF)) { try { const { applyCrotchFixV2 } = await import('./crotchfix-v2.js'); window.__crotchFix2 = applyCrotchFixV2({ scene, mesh: pantsMesh }); } catch (e) { console.error('crotchfix-v2 failed', e); } } }
+   pelvisRest.copy(bones.pelvis.position);
+   for (const j of JOINTS) {
+     j.restQ = bones[j.id].quaternion.clone();
