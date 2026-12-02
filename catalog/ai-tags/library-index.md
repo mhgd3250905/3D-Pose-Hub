@@ -88,7 +88,7 @@
 | [前跨步弓步蹲](actions/h-forward-lunge.json)<br>Forward Lunge | [双语说明](../production/v3-text/h-forward-lunge.json) | r2-v40 已收录 | 下肢 | 徒手 | 居家、健身房、户外、酒店 | 零器械交替前弓步，适合已会深蹲的人练大腿臀部和单腿控制。 |
 | [壶铃高脚杯深蹲](actions/h-goblet-squat.json)<br>Kettlebell Goblet Squat | [双语说明](../production/v3-text/h-goblet-squat.json) | r2-v40 已收录 | 下肢 | 壶铃 | 健身房、居家 | 有壶铃或哑铃时的负重深蹲首选，适合会徒手深蹲后加负重练腿臀。 |
 | [徒手早安式](actions/h-good-morning.json)<br>Bodyweight Good Morning | [双语说明](../production/v3-text/h-good-morning.json) | r2-v40 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 零器械学髋铰链的站姿动作，适合新手练大腿后侧和下背、也可工间做。 |
-| [半跪单臂屈肘弹力带下拉](actions/h-half-kneeling-single-arm-band-pulldown.json)<br>Half-Kneeling Single-Arm Band Pulldown | [双语说明](../production/v3-text/h-half-kneeling-single-arm-band-pulldown.json) | 设计候选 | 上肢、核心 | 长弹力带、弹力带门锚 | 居家 | 用专用门锚固定长弹力带。半跪保持身体朝前，单侧屈肘下拉到肋骨旁。 |
+| [半跪单臂屈肘弹力带下拉](actions/h-half-kneeling-single-arm-band-pulldown.json)<br>Half-Kneeling Single-Arm Band Pulldown | [双语说明](../production/v3-text/h-half-kneeling-single-arm-band-pulldown.json) | 设计候选 | 上肢、核心 | 长弹力带、弹力带门锚 | 居家 | 用专用门锚固定长弹力带。右脚踩地、左膝跪地、左手叉腰，右肘贴近肋骨下拉，右手留在右肩前下方。 |
 | [臀桥脚跟走出走回](actions/h-hamstring-bridge-walkout.json)<br>Hamstring Bridge Walkout | [双语说明](../production/v3-text/h-hamstring-bridge-walkout.json) | 设计候选 | 下肢、核心 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧抬髋，右、左脚跟交替走远再走回，双脚复位后才落髋，一趟算一次。 |
 | [离手俯卧撑](actions/h-hand-release-pushup.json)<br>Hand-Release Push-Up | [双语说明](../production/v3-text/h-hand-release-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 胸口落垫再短暂抬掌，两手重新撑稳后才推起，练习从垫面重新发力。 |
 | [印度式俯卧撑](actions/h-hindu-pushup.json)<br>Hindu Push-Up | [双语说明](../production/v3-text/h-hindu-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 从倒 V 形屈肘，让胸口贴近地面向前画弧，再抬胸，把髋送回高位。 |
@@ -109,7 +109,7 @@
 | [侧卧手臂向外转](actions/h-side-er.json)<br>Side-Lying Arm Turn-Out | [双语说明](../production/v3-text/h-side-er.json) | r2-v40 已收录 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 侧躺练肩袖外旋，适合肩不稳或推拉训练前热身。 |
 | [站姿侧抬腿](actions/h-side-leg-raise.json)<br>Standing Side Leg Raise | [双语说明](../production/v3-text/h-side-leg-raise.json) | r2-v40 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 站姿侧抬腿练臀部外侧，可扶椅墙，工间也能做。 |
 | [单腿俯卧撑](actions/h-single-leg-pushup.json)<br>Single-Leg Push-Up | [双语说明](../production/v3-text/h-single-leg-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 先抬左脚，以右脚和双掌支撑完成俯卧撑，再换脚。骨盆朝向地面。 |
-| [单腿毛巾滑行腿弯举](actions/h-single-leg-towel-slider-curl.json)<br>Single-Leg Towel Slider Curl | [双语说明](../production/v3-text/h-single-leg-towel-slider-curl.json) | 设计候选 | 下肢 | 毛巾 | 居家、健身房、酒店 | 仰卧抬胯，一只脚跟踩毛巾滑出去再拉回，另一腿悬空，两侧分开做。 |
+| [单腿毛巾滑行腿弯举](actions/h-single-leg-towel-slider-curl.json)<br>Single-Leg Towel Slider Curl | [双语说明](../production/v3-text/h-single-leg-towel-slider-curl.json) | 设计候选 | 下肢 | 毛巾 | 居家、健身房、酒店 | 仰卧抬胯，单脚跟踩毛巾滑出再拉回。胯全程离地、两侧一样高，另一只脚悬空。 |
 | [滑冰侧跳](actions/h-skater-bound.json)<br>Skater Bound | [双语说明](../production/v3-text/h-skater-bound.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、户外 | 从右脚蹬地侧跳，落在左脚上屈膝站稳，再由左脚跳回，练侧向蹬地与缓冲。 |
 | [蜘蛛侠俯卧撑](actions/h-spiderman-pushup.json)<br>Spiderman Push-Up | [双语说明](../production/v3-text/h-spiderman-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 下放时先把左膝从身体外侧带向左肘，推回时伸腿；下一次换右侧。 |
 | [徒手深蹲](actions/h-squat.json)<br>Bodyweight Squat | [双语说明](../production/v3-text/h-squat.json) | r2-v40 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 不限场地、零器械的下肢力量首选，适合新手和工间站起来动一动时练大腿和臀部。 |
