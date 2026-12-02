@@ -28,7 +28,7 @@ import {spawn,spawnSync,execFileSync} from 'node:child_process';import {fileURLT
 const SELF=fileURLToPath(import.meta.url),HERE=path.dirname(SELF),ROOT=path.resolve(HERE,'../..');
 const LIB=JSON.parse(fs.readFileSync(path.join(HERE,'clips.json'),'utf8'));
 const BASE='21272aaf64d680c490ffbe5252e68e6741cece7d';   // main at the start of this branch (PR #55 merge)
-const RENDER='PENDING';                                     // content commit (clips.json, page, renderer, kp-export)
+const RENDER='d9db47c267d6e18beaed46b0522e57453f362f83';// content commit (clips.json, page, renderer, kp-export)
 const RENDER_EXCLUDE=['tools/vid-library-r8/produce.mjs','tools/vid-library-r8/README.md','tools/vid-library-r8/SELFCHECK-R8.md','tools/vid-library-r8/selfcheck','tools/vid-library-r8/cards'];
 const ADDED=['tools/vid-library-r8'];
 const QA_BRANCH='qa/vid-library-r1',DELIVER='deliver',SUB='r8-airflare-loop',DEFAULT_OUT='F:/PoseHub-v3/runs/2026-12-02_vid-library-r8';
