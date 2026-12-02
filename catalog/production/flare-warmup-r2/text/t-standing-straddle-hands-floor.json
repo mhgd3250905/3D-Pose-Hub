@@ -1,0 +1,287 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "t-standing-straddle-hands-floor",
+ "reviewStatus": "draft-ai-needs-user-review",
+ "sources": [
+  "Flare 练前热身第二版 r2 2026-11-26（开哥 14:57 确认练前热身第二版，新做 3 个动作，只到样片）：站姿分腿俯身、双手撑地，靠重力被动开胯",
+  "drill-anim/specs/t-standing-straddle-hands-floor.js",
+  "tools/flare-warmup-r2/standards/t-standing-straddle-hands-floor.md"
+ ],
+ "name": {
+  "zh": "站姿分腿俯身撑地",
+  "en": "Wide Straddle Fold, Hands Down"
+ },
+ "purpose": {
+  "zh": "双脚大幅分开站，俯身双手撑地，靠上身的重量被动打开胯和大腿内侧",
+  "en": "Stand with your feet very wide, fold forward with both hands on the floor, and let your body's weight passively open your hips and inner thighs."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "双脚大开，双手撑地，让上身的重量往下挂",
+    "en": "Feet wide, hands down, let your upper body hang"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双脚分开到比肩宽得多的位置，脚尖朝前，膝盖伸直但不锁死，从胯部往前俯身，双手掌心撑在垫子上。",
+    "en": "Step your feet much wider than your shoulders, toes forward, knees straight but not locked; fold from the hips and put both palms on the mat."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "手只是撑着，头、肩膀和后背都放松挂下来，让重力把胯往下带。",
+    "en": "The hands only rest on the mat; head, shoulders and back relax and hang, letting gravity open your hips."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "大腿内侧和后侧有拉的感觉就够了，喘气别停，不要往下弹压。",
+    "en": "A pull along your inner and back thighs is enough; keep breathing and don't bounce."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "膝盖往里扣、脚掌往里滚",
+   "en": "Knees caving in, feet rolling inward"
+  },
+  {
+   "zh": "往下弹压去够更低",
+   "en": "Bouncing to get lower"
+  },
+  {
+   "zh": "憋着气硬撑",
+   "en": "Holding your breath and forcing it"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "拉得太紧或大腿内侧刺疼就把手放远一点、脚收窄一点",
+   "en": "If it pulls too hard or your inner thigh feels sharp, place your hands farther forward and bring your feet a little closer."
+  }
+ ],
+ "tags": {
+  "category": "stretch",
+  "activeMuscles": [
+   "adductors"
+  ],
+  "synergistMuscles": [
+   "hamstrings"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "time",
+  "sets": 1,
+  "seconds": 120,
+  "restSeconds": 15
+ },
+ "doseRange": {
+  "sets": [
+   1,
+   2
+  ],
+  "seconds": [
+   60,
+   180
+  ],
+  "restSeconds": [
+   0,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "双脚大开",
+   "en": "Feet wide"
+  },
+  "peak": {
+   "zh": "双手撑地",
+   "en": "Hands down"
+  },
+  "end": {
+   "zh": "慢慢起身",
+   "en": "Rise up easy"
+  }
+ },
+ "training": {
+  "kind": "hold",
+  "leadSeconds": 2,
+  "source": "开哥：静态保持 2 分钟"
+ },
+ "flareWarmup": {
+  "version": "r2",
+  "item": "站姿分腿俯身、双手撑地，靠重力被动开胯",
+  "status": "draft-awaiting-user-review",
+  "doseStatus": "开哥定稿剂量（文字为 AI 草稿，未审）",
+  "camera": "正前方偏一侧（看得到双脚大开、膝伸直、双手掌心撑垫）",
+  "doseBrief": "开哥：静态保持 2 分钟",
+  "note": "Animation r2: 8 s loop of the hold (feet 124 cm apart, knees 177 deg, palms on the mat 38 cm in front of the feet line); only a slight breath in the waist moves. Not n-wide-fold (chair).",
+  "standard": "tools/flare-warmup-r2/standards/t-standing-straddle-hands-floor.md"
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "hold",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "set": [
+   {
+    "at": 0,
+    "key": "p.go"
+   },
+   {
+    "at": 4,
+    "role": "posture",
+    "zh": "双脚分得很开，脚尖朝前，膝盖伸直",
+    "en": "Feet very wide, toes forward, knees straight",
+    "from": [
+     "cue2"
+    ]
+   },
+   {
+    "at": 12,
+    "role": "form",
+    "zh": "双手撑在垫子上，手臂放松伸长",
+    "en": "Hands on the mat, arms long and relaxed",
+    "from": [
+     "cue2"
+    ]
+   },
+   {
+    "at": 20,
+    "role": "form",
+    "zh": "上身挂下来，让重量把胯往下带",
+    "en": "Let your upper body hang and its weight open your hips",
+    "from": [
+     "cue3"
+    ]
+   },
+   {
+    "at": 30,
+    "role": "form",
+    "zh": "大腿内侧有拉的感觉就够了，别往下弹",
+    "en": "A pull along your inner thighs is enough, no bouncing",
+    "from": [
+     "cue4",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "at": 40,
+    "role": "form",
+    "zh": "头和脖子放松，跟上身一起垂着",
+    "en": "Head and neck relaxed, hanging with your upper body",
+    "from": [
+     "cue3"
+    ]
+   },
+   {
+    "at": 50,
+    "role": "form",
+    "zh": "肩膀放松，手只是撑着，不用推地",
+    "en": "Shoulders easy, hands just rest on the mat, no pushing",
+    "from": [
+     "cue3"
+    ]
+   },
+   {
+    "at": 60,
+    "role": "halfway",
+    "zh": "喘气别停，身体一点点放松下沉",
+    "en": "Keep breathing and let your body settle a little at a time",
+    "from": [
+     "cue4",
+     "commonErrors[2]"
+    ]
+   },
+   {
+    "at": 70,
+    "role": "form",
+    "zh": "双脚踩稳，脚掌全贴地，不往里滚",
+    "en": "Feet planted flat, not rolling inward",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "at": 80,
+    "role": "form",
+    "zh": "膝盖朝前，不往里扣",
+    "en": "Kneecaps face forward, not caving in",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "at": 90,
+    "role": "form",
+    "zh": "后背放松，不用刻意挺直",
+    "en": "Back relaxed, no need to force it flat",
+    "from": [
+     "cue3"
+    ]
+   },
+   {
+    "at": 100,
+    "role": "form",
+    "zh": "拉得太紧就把手往前放远一点",
+    "en": "If it pulls too hard, place your hands farther forward",
+    "from": [
+     "cautions[0]"
+    ]
+   },
+   {
+    "at": 108,
+    "role": "form",
+    "zh": "大腿后面和内侧一点点被拉长",
+    "en": "The backs and insides of your thighs lengthen bit by bit",
+    "from": [
+     "cue1"
+    ]
+   },
+   {
+    "at": 117,
+    "key": "n.3"
+   },
+   {
+    "at": 118,
+    "key": "n.2"
+   },
+   {
+    "at": 119,
+    "key": "n.1"
+   }
+  ],
+  "before": [],
+  "afterSet": {
+   "moreSets": [
+    "p.release",
+    "p.rest",
+    "sec.15"
+   ],
+   "allDone": [
+    "p.release",
+    "p.nice"
+   ]
+  }
+ }
+}

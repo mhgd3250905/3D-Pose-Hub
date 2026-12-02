@@ -1,0 +1,122 @@
+{
+ "id": "breaking-airflare",
+ "pack": "r2-v34",
+ "authority": "hark-mhgd 2026-11-29 16:00（开哥 15:26 把 AF 统筹交给 Hark；AF 相关由 mhgd 派的要求视同开哥授权，开哥本人 2026-11-27 23:42）：定稿身体重渲成片 + 5 张阶段透明封面 + 1 张首启透明人物图，发 r2-v34 只切 dev；16:18 追加：阶段封面字段名由 App 定死为 motionTrack.phaseCovers（键 = coverFrame 字符串，值 = SDK 文件描述）、AF 计划包 af-plans 发到 Pose-Hub 并让 AF dev 指针引用",
+ "body": {
+  "preview": "https://af-crotch-preview.294851575.workers.dev/?model=v3r3&skin=toon&hair=spiky&anim=breaking-airflare-r9f",
+  "page": "tools/airflare-r2-v34/page/move-airflare.html",
+  "files": [
+   {
+    "name": "model",
+    "file": "tools/airflare-r2-v34/page/model/coach-v3r3.glb",
+    "sha256": "ce9b7f1fcde5a780a1ef48af93ab558ef71a135ff582009f51d905b548a54e52",
+    "bytes": 1832216
+   },
+   {
+    "name": "toon",
+    "file": "tools/airflare-r2-v34/page/toon-r5.js",
+    "sha256": "49e49946b2e48078c25920e76e1fbc8733543105dc063a7e4ea34ed77f817d7c",
+    "bytes": 31909
+   },
+   {
+    "name": "hair",
+    "file": "tools/v5/runtime/model/hair-v3r5.glb",
+    "sha256": "4ddb1edfc51210b3787bca740879a898d039ef6b3147047f8d0610beb23fef2b",
+    "bytes": 473200
+   },
+   {
+    "name": "r7",
+    "file": "tools/airflare-r2-v34/page/crotchfix.js",
+    "sha256": "6236b03de42e760fd2c5700129707521d28eb9f014a88254fca420c70716f434",
+    "bytes": 15971
+   },
+   {
+    "name": "v3.1",
+    "file": "tools/airflare-r2-v34/page/crotchfix-v31.js",
+    "sha256": "0eabfa49d0ad98c24b7e3bb4826eb7321b4cda08ce1f52aa6750a6f06091359c",
+    "bytes": 21380
+   },
+   {
+    "name": "fx",
+    "file": "tools/v5/runtime/fx.js",
+    "sha256": "c08ec4b6d4fe8f6b4289d2a62a6da368efe87fb40d7d9307223d8db73c295f3e",
+    "bytes": 29839
+   }
+  ]
+ },
+ "stills": {
+  "format": "airflare-stills@1",
+  "camera": "轨道 cams.v0（= 成片相机）；?fx=0 只有人物（无火焰拖尾 / 星点 / 撑地圈 / 投影）；每帧按人物外接框取景后排版",
+  "phaseCovers": [
+   {
+    "phaseKey": "start1",
+    "lap": 1,
+    "trackFrame": 122
+   },
+   {
+    "phaseKey": "start2",
+    "lap": 1,
+    "trackFrame": 178
+   },
+   {
+    "phaseKey": "loop1",
+    "lap": 2,
+    "trackFrame": 348
+   },
+   {
+    "phaseKey": "loop2",
+    "lap": 2,
+    "trackFrame": 368
+   },
+   {
+    "phaseKey": "loop3",
+    "lap": 2,
+    "trackFrame": 426
+   }
+  ],
+  "onboarding": {
+   "trackFrame": 368,
+   "choice": "hark-sk 选：= 成片封面帧（开哥分段 loop2 第 2 圈 coverFrame「推地腾空」）；mhgd 未指定帧号，要换只改这里和渲染脚本 STILLS"
+  },
+  "spec": {
+   "phaseCover": {
+    "webp": {
+     "width": 900,
+     "height": 1000,
+     "box": [
+      54,
+      60,
+      846,
+      940
+     ]
+    },
+    "reference": "mhgd3250905/3D-Body master app/assets/angles/v5-phase-{9..16}.webp（训练台 flare_training_hub_page.dart:360、计划 plans_page.dart:911、计划详情 flare_plan_detail_page.dart:679）；Flare 另有同名 459×510 .png（「上次训练」卡 plans_page.dart:472），AF 不出（phaseCovers 每帧一个文件描述）"
+   },
+   "onboarding": {
+    "webp": {
+     "width": 900,
+     "height": 1000,
+     "box": [
+      132,
+      104,
+      790,
+      813
+     ]
+    },
+    "reference": "mhgd3250905/3D-Body master app/assets/public_posters/flare-v5-cutout.webp（欢迎页 WelcomePage，content_pages.dart:152，BoxFit.contain）"
+   },
+   "encoding": "RGBA 透明背景；WebP 有损 quality 90 / method 6（alpha 无损；Flare 原图为 VP8X + ALPH）；PNG optimize"
+  }
+ },
+ "catalogFields": {
+  "phaseCovers": "motionTrack.phaseCovers = {\"122\": 文件描述, \"178\": …, \"348\": …, \"368\": …, \"426\": …}（hark-mhgd 16:18：AirFlare-App 定死的字段名；键 = 该 phase 用的 segments coverFrame 的字符串；值 = 与 files.cover 同一套收据键 path / bytes / sha256 / width / height / alpha / assetName / downloadUrl / status，可用 SDK PoseHubPackFile.fromJson 读）；放在 motionTrack.segments 后面，segments 本身不动",
+  "onboarding": "motionTrack.onboardingFigure：同一套收据键 + trackFrame（mhgd 未指定字段名，hark-sk 取名，App 尚未读取）"
+ },
+ "afPlans": {
+  "version": "af-plans-r1",
+  "objectKey": "pack/r2-v1/plans/af-plans-r1/af-plans.json",
+  "repoFile": "tools/airflare-r2-v34/publish/af-plans-r1/af-plans.json",
+  "pointer": "pack/channels/af-plans/dev.json（AirFlare-App posehub_catalog_updates.dart：_afChannelBase = https://media.uuugk.win/pack/channels/af-plans/，PoseHubCatalogUpdateConfig.channelBaseUri → <渠道>.json；404 时 App 退回共享指针并丢掉 plans）",
+  "pointerShape": "= 共享 pack/channels/dev.json 的新指针原样（schema 1 / pack / catalog / catalog_sha256 / catalog_bytes / min_sdk / published_at），只把 plans 换成 AF 描述 {version af-plans-r1, url …/af-plans.json, bytes, sha256, min_sdk 1.0.2}；没有新键"
+ }
+}

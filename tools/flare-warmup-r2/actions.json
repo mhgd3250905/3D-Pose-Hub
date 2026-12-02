@@ -1,0 +1,448 @@
+{
+ "format": "flare-warmup-plan@1",
+ "base": "origin/codex/flare-warmup-r1-publish 62444e3e (r2-v26 publish + warm-up r1 tooling; origin/main = db760ba4, r2-v26 branches not merged yet)",
+ "brief": "Flare 练前热身第二版 r2：3 个新热身动作（开哥 2026-11-26 14:57 确认），全部新 id，徒手、瑜伽垫，只到样片",
+ "actions": [
+  {
+   "id": "t-quadruped-straight-leg-raise",
+   "item": "练前热身第二版：四足直腿后上抬（徒手）",
+   "priority": "warmup-r2",
+   "nameZh": "四足直腿后上抬",
+   "spec": "drill-anim/specs/t-quadruped-straight-leg-raise.js",
+   "plans": "跪姿四点支撑（手在肩下、膝在髋下），一条腿伸直向后，再往后上方抬起后放下，腿全程伸直；每侧 10 次；徒手、瑜伽垫，慢速、幅度适中（抬到略高于髋的高度，腰不塌不拱）。不是弹力带版 glute-max-B、不是屈膝驴踢 h-donkey-kick、不是鸟狗式 w-bird-dog",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "camera": {
+    "dir": [
+     -0.25,
+     0.42,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee",
+     "leftShoulder"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "at": 1.95
+   },
+   "checks": {
+    "lockElbows": [
+     [
+      0,
+      8
+     ]
+    ],
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "leftShin",
+      "hub": "leftKnee",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "thighL|shinL"
+    ]
+   },
+   "preview": [
+    3,
+    58,
+    114
+   ],
+   "phases": {
+    "rest": [
+     [
+      0,
+      0.2
+     ],
+     [
+      3.8,
+      4.2
+     ],
+     [
+      7.8,
+      8
+     ]
+    ],
+    "top": [
+     [
+      1.6,
+      2.3
+     ],
+     [
+      5.6,
+      6.3
+     ]
+    ],
+    "all": [
+     [
+      0,
+      8
+     ]
+    ]
+   },
+   "standard": "tools/flare-warmup-r2/standards/t-quadruped-straight-leg-raise.md",
+   "reviewViews": "side:0,0.1,1;front:1,0.35,0;back:-1,0.3,0.25",
+   "reviewFrames": [
+    3,
+    58
+   ],
+   "reviewKeys": [
+    [
+     "kneeR",
+     "kneeR",
+     "°"
+    ],
+    [
+     "legLiftDegR",
+     "lift",
+     "°"
+    ],
+    [
+     "elbowMin",
+     "elbow",
+     "°"
+    ],
+    [
+     "handFloorMm",
+     "hand",
+     "mm"
+    ],
+    [
+     "kneeLowL",
+     "kneeL",
+     "mm"
+    ],
+    [
+     "pelvisRollDeg",
+     "roll",
+     "°"
+    ]
+   ]
+  },
+  {
+   "id": "t-standing-straddle-hands-floor",
+   "item": "练前热身第二版：站姿分腿俯身双手撑地（靠重力被动开胯，静态 2 分钟）",
+   "priority": "warmup-r2",
+   "nameZh": "站姿分腿俯身双手撑地",
+   "spec": "drill-anim/specs/t-standing-straddle-hands-floor.js",
+   "plans": "双脚大幅分开站立（脚尖朝前），膝伸直，从髋部俯身让双手掌心撑在垫上（手在肩下），靠重力下压被动开胯，静态保持 2 分钟；徒手、瑜伽垫。不是扶椅版 n-wide-fold",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "camera": {
+    "dir": [
+     0.55,
+     0.3,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftPalm",
+     "rightPalm",
+     "leftKnee",
+     "rightKnee"
+    ],
+    "pad": 0.14,
+    "k": 1,
+    "at": 4.2
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ],
+    "allowContact": []
+   },
+   "preview": [
+    9,
+    126,
+    228
+   ],
+   "phases": {
+    "inhale": [
+     [
+      0,
+      0.6
+     ],
+     [
+      7.6,
+      8
+     ]
+    ],
+    "exhale": [
+     [
+      3.8,
+      4.6
+     ]
+    ],
+    "all": [
+     [
+      0,
+      8
+     ]
+    ]
+   },
+   "standard": "tools/flare-warmup-r2/standards/t-standing-straddle-hands-floor.md",
+   "reviewViews": "front:0,0.2,1;side:1,0.15,0;oblique:0.55,0.3,1",
+   "reviewFrames": [
+    9,
+    126
+   ],
+   "reviewKeys": [
+    [
+     "kneeAngMin",
+     "knee",
+     "°"
+    ],
+    [
+     "elbowMin",
+     "elbow",
+     "°"
+    ],
+    [
+     "handFloorMm",
+     "hand",
+     "mm"
+    ],
+    [
+     "footClearMm",
+     "foot",
+     "mm"
+    ],
+    [
+     "stanceCm",
+     "stance",
+     "cm"
+    ],
+    [
+     "hipAboveAnkleMm",
+     "hipH",
+     "mm"
+    ]
+   ]
+  },
+  {
+   "id": "t-reverse-plank-hold",
+   "item": "练前热身第二版：直腿后撑静态（反向平板，保持 30 秒）",
+   "priority": "warmup-r2",
+   "nameZh": "直腿后撑静态（反向平板）",
+   "spec": "drill-anim/specs/t-reverse-plank-hold.js",
+   "plans": "坐地，双手撑在身后（掌心贴垫、手指朝脚）、双腿伸直，抬臀让肩—髋—脚跟成一直线并保持 30 秒；徒手、瑜伽垫。不是反复抬落髋的 erectors-A",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "camera": {
+    "dir": [
+     -0.62,
+     0.12,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftShoulder",
+     "rightShoulder",
+     "leftAnkle"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "at": 2.0
+   },
+   "checks": {
+    "lockElbows": [
+     [
+      0,
+      8
+     ]
+    ],
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ],
+    "allowContact": []
+   },
+   "preview": [
+    6,
+    120,
+    234
+   ],
+   "phases": {
+    "all": [
+     [
+      0,
+      8
+     ]
+    ]
+   },
+   "standard": "tools/flare-warmup-r2/standards/t-reverse-plank-hold.md",
+   "reviewViews": "side:0,0.1,1;oblique:-0.62,0.3,1;top:0,1,0.001:-1,0,0",
+   "reviewFrames": [
+    6,
+    120
+   ],
+   "reviewKeys": [
+    [
+     "elbowMin",
+     "elbow",
+     "°"
+    ],
+    [
+     "kneeAngMin",
+     "knee",
+     "°"
+    ],
+    [
+     "bodyLineDeg",
+     "line",
+     "°"
+    ],
+    [
+     "hipOffsetMm",
+     "hipOff",
+     "mm"
+    ],
+    [
+     "handFloorMm",
+     "hand",
+     "mm"
+    ],
+    [
+     "heelFloorMm",
+     "heel",
+     "mm"
+    ]
+   ]
+  }
+ ],
+ "deferred": []
+}

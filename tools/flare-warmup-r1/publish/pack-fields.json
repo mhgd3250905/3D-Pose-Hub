@@ -1,0 +1,84 @@
+{
+ "format": "flare-warmup-pack-fields@1",
+ "status": "draft-ai-needs-user-review",
+ "note": "Flare 练前热身 r1 的 5 个新动作进 pack 需要、而文字稿（catalog/production/flare-warmup-r1/text）里没有的目录字段，照 r2-v22（tools/flare2-moves-r3/publish/pack-fields.json）的做法填：muscleGroups 取文字稿 tags.activeMuscles（+ 同类已有动作的写法）换成目录词表：三个跪撑手腕动作 forearms（同 t-kneeling-wrist-pushup / t-kneeling-wrist-flexor-stretch）；90/90 换髋 glute-max（同 s-9090）；90/90 后腿抬膝 hip-abductors + glute-max（同 h-9090-liftoff）。position：三个跪撑手腕动作 quadruped（四点支撑，同 t-kneeling-wrist-flexor-stretch、h-catcow-quad；文字稿 tags.position 写的 kneeling 只留在 poseHubText），两个 90/90 seated。category 同文字稿 mobility。equipment 同文字稿 [mat]。contraindications 取文字稿 cautions 写到且目录词表有的部位。alternative 一律 null（换髋双脚不动版与 s-9090 是同一动作，不是退阶）。doseRange 不在这里：直接用文字稿 doseRange（开哥定稿剂量 defaultDose 落在范围内；r2-v22 是单点，本次文字稿本来就写了范围）。scenes 不在这里：build 按器械与体位推导。apps 一律 []（Flare 不读目录 apps/tags，用 flare_action_scope.dart 白名单 + flare-plans.json），tags [\"thomas\",\"flare2:warmup-r1\"]。",
+ "apps": [],
+ "tags": [
+  "thomas",
+  "flare2:warmup-r1"
+ ],
+ "actions": {
+  "t-quadruped-wrist-shift": {
+   "muscleGroups": [
+    "forearms"
+   ],
+   "equipment": [
+    "mat"
+   ],
+   "category": "mobility",
+   "position": "quadruped",
+   "contraindications": [
+    "手腕"
+   ],
+   "alternative": null
+  },
+  "t-quadruped-wrist-circle": {
+   "muscleGroups": [
+    "forearms"
+   ],
+   "equipment": [
+    "mat"
+   ],
+   "category": "mobility",
+   "position": "quadruped",
+   "contraindications": [
+    "手腕"
+   ],
+   "alternative": null
+  },
+  "t-quadruped-backhand-press": {
+   "muscleGroups": [
+    "forearms"
+   ],
+   "equipment": [
+    "mat"
+   ],
+   "category": "mobility",
+   "position": "quadruped",
+   "contraindications": [
+    "手腕"
+   ],
+   "alternative": null
+  },
+  "t-9090-back-knee-lift": {
+   "muscleGroups": [
+    "hip-abductors",
+    "glute-max"
+   ],
+   "equipment": [
+    "mat"
+   ],
+   "category": "mobility",
+   "position": "seated",
+   "contraindications": [
+    "膝",
+    "髋"
+   ],
+   "alternative": null
+  },
+  "t-9090-hip-switch-planted": {
+   "muscleGroups": [
+    "glute-max"
+   ],
+   "equipment": [
+    "mat"
+   ],
+   "category": "mobility",
+   "position": "seated",
+   "contraindications": [
+    "膝"
+   ],
+   "alternative": null
+  }
+ }
+}

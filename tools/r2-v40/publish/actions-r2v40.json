@@ -1,0 +1,2050 @@
+{
+ "pack": "r2-v40",
+ "previousPack": "r2-v39",
+ "handoff": {
+  "branch": "codex/r2-v39-visual-audit",
+  "commit": "c88477c24e45d3e23b191005fe3a6c4a1ca82616",
+  "dir": "docs/reviews/r2-v39-hark-handoff/"
+ },
+ "authority": "开哥本人 2026-11-30 15:45 主聊天「同意 我授权了」：视觉审核通过的动作修复发 r2-v40，只切 dev 与 af-plans/dev；beta / stable 不动（仍 r2-v32）。合并、tag 仍先问。",
+ "candidatesRoot": "F:\\动作产物\\r2-v40-candidates",
+ "listings": [
+  {
+   "path": "manifest.json",
+   "sha256": "c02b36ef976d8979b9d82926ff9b4ae47aa33aaa8a190c391f0759c7e2b91cff",
+   "what": "首批批次清单（first-render-review.md）"
+  },
+  {
+   "path": "batch2/SHA256SUMS.txt",
+   "sha256": "6601b34103fb7a270663187e82e5c8ffbbba7cda2a521fca21cdf1ac4d7511d4",
+   "what": "第二批校验表 85 项（second-render-review.md）"
+  }
+ ],
+ "optionalListingShas": {
+  "1f3fa3ca3a8ce09bf3d9ab3f36d9a8c57d5af3765945182112191059801c230b": "过头臂屈伸单项重渲清单（first-render-review.md）"
+ },
+ "excluded": {
+  "t-straddle-planche": "撤回：沿用 r2-v19 发布整片与旧机位（final-review-summary「保留现行」）",
+  "o-stand-lunge": "保留现行机位",
+  "t-floor-tuck-hold": "保留现行机位和 f123",
+  "rotator-cuff-A": "保留现行机位（P2）",
+  "h-band-hip-extension": "未列入通过名单",
+  "breaking-airflare": "AF，本批不动"
+ },
+ "actions": [
+  {
+   "id": "h-kneeling-pushup",
+   "index": 102,
+   "kind": "motion",
+   "batch": "batch1",
+   "reviewCommit": "ca6ac0cf4223d192a10ba95dbb95d53f1b406fa3",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/visual-audit-candidates/h-kneeling-pushup-visual-r1.json",
+    "sha256": "dece1c6565a4f066453c47cbb69679bbcaf7a6746ea42b68ffaa0a731e46fda3"
+   },
+   "evidence": [],
+   "mode": "render-video",
+   "changes": [
+    "files.video",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video"
+   ],
+   "stillsKept": "渲染机 B 步 scan（2026-11-30）：batch1 里新封面 / 缩略图与 r2-v39 现行对象逐字节相同，只换成片；files.cover / thumbnail 沿用 r2-v39 现行描述符（rhythm.coverFrame 不变）",
+   "old": {
+    "video": {
+     "path": "media/h-kneeling-pushup/r2-v18/h-kneeling-pushup.rgb-alpha.mp4",
+     "bytes": 152607,
+     "sha256": "1129fa0aa2158ad25e708b0a0292b80b3e6c5c48110d3ef26998120791f50a15"
+    },
+    "cover": {
+     "path": "media/h-kneeling-pushup/r2-v18/h-kneeling-pushup.cover.alpha.webp",
+     "bytes": 14516,
+     "sha256": "9cd1f217a85077a0839264111ebb67c3f73b24bb84f2b383465346b9db72f8a1"
+    },
+    "thumbnail": {
+     "path": "media/h-kneeling-pushup/r2-v18/h-kneeling-pushup.thumbnail.alpha.webp",
+     "bytes": 3614,
+     "sha256": "1f197a7e1cc4da4b2d6f38b113ab64da0945898940b60738f383cc2a3b578ac2"
+    }
+   },
+   "oldCoverFrame": null,
+   "summary": "俯卧撑顶端双肘由约 135° 到 174°，跪撑和低位屈肘沿用原动作。"
+  },
+  {
+   "id": "n-leg-circles",
+   "index": 167,
+   "kind": "motion",
+   "batch": "batch1",
+   "reviewCommit": "ca6ac0cf4223d192a10ba95dbb95d53f1b406fa3",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/visual-audit-candidates/n-leg-circles-va1.json",
+    "sha256": "64d55adce31ef78ec36298b532e6f7f426550d98a532a02dde4d25397fa9e8b9"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/n-leg-circles/r2-v23/n-leg-circles.rgb-alpha.mp4",
+     "bytes": 157456,
+     "sha256": "38e188d3c9daa7d7ba6a498459402b5e7954aff086372b9ab70c8e66a9e4a292"
+    },
+    "cover": {
+     "path": "media/n-leg-circles/r2-v23/n-leg-circles.cover.alpha.webp",
+     "bytes": 17058,
+     "sha256": "9cacaf48e1e678aaba24a0c7769ad13168bfb2149f06958cc1dc9d2e35c77c55"
+    },
+    "thumbnail": {
+     "path": "media/n-leg-circles/r2-v23/n-leg-circles.thumbnail.alpha.webp",
+     "bytes": 4236,
+     "sha256": "40f8762a5c2928e47f2422b8efbe12adc15b84c13c863dd897cd1ee3acb6ffc9"
+    }
+   },
+   "oldCoverFrame": 189,
+   "summary": "按新版髋位与腿长校正工作右腿的圆周脚踝目标，画圈保持直膝。"
+  },
+  {
+   "id": "w-bird-dog",
+   "index": 241,
+   "kind": "motion",
+   "batch": "batch1",
+   "reviewCommit": "80be3d6cd52b69fb323b53613d1b96b048eda72d",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/visual-audit-candidates/w-bird-dog-va1.json",
+    "sha256": "c3ecac20b3eea5ea750f722599fc51043060e8d4620372ded8f15f2140e0410e"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/w-bird-dog/r2-v23/w-bird-dog.rgb-alpha.mp4",
+     "bytes": 146048,
+     "sha256": "81506949367906635d4c711c851c90e1912b0b3bdcdaae312824802a54844990"
+    },
+    "cover": {
+     "path": "media/w-bird-dog/r2-v23/w-bird-dog.cover.alpha.webp",
+     "bytes": 16206,
+     "sha256": "193513204c5e71e29e3406362f9c668b409ad00626b08e3057801e21e6238d41"
+    },
+    "thumbnail": {
+     "path": "media/w-bird-dog/r2-v23/w-bird-dog.thumbnail.alpha.webp",
+     "bytes": 4192,
+     "sha256": "21299f981ab51e876088d7aaed8ad643b8c18982a353dccbe141b83ef956668a"
+    }
+   },
+   "oldCoverFrame": null,
+   "summary": "在对侧手脚伸远的保持相位补足右腿伸展，保留支撑相位。"
+  },
+  {
+   "id": "n-straddle-fold",
+   "index": 176,
+   "kind": "motion",
+   "batch": "batch1",
+   "reviewCommit": "80be3d6cd52b69fb323b53613d1b96b048eda72d",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/visual-audit-candidates/n-straddle-fold-va1.json",
+    "sha256": "c9dcda67c7f022a9d5a7c5e9cac7310f6d8be0877bb2a36122fc332f97d96001"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/n-straddle-fold/r2-v23/n-straddle-fold.rgb-alpha.mp4",
+     "bytes": 79496,
+     "sha256": "14967eef0c560a7ac42ab550378a6d20d9ea1b20446247deda1057295b017b78"
+    },
+    "cover": {
+     "path": "media/n-straddle-fold/r2-v23/n-straddle-fold.cover.alpha.webp",
+     "bytes": 14652,
+     "sha256": "a93ea7a7237318c0cd43734f0993deb1cc43a1cd60d293d0d9fcb52b3465ba0b"
+    },
+    "thumbnail": {
+     "path": "media/n-straddle-fold/r2-v23/n-straddle-fold.thumbnail.alpha.webp",
+     "bytes": 3788,
+     "sha256": "724109c0b2d891a6cc5d0dc80e53a6cc200b9d3237b836f8cfe07e07aad0d2ef"
+    }
+   },
+   "oldCoverFrame": null,
+   "summary": "沿垫面延长两只脚的脚踝目标，双膝伸直，保留鞋跟高度和撑砖手位。"
+  },
+  {
+   "id": "o-chair-knee-extension",
+   "index": 180,
+   "kind": "motion",
+   "batch": "batch1",
+   "reviewCommit": "80be3d6cd52b69fb323b53613d1b96b048eda72d",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/visual-audit-candidates/o-chair-knee-extension-va1.json",
+    "sha256": "50cdd2608f2e3d3ad33e4dfcdbdb4f4870d8c48a3746b4d0a79a5cccef248ce0"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/o-chair-knee-extension/r2-v24/o-chair-knee-extension.rgb-alpha.mp4",
+     "bytes": 126185,
+     "sha256": "c3c658e87bdc8faa9169bb793bf91a1b7aeaf78089631fe89d68d7ecb43eae9a"
+    },
+    "cover": {
+     "path": "media/o-chair-knee-extension/r2-v24/o-chair-knee-extension.cover.alpha.webp",
+     "bytes": 26598,
+     "sha256": "c2e794ec51ce4d007b2df1997d9e4a57fc58ec9c8f1a2d3fcdc263a5bafe21fe"
+    },
+    "thumbnail": {
+     "path": "media/o-chair-knee-extension/r2-v24/o-chair-knee-extension.thumbnail.alpha.webp",
+     "bytes": 7104,
+     "sha256": "3dab5a276a32db4bd9046e29678972fa448cc77b05518e060bc3119a899971c6"
+    }
+   },
+   "oldCoverFrame": 111,
+   "summary": "校正坐姿右膝伸腿的顶端目标，保留屈曲回程和椅子支撑。"
+  },
+  {
+   "id": "h-band-leg-out",
+   "index": 31,
+   "kind": "motion",
+   "batch": "batch1",
+   "reviewCommit": "80be3d6cd52b69fb323b53613d1b96b048eda72d",
+   "approvedRecipe": {
+    "path": "catalog/production/legacy-fix-r2/visual-audit-candidates/h-band-leg-out-va1.json",
+    "sha256": "4ba1414beaeed77526058cacedfb86802338288bb9c34be082bfbda417607eb8"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/h-band-leg-out/r2-v24/h-band-leg-out.rgb-alpha.mp4",
+     "bytes": 198971,
+     "sha256": "c42bf7aec8a846c6410bb9642a8731d2c65616ba3028e61e438ad10f288c76f4"
+    },
+    "cover": {
+     "path": "media/h-band-leg-out/r2-v24/h-band-leg-out.cover.alpha.webp",
+     "bytes": 24932,
+     "sha256": "3213f580ba399593cb3ab4bba069ac0d8b87d618a322b70f7fb630ecc6d2a54c"
+    },
+    "thumbnail": {
+     "path": "media/h-band-leg-out/r2-v24/h-band-leg-out.thumbnail.alpha.webp",
+     "bytes": 5636,
+     "sha256": "437e2bc655d0e6febb1ddfe8bbcfa1b3bb57196501266ea90ac97387c724be33"
+    }
+   },
+   "oldCoverFrame": 123,
+   "summary": "沿右髋到右踝的原方向延长外落目标，右腿保持伸展，保留脚和弹力带设置。"
+  },
+  {
+   "id": "abs-B",
+   "index": 1,
+   "kind": "motion",
+   "batch": "batch1",
+   "reviewCommit": "9adb77c189a54979b3e7394b63f82afa60ec8262",
+   "approvedRecipe": {
+    "path": "catalog/production/legacy-fix-r2/visual-audit-candidates/abs-B-va1.json",
+    "sha256": "cec521a38fc73ce61423dfd84b4f36195db813ae9ceca9e0d0e3aeef9bc9de08"
+   },
+   "evidence": [],
+   "mode": "render-video",
+   "changes": [
+    "files.video",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video"
+   ],
+   "stillsKept": "渲染机 B 步 scan（2026-11-30）：batch1 里新封面 / 缩略图与 r2-v39 现行对象逐字节相同，只换成片；files.cover / thumbnail 沿用 r2-v39 现行描述符（rhythm.coverFrame 不变）",
+   "old": {
+    "video": {
+     "path": "media/abs-B/r2-v24/abs-B.rgb-alpha.mp4",
+     "bytes": 139080,
+     "sha256": "b9aaa600c4adfe3cf9ace0b6ae29a974fe2ec968f344d8c644fd38c91b783a47"
+    },
+    "cover": {
+     "path": "media/abs-B/r2-v24/abs-B.cover.alpha.webp",
+     "bytes": 26672,
+     "sha256": "ddef70657af9084a19652eb33bbf1f6d18d1cfd2d59f31fa39a4460a2e95842f"
+    },
+    "thumbnail": {
+     "path": "media/abs-B/r2-v24/abs-B.thumbnail.alpha.webp",
+     "bytes": 6024,
+     "sha256": "89bafaec514a56ea2cb7cfca4a697b5582e0d2140347039b8452bebab5d950d4"
+    }
+   },
+   "oldCoverFrame": 72,
+   "summary": "单侧伸腿段右膝约 136.3° 到 177.5°。保留团身、掌撑与左腿屈曲。"
+  },
+  {
+   "id": "erectors-C",
+   "index": 14,
+   "kind": "motion",
+   "batch": "batch1",
+   "reviewCommit": "9adb77c189a54979b3e7394b63f82afa60ec8262",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/visual-audit-candidates/erectors-C-va1.json",
+    "sha256": "d1f0fb91697f5a85a0493102a6b702d140d61861803300b030b63406fa759b29"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/erectors-C/r2-v24/erectors-C.rgb-alpha.mp4",
+     "bytes": 246905,
+     "sha256": "bc49b5c048c91ff132340f6706accdf7236bc41dedbf3d3ed14d0bccc7fe50f0"
+    },
+    "cover": {
+     "path": "media/erectors-C/r2-v24/erectors-C.cover.alpha.webp",
+     "bytes": 22684,
+     "sha256": "8a883f8734d4296a9227a01298c59f00257437db0ddbb686ec1bc6b3440ca4f6"
+    },
+    "thumbnail": {
+     "path": "media/erectors-C/r2-v24/erectors-C.thumbnail.alpha.webp",
+     "bytes": 5732,
+     "sha256": "4667b420c428c761a854ee18973bd7645a9e376565ad4c7eba4533797a28201c"
+    }
+   },
+   "oldCoverFrame": 15,
+   "summary": "脚踝、踏板和滚轮沿椅架同步下移约 63.4 mm，滚轮向小腿微调。七个实渲帧双膝约 177.5°。"
+  },
+  {
+   "id": "hip-abductors-B",
+   "index": 157,
+   "kind": "motion",
+   "batch": "batch1",
+   "reviewCommit": "9adb77c189a54979b3e7394b63f82afa60ec8262",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/visual-audit-candidates/hip-abductors-B-va1.json",
+    "sha256": "4e9f0d94028458b7dc5bdb08312ed455922eb76d298b911fbfc58c16bb78bf8a"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/hip-abductors-B/r2-v23/hip-abductors-B.rgb-alpha.mp4",
+     "bytes": 279262,
+     "sha256": "4c841a3369726f2818f388502856dfe16440d997b97612b51dffa60301ee3a04"
+    },
+    "cover": {
+     "path": "media/hip-abductors-B/r2-v23/hip-abductors-B.cover.alpha.webp",
+     "bytes": 26812,
+     "sha256": "5004f15d9c34b11ae7b366136fb5c512e0f39d2e17516835df9cf03838ad785f"
+    },
+    "thumbnail": {
+     "path": "media/hip-abductors-B/r2-v23/hip-abductors-B.thumbnail.alpha.webp",
+     "bytes": 6236,
+     "sha256": "5ae069971f7b970c542fa192202f18f49707b6e41f48ddac83fd670b2ee0b0c3"
+    }
+   },
+   "oldCoverFrame": 66,
+   "summary": "按各帧实际髋踝距离纠正分腿开合过渡的屈膝，保持绑带和两鞋方向。"
+  },
+  {
+   "id": "n-half-split",
+   "index": 166,
+   "kind": "motion",
+   "batch": "batch1",
+   "reviewCommit": "9adb77c189a54979b3e7394b63f82afa60ec8262",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/visual-audit-candidates/n-half-split-va2.json",
+    "sha256": "8fb6734947759524c9b4d49e7399855c1694e9870c464a28aeebad1ce890616c"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/n-half-split/r2-v23/n-half-split.rgb-alpha.mp4",
+     "bytes": 107132,
+     "sha256": "387e79a8938e97af12f9b9bee0f6c68ad7b8c94b83b5bd8db3771c05414607cc"
+    },
+    "cover": {
+     "path": "media/n-half-split/r2-v23/n-half-split.cover.alpha.webp",
+     "bytes": 16398,
+     "sha256": "4b9dd78adc275e88ece3980d4b7071824449bed0779b7a4a33f49b5647e0cb03"
+    },
+    "thumbnail": {
+     "path": "media/n-half-split/r2-v23/n-half-split.thumbnail.alpha.webp",
+     "bytes": 4256,
+     "sha256": "ae0ddc44a6454e41c950ed77ed99445b7b0dbf063dd15565b30c2b8e2c7f18f5"
+    }
+   },
+   "oldCoverFrame": null,
+   "summary": "右鞋跟沿垫面前移 46.6 mm。f78–138 保持段右膝约 176.4°，保留支撑膝与双手。"
+  },
+  {
+   "id": "o-seated-ham",
+   "index": 184,
+   "kind": "motion",
+   "batch": "batch1",
+   "reviewCommit": "9adb77c189a54979b3e7394b63f82afa60ec8262",
+   "approvedRecipe": {
+    "path": "catalog/production/legacy-fix-r2/visual-audit-candidates/o-seated-ham-va1.json",
+    "sha256": "e761cf4fd6e3aef84ef8121a44ca9fc52fd48f9a3bd8114ec45d76ef2fb09de9"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/o-seated-ham/r2-v24/o-seated-ham.rgb-alpha.mp4",
+     "bytes": 235900,
+     "sha256": "0730af532749e2f92ccb3933269cfd5143dc5409ba23a94bb2b5b1715780b916"
+    },
+    "cover": {
+     "path": "media/o-seated-ham/r2-v24/o-seated-ham.cover.alpha.webp",
+     "bytes": 27426,
+     "sha256": "4ba272639962e153f35d5053edc3b56d71d14dc4bd6d375e99e95ee292f2652f"
+    },
+    "thumbnail": {
+     "path": "media/o-seated-ham/r2-v24/o-seated-ham.thumbnail.alpha.webp",
+     "bytes": 6902,
+     "sha256": "932cfb7785709879a48891b54f7a8ca2e551eafbeeaf90aaba278ed6672b022e"
+    }
+   },
+   "oldCoverFrame": 114,
+   "summary": "前伸右鞋跟在原高度向前延长，拉伸保持约 170–172°，左腿、座位和手位保持。"
+  },
+  {
+   "id": "quadriceps-C",
+   "index": 210,
+   "kind": "motion",
+   "batch": "batch1",
+   "reviewCommit": "9adb77c189a54979b3e7394b63f82afa60ec8262",
+   "approvedRecipe": {
+    "path": "catalog/production/legacy-fix-r2/visual-audit-candidates/quadriceps-C-va1.json",
+    "sha256": "f2267bbad353d0ce8dfef83c9743c670f01ad93207dd4557231fb3b49706659e"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/quadriceps-C/r2-v24/quadriceps-C.rgb-alpha.mp4",
+     "bytes": 127545,
+     "sha256": "2136224b13462d0d902d2bc6037c4668ae18df02edd6ee3213787d50c0b9ac06"
+    },
+    "cover": {
+     "path": "media/quadriceps-C/r2-v24/quadriceps-C.cover.alpha.webp",
+     "bytes": 25216,
+     "sha256": "ab8c01666af61219467b9b43b09e6c8e1886b03de2beedad8fdb1778ab9125af"
+    },
+    "thumbnail": {
+     "path": "media/quadriceps-C/r2-v24/quadriceps-C.thumbnail.alpha.webp",
+     "bytes": 6866,
+     "sha256": "7aa9a7f87c7ab7be75873485000a787df530c9c2ee035d4f86fcf9b9a277bab9"
+    }
+   },
+   "oldCoverFrame": 78,
+   "summary": "按新版腿长重建绕支撑膝轴的脚踝弧线，滚轮随原逻辑移动。顶端约 177.7°，回程底部保留约 92° 屈膝。"
+  },
+  {
+   "id": "h-wall-straddle",
+   "index": 151,
+   "kind": "motion",
+   "batch": "batch1",
+   "reviewCommit": "9adb77c189a54979b3e7394b63f82afa60ec8262",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/visual-audit-candidates/h-wall-straddle-va1.json",
+    "sha256": "f5d03d2ab126c4c809c466e8e3aeb97636cad4b9c5116dabda6b36d68cef06fa"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/h-wall-straddle/r2-v23/h-wall-straddle.rgb-alpha.mp4",
+     "bytes": 88201,
+     "sha256": "97837d0ef47b8aede324275f4c663afae567ed13d30e2ce1d63eaf18ba8fe650"
+    },
+    "cover": {
+     "path": "media/h-wall-straddle/r2-v23/h-wall-straddle.cover.alpha.webp",
+     "bytes": 19782,
+     "sha256": "1860b854f5cc4df272f5c5bf00859834b29f955ddbed11428765e831ebc2e360"
+    },
+    "thumbnail": {
+     "path": "media/h-wall-straddle/r2-v23/h-wall-straddle.thumbnail.alpha.webp",
+     "bytes": 4890,
+     "sha256": "0802381c600e0ef68f1e34bfd27a76d80cc792dace4764f8e5a5d36061fec06c"
+    }
+   },
+   "oldCoverFrame": 135,
+   "summary": "脚踝沿墙面向外延长，保持垂直墙面的深度与鞋朝向。240 帧双膝约 174.3°。"
+  },
+  {
+   "id": "h-chair-sit-to-stand",
+   "index": 58,
+   "kind": "motion",
+   "batch": "batch1",
+   "reviewCommit": "9adb77c189a54979b3e7394b63f82afa60ec8262",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/visual-audit-candidates/h-chair-sit-to-stand-va1.json",
+    "sha256": "dfec39aacecd70347f927ca24c4a3fa631e7d5d8960669f146a68aa1d1d475ff"
+   },
+   "evidence": [],
+   "mode": "render-video",
+   "changes": [
+    "files.video",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video"
+   ],
+   "stillsKept": "渲染机 B 步 scan（2026-11-30）：batch1 里新封面 / 缩略图与 r2-v39 现行对象逐字节相同，只换成片；files.cover / thumbnail 沿用 r2-v39 现行描述符（rhythm.coverFrame 不变）",
+   "old": {
+    "video": {
+     "path": "media/h-chair-sit-to-stand/r2-v24/h-chair-sit-to-stand.rgb-alpha.mp4",
+     "bytes": 322259,
+     "sha256": "2612975635f6e092858c4bac6826b5c0dffefc0247b3ad9782e922d65422887f"
+    },
+    "cover": {
+     "path": "media/h-chair-sit-to-stand/r2-v24/h-chair-sit-to-stand.cover.alpha.webp",
+     "bytes": 23894,
+     "sha256": "55aac4920750c9bbe862be11495b513fd37d2ad25a744aa1690d103bb501997f"
+    },
+    "thumbnail": {
+     "path": "media/h-chair-sit-to-stand/r2-v24/h-chair-sit-to-stand.thumbnail.alpha.webp",
+     "bytes": 6048,
+     "sha256": "7b4c0331d68d125bf75979dc368687e87d366dcd4bea692047c487fb3f0cb73d"
+    }
+   },
+   "oldCoverFrame": 99,
+   "summary": "站起顶端骨盆抬高 70.7 mm。f99–129 双膝约 174.3°，f99 和 f129 的实渲对照可辨站直。坐下与双脚支撑保持。"
+  },
+  {
+   "id": "h-knee-wall-dorsiflexion-native",
+   "index": 100,
+   "kind": "prop+camera(wall-rim-off rerender)",
+   "batch": "batch2-rerender",
+   "reviewCommit": "c88477c24e45d3e23b191005fe3a6c4a1ca82616",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/visual-audit-candidates/h-knee-wall-dorsiflexion-native-wall-rim-off-va1.json",
+    "sha256": "de04eb852286e93427a234a98eb74751c16d54de057e76b7a942a352afdf136f"
+   },
+   "evidence": [
+    {
+     "role": "motion-va1",
+     "path": "catalog/production/remaining219-r1/visual-audit-candidates/h-knee-wall-dorsiflexion-native-va1.json",
+     "sha256": "5538ccf701947f2e3f9538d3e3e01ffb49b3a481db4eb1f39c246b6ef5a60abb"
+    },
+    {
+     "role": "camera-va2",
+     "path": "catalog/production/remaining219-r1/visual-audit-candidates/h-knee-wall-dorsiflexion-native-camera-va2.json",
+     "sha256": "cf928f6c56b003ec3bc994ef97841987a9cd8a26664dd09516e7286f01277385"
+    }
+   ],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "pin": {
+    "dir": "batch2-rerender/h-knee-wall-dorsiflexion-native-wall-no-rim",
+    "coverFrameRendered": 113,
+    "files": {
+     "video": {
+      "bytes": 128852,
+      "sha256": "1636ab6bcb288d5a02d5a60954dc50546520ac81a3fd92c222c77e5608fe9d91"
+     },
+     "cover": {
+      "bytes": 14990,
+      "sha256": "e77da4567f0063711acf8583df771436fe1d9ce44affe97280dc0cbf2f762131"
+     },
+     "thumbnail": {
+      "bytes": 4044,
+      "sha256": "1a951d79a77881851d969cad0d119033bad45673beb71e9ed84ef7a9ff96fac2"
+     }
+    },
+    "source": "渲染机器人2号飞书交付（2026-11-30 15:51 前），来源 c88477c2"
+   },
+   "old": {
+    "video": {
+     "path": "media/h-knee-wall-dorsiflexion-native/r2-v18/h-knee-wall-dorsiflexion-native.rgb-alpha.mp4",
+     "bytes": 119232,
+     "sha256": "fbae2d7900f740d4c353c4a0bf2ab2a43886eacc31ff176d57783d65d242048b"
+    },
+    "cover": {
+     "path": "media/h-knee-wall-dorsiflexion-native/r2-v18/h-knee-wall-dorsiflexion-native.cover.alpha.webp",
+     "bytes": 15522,
+     "sha256": "53dcb811c9ed13c73cd3ad3a7f9285b50e86e72f052f5e9785582f8acb26a5fa"
+    },
+    "thumbnail": {
+     "path": "media/h-knee-wall-dorsiflexion-native/r2-v18/h-knee-wall-dorsiflexion-native.thumbnail.alpha.webp",
+     "bytes": 4122,
+     "sha256": "7b17873227d817b1b7a01c9231489a8c085929e9a545d32ea4debf0175080452"
+    }
+   },
+   "oldCoverFrame": 113,
+   "summary": "侧视和墙前移 55.56 mm 已批准。关闭墙板边光的同帧样片已核对，整片待复核。"
+  },
+  {
+   "id": "erectors-A",
+   "index": 12,
+   "kind": "motion(head-neck)",
+   "batch": "batch1",
+   "reviewCommit": "1adf2a4bf16fc6938833fe0625fb3038a9d796a0",
+   "approvedRecipe": {
+    "path": "docs/reviews/r2-v39-hark-handoff/erectors-A-neutral/erectors-A-neutral-candidate.json",
+    "sha256": "725e338c45e22b5746cc76ca649cb8d200281c6fcd9888e1fe564cb406c98b0e"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/erectors-A/r2-v18/erectors-A.rgb-alpha.mp4",
+     "bytes": 143947,
+     "sha256": "6a39fca7014ce858aae059017fd125ab6dfb0527cde434d46d8190a0ec4a0931"
+    },
+    "cover": {
+     "path": "media/erectors-A/r2-v18/erectors-A.cover.alpha.webp",
+     "bytes": 17352,
+     "sha256": "2be5ef8d51bb8a313bbf8b376772f3e4ab2c7c8be0573eba0af9a89d5e4d44bf"
+    },
+    "thumbnail": {
+     "path": "media/erectors-A/r2-v18/erectors-A.thumbnail.alpha.webp",
+     "bytes": 4522,
+     "sha256": "d6d0cf724384db01dc4b759ffcc8be5a104a21d1ba084ab5b37dd924edb952db"
+    }
+   },
+   "oldCoverFrame": 78,
+   "summary": "f0、f78、f180 同机位复核。全 240 帧颈线与躯干约差 0.4°，头颈之外的骨骼姿态与根位置逐帧匹配原轨。"
+  },
+  {
+   "id": "h-good-morning",
+   "index": 93,
+   "kind": "motion",
+   "batch": "batch1",
+   "reviewCommit": "d943238cd7badecb40cded6b3ed191c0c2c1875e",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/visual-audit-candidates/h-good-morning-va2.json",
+    "sha256": "3a0359fbf0bc0539b2dc05b7c7b61080423415e12ae93d85e745c992f979c82b"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/h-good-morning/r2-v24/h-good-morning.rgb-alpha.mp4",
+     "bytes": 259921,
+     "sha256": "e76f30af8293d7e63cc075de98035c299eded1103a0f35c993001f2c63b52cd0"
+    },
+    "cover": {
+     "path": "media/h-good-morning/r2-v24/h-good-morning.cover.alpha.webp",
+     "bytes": 12740,
+     "sha256": "b4376c4513eda3b12ce26f88427c60bcb69e31b53527933432ca1b4de34b2fe0"
+    },
+    "thumbnail": {
+     "path": "media/h-good-morning/r2-v24/h-good-morning.thumbnail.alpha.webp",
+     "bytes": 3296,
+     "sha256": "1e3d6d9412e653f035d39a6ae191649cea44ea2991be27b6bdc70485bcc162e3"
+    }
+   },
+   "oldCoverFrame": 69,
+   "summary": "手指扶耳后、肘尖侧开，10 个实渲取样均未检出手臂与头部穿插。"
+  },
+  {
+   "id": "h-band-face-pull",
+   "index": 28,
+   "kind": "motion",
+   "batch": "batch1",
+   "reviewCommit": "e45133c7b6fe822893b77b4b359e80127ce58831",
+   "approvedRecipe": {
+    "path": "catalog/production/legacy-fix-r2/visual-audit-candidates/h-band-face-pull-va3.json",
+    "sha256": "2788c1f43f510ad222fb6b25a1e9635c02724edfdea944c2a1e939f231b59ace"
+   },
+   "evidence": [],
+   "mode": "render-video",
+   "changes": [
+    "files.video",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video"
+   ],
+   "stillsKept": "渲染机 B 步 scan（2026-11-30）：batch1 里新封面 / 缩略图与 r2-v39 现行对象逐字节相同，只换成片；files.cover / thumbnail 沿用 r2-v39 现行描述符（rhythm.coverFrame 不变）",
+   "old": {
+    "video": {
+     "path": "media/h-band-face-pull/r2-v24/h-band-face-pull.rgb-alpha.mp4",
+     "bytes": 249150,
+     "sha256": "09f03c6cb3e9518236ba64ff7d63682117bdce0ecb58c1f49f35e86c6ae81ccd"
+    },
+    "cover": {
+     "path": "media/h-band-face-pull/r2-v24/h-band-face-pull.cover.alpha.webp",
+     "bytes": 21724,
+     "sha256": "69338e1b6b7d3aa9f64336a413323ab3e5ae5970d316bcb4f800207484e8a62d"
+    },
+    "thumbnail": {
+     "path": "media/h-band-face-pull/r2-v24/h-band-face-pull.thumbnail.alpha.webp",
+     "bytes": 5142,
+     "sha256": "6cdb946d1e53628ff7a639f0e047682bacace18cd43fc6f08917b423d8a6653f"
+    }
+   },
+   "oldCoverFrame": 180,
+   "summary": "8 秒两轮。每轮回程 1.20 秒，伸直停 0.67 秒。V5 腕部回程峰值 13.23 mm/帧，低于现行 17.31 mm/帧。"
+  },
+  {
+   "id": "s-pigeon",
+   "index": 220,
+   "kind": "motion+camera",
+   "batch": "batch1",
+   "reviewCommit": "e45133c7b6fe822893b77b4b359e80127ce58831",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/visual-audit-candidates/s-pigeon-rear-knee-va3.json",
+    "sha256": "49b9eb4b36977b64a17387d6bacfcdb071feefaf91ea92cd08840d0e48dd1972"
+   },
+   "evidence": [
+    {
+     "role": "camera",
+     "path": "catalog/production/remaining219-r1/visual-audit-candidates/s-pigeon-camera-va2.json",
+     "sha256": "00ae4fbb92e2ce29d0b5ab2bda41116f2c2484f4d1a1722438973cdabc2e7999"
+    }
+   ],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/s-pigeon/r2-v23/s-pigeon.rgb-alpha.mp4",
+     "bytes": 87907,
+     "sha256": "460b648caa9a1af72b9bb03d8aadbfd1b8c97e17f4dd19b8892e82f0b1dce357"
+    },
+    "cover": {
+     "path": "media/s-pigeon/r2-v23/s-pigeon.cover.alpha.webp",
+     "bytes": 15374,
+     "sha256": "e1d5d0a373f8a133951e2157afcfcd5404f61b1ed13bc6555847a5165acda47e"
+    },
+    "thumbnail": {
+     "path": "media/s-pigeon/r2-v23/s-pigeon.thumbnail.alpha.webp",
+     "bytes": 4036,
+     "sha256": "2e541975e0bab4d7a81e6c89dd38b59ab5e8e2316873419ecd06a9e941aa7808"
+    }
+   },
+   "oldCoverFrame": null,
+   "summary": "采用 VA3 动作与确认过的 32.6° 低前斜取景。"
+  },
+  {
+   "id": "o-seated-twist",
+   "index": 187,
+   "kind": "camera",
+   "batch": "batch1",
+   "reviewCommit": "ab8215e8ee63256903d44664d7f15be702f67f58",
+   "approvedRecipe": {
+    "path": "catalog/production/legacy-fix-r1/visual-audit-candidates/o-seated-twist-camera-va1.json",
+    "sha256": "034ab6adfeb708dd5d96718ba154740528d0b9b27dd747e74abbb8ffcdcb8275"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/o-seated-twist/r2-v23/o-seated-twist.rgb-alpha.mp4",
+     "bytes": 165910,
+     "sha256": "02b091cfecdf41f7dc891d7c014756063b253f0f46a7b8b7de87462b588d64b1"
+    },
+    "cover": {
+     "path": "media/o-seated-twist/r2-v23/o-seated-twist.cover.alpha.webp",
+     "bytes": 22166,
+     "sha256": "f614d2ddadfe53b52f96d473a9ca5664f51b0f0fdf9621488bc1710a5b3e1450"
+    },
+    "thumbnail": {
+     "path": "media/o-seated-twist/r2-v23/o-seated-twist.thumbnail.alpha.webp",
+     "bytes": 5328,
+     "sha256": "7a25f5ab3a45149fdc0983bd0419570295687fa93e1c2821ebb49731201cbc54"
+    }
+   },
+   "oldCoverFrame": 114,
+   "summary": "镜头。对侧机位，双肩和转体方向更清楚。"
+  },
+  {
+   "id": "t-forearm-side-plank",
+   "index": 278,
+   "kind": "camera",
+   "batch": "batch1",
+   "reviewCommit": "ab8215e8ee63256903d44664d7f15be702f67f58",
+   "approvedRecipe": {
+    "path": "catalog/production/flare2-moves-r3/visual-audit-candidates/t-forearm-side-plank-camera-va1.json",
+    "sha256": "23dbdc40fbffb042afde945c0390a29404eed86f82197855fd4e6311a1f41fa9"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/t-forearm-side-plank/r2-v22/t-forearm-side-plank.rgb-alpha.mp4",
+     "bytes": 31958,
+     "sha256": "98684e43e26401810535a7452b4d01946886b3fa99177943eb17620b73baec24"
+    },
+    "cover": {
+     "path": "media/t-forearm-side-plank/r2-v22/t-forearm-side-plank.cover.alpha.webp",
+     "bytes": 17602,
+     "sha256": "d1e5c3a427128118a713af48111ae2c9d16b30bb9e41d2f1456a5095d712aaa3"
+    },
+    "thumbnail": {
+     "path": "media/t-forearm-side-plank/r2-v22/t-forearm-side-plank.thumbnail.alpha.webp",
+     "bytes": 4820,
+     "sha256": "950089a9e39e32b22529f4efcac708fc384b8e621b4074ee4a5551422285cc7c"
+    }
+   },
+   "oldCoverFrame": 180,
+   "summary": "镜头。主对照 f65，人物最长边 67.1%。"
+  },
+  {
+   "id": "t-9090-back-knee-lift",
+   "index": 288,
+   "kind": "camera",
+   "batch": "batch1",
+   "reviewCommit": "1adf2a4bf16fc6938833fe0625fb3038a9d796a0",
+   "approvedRecipe": {
+    "path": "docs/reviews/r2-v39-hark-handoff/camera-final-7/t-9090-back-knee-lift/recipe.json",
+    "sha256": "26fd9a99f2c3679fa306d190044244110ccb495b7096018c995674e2164151ab"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/t-9090-back-knee-lift/r2-v26/t-9090-back-knee-lift.rgb-alpha.mp4",
+     "bytes": 44897,
+     "sha256": "1851213d5fa3541a1ced4ab6618a07bd685fe4cefdde707ee6d70144e0157a33"
+    },
+    "cover": {
+     "path": "media/t-9090-back-knee-lift/r2-v26/t-9090-back-knee-lift.cover.alpha.webp",
+     "bytes": 16254,
+     "sha256": "93f36f10e5300154c8e29263099ca858e5718efe7ed3cf5a8b31876b544efd1d"
+    },
+    "thumbnail": {
+     "path": "media/t-9090-back-knee-lift/r2-v26/t-9090-back-knee-lift.thumbnail.alpha.webp",
+     "bytes": 4256,
+     "sha256": "e553b8a1fb60e64be6fc9f3d81eee2b38e2ee0729a9e60eb93922d543011f25a"
+    }
+   },
+   "oldCoverFrame": 174,
+   "reviewCommitNote": "清单写的本地提交 7d9c7e29 不在远端；用把该配方放进交接目录的 1adf2a4b（配方 SHA 已核）",
+   "summary": "镜头。主对照 f65，人物最长边 64.8%。"
+  },
+  {
+   "id": "t-straddle-active-lift",
+   "index": 256,
+   "kind": "camera",
+   "batch": "batch1",
+   "reviewCommit": "ab8215e8ee63256903d44664d7f15be702f67f58",
+   "approvedRecipe": {
+    "path": "catalog/production/thomas-supplement-r1/visual-audit-candidates/t-straddle-active-lift-camera-va1.json",
+    "sha256": "ae30145d24d7deacf8dee1609b9b3d87f61635fb28f025dcd69cbe7b80280655"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/t-straddle-active-lift/r2-v24/t-straddle-active-lift.rgb-alpha.mp4",
+     "bytes": 42334,
+     "sha256": "f4afa0d00a34bf692b39ff71809540985892303ce6a8b6c6282f862a52839e9a"
+    },
+    "cover": {
+     "path": "media/t-straddle-active-lift/r2-v24/t-straddle-active-lift.cover.alpha.webp",
+     "bytes": 13384,
+     "sha256": "1de38f1c9fd5773ae2b7c98c7d2d3bafe2b65bebda6b9592122d3b82d70b0d10"
+    },
+    "thumbnail": {
+     "path": "media/t-straddle-active-lift/r2-v24/t-straddle-active-lift.thumbnail.alpha.webp",
+     "bytes": 3542,
+     "sha256": "788a03c713e23c2c669cceb11e7259a0cbd9c48ada812d2de3d908fa70be940a"
+    }
+   },
+   "oldCoverFrame": 152,
+   "summary": "镜头。主对照 f65，人物最长边 54.4%。"
+  },
+  {
+   "id": "h-db-overhead-triceps-extension",
+   "index": 75,
+   "kind": "camera+motion(arm 10°)",
+   "batch": "batch1",
+   "reviewCommit": "4db695c65225f9ed85ed33f5b971fe064cb37a81",
+   "approvedRecipe": {
+    "path": "catalog/production/legacy-fix-r2/visual-audit-candidates/h-db-overhead-triceps-extension-head-clearance-va1.json",
+    "sha256": "78fcce2448a170ab3e410b6e1fcfe7e5eac442a67ad9869c7a18716cd1281504"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "pin": {
+    "files": {
+     "video": {
+      "sha256": "ec17c34a7ca67e27a0939a4b81f02f04e44c8e04c2059100cfdf72c9d4ca927b"
+     }
+    },
+    "sameDirAsVideo": true,
+    "source": "first-render-review.md：单项重渲视频 SHA-256（重渲清单 1f3fa3ca…）"
+   },
+   "old": {
+    "video": {
+     "path": "media/h-db-overhead-triceps-extension/r2-v24/h-db-overhead-triceps-extension.rgb-alpha.mp4",
+     "bytes": 68123,
+     "sha256": "ff80bd29a61aea6085d83eb2ad8023e39488e2d0d1ace5c1ab65205b9a42dac9"
+    },
+    "cover": {
+     "path": "media/h-db-overhead-triceps-extension/r2-v24/h-db-overhead-triceps-extension.cover.alpha.webp",
+     "bytes": 15070,
+     "sha256": "76d0cf2de18a15c091ca6e5384ab00856f5466ee0adcb9577408a733f30893a3"
+    },
+    "thumbnail": {
+     "path": "media/h-db-overhead-triceps-extension/r2-v24/h-db-overhead-triceps-extension.thumbnail.alpha.webp",
+     "bytes": 3936,
+     "sha256": "14a90bfe509cd5fb0ccb70d284c721d64698c50c45c684986d9b68bd292ad23a"
+    }
+   },
+   "oldCoverFrame": 75,
+   "summary": "后侧机位和右臂外移 10° 方案通过。240 帧相交 0 帧，最小间距 11.62 mm，重渲整片已获认可。"
+  },
+  {
+   "id": "adductors-C",
+   "index": 5,
+   "kind": "motion",
+   "batch": "batch2",
+   "reviewCommit": "09553ff57ea7c2abe63e3f7bde2b37006bf95a84",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/visual-audit-candidates/adductors-C-visual-r1.json",
+    "sha256": "1cac7731f94cf40869a269ffbeef051d6212247e72b0946699beb6262228eff7"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/adductors-C/r2-v18/adductors-C.rgb-alpha.mp4",
+     "bytes": 142145,
+     "sha256": "98c92665e209842d90ef5bfb1e0acc9bad2b0ddfed4b1981010a06b98d508e3f"
+    },
+    "cover": {
+     "path": "media/adductors-C/r2-v18/adductors-C.cover.alpha.webp",
+     "bytes": 20550,
+     "sha256": "d7ca9f24126ed68c11030dba1dcbba51987449dbb22c746c8a773bf684578e5a"
+    },
+    "thumbnail": {
+     "path": "media/adductors-C/r2-v18/adductors-C.thumbnail.alpha.webp",
+     "bytes": 5270,
+     "sha256": "c4169d3e5c11d0bb472d49ca2909862021def37e80dc9ee569c392f35f6d27f1"
+    }
+   },
+   "oldCoverFrame": 48,
+   "summary": "动作。采用左腿从支撑脚前方扫过的轨迹。"
+  },
+  {
+   "id": "o-supported-ankle-inversion",
+   "index": 194,
+   "kind": "camera(zoom inset)",
+   "batch": "batch2",
+   "reviewCommit": "09553ff57ea7c2abe63e3f7bde2b37006bf95a84",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/recipes/o-supported-ankle-inversion.json",
+    "sha256": "0527dd80e76fc75a495a1b8c1047c2fb00952f06696055c5d3b6b79330e4aaeb"
+   },
+   "evidence": [
+    {
+     "role": "zoom",
+     "path": "docs/reviews/r2-v39-hark-handoff/next-round-7/04-o-supported-ankle-inversion/o-supported-ankle-inversion-outsideThreeQuarter.json",
+     "sha256": "243d84c32ce9b9acbaaf2708e28c0453f213db4ceb7700beb1f3f15ff25d3ae6"
+    }
+   ],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/o-supported-ankle-inversion/r2-v18/o-supported-ankle-inversion.rgb-alpha.mp4",
+     "bytes": 53547,
+     "sha256": "92b45102a89729c796622708a637c20b93846029fdc48c72ce29297d5d9225a3"
+    },
+    "cover": {
+     "path": "media/o-supported-ankle-inversion/r2-v18/o-supported-ankle-inversion.cover.alpha.webp",
+     "bytes": 24204,
+     "sha256": "c0033e514f7cd27f358a4c81b1518ee6edbc66c7bc9ae330cf6552377d770aca"
+    },
+    "thumbnail": {
+     "path": "media/o-supported-ankle-inversion/r2-v18/o-supported-ankle-inversion.thumbnail.alpha.webp",
+     "bytes": 6430,
+     "sha256": "559c0745b662875bb8a97cb7902c79bb8265a04f0bee7254c1a6d51b8aaf5820"
+    }
+   },
+   "oldCoverFrame": 60,
+   "summary": "镜头。沿用全身比例和原机位，在画面内放大工作右脚。"
+  },
+  {
+   "id": "o-supported-ankle-eversion",
+   "index": 193,
+   "kind": "camera(zoom inset)",
+   "batch": "batch2",
+   "reviewCommit": "09553ff57ea7c2abe63e3f7bde2b37006bf95a84",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/recipes/o-supported-ankle-eversion.json",
+    "sha256": "5957b68192e5eba3491eb79467a5bb5ea38873410e693519f18091069c6dabd4"
+   },
+   "evidence": [
+    {
+     "role": "zoom",
+     "path": "docs/reviews/r2-v39-hark-handoff/next-round-7/05-o-supported-ankle-eversion/o-supported-ankle-eversion-outsideThreeQuarter.json",
+     "sha256": "deb60b8efd2b4d1ae71554443f43fca8058ba65d002509e0a4434c7509293fee"
+    }
+   ],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/o-supported-ankle-eversion/r2-v18/o-supported-ankle-eversion.rgb-alpha.mp4",
+     "bytes": 54748,
+     "sha256": "1e89a83d8077b1ef81cbff16013e9545c8334196be1420a73e834ae82a08e8bc"
+    },
+    "cover": {
+     "path": "media/o-supported-ankle-eversion/r2-v18/o-supported-ankle-eversion.cover.alpha.webp",
+     "bytes": 24800,
+     "sha256": "fd50015d940c41a67f926daa08f74dff9985a0bbe7df561cdefb9945fa00dc57"
+    },
+    "thumbnail": {
+     "path": "media/o-supported-ankle-eversion/r2-v18/o-supported-ankle-eversion.thumbnail.alpha.webp",
+     "bytes": 6542,
+     "sha256": "3ce4cd831c757c1f8045ede1cad0a2e20f6b9e921337d2b0277e6ac5b9a98ee3"
+    }
+   },
+   "oldCoverFrame": 60,
+   "summary": "镜头。沿用全身比例和原机位，在画面内放大工作右脚。"
+  },
+  {
+   "id": "h-unsupported-star-reach-native",
+   "index": 145,
+   "kind": "camera",
+   "batch": "batch2",
+   "reviewCommit": "09553ff57ea7c2abe63e3f7bde2b37006bf95a84",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/visual-audit-candidates/h-unsupported-star-reach-native-camera-va2.json",
+    "sha256": "2dc6cf2505d41291b0a6be7cc538f480aa49f8b0e5aa6ead0f56c3c9eaf833dd"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/h-unsupported-star-reach-native/r2-v18/h-unsupported-star-reach-native.rgb-alpha.mp4",
+     "bytes": 291479,
+     "sha256": "ee387835eb4bf1c7aced73b71a5250cc6d286717def2fb62c6056b79ba3be441"
+    },
+    "cover": {
+     "path": "media/h-unsupported-star-reach-native/r2-v18/h-unsupported-star-reach-native.cover.alpha.webp",
+     "bytes": 20524,
+     "sha256": "0dd54d0f1bec7c7e62be5b6bdbc194b943fdf1366b880a0eef1b7b032bc138a9"
+    },
+    "thumbnail": {
+     "path": "media/h-unsupported-star-reach-native/r2-v18/h-unsupported-star-reach-native.thumbnail.alpha.webp",
+     "bytes": 5148,
+     "sha256": "9321501941ad467d29cd89e3b68580aa5ae37925752bda2413dad89fb6d98aa9"
+    }
+   },
+   "oldCoverFrame": 109,
+   "summary": "镜头。采用侧前新机位，前探、后探时两鞋更容易区分。"
+  },
+  {
+   "id": "o-supported-star-reach",
+   "index": 203,
+   "kind": "camera",
+   "batch": "batch2",
+   "reviewCommit": "09553ff57ea7c2abe63e3f7bde2b37006bf95a84",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/visual-audit-candidates/o-supported-star-reach-camera-va2.json",
+    "sha256": "90131a209c34ff8bbd9ca2ac3a5f86c319142311b7955b9114daf8d245d43ee0"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/o-supported-star-reach/r2-v18/o-supported-star-reach.rgb-alpha.mp4",
+     "bytes": 265420,
+     "sha256": "1757db9cba6651be2c8614e7f3514f539776d4d85eb0254fa5790c666b3d3b47"
+    },
+    "cover": {
+     "path": "media/o-supported-star-reach/r2-v18/o-supported-star-reach.cover.alpha.webp",
+     "bytes": 25730,
+     "sha256": "60751c73e60dea34d1d55623ed18ba418bbc4d2dc450d628f25065339a3d1a9b"
+    },
+    "thumbnail": {
+     "path": "media/o-supported-star-reach/r2-v18/o-supported-star-reach.thumbnail.alpha.webp",
+     "bytes": 6688,
+     "sha256": "38b28691a51d0fd0fd645fe68d58d15a6e4841d1e1b9919404fdb15817c8a5f6"
+    }
+   },
+   "oldCoverFrame": 105,
+   "summary": "镜头。采用斜侧新机位，保留扶椅掌与双脚的可见性。"
+  },
+  {
+   "id": "h-chair-kickback",
+   "index": 54,
+   "kind": "material",
+   "batch": "batch2",
+   "reviewCommit": "09553ff57ea7c2abe63e3f7bde2b37006bf95a84",
+   "approvedRecipe": {
+    "path": "docs/reviews/r2-v39-hark-handoff/p2/contrast/source-candidates/catalog/production/remaining219-r1/visual-audit-candidates/h-chair-kickback-prop-contrast-p2.json",
+    "sha256": "9aaeb4eeb750294a176b64021c1c24ab43b93c14b2bcec6d6b21442832e98c28"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/h-chair-kickback/r2-v18/h-chair-kickback.rgb-alpha.mp4",
+     "bytes": 131024,
+     "sha256": "6791dd247c62588b9e5373b36185ec99dd9afcd862e4725cdeae484843327583"
+    },
+    "cover": {
+     "path": "media/h-chair-kickback/r2-v18/h-chair-kickback.cover.alpha.webp",
+     "bytes": 21934,
+     "sha256": "2e3ce34812850736adf29c310e4586df39c39f3e6d90306bed8f9dfae6e09ceb"
+    },
+    "thumbnail": {
+     "path": "media/h-chair-kickback/r2-v18/h-chair-kickback.thumbnail.alpha.webp",
+     "bytes": 5804,
+     "sha256": "ba356012177eaa963437d425b5fe2a7b40fbe14b6d3c789af1bf969141acee33"
+    }
+   },
+   "oldCoverFrame": null,
+   "summary": "材质。提亮椅架、椅座和椅背。"
+  },
+  {
+   "id": "triceps-B",
+   "index": 239,
+   "kind": "material",
+   "batch": "batch2",
+   "reviewCommit": "09553ff57ea7c2abe63e3f7bde2b37006bf95a84",
+   "approvedRecipe": {
+    "path": "docs/reviews/r2-v39-hark-handoff/p2/contrast/source-candidates/catalog/production/remaining219-r1/visual-audit-candidates/triceps-B-prop-contrast-p2.json",
+    "sha256": "e89a58354bd4e45f67139bed340190e6f589bb9fd4bdb082cbc0cebc1d48aa94"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/triceps-B/r2-v24/triceps-B.rgb-alpha.mp4",
+     "bytes": 150237,
+     "sha256": "9f4d2b3bfe2d7dcd1e38863dfe983e097da1b201e2e15d06ba372fc270e66cbf"
+    },
+    "cover": {
+     "path": "media/triceps-B/r2-v24/triceps-B.cover.alpha.webp",
+     "bytes": 29564,
+     "sha256": "7f4c4343483d286f543b6048500f24004b6974894fa2c0590f077e8832732898"
+    },
+    "thumbnail": {
+     "path": "media/triceps-B/r2-v24/triceps-B.thumbnail.alpha.webp",
+     "bytes": 6972,
+     "sha256": "45e98a475b554a252614f26e74ef0a35f19837b5b9e647e1692ecff2c6d84b68"
+    }
+   },
+   "oldCoverFrame": 113,
+   "summary": "材质。提亮两组平行杆及脚架。"
+  },
+  {
+   "id": "t-wall-handstand-hold",
+   "index": 264,
+   "kind": "material",
+   "batch": "batch2",
+   "reviewCommit": "09553ff57ea7c2abe63e3f7bde2b37006bf95a84",
+   "approvedRecipe": {
+    "path": "docs/reviews/r2-v39-hark-handoff/p2/contrast/source-candidates/catalog/production/remaining219-r1/visual-audit-candidates/t-wall-handstand-hold-prop-contrast-p2.json",
+    "sha256": "e93c42fde41d18c5087d5729b5eb4c2f0279ee23043ab22808e741d2c298f8bc"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/t-wall-handstand-hold/r2-v20/t-wall-handstand-hold.rgb-alpha.mp4",
+     "bytes": 30681,
+     "sha256": "85aa84c163a6567242ec0fa6493a0ab5f06f79a5e2ed6d2f2e4372c03d22acf3"
+    },
+    "cover": {
+     "path": "media/t-wall-handstand-hold/r2-v20/t-wall-handstand-hold.cover.alpha.webp",
+     "bytes": 9732,
+     "sha256": "cf5260b98d5cfbd494a22c2cb3e1c3200bc12badfc0be81ca3c48856a887bae3"
+    },
+    "thumbnail": {
+     "path": "media/t-wall-handstand-hold/r2-v20/t-wall-handstand-hold.thumbnail.alpha.webp",
+     "bytes": 2788,
+     "sha256": "f75a09a88ad3c7b15fad60d6d40587263cc33563767064385dff8201f798476f"
+    }
+   },
+   "oldCoverFrame": 135,
+   "summary": "材质。提亮墙板和垫面。"
+  },
+  {
+   "id": "h-db-supported-calf-raise",
+   "index": 83,
+   "kind": "material",
+   "batch": "batch2",
+   "reviewCommit": "09553ff57ea7c2abe63e3f7bde2b37006bf95a84",
+   "approvedRecipe": {
+    "path": "docs/reviews/r2-v39-hark-handoff/p2/contrast/source-candidates/catalog/production/remaining219-r1/visual-audit-candidates/h-db-supported-calf-raise-prop-contrast-p2.json",
+    "sha256": "743ad0f77be41ce40abde8ef2c005977cbfa7158812faf1f3a16d0f9704cb3f8"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/h-db-supported-calf-raise/r2-v24/h-db-supported-calf-raise.rgb-alpha.mp4",
+     "bytes": 152982,
+     "sha256": "da61179042d58710b4ad02da8ae81634e8a419b67fa694871ac84cbbe803c062"
+    },
+    "cover": {
+     "path": "media/h-db-supported-calf-raise/r2-v24/h-db-supported-calf-raise.cover.alpha.webp",
+     "bytes": 12488,
+     "sha256": "f83fa8469a7d98eaa476fbb996568032916d8202940972bb805c8c41a02e7bb0"
+    },
+    "thumbnail": {
+     "path": "media/h-db-supported-calf-raise/r2-v24/h-db-supported-calf-raise.thumbnail.alpha.webp",
+     "bytes": 3422,
+     "sha256": "505afe7602f9fe8744036cf7397c02beec557b922f5b935b74c628dc8a55a51a"
+    }
+   },
+   "oldCoverFrame": 180,
+   "summary": "材质。提亮哑铃握杆和铃片，按该动作原配方保留墙色。"
+  },
+  {
+   "id": "h-bulgarian",
+   "index": 48,
+   "kind": "cover-frame(metadata)",
+   "batch": "batch2",
+   "reviewCommit": "09553ff57ea7c2abe63e3f7bde2b37006bf95a84",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/recipes/h-bulgarian.json",
+    "sha256": "30f8bde06400cefcc8fe083fee6e06919055093a60f85f18a6a7b896e59f4d6e"
+   },
+   "evidence": [
+    {
+     "role": "proposal",
+     "path": "docs/reviews/r2-v39-hark-handoff/p2/cover/h-bulgarian-patch-proposal.json",
+     "sha256": "055dc33454b1edf5f43ec13fe95fbc24a5623143e2d934f03e03d2e7ceb40796"
+    }
+   ],
+   "mode": "metadata",
+   "changes": [
+    "rhythm.coverFrame"
+   ],
+   "renderFiles": [],
+   "coverFrame": {
+    "old": 6,
+    "new": 180
+   },
+   "old": {
+    "video": {
+     "path": "media/h-bulgarian/r2-v23/h-bulgarian.rgb-alpha.mp4",
+     "bytes": 220093,
+     "sha256": "608fac12985344e170276d7d1869b86f4e10d0720bea5b408d8d6055716dfc02"
+    },
+    "cover": {
+     "path": "media/h-bulgarian/r2-v23/h-bulgarian.cover.alpha.webp",
+     "bytes": 20674,
+     "sha256": "9d0395c0a7826b24a9741471361c3f5826b3e20aa1a04fba1a4b0f48d27ac1e3"
+    },
+    "thumbnail": {
+     "path": "media/h-bulgarian/r2-v23/h-bulgarian.thumbnail.alpha.webp",
+     "bytes": 5442,
+     "sha256": "21ceae70a469360f274fea70f61bfb7d06064752c87c8f35339368597b1466bf"
+    }
+   },
+   "oldCoverFrame": 6,
+   "summary": "封面帧。更正目录帧号 f6 → f180，沿用已核验的现有封面与缩略图。"
+  },
+  {
+   "id": "h-forward-lunge",
+   "index": 91,
+   "kind": "cover-frame",
+   "batch": "batch2",
+   "reviewCommit": "09553ff57ea7c2abe63e3f7bde2b37006bf95a84",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/recipes/h-forward-lunge.json",
+    "sha256": "38f51564027490b351110945ea0cdf80a0b4cc89495920c0bc4487d340a3a03d"
+   },
+   "evidence": [
+    {
+     "role": "proposal",
+     "path": "docs/reviews/r2-v39-hark-handoff/p2/cover/h-forward-lunge-patch-proposal.json",
+     "sha256": "c2bb324edf43831cc37878a4b09b76f7745905d4c4869fb85e57775b09cb1a30"
+    }
+   ],
+   "mode": "cover",
+   "changes": [
+    "files.cover",
+    "files.thumbnail",
+    "rhythm.coverFrame"
+   ],
+   "renderFiles": [
+    "cover",
+    "thumbnail"
+   ],
+   "coverFrame": {
+    "old": 225,
+    "new": 75
+   },
+   "pin": {
+    "files": {
+     "cover": {
+      "bytes": 17074,
+      "sha256": "0e4054f0c3ce91419b43bac7b817cd13d743b0f2279b085dbc450848c10b4998"
+     },
+     "thumbnail": {
+      "bytes": 4270,
+      "sha256": "abf02de82d7d1f88b1b84d5de75cd70f8d1a23da8cb01c72e1b0e583f93aa87b"
+     }
+    },
+    "source": "p2/cover/h-forward-lunge-patch-proposal.json derivativeHashes.proposed"
+   },
+   "old": {
+    "video": {
+     "path": "media/h-forward-lunge/r2-v18/h-forward-lunge.rgb-alpha.mp4",
+     "bytes": 440886,
+     "sha256": "e38047a015aeed829de650cd35fbd7a52e85e2fbac448cdca04bd30214d1989d"
+    },
+    "cover": {
+     "path": "media/h-forward-lunge/r2-v18/h-forward-lunge.cover.alpha.webp",
+     "bytes": 15666,
+     "sha256": "7d40543df7cd3fac0b59f7678060ca8023275f407fa8afba36d4469c319020d5"
+    },
+    "thumbnail": {
+     "path": "media/h-forward-lunge/r2-v18/h-forward-lunge.thumbnail.alpha.webp",
+     "bytes": 3890,
+     "sha256": "4993c0c824a385e7fdbdbd7ad06e86dd6c400a1b425b7f562188474705db9ef6"
+    }
+   },
+   "oldCoverFrame": 225,
+   "summary": "封面帧。用现有同机位 f75 生成封面和缩略图，原 f225 两脚重叠较多。"
+  },
+  {
+   "id": "t-lsit-open-close",
+   "index": 228,
+   "kind": "cover-frame",
+   "batch": "batch2",
+   "reviewCommit": "09553ff57ea7c2abe63e3f7bde2b37006bf95a84",
+   "approvedRecipe": {
+    "path": "catalog/production/legacy-fix-r2/recipes/t-lsit-open-close.json",
+    "sha256": "5bbf5bd40534a76684e048cbccaee769f9d75834a8bd1a2d1869ccee6a589c30"
+   },
+   "evidence": [
+    {
+     "role": "proposal",
+     "path": "docs/reviews/r2-v39-hark-handoff/p2/cover/t-lsit-open-close-patch-proposal.json",
+     "sha256": "9c706048844dd29b1d69831281a2c205e900e64843ad6281cb52e05687f0bacc"
+    }
+   ],
+   "mode": "cover",
+   "changes": [
+    "files.cover",
+    "files.thumbnail",
+    "rhythm.coverFrame"
+   ],
+   "renderFiles": [
+    "cover",
+    "thumbnail"
+   ],
+   "coverFrame": {
+    "old": 175,
+    "new": 60
+   },
+   "pin": {
+    "files": {
+     "cover": {
+      "bytes": 20162,
+      "sha256": "0aa7e82638f45cd0b7599b27bcd40d1f2e523c7d303fa222b236661b4a2bff4e"
+     },
+     "thumbnail": {
+      "bytes": 5062,
+      "sha256": "b6d2c21da4a7b5da10a04d8fb0f3d27fa9bebc5518a75c877df95a81e4f5d246"
+     }
+    },
+    "source": "p2/cover/t-lsit-open-close-patch-proposal.json derivativeHashes.proposed"
+   },
+   "old": {
+    "video": {
+     "path": "media/t-lsit-open-close/r2-v24/t-lsit-open-close.rgb-alpha.mp4",
+     "bytes": 208411,
+     "sha256": "b2c11006e83bb121f367693cb3111cb193181884c7d5ac4fd85c49e17861504b"
+    },
+    "cover": {
+     "path": "media/t-lsit-open-close/r2-v24/t-lsit-open-close.cover.alpha.webp",
+     "bytes": 20456,
+     "sha256": "c914cc828aa464736c158ece3cb884a89e4da7a06626c9389fdaff0ac4a8e1c4"
+    },
+    "thumbnail": {
+     "path": "media/t-lsit-open-close/r2-v24/t-lsit-open-close.thumbnail.alpha.webp",
+     "bytes": 5394,
+     "sha256": "8812ddde8a164061854ce47bb645729efef447baab1246916151616e56a020d2"
+    }
+   },
+   "oldCoverFrame": 175,
+   "summary": "封面帧。用 f60 生成封面和缩略图，小图也能看见双手及双脚。"
+  },
+  {
+   "id": "h-db-split-squat",
+   "index": 82,
+   "kind": "camera",
+   "batch": "batch2",
+   "reviewCommit": "09553ff57ea7c2abe63e3f7bde2b37006bf95a84",
+   "approvedRecipe": {
+    "path": "docs/reviews/r2-v39-hark-handoff/p2/foot/h-db-split-squat/candidate-recipe.json",
+    "sha256": "08caeee73a267012e62754127187f928ac1d573b4e43f7d966a9e447f911fc17"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/h-db-split-squat/r2-v24/h-db-split-squat.rgb-alpha.mp4",
+     "bytes": 246168,
+     "sha256": "cf68ad828b8545b88d73cabbd8fbf8c4ca94e2924b26830e0d25bcbf0b1e9d68"
+    },
+    "cover": {
+     "path": "media/h-db-split-squat/r2-v24/h-db-split-squat.cover.alpha.webp",
+     "bytes": 16192,
+     "sha256": "4e788428b624b70d4d5d13192c7178438012f3d0b0ec97be3555eedbd0c7ed12"
+    },
+    "thumbnail": {
+     "path": "media/h-db-split-squat/r2-v24/h-db-split-squat.thumbnail.alpha.webp",
+     "bytes": 4158,
+     "sha256": "bb622bf08e6e6cc064c6633dd72eea5f4a55f02f5757352657cb7e2b2989681c"
+    }
+   },
+   "oldCoverFrame": 180,
+   "summary": "镜头。采用后脚近侧视角，便于看清后脚尖着地。"
+  },
+  {
+   "id": "hip-flexors-B",
+   "index": 160,
+   "kind": "prop+camera(wall-clearance, rim-off rerender)",
+   "batch": "batch2-rerender",
+   "reviewCommit": "c88477c24e45d3e23b191005fe3a6c4a1ca82616",
+   "approvedRecipe": {
+    "path": "catalog/production/remaining219-r1/visual-audit-candidates/hip-flexors-B-wall-rim-off-va1.json",
+    "sha256": "2efd936d2b313a74348d0d85aecbe2f5bfd32b0d8aef5918d40ce3ebf4970691"
+   },
+   "evidence": [
+    {
+     "role": "wall-clearance",
+     "path": "catalog/production/remaining219-r1/visual-audit-candidates/hip-flexors-B-wall-clearance-va1.json",
+     "sha256": "29d8495d06c73b68deebf30257dfefd8a36f35424479360466cb77c0567dce47"
+    },
+    {
+     "role": "camera-p2",
+     "path": "docs/reviews/r2-v39-hark-handoff/p2/foot/hip-flexors-B/candidate-recipe.json",
+     "sha256": "4d3577f1297045ff8b9ab61aad69977aa9fd76f4682ecd50fa44af75205353c1"
+    }
+   ],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "pin": {
+    "dir": "batch2-rerender/hip-flexors-B-wall-no-rim",
+    "coverFrameRendered": 156,
+    "files": {
+     "video": {
+      "bytes": 133091,
+      "sha256": "ef5c3b80fceab9aa5ccefa1ae052f0d64904abb6ef68a910ca1f5a5744374f23"
+     },
+     "cover": {
+      "bytes": 17902,
+      "sha256": "01a0f47e1a233f3bf62073ad5627916a57df6c7e70c09c92d1afeed6de09f22a"
+     },
+     "thumbnail": {
+      "bytes": 4674,
+      "sha256": "ed1fed475994000726a2f0e350ee8ecbb1d7e965197d2476b5f25aca2f82107e"
+     }
+    },
+    "source": "渲染机器人2号飞书交付（2026-11-30 15:51 前），来源 c88477c2"
+   },
+   "old": {
+    "video": {
+     "path": "media/hip-flexors-B/r2-v23/hip-flexors-B.rgb-alpha.mp4",
+     "bytes": 137628,
+     "sha256": "f44f54a85de253447b77d00033119607c8c36df589232999f19ce55f9ffd38f5"
+    },
+    "cover": {
+     "path": "media/hip-flexors-B/r2-v23/hip-flexors-B.cover.alpha.webp",
+     "bytes": 19150,
+     "sha256": "3ff969950e3fa8d76f5c08fbf7de593d0c81ab68107440baa2408acc3936d292"
+    },
+    "thumbnail": {
+     "path": "media/hip-flexors-B/r2-v23/hip-flexors-B.thumbnail.alpha.webp",
+     "bytes": 5016,
+     "sha256": "87b7620c79d1188d0e5d6d3b290c949669deee4f0753aa779b456eb59918f29c"
+    }
+   },
+   "oldCoverFrame": 66,
+   "summary": "沿用已审侧机位，墙板横移 103 mm 并向扶墙手靠近 5 mm。双鞋 240 帧零相交，最小 10.74 mm。关闭墙板边光的同帧样片已核对，整片待复核。"
+  },
+  {
+   "id": "t-wall-leg-arc-swing",
+   "index": 296,
+   "kind": "camera",
+   "batch": "batch2",
+   "reviewCommit": "09553ff57ea7c2abe63e3f7bde2b37006bf95a84",
+   "approvedRecipe": {
+    "path": "docs/reviews/r2-v39-hark-handoff/p2/foot/t-wall-leg-arc-swing/candidate-recipe.json",
+    "sha256": "4e6ba394e8b14347e8df1a7cc367b2b3eb551acd79ace44725de96edc96f0f61"
+   },
+   "evidence": [],
+   "mode": "render",
+   "changes": [
+    "files.video",
+    "files.cover",
+    "files.thumbnail",
+    "source.branch",
+    "source.commit",
+    "source.renderCommit",
+    "source.mediaSet",
+    "mediaRevision",
+    "revision",
+    "repairReason"
+   ],
+   "renderFiles": [
+    "video",
+    "cover",
+    "thumbnail"
+   ],
+   "old": {
+    "video": {
+     "path": "media/t-wall-leg-arc-swing/r2-v32/t-wall-leg-arc-swing.rgb-alpha.mp4",
+     "bytes": 117767,
+     "sha256": "24a413ecdbb93951110b6d290072503621d46becfdafd1d2f2609cbd7173545d"
+    },
+    "cover": {
+     "path": "media/t-wall-leg-arc-swing/r2-v32/t-wall-leg-arc-swing.cover.alpha.webp",
+     "bytes": 15074,
+     "sha256": "299fb6779c67d5decf29dcff81aaa8a33a12ab34697f59209f609448c8bf7793"
+    },
+    "thumbnail": {
+     "path": "media/t-wall-leg-arc-swing/r2-v32/t-wall-leg-arc-swing.thumbnail.alpha.webp",
+     "bytes": 4068,
+     "sha256": "efbd1b4c84746b4613201cba4d958a60ba333d7e7623a498019a4b0a739e3eb8"
+    }
+   },
+   "oldCoverFrame": 159,
+   "summary": "镜头。采用近正后方位，完整保留墙板并展开摆腿的投影。"
+  }
+ ]
+}

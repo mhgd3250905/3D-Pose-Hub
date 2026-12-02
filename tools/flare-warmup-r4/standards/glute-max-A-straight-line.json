@@ -1,0 +1,183 @@
+{
+ "format": "flare-warmup-standard@1",
+ "id": "glute-max-A-straight-line",
+ "nameZh": "单腿臀桥（顶点一直线）",
+ "doc": "tools/flare-warmup-r4/standards/glute-max-A-straight-line.md",
+ "series": [
+  "bridgeLineDeg",
+  "freeLegElevDeg",
+  "kneeR",
+  "kneeL",
+  "hipLiftMm",
+  "handFloorMm",
+  "headFloorMm",
+  "pelvisRollDeg",
+  "heelToHipCm"
+ ],
+ "checks": [
+  {
+   "id": "line_top",
+   "label": "顶点：胸—髋—膝成一直线（矢状面夹角）",
+   "metric": "bridgeLineDeg",
+   "agg": "min",
+   "unit": "°",
+   "phase": "top",
+   "min": 170,
+   "max": 185
+  },
+  {
+   "id": "hold_top",
+   "label": "顶点停留（髋高在最高点 5 mm 内）",
+   "metric": "hipLiftMm",
+   "kind": "plateau",
+   "ref": "max",
+   "tol": 5,
+   "unit": "s",
+   "min": 0.8,
+   "max": 1.4
+  },
+  {
+   "id": "hip_rise",
+   "label": "顶髋高度变化（髋关节离垫上升）",
+   "metric": "hipLiftMm",
+   "agg": "range",
+   "unit": "mm",
+   "phase": "all",
+   "min": 120
+  },
+  {
+   "id": "leg45_min",
+   "label": "悬空右腿与地面约 45°（全程最小）",
+   "metric": "freeLegElevDeg",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 38
+  },
+  {
+   "id": "leg45_max",
+   "label": "悬空右腿与地面约 45°（全程最大）",
+   "metric": "freeLegElevDeg",
+   "agg": "max",
+   "unit": "°",
+   "phase": "all",
+   "max": 52
+  },
+  {
+   "id": "leg_straight",
+   "label": "悬空腿伸直（右膝角）",
+   "metric": "kneeR",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 170
+  },
+  {
+   "id": "support_knee",
+   "label": "支撑腿屈膝、脚跟靠近臀部（左膝角，底部）",
+   "metric": "kneeL",
+   "agg": "max",
+   "unit": "°",
+   "phase": "rest",
+   "min": 70,
+   "max": 95
+  },
+  {
+   "id": "pelvis_level",
+   "label": "两侧骨盆水平（髋线侧倾，最大）",
+   "metric": "pelvisRollDeg",
+   "agg": "max",
+   "unit": "°",
+   "phase": "all",
+   "min": -3,
+   "max": 3
+  },
+  {
+   "id": "pelvis_level2",
+   "label": "两侧骨盆水平（髋线侧倾，最小）",
+   "metric": "pelvisRollDeg",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": -3,
+   "max": 3
+  },
+  {
+   "id": "hands",
+   "label": "双手放体侧、掌心贴垫（手最低点）",
+   "metric": "handFloorMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2,
+   "max": 4
+  },
+  {
+   "id": "hands_max",
+   "label": "双手不离垫（手最低点最大）",
+   "metric": "handFloorMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "all",
+   "max": 4
+  },
+  {
+   "id": "head_on_mat",
+   "label": "头不穿垫",
+   "metric": "headFloorMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2
+  },
+  {
+   "id": "head_down",
+   "label": "头和肩留在垫上（头最低点，顶点）",
+   "metric": "headFloorMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "top",
+   "max": 15
+  },
+  {
+   "id": "foot_planted",
+   "label": "左脚踩稳不滑（滑移）",
+   "kind": "pins",
+   "unit": "mm",
+   "max": 3
+  },
+  {
+   "id": "foot_floor",
+   "label": "左脚不穿垫",
+   "metric": "footLowL",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2
+  },
+  {
+   "id": "self",
+   "label": "自身不穿插（胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "mm",
+   "min": -5
+  },
+  {
+   "id": "solver",
+   "label": "求解警告帧",
+   "kind": "summary",
+   "path": "solverWarnFrames",
+   "unit": "",
+   "max": 0
+  },
+  {
+   "id": "posErr",
+   "label": "V5 关节位置误差",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 1
+  }
+ ]
+}

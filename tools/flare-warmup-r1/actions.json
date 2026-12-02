@@ -1,0 +1,1025 @@
+{
+ "format": "flare-warmup-plan@1",
+ "base": "origin/main db760ba4 (Merge PR #52: r2-v25)",
+ "brief": "Flare 练前热身（开哥实战版）r1：5 个新热身动作（hark-mhgd 2026-11-25 19:49 派单，开哥 19:51 放行到样片）；全部新 id，徒手、瑜伽垫；追加（2026-11-25 晚，开哥同意）：s-9090 按 t-9090-hip-switch-planted 修正（priority s9090-planted，样片只渲它）",
+ "actions": [
+  {
+   "id": "t-quadruped-wrist-shift",
+   "item": "练前热身：跪姿撑地三向移重（掌心）",
+   "priority": "warmup-r1",
+   "nameZh": "跪姿撑地三向移重（掌心）",
+   "spec": "drill-anim/specs/t-quadruped-wrist-shift.js",
+   "plans": "跪姿四点支撑，双手掌心着地、手指朝前、手臂伸直；重心缓慢前倾压手腕再回正，前 5 次 → 左倾 5 次 → 右倾 5 次，共 2 组；手掌不离地不动，只移重心",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "camera": {
+    "dir": [
+     -0.35,
+     0.3,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee",
+     "shoulderCenter"
+    ],
+    "pad": 0.14,
+    "k": 1,
+    "at": 2.1
+   },
+   "checks": {
+    "lockElbows": [
+     [
+      0,
+      12
+     ]
+    ],
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "leftShin",
+      "hub": "leftKnee",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "rightShin",
+      "hub": "rightKnee",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        12
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "thighL|shinL",
+     "thighR|shinR"
+    ]
+   },
+   "preview": [
+    6,
+    63,
+    183
+   ],
+   "phases": {
+    "neutral": [
+     [
+      0,
+      0.4
+     ],
+     [
+      3.8,
+      4.4
+     ],
+     [
+      7.8,
+      8.4
+     ],
+     [
+      11.8,
+      12
+     ]
+    ],
+    "fwd": [
+     [
+      1.8,
+      2.4
+     ]
+    ],
+    "left": [
+     [
+      5.8,
+      6.4
+     ]
+    ],
+    "right": [
+     [
+      9.8,
+      10.4
+     ]
+    ],
+    "all": [
+     [
+      0,
+      12
+     ]
+    ]
+   },
+   "standard": "tools/flare-warmup-r1/standards/t-quadruped-wrist-shift.md",
+   "reviewViews": "side:0,0.1,1;front:1,0.35,0;top:0,1,0.001:1,0,0",
+   "reviewFrames": [
+    6,
+    63,
+    183,
+    303
+   ],
+   "reviewKeys": [
+    [
+     "elbowMin",
+     "elbow",
+     "°"
+    ],
+    [
+     "shoulderLeadCm",
+     "shLead",
+     "cm"
+    ],
+    [
+     "shLatFrac",
+     "shLat",
+     ""
+    ],
+    [
+     "wristExtMax",
+     "wExt",
+     "°"
+    ],
+    [
+     "handFloorMm",
+     "hand",
+     "mm"
+    ],
+    [
+     "fingerDevMax",
+     "fDev",
+     "°"
+    ],
+    [
+     "hipOffsetKneeMm",
+     "hipOff",
+     "mm"
+    ]
+   ],
+   "fingerRef": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "t-quadruped-wrist-circle",
+   "item": "练前热身：跪姿撑地上身绕圈（掌心）",
+   "priority": "warmup-r1",
+   "nameZh": "跪姿撑地上身绕圈（掌心）",
+   "spec": "drill-anim/specs/t-quadruped-wrist-circle.js",
+   "plans": "同起始姿势（跪姿四点支撑、掌心着地、手指朝前、手臂伸直），双手固定，上半身带重心画水平圆：一个方向 5 圈再反方向 5 圈；幅度由小到大，手腕持续承重",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "camera": {
+    "dir": [
+     -0.35,
+     0.3,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee",
+     "shoulderCenter"
+    ],
+    "pad": 0.14,
+    "k": 1,
+    "at": 5.0
+   },
+   "checks": {
+    "lockElbows": [
+     [
+      0,
+      16
+     ]
+    ],
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        16
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        16
+       ]
+      ]
+     },
+     {
+      "bone": "leftShin",
+      "hub": "leftKnee",
+      "when": [
+       [
+        0,
+        16
+       ]
+      ]
+     },
+     {
+      "bone": "rightShin",
+      "hub": "rightKnee",
+      "when": [
+       [
+        0,
+        16
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        16
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        16
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "thighL|shinL",
+     "thighR|shinR"
+    ]
+   },
+   "preview": [
+    3,
+    150,
+    330
+   ],
+   "phases": {
+    "centre": [
+     [
+      0,
+      0.25
+     ],
+     [
+      15.75,
+      16
+     ]
+    ],
+    "turn1a": [
+     [
+      0,
+      2.6
+     ]
+    ],
+    "turn2": [
+     [
+      4.6,
+      8
+     ],
+     [
+      8,
+      11.4
+     ]
+    ],
+    "all": [
+     [
+      0,
+      16
+     ]
+    ]
+   },
+   "standard": "tools/flare-warmup-r1/standards/t-quadruped-wrist-circle.md",
+   "reviewViews": "side:0,0.1,1;front:1,0.35,0;top:0,1,0.001:1,0,0",
+   "reviewFrames": [
+    60,
+    150,
+    180,
+    210
+   ],
+   "reviewKeys": [
+    [
+     "elbowMin",
+     "elbow",
+     "°"
+    ],
+    [
+     "shoulderLeadCm",
+     "shLead",
+     "cm"
+    ],
+    [
+     "shSideCm",
+     "shSide",
+     "cm"
+    ],
+    [
+     "shOffsetCm",
+     "r",
+     "cm"
+    ],
+    [
+     "wristExtMax",
+     "wExt",
+     "°"
+    ],
+    [
+     "handFloorMm",
+     "hand",
+     "mm"
+    ]
+   ],
+   "fingerRef": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "t-quadruped-backhand-press",
+   "item": "练前热身：跪姿手背撑地挤压（单向）",
+   "priority": "warmup-r1",
+   "nameZh": "跪姿手背撑地挤压",
+   "spec": "drill-anim/specs/t-quadruped-backhand-press.js",
+   "plans": "跪姿，双手手背着地（屈腕位）、手指朝向膝盖方向；手腕几乎不动，轻轻向地面方向施压后放松算 1 次，共 10 次；不做前后左右移重",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "camera": {
+    "dir": [
+     -0.35,
+     0.3,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee",
+     "shoulderCenter"
+    ],
+    "pad": 0.14,
+    "k": 1,
+    "at": 2.2
+   },
+   "checks": {
+    "lockElbows": [
+     [
+      0,
+      8
+     ]
+    ],
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "leftShin",
+      "hub": "leftKnee",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightShin",
+      "hub": "rightKnee",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "thighL|shinL",
+     "thighR|shinR"
+    ]
+   },
+   "preview": [
+    9,
+    66,
+    150
+   ],
+   "phases": {
+    "neutral": [
+     [
+      0,
+      0.6
+     ],
+     [
+      3.8,
+      4.6
+     ]
+    ],
+    "press": [
+     [
+      1.8,
+      2.6
+     ],
+     [
+      5.8,
+      6.6
+     ]
+    ],
+    "all": [
+     [
+      0,
+      8
+     ]
+    ]
+   },
+   "standard": "tools/flare-warmup-r1/standards/t-quadruped-backhand-press.md",
+   "reviewViews": "side:0,0.1,1;front:1,0.35,0;hand:-0.2,0.35,1:0,1,0:leftHand,0.13",
+   "reviewFrames": [
+    9,
+    66
+   ],
+   "reviewKeys": [
+    [
+     "elbowMin",
+     "elbow",
+     "°"
+    ],
+    [
+     "shoulderLeadCm",
+     "shLead",
+     "cm"
+    ],
+    [
+     "wristBendMax",
+     "wBend",
+     "°"
+    ],
+    [
+     "handFloorMm",
+     "hand",
+     "mm"
+    ],
+    [
+     "fingerDevMax",
+     "fDev",
+     "°"
+    ],
+    [
+     "palmDownV5Max",
+     "palm",
+     "°"
+    ]
+   ],
+   "fingerRef": [
+    -1,
+    0
+   ]
+  },
+  {
+   "id": "t-9090-back-knee-lift",
+   "item": "练前热身：90/90 后腿膝盖抬起（脚踩地）",
+   "priority": "warmup-r1",
+   "nameZh": "90/90 后腿膝盖抬起",
+   "spec": "drill-anim/specs/t-9090-back-knee-lift.js",
+   "plans": "90/90 坐姿，后侧腿脚掌踩地不动，只把后腿膝盖向上抬离地面再放下，慢速；每侧 8 次（区别于 h-9090-liftoff 抬后脚）；上身坐直、双手前伸（同 s-9090 换髋重做版手位）",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "camera": {
+    "dir": [
+     0.75,
+     0.32,
+     0.75
+    ],
+    "fit": [
+     "head",
+     "leftKnee",
+     "rightKnee",
+     "pelvis",
+     "leftToe",
+     "rightToe",
+     "leftAnkle",
+     "leftPalm",
+     "rightPalm"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 2.1
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightShin",
+      "hub": "rightKnee",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "footR|shinL",
+     "footR|thighL",
+     "shinR|thighL",
+     "thighR|shinR",
+     "thighL|shinL"
+    ]
+   },
+   "preview": [
+    6,
+    63,
+    150
+   ],
+   "phases": {
+    "down": [
+     [
+      0,
+      0.4
+     ],
+     [
+      3.8,
+      4.4
+     ],
+     [
+      7.8,
+      8
+     ]
+    ],
+    "top": [
+     [
+      1.8,
+      2.4
+     ],
+     [
+      5.8,
+      6.4
+     ]
+    ],
+    "all": [
+     [
+      0,
+      8
+     ]
+    ]
+   },
+   "standard": "tools/flare-warmup-r1/standards/t-9090-back-knee-lift.md",
+   "reviewViews": "front:0.6,0.3,0.8;side:1,0.35,0.1;foot:1,0.6,-0.6:0,1,0:leftFoot,0.2",
+   "reviewFrames": [
+    6,
+    63
+   ],
+   "reviewKeys": [
+    [
+     "kneeL",
+     "kneeL",
+     "°"
+    ],
+    [
+     "seatFloorMm",
+     "seat",
+     "mm"
+    ],
+    [
+     "handFloorMm",
+     "hand",
+     "mm"
+    ],
+    [
+     "footClearMm",
+     "foot",
+     "mm"
+    ]
+   ]
+  },
+  {
+   "id": "t-9090-hip-switch-planted",
+   "item": "练前热身：90/90 左右换髋（双脚不动；s-9090 的备选）",
+   "priority": "warmup-r1",
+   "nameZh": "90/90 左右换髋（双脚不动）",
+   "spec": "drill-anim/specs/t-9090-hip-switch-planted.js",
+   "plans": "坐地，双腿 90/90；双脚着地不动，双膝同时倒向另一侧换成反向 90/90，一左一右算 1 次，共 10 次；上身直立（手位同 s-9090 换髋重做版：双手前伸）。现有 s-9090 的备选：双脚定点、臀部坐实",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "camera": {
+    "dir": [
+     0.55,
+     0.7,
+     0.8
+    ],
+    "fit": [
+     "head",
+     "leftKnee",
+     "rightKnee",
+     "pelvis",
+     "leftToe",
+     "rightToe"
+    ],
+    "pad": 0.32,
+    "k": 1.15,
+    "at": 0
+   },
+   "matProp": {
+    "type": "mat",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     1.5,
+     1.6,
+     0.006
+    ],
+    "yaw": 0,
+    "source": "s-9090-lfx1 / s-9090-switch spec props (hark-4080-v1)"
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "thighL|shinL",
+     "thighR|shinR",
+     "shinR|thighL",
+     "shinL|thighR",
+     "footR|shinL",
+     "footL|shinR"
+    ]
+   },
+   "preview": [
+    15,
+    66,
+    120
+   ],
+   "phases": {
+    "holdA": [
+     [
+      0,
+      0.9
+     ],
+     [
+      7.0,
+      8
+     ]
+    ],
+    "holdB": [
+     [
+      3.4,
+      4.5
+     ]
+    ],
+    "mid": [
+     [
+      2.0,
+      2.27
+     ],
+     [
+      5.6,
+      5.87
+     ]
+    ],
+    "all": [
+     [
+      0,
+      8
+     ]
+    ]
+   },
+   "standard": "tools/flare-warmup-r1/standards/t-9090-hip-switch-planted.md",
+   "reviewViews": "front:0,0.35,1;top:0,1,0.001:0,0,-1;feet:0,0.5,1:0,1,0:pelvis,0.55",
+   "reviewFrames": [
+    15,
+    66,
+    120
+   ],
+   "reviewKeys": [
+    [
+     "kneeL",
+     "kneeL",
+     "°"
+    ],
+    [
+     "kneeR",
+     "kneeR",
+     "°"
+    ],
+    [
+     "seatContactMm",
+     "seat",
+     "mm"
+    ],
+    [
+     "footClearMm",
+     "foot",
+     "mm"
+    ],
+    [
+     "thoraxTiltDeg",
+     "tilt",
+     "°"
+    ]
+   ]
+  },
+  {
+   "id": "s-9090",
+   "item": "练前热身：s-9090 90/90 坐姿换髋按 t-9090-hip-switch-planted 修正（双脚不动、坐实、上身直立；保留 id、文字、剂量）",
+   "priority": "s9090-planted",
+   "nameZh": "90/90 坐姿换髋",
+   "spec": "drill-anim/specs/s-9090-wu1.js",
+   "plans": "开哥 2026-11-25 同意：现有 s-9090（legacy-fix r1 换髋版 s-9090-lfx1，crotchfix r2）按 t-9090-hip-switch-planted 修正——双脚全程不动、坐实在垫上、上身直立（≤5°）；动作同 t-9090-hip-switch-planted（关键帧逐字相同），id、文字（catalog/production/legacy-fix-r1/text/s-9090.json）、剂量（8 s 一个左右往返）不变",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "camera": {
+    "dir": [
+     0.55,
+     0.7,
+     0.8
+    ],
+    "fit": [
+     "head",
+     "leftKnee",
+     "rightKnee",
+     "pelvis",
+     "leftToe",
+     "rightToe"
+    ],
+    "pad": 0.32,
+    "k": 1.15,
+    "at": 0
+   },
+   "matProp": {
+    "type": "mat",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     1.5,
+     1.6,
+     0.006
+    ],
+    "yaw": 0,
+    "source": "s-9090-lfx1 / s-9090-switch spec props (hark-4080-v1)"
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "thighL|shinL",
+     "thighR|shinR",
+     "shinR|thighL",
+     "shinL|thighR",
+     "footR|shinL",
+     "footL|shinR"
+    ]
+   },
+   "preview": [
+    15,
+    66,
+    120
+   ],
+   "phases": {
+    "holdA": [
+     [
+      0,
+      0.9
+     ],
+     [
+      7.0,
+      8
+     ]
+    ],
+    "holdB": [
+     [
+      3.4,
+      4.5
+     ]
+    ],
+    "mid": [
+     [
+      2.0,
+      2.27
+     ],
+     [
+      5.6,
+      5.87
+     ]
+    ],
+    "all": [
+     [
+      0,
+      8
+     ]
+    ]
+   },
+   "standard": "tools/flare-warmup-r1/standards/s-9090.md",
+   "reviewViews": "front:0,0.35,1;top:0,1,0.001:0,0,-1;feet:0,0.5,1:0,1,0:pelvis,0.55",
+   "reviewFrames": [
+    15,
+    66,
+    120
+   ],
+   "reviewKeys": [
+    [
+     "kneeL",
+     "kneeL",
+     "°"
+    ],
+    [
+     "kneeR",
+     "kneeR",
+     "°"
+    ],
+    [
+     "seatContactMm",
+     "seat",
+     "mm"
+    ],
+    [
+     "footClearMm",
+     "foot",
+     "mm"
+    ],
+    [
+     "thoraxTiltDeg",
+     "tilt",
+     "°"
+    ]
+   ],
+   "baseRecipe": "catalog/production/legacy-fix-r1/recipes/s-9090.json"
+  }
+ ],
+ "deferred": []
+}

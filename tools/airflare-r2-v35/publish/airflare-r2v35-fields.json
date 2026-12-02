@@ -1,0 +1,70 @@
+{
+ "id": "breaking-airflare",
+ "pack": "r2-v35",
+ "authority": "开哥本人 2026-11-29 19:13（主聊天，看过高清循环样片 airflare-loop-sample-r1 后）：「我觉得很棒，很不错，可以直接替换过去」；AF 相关发布由 Hark 统筹（开哥 15:26；AF 授权 2026-11-27 23:42）。本批只到 dev：beta / stable 仍 r2-v32 不动",
+ "approvedSample": {
+  "branch": "codex/airflare-loop-sample",
+  "commit": "8dc6163f066e731e367713e5991b62a9ee1a8425",
+  "renderScript": "tools/airflare-loop/render-airflare-loop.mjs",
+  "renderPage": "tools/airflare-loop/page/move-airflare-loop.html",
+  "renderRun": "F:\\PoseHub-v3\\runs\\2026-11-29_airflare-loop-sample（渲染机，RENDER-AIRFLARE-LOOP-SAMPLE.md B 步）",
+  "qaBranch": "qa/airflare-loop-sample",
+  "qaCommit": "8e152d75fd3f61e048d66cc607c7bf704e184f2f",
+  "qaVideos": {
+   "light": {"name": "airflare-loop-light.mp4", "bytes": 500160, "sha256": "914edc3b1c9d959ed987b987c26960d85f8e804b2c7f3f68e81e05e5230fd2c1"},
+   "dark": {"name": "airflare-loop-dark.mp4", "bytes": 442636, "sha256": "441cc0092d504a9e08d6797b4c35eb0369573ec15ba230ebaf503d870cd9001c"}
+  },
+  "rule": "QA 的 1 遍 mp4 = 渲染脚本从成片包 packages/breaking-airflare/v5-toon 的 themes.<底色>.video 原样拷出；build 核成片包这两个 SHA = 开哥看过的 QA 文件 → 导出的正是开哥批准的那批母帧（不重渲）"
+ },
+ "loopTrack": {
+  "repoPath": "tools/airflare-loop/breaking-airflare-r9f-loop.json",
+  "bytes": 262571,
+  "sha256": "a92269893eee861232a5e2a2f36248b990e05318c1c620e6cd0f532f6b4735b1",
+  "objectPath": "media/breaking-airflare/r2-v35/breaking-airflare.loop-track.json",
+  "fps": 120,
+  "frames": 248,
+  "laps": 2,
+  "revision": "r9f-loop-r1",
+  "sourceRevision": "r9f",
+  "sourcePath": "tools/v5/breaking/release/breaking-airflare-r9f.json",
+  "sourceSha256": "5cdead11b0a3d8614b885350292c6cef121994399c758a322e6bdebd785c1351",
+  "sourceRange": [246, 493],
+  "generator": "tools/airflare-loop/make_loop.py（test_loop.py 逐字节重生成）"
+ },
+ "video": {
+  "step": 2,
+  "fps": 30,
+  "frames": 124,
+  "durationSeconds": 4.1333,
+  "coverVideoFrame": 61,
+  "coverLoopFrame": 122,
+  "coverSourceFrame": 368,
+  "coverChoice": "hark-sk 选：视频帧 61 = 循环帧 122 = r9f f368 —— 与 r2-v34 成片封面、首启人物图、阶段封面 loop2（推地腾空，开哥分段 loop2 第 2 圈 coverFrame）同一姿态；f368 在循环范围 246–493 内。循环帧 122 处于腾空闭合修正段（循环帧 104–137），关节局部旋转与 r9f f368 相同（差 ≤ 0.15°），只是整体绕竖直轴多转约 15°、根水平位置差约 16 cm（腾空里的闭合朝向修正），画面上是同一个动作瞬间。样片渲染脚本也按这一帧把 pulse 置 1，成片包 keyframes.peak 已是 61"
+ },
+ "body": {
+  "same": "= r2-v34 定稿身体（tools/airflare-r2-v34/publish/airflare-r2v34-fields.json body.files 6 个文件原字节；循环渲染页 = r2-v34 AF 页 + 1 段 AF-LOOP fx-duration 块）",
+  "page": "tools/airflare-loop/page/move-airflare-loop.html",
+  "files": [
+   {"name": "model", "file": "tools/airflare-r2-v34/page/model/coach-v3r3.glb", "sha256": "ce9b7f1fcde5a780a1ef48af93ab558ef71a135ff582009f51d905b548a54e52", "bytes": 1832216},
+   {"name": "toon", "file": "tools/airflare-r2-v34/page/toon-r5.js", "sha256": "49e49946b2e48078c25920e76e1fbc8733543105dc063a7e4ea34ed77f817d7c", "bytes": 31909},
+   {"name": "hair", "file": "tools/v5/runtime/model/hair-v3r5.glb", "sha256": "4ddb1edfc51210b3787bca740879a898d039ef6b3147047f8d0610beb23fef2b", "bytes": 473200},
+   {"name": "r7", "file": "tools/airflare-r2-v34/page/crotchfix.js", "sha256": "6236b03de42e760fd2c5700129707521d28eb9f014a88254fca420c70716f434", "bytes": 15971},
+   {"name": "v3.1", "file": "tools/airflare-r2-v34/page/crotchfix-v31.js", "sha256": "0eabfa49d0ad98c24b7e3bb4826eb7321b4cda08ce1f52aa6750a6f06091359c", "bytes": 21380},
+   {"name": "fx", "file": "tools/v5/runtime/fx.js", "sha256": "c08ec4b6d4fe8f6b4289d2a62a6da368efe87fb40d7d9307223d8db73c295f3e", "bytes": 29839}
+  ]
+ },
+ "catalog": {
+  "motionTrackLoop": "motionTrack.loop（新键，放在 motionTrack 最后）：循环轨道收据（同 motionTrack 本体的文件键 path / downloadUrl / bytes / sha256 / contentType + fps / frames / laps / revision）+ 来源区间 / 帧对应 / 接缝方法 / 接缝质量 / 成片映射。骨架同 motionTrack.skeleton。motionTrack 其余键（r9f 全长轨道、markers、segments、phaseCovers、onboardingFigure、phases、videoMapping）一个字节都不改 —— AF App 的阶段播放 / 教学标记照旧读 r9f 全长轨道",
+  "videoMappingNote": "motionTrack.videoMapping 仍是 r9f 全长轨道 0.5x（330 帧）的映射，描述的是 r2-v33 / r2-v34 成片；r2-v35 的 files.video 对应 motionTrack.loop.videoMapping（124 帧）。按约定不改 motionTrack 已有键",
+  "rhythmLoopFlag": "目录 rhythm 没有「循环」标志的约定（300 个动作的 rhythm 键里没有 loop；成片本来都是循环播放），不加新键；只改 frames / durationSeconds / coverFrame"
+ },
+ "afPlans": {
+  "version": "af-plans-r1",
+  "objectKey": "pack/r2-v1/plans/af-plans-r1/af-plans.json",
+  "repoPath": "tools/airflare-r2-v34/publish/af-plans-r1/af-plans.json",
+  "bytes": 111351,
+  "sha256": "650c5621c9764f7848498d1da85298b17d870801b05398d4bdaee3081928e4ae",
+  "minCatalogPack": "r2-v34",
+  "rule": "原字节沿用、不重传；min_catalog_pack r2-v34 ≤ r2-v35（SDK comparePoseHubPacks 数字比较）→ r2-v35 放行"
+ }
+}

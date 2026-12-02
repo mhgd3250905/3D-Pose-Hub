@@ -1,0 +1,600 @@
+{
+ "id": "breaking-airflare",
+ "pack": "r2-v39",
+ "previousPack": "r2-v38",
+ "kind": "track-loop-deformation-replace",
+ "authority": "hark-mhgd 2026-11-30 派给 hark-sk：AF 主轨道 r9f → r9g（左手接撑直线落地，开哥 2026-11-30 07:29 确认，见 r9g 轨道 source）+ 首页循环轨道按同一工具从 r9g 重派生 + 形变包 af-dev-r6-r1 → af-dev-r6-r2（PoseHub codex/af-dev-r6-r2 @ 98a97b50）进 r2-v39，只到 dev；AF 相关由 hark-mhgd 派的要求视同开哥授权（开哥 2026-11-27 23:42）。beta / stable 仍 r2-v32 不动",
+ "change": "只改 breaking-airflare 的 motionTrack 三个描述（主轨道 / loop / deformation）里下列 fieldChanges 的值（键与顺序不变）；成片 / 封面 / 缩略图 / 阶段封面 / 首启图 / markers / segments / phases / videoMapping / loop.segments / loop.videoMapping / loop.phases / loop.closure 数值、AF 其余字段与其他 299 个动作一个字节不改；不重渲染",
+ "topLevelChanged": [
+  "pack",
+  "id",
+  "previousPack",
+  "sourceCommit",
+  "mediaDistribution.version",
+  "mediaDistribution.note"
+ ],
+ "fieldChanges": [
+  {
+   "path": "motionTrack.path",
+   "old": "media/breaking-airflare/r2-v33/breaking-airflare.track.json",
+   "new": "media/breaking-airflare/r2-v39/breaking-airflare.track.json",
+   "why": "主轨道换 r9g 新对象（r2-v39 前缀，只追加；r2-v33 的 r9f 对象留着）"
+  },
+  {
+   "path": "motionTrack.downloadUrl",
+   "old": "https://media.uuugk.win/pack/r2-v1/media/breaking-airflare/r2-v33/breaking-airflare.track.json",
+   "new": "https://media.uuugk.win/pack/r2-v1/media/breaking-airflare/r2-v39/breaking-airflare.track.json",
+   "why": "同上，= baseUrl + path"
+  },
+  {
+   "path": "motionTrack.bytes",
+   "old": 686997,
+   "new": 687330,
+   "why": "r9g 原字节数"
+  },
+  {
+   "path": "motionTrack.sha256",
+   "old": "5cdead11b0a3d8614b885350292c6cef121994399c758a322e6bdebd785c1351",
+   "new": "2d2a4011ce3766860af98edf652ffd0cbaa0b496e5624d4a3afc7951bb75939a",
+   "why": "r9g 原字节 SHA"
+  },
+  {
+   "path": "motionTrack.revision",
+   "old": "r9f",
+   "new": "r9g",
+   "why": "轨道修订名（描述轨道本身）"
+  },
+  {
+   "path": "motionTrack.source.revision",
+   "old": "r9f",
+   "new": "r9g",
+   "why": "source 描述轨道出处"
+  },
+  {
+   "path": "motionTrack.source.path",
+   "old": "tools/v5/breaking/release/breaking-airflare-r9f.json",
+   "new": "tools/airflare-r2-v39/track/breaking-airflare-r9g.json",
+   "why": "r9g 在仓库里的路径（本分支提交）"
+  },
+  {
+   "path": "motionTrack.source.branch",
+   "old": "codex/airflare-r2-v33-publish",
+   "new": "codex/airflare-r2-v39-publish",
+   "why": "提交 r9g 的分支"
+  },
+  {
+   "path": "motionTrack.source.commit",
+   "old": "1d689bdc08c0a25b7baa1d9f4e918485f5351269",
+   "new": "e79b4ff45244be521d3dd5576b1710993c28378c",
+   "why": "提交 r9g 原字节的提交"
+  },
+  {
+   "path": "motionTrack.source.md5",
+   "old": "206a21c055dd7e5a75939f7ada72fecc",
+   "new": "c38ee12d13caf82b13477f81696b965f",
+   "why": "r9g 原字节 md5（同 r9f 写法）"
+  },
+  {
+   "path": "motionTrack.source.previewUrl",
+   "old": "https://af-crotch-preview.294851575.workers.dev/anim/breaking-airflare-r9f.json",
+   "new": null,
+   "why": "r9f 预览页地址；r9g 没有对应预览（…/anim/breaking-airflare-r9g.json 404），置 null 而不删键（键位置不变）"
+  },
+  {
+   "path": "motionTrack.source.replaces",
+   "old": {
+    "revision": "r7",
+    "path": "media/breaking-airflare/r2-v30/breaking-airflare.track.json",
+    "sha256": "648c6b10c7c1266a07868195eb0a83574c7fe9fac21b6afed7a825ea767bf505",
+    "bytes": 635671
+   },
+   "new": {
+    "revision": "r9f",
+    "path": "media/breaking-airflare/r2-v33/breaking-airflare.track.json",
+    "sha256": "5cdead11b0a3d8614b885350292c6cef121994399c758a322e6bdebd785c1351",
+    "bytes": 686997
+   },
+   "why": "被替换的轨道 = r2-v33 的 r9f 对象（同 r9f 记 r7 的写法）"
+  },
+  {
+   "path": "motionTrack.loop.path",
+   "old": "media/breaking-airflare/r2-v35/breaking-airflare.loop-track.json",
+   "new": "media/breaking-airflare/r2-v39/breaking-airflare.loop-track.json",
+   "why": "循环轨道换 r9g-loop-r1 新对象"
+  },
+  {
+   "path": "motionTrack.loop.downloadUrl",
+   "old": "https://media.uuugk.win/pack/r2-v1/media/breaking-airflare/r2-v35/breaking-airflare.loop-track.json",
+   "new": "https://media.uuugk.win/pack/r2-v1/media/breaking-airflare/r2-v39/breaking-airflare.loop-track.json",
+   "why": "同上"
+  },
+  {
+   "path": "motionTrack.loop.bytes",
+   "old": 262571,
+   "new": 262903,
+   "why": "r9g-loop-r1 原字节数"
+  },
+  {
+   "path": "motionTrack.loop.sha256",
+   "old": "a92269893eee861232a5e2a2f36248b990e05318c1c620e6cd0f532f6b4735b1",
+   "new": "31441f4b7a2d48a1e0e252801f449e60e02dad0eadf4eec199803b7f79ae80a2",
+   "why": "r9g-loop-r1 原字节 SHA（= PoseHub af-dev-r6-r2 循环源轨）"
+  },
+  {
+   "path": "motionTrack.loop.revision",
+   "old": "r9f-loop-r1",
+   "new": "r9g-loop-r1",
+   "why": "循环轨道修订名"
+  },
+  {
+   "path": "motionTrack.loop.source.revision",
+   "old": "r9f",
+   "new": "r9g",
+   "why": "循环的源轨"
+  },
+  {
+   "path": "motionTrack.loop.source.path",
+   "old": "media/breaking-airflare/r2-v33/breaking-airflare.track.json",
+   "new": "media/breaking-airflare/r2-v39/breaking-airflare.track.json",
+   "why": "源轨对象 = r2-v39 r9g 对象"
+  },
+  {
+   "path": "motionTrack.loop.source.repoPath",
+   "old": "tools/v5/breaking/release/breaking-airflare-r9f.json",
+   "new": "tools/airflare-r2-v39/track/breaking-airflare-r9g.json",
+   "why": "源轨仓库路径"
+  },
+  {
+   "path": "motionTrack.loop.source.sha256",
+   "old": "5cdead11b0a3d8614b885350292c6cef121994399c758a322e6bdebd785c1351",
+   "new": "2d2a4011ce3766860af98edf652ffd0cbaa0b496e5624d4a3afc7951bb75939a",
+   "why": "源轨 SHA"
+  },
+  {
+   "path": "motionTrack.loop.frameMap.rule",
+   "old": "循环帧 i ↔ r9f 帧 246+i（i = 0…247）",
+   "new": "循环帧 i ↔ r9g 帧 246+i（i = 0…247）",
+   "why": "帧映射文字里的源轨名"
+  },
+  {
+   "path": "motionTrack.loop.frameMap.exactOutside",
+   "old": "融合窗口（循环帧 236…247 与 0…11）外，骨盆以外关节局部旋转 = r9f；骨盆朝向 / 根水平位置在腾空段有闭合修正",
+   "new": "融合窗口（循环帧 236…247 与 0…11）外，骨盆以外关节局部旋转 = r9g；骨盆朝向 / 根水平位置在腾空段有闭合修正",
+   "why": "同上"
+  },
+  {
+   "path": "motionTrack.loop.closure.plantedHandDrift",
+   "old": "任一手撑地时修正冻结 → 撑地手不滑（漂移 = r9f 原值）",
+   "new": "任一手撑地时修正冻结 → 撑地手不滑（漂移 = r9g 原值）",
+   "why": "同上"
+  },
+  {
+   "path": "motionTrack.loop.seamQuality.typRotMeanDeg",
+   "old": 1.41131,
+   "new": 1.42145,
+   "why": "= 新循环轨道 loop.seamQuality.loop（普通帧统计随 r9g 手臂改动变；接缝值不变）"
+  },
+  {
+   "path": "motionTrack.loop.seamQuality.typRotP95Deg",
+   "old": 4.8245,
+   "new": 4.83416,
+   "why": "= 新循环轨道 loop.seamQuality.loop（普通帧统计随 r9g 手臂改动变；接缝值不变）"
+  },
+  {
+   "path": "motionTrack.loop.seamQuality.typAccP95Deg",
+   "old": 0.84794,
+   "new": 0.94766,
+   "why": "= 新循环轨道 loop.seamQuality.loop（普通帧统计随 r9g 手臂改动变；接缝值不变）"
+  },
+  {
+   "path": "motionTrack.loop.seamQuality.typAccMaxDeg",
+   "old": 8.75559,
+   "new": 7.59253,
+   "why": "= 新循环轨道 loop.seamQuality.loop（普通帧统计随 r9g 手臂改动变；接缝值不变）"
+  },
+  {
+   "path": "motionTrack.loop.seamQuality.typRootStepMedianM",
+   "old": 0.00807,
+   "new": 0.00835,
+   "why": "= 新循环轨道 loop.seamQuality.loop（普通帧统计随 r9g 手臂改动变；接缝值不变）"
+  },
+  {
+   "path": "motionTrack.loop.seamQuality.typRootAccP95M",
+   "old": 0.00244,
+   "new": 0.00246,
+   "why": "= 新循环轨道 loop.seamQuality.loop（普通帧统计随 r9g 手臂改动变；接缝值不变）"
+  },
+  {
+   "path": "motionTrack.loop.generator.repoPath",
+   "old": "tools/airflare-loop/breaking-airflare-r9f-loop.json",
+   "new": "tools/airflare-r2-v39/loop/breaking-airflare-r9g-loop.json",
+   "why": "新循环在仓库里的路径"
+  },
+  {
+   "path": "motionTrack.loop.generator.branch",
+   "old": "codex/airflare-loop-sample",
+   "new": "codex/airflare-r2-v39-publish",
+   "why": "生成提交所在分支"
+  },
+  {
+   "path": "motionTrack.loop.generator.commit",
+   "old": "8dc6163f066e731e367713e5991b62a9ee1a8425",
+   "new": "e79b4ff45244be521d3dd5576b1710993c28378c",
+   "why": "生成提交（make_loop.py 加了身份 / 标签参数，算法 / 参数不变）"
+  },
+  {
+   "path": "motionTrack.loop.generator.version",
+   "old": "airflare-loop-sample-r1",
+   "new": "airflare-r9g-loop-r1",
+   "why": "= 轨道 loop.version"
+  },
+  {
+   "path": "motionTrack.deformation",
+   "old": {
+    "path": "media/breaking-airflare/r2-v38/af-dev-r6-r1/af-r6-deformation.json",
+    "bytes": 9718,
+    "sha256": "4d9d281e1d9de22e49605a2a98af16876308cc4da038c358b7dafb0845fabe3b",
+    "assetName": "af-r6-deformation.json",
+    "contentType": "application/json",
+    "downloadUrl": "https://media.uuugk.win/pack/r2-v1/media/breaking-airflare/r2-v38/af-dev-r6-r1/af-r6-deformation.json",
+    "status": "ready"
+   },
+   "new": {
+    "path": "media/breaking-airflare/r2-v39/af-dev-r6-r2/af-r6-deformation.json",
+    "bytes": 9718,
+    "sha256": "dce720575d30422b6b68f5511c2b1d117d67af9abdb2a4f1617d2000e4af55c6",
+    "assetName": "af-r6-deformation.json",
+    "contentType": "application/json",
+    "downloadUrl": "https://media.uuugk.win/pack/r2-v1/media/breaking-airflare/r2-v39/af-dev-r6-r2/af-r6-deformation.json",
+    "status": "ready"
+   },
+   "why": "形变包 af-dev-r6-r1 → af-dev-r6-r2（PoseHub 98a97b50；full / loop 源轨与辅助骨轨按 r9g 重烘）"
+  }
+ ],
+ "tracks": {
+  "track": {
+   "revision": "r9g",
+   "repoPath": "tools/airflare-r2-v39/track/breaking-airflare-r9g.json",
+   "commit": "e79b4ff45244be521d3dd5576b1710993c28378c",
+   "path": "media/breaking-airflare/r2-v39/breaking-airflare.track.json",
+   "objectKey": "pack/r2-v1/media/breaking-airflare/r2-v39/breaking-airflare.track.json",
+   "bytes": 687330,
+   "sha256": "2d2a4011ce3766860af98edf652ffd0cbaa0b496e5624d4a3afc7951bb75939a",
+   "contentType": "application/json",
+   "origin": "hark-mhgd 飞书交付 breaking-airflare-r9g.json（2026-11-30）；vs r9f（r2-v33 对象 5cdead11）只 name / source / frames 不同，帧差在 f270–314 / f394–438 / f518–562，lock 不变",
+   "replaces": {
+    "revision": "r9f",
+    "path": "media/breaking-airflare/r2-v33/breaking-airflare.track.json",
+    "bytes": 686997,
+    "sha256": "5cdead11b0a3d8614b885350292c6cef121994399c758a322e6bdebd785c1351"
+   }
+  },
+  "loop": {
+   "revision": "r9g-loop-r1",
+   "repoPath": "tools/airflare-r2-v39/loop/breaking-airflare-r9g-loop.json",
+   "commit": "e79b4ff45244be521d3dd5576b1710993c28378c",
+   "path": "media/breaking-airflare/r2-v39/breaking-airflare.loop-track.json",
+   "objectKey": "pack/r2-v1/media/breaking-airflare/r2-v39/breaking-airflare.loop-track.json",
+   "bytes": 262903,
+   "sha256": "31441f4b7a2d48a1e0e252801f449e60e02dad0eadf4eec199803b7f79ae80a2",
+   "contentType": "application/json",
+   "generator": {
+    "script": "tools/airflare-loop/make_loop.py",
+    "args": [
+     "--src-sha",
+     "2d2a4011ce3766860af98edf652ffd0cbaa0b496e5624d4a3afc7951bb75939a",
+     "--src-label",
+     "r9g",
+     "--version",
+     "airflare-r9g-loop-r1",
+     "--src-path",
+     "assets/breaking-airflare-r9g-r5.source.json"
+    ],
+    "algorithmFrom": "8dc6163f066e731e367713e5991b62a9ee1a8425",
+    "r9fReproduction": "默认参数重跑 r9f → a9226989…（r2-v35 线上循环）逐字节相同"
+   },
+   "diffVsR9fLoop": {
+    "loopFrames": [
+     [
+      24,
+      68
+     ],
+     [
+      148,
+      192
+     ]
+    ],
+    "seamAndBlendUnchanged": true,
+    "lockUnchanged": true
+   },
+   "equalsPackageSource": "assets/breaking-airflare-r9g-loop-r1-r5.source.json（PoseHub 98a97b50）逐字节相同",
+   "replaces": {
+    "revision": "r9f-loop-r1",
+    "path": "media/breaking-airflare/r2-v35/breaking-airflare.loop-track.json",
+    "bytes": 262571,
+    "sha256": "a92269893eee861232a5e2a2f36248b990e05318c1c620e6cd0f532f6b4735b1"
+   }
+  }
+ },
+ "deformation": {
+  "package": "af-dev-r6-r2",
+  "sourceBranch": "codex/af-dev-r6-r2",
+  "sourceCommit": "98a97b50a9d7adef74fabad79be85beff3f44766",
+  "packageDir": "tools/body-deform-r1/af-dev-r6-r2/",
+  "manifest": {
+   "repoPath": "tools/body-deform-r1/af-dev-r6-r2/manifest.json",
+   "bytes": 15533,
+   "sha256": "38ca3ba89bd494108eef797a80064fba8740a93dcdebddd9046e94bd7dae6254",
+   "format": "posehub.af-dev-deformation-package/1"
+  },
+  "sha256sums": {
+   "repoPath": "tools/body-deform-r1/af-dev-r6-r2/SHA256SUMS",
+   "bytes": 3532,
+   "sha256": "f1b06f542f9c27e2aec6e35bebf54307cf903a192c98fdfc46877b1f4a83958d"
+  },
+  "capability": "posehub.motion-deformation/1",
+  "objectKeyPrefix": "pack/r2-v1/media/breaking-airflare/r2-v39/af-dev-r6-r2/",
+  "catalogPathPrefix": "media/breaking-airflare/r2-v39/af-dev-r6-r2/",
+  "mapping": "对象键 = objectKeyPrefix + 包内相对路径；catalog path = catalogPathPrefix + 包内相对路径（从 pack/r2-v1/ 起算）；manifest.publication.proposedObjectKeyPrefix 与 catalogExample 本身就是 r2-v39 前缀（不改写）",
+  "descriptor": {
+   "path": "media/breaking-airflare/r2-v39/af-dev-r6-r2/af-r6-deformation.json",
+   "bytes": 9718,
+   "sha256": "dce720575d30422b6b68f5511c2b1d117d67af9abdb2a4f1617d2000e4af55c6",
+   "assetName": "af-r6-deformation.json",
+   "contentType": "application/json",
+   "downloadUrl": "https://media.uuugk.win/pack/r2-v1/media/breaking-airflare/r2-v39/af-dev-r6-r2/af-r6-deformation.json",
+   "status": "ready"
+  },
+  "files": [
+   {
+    "path": "af-r6-deformation.json",
+    "bytes": 9718,
+    "sha256": "dce720575d30422b6b68f5511c2b1d117d67af9abdb2a4f1617d2000e4af55c6",
+    "contentType": "application/json"
+   },
+   {
+    "path": "assets/af-r5-coach-palm.glb",
+    "bytes": 5930880,
+    "sha256": "3f57e05305df4e04dcbf2cb5b44a30020eea6001943083d8e51a21fc865f5c77",
+    "contentType": "model/gltf-binary"
+   },
+   {
+    "path": "assets/af-r5-hair-v3r5.glb",
+    "bytes": 473200,
+    "sha256": "4ddb1edfc51210b3787bca740879a898d039ef6b3147047f8d0610beb23fef2b",
+    "contentType": "model/gltf-binary"
+   },
+   {
+    "path": "assets/af-r5-r7-solver.wasm",
+    "bytes": 7210,
+    "sha256": "cbc8454dc7c6b96cb069a042cb4ba5bec0826bfce889eb53f6bf7a181893881e",
+    "contentType": "application/wasm"
+   },
+   {
+    "path": "assets/af-r5-r7-topology.bin",
+    "bytes": 94699,
+    "sha256": "405026bb7f5d897fb2ad07f77abd5726f06e375577d090969e4b02782af565d2",
+    "contentType": "application/octet-stream"
+   },
+   {
+    "path": "assets/af-r5-r7-topology.json",
+    "bytes": 959,
+    "sha256": "ad640acee68572132b228bfb398805aac956a0154f055e36a4a722c47a49a55e",
+    "contentType": "application/json"
+   },
+   {
+    "path": "assets/af-r5-toon-outline.bin",
+    "bytes": 15028,
+    "sha256": "9b3f85127733548bc5752e4f551bed7fe148884fe20dc92d2ce8dd3521f60958",
+    "contentType": "application/octet-stream"
+   },
+   {
+    "path": "assets/af-r6-surface.zst",
+    "bytes": 463813,
+    "sha256": "935e9708892fbf8c4d95328cf41d9a31333649102b009cce9bc235a47f8abdce",
+    "contentType": "application/zstd"
+   },
+   {
+    "path": "assets/breaking-airflare-r9g-loop-r1-r5.helper.bin",
+    "bytes": 86707,
+    "sha256": "04028d65b149e9e6345c5bc959075420fa9073239939567b13e7b69207caa208",
+    "contentType": "application/octet-stream"
+   },
+   {
+    "path": "assets/breaking-airflare-r9g-loop-r1-r5.helper.json",
+    "bytes": 812,
+    "sha256": "370e92d68544c031fab7a0a1db5a5b8f5e7f63bd734296f9d1ef87f9cce29acb",
+    "contentType": "application/json"
+   },
+   {
+    "path": "assets/breaking-airflare-r9g-loop-r1-r5.source.json",
+    "bytes": 262903,
+    "sha256": "31441f4b7a2d48a1e0e252801f449e60e02dad0eadf4eec199803b7f79ae80a2",
+    "contentType": "application/json"
+   },
+   {
+    "path": "assets/breaking-airflare-r9g-r5.helper.bin",
+    "bytes": 171692,
+    "sha256": "f52de09f010d22b49615fb78d767be5c4046aef8adfcc05f642f919a2fe3e6af",
+    "contentType": "application/octet-stream"
+   },
+   {
+    "path": "assets/breaking-airflare-r9g-r5.helper.json",
+    "bytes": 805,
+    "sha256": "40c05945798242e95dcf63d47f4ed381d018b3f6ae20be77e6b462d1f57af6e6",
+    "contentType": "application/json"
+   },
+   {
+    "path": "assets/breaking-airflare-r9g-r5.source.json",
+    "bytes": 687330,
+    "sha256": "2d2a4011ce3766860af98edf652ffd0cbaa0b496e5624d4a3afc7951bb75939a",
+    "contentType": "application/json"
+   },
+   {
+    "path": "integration.md",
+    "bytes": 1830,
+    "sha256": "8192581b514abf403ea82b463e38dd282c14a85c72e6e0d63716aa1f641fbdb0",
+    "contentType": "text/markdown"
+   },
+   {
+    "path": "runtime/appearance/install.mjs",
+    "bytes": 6928,
+    "sha256": "8dc90b4a28b1f45eb5cf1ed7774d5f4832f190d8cc94e769ddae424de188f435",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/appearance/surface-layout.mjs",
+    "bytes": 1735,
+    "sha256": "610513cb1b47e8b0f31e1c589f93461cdf4e86aa85dbe144ceaf262723eceb42",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/appearance/surface-shader.mjs",
+    "bytes": 5160,
+    "sha256": "87148e41db5a46d8d425230e6536c208bd377bcfff5abedfc6d0700e0c3aa167",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/index.mjs",
+    "bytes": 8791,
+    "sha256": "860ba914bcc0f622411cc57cf9bba1ddbb04a73db072a0ab6cfd783a81300dc0",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/outline.mjs",
+    "bytes": 1168,
+    "sha256": "c0303b7a6854f6c0d8cf8d2ff1864664e79741fe953bb5c12a8a08e9706f3daa",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/r7.mjs",
+    "bytes": 5005,
+    "sha256": "8a90eda0e762d5f956a694a0e807cabd48fe1d8787d2695988bf65f17027e245",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/resources.mjs",
+    "bytes": 2985,
+    "sha256": "c9f51827ce5688d24d0ca1b045f9e3af56b5be105a4347eee6227c5bb6a934c2",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/rig.mjs",
+    "bytes": 1974,
+    "sha256": "4fbf01db810ee014345758e4919be33eb9e8039ca5274368f7be4ae995e17f38",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/toon.mjs",
+    "bytes": 29356,
+    "sha256": "81ea2ce9731dec2a477ad22cf5c64d026a7904b2c13f651466e6e2e1ee00cff3",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/track.mjs",
+    "bytes": 2374,
+    "sha256": "c631ce3bd36aa38a13953e5b884c511e17bc385acaefdceacda26a78d04d2bbf",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/v31/exact.mjs",
+    "bytes": 18445,
+    "sha256": "ee9a2967e9049148b5145fe0bb477f232605e7b699c5186c2ac91bca6443fb00",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/v31/history.mjs",
+    "bytes": 4435,
+    "sha256": "979853211fc5cda87a05ec649e3e6b3a7a9bda4219539afb6aa19fe7dca1698b",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/v31/precision.mjs",
+    "bytes": 2872,
+    "sha256": "5680ccd5558b3eff5561d085682356e559f254dc68cd14e8f28bb14d33c2a401",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/v31/runtime.mjs",
+    "bytes": 9353,
+    "sha256": "85355918f2e90e91059153f292728f4bf99662634f5f49beacdbdde1d41d9240",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/v31/shader.mjs",
+    "bytes": 3433,
+    "sha256": "38f4680c9aba9c7b4f81af53abeb9a38dc3aa6c58b5528e0953468c15a3f6c07",
+    "contentType": "text/javascript"
+   },
+   {
+    "path": "runtime/vendor/MESHOPTIMIZER-LICENSE.md",
+    "bytes": 1079,
+    "sha256": "063805e3b8e24ceab4c5dea358b03245ee41c31be87cf65c61d836636cb494bb",
+    "contentType": "text/markdown"
+   },
+   {
+    "path": "runtime/vendor/NOTICE.md",
+    "bytes": 1486,
+    "sha256": "c9d9ce85129a7bd4aea5f8a8847d710ae034211d2c39ee33dee38ca0c549b188",
+    "contentType": "text/markdown"
+   },
+   {
+    "path": "runtime/vendor/THREE-LICENSE.txt",
+    "bytes": 1081,
+    "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+    "contentType": "text/plain"
+   },
+   {
+    "path": "runtime/vendor/ZSTANDARD-LICENSE.txt",
+    "bytes": 1549,
+    "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+    "contentType": "text/plain"
+   },
+   {
+    "path": "runtime/vendor/ZSTDDEC-LICENSE.txt",
+    "bytes": 2617,
+    "sha256": "8d078b49fc02bd63c1beaf4ddc629a8b48e4ba6a435415408c8209e2a5c3aacf",
+    "contentType": "text/plain"
+   },
+   {
+    "path": "runtime/vendor/zstddec.module.js",
+    "bytes": 39754,
+    "sha256": "5cbf818e842628a4464e748594a6deae18ceddda3c2f541e7b3a0ff5fc7611e2",
+    "contentType": "text/javascript"
+   }
+  ],
+  "payloadBytes": 8359166,
+  "notUploaded": "manifest.json、SHA256SUMS、.gitattributes、qa/ 不在 manifest.files 里，不上传",
+  "tracksMatchCatalog": {
+   "full.source": "= r2-v39 motionTrack 主轨道 r9g（2d2a4011）",
+   "loop.source": "= r2-v39 motionTrack.loop r9g-loop-r1（31441f4b）",
+   "helperTrackContentSha256": {
+    "full": "816aea513f33dfbe32fbeb2eb3283bf7f0f9f0f5d5a82118e2473345c237b108",
+    "loop": "a28711ec15dc623585418ef35efb9d253a3d5fe294286f81b0c8b5ccfb768d77"
+   }
+  },
+  "previousDescriptor": {
+   "path": "media/breaking-airflare/r2-v38/af-dev-r6-r1/af-r6-deformation.json",
+   "bytes": 9718,
+   "sha256": "4d9d281e1d9de22e49605a2a98af16876308cc4da038c358b7dafb0845fabe3b",
+   "assetName": "af-r6-deformation.json",
+   "contentType": "application/json",
+   "downloadUrl": "https://media.uuugk.win/pack/r2-v1/media/breaking-airflare/r2-v38/af-dev-r6-r1/af-r6-deformation.json",
+   "status": "ready"
+  }
+ },
+ "afPlans": {
+  "version": "af-plans-r1",
+  "objectKey": "pack/r2-v1/plans/af-plans-r1/af-plans.json",
+  "repoPath": "tools/airflare-r2-v34/publish/af-plans-r1/af-plans.json",
+  "bytes": 111351,
+  "sha256": "650c5621c9764f7848498d1da85298b17d870801b05398d4bdaee3081928e4ae",
+  "minCatalogPack": "r2-v34",
+  "rule": "原字节沿用、不重传；min_catalog_pack r2-v34 ≤ r2-v39 → 放行"
+ },
+ "notChanged": {
+  "af": "files（video / cover / thumbnail = r2-v35 循环成片，按 r9f-loop-r1 渲染，未重渲）、rhythm、source（成片出处 r9f 循环）、sourceRevision、revision / mediaRevision / packRevision、trainingSemantics、repairReason 不改：它们描述成片，成片没换",
+  "motionTrack": "markers / segments（含 revision \"r9f\"：帧号与 r9f 相同，r9g 帧数 / lock 不变）/ phaseCovers / onboardingFigure / phases / videoMapping / camera / fps / frames / durationSeconds / laps 不改",
+  "loop": "format / fps / frames / durationSeconds / laps / seamless / endpoint / skeleton / source.range / source.laps / frameMap.blendLoopFrames / flightLoopFrames / closure 数值 / seamQuality 接缝项 / phases / videoMapping（描述现有 r9f-loop 成片）/ approval / segments（含 revision \"r9f-loop-r1\"）不改"
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "format": "flare-warmup-standard@1",
+ "id": "s-9090",
+ "nameZh": "90/90 坐姿换髋",
+ "doc": "tools/flare-warmup-r1/standards/s-9090.md",
+ "series": [
+  "pelvisYawDeg",
+  "kneeAngMin",
+  "seatContactMm",
+  "legLowMax",
+  "footClearMm",
+  "thoraxTiltDeg",
+  "kneeHeightMin"
+ ],
+ "checks": [
+  {
+   "id": "feet_planted",
+   "label": "双脚着地不动（踝关节水平位移，全程）",
+   "kind": "bone_xz_drift",
+   "bones": [
+    "leftFoot",
+    "rightFoot"
+   ],
+   "phase": "all",
+   "unit": "mm",
+   "max": 3
+  },
+  {
+   "id": "foot_floor",
+   "label": "双脚贴地不悬空/不穿垫（脚最低点）",
+   "metric": "footClearMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2,
+   "max": 3
+  },
+  {
+   "id": "foot_floor_hi",
+   "label": "双脚全程着地（脚最低点最大值）",
+   "metric": "footClearMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "all",
+   "max": 3
+  },
+  {
+   "id": "switch",
+   "label": "换成反向 90/90（骨盆朝向 A↔B 转角）",
+   "kind": "diff",
+   "metric": "pelvisYawDeg",
+   "phase": "holdA",
+   "agg": "max",
+   "phase2": "holdB",
+   "agg2": "min",
+   "unit": "°",
+   "min": 60
+  },
+  {
+   "id": "knees_90",
+   "label": "两侧都是 90/90（膝角，A/B 定格最小）",
+   "metric": "kneeAngMin",
+   "agg": "min",
+   "unit": "°",
+   "phase": "holdA",
+   "min": 75,
+   "max": 95
+  },
+  {
+   "id": "knees_90b",
+   "label": "B 定格膝角",
+   "metric": "kneeAngMin",
+   "agg": "min",
+   "unit": "°",
+   "phase": "holdB",
+   "min": 75,
+   "max": 95
+  },
+  {
+   "id": "knees_up_mid",
+   "label": "换髋途中双膝一起抬起翻过（中段两膝关节最低高度）",
+   "metric": "kneeHeightMin",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "mid",
+   "min": 200
+  },
+  {
+   "id": "legs_down_a",
+   "label": "A 定格：两腿贴垫（每条腿最低点的较大者）",
+   "metric": "legLowMax",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "holdA",
+   "max": 8
+  },
+  {
+   "id": "legs_down_b",
+   "label": "B 定格：两腿贴垫",
+   "metric": "legLowMax",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "holdB",
+   "max": 8
+  },
+  {
+   "id": "legs_no_clip",
+   "label": "腿不穿垫（腿最低点）",
+   "metric": "legLowMin",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2.5
+  },
+  {
+   "id": "seat",
+   "label": "定格时坐在垫上（臀/大腿最低点）",
+   "metric": "seatContactMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "holdA",
+   "min": -2.5,
+   "max": 6
+  },
+  {
+   "id": "seat_b",
+   "label": "B 定格坐在垫上",
+   "metric": "seatContactMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "holdB",
+   "min": -2.5,
+   "max": 6
+  },
+  {
+   "id": "tall",
+   "label": "上身直立（胸廓偏离竖直，开哥 ≤5°）",
+   "metric": "thoraxTiltDeg",
+   "agg": "max",
+   "unit": "°",
+   "phase": "all",
+   "max": 5
+  },
+  {
+   "id": "self",
+   "label": "自身不穿插（胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "mm",
+   "min": -5
+  }
+ ]
+}

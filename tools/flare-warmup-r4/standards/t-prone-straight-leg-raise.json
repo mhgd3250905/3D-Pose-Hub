@@ -1,0 +1,243 @@
+{
+ "format": "flare-warmup-standard@1",
+ "id": "t-prone-straight-leg-raise",
+ "nameZh": "分腿趴姿直腿后踢",
+ "doc": "tools/flare-warmup-r4/standards/t-prone-straight-leg-raise.md",
+ "series": [
+  "ankleLiftMm",
+  "kickKnee",
+  "kickOutDeg",
+  "pelvisFloorMm",
+  "handFloorMm",
+  "headFloorMm",
+  "armFloorMin",
+  "legFloorL",
+  "hipHeightDiffMm",
+  "hipAbdOutL",
+  "hipAbdOutR",
+  "hipExtR",
+  "legSplitDeg"
+ ],
+ "checks": [
+  {
+   "id": "lift_height",
+   "label": "直腿抬起高度（右踝上升，十几厘米，不夸张）",
+   "metric": "ankleLiftMm",
+   "agg": "range",
+   "unit": "mm",
+   "phase": "all",
+   "min": 100,
+   "max": 170
+  },
+  {
+   "id": "leg_straight",
+   "label": "抬起腿膝伸直（膝角）",
+   "metric": "kickKnee",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 170
+  },
+  {
+   "id": "split_L",
+   "label": "分腿俯卧：左腿外展（骨盆坐标）",
+   "metric": "hipAbdOutL",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 30,
+   "max": 45
+  },
+  {
+   "id": "split_R",
+   "label": "分腿俯卧：右腿外展",
+   "metric": "hipAbdOutR",
+   "agg": "min",
+   "unit": "°",
+   "phase": "rest",
+   "min": 30,
+   "max": 45
+  },
+  {
+   "id": "split_total",
+   "label": "双腿张开角度（两大腿夹角）",
+   "metric": "legSplitDeg",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 65
+  },
+  {
+   "id": "lift_ext",
+   "label": "髋后伸（顶点比起始多）",
+   "kind": "diff",
+   "metric": "hipExtR",
+   "agg": "max",
+   "phase": "top",
+   "agg2": "min",
+   "phase2": "rest",
+   "unit": "°",
+   "min": 7,
+   "max": 16
+  },
+  {
+   "id": "lift_in_split",
+   "label": "在张开的位置上往上抬（外展不变）",
+   "kind": "diff",
+   "metric": "hipAbdOutR",
+   "agg": "max",
+   "phase": "top",
+   "agg2": "min",
+   "phase2": "rest",
+   "unit": "°",
+   "min": -4,
+   "max": 4
+  },
+  {
+   "id": "hips_down",
+   "label": "胯骨贴地（骨盆/腹部最低点，全程最大）",
+   "metric": "pelvisFloorMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "all",
+   "max": 8
+  },
+  {
+   "id": "hips_no_clip",
+   "label": "骨盆/腹部不穿垫",
+   "metric": "pelvisFloorMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2
+  },
+  {
+   "id": "hips_level",
+   "label": "骨盆不翻转（左右髋高差，最大）",
+   "metric": "hipHeightDiffMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "all",
+   "max": 10
+  },
+  {
+   "id": "hold_top",
+   "label": "顶点停约 1 秒（踝高在最高点 5 mm 内）",
+   "metric": "ankleLiftMm",
+   "kind": "plateau",
+   "ref": "max",
+   "tol": 5,
+   "unit": "s",
+   "min": 0.8,
+   "max": 1.4
+  },
+  {
+   "id": "slow_down",
+   "label": "慢放：放下 90%→10% 用时",
+   "kind": "transition",
+   "metric": "ankleLiftMm",
+   "dir": "down",
+   "unit": "s",
+   "min": 0.9
+  },
+  {
+   "id": "rest_leg",
+   "label": "另一条腿伸直贴垫不穿（左腿最低点）",
+   "metric": "legFloorL",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2,
+   "max": 8
+  },
+  {
+   "id": "legs_no_clip",
+   "label": "双腿不穿垫",
+   "metric": "legFloorMin",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2
+  },
+  {
+   "id": "hand_bottom",
+   "label": "下面那只手掌心贴垫（手最低点）",
+   "metric": "handFloorMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2,
+   "max": 4
+  },
+  {
+   "id": "hands_stack",
+   "label": "上面那只手叠在下面手背上（贴合间隙）",
+   "metric": "gap_handR_handL",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -3,
+   "max": 4
+  },
+  {
+   "id": "head_on_hands",
+   "label": "额头垫在手背上（头—上手间隙）",
+   "metric": "gap_head_handR",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -3,
+   "max": 5
+  },
+  {
+   "id": "hand_clash",
+   "label": "两手不互相穿模（最大穿入深度）",
+   "metric": "clashMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "all",
+   "max": 2
+  },
+  {
+   "id": "arms_floor",
+   "label": "手肘、前臂放在垫上不穿垫（上臂/前臂最低点）",
+   "metric": "armFloorMin",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2,
+   "max": 6
+  },
+  {
+   "id": "pins",
+   "label": "手、左脚不滑（最大滑移）",
+   "kind": "pins",
+   "unit": "mm",
+   "max": 3
+  },
+  {
+   "id": "self",
+   "label": "自身不穿插（胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "mm",
+   "min": -5
+  },
+  {
+   "id": "solver",
+   "label": "求解警告帧",
+   "kind": "summary",
+   "path": "solverWarnFrames",
+   "unit": "",
+   "max": 0
+  },
+  {
+   "id": "posErr",
+   "label": "V5 关节位置误差",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 1
+  }
+ ]
+}
