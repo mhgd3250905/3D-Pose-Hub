@@ -1,0 +1,94 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-anchored-nordic-eccentric-pause",
+  "nameZh": "进阶北欧挺（低位停顿）",
+  "spec": "drill-anim/specs/h-anchored-nordic-eccentric-pause.js",
+  "specSha256Lf": "8717a622549cd4ff25300a38bf295b5b1d51bc98098c3ab9bd7380ddfe0cd8c0",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.22,
+      0.26
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.26,
+    "k": 0.87,
+    "drift": 0,
+    "at": 5.5,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.08,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0,
+        0.0013,
+        0.24
+      ],
+      "size": [
+        1.83,
+        0.85,
+        0.006
+      ],
+      "yaw": 90
+    }
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-floor-nordic-hand-reset-vision1.js": "5f48e48a691e154c6cb2195a2dc6ddd412bdb93b1f5aea725929e71c55fd8d95",
+    "drill-anim/specs/h-floor-nordic-hand-reset-gc2.js": "bdb3170c86f71484cdc211b402f29af9dde5b9e4f54e70f426a7d3df5124d3cb",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "adaptation": {
+    "status": "source-designed",
+    "method": "Use the wall-fixed padded heel rail behind the knees. Take 4.45 seconds to reach the unsupported low position, pause 0.8 seconds above the separate cushion, then place both palms on it and use the arms for the reset.",
+    "progression": "Choose the original hand-assisted Nordic first. Advance to a lower unsupported pause after controlling the descent, and keep the hip and trunk together before the hands receive the load."
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-anchored-nordic-eccentric-pause.js",
+    "relatedRecipe": "catalog/production/vision-fix-r1/recipes/h-floor-nordic-hand-reset.json",
+    "relatedRecipeSha256Lf": "ccaafc7600bcf52b5993dc81fdc123c68f6ec1188d4a908f713f54d317246926"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
