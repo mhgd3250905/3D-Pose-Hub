@@ -1,5 +1,62 @@
 # Pose-Hub 版本对齐台账
 
+## 2026-12-02 视频素材库登记
+
+「世界最伟大拉伸」v11 的斜前 3/4 和正侧两段已从 `codex/vid-library-r5-wgs@04cc7285` 纳入整理分支的视频素材库。中央索引记录 2026-12-02 07:26（UTC+08:00）验片通过。原片与关键点固定在 `qa/vid-library-r1@7f34b725` 的 `deliver/r5-wgs/clips/`。整理时复核了实际文件指纹、360 帧的视频格式、两份关键点及两个机位各 6 个画面。
+
+两份配方校正了继承的旧动作名称与说明，仍引用 `8b1f066a` 同源动作规格，配方与共享依赖指纹已核对。App 训练目录版本仍见下方记录。[视频素材库与复核记录](../catalog/vid-library/README.md)
+
+## 2026-12-02 本地分支补录 `action-library-20261202-r2`
+
+基于 `action-library-20261202-r1` 的提交 `52db8f7c3ed2623a88dbe977795007537f88b197`，对本地分支的独立训练设计逐项去重、复核并补录 **21 项**。总表共 **356 项**，含 300 个固定公开目录条目和 56 个设计候选。[动作库总表](../catalog/ai-tags/library-index.md)
+
+| 来源分支 | 纳入设计候选 | 复核记录 |
+| --- | --- | --- |
+| `drill/neck-relief-r1@13f8d91d` | 颈肩 10 项、泡沫轴 6 项 | [颈肩与泡沫轴](../catalog/production/extra-neck-roller-r1/README.md) |
+| `codex/ep02-straddle-actions@6725a193`，对照后续 `codex/ep02-passive-straddle@3e12162b` | 手撑被动横叉、分腿坐主动前屈 | [分腿坐姿](../catalog/production/extra-straddle-r1/README.md) |
+| `drill/neck-relief-r1@13f8d91d` 的专项部分 | 蟹式单手过头伸展、双手离地俯卧撑、弹力带西班牙深蹲 | [专项力量](../catalog/production/extra-bboy-r1/README.md) |
+
+入选项附配方、双语说明、标签及技术复核。泡沫轴外侧大腿、上背、纵向开胸和俯卧 Y 字抬臂另存 r2 规格，修正垫面支撑高度和可见接触。深蹲跳沿用 `o-squat-jump-stick`。三点头倒立预备留在原专项分支，现有几何记录无法确定头颈实际承重。EP.02 的深幅、窄距和受限对照版本随源分支保存。其他本地分支新增的科普镜头和旧修订沿各自用途管理。
+
+动作库严格检查覆盖 356 个标签，305 份本地文案通过，新增动作的次数、计时和侧别已复核。三个候选批次的配方与依赖指纹均通过。旧全量校验仍由 Thomas 历史辅助模块指纹拦截。成片和用户验收按各批次记录，r2-v40 发布口径查下方固定来源。
+
+## 2026-12-02 动作库源码版本 `action-library-20261202-r1`
+
+该源码版本以 `drill/full-body-gaps-r1` 上包含本节的 Git 提交为准。2026-12-02 核对的远端 `main` 为 `db760ba4abcb581ce1b51789579f1fb70d437761`，对应 11 月 24 日 PR #52 与 r2-v25 的合入。动作按稳定 ID 汇总，文案、标签、来源及发布状态见[动作库总表](../catalog/ai-tags/library-index.md)。
+
+| 动作范围 | 数量 | 对应来源 |
+| --- | ---: | --- |
+| 已公开的动作 | 300 | r2-v40 收录 299 个训练动作和一个 Air Flare 展示动作。展示条目无训练剂量 |
+| 本地设计候选 | 35 | [俯卧撑 14 项](../catalog/production/pushup-library-r1/README.md)、[居家首批 6 项](../catalog/production/full-body-gaps-r1/README.md)、[第二批 8 项](../catalog/production/home-essentials-r2/README.md)、[第三批 7 项](../catalog/production/home-essentials-r3/README.md)。保留设计、骨架验证适用范围与后续画面验收要求 |
+| 仓库总表与 AI 标签 | 335 | 覆盖上述 300 个公开 ID 和 35 个设计候选。[逐项标签](../catalog/ai-tags/actions/) |
+
+284 份[本地制作文案](../catalog/production/v3-text/)对应 249 个已公开动作和 35 个本地设计。其余 51 个公开 ID 的[逐项文案](../catalog/ai-tags/release-text/)取自固定发布源，含 50 个训练动作和 Air Flare 的展示说明。
+
+### 2026-12-02 回读的公开渠道
+
+四个指针均引用 `r2-v40`，公开 ID 和两个目录的内容指纹存入[版本清单](../catalog/ai-tags/published-r2-v40.json)。下表列的是指针写入时间，时区为 UTC+08:00。
+
+| 渠道 | 指针写入时间 | 计划 |
+| --- | --- | --- |
+| 普通 dev | 2026-11-30 18:07:41 | `flare-plans-r5` |
+| 普通 beta、stable | 2026-12-01 00:38:18 | `flare-plans-r5` |
+| AF 计划 dev | 2026-11-30 18:07:41 | `af-plans-r1` |
+
+| 已按公开字节复核的目录 | 条目 | 字节数 | SHA-256 |
+| --- | ---: | ---: | --- |
+| [r2-v40 动作目录](https://media.uuugk.win/pack/r2-v40/catalog.json) | 300 | 6,331,805 | `46f43086451154ce860825a399d2be8aa4f9c90582098de97f1e1f1a7ff85172` |
+| [r2-v40 语义目录 2.1.0](https://media.uuugk.win/pack/r2-v40/catalog/catalog.json) | 299 | 389,838 | `562bdf67747c37f0f3c77ee3c7d8974e542b417838f7bab1d8d012e11add975a` |
+
+公开指针可分别回读。[dev](https://media.uuugk.win/pack/channels/dev.json) · [beta](https://media.uuugk.win/pack/channels/beta.json) · [stable](https://media.uuugk.win/pack/channels/stable.json) · [AF 计划 dev](https://media.uuugk.win/pack/channels/af-plans/dev.json)
+
+### 源码收束与验证
+
+阶段以已推送的 `codex/r2-v39-visual-audit@4abd923a162fb5c1f9560e19ac036d38ce52e41f` 为基线。进入文档收束时的 `HEAD` 是 `5651f7337e4e92171e3e0a9bb5f3105c6809784e`，从基线起包含四批设计的 5 个提交、145 个路径。该工作树当时已暂存、未暂存、未跟踪均为 0。本段所在提交保存本轮标签、文案勘误、总表和文档入口。
+
+2026-12-02 在包含这次收束改动的工作树运行 `python tools/ai-tags/validate.py --strict`、`python tools/ai-tags/index.py --check` 和 `python tools/action-package-v3/text.py`，335 个标签完整，284 份本地文案结构校验通过。四批 `tools/<家族>/check.mjs` 共通过 35 份配方、动作源指纹、模型路线和骨架检查，可移植性测试 7 项通过。公开文案摘录通过 `tools/ai-tags/import_release.py <固定目录文件> --check` 与原发布目录复核。
+
+历史全量 `node drill-anim/verify.mjs` 在基线 `4abd923a` 与设计提交 `5651f733` 均因 `_thomas-sup-wrist-r2.mjs` 的旧登记指纹停止。该问题单列，35 项配方与动作指纹由四个定向脚本验证。
+
 ## 2026-11-22 阶段保存 milestone-2026-11-thomas
 
 开哥 2026-11-22 22:14 批准阶段保存方案，23:40 确认 Hip 安卓 1.2.1+78 真机验收通过。四仓统一打轻量 tag `milestone-2026-11-thomas`，固定本阶段（托马斯补充、旧动作修复 r1、Flare 2.0 新动作、SDK 1.0.2、两 App 对齐）各仓版本。

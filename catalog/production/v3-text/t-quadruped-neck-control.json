@@ -1,0 +1,126 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "t-quadruped-neck-control",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/t-quadruped-neck-control.js",
+    "tools/extra-neck-roller-r1/standards/t-quadruped-neck-control.json"
+  ],
+  "name": {
+    "zh": "四点支撑颈部控制",
+    "en": "Quadruped Neck Control"
+  },
+  "purpose": {
+    "zh": "双手双膝撑地，练习低头并准确回到头背一条线。",
+    "en": "On hands and knees, lower the head and return it to line with the back."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "头和背一条线，慢慢低头再回来",
+        "en": "Head in line with the back, nod down slowly and return"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双手在肩膀正下方，膝盖在髋部正下方，背平直。",
+        "en": "Hands under the shoulders, knees under the hips, back flat."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "慢慢低头，眼睛看向膝盖。",
+        "en": "Slowly drop the head, eyes toward the knees."
+      }
+    },
+    {
+      "id": "cue4",
+      "primary": false,
+      "text": {
+        "zh": "慢慢抬回和背一条线就停，不要抬头往前看。",
+        "en": "Bring it back to the line with the back and stop; do not look up."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "回来时抬头过头",
+      "en": "Lifting the head past the line on the way back."
+    },
+    {
+      "zh": "塌腰或拱背",
+      "en": "Sagging or rounding the back."
+    },
+    {
+      "zh": "动作太快",
+      "en": "Moving too fast."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "动作保持轻柔。如果出现疼痛、手臂麻木或头晕，停下。",
+      "en": "Keep the movement gentle. Stop if you feel pain, arm numbness or dizziness."
+    }
+  ],
+  "tags": {
+    "category": "stability",
+    "activeMuscles": [
+      "neck"
+    ],
+    "position": "quadruped",
+    "difficulty": 1,
+    "synergistMuscles": [],
+    "equipment": [
+      "mat"
+    ]
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 20
+  },
+  "phases": {
+    "start": {
+      "zh": "头背一条线",
+      "en": "Head in line"
+    },
+    "peak": {
+      "zh": "低头停住",
+      "en": "Nod down, hold"
+    },
+    "end": {
+      "zh": "回到一条线",
+      "en": "Back to the line"
+    }
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.4
+      },
+      {
+        "id": "hold",
+        "seconds": 1
+      },
+      {
+        "id": "back",
+        "seconds": 1.6
+      },
+      {
+        "id": "rest",
+        "seconds": 2
+      }
+    ]
+  }
+}

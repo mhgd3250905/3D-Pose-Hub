@@ -1,0 +1,100 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-wall-pushup",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-wall-pushup.js"
+  ],
+  "name": {
+    "zh": "靠墙俯卧撑",
+    "en": "Wall Push-Up"
+  },
+  "purpose": {
+    "zh": "借墙面减轻手臂负荷，练习整身前倾和推回。",
+    "en": "Practice lowering and pressing the body as a unit against a wall."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双掌贴墙，身体从脚到肩一起前倾。",
+        "en": "Lean toward the wall in one line from heels to shoulders."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "推墙时肩和髋一起向后移动。",
+        "en": "Move the shoulders and hips back together as you press."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "只伸脖子靠近墙，胸口留在原地。",
+      "en": "Reaching with the chin while the chest stays back."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "chest",
+      "triceps"
+    ],
+    "synergistMuscles": [
+      "deltoids",
+      "abs"
+    ],
+    "equipment": [
+      "wall"
+    ],
+    "position": "standing",
+    "difficulty": 1
+  },
+  "unilateral": false,
+  "alternative": "h-incline-pushup",
+  "phases": {
+    "start": {
+      "zh": "靠近墙面",
+      "en": "Approach the wall"
+    },
+    "peak": {
+      "zh": "到达低位",
+      "en": "Reach the bottom"
+    },
+    "end": {
+      "zh": "推回起点",
+      "en": "Press back up"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 10,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.45
+      },
+      {
+        "id": "hold",
+        "seconds": 0.3
+      },
+      {
+        "id": "back",
+        "seconds": 1.35
+      },
+      {
+        "id": "rest",
+        "seconds": 0.9
+      }
+    ]
+  }
+}

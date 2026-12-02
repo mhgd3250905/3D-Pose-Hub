@@ -1,0 +1,79 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-supine-chin-tuck-head-lift",
+  "nameZh": "仰卧收下巴抬头",
+  "spec": "drill-anim/specs/t-supine-chin-tuck-head-lift.js",
+  "specSha256Lf": "f1e3ccc535eed3f26a3821497aba9e1e9b5eb219307981a83c7e1926f939fb51",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/neck-relief-r1.mjs": "c3e70b436e2c38d7effa468d2d3c412155eaa6e78607e836b08c4e4249f9ac30",
+    "drill-anim/lib/neck-relief-floor-r1.mjs": "6e8614d4de1a0c95979a8ec8e9ac96e7a46583914da074e694bfc25fe44f5e3b",
+    "tools/extra-neck-roller-r1/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 0.8,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.15,
+      0.25,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 3.0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "candidate-awaiting-visual-review",
+    "method": "The source V5 standard was sampled every third frame. The full-cycle master and user review are pending."
+  },
+  "source": {
+    "repositoryCommit": "13f8d91df2c5bdaa2f099fe3a6543f40867e4b0a",
+    "originalRecipe": "catalog/production/neck-relief-r1/recipes/t-supine-chin-tuck-head-lift.json",
+    "selectedSpec": "drill-anim/specs/t-supine-chin-tuck-head-lift.js",
+    "movementStandard": "tools/extra-neck-roller-r1/standards/t-supine-chin-tuck-head-lift.json",
+    "renderer": "tools/extra-neck-roller-r1/v5/render-masters-v5r2.mjs"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

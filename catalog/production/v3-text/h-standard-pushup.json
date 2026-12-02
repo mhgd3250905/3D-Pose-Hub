@@ -1,0 +1,101 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-standard-pushup",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-standard-pushup.js",
+    "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/"
+  ],
+  "name": {
+    "zh": "标准俯卧撑",
+    "en": "Standard Push-Up"
+  },
+  "purpose": {
+    "zh": "用胸和手臂将整个身体从地面推起。",
+    "en": "Press the body up from the floor using the chest and arms."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双掌约与肩同宽，胸口和髋一起升降。",
+        "en": "Keep your hands about shoulder-width apart. Move your chest and hips together."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "弯肘让胸口靠近地面，再把地推开，肩和髋一起升起。",
+        "en": "Lower your chest and press the floor away so the shoulders and hips rise together."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "胸口先起，髋还落在后面。",
+      "en": "Lifting the chest before the hips."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "chest",
+      "triceps"
+    ],
+    "synergistMuscles": [
+      "deltoids",
+      "abs"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "prone",
+    "difficulty": 2
+  },
+  "unilateral": false,
+  "alternative": "h-incline-pushup",
+  "phases": {
+    "start": {
+      "zh": "控制下放",
+      "en": "Lower with control"
+    },
+    "peak": {
+      "zh": "到达低位",
+      "en": "Reach the bottom"
+    },
+    "end": {
+      "zh": "推回起点",
+      "en": "Press back up"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.55
+      },
+      {
+        "id": "hold",
+        "seconds": 0.2
+      },
+      {
+        "id": "back",
+        "seconds": 1.2
+      },
+      {
+        "id": "rest",
+        "seconds": 1.05
+      }
+    ]
+  }
+}

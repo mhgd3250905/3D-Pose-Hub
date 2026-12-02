@@ -1,0 +1,163 @@
+{
+ "format": "flare-warmup-standard@1",
+ "id": "t-quadruped-straight-leg-raise",
+ "nameZh": "四足直腿后上抬",
+ "doc": "tools/flare-warmup-r2/standards/t-quadruped-straight-leg-raise.md",
+ "series": [
+  "legLiftDegR",
+  "kneeR",
+  "footLowR",
+  "elbowMin",
+  "handFloorMm",
+  "kneeLowL",
+  "pelvisRollDeg",
+  "trunkFlexDeg"
+ ],
+ "checks": [
+  {
+   "id": "leg_straight",
+   "label": "工作腿全程伸直（右膝角）",
+   "metric": "kneeR",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 170
+  },
+  {
+   "id": "lift_top",
+   "label": "顶端：直腿抬到略高于髋（髋→踝仰角）",
+   "metric": "legLiftDegR",
+   "agg": "max",
+   "unit": "°",
+   "phase": "top",
+   "min": 5,
+   "max": 20
+  },
+  {
+   "id": "lift_rest",
+   "label": "起落：脚尖轻点垫面（右脚最低点）",
+   "metric": "footLowR",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "rest",
+   "min": -2,
+   "max": 15
+  },
+  {
+   "id": "foot_no_clip",
+   "label": "工作脚不穿垫",
+   "metric": "footLowR",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2
+  },
+  {
+   "id": "lift_range",
+   "label": "抬起幅度（仰角变化）",
+   "metric": "legLiftDegR",
+   "agg": "range",
+   "unit": "°",
+   "phase": "all",
+   "min": 18,
+   "max": 35
+  },
+  {
+   "id": "elbows",
+   "label": "双臂伸直（肘角）",
+   "metric": "elbowMin",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": 175
+  },
+  {
+   "id": "hands",
+   "label": "双手掌心贴垫（手最低点）",
+   "metric": "handFloorMm",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2,
+   "max": 4
+  },
+  {
+   "id": "hands_hi",
+   "label": "双手不离垫（手最低点最大值）",
+   "metric": "handFloorMm",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "all",
+   "max": 4
+  },
+  {
+   "id": "knee_down",
+   "label": "支撑膝贴垫（左小腿/膝最低点）",
+   "metric": "kneeLowL",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "all",
+   "min": -2,
+   "max": 6
+  },
+  {
+   "id": "knee_down_hi",
+   "label": "支撑膝全程不离垫",
+   "metric": "kneeLowL",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "all",
+   "max": 6
+  },
+  {
+   "id": "hips_square",
+   "label": "骨盆不翻转（髋线倾斜变化）",
+   "metric": "pelvisRollDeg",
+   "agg": "range",
+   "unit": "°",
+   "phase": "all",
+   "max": 8
+  },
+  {
+   "id": "no_arch",
+   "label": "腰不过度塌（躯干相对骨盆伸展）",
+   "metric": "trunkFlexDeg",
+   "agg": "min",
+   "unit": "°",
+   "phase": "all",
+   "min": -15
+  },
+  {
+   "id": "hand_pin",
+   "label": "双手不滑（最大滑移）",
+   "kind": "pins",
+   "which": "hands",
+   "unit": "mm",
+   "max": 3
+  },
+  {
+   "id": "knee_pin",
+   "label": "支撑膝不滑（最大滑移）",
+   "kind": "pins",
+   "which": "knees",
+   "unit": "mm",
+   "max": 5
+  },
+  {
+   "id": "slow",
+   "label": "慢速：抬起/放下 10%→90% 用时",
+   "kind": "transition",
+   "metric": "legLiftDegR",
+   "unit": "s",
+   "min": 0.7
+  },
+  {
+   "id": "self",
+   "label": "自身不穿插（胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "mm",
+   "min": -5
+  }
+ ]
+}

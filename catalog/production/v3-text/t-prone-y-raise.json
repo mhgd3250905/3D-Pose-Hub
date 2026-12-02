@@ -1,0 +1,126 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "t-prone-y-raise",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/t-prone-y-raise-r2.js",
+    "tools/extra-neck-roller-r1/standards/t-prone-y-raise.json"
+  ],
+  "name": {
+    "zh": "俯卧 Y 字抬臂",
+    "en": "Prone Y Raise"
+  },
+  "purpose": {
+    "zh": "俯卧把双臂沿 Y 字方向轻轻抬起，练习肩胛骨和手臂一起移动。",
+    "en": "Lie face down and lift both arms along a Y to coordinate the shoulder blades and arms."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双臂成 Y，肩胛往下收，手臂抬起",
+        "en": "Arms in a Y, shoulder blades down, lift"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "俯卧，双臂伸直举过头，和身体成 Y 字，拇指朝上。",
+        "en": "Lie face down, arms straight overhead in a Y, thumbs up."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "先把肩胛骨往下、往后收，再把手臂抬离垫子，停 2 秒。",
+        "en": "Draw the shoulder blades down and back, then lift the arms off the mat; hold 2 seconds."
+      }
+    },
+    {
+      "id": "cue4",
+      "primary": false,
+      "text": {
+        "zh": "目光朝下，头保持在背部的延长线上。",
+        "en": "Look down and keep the head in line with the back."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "耸肩抬臂",
+      "en": "Shrugging to lift the arms."
+    },
+    {
+      "zh": "抬头看前面",
+      "en": "Lifting the head to look forward."
+    },
+    {
+      "zh": "腰往上拱",
+      "en": "Arching the lower back."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "动作保持轻柔。如果出现疼痛、手臂麻木或头晕，停下。",
+      "en": "Keep the movement gentle. Stop if you feel pain, arm numbness or dizziness."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "traps"
+    ],
+    "position": "prone",
+    "difficulty": 2,
+    "synergistMuscles": [],
+    "equipment": [
+      "mat"
+    ]
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 10,
+    "restSeconds": 30
+  },
+  "phases": {
+    "start": {
+      "zh": "手臂放垫上",
+      "en": "Arms on the mat"
+    },
+    "peak": {
+      "zh": "抬起停住",
+      "en": "Lift and hold"
+    },
+    "end": {
+      "zh": "慢慢放下",
+      "en": "Lower slowly"
+    }
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 0.75
+      },
+      {
+        "id": "hold",
+        "seconds": 1.8
+      },
+      {
+        "id": "back",
+        "seconds": 0.9
+      },
+      {
+        "id": "rest",
+        "seconds": 0.55
+      }
+    ]
+  }
+}

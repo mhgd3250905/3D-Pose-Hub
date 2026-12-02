@@ -1,0 +1,59 @@
+{
+ "format": "fingers-out-pack-fields@1",
+ "status": "copied-from-original-action-r2-v28",
+ "note": "手指朝外变体进 pack 需要、而文字稿里没有的目录字段：两个变体与原动作只差撑地手朝向，所以逐字段照抄线上 r2-v28 里原动作的值（muscleGroups、equipment、category、position、contraindications、alternative、scenes；semantic drill 的 apps / tags）。scenes 也照抄原动作（h-tabletop 原为 r1 目录保留值 [home]），不按器械/体位重推。doseRange 直接用文字稿（= 原动作）。 例外：semantic drill 的 apps 一律 []、tags [\"thomas\",\"flare2:fingers-out-r1\"]（变体给 Flare 用；h-tabletop 原 apps [smartfit]，照抄会让 SmartFit 动作库多出一个新 id，故不抄；Flare 不读 apps/tags，用 flare_action_scope.dart 白名单 + flare-plans.json）。",
+ "actions": {
+  "h-tabletop-fingers-out": {
+   "variantOf": "h-tabletop",
+   "muscleGroups": [
+    "glute-max",
+    "deltoids"
+   ],
+   "equipment": [
+    "mat"
+   ],
+   "category": "strength",
+   "position": "seated",
+   "contraindications": [
+    "手腕",
+    "肩"
+   ],
+   "alternative": null,
+   "scenes": [
+    "home"
+   ],
+   "apps": [],
+   "tags": [
+    "thomas",
+    "flare2:fingers-out-r1"
+   ]
+  },
+  "t-reverse-plank-hold-fingers-out": {
+   "variantOf": "t-reverse-plank-hold",
+   "muscleGroups": [
+    "glute-max",
+    "hamstrings",
+    "erectors"
+   ],
+   "equipment": [
+    "mat"
+   ],
+   "category": "strength",
+   "position": "supine",
+   "contraindications": [
+    "手腕",
+    "肩"
+   ],
+   "alternative": null,
+   "scenes": [
+    "home",
+    "gym"
+   ],
+   "apps": [],
+   "tags": [
+    "thomas",
+    "flare2:fingers-out-r1"
+   ]
+  }
+ }
+}

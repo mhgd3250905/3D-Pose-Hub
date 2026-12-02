@@ -1,0 +1,125 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "o-seated-ham",
+  "nameZh": "坐姿腘绳肌前伸",
+  "spec": "drill-anim/specs/o-seated-ham-lfx1-va1.js",
+  "specSha256Lf": "981455877429b249bee853ec90c67e9b65f2340991881a9d4420caac689efbbc",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.2,
+      0.25
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.18,
+    "k": 1.1,
+    "at": 3.8,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static)"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/o-seated-ham-r1.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/o-seated-ham.js",
+        "to": "drill-anim/specs/o-seated-ham-sc1.js",
+        "why": "self-collision: hand targets pushed out of the body (hand-push r1)"
+      }
+    ]
+  },
+  "elbowTwistFix": {
+    "branch": "codex/elbow-twist-r1",
+    "date": "2026-11-10",
+    "from": "drill-anim/specs/o-seated-ham-sc1.js",
+    "to": "drill-anim/specs/o-seated-ham-r1.js",
+    "supersedes": "drill-anim/specs/o-seated-ham-sc1.js",
+    "why": "2026-11-10 ROM 修复（tools/rom-spec/ROM.md r1.1）：在 sc1 上左臂 upperArmTwist +10：前臂总扭转 foreTot 左 149°→141°（限 140，仍超 1°，明显减小），htw 58° 不变。肘部最小截面比 左 0.82→0.83；R5 左 0.92→0.89（−0.03，在判据内）；翻面 3→1；跨肩扭转 |14|°→24°；腕截面 1.00 不变；右侧未动；关节/手掌漂移 0 mm，求解警告不增，近身计数 0（密集 81 帧）；配方指向 o-seated-ham-r1，supersedes o-seated-ham-sc1，reviewed=false",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review",
+    "elbowTwistFix": "r2",
+    "romFix": "r1.1"
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/o-seated-ham.json",
+    "from": "drill-anim/specs/o-seated-ham-r1.js",
+    "to": "drill-anim/specs/o-seated-ham-lfx1.js",
+    "why": "第 3 批 b3b：手扶目标加性腕偏移；25–38 → 2.0 mm",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；见 tools/legacy-fix-r2/b3/RESULTS-b3.md §3b",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/o-seated-ham-r1.js",
+        "to": "drill-anim/specs/o-seated-ham-lfx1.js",
+        "why": "第 3 批 b3b：手扶目标加性腕偏移；25–38 → 2.0 mm",
+        "date": "2026-11-23"
+      }
+    ]
+  }
+}

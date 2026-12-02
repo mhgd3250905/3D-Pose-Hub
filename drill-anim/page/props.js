@@ -80,7 +80,7 @@ const B = {
     return g; },
   // flat wall panel (hand support): s.at = centre of the face on the floor line, s.normal yaw via s.yaw (face toward +Z at yaw 0)
   wall(th, s) { const t = T(); const g = new t.Group(); const [W, H, D] = s.size || [1.4, 2.2, 0.12];
-    const m = new t.Mesh(new t.BoxGeometry(W, H, D), toonMat(th, { base: s.base || '#2a2c31', rimK: 0.35 })); m.position.set(0, H / 2, -D / 2); g.add(m); return g; },
+    const m = new t.Mesh(new t.BoxGeometry(W, H, D), toonMat(th, { base: s.base || '#2a2c31', rimK: s.rimK ?? 0.35 })); m.position.set(0, H / 2, -D / 2); g.add(m); return g; },
   // placeholder for machines (cable stack, landmine, GHD, reverse hyper, abductor, leg extension): a labelled box until modelled
   // office chair (S2 office series): padded seat (top at seatY), tilted backrest, gas-lift column and a 5-star caster base. Group origin =
   // floor point under the seat centre, front = +Z (rotate with yaw). spec: {type:'officeChair', at, yaw, seatY:0.46, seat:[w,d], back:{h,tilt}, arms:false}

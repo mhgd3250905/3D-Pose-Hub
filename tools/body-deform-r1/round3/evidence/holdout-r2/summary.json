@@ -1,0 +1,450 @@
+{
+  "suite": "holdout",
+  "variant": "r2",
+  "poses": 96,
+  "source": {
+    "modelSha256": "91d4526a03bbacaa92bf8cce38959692125c5517549d2067fe385a7997e88a0c",
+    "inputsSha256": "6aa7df77c3aa35f23b4760c699339fe165a03cca1473446d3485a7832e61df48",
+    "rulesSha256": "0d076f9e75e1b4dd16395bcc4cfa5e46baf8cfd0cec2d24e8693c486cc76f4f4",
+    "runtimeSha256": "65e9e8745449afe7ed5317f10960a5b8e5e68ff7840fa900ea4d7df871b6e99f",
+    "r7Sha256": "6236b03de42e760fd2c5700129707521d28eb9f014a88254fca420c70716f434",
+    "v31Sha256": "0eabfa49d0ad98c24b7e3bb4826eb7321b4cda08ce1f52aa6750a6f06091359c"
+  },
+  "measurementSha256": {
+    "geometry.py": "f959bdbd85014ed2040438d0b84bdd051698e3065f741867e5ced4299df5e266",
+    "measure.py": "cc0f15d743672619cdaad825415937849419e259470b6986c4d730953d7c34d8",
+    "r2/audit/compare.py": "4d34f2878cd3d1eecc28eaac63e2f794feae7ec57f517cdf3058973e028e51f8",
+    "export-geometry.mjs": "17e660b74877bdb5b1650e16d85f1f8c8d3fc1cfd33fc3d7f15124fc0c1d42e6"
+  },
+  "topologies": {
+    "common": {
+      "regional": {
+        "passed": 3454,
+        "total": 3456
+      },
+      "regionalByMetric": {
+        "protectedNonWrist": {
+          "volumeLossPct": {
+            "passed": 960,
+            "total": 960
+          },
+          "newIntersectingFacePct": {
+            "passed": 960,
+            "total": 960
+          },
+          "flippedPct": {
+            "passed": 960,
+            "total": 960
+          }
+        },
+        "left_wrist": {
+          "edgeP99": {
+            "passed": 95,
+            "total": 96
+          },
+          "volumeLossPct": {
+            "passed": 96,
+            "total": 96
+          },
+          "sectionAreaMinRatio": {
+            "passed": 96,
+            "total": 96
+          }
+        },
+        "right_wrist": {
+          "edgeP99": {
+            "passed": 95,
+            "total": 96
+          },
+          "volumeLossPct": {
+            "passed": 96,
+            "total": 96
+          },
+          "sectionAreaMinRatio": {
+            "passed": 96,
+            "total": 96
+          }
+        }
+      },
+      "nonWristPairs": {
+        "intersectingPairs": {
+          "passed": 959,
+          "total": 960
+        },
+        "newIntersectingPairs": {
+          "passed": 959,
+          "total": 960
+        }
+      },
+      "wrists": [
+        {
+          "joint": "left_wrist",
+          "metric": "volumeLossPct",
+          "approved_worst": 29.296602593662058,
+          "approved_pose": "h-band-biceps-curl f79",
+          "candidate_worst": 2.7346444098586,
+          "candidate_pose": "deltoids-C f28",
+          "topology": "common"
+        },
+        {
+          "joint": "left_wrist",
+          "metric": "edgeP99",
+          "approved_worst": 1.982799254678197,
+          "approved_pose": "h-tabletop f42",
+          "candidate_worst": 2.0326881159551244,
+          "candidate_pose": "h-crossbody f57",
+          "topology": "common"
+        },
+        {
+          "joint": "left_wrist",
+          "metric": "sectionAreaMinRatio",
+          "approved_worst": 0.5833419555936412,
+          "approved_pose": "h-band-biceps-curl f79",
+          "candidate_worst": 0.9911405049009121,
+          "candidate_pose": "h-crossbody f57",
+          "topology": "common"
+        },
+        {
+          "joint": "right_wrist",
+          "metric": "volumeLossPct",
+          "approved_worst": 29.609628317746008,
+          "approved_pose": "h-band-biceps-curl f79",
+          "candidate_worst": 4.283476216498205,
+          "candidate_pose": "h-short-side-plank f0",
+          "topology": "common"
+        },
+        {
+          "joint": "right_wrist",
+          "metric": "edgeP99",
+          "approved_worst": 1.9416866822764558,
+          "approved_pose": "h-tabletop f42",
+          "candidate_worst": 2.0797488136992173,
+          "candidate_pose": "h-tabletop f42",
+          "topology": "common"
+        },
+        {
+          "joint": "right_wrist",
+          "metric": "sectionAreaMinRatio",
+          "approved_worst": 0.24206074263074112,
+          "approved_pose": "h-band-biceps-curl f79",
+          "candidate_worst": 0.996023663916914,
+          "candidate_pose": "breaking-airflare f82",
+          "topology": "common"
+        }
+      ],
+      "passed": false,
+      "metricsSha256": {
+        "approved": "e914bbbcfef50b395e25fbb7f2d178df0a9bd84978b24dccadb3cf9291fe468a",
+        "candidate": "65cce67b7392e088e93635c7858be33eb2969afc18666efefcbed30d90149c93"
+      }
+    },
+    "native": {
+      "regional": {
+        "passed": 3454,
+        "total": 3456
+      },
+      "regionalByMetric": {
+        "protectedNonWrist": {
+          "volumeLossPct": {
+            "passed": 960,
+            "total": 960
+          },
+          "newIntersectingFacePct": {
+            "passed": 960,
+            "total": 960
+          },
+          "flippedPct": {
+            "passed": 960,
+            "total": 960
+          }
+        },
+        "left_wrist": {
+          "edgeP99": {
+            "passed": 95,
+            "total": 96
+          },
+          "volumeLossPct": {
+            "passed": 96,
+            "total": 96
+          },
+          "sectionAreaMinRatio": {
+            "passed": 96,
+            "total": 96
+          }
+        },
+        "right_wrist": {
+          "edgeP99": {
+            "passed": 95,
+            "total": 96
+          },
+          "volumeLossPct": {
+            "passed": 96,
+            "total": 96
+          },
+          "sectionAreaMinRatio": {
+            "passed": 96,
+            "total": 96
+          }
+        }
+      },
+      "nonWristPairs": {
+        "intersectingPairs": {
+          "passed": 959,
+          "total": 960
+        },
+        "newIntersectingPairs": {
+          "passed": 959,
+          "total": 960
+        }
+      },
+      "wrists": [
+        {
+          "joint": "left_wrist",
+          "metric": "volumeLossPct",
+          "approved_worst": 29.296602593662058,
+          "approved_pose": "h-band-biceps-curl f79",
+          "candidate_worst": 2.7346175320405175,
+          "candidate_pose": "deltoids-C f28",
+          "topology": "native"
+        },
+        {
+          "joint": "left_wrist",
+          "metric": "edgeP99",
+          "approved_worst": 1.982799254678197,
+          "approved_pose": "h-tabletop f42",
+          "candidate_worst": 2.0326881159551244,
+          "candidate_pose": "h-crossbody f57",
+          "topology": "native"
+        },
+        {
+          "joint": "left_wrist",
+          "metric": "sectionAreaMinRatio",
+          "approved_worst": 0.5833419555936412,
+          "approved_pose": "h-band-biceps-curl f79",
+          "candidate_worst": 0.9911403380139103,
+          "candidate_pose": "h-crossbody f57",
+          "topology": "native"
+        },
+        {
+          "joint": "right_wrist",
+          "metric": "volumeLossPct",
+          "approved_worst": 29.609628317746008,
+          "approved_pose": "h-band-biceps-curl f79",
+          "candidate_worst": 4.283515987404485,
+          "candidate_pose": "h-short-side-plank f0",
+          "topology": "native"
+        },
+        {
+          "joint": "right_wrist",
+          "metric": "edgeP99",
+          "approved_worst": 1.9416866822764558,
+          "approved_pose": "h-tabletop f42",
+          "candidate_worst": 2.0797488136992173,
+          "candidate_pose": "h-tabletop f42",
+          "topology": "native"
+        },
+        {
+          "joint": "right_wrist",
+          "metric": "sectionAreaMinRatio",
+          "approved_worst": 0.24206074263074112,
+          "approved_pose": "h-band-biceps-curl f79",
+          "candidate_worst": 0.9960240687520945,
+          "candidate_pose": "breaking-airflare f82",
+          "topology": "native"
+        }
+      ],
+      "passed": false,
+      "metricsSha256": {
+        "approved": "958a24e55fd04988a988680c700a3718aa43a4e1425e88e9ac44e0546445e960",
+        "candidate": "b9b1ef86ca8b10722f2899b94ff5a1abf042963b9b7a615d5c3d03e7a199a168"
+      }
+    }
+  },
+  "failedRegionalAndPairRows": 8,
+  "failedPoses": [
+    {
+      "action": "h-9090-liftoff",
+      "frame": 18
+    },
+    {
+      "action": "h-crossbody",
+      "frame": 57
+    },
+    {
+      "action": "h-tabletop",
+      "frame": 42
+    }
+  ],
+  "af": [
+    {
+      "action": "breaking-airflare",
+      "frame": 37,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 82,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 115,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 145,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 188,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 248,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 290,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 310,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 333,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 403,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 415,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 468,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 528,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 550,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 583,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    },
+    {
+      "action": "breaking-airflare",
+      "frame": 625,
+      "vertices": 4159,
+      "p95mm": 0.0,
+      "maxMm": 0.0,
+      "inwardP05mm": 0.0,
+      "outwardP95mm": 0.0,
+      "passed": true
+    }
+  ],
+  "bones": {
+    "matricesCompared": 2134,
+    "elementsCompared": 34144,
+    "maxAbsoluteDifference": 0.0,
+    "identical": true,
+    "modelSha256": "91d4526a03bbacaa92bf8cce38959692125c5517549d2067fe385a7997e88a0c",
+    "sourceEvidenceSha256": "9006829ebe6e0120788a9d3498eab344df3ae108c4e5bddb0faef0b78f672951"
+  },
+  "passed": false,
+  "excludedHistorySha256": "67613524150ba272cd50a461af6862e3fd109f36ad83151408fd2a003393eccc"
+}

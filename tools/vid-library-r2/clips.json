@@ -1,0 +1,422 @@
+{
+ "format": "pose-hub-vid-library@1",
+ "library": "vid-library-r2",
+ "brief": "视频素材库 r2（开哥 2026-12-01 11:12 扩范围：久坐拉伸、徒手拉伸等；缺口清单见 tools/vid-library-r2/PLAN.md）。只在 Pose-Hub 本地建档，不进线上 pack。",
+ "spec": {
+  "video": "720x1440 30fps H.264 yuv420p；上半 720x720 = RGB（直通色，未预乘），下半 720x720 = alpha 灰度（白=不透明）；透明底，无背景",
+  "loop": "4-8 秒，首尾无缝（最后一帧的下一帧 = 第一帧）；r2 起 hub 片段取母帧 [1, N]（母帧 0 冷启动求解与 N 号母帧有几个像素差，N 号 = 同一时刻的热启动求解，循环更顺）",
+  "look": "V5 日漫平涂 + 粗描边（coach-v3r3-wristfix + toon r6），光头，同一太阳光与硬边地面投影；道具（瑜伽垫/椅子/墙）进渲染",
+  "cameras": {
+   "q34": "斜前 3/4：机位方向 [0.7, 0.2, 0.7]（人物正面 +Z、左手 +X；从人物左前方 45°、略俯）",
+   "side": "正侧：[1, 0.1, 0]（从人物左侧）或 [-1, 0.1, 0]（右侧，道具在左侧时）",
+   "front": "正前：[0, 0.12, 1]",
+   "top": "俯视（只给托马斯/风车轨迹，r1 未出）",
+   "q34r": "右前 3/4：[-0.7, 0.2, 0.7]（q34 的镜像，动作朝右转 / 右侧做时用）",
+   "bq34": "后斜 3/4：沿用线上机位（如门框胸肌拉伸 [0.8, 0.3, -1]，门框在身前，只能从背后斜看）"
+  }
+ },
+ "renders": [
+  {
+   "id": "vr-sit-right-side",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/remaining219-r1/recipes/o-seated-catcow.json",
+   "camera": {
+    "dir": [
+     1,
+     0.1,
+     0
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 0
+   },
+   "spec": "drill-anim/specs/vid-b-sit-upright.js",
+   "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+   },
+   "why": "正确：新编 vid-b-sit-upright（坐正、骨盆立起、耳肩一线、手放大腿，6 秒一次呼吸）；椅子/脚位与 o-seated-catcow 相同；配方骨架借 o-seated-catcow",
+   "seatY": 0.43
+  },
+  {
+   "id": "vr-sit-slouch-side",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/remaining219-r1/recipes/o-seated-catcow.json",
+   "camera": {
+    "dir": [
+     1,
+     0.1,
+     0
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 0
+   },
+   "spec": "drill-anim/specs/vid-b-sit-slouch.js",
+   "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+   },
+   "why": "错误：vid-b-sit-upright + 一条常量 slouch 轨（骨盆后倾 -12°、前滑 3 cm、全背弓 +30°、圆肩、头前伸），呼吸/脚/椅/机位逐帧相同",
+   "seatY": 0.43
+  },
+  {
+   "id": "vr-standup-back-q34",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/remaining219-r1/recipes/o-seated-catcow.json",
+   "camera": {
+    "dir": [
+     0.7,
+     0.2,
+     0.7
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee",
+     "leftElbow",
+     "rightElbow"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 4.2
+   },
+   "spec": "drill-anim/specs/vid-a-desk-standup-backache.js",
+   "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+   },
+   "why": "新编 vid-a-desk-standup-backache：久坐起身、双手扶后腰、轻轻后仰、再坐下，8 秒循环；办公椅同 o-seated-catcow",
+   "seatY": 0.43
+  },
+  {
+   "id": "vr-yawn-q34",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/legacy-fix-r2/recipes/o-stand-sidebend.json",
+   "camera": {
+    "dir": [
+     0.7,
+     0.2,
+     0.7
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftWrist",
+     "rightWrist"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 2.8
+   },
+   "spec": "drill-anim/specs/vid-c-stretch-yawn.js",
+   "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+   },
+   "why": "新编 vid-c-stretch-yawn：站立伸懒腰（双臂上举过头、胸椎微伸、抬头、手指张开，再放下），6 秒循环；配方骨架借 o-stand-sidebend，不放椅子"
+  },
+  {
+   "id": "vr-desk-catcow-side",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/remaining219-r1/recipes/o-seated-catcow.json",
+   "camera": {
+    "dir": [
+     1,
+     0.1,
+     0
+    ],
+    "fit": [
+     "head",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee"
+    ]
+   },
+   "why": "线上 o-seated-catcow 原样，只换机位（线上 [1,0.2,-0.5] 后侧斜 → 正侧，与坐姿错对同机位）",
+   "seatY": 0.43
+  },
+  {
+   "id": "vr-desk-twist-q34r",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/legacy-fix-r1/recipes/o-seated-twist.json",
+   "camera": {
+    "dir": [
+     -0.7,
+     0.2,
+     0.7
+    ]
+   },
+   "why": "线上 o-seated-twist（spec o-seated-twist-lfx1，r2-v40 只换了机位 camera-va1）原样，机位右前 3/4：向右转体时胸口朝镜头",
+   "seatY": 0.43
+  },
+  {
+   "id": "vr-chair-lunge-side",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/remaining219-r1/recipes/o-stand-lunge.json",
+   "camera": {
+    "dir": [
+     1,
+     0.1,
+     0
+    ]
+   },
+   "why": "线上 o-stand-lunge（扶椅弓步拉胯前，髋屈肌）原样，只换正侧机位看骨盆和后腿髋前侧"
+  },
+  {
+   "id": "vr-chest-doorframe-bq34",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/remaining219-r1/recipes/h-doorframe-forearms-pec-native-r3.json",
+   "camera": {
+    "dir": [
+     0.8,
+     0.3,
+     -1
+    ]
+   },
+   "why": "线上 h-doorframe-forearms-pec-native-r3（门框双前臂胸部拉伸）原样，沿用线上后斜机位（门框在身前）"
+  },
+  {
+   "id": "vr-calf-wall-side",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/remaining219-r1/recipes/h-wall-calf.json",
+   "camera": {
+    "dir": [
+     -1,
+     0.1,
+     0
+    ]
+   },
+   "why": "线上 h-wall-calf（靠墙小腿拉伸）原样，机位改正侧（右侧，线上 [-1,0.14,0.12]）"
+  },
+  {
+   "id": "vr-quad-stand-q34r",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/vision-fix-r1/recipes/o-stand-quad.json",
+   "camera": {
+    "dir": [
+     -0.7,
+     0.2,
+     0.7
+    ]
+   },
+   "why": "线上 o-stand-quad（扶椅站姿大腿前侧拉伸，r2-v40 = vision-fix-r1 配方）原样，机位右前 3/4（线上 [-1,0.22,0.85]）"
+  }
+ ],
+ "clips": [
+  {
+   "id": "vid-b-sit-slouch-wrong-side",
+   "render": "vr-sit-slouch-side",
+   "frames": [
+    1,
+    181
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "B",
+   "technique": "desk",
+   "parts": [
+    "腰",
+    "胸椎",
+    "颈",
+    "肩"
+   ],
+   "pair": "vid-b-sit-slouch",
+   "half": "wrong",
+   "note": "错：久坐驼背——骨盆后倾坐在尾骨上、整个背弓起、圆肩、头往前伸（看屏幕的样子），6 秒呼吸循环",
+   "cropGroup": "sit-slouch-side"
+  },
+  {
+   "id": "vid-b-sit-slouch-right-side",
+   "render": "vr-sit-right-side",
+   "frames": [
+    1,
+    181
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "B",
+   "technique": "desk",
+   "parts": [
+    "腰",
+    "胸椎",
+    "颈",
+    "肩"
+   ],
+   "pair": "vid-b-sit-slouch",
+   "half": "right",
+   "note": "对：坐在坐骨上、骨盆立起、腰有自然弧度、胸口打开、耳朵在肩膀正上方，6 秒呼吸循环",
+   "cropGroup": "sit-slouch-side"
+  },
+  {
+   "id": "vid-a-desk-standupback-q34",
+   "render": "vr-standup-back-q34",
+   "frames": [
+    1,
+    241
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "A",
+   "technique": "desk",
+   "parts": [
+    "腰",
+    "下背"
+   ],
+   "note": "日常：久坐后从办公椅站起来，双手扶后腰轻轻往后仰一下，再坐回去，8 秒循环",
+   "cropGroup": "vr-standup-back-q34"
+  },
+  {
+   "id": "vid-c-stretch-yawn-q34",
+   "render": "vr-yawn-q34",
+   "frames": [
+    1,
+    181
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "C",
+   "technique": null,
+   "parts": [
+    "肩",
+    "胸椎",
+    "全身"
+   ],
+   "note": "反应：站着伸懒腰——双臂举过头、手指张开、微微抬头挺胸，再放下，6 秒循环",
+   "cropGroup": "vr-yawn-q34"
+  },
+  {
+   "id": "vid-h-desk-catcow-side",
+   "render": "vr-desk-catcow-side",
+   "frames": [
+    1,
+    241
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "H",
+   "technique": "desk",
+   "parts": [
+    "胸椎",
+    "腰",
+    "竖脊肌"
+   ],
+   "note": "练法：坐姿猫牛（= 线上 o-seated-catcow），办公椅上弓背—挺胸一次 8 秒；与坐姿错对同机位",
+   "cropGroup": "vr-desk-catcow-side"
+  },
+  {
+   "id": "vid-h-desk-twist-q34r",
+   "render": "vr-desk-twist-q34r",
+   "frames": [
+    1,
+    241
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "H",
+   "technique": "desk",
+   "parts": [
+    "胸椎",
+    "腹斜肌"
+   ],
+   "note": "练法：坐姿扶椅背转体（= 线上 o-seated-twist），向右转、右手扶椅背，8 秒",
+   "cropGroup": "vr-desk-twist-q34r"
+  },
+  {
+   "id": "vid-h-hipflex-chairlunge-side",
+   "render": "vr-chair-lunge-side",
+   "frames": [
+    1,
+    241
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "H",
+   "technique": "stretch",
+   "parts": [
+    "髋屈肌",
+    "股四"
+   ],
+   "note": "练法：扶椅弓步拉髋前侧（= 线上 o-stand-lunge），8 秒",
+   "cropGroup": "vr-chair-lunge-side"
+  },
+  {
+   "id": "vid-h-chest-doorframe-bq34",
+   "render": "vr-chest-doorframe-bq34",
+   "frames": [
+    1,
+    241
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "H",
+   "technique": "stretch",
+   "parts": [
+    "胸",
+    "肩前"
+   ],
+   "note": "练法：门框双前臂胸部拉伸（= 线上 h-doorframe-forearms-pec-native-r3），8 秒（门框 / 墙比画面高，道具在画面上沿被裁，属正常）",
+   "cropGroup": "vr-chest-doorframe-bq34",
+   "allowEdge": "prop"
+  },
+  {
+   "id": "vid-h-calf-wall-side",
+   "render": "vr-calf-wall-side",
+   "frames": [
+    1,
+    241
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "H",
+   "technique": "stretch",
+   "parts": [
+    "小腿"
+   ],
+   "note": "练法：靠墙小腿拉伸（= 线上 h-wall-calf），8 秒（墙比画面高，在画面上沿被裁，属正常）",
+   "cropGroup": "vr-calf-wall-side",
+   "allowEdge": "prop"
+  },
+  {
+   "id": "vid-h-quad-stand-q34r",
+   "render": "vr-quad-stand-q34r",
+   "frames": [
+    1,
+    241
+   ],
+   "every": 1,
+   "repeat": 1,
+   "category": "H",
+   "technique": "stretch",
+   "parts": [
+    "股四",
+    "髋屈肌"
+   ],
+   "note": "练法：扶椅站姿拉大腿前侧（= 线上 o-stand-quad），8 秒",
+   "cropGroup": "vr-quad-stand-q34r"
+  }
+ ]
+}

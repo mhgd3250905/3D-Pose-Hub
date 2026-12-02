@@ -1,0 +1,208 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "t-prone-straight-leg-raise",
+ "reviewStatus": "draft-ai-needs-user-review",
+ "sources": [
+  "Flare 练前热身 r4 2026-11-27（开哥 22:00 确认动作与剂量，只到样片）：趴姿直腿后踢；开哥 23:43 改分腿俯卧",
+  "drill-anim/specs/t-prone-straight-leg-raise.js",
+  "tools/flare-warmup-r4/standards/t-prone-straight-leg-raise.md"
+ ],
+ "name": {
+  "zh": "分腿趴姿直腿后踢",
+  "en": "Split Prone Leg Raise"
+ },
+ "purpose": {
+  "zh": "趴在垫子上双腿大大张开，一条腿在张开的位置伸直往上抬十几厘米，顶点停一下再慢慢放下，唤醒屁股和大腿后侧。",
+  "en": "Lying face down with the legs spread wide, lift one straight leg a hand's width off the mat right where it is, pause, and lower it slowly, to wake up the glutes and the backs of the thighs."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "腿张开伸直往上抬，胯骨贴住垫子",
+    "en": "Legs wide, straight leg up, hip bones on the mat"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "趴在垫子上，双手叠放垫在额头下，双腿大大张开、伸直，脚背绷直。",
+    "en": "Lie face down with your hands stacked under your forehead, legs spread wide and long, toes pointed."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "屁股和大腿后侧用力，一条腿保持张开的方向伸直抬起来，抬到胯骨快要离地就停，在最高处停 1 秒，再慢慢放回垫子。",
+    "en": "Squeeze the glute and the back of the thigh to lift one straight leg where it is until the hip bone is about to leave the mat, pause there for a second, then lower it slowly."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "抬十几厘米就够了，别为了抬高把腰拱起来；膝盖伸直，但不要死死锁住。",
+    "en": "A hand's width is enough; don't arch your lower back to get higher. Knee straight but not jammed."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "抬太高，腰拱起来",
+   "en": "Lifting too high and arching the lower back"
+  },
+  {
+   "zh": "腿往里收，没在张开的位置抬",
+   "en": "Leg drifting in instead of lifting where it is"
+  },
+  {
+   "zh": "胯骨离地，身体往一侧翻",
+   "en": "Hip bone leaving the mat, body rolling to one side"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "腰不舒服就抬低一点，还不舒服就停",
+   "en": "If your lower back complains, lift lower. Stop if it still does."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "synergistMuscles": [
+   "lower-back"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "prone",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 1,
+  "reps": 8,
+  "restSeconds": 10
+ },
+ "doseRange": {
+  "sets": [
+   1,
+   2
+  ],
+  "reps": [
+   6,
+   12
+  ],
+  "restSeconds": [
+   0,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "分腿趴好",
+   "en": "Legs wide on the mat"
+  },
+  "peak": {
+   "zh": "直腿抬起",
+   "en": "Straight leg up"
+  },
+  "end": {
+   "zh": "慢慢放下",
+   "en": "Lower slowly"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 2,
+  "perSide": "each-side-separately",
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   },
+   {
+    "id": "rest",
+    "seconds": 0.5
+   }
+  ],
+  "source": "warmup r4 animation tempo (4 s per rep: 1.0 s up, 1.0 s top, 1.5 s slow lower, 0.5 s); 开哥：每侧 8 次，顶点停 1 秒"
+ },
+ "flareWarmup": {
+  "version": "r4",
+  "item": "分腿趴姿直腿后踢",
+  "status": "draft-awaiting-user-review",
+  "doseStatus": "开哥定剂量（文字为 AI 草稿，未审）",
+  "camera": "右侧偏后较低机位（看得到双腿张开、右腿在张开的位置往上抬十几厘米、胯骨贴垫、双手叠放垫额头）",
+  "doseBrief": "开哥：每侧 8 次",
+  "note": "Animation r4 split fix (开哥 2026-11-27 23:43): split prone (each leg ~37 deg out); RIGHT leg lifts (startingSide right; the App mirrors). Not n-prone-hip-ext (bent knee).",
+  "standard": "tools/flare-warmup-r4/standards/t-prone-straight-leg-raise.md"
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "胯骨贴住垫子，腰不拱",
+    "en": "Hip bones down, back flat",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "form",
+    "zh": "整条腿伸直，膝盖不弯",
+    "en": "Whole leg stays straight",
+    "from": [
+     "cue4"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.10"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

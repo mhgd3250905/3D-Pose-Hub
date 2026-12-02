@@ -1,0 +1,73 @@
+{
+ "format": "flare2-moves-standard@1",
+ "id": "t-quadruped-neck-control",
+ "nameZh": "四点支撑颈部控制",
+ "doc": "tools/neck-relief-r1/standards/t-quadruped-neck-control.md",
+ "phases": {
+  "neutral": "头背一条线",
+  "hold": "低头看膝盖"
+ },
+ "series": [
+  "headFlex"
+ ],
+ "checks": [
+  {
+   "id": "flex",
+   "label": "低头（头相对躯干前屈）",
+   "metric": "headFlex",
+   "agg": "min",
+   "unit": "°",
+   "phase": "hold",
+   "min": 28,
+   "max": 42
+  },
+  {
+   "id": "neutral",
+   "label": "回位：头背一条线（不低头）",
+   "metric": "headFlex",
+   "agg": "max",
+   "unit": "°",
+   "phase": "neutral",
+   "max": 3
+  },
+  {
+   "id": "no_extension",
+   "label": "全程不后仰（头后仰角）",
+   "metric": "headExt",
+   "agg": "max",
+   "unit": "°",
+   "max": 2
+  },
+  {
+   "id": "pins",
+   "label": "手、膝、脚不动",
+   "kind": "pins",
+   "unit": "mm",
+   "max": 5
+  },
+  {
+   "id": "arms",
+   "label": "手臂伸直",
+   "metric": "elbowMin",
+   "agg": "min",
+   "unit": "°",
+   "min": 165
+  },
+  {
+   "id": "self_clip",
+   "label": "不穿模（关节胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "",
+   "min": -5
+  },
+  {
+   "id": "pos_err",
+   "label": "V5 与求解姿态一致",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 2
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "format": "flare2-moves-standard@1",
+ "id": "t-standing-shrug-release",
+ "nameZh": "耸肩-沉肩放松",
+ "doc": "tools/neck-relief-r1/standards/t-standing-shrug-release.md",
+ "phases": {
+  "up": "耸肩到顶",
+  "down": "放下后轻轻下沉",
+  "neutral": "中立"
+ },
+ "series": [
+  "scapUp",
+  "headTilt"
+ ],
+ "checks": [
+  {
+   "id": "shrug_up",
+   "label": "耸肩高度（耸起减中立）",
+   "kind": "diff",
+   "metric": "scapUp",
+   "phase": "up",
+   "agg": "mean",
+   "phase2": "neutral",
+   "agg2": "mean",
+   "min": 25,
+   "unit": "mm"
+  },
+  {
+   "id": "press_down",
+   "label": "沉肩（下沉减中立，负 = 低于中立）",
+   "kind": "diff",
+   "metric": "scapUp",
+   "phase": "down",
+   "agg": "mean",
+   "phase2": "neutral",
+   "agg2": "mean",
+   "max": -8,
+   "unit": "mm"
+  },
+  {
+   "id": "head_still",
+   "label": "头不动",
+   "metric": "headTilt",
+   "agg": "max",
+   "unit": "°",
+   "max": 3
+  },
+  {
+   "id": "reps",
+   "label": "每循环 2 次",
+   "kind": "reps",
+   "metric": "scapUp",
+   "ref": "max",
+   "tol": 3,
+   "min": 2,
+   "max": 2,
+   "unit": ""
+  },
+  {
+   "id": "knees",
+   "label": "站直（膝角）",
+   "metric": "kneeMin",
+   "agg": "min",
+   "unit": "°",
+   "min": 165
+  },
+  {
+   "id": "self_clip",
+   "label": "不穿模（关节胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "",
+   "min": -5
+  },
+  {
+   "id": "pos_err",
+   "label": "V5 与求解姿态一致",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 2
+  },
+  {
+   "id": "no_extension",
+   "label": "全程不后仰（头后仰角）",
+   "metric": "headExt",
+   "agg": "max",
+   "unit": "°",
+   "max": 2
+  }
+ ]
+}

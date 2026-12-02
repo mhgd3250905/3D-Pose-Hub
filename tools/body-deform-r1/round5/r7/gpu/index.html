@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<base href="../../../"><link rel="icon" href="data:,"><title>r7 GPU 内核测量</title><script src="./import-map.js"></script></head>
+<body><h1>r7 GPU 内核测量</h1><button id="run">测量 AF 代表帧</button><pre id="out"></pre>
+<script type="module">
+import {measure} from './round5/r7/gpu/probe.mjs';
+const out=document.querySelector('#out');
+document.querySelector('#run').onclick=async()=>{
+  out.textContent='测量中';
+  try {out.textContent=JSON.stringify(await measure(),null,2);}
+  catch(error){out.textContent=error.stack;}
+};
+window.measureR7=measure;
+</script></body></html>

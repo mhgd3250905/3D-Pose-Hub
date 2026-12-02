@@ -1,0 +1,168 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-step-back-squat-thrust",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-step-back-squat-thrust.js",
+    "https://blog.ohiohealth.com/5-ways-to-do-a-burpee-ohiohealth/",
+    "https://prod.usmarshals.gov/sites/default/files/media/document/FIT-readiness-program.pdf#page=74"
+  ],
+  "name": {
+    "zh": "逐脚后撤立卧撑",
+    "en": "Step-Back Squat Thrust"
+  },
+  "purpose": {
+    "zh": "把站立、下蹲和双手撑地连起来，练手脚配合和全身耐力。",
+    "en": "Build coordination and endurance by moving from standing into a high plank and back."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双掌撑稳，右脚先退、左脚跟上。",
+        "en": "Plant both palms, step the right foot back, then the left."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双脚比髋略宽，弯膝屈髋，双掌放在脚前。手指张开，掌跟和指腹一起贴地。",
+        "en": "Stand slightly wider than hip width, bend your hips and knees, and plant your hands ahead of your feet. Spread your fingers so the heels of your hands and finger pads share contact."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "两脚撤到身后时，肩膀在手腕上方，肩、髋和脚踝连成直线。",
+        "en": "With both feet behind you, stack your shoulders over your wrists and line up the shoulders, hips, and ankles."
+      }
+    },
+    {
+      "id": "cue4",
+      "primary": false,
+      "text": {
+        "zh": "两脚轮流收回。双脚踩稳再抬手站直，全程留一只脚贴地。从站立回到站立算 1 次。",
+        "en": "Step your feet forward one at a time. With both feet planted, lift your hands and stand tall. Keep at least one foot down throughout. Standing to standing counts as one rep."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "两脚同时跳出去或跳回来。",
+      "en": "Jumping both feet out or in together."
+    },
+    {
+      "zh": "脚还没收稳就抬手，或撑住时腰往下塌。",
+      "en": "Lifting the hands before the feet are planted or letting the hips sag in the plank."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "留出前后迈步的空间，手脚落在平整防滑的地面。",
+      "en": "Clear enough space behind you and use a flat surface with good traction."
+    }
+  ],
+  "tags": {
+    "category": "cardio",
+    "activeMuscles": [
+      "quadriceps",
+      "glutes",
+      "abs"
+    ],
+    "synergistMuscles": [
+      "deltoids",
+      "triceps",
+      "calves"
+    ],
+    "equipment": [],
+    "position": "standing",
+    "difficulty": 2
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "下蹲撑地",
+      "en": "Squat and plant hands"
+    },
+    "peak": {
+      "zh": "逐脚撤成平板",
+      "en": "Step back to plank"
+    },
+    "end": {
+      "zh": "逐脚收回站直",
+      "en": "Step in and stand"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 6,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_cycle",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 3.5
+      },
+      {
+        "id": "hold",
+        "seconds": 0.98
+      },
+      {
+        "id": "back",
+        "seconds": 3.36
+      },
+      {
+        "id": "rest",
+        "seconds": 0.16
+      }
+    ],
+    "source": "home-essentials-r3 authored cycle"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 8,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "手指和掌跟都贴地",
+        "en": "Keep fingers and palms grounded",
+        "from": [
+          "cue2"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-skater-bound",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-skater-bound.js"
+  ],
+  "name": {
+    "zh": "滑冰侧跳",
+    "en": "Skater Bound"
+  },
+  "purpose": {
+    "zh": "左右换脚跳，练习单脚向侧面蹬地和落地站稳。",
+    "en": "Practice pushing sideways from one foot and catching your weight on the other."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "右脚踩稳，膝盖微弯，左脚收在身后。",
+        "en": "Balance on your right foot with the knee bent and your left foot tucked behind."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "右脚向侧面蹬地，跳向左边，用左脚落地。双臂前后交替摆动。",
+        "en": "Push off the right foot to jump left. Land on the left foot as your arms swing in opposition."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "落地时弯曲膝盖，另一只脚留在空中。站稳，再跳回去。",
+        "en": "Bend the landing knee and keep the trailing foot off the floor. Regain balance before jumping back."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "落地腿的膝盖往里倒。",
+      "en": "Letting the landing knee collapse inward."
+    },
+    {
+      "zh": "后脚跟着踩地，变成横向迈步。",
+      "en": "Putting the trailing foot down and turning the bound into a side step."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "先用较短的距离，确认两侧地面都平整防滑。",
+      "en": "Start with a short bound on a clear, nonslip surface."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "glutes",
+      "quadriceps",
+      "abductors"
+    ],
+    "synergistMuscles": [
+      "calves",
+      "core"
+    ],
+    "equipment": [],
+    "position": "standing",
+    "difficulty": 2
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "alternative": "h-step-jack",
+  "phases": {
+    "start": {
+      "zh": "单脚站稳",
+      "en": "Set on one foot"
+    },
+    "peak": {
+      "zh": "向侧面跳",
+      "en": "Bound sideways"
+    },
+    "end": {
+      "zh": "换脚落稳",
+      "en": "Stick the landing"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 4,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.2
+      },
+      {
+        "id": "back",
+        "seconds": 0.27
+      },
+      {
+        "id": "rest",
+        "seconds": 0.53
+      }
+    ],
+    "perSide": "alternate",
+    "repUnit": "left+right"
+  }
+}

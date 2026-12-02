@@ -1,0 +1,38 @@
+{
+ "format": "airflare-page-patches@1",
+ "note": "AF 专用渲染页 r2-v34 = 共用渲染页 tools/v5/breaking/move.js（LF SHA 96b00026…）按下列补丁逐块生成（make_page.py）。每块在 AF 页里用 // >>> AF-R2V34 <tag> … // <<< AF-R2V34 包住；把每块换回 orig（insertAfter 块换回空）= 共用 move.js 原字节。共用页本身一个字节都不改。依据：hark-mhgd 2026-11-29 16:00 —— 成片 / 封面用开哥看过的定稿身体 = af-crotch-preview ?model=v3r3&skin=toon&hair=spiky&anim=breaking-airflare-r9f（app.js：coach-v3r3.glb → toon-r5（+ hair-v3r5 刺猬头）→ r7 crotchfix.js → crotchfix-v3.1 → fx.js；不加载 wristfix）。",
+ "shared": {"js": "tools/v5/breaking/move.js", "jsSha256": "96b0002689ecefcebc835e8ce0ba54df23cb805cc34f181fe5f44ea60401b43c",
+            "html": "tools/v5/breaking/move.html", "htmlSha256": "9967108bc9d69419e2984509f067596f11520ddd1327ffede403f52694f06f2a"},
+ "patches": [
+  {"tag": "body-model", "mode": "replace",
+   "orig": ["const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/tools/v5/runtime/model/coach-v3r3-wristfix.glb');"],
+   "why": "定稿身体 = 预览 model/coach-v3r3.glb（SHA ce9b7f1f…，原字节拷在 page/model/），不是 r2-v30/v33 的 coach-v3r3-wristfix.glb",
+   "lines": ["const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/tools/airflare-r2-v34/page/model/coach-v3r3.glb');"]},
+  {"tag": "crotchfix-pants", "mode": "insertAfter",
+   "orig": ["for (const [c, p] of Object.entries(PARENT)) if (bones[c] && bones[p]) bones[p].attach(bones[c]);"],
+   "why": "= 预览 app.js L129：toon 换材质之前按 glb 材质名 pants 取裤子网格（同 r2-v33）",
+   "lines": ["const AF_PANTS = skinned.find(o => o.material && o.material.name === 'pants');"]},
+  {"tag": "no-wristfix", "mode": "replace",
+   "orig": ["const { installWristFix } = await import('/tools/v5/runtime/wristfix-r2.js'); const wf = installWristFix({ bones, renderer });"],
+   "why": "预览 app.js 不加载 wristfix（coach-v3r3 没有 ForearmTwist / WristBend 辅助骨）；留一个空壳让 __T.pose / info 照常",
+   "lines": ["const wf = { sides: [], update() {}, stats: { theta: {} }, off: 'no wristfix (= af-crotch-preview app.js; coach-v3r3 has no helper bones)' };"]},
+  {"tag": "toon-r5", "mode": "replace",
+   "orig": ["const { applyToon } = await import('/tools/v5/runtime/toon-r6.js');"],
+   "why": "预览 ?model=v3r3&skin=toon 用 toon-r5.js（SHA 49e49946…，原字节拷在 page/）；toon-r5 按页面相对路径读 ./model/hair-v3r5.glb（= 仓库 tools/v5/runtime/model/hair-v3r5.glb，SHA 4ddb1edf…，渲染脚本的静态服务映射过去）",
+   "lines": ["const { applyToon } = await import('./toon-r5.js');"]},
+  {"tag": "crotchfix-layers", "mode": "insertAfter",
+   "orig": ["if (toon.hairReady) await toon.hairReady;"],
+   "why": "= 预览 app.js L147–150：toon → r7 crotchfix.js（?cf=0 关）→ crotchfix-v3.1（?cf2=0 关）→ fx.js；参数全默认（同 r2-v33）",
+   "lines": [
+    "window.__AFCF = { pants: !!AF_PANTS, r7: null, v31: null, err: [] };",
+    "if (AF_PANTS && QS.get('cf') !== '0') { try { const { applyCrotchFix } = await import('./crotchfix.js'); window.__AFCF.r7 = applyCrotchFix({ scene, mesh: AF_PANTS }); } catch (e) { window.__AFCF.err.push('r7: ' + e); } }",
+    "if (AF_PANTS && QS.get('cf2') !== '0') { try { const { applyCrotchFixV31, CROTCHFIX_V31_VERSION } = await import('./crotchfix-v31.js'); window.__AFCF.v31 = applyCrotchFixV31({ scene, mesh: AF_PANTS }); window.__AFCF.v31version = CROTCHFIX_V31_VERSION; } catch (e) { window.__AFCF.err.push('v31: ' + e); } }"]},
+  {"tag": "fx-switch", "mode": "replace",
+   "orig": ["const { applyFx } = await import('/tools/v5/runtime/fx.js');",
+            "const fx = applyFx({ scene, root, bones, skinned, renderer, anim, getFrame: () => cur, getFrames: () => anim.frames, jointIds: JOINTS });"],
+   "why": "成片 fx 照开（= 预览默认）；阶段封面 / 首启人物图带 ?fx=0（= 预览 ?fx=0；Flare 角度封面 / 首启图都是只有人物、没有火焰拖尾 / 星点 / 撑地圈 / 投影）",
+   "lines": [
+    "const FX_ON = QS.get('fx') !== '0';",
+    "const fx = FX_ON ? (await import('/tools/v5/runtime/fx.js')).applyFx({ scene, root, bones, skinned, renderer, anim, getFrame: () => cur, getFrames: () => anim.frames, jointIds: JOINTS }) : { casters: 0, params: null, off: true };"]}
+ ]
+}

@@ -1,0 +1,127 @@
+{
+  "format": "posehub.body-deform-r2-native-check/1",
+  "samples": 42,
+  "modes": {
+    "approved": {
+      "regionalGatePass": 1446,
+      "regionalGateTotal": 1512,
+      "regressionOrThresholdFailuresByJoint": {
+        "left_wrist": 27,
+        "right_wrist": 39
+      },
+      "wristExtremes": {
+        "left_wrist": {
+          "edgeP99": {
+            "value": 1.9071881187298265,
+            "action": "t-prone-t-w",
+            "frame": 132,
+            "limit": 2.0
+          },
+          "volumeLossPct": {
+            "value": 29.006559663717024,
+            "action": "t-prone-t-w",
+            "frame": 132,
+            "limit": 5.0
+          },
+          "sectionAreaMinRatio": {
+            "value": 0.5856903491420751,
+            "action": "t-prone-t-w",
+            "frame": 132,
+            "limit": 0.9
+          }
+        },
+        "right_wrist": {
+          "edgeP99": {
+            "value": 1.9123672698588474,
+            "action": "t-standing-wrist-flexor-stretch",
+            "frame": 54,
+            "limit": 2.0
+          },
+          "volumeLossPct": {
+            "value": 29.334076196975232,
+            "action": "t-prone-t-w",
+            "frame": 132,
+            "limit": 5.0
+          },
+          "sectionAreaMinRatio": {
+            "value": 0.24210375752177524,
+            "action": "t-prone-t-w",
+            "frame": 132,
+            "limit": 0.9
+          }
+        }
+      },
+      "pigeonRightHipNewIntersectingFacePct": 6.060370312743115
+    },
+    "r2": {
+      "regionalGatePass": 1512,
+      "regionalGateTotal": 1512,
+      "regressionOrThresholdFailuresByJoint": {},
+      "wristExtremes": {
+        "left_wrist": {
+          "edgeP99": {
+            "value": 1.926423208830365,
+            "action": "breaking-airflare",
+            "frame": 573,
+            "limit": 2.0
+          },
+          "volumeLossPct": {
+            "value": 2.623706282237326,
+            "action": "flare-arm8legs",
+            "frame": 41,
+            "limit": 5.0
+          },
+          "sectionAreaMinRatio": {
+            "value": 0.9912500537488781,
+            "action": "t-prone-t-w",
+            "frame": 132,
+            "limit": 0.9
+          }
+        },
+        "right_wrist": {
+          "edgeP99": {
+            "value": 1.9777945897301419,
+            "action": "t-standing-wrist-flexor-stretch",
+            "frame": 54,
+            "limit": 2.0
+          },
+          "volumeLossPct": {
+            "value": 4.687041402792613,
+            "action": "t-standing-wrist-flexor-stretch",
+            "frame": 54,
+            "limit": 5.0
+          },
+          "sectionAreaMinRatio": {
+            "value": 0.9954024317943556,
+            "action": "s-pigeon",
+            "frame": 114,
+            "limit": 0.9
+          }
+        }
+      },
+      "pigeonRightHipNewIntersectingFacePct": 6.060370312743115
+    }
+  },
+  "metricsSha256": {
+    "approved": "8e106fef1808eba5280d2ceabd9c09f689bb84d5ab85df7e2fbc86653b706a7c",
+    "r2": "3a641c5b152306a8d9db3a511ea0449c56a89adaae9ac47e206e39dbcd6f53b2"
+  },
+  "failedChecks": [],
+  "rawPairCounts": {
+    "checked": 840,
+    "nonIncreasing": 840,
+    "byMetric": {
+      "intersectingPairs": {
+        "checked": 420,
+        "nonIncreasing": 420,
+        "increases": 0
+      },
+      "newIntersectingPairs": {
+        "checked": 420,
+        "nonIncreasing": 420,
+        "increases": 0
+      }
+    },
+    "increases": []
+  }
+}

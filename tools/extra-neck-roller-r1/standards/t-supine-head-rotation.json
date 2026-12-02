@@ -1,0 +1,76 @@
+{
+ "format": "flare2-moves-standard@1",
+ "id": "t-supine-head-rotation",
+ "nameZh": "仰卧缓慢转头",
+ "doc": "tools/neck-relief-r1/standards/t-supine-head-rotation.md",
+ "phases": {
+  "rest": "头正",
+  "holdR": "脸朝右",
+  "holdL": "脸朝左"
+ },
+ "series": [
+  "headRot",
+  "headLowMm"
+ ],
+ "checks": [
+  {
+   "id": "rot_R",
+   "label": "右转（脸朝右，负）",
+   "metric": "headRot",
+   "agg": "max",
+   "unit": "°",
+   "phase": "holdR",
+   "min": -48,
+   "max": -32
+  },
+  {
+   "id": "rot_L",
+   "label": "左转（脸朝左，正）",
+   "metric": "headRot",
+   "agg": "min",
+   "unit": "°",
+   "phase": "holdL",
+   "min": 32,
+   "max": 48
+  },
+  {
+   "id": "on_mat",
+   "label": "全程后脑贴垫（不悬空）",
+   "metric": "headLowMm",
+   "agg": "max",
+   "unit": "mm",
+   "max": 4
+  },
+  {
+   "id": "not_sunk",
+   "label": "全程不陷进垫子",
+   "metric": "headLowMm",
+   "agg": "min",
+   "unit": "mm",
+   "min": -3
+  },
+  {
+   "id": "pins",
+   "label": "手脚不动",
+   "kind": "pins",
+   "unit": "mm",
+   "max": 5
+  },
+  {
+   "id": "self_clip",
+   "label": "不穿模（关节胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "",
+   "min": -5
+  },
+  {
+   "id": "pos_err",
+   "label": "V5 与求解姿态一致",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 2
+  }
+ ]
+}

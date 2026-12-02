@@ -1,0 +1,100 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-hand-release-pushup",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-hand-release-pushup.js"
+  ],
+  "name": {
+    "zh": "离手俯卧撑",
+    "en": "Hand-Release Push-Up"
+  },
+  "purpose": {
+    "zh": "在低位卸去手掌负荷，重新撑稳后完成推起。",
+    "en": "Unload both palms at the bottom before resetting them for the next press."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "胸口贴垫后抬掌，两手放稳再撑起。",
+        "en": "Rest the chest on the mat, lift the palms, and replant both hands before pressing."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双掌放回胸旁，重新撑稳后将肩和髋一起推起。",
+        "en": "Replant the palms beside the chest before lifting the shoulders and hips together."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "手掌刚离地，胸口和大腿也跟着往上抬。",
+      "en": "Lifting the chest and thighs off the mat while releasing the hands."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "chest",
+      "triceps"
+    ],
+    "synergistMuscles": [
+      "deltoids",
+      "abs"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "prone",
+    "difficulty": 2
+  },
+  "unilateral": false,
+  "alternative": "h-standard-pushup",
+  "phases": {
+    "start": {
+      "zh": "控制下放",
+      "en": "Lower with control"
+    },
+    "peak": {
+      "zh": "抬起两掌",
+      "en": "Lift both hands"
+    },
+    "end": {
+      "zh": "推回起点",
+      "en": "Press back up"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 6,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.12
+      },
+      {
+        "id": "hold",
+        "seconds": 1.06
+      },
+      {
+        "id": "back",
+        "seconds": 1.24
+      },
+      {
+        "id": "rest",
+        "seconds": 0.58
+      }
+    ]
+  }
+}

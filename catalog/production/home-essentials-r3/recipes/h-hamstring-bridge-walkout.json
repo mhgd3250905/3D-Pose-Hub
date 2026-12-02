@@ -1,0 +1,90 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-hamstring-bridge-walkout",
+  "nameZh": "臀桥脚跟走出走回",
+  "spec": "drill-anim/specs/h-hamstring-bridge-walkout.js",
+  "specSha256Lf": "ce3f4d228f113eb75744284525714393997ca8c36361a530d7ab5ad7d4ede196",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/o-floor-glute-bridge.js": "1c2e231a112682a7a5d422ace4197bceabffce02bb0357bd0e524405dee40a7c",
+    "drill-anim/specs/glute-max-A-r4.js": "05131ab42c7182d8b4867bc9c00dd69ce14454eb816dce48825e5e734dfa6c0e",
+    "drill-anim/specs/glute-max-A-r3.js": "a617c426245312968a62479ba334364429ca07c2b4c76c27e30b96e513eff0b9",
+    "drill-anim/specs/glute-max-A-r2-gc1-et1.js": "c56f4e30f9eb74a4192d56f409be221573f490a5b565d220dc5f0d267de93caf",
+    "drill-anim/specs/glute-max-A-r2-gc1.js": "56da7afa6fd54990165678338b5ad3408d7a26252130df89e8125e34b8abaab8",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.28,
+      0.48,
+      1
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "drift": 0,
+    "at": 3.95,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.06,
+        0.006,
+        0
+      ],
+      "size": [
+        2,
+        0.74,
+        0.006
+      ]
+    }
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "Both heels take discrete, alternating outbound and inbound steps under a level bridge."
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-hamstring-bridge-walkout.js"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-self-resisted-row",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-self-resisted-row.js"
+  ],
+  "name": {
+    "zh": "站姿徒手自阻划船",
+    "en": "Standing Self-Resisted Row"
+  },
+  "purpose": {
+    "zh": "用一只手给另一只手增加阻力，在家训练背部向后拉的力量。",
+    "en": "Use one hand to supply resistance for the other and train your back's rowing motion at home."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "左掌给右腕向前的阻力，右肘沿身侧往后拉。",
+        "en": "Press forward on your right wrist as you pull your right elbow back beside your ribs."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "站稳，右手伸在胸前，左掌贴住右手腕靠身体的一侧。",
+        "en": "Stand tall, reach your right hand forward at chest level, and place your left palm against the near side of your right wrist."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "右手拉到肋骨前方时稍停；回程时左掌慢慢向前推，右臂持续抵住。",
+        "en": "Pause with your right hand in front of your lower ribs. On the way out, push forward with your left palm while your right arm keeps resisting."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "只弯手肘，大臂留在原位。",
+      "en": "Bending only the elbow while the upper arm stays still."
+    },
+    {
+      "zh": "扭腰转肩或把肩膀耸起来借力。",
+      "en": "Twisting the torso or lifting the shoulders to finish the pull."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "先轻轻抵住右腕，让手腕和前臂排成一线。能平稳拉回时，再加一点力。",
+      "en": "Start with light pressure and keep the working wrist in line with the forearm. Add resistance only while the movement stays smooth."
+    },
+    {
+      "zh": "施力在手腕附近，避免扳手指。做完一侧后对调双手。",
+      "en": "Apply pressure near the wrist and keep it off the fingers. Swap the roles of the hands after each side."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "lats",
+      "upper-back"
+    ],
+    "synergistMuscles": [
+      "biceps",
+      "deltoids"
+    ],
+    "equipment": [],
+    "position": "standing",
+    "difficulty": 1
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 45
+  },
+  "phases": {
+    "start": {
+      "zh": "肘往后拉",
+      "en": "Draw the elbow back"
+    },
+    "peak": {
+      "zh": "停在肋旁",
+      "en": "Pause beside your ribs"
+    },
+    "end": {
+      "zh": "带着阻力伸回",
+      "en": "Reach forward against resistance"
+    }
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.65
+      },
+      {
+        "id": "hold",
+        "seconds": 0.4
+      },
+      {
+        "id": "back",
+        "seconds": 1.75
+      },
+      {
+        "id": "rest",
+        "seconds": 0.2
+      }
+    ],
+    "perSide": "each-side-separately",
+    "source": "full-body-gaps-r1 authored cycle"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "双肩朝前，肘往后拉",
+        "en": "Face forward and draw your elbow back",
+        "from": [
+          "cue1",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 4,
+        "role": "halfway",
+        "zh": "掌心贴稳手腕",
+        "en": "Keep your palm against your wrist",
+        "from": [
+          "cue3"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "before": [
+      "p.right_first"
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ],
+      "sideDone": [
+        "p.switch_left"
+      ]
+    },
+    "sides": {
+      "order": [
+        "right",
+        "left"
+      ],
+      "perSide": "each-side-separately",
+      "note": "动画示范右侧，完成右侧后镜像换边。"
+    }
+  }
+}

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Baseline statistics and data issues of the 249 finalized actions' existing tags (v3 text r2 + v1 catalog).
 
-python tools/ai-tags/baseline_report.py > catalog/ai-tags/reports/baseline.md
+Run only on the historical 249-definition checkout. Use index.py and
+validate.py on the current action library. The original report is frozen.
 Standard library only; read-only on the catalog.
 """
 import collections as C, glob, json, os
@@ -14,6 +15,9 @@ V1 = {x['id']: x for x in J('catalog/catalog.json')['drills']}
 VOC = J('catalog/ai-tags/vocabulary.json')['dimensions']
 EQA = {a: k for k, v in VOC['equipment']['values'].items() for a in [k] + v['aliases']}
 FLOOR_POS = {'supine', 'prone', 'quadruped', 'kneeling', 'half-kneeling', 'side-lying', 'plank'}
+if len(V) != 249:
+    raise SystemExit('Historical 249-action report. Use tools/ai-tags/index.py for the current action library.')
+
 
 
 def table(counter, head, total=None):

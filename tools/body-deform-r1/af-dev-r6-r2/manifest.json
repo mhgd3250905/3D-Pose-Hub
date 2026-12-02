@@ -1,0 +1,440 @@
+{
+  "format": "posehub.af-dev-deformation-package/1",
+  "id": "af-dev-r6-r2",
+  "actionId": "breaking-airflare",
+  "scope": "AF dev",
+  "sourceCommit": "8fe59d660404e5eff05f1ab649bdb7fc4ba0dbad",
+  "catalogSource": {
+    "pack": "r2-v36",
+    "sha256": "35ac636c110d8ab8fb5e333120cbedc36429820c360b6204481c4bd7876e7eb5",
+    "url": "https://media.uuugk.win/pack/r2-v36/catalog.json",
+    "role": "Inherited r6-r1 catalog-format reference"
+  },
+  "reader": {
+    "capability": "posehub.motion-deformation/1",
+    "includedReader": "af-dev-r6-r2",
+    "three": "0.170.0",
+    "sdkPackage": "ugk_coach",
+    "checkedSdkVersion": "1.0.3",
+    "checkedSdkGit": "bc1055e8ef179110f014113dacee63657f9e0bc6",
+    "firstReleasedSdkReaderVersion": null,
+    "proposedFirstSdkReaderVersion": "1.1.0",
+    "releaseCoordination": "Proposed version, subject to SDK maintainer confirmation. Enable only with implemented capability; leave catalog min_sdk unchanged for older consumers.",
+    "appearanceCapability": "posehub.optional-appearance/1",
+    "afIntegrationBase": "8835a6197a07ee4daceea259b6b15ef6b18438da"
+  },
+  "publication": {
+    "state": "proposal-only",
+    "proposedObjectKeyPrefix": "pack/r2-v1/media/breaking-airflare/r2-v39/af-dev-r6-r2/",
+    "baseUrlAfterUpload": "https://media.uuugk.win/pack/r2-v1/media/breaking-airflare/r2-v39/af-dev-r6-r2/",
+    "mapping": "object key = proposedObjectKeyPrefix + package-relative path"
+  },
+  "catalogExample": {
+    "actionId": "breaking-airflare",
+    "usage": "For later verified deployment, replace the full and closed-loop sources with the exact bytes in this descriptor together with motionTrack.deformation. Preserve segments and frameMap.",
+    "addition": {
+      "motionTrack": {
+        "deformation": {
+          "path": "media/breaking-airflare/r2-v39/af-dev-r6-r2/af-r6-deformation.json",
+          "bytes": 9718,
+          "sha256": "dce720575d30422b6b68f5511c2b1d117d67af9abdb2a4f1617d2000e4af55c6",
+          "assetName": "af-r6-deformation.json",
+          "contentType": "application/json",
+          "downloadUrl": "https://media.uuugk.win/pack/r2-v1/media/breaking-airflare/r2-v39/af-dev-r6-r2/af-r6-deformation.json",
+          "status": "ready"
+        }
+      }
+    }
+  },
+  "deformation": {
+    "path": "af-r6-deformation.json",
+    "bytes": 9718,
+    "sha256": "dce720575d30422b6b68f5511c2b1d117d67af9abdb2a4f1617d2000e4af55c6",
+    "assetName": "af-r6-deformation.json",
+    "contentType": "application/json"
+  },
+  "sourceFrames": {
+    "full": 661,
+    "loop": 248,
+    "fps": 120,
+    "sourceRangeInclusive": [
+      246,
+      493
+    ],
+    "localRangeHalfOpen": [
+      0,
+      248
+    ],
+    "seam": [
+      247,
+      0
+    ]
+  },
+  "files": [
+    {
+      "path": "af-r6-deformation.json",
+      "bytes": 9718,
+      "sha256": "dce720575d30422b6b68f5511c2b1d117d67af9abdb2a4f1617d2000e4af55c6",
+      "assetName": "af-r6-deformation.json",
+      "contentType": "application/json"
+    },
+    {
+      "path": "assets/af-r5-coach-palm.glb",
+      "bytes": 5930880,
+      "sha256": "3f57e05305df4e04dcbf2cb5b44a30020eea6001943083d8e51a21fc865f5c77",
+      "assetName": "af-r5-coach-palm.glb",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "path": "assets/af-r5-hair-v3r5.glb",
+      "bytes": 473200,
+      "sha256": "4ddb1edfc51210b3787bca740879a898d039ef6b3147047f8d0610beb23fef2b",
+      "assetName": "af-r5-hair-v3r5.glb",
+      "contentType": "model/gltf-binary"
+    },
+    {
+      "path": "assets/af-r5-r7-solver.wasm",
+      "bytes": 7210,
+      "sha256": "cbc8454dc7c6b96cb069a042cb4ba5bec0826bfce889eb53f6bf7a181893881e",
+      "assetName": "af-r5-r7-solver.wasm",
+      "contentType": "application/wasm"
+    },
+    {
+      "path": "assets/af-r5-r7-topology.bin",
+      "bytes": 94699,
+      "sha256": "405026bb7f5d897fb2ad07f77abd5726f06e375577d090969e4b02782af565d2",
+      "assetName": "af-r5-r7-topology.bin",
+      "contentType": "application/octet-stream"
+    },
+    {
+      "path": "assets/af-r5-r7-topology.json",
+      "bytes": 959,
+      "sha256": "ad640acee68572132b228bfb398805aac956a0154f055e36a4a722c47a49a55e",
+      "assetName": "af-r5-r7-topology.json",
+      "contentType": "application/json"
+    },
+    {
+      "path": "assets/af-r5-toon-outline.bin",
+      "bytes": 15028,
+      "sha256": "9b3f85127733548bc5752e4f551bed7fe148884fe20dc92d2ce8dd3521f60958",
+      "assetName": "af-r5-toon-outline.bin",
+      "contentType": "application/octet-stream"
+    },
+    {
+      "path": "assets/af-r6-surface.zst",
+      "bytes": 463813,
+      "sha256": "935e9708892fbf8c4d95328cf41d9a31333649102b009cce9bc235a47f8abdce",
+      "assetName": "af-r6-surface.zst",
+      "contentType": "application/zstd"
+    },
+    {
+      "path": "assets/breaking-airflare-r9g-loop-r1-r5.helper.bin",
+      "bytes": 86707,
+      "sha256": "04028d65b149e9e6345c5bc959075420fa9073239939567b13e7b69207caa208",
+      "assetName": "breaking-airflare-r9g-loop-r1-r5.helper.bin",
+      "contentType": "application/octet-stream"
+    },
+    {
+      "path": "assets/breaking-airflare-r9g-loop-r1-r5.helper.json",
+      "bytes": 812,
+      "sha256": "370e92d68544c031fab7a0a1db5a5b8f5e7f63bd734296f9d1ef87f9cce29acb",
+      "assetName": "breaking-airflare-r9g-loop-r1-r5.helper.json",
+      "contentType": "application/json"
+    },
+    {
+      "path": "assets/breaking-airflare-r9g-loop-r1-r5.source.json",
+      "bytes": 262903,
+      "sha256": "31441f4b7a2d48a1e0e252801f449e60e02dad0eadf4eec199803b7f79ae80a2",
+      "assetName": "breaking-airflare-r9g-loop-r1-r5.source.json",
+      "contentType": "application/json"
+    },
+    {
+      "path": "assets/breaking-airflare-r9g-r5.helper.bin",
+      "bytes": 171692,
+      "sha256": "f52de09f010d22b49615fb78d767be5c4046aef8adfcc05f642f919a2fe3e6af",
+      "assetName": "breaking-airflare-r9g-r5.helper.bin",
+      "contentType": "application/octet-stream"
+    },
+    {
+      "path": "assets/breaking-airflare-r9g-r5.helper.json",
+      "bytes": 805,
+      "sha256": "40c05945798242e95dcf63d47f4ed381d018b3f6ae20be77e6b462d1f57af6e6",
+      "assetName": "breaking-airflare-r9g-r5.helper.json",
+      "contentType": "application/json"
+    },
+    {
+      "path": "assets/breaking-airflare-r9g-r5.source.json",
+      "bytes": 687330,
+      "sha256": "2d2a4011ce3766860af98edf652ffd0cbaa0b496e5624d4a3afc7951bb75939a",
+      "assetName": "breaking-airflare-r9g-r5.source.json",
+      "contentType": "application/json"
+    },
+    {
+      "path": "integration.md",
+      "bytes": 1830,
+      "sha256": "8192581b514abf403ea82b463e38dd282c14a85c72e6e0d63716aa1f641fbdb0",
+      "assetName": "integration.md",
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "runtime/appearance/install.mjs",
+      "bytes": 6928,
+      "sha256": "8dc90b4a28b1f45eb5cf1ed7774d5f4832f190d8cc94e769ddae424de188f435",
+      "assetName": "install.mjs",
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "runtime/appearance/surface-layout.mjs",
+      "bytes": 1735,
+      "sha256": "610513cb1b47e8b0f31e1c589f93461cdf4e86aa85dbe144ceaf262723eceb42",
+      "assetName": "surface-layout.mjs",
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "runtime/appearance/surface-shader.mjs",
+      "bytes": 5160,
+      "sha256": "87148e41db5a46d8d425230e6536c208bd377bcfff5abedfc6d0700e0c3aa167",
+      "assetName": "surface-shader.mjs",
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "runtime/index.mjs",
+      "bytes": 8791,
+      "sha256": "860ba914bcc0f622411cc57cf9bba1ddbb04a73db072a0ab6cfd783a81300dc0",
+      "assetName": "index.mjs",
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "runtime/outline.mjs",
+      "bytes": 1168,
+      "sha256": "c0303b7a6854f6c0d8cf8d2ff1864664e79741fe953bb5c12a8a08e9706f3daa",
+      "assetName": "outline.mjs",
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "runtime/r7.mjs",
+      "bytes": 5005,
+      "sha256": "8a90eda0e762d5f956a694a0e807cabd48fe1d8787d2695988bf65f17027e245",
+      "assetName": "r7.mjs",
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "runtime/resources.mjs",
+      "bytes": 2985,
+      "sha256": "c9f51827ce5688d24d0ca1b045f9e3af56b5be105a4347eee6227c5bb6a934c2",
+      "assetName": "resources.mjs",
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "runtime/rig.mjs",
+      "bytes": 1974,
+      "sha256": "4fbf01db810ee014345758e4919be33eb9e8039ca5274368f7be4ae995e17f38",
+      "assetName": "rig.mjs",
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "runtime/toon.mjs",
+      "bytes": 29356,
+      "sha256": "81ea2ce9731dec2a477ad22cf5c64d026a7904b2c13f651466e6e2e1ee00cff3",
+      "assetName": "toon.mjs",
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "runtime/track.mjs",
+      "bytes": 2374,
+      "sha256": "c631ce3bd36aa38a13953e5b884c511e17bc385acaefdceacda26a78d04d2bbf",
+      "assetName": "track.mjs",
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "runtime/v31/exact.mjs",
+      "bytes": 18445,
+      "sha256": "ee9a2967e9049148b5145fe0bb477f232605e7b699c5186c2ac91bca6443fb00",
+      "assetName": "exact.mjs",
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "runtime/v31/history.mjs",
+      "bytes": 4435,
+      "sha256": "979853211fc5cda87a05ec649e3e6b3a7a9bda4219539afb6aa19fe7dca1698b",
+      "assetName": "history.mjs",
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "runtime/v31/precision.mjs",
+      "bytes": 2872,
+      "sha256": "5680ccd5558b3eff5561d085682356e559f254dc68cd14e8f28bb14d33c2a401",
+      "assetName": "precision.mjs",
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "runtime/v31/runtime.mjs",
+      "bytes": 9353,
+      "sha256": "85355918f2e90e91059153f292728f4bf99662634f5f49beacdbdde1d41d9240",
+      "assetName": "runtime.mjs",
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "runtime/v31/shader.mjs",
+      "bytes": 3433,
+      "sha256": "38f4680c9aba9c7b4f81af53abeb9a38dc3aa6c58b5528e0953468c15a3f6c07",
+      "assetName": "shader.mjs",
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "runtime/vendor/MESHOPTIMIZER-LICENSE.md",
+      "bytes": 1079,
+      "sha256": "063805e3b8e24ceab4c5dea358b03245ee41c31be87cf65c61d836636cb494bb",
+      "assetName": "MESHOPTIMIZER-LICENSE.md",
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "runtime/vendor/NOTICE.md",
+      "bytes": 1486,
+      "sha256": "c9d9ce85129a7bd4aea5f8a8847d710ae034211d2c39ee33dee38ca0c549b188",
+      "assetName": "NOTICE.md",
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "runtime/vendor/THREE-LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+      "assetName": "THREE-LICENSE.txt",
+      "contentType": "text/plain"
+    },
+    {
+      "path": "runtime/vendor/ZSTANDARD-LICENSE.txt",
+      "bytes": 1549,
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+      "assetName": "ZSTANDARD-LICENSE.txt",
+      "contentType": "text/plain"
+    },
+    {
+      "path": "runtime/vendor/ZSTDDEC-LICENSE.txt",
+      "bytes": 2617,
+      "sha256": "8d078b49fc02bd63c1beaf4ddc629a8b48e4ba6a435415408c8209e2a5c3aacf",
+      "assetName": "ZSTDDEC-LICENSE.txt",
+      "contentType": "text/plain"
+    },
+    {
+      "path": "runtime/vendor/zstddec.module.js",
+      "bytes": 39754,
+      "sha256": "5cbf818e842628a4464e748594a6deae18ceddda3c2f541e7b3a0ff5fc7611e2",
+      "assetName": "zstddec.module.js",
+      "contentType": "text/javascript"
+    }
+  ],
+  "payloadBytes": 8359166,
+  "checksums": "SHA256SUMS covers every listed payload plus manifest.json. The checksum file is not self-hashed.",
+  "differencesFromR5": {
+    "base": "af-dev-r5-r1",
+    "descriptorPath": "af-r5-deformation.json",
+    "descriptorSha256": "a254e2a43bfd7c5dc1a5cbc5feb305190f85662c44b6f488de0347d9ea457ac3",
+    "formatUnchanged": "posehub.motion-deformation/1",
+    "versionFrom": "af-dev-r5-r1",
+    "versionTo": "af-dev-r6-r2",
+    "unchangedTopLevelFields": [
+      "actionId",
+      "format",
+      "hair",
+      "model",
+      "outline",
+      "pathBase",
+      "scope",
+      "skeleton",
+      "solver",
+      "three",
+      "topology"
+    ],
+    "changedTopLevelFields": [
+      "entrypoint",
+      "full",
+      "loop",
+      "runtimeModules",
+      "version"
+    ],
+    "addedTopLevelFields": [
+      "appearance"
+    ],
+    "addedRuntimeModules": [
+      "runtime/appearance/install.mjs",
+      "runtime/appearance/surface-layout.mjs",
+      "runtime/appearance/surface-shader.mjs",
+      "runtime/vendor/zstddec.module.js"
+    ],
+    "updatedRuntimeModules": [
+      "runtime/index.mjs",
+      "runtime/r7.mjs",
+      "runtime/resources.mjs",
+      "runtime/track.mjs"
+    ],
+    "removedRuntimeModules": [],
+    "reusedBaseAssets": [
+      "assets/af-r5-coach-palm.glb",
+      "assets/af-r5-hair-v3r5.glb",
+      "assets/af-r5-r7-solver.wasm",
+      "assets/af-r5-r7-topology.bin",
+      "assets/af-r5-r7-topology.json",
+      "assets/af-r5-toon-outline.bin"
+    ],
+    "appearanceInstallation": "createAFPlayback applies candidate-r6 automatically. The R5 AF app at the integration base uses a locally bundled adapter; see integration.md.",
+    "guide": "integration.md",
+    "rebakedHelperTracks": {
+      "full": {
+        "source": "2d2a4011ce3766860af98edf652ffd0cbaa0b496e5624d4a3afc7951bb75939a",
+        "helperTrack": "40c05945798242e95dcf63d47f4ed381d018b3f6ae20be77e6b462d1f57af6e6",
+        "helperData": "f52de09f010d22b49615fb78d767be5c4046aef8adfcc05f642f919a2fe3e6af"
+      },
+      "loop": {
+        "source": "31441f4b7a2d48a1e0e252801f449e60e02dad0eadf4eec199803b7f79ae80a2",
+        "helperTrack": "370e92d68544c031fab7a0a1db5a5b8f5e7f63bd734296f9d1ef87f9cce29acb",
+        "helperData": "04028d65b149e9e6345c5bc959075420fa9073239939567b13e7b69207caa208"
+      }
+    }
+  },
+  "selection": {
+    "scope": "AF dev package handoff",
+    "sourceCandidate": "candidate-r6",
+    "strictRedmiP95Passed": false,
+    "r5P95Ns": 16760384,
+    "r6P95Ns": 16761846,
+    "measurement": "Inherited r6 appearance baseline. r9g AF WebView performance has not been measured."
+  },
+  "differencesFromR6R1": {
+    "base": "af-dev-r6-r1",
+    "commit": "be1f8fa4660c8c44156dbbe66f711f6bf7ab14b6",
+    "manifestSha256": "eb0b0e4ca3cd2acea73cb6959c74b7289ddd6bf767440b4b47ed4e57fe77c8b1",
+    "reusedPayloadPaths": [
+      "assets/af-r5-coach-palm.glb",
+      "assets/af-r5-hair-v3r5.glb",
+      "assets/af-r5-r7-solver.wasm",
+      "assets/af-r5-r7-topology.bin",
+      "assets/af-r5-r7-topology.json",
+      "assets/af-r5-toon-outline.bin",
+      "assets/af-r6-surface.zst",
+      "runtime/appearance/install.mjs",
+      "runtime/appearance/surface-layout.mjs",
+      "runtime/appearance/surface-shader.mjs",
+      "runtime/index.mjs",
+      "runtime/outline.mjs",
+      "runtime/r7.mjs",
+      "runtime/rig.mjs",
+      "runtime/toon.mjs",
+      "runtime/track.mjs",
+      "runtime/v31/exact.mjs",
+      "runtime/v31/history.mjs",
+      "runtime/v31/precision.mjs",
+      "runtime/v31/runtime.mjs",
+      "runtime/v31/shader.mjs",
+      "runtime/vendor/MESHOPTIMIZER-LICENSE.md",
+      "runtime/vendor/NOTICE.md",
+      "runtime/vendor/THREE-LICENSE.txt",
+      "runtime/vendor/ZSTANDARD-LICENSE.txt",
+      "runtime/vendor/ZSTDDEC-LICENSE.txt",
+      "runtime/vendor/zstddec.module.js"
+    ],
+    "changedRuntimeModules": [
+      "runtime/resources.mjs"
+    ]
+  }
+}

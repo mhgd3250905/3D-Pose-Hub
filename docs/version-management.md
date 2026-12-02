@@ -6,12 +6,14 @@
 
 | 对象 | 当前事实源 | 版本或标识 | 记录边界 |
 | --- | --- | --- | --- |
-| AI 动作目录 | [catalog.json](../catalog/catalog.json)、[Schema](../catalog/catalog.schema.json) | `version` 与 `formatVersion` | 稳定动作 id、剂量、侧别、注意部位、素材位置；生成规则见 [catalog/README.md](../catalog/README.md) |
-| 人工裁定 | [overrides.json](../catalog/review/overrides.json)、[taxonomy.json](../catalog/taxonomy.json) | 随目录内容版本及 Git 提交 | 更正先入裁定数据，再重建目录与审阅表 |
-| 动作规格 | `drill-anim/specs/`，源哈希由 `drill-anim/verify.mjs` 与候选表固定 | `<id>-r2.js`、`-r3.js` 等修订文件及 LF SHA-256 | 原版不覆盖；[spec 总表](drill-catalog.md)含历史修订，文件数不等于稳定动作数 |
-| 人物模型 | [当前生产配置](../drill-anim/models/current-production.json)、[v2plus 清单](../drill-anim/models/training-human-v2plus.json)；[v2 冻结清单](../drill-anim/models/training-human-v2.json)保留 | 生产配方、profile id、模型 `version`、各固定源 SHA-256 | 改固定源须建新模型版本；配方只影响新任务，旧批次按其原 manifest 续作 |
+| 仓库动作总表与 AI 标签 | [动作库总表](../catalog/ai-tags/library-index.md)、[标签目录](../catalog/ai-tags/) | 稳定动作 ID 与 Git 内容提交 | 汇总公开动作和设计候选，每项标明来源、状态和对应文案 |
+| App 公开 pack 与语义目录 | 渠道指针及其固定的 `catalog.json`、`catalog/catalog.json` | pack 名称、语义目录版本、字节数及 SHA-256 | 媒体收录、训练剂量覆盖、计划与渠道切换分别记入[台账](version-ledger.md) |
+| 历史兼容目录 | [catalog.json](../catalog/catalog.json)、[Schema](../catalog/catalog.schema.json) | `version` 与 `formatVersion` | 兼容 0.3.0 读者，生成规则见[目录说明](../catalog/README.md) |
+| 兼容目录人工裁定 | [overrides.json](../catalog/review/overrides.json)、[taxonomy.json](../catalog/taxonomy.json) | 随该目录版本和 Git 提交 | 更正先入裁定数据，再重建对应目录 |
+| 动作规格 | `drill-anim/specs/`、动作 recipe 与[候选表](../drill-anim/data/home-pr-candidates.json) | 原规格、修订及 LF SHA-256 | 一项稳定 ID 可有多个规格修订 |
+| 人物模型 | [AF 与健身 V5 路由](BODY-ROUTING.md)、[配方版本](model-version-routing.md) | 模型、手型、版本和源指纹 | 历史 v2plus 流程读取固定的全局配置，已发布素材复现按原来源 |
 | 独立动作模型修订 | 新修订目录的 `manifest.json`、限定的 spec / loader 及候选登记表 | 各自的 profile、`version`、固定源 SHA-256 和 `scope` | 仅用于明确列出的动作；保留失败版与旧版，不自动升级全局生产配方；用户确认范围另由台账引用原确认记录 |
-| App 媒体 ZIP | [media/manifest.json](../media/manifest.json)、`media/releases/<版本>.md` | 独立媒体版本、ZIP SHA-256 | `published` 条目及 ZIP 固定，内容变化另发版本 |
+| 历史 App 媒体 ZIP | [media/manifest.json](../media/manifest.json)、`media/releases/<版本>.md` | 独立媒体版本、ZIP SHA-256 | `published` 条目及 ZIP 固定，内容变化另发版本 |
 | 制作素材云端归档 | [同步规则](material-cloud-sync.md) | 动作 id、变体与内容指纹 | 不是 App 发布版本；上传校验与制作 QA 分开记录，后续同步由用户请求触发 |
 
 `catalog 0.2.0` 和 `media 0.2.0` 不是同一次发布。App 自身版本、SDK 版本和 lock 的媒体版本也不能互相替代。当前汇总见台账，不在不同入口各维护一份版本数字。
@@ -20,15 +22,15 @@
 
 有显式 recipe 的 v3 动作按 [人体版本路由](model-version-routing.md) 记录人体、手型及动作修订。已批准外观和独立皮肤修复分别由 [批准指针](../drill-anim/models/current-approved-look.json) 和 [修复指针](../drill-anim/models/current-skin-coverage.json) 固定。技术验证、视觉确认、制作与发布各自登记。
 
-2026-10-21 用户选择新版人体制作今后动作，默认配方由 `drill-anim/models/current-production.json` 管理：`training-human-v2plus` / `1.0.0-rc2`、`alignClavicles:false`，compression 训练服、base 躯干/四肢/手、原 v2 头（head off）、`skin:'realistic'`，保留动作肌群高亮，不显示肌群分区线。白金、蓝、绿和全息仅为可选皮肤，详见 [v2plus 制作标准](training-human-v2plus.md)。PR #12 和集成修复已合入并推送 main；具体 SHA 和证据见台账。App 接入与全量动作验收仍单独跟踪。
+2026-10-21 的 v2plus 制作批次使用独立默认配方，该配方由 `drill-anim/models/current-production.json` 管理：`training-human-v2plus` / `1.0.0-rc2`、`alignClavicles:false`，compression 训练服、base 躯干/四肢/手、原 v2 头（head off）、`skin:'realistic'`，保留动作肌群高亮，不显示肌群分区线。白金、蓝、绿和全息仅为可选皮肤，详见 [v2plus 制作标准](training-human-v2plus.md)。PR #12 和集成修复已合入并推送 main；具体 SHA 和证据见台账。App 接入与全量动作验收仍单独跟踪。
 
 模型固定清单及生产配方中的流程描述是该版本编制时的注记；当前合入、推送、动作验收与媒体发布状态集中维护在台账，不为改变这些状态改写已固定来源和模型身份。
 
 PR15 的 native-r3 手部及握持、过头臂屈伸、脚背拉伸、低位穿针独立修订已按用户授权合入 main，各自清单、实际版本和动作 scope 汇总见台账。Git 合入授权与动作审核分开，手部外观确认不升级整个动作的审核字段；旧清单的编制状态保留。只有审阅片、没有五皮肤分层母版和完整六层审核时，不据此递增 AI catalog、公开媒体或 App 版本，也不把独立候选写成全局生产默认。
 
-模型版本固定源码与数据，生产配置选择该版本的一组参数；两者均须随新批次记录。新建 HD 任务读取当前生产配置，已有批次 resume 使用其原 `source-manifest.json`，不能自动切新版。原约 200 份 spec、v2 的 13 个固定源、旧媒体、已发布 ZIP 与历史记录保持原样；重渲另建批次/修订与输出。检查证据记录实际场景和输入 SHA，不能由双场景试片推断全部动作已通过。
+模型版本固定源码与数据，生产配置选择该版本的一组参数；两者均须随新批次记录。v2plus 流程的 HD 任务读取该流程固定的生产配置，已有批次 resume 使用其原 `source-manifest.json`，不能自动切新版。原约 200 份 spec、v2 的 13 个固定源、旧媒体、已发布 ZIP 与历史记录保持原样；重渲另建批次/修订与输出。检查证据记录实际场景和输入 SHA，不能由双场景试片推断全部动作已通过。
 
-## 目录版本与固定来源
+## 历史兼容目录的版本与固定来源
 
 沿用 [catalog/README.md](../catalog/README.md) 的规则：PATCH 修文字和标签；MINOR 增删动作、改剂量或范围、改变素材；MAJOR 改字段含义，同时升级 `formatVersion`。同一格式只加可选字段，消费端忽略未知字段时仍须满足处方执行语义；新增 `holdSeconds` 的动作必须在消费端支持后才启用。
 
@@ -39,9 +41,9 @@ PR15 的 native-r3 手部及握持、过头臂屈伸、脚背拉伸、低位穿�
 - 合入提交：经审核、用户同意后进入 main 的完整 SHA。
 - 发布引用：实际建立的目录 tag 或固定提交；未建立 tag 时明确记为“未打 tag”，不能把合入写成已发布或已接入。
 
-目录发布 tag 如另行安排，应使用与媒体、模型可区分的名称，并把确切 tag、内容 SHA 和消费端兼容性登记到台账；本次收束只提交文档，不创建 tag 或发布包。
+建立独立目录 tag 时，在台账记录确切的 tag、内容 SHA 及消费端兼容性。
 
-## 更新与验收
+## 兼容目录的更新与验收
 
 1. 确认来源提交、目标动作与更正原因；修改人工 overrides，不直接编辑生成物。剂量裁定同时核对次数或秒数、每侧语义、组数、休息、每次停留与范围。
 2. 按 `catalog/README.md` 生成、Schema/语义校验、核对 spec 哈希与道具，再生成审阅表、CSV 和缺项表。有各 App 授权副本时传入 `--app-root` 检查外部来源；未传的来源不得记为已检查。
@@ -61,6 +63,6 @@ git diff --check
 
 ## 台账维护
 
-台账的状态区分为：目录已合入、媒体已发布、消费端待同步、待验收、已验收。关闭待办必须补上对应 App / SDK 提交和验收证据，不能以“目录已合入”关闭消费端事项。
+动作设计、Git 保存、画面验收、公开 pack 与 App 接入分别记录。发布时注明渠道、指针时间、pack、目录字节数和 SHA-256。消费端待办由相应 App / SDK 提交和实际验收结果关闭。
 
 历史发布记录、批次、QA 与旧规格保持原样。版本台账作为当前汇总，引用它们并记录新的决定，不改写当时的发布事实；云盘制作归档也不改变 App ZIP 的范围。

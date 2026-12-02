@@ -5,7 +5,7 @@
   "status": "ai-draft",
   "source": {
     "text": "catalog/production/v3-text/h-chair-single-leg-hip-thrust.json",
-    "textSha256Lf": "ce8ebfbbff37c4b6e04a1ffb3a3c233e016315e0e8f89be510aa54477a6d5da6",
+    "textSha256Lf": "7a6beb790b868e75f144aaf216f81e12df48177ebe2ebafc6212654a99d9138b",
     "spec": "drill-anim/specs/h-chair-single-leg-hip-thrust-rr8.js",
     "catalogV1": null
   },
@@ -74,7 +74,7 @@
   ],
   "laterality": "unilateral",
   "jointStress": {
-    "knee": "none",
+    "knee": "low",
     "lumbar": "low",
     "shoulder": "none",
     "wrist": "none",
@@ -149,6 +149,23 @@
       "existing": 2,
       "chosen": 3,
       "reason": "r3 动作包核对（开哥 2026-11-13）：逐个重定，与 v3 tags.difficulty 同值。单腿臀推入门者常做不满；退阶「两只脚一起做」写进注意事项。"
+    },
+    {
+      "field": "jointStress.knee",
+      "existing": "none",
+      "chosen": "low",
+      "reason": "上背靠椅面，一只脚踩地发力，支撑腿在屈膝位承重。"
+    },
+    {
+      "field": "jointStress.shoulder",
+      "existing": {
+        "cautions": [
+          "腰不舒服就抬低点，还疼就停；太难就两只脚一起做",
+          "椅子靠墙放稳，肩膀压上去不会往后滑"
+        ]
+      },
+      "chosen": "none",
+      "reason": "上背靠椅边，手臂不撑椅。注意事项提到肩膀压上去，是用来确认椅子靠墙、不会滑走。"
     }
   ],
   "reviewNotes": []

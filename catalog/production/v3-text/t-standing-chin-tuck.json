@@ -1,0 +1,124 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "t-standing-chin-tuck",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/t-standing-chin-tuck.js",
+    "tools/extra-neck-roller-r1/standards/t-standing-chin-tuck.json"
+  ],
+  "name": {
+    "zh": "站姿收下巴",
+    "en": "Standing Chin Tuck"
+  },
+  "purpose": {
+    "zh": "保持视线水平，练习把头轻轻向后平移。",
+    "en": "Practice gliding the head straight back while keeping the eyes level."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "头平着往后收，做出双下巴",
+        "en": "Glide the head straight back, make a double chin"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "站直，眼睛平视前方。",
+        "en": "Stand tall, eyes level."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "头往后平移，像有人轻推你的下巴，脸不低头也不抬头。",
+        "en": "Slide the head back as if someone gently pushes your chin; do not nod down or look up."
+      }
+    },
+    {
+      "id": "cue4",
+      "primary": false,
+      "text": {
+        "zh": "停 2 秒，慢慢回到原位，重复。",
+        "en": "Hold 2 seconds, slowly come back, repeat."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "低头点头代替往后收",
+      "en": "Nodding down instead of gliding back."
+    },
+    {
+      "zh": "抬下巴、头往后仰",
+      "en": "Lifting the chin and tipping the head back."
+    },
+    {
+      "zh": "耸肩",
+      "en": "Shrugging."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "动作保持轻柔。如果出现疼痛、手臂麻木或头晕，停下。",
+      "en": "Keep the movement gentle. Stop if you feel pain, arm numbness or dizziness."
+    }
+  ],
+  "tags": {
+    "category": "stability",
+    "activeMuscles": [
+      "neck"
+    ],
+    "position": "standing",
+    "difficulty": 1,
+    "synergistMuscles": [],
+    "equipment": []
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 10,
+    "restSeconds": 20
+  },
+  "phases": {
+    "start": {
+      "zh": "平视站好",
+      "en": "Stand tall, eyes level"
+    },
+    "peak": {
+      "zh": "往后收停住",
+      "en": "Glide back, hold"
+    },
+    "end": {
+      "zh": "慢慢回原位",
+      "en": "Slowly back"
+    }
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 0.7
+      },
+      {
+        "id": "hold",
+        "seconds": 2
+      },
+      {
+        "id": "back",
+        "seconds": 0.8
+      },
+      {
+        "id": "rest",
+        "seconds": 0.5
+      }
+    ]
+  }
+}

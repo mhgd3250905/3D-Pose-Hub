@@ -1,8 +1,16 @@
 # App 接入 Pose-Hub 成片
 
-App 只取 `published` 的固定版本，按 lock 选动作，并逐文件核对大小与 SHA-256。当前分发方式是谷歌云盘公开 ZIP：一版一个包，开发机和 Mac 手动下载、解压后从本地同步。App 不修改动作规格或渲染素材。
+## 通过渠道读取公开 pack
 
-## App 中保存的文件
+App 读取所选渠道的指针，按其中的 `catalog`、`catalog_sha256` 和 `catalog_bytes` 固定动作目录。目录中的动作 ID 对应视频、封面等素材。训练剂量按已发布的训练定义读取，空中托马斯（Air Flare）是展示条目。普通训练计划和 AF 计划使用各自的渠道指针。[版本与渠道台账](version-ledger.md)
+
+开发时可查[仓库动作总表](../catalog/ai-tags/library-index.md)区分公开条目与本地设计候选。App 展示或编排可用动作时，以消费端实际锁定的公开目录为准。
+
+## 历史 ZIP 接入
+
+早期版本通过公开云盘 ZIP 分发。以下步骤供使用固定 `pose-hub.lock.json` 的旧客户端复现。
+
+### App 中保存的文件
 
 将本仓库的 `media/tools/sync.py` 复制为 App 的 `tools/pose_hub_sync.py`，将同一发布提交的 `media/manifest.json` 复制为 `tools/pose-hub-manifest.json`。脚本只依赖 Python 3.9+ 标准库；这两份文件与 lock 一起提交，离线构建也能校验。
 
@@ -23,7 +31,7 @@ App 只取 `published` 的固定版本，按 lock 选动作，并逐文件核对
 }
 ```
 
-`manifest` 和 `dest` 的相对路径以 lock 所在目录为基准。清单也可通过 `--manifest` 指定本地路径或 URL；采用本地清单即可完成离线同步和检查。当前流程不需要 `baseUrl`。
+`manifest` 和 `dest` 的相对路径以 lock 所在目录为基准。清单也可通过 `--manifest` 指定本地路径或 URL；采用本地清单即可完成离线同步和检查。此 ZIP 流程不需要 `baseUrl`。
 
 v0.2.0 的视频仍是 1080²，封面改为 540²；从 v0.1.0 升级时，需要同时把 lock 的版本和 poster 的 `width` 改好。v0.1.0 的 1080² 封面保持原样，继续使用旧版的 App 不需修改。
 
@@ -64,20 +72,18 @@ python3 tools/pose_hub_sync.py --lock pose-hub.lock.json --from-dir ./pose-hub-m
 
 同一 id 有多个分辨率时要写 `width`。`name` 支持 `{id}`、`{id_lower}`、`{tag}`、`{variant}`、`{role}`、`{width}`、`{ext}`、`{file}`；有 tag 的静图必须在目标文件名里保留 `{tag}`。修订规格仍发布成原动作 id，实际规格通过清单的 `spec.path` 记录。
 
-## 当前 App 范围
+## v0.1.0 和 v0.2.0 的 App 范围
 
-v0.2.0 与 v0.1.0 均只含 HipLab 46 个动作的深色成片和封面；v0.2.0 使用 soft-v1 柔化高亮。自测静图、light 以及 FlareLab 的 51 个动作均不在本包。FlareLab 当前不接入，保留既有媒体。后续发布覆盖它的动作集后，可使用 `{id}.mp4` / `{id}.jpg` 的目标模板。
+v0.2.0 与 v0.1.0 均收录 HipLab 46 个动作的深色成片和封面，v0.2.0 使用 soft-v1 柔化高亮。自测静图、light 以及 FlareLab 的 51 项当时属于包外素材。
 
 HipLab 采用 `hip-{id_lower}.mp4` / `hip-{id_lower}{ext}`；同步后仍由自己的内容生成器维护元数据。这里提供工具和接入约定，不自动改动 App 仓库。
 
-## 后续升级
+## 历史 ZIP 升级流程
 
 动作贡献继续从 main 拉分支并提 PR。主线维护方审核、渲染、ingest 后打出新版本 ZIP，经用户授权上传云盘并核验，登记链接和 ZIP SHA-256，将该版本标为 `published`，直接提交推送 main。已发布包不覆盖；App 升级时更新清单副本和 lock 的版本号，再下载、解压、同步及检查。
 
-## AI 目录接入单独登记
+## 早期 AI 目录与媒体版本
 
-本页的 lock 与 ZIP 流程针对 `media/manifest.json`。AI 选动作和剂量数据另取 [catalog/catalog.json](../catalog/catalog.json)，按固定提交或经过发布的独立目录 tag 锁定，不能把 `poseHub.version` 的媒体版本号当作目录版本号。
+当时的 lock 与 ZIP 对应 `media/manifest.json`。历史 AI 目录另存于 [catalog/catalog.json](../catalog/catalog.json)，其稳定 ID、格式和剂量随独立提交或 tag 固定。
 
-当前 catalog 0.2.0 已随 PR #11 合入，但没有独立目录发布 tag；可审计内容提交为 `884074701d8ec93e6d25d410786336532cc664de`，main 合入提交为 `4bb02f96768c5e704b2db65c806fbbaf6eda36fb`。接入前核对 `formatVersion`、单侧 `perSide`、剂量单位以及 `holdSeconds` 的停留执行、展示与时长计算。SmartFit 的 8 项剂量、7 项侧别同步及 SDK `holdSeconds` 支持仍待验收，目录合入不能替代 App / SDK 的执行验证。
-
-具体字段见 [目录说明](../catalog/README.md)，各项接入状态见 [版本对齐台账](version-ledger.md)。
+PR #11 的目录 0.2.0 内容提交为 `884074701d8ec93e6d25d410786336532cc664de`，合入提交为 `4bb02f96768c5e704b2db65c806fbbaf6eda36fb`。PR #13 在 0.3.0 加入 `rhythm`。这两版的迁移记录保留了单侧 `perSide`、剂量单位和 `holdSeconds` 的接入核对项。[兼容目录说明](../catalog/README.md) · [历史版本台账](version-ledger.md)

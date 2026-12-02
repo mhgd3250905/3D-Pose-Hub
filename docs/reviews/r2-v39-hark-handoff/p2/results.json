@@ -1,0 +1,101 @@
+{
+  "version": "r2-v39",
+  "results": [
+    {
+      "id": "h-chair-kickback",
+      "area": "深底道具",
+      "result": "prop-material-candidate",
+      "image": "contrast/chair-f60-rendered.jpg",
+      "details": "contrast/chair-f60-rendered.json",
+      "summary": "椅面、椅腿和椅背边缘在深底上更清楚，实渲对比度中位数 1.18→2.16。"
+    },
+    {
+      "id": "triceps-B",
+      "area": "深底道具",
+      "result": "prop-material-candidate",
+      "image": "contrast/rail-f60-rendered.jpg",
+      "details": "contrast/rail-f60-rendered.json",
+      "summary": "双杠的横杆与脚架更容易看见，实渲对比度中位数 1.06→1.69。"
+    },
+    {
+      "id": "t-wall-handstand-hold",
+      "area": "深底道具",
+      "result": "prop-material-candidate",
+      "image": "contrast/wall-f0-f120-rendered.jpg",
+      "details": "contrast/wall-f0-f120-rendered.json",
+      "summary": "两帧只提亮墙板与垫面，脚靠墙和双掌撑垫更清楚。墙板对深底 1.02→1.51，垫面 1.02→1.94。"
+    },
+    {
+      "id": "h-db-supported-calf-raise",
+      "area": "深底道具",
+      "result": "prop-material-candidate",
+      "image": "contrast/calf-f180-rendered.jpg",
+      "details": "contrast/calf-f180-rendered.json",
+      "summary": "只调整哑铃颜色，实际哑铃与墙对比度 1.07→2.05。"
+    },
+    {
+      "id": "h-bulgarian",
+      "area": "封面元数据",
+      "result": "metadata",
+      "summary": "目录帧号从 6 改为 180。现有封面与缩略图均逐字节匹配 f180，视频和图片沿用现行版本。",
+      "image": "cover/h-bulgarian-cover-comparison.jpg",
+      "details": "cover/h-bulgarian-patch-proposal.json"
+    },
+    {
+      "id": "h-forward-lunge",
+      "area": "封面与脚部",
+      "result": "new-cover",
+      "summary": "建议用同一机位的 f75 取代 f225，两只鞋分得更开。已生成 640 像素封面和 192 像素缩略图候选。",
+      "image": "cover/h-forward-lunge-cover-comparison.jpg",
+      "details": "cover/h-forward-lunge-patch-proposal.json"
+    },
+    {
+      "id": "t-lsit-open-close",
+      "area": "封面遮挡",
+      "result": "new-cover",
+      "summary": "建议用 f60 取代 f175。192 像素缩略图仍看得见双手撑地和双脚离地。",
+      "image": "cover/t-lsit-open-close-cover-comparison.jpg",
+      "details": "cover/t-lsit-open-close-patch-proposal.json"
+    },
+    {
+      "id": "t-floor-tuck-hold",
+      "area": "离地可见性",
+      "result": "hold",
+      "summary": "保留现行机位和 f123。f66–180 完全相同，实际最低鞋底约离垫 30 mm。低前斜让双鞋更分开，但垫沿仍掩住离地间隙，其余试角会裁切垫面。",
+      "image": "foot/t-floor-tuck-hold/same-frame.jpg",
+      "details": "foot/t-floor-tuck-hold/visual-probe.json"
+    },
+    {
+      "id": "h-band-hip-extension",
+      "area": "镜头候选",
+      "result": "camera-candidate",
+      "image": "foot/h-band-hip-extension/same-frame.jpg",
+      "details": "foot/h-band-hip-extension/candidate-recipe-proof.json",
+      "summary": "改侧后机位，扶椅、绑带和锚点仍在画面内。f60 两踝投影间距 105.75→133.78 像素。"
+    },
+    {
+      "id": "hip-flexors-B",
+      "area": "镜头候选",
+      "result": "camera-candidate",
+      "image": "foot/hip-flexors-B/same-frame.jpg",
+      "details": "foot/hip-flexors-B/candidate-recipe-proof.json",
+      "summary": "扶墙手掌和抬起的鞋尖可同框看清。f0 双鞋部分重叠，抬起的关键相位可分辨。"
+    },
+    {
+      "id": "h-db-split-squat",
+      "area": "可选机位",
+      "result": "optional-camera",
+      "image": "foot/h-db-split-squat/same-frame.jpg",
+      "details": "foot/h-db-split-squat/candidate-recipe-proof.json",
+      "summary": "换到后脚近侧，后脚尖落点更清楚。f60 原后脚鞋底已与地面接触，候选仅调整机位，画面方向会换侧。"
+    },
+    {
+      "id": "t-wall-leg-arc-swing",
+      "area": "镜头候选",
+      "result": "camera-candidate",
+      "summary": "新机位收进整面墙，双掌仍可见。f65 髋到踝的投影长度 119→219 像素，改善被缩短的一侧。对侧 f43 从 316 降至 249 像素，仍可分辨。",
+      "image": "foot/t-wall-leg-arc-swing/same-frame.jpg",
+      "details": "foot/t-wall-leg-arc-swing/candidate-recipe-proof.json"
+    }
+  ]
+}

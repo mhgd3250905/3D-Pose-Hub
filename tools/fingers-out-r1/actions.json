@@ -1,0 +1,229 @@
+{
+ "format": "fingers-out-plan@1",
+ "base": "origin/codex/needle-revert-r2-v28 83f8096e (= origin/main db760ba4 + r2-v26/r2-v27/r2-v28 work incl. flare-warmup-r2 where t-reverse-plank-hold lives; none of it merged into main yet)",
+ "brief": "开哥 2026-11-26 19:07 要求、19:10 确认做成变体：h-tabletop、t-reverse-plank-hold 各加一个新 id「手指朝外」变体，只改撑地手朝向；只到 720p 样片任务卡，不渲染、不上传、不合并、不 tag、不动指针/App 包",
+ "actions": [
+  {
+   "id": "h-tabletop-fingers-out",
+   "item": "手指朝外变体：桌面式后撑抬髋（手指朝外）",
+   "priority": "fingers-out-r1",
+   "nameZh": "桌面式后撑抬髋（手指朝外）",
+   "spec": "drill-anim/specs/h-tabletop-fingers-out.js",
+   "baseId": "h-tabletop",
+   "baseSpec": "drill-anim/specs/h-tabletop-r4.js",
+   "baseRecipe": "catalog/production/remaining219-r1/recipes/h-tabletop.json",
+   "baseText": "catalog/production/v3-text/h-tabletop.json",
+   "plans": "h-tabletop 的变体（新 id，原动作不变）。唯一改动：撑在身后的双手各绕手腕（竖直轴）向外转约 90°，手指朝身体两侧（左手指向左外、右手指向右外），掌根仍在肩下略靠后、掌心全贴垫、手臂伸直不锁死；身体轨迹、时间、剂量、高亮与原动作完全相同；垫子加宽到 0.85 m 让指尖留在垫上（只改道具）；文字只按开哥 2026-11-26 19:41 定稿改「手指朝脚」相关几句中文（见 textEdits），其余与原动作相同。",
+   "checks": {
+    "lockElbows": [
+     [
+      0,
+      8
+     ]
+    ],
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ],
+    "allowContact": []
+   },
+   "preview": [
+    60,
+    120
+   ],
+   "phases": {
+    "all": [
+     [
+      0,
+      8
+     ]
+    ],
+    "top": [
+     [
+      1.4,
+      2.6
+     ],
+     [
+      5.4,
+      6.6
+     ]
+    ]
+   },
+   "standard": "tools/fingers-out-r1/standards/h-tabletop-fingers-out.md",
+   "fingerRef": [
+    1,
+    0
+   ],
+   "specMat": {
+    "at": [
+     0.45,
+     0,
+     0
+    ],
+    "size": [
+     1.83,
+     0.85,
+     0.006
+    ],
+    "yaw": 0
+   },
+   "textEdits": [
+    {
+     "from": "手指朝着脚，手臂伸直。",
+     "to": "手指朝两侧外，手臂伸直。",
+     "count": 1
+    },
+    {
+     "from": "手指朝脚撑地，手腕难受就转向两边",
+     "to": "手指朝两侧外撑地，掌根在肩下",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "t-reverse-plank-hold-fingers-out",
+   "item": "手指朝外变体：直腿后撑静态（手指朝外）",
+   "priority": "fingers-out-r1",
+   "nameZh": "直腿后撑静态（反向平板）（手指朝外）",
+   "spec": "drill-anim/specs/t-reverse-plank-hold-fingers-out.js",
+   "baseId": "t-reverse-plank-hold",
+   "baseSpec": "drill-anim/specs/t-reverse-plank-hold.js",
+   "baseRecipe": "catalog/production/flare-warmup-r2/recipes/t-reverse-plank-hold.json",
+   "baseText": "catalog/production/flare-warmup-r2/text/t-reverse-plank-hold.json",
+   "plans": "t-reverse-plank-hold 的变体（新 id，原动作不变）。唯一改动：撑在身后的双手各绕手腕（竖直轴）向外转约 90°，手指朝身体两侧（左手指向左外、右手指向右外），掌根仍在肩下略靠后、掌心全贴垫、手臂伸直不锁死；身体轨迹、时间、剂量、高亮与原动作完全相同；垫子加宽到 0.85 m 让指尖留在垫上（只改道具）；文字只按开哥 2026-11-26 19:41 定稿改「手指朝脚」相关几句中文（见 textEdits），其余与原动作相同。",
+   "checks": {
+    "lockElbows": [
+     [
+      0,
+      8
+     ]
+    ],
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightPalm",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightToe",
+      "when": [
+       [
+        0,
+        8
+       ]
+      ]
+     }
+    ],
+    "allowContact": []
+   },
+   "preview": [
+    6,
+    120,
+    234
+   ],
+   "phases": {
+    "all": [
+     [
+      0,
+      8
+     ]
+    ]
+   },
+   "standard": "tools/fingers-out-r1/standards/t-reverse-plank-hold-fingers-out.md",
+   "fingerRef": [
+    1,
+    0
+   ],
+   "specMat": {
+    "at": [
+     0.6,
+     0,
+     0
+    ],
+    "size": [
+     1.83,
+     0.85,
+     0.006
+    ],
+    "yaw": 0
+   },
+   "textEdits": [
+    {
+     "from": "手肘伸直，手指朝着脚",
+     "to": "手肘伸直，手指朝两侧外",
+     "count": 1
+    },
+    {
+     "from": "手指朝脚",
+     "to": "手指朝两侧外",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "textEditsApproved": "开哥 2026-11-26 19:41 批准变体文字改法（只改中文这几句；原 id 文字不动）"
+}

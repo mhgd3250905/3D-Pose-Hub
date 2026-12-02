@@ -1,0 +1,100 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-wide-pushup",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-wide-pushup.js"
+  ],
+  "name": {
+    "zh": "宽距俯卧撑",
+    "en": "Wide Push-Up"
+  },
+  "purpose": {
+    "zh": "在双手宽于肩的支撑面上完成推起。",
+    "en": "Practice a floor press with the hands set wider than the shoulders."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双掌比肩宽，胸口落在两手中间。",
+        "en": "Set the hands wider than the shoulders and lower between them."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "胸口落在两掌之间，保持左右肩等高。",
+        "en": "Lower your chest between the palms with both shoulders level."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "重心偏到一只手上。",
+      "en": "Shifting the load to one hand."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "chest",
+      "triceps"
+    ],
+    "synergistMuscles": [
+      "deltoids",
+      "abs"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "prone",
+    "difficulty": 2
+  },
+  "unilateral": false,
+  "alternative": "h-standard-pushup",
+  "phases": {
+    "start": {
+      "zh": "控制下放",
+      "en": "Lower with control"
+    },
+    "peak": {
+      "zh": "到达低位",
+      "en": "Reach the bottom"
+    },
+    "end": {
+      "zh": "推回起点",
+      "en": "Press back up"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.55
+      },
+      {
+        "id": "hold",
+        "seconds": 0.2
+      },
+      {
+        "id": "back",
+        "seconds": 1.2
+      },
+      {
+        "id": "rest",
+        "seconds": 1.05
+      }
+    ]
+  }
+}

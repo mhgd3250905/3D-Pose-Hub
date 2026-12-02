@@ -5,7 +5,7 @@
   "status": "ai-draft",
   "source": {
     "text": "catalog/production/v3-text/hip-flexors-B.json",
-    "textSha256Lf": "4ed568f2be90c64fdace57baa3118c66b5291a3df9ebf2c70d93e1441b18585e",
+    "textSha256Lf": "33eab46793afc6f3a647ec2607b741e9d119785f8a6ef7f39548b6cb145dc678",
     "spec": "drill-anim/specs/hip-flexors-B.js",
     "catalogV1": "catalog/catalog.json"
   },
@@ -69,7 +69,7 @@
   ],
   "laterality": "unilateral",
   "jointStress": {
-    "knee": "none",
+    "knee": "low",
     "lumbar": "low",
     "shoulder": "none",
     "wrist": "none",
@@ -164,6 +164,12 @@
       "existing": 1,
       "chosen": 1,
       "reason": "r3 动作包核对（开哥 2026-11-13）：逐个重定，与 v3 tags.difficulty 同值。扶着墙抬膝，谁都能做；ai-tags 原 2。"
+    },
+    {
+      "field": "jointStress.knee",
+      "existing": "none",
+      "chosen": "low",
+      "reason": "扶墙站立做带阻力的抬膝，支撑腿单脚承重。"
     }
   ],
   "reviewNotes": []

@@ -1,0 +1,143 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "hip-abductors-B",
+  "nameZh": "仰卧弹力带 V 字开腿",
+  "spec": "drill-anim/specs/hip-abductors-B-r5-va1.js",
+  "specSha256Lf": "28b68eb2fa37adfdf6ae63551185baf9ec6ba806e8c38882c62b077f54d30f3c",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "fixed-grasp",
+    "right": "fixed-grasp"
+  },
+  "camera": {
+    "dir": [
+      0.7,
+      0.5,
+      0.7
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.12,
+    "k": 0.9,
+    "at": 2.2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        -0.236,
+        0,
+        0
+      ],
+      "size": [
+        1.445,
+        0.986,
+        0.006
+      ],
+      "yaw": -90,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static); k 0.7->0.9"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/hip-abductors-B-r5.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/hip-abductors-B-r3.js",
+        "to": "drill-anim/specs/hip-abductors-B-r3-et1.js",
+        "why": "forearm twist: constant elbowTwist split (pose-fix r2 et)"
+      }
+    ]
+  },
+  "elbowTwistFix": {
+    "branch": "codex/elbow-twist-r1",
+    "date": "2026-11-08",
+    "from": "drill-anim/specs/hip-abductors-B-r3-et1.js",
+    "to": "drill-anim/specs/hip-abductors-B-r4.js",
+    "why": "2026-11-08 全局肘部扫描：前臂相对未转动的上臂滚转，肘部皮肤拧成糖纸状 -> 改在肩部转上臂（左 upperArmTwist +90、elbowTwist -60（肘窝朝后，上臂轴向总旋 90°）；右 upperArmTwist -85、elbowTwist -15（肘窝朝后偏内，上臂轴向总旋 -85°）），肘保持近纯铰链；肘部最小截面比 左 0.53→1.00/右 0.76→1.00，跨肘扭转 左 119°→1°/右 77°→1°；关节位置漂移 ≤0.0 mm，求解警告不增，地面/贴身接触代理指标不变差",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review",
+    "elbowTwistFix": "r1"
+  },
+  "bandFix": {
+    "branch": "codex/band-fix-r1",
+    "date": "2026-11-07",
+    "spec": "drill-anim/specs/hip-abductors-B-r3-et1-bf1.js",
+    "why": "弹力带端点从骨心退到出皮肤处，管体穿入皮肤 8.3 mm→0（tools/band-fix-r1/scan-band.mjs）；线上 r2-v7 已用该版"
+  },
+  "integrationR1": {
+    "branch": "codex/integration-r1-20261112",
+    "date": "2026-11-12",
+    "from": [
+      "drill-anim/specs/hip-abductors-B-r4.js",
+      "drill-anim/specs/hip-abductors-B-r3-et1-bf1.js"
+    ],
+    "to": "drill-anim/specs/hip-abductors-B-r5.js",
+    "why": "肘部修复（仅手臂）与弹力带修复（仅脚上带端）互不相交，合成 r5；pose 与 r4 逐字段一致，props 与 bf1 逐字段一致",
+    "reviewed": false
+  }
+}

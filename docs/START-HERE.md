@@ -1,33 +1,31 @@
 # START HERE：新接手的人 / agent 先读这一份
 
-> **2026-10-29 剩余219模板任务：** 请优先按[弱云服务器远端接手说明](remaining219-remote-agent-20261029-r1.md)执行，显式使用armfix-r2与最新手型，串行少量关键帧。本页旧默认v2plus及完整渲染示例不替代该任务入口。
+按稳定 ID 在[动作库总表](../catalog/ai-tags/library-index.md)找动作、文案与标签。已发布包和渠道记录见[版本台账](version-ledger.md)。本页也保留早期低配验证和贡献流程。
 
 目标：半小时内搞清楚这个仓库是干什么的、能动哪里、怎么在**没有 GPU 的低配机**上验证一个动作，以及怎么把需要全量渲染的活交给主线本机。读完再按需查后面列的文档。实测记录见 [onboarding-audit-2026-10-18.md](onboarding-audit-2026-10-18.md)。
 
 ## 1. 一分钟版
 
-- **Pose-Hub = 训练动作库。** 每个动作是一份 JS 规格（`drill-anim/specs/<id>.js`），由 `drill-anim/drill.py` 在无头 Chromium 里驱动固定版本的 3D 训练人物（新制作采用 `training-human-v2plus`，旧规格保留原版本）渲成无缝循环视频。Git 里只放规格、渲染工具、人物模型和成片的 SHA-256 清单；成片本体按版本打成 ZIP 放谷歌云盘。
-- **谁在用：**
-  - **HipLab（开胯训练助手）**：取已发布素材 **v0.2.0（published 2026-10-18，46 个动作，主题 soft-v1 `themes/glow-soft.json`，main `59fb7b9`）**；v0.1.0（glow-b）保留原样。另有 6 份 `a-*` 自测对比静图（App 里是 webp，不在 ZIP）。
-  - **FlareLab（托马斯训练助手）**：App 里是 51 个肌群动作（`data/drills.json`，17 肌群 × A 徒手 / B 家用 / C 健身房）的旧媒体，**还没有通过 Pose-Hub 发布**，目前不接入。
-  - 逐个动作谁在用、用的哪个修订、有哪些已知问题：看 [drill-catalog.md](drill-catalog.md)（脚本生成）。
-- **你的角色是贡献方。** 主线（main、审核、合并、tag、渲染全片、打包发布）在开哥 Windows 本机 `E:\AII-3D\3D-Pose-Hub`（RTX 4080）。你：从 `origin/main` 拉分支 → 改 → 低配验证 → 提 PR，PR 里写清楚要主线渲什么。**不要合并、打 tag、改 `media/manifest.json` 的已发布版本、上传云盘。** 推送分支和开 PR 本身也要用户同意（[AGENTS.md](../AGENTS.md) 第 5 条）：派你任务时说了可以推就推，没说就先问。
+- **查动作**。每个 ID 在总表中标明线上或设计状态。公开 pack 提供视频、封面等资源。新设计可从各批次的 recipe 追到具体 spec、人体与手型。
+- **制作演示**。健身演示沿用 V5，空中托马斯等经审核的 breaking 动作采用 AF 形变。按[人体路由](BODY-ROUTING.md)和[配方版本说明](model-version-routing.md)选择入口。
+- **App 接入**。通过渠道指针取得固定 pack，按目录核验内容。早期 HipLab 的 46 项云盘 ZIP 以及 FlareLab 的 51 个肌群动作是当时的交付记录。[App 接入](consumers.md)
+- **贡献与主线维护**。贡献方从主线拉分支，完成验证后在 PR 中说明需要的渲染与验收。主线维护方负责审核、合并及素材发布，推送和外部操作按用户授权执行。[仓库协作规则](../AGENTS.md)
 
 ## 2. 目录：哪些是现役，哪些别碰
 
-2026-10-21 人体制作决定：今后新动作及用户安排的新版本重渲采用 [v2plus 标准](training-human-v2plus.md)，唯一默认入口为 [current-production.json](../drill-anim/models/current-production.json)。已合入 main 的版本为 `1.0.0-rc2`，使用新版躯干/四肢/手、紧身服与原 v2 头，`skin:'realistic'` 保留原配色与动作肌群高亮，不显示肌群分区线；白金/蓝/绿/全息显式可选。PR #12 和集成修复已推送，尚未全量重渲或接入 App，身份与证据见[台账](version-ledger.md)。
+每个动作的制作来源由显式 recipe 固定。2026-10-21 的 v2plus 配置和 2026-10-29 的 219 项关键帧队列供对应批次复现。[v2plus 制作标准](training-human-v2plus.md) · [219 项远端交接](remaining219-remote-agent-20261029-r1.md)
 
-AI 动作元数据另有 [统一目录](../catalog/README.md)：当前 **catalog 0.3.0 / formatVersion 1，142 个动作 id**，PR #13 的 `rhythm` 已合入。它与本页的 spec 总表、媒体 ZIP 0.2.0 分别管理；目录已合入不代表 SmartFit 或 SDK 已完成接入。版本规则和当前待办见 [版本管理](version-management.md)、[版本对齐台账](version-ledger.md)。
+目录与文案各有自己的版本，按[目录说明](../catalog/README.md)查找。早期 `catalog 0.3.0` 的 142 项、媒体 ZIP 0.2.0 与历史规格文件数分开登记。
 
 | 路径 | 状态 | 说明 |
 |---|---|---|
-| `drill-anim/specs/<id>.js` | **现役**，但已登记的文件**不能改** | 一份 = 一个动作。改动作 = 新建 `<id>-r2.js`（见 §6）。`specs/_*.mjs` 是共用模块，哈希登记在 `verify.mjs` |
-| `catalog/` | 现役 AI 动作元数据 | `catalog.json` 是生成物；修改人工裁定后按 `catalog/README.md` 重建、校验并更新审阅表，勿直接手改目录 |
+| `drill-anim/specs/<id>.js` | 动作规格与版本化修订 | 一个动作可有多个修订，由 recipe 固定所用文件和指纹。新增修订另存，见 §6 |
+| `catalog/` | 动作资料与 AI 标签 | 动作总表按稳定 ID 索引逐项来源，旧 `catalog.json` 保留兼容格式 |
 | `drill-anim/data/home-pr-candidates.json` | 现役 | 新 spec 的 LF 规范化 SHA-256 登记处 |
 | `drill-anim/data/drills.json` | 现役（FlareLab 51 的名称、器械、处方、安全提示） | 改它会让 verify 的 51 数量断言失败，别动 |
 | `drill-anim/drill.py`、`lib/`、`page/`、`themes/` | 现役，**共享核心** | 能不改就不改；必须改就单独开 `engine/<简述>` 分支，并证明旧渲染像素不变 |
 | `drill-anim/theme.json`、`page/toon.js`、`page/engine.js`、`page/head.js`、`page/posedlib.js`、`page/training-collar.js`、`lib/boot.mjs`、`assets/srchead.json`、`assets/handdef.json`、`runtime/public/coach/*`、`runtime/src/spine-helpers.js`、`runtime/src/coach-motion.js` | **冻结**（人物模型固定源，`models/training-human-v2.json` 记了 13 个 sha256） | 改固定源需建立新人物版本及验证；新版以独立 profile/data 扩展，不能静默改 v2 |
-| `drill-anim/models/current-production.json`、`models/training-human-v2plus.json` | 新制作入口与新版固定源 | HD 新任务固定当前配置；旧批次 resume 沿用原 manifest，旧 spec 不批量改写 |
+| `drill-anim/models/current-production.json`、`models/training-human-v2plus.json` | 历史 v2plus 配置与固定源 | 续作该批次时使用原 manifest 和配方 |
 | `page/soft-highlight.js`、`lib/soft-highlight.mjs`、`themes/glow-soft.json` | **冻结**（soft-v1） | 想调外观就另起 soft-v2 新文件/新主题 |
 | `drill-anim/batches/`、`revisions/`、`qa-reports/`、`docs/drill-anim/` | **冻结历史记录** | 里面的 `E:/AII-3D/3D-Body/...`、`tools/drill-anim/...`、旧提交号都是当时的事实，保留原样 |
 | `docs/*-2026-10-*.md` | 历史记录（dated） | 当时的决定和数字；可以引用，不改写。新结论写新文件 |
@@ -69,8 +67,8 @@ python3 drill-anim/drill.py render h-quad-cars --frames 66 --pr 0.5 --jobs 1 --t
 #    -> <work_dir>/h-quad-cars/c/0066.png（1080² 合成图）和 c/still.png；日志里应有 highlight {"version":"soft-v1",...}
 python3 drill-anim/drill.py qa h-quad-cars                   # 用刚渲的帧算 QA -> <out_dir>/metrics/h-quad-cars.json
 
-# 6) 动作总表
-node drill-anim/tools/catalog.mjs                            # 重新生成 docs/drill-catalog.md（只读汇总，不渲染）
+# 6) 查动作总表
+less catalog/ai-tags/library-index.md
 node drill-anim/tools/catalog.mjs --check                    # 只检查是否过期，过期退出码 1
 ```
 
@@ -195,11 +193,11 @@ node drill-anim/tools/catalog.mjs --check                    # 只检查是否�
 | AI 目录、媒体和模型的版本规则 | [version-management.md](version-management.md) |
 | 当前版本、合入记录、消费端接入待办 | [version-ledger.md](version-ledger.md) |
 | 渲染工具全部参数、spec 字段、QA、主题格式 | [drill-anim/README.md](../drill-anim/README.md) |
-| 每个动作的状态、使用方、已知问题、待补全候选 | [drill-catalog.md](drill-catalog.md)（`node drill-anim/tools/catalog.mjs` 生成） |
+| 查动作、双语文案、AI 标签和发布状态 | [动作库总表](../catalog/ai-tags/library-index.md) |
 | 动作设计审核标准 | [review-rubric.md](review-rubric.md) |
-| 人物模型标准 | [training-human-v2plus.md](training-human-v2plus.md)、[当前生产配置](../drill-anim/models/current-production.json)；[v2 历史基准](training-human-v2.md)保留 |
+| 人物模型标准 | [AF 与健身 V5 路由](BODY-ROUTING.md)、[配方版本与手型](model-version-routing.md) |
 | 柔和高亮 soft-v1、v0.2.0 重渲步骤 | [soft-highlight-2026-10-18.md](soft-highlight-2026-10-18.md) |
 | HipLab 第 1 阶段动作、替换与待办 | [hiplab-phase1-drills-2026-10-16.md](hiplab-phase1-drills-2026-10-16.md)、`drill-anim/revisions/hiplab-media-fix-20261017/README.md` |
-| 已发布版本、规格绑定 | [media/releases/0.2.0.md](../media/releases/0.2.0.md)、`0.2.0.sources.json`（旧版 [0.1.0](../media/releases/0.1.0.md)）、[media/README.md](../media/README.md) |
+| 历史 ZIP 版本、规格绑定 | [v0.2.0 发布](../media/releases/0.2.0.md)、`0.2.0.sources.json`、[v0.1.0 发布](../media/releases/0.1.0.md)、[ZIP 工具](../media/README.md) |
 | App 怎么取素材 | [consumers.md](consumers.md) |
 | 从 3D-Body 迁来的路径/提交号对照 | [MIGRATION.md](../MIGRATION.md) |

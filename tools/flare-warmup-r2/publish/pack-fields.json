@@ -1,0 +1,58 @@
+{
+ "format": "flare-warmup-pack-fields@1",
+ "status": "draft-ai-needs-user-review",
+ "note": "Flare 练前热身第二版 r2 的 3 个新动作进 pack 需要、而文字稿（catalog/production/flare-warmup-r2/text）里没有的目录字段，照 r2-v26（tools/flare-warmup-r1/publish/pack-fields.json）的做法填：muscleGroups 取文字稿 tags.activeMuscles + synergistMuscles（+ 同类已有动作的写法）换成目录词表：四足直腿后上抬 glute-max（同 glute-max-B / h-donkey-kick）；站姿分腿俯身双手撑地 adductors + hamstrings（同 n-wide-fold / n-straddle-fold）；直腿后撑静态 glute-max + hamstrings + erectors（同 erectors-A，顺序按文字稿主动肌在前）。position 同文字稿 tags.position：quadruped / standing / supine（erectors-A 也记 supine）。category 同文字稿：mobility / stretch / strength。equipment 同文字稿 [mat]。contraindications 取文字稿 cautions 写到且目录词表有的部位：直腿后上抬 腰；分腿俯身 大腿内侧；后撑 手腕、肩。alternative 一律 null（同 r2-v26；n-wide-fold 扶椅版可当分腿俯身的退阶，未填，待拍板）。doseRange 不在这里：直接用文字稿 doseRange。scenes 不在这里：build 按器械与体位推导。apps 一律 []（Flare 不读目录 apps/tags，用 flare_action_scope.dart 白名单 + flare-plans.json），tags [\"thomas\",\"flare2:warmup-r2\"]。",
+ "apps": [],
+ "tags": [
+  "thomas",
+  "flare2:warmup-r2"
+ ],
+ "actions": {
+  "t-quadruped-straight-leg-raise": {
+   "muscleGroups": [
+    "glute-max"
+   ],
+   "equipment": [
+    "mat"
+   ],
+   "category": "mobility",
+   "position": "quadruped",
+   "contraindications": [
+    "腰"
+   ],
+   "alternative": null
+  },
+  "t-standing-straddle-hands-floor": {
+   "muscleGroups": [
+    "adductors",
+    "hamstrings"
+   ],
+   "equipment": [
+    "mat"
+   ],
+   "category": "stretch",
+   "position": "standing",
+   "contraindications": [
+    "大腿内侧"
+   ],
+   "alternative": null
+  },
+  "t-reverse-plank-hold": {
+   "muscleGroups": [
+    "glute-max",
+    "hamstrings",
+    "erectors"
+   ],
+   "equipment": [
+    "mat"
+   ],
+   "category": "strength",
+   "position": "supine",
+   "contraindications": [
+    "手腕",
+    "肩"
+   ],
+   "alternative": null
+  }
+ }
+}

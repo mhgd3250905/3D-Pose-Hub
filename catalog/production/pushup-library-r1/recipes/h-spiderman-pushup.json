@@ -1,0 +1,90 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-spiderman-pushup",
+  "nameZh": "蜘蛛侠俯卧撑",
+  "spec": "drill-anim/specs/h-spiderman-pushup-r2.js",
+  "specSha256Lf": "c33a75f21f40c4b194a1d9b450dda50c8c4b53d9bd61ab3d1881bbb19e1822a6",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -0.47,
+      0.52,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftShoulder",
+      "rightShoulder",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.14,
+    "k": 1,
+    "drift": 0,
+    "at": 1.95,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.07,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.52,
+        0,
+        0
+      ],
+      "size": [
+        1.95,
+        0.94,
+        0.006
+      ]
+    }
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "candidate-awaiting-visual-review"
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-spiderman-pushup-r2.js"
+  },
+  "sampledOnly": false,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_pushup-advanced-r1.mjs": "d68f6ca9f9bbd794aa7b0adaf975bc88d88937fab2e9381d5fa2fd5f4ce3c1ab",
+    "drill-anim/specs/h-spiderman-pushup.js": "83b9f784cde1ad8dbc079cd01526c03c97ca00e892767d681058bcc78936515f",
+    "drill-anim/specs/_pushup-supported-leg-r2.mjs": "f76e82c02494c250cea80f657d45c06c64033b9ccdef5651fdff0a501b4d0d17"
+  }
+}

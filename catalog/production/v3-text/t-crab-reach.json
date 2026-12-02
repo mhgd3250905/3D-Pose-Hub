@@ -1,0 +1,133 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "t-crab-reach",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/t-crab-reach.js"
+  ],
+  "name": {
+    "zh": "蟹式单手过头伸展",
+    "en": "Crab Reach"
+  },
+  "purpose": {
+    "zh": "用一只手撑稳身体，另一只手从身侧伸过头，活动肩膀并练习后撑换手。",
+    "en": "Support the body on one hand while the other sweeps overhead to work on shoulder mobility and hand changes in reverse support."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "推髋，一只手经头上方伸展",
+        "en": "Push the hips up, reach one arm over the head"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "坐姿屈膝，双手撑在髋后、手指朝脚，把髋推高成桌面式。",
+        "en": "Sit with knees bent, hands behind the hips with the fingers toward the feet; push the hips up into a tabletop."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "一只手离地，手臂伸直经头上方往后伸，胸口朝天打开。",
+        "en": "Lift one hand and sweep the straight arm up and over the head, chest opening to the ceiling."
+      }
+    },
+    {
+      "id": "cue4",
+      "primary": false,
+      "text": {
+        "zh": "手伸过头后停一停，原路收回撑稳，再换左手。左右各做一次算一下。",
+        "en": "Pause at the reach, replant your hand, then repeat with the left. A reach on each side makes one rep."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "髋往下掉",
+      "en": "Letting the hips drop."
+    },
+    {
+      "zh": "撑地的手臂弯曲",
+      "en": "Bending the supporting arm."
+    },
+    {
+      "zh": "头用力往后甩",
+      "en": "Throwing the head back."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "手腕或肩膀前侧疼就停下",
+      "en": "Stop if your wrist or the front of your shoulder hurts."
+    }
+  ],
+  "tags": {
+    "category": "mobility",
+    "activeMuscles": [
+      "deltoids",
+      "glutes"
+    ],
+    "position": "other",
+    "difficulty": 2,
+    "synergistMuscles": [
+      "triceps",
+      "core"
+    ],
+    "equipment": [
+      "mat"
+    ]
+  },
+  "unilateral": true,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 6,
+    "restSeconds": 30
+  },
+  "phases": {
+    "start": {
+      "zh": "桌面式",
+      "en": "Tabletop"
+    },
+    "peak": {
+      "zh": "单手过头伸展",
+      "en": "Reach over"
+    },
+    "end": {
+      "zh": "放回换边",
+      "en": "Return and switch"
+    }
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "perSide": "alternate",
+    "repUnit": "left+right",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.5
+      },
+      {
+        "id": "hold",
+        "seconds": 1
+      },
+      {
+        "id": "back",
+        "seconds": 1.5
+      },
+      {
+        "id": "rest",
+        "seconds": 2
+      }
+    ]
+  },
+  "startingSide": "right",
+  "alternative": "h-tabletop"
+}

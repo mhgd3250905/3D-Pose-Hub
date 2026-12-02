@@ -1,0 +1,102 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-single-leg-pushup",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-single-leg-pushup-r2.js"
+  ],
+  "name": {
+    "zh": "单腿俯卧撑",
+    "en": "Single-Leg Push-Up"
+  },
+  "purpose": {
+    "zh": "在一只脚支撑时保持骨盆稳定，完成屈肘推起。",
+    "en": "Keep the pelvis level while pressing with one foot off the ground."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "一脚轻轻抬起，两边髋一样高。",
+        "en": "Lift one foot slightly and keep the hips level."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "单脚支撑完成下放和推起，两侧做相同次数。",
+        "en": "Lower and press from one foot and give each side the same number of repetitions."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "抬腿过高，髋跟着转向外侧。",
+      "en": "Lifting the leg high enough to turn the hip outward."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "chest",
+      "triceps"
+    ],
+    "synergistMuscles": [
+      "deltoids",
+      "abs"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "prone",
+    "difficulty": 3
+  },
+  "unilateral": true,
+  "alternative": "h-standard-pushup",
+  "phases": {
+    "start": {
+      "zh": "控制下放",
+      "en": "Lower with control"
+    },
+    "peak": {
+      "zh": "到达低位",
+      "en": "Reach the bottom"
+    },
+    "end": {
+      "zh": "推回起点",
+      "en": "Press back up"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.4
+      },
+      {
+        "id": "hold",
+        "seconds": 0.45
+      },
+      {
+        "id": "back",
+        "seconds": 1.35
+      },
+      {
+        "id": "rest",
+        "seconds": 0.8
+      }
+    ],
+    "perSide": "alternate"
+  },
+  "startingSide": "left"
+}

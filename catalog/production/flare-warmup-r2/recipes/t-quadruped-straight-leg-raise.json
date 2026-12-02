@@ -1,0 +1,76 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-quadruped-straight-leg-raise",
+  "nameZh": "四足直腿后上抬",
+  "spec": "drill-anim/specs/t-quadruped-straight-leg-raise.js",
+  "specSha256Lf": "b248a36812edeb0d83d5cbfb5ec11d25d7532015115c3af80f0ee506f87e0d90",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "tools/flare2-moves-r3/v5/v5r2-ext.js": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 0.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.25,
+      0.42,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftShoulder"
+    ],
+    "at": 1.95
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "flare-warmup-r2-draft",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview); V5 720p sample render pending on the render machine."
+  },
+  "source": {
+    "brief": "Flare 练前热身第二版 r2 2026-11-26（开哥 14:57 确认练前热身第二版，只到样片）练前热身第二版：四足直腿后上抬（徒手）",
+    "plans": "跪姿四点支撑（手在肩下、膝在髋下），一条腿伸直向后，再往后上方抬起后放下，腿全程伸直；每侧 10 次；徒手、瑜伽垫，慢速、幅度适中（抬到略高于髋的高度，腰不塌不拱）。不是弹力带版 glute-max-B、不是屈膝驴踢 h-donkey-kick、不是鸟狗式 w-bird-dog"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
