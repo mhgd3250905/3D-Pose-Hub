@@ -1,0 +1,122 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-countertop-wrist-weight-shift",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-countertop-wrist-weight-shift.js"
+  ],
+  "name": {
+    "zh": "扶稳台直臂左右移重",
+    "en": "Countertop Straight-Arm Weight Shift"
+  },
+  "purpose": {
+    "zh": "让手腕在轻度承重下适应左右换重。",
+    "en": "Practise shifting your weight from hand to hand while lightly loading your wrists."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双掌和双脚不动，胸口和髋一起向左、向右移。",
+        "en": "Keep your palms and feet planted as your chest and hips shift together from side to side."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双掌平贴髋高的稳固台面，手指朝前，两脚分开踩实。",
+        "en": "Place both palms flat on a stable hip-height worktop with fingers forward and feet set apart."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "双臂保持伸直，手肘微松。移向一侧后回到中间，再向另一侧移。",
+        "en": "Keep your arms long with soft elbows. Shift toward one hand, return through center, then shift to the other."
+      }
+    },
+    {
+      "id": "cue4",
+      "primary": false,
+      "text": {
+        "zh": "移向一侧再回到中间算一次，左右交替。",
+        "en": "A shift to one side and back to center counts as one rep. Alternate sides."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "移重时抬掌根、挪脚，或转胸口借力。",
+      "en": "Lifting the heel of a hand, moving the feet, or twisting the chest."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "用不会移动或倾倒的台面。手腕一有刺痛就停。",
+      "en": "Use a worktop that cannot slide or tip. Stop if you feel sharp wrist pain."
+    }
+  ],
+  "tags": {
+    "category": "mobility",
+    "activeMuscles": [
+      "forearms"
+    ],
+    "synergistMuscles": [
+      "deltoids",
+      "core"
+    ],
+    "equipment": [
+      "countertop"
+    ],
+    "position": "standing",
+    "difficulty": 1
+  },
+  "unilateral": false,
+  "alternative": "t-quadruped-wrist-shift",
+  "phases": {
+    "start": {
+      "zh": "身体向一侧移",
+      "en": "Shift to one side"
+    },
+    "peak": {
+      "zh": "双掌保持贴稳",
+      "en": "Keep both palms planted"
+    },
+    "end": {
+      "zh": "回到中间",
+      "en": "Return to center"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 20
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.4
+      },
+      {
+        "id": "hold",
+        "seconds": 0.5
+      },
+      {
+        "id": "back",
+        "seconds": 1.4
+      },
+      {
+        "id": "rest",
+        "seconds": 0.7
+      }
+    ],
+    "source": "real-tempo r3"
+  }
+}

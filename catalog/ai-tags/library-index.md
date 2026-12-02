@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 370 个动作。公开 r2-v40 有 299 项训练、1 项展示，另有 70 个设计候选。
+本表按稳定 ID 收录 371 个动作。公开 r2-v40 有 299 项训练、1 项展示，另有 71 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -272,7 +272,7 @@
 | [低冲击开合跳](actions/h-step-jack.json)<br>Low-Impact Step Jack | [双语说明](../production/v3-text/h-step-jack.json) | r2-v40 已收录 | 全身 | 徒手 | 居家、健身房、户外、酒店 | 不跳的开合跳，楼下听不到，适合酒店或居家热身提心率。 |
 | [低冲击开合踏步+大绕环](actions/t-step-jack-arm-circles.json)<br>Step Jack with Arm Circles | [双语说明](release-text/t-step-jack-arm-circles.json) | r2-v40 已收录 | 全身 | 徒手 | 居家、健身房 | 双脚轮流侧踏，双臂先上举再绕环，全程留一只脚着地。 |
 
-## 活动度（57）
+## 活动度（58）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -281,6 +281,7 @@
 | [仰卧蝴蝶式开合腿](actions/h-butterfly-active.json)<br>Lying Butterfly Knee Open-Close | [双语说明](../production/v3-text/h-butterfly-active.json) | r2-v40 已收录 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 躺着开合膝盖，主动活动髋和练大腿内侧控制。 |
 | [跪撑猫牛式](actions/h-catcow-quad.json)<br>Cat-Cow on Hands and Knees | [双语说明](../production/v3-text/h-catcow-quad.json) | r2-v40 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 腰背僵硬时的温和热身或放松，适合起床、久坐后在垫子上做；办公室换坐姿猫牛式。 |
 | [跪姿扶椅开上背](actions/h-chair-tspine.json)<br>Kneeling Chair Upper-Back Opener | [双语说明](../production/v3-text/h-chair-tspine.json) | r2-v40 已收录 | 上肢 | 椅子/凳子、瑜伽垫 | 居家、健身房、酒店 | 跪姿扶椅打开上背和肩，适合久坐圆背的热身。 |
+| [扶稳台直臂左右移重](actions/h-countertop-wrist-weight-shift.json)<br>Countertop Straight-Arm Weight Shift | [双语说明](../production/v3-text/h-countertop-wrist-weight-shift.json) | 设计候选 | 上肢 | 稳固台面 | 居家 | 双掌扶稳固台、两脚踩实，胸口和髋一起向左右移重，练手腕的轻度承重。 |
 | [扶椅站姿开髋门](actions/h-hip-gate.json)<br>Chair-Supported Hip Gate Opener | [双语说明](../production/v3-text/h-hip-gate.json) | r2-v40 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 扶椅或扶墙站着做的髋部画圈，适合热身或久坐后活动髋关节。 |
 | [膝盖碰墙脚踝活动](actions/h-knee-wall-dorsiflexion-native.json)<br>Knee-to-Wall Ankle Mobility | [双语说明](../production/v3-text/h-knee-wall-dorsiflexion-native.json) | r2-v40 已收录 | 下肢 | 墙 | 居家、办公室、健身房、户外、酒店 | 对着墙练脚踝前弯幅度，适合深蹲或跑步前热身、任何场地。 |
 | [跪姿穿针](actions/h-kneeling-thread-needle.json)<br>Kneeling Thread the Needle | [双语说明](../production/v3-text/h-kneeling-thread-needle.json) | r2-v40 已收录 | 上肢、核心 | 瑜伽垫 | 居家、健身房、酒店 | 跪撑转上背、放松肩胛，适合久坐驼背后在垫子上活动胸椎。 |
