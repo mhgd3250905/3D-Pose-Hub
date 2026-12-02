@@ -1,6 +1,6 @@
 {
  "format": "pose-hub-vid-library-registry@1",
- "doc": "视频素材库本地索引：已验收、可供使用的 vid- 片段。只在 Pose-Hub 本地建档，不进线上 pack，不切任何指针。成片在孤儿分支 qa/vid-library-r1 的 deliver/ 下（只加不删）。",
+ "doc": "视频素材库本地索引：已验收、可供使用的 vid- 片段（status approved）；status sample = 沙箱样帧阶段、未出片未验收，不可使用。只在 Pose-Hub 本地建档，不进线上 pack，不切任何指针。成片在孤儿分支 qa/vid-library-r1 的 deliver/ 下（只加不删）。",
  "spec": {
   "video": "720x1440 30fps H.264 yuv420p；上半 720x720 = RGB（直通色，未预乘），下半 720x720 = alpha 灰度（白=不透明）；透明底，无背景",
   "loop": "r5 世界最伟大拉伸 12 秒（360 帧）一整节可循环（第 360 帧 = 第 0 帧）；hub 片段取母帧 [1, N]（同 r2–r4）",
@@ -101,6 +101,250 @@
     "spec": "drill-anim/specs/vid-c-worlds-greatest-stretch.js",
     "recipe": "catalog/production/vid-library-r5/recipes/vr5-wgs-side.json",
     "card": "tools/vid-library-r5/cards/wgs-8b1f066.md"
+   }
+  },
+  {
+   "id": "vid-c-wgs-p4-wrong-pelvis-q34",
+   "status": "sample",
+   "approved": null,
+   "version": "r6-sample",
+   "variant": "wrong",
+   "pairOf": "vid-c-wgs-p4-right-q34",
+   "category": "C",
+   "technique": "mobility",
+   "parts": [
+    "胸椎",
+    "髋",
+    "核心"
+   ],
+   "camera": "q34",
+   "cameraZh": "斜前 3/4（人物右前方 45°、略俯）",
+   "seconds": 6.7,
+   "frames": 201,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "sha256": null,
+   "keypoints": "vid-c-wgs-p4-wrong-pelvis-q34.keypoints.json",
+   "renderCommit": null,
+   "delivered": null,
+   "note": "EP.04 错误示范：世界最伟大拉伸 P2 → P3 → P4 定格 1.5 秒 → 倒放回 P2；P4 时骨盆跟着胸口一起翻向右侧（骨盆滚约 65°、胸椎相对骨盆约 8°），接近侧卧在左手和左脚外缘上，右臂仍指天。 帧号与配对片段一一对齐、同取景。母帧序列见 source.seq。沙箱样帧阶段，未出片、未验收。",
+   "source": {
+    "branch": "codex/vid-library-r6-wgs-p4",
+    "contentCommit": null,
+    "render": "vr6-wgs-p4-wrong-q34",
+    "spec": "drill-anim/specs/vid-c-wgs-p4-wrong-pelvis.js",
+    "recipe": "catalog/production/vid-library-r6/recipes/vr6-wgs-p4-wrong-q34.json",
+    "seq": [
+     [
+      81,
+      112,
+      1
+     ],
+     [
+      142,
+      235,
+      1
+     ],
+     [
+      188,
+      141,
+      -1
+     ],
+     [
+      111,
+      81,
+      -1
+     ]
+    ],
+    "card": null
+   }
+  },
+  {
+   "id": "vid-c-wgs-p4-right-q34",
+   "status": "sample",
+   "approved": null,
+   "version": "r6-sample",
+   "variant": "right",
+   "pairOf": "vid-c-wgs-p4-wrong-pelvis-q34",
+   "category": "C",
+   "technique": "mobility",
+   "parts": [
+    "胸椎",
+    "髋",
+    "核心"
+   ],
+   "camera": "q34",
+   "cameraZh": "斜前 3/4（人物右前方 45°、略俯）",
+   "seconds": 6.7,
+   "frames": 201,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "sha256": null,
+   "keypoints": "vid-c-wgs-p4-right-q34.keypoints.json",
+   "renderCommit": null,
+   "delivered": null,
+   "note": "EP.04 正确对照：v11 母帧原样裁切同一段（P2 → P3 → P4 定格 1.5 秒 → 倒放回 P2），骨盆朝地不翻、胸椎相对骨盆转约 72°。 帧号与配对片段一一对齐、同取景。母帧序列见 source.seq。沙箱样帧阶段，未出片、未验收。",
+   "source": {
+    "branch": "codex/vid-library-r6-wgs-p4",
+    "contentCommit": null,
+    "render": "vr5-wgs-q34",
+    "spec": "drill-anim/specs/vid-c-worlds-greatest-stretch.js",
+    "recipe": "catalog/production/vid-library-r5/recipes/vr5-wgs-q34.json",
+    "seq": [
+     [
+      81,
+      112,
+      1
+     ],
+     [
+      142,
+      235,
+      1
+     ],
+     [
+      188,
+      141,
+      -1
+     ],
+     [
+      111,
+      81,
+      -1
+     ]
+    ],
+    "card": null
+   }
+  },
+  {
+   "id": "vid-c-wgs-p4-wrong-pelvis-side",
+   "status": "sample",
+   "approved": null,
+   "version": "r6-sample",
+   "variant": "wrong",
+   "pairOf": "vid-c-wgs-p4-right-side",
+   "category": "C",
+   "technique": "mobility",
+   "parts": [
+    "胸椎",
+    "髋",
+    "核心"
+   ],
+   "camera": "side",
+   "cameraZh": "正侧（人物右侧）",
+   "seconds": 6.7,
+   "frames": 201,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "sha256": null,
+   "keypoints": "vid-c-wgs-p4-wrong-pelvis-side.keypoints.json",
+   "renderCommit": null,
+   "delivered": null,
+   "note": "EP.04 错误示范：世界最伟大拉伸 P2 → P3 → P4 定格 1.5 秒 → 倒放回 P2；P4 时骨盆跟着胸口一起翻向右侧（骨盆滚约 65°、胸椎相对骨盆约 8°），接近侧卧在左手和左脚外缘上，右臂仍指天。 帧号与配对片段一一对齐、同取景。母帧序列见 source.seq。沙箱样帧阶段，未出片、未验收。",
+   "source": {
+    "branch": "codex/vid-library-r6-wgs-p4",
+    "contentCommit": null,
+    "render": "vr6-wgs-p4-wrong-side",
+    "spec": "drill-anim/specs/vid-c-wgs-p4-wrong-pelvis.js",
+    "recipe": "catalog/production/vid-library-r6/recipes/vr6-wgs-p4-wrong-side.json",
+    "seq": [
+     [
+      81,
+      112,
+      1
+     ],
+     [
+      142,
+      235,
+      1
+     ],
+     [
+      188,
+      141,
+      -1
+     ],
+     [
+      111,
+      81,
+      -1
+     ]
+    ],
+    "card": null
+   }
+  },
+  {
+   "id": "vid-c-wgs-p4-right-side",
+   "status": "sample",
+   "approved": null,
+   "version": "r6-sample",
+   "variant": "right",
+   "pairOf": "vid-c-wgs-p4-wrong-pelvis-side",
+   "category": "C",
+   "technique": "mobility",
+   "parts": [
+    "胸椎",
+    "髋",
+    "核心"
+   ],
+   "camera": "side",
+   "cameraZh": "正侧（人物右侧）",
+   "seconds": 6.7,
+   "frames": 201,
+   "fps": 30,
+   "size": [
+    720,
+    1440
+   ],
+   "layout": "top RGB / bottom alpha",
+   "loop": true,
+   "sha256": null,
+   "keypoints": "vid-c-wgs-p4-right-side.keypoints.json",
+   "renderCommit": null,
+   "delivered": null,
+   "note": "EP.04 正确对照：v11 母帧原样裁切同一段（P2 → P3 → P4 定格 1.5 秒 → 倒放回 P2），骨盆朝地不翻、胸椎相对骨盆转约 72°。 帧号与配对片段一一对齐、同取景。母帧序列见 source.seq。沙箱样帧阶段，未出片、未验收。",
+   "source": {
+    "branch": "codex/vid-library-r6-wgs-p4",
+    "contentCommit": null,
+    "render": "vr5-wgs-side",
+    "spec": "drill-anim/specs/vid-c-worlds-greatest-stretch.js",
+    "recipe": "catalog/production/vid-library-r5/recipes/vr5-wgs-side.json",
+    "seq": [
+     [
+      81,
+      112,
+      1
+     ],
+     [
+      142,
+      235,
+      1
+     ],
+     [
+      188,
+      141,
+      -1
+     ],
+     [
+      111,
+      81,
+      -1
+     ]
+    ],
+    "card": null
    }
   }
  ],

@@ -1,0 +1,95 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "vr6-wgs-p4-wrong-q34",
+  "nameZh": "世界最伟大拉伸 P4 错误示范：骨盆跟着翻（斜前 3/4）",
+  "spec": "drill-anim/specs/vid-c-wgs-p4-wrong-pelvis.js",
+  "specSha256Lf": "817749e153d35e09c8ef7ef6ddabcd99a167480e6940465d768b4d23cb9363f7",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "tools/flare2-moves-r3/v5/v5r2-ext.js": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.62,
+      0.38,
+      -0.69
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder",
+      "rightWrist",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 7.0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "video-library-r6-sample",
+    "method": "Copy of the v11 recipe (same camera / model / hands / mat); spec = v11 spec copy with the wrong P4 (pelvis rolls with the chest) only in 4.7-8.4 s."
+  },
+  "source": {
+    "copiedFromSpec": "drill-anim/specs/vid-c-worlds-greatest-stretch.js",
+    "copiedFromSpecSha256Lf": "244fb0fe386972d6dc6441461361721afc964231d5d90ac1685f28a1b34dcc50",
+    "v11ContentCommit": "c3767d0a923d2e2d93ae177800808129bb97bf90",
+    "v11RenderCommit": "8b1f066a71f270e672e78d05f8edbe48293f606b",
+    "registry": "catalog/vid-library/index.json",
+    "usage": "video-library"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "vidDepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "tools/flare2-moves-r3/v5/v5r2-ext.js": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6"
+  },
+  "vid": {
+    "library": "vid-library-r6",
+    "render": "vr6-wgs-p4-wrong-q34",
+    "baseRecipe": "catalog/production/vid-library-r5/recipes/vr5-wgs-q34.json",
+    "baseRecipeSha256Lf": "a5d6d01769ce850d475a03871ca9ea431bdd000f8a4a9ed9a079189aa4380126",
+    "why": "EP.04 错误示范：v11 世界最伟大拉伸的 P4 改成「骨盆跟着胸口一起翻向右侧」（整个人绕左肩→左脚尖连线滚 75°、胸椎相对骨盆只转 8°，右臂仍指天）；其余帧与 v11 逐值相同；配方 = v11 配方 vr5-wgs-q34 只换 spec / id（同机位、同人物、同垫子）"
+  }
+}

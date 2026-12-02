@@ -1,0 +1,298 @@
+{
+ "format": "pose-hub-vid-library@1",
+ "library": "vid-library-r6",
+ "brief": "视频素材库 r6（hark-qua EP.04 科普错误示范，开哥定稿）：世界最伟大拉伸 P4「骨盆跟着翻」错误版 vid-c-wgs-p4-wrong-pelvis-{q34,side} + v11 同段正确版 vid-c-wgs-p4-right-{q34,side}。只在 Pose-Hub 本地建档，不进线上 pack；登记本地索引为 sample（未验收）。",
+ "spec": {
+  "video": "720x1440 30fps H.264 yuv420p；上半 720x720 = RGB（直通色，未预乘），下半 720x720 = alpha 灰度（白=不透明）；透明底，无背景",
+  "loop": "r6：每段 = 母帧序列 seq（[from, to, step] 若干段，step 可为 -1 倒放），P2 → P3（不停）→ P4 定格 46 帧 ≈ 1.5 秒 → 原路倒放回 P2，201 帧 6.7 秒，首尾相接可循环（最后一帧 = 母帧 82，下一帧回到 81）。正确版取 v11 渲染 vr5-wgs-*，错误版取 vr6-wgs-p4-wrong-*，两者用同一 seq，逐帧对齐。",
+  "look": "V5 日漫平涂 + 粗描边（coach-v3r3-wristfix + toon r6），光头，同一太阳光与硬边地面投影；道具（瑜伽垫/椅子/墙）进渲染",
+  "cameras": {
+   "q34": "斜前 3/4：机位方向 [0.7, 0.2, 0.7]（人物正面 +Z、左手 +X；从人物左前方 45°、略俯）",
+   "side": "正侧：[1, 0.1, 0]（从人物左侧）或 [-1, 0.1, 0]（右侧，道具在左侧时）",
+   "front": "正前：[0, 0.12, 1]",
+   "top": "俯视（只给托马斯/风车轨迹，r1 未出）",
+   "q34r": "右前 3/4：[-0.7, 0.2, 0.7]（q34 的镜像，动作朝右转 / 右侧做时用）",
+   "bq34": "后斜 3/4：沿用线上机位（如门框胸肌拉伸 [0.8, 0.3, -1]，门框在身前，只能从背后斜看）",
+   "note-r5": "r5 的地面动作沿用 serratus-A / t-high-plank 的世界坐标（人物头朝 -X、俯身朝地、左手 +Z），所以机位向量与上面站姿约定不同：q34 = [-0.62, 0.38, -0.69]（人物右前方 45°、略俯；P4 胸口朝右打开时正对镜头），side = [0, 0.1, -1]（人物右侧正侧）"
+  },
+  "crop": "同机位的正确版与错误版同一 cropGroup（取景窗 = 两个渲染全部母帧 alpha 并集），所以分屏时人物大小、位置完全一致；P2/P3 帧两版姿态逐值相同（错误版相机与 v11 差约 5 µm，画面只差几个描边像素）。"
+ },
+ "renders": [
+  {
+   "id": "vr5-wgs-q34",
+   "kind": "hub",
+   "reuse": true,
+   "recipe": "catalog/production/vid-library-r5/recipes/vr5-wgs-q34.json",
+   "spec": "drill-anim/specs/vid-c-worlds-greatest-stretch.js",
+   "why": "v11 世界最伟大拉伸（开哥 2026-12-02 07:26 验片通过）原配方原样重渲（不改动作、不新建配方），只用来裁切正确版 vid-c-wgs-p4-right-*"
+  },
+  {
+   "id": "vr5-wgs-side",
+   "kind": "hub",
+   "reuse": true,
+   "recipe": "catalog/production/vid-library-r5/recipes/vr5-wgs-side.json",
+   "spec": "drill-anim/specs/vid-c-worlds-greatest-stretch.js",
+   "why": "v11 世界最伟大拉伸（开哥 2026-12-02 07:26 验片通过）原配方原样重渲（不改动作、不新建配方），只用来裁切正确版 vid-c-wgs-p4-right-*"
+  },
+  {
+   "id": "vr6-wgs-p4-wrong-q34",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/vid-library-r5/recipes/vr5-wgs-q34.json",
+   "spec": "drill-anim/specs/vid-c-wgs-p4-wrong-pelvis.js",
+   "why": "EP.04 错误示范：v11 世界最伟大拉伸的 P4 改成「骨盆跟着胸口一起翻向右侧」（整个人绕左肩→左脚尖连线滚 75°、胸椎相对骨盆只转 8°，右臂仍指天）；其余帧与 v11 逐值相同；配方 = v11 配方 vr5-wgs-q34 只换 spec / id（同机位、同人物、同垫子）"
+  },
+  {
+   "id": "vr6-wgs-p4-wrong-side",
+   "kind": "hub",
+   "baseRecipe": "catalog/production/vid-library-r5/recipes/vr5-wgs-side.json",
+   "spec": "drill-anim/specs/vid-c-wgs-p4-wrong-pelvis.js",
+   "why": "EP.04 错误示范：v11 世界最伟大拉伸的 P4 改成「骨盆跟着胸口一起翻向右侧」（整个人绕左肩→左脚尖连线滚 75°、胸椎相对骨盆只转 8°，右臂仍指天）；其余帧与 v11 逐值相同；配方 = v11 配方 vr5-wgs-side 只换 spec / id（同机位、同人物、同垫子）"
+  }
+ ],
+ "clips": [
+  {
+   "id": "vid-c-wgs-p4-right-q34",
+   "render": "vr5-wgs-q34",
+   "pairOf": "vid-c-wgs-p4-wrong-pelvis-q34",
+   "variant": "right",
+   "seq": [
+    [
+     81,
+     112,
+     1
+    ],
+    [
+     142,
+     235,
+     1
+    ],
+    [
+     188,
+     141,
+     -1
+    ],
+    [
+     111,
+     81,
+     -1
+    ]
+   ],
+   "loop": true,
+   "category": "C",
+   "technique": "mobility",
+   "parts": [
+    "胸椎",
+    "髋",
+    "核心"
+   ],
+   "cropGroup": "vr6-wgs-p4-q34",
+   "keyPoses": {
+    "P2a": {
+     "i": 0,
+     "master": 81
+    },
+    "P3": {
+     "i": 30,
+     "master": 111
+    },
+    "P4": {
+     "i": 78,
+     "master": 189,
+     "hold": [
+      78,
+      123
+     ]
+    },
+    "P2b": {
+     "i": 200,
+     "master": 82
+    }
+   },
+   "camera": "q34",
+   "note": "世界最伟大拉伸 P4 正确示范（EP.04 对照）：v11 母帧原样裁切——P2 深弓步 → 右肘沉（P3，不停）→ 胸椎转开、右臂指天 P4 定格 1.5 秒 → 原路倒放回 P2；骨盆朝地不翻、胸椎相对骨盆转约 70°。与错误版逐帧对齐、同取景，可左右分屏。"
+  },
+  {
+   "id": "vid-c-wgs-p4-wrong-pelvis-q34",
+   "render": "vr6-wgs-p4-wrong-q34",
+   "pairOf": "vid-c-wgs-p4-right-q34",
+   "variant": "wrong",
+   "seq": [
+    [
+     81,
+     112,
+     1
+    ],
+    [
+     142,
+     235,
+     1
+    ],
+    [
+     188,
+     141,
+     -1
+    ],
+    [
+     111,
+     81,
+     -1
+    ]
+   ],
+   "loop": true,
+   "category": "C",
+   "technique": "mobility",
+   "parts": [
+    "胸椎",
+    "髋",
+    "核心"
+   ],
+   "cropGroup": "vr6-wgs-p4-q34",
+   "keyPoses": {
+    "P2a": {
+     "i": 0,
+     "master": 81
+    },
+    "P3": {
+     "i": 30,
+     "master": 111
+    },
+    "P4": {
+     "i": 78,
+     "master": 189,
+     "hold": [
+      78,
+      123
+     ]
+    },
+    "P2b": {
+     "i": 200,
+     "master": 82
+    }
+   },
+   "camera": "q34",
+   "note": "世界最伟大拉伸 P4 错误示范（EP.04）：同一段 P2 → P3 → P4 定格 1.5 秒 → 倒放回 P2，P4 时骨盆跟着胸口一起翻向右侧，整个人接近侧卧在左手和左脚外缘上，胸与骨盆同向（胸椎相对骨盆只转约 8°，后脚翻到外缘着地），右臂仍指天；P2/P3 与正确版姿态逐值相同。"
+  },
+  {
+   "id": "vid-c-wgs-p4-right-side",
+   "render": "vr5-wgs-side",
+   "pairOf": "vid-c-wgs-p4-wrong-pelvis-side",
+   "variant": "right",
+   "seq": [
+    [
+     81,
+     112,
+     1
+    ],
+    [
+     142,
+     235,
+     1
+    ],
+    [
+     188,
+     141,
+     -1
+    ],
+    [
+     111,
+     81,
+     -1
+    ]
+   ],
+   "loop": true,
+   "category": "C",
+   "technique": "mobility",
+   "parts": [
+    "胸椎",
+    "髋",
+    "核心"
+   ],
+   "cropGroup": "vr6-wgs-p4-side",
+   "keyPoses": {
+    "P2a": {
+     "i": 0,
+     "master": 81
+    },
+    "P3": {
+     "i": 30,
+     "master": 111
+    },
+    "P4": {
+     "i": 78,
+     "master": 189,
+     "hold": [
+      78,
+      123
+     ]
+    },
+    "P2b": {
+     "i": 200,
+     "master": 82
+    }
+   },
+   "camera": "side",
+   "note": "世界最伟大拉伸 P4 正确示范（EP.04 对照）：v11 母帧原样裁切——P2 深弓步 → 右肘沉（P3，不停）→ 胸椎转开、右臂指天 P4 定格 1.5 秒 → 原路倒放回 P2；骨盆朝地不翻、胸椎相对骨盆转约 70°。与错误版逐帧对齐、同取景，可左右分屏。"
+  },
+  {
+   "id": "vid-c-wgs-p4-wrong-pelvis-side",
+   "render": "vr6-wgs-p4-wrong-side",
+   "pairOf": "vid-c-wgs-p4-right-side",
+   "variant": "wrong",
+   "seq": [
+    [
+     81,
+     112,
+     1
+    ],
+    [
+     142,
+     235,
+     1
+    ],
+    [
+     188,
+     141,
+     -1
+    ],
+    [
+     111,
+     81,
+     -1
+    ]
+   ],
+   "loop": true,
+   "category": "C",
+   "technique": "mobility",
+   "parts": [
+    "胸椎",
+    "髋",
+    "核心"
+   ],
+   "cropGroup": "vr6-wgs-p4-side",
+   "keyPoses": {
+    "P2a": {
+     "i": 0,
+     "master": 81
+    },
+    "P3": {
+     "i": 30,
+     "master": 111
+    },
+    "P4": {
+     "i": 78,
+     "master": 189,
+     "hold": [
+      78,
+      123
+     ]
+    },
+    "P2b": {
+     "i": 200,
+     "master": 82
+    }
+   },
+   "camera": "side",
+   "note": "世界最伟大拉伸 P4 错误示范（EP.04）：同一段 P2 → P3 → P4 定格 1.5 秒 → 倒放回 P2，P4 时骨盆跟着胸口一起翻向右侧，整个人接近侧卧在左手和左脚外缘上，胸与骨盆同向（胸椎相对骨盆只转约 8°，后脚翻到外缘着地），右臂仍指天；P2/P3 与正确版姿态逐值相同。"
+  }
+ ]
+}
