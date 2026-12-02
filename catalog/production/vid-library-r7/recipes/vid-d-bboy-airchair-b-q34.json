@@ -1,0 +1,89 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "vid-d-bboy-airchair-b-q34",
+  "nameZh": "Breaking 科普定格 No.4 air chair B 版（右手单手撑地，右肘顶右侧腰髋，身体后仰脸朝上，左腿伸直斜向上、右腿弯曲脚贴左膝（4 字），斜前 3/4）",
+  "spec": "drill-anim/specs/vid-d-bboy-airchair-b.js",
+  "specSha256Lf": "340119b3d2f35e850419f817f2671595d9065b650de4a89ac0296c78c9d5460a",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "tools/flare2-moves-r3/v5/v5r2-ext.js": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.62,
+      0.38,
+      0.69
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 0.0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "video-library-r7-sample",
+    "method": "Static still (1 s loop of one pose); copy of the v11 WGS recipe skeleton (model / hands / corrections), no mat."
+  },
+  "source": {
+    "registry": "catalog/vid-library/index.json",
+    "usage": "video-library"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "vidDepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "tools/flare2-moves-r3/v5/v5r2-ext.js": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6"
+  },
+  "vid": {
+    "library": "vid-library-r7",
+    "render": "vid-d-bboy-airchair-b-q34",
+    "still": true,
+    "baseRecipe": "catalog/production/vid-library-r5/recipes/vr5-wgs-q34.json",
+    "baseRecipeSha256Lf": "a5d6d01769ce850d475a03871ca9ea431bdd000f8a4a9ed9a079189aa4380126",
+    "why": "新编 vid-d-bboy-airchair-b（Breaking 科普静态定格 No.4：air chair B 版（开腿 4 字版），右手单手撑地、掌平贴、腕背伸约 90°，右肘约 90° 顶右侧腰髋，身体近水平后仰、脸朝上 / 侧上方，左臂外伸平衡，左腿伸直斜向上、右腿弯曲脚贴左膝（4 字），双脚离地）；q34 与 side 同一 spec，机位与取景比例同 baby freeze v7"
+  }
+}
