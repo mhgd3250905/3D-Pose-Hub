@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 365 个动作。公开 r2-v40 有 299 项训练、1 项展示，另有 65 个设计候选。
+本表按稳定 ID 收录 366 个动作。公开 r2-v40 有 299 项训练、1 项展示，另有 66 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v40 原目录](https://media.uuugk.win/pack/r2-v40/catalog.json)
 
-## 力量（202）
+## 力量（203）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -112,6 +112,7 @@
 | [单腿毛巾滑行腿弯举](actions/h-single-leg-towel-slider-curl.json)<br>Single-Leg Towel Slider Curl | [双语说明](../production/v3-text/h-single-leg-towel-slider-curl.json) | 设计候选 | 下肢 | 毛巾 | 居家、健身房、酒店 | 仰卧抬胯，单脚跟踩毛巾滑出再拉回。胯全程离地、两侧一样高，另一只脚悬空。 |
 | [滑冰侧跳](actions/h-skater-bound.json)<br>Skater Bound | [双语说明](../production/v3-text/h-skater-bound.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、户外 | 从右脚蹬地侧跳，落在左脚上屈膝站稳，再由左脚跳回，练侧向蹬地与缓冲。 |
 | [蜘蛛侠俯卧撑](actions/h-spiderman-pushup.json)<br>Spiderman Push-Up | [双语说明](../production/v3-text/h-spiderman-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 下放时先把左膝从身体外侧带向左肘，推回时伸腿；下一次换右侧。 |
+| [分腿站姿单臂弹力带划船](actions/h-split-stance-single-arm-band-row.json)<br>Split-Stance Single-Arm Band Row | [双语说明](../production/v3-text/h-split-stance-single-arm-band-row.json) | 设计候选 | 上肢 | 长弹力带、弹力带门锚 | 居家 | 分腿站稳，面向门锚，单臂把弹力带拉到肋骨旁，再慢慢送回。 |
 | [徒手深蹲](actions/h-squat.json)<br>Bodyweight Squat | [双语说明](../production/v3-text/h-squat.json) | r2-v40 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 不限场地、零器械的下肢力量首选，适合新手和工间站起来动一动时练大腿和臀部。 |
 | [前后错位俯卧撑](actions/h-staggered-pushup.json)<br>Staggered Push-Up | [双语说明](../production/v3-text/h-staggered-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 左手在前、右手在后，身体朝地完成整组；下一组交换前后手。 |
 | [标准俯卧撑](actions/h-standard-pushup.json)<br>Standard Push-Up | [双语说明](../production/v3-text/h-standard-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 双掌约肩宽，胸口与髋同步下降、推起，练胸部与肱三头肌。 |
