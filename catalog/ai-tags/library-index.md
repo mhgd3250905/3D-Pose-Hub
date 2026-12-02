@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 359 个动作。公开 r2-v40 有 299 项训练、1 项展示，另有 59 个设计候选。
+本表按稳定 ID 收录 360 个动作。公开 r2-v40 有 299 项训练、1 项展示，另有 60 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -262,7 +262,7 @@
 | [低冲击开合跳](actions/h-step-jack.json)<br>Low-Impact Step Jack | [双语说明](../production/v3-text/h-step-jack.json) | r2-v40 已收录 | 全身 | 徒手 | 居家、健身房、户外、酒店 | 不跳的开合跳，楼下听不到，适合酒店或居家热身提心率。 |
 | [低冲击开合踏步+大绕环](actions/t-step-jack-arm-circles.json)<br>Step Jack with Arm Circles | [双语说明](release-text/t-step-jack-arm-circles.json) | r2-v40 已收录 | 全身 | 徒手 | 居家、健身房 | 双脚轮流侧踏，双臂先上举再绕环，全程留一只脚着地。 |
 
-## 活动度（56）
+## 活动度（57）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -282,6 +282,7 @@
 | [站姿屈肘前臂旋转](actions/h-standing-forearm-rotation.json)<br>Standing Forearm Rotation | [双语说明](../production/v3-text/h-standing-forearm-rotation.json) | r2-v40 已收录 | 上肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 屈肘前臂翻转，适合打字久了或撑地训练前活动前臂。 |
 | [站姿手腕侧摆](actions/h-standing-wrist-deviation.json)<br>Standing Wrist Side Tilt | [双语说明](../production/v3-text/h-standing-wrist-deviation.json) | r2-v40 已收录 | 上肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 站着做手腕左右侧摆，工间或撑地训练前活动手腕。 |
 | [相扑深蹲肘推膝停留](actions/h-sumo-pry.json)<br>Sumo Squat Hold with Elbow Pry | [双语说明](../production/v3-text/h-sumo-pry.json) | r2-v40 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 宽距深蹲肘推膝停留，打开髋和大腿内侧，适合深蹲前热身。 |
+| [仰卧主动直腿上抬](actions/h-supine-active-straight-leg-raise.json)<br>Supine Active Straight-Leg Raise | [双语说明](../production/v3-text/h-supine-active-straight-leg-raise.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店 | 仰卧，双手留在身侧。一边脚跟着地，另一条腿伸直抬高，稍停再缓慢落下。 |
 | [仰卧脚跟滑](actions/h-supine-heel-slide.json)<br>Lying Heel Slide | [双语说明](../production/v3-text/h-supine-heel-slide.json) | r2-v40 已收录 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧滑脚跟温和活动髋膝、练骨盆稳住，适合恢复期或新手热身。 |
 | [毛巾过头转肩](actions/h-towel-pass.json)<br>Towel Shoulder Pass-Through | [双语说明](../production/v3-text/h-towel-pass.json) | r2-v40 已收录 | 上肢 | 毛巾 | 居家、健身房、酒店、户外 | 毛巾宽握直臂过头转肩，热身打开肩前侧，需手臂能无痛举过头。 |
 | [靠墙天使](actions/h-wall-angel.json)<br>Wall Angel | [双语说明](../production/v3-text/h-wall-angel.json) | r2-v40 已收录 | 上肢 | 墙 | 居家、办公室、健身房、户外、酒店 | 背靠墙，两前臂贴墙从 W 形滑向 Y 形，练习手臂上举时肩胛的配合。 |

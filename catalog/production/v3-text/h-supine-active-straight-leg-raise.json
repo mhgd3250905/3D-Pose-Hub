@@ -1,0 +1,113 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-supine-active-straight-leg-raise",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-supine-active-straight-leg-raise.js"
+  ],
+  "name": {
+    "zh": "仰卧主动直腿上抬",
+    "en": "Supine Active Straight-Leg Raise"
+  },
+  "purpose": {
+    "zh": "练不用手帮忙就能把腿抬高，让大腿后侧在抬腿时逐渐拉开。",
+    "en": "Practice lifting a straight leg without using your hands while the back of the thigh lengthens."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "一边脚跟贴地，另一条腿伸直慢慢抬高。",
+        "en": "Keep one heel down and slowly lift the other leg straight up."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "仰卧，两手放在身侧。抬腿时头颈放松，背和另一条腿留在地面。",
+        "en": "Lie on your back with your hands at your sides. Relax your head and neck, and keep your back and other leg down."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "抬到大腿后侧有一点拉感就停一下，再慢慢落回。两侧分开练。",
+        "en": "Pause when you feel a gentle stretch at the back of the thigh, then lower slowly. Train each side separately."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "靠甩腿抬高，或抬腿时弯膝、另一侧脚跟离地。",
+      "en": "Kicking for height, bending the lifted knee or letting the other heel come up."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "只抬到能慢慢放回的高度。腿发麻或疼痛就停。",
+      "en": "Lift only as high as you can lower slowly. Stop if the leg tingles or hurts."
+    }
+  ],
+  "tags": {
+    "category": "mobility",
+    "activeMuscles": [
+      "hip-flexors"
+    ],
+    "synergistMuscles": [
+      "quadriceps"
+    ],
+    "equipment": [],
+    "position": "supine",
+    "difficulty": 2
+  },
+  "unilateral": true,
+  "alternative": "h-supine-active-hamstring-stretch",
+  "phases": {
+    "start": {
+      "zh": "直腿抬起",
+      "en": "Lift your straight leg"
+    },
+    "peak": {
+      "zh": "高处稍停",
+      "en": "Pause at the top"
+    },
+    "end": {
+      "zh": "慢慢落回",
+      "en": "Lower the leg slowly"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 6,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.65
+      },
+      {
+        "id": "hold",
+        "seconds": 1.95
+      },
+      {
+        "id": "back",
+        "seconds": 3.2
+      },
+      {
+        "id": "rest",
+        "seconds": 1.2
+      }
+    ],
+    "source": "8-second source animation",
+    "perSide": "each-side-separately"
+  },
+  "startingSide": "right"
+}
