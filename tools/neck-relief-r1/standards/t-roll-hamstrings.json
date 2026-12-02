@@ -1,0 +1,136 @@
+{
+ "format": "flare2-moves-standard@1",
+ "id": "t-roll-hamstrings",
+ "nameZh": "泡沫轴滚压大腿后侧",
+ "doc": "tools/neck-relief-r1/standards/t-roll-hamstrings.md",
+ "phases": {
+  "top": "泡沫轴在坐骨下方",
+  "bottom": "泡沫轴在膝窝上方",
+  "all": "全程"
+ },
+ "series": [
+  "rollerThighMin",
+  "pelvisXmm",
+  "faceUpDeg",
+  "scapUp"
+ ],
+ "checks": [
+  {
+   "id": "on_roller",
+   "label": "全程大腿压在泡沫轴上（大腿-轴面间距最小值的最大）",
+   "metric": "rollerThighMin",
+   "agg": "max",
+   "unit": "mm",
+   "max": 4
+  },
+  {
+   "id": "not_through",
+   "label": "全程大腿不压穿泡沫轴",
+   "metric": "rollerThighMin",
+   "agg": "min",
+   "unit": "mm",
+   "min": -4
+  },
+  {
+   "id": "others_clear",
+   "label": "其他部位不穿进泡沫轴",
+   "metric": "rollerOtherMin",
+   "agg": "min",
+   "unit": "mm",
+   "min": -3
+  },
+  {
+   "id": "travel",
+   "label": "滚动距离（髋在两端的前后位移）",
+   "kind": "diff",
+   "metric": "pelvisXmm",
+   "phase": "top",
+   "agg": "mean",
+   "phase2": "bottom",
+   "agg2": "mean",
+   "min": 180,
+   "unit": "mm"
+  },
+  {
+   "id": "legs_straight",
+   "label": "腿伸直",
+   "metric": "kneeMin",
+   "agg": "min",
+   "unit": "°",
+   "min": 170
+  },
+  {
+   "id": "chin_tucked",
+   "label": "下巴微收、看向脚的方向（脸朝向高于水平的角度）",
+   "metric": "faceUpDeg",
+   "agg": "max",
+   "unit": "°",
+   "min": 0,
+   "max": 30
+  },
+  {
+   "id": "no_neck_ext",
+   "label": "脖子不后仰（头相对躯干后仰角）",
+   "metric": "headExt",
+   "agg": "max",
+   "unit": "°",
+   "max": 2
+  },
+  {
+   "id": "shoulders_down",
+   "label": "沉肩（肩关节相对胸廓高度，负 = 下沉）",
+   "metric": "scapUp",
+   "agg": "max",
+   "unit": "mm",
+   "max": -12
+  },
+  {
+   "id": "arms_straight",
+   "label": "撑地手臂伸直",
+   "metric": "elbowMin",
+   "agg": "min",
+   "unit": "°",
+   "min": 165
+  },
+  {
+   "id": "hips_up",
+   "label": "臀部离地（躯干最低点离垫）",
+   "metric": "torsoLowMm",
+   "agg": "min",
+   "unit": "mm",
+   "min": 20
+  },
+  {
+   "id": "feet_up",
+   "label": "脚离地（脚跟不拖地）",
+   "metric": "feetLowMm",
+   "agg": "min",
+   "unit": "mm",
+   "min": 10
+  },
+  {
+   "id": "pins",
+   "label": "手不动",
+   "kind": "pins",
+   "which": "hands",
+   "unit": "mm",
+   "max": 5
+  },
+  {
+   "id": "self_clip",
+   "label": "不穿模（关节胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "",
+   "min": -5
+  },
+  {
+   "id": "pos_err",
+   "label": "V5 与求解姿态一致",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 2
+  }
+ ]
+}

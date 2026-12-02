@@ -1,0 +1,124 @@
+{
+ "format": "flare2-moves-standard@1",
+ "id": "t-plyo-pushup",
+ "nameZh": "爆发推（离地俯卧撑）",
+ "doc": "tools/neck-relief-r1/standards/t-plyo-pushup.md",
+ "phases": {
+  "air": "双手离地",
+  "plant": "双手撑地",
+  "bottom": "俯卧撑底部",
+  "top": "顶部"
+ },
+ "series": [
+  "handLowL",
+  "handLowR",
+  "elbowMin"
+ ],
+ "checks": [
+  {
+   "id": "air_L",
+   "label": "腾空：左手离垫",
+   "metric": "handLowL",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "air",
+   "min": 20,
+   "max": 120
+  },
+  {
+   "id": "air_R",
+   "label": "腾空：右手离垫",
+   "metric": "handLowR",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "air",
+   "min": 20,
+   "max": 120
+  },
+  {
+   "id": "plant_L",
+   "label": "撑地：左手贴垫（不穿垫）",
+   "metric": "handLowL",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "plant",
+   "min": -2
+  },
+  {
+   "id": "plant_L2",
+   "label": "撑地：左手贴垫（不悬空）",
+   "metric": "handLowL",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "plant",
+   "max": 8
+  },
+  {
+   "id": "plant_R",
+   "label": "撑地：右手贴垫（不穿垫）",
+   "metric": "handLowR",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "plant",
+   "min": -2
+  },
+  {
+   "id": "plant_R2",
+   "label": "撑地：右手贴垫（不悬空）",
+   "metric": "handLowR",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "plant",
+   "max": 8
+  },
+  {
+   "id": "bottom",
+   "label": "底部：屈肘",
+   "metric": "elbowMin",
+   "agg": "max",
+   "unit": "°",
+   "phase": "bottom",
+   "max": 115
+  },
+  {
+   "id": "top",
+   "label": "顶部：手臂伸直",
+   "metric": "elbowMin",
+   "agg": "min",
+   "unit": "°",
+   "phase": "top",
+   "min": 168
+  },
+  {
+   "id": "chest_clear",
+   "label": "全程胸口不碰垫",
+   "metric": "torsoLowMm",
+   "agg": "min",
+   "unit": "mm",
+   "min": 40
+  },
+  {
+   "id": "pins",
+   "label": "双脚不动",
+   "kind": "pins",
+   "unit": "mm",
+   "max": 5
+  },
+  {
+   "id": "self_clip",
+   "label": "不穿模（关节胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "",
+   "min": -5
+  },
+  {
+   "id": "pos_err",
+   "label": "V5 与求解姿态一致",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 2
+  }
+ ]
+}

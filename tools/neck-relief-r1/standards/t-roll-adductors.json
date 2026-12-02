@@ -1,0 +1,153 @@
+{
+ "format": "flare2-moves-standard@1",
+ "id": "t-roll-adductors",
+ "nameZh": "泡沫轴滚压大腿内侧",
+ "doc": "tools/neck-relief-r1/standards/t-roll-adductors.md",
+ "phases": {
+  "groin": "泡沫轴离腹股沟一掌宽",
+  "knee": "泡沫轴在膝盖内侧上方",
+  "all": "全程"
+ },
+ "series": [
+  "roller_thighR",
+  "pelvisZmm"
+ ],
+ "checks": [
+  {
+   "id": "on_roller",
+   "label": "全程大腿内侧压在泡沫轴上（大腿-轴面间距）",
+   "metric": "roller_thighR",
+   "agg": "max",
+   "unit": "mm",
+   "max": 6
+  },
+  {
+   "id": "not_through",
+   "label": "全程大腿内侧不压穿泡沫轴",
+   "metric": "roller_thighR",
+   "agg": "min",
+   "unit": "mm",
+   "min": -5
+  },
+  {
+   "id": "others_clear",
+   "label": "小腿、脚、手臂、躯干不碰泡沫轴",
+   "metric": "rollerOtherMin",
+   "agg": "min",
+   "unit": "mm",
+   "min": -3
+  },
+  {
+   "id": "travel",
+   "label": "滚动距离（髋在两端的左右位移）",
+   "kind": "diff",
+   "metric": "pelvisZmm",
+   "phase": "knee",
+   "agg": "mean",
+   "phase2": "groin",
+   "agg2": "mean",
+   "min": 70,
+   "unit": "mm"
+  },
+  {
+   "id": "frog_knee",
+   "label": "蛙式腿膝关节夹角 70–100°（最小）",
+   "metric": "kneeR",
+   "agg": "min",
+   "unit": "°",
+   "min": 70,
+   "max": 100
+  },
+  {
+   "id": "frog_knee_max",
+   "label": "蛙式腿膝关节夹角 70–100°（最大）",
+   "metric": "kneeR",
+   "agg": "max",
+   "unit": "°",
+   "min": 70,
+   "max": 100
+  },
+  {
+   "id": "left_knee_down",
+   "label": "另一侧膝盖跪在垫上（腿最低点离垫 -3…8 mm）",
+   "metric": "kneeFloorMm",
+   "agg": "min",
+   "unit": "mm",
+   "min": -3,
+   "max": 8
+  },
+  {
+   "id": "forearms_flat",
+   "label": "前臂贴垫（不穿垫、不悬空）",
+   "metric": "forearmLowMm",
+   "agg": "min",
+   "unit": "mm",
+   "min": -3,
+   "max": 15
+  },
+  {
+   "id": "forearms_flat_max",
+   "label": "前臂贴垫（最高）",
+   "metric": "forearmLowMm",
+   "agg": "max",
+   "unit": "mm",
+   "max": 15
+  },
+  {
+   "id": "body_floor",
+   "label": "躯干不穿地",
+   "metric": "torsoLowMm",
+   "agg": "min",
+   "unit": "mm",
+   "min": -3
+  },
+  {
+   "id": "feet_floor",
+   "label": "脚不穿地",
+   "metric": "feetLowMm",
+   "agg": "min",
+   "unit": "mm",
+   "min": -3
+  },
+  {
+   "id": "head_neutral",
+   "label": "头与身体一条线、看向垫子（脸朝向低于水平的角度）",
+   "metric": "faceUpDeg",
+   "agg": "max",
+   "unit": "°",
+   "max": -45
+  },
+  {
+   "id": "no_neck_ext",
+   "label": "脖子不后仰（头相对躯干后仰角）",
+   "metric": "headExt",
+   "agg": "max",
+   "unit": "°",
+   "max": 2
+  },
+  {
+   "id": "pins",
+   "label": "手不动",
+   "kind": "pins",
+   "which": "hands",
+   "unit": "mm",
+   "max": 5
+  },
+  {
+   "id": "self_clip",
+   "label": "不穿模（关节胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "",
+   "min": -5
+  },
+  {
+   "id": "pos_err",
+   "label": "V5 与求解姿态一致",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 2
+  }
+ ]
+}

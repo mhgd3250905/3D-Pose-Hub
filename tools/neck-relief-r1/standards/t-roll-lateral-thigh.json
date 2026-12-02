@@ -1,0 +1,126 @@
+{
+ "format": "flare2-moves-standard@1",
+ "id": "t-roll-lateral-thigh",
+ "nameZh": "泡沫轴滚压大腿外侧",
+ "doc": "tools/neck-relief-r1/standards/t-roll-lateral-thigh.md",
+ "phases": {
+  "top": "泡沫轴在髋骨下方",
+  "bottom": "泡沫轴在膝盖外侧上方",
+  "all": "全程"
+ },
+ "series": [
+  "roller_thighL",
+  "pelvisXmm"
+ ],
+ "checks": [
+  {
+   "id": "on_roller",
+   "label": "全程下方大腿外侧压在泡沫轴上",
+   "metric": "roller_thighL",
+   "agg": "max",
+   "unit": "mm",
+   "max": 4
+  },
+  {
+   "id": "not_through",
+   "label": "全程大腿不压穿泡沫轴",
+   "metric": "roller_thighL",
+   "agg": "min",
+   "unit": "mm",
+   "min": -4
+  },
+  {
+   "id": "others_clear",
+   "label": "其他部位不碰泡沫轴",
+   "metric": "rollerOtherMin",
+   "agg": "min",
+   "unit": "mm",
+   "min": -3
+  },
+  {
+   "id": "travel",
+   "label": "滚动距离（髋在两端的位移）",
+   "kind": "diff",
+   "metric": "pelvisXmm",
+   "phase": "bottom",
+   "agg": "mean",
+   "phase2": "top",
+   "agg2": "mean",
+   "min": 200,
+   "unit": "mm"
+  },
+  {
+   "id": "legs_straight",
+   "label": "下方腿伸直",
+   "metric": "kneeL",
+   "agg": "min",
+   "unit": "°",
+   "min": 170
+  },
+  {
+   "id": "feet_floor",
+   "label": "脚不穿地",
+   "metric": "feetLowMm",
+   "agg": "min",
+   "unit": "mm",
+   "min": -2
+  },
+  {
+   "id": "hand_on_hip",
+   "label": "上方手搭在腰侧（手-躯干间距最大）",
+   "metric": "gap_handR_torso",
+   "agg": "max",
+   "unit": "mm",
+   "min": -4,
+   "max": 12
+  },
+  {
+   "id": "hand_not_in_hip",
+   "label": "上方手不压进身体",
+   "metric": "gap_handR_torso",
+   "agg": "min",
+   "unit": "mm",
+   "min": -4
+  },
+  {
+   "id": "hand_not_in_thigh",
+   "label": "上方手不被大腿压进",
+   "metric": "gap_handR_thighR",
+   "agg": "min",
+   "unit": "mm",
+   "min": -4
+  },
+  {
+   "id": "no_neck_ext",
+   "label": "脖子不后仰",
+   "metric": "headExt",
+   "agg": "max",
+   "unit": "°",
+   "max": 2
+  },
+  {
+   "id": "pins",
+   "label": "撑地前臂和上方脚不动",
+   "kind": "pins",
+   "which": "all",
+   "unit": "mm",
+   "max": 5
+  },
+  {
+   "id": "self_clip",
+   "label": "不穿模（关节胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "",
+   "min": -5
+  },
+  {
+   "id": "pos_err",
+   "label": "V5 与求解姿态一致",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 2
+  }
+ ]
+}

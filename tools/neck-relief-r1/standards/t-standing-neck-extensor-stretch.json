@@ -1,0 +1,136 @@
+{
+ "format": "flare2-moves-standard@1",
+ "id": "t-standing-neck-extensor-stretch",
+ "nameZh": "站姿抱头低头",
+ "doc": "tools/neck-relief-r1/standards/t-standing-neck-extensor-stretch.md",
+ "phases": {
+  "hold": "双手在后脑两侧，下巴靠向胸口约 38°"
+ },
+ "series": [
+  "headFlex",
+  "headRot",
+  "headLat"
+ ],
+ "checks": [
+  {
+   "id": "flex",
+   "label": "保持：低头",
+   "metric": "headFlex",
+   "agg": "min",
+   "unit": "°",
+   "phase": "hold",
+   "min": 30,
+   "max": 45
+  },
+  {
+   "id": "no_turn",
+   "label": "头不转",
+   "metric": "headRot",
+   "agg": "max",
+   "unit": "°",
+   "max": 5
+  },
+  {
+   "id": "no_turn2",
+   "label": "头不转（最小）",
+   "metric": "headRot",
+   "agg": "min",
+   "unit": "°",
+   "min": -5
+  },
+  {
+   "id": "no_tilt",
+   "label": "头不侧歪",
+   "metric": "headLat",
+   "agg": "max",
+   "unit": "°",
+   "max": 5
+  },
+  {
+   "id": "no_tilt2",
+   "label": "头不侧歪（最小）",
+   "metric": "headLat",
+   "agg": "min",
+   "unit": "°",
+   "min": -5
+  },
+  {
+   "id": "hand_on_head_L_H",
+   "label": "hold：左手掌轻贴头（手-头表面间距最大，≤ 8 mm 算贴着）",
+   "metric": "gap_handL_head",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "hold",
+   "min": -4,
+   "max": 8
+  },
+  {
+   "id": "hand_not_press_L_H",
+   "label": "hold：左手不压进头（最小间距）",
+   "metric": "gap_handL_head",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "hold",
+   "min": -4
+  },
+  {
+   "id": "hand_on_head_R_H",
+   "label": "hold：右手掌轻贴头（手-头表面间距最大，≤ 8 mm 算贴着）",
+   "metric": "gap_handR_head",
+   "agg": "max",
+   "unit": "mm",
+   "phase": "hold",
+   "min": -4,
+   "max": 8
+  },
+  {
+   "id": "hand_not_press_R_H",
+   "label": "hold：右手不压进头（最小间距）",
+   "metric": "gap_handR_head",
+   "agg": "min",
+   "unit": "mm",
+   "phase": "hold",
+   "min": -4
+  },
+  {
+   "id": "hands_apart",
+   "label": "两手不互相穿插（手-手最深穿入）",
+   "kind": "summary",
+   "path": "clashWorst.maxDepthMm",
+   "unit": "mm",
+   "max": 2
+  },
+  {
+   "id": "knees",
+   "label": "站直（膝角）",
+   "metric": "kneeMin",
+   "agg": "min",
+   "unit": "°",
+   "min": 165
+  },
+  {
+   "id": "self_clip",
+   "label": "不穿模（关节胶囊）",
+   "kind": "summary",
+   "path": "selfClipWorst.mm",
+   "unit": "",
+   "min": -5
+  },
+  {
+   "id": "pos_err",
+   "label": "V5 与求解姿态一致",
+   "kind": "summary",
+   "path": "maxPosErrMm",
+   "unit": "mm",
+   "max": 2
+  },
+  {
+   "id": "no_extension",
+   "label": "全程不后仰（头后仰角）",
+   "metric": "headExt",
+   "agg": "max",
+   "unit": "°",
+   "max": 2
+  }
+ ]
+}
