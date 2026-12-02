@@ -16,7 +16,10 @@ import { STATUS } from '../lib/neck-relief-r1.mjs';
 // elbows ~90-100 deg from feet-out (trunk ~69 deg) to feet-in (~80 deg, hips over the head-hands triangle, centroid x ~0.12).
 // The elbows are not constrained; the straight legs and the crown on the mat set the trunk pitch (solver h0).
 const DUR = 12, HX = 0.18, HZ = 0.17, FZ = 0.10, MAT = 0.006;
-const FX_IN = 0.68;
+// Round 7 (2026-12-02 review): FX_IN 0.68 -> 0.72. At 0.68 the hold put the hips at x 87 mm and the shoulders 9 mm from the crown,
+// i.e. stacked over the head (neck-loaded). Feet in (0.55) tips the trunk past vertical (hips -31 mm); 0.72 puts the hips on the
+// head-hands centroid (~120 mm) and the shoulders 25 mm toward the hands.
+const FX_IN = 0.72;
 // crown = top of the head in the rig rest frame, a few mm inside the V5 skin (head top 1.726 at z 0.045); round 1 used the front of
 // the crown (z 0.065), which tipped the trunk away from the hands
 const CROWN = [0, 1.722, 0.045];
