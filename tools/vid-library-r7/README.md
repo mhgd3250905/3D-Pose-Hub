@@ -27,6 +27,13 @@
 - 重心投影在支撑多边形内：默认 67.3 mm、备选 46.7 mm。
 - 已知：右髋屈 ~124° 时右大腿压进腹部网格 88 mm（两机位被大腿挡住，看不到）；两轮尝试降不下来，按规则停下报告。数字见 `SELFCHECK-R7-CROSS.md`。
 
+## 第四版：高臀 crossed-knee baby（spec `drill-anim/specs/vid-d-baby-freeze-v4.js`，2026-12-02）
+开哥发了两张参考图，以图 1 为目标：保留 v3 的支撑（右手主撑、右肘顶右侧腹、右颞侧着地、双掌平贴、右膝搭左肘外后侧），臀部抬高叠在手 / 头上方，左腿伸直高举，右脚折回臀部附近。spec 从 `-cross.js` 引入 `makeSpec`，只换旋钮（`design-v4.py` 解算）。
+- 骨盆头端下倾 65.2°（v3 22.7°）、侧滚 45°（v3 55°），腰基本伸直；躯干侧视离地 54.8°（v3 42.9°），骨盆 0.555 m（v3 0.483 m），骨盆投影在支撑多边形内 26.4 mm（v3 在外 13.2 mm）；重心余量 56.1 mm。
+- 左腿膝 170°，侧视离地 65.0°，左踝 1.37 m；右膝搭左肘（网格间隙 0.5 mm，肘后侧 cos 0.87），右膝 50°，右踝 0.587 m（臀部高度）。
+- 右肘顶的位置上移到腰 / 最下肋（躯干这么陡时够不到髂嵴）；右大腿入腹 79 mm（v3 88 mm），仍不合格；数字与取舍见 `SELFCHECK-R7-V4.md`。
+- 交付：q34 / side 透明 PNG、keypoints、预览、与参考图 1 的对比图（`ref` 机位 0, 0.05, -1，只用于对比）。v1–v3 文件均未改。
+
 ## 文件
 | 文件 | 作用 |
 |---|---|
@@ -46,6 +53,11 @@
 | `selfcheck-r7-cross.py` | `selfcheck-r7-open.py` + 右膝—左肘（网格深度、关节距、在肘的哪一侧）、髋解剖角、左腿与右腿 / 左臂间距 |
 | `still-deliver-cross.py` | 第三版交付（id 作参数）：两机位透明 PNG、keypoints、预览拼图（支撑范围 + 重心）、与 v2 open 的 side 同比例对比图 |
 | `selfcheck-r7-cross{,-alt}.json` / `SELFCHECK-R7-CROSS.md` / `vid-d-baby-freeze-cross{,-alt}.keypoints.json` | 第三版自检与关键点 |
+| `design-v4.py` | 第四版离线解算：design.py 的求解 + PITCH 软目标（右肘体侧点 ELB 上移）、左臂、右膝落点（大腿离躯干轴最远 + 肘后侧）、LEG_R、左腿侧视离地角 |
+| `gen-recipes-v4.py [--check]` | 第四版配方 `vr7-baby-freeze-v4-{q34,side}.json`（gen-recipes-cross.py 的拷贝） |
+| `selfcheck-r7-v4.py` | `selfcheck-r7-cross.py` + 腿侧视离地角、脚 / 膝 / 头高度、臀部投影在支撑多边形内的距离、躯干离地角、大腿入腹 |
+| `still-deliver-v4.py` | 第四版交付：两机位透明 PNG、keypoints（另含 ref 机位关键点）、预览拼图（支撑范围 + 重心 + 左腿离地角）、与参考图 1 的对比图 |
+| `selfcheck-r7-v4.json` / `SELFCHECK-R7-V4.md` / `vid-d-baby-freeze-v4.keypoints.json` | 第四版自检与关键点 |
 
 ## 复现（沙箱）
 ```
@@ -57,4 +69,5 @@ python3 tools/vid-library-r7/still-deliver.py <dir>/res.json <dir>/selfcheck.jso
 ```
 第二版同上，换 `gen-recipes-open.py`、配方 `vr7-baby-freeze-open-q34.json`、`selfcheck-r7-open.py`、`still-deliver-open.py <res> <selfcheck> <png-dir> <out> <font> [<上一版 res.json> <上一版 side png>]`。
 第三版：`gen-recipes-cross.py`、配方 `vr7-baby-freeze-cross{,-alt}-q34.json`、check-freeze 加 `--view-radius 1.01155`（同 v2 比例）、`selfcheck-r7-cross.py`、`still-deliver-cross.py <res> <selfcheck> <png-dir> <out> <font> <id> [<v2 res.json> <v2 side png>]`。
-样帧 PNG 不入库（沙箱 `/workspace/work/vidr7/deliv/`，第二版文件名带 open，第三版带 cross / cross-alt）。
+第四版：`gen-recipes-v4.py`、配方 `vr7-baby-freeze-v4-q34.json`、check-freeze `--view-radius 1.01155 --views "q34:-0.62,0.38,0.69;side:0,0.02,1;ref:0,0.05,-1"`（meshpairs 同第三版）、`selfcheck-r7-v4.py`、`still-deliver-v4.py <res> <selfcheck> <png-dir> <out> <font> vid-d-baby-freeze-v4 <参考图 1>`。
+样帧 PNG 不入库（沙箱 `/workspace/work/vidr7/deliv/`，第二版文件名带 open，第三版带 cross / cross-alt，第四版带 v4）。
