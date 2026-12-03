@@ -10,7 +10,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 TAGS = os.path.join(ROOT, 'catalog', 'ai-tags')
 TEXT = os.path.join(ROOT, 'catalog', 'production', 'v3-text')
 RELEASE = os.path.join(TAGS, 'release-text')
-PUBLISHED = os.path.join(TAGS, 'published-r2-v41.json')
+PUBLISHED = os.path.join(TAGS, 'published-r2-v42.json')
 CANDIDATE_FAMILIES = (
     'pushup-library-r1', 'full-body-gaps-r1', 'home-essentials-r2', 'home-essentials-r3',
     'full-body-gaps-r2', 'full-body-gaps-r2-batch2', 'full-body-gaps-r2-batch3',
