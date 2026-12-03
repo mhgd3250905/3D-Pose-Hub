@@ -90,5 +90,64 @@
       { "id": "rest", "seconds": 0.43 }
     ],
     "source": "real-tempo r3"
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、cue1、cue3，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": []
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "胸口贴地，头别抬",
+        "en": "Chest down, don't lift your head",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "手腕放平，手稍微离地",
+        "en": "Flat wrists, hands just off the floor",
+        "from": [
+          "commonErrors[0]",
+          "cue3"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
   }
 }

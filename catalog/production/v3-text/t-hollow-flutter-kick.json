@@ -93,5 +93,46 @@
       }
     ],
     "source": "fourth-batch draft movement standard"
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：0 句自写讲解，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": [
+        "一下 2 秒，放不下 ≥5 字的讲解句（STYLE §8），voiceGuide 只报数 + 最后一次"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 2,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
   }
 }

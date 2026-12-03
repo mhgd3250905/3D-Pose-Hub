@@ -98,5 +98,65 @@
       }
     ],
     "source": "third-batch draft movement standard"
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、cue1、cue2，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": [
+        "休息 50 秒没有共用词 sec.50（未合成），voiceGuide 休息只念 p.rest 不报秒数；要报数需补 sec.50 音频"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 5.95,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 1,
+        "role": "form",
+        "zh": "腿贴着地，胸口和手一起抬",
+        "en": "Legs stay down, chest and hands lift together",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 3,
+        "role": "halfway",
+        "zh": "手斜着往头顶伸，腰别硬折",
+        "en": "Reach diagonally overhead, don't crank your lower back",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 4,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
   }
 }

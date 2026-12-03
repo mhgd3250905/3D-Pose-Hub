@@ -101,5 +101,63 @@
       }
     ],
     "source": "third-batch draft movement standard"
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": [
+        "休息 75 秒没有共用词 sec.75（未合成），voiceGuide 休息只念 p.rest 不报秒数；要报数需补 sec.75 音频"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 1,
+        "role": "form",
+        "zh": "肩到脚跟一条直线",
+        "en": "One line from shoulders to heels",
+        "from": [
+          "cue1"
+        ]
+      },
+      {
+        "afterRep": 3,
+        "role": "halfway",
+        "zh": "膝盖别弯，胯别往下掉",
+        "en": "Knees straight, hips don't sag",
+        "from": [
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 4,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
   }
 }
