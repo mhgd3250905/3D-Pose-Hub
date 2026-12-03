@@ -1,0 +1,810 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"WP";src:url("assets/font.woff2") format("woff2");font-weight:100 900;}
+@font-face{font-family:"AN";src:url("assets/anton.woff2") format("woff2");font-weight:400;}
+html,body{margin:0;background:#000;overflow:hidden}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// BREAKING 科普 series — vertical short, deterministic: index.html?t=seconds&guides=1
+// Timing: assets/tl-zh.json (timeline.py, from the narration files). Copy: episode.json + lines/zh.json.
+// Layout of this file:  TEMPLATE (frame, header, captions, clips, exercise card, end tag — reused every episode)
+//                       EPISODE  (hook / bridge / cause / outro scenes for this topic — replaced per episode)
+const W = 1080, H = 1920, FPS = 30;
+const SAFE = { top: 220, bottom: 380, right: 140 };
+const CX = 520, MAXW = 820;
+const qs = new URLSearchParams(location.search);
+let TL, S, B, EP, PM, DURATION = 70;
+const C = { white: '#F6F3EE', dim: 'rgba(246,243,238,0.62)', teal: '#4FF0D8', tealR: [79, 240, 216], coral: '#FF6B4A', coralR: [255, 107, 74],
+  red: '#FF3B3B', redR: [255, 59, 59], grey: '#8E949E', greyR: [142, 148, 158], green: '#7CF06A', greenR: [124, 240, 106], yellow: '#FFD23F', yellowR: [255, 210, 63] };
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const eOutBack = x => { x = clamp(x); const c1 = 2.2, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+function hash(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+const font = (size, w = 900) => `${w} ${size}px WP`;
+const fontEN = size => `400 ${size}px AN`;
+const inS = (t, k, pad = .02) => S[k] && t >= S[k][0] - pad && t <= S[k][1] + .05;
+
+// ======================= TEMPLATE =======================
+const IM = {}, POSE = {}, SLOT = {}; let SLOTS = {};
+function loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(src); i.src = src; }); }
+async function loadAll() {
+  TL = await (await fetch('assets/tl-zh.json')).json();
+  EP = await (await fetch('episode.json')).json();
+  S = TL.scenes; B = TL.beats; DURATION = TL.duration; window.DURATION = DURATION;
+  PM = (await (await fetch('assets/pose.json')).json()).actions;
+  const ps = [loadImg('assets/' + EP.app.icon).then(i => IM.icon = i)];
+  EP.app.badges.forEach((b, k) => ps.push(loadImg('assets/' + b.file).then(i => IM['badge' + k] = i)));
+  for (const [id, m] of Object.entries(PM)) { POSE[id] = []; for (let i = 0; i < m.frames; i++) ps.push(loadImg(`assets/pose/${id}/${String(i).padStart(3, '0')}.webp`).then(im => POSE[id][i] = im)); }
+  // replaceable footage slots (assets/slots.json + assets/slots/<name>/NNN.webp, built by slots.py); missing = placeholder drawing
+  SLOTS = await fetch('assets/slots.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  for (const [id, m] of Object.entries(SLOTS)) { SLOT[id] = []; for (let i = 0; i < m.frames; i++) ps.push(loadImg(`assets/slots/${id}/${String(i).padStart(3, '0')}.webp`).then(im => SLOT[id][i] = im)); }
+  await Promise.all(ps);
+  await document.fonts.load('900 40px WP'); await document.fonts.load('600 40px WP'); await document.fonts.load('400 40px AN');
+  makeGrain();
+}
+window.FPS = FPS;
+
+let IMPACTS = [];
+function buildImpacts() {
+  const L = [{ t: 0.03, k: .9 }];
+  for (const [key, bs] of Object.entries(B)) bs.forEach((b, i) => L.push({ t: b, k: i === 0 ? .75 : .35 }));
+  IMPACTS = L.sort((a, b) => a.t - b.t);
+}
+function impact(t) { let s = 0; for (const m of IMPACTS) { const d = t - m.t; if (d >= 0 && d < .3) s = Math.max(s, m.k * Math.pow(1 - d / .3, 2)); } return s; }
+function lastBeat(t, key) { const bs = B[key]; let i = -1; for (let j = 0; j < bs.length; j++) if (t >= bs[j] - .02) i = j; return i; }
+
+const GRAIN = [];
+function makeGrain() {
+  for (let g = 0; g < 4; g++) {
+    const c = document.createElement('canvas'); c.width = 360; c.height = 640;
+    const o = c.getContext('2d'), d = o.createImageData(360, 640);
+    for (let i = 0; i < d.data.length; i += 4) { const v = hash(i * .37 + g * 999.1) * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    o.putImageData(d, 0, 0); GRAIN.push(c);
+  }
+}
+function accent(t) {   // background glow colour per section (EP.03)
+  if (t >= S.tag[0]) return C.greenR;
+  if (t >= S.outro[0]) return C.yellowR;
+  if (t >= S.dose[0]) return C.tealR;
+  if (t >= S.bogo[0]) return C.yellowR;
+  if (t >= S.wrong[0]) return C.redR;
+  if (t >= S.demo[0]) return C.tealR;
+  if (t >= S.sell[0]) return C.yellowR;
+  if (t >= S.joke[0]) return C.greyR;
+  if (t >= S.cause[0]) return C.redR;
+  return C.coralR;
+}
+function background(t) {
+  ctx.fillStyle = '#060708'; ctx.fillRect(0, 0, W, H);
+  const pulse = .5 + .5 * Math.sin(t * Math.PI * 98 / 60);
+  const g = ctx.createRadialGradient(540, 880, 40, 540, 880, 900), col = accent(t);
+  g.addColorStop(0, rgba(col, .15 + .05 * pulse)); g.addColorStop(.55, rgba(col, .04)); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.strokeStyle = 'rgba(79,240,216,0.07)'; ctx.lineWidth = 2;
+  const hz = 1180;
+  for (let i = -10; i <= 10; i++) { ctx.beginPath(); ctx.moveTo(540 + i * 40, hz); ctx.lineTo(540 + i * 260, H); ctx.stroke(); }
+  for (let j = 0; j < 9; j++) { const y = hz + Math.pow((j + (t * 1.2) % 1) / 9, 2) * (H - hz); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  ctx.restore();
+}
+function finish(t) {
+  ctx.save(); ctx.globalAlpha = .07; ctx.globalCompositeOperation = 'overlay'; ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(GRAIN[Math.floor(t * FPS) % 4], 0, 0, W, H); ctx.restore();
+  ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.12)';
+  for (let y = 0; y < H; y += 4) ctx.fillRect(0, y, W, 1);
+  const sy = ((t * 520) % (H + 400)) - 200, sg = ctx.createLinearGradient(0, sy - 90, 0, sy + 90);
+  sg.addColorStop(0, 'rgba(79,240,216,0)'); sg.addColorStop(.5, 'rgba(79,240,216,0.05)'); sg.addColorStop(1, 'rgba(79,240,216,0)');
+  ctx.fillStyle = sg; ctx.fillRect(0, sy - 90, W, 180); ctx.restore();
+  const v = ctx.createRadialGradient(540, 900, 500, 540, 900, 1250);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.72)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  const im = impact(t);
+  if (im > .5) { ctx.fillStyle = `rgba(255,250,240,${(im - .5) * .45})`; ctx.fillRect(0, 0, W, H); }
+}
+// fixed series header: viewfinder brackets, series tag + episode no., timecode, episode title strip
+function header(t, a) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a * .8; ctx.strokeStyle = C.teal; ctx.lineWidth = 4; ctx.shadowColor = C.teal; ctx.shadowBlur = 12;
+  const x0 = 115, y0 = 240, x1 = 965, y1 = 1530, l = 56;
+  for (const [x, y, dx, dy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]]) {
+    ctx.beginPath(); ctx.moveTo(x, y + dy * l); ctx.lineTo(x, y); ctx.lineTo(x + dx * l, y); ctx.stroke();
+  }
+  ctx.shadowBlur = 0; ctx.globalAlpha = a;
+  ctx.font = '800 28px WP'; ctx.fillStyle = C.teal; ctx.textAlign = 'left'; ctx.letterSpacing = '4px';
+  ctx.fillText(EP.series, x0 + 24, y0 + 46);
+  const w0 = ctx.measureText(EP.series).width;
+  ctx.font = fontEN(30); ctx.fillStyle = C.coral; ctx.letterSpacing = '2px'; ctx.fillText(EP.ep, x0 + 24 + w0 + 18, y0 + 46);
+  if (Math.floor(t * 2) % 2 === 0) { ctx.fillStyle = C.coral; ctx.beginPath(); ctx.arc(x1 - 30, y0 + 36, 9, 0, 7); ctx.fill(); }
+  ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(246,243,238,0.55)'; ctx.font = '600 24px WP'; ctx.letterSpacing = '2px';
+  const tc = Math.floor(t), ff = Math.floor((t - tc) * FPS);
+  ctx.fillText(`00:${String(tc).padStart(2, '0')}:${String(ff).padStart(2, '0')}`, x1 - 52, y0 + 46);
+  // episode title strip
+  const k = eOut(prog(t, .25, .6));
+  ctx.globalAlpha = a * k; ctx.textAlign = 'left'; ctx.font = '700 34px WP'; ctx.letterSpacing = '2px';
+  const tw = ctx.measureText(EP.title).width;
+  ctx.fillStyle = 'rgba(6,7,8,0.55)'; ctx.fillRect(x0 + 14, y0 + 72, (tw + 28) * k, 54);
+  ctx.fillStyle = C.coral; ctx.fillRect(x0 + 14, y0 + 72, 6, 54);
+  ctx.save(); ctx.beginPath(); ctx.rect(x0 + 14, y0 + 72, (tw + 28) * k, 54); ctx.clip();
+  ctx.fillStyle = C.white; ctx.fillText(EP.title, x0 + 34, y0 + 111); ctx.restore();
+  ctx.restore();
+}
+
+function fitFont(str, size, maxW, w) { let s = size; ctx.font = font(s, w); while (ctx.measureText(str).width > maxW && s > 24) { s -= 3; ctx.font = font(s, w); } return s; }
+function slam(str, x, y, t0, t, { size = 120, color = C.white, maxW = MAXW, w = 900, dur = .22, alpha = 1, ls = 0, glow = 0, align = 'center' } = {}) {
+  const lt = t - t0; if (lt < 0 || alpha <= 0) return;
+  const k = eOutBack(prog(lt, 0, dur)), sc = lerp(1.8, 1, k);
+  ctx.save(); ctx.globalAlpha *= alpha * clamp(lt / .05); ctx.letterSpacing = ls + 'px';
+  const s = fitFont(str, size, maxW, w);
+  ctx.translate(x, y); ctx.scale(sc, sc); ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
+  const split = Math.max(0, 1 - lt / .25) * 12;
+  if (split > .5) {
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = rgba(C.tealR, .7); ctx.fillText(str, -split, 0);
+    ctx.fillStyle = rgba(C.coralR, .7); ctx.fillText(str, split, 0);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  if (glow) { ctx.shadowColor = color; ctx.shadowBlur = glow; }
+  ctx.fillStyle = color; ctx.fillText(str, 0, 0);
+  ctx.restore(); return s;
+}
+function label(str, x, y, { size = 34, color = C.white, align = 'center', alpha = 1, ls = 3, w = 600, en = false } = {}) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.font = en ? fontEN(size) : `${w} ${size}px WP`; ctx.letterSpacing = ls + 'px';
+  ctx.fillStyle = color; ctx.textAlign = align; ctx.fillText(str, x, y); ctx.restore();
+}
+function chip(str, x, y, color, t0, t, { size = 50, alpha = 1, fill = .16 } = {}) {
+  const k = eOutBack(prog(t, t0, t0 + .25)); if (k <= 0 || alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha *= alpha * clamp((t - t0) / .06); ctx.translate(x, y); ctx.scale(k, k);
+  ctx.font = font(size, 900); ctx.letterSpacing = '4px';
+  const w = ctx.measureText(str).width + size * 1.2, h = size * 1.75;
+  ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 14);
+  ctx.fillStyle = rgba(color, fill); ctx.fill(); ctx.strokeStyle = rgba(color, .95); ctx.lineWidth = 3; ctx.shadowColor = rgba(color, 1); ctx.shadowBlur = 16; ctx.stroke();
+  ctx.shadowBlur = 0; ctx.fillStyle = fill > .5 ? '#0b0c0e' : rgba(color, 1); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(str, 2, 2);
+  ctx.restore();
+}
+
+// captions = the narration text, chunk by chunk
+const CAP_Y = 1400;
+const HOT = /王牌动作|坐姿四字拉伸|四字|买一送一|免费送/;
+function captions(t) {
+  for (const [raw, a, b] of TL.subs) {
+    if (t < a || t > b + .12) continue;
+    const out = 1 - prog(t, b, b + .12);
+    const str = raw.replace(/[，。,.：:；;、…]+$/u, '');
+    const hot = HOT.test(str), size = 88;
+    ctx.save(); ctx.font = font(size); ctx.letterSpacing = '4px';
+    let s = size; while (ctx.measureText(str).width > MAXW && s > 40) { s -= 3; ctx.font = font(s); }
+    ctx.restore();
+    ctx.save(); ctx.globalAlpha = .6 * out * clamp((t - a) / .08);
+    const bg = ctx.createLinearGradient(0, CAP_Y - s * 1.45, 0, CAP_Y + s * .6);
+    bg.addColorStop(0, 'rgba(6,7,8,0)'); bg.addColorStop(.35, 'rgba(6,7,8,0.9)'); bg.addColorStop(1, 'rgba(6,7,8,0.9)');
+    ctx.fillStyle = bg; ctx.fillRect(0, CAP_Y - s * 1.45, W, s * 2.05); ctx.restore();
+    slam(str, CX, CAP_Y, a, t, { size: s, maxW: MAXW, color: hot ? C.coral : C.white, alpha: out, ls: 4, glow: hot ? 20 : 0 });
+  }
+}
+
+// Pose-Hub clips (RGBA frame sequences): loop at the clip's own frame rate
+function poseImg(id, lt, speed = 1) { const m = PM[id]; return POSE[id][((Math.floor(Math.max(0, lt) * m.fps * speed) % m.frames) + m.frames) % m.frames]; }
+function drawImg(img, cx, cy, size, { alpha = 1, glow = .5, desat = 0, fx = .5, fy = .5 } = {}) {
+  // fx/fy: point of the frame (0..1) that lands on cx/cy
+  const x0 = cx - fx * size, y0 = cy - fy * size;
+  ctx.save(); ctx.globalAlpha *= alpha;
+  if (glow > 0) { ctx.save(); ctx.filter = 'blur(14px)'; ctx.globalAlpha *= glow; ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(img, x0, y0, size, size); ctx.restore(); }
+  if (desat > 0) ctx.filter = `saturate(${1 - desat}) brightness(${1 - desat * .25})`;
+  ctx.drawImage(img, x0, y0, size, size); ctx.restore();
+}
+// replaceable footage slot: draws frame for local time lt (loop, or once-and-hold); returns false when the slot file is absent
+function slotFrame(id, lt, { loop = true } = {}) {
+  const m = SLOTS[id]; if (!m || !SLOT[id] || !SLOT[id].length) return null;
+  let i = Math.floor(Math.max(0, lt) * m.fps);
+  i = (loop && m.loop !== false) ? i % m.frames : Math.min(m.frames - 1, i);
+  return SLOT[id][i];
+}
+function slotGuide(id, cx, cy, size) {   // ?guides=1 shows where each slot sits
+  if (qs.get('guides') !== '1') return;
+  ctx.save(); ctx.strokeStyle = '#FFD23F'; ctx.setLineDash([12, 10]); ctx.lineWidth = 3; ctx.strokeRect(cx - size / 2, cy - size / 2, size, size);
+  ctx.fillStyle = '#FFD23F'; ctx.font = '700 26px WP'; ctx.textAlign = 'left'; ctx.fillText('SLOT ' + id + (SLOTS[id] ? '' : ' (placeholder)'), cx - size / 2 + 10, cy - size / 2 + 32); ctx.restore();
+}
+function ring(cx, cy, r, k, color, a, w = 10) {
+  ctx.save(); ctx.globalAlpha *= a; ctx.lineCap = 'round';
+  ctx.fillStyle = 'rgba(6,7,8,0.6)'; ctx.beginPath(); ctx.arc(cx, cy, r + w, 0, 7); ctx.fill();
+  ctx.strokeStyle = 'rgba(246,243,238,0.12)'; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke();
+  ctx.strokeStyle = rgba(color, 1); ctx.shadowColor = rgba(color, 1); ctx.shadowBlur = 20;
+  ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + k * Math.PI * 2); ctx.stroke();
+  ctx.restore();
+}
+// generic exercise scene: section card on a section's first line, clip, name, dose ring, tip pill
+function sceneExercise(t, key) {
+  if (!inS(t, key)) return;
+  const [s0, s1] = S[key], ex = EP.exercises[key], b0 = B[key][ex.clipBeat || 0];
+  const secKey = Object.keys(EP.sections).filter(k => S[k][0] <= s0).sort((a, b) => S[b][0] - S[a][0])[0], sec = EP.sections[secKey];
+  const col = secKey === 'ex1' ? C.tealR : C.coralR, colS = secKey === 'ex1' ? C.teal : C.coral;
+  const opening = key === secKey && t < b0 - .05;
+  // n / N within this section (v1 had hard-coded "01 / 03"-style strings next to STEP n; now derived)
+  const secs = Object.keys(EP.sections).sort((a, b) => S[a][0] - S[b][0]);
+  const group = Object.keys(EP.exercises).filter(k => { const sk = secs.filter(q => S[q][0] <= S[k][0]).pop(); return sk === secKey; });
+  const no = `STEP ${group.indexOf(key) + 1}/${group.length}`;   // EP.02: one counter for the whole section
+  if (opening) {   // section card during the lead-in
+    const lt = t - s0;
+    label(sec.step, CX, 760, { size: 96, en: true, color: colS, ls: 8, alpha: eOut(prog(lt, 0, .15)) });
+    slam(sec.title, CX, 930, s0 + .08, t, { size: 150, color: C.white, glow: 0 });
+    ctx.save(); ctx.globalAlpha = eOut(prog(lt, .1, .4)); ctx.strokeStyle = colS; ctx.lineWidth = 8; ctx.shadowColor = colS; ctx.shadowBlur = 16;
+    ctx.beginPath(); ctx.moveTo(CX - 200 * eOut(prog(lt, .1, .4)), 990); ctx.lineTo(CX + 200 * eOut(prog(lt, .1, .4)), 990); ctx.stroke(); ctx.restore();
+    return;
+  }
+  const lt = t - b0 + .1, pz = 1 + impact(t) * .05;
+  // clip
+  drawImg(poseImg(ex.clip, lt, ex.speed || 1), 540, 905 + (ex.dy || 0), 980 * (ex.scale || 1) * pz * lerp(1.06, 1, eOut(prog(lt, 0, .5))), { alpha: eOut(prog(lt, 0, .12)), glow: .35 });
+  // section chip + exercise number + name
+  ctx.save(); ctx.font = font(34, 800); ctx.letterSpacing = '3px'; const secTxt = `${sec.step} · ${sec.title}`; const sw = ctx.measureText(secTxt).width; ctx.restore();
+  ctx.save(); ctx.fillStyle = rgba(col, .9); ctx.beginPath(); ctx.roundRect(100, 400, sw + 40, 56, 10); ctx.fill(); ctx.restore();
+  label(secTxt, 120, 440, { size: 34, w: 800, color: '#0b0c0e', align: 'left', ls: 3 });
+  label(no, 920, 444, { size: 44, en: true, color: colS, align: 'right', ls: 3 });
+  slam(ex.name, 100, 560, b0 - .05, t, { size: 84, color: C.white, align: 'left', maxW: 800 });
+  // dose ring (top-left, sweeps over the scene)
+  const rk = ease(prog(t, b0, s1 - .1));
+  ring(165, 655, 66, rk, col, eOut(prog(lt, .1, .35)), 9);
+  ctx.save(); ctx.globalAlpha = eOut(prog(lt, .1, .35));
+  const cjk = /[\u4e00-\u9fff]/.test(ex.dose);   // EP.02: a word instead of a number -> body font
+  ctx.font = cjk ? font(38, 900) : ex.dose.length > 3 ? fontEN(40) : fontEN(52); ctx.fillStyle = C.white; ctx.textAlign = 'center'; ctx.letterSpacing = '1px';
+  ctx.fillText(ex.dose, 165, cjk ? 668 : ex.dose.length > 3 ? 668 : 675);
+  ctx.font = font(26, 800); ctx.fillStyle = colS; ctx.letterSpacing = '1px'; ctx.textAlign = 'left'; ctx.fillText(ex.unit, 248, 666); ctx.restore();
+  // tip pill
+  const tip = ex.tip || sec.tip, tb = ex.tipBeat != null ? B[key][ex.tipBeat] : b0;   // EP.02: per-exercise tip from its own beat
+  const tk = tip ? eOut(prog(t, tb + .1, tb + .4)) : 0;
+  if (tk > 0) {
+    ctx.save(); ctx.globalAlpha = tk; let fs = 38; ctx.font = font(fs, 800); ctx.letterSpacing = '3px';
+    while (ctx.measureText(tip).width > 760 && fs > 26) { fs -= 2; ctx.font = font(fs, 800); }
+    const w = ctx.measureText(tip).width + 70;
+    ctx.beginPath(); ctx.roundRect(CX - w / 2, 1196, w, 70, 35); ctx.fillStyle = 'rgba(6,7,8,0.75)'; ctx.fill();
+    ctx.strokeStyle = rgba(col, .9); ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = colS; ctx.textAlign = 'center'; ctx.fillText(tip, CX, 1244); ctx.restore();
+  }
+}
+// app tag (series end card, ≤3 s): icon, name, official store badges
+function appIcon(cx, cy, size, k, a = 1) {
+  if (k <= 0 || a <= 0) return;
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(cx, cy); ctx.scale(k, k);
+  ctx.beginPath(); ctx.roundRect(-size / 2, -size / 2, size, size, size * .22);
+  ctx.shadowColor = 'rgba(255,107,74,0.45)'; ctx.shadowBlur = size * .2; ctx.fillStyle = '#111'; ctx.fill(); ctx.shadowBlur = 0;
+  ctx.save(); ctx.clip(); ctx.drawImage(IM.icon, -size / 2, -size / 2, size, size); ctx.restore();
+  ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.stroke(); ctx.restore();
+}
+function sceneTag(t) {
+  if (t < S.tag[0] - .02) return;
+  const s0 = S.tag[0], lt = t - s0;
+  ctx.save(); ctx.globalAlpha = eOut(prog(lt, 0, .2)); ctx.fillStyle = 'rgba(6,7,8,0.82)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+  appIcon(CX, 690, 300, eOutBack(prog(lt, 0, .3)));
+  slam(EP.app.name, CX, 975, s0 + .1, t, { size: 104, color: C.white, maxW: 800 });
+  label(EP.app.sub, CX, 1045, { size: 40, en: true, color: C.coral, ls: 6, alpha: eOut(prog(lt, .25, .5)) });
+  // official zh badges, equal height
+  const h = 96, items = EP.app.badges.map((b, k) => ({ img: IM['badge' + k], w: h * b.ratio }));   // ratio = svg viewBox w/h (svgs without width/height have no natural size)
+  const gap = 36, tot = items.reduce((s, i) => s + i.w, 0) + gap * (items.length - 1); let x = CX - tot / 2;
+  items.forEach((it, k) => {
+    const kk = eOutBack(prog(lt, .35 + k * .12, .65 + k * .12));
+    if (kk > 0) { ctx.save(); ctx.globalAlpha = clamp((lt - .35 - k * .12) / .08); ctx.translate(x + it.w / 2, 1150); ctx.scale(kk, kk); ctx.drawImage(it.img, -it.w / 2, -h / 2, it.w, h); ctx.restore(); }
+    x += it.w + gap;
+  });
+  label(EP.credit, CX, 1530, { size: 22, w: 400, color: 'rgba(246,243,238,0.5)', ls: 0, alpha: eOut(prog(lt, .6, 1)) });
+}
+
+// ======================= EPISODE: EP.03 久坐 · 坐姿四字拉伸 (路边甩卖腔) =======================
+// Clip placements: {x, y, s, flip} = centre / size of the square frame on screen; pt(pl, p) maps a frame point (0..1) to the screen.
+// Figures stay between y≈600 and y≈1270 (caption band starts ~1272). Frame points were read off the 640 px frames (grid check).
+const CL = k => EP.clips[k];
+const pt = (pl, p) => [pl.x + (pl.flip ? -1 : 1) * (p[0] - .5) * pl.s, pl.y + (p[1] - .5) * pl.s];
+function clip(id, lt, pl, o = {}) {
+  const img = o.frame != null ? POSE[id][Math.min(PM[id].frames - 1, o.frame)] : poseImg(id, lt, o.speed || 1);
+  if (!pl.flip) return drawImg(img, pl.x, pl.y, pl.s, o);
+  ctx.save(); ctx.translate(pl.x, 0); ctx.scale(-1, 1); drawImg(img, 0, pl.y, pl.s, o); ctx.restore();
+}
+// slouch (vid-b-sit-slouch-wrong-side, faces screen-left, chair on the right): box y .053-.944
+const SL = { x: 540, y: 940, s: 740 };
+const SLP = { hip: [.55, .565], knee: [.285, .585], shoulder: [.51, .29], flex: [.47, .53], glute: [.61, .60], piri: [.585, .545],
+  waist: [.63, .465], back: [.60, .335], head: [.43, .13] };
+// standup (vid-a-desk-standupback-q34): hand on the lower back around source frame 105-120 (= pose index 35-40)
+const ST = { x: 540, y: 940, s: 740 }, STP = { waist: [.50, .40] };
+// o-seated-fig4 (r2-v24, 15 fps frames): box y .069-.928. Legs barely move over the loop (only the torso leans).
+const FG = { x: 540, y: 935, s: 760 };
+const FGP = { xknee: [.42, .555], ankle: [.67, .49], toe: [.80, .485], sknee: [.69, .575], sfoot: [.71, .79], seat: [.56, .635],
+  chest: [.50, .33], neck: [.47, .235], pelvis: [.44, .49], glute: [.385, .535], head: [.47, .12], waist: [.43, .44],
+  four: { a: [.70, .35], b: [.405, .56], c: [.81, .49], d: [.705, .80] } };
+
+function callout(str, anchor, pos, color, a, { size = 50, align = 'center' } = {}) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = rgba(color, .9); ctx.lineWidth = 3; ctx.setLineDash([8, 8]);
+  ctx.beginPath(); ctx.moveTo(...anchor); ctx.lineTo(pos[0], pos[1] - size * .35); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = rgba(color, 1); ctx.beginPath(); ctx.arc(...anchor, 8, 0, 7); ctx.fill();
+  ctx.font = font(size, 900); ctx.letterSpacing = '3px'; ctx.textAlign = align; ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(6,7,8,0.85)'; ctx.lineJoin = 'round';
+  ctx.strokeText(str, pos[0], pos[1] + size * .3); ctx.fillText(str, pos[0], pos[1] + size * .3); ctx.restore();
+}
+function tlabel(str, x, y, color, a, { size = 48, align = 'center', w = 900 } = {}) {   // outlined label (readable over the figure)
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha *= a; ctx.font = font(size, w); ctx.letterSpacing = '3px'; ctx.textAlign = align; ctx.lineJoin = 'round';
+  ctx.lineWidth = 9; ctx.strokeStyle = 'rgba(6,7,8,0.88)'; ctx.strokeText(str, x, y); ctx.fillStyle = typeof color === 'string' ? color : rgba(color, 1); ctx.fillText(str, x, y); ctx.restore();
+}
+function arrowLine(p, q, color, a, w = 8) {   // straight arrow p -> q
+  if (a <= 0) return;
+  const d = [q[0] - p[0], q[1] - p[1]], l = Math.hypot(...d), u = [d[0] / l, d[1] / l], n = [-u[1], u[0]];
+  ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = rgba(color, 1); ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.shadowColor = rgba(color, 1); ctx.shadowBlur = 14;
+  ctx.beginPath(); ctx.moveTo(...p); ctx.lineTo(...q);
+  ctx.moveTo(q[0] - u[0] * 30 + n[0] * 24, q[1] - u[1] * 30 + n[1] * 24); ctx.lineTo(...q); ctx.lineTo(q[0] - u[0] * 30 - n[0] * 24, q[1] - u[1] * 30 - n[1] * 24); ctx.stroke(); ctx.restore();
+}
+function arrows(p, q, inward, color, a, t) {   // two chevrons along p->q: pointing in (shortening) or out
+  if (a <= 0) return;
+  const d = [q[0] - p[0], q[1] - p[1]], l = Math.hypot(...d), u = [d[0] / l, d[1] / l], n = [-u[1], u[0]];
+  ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = rgba(color, 1); ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.shadowColor = rgba(color, 1); ctx.shadowBlur = 12;
+  const wob = Math.sin(t * 8) * 5;
+  for (const [end, dir] of [[p, 1], [q, -1]]) {
+    const s = inward ? dir : -dir, c = [end[0] - u[0] * dir * (22 - wob * s), end[1] - u[1] * dir * (22 - wob * s)];
+    ctx.beginPath(); ctx.moveTo(c[0] - u[0] * s * 15 + n[0] * 15, c[1] - u[1] * s * 15 + n[1] * 15); ctx.lineTo(...c); ctx.lineTo(c[0] - u[0] * s * 15 - n[0] * 15, c[1] - u[1] * s * 15 - n[1] * 15); ctx.stroke();
+  }
+  ctx.restore();
+}
+function sectionChip(txt, t0, t, col, a = 1) {
+  ctx.save(); ctx.globalAlpha = a * eOut(prog(t, t0, t0 + .25)); ctx.font = font(34, 800); ctx.letterSpacing = '3px';
+  const w = ctx.measureText(txt).width + 40;
+  ctx.fillStyle = rgba(col, .9); ctx.beginPath(); ctx.roundRect(100, 400, w, 56, 10); ctx.fill();
+  ctx.fillStyle = '#0b0c0e'; ctx.textAlign = 'left'; ctx.fillText(txt, 120, 440); ctx.restore();
+}
+function sideLabel(str, x, y, a) { label(str, x, y, { size: 28, w: 700, color: C.dim, align: 'right', ls: 4, alpha: a }); }
+function muscleSpot(p, color, a, t, r = 46) {   // soft glowing patch = rough muscle location (示意)
+  if (a <= 0) return;
+  const pulse = 1 + .12 * Math.sin(t * 7);
+  ctx.save(); ctx.globalAlpha *= a; ctx.globalCompositeOperation = 'lighter';
+  const g = ctx.createRadialGradient(p[0], p[1], 2, p[0], p[1], r * pulse);
+  g.addColorStop(0, rgba(color, .85)); g.addColorStop(.6, rgba(color, .35)); g.addColorStop(1, rgba(color, 0));
+  ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(p[0], p[1], r * pulse, r * .72 * pulse, -.5, 0, 7); ctx.fill(); ctx.restore();
+}
+function xMark(x, y, r, color, w = 12) {
+  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x - r, y - r); ctx.lineTo(x + r, y + r); ctx.moveTo(x + r, y - r); ctx.lineTo(x - r, y + r); ctx.stroke(); ctx.restore();
+}
+function checkMark(x, y, r, color, k = 1, w = 12) {   // drawn tick, k = draw progress
+  if (k <= 0) return;
+  const P = [[x - r, y], [x - r * .3, y + r * .7], [x + r, y - r * .8]], l1 = Math.hypot(r * .7, r * .7), l2 = Math.hypot(r * 1.3, r * 1.5), L = (l1 + l2) * k;
+  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.shadowColor = color; ctx.shadowBlur = 12;
+  ctx.beginPath(); ctx.moveTo(...P[0]);
+  if (L <= l1) ctx.lineTo(lerp(P[0][0], P[1][0], L / l1), lerp(P[0][1], P[1][1], L / l1));
+  else { ctx.lineTo(...P[1]); const q = (L - l1) / l2; ctx.lineTo(lerp(P[1][0], P[2][0], q), lerp(P[1][1], P[2][1], q)); }
+  ctx.stroke(); ctx.restore();
+}
+// rubber stamp: slams in (scale 2.2 -> 1), rotated, double border; icon 'x' | 'check' | null
+function stamp(str, x, y, color, t0, t, { size = 70, rot = -.2, icon = null, round = false, a = 1 } = {}) {
+  const lt = t - t0; if (lt < 0 || a <= 0) return;
+  const k = eOut(prog(lt, 0, .16)), sc = lerp(2.2, 1, k);
+  ctx.save(); ctx.globalAlpha *= a * clamp(lt / .05); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc);
+  ctx.font = font(size, 900); ctx.letterSpacing = '4px';
+  const iw = icon ? size * .95 : 0, tw = ctx.measureText(str).width, w = tw + iw + size * .9, h = size * 1.6, col = rgba(color, 1);
+  ctx.strokeStyle = col; ctx.fillStyle = rgba(color, .12); ctx.shadowColor = col; ctx.shadowBlur = 18;
+  if (round) { const r = Math.max(w, h) / 2 + 10; ctx.lineWidth = 9; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, r - 16, 0, 7); ctx.stroke(); }
+  else { ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 12); ctx.fill(); ctx.stroke(); ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(-w / 2 + 12, -h / 2 + 12, w - 24, h - 24, 6); ctx.stroke(); }
+  ctx.shadowBlur = 0; ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  const x0 = -(tw + iw) / 2;
+  if (icon === 'x') xMark(x0 + size * .3, 0, size * .28, col, size * .16);
+  if (icon === 'check') checkMark(x0 + size * .35, size * .05, size * .3, col, 1, size * .16);
+  ctx.fillText(str, x0 + iw, size * .04);
+  if (lt < .3) { ctx.globalAlpha = (1 - lt / .3) * .5; ctx.fillStyle = col; ctx.fillRect(-w / 2, -h / 2, w, h); }   // ink flash
+  ctx.restore();
+}
+// red-yellow explosion sticker with text
+function burst(str, x, y, r, t0, t, { rot = -.12, size = 76, spikes = 14, fill = C.yellow, edge = C.red, color = C.red, a = 1 } = {}) {
+  const lt = t - t0; if (lt < 0 || a <= 0) return;
+  const k = eOutBack(prog(lt, 0, .3)), wob = 1 + .03 * Math.sin(t * 10);
+  ctx.save(); ctx.globalAlpha *= a * clamp(lt / .05); ctx.translate(x, y); ctx.rotate(rot + .04 * Math.sin(t * 5)); ctx.scale(k * wob, k * wob);
+  const star = (R, r0) => { ctx.beginPath(); for (let i = 0; i < spikes * 2; i++) { const ang = i * Math.PI / spikes, rr = i % 2 ? r0 : R * (1 + .07 * hash(i)); ctx.lineTo(Math.cos(ang) * rr, Math.sin(ang) * rr); } ctx.closePath(); };
+  star(r * 1.08, r * .8); ctx.fillStyle = edge; ctx.shadowColor = edge; ctx.shadowBlur = 30; ctx.fill(); ctx.shadowBlur = 0;
+  star(r * .95, r * .7); ctx.fillStyle = fill; ctx.fill();
+  ctx.font = font(size, 900); ctx.letterSpacing = '2px'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const lines = str.split('\n');
+  lines.forEach((s, i) => { const yy = (i - (lines.length - 1) / 2) * size * 1.08; ctx.lineWidth = 10; ctx.strokeStyle = '#fff'; ctx.lineJoin = 'round'; ctx.strokeText(s, 0, yy); ctx.fillStyle = color; ctx.fillText(s, 0, yy); });
+  ctx.restore();
+}
+// roadside-sale backdrop: rotating red / yellow rays
+function rays(t, a, cy = 900) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(540, cy); ctx.rotate(t * .25);
+  for (let i = 0; i < 18; i++) { ctx.fillStyle = i % 2 ? 'rgba(255,210,63,0.13)' : 'rgba(255,59,59,0.11)'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 1500, i * Math.PI / 9, (i + 1) * Math.PI / 9); ctx.fill(); }
+  ctx.restore();
+}
+// hanging price tag: ¥999, struck through from tStrike, "0 元" stamped from tZero
+function priceTag(x, y, sc, t0, t, tStrike, tZero, rot = .1) {
+  const lt = t - t0; if (lt < 0) return;
+  const k = eOutBack(prog(lt, 0, .3));
+  ctx.save(); ctx.globalAlpha *= clamp(lt / .06); ctx.translate(x, y); ctx.rotate(rot + .05 * Math.sin(t * 3)); ctx.scale(k * sc, k * sc);
+  ctx.beginPath(); ctx.moveTo(-170, -60); ctx.lineTo(130, -60); ctx.lineTo(190, 0); ctx.lineTo(130, 60); ctx.lineTo(-170, 60); ctx.closePath();
+  ctx.fillStyle = '#FFF4D6'; ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 20; ctx.fill(); ctx.shadowBlur = 0; ctx.strokeStyle = C.red; ctx.lineWidth = 5; ctx.stroke();
+  ctx.fillStyle = '#0b0c0e'; ctx.beginPath(); ctx.arc(140, 0, 12, 0, 7); ctx.fill();
+  ctx.font = fontEN(96); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.red; ctx.letterSpacing = '2px'; ctx.fillText('¥999', -20, 4);
+  if (t >= tStrike) { const s = eOut(prog(t, tStrike, tStrike + .2)); ctx.strokeStyle = '#0b0c0e'; ctx.lineWidth = 11; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-125, 28); ctx.lineTo(-125 + 220 * s, 28 - 56 * s); ctx.stroke(); }
+  ctx.restore();
+  if (t >= tZero) stamp('0 元', x + 400 * sc, y, C.greenR, tZero, t, { size: 84 * sc, rot: -.18 });
+}
+function megaphone(x, y, sc, t, a) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(sc, sc); ctx.rotate(-.25 + .06 * Math.sin(t * 14));
+  ctx.fillStyle = C.red; ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-70, -26); ctx.lineTo(40, -70); ctx.lineTo(40, 70); ctx.lineTo(-70, 26); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = C.yellow; ctx.beginPath(); ctx.roundRect(-100, -30, 34, 60, 8); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = C.yellow; ctx.lineWidth = 8; ctx.lineCap = 'round';
+  for (let i = 0; i < 3; i++) { const r = 70 + i * 34 + 8 * Math.sin(t * 12 + i); ctx.beginPath(); ctx.arc(40, 0, r, -.55, .55); ctx.stroke(); }
+  ctx.restore();
+}
+function starIcon(x, y, r, color, k) {
+  if (k <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.beginPath();
+  for (let i = 0; i < 10; i++) { const ang = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; ctx.lineTo(Math.cos(ang) * rr, Math.sin(ang) * rr); }
+  ctx.closePath(); ctx.fillStyle = color; ctx.shadowColor = color; ctx.shadowBlur = 30; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.restore();
+}
+function polyGlow(P, k, color, w = 16) {   // polyline drawn to fraction k of its length, glowing
+  if (k <= 0) return;
+  const L = []; let tot = 0; for (let i = 1; i < P.length; i++) { const l = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); L.push(l); tot += l; }
+  let rem = tot * k;
+  ctx.save(); ctx.strokeStyle = color; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const [lw, blur, al] of [[w * 2.4, 40, .35], [w, 22, 1], [w * .35, 0, 1]]) {
+    ctx.lineWidth = lw; ctx.shadowColor = color; ctx.shadowBlur = blur; ctx.globalAlpha = al; ctx.strokeStyle = lw < w ? '#fffbe8' : color;
+    let r = rem; ctx.beginPath(); ctx.moveTo(...P[0]);
+    for (let i = 1; i < P.length && r > 0; i++) { const f = Math.min(1, r / L[i - 1]); ctx.lineTo(lerp(P[i - 1][0], P[i][0], f), lerp(P[i - 1][1], P[i][1], f)); r -= L[i - 1]; }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// HOOK: same slouch, 3 quick cuts 上班 / 上课 / 玩游戏 -> stands up, hand on the lower back -> big ？ on the waist
+// beats: 0 上班久坐 1 上课久坐 2 休息玩游戏还是久坐 3 朋友们，现在站起来感受一下 4 还能感受到你的腰吗？
+function sceneHook(t) {
+  if (!inS(t, 'hook')) return;
+  const bs = B.hook, i = lastBeat(t, 'hook'), pz = 1 + impact(t) * .05;
+  if (t < bs[0] + .5) {   // series sting before the first word
+    const a = 1 - prog(t, bs[0] + .2, bs[0] + .5);
+    label('BREAKING', CX, 560, { size: 120, en: true, color: C.coral, ls: 10, alpha: a * eOut(prog(t, 0, .12)) });
+    label('科普 · ' + EP.ep, CX, 640, { size: 46, w: 800, color: C.white, ls: 8, alpha: a * eOut(prog(t, .08, .2)) });
+  }
+  if (i < 3) {
+    const c = Math.max(0, i), V = [[0, 1, false], [-20, 1.05, true], [25, .97, false]][c];
+    const pl = { x: SL.x + V[0], y: SL.y + (V[1] - 1) * -120, s: SL.s * V[1] * pz, flip: V[2] };
+    clip(CL('slouch'), t, pl, { glow: .3, alpha: lerp(.25, 1, eOut(prog(t, bs[0] + .35, bs[0] + .6))) });
+    const tags = [['上班', C.coralR], ['上课', C.tealR], ['玩游戏', C.yellowR]];
+    const tc = c === 0 ? bs[0] + .5 : bs[c];   // first tag waits for the series sting to clear
+    if (i >= 0) chip(tags[c][0], CX, 545, tags[c][1], tc, t, { size: 64, fill: .9 });
+    if (i >= 0) { const n = c + 1; label('久坐 ×' + n, 110, 700, { size: 40, w: 900, color: C.red, align: 'left', ls: 3, alpha: eOut(prog(t, tc, tc + .15)) }); }
+    return;
+  }
+  // stand up (source frame ~37 -> 105 by beat 4, then lean back, held from pose index 40)
+  const id = CL('standup'), fi = Math.min(40, 12 + Math.floor((t - bs[3]) * PM[id].fps));
+  clip(id, 0, { ...ST, s: ST.s * pz }, { frame: fi, glow: .3 });
+  if (i === 3) chip('站起来 · 感受一下', CX, 545, C.tealR, bs[3] + .05, t, { size: 52, fill: .9 });
+  if (i >= 4) {
+    const w = pt(ST, STP.waist), a = eOut(prog(t, bs[4], bs[4] + .2));
+    muscleSpot(w, C.redR, a, t, 60);
+    const k = eOutBack(prog(t, bs[4], bs[4] + .35));
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(w[0] + 175, w[1] - 70); ctx.scale(k, k); ctx.rotate(.12 * Math.sin(t * 6));
+    ctx.font = font(260, 900); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(6,7,8,.9)'; ctx.lineJoin = 'round';
+    ctx.strokeText('？', 0, 0); ctx.fillStyle = C.coral; ctx.shadowColor = C.coral; ctx.shadowBlur = 30; ctx.fillText('？', 0, 0); ctx.restore();
+    chip('腰呢？', CX, 545, C.redR, bs[4] + .1, t, { size: 60, fill: .9 });
+  }
+}
+// CAUSE: slouch side view, translucent overlays: 髋角 90° -> 髂腰肌 紧 (shortened) -> 臀大肌 灰 懒 -> 臀肌失忆 -> 梨状肌 紧
+// beats: 0 坐久了 1 髋关节一直弯成九十度 2 髋前面的髂腰肌 3 长期缩短 4 屁股后面的臀大肌被压着 5 几乎不用发力 6 就是常说的「臀肌失忆」 7 屁股深处的梨状肌 8 也越坐越紧
+function hipAngle(pl, a) {
+  if (a <= 0) return;
+  const h = pt(pl, SLP.hip), kn = pt(pl, SLP.knee), sh = pt(pl, SLP.shoulder);
+  const a0 = Math.atan2(kn[1] - h[1], kn[0] - h[0]), a1 = Math.atan2(sh[1] - h[1], sh[0] - h[0]);
+  ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = C.yellow; ctx.lineWidth = 6; ctx.shadowColor = C.yellow; ctx.shadowBlur = 14; ctx.setLineDash([14, 10]);
+  ctx.beginPath(); ctx.moveTo(...kn); ctx.lineTo(...h); ctx.lineTo(...sh); ctx.stroke(); ctx.setLineDash([]); ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.arc(h[0], h[1], 95, a0, a1, false); ctx.stroke(); ctx.restore();
+  const mid = (a0 + a1 + (a1 < a0 ? Math.PI * 2 : 0)) / 2;
+  tlabel('90°', h[0] + Math.cos(mid) * 160, h[1] + Math.sin(mid) * 160 + 20, C.yellow, a, { size: 64 });
+}
+function sceneCause(t) {
+  if (!inS(t, 'cause')) return;
+  const [s0] = S.cause, bs = B.cause, i = lastBeat(t, 'cause'), pz = 1 + impact(t) * .03;
+  sectionChip('WHY · 为什么', s0, t, C.redR);
+  const pl = { ...SL, s: SL.s * pz };
+  clip(CL('slouch'), t - s0, pl, { glow: .25, alpha: eOut(prog(t, s0, s0 + .2)) });
+  if (i >= 0 && i < 2) chip(i === 0 ? '坐久了' : '髋关节 · 一直弯着', CX, 545, C.yellowR, bs[i], t, { size: 52, fill: .9 });
+  if (i >= 1) hipAngle(pl, eOut(prog(t, bs[1], bs[1] + .3)) * (1 - eOut(prog(t, bs[4], bs[4] + .3))));
+  if (i >= 2) {   // iliopsoas: front of the hip, shortened
+    const a = eOut(prog(t, bs[2], bs[2] + .25)), p = pt(pl, SLP.flex);
+    muscleSpot(p, C.redR, a, t, 50); callout('髂腰肌', p, [225, 760], C.redR, a, { size: 52 });
+    if (i >= 3) { arrows([p[0] - 70, p[1] - 40], [p[0] + 50, p[1] + 30], true, C.redR, eOut(prog(t, bs[3], bs[3] + .2)), t); stamp('紧', 225, 870, C.redR, bs[3], t, { size: 60, rot: -.15 }); }
+  }
+  if (i >= 4) {   // gluteus maximus: pressed, grey, lazy
+    const a = eOut(prog(t, bs[4], bs[4] + .25)), p = pt(pl, SLP.glute);
+    muscleSpot(p, C.greyR, a, t, 58); callout('臀大肌', p, [855, 1150], C.greyR, a, { size: 52 });
+    if (i === 4) { const k = eOut(prog(t, bs[4] + .1, bs[4] + .4)); for (const dx of [-40, 0, 40]) arrowLine([p[0] + dx, p[1] - 120 + 8 * Math.sin(t * 6)], [p[0] + dx, p[1] - 50 + 8 * Math.sin(t * 6)], C.greyR, k * .9, 6); }
+    if (i >= 5) stamp('懒', 855, 1040, C.greyR, bs[5], t, { size: 60, rot: .12 });
+    if (i >= 6) { chip('臀肌失忆', CX, 545, C.greyR, bs[6], t, { size: 56, fill: .9 }); tlabel('Zzz', 880, 965 - 10 * Math.sin(t * 4), C.dim, eOut(prog(t, bs[6], bs[6] + .3)), { size: 44 }); }
+  }
+  if (i >= 7) {   // piriformis: deep in the buttock
+    const a = eOut(prog(t, bs[7], bs[7] + .25)), p = pt(pl, SLP.piri);
+    muscleSpot(p, C.coralR, a, t, 34); callout('梨状肌', p, [855, 640], C.coralR, a, { size: 52 });
+    if (i >= 8) stamp('紧', 855, 760, C.redR, bs[8], t, { size: 60, rot: .15 });
+  }
+  sideLabel('示意', 905, 1250, eOut(prog(t, bs[2], bs[2] + .2)));
+}
+// CHAIN: 前紧 后懒 -> 腰 加班中 (flashing red) -> 结果呢？ -> 腰·背·髋·臀 gold light chain -> 发力链 -> nodes go dark one by one
+// beats: 0 髋前面紧 1 屁股后面懒 2 腰只好替它们干活 3 结果呢？ 4 腰、背、髋、臀 5 这一整条发力链 6 你都使不上劲
+function sceneChain(t) {
+  if (!inS(t, 'chain')) return;
+  const [s0] = S.chain, bs = B.chain, i = lastBeat(t, 'chain'), pl = { ...SL, s: SL.s * (1 + impact(t) * .03) };
+  sectionChip('WHY · 发力链', s0, t, C.redR);
+  clip(CL('slouch'), t - s0 + 3, pl, { glow: .2, desat: i >= 4 ? .35 : 0 });
+  if (i < 3) {
+    const f = pt(pl, SLP.flex), g = pt(pl, SLP.glute), w = pt(pl, SLP.waist);
+    muscleSpot(f, C.redR, 1, t, 46); tlabel('紧', f[0] - 120, f[1] - 40, C.red, 1, { size: 72 });
+    if (i >= 1) { muscleSpot(g, C.greyR, eOut(prog(t, bs[1], bs[1] + .2)), t, 54); tlabel('懒', g[0] + 130, g[1] + 70, C.grey, eOut(prog(t, bs[1], bs[1] + .2)), { size: 72 }); }
+    if (i >= 2) {
+      const fl = .55 + .45 * Math.sin(t * 18);
+      muscleSpot(w, C.redR, fl * eOut(prog(t, bs[2], bs[2] + .15)), t, 72);
+      chip('加班中', 830, w[1] - 140, C.redR, bs[2], t, { size: 50, fill: .9 });
+      for (let k = 0; k < 3; k++) { const ph = (t * 1.6 + k / 3) % 1; ctx.save(); ctx.globalAlpha = 1 - ph; ctx.fillStyle = C.teal; ctx.beginPath(); ctx.ellipse(w[0] + 60 + k * 26, w[1] - 60 + ph * 90, 7, 11, 0, 0, 7); ctx.fill(); ctx.restore(); }
+    }
+    return;
+  }
+  if (i === 3) chip('结果呢？', CX, 545, C.yellowR, bs[3], t, { size: 60, fill: .9 });
+  // light chain: 背 -> 腰 -> 髋 -> 臀 (lit in the spoken order 腰 背 髋 臀 from beat 4, dark one by one from beat 6)
+  const N = [['腰', SLP.waist, 0], ['背', SLP.back, 1], ['髋', SLP.hip, 2], ['臀', SLP.glute, 3]].map(([n, p, k]) => ({ n, p: pt(pl, p), k }));
+  const path = [N[1], N[0], N[3], N[2]];
+  const litAt = k => bs[4] + k * .38, offAt = k => bs[6] + .05 + k * .2;
+  const on = k => i >= 4 ? eOut(prog(t, litAt(k), litAt(k) + .2)) * (1 - eOut(prog(t, offAt(k), offAt(k) + .12))) : 0;
+  if (i >= 4) {
+    ctx.save(); ctx.lineCap = 'round';
+    for (let j = 1; j < path.length; j++) {
+      const A = path[j - 1], Bn = path[j], k = Math.min(on(A.k), on(Bn.k));
+      ctx.strokeStyle = rgba(C.greyR, .45); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(...A.p); ctx.lineTo(...Bn.p); ctx.stroke();
+      if (k > 0) { ctx.globalAlpha = k; ctx.strokeStyle = C.yellow; ctx.shadowColor = C.yellow; ctx.shadowBlur = 26; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(...A.p); ctx.lineTo(...Bn.p); ctx.stroke(); ctx.globalAlpha = 1; ctx.shadowBlur = 0; }
+    }
+    ctx.restore();
+    const LX = 860, LY = [800, 880, 960, 1040];
+    N.forEach((nd, j) => {
+      const k = on(nd.k), seen = t >= litAt(nd.k) - .02;
+      if (!seen) return;
+      ctx.save(); ctx.fillStyle = k > .05 ? C.yellow : '#3a3d44'; ctx.shadowColor = C.yellow; ctx.shadowBlur = 30 * k; ctx.beginPath(); ctx.arc(nd.p[0], nd.p[1], 13 + 6 * k, 0, 7); ctx.fill(); ctx.restore();
+      ctx.save(); ctx.strokeStyle = k > .05 ? rgba(C.yellowR, .6) : 'rgba(142,148,158,.35)'; ctx.lineWidth = 2; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(...nd.p); ctx.lineTo(LX - 40, LY[j] - 16); ctx.stroke(); ctx.restore();
+      tlabel(nd.n, LX, LY[j], k > .05 ? C.yellow : C.grey, 1, { size: 54 });
+    });
+    if (i === 5) chip('发力链', CX, 545, C.yellowR, bs[5], t, { size: 60, fill: .9 });
+    if (i >= 6) stamp('使不上劲', CX, 530, C.greyR, bs[6] + .4, t, { size: 60, rot: -.08 });
+  }
+}
+// JOKE (serious): 腰酸背痛 -> 这辈子都别想练出 -> 鲤鱼打挺 / 后空翻 (text cards) / 托马斯 (EP.01 V5) / Air Flare (Pose-Hub breaking-airflare), each stamped 练不了;
+// small slouch in the corner collects ？ -> ？？？
+// beats: 0 不光是腰酸背痛 1 你这辈子都别想练出 2 鲤鱼打挺 3 后空翻 4 托马斯 5 Air Flare
+const JX = 470, JY = 800;
+function jokeCard(zh, en, t0, t) {
+  const a = eOut(prog(t, t0, t0 + .12)), k = lerp(1.12, 1, eOut(prog(t, t0, t0 + .2)));
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(JX, JY); ctx.scale(k, k);
+  ctx.fillStyle = 'rgba(16,18,22,0.92)'; ctx.strokeStyle = 'rgba(246,243,238,0.35)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(-350, -210, 700, 420, 26); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = C.coral; ctx.fillRect(-350, -150, 10, 110);
+  ctx.textAlign = 'center'; ctx.font = font(130, 900); ctx.letterSpacing = '6px'; ctx.fillStyle = C.white; ctx.fillText(zh, 0, -10);
+  ctx.font = fontEN(58); ctx.letterSpacing = '6px'; ctx.fillStyle = C.dim; ctx.fillText(en, 0, 95); ctx.restore();
+}
+function sceneJoke(t) {
+  if (!inS(t, 'joke')) return;
+  const [s0, s1] = S.joke, bs = B.joke, i = lastBeat(t, 'joke');
+  if (i <= 0) {
+    clip(CL('slouch'), t - s0, SL, { glow: .2, desat: .3 });
+    const a = eOut(prog(t, bs[0], bs[0] + .2));
+    muscleSpot(pt(SL, SLP.waist), C.redR, a, t, 60); muscleSpot(pt(SL, SLP.back), C.redR, a * .8, t, 54);
+    chip('腰酸背痛', CX, 545, C.redR, bs[0] + .05, t, { size: 60, fill: .9 });
+    return;
+  }
+  if (i === 1) {
+    label('这辈子', CX, 700, { size: 70, w: 800, color: C.dim, ls: 10, alpha: eOut(prog(t, bs[1], bs[1] + .15)) });
+    slam('都别想练出', CX, 900, bs[1] + .1, t, { size: 140, color: C.white, glow: 10 });
+    label('↓', CX, 1080, { size: 90, w: 900, color: C.coral, alpha: eOut(prog(t, bs[1] + .5, bs[1] + .7)) });
+    return;
+  }
+  const t0 = bs[i];
+  if (i === 2) jokeCard('鲤鱼打挺', 'KIP-UP', t0, t);
+  else if (i === 3) jokeCard('后空翻', 'BACKFLIP', t0, t);
+  else if (i === 4) {
+    clip(CL('thomas'), (t - t0) * .8 + .3, { x: JX + 30, y: JY + 40, s: 860 }, { fx: .56, fy: .45, glow: .45, alpha: eOut(prog(t, t0, t0 + .1)) });
+    label('THOMAS FLARE', JX, 560, { size: 56, en: true, color: C.white, ls: 6, alpha: eOut(prog(t, t0, t0 + .12)) });
+  } else {
+    clip(CL('airflare'), t - t0, { x: JX, y: JY + 45, s: 640 }, { glow: .4, alpha: eOut(prog(t, t0, t0 + .1)) });
+    label('AIR FLARE', JX, 560, { size: 56, en: true, color: C.white, ls: 6, alpha: eOut(prog(t, t0, t0 + .12)) });
+  }
+  const card = i <= 3;
+  stamp('练不了', card ? JX + 110 : JX - 20, card ? JY + 165 : JY + 90, C.redR, t0 + .22, t, { size: 66, rot: -.22, icon: 'x' });
+  // the slouched viewer in the corner, one more ？ per stamp
+  const sp = { x: 830, y: 1125, s: 300 };
+  clip(CL('slouch'), t - s0, sp, { glow: .15, alpha: eOut(prog(t, bs[2], bs[2] + .15)) });
+  const q = Math.min(3, (t >= bs[2] + .25) + (t >= bs[3] + .25) + (t >= bs[4] + .25));
+  if (q > 0) tlabel('？'.repeat(q), 850, 980, C.yellow, 1, { size: 76 + (q === 3 ? 8 * Math.sin(t * 20) : 0) });
+}
+// SELL: roadside sale. 走过路过 不要错过 (megaphone) -> 今天给大家带来 (price tag ¥999) -> 王牌动作 (explosion sticker) -> 坐姿四字拉伸 (¥999 struck, 0 元 stamp)
+// beats: 0 走过路过，不要错过！ 1 今天给大家带来 2 久坐拉伸的王牌动作 3 坐姿四字拉伸！
+function sceneSell(t) {
+  if (!inS(t, 'sell')) return;
+  const [s0] = S.sell, bs = B.sell, i = lastBeat(t, 'sell');
+  rays(t, eOut(prog(t, s0, s0 + .2)));
+  if (i <= 0) {
+    megaphone(200, 600, 1.0, t, eOut(prog(t, s0, s0 + .15)));
+    slam('走过路过', CX + 60, 830, bs[0], t, { size: 150, color: C.yellow, glow: 16 });
+    slam('不要错过！', CX, 1020, bs[0] + .7, t, { size: 140, color: C.white, glow: 8 });
+    return;
+  }
+  if (i === 1) {
+    chip('今日特价', CX, 600, C.redR, bs[1], t, { size: 56, fill: .9 });
+    priceTag(CX, 860, 1.5, bs[1] + .15, t, 1e9, 1e9, -.06);
+    return;
+  }
+  burst('王牌\n动作', CX, 730, 210, bs[2], t, { size: 88, rot: -.1 });
+  if (i >= 2 && i < 3) label('久坐拉伸', CX, 1010, { size: 64, w: 900, color: C.white, ls: 8, alpha: eOut(prog(t, bs[2] + .1, bs[2] + .3)) });
+  priceTag(300, 1150, .8, bs[2] + .1, t, bs[3] + .3, bs[3] + .6, .08);
+  if (i >= 3) slam('坐姿四字拉伸', CX, 1015, bs[3], t, { size: 112, color: C.white, glow: 14 });
+}
+// PITCH: fig4 on the chair, three 不用 rows ticked one by one -> 一把椅子 · 30 秒 -> 超简单 sticker
+// beats: 0 不用垫子 1 不用换衣服 2 不用离开工位 3 一把椅子，三十秒 4 就这么简单！
+const PF = { x: 610, y: 960, s: 700 };
+function scenePitch(t) {
+  if (!inS(t, 'pitch')) return;
+  const [s0] = S.pitch, bs = B.pitch, i = lastBeat(t, 'pitch');
+  rays(t, .55);
+  clip(CL('fig4'), t - s0, { ...PF, s: PF.s * (1 + impact(t) * .03) }, { glow: .35, alpha: eOut(prog(t, s0, s0 + .15)) });
+  ['不用垫子', '不用换衣服', '不用离开工位'].forEach((s, k) => {
+    if (i < k) return;
+    const y = 500 + k * 84, a = eOut(prog(t, bs[k], bs[k] + .15));
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(6,7,8,0.72)'; ctx.strokeStyle = rgba(C.greenR, .7); ctx.lineWidth = 3;
+    ctx.font = font(46, 900); ctx.letterSpacing = '3px'; const w = ctx.measureText(s).width + 110;
+    ctx.beginPath(); ctx.roundRect(90, y - 50, w, 70, 14); ctx.fill(); ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.globalAlpha = a; checkMark(128, y - 15, 20, C.green, eOut(prog(t, bs[k] + .1, bs[k] + .3)), 9); ctx.restore();
+    label(s, 168, y + 2, { size: 46, w: 900, color: C.white, align: 'left', ls: 3, alpha: a });
+  });
+  if (i >= 3) {
+    const a = eOut(prog(t, bs[3], bs[3] + .2));
+    chip('一把椅子', 220, 1160, C.yellowR, bs[3], t, { size: 44, fill: .9 });
+    ctx.save(); ctx.globalAlpha = a; ctx.font = fontEN(170); ctx.textAlign = 'right'; ctx.fillStyle = C.yellow; ctx.shadowColor = C.yellow; ctx.shadowBlur = 24; ctx.fillText('30', 860, 700); ctx.restore();
+    label('秒', 870, 690, { size: 64, w: 900, color: C.yellow, align: 'left', alpha: a });
+  }
+  if (i >= 4) burst('超简单', 225, 905, 115, bs[4], t, { size: 46, rot: -.15 });
+}
+// DEMO: 看好了 -> 前半段 (seat) -> 右脚踝 → 左膝 -> glowing 4 along the legs -> 膝盖自然下落 -> 背挺直 -> 胸口 → 小腿 -> 屁股外侧 紧 -> ✓
+// beats: 0 看好了 1 坐在椅子前半段 2 右脚踝搭在左膝上 3 摆成一个四字 4 膝盖自然往下落 5 背挺直 6 胸口往小腿慢慢靠 7 屁股外侧一紧 8 对，就是这个感觉
+function fourPath(pl) { const F = FGP.four, a = pt(pl, F.a), b = pt(pl, F.b), c = pt(pl, F.c), d = pt(pl, F.d); return { diag: [a, b, c], stem: [a, d] }; }
+function drawFour(pl, k, a) {
+  if (a <= 0 || k <= 0) return;
+  const P = fourPath(pl); ctx.save(); ctx.globalAlpha *= a;
+  polyGlow(P.diag, clamp(k / .7), C.yellow, 14); polyGlow(P.stem, clamp((k - .55) / .45), C.yellow, 14); ctx.restore();
+}
+function sceneDemo(t) {
+  if (!inS(t, 'demo')) return;
+  const [s0] = S.demo, bs = B.demo, i = lastBeat(t, 'demo'), pl = { ...FG, s: FG.s * (1 + impact(t) * .03) };
+  sectionChip('王牌动作 · ' + EP.section, s0, t, C.yellowR);
+  clip(CL('fig4'), t - s0, pl, { glow: .4, alpha: eOut(prog(t, s0, s0 + .15)) });
+  const on = k => i === k ? eOut(prog(t, bs[k], bs[k] + .2)) : 0;
+  if (i === 0) chip('看好了！', CX, 545, C.yellowR, bs[0], t, { size: 60, fill: .9 });
+  if (on(1)) { const p = pt(pl, FGP.seat); callout('前半段', p, [855, 1150], C.yellowR, on(1), { size: 50 }); arrowLine([p[0] - 150, p[1] + 10], [p[0] + 20, p[1] - 5], C.yellowR, on(1), 7); }
+  if (on(2)) {
+    const an = pt(pl, FGP.ankle), kn = pt(pl, FGP.sknee);
+    callout('右脚踝', an, [870, 780], C.tealR, on(2), { size: 46 }); callout('左膝', kn, [870, 1060], C.coralR, eOut(prog(t, bs[2] + .5, bs[2] + .7)), { size: 46 });
+  }
+  // glowing 4: drawn on beat 3, stays dim through beat 4
+  const fk = eOut(prog(t, bs[3] + .05, bs[3] + .8)), fa = i < 3 ? 0 : i === 3 ? 1 : 1 - eOut(prog(t, bs[4], bs[4] + .8)) * .75;
+  if (i >= 3 && i <= 4) drawFour(pl, fk, fa);
+  if (i === 3) { const k = eOutBack(prog(t, bs[3] + .7, bs[3] + 1)); if (k > 0) { ctx.save(); ctx.globalAlpha = clamp(k); ctx.translate(200, 820); ctx.scale(k, k); ctx.font = fontEN(220); ctx.textAlign = 'center'; ctx.fillStyle = C.yellow; ctx.shadowColor = C.yellow; ctx.shadowBlur = 40; ctx.fillText('4', 0, 0); ctx.restore(); } }
+  if (on(4)) { const p = pt(pl, FGP.xknee); const bob = 10 * Math.sin(t * 6); arrowLine([p[0], p[1] - 10 + bob], [p[0], p[1] + 90 + bob], C.tealR, on(4), 9); tlabel('自然下落', 200, 1110, C.teal, on(4), { size: 50 }); }
+  if (on(5)) { const a = on(5), n = pt(pl, FGP.neck), pv = pt(pl, FGP.pelvis); ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = C.green; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.shadowColor = C.green; ctx.shadowBlur = 18; ctx.beginPath(); ctx.moveTo(n[0], n[1] - 20); ctx.lineTo(pv[0], pv[1] + 10); ctx.stroke(); ctx.restore(); tlabel('背挺直', 190, 760, C.green, a, { size: 56 }); ctx.save(); ctx.globalAlpha = a; checkMark(190, 820, 26, C.green, eOut(prog(t, bs[5] + .15, bs[5] + .4)), 9); ctx.restore(); }
+  if (on(6)) { const c = pt(pl, FGP.chest), s = pt(pl, [.60, .50]); const k = eOut(prog(t, bs[6] + .1, bs[6] + .6)); arrowLine(c, [lerp(c[0], s[0], .3 + .7 * k), lerp(c[1], s[1], .3 + .7 * k)], C.yellowR, on(6), 9); tlabel('胸口 → 小腿', 860, 700, C.yellow, on(6), { size: 48 }); }
+  if (i >= 7) { const a = eOut(prog(t, bs[7], bs[7] + .2)), p = pt(pl, FGP.glute); muscleSpot(p, C.coralR, a, t, 56); callout('屁股外侧', p, [190, 880], C.coralR, a, { size: 50 }); stamp('紧', 190, 1000, C.redR, bs[7] + .3, t, { size: 56, rot: -.15 }); }
+  if (i >= 8) chip('✓ 就是这个感觉', CX, 545, C.greenR, bs[8], t, { size: 54, fill: .9 });
+  sideLabel('示意', 905, 1250, i >= 1 ? 1 : 0);
+}
+// WRONG: split — left 弓背往下趴 (curved red spine, 不算 stamp, pulls the 腰 not the 屁股, head down ✗) / right 挺背 (straight green spine, chest forward, 正品 stamp)
+// beats: 0 但是注意了朋友们 1 弓着背往下趴 2 那可不算 3 背一弯，拉到的是腰 4 不是屁股 5 是胸口往前 6 不是头往下
+// PLACEHOLDER: both sides are o-seated-fig4 until the hark-sk seated fig4 wrong/right side pair lands (README top). The spine lines are overlays.
+const WL = { x: 285, y: 975, s: 560 }, WR = { x: 795, y: 975, s: 560 };
+// r4 fig4 pair (side, faces right; 10 fps pose frames): rest 0-6, lean 6-15, hold 15-35, back 35-44. Points read at the hold (keypoints src f75 /720).
+const WPL = { neck: [.63, .30], pelvis: [.44, .53], bow: [.47, .24], head: [.71, .30], waist: [.43, .45], glute: [.40, .56] };
+const WPR = { neck: [.58, .27], pelvis: [.44, .53], chest: [.60, .36] };
+const WP = WPL;
+const leanF = (t, t0) => Math.round(6 + clamp((t - t0) / .9) * 24);   // upright (6) -> lean -> hold (30)
+function sceneWrong(t) {
+  if (!inS(t, 'wrong')) return;
+  const [s0] = S.wrong, bs = B.wrong, i = lastBeat(t, 'wrong'), pz = 1 + impact(t) * .03;
+  sectionChip('注意 · 别做错', s0, t, C.redR);
+  if (i <= 0) {
+    clip(CL('fig4'), t - s0, FG, { glow: .3 });
+    const k = eOutBack(prog(t, bs[0], bs[0] + .3));
+    if (k > 0) { ctx.save(); ctx.globalAlpha = clamp(k); ctx.translate(CX, 560); ctx.scale(k, k); ctx.font = font(120, 900); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.yellow; ctx.shadowColor = C.yellow; ctx.shadowBlur = 30; ctx.fillText('⚠ 注意', 0, 0); ctx.restore(); }
+    return;
+  }
+  const L = { ...WL, s: WL.s * pz }, R = { ...WR, s: WR.s * pz };
+  const ka = eOut(prog(t, bs[1], bs[1] + .3));
+  clip(CL('wrong'), 0, L, { glow: .2, desat: .35, alpha: ka, frame: leanF(t, bs[1]) });
+  clip(CL('right'), 0, R, { frame: i >= 5 ? leanF(t, bs[5]) : 6, glow: .3, alpha: i >= 5 ? eOut(prog(t, bs[5], bs[5] + .25)) : .35 * ka, desat: i >= 5 ? 0 : .6 });
+  ctx.save(); ctx.globalAlpha = ka * .5; ctx.strokeStyle = C.white; ctx.lineWidth = 2; ctx.setLineDash([10, 10]); ctx.beginPath(); ctx.moveTo(540, 640); ctx.lineTo(540, 1230); ctx.stroke(); ctx.restore();
+  // left: curved spine
+  { const n = pt(L, WP.neck), p = pt(L, WP.pelvis), c = pt(L, WP.bow), k = eOut(prog(t, bs[1] + .8, bs[1] + 1.2));
+    ctx.save(); ctx.globalAlpha = k; ctx.strokeStyle = C.red; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.shadowColor = C.red; ctx.shadowBlur = 18;
+    ctx.beginPath(); ctx.moveTo(...n); ctx.quadraticCurveTo(...c, ...p); ctx.stroke(); ctx.restore();
+    tlabel('弓背', 150, 850, C.red, k, { size: 48 }); }
+  if (i >= 2) stamp('不算', WL.x, 640, C.redR, bs[2], t, { size: 64, rot: -.2, icon: 'x' });
+  if (i >= 3) { const w = pt(L, WP.waist), a = eOut(prog(t, bs[3], bs[3] + .2)); muscleSpot(w, C.redR, a, t, 44); tlabel('拉到：腰', L.x, 1225, C.red, a, { size: 42 }); }
+  if (i >= 4) { const g = pt(L, WP.glute), a = eOut(prog(t, bs[4], bs[4] + .2)); ctx.save(); ctx.globalAlpha = a; xMark(g[0] - 30, g[1], 22, C.red, 8); ctx.restore(); tlabel('屁股', g[0] - 90, g[1] + 12, C.grey, a, { size: 36, align: 'right' }); }
+  if (i >= 5) {   // right: straight spine, chest forward
+    const n = pt(R, WPR.neck), p = pt(R, WPR.pelvis), c = pt(R, WPR.chest), a = eOut(prog(t, bs[5] + .7, bs[5] + 1));
+    ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = C.green; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.shadowColor = C.green; ctx.shadowBlur = 18; ctx.beginPath(); ctx.moveTo(...n); ctx.lineTo(...p); ctx.stroke(); ctx.restore();
+    arrowLine([c[0] + 10, c[1]], [c[0] + 110, c[1] + 50], C.greenR, a, 8);
+    tlabel('胸口往前', R.x, 1225, C.green, a, { size: 42 });
+    stamp('正品', WR.x, 640, C.greenR, bs[5] + .25, t, { size: 64, rot: .16, icon: 'check' });
+  }
+  if (i >= 6) { const h = pt(L, WP.head), a = eOut(prog(t, bs[6], bs[6] + .2)), bob = 8 * Math.sin(t * 7); arrowLine([h[0] + 70, h[1] - 30 + bob], [h[0] + 70, h[1] + 60 + bob], C.redR, a, 7); tlabel('头往下', h[0] + 70, h[1] - 50, C.red, a, { size: 38 }); ctx.save(); ctx.globalAlpha = a; xMark(h[0] + 150, h[1] - 64, 16, C.red, 7); ctx.restore(); }
+  if (EP.clips.wrongPlaceholder) label('占位素材 · 待换 坐姿四字 弓背/挺背', CX, 1262, { size: 24, w: 700, color: C.yellow, ls: 1 });
+}
+// BOGO: 买一送一 sticker -> 左边 ✓ -> mirror flip -> 右边 再来一遍
+// beats: 0 买一送一！ 1 左边做完 2 右边再来一遍！
+function sceneBogo(t) {
+  if (!inS(t, 'bogo')) return;
+  const [s0] = S.bogo, bs = B.bogo, i = lastBeat(t, 'bogo');
+  rays(t, .8);
+  const fl = i >= 2 ? Math.cos(Math.PI * eOut(prog(t, bs[2], bs[2] + .35))) : 1;
+  ctx.save(); ctx.translate(FG.x, 0); ctx.scale(fl, 1); ctx.translate(-FG.x, 0);
+  clip(CL('fig4'), t - s0, { ...FG, s: FG.s * (1 + impact(t) * .03) }, { glow: .4 }); ctx.restore();
+  burst('买一\n送一', 800, 650, 150, bs[0], t, { size: 64, rot: .14 });
+  if (i >= 1) { chip('左边 ✓', 230, 560, C.greenR, bs[1], t, { size: 50, fill: .9 }); }
+  if (i >= 2) chip('右边 · 再来一遍', 290, 1160, C.yellowR, bs[2] + .3, t, { size: 46, fill: .9 });
+}
+// DOSE: 30s ring (每边) -> 每坐 1 小时 · 1 组 -> 膝盖不舒服？ -> 脚踝往外挪 -> 先别往前靠
+// beats: 0 每边停三十秒 1 坐满一小时就来一组 2 膝盖不舒服 3 脚踝往外挪一点 4 或者先别往前靠
+function sceneDose(t) {
+  if (!inS(t, 'dose')) return;
+  const [s0, s1] = S.dose, bs = B.dose, i = lastBeat(t, 'dose'), pl = { ...FG, s: FG.s * (1 + impact(t) * .03) };
+  sectionChip('怎么用 · ' + EP.section, s0, t, C.tealR);
+  clip(CL('fig4'), t - s0, pl, { glow: .35 });
+  const ra = eOut(prog(t, bs[0], bs[0] + .25)), rk = ease(prog(t, bs[0], s1 - .1));
+  ring(165, 600, 66, 1 - rk, C.tealR, ra, 9);
+  ctx.save(); ctx.globalAlpha = ra; ctx.font = fontEN(52); ctx.fillStyle = C.white; ctx.textAlign = 'center'; ctx.fillText('30s', 165, 620);
+  ctx.font = font(30, 800); ctx.fillStyle = C.teal; ctx.textAlign = 'left'; ctx.fillText('每边', 250, 612); ctx.restore();
+  if (i === 1) chip('每坐 1 小时 · 1 组', 620, 600, C.yellowR, bs[1], t, { size: 48, fill: .9 });
+  if (i >= 2) { const p = pt(pl, FGP.xknee), a = eOut(prog(t, bs[2], bs[2] + .2)); muscleSpot(p, C.yellowR, a, t, 46); callout('膝盖不舒服？', p, [230, 1150], C.yellowR, a, { size: 46 }); }
+  if (i === 3) { const p = pt(pl, FGP.ankle), k = eOut(prog(t, bs[3], bs[3] + .4)); arrowLine([p[0] + 30, p[1] - 70], [p[0] + 30 + 140 * k, p[1] - 80], C.tealR, eOut(prog(t, bs[3], bs[3] + .15)), 9); tlabel('脚踝往外挪', 820, 760, C.teal, eOut(prog(t, bs[3], bs[3] + .2)), { size: 48 }); }
+  if (i >= 4) { const c = pt(pl, FGP.chest); arrowLine([c[0] + 20, c[1] + 30], [c[0] - 80, c[1] - 30], C.greyR, eOut(prog(t, bs[4], bs[4] + .2)), 8); chip('先别往前靠', 770, 700, C.greyR, bs[4], t, { size: 46, fill: .9 }); }
+}
+// OUTRO: 免费送 big stamp + yawn -> 收藏 star -> 坐久了？ -> 跟着做 ▶
+// beats: 0 王牌动作，免费送你！ 1 赶紧收藏 2 下次坐久了 3 直接跟着做！
+function sceneOutro(t) {
+  if (!inS(t, 'outro')) return;
+  const [s0] = S.outro, bs = B.outro, i = lastBeat(t, 'outro');
+  rays(t, .8);
+  clip(CL('yawn'), t - s0, { x: 560, y: 990, s: 620 * (1 + impact(t) * .03) }, { glow: .4, alpha: eOut(prog(t, s0, s0 + .15)) });
+  stamp('免费送', 285, 665, C.redR, bs[0] + .3, t, { size: 72, rot: -.14, round: true });
+  if (i >= 1) { const k = eOutBack(prog(t, bs[1], bs[1] + .35)); starIcon(830, 820, 70, C.yellow, k); tlabel('收藏', 830, 940, C.yellow, clamp(k), { size: 52 }); }
+  if (i >= 2) chip('坐久了？', 220, 1000, C.greyR, bs[2], t, { size: 46, fill: .9 });
+  if (i >= 3) chip('跟着做 ▶', 220, 1110, C.greenR, bs[3], t, { size: 50, fill: .9 });
+}
+
+function guides() {
+  ctx.save(); ctx.fillStyle = 'rgba(255,0,0,0.18)';
+  ctx.fillRect(0, 0, W, SAFE.top); ctx.fillRect(0, H - SAFE.bottom, W, SAFE.bottom); ctx.fillRect(W - SAFE.right, 0, SAFE.right, H); ctx.restore();
+}
+function renderAt(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  background(t);
+  const im = impact(t);
+  ctx.save();
+  if (im > 0) { const a = im * 18; ctx.translate((hash(Math.floor(t * 60)) - .5) * a, (hash(Math.floor(t * 60) + 7) - .5) * a); }
+  sceneHook(t); sceneCause(t); sceneChain(t); sceneJoke(t); sceneSell(t); scenePitch(t); sceneDemo(t); sceneWrong(t); sceneBogo(t); sceneDose(t);
+  for (const k of Object.keys(EP.exercises)) sceneExercise(t, k);
+  sceneOutro(t); sceneTag(t);
+  captions(t);
+  ctx.restore();
+  header(t, t < S.tag[0] ? 1 : 1 - prog(t, S.tag[0], S.tag[0] + .25));
+  finish(t);
+  const fo = prog(t, DURATION - .3, DURATION);
+  if (fo > 0) { ctx.fillStyle = `rgba(0,0,0,${fo})`; ctx.fillRect(0, 0, W, H); }
+  if (qs.get('guides') === '1') guides();
+}
+window.renderAt = renderAt;
+window.frameJPEG = (t, q = 0.92) => { renderAt(t); return cv.toDataURL('image/jpeg', q); };
+window.READY = loadAll().then(() => { buildImpacts(); renderAt(parseFloat(qs.get('t') || '0')); return true; });
+</script></body></html>

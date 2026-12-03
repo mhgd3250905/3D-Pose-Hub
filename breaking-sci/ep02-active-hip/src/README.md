@@ -1,0 +1,108 @@
+> **EP.02 v3 (2026-12-01 11:15 CST)** — `../out/breaking-sci-ep02-active-hip-zh-1080x1920-v3.mp4` (86.93 s, 2608 f, 1080×1920 30 fps, x264 medium crf 18,
+> −14.2 LUFS, 68.3 MB, tag 2.88 s). Passive clip = **5E** (media/ep02-new/5E.mp4; prep box [0.0672, 0.2531, 0.9297, 0.7422], same footprint as 5A), so the v2 5A spots are back:
+> sceneBridge beat 4-5 drawImg(540, 960, 860); sceneMyth M0X/M0Y/M0S 540/930/900, arrows x 400/540/680 y 650→760 (bob 14), chip 体重 + 地面 y 1215 size 46;
+> split MLY/MLS 960/480; sceneTurn beat 0-1 drawImg(540, 980, 820). Figure on screen ≈ y 708–1148 (full) / 841–1076 (split). 5D kept on disk (CLIPS) but unused.
+> Checks: `../out/check/contact-sheet-ep02-v3.jpg` (keyframes), `../out/check/ep02-v3-frames.jpg` (6 frames from the mp4). v3 audio/voice/timeline unchanged.
+
+> **EP.02 v3 — PAUSED before final render (2026-12-01 10:50 CST)**: 开哥 rejected 5D; a new passive clip **5E** (hands on the floor in front, legs wide to the sides, hips sinking but not reaching the floor) is coming.
+> Done: study removed (lines/zh.json 10 lines, voice files renumbered 04-turn … 09-tag, episode.json `study` dropped, sceneStudy deleted); myth 趴在地上→撑在地上, re-voiced myth only (voice_some.py + tighten 0.26, all other wavs byte-identical to v2);
+> timeline 86.933 s (2608 f); font re-subset; audio mixed (out/mix-zh.wav −14.1 LUFS; v2 mix kept as mix-zh-v2.wav). make.sh NAME → …-v3. 5D is wired in as a placeholder (prep_assets CLIPS/NEW, episode.json clips.passive = "5D").
+> v2 backups: *-v2.* (episode, index, lines, tl, timeline, make, prep_assets), voice/zh-v2, voice/zh-raw-v2.
+> **To switch to 5E**: (1) drop media/ep02-new/5E.mp4 (720×1440 RGB-over-alpha, 30 fps); (2) prep_assets.py: add '5E' to CLIPS and NEW, run it via heavy (prints the 5E box);
+> (3) episode.json clips.passive = "5E"; (4) index.html, re-frame the passive clip at these spots (5D values now → v2 5A values are the likely start, since 5E is wide like 5A):
+> sceneBridge beat 4-5 drawImg(…540, 1010, 600) [v2: 960, 860]; sceneMyth `M0X/M0Y/M0S` = 540/1050/540 [v2: 540/930/900], press arrows x [450,540,630] y 720→800 + chip '体重 + 地面' y 645
+> [v2: x 400/540/680 y 650→760, chip y 1215] — aim the arrows at 5E's hips; split `MLY/MLS` = 975/460 [v2: MY 960 / MS 480]; sceneTurn beat 0-1 drawImg(…540, 960, 720) [v2: 980, 820].
+> Keep the figure between ~y 600 and ~1270 (caption band starts ~1272). (5) No voice/timeline/font/audio re-run needed. Then keyframes → sheet.py out/check/contact-sheet-ep02-v3.jpg, frames 0–2608 in 450-frame chunks, video parts, mux.
+
+> **EP.02 v2 (2026-12-01 CST)** — `../out/breaking-sci-ep02-active-hip-zh-1080x1920-v2.mp4` (99.47 s, 2984 f, 1080×1920 30 fps, x264 medium crf 18,
+> −14.2 LUFS / −1.6 dBFS peak, 76.2 MB). Checks: `../out/check/contact-sheet-ep02-v2.jpg`, `../out/check/final-ep02-v2-strip.jpg`.
+> Copy = ../script-v6.1-lines.md (lines/zh.json), voice unchanged (tighten 0.26). timeline.py: LEAD hook .4 / ex1 .5 / tag .05, default .08; TAIL cause .2, ex* .25, outro .2, tag .12, default .15.
+> Clips: 5A / 5B from ../media/ep02-new (prep_assets NEW set), t-supine-straddle-open-close, s-frog, t-seated-straddle-lifts. episode.json: title 天天开胯，托马斯腿还是打不开？,
+> section 练主动柔韧性, ex2 = 5B (scale .86, dy 55; sceneExercise reads ex.scale / ex.dy). EPISODE block rewritten (hook/bridge/myth split/cause 3 beats/study/turn). v1 backups: *-v1.*.
+
+> **EP.02 active-hip v1 (2026-12-01 CST)** — copied from ../../flare-hip/src (EP.01 untouched). Output `../out/breaking-sci-ep02-active-hip-zh-1080x1920-v1.mp4`
+> (84.37 s, 2531 f, 1080×1920 30 fps, −14.1 LUFS / −1.8 dBTP, 66.4 MB, x264 preset fast). Checks: `../out/check/contact-sheet-ep02.jpg`, `../out/check/final-ep02-strip.jpg`.
+> Copy = ../script-v1-lines.md word for word (lines/zh.json, keys hook bridge myth cause study turn ex1 ex2 ex3 outro tag). Voice/tighten unchanged (YunjianNeural +6% −2Hz, tag +22%, cap 0.26).
+> Clips (Pose-Hub r2-v40 pack, ../media + ../list.txt, sha256 checked): t-standing-straddle-hands-floor r2-v27 + n-half-split r2-v40 (被动), t-supine-straddle-open-close r2-v24 (主动),
+> s-frog r2-v23, n-straddle-fold r2-v40, t-seated-straddle-lifts r2-v25 (played at 0.5×). V5 thomas loop + thomas-tuck slot (hook). sit-* slots removed.
+> EPISODE block rewritten: sceneHook / Bridge / Myth / Cause (V5 frame 60 + bars) / Study (info card, Wyon 等, 2013) / Turn / Outro. Template: counter STEP n/3, per-exercise tip/tipBeat/speed, CJK dose word.
+> Default NAME / frames dir in make.sh now ep02 (/tmp/ep2-frames).
+
+> **v3.1 rendered (2026-11-30 23:30 CST)**: `../out/breaking-sci-ep01-flare-hip-zh-1080x1920-v3.1.mp4` (79.37 s, 2381 f, 1080×1920 30 fps,
+> −14.3 LUFS / −1.8 dBTP, 61.6 MB). v3 mp4 kept. Checks: `../out/check/contact-sheet-v31.jpg`, `../out/check/final-v31-strip.jpg`.
+> Narration = script-v3.1-lines.md: only hook + effect changed (audience = can't find the waist yet / 塌腰缩腰). Re-voiced just those two with
+> `voice_some.py zh hook effect` (writes voice/zh-raw/, then tighten.py zh 0.26; other wavs byte-identical to v3).
+> Hook beats: 0 练托马斯总找不到腰 (chip 找不到腰？) 1 使不上劲 2 转起来费劲 (V5 loop slowed .55→.32 + desat .3) 3 很多人以为 4 腰没劲？ 5 不一定.
+> Effect beats: 0 带着 1 找不到发力点 2 前面拽着 3 后面顶不上 4 塌腰 (freeze HIPF + hipMark) 5 把下半身缩起来 (thomas-tuck slot, chip 塌腰 · 缩起来)
+> 6 转不动 · 吃力 7 = 找不到腰. Removed: 髋掉了 (hook + effect), 后半圈 sweep/chip, 后半圈缩起来, 腿打不开, PAUSE. HOT caption regex: 后半圈 → 塌腰.
+> v3 backups: `lines/zh-v3.json`, `voice/zh-v3/`, `voice/zh-raw-v3/`, `assets/tl-zh-v3.json`, `index-v3.html`, `episode-v3.json`, `timeline-v3.py`, `../out/{mix,music}-zh-v3.wav`.
+> Mux with `NAME=breaking-sci-ep01-flare-hip-zh-1080x1920-v3.1 ./make.sh zh mux`.
+> **v3 rendered (2026-11-30 23:02 CST)**: `../out/breaking-sci-ep01-flare-hip-zh-1080x1920-v3.mp4` (78.70 s, 2361 f, 1080×1920 30 fps,
+> −14.3 LUFS / −0.7 dBTP, 61.5 MB). v1 mp4 kept. Checks: `../out/check/contact-sheet-v3-final.jpg`, `../out/check/final-v3-strip.jpg`.
+> Narration = script-v3-lines.md (11 lines, same keys). Voice YunjianNeural +6% −2Hz, tag +22%. Timeline **78.70 s (2361 frames)**.
+> v3 slots filled from slots-src/ (sit-work 0–119 = 4 s seamless window; sit-phone full 8 s; sit-stand 32–160 → 39 f ≈1.3 s with per-frame
+> hip/glute `track` from EP01-hip-glute-tracking.json; thomas-tuck 36–54 slowed 2× and held on 54, `zoom` 1.105 to match V5 assets framing).
+> slots.py now reads `range` / `out` / `zoom` / `track` from slots-src/<name>.json (sources untouched); index.html sceneCause follows `track`.
+> v3 copy markup: `|` = caption cut (and a picture beat), `^` = picture beat with no caption cut (timeline.py / voice.py).
+> Bridge/cause/effect beat indices in index.html re-numbered for v3 (sit-stand on cause beat 8 「这就是常说的」, thomas-tuck on effect beat 5 「把下半身缩起来」).
+> v2 backups: `lines/zh-v2.json`, `voice/zh-v2/`, `voice/zh-raw-v2/`, `assets/tl-zh-v2.json`, `index-v2.html`, `episode-v2.json`, `timeline-v2.py`, `voice-v2.py`.
+> v1 backups: `lines/zh-v1.json`, `voice/zh-v1/`, `assets/tl-zh-v1.json`, `index-v1.html`, `episode-v1.json`, `timeline-v1.py`.
+
+v1 output: `../out/breaking-sci-ep01-flare-hip-zh-1080x1920.mp4` (70.63 s, 2119 frames, H.264 High yuv420p no B-frames,
+AAC 48 kHz 192 kb/s, −14.3 LUFS / −1.5 dBFS peak). Check sheet: `../out/check/contact-sheet.jpg`.
+Built from the wrist b-boy promo pipeline (wrist-promo/repo/promo/2026-11-30-shorts/bboy, copied, not modified).
+
+## Series template vs. episode
+- **Fixed every episode (TEMPLATE block in index.html)**: viewfinder header (`BREAKING 科普` + `EP.xx` + timecode +
+  episode title strip), big centred captions = narration text, Pose-Hub clip player, generic exercise card
+  (section card STEP n on a section's first line → clip, name, n/N, dose ring top-left, tip pill), ≤3 s app tag
+  (icon, 托马斯训练助手 / FlareLab, official zh App Store + Google Play badges), grain/scanline finish, score + mix.
+- **Per episode**: `lines/zh.json` (narration, `|` = caption cut), `episode.json` (title, ep no., sections, exercises,
+  app/badges), the EPISODE block in index.html (hook / bridge / cause / outro scenes) and LEAD/TAIL in timeline.py.
+  A new episode with the same shape only needs new lines + episode.json + its own hook/cause scenes.
+
+## Build (each step via /workspace/bin/heavy, one at a time)
+```
+PY=/workspace/work/tts-venv/bin/python            # has numpy/PIL/soundfile (system python lost numpy)
+$PY prep_assets.py                                 # clips -> assets/pose/*, thomas frames, icon, badges
+PYTHONPATH=/workspace/work/pylib python3 make_font.py /workspace/work/hiplab/assets/fonts/NotoSansSC.ttf /opt/deckbuild/fonts/Anton-Regular.ttf
+PYTHONPATH=/workspace/work/pylib env -u HTTPS_PROXY python3 voice.py zh   # edge-tts zh-CN-YunjianNeural +6% −2Hz (tag line +22%)
+$PY tighten.py zh 0.26                             # v2: caps comma pauses at 0.26 s (voice untouched); raw TTS -> voice/zh-raw/, tightened wav -> voice/zh/
+$PY slots.py                                       # v2: replaceable footage slots (see "Slots"); no sources = placeholders
+./make.sh zh timeline
+./make.sh zh frames 0 450 ; ./make.sh zh frames 450 900 ; …   # resumable; exit 2 = a frame hung -> rerun same range
+./make.sh zh audio
+./make.sh zh video 0 0 450 ; ./make.sh zh video 1 450 900 ; … # raw .h264 parts, frame count checked
+./make.sh zh mux
+```
+Preview one frame: serve this folder, open `index.html?t=25.8&guides=1` (guides also outline each slot and say whether it is still a placeholder).
+Keyframes only: `node render.mjs zh /tmp/fh-kf 5.6,11,20,28.2,43,46.5,70,85` then `$PY sheet.py /tmp/fh-kf ../out/check/x.jpg <same times>`.
+After changing any copy (lines/*.json, episode.json, text in index.html) re-run make_font.py — the font is subset, missing glyphs render blank.
+
+## Slots (replaceable 3D footage, v2)
+Put a source in `src/slots-src/`, run `$PY slots.py` (via heavy), then re-render. Nothing else changes; delete the source and
+re-run slots.py to get the placeholder back. Each source is ONE of:
+- `slots-src/<name>.mp4` — **720×1440, 30 fps, top 720×720 = RGB, bottom 720×720 = alpha** (white = opaque), Pose-Hub rgb-alpha style; or
+- `slots-src/<name>/*.png` — **RGBA PNG sequence, square (720×720), 30 fps**, sorted by filename.
+Optional `slots-src/<name>.json`: `{"loop": true|false, "anchors": {...}}` (0..1 coords within the square frame).
+slots.py keeps every 2nd frame (15 fps) at 640 px → `assets/slots/<name>/NNN.webp` + `assets/slots.json`.
+Camera: side view, figure faces screen-right, whole body inside the square with ~8 % margin, transparent background, no floor/shadow plate.
+
+| slot | scene / when | content | length & playback | anchors (optional) | placeholder now |
+|---|---|---|---|---|---|
+| `sit-work` | bridge, 兄弟们 … 上班坐着 (≈6.2–9.6 s) | sitting on an office chair working at a desk/laptop | 2–4 s seamless loop | – | drawn seated mannequin |
+| `sit-phone` | bridge, 休息坐着 (≈9.6–10.5 s) and 打游戏 if no sit-game | seated, head down on phone | 2–4 s loop | – | same mannequin |
+| `sit-game` | bridge, 打游戏还是坐着 + 久坐 注意 (≈10.5–12.4 s) | seated gaming (optional; falls back to sit-phone) | 2–4 s loop | – | same mannequin |
+| `sit-stand` | cause, whole line (≈12.4–24.8 s): frame 0 held while seated (髋屈肌/臀部 overlays), plays from 「这就是常说的」 (≈21.7 s) | seated on a chair → stands up, ends standing still | 1–1.5 s, once, holds last frame | `{"sit":{"hipf":[x,y],"glute":[x,y]},"stand":{...}}` = front-of-hip and glute points on first/last frame (defaults sit hipf .56,.52 glute .40,.62 / stand hipf .55,.48 glute .44,.50) | drawn mannequin sit→stand |
+| `thomas-tuck` | effect, from 「把下半身缩起来」 to end (≈31.2–37.9 s) | Thomas back half done WRONG: lower body tucks in, hips sag, legs don't open — same camera/scale as V5 thomas loop | 1–2 s, once, holds last frame | `{"hip":[x,y],"legs":[x,y]}` (defaults hip .47,.585 / legs .80,.30, same as V5 frame 40) | (v3.1) slot present; without it, freeze of V5 frame 40 + labels 塌腰 · 缩起来 / 转不动 · 吃力 + 「示意」 |
+Times are for the current timeline; they move if the narration changes (scenes read assets/tl-zh.json).
+
+## Sources
+- Exercise clips: Pose-Hub rgb-alpha mp4 (/workspace/work/breaking-sci/media, revisions in breaking-sci/list.txt:
+  s-kneel-hipflex r2-v23, s-pigeon r2-v23, n-straddle-fold r2-v23, glute-max-A r2-v18, erectors-A r2-v18), every 3rd frame (10 fps loop).
+- Thomas: V5 thomas render (3D-Pose-Hub tools/v5/runtime/thomas.html, flare-arm8legs-v3r3; 81 frames, one rotation),
+  the same matted frames the wrist b-boy promo used. Hook "髋掉了" = freeze on frame 40 of that real loop + annotation.
+- App icon: 3D-Body branch store/screens-1.0.15 (8f82b19) `app/ios/.../AppIcon-1024.png`.
+- Badges: official zh-cn App Store / Google Play SVGs served by https://flare.uuugk.win/img/.
+- Cause diagram: drawn mannequin (no anatomy render). Music: original, synthesised (music.py).
+- Voice: edge-tts (unofficial endpoint, commercial licence unclear — regenerate with Azure TTS, same voice, before paid use).
