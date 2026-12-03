@@ -1,0 +1,183 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-quadruped-palm-lift",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-quadruped-palm-lift.js"
+  ],
+  "name": {
+    "zh": "四足跪撑掌根抬离",
+    "en": "Quadruped Palm-Heel Lift"
+  },
+  "purpose": {
+    "zh": "练手腕和前臂前侧的撑地力量，保护撑地动作中的手腕。",
+    "en": "Builds wrist and forearm strength to protect your wrists in floor support moves."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "手指和指根压实垫子，手肘伸直同时抬起掌根。",
+        "en": "Press your fingers and knuckles down, lock your elbows, and lift both palm heels."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "四足跪在垫上，肩膀在手腕正上方，胯在膝盖正上方，背挺平。",
+        "en": "Kneel on all fours with shoulders over wrists, hips over knees, and your back flat."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "抬到指根发紧的最高点停住一会，再轻轻把掌根放平。",
+        "en": "Lift until only your fingers and knuckles stay down, pause at the top, then set your palms down smoothly."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "手肘弯曲借力，或屁股往后坐把重量卸给腿。",
+      "en": "Bending the elbows or sitting your hips back to take weight off your hands."
+    },
+    {
+      "zh": "手指蜷起抓垫子，或掌根突然砸回地面。",
+      "en": "Curling the fingers like claws or dropping the palm heels down with a thud."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "手腕前面发紧发疼时就抬低一点，还疼就停。",
+      "en": "If the front of your wrist hurts, lift less high. Stop if it still hurts."
+    }
+  ],
+  "tags": {
+    "category": "mobility",
+    "activeMuscles": [
+      "forearms"
+    ],
+    "synergistMuscles": [
+      "deltoids",
+      "serratus"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "quadruped",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "alternative": "t-quadruped-wrist-shift",
+  "phases": {
+    "start": {
+      "zh": "抬起掌根",
+      "en": "Lift palms"
+    },
+    "peak": {
+      "zh": "指根压地",
+      "en": "Press knuckles"
+    },
+    "end": {
+      "zh": "轻放回平",
+      "en": "Set flat"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 10,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.2
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 2.0
+      },
+      {
+        "id": "rest",
+        "seconds": 0.3
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "新建四足跪撑掌根主动抬离双语文案与训练节奏（2 组×10 次，组休 30 s；real-tempo r3，phaseCues none）"
+      ],
+      "flags": [
+        "难度暂定 2（对应 L2–3 区间下限），如需上调为 3 或把组数设为 3 组请确认"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "手肘打直，指根压实地面",
+        "en": "Elbows straight, knuckles pressed flat",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "肩膀留在手腕上方，别后坐",
+        "en": "Shoulders over wrists, hips still",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

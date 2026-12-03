@@ -34,8 +34,14 @@ export async function checkMotionFamily(batch) {
     assert.ok(definition.sources.includes(recipe.spec), id + ': coaching text must cite the selected spec');
     assert.equal(recipe.id, id);
     assert.equal(definition.id, id);
-    assert.equal(definition.name.zh, recipe.nameZh);
-    assert.equal(definition.name.en, spec.nameEn);
+    const spokenName = family.spokenNames?.[id];
+    if (spokenName) {
+      assert.equal(recipe.nameZh, spec.name, id + ': authored movement name');
+      assert.deepEqual(definition.name, spokenName, id + ': spoken name');
+    } else {
+      assert.equal(definition.name.zh, recipe.nameZh);
+      assert.equal(definition.name.en, spec.nameEn);
+    }
     if (semantic) {
       const drill = drills.get(id);
       const textPath = 'catalog/production/v3-text/' + id + '.json';
