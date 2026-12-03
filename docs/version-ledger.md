@@ -2,16 +2,28 @@
 
 ## 当前线上
 
-2026-12-03 回读时，普通渠道均为 `r2-v43`，收录 339 项训练动作和 1 项 Air Flare 展示。三个公开指针的原始字节均与 [r2-v43 发布回执](../release/app-pack-r2-v43/publication.json) 一致。独立 AF 计划 dev 使用 `r2-v40`，其语义范围和计划按独立指针核对。
+2026-12-03 回读时，普通渠道均为 `r2-v44`，收录 339 项训练动作和 1 项 Air Flare 展示。三个公开指针的原始字节均与 [r2-v44 发布回执](../release/app-pack-r2-v44/publication.json) 一致。独立 AF 计划 dev 使用 `r2-v40`，其语义范围和计划按独立指针核对。
 
 | 公开指针 | 目录包 | published_at（UTC+08:00） | 计划 |
 | --- | --- | --- | --- |
-| [dev](https://media.uuugk.win/pack/channels/dev.json) | `r2-v43` | 2026-12-03T16:21:33+08:00 | `flare-plans-r5` |
-| [beta](https://media.uuugk.win/pack/channels/beta.json) | `r2-v43` | 2026-12-03T16:23:37+08:00 | `flare-plans-r5` |
-| [stable](https://media.uuugk.win/pack/channels/stable.json) | `r2-v43` | 2026-12-03T16:25:23+08:00 | `flare-plans-r5` |
+| [dev](https://media.uuugk.win/pack/channels/dev.json) | `r2-v44` | 2026-12-03T18:47:36+08:00 | `flare-plans-r5` |
+| [beta](https://media.uuugk.win/pack/channels/beta.json) | `r2-v44` | 2026-12-03T18:48:17+08:00 | `flare-plans-r5` |
+| [stable](https://media.uuugk.win/pack/channels/stable.json) | `r2-v44` | 2026-12-03T18:49:03+08:00 | `flare-plans-r5` |
 | [AF 计划 dev](https://media.uuugk.win/pack/channels/af-plans/dev.json) | `r2-v40` | 2026-11-30T18:07:41+08:00 | `af-plans-r1` |
 
 [App pack 发布索引](../release/README.md) · [动作库总表](../catalog/ai-tags/library-index.md)
+
+## 2026-12-03 手腕哑铃下摆命名与中文语音 r2-v44
+
+单项改名为「手腕哑铃下摆」，替换同名中文音频 1 条。开哥试听确认实际读音，保留 Whisper 转写「手外哑铃下摆」的误识别证据。目录仍有 340 项。改名提交为 `059a9ec9e4069cc492cccbae346dd4d59ec1971b`，公开目录 SHA-256 为 `aebb8ff664054fe9e0247d76cdb070ab7dcfa9866be0f8be6b1bb843284a8317`。[发布卡](../release/app-pack-r2-v44/PUBLISH.md) · [发布回执](../release/app-pack-r2-v44/publication.json) · [公开目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
+
+R2 追加 5 个对象，共 7,692,397 字节。5 个计划对象均通过认证和匿名回读。
+
+| 渠道 | r2-v43 → r2-v44（UTC+08:00） | SDK 1.0.3 候选 | SDK 1.0.3 线上 |
+| --- | --- | --- | --- |
+| dev | 2026-12-03T18:47:36+08:00 | 通过 | 通过 |
+| beta | 2026-12-03T18:48:17+08:00 | 通过 | 通过 |
+| stable | 2026-12-03T18:49:03+08:00 | 通过 | 通过 |
 
 ## 2026-12-03 全身补全 r3 公开包 r2-v43
 
