@@ -32,6 +32,7 @@ const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 const relative=file=>path.relative(REPO,file).replaceAll('\\','/');
 const RT=path.join(REPO,'tools/v5/runtime');
 const EXT=path.join(HERE,'v5r2-ext.js');
+const BRIDGE_GARMENT_MODULE='bridge-garment-fit-r1.js';
 // browser modules injected into the hub page (blob URLs; bare 'three' imports are bound to the page's own Vite three)
 const MODULES=['vendor/meshopt_decoder.module.js','wristfix-r2.js','toon-r6.js','v5-hub.js'];
 const MODEL='model/coach-v3r3-wristfix.glb';
@@ -62,7 +63,7 @@ const v5HubGrasp=s=>{const h=s.v5?.hubGraspHands;if(h===undefined||h===null)retu
 // (6a/6b/7 forearm + hand). see tools/v5/runtime/v5-hub.js header. Every action without that spec field installs V5 exactly as before.
 const v5r2=s=>{const x=s.v5r2;if(x===undefined||x===null)return null;if(typeof x!=='object'||(x.fps??30)!==30)throw Error('bad v5r2 (fps 30)');return {head:x.head??null,hands:x.hands??null,fps:30};};
 const VIEW_WINDOW={'h-open-book':{x:0,y:20,w:1080},'triceps-C':{x:0,y:40,w:1080}};
-const sourceHashes=()=>Object.fromEntries(SOURCES.map(f=>[f,sha(fs.readFileSync(path.join(REPO,f)))]));
+const sourceHashes=files=>Object.fromEntries(files.map(f=>[f,sha(fs.readFileSync(path.join(REPO,f)))]));
 export function loadV5Profile(p){
   const file=path.resolve(p??path.join(REPO,'tools/v5/profile-v5.json')),bytes=fs.readFileSync(file),data=JSON.parse(bytes);
   fail(data.format==='pose-hub-package-profile@1'&&data.id==='v5','Not the V5 profile: '+file);
@@ -87,7 +88,11 @@ export async function run(opts){
   const root=path.resolve(opts.root),out=path.join(root,'masters',id);
   fail(!fs.existsSync(out),'Output exists for '+id+'; use a new --root (outputs are immutable)');
   fail(freeGiB()>=1.25,'Low free memory at start');
-  const hashes=sourceHashes();
+  const garmentFit=source.v5?.garmentFit;
+  fail(garmentFit===undefined||(id==='h-full-bridge-controlled-hold'&&garmentFit==='bridge-waist-r1'),'Unknown V5 garment fit');
+  const garmentModule=garmentFit ? BRIDGE_GARMENT_MODULE : null;
+  const sources=garmentModule ? [...SOURCES,'tools/v5/runtime/'+garmentModule] : SOURCES;
+  const hashes=sourceHashes(sources);
   const report={format:'pose-hub-package-masters@1',actionId:id,started:new Date().toISOString(),
     recipe:{path:relative(recipeFile),sha256:prepared.recipeSha256},
     authoringModel:key(prepared.recipe.model),productionModel:'coach-v3r3-wristfix@v5-toon (pose solved on '+key(adapter)+')',
@@ -111,6 +116,7 @@ export async function run(opts){
     const scene=await openScene(loaded,{size,theme:loadTheme(),report});browser=scene.browser;
     const page=scene.page;
     const mods=Object.fromEntries(MODULES.map(m=>[m,fs.readFileSync(path.join(RT,m),'utf8')]));
+    if(garmentModule)mods[garmentModule]=fs.readFileSync(path.join(RT,garmentModule),'utf8');
     const r2opt=v5r2(source);if(r2opt)mods['v5r2-ext.js']=fs.readFileSync(EXT,'utf8');
     const glb=fs.readFileSync(path.join(RT,MODEL)).toString('base64');
     if(cf)mods[CROTCHFIX_MODULE]=cf.module;const cfPatch=cf?cf.patch:null;
@@ -122,7 +128,7 @@ export async function run(opts){
         tracks: { segmentedSpine: source.timeline.tracks.segmentedSpine },
       } : null,
     } : {};
-    report.v5.setup=await page.evaluate(async ({mods,glb,scapulaShift,headFlexDeg,noShadow,grip,grip2,hubGrasp,spine,r2opt,cfPatch,CF_MODULE})=>{
+    report.v5.setup=await page.evaluate(async ({mods,glb,scapulaShift,headFlexDeg,noShadow,grip,grip2,hubGrasp,spine,r2opt,cfPatch,CF_MODULE,garmentModule})=>{
       const src=await (await fetch('/src/viewer.js')).text(),v=src.match(/three\.js\?v=(\w+)/)[1],O=location.origin;
       const map={'three':O+'/node_modules/.vite/deps/three.js?v='+v,'three/addons/loaders/GLTFLoader.js':O+'/node_modules/.vite/deps/three_addons_loaders_GLTFLoader__js.js?v='+v,
         'three/addons/GLTFLoader.js':O+'/node_modules/.vite/deps/three_addons_loaders_GLTFLoader__js.js?v='+v};
@@ -140,8 +146,12 @@ export async function run(opts){
       const setup=await m.installV5({glb:bin,scapulaShift,headFlexDeg,groundShadow:!noShadow,grip,grip2,hubGraspHands:hubGrasp,...spine});
       if(r2opt){const x=await import(url['v5r2-ext.js']);setup.v5r2=x.installR2(r2opt);}
       if(cfPatch){const c=await import(url[CF_MODULE]);setup.crotchFix=c.applyCrotchFixV5({root:window.__v5.root,patch:cfPatch});}
+      if(garmentModule){
+        const garment=await import(url[garmentModule]);
+        setup.garmentFit=garment.applyFullBridgeGarmentFit(window.__v5.root);
+      }
       return setup;
-    },{mods,glb,scapulaShift:source.v5?.scapulaShift===true,headFlexDeg:v5HeadFlex(source),noShadow:source.v5?.groundShadow===false,grip:v5Grip(source),grip2:v5Grip2(source),hubGrasp:v5HubGrasp(source),spine,r2opt,cfPatch,CF_MODULE:CROTCHFIX_MODULE});
+    },{mods,glb,scapulaShift:source.v5?.scapulaShift===true,headFlexDeg:v5HeadFlex(source),noShadow:source.v5?.groundShadow===false,grip:v5Grip(source),grip2:v5Grip2(source),hubGrasp:v5HubGrasp(source),spine,r2opt,cfPatch,CF_MODULE:CROTCHFIX_MODULE,garmentModule});
     fail(!cf||report.v5.setup.crotchFix?.vertices>0,'crotchfix not applied');
     fail(report.v5.setup.hair==='none'&&report.v5.setup.wristSides.length===2,'V5 setup incomplete');
     const win=VIEW_WINDOW[id];
@@ -194,7 +204,7 @@ export async function run(opts){
     }
     report.renderSeconds=(Date.now()-started)/1000;
     fail(sha(fs.readFileSync(recipeFile))===prepared.recipeSha256,'Recipe changed during render');
-    fail(JSON.stringify(sourceHashes())===JSON.stringify(hashes),'Renderer source changed during render');
+    fail(JSON.stringify(sourceHashes(sources))===JSON.stringify(hashes),'Renderer source changed during render');
     const mx=k=>Math.max(...report.frames.map(f=>f.v5[k]));
     report.v5.summary={maxPosErr:mx('posErr'),maxSpineErrBefore:mx('spineErrBefore'),maxSpineErrAfter:mx('spineErrAfter'),
       maxAngleDiffDeg:Math.max(...poses.flatMap(p=>Object.keys(p.angHub).map(k=>Math.abs(p.angHub[k]-p.angV5[k])))),
