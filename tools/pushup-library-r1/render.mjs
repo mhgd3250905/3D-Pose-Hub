@@ -23,13 +23,34 @@ const hook = registerHooks({ load(url, context, next) {
   let source = readFileSync(entry, 'utf8');
   const marker = "      const map={'three':";
   const capture = '    const poses=[];let warm=null;';
+  const reconcile = '    fail(sha(fs.readFileSync(recipeFile))===prepared.recipeSha256,';
   if (source.split(marker).length !== 2 || source.split(capture).length !== 2 ||
+      source.split(reconcile).length !== 2 ||
       source.split("GLTFLoader__js.js?v='+v").length !== 3) throw Error('V5 entry changed');
   source = source.replace(marker,
     "      const loaderKey=src.match(/three_addons_loaders_GLTFLoader__js\\.js\\?v=(\\w+)/)?.[1];\n"+
     "      if(!loaderKey)throw Error('Missing GLTFLoader cache key');\n"+marker)
     .replaceAll("GLTFLoader__js.js?v='+v","GLTFLoader__js.js?v='+loaderKey");
+  source = source.replace(reconcile,
+    "    if(garmentSource)fail(sha(fs.readFileSync(path.join(REPO,garmentSource.path)))===garmentSource.sha256,'Garment source changed during render');\n"+reconcile);
   source = source.replace(capture,`
+    let garmentSource=null;
+    if(source.v5?.garmentFit!==undefined){
+      fail(id==='h-kneeling-ab-wheel-rollout'&&source.v5.garmentFit==='ab-wheel-left-waist-r1','Unknown V5 garment fit for '+id);
+      const modulePath='tools/v5/runtime/ab-wheel-garment-fit-r1.js';
+      const moduleBytes=fs.readFileSync(path.join(REPO,modulePath));
+      garmentSource={path:modulePath,sha256:sha(moduleBytes)};
+      report.rendererSha256={...report.rendererSha256,[modulePath]:garmentSource.sha256};
+      report.v5.setup.garmentFit=await page.evaluate(async code=>{
+        const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+        try {
+          const {applyAbWheelLeftWaistFit}=await import(url);
+          return applyAbWheelLeftWaistFit(window.__v5.root);
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      },moduleBytes.toString('utf8'));
+    }
     report.pushupRender={wrapper:'tools/pushup-library-r1/render.mjs',sha256:'${wrapperSha}',meshEvidence:await page.evaluate(()=>{
       const meshes=[];
       window.__v5.root.traverse(o=>{
