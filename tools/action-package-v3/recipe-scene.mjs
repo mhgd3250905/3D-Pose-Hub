@@ -71,7 +71,7 @@ export async function openScene(loaded,{size,theme,report}){
         report.wristSetup=await wrist.install(page,{showDumbbells:prepared.handSetup.showDumbbells});
       }
       const hide=prepared.recipe.fixedDumbbellsHidden??[];
-      fail(Array.isArray(hide)&&hide.length<=2&&new Set(hide).size===hide.length&&hide.every(s=>s==='left'||s==='right')&&(!hide.length||prepared.handSetup.showDumbbells),'Bad fixedDumbbellsHidden');
+      fail(Array.isArray(hide)&&hide.length<=1&&hide.every(s=>s==='left'||s==='right')&&(!hide.length||prepared.handSetup.showDumbbells),'Bad fixedDumbbellsHidden');
       if(hide.length)report.hiddenFixedDumbbells=await page.evaluate(sides=>{const v=flareInspector.viewer,out={};
         for(const side of sides){const g=v.scene.getObjectByName('WebXR_Fixed_Hand_'+side);if(!g)throw Error('no fixed hand group '+side);let k=0;
           g.traverse(o=>{if(o.isMesh&&!o.name.startsWith('WebXR_Clipped_Hand_')&&!/band/i.test(o.name)){o.visible=false;k++;}});out[side]=k;}return out;},hide);
@@ -122,11 +122,7 @@ export async function openScene(loaded,{size,theme,report}){
       for(const prop of s.props||[])__props.add(th,prop);
       if(s.camera.fov){v.camera.fov=s.camera.fov;v.camera.updateProjectionMatrix();}
       __drill.setupCamera(s,size);
-      const c=__drill.cam0;
-      // opt-in close-up (wrist-db r1, 2026-12-03): camera.target = world look-at point replacing the fitted box centre, camera.dist =
-      // camera distance (m); the fitted view direction is kept. Absent = unchanged.
-      if(s.camera.target){const T=c.tgt.constructor,tg=new T(...s.camera.target),off=c.pos.clone().sub(c.tgt);if(s.camera.dist)off.setLength(s.camera.dist);c.tgt.copy(tg);c.pos.copy(tg).add(off);v.controls.target.copy(tg);}
-      c.pos.copy(c.tgt.clone().add(c.pos.clone().sub(c.tgt).multiplyScalar(scale)));
+      const c=__drill.cam0;c.pos.copy(c.tgt.clone().add(c.pos.clone().sub(c.tgt).multiplyScalar(scale)));
       v.motion.reset();
     },[source,theme,size,prepared.cameraScale]);
     return {browser,page,model};

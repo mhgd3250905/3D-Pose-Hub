@@ -2,5 +2,7 @@
 // As t-supported-db-pronation, turning the other way: the head falls outward to near level, then back up. Builder: _wrist-db-r1.mjs.
 import { wristDbDrill } from './_wrist-db-r1.mjs';
 export default wristDbDrill('sup', 't-supported-db-supination', '单头哑铃外旋', 'Supported Single-Head Dumbbell Supination', {
-  camera: { dir: [-0.2, 0.45, 1], fit: ['rightElbow', 'rightWrist', 'rightPalm'], pad: 0.1, fov: 30, target: [-0.43, 0.72, 0.40], dist: 1.42 },
+  // r4 (2026-12-03): close-up from fit joints / pad / k only (no camera.target / dist); left hand behind the lower back (its fixed dumbbell hidden behind the torso)
+  camera: { dir: [-0.2277, 0.3675, 0.9017], fit: ['rightElbow'], pad: 0.1, k: 2.6863, fov: 30 },
+  restL: { wrist: [0.05, 0.7, -0.14], finger: [-1, 0, 0], normal: [0, 0, -1] },
 });

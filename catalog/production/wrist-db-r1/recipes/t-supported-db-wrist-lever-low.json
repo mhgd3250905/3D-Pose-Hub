@@ -3,7 +3,7 @@
   "id": "t-supported-db-wrist-lever-low",
   "nameZh": "单头哑铃前压（下半段）",
   "spec": "drill-anim/specs/t-supported-db-wrist-lever-low.js",
-  "specSha256Lf": "f9b2c0f482a55156ebd4bf621f73d5a9a835c82493378fce82b74675694674b6",
+  "specSha256Lf": "7943acbb74b7ac13c1f467cb89ee02c32b04879aef1c9971414aee1561caf036",
   "model": {
     "profile": "training-human-v3-armfix",
     "version": "0.1.0-r2"
@@ -35,12 +35,11 @@
     "version": "0.1.0-r1"
   },
   "fixedDumbbellsHidden": [
-    "left",
     "right"
   ],
   "adaptation": {
     "status": "wrist-db-r2-draft",
-    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview); single-head dumbbell = two foamRoller cylinders on the frozen dumbbell fist shaft axis, both hub fixed dumbbells hidden. r2: lower half of the wrist lever; stool top + forearm slope 17° front-down, handle 30° diagonal in the fist."
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview); single-head dumbbell = two foamRoller cylinders on the frozen dumbbell fist shaft axis; only the right hub fixed dumbbell hidden (r4), the left fist with its fixed dumbbell rests out of view."
   },
   "source": {
     "brief": "开哥 2026-12-03 手腕单头哑铃演示动作 r2：前压下半段（参考开哥本人训练视频）"
@@ -52,28 +51,22 @@
   "releaseEligible": false,
   "camera": {
     "pad": 0.1,
-    "k": 1,
+    "k": 0.724,
     "drift": 0,
     "fitTimeline": true,
     "orbitDegrees": 0,
     "frontSweepDegrees": 0,
     "dir": [
-      -1,
-      0.22,
-      0.4
+      -0.9075,
+      0.2174,
+      0.3594
     ],
     "fit": [
-      "rightElbow",
-      "rightWrist",
-      "rightPalm"
+      "head",
+      "leftElbow",
+      "leftToe"
     ],
     "at": 2.25,
-    "fov": 30,
-    "target": [
-      -0.3,
-      0.7,
-      0.5
-    ],
-    "dist": 1.45
+    "fov": 30
   }
 }
