@@ -4,15 +4,18 @@
 //   t-supported-db-wrist-lever (kind 'lever'): thumb up, head in front; the wrist tips toward the little finger (head forward / down)
 //                                              and back toward the thumb (head near upright). The forearm does not turn.
 //   t-supported-db-wrist-lever-low (kind 'low', r2): the lower half of the lever: from the handle level (pointing forward) the head
-//                                              presses on forward and down to ~17° below level, then back to level. The forearm does not turn.
+//                                              presses on forward and down to ~10° below level (r3), then back to level. The forearm does not turn.
 //                                              Ulnar deviation alone cannot reach below level (flat forearm: head level needs ~59° ulnar), so,
 //                                              as in the user's video (forearm on the down-sloping thigh, handle across the palm diagonally):
-//                                              the stool top and forearm slope 17° down to the front, and the handle sits 30° diagonal in the
-//                                              fist (toward the fingers); the wrist then works in ulnar 13° -> 30°.
+//                                              the stool top and forearm slope down to the front (r3: 35°; r2 also tilted the handle 30° in the
+//                                              fist, dropped in r3 as the fingers no longer closed round it); the wrist works in ulnar 25° -> 35°.
 // Seated on a bench; the right forearm lies on a stool beside the right thigh, the wrist just past the stool's front edge, hanging free.
 // The forearm stays on the stool all cycle (wrist / elbow targets fixed); only the hand and the lower forearm turn.
 // Head +Y, front +Z, body left = +X, hands in world coordinates. Only the right side moves (the App mirrors for the left).
 // r2 (2026-12-03): plate r 6 -> 9.5 cm, 2.4 -> 3.5 cm thick; resting left hand 8 cm further back on the thigh; cameras unchanged.
+// r3 (2026-12-03): plate r 7 cm, 3 cm thick (all 4). lever-low: handle back on the fist's own grip axis (grip 0, through the
+//   middle of the fist, fingers and thumb round it, as r1); below level now comes from a 35° front-down stool / forearm slope
+//   (forearm on the thigh in the user's video); wrist ulnar 25° -> 35° (normal range), head level -> ~10° below level.
 // Rhythm: lower 2 s, hold 0.5 s, return 2 s, loop (4.5 s).
 // Prop: a single-head dumbbell (≈40 cm handle, one plate at the far end, held at the bare end) built from two foamRoller cylinders
 // attached to the right hand bone along the frozen dumbbell fist's shaft axis (same constants as kettlebell-grip.mjs FROZEN.right);
@@ -38,12 +41,12 @@ export const P = {
   restL: { wrist: [0.11, 0.607, 0.18], finger: [-0.05, -0.35, 1], normal: [0, -1, -0.3] },
   radial: 20, turn: 78, ulnar: 30, rollDrop: 0.0053,   // rollDrop: the wrist drops this much (m) at the full turn as the forearm rolls flatter onto the stool
   stool: { top: 0.593, x: -0.33, z0: 0.06, front: 0.415, w: 0.24, th: 0.04 },
-  db: { len: 0.40, back: 0.055, r: 0.016, plateR: 0.095, plateT: 0.035 },
+  db: { len: 0.40, back: 0.055, r: 0.016, plateR: 0.07, plateT: 0.03 },
   grip: 0,   // handle tilt in the fist about the palm normal, toward the fingers (deg)
   slope: 0,  // stool top + forearm pitch, front down (deg)
 };
 
-export const LOW = { slope: 17, grip: 30, radial: -13, ulnar: 30 };   // kind 'low': dev -13 (handle level) -> -30 (head ~17° below level)
+export const LOW = { slope: 35, grip: 0, radial: -25, ulnar: 35 };   // kind 'low' (r3): dev -25 (handle level) -> -35 (head ~10° below level)
 export function wristDbDrill(kind, id, name, nameEn, o = {}) {
   const p = { ...P, ...(kind === 'low' ? LOW : {}), ...o };
   if (p.slope) {   // pitch the forearm about its midpoint (same length), the stool top follows below it
@@ -111,7 +114,7 @@ export function wristDbDrill(kind, id, name, nameEn, o = {}) {
     qa: { pins: [{ c: 'footR', when: 'always' }, { c: 'footL', when: 'always' }], straight: [], touch: [],
       allowContact: ['handL|thighL', 'forearmL|thighL', 'forearmL|shinL'] },
     v5: { groundShadow: false, hubGraspHands: ['right'] },
-    wristDb: { version: 'r2', status: 'draft-awaiting-user-review', reviewed: false, releaseEligible: false },
+    wristDb: { version: 'r3', status: 'draft-awaiting-user-review', reviewed: false, releaseEligible: false },
   };
   return s;
 }
