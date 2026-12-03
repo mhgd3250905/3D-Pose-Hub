@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 384 个动作。公开 r2-v42 有 327 项训练、1 项展示，另有 56 个设计候选。
+本表按稳定 ID 收录 386 个动作。公开 r2-v42 有 327 项训练、1 项展示，另有 58 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -283,7 +283,7 @@
 | [低冲击开合跳](actions/h-step-jack.json)<br>Low-Impact Step Jack | [双语说明](../production/v3-text/h-step-jack.json) | r2-v42 已收录 | 全身 | 徒手 | 居家、健身房、户外、酒店 | 不跳的开合跳，楼下听不到，适合酒店或居家热身提心率。 |
 | [低冲击开合踏步+大绕环](actions/t-step-jack-arm-circles.json)<br>Step Jack with Arm Circles | [双语说明](release-text/t-step-jack-arm-circles.json) | r2-v42 已收录 | 全身 | 徒手 | 居家、健身房 | 双脚轮流侧踏，双臂先上举再绕环，全程留一只脚着地。 |
 
-## 活动度（60）
+## 活动度（62）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -301,6 +301,7 @@
 | [侧卧开书式](actions/h-open-book.json)<br>Side-Lying Open Book | [双语说明](../production/v3-text/h-open-book.json) | r2-v42 已收录 | 上肢、核心 | 瑜伽垫 | 居家、健身房、酒店 | 侧躺开书活动胸椎、打开胸口，适合久坐后热身或放松，膝不承重。 |
 | [跪撑抬膝画圈](actions/h-quad-cars.json)<br>Hands-and-Knees Hip Circles | [双语说明](../production/v3-text/h-quad-cars.json) | r2-v42 已收录 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 跪撑做最大范围髋部画圈，适合有基础的人热身或练髋关节控制。 |
 | [跪撑单臂开胸](actions/h-quadruped-open.json)<br>Hands-and-Knees Arm Opener | [双语说明](../production/v3-text/h-quadruped-open.json) | r2-v42 已收录 | 上肢、核心 | 瑜伽垫 | 居家、健身房、酒店 | 跪撑单臂朝天打开，活动胸椎、打开胸口，适合热身或久坐后。 |
+| [四足跪撑掌根抬离](actions/h-quadruped-palm-lift.json)<br>Quadruped Palm-Heel Lift | [双语说明](../production/v3-text/h-quadruped-palm-lift.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房 | 四足跪撑锁肘，手指与指根压实垫面，主动抬起并慢放掌根。 |
 | [跪撑平背后坐](actions/h-quadruped-rockback.json)<br>Hands-and-Knees Rock Back | [双语说明](../production/v3-text/h-quadruped-rockback.json) | r2-v42 已收录 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 跪撑平背后坐，练屈髋时背不弯，适合深蹲前热身。 |
 | [侧卧反向蚌式](actions/h-reverse-clam.json)<br>Side-Lying Reverse Clamshell | [双语说明](../production/v3-text/h-reverse-clam.json) | r2-v42 已收录 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 侧躺练髋内旋控制，适合髋内转受限的人热身。 |
 | [站姿屈肘前臂旋转](actions/h-standing-forearm-rotation.json)<br>Standing Forearm Rotation | [双语说明](../production/v3-text/h-standing-forearm-rotation.json) | r2-v42 已收录 | 上肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 屈肘前臂翻转，适合打字久了或撑地训练前活动前臂。 |
@@ -310,6 +311,7 @@
 | [仰卧脚跟滑](actions/h-supine-heel-slide.json)<br>Lying Heel Slide | [双语说明](../production/v3-text/h-supine-heel-slide.json) | r2-v42 已收录 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧滑脚跟温和活动髋膝、练骨盆稳住，适合恢复期或新手热身。 |
 | [毛巾过头转肩](actions/h-towel-pass.json)<br>Towel Shoulder Pass-Through | [双语说明](../production/v3-text/h-towel-pass.json) | r2-v42 已收录 | 上肢 | 毛巾 | 居家、健身房、酒店、户外 | 毛巾宽握直臂过头转肩，热身打开肩前侧，需手臂能无痛举过头。 |
 | [靠墙天使](actions/h-wall-angel.json)<br>Wall Angel | [双语说明](../production/v3-text/h-wall-angel.json) | r2-v42 已收录 | 上肢 | 墙 | 居家、办公室、健身房、户外、酒店 | 背靠墙，两前臂贴墙从 W 形滑向 Y 形，练习手臂上举时肩胛的配合。 |
+| [半跪靠墙上背画弧转体](actions/h-wall-half-kneeling-thoracic-sweep.json)<br>Wall Half-Kneeling Upper-Back Sweep | [双语说明](../production/v3-text/h-wall-half-kneeling-thoracic-sweep.json) | 设计候选 | 上肢、核心 | 瑜伽垫、墙 | 居家、健身房 | 靠墙半跪稳住骨盆，靠墙侧直臂贴墙划半圆带动上背转开，目光跟手。 |
 | [坐椅雨刷（膝内倒）](actions/n-chair-wiper.json)<br>Seated Knee Drop-In | [双语说明](../production/v3-text/n-chair-wiper.json) | r2-v42 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 久坐后在椅子上放松髋部、改善髋内旋，工位可做。 |
 | [仰卧直腿画圈](actions/n-leg-circles.json)<br>Supine Straight-Leg Circles | [双语说明](../production/v3-text/n-leg-circles.json) | r2-v42 已收录 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 躺着做的髋关节全方向控制热身，适合练腿前或劈叉前。 |
 | [站姿转胯画圈](actions/n-pelvis-circle.json)<br>Standing Hip Circles | [双语说明](../production/v3-text/n-pelvis-circle.json) | r2-v42 已收录 | 核心、下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 久坐后站起来快速活动腰和髋，任何场地都能做，不出汗。 |

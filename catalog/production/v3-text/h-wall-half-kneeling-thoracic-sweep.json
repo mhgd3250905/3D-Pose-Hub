@@ -1,0 +1,191 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-wall-half-kneeling-thoracic-sweep",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-wall-half-kneeling-thoracic-sweep.js"
+  ],
+  "name": {
+    "zh": "半跪靠墙上背画弧转体",
+    "en": "Wall Half-Kneeling Upper-Back Sweep"
+  },
+  "purpose": {
+    "zh": "锁住胯骨朝前，练上背主动往后转开，拉开胸口和肩膀。",
+    "en": "Locks your hips forward while opening your upper back, chest, and shoulders."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "靠墙腿前踩贴稳，外侧手臂贴墙画大弧往后打开。",
+        "en": "Plant your wall-side foot, then sweep that arm up and back along the wall."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "半跪在垫上，前后膝盖都弯成直角，两手在胸前平举伸直。",
+        "en": "Half-kneel with both knees at right angles and reach both arms straight ahead."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "目光一路跟着打开的手走，另一只手往前伸稳，胯骨朝前不歪。",
+        "en": "Follow the moving hand with your eyes while your other arm stays forward and hips stay square."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "胯骨跟着上身一起扭过去，或前膝离开墙边往里晃。",
+      "en": "Letting your hips twist with your chest or letting the front knee drift off the wall."
+    },
+    {
+      "zh": "转体时耸起肩膀，或眼睛没跟着手一起看过去。",
+      "en": "Shrugging your shoulders or keeping your head frozen straight ahead."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "下背发紧时缩小转开角度；肩膀前面疼就微屈手肘。",
+      "en": "Turn less if your lower back tightens; bend your elbow slightly if the front of your shoulder hurts."
+    }
+  ],
+  "tags": {
+    "category": "mobility",
+    "activeMuscles": [
+      "upper-back",
+      "chest",
+      "obliques"
+    ],
+    "synergistMuscles": [
+      "deltoids"
+    ],
+    "equipment": [
+      "mat",
+      "wall"
+    ],
+    "position": "half-kneeling",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "left",
+  "alternative": "h-open-book",
+  "phases": {
+    "start": {
+      "zh": "贴墙画弧",
+      "en": "Sweep back"
+    },
+    "peak": {
+      "zh": "打开看手",
+      "en": "Look at hand"
+    },
+    "end": {
+      "zh": "顺弧转回",
+      "en": "Return arc"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 6,
+    "restSeconds": 45
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.2
+      },
+      {
+        "id": "back",
+        "seconds": 2.0
+      },
+      {
+        "id": "rest",
+        "seconds": 0.4
+      }
+    ],
+    "perSide": "each-side-separately",
+    "sideSwitchSeconds": 10,
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "新建半跪靠墙胸椎主动转体双语文案与训练节奏（2 组×每侧 6 次，组休 45 s；real-tempo r3，phaseCues none）"
+      ],
+      "flags": [
+        "本版按靠墙侧腿前踩 + 靠墙侧手臂贴墙画弧编写，若改用外侧臂向无墙侧打开需同步调整 cue1 与 startingSide"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 5.6,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 1,
+        "role": "form",
+        "zh": "两边胯骨朝前，目光跟着手走",
+        "en": "Keep hips square, eyes on the hand",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 4,
+        "role": "halfway",
+        "zh": "肩膀往下沉，从上背往后转开",
+        "en": "Drop your shoulders, turn from upper back",
+        "from": [
+          "commonErrors[1]",
+          "cautions[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSetsSameSide": [
+        "p.rest",
+        "sec.45"
+      ],
+      "sideDone": [
+        "p.switch_right"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}
