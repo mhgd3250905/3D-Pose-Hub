@@ -1,0 +1,151 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-doorway-bar-foot-assisted-full-pull-up",
+  "sources": [
+    "drill-anim/specs/h-doorway-bar-foot-assisted-full-pull-up.js",
+    "drill-anim/specs/h-doorway-bar-foot-assisted-full-pull-up-r2.js"
+  ],
+  "purpose": {
+    "zh": "借脚分担一部分体重，练完整的引体上拉和下放。",
+    "en": "Use your feet to take off some body weight while practising the full pull and return."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "脚稍微用力，靠背和手臂把下巴拉过杠",
+        "en": "Use light foot support and pull your chin above the bar with your back and arms"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双手正握杠，脚踩稳固的踏台。",
+        "en": "Grip the bar overhand and plant your feet on a stable platform."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "伸直手臂回到起点，身体始终不摆。",
+        "en": "Return to straight arms without swinging."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "用腿猛蹬，或仰头凑过杠。",
+      "en": "Pushing hard with the legs or craning the neck above the bar."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "杠和踏台都要稳，头顶和门楣之间留出足够距离。",
+      "en": "Use a secure bar and platform, with plenty of clearance above your head."
+    }
+  ],
+  "phases": {
+    "start": {
+      "zh": "屈臂上拉",
+      "en": "Pull yourself up"
+    },
+    "peak": {
+      "zh": "下巴过杠",
+      "en": "Chin above bar"
+    },
+    "end": {
+      "zh": "伸臂回落",
+      "en": "Return to straight arms"
+    }
+  },
+  "name": {
+    "zh": "门框单杠脚辅助全程正手引体",
+    "en": "Foot-Assisted Full Doorway Pull-Up"
+  },
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "tags": {
+    "category": "strength",
+    "position": "hanging",
+    "difficulty": 3,
+    "activeMuscles": [
+      "lats",
+      "biceps"
+    ],
+    "synergistMuscles": [
+      "scapular",
+      "forearms"
+    ],
+    "equipment": [
+      "pullup-bar",
+      "chair"
+    ]
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 5,
+    "restSeconds": 90
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2
+      },
+      {
+        "id": "hold",
+        "seconds": 0.5
+      },
+      {
+        "id": "back",
+        "seconds": 2.5
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 5.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 4,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.90"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "姿势要点与画面待用户统一审样，训练以实际剂量和节奏执行。"
+      ],
+      "flags": []
+    }
+  }
+}

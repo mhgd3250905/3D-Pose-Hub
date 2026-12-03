@@ -1,0 +1,80 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-seated-band-hip-external-rotation",
+  "nameZh": "坐椅弹力带髋外旋",
+  "nameEn": "Seated Resistance Band Hip External Rotation",
+  "spec": "drill-anim/specs/h-seated-band-hip-external-rotation.js",
+  "specSha256Lf": "1948c329b7aedf63bab608b405bb08b2045efcf41b7a02b0e617dc7992571181",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/page/props.js": "9db12fac3fa117a554c51017b457aa40a1fd40f59da213cbbf6076f292d316e8",
+    "drill-anim/page/props-chair.js": "06500cb79890cef1fa37867409afd3fd4ebcf8dac9f6d573b521c8ebf06942bc"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.46,
+      0.36,
+      1
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.25,
+    "at": 1.85,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "fov": 29
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "level": 2,
+    "method": "Seated with pelvis stable. Keep the right knee centered and swing the lower leg toward the opposite foot, against a lateral low anchor acting at the cuff above the working ankle.",
+    "progression": {
+      "earlier": "保持坐姿和膝位，先练同方向徒手小腿向内摆。",
+      "later": "同一动作路线与姿势，只提高带阻。"
+    }
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-seated-band-hip-external-rotation.js",
+    "comparableAction": "o-seated-hip-er"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

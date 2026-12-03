@@ -1,0 +1,80 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-supported-dumbbell-wrist-ulnar-deviation",
+  "nameZh": "前臂支撑轻哑铃腕尺偏",
+  "nameEn": "Supported Offset-Dumbbell Wrist Ulnar Deviation",
+  "spec": "drill-anim/specs/h-supported-dumbbell-wrist-ulnar-deviation.js",
+  "specSha256Lf": "f5ba6d1a9c7dec60c12918d5ae909303a42c92df3f115e36ce4eacd5e776114f",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/page/props.js": "9db12fac3fa117a554c51017b457aa40a1fd40f59da213cbbf6076f292d316e8",
+    "drill-anim/page/props-chair.js": "06500cb79890cef1fa37867409afd3fd4ebcf8dac9f6d573b521c8ebf06942bc"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.93,
+      0.38,
+      0.65
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "rightElbow",
+      "rightPalm",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.18,
+    "at": 1.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "fov": 29
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "level": 3,
+    "method": "Seated with the right forearm supported and wrist beyond a small stable table. Use a light offset dumbbell, move the hand down toward the little-finger side in a controlled arc, and return to neutral.",
+    "progression": {
+      "earlier": "保持同一支撑和轨迹，改用居中握持的轻哑铃。",
+      "later": "保持同一姿势、握位和幅度，只延长下行时间。"
+    }
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-supported-dumbbell-wrist-ulnar-deviation.js",
+    "comparableAction": "h-standing-wrist-deviation"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

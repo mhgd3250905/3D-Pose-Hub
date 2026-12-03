@@ -1,10 +1,11 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "n-seated-straddle-active-fold",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "EP.02 5B 制作说明（飞书原话题，2026-12-01）",
-    "drill-anim/specs/n-seated-straddle-active-fold.js"
+    "drill-anim/specs/n-seated-straddle-active-fold.js",
+    "drill-anim/specs/n-seated-straddle-active-fold-r2.js"
   ],
   "name": {
     "zh": "分腿坐主动前屈",
@@ -70,19 +71,23 @@
   ],
   "tags": {
     "category": "mobility",
-    "activeMuscles": ["hip-flexors"],
-    "synergistMuscles": ["abs", "quadriceps"],
-    "equipment": [],
     "position": "seated",
-    "difficulty": 2
+    "difficulty": 2,
+    "activeMuscles": [
+      "hip-flexors"
+    ],
+    "synergistMuscles": [
+      "abs",
+      "quadriceps"
+    ],
+    "equipment": []
   },
   "unilateral": false,
   "defaultDose": {
     "mode": "reps",
-    "sets": 1,
-    "reps": 4,
-    "holdSeconds": 2,
-    "restSeconds": 20
+    "sets": 2,
+    "reps": 7,
+    "restSeconds": 60
   },
   "phases": {
     "start": {
@@ -102,10 +107,58 @@
     "kind": "rep_hold",
     "leadSeconds": 1,
     "phases": [
-      {"id": "go", "seconds": 2},
-      {"id": "hold", "seconds": 2},
-      {"id": "back", "seconds": 2}
+      {
+        "id": "go",
+        "seconds": 2
+      },
+      {
+        "id": "hold",
+        "seconds": 2
+      },
+      {
+        "id": "back",
+        "seconds": 2
+      }
     ],
-    "source": "EP.02 5B 的训练节奏草稿"
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 6,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "姿势要点与画面待用户统一审样，训练以实际剂量和节奏执行。"
+      ],
+      "flags": []
+    }
   }
 }

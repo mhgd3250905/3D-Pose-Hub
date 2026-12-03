@@ -1,0 +1,159 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-supported-dumbbell-wrist-ulnar-deviation",
+  "sources": [
+    "drill-anim/specs/h-supported-dumbbell-wrist-ulnar-deviation.js"
+  ],
+  "purpose": {
+    "zh": "练手腕朝小指方向发力。",
+    "en": "Strengthen the wrist as it moves toward the little-finger side."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "前臂放稳，只让手腕向小指那边摆",
+        "en": "Rest your forearm and tilt at the wrist toward the little finger"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "拇指朝上，手和哑铃伸出台面边沿。",
+        "en": "Keep the thumb up with your hand and dumbbell clear of the table edge."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "用轻哑铃，手握偏端但握牢。",
+        "en": "Use a light dumbbell and grip securely off center."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "整条前臂跟着翻，或哑铃撞上桌边。",
+      "en": "Rolling the whole forearm or hitting the table edge with the dumbbell."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "留足铃头和桌边的空间，手腕只做舒服的范围。",
+      "en": "Keep the dumbbell clear of the table and work within a comfortable range."
+    }
+  ],
+  "phases": {
+    "start": {
+      "zh": "向小指侧摆",
+      "en": "Tilt toward little finger"
+    },
+    "peak": {
+      "zh": "前臂放稳",
+      "en": "Keep the forearm still"
+    },
+    "end": {
+      "zh": "手腕回正",
+      "en": "Return the wrist"
+    }
+  },
+  "name": {
+    "zh": "前臂支撑轻哑铃腕尺偏",
+    "en": "Supported Offset-Dumbbell Wrist Ulnar Deviation"
+  },
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "tags": {
+    "category": "strength",
+    "position": "seated",
+    "difficulty": 3,
+    "activeMuscles": [
+      "forearms"
+    ],
+    "synergistMuscles": [],
+    "equipment": [
+      "chair",
+      "table",
+      "dumbbell"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 10,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1
+      },
+      {
+        "id": "hold",
+        "seconds": 0.5
+      },
+      {
+        "id": "back",
+        "seconds": 1.5
+      }
+    ],
+    "source": "real-tempo r3",
+    "perSide": "each-side-separately"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 3.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ],
+      "sideDone": [
+        "p.switch_left"
+      ]
+    },
+    "sides": {
+      "order": [
+        "right",
+        "left"
+      ],
+      "perSide": "each-side-separately"
+    }
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "姿势要点与画面待用户统一审样，训练以实际剂量和节奏执行。"
+      ],
+      "flags": []
+    }
+  }
+}

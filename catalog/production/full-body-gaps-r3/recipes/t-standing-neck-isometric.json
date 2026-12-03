@@ -1,0 +1,80 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-standing-neck-isometric",
+  "nameZh": "颈部静止抗阻",
+  "spec": "drill-anim/specs/t-standing-neck-isometric-r2.js",
+  "specSha256Lf": "953baa1df8ebcea2a6ef3b7588ff4ba9a2b6c1407bafea70ecb6edf6e72c76db",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/neck-relief-r1.mjs": "c3e70b436e2c38d7effa468d2d3c412155eaa6e78607e836b08c4e4249f9ac30",
+    "tools/neck-relief-r1/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.4,
+      0.15,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "at": 4
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "r3-review-candidate",
+    "method": "Recalibrate the four head contacts for the V5 skin while preserving the original four-way hold."
+  },
+  "source": {
+    "brief": "颈肩放松备用动作 r1（用户 2026-12-01，备用、未接入 App）颈肩放松：颈部等长抗阻（四方向）",
+    "plans": "颈部力量/预防（徒手，站姿）：手分别抵住额头、右侧头、左侧头、后脑，头用力对抗但不动，每个方向 5-10 秒",
+    "originalRecipe": "catalog/production/neck-relief-r1/recipes/t-standing-neck-isometric.json",
+    "selectedSpec": "drill-anim/specs/t-standing-neck-isometric-r2.js",
+    "renderer": "tools/neck-relief-r1/v5/render-masters-v5r2.mjs",
+    "previousSpec": "drill-anim/specs/t-standing-neck-isometric.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "nameEn": "Standing Neck Isometrics"
+}

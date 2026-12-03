@@ -1,0 +1,151 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-doorway-bar-full-chin-up",
+  "sources": [
+    "drill-anim/specs/h-doorway-bar-full-chin-up.js",
+    "drill-anim/specs/h-doorway-bar-full-chin-up-r2.js"
+  ],
+  "purpose": {
+    "zh": "反手握杠，靠背和手臂完成整次引体。",
+    "en": "Train your back and arms through a full chin-up with an underhand grip."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "掌心朝自己，身体不摆，下巴拉过杠",
+        "en": "Grip palms toward you and pull chin above the bar without swinging"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "从手臂伸直开始，下放后回到同样高度。",
+        "en": "Start with straight arms and return to the same position after each rep."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "双腿跟着身体自然上移。",
+        "en": "Let your legs travel with your body."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "摆腿、踢腿或抬下巴够杠。",
+      "en": "Swinging, kicking or craning the chin to reach the bar."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "确认杠安装牢固。悬垂和过杠时，脚和头都要有空间。",
+      "en": "Check the bar is secure and that your feet and head have room throughout."
+    }
+  ],
+  "phases": {
+    "start": {
+      "zh": "反手上拉",
+      "en": "Pull with underhand grip"
+    },
+    "peak": {
+      "zh": "下巴过杠",
+      "en": "Chin above bar"
+    },
+    "end": {
+      "zh": "伸臂回落",
+      "en": "Return to straight arms"
+    }
+  },
+  "name": {
+    "zh": "门框单杠完整反手引体",
+    "en": "Full Doorway Chin-Up"
+  },
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "tags": {
+    "category": "strength",
+    "position": "hanging",
+    "difficulty": 3,
+    "activeMuscles": [
+      "lats",
+      "biceps"
+    ],
+    "synergistMuscles": [
+      "scapular",
+      "forearms"
+    ],
+    "equipment": [
+      "pullup-bar"
+    ]
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 5,
+    "restSeconds": 90
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.5
+      },
+      {
+        "id": "hold",
+        "seconds": 0.5
+      },
+      {
+        "id": "back",
+        "seconds": 2.5
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 4,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.90"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "姿势要点与画面待用户统一审样，训练以实际剂量和节奏执行。",
+        "App v3 文案字段暂用 1–3，候选语义的 trainingLevel 和 AI 词表登记 L4。"
+      ],
+      "flags": []
+    }
+  }
+}

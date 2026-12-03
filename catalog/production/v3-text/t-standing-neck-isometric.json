@@ -1,10 +1,11 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "t-standing-neck-isometric",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/t-standing-neck-isometric.js",
-    "tools/extra-neck-roller-r1/standards/t-standing-neck-isometric.json"
+    "tools/extra-neck-roller-r1/standards/t-standing-neck-isometric.json",
+    "drill-anim/specs/t-standing-neck-isometric-r2.js"
   ],
   "name": {
     "zh": "颈部静止抗阻",
@@ -70,11 +71,11 @@
   ],
   "tags": {
     "category": "strength",
+    "position": "standing",
+    "difficulty": 2,
     "activeMuscles": [
       "neck"
     ],
-    "position": "standing",
-    "difficulty": 2,
     "synergistMuscles": [],
     "equipment": []
   },
@@ -102,5 +103,51 @@
   "training": {
     "kind": "hold",
     "leadSeconds": 1
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 5,
+        "key": "n.3"
+      },
+      {
+        "at": 6,
+        "key": "n.2"
+      },
+      {
+        "at": 7,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.5"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "姿势要点与画面待用户统一审样，训练以实际剂量和节奏执行。",
+        "静止发力用计时。每方向一组 8 秒，5 秒用于换方向。"
+      ],
+      "flags": []
+    }
   }
 }
