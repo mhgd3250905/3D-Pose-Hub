@@ -23,7 +23,30 @@
 
 ## 语音
 
-12 项按 r2-v42 的 voice.py 流程使用免费 Edge TTS 生成 128 条中英音频，含基础语音 120 条和动作自写引导 8 条。128 条技术核验与完整解码通过，失败 0，本批待产 0。19 条基础阶段提示沿用提前调度标记。全量人工试听尚未登记。[合成记录](voice-run.json) · [完整解码审计](voice-audit-v43.json) · [语音对象回执](voice-receipts.json)
+12 项按 r2-v42 的 voice.py 流程使用免费 Edge TTS 生成 128 条中英音频，含基础语音 120 条和动作自写引导 8 条。128 条技术核验与完整解码通过，失败 0，本批待产 0。19 条基础阶段提示沿用提前调度标记。[合成记录](voice-run.json) · [完整解码审计](voice-audit-v43.json) · [语音对象回执](voice-receipts.json)
+
+### 人工试听登记
+
+2026-12-03，本机 Whisper `large-v3-turbo` 对 128 条已发布音频独立转写并与合成脚本对照，中英各 64 条。`small` 复核 40 条转写差异，`base` 复核其中 24 条。**自动核验通过 116 条，12 条转写差异待人工听辨。** 三个模型的转写用于定位疑点，人工听辨结果待登记。128 条语种识别均与脚本相符。
+
+128 条成品与原始合成音频逐一进行波形对齐，首尾均未见语音丢失迹象。以 10 ms RMS 窗、−50 dBFS 为静音阈值，最长连续静音 0.30 秒，超过 1.5 秒的条目为 0。响度为 −16.5 至 −15.9 LUFS，真峰值为 −3.7 至 −1.3 dBTP，削波、音量异常和疑似爆音均为 0。
+
+| 动作 ID | 语言 / 片段 | 脚本与待辨听差异 |
+| --- | --- | --- |
+| `h-doorway-bar-foot-assisted-full-pull-up` | `zh / phase.start` | 「屈臂上拉」中的「屈」均转为「去」，其余转写也有差异 |
+| `h-prone-hand-behind-back-lift-off` | `zh / name` | 「俯卧」转为「扶握」或「服握」 |
+| `h-quadruped-palm-lift` | `zh / primaryCue` | 「压实」有两次转为「压式」 |
+| `h-quadruped-palm-lift` | `en / phase.start` | `Lift palms` 有两次转为 `Left palms`，一次与原文一致 |
+| `h-quadruped-palm-lift` | `en / g.rem.0` | `Elbows` 三次均转为 `Elbow` |
+| `h-quadruped-palm-lift` | `en / g.rem.1` | `wrists` 和 `hips` 出现 `rests` 和 `hip` 两种差异 |
+| `h-seated-band-ankle-eversion` | `zh / phase.end` | 「脚回正」三次均转为「小回正」 |
+| `h-seated-band-ankle-eversion` | `en / name` | `Eversion` 三次均转为 `aversion` |
+| `h-supported-dumbbell-wrist-ulnar-deviation` | `zh / name` | 「偏」有两次转为「片」，一次为与「偏」同音同调的「篇」 |
+| `h-supported-dumbbell-wrist-ulnar-deviation` | `en / phase.end` | `wrist` 三次均转为 `rest` |
+| `h-wall-half-kneeling-thoracic-sweep` | `en / name` | `Wall` 三次均转为 `while`，其中一次 `kneeling` 转为 `nailing` |
+| `t-standing-neck-isometric` | `en / primaryCue` | 三次均将句首 `Hand` 转为 `Head`，将 `stays` 转为 `stay` |
+
+本机抽检包为 `F:/动作产物/r2-v43-voice-spotcheck/r2-v43-voice-spotcheck.zip`，每项各抽一条中文和英文，共 24 条。优先抽取待辨听条目。内附动作 ID、语言、原文、ASR 转写、时长和音频 SHA-256。完整 128 条对照及待复核清单保存在同一目录。
 
 ## 对象与渠道
 
