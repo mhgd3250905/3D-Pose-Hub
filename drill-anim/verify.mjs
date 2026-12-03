@@ -87,6 +87,8 @@ for (const [file, expected] of Object.entries({
   // Thomas supplement r2 batch 3 (2026-11-19): shared seated wrist/forearm builder for t-self-resisted-wrist-*, t-seated-forearm-rotation
   // (replaces _thomas-sup-wrist-r1.mjs, removed: hip-hinge lean the V5 spine can follow, close-up camera).
   '_thomas-sup-wrist-r2.mjs': '3fa5b9004423ac82cc6e00e5892417b1aa78c48d318a05b2751961d984972f7f',
+  // wrist-db r1 (2026-12-03): shared supported single-head dumbbell wrist builder for t-supported-db-*.
+  '_wrist-db-r1.mjs': '2641c9b4d622db3458546f9ed7e9f4933e4a6f717951489473c4bc5fb1958a0f',
 })) assert.equal(textHash(path.join(root, 'specs', file)), expected, `Thomas helper changed: ${file}`);
 // Push-up library r1 motion builders, shared by the individually pinned recipes.
 for (const [file, expected] of Object.entries({
