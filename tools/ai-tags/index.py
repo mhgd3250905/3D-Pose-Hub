@@ -4,7 +4,7 @@
 import argparse
 from pathlib import Path
 
-from validate import ROOT, TAGS, library_sources, load
+from validate import ROOT, TAGS, PUBLISHED, library_sources, load
 
 
 OUTPUT = Path(TAGS, 'library-index.md')
@@ -31,6 +31,9 @@ def render():
     sources, published, showcase = library_sources(errors)
     if errors:
         raise ValueError('\n'.join(errors))
+    snapshot = load(PUBLISHED)
+    pack = snapshot['pack']
+    catalog_url = snapshot['catalogUrl']
     groups = {key: [] for key, _ in CATEGORIES}
     dimensions = load(Path(TAGS, 'vocabulary.json'))['dimensions']
 
@@ -42,7 +45,7 @@ def render():
         definition = load(source)
         tag = load(Path(TAGS, 'actions', action_id + '.json'))
         is_showcase = action_id in showcase
-        status = '公开展示' if is_showcase else 'r2-v40 已收录' if action_id in published else '设计候选'
+        status = '公开展示' if is_showcase else f'{pack} 已收录' if action_id in published else '设计候选'
         text_link = Path(source).relative_to(ROOT).as_posix()
         text_link = text_link.removeprefix('catalog/ai-tags/') if text_link.startswith('catalog/ai-tags/release-text/') else '../' + text_link.removeprefix('catalog/')
         text = '发布说明' if is_showcase else '双语说明'
@@ -61,12 +64,12 @@ def render():
     lines = [
         '# Pose-Hub 动作库总表',
         '',
-        f'本表按稳定 ID 收录 {len(sources)} 个动作。公开 r2-v40 有 {len(published) - len(showcase)} 项训练、{len(showcase)} 项展示，另有 {len(set(sources) - published)} 个设计候选。',
+        f'本表按稳定 ID 收录 {len(sources)} 个动作。公开 {pack} 有 {len(published) - len(showcase)} 项训练、{len(showcase)} 项展示，另有 {len(set(sources) - published)} 个设计候选。',
         '点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。',
         '',
         '兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。',
         '',
-        '[维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v40 原目录](https://media.uuugk.win/pack/r2-v40/catalog.json)',
+        f'[维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 {pack} 原目录]({catalog_url})',
     ]
     for key, heading in CATEGORIES:
         entries = groups[key]
