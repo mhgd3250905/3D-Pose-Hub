@@ -1,0 +1,115 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-feet-elevated-pike-pushup",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-feet-elevated-pike-pushup.js"
+  ],
+  "name": {
+    "zh": "脚垫高派克俯卧撑",
+    "en": "Feet-Elevated Pike Push-Up"
+  },
+  "purpose": {
+    "zh": "把脚垫高，练肩膀向上推的劲。",
+    "en": "Elevate your feet to build shoulder strength for overhead pressing."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "胯抬高，弯肘让头靠近两手前方，再推起。",
+        "en": "Keep your hips high. Lower your head in front of your hands, then press up."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双脚前掌踩稳椅面，两手与肩同宽，身体成倒 V 字。",
+        "en": "Plant both forefeet on the seat. Set your hands shoulder-width apart and make an upside-down V."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "用两手撑住重量，头在离地处停一下，再把手臂撑直。",
+        "en": "Keep the weight on your hands. Stop your head above the floor, then press your arms straight."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "胯掉下来，动作变成普通俯卧撑。",
+      "en": "Dropping your hips into a standard push-up."
+    },
+    {
+      "zh": "下得太快，头撞到地面。",
+      "en": "Dropping too quickly and hitting the floor with your head."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "用靠墙固定、不会滑动的椅子。手腕或肩膀痛就停。",
+      "en": "Use a stable chair secured against a wall. Stop if your wrist or shoulder hurts."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "deltoids",
+      "triceps"
+    ],
+    "synergistMuscles": [
+      "chest",
+      "core"
+    ],
+    "equipment": [
+      "chair"
+    ],
+    "position": "other",
+    "difficulty": 3
+  },
+  "unilateral": false,
+  "alternative": "h-pike-pushup",
+  "phases": {
+    "start": {
+      "zh": "弯肘下降",
+      "en": "Bend and lower"
+    },
+    "peak": {
+      "zh": "头离地停住",
+      "en": "Pause above the floor"
+    },
+    "end": {
+      "zh": "撑回高位",
+      "en": "Press back up"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 5,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.5
+      },
+      {
+        "id": "hold",
+        "seconds": 0.3
+      },
+      {
+        "id": "back",
+        "seconds": 1.2
+      }
+    ],
+    "source": "real-tempo r3"
+  }
+}

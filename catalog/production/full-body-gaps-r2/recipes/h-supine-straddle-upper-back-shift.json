@@ -1,0 +1,73 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-supine-straddle-upper-back-shift",
+  "nameZh": "仰卧分腿上背慢移重",
+  "spec": "drill-anim/specs/h-supine-straddle-upper-back-shift-r2.js",
+  "specSha256Lf": "0b4f8645b75dd6266d21289e77e2b9c37379fa12164c44cbc19efd6fb3734f0e",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      0.41,
+      1.035,
+      -0.95
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.17,
+    "k": 1,
+    "drift": 0,
+    "at": 2.5,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "A continuous slow rock moves from one rear shoulder through the middle of the upper back to the other. The straight legs stay wide and angled headward, the arms fold close, and the head and neck stay clear."
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-supine-straddle-upper-back-shift-r2.js"
+  }
+}

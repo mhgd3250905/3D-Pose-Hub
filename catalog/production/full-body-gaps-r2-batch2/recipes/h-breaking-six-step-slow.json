@@ -1,0 +1,83 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "id": "h-breaking-six-step-slow",
+  "nameZh": "Breaking 六步慢练",
+  "spec": "drill-anim/specs/h-breaking-six-step-slow-r5.js",
+  "specSha256Lf": "e185dc476fa0b30363211f9ca7574b986b8af5096d891335557d378b22744cfc",
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      0.7,
+      0.71,
+      1
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.16,
+    "at": 4.5,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.09,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/h-breaking-six-step-slow-r2.js": "0d52f7b27851549e51501d1b824aa888008e862f0a476ed8fbf7017bbf3dc7a5",
+    "drill-anim/specs/h-breaking-six-step-slow-r3.js": "d42183c78cace1709162395eaac9b0afa86c4e048ce024da1642ba227a2dd1f3",
+    "drill-anim/specs/h-breaking-six-step-slow-r4.js": "d44793b526570f88c313cdf7251a3f4d23d739037b4f783b0ee569453ec9afbd"
+  },
+  "adaptation": {
+    "status": "source-designed",
+    "method": "Six right-first alternating placements return to front support. The right palm stays planted. The left palm clears the shoe on the way forward and returns low; both palms are grounded in the crouch. Short pivots about the balls of the planted feet keep the knees aligned with the toes.",
+    "progression": "Keep the footprint order and support positions. Reduce cadence for an easier level and increase cadence for the next level."
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-breaking-six-step-slow-r5.js",
+    "techniqueReferences": [
+      "https://biblioteca.danza.co/?biblioteca_pdf=10830#page=43",
+      "https://www.youtube.com/watch?v=GDQA0SRcBAo"
+    ]
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

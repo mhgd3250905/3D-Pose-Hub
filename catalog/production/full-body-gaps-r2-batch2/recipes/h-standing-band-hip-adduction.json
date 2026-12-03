@@ -1,0 +1,81 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "camera": {
+    "dir": [
+      0.39,
+      0.14,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftAnkle",
+      "rightAnkle",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.2,
+    "k": 0.86,
+    "drift": 0,
+    "at": 2,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "id": "h-standing-band-hip-adduction",
+  "nameZh": "低位门锚站姿弹力带髋内收",
+  "spec": "drill-anim/specs/h-standing-band-hip-adduction.js",
+  "specSha256Lf": "bf021ce781510fec611f981e2f30e1039ab4ec81f5987bed40d0a5cb16a93b51",
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-band-standing-adduction-et1-kn1.js": "c9f4e4c51286a41d5b2d61bc7ee0a88e3d5019cefa7e9de5e2a4ba3b443302fb"
+  },
+  "adaptation": {
+    "status": "source-designed",
+    "method": "Keep the earlier band exercise's standing leg arc and switch to unsupported balancing. Place the weight over the left foot and mount the band low on a closed door outside the moving ankle."
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-standing-band-hip-adduction.js",
+    "relatedRecipe": "catalog/production/remaining219-r1/recipes/h-band-standing-adduction.json",
+    "relatedRecipeSha256Lf": "e23c5320ca23e57071c14675a3994118df91d122ed934605f759448717994d4e",
+    "relatedPublishedSpec": "drill-anim/specs/h-band-standing-adduction-et1-kn1.js"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

@@ -1,0 +1,79 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-wall-supported-bent-knee-single-leg-calf-raise",
+  "nameZh": "扶墙屈膝单腿提踵",
+  "spec": "drill-anim/specs/h-wall-supported-bent-knee-single-leg-calf-raise.js",
+  "specSha256Lf": "8a32598a2da7b7e4fabfb2620d3e3c3e3e588e15d26437cbe6e40c2b50d354a2",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "assist",
+    "right": "assist"
+  },
+  "camera": {
+    "dir": [
+      0.9063078,
+      0.1,
+      0.4226183
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.17,
+    "k": 1,
+    "at": 1.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "fov": 27
+  },
+  "cameraScale": 1.12,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "Two controlled heel rises on the left leg with the support knee held slightly bent, the other foot lifted, and both hands lightly touching a wall for balance.",
+    "reviewCamera": "承重脚一侧的前斜 65°。两侧 45° 实测有墙挡住身体，65° 可看清扶墙、屈膝和脚跟抬升。",
+    "progression": {
+      "earlier": "相同扶墙和屈膝角度，改为双脚同时承重。参考 h-bent-knee-calf-raise 的屈膝提踵。",
+      "later": "保持同一只脚承重，只延长脚跟最高位置的停留。"
+    }
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-wall-supported-bent-knee-single-leg-calf-raise.js"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

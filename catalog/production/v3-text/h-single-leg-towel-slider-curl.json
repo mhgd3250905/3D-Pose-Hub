@@ -1,0 +1,118 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-single-leg-towel-slider-curl",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-single-leg-towel-slider-curl-r2.js",
+    "drill-anim/specs/hamstrings-B-r2.js"
+  ],
+  "name": {
+    "zh": "单腿毛巾滑行腿弯举",
+    "en": "Single-Leg Towel Slider Curl"
+  },
+  "purpose": {
+    "zh": "用一只脚跟滑动毛巾，练大腿后侧在臀桥里的力量。",
+    "en": "Use one heel to slide a towel and build strength in the back of your thigh while bridging."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "胯抬着，一只脚跟压毛巾滑出去再拉回。",
+        "en": "Keep your hips up while one heel slides the towel out and pulls it back."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "肩背和双掌贴地，空腿弯着悬在上方。用踩毛巾的那只脚跟发力。",
+        "en": "Keep your upper back and palms on the floor and hold the free leg bent in the air. Press through the heel on the towel."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "滑远时胯可以低一点，整个动作都要离地。脚跟拉回时，肩、胯和支撑膝差不多成一条线。",
+        "en": "Your hips can lower a little as the heel slides out, but stay off the ground. As the heel comes in, line up your shoulder, hip and supporting knee."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "胯往下掉或歪向一侧，空脚踩地帮忙，或脚跟滑出毛巾。",
+      "en": "Letting the hips sag or tilt, putting the free foot down, or letting the working heel slip off the towel."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "找平整光滑的地面，让折起来的小毛巾能顺畅滑动。先试短一点的距离。",
+      "en": "Use an even, smooth floor so a small folded towel can glide. Start with a shorter slide."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "hamstrings"
+    ],
+    "synergistMuscles": [
+      "glute-max",
+      "calves"
+    ],
+    "equipment": [
+      "towel"
+    ],
+    "position": "supine",
+    "difficulty": 3
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "alternative": "hamstrings-B",
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 6,
+    "restSeconds": 60
+  },
+  "phases": {
+    "start": {
+      "zh": "脚跟往外滑",
+      "en": "Slide your heel out"
+    },
+    "peak": {
+      "zh": "胯保持平",
+      "en": "Keep your hips level"
+    },
+    "end": {
+      "zh": "用脚跟拉回",
+      "en": "Pull back with your heel"
+    }
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "sideSwitchSeconds": 10,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.35
+      },
+      {
+        "id": "hold",
+        "seconds": 0.5
+      },
+      {
+        "id": "back",
+        "seconds": 2.75
+      },
+      {
+        "id": "rest",
+        "seconds": 2.4
+      }
+    ],
+    "source": "spec-timeline manual r2"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-standing-single-arm-band-curl",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-standing-single-arm-band-curl.js"
+  ],
+  "name": {
+    "zh": "站姿单臂踩带弯举",
+    "en": "Standing Single-Arm Band Curl"
+  },
+  "purpose": {
+    "zh": "一只手拉弹力带，练大臂前侧。",
+    "en": "Curl the band with one arm to train the front of your upper arm."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "右肘靠近身体，弯肘把拳头带向右肩。",
+        "en": "Keep the right elbow close to your side and curl your fist toward your right shoulder."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双脚踩稳弹力带，右手掌心朝前握带，左手自然垂下。",
+        "en": "Pin the band under both feet. Grip it with your right palm facing forward and let your left arm hang."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "慢慢放回起点。做完一组再换手。",
+        "en": "Lower slowly to the start. Switch arms after the set."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "身体后仰、手肘往前跑，或弯手腕借力。",
+      "en": "Leaning back, letting the elbow drift forward, or bending the wrist to help."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "先踩牢弹力带，再慢慢加力。手肘或手腕疼就停。",
+      "en": "Secure the band underfoot before pulling. Stop if your elbow or wrist hurts."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "biceps"
+    ],
+    "synergistMuscles": [
+      "forearms"
+    ],
+    "equipment": [
+      "band"
+    ],
+    "position": "standing",
+    "difficulty": 2
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "alternative": "h-band-biceps-curl",
+  "phases": {
+    "start": {
+      "zh": "弯肘上抬",
+      "en": "Curl up"
+    },
+    "peak": {
+      "zh": "拳头靠近肩膀",
+      "en": "Fist near shoulder"
+    },
+    "end": {
+      "zh": "慢慢放回",
+      "en": "Lower slowly"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 10,
+    "restSeconds": 45
+  },
+  "training": {
+    "kind": "rep_updown",
+    "perSide": "each-side-separately",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.3
+      },
+      {
+        "id": "hold",
+        "seconds": 0.4
+      },
+      {
+        "id": "back",
+        "seconds": 1.6
+      },
+      {
+        "id": "rest",
+        "seconds": 0.7
+      }
+    ],
+    "source": "real-tempo r3"
+  }
+}

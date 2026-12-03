@@ -1,0 +1,112 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-supine-straddle-upper-back-shift",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-supine-straddle-upper-back-shift-r2.js"
+  ],
+  "name": {
+    "zh": "仰卧分腿上背慢移重",
+    "en": "Supine Straddle Upper-Back Shift"
+  },
+  "purpose": {
+    "zh": "练双腿大幅打开时从一侧肩背移到另一侧，为风车打基础。",
+    "en": "Practice shifting across the backs of your shoulders with the legs wide to prepare for windmills."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "大幅分腿伸直，只在上背两侧移，头颈离地。",
+        "en": "Keep straight legs wide. Shift across the backs of your shoulders with your head and neck clear."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双肘屈起贴近肋骨，下巴轻收。腿一直抬高并张开，别靠甩动换边。",
+        "en": "Fold the elbows near your ribs and tuck your chin gently. Keep your legs raised and wide without swinging them."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "从一边肩背移到两块肩胛骨之间，再移向另一边。两边各一次算一轮。",
+        "en": "Move from one rear shoulder through the middle of the upper back to the other. Both sides count as one rep."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "靠头颈顶地，或翻到侧腰。",
+      "en": "Pressing the head or neck into the floor, or rolling down onto the waist."
+    },
+    {
+      "zh": "把手往外撑，或靠屈膝和甩腿把身子翻过去。",
+      "en": "Splaying the arms to push, bending the knees or throwing the legs to make the roll."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "只移到头和后颈都能离地的位置。脖子或肩膀疼就停。",
+      "en": "Shift only as far as you can keep your head and neck clear. Stop if your neck or shoulder hurts."
+    }
+  ],
+  "tags": {
+    "category": "stability",
+    "activeMuscles": [
+      "abs",
+      "obliques"
+    ],
+    "synergistMuscles": [
+      "adductors",
+      "hip-flexors"
+    ],
+    "equipment": [],
+    "position": "supine",
+    "difficulty": 3
+  },
+  "unilateral": true,
+  "startingSide": "left",
+  "alternative": "t-supine-straddle-open-close",
+  "phases": {
+    "start": {
+      "zh": "分腿往左移",
+      "en": "Shift left"
+    },
+    "peak": {
+      "zh": "经过中间",
+      "en": "Pass through center"
+    },
+    "end": {
+      "zh": "分腿往右移",
+      "en": "Shift right"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 4,
+    "restSeconds": 45
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "perSide": "alternate",
+    "repUnit": "left+right",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.5
+      },
+      {
+        "id": "back",
+        "seconds": 2.5
+      }
+    ],
+    "source": "10-second source animation; one left and right shift per counted rep"
+  }
+}
