@@ -109,5 +109,77 @@
     "source": "8-second source animation",
     "perSide": "each-side-separately"
   },
-  "startingSide": "right"
+  "startingSide": "right",
+  "review": {
+    "r2": {
+      "changes": [
+        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、cue1、cue2，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": []
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 8.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 1,
+        "role": "form",
+        "zh": "另一侧脚跟贴着地，头颈放松",
+        "en": "Other heel stays down, head and neck relaxed",
+        "from": [
+          "cue1",
+          "cue2"
+        ]
+      },
+      {
+        "afterRep": 3,
+        "role": "halfway",
+        "zh": "抬起的膝盖别弯，别靠甩腿",
+        "en": "Keep the lifted knee straight, no kicking",
+        "from": [
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "key": "p.last_rep"
+      }
+    ],
+    "before": [
+      "p.right_first"
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ],
+      "sideDone": [
+        "p.switch_left"
+      ]
+    },
+    "sides": {
+      "order": [
+        "right",
+        "left"
+      ],
+      "perSide": "each-side-separately",
+      "note": "一侧全部组做完再换边"
+    }
+  }
 }

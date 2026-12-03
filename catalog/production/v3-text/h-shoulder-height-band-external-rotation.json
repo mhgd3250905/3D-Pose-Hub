@@ -119,5 +119,80 @@
       }
     ],
     "source": "real-tempo r3"
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、cue1、cue3，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": [
+        "cues 写死了「右大臂/右手」，STYLE §4 要求单侧动作不写死左右；本次只补 voiceGuide（讲解句没写左右），cues 未改，待开哥定"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "手肘和肩一样高，别往下垂",
+        "en": "Elbow level with your shoulder, no drooping",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "手腕伸直，肩膀别耸",
+        "en": "Straight wrist, no shrugging",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "before": [
+      "p.right_first"
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ],
+      "sideDone": [
+        "p.switch_left"
+      ]
+    },
+    "sides": {
+      "order": [
+        "right",
+        "left"
+      ],
+      "perSide": "each-side-separately",
+      "note": "一侧全部组做完再换边"
+    }
   }
 }

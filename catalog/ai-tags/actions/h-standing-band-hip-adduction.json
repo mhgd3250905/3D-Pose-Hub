@@ -1,11 +1,11 @@
 {
   "format": "pose-hub-ai-tags@1",
   "id": "h-standing-band-hip-adduction",
-  "vocabularyVersion": "0.1.0",
+  "vocabularyVersion": "0.2.0",
   "status": "ai-draft",
   "source": {
     "text": "catalog/production/v3-text/h-standing-band-hip-adduction.json",
-    "textSha256Lf": "d8361c53b84764cf90c818a23b98b2df1d440f3b9d1b44eb102ca18ece127c36",
+    "textSha256Lf": "003e10cf1fb41e9ddfa9b4b6b679687e08dab18cb55fe21e9a60e238e50b08d7",
     "spec": "drill-anim/specs/h-standing-band-hip-adduction.js",
     "catalogV1": null
   },
@@ -22,7 +22,15 @@
     "ankle-strap"
   ],
   "optionalEquipment": [],
-  "substitutes": [],
+  "substitutes": [
+    {
+      "for": "ankle-strap",
+      "use": [
+        "band"
+      ],
+      "loadNote": "similar"
+    }
+  ],
   "trainingType": [
     "strength"
   ],
@@ -91,6 +99,7 @@
   "confidence": "high",
   "notes": [],
   "reviewNotes": [
-    "同一低位弹力带配置，降阶只加扶椅，进阶只增加弹力带阻力。"
+    "同一低位弹力带配置，降阶只加扶椅，进阶只增加弹力带阻力。",
+    "文案用的是弹力带配套的脚踝绑带；家里没有绑带时可把弹力带一端打环直接套在脚踝上，记为 substitutes（ankle-strap→band）。词表里 ankle-strap 仍是健身房绳索配件，是否另加家用脚踝绑带 id 待用户定。"
   ]
 }

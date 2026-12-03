@@ -1,8 +1,8 @@
 {
   "format": "pose-hub-ai-vocabulary@1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "draft-phase1",
-  "date": "2026-11-03",
+  "date": "2026-12-03",
   "purpose": "AI 选动作用的固定词表。每个动作标签文件 catalog/ai-tags/actions/<id>.json 的枚举值只能取这里的 id。只有 aiSummary、notes、reviewNotes 是自由文本。",
   "sources": [
     "catalog/production/v3-text/*.json（249 份 r2 文案与 tags，权威动作清单）",
@@ -171,16 +171,6 @@
           ],
           "kind": "equipment"
         },
-        "countertop": {
-          "zh": "稳固台面",
-          "en": "Stable countertop",
-          "definition": "大约髋高的牢固水平台面，如固定厨房工作台。双掌向下支撑时，台面不能滑动、翘翻或晃动。",
-          "defaultScenes": [
-            "home"
-          ],
-          "aliases": [],
-          "kind": "equipment"
-        },
         "wall": {
           "zh": "墙",
           "en": "Wall",
@@ -191,17 +181,6 @@
             "gym",
             "hotel",
             "outdoor"
-          ],
-          "aliases": [],
-          "kind": "equipment"
-        },
-        "door-anchor": {
-          "zh": "弹力带门锚",
-          "en": "Resistance Band Door Anchor",
-          "definition": "将弹力带固定在关紧且牢靠的门上的专用配件。",
-          "defaultScenes": [
-            "home",
-            "hotel"
           ],
           "aliases": [],
           "kind": "equipment"
@@ -415,9 +394,8 @@
         "ankle-strap": {
           "zh": "脚踝绑带",
           "en": "Ankle strap",
-          "definition": "连接脚踝与弹力带或绳索器械的绑带（配件）。",
+          "definition": "绳索器械脚踝绑带（配件）。",
           "defaultScenes": [
-            "home",
             "gym"
           ],
           "aliases": [],
@@ -533,6 +511,57 @@
             "gym"
           ],
           "aliases": [],
+          "kind": "household"
+        },
+        "ab-wheel": {
+          "zh": "健腹轮",
+          "en": "Ab wheel",
+          "definition": "带两侧把手的健腹轮，跪姿或站姿前滚用。",
+          "defaultScenes": [
+            "home",
+            "gym"
+          ],
+          "aliases": [],
+          "kind": "equipment"
+        },
+        "door-anchor": {
+          "zh": "门锚",
+          "en": "Door anchor",
+          "definition": "夹在门缝里固定弹力带的专用门锚（配件），门要关牢、朝拉力能把门拉紧的一侧用。",
+          "defaultScenes": [
+            "home",
+            "gym"
+          ],
+          "aliases": [],
+          "kind": "attachment"
+        },
+        "table": {
+          "zh": "桌子/台面",
+          "en": "Table or countertop",
+          "definition": "稳固的桌子或厨房台面：不会滑动或翻倒，撑、扶、握桌沿都用这个 id；要吊身体时桌子必须能承重。",
+          "defaultScenes": [
+            "home",
+            "office",
+            "hotel"
+          ],
+          "aliases": [
+            "countertop",
+            "stable-table",
+            "desk"
+          ],
+          "kind": "household"
+        },
+        "heavy-furniture": {
+          "zh": "重家具（脚勾固定）",
+          "en": "Heavy furniture anchor",
+          "definition": "沙发或床等能把脚勾在下面压住的重家具，用来固定脚踝。",
+          "defaultScenes": [
+            "home",
+            "hotel"
+          ],
+          "aliases": [
+            "sofa-bed-anchor"
+          ],
           "kind": "household"
         }
       }

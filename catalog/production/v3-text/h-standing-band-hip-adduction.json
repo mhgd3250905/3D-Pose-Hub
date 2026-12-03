@@ -114,5 +114,80 @@
       }
     ],
     "source": "real-tempo r3"
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、cue1、cue3，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": [
+        "cue2 用的是弹力带配套的脚踝绑带；ai-tags 里 ankle-strap 记为必需并加了「弹力带直接打环套脚踝」的替代（词表 ankle-strap 定义是健身房绳索配件），是否要另设家用脚踝绑带 id 请开哥定"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "两边胯一样高，身体别侧倒",
+        "en": "Hips level, don't lean to the side",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "支撑脚别转，动的脚尖朝前",
+        "en": "Planted foot still, moving toes point forward",
+        "from": [
+          "commonErrors[0]",
+          "cue1"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "before": [
+      "p.right_first"
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ],
+      "sideDone": [
+        "p.switch_left"
+      ]
+    },
+    "sides": {
+      "order": [
+        "right",
+        "left"
+      ],
+      "perSide": "each-side-separately",
+      "note": "一侧全部组做完再换边"
+    }
   }
 }

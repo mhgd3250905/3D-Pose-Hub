@@ -1,0 +1,88 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-hollow-flutter-kick",
+  "nameZh": "空心体剪刀腿",
+  "nameEn": "Hollow Body Flutter Kicks",
+  "spec": "drill-anim/specs/t-hollow-flutter-kick-r4.js",
+  "specSha256Lf": "614246d875d0e6bd5a79ffac10f14ccc138e515b583cf538c50fe88339e08da0",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "tools/neck-relief-r1/v5/render-masters-v5r2.mjs": "e64111771adcd8653f546dfce2eab96f7326d54531ee41ab36b44ea05d538ba1",
+    "tools/v5/runtime/v5-hub.js": "1f51df6628aeed65f930bd2eb88f1c63d2166530ecf4c181d12939213a72e198",
+    "drill-anim/specs/t-hollow-flutter-kick-r3.js": "5d819b4ab3384fffa3dfac7de77d772383c2047cbdeb45dcde37b6a139025c0a",
+    "tools/v5/runtime/hollow-garment-fit-r1.js": "83a3e2968af14ce302902d543786fb7038fa2195c769fe3e95971fe5e8602cd0"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.38,
+      0.44
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 1,
+    "drift": 0,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "fitTimeline": true
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "adaptation": {
+    "status": "source-designed",
+    "method": "Keep both buttocks and the lower back close to the mat. Curl the upper chest until the shoulder blades are clear of the mat, then alternate the nearly straight legs. Maintain the same hip position."
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/t-hollow-flutter-kick-r4.js",
+    "closeComparison": "abs-A",
+    "previousSpec": "drill-anim/specs/t-hollow-flutter-kick-r3.js",
+    "renderer": "tools/neck-relief-r1/v5/render-masters-v5r2.mjs",
+    "authoredVariant": "hollow body flutter kick with active thoracic curl, support through both buttocks and the lower back",
+    "garmentFit": "tools/v5/runtime/hollow-garment-fit-r1.js"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

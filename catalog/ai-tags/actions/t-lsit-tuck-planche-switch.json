@@ -1,0 +1,175 @@
+{
+  "format": "pose-hub-ai-tags@1",
+  "id": "t-lsit-tuck-planche-switch",
+  "vocabularyVersion": "0.2.0",
+  "status": "ai-draft",
+  "source": {
+    "text": "catalog/production/v3-text/t-lsit-tuck-planche-switch.json",
+    "textSha256Lf": "07dfc293b296a97773e92283cd485d45232c228d4ab93e494a43738dd1b37ea2",
+    "spec": "drill-anim/specs/t-lsit-tuck-planche-switch-r2.js",
+    "catalogV1": null
+  },
+  "scenes": [
+    "home",
+    "gym",
+    "hotel"
+  ],
+  "space": "mat",
+  "floorRequired": true,
+  "impact": "none",
+  "sweat": "moderate",
+  "requiredEquipment": [
+    "mat"
+  ],
+  "optionalEquipment": [],
+  "substitutes": [],
+  "trainingType": [
+    "strength",
+    "balance"
+  ],
+  "movementPattern": [],
+  "contraction": [
+    "dynamic",
+    "isometric"
+  ],
+  "plane": [
+    "sagittal"
+  ],
+  "bodyRegion": [
+    "upper",
+    "core"
+  ],
+  "primaryMuscles": [
+    "deltoids",
+    "serratus",
+    "abs",
+    "hip-flexors"
+  ],
+  "secondaryMuscles": [
+    "triceps",
+    "chest",
+    "lats"
+  ],
+  "stabilizers": [
+    "forearms",
+    "scapular"
+  ],
+  "joints": [
+    {
+      "joint": "shoulder",
+      "actions": [
+        "flexion",
+        "extension",
+        "isometric-hold"
+      ]
+    },
+    {
+      "joint": "scapulothoracic",
+      "actions": [
+        "protraction",
+        "depression"
+      ]
+    },
+    {
+      "joint": "elbow",
+      "actions": [
+        "isometric-hold"
+      ]
+    },
+    {
+      "joint": "wrist",
+      "actions": [
+        "extension"
+      ]
+    },
+    {
+      "joint": "hip",
+      "actions": [
+        "flexion"
+      ]
+    },
+    {
+      "joint": "knee",
+      "actions": [
+        "flexion",
+        "extension"
+      ]
+    }
+  ],
+  "difficulty": 4,
+  "intensity": "high",
+  "prerequisites": [
+    "floor-transfer",
+    "wrist-loading",
+    "plank-30s",
+    "pushup-10"
+  ],
+  "laterality": "bilateral",
+  "jointStress": {
+    "knee": "none",
+    "lumbar": "none",
+    "shoulder": "moderate",
+    "wrist": "moderate",
+    "neck": "none",
+    "ankle": "none",
+    "hip": "low"
+  },
+  "populationNotes": [
+    {
+      "population": "beginner",
+      "flag": "caution",
+      "reasons": [
+        "balance-demand"
+      ]
+    },
+    {
+      "population": "hypertension",
+      "flag": "modify",
+      "reasons": [
+        "breath-holding-risk"
+      ]
+    }
+  ],
+  "sessionRole": [
+    "main"
+  ],
+  "goals": [
+    "performance",
+    "strength"
+  ],
+  "alternatives": [],
+  "regressions": [
+    "t-lsit-tuck",
+    "t-tuck-planche"
+  ],
+  "progressions": [],
+  "aiSummary": {
+    "zh": "双掌撑地在 L 撑和团身俄挺之间来回换，练直臂支撑和重心前后挪。",
+    "en": "Switch between an L-sit and a tuck planche on straight arms to train front-to-back weight shift."
+  },
+  "confidence": "medium",
+  "notes": [
+    {
+      "field": "difficulty",
+      "existing": 3,
+      "chosen": 4,
+      "reason": "v3 文案只允许 1–3 记 3；把 L 撑（3）和团身俄挺（3）连起来来回换，要两样都撑得住再加中间的重心转移，ai-tags 记 4（同 h-archer-pushup 的 3/4 做法）。"
+    },
+    {
+      "field": "requiredEquipment",
+      "existing": {
+        "equipment": [
+          "mat",
+          "yoga-block"
+        ]
+      },
+      "chosen": [
+        "mat"
+      ],
+      "reason": "开哥 2026-12-03 验收的 v2 动作双掌直接撑地，不用瑜伽砖。"
+    }
+  ],
+  "reviewNotes": [
+    "spec 以 codex/full-body-gaps-batch3-20261203 @df026007（flare-drills-r2）为准；本 worktree 无该 spec/recipe。"
+  ]
+}

@@ -97,5 +97,75 @@
     "perSide": "each-side-separately",
     "source": "spec-timeline manual r2: 8 s cycle, lift 0.60–2.20 s, hold 2.20–5.70 s, lower 5.70–7.25 s",
     "sideSwitchSeconds": 10
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "补 voiceGuide（pose-hub-voice-guide@1，script-only，计时）：1 句自写讲解，取自 commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": [
+        "每组只保持 8 秒，按 STYLE §8 时间轴只放得下 1 句自写讲解（第 3 秒）"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 3,
+        "role": "posture",
+        "zh": "胯抬平别掉",
+        "en": "Hips level, don't drop",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 5,
+        "key": "n.3"
+      },
+      {
+        "at": 6,
+        "key": "n.2"
+      },
+      {
+        "at": 7,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSetsSameSide": [
+        "p.rest",
+        "sec.45"
+      ],
+      "sideDone": [
+        "p.release",
+        "p.switch_left"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    },
+    "sides": {
+      "order": [
+        "right",
+        "left"
+      ],
+      "perSide": "each-side-separately",
+      "note": "一侧全部组做完再换边；换边准备 10 秒（training.sideSwitchSeconds，App 未接入）"
+    }
   }
 }

@@ -1,0 +1,153 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-anchored-nordic-eccentric-pause",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-anchored-nordic-eccentric-pause.js"
+  ],
+  "name": {
+    "zh": "进阶北欧挺（低位停顿）",
+    "en": "Anchored Nordic Low Pause"
+  },
+  "purpose": {
+    "zh": "固定脚踝，练大腿后侧让身体从膝盖处缓缓前倾。",
+    "en": "Anchor the ankles and train the backs of your thighs as your body tips forward from the knees."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "慢慢前倒和低位停留时，从膝盖到头保持一条线。",
+        "en": "Keep a line from knees to head as you lower and briefly hover."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "低位短暂停留，双手接触缓冲垫，再用手协助恢复跪姿。",
+        "en": "Briefly hover low, catch yourself on the pad and use your hands to assist the return."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "屁股先往后坐，或让膝盖离垫。",
+      "en": "Sitting the hips back first or lifting either knee off the pad."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "固定脚踝支点，在胸口前方另放一块稳固防滑的缓冲垫来接双手。",
+      "en": "Secure the ankle anchor and set a separate non-slip catch pad in front of your chest for both hands."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "hamstrings"
+    ],
+    "synergistMuscles": [
+      "glute-max"
+    ],
+    "equipment": [
+      "mat",
+      "sofa-bed-anchor"
+    ],
+    "position": "kneeling",
+    "difficulty": 3
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "跪姿固定脚踝",
+      "en": "Start with ankles anchored"
+    },
+    "peak": {
+      "zh": "低位悬停",
+      "en": "Hover low"
+    },
+    "end": {
+      "zh": "双手辅助回跪",
+      "en": "Assist the return"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 3,
+    "restSeconds": 90
+  },
+  "training": {
+    "kind": "rep_updown",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 4.45
+      },
+      {
+        "id": "hold",
+        "seconds": 0.8
+      },
+      {
+        "id": "back",
+        "seconds": 2.6
+      },
+      {
+        "id": "rest",
+        "seconds": 0.7
+      }
+    ],
+    "source": "third-batch draft movement standard"
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：1 句自写讲解，取自 commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": []
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 8.55,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 1,
+        "role": "form",
+        "zh": "膝盖到头一条线，屁股别往后坐",
+        "en": "Knees to head in one line, hips stay forward",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 2,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.90"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

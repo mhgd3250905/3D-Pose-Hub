@@ -1,0 +1,162 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-prone-y-back-extension-hold",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-prone-y-back-extension-hold.js"
+  ],
+  "name": {
+    "zh": "俯卧 Y 字背伸停顿",
+    "en": "Prone Y Back Extension Hold"
+  },
+  "purpose": {
+    "zh": "趴着同时抬胸和伸成 Y 字的双臂，练背部和肩胛。",
+    "en": "Raise your chest and Y-shaped arms together to train your back and shoulder blade muscles."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "腿还贴地，胸口和双手一起轻抬。",
+        "en": "Keep your legs down and lift your chest and both hands together."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双臂斜向头顶，身后腰部别用力折弯；最高点停两秒。",
+        "en": "Reach diagonally overhead without cranking up through the lower back. Hold the upper position for two seconds."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "抬腿、猛仰头，或为了抬得更高而折腰。",
+      "en": "Lifting the legs, throwing the head back or forcing a deeper arch."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "腰或肩不舒服时先减小抬胸高度。",
+      "en": "Use a smaller chest lift if your lower back or shoulders feel uncomfortable."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "erectors",
+      "scapular"
+    ],
+    "synergistMuscles": [
+      "deltoids"
+    ],
+    "equipment": [],
+    "position": "prone",
+    "difficulty": 3
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "趴好伸展双臂",
+      "en": "Reach into a Y"
+    },
+    "peak": {
+      "zh": "胸手一起抬",
+      "en": "Lift chest and hands"
+    },
+    "end": {
+      "zh": "胸手一起放低",
+      "en": "Lower chest and hands"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 5,
+    "restSeconds": 50
+  },
+  "training": {
+    "kind": "rep_updown",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.15
+      },
+      {
+        "id": "hold",
+        "seconds": 2
+      },
+      {
+        "id": "back",
+        "seconds": 1.55
+      },
+      {
+        "id": "rest",
+        "seconds": 1.25
+      }
+    ],
+    "source": "third-batch draft movement standard"
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、cue1、cue2，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": [
+        "休息 50 秒没有共用词 sec.50（未合成），voiceGuide 休息只念 p.rest 不报秒数；要报数需补 sec.50 音频"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 5.95,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 1,
+        "role": "form",
+        "zh": "腿贴着地，胸口和手一起抬",
+        "en": "Legs stay down, chest and hands lift together",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 3,
+        "role": "halfway",
+        "zh": "手斜着往头顶伸，腰别硬折",
+        "en": "Reach diagonally overhead, don't crank your lower back",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 4,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

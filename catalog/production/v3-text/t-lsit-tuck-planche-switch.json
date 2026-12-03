@@ -1,0 +1,193 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "t-lsit-tuck-planche-switch",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "catalog/production/flare-drills-r1/text/t-lsit-tuck-planche-switch.json (sk/flare 0c300b6f，hark-sk 原稿)",
+    "开哥 2026-12-03 验收的 L 撑 v2 动作（codex/full-body-gaps-batch3-20261203 @df026007，flare-drills-r2/recipes/t-lsit-tuck-planche-switch.json）",
+    "drill-anim/specs/t-lsit-tuck-planche-switch-r2.js"
+  ],
+  "name": {
+    "zh": "L 撑↔团身俄挺往返",
+    "en": "L-Sit to Tuck Planche Switch"
+  },
+  "purpose": {
+    "zh": "两手撑地，在 L 撑和团身俄挺之间来回换，练托马斯要的直臂支撑和重心前后挪。",
+    "en": "Switch between an L-sit and a tuck planche on your hands to build the straight-arm support and front-to-back weight shift Thomas flairs need."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "全程直臂，手掌压实地面",
+        "en": "Arms straight the whole time, palms pressed into the floor"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "两手比肩稍宽撑在胯两边，直臂把屁股撑离地面，两腿并拢伸直往前抬平。",
+        "en": "Hands a little wider than your shoulders beside your hips. Press your hips off the floor and lift straight legs level in front."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "收膝团身，肩膀往前送过手腕，屁股往后上抬，双脚双膝都离地，只靠两只手撑。",
+        "en": "Pull your knees in, lean your shoulders past your wrists and lift your hips. Feet and knees stay off the floor, only your palms touch."
+      }
+    },
+    {
+      "id": "cue4",
+      "primary": false,
+      "text": {
+        "zh": "膝盖往胸口收，脖子跟上背一条线，眼睛看手前面一点的地面；原路回到团身，再伸腿回 L 撑。",
+        "en": "Knees pulled to your chest, neck in line with your upper back, eyes on the floor just ahead of your hands. Retrace to the tuck, then reach your legs out to the L-sit."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "手肘弯了。",
+      "en": "Bending your elbows."
+    },
+    {
+      "zh": "屁股没离地就往前倾，或脚、膝盖在地上拖着走。",
+      "en": "Leaning forward before your hips leave the floor, or dragging your feet or knees along the floor."
+    },
+    {
+      "zh": "低头看肚子，或者抬头看前面。",
+      "en": "Dropping your head to look at your belly, or craning it up to look ahead."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "手腕不舒服就先换成握拳撑，或者少做几次。",
+      "en": "If your wrists complain, switch to fists or do fewer reps."
+    },
+    {
+      "zh": "还撑不起团身俄挺时，脚尖留在地上，只练肩膀往前送。",
+      "en": "Can't lift into the tuck planche yet? Keep your toes down and just practise leaning your shoulders forward."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "triceps",
+      "deltoids",
+      "abs"
+    ],
+    "synergistMuscles": [
+      "hip-flexors",
+      "serratus"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "other",
+    "difficulty": 3
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 4,
+    "restSeconds": 90
+  },
+  "phases": {
+    "start": {
+      "zh": "收膝团身",
+      "en": "Tuck your knees"
+    },
+    "peak": {
+      "zh": "前送离地",
+      "en": "Lean and lift"
+    },
+    "end": {
+      "zh": "伸腿回L撑",
+      "en": "Reach to L-sit"
+    }
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 2.0
+      },
+      {
+        "id": "rest",
+        "seconds": 1.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "从 sk/flare flare-drills-r1/text 移入 v3-text，按开哥验收的 v2 动作改写：去掉瑜伽砖（双掌直接撑地、比肩稍宽、手掌不挪），L 撑屁股离地、两腿伸直抬平；团身俄挺双脚双膝离地只靠双掌、膝盖往胸口收、脖子跟上背一条线、眼看手前方地面",
+        "保留 hark-sk 的主口令（砖→地面）、cue4 的原路返回、错误「肘弯了」「臀没离地就前倾」「脚在垫上拖」；新增错误「低头看肚子/抬头」",
+        "phases 原稿是姿势名，按 STYLE §2 改成动词开头；tags.position 原稿 support 不在枚举 → other；tags.equipment 去掉 yoga-block；难度原稿 4 → 3（v3 只允许 1–3），ai-tags 记 4",
+        "补英文、剂量、训练节奏、voiceGuide"
+      ],
+      "flags": [
+        "剂量 2 组×4 次、休息 90 秒，一下约 6 秒（团身前送 2 s、俄挺停 1 s、回 L 撑 2 s、L 撑 1 s）为 AI 拟定，需开哥确认",
+        "注意事项沿用 hark-sk 的「握拳撑」退法，但验收动作是手掌撑地；握拳撑是否保留请开哥定",
+        "spec 文件以 codex/full-body-gaps-batch3-20261203 @df026007 为准（flare-drills-r2），本 worktree 不含；sources 写的是该提交"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 1,
+        "role": "form",
+        "zh": "脖子跟上背一条线，看手前面的地",
+        "en": "Neck in line with your upper back, eyes on the floor",
+        "from": [
+          "cue4",
+          "commonErrors[2]"
+        ]
+      },
+      {
+        "afterRep": 3,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.90"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

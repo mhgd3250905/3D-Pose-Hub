@@ -1,0 +1,138 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "t-hollow-flutter-kick",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/t-hollow-flutter-kick-r4.js"
+  ],
+  "name": {
+    "zh": "空心体剪刀腿",
+    "en": "Hollow Body Flutter Kicks"
+  },
+  "purpose": {
+    "zh": "保持下背贴垫，让两腿交替上下摆，练腹部和抬腿。",
+    "en": "Keep your lower back on the mat and alternate legs up and down to train your abdomen and hip flexors."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "下背贴垫，两条腿轮流上下摆。",
+        "en": "Keep the lower back down and alternate legs."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "胸口卷起，肩胛离垫。双臂向脚跟伸，双腿接近伸直。",
+        "en": "Curl your chest to lift the shoulder blades from the mat. Reach toward your heels and keep your legs nearly straight."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "一放低脚就拱腰，或靠屈膝甩腿。",
+      "en": "Arching your lower back when the foot drops, or kicking by bending the knees."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "只放到下背还能贴垫的高度。",
+      "en": "Only lower the feet as far as you can keep your lower back on the mat."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "abs",
+      "hip-flexors"
+    ],
+    "synergistMuscles": [
+      "obliques",
+      "quadriceps"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "supine",
+    "difficulty": 3
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "肩抬下背贴垫",
+      "en": "Lift shoulders and stay down"
+    },
+    "peak": {
+      "zh": "一腿上另一腿下",
+      "en": "One leg up, one down"
+    },
+    "end": {
+      "zh": "两腿交换",
+      "en": "Switch the legs"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 45
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1
+      },
+      {
+        "id": "back",
+        "seconds": 1
+      }
+    ],
+    "source": "fourth-batch draft movement standard"
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：0 句自写讲解，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": [
+        "一下 2 秒，放不下 ≥5 字的讲解句（STYLE §8），voiceGuide 只报数 + 最后一次"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 2,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}
