@@ -7,6 +7,7 @@ import { createRigSampler } from '../../full-body-gaps-r1/sample-rig.mjs';
 import { loadCrotchFix, resolveCrotchFix } from '../../v5/crotchfix-default.mjs';
 import { applyCrotchFixV5 } from '../../v5/runtime/crotchfix-v5-r1.js';
 import { installMeasurement } from './measure.mjs';
+import { createStairR2Measurement } from './stair-r2-measure.mjs';
 
 const [recipePath, out, strideArg = '4'] = process.argv.slice(2);
 if (!recipePath || !out) throw Error('Usage: contacts.mjs RECIPE OUT_JSON [FRAME_STRIDE]');
@@ -42,7 +43,9 @@ try {
 } finally { hook.deregister(); }
 const route = resolveCrotchFix({ id: recipe.id, recipe, source: spec });
 if (route.version) applyCrotchFixV5({ root: window.__v5.root, patch: loadCrotchFix(route.version).patch });
-installMeasurement();
+const measureStairR2 = spec.id === 'h-stair-single-leg-full-range-calf-raise-r2'
+  ? createStairR2Measurement(window.__v5, window.__props.list) : null;
+if (!measureStairR2) installMeasurement();
 const end = Math.round(spec.timeline.duration * 30);
 const frames = [...new Set([...Array.from({ length: Math.ceil(end / stride) }, (_, i) => i * stride),
   ...spec.keyFrames.map(t => Math.round(t * 30)), end])].sort((a, b) => a - b);
@@ -54,7 +57,7 @@ for (const frame of frames) {
   window.__props.update();
   scene.updateMatrixWorld(true);
   const joints = rig.motion.getMetrics().joints;
-  const measured = window.measureIsolatedR3(recipe.id);
+  const measured = measureStairR2 ? measureStairR2() : window.measureIsolatedR3(recipe.id);
   results.push({ frame, warnings: solved.warn, joints, ...measured });
   if (frame % 60 === 0) console.log(recipe.id, frame, JSON.stringify(measured.metric));
 }

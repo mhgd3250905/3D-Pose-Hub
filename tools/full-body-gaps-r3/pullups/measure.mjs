@@ -83,6 +83,8 @@ const boxes=props.flatMap((object,index) => {
     bounds:new T.Box3().setFromObject(child,true), min:Infinity, at:null,
     triangleCrossings:0, crossingFrames:new Set() }));
 });
+const lintel=boxes.find(box=>box.name==='lintel');
+if (!lintel) throw Error('Missing doorway lintel');
 const rod=props[0].children[0];
 const rodCenter=rod.getWorldPosition(V());
 const rodRadius=rod.geometry.parameters.radiusTop;
@@ -195,7 +197,8 @@ function framePass(frame,warm) {
   }
   return {warm:solved.x,row:{frame,t:frame/30,elbowKneeDegrees:diag.angV5,wristSwingDegrees:diag.wrist.swing,wristTwistDegrees:diag.wrist.theta,
     wristPins: hands, feet, floorGapMm:mm(floorY), nonGripBarGapMm:mm(nonGrip),
-    grips, chinOverShaftMm:mm(chinY-rodCenter.y-rodRadius), headTopMm:mm(headTop),pose:{pelvis:diag.p,q:diag.q}}};
+    grips, chinOverShaftMm:mm(chinY-rodCenter.y-rodRadius), headTopMm:mm(headTop),
+    headTopToLintelVerticalMm:mm(lintel.bounds.min.y-headTop),pose:{pelvis:diag.p,q:diag.q}}};
 }
 const result=[];
 let warm=null, initialVertices, meshSeamMm;
@@ -288,6 +291,8 @@ const report={
   floorGapMm:min(r=>r.floorGapMm),
   nonGripBarGapMm:min(r=>r.nonGripBarGapMm),
   chinOverTopOfBarMm:max(r=>r.chinOverShaftMm),
+  lintelUndersideHeightMm:mm(lintel.bounds.min.y),
+  headTopToLintelVerticalMinMm:min(r=>r.headTopToLintelVerticalMm),
   meshSeamMaxMm: meshSeamMm,
   selfCollisionSampledFrames: result.filter(r=>r.bodyScreen).map(r=>r.frame),
   selfCollisionCandidates: result.flatMap(r=>Object.entries(r.bodyScreen??{}).map(([pair,value])=>({frame:r.frame,pair,...value})))
