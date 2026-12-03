@@ -2,16 +2,28 @@
 
 ## 当前线上
 
-2026-12-03 回读时，普通渠道均为 `r2-v42`，收录 327 项训练动作和 1 项 Air Flare 展示。三个公开指针的原始字节均与 [r2-v42 发布回执](../release/app-pack-r2-v42/publication.json) 一致。独立 AF 计划 dev 使用 `r2-v40`，其语义范围和计划按独立指针核对。
+2026-12-03 回读时，普通渠道均为 `r2-v43`，收录 339 项训练动作和 1 项 Air Flare 展示。三个公开指针的原始字节均与 [r2-v43 发布回执](../release/app-pack-r2-v43/publication.json) 一致。独立 AF 计划 dev 使用 `r2-v40`，其语义范围和计划按独立指针核对。
 
 | 公开指针 | 目录包 | published_at（UTC+08:00） | 计划 |
 | --- | --- | --- | --- |
-| [dev](https://media.uuugk.win/pack/channels/dev.json) | `r2-v42` | 2026-12-03T11:38:51+08:00 | `flare-plans-r5` |
-| [beta](https://media.uuugk.win/pack/channels/beta.json) | `r2-v42` | 2026-12-03T11:39:41+08:00 | `flare-plans-r5` |
-| [stable](https://media.uuugk.win/pack/channels/stable.json) | `r2-v42` | 2026-12-03T11:40:20+08:00 | `flare-plans-r5` |
+| [dev](https://media.uuugk.win/pack/channels/dev.json) | `r2-v43` | 2026-12-03T16:21:33+08:00 | `flare-plans-r5` |
+| [beta](https://media.uuugk.win/pack/channels/beta.json) | `r2-v43` | 2026-12-03T16:23:37+08:00 | `flare-plans-r5` |
+| [stable](https://media.uuugk.win/pack/channels/stable.json) | `r2-v43` | 2026-12-03T16:25:23+08:00 | `flare-plans-r5` |
 | [AF 计划 dev](https://media.uuugk.win/pack/channels/af-plans/dev.json) | `r2-v40` | 2026-11-30T18:07:41+08:00 | `af-plans-r1` |
 
 [App pack 发布索引](../release/README.md) · [动作库总表](../catalog/ai-tags/library-index.md)
+
+## 2026-12-03 全身补全 r3 公开包 r2-v43
+
+新增 12 项训练动作，同包带 36 个媒体对象与 128 条中英音频。所有新增语音通过技术检查，4 项循环衔接差异按验收批准归档。全量人工试听尚未登记。R2 追加 169 个对象，共 12,673,072 字节，全部完成认证与匿名字节回读。
+
+main 合并提交为 46785aac0b61bc528ccb902dc7bb9567dd9beca3，由注释标签 milestone-2026-12-full-body-gaps-r3 固定。公开目录 SHA-256 为 22bff051b3d82fd8063c795de9602d53f09ce60e829e8de823923919e8e386b3。[发布卡](../release/app-pack-r2-v43/PUBLISH.md) · [发布回执](../release/app-pack-r2-v43/publication.json) · [公开目录](https://media.uuugk.win/pack/r2-v43/catalog.json)
+
+| 渠道 | r2-v42 → r2-v43（UTC+08:00） | SDK 1.0.3 |
+| --- | --- | --- |
+| dev | 2026-12-03T16:21:33+08:00 | updated，24 条语音与 4 段视频完整解码 |
+| beta | 2026-12-03T16:23:37+08:00 | updated，24 条语音与 4 段视频完整解码 |
+| stable | 2026-12-03T16:25:23+08:00 | updated，24 条语音与 4 段视频完整解码 |
 
 ## 2026-12-03 全身补全 r2 语音包 r2-v42
 
