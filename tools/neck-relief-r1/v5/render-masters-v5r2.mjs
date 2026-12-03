@@ -32,7 +32,18 @@ const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 const relative=file=>path.relative(REPO,file).replaceAll('\\','/');
 const RT=path.join(REPO,'tools/v5/runtime');
 const EXT=path.join(HERE,'v5r2-ext.js');
-const BRIDGE_GARMENT_MODULE='bridge-garment-fit-r1.js';
+const GARMENT_FITS = new Map([
+  ['bridge-waist-r1', {
+    actions: ['h-full-bridge-controlled-hold'],
+    module: 'bridge-garment-fit-r1.js',
+    install: 'applyFullBridgeGarmentFit',
+  }],
+  ['hollow-rear-waist-r1', {
+    actions: ['t-hollow-flutter-kick', 't-hollow-rock'],
+    module: 'hollow-garment-fit-r1.js',
+    install: 'applyHollowRearWaistFit',
+  }],
+]);
 // browser modules injected into the hub page (blob URLs; bare 'three' imports are bound to the page's own Vite three)
 const MODULES=['vendor/meshopt_decoder.module.js','wristfix-r2.js','toon-r6.js','v5-hub.js'];
 const MODEL='model/coach-v3r3-wristfix.glb';
@@ -88,10 +99,10 @@ export async function run(opts){
   const root=path.resolve(opts.root),out=path.join(root,'masters',id);
   fail(!fs.existsSync(out),'Output exists for '+id+'; use a new --root (outputs are immutable)');
   fail(freeGiB()>=1.25,'Low free memory at start');
-  const garmentFit=source.v5?.garmentFit;
-  fail(garmentFit===undefined||(id==='h-full-bridge-controlled-hold'&&garmentFit==='bridge-waist-r1'),'Unknown V5 garment fit');
-  const garmentModule=garmentFit ? BRIDGE_GARMENT_MODULE : null;
-  const sources=garmentModule ? [...SOURCES,'tools/v5/runtime/'+garmentModule] : SOURCES;
+  const fitId=source.v5?.garmentFit;
+  const garmentFit=fitId===undefined ? null : GARMENT_FITS.get(fitId);
+  fail(fitId===undefined||garmentFit?.actions.includes(id),'Unknown V5 garment fit for '+id);
+  const sources=garmentFit ? [...SOURCES,'tools/v5/runtime/'+garmentFit.module] : SOURCES;
   const hashes=sourceHashes(sources);
   const report={format:'pose-hub-package-masters@1',actionId:id,started:new Date().toISOString(),
     recipe:{path:relative(recipeFile),sha256:prepared.recipeSha256},
@@ -116,7 +127,7 @@ export async function run(opts){
     const scene=await openScene(loaded,{size,theme:loadTheme(),report});browser=scene.browser;
     const page=scene.page;
     const mods=Object.fromEntries(MODULES.map(m=>[m,fs.readFileSync(path.join(RT,m),'utf8')]));
-    if(garmentModule)mods[garmentModule]=fs.readFileSync(path.join(RT,garmentModule),'utf8');
+    if(garmentFit)mods[garmentFit.module]=fs.readFileSync(path.join(RT,garmentFit.module),'utf8');
     const r2opt=v5r2(source);if(r2opt)mods['v5r2-ext.js']=fs.readFileSync(EXT,'utf8');
     const glb=fs.readFileSync(path.join(RT,MODEL)).toString('base64');
     if(cf)mods[CROTCHFIX_MODULE]=cf.module;const cfPatch=cf?cf.patch:null;
@@ -128,7 +139,7 @@ export async function run(opts){
         tracks: { segmentedSpine: source.timeline.tracks.segmentedSpine },
       } : null,
     } : {};
-    report.v5.setup=await page.evaluate(async ({mods,glb,scapulaShift,headFlexDeg,noShadow,grip,grip2,hubGrasp,spine,r2opt,cfPatch,CF_MODULE,garmentModule})=>{
+    report.v5.setup=await page.evaluate(async ({mods,glb,scapulaShift,headFlexDeg,noShadow,grip,grip2,hubGrasp,spine,r2opt,cfPatch,CF_MODULE,garmentFit})=>{
       const src=await (await fetch('/src/viewer.js')).text(),v=src.match(/three\.js\?v=(\w+)/)[1],O=location.origin;
       const map={'three':O+'/node_modules/.vite/deps/three.js?v='+v,'three/addons/loaders/GLTFLoader.js':O+'/node_modules/.vite/deps/three_addons_loaders_GLTFLoader__js.js?v='+v,
         'three/addons/GLTFLoader.js':O+'/node_modules/.vite/deps/three_addons_loaders_GLTFLoader__js.js?v='+v};
@@ -146,12 +157,12 @@ export async function run(opts){
       const setup=await m.installV5({glb:bin,scapulaShift,headFlexDeg,groundShadow:!noShadow,grip,grip2,hubGraspHands:hubGrasp,...spine});
       if(r2opt){const x=await import(url['v5r2-ext.js']);setup.v5r2=x.installR2(r2opt);}
       if(cfPatch){const c=await import(url[CF_MODULE]);setup.crotchFix=c.applyCrotchFixV5({root:window.__v5.root,patch:cfPatch});}
-      if(garmentModule){
-        const garment=await import(url[garmentModule]);
-        setup.garmentFit=garment.applyFullBridgeGarmentFit(window.__v5.root);
+      if(garmentFit){
+        const garment=await import(url[garmentFit.module]);
+        setup.garmentFit=garment[garmentFit.install](window.__v5.root);
       }
       return setup;
-    },{mods,glb,scapulaShift:source.v5?.scapulaShift===true,headFlexDeg:v5HeadFlex(source),noShadow:source.v5?.groundShadow===false,grip:v5Grip(source),grip2:v5Grip2(source),hubGrasp:v5HubGrasp(source),spine,r2opt,cfPatch,CF_MODULE:CROTCHFIX_MODULE,garmentModule});
+    },{mods,glb,scapulaShift:source.v5?.scapulaShift===true,headFlexDeg:v5HeadFlex(source),noShadow:source.v5?.groundShadow===false,grip:v5Grip(source),grip2:v5Grip2(source),hubGrasp:v5HubGrasp(source),spine,r2opt,cfPatch,CF_MODULE:CROTCHFIX_MODULE,garmentFit});
     fail(!cf||report.v5.setup.crotchFix?.vertices>0,'crotchfix not applied');
     fail(report.v5.setup.hair==='none'&&report.v5.setup.wristSides.length===2,'V5 setup incomplete');
     const win=VIEW_WINDOW[id];
