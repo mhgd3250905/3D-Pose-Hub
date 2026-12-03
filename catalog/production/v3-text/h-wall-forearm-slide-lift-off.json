@@ -1,0 +1,148 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-wall-forearm-slide-lift-off",
+  "sources": [
+    "drill-anim/specs/h-wall-forearm-slide-lift-off.js"
+  ],
+  "purpose": {
+    "zh": "练手臂举过头时，肩胛带着前臂主动离墙。",
+    "en": "Practise using your shoulder blades to lift your forearms off the wall overhead."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双前臂沿墙上滑，在最高处轻轻离墙",
+        "en": "Slide both forearms up the wall and lift them away where you can stay steady"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "脚踩实，胸口保持朝前。",
+        "en": "Keep your feet planted and your chest facing forward."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "前臂先贴回墙面，再沿原路往下。",
+        "en": "Regain wall contact before sliding down the same path."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "借仰腰把手臂抬得更高。",
+      "en": "Arching the lower back to raise the arms higher."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "举到能让肋骨保持平的位置即可。",
+      "en": "Only reach as high as you can without flaring your ribs."
+    }
+  ],
+  "phases": {
+    "start": {
+      "zh": "前臂沿墙滑",
+      "en": "Slide forearms up"
+    },
+    "peak": {
+      "zh": "轻轻离墙",
+      "en": "Lift off the wall"
+    },
+    "end": {
+      "zh": "贴墙滑回",
+      "en": "Touch and slide back"
+    }
+  },
+  "name": {
+    "zh": "面墙前臂滑举顶端离墙",
+    "en": "Wall Forearm Slide with Lift-Off"
+  },
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "tags": {
+    "category": "mobility",
+    "position": "standing",
+    "difficulty": 3,
+    "activeMuscles": [
+      "serratus",
+      "scapular"
+    ],
+    "synergistMuscles": [
+      "deltoids"
+    ],
+    "equipment": [
+      "wall"
+    ]
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 7,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2
+      },
+      {
+        "id": "hold",
+        "seconds": 1
+      },
+      {
+        "id": "back",
+        "seconds": 2
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 6,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "姿势要点与画面待用户统一审样，训练以实际剂量和节奏执行。"
+      ],
+      "flags": []
+    }
+  }
+}

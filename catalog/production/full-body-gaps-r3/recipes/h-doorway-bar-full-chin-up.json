@@ -1,0 +1,127 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-doorway-bar-full-chin-up",
+  "nameZh": "门框单杠完整反手引体",
+  "nameEn": "Full Doorway Chin-Up",
+  "spec": "drill-anim/specs/h-doorway-bar-full-chin-up.js",
+  "specSha256Lf": "4eb1e8b8defe8680f89a44da7a477b9dafa41c07ee6fc8c8adf14a54f7b18e30",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/grip.mjs": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/page/props-chair.js": "06500cb79890cef1fa37867409afd3fd4ebcf8dac9f6d573b521c8ebf06942bc",
+    "drill-anim/page/props.js": "9db12fac3fa117a554c51017b457aa40a1fd40f59da213cbbf6076f292d316e8",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_r3-doorway-pull-up.mjs": "40a255599d4c2c86c213b70841f628d489bfbbe90dcde8c1ef137c5e89fa0397",
+    "drill-anim/specs/h-doorway-bar-negative-pull-up-r2.js": "011ef09ff154ae89a4b3b565a0f3860afe7d98c2de6e79bcc3944fe5bf626335",
+    "drill-anim/specs/h-doorway-bar-negative-pull-up.js": "29a00133f9411cfc24be09840a3e3dcd3b29885ad7512c4901d136d6de7d9e10",
+    "tools/action-completion-v3-r2/fixed-bar-grip-r1.mjs": "2781e8605b9d2fcc44bb253924bfa091e56cc0c9b45a81156e0644f2537b8f02"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "bar-grasp",
+    "right": "bar-grasp"
+  },
+  "camera": {
+    "dir": [
+      0.82,
+      0.16,
+      -1
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftElbow",
+      "rightElbow",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.4,
+    "k": 1,
+    "at": 2.75,
+    "fitTimeline": true,
+    "drift": 0,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.03,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "fixedBarGrip": {
+    "profile": "fixed-bar-grip-r1",
+    "note": "Supinated grip on the actual doorway bar, with stationary bent knees and no foot support.",
+    "bars": {
+      "left": {
+        "bar": [
+          0.213,
+          1.86,
+          0.02
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "palm": [
+          0,
+          -0.13917310096006544,
+          0.9902680687415704
+        ]
+      },
+      "right": {
+        "bar": [
+          -0.213,
+          1.86,
+          0.02
+        ],
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "palm": [
+          0,
+          -0.13917310096006544,
+          0.9902680687415704
+        ]
+      }
+    }
+  },
+  "adaptation": {
+    "status": "source-designed",
+    "method": "Strict full chin-up from an active near-straight-arm hang, without using the feet or swinging."
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-doorway-bar-full-chin-up.js",
+    "previousSpec": "drill-anim/specs/h-doorway-bar-negative-pull-up-r2.js",
+    "authoredVariant": "full supinated up-and-down without a stool"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

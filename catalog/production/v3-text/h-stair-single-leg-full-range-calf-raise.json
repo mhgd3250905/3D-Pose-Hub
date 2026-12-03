@@ -1,0 +1,157 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-stair-single-leg-full-range-calf-raise",
+  "sources": [
+    "drill-anim/specs/h-stair-single-leg-full-range-calf-raise.js"
+  ],
+  "purpose": {
+    "zh": "在台阶上练单腿小腿力量，脚跟能在台阶上下完整移动。",
+    "en": "Build single-leg calf strength through a larger heel travel on a step."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "前脚掌踩实，抬高脚跟时膝盖保持伸直",
+        "en": "Plant the ball of your foot and keep the knee straight as the heel rises"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "扶牢楼梯扶手，另一只脚离开踏面。",
+        "en": "Hold the stair rail and keep the other foot off the step."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "让脚跟在舒服的范围内经过踏面下方。",
+        "en": "Let the heel pass below the step within a comfortable range."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "脚向外滚或用扶手把身体拽起来。",
+      "en": "Rolling onto the outside of the foot or pulling yourself up with the rail."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "用带防滑踏面和牢固扶手的低台阶。",
+      "en": "Use a low, non-slip step with a secure rail."
+    }
+  ],
+  "phases": {
+    "start": {
+      "zh": "脚跟抬高",
+      "en": "Raise the heel"
+    },
+    "peak": {
+      "zh": "前脚掌踩实",
+      "en": "Keep forefoot planted"
+    },
+    "end": {
+      "zh": "脚跟下落",
+      "en": "Return the heel"
+    }
+  },
+  "name": {
+    "zh": "扶栏台阶单腿全幅提踵",
+    "en": "Handrail-Assisted Full-Range Single-Leg Calf Raise"
+  },
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "tags": {
+    "category": "strength",
+    "position": "standing",
+    "difficulty": 3,
+    "activeMuscles": [
+      "calves"
+    ],
+    "synergistMuscles": [],
+    "equipment": [
+      "stairs"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 10,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.5
+      },
+      {
+        "id": "hold",
+        "seconds": 0.5
+      },
+      {
+        "id": "back",
+        "seconds": 2
+      }
+    ],
+    "source": "real-tempo r3",
+    "perSide": "each-side-separately"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ],
+      "sideDone": [
+        "p.switch_left"
+      ]
+    },
+    "sides": {
+      "order": [
+        "right",
+        "left"
+      ],
+      "perSide": "each-side-separately"
+    }
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "姿势要点与画面待用户统一审样，训练以实际剂量和节奏执行。"
+      ],
+      "flags": []
+    }
+  }
+}

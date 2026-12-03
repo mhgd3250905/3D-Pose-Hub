@@ -11,8 +11,18 @@ const sha = p => createHash('sha256').update(fs.readFileSync(path.join(repo, p),
 export async function checkMotionFamily(batch) {
   const registry = readJson('drill-anim/data/home-pr-candidates.json').specs;
   const family = readJson(batch + '/family.json');
-  const ids = family.groups.flatMap(group => group.newIds);
+  const ids = family.groups.flatMap(group => [...group.newIds, ...(group.reusedIds ?? [])]);
   assert.equal(ids.length, new Set(ids).size, 'Repeated action ID');
+  const semanticPath = batch + '/semantic-candidates.json';
+  const semantic = fs.existsSync(path.join(repo, semanticPath)) ? readJson(semanticPath) : null;
+  const drills = new Map((semantic?.drills ?? []).map(drill => [drill.id, drill]));
+  if (semantic) {
+    assert.equal(semantic.format, 'pose-hub-semantic-candidates@1');
+    assert.equal(semantic.reviewed, false);
+    assert.equal(semantic.releaseEligible, false);
+    assert.equal(semantic.drills.length, ids.length);
+    assert.deepEqual([...drills.keys()].sort(), ids.slice().sort());
+  }
   assert.deepEqual(fs.readdirSync(path.join(repo, batch, 'recipes')).sort(), ids.map(id => id + '.json').sort());
   for (const id of ids) {
     const route = batch + '/recipes/' + id + '.json';
@@ -26,6 +36,25 @@ export async function checkMotionFamily(batch) {
     assert.equal(definition.id, id);
     assert.equal(definition.name.zh, recipe.nameZh);
     assert.equal(definition.name.en, spec.nameEn);
+    if (semantic) {
+      const drill = drills.get(id);
+      const textPath = 'catalog/production/v3-text/' + id + '.json';
+      const tagPath = 'catalog/ai-tags/actions/' + id + '.json';
+      const tags = readJson(tagPath);
+      assert.deepEqual(drill.name, definition.name, id + ': semantic name');
+      assert.deepEqual(drill.defaultDose, definition.defaultDose, id + ': semantic dose');
+      assert.deepEqual(drill.muscleGroups, tags.primaryMuscles, id + ': semantic muscle targets');
+      assert.deepEqual(drill.equipment, tags.requiredEquipment, id + ': semantic equipment');
+      assert.equal(drill.level, definition.tags.difficulty, id + ': catalog compatibility level');
+      assert.equal(drill.trainingLevel, tags.difficulty, id + ': candidate training level');
+      assert.equal(drill.source.text, textPath);
+      assert.equal(drill.source.textSha256Lf, sha(textPath));
+      assert.equal(drill.source.aiTags, tagPath);
+      assert.equal(drill.source.recipe, route);
+      for (const language of ['zh', 'en']) {
+        assert.deepEqual(drill.cues[language], definition.cues.slice(0, 3).map(cue => cue.text[language]));
+      }
+    }
     assert.equal(recipe.specSha256Lf, signature);
     assert.equal(registry[path.basename(recipe.spec)]?.sha256, signature);
     for (const [dep, hash] of Object.entries(recipe.r2DepsSha256Lf ?? {})) {

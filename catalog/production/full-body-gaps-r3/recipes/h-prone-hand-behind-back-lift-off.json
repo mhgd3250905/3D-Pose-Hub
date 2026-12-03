@@ -1,0 +1,76 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-prone-hand-behind-back-lift-off",
+  "nameZh": "俯卧手背离腰",
+  "spec": "drill-anim/specs/h-prone-hand-behind-back-lift-off.js",
+  "specSha256Lf": "324f8485e9395d0257ccb8e28ce1d5352fb833bef778d818fa92a1e2c42a876d",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/neck-relief-floor-r1.mjs": "6e8614d4de1a0c95979a8ec8e9ac96e7a46583914da074e694bfc25fe44f5e3b"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.25,
+      0.43,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "rightElbow"
+    ],
+    "pad": 0.13,
+    "fitTimeline": true,
+    "at": 2.15,
+    "k": 1,
+    "drift": 0,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "Lie face down. Start with the back of one hand against the lower back. With the chest and hips quiet, lift the hand a few centimetres, pause, and lower."
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-prone-hand-behind-back-lift-off.js",
+    "relatedPublishedAction": "t-prone-y-raise"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

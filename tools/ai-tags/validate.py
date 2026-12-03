@@ -15,7 +15,7 @@ CANDIDATE_FAMILIES = (
     'pushup-library-r1', 'full-body-gaps-r1', 'home-essentials-r2', 'home-essentials-r3',
     'full-body-gaps-r2', 'full-body-gaps-r2-batch2', 'full-body-gaps-r2-batch3',
     'full-body-gaps-r2-batch4', 'flare-drills-r1', 'flare-drills-r2',
-    'extra-neck-roller-r1', 'extra-straddle-r1', 'extra-bboy-r1',
+    'extra-neck-roller-r1', 'extra-straddle-r1', 'extra-bboy-r1', 'full-body-gaps-r3',
 )
 CAUTION_WORDS = {'knee': ['膝'], 'lumbar': ['腰', '下背'], 'shoulder': ['肩'], 'wrist': ['手腕', '腕'], 'neck': ['脖子', '颈'], 'ankle': ['脚踝', '踝'], 'hip': ['髋']}
 ORDER = {'none': 0, 'low': 1, 'moderate': 2}
@@ -46,11 +46,16 @@ def library_sources(errs):
     candidates = set()
     for family in CANDIDATE_FAMILIES:
         root = os.path.join(ROOT, 'catalog', 'production', family)
-        family_ids = [i for group in load(os.path.join(root, 'family.json'))['groups'] for i in group['newIds']]
+        groups = load(os.path.join(root, 'family.json'))['groups']
+        new_ids = [i for group in groups for i in group['newIds']]
+        reused_ids = [i for group in groups for i in group.get('reusedIds', [])]
+        family_ids = new_ids + reused_ids
         recipes = {os.path.basename(p)[:-5] for p in glob.glob(os.path.join(root, 'recipes', '*.json'))}
-        if set(family_ids) != recipes or len(family_ids) != len(recipes) or recipes & candidates:
+        if set(family_ids) != recipes or len(family_ids) != len(recipes) or set(new_ids) & candidates:
             errs.append(f'{family}: duplicate or mismatched family and recipe IDs')
-        candidates.update(recipes)
+        if set(reused_ids) - candidates:
+            errs.append(f'{family}: reused IDs must already belong to an earlier candidate family')
+        candidates.update(new_ids)
     if candidates - published != local.keys() - published:
         errs.append('local-only text IDs must match the registered production candidate families')
     paths = {**local, **supplemental}
