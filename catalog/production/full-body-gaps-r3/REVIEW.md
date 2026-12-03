@@ -13,7 +13,7 @@
 | 3 | [坐椅弹力带髋外旋](recipes/h-seated-band-hip-external-rotation.json) · L2 | F56 / 241 帧 | 股骨绕固定髋膝轴旋转 22°，膝点漂移 <0.012 mm，踝带净空 ≥1.30 mm，带长 432→550 mm，椅面偏差 −0.47 mm。骨架首尾一致。 |
 | 4 | [门框脚辅助全程正手引体](recipes/h-doorway-bar-foot-assisted-full-pull-up.json) · L3 | [底点 F0](samples/04-foot-assisted-pull-up-bottom.png)、[最高点 F80](samples/04-foot-assisted-pull-up-top.png) / 181 帧 | 门楣底面 2230 mm，头顶垂直余量 ≥60.57 mm，头部网格到门楣实际最短距离 108.51 mm。踏面净空 0.40 mm，鞋水平漂移为 0，握点漂移 0.191 mm，器材网格交叉 0。 |
 | 5 | [门框完整反手引体](recipes/h-doorway-bar-full-chin-up.json) · L4 | [底点 F0](samples/05-full-chin-up-bottom.png)、[最高点 F90](samples/05-full-chin-up-top.png) / 211 帧 | 门楣底面 2230 mm，头顶垂直余量 ≥60.57 mm，头部网格到门楣实际最短距离 95.49 mm。鞋底离地 ≥40.09 mm，握点漂移 0.188 mm，器材网格交叉 0。 |
-| 6 | [前臂支撑轻哑铃腕尺偏](recipes/h-supported-dumbbell-wrist-ulnar-deviation.json) · L3 | F57 / 241 帧 | 腕尺偏 22°，工作肘腕支点固定。前臂与台面接触偏差 −0.16 mm，铃离台面 ≥40.60 mm，握持最大穿入 0.18 mm。骨架首尾一致。 |
+| 6 | [手腕哑铃下摆](recipes/h-supported-dumbbell-wrist-ulnar-deviation.json) · L3 | F57 / 241 帧 | 腕尺偏 22°，工作肘腕支点固定。前臂与台面接触偏差 −0.16 mm，铃离台面 ≥40.60 mm，握持最大穿入 0.18 mm。骨架首尾一致。 |
 | 8 | [面墙前臂滑举顶端离墙](recipes/h-wall-forearm-slide-lift-off.json) · L3 | F89 / 181 帧 | 墙面最大穿入 1.07 mm，顶点双前臂离墙 11.07–11.32 mm，肘角 78.64–113.64°。地面穿入和首尾网格差为 0。 |
 | 10 | [俯卧手背离腰](recipes/h-prone-hand-behind-back-lift-off.json) · L2 | F65 / 151 帧 | 手背起点间隙 −0.09 mm，最高离腰 59.18 mm，另一掌离垫 1.21 mm，工作肘角 106.39–109.92°。首尾网格差 0。 |
 | 11 | [分腿坐主动前屈](recipes/n-seated-straddle-active-fold.json) · L2 | F66 / 166 帧 | 近坐骨区域离地 0.03–1.75 mm，双脚零漂移，双手离地 ≥326.08 mm，膝角 ≥174.83°。首尾网格最大差 0.394 mm。 |

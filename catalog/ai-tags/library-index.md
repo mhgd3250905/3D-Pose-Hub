@@ -133,7 +133,7 @@
 | [桌沿直腿反向划船](actions/h-straight-leg-table-inverted-row.json)<br>Straight-Leg Table Inverted Row | [双语说明](../production/v3-text/h-straight-leg-table-inverted-row.json) | r2-v43 已收录 | 上肢、核心 | 桌子/台面 | 居家 | 脚跟着地、双腿伸直做水平拉，练背和手臂。 |
 | [俯卧超人式](actions/h-superman.json)<br>Superman | [双语说明](../production/v3-text/h-superman.json) | r2-v43 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 俯卧同时抬起手脚，练背部和臀部，改善久坐驼背。 |
 | [仰卧双直腿举腿](actions/h-supine-bilateral-leg-raise.json)<br>Lying Double Leg Raise | [双语说明](../production/v3-text/h-supine-bilateral-leg-raise.json) | r2-v43 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧双直腿举腿，给已能控制腰不拱的人练腹部和髋屈肌。 |
-| [前臂支撑轻哑铃腕尺偏](actions/h-supported-dumbbell-wrist-ulnar-deviation.json)<br>Supported Offset-Dumbbell Wrist Ulnar Deviation | [双语说明](../production/v3-text/h-supported-dumbbell-wrist-ulnar-deviation.json) | r2-v43 已收录 | 上肢 | 椅子/凳子、桌子/台面、哑铃 | 居家 | 练手腕朝小指方向发力。 |
+| [手腕哑铃下摆](actions/h-supported-dumbbell-wrist-ulnar-deviation.json)<br>Supported Offset-Dumbbell Wrist Ulnar Deviation | [双语说明](../production/v3-text/h-supported-dumbbell-wrist-ulnar-deviation.json) | r2-v43 已收录 | 上肢 | 椅子/凳子、桌子/台面、哑铃 | 居家 | 练手腕朝小指方向发力。 |
 | [扶墙单腿提踵](actions/h-supported-single-leg-calf.json)<br>Supported Single-Leg Calf Raise | [双语说明](../production/v3-text/h-supported-single-leg-calf.json) | r2-v43 已收录 | 下肢 | 墙 | 居家、办公室、健身房、户外、酒店 | 扶墙单腿提踵练小腿，双腿提踵太轻松后的进阶，任何有墙的地方都能做。 |
 | [桌面式后撑抬髋](actions/h-tabletop.json)<br>Reverse Tabletop Bridge | [双语说明](../production/v3-text/h-tabletop.json) | r2-v43 已收录 | 下肢、上肢 | 瑜伽垫 | 居家、健身房、酒店 | 后撑抬髋成桌面，练臀部同时打开胸肩，需手腕能承重。 |
 | [桌面式后撑抬髋（手指朝外）](actions/h-tabletop-fingers-out.json)<br>Reverse Tabletop Bridge (Fingers Out) | [双语说明](release-text/h-tabletop-fingers-out.json) | r2-v43 已收录 | 全身 | 瑜伽垫 | 居家 | 反桌式屈膝抬臀，双手朝外撑地，练臀部和肩膀。 |
