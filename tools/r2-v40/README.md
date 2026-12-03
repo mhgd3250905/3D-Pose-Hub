@@ -1,4 +1,6 @@
-# r2-v40：视觉审核修复（39 个动作换成片 / 封面 / 封面帧；只切 dev 与 af-plans/dev）
+# r2-v40：视觉审核修复与首轮 dev、AF dev 切换
+
+本页为 2026-11-30 首轮发布任务的历史记录。beta、stable 随后于 2026-12-01 推进到 r2-v40，见[后续推广卡](publish/POINTER-R2-V40-BETA-STABLE.md)和[历史回读](../../docs/version-ledger.md#2026-12-02-公开渠道回读快照)。[当前线上](../../docs/version-ledger.md#当前线上)另有记录。
 
 依据：开哥本人 2026-11-30 15:45 主聊天「同意 我授权了」—— 视觉审核通过的动作修复发 r2-v40，只切 dev 与 af-plans/dev；beta / stable 不动（仍 r2-v32）；合并、tag 仍先问。
 本目录**只准备**：不上传、不切指针、不开 PR、不合并、不打 tag。渲染机按 `publish/PUBLISH-R2-V40.md`（发布）与 `publish/POINTER-R2-V40-DEV.md`（切指针）两张卡执行。
