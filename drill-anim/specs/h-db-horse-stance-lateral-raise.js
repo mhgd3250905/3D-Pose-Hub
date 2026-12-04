@@ -7,13 +7,15 @@
 // h-horse-stance-punch (fitness-b10; constants in drill-anim/specs/_fb11h-raise.mjs; no standalone h-horse-stance base exists).
 // Arms as h-db-lateral: upper arm slerps from hanging (A0 out, AF forward) to level (TF forward of pure side), forearm bent ELB deg with
 // the elbow pit forward, palms from in (hanging) to down (top). Dumbbells: the two-dumbbell set-up (v5.grip right + v5.grip2 left).
+// Round 2: round 1 (hanging 14 deg out, 22 deg forward) read V5 pinch 0.852 but the dumbbells 29 mm into the thighs (horse-stance
+// thighs run forward and out under the hands): hanging 24 deg out, 15 deg forward -> dumbbell-body clearance 49 mm, V5 0.852.
 // Frame: +Z front, +X = body left, floor y = 0.
 import { build, sg, r4 } from './_home-armfix-r1.mjs';
 import { win } from './_fb3h-body.mjs';
 import { D2R, horsePelvis, horseHips, horseFoot, armOf, handOf, GRIP, dbProp, slerpV, nrm } from './_fb11h-raise.mjs';
 
 const DUR = 8, REP = 4;
-export const CAL = { A0: 14, AF: 22, TF: 12, TY: 0, ELB: 7, ETW: 0 };
+export const CAL = { A0: 24, AF: 15, TF: 12, TY: 0, ELB: 7, ETW: 0 };
 export const rOf = t => { const x = ((t % REP) + REP) % REP; return x < 2.1 ? win(x, 0.4, 1.6) : 1 - win(x, 2.1, 3.5); };
 export function armL(r, s, c = CAL) {
   const g = sg(s);

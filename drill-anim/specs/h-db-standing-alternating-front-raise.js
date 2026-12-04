@@ -6,20 +6,22 @@
 // motion, both arms there); standing body as h-towel-overhead-side-bend (fitness-b10). Arm: upper arm slerps from hanging in front
 // of the thigh (AF forward, AI in) to level in front (TO out), forearm bent ELB deg with the elbow pit turning from forward (hanging)
 // to up (level), palm from back to down (overhand). Dumbbells: v5.grip right + v5.grip2 left (two-dumbbell set-up).
+// Round 2: round 1 (hanging 10 deg forward, elbow pit turning forward -> up) read V5 pinch 0.842 at the top (V5 elbow pit 86 deg off)
+// and the hands / dumbbells 13 / 29 mm into the thighs: pit now turns forward -> toward the midline, hanging 18 deg forward, 3 deg out.
 // Frame: +Z front, +X = body left, floor y = 0.
 import { build, sg, r4 } from './_home-armfix-r1.mjs';
 import { win } from './_fb3h-body.mjs';
 import { D2R, armOf, handOf, GRIP, dbProp, slerpV, nrm } from './_fb11h-raise.mjs';
 
 const DUR = 8, SIDE = 4;
-export const CAL = { PY: 0.956, ANK_Y: 0.084, FX: 0.11, FZ: 0.035, AF: 10, AI: 2, TO: 6, TY: 0, ELB: 6, ETW: 0 };
+export const CAL = { PY: 0.956, ANK_Y: 0.084, FX: 0.11, FZ: 0.035, AF: 18, AI: -3, TO: 6, TY: 0, ELB: 6, ETW: 0 };
 export const rOf = (t, s) => { const u = ((t % DUR) + DUR) % DUR, x = u - (s === 'right' ? 0 : SIDE); if (x < 0 || x >= SIDE) return 0;
   return x < 2.1 ? win(x, 0.4, 1.6) : 1 - win(x, 2.1, 3.5); };
 export function armF(r, s, c = CAL) {
   const g = sg(s);
   const a0 = nrm([-g * Math.sin(c.AI * D2R), -1, Math.tan(c.AF * D2R)]);
   const aT = nrm([g * Math.sin(c.TO * D2R), Math.sin(c.TY * D2R), 1]);
-  const a = slerpV(a0, aT, r), pit = slerpV([0, 0, 1], [0, 1, 0], r), palm = slerpV([0, 0.0001, -1], [0, -1, 0], r);
+  const a = slerpV(a0, aT, r), pit = slerpV([0, 0, 1], [-g, 0, 0.0001], r), palm = slerpV([0, 0.0001, -1], [0, -1, 0], r);
   return armOf(s, a, pit, palm, c.ELB);
 }
 const hand = s => handOf(s, t => armF(rOf(t, s), s), { elbowTwist: t => +(sg(s) * CAL.ETW * rOf(t, s)).toFixed(3) });
