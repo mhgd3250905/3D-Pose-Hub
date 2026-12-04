@@ -171,6 +171,102 @@
       "sheetViews": "cam:-0.45,0.15,1;front:0,0.1,1;side:-1,0.12,0.02;top:0.2,1,0.6",
       "related": "",
       "status": "sandbox-passing"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.2,
+      "gap": "",
+      "pen": "thighL:torso,thighR:torso",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-chair-seated-knee-tuck",
+      "nameZh": "坐椅后靠收腹抬膝",
+      "nameEn": "Chair-Seated Knee Tuck",
+      "item": "坐椅后靠收腹抬膝（椅子）",
+      "plans": "坐椅面前半，双手扶座面两侧（髋旁稍后，掌心向下），上身从髋到头一条线后靠约 20°（颈中立）；双膝并拢，脚尖轻点地；双膝一起抬向胸口，停 1 s，再放下到脚尖轻落地；坐骨和双手不动；一次 4 s，循环 2 次 8 s，首尾帧相同；椅子同 n-seated-knee-lift（座高 0.45 m）",
+      "spec": "drill-anim/specs/h-chair-seated-knee-tuck.js",
+      "camera": {
+        "dir": [
+          -1,
+          0.25,
+          0.6
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.0
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "seat-L"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "seat-R"
+          },
+          {
+            "bone": "pelvis",
+            "hub": "pelvis",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "seat-pelvis"
+          }
+        ],
+        "allowContact": [
+          "thighL|thighR",
+          "shinL|shinR"
+        ]
+      },
+      "sheetFrames": [
+        0,
+        30,
+        60,
+        239
+      ],
+      "sheetLabels": [
+        "start: leaning back, toes on the floor",
+        "drawing the knees up",
+        "hold: knees toward the chest",
+        "last frame = first frame"
+      ],
+      "sheetViews": "cam:-1,0.25,0.6;front:0,0.15,1;side:-1,0.12,0.02;back:0.3,0.4,-1",
+      "related": "n-seated-knee-lift",
+      "status": "skipped-two-rounds"
     }
   ]
 }
