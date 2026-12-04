@@ -25,7 +25,7 @@
 - 9 项全部 `solverWarnFrames = 0`、`pageErrors = 0`、`posErrWorst = 0.0 mm`。
 - **h-toy-soldier-kick**（23 帧）：`elbowPinchMin 0.986`（V5 `0.838`）；`elbow 172.0..172.3°`，`knee 169.2..177.7°`；支撑脚漂移 `0.0 mm`；离地最低 `footL/R 0.2 mm`；点手间距 `handL>footR 81.0 mm`、`handR>footL 80.9 mm`；`selfClipWorst forearmR|shinL -20.8 mm`（峰值帧肘脚胶囊近似，拼图所见手指轻触脚尖不穿模）。
 - **h-shin-box-get-up**（24 帧）：`elbowPinchMin 0.848`（V5 `0.719`）；`knee 69.6..116.7°`，`elbow 72.6..93.6°`；双脚与左小腿钉地漂移 `0.0 mm`，右小腿 `0.1 mm`；离地 `shinR -1.2 mm`（跪立峰值帧在 `−2 mm` 容差内）、`thighL 0.7 mm`、`footL/R 4.1/4.9 mm`；`selfClipWorst +110.8 mm`。
-- **h-hip-hike**（24 帧）：`elbowPinchMin 0.929`（V5 `0.806`）；`knee L 176.0..176.1° / R 173.9°`；站凳脚漂移 `0.0 mm`；凳面距离 `footL 0.2 mm`、`footR +33.3 mm`（悬空侧完全离开凳缘）；墙面距离 `handL +1.5 mm`；`selfClipWorst +36.3 mm`。
+- **h-hip-hike**（24 帧，r2 按反馈调优：`±9°`、加宽 `52 cm` 凳面、悬空右脚向外让开）：`elbowPinchMin 0.919`（V5 `0.801`）；`knee L 176.0..176.1° / R 174.3°`；站凳脚漂移 `0.0 mm`；凳面距离 `footL 0.2 mm`、`footR +79.5 mm`（悬空侧大幅离开凳缘）；墙面距离 `handL +1.5 mm`；`selfClipWorst +49.9 mm`。
 - **h-db-floor-pullover**（28 帧）：`elbowPinchMin 0.942`（V5 `0.806`）；`elbow 157.1°` 恒定；双脚漂移 `0.0 mm`；离地 `footL/R 0.0 mm`、`torso 5.7 mm`、`upperArmR/L 65.7/65.4 mm`；双手捧单铃距 `handL>handR 26.3..26.8 mm`（居中夹持六角哑铃上片不穿手）；`selfClipWorst +11.9 mm`。
 - **h-standing-knee-to-elbow**（32 帧）：`elbow 42.9..43.4°`、`knee 74.0..176.5°`；支撑脚漂移 `0.0 mm`；离地 `footL/R 0.2 mm`；`gap forearmR>thighL 36.4 mm / forearmL>thighR 34.1 mm`、`selfClipWorst +5.9 mm`。**风险提示**：因手放耳侧需要大屈肘（43°），`elbowPinchMin` 为 `0.778`（V5 `0.711`，低于 0.85 参考线），拼图实测肘关节外观清晰未见过度挤压。
 - **h-gate-pose**（33 帧）：`elbowPinchMin 0.995`（V5 `0.849`）；`elbow 174.0°`、`knee L 87.0° / R 175.9°`；跪膝与双脚漂移 `0.0 mm`；离地 `footR 0.2 mm`、`shinL 3.4 mm`、`footL 11.0 mm`；`gap handR>shinR -2.7 mm`（侧弯保持时手掌贴靠小腿外侧肌肤不穿插）；`selfClipWorst +41.7 mm`。

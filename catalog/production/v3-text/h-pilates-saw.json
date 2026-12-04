@@ -1,0 +1,170 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-pilates-saw",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-pilates-saw.js"
+  ],
+  "name": {
+    "zh": "分腿坐锯式转体前伸",
+    "en": "Seated Pilates Saw"
+  },
+  "purpose": {
+    "zh": "坐着把腰背左右拧转再往前拉长，顺带拉开大腿后侧和小腰两侧。",
+    "en": "Combines upright waist rotation and forward reach to stretch your back ribs, waist, and hamstrings."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "坐正分腿脚尖朝上，转身用手够另侧小脚趾外侧。",
+        "en": "Sit tall with straight split legs, twist your waist, and saw one hand past your opposite little toe."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "两边坐骨像钉在垫子上一样坐平，转身前倾时对侧屁股别跟着掀起来。",
+        "en": "Anchor both sit bones evenly on the mat so the opposite hip stays grounded as you reach."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "前面那只手往外延伸的同时，背后那条胳膊伸直往斜后上方拉远。",
+        "en": "Stretch your front hand past the pinky toe while sweeping your back arm straight up and behind."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "弯膝盖把脚跟缩回来，或者随着扭转掀屁股离开垫面。",
+      "en": "Bending the knees or lifting one cheek off the mat when twisting forward."
+    },
+    {
+      "zh": "没先拧转腰背就直接正面朝前俯身，变成单纯往前趴。",
+      "en": "Hunching straight forward without twisting from your ribcage first."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "大腿后侧紧绷坐不直时，臀下垫一块折叠毛巾把骨边垫高再做。",
+      "en": "Sit on a folded towel or thin cushion if tight hamstrings round your lower back at upright sit."
+    }
+  ],
+  "tags": {
+    "category": "mobility",
+    "activeMuscles": [
+      "obliques",
+      "hamstrings"
+    ],
+    "synergistMuscles": [
+      "erectors",
+      "adductors"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "seated",
+    "difficulty": 1,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "坐正举臂向右转",
+      "en": "Sit tall and twist"
+    },
+    "peak": {
+      "zh": "往前够小脚趾侧",
+      "en": "Reach past little toe"
+    },
+    "end": {
+      "zh": "抬身回正换另侧",
+      "en": "Sit upright center"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "perSide": "alternate",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 0.5
+      },
+      {
+        "id": "back",
+        "seconds": 2.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "两半屁股坐实垫面，膝盖全程打直",
+        "en": "Sit bones anchored, knees straight",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "后臂往后斜拉直",
+        "en": "Back arm lifts straight behind",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

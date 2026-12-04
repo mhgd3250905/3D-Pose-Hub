@@ -1,0 +1,173 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-seated-knee-tuck",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-seated-knee-tuck.js"
+  ],
+  "name": {
+    "zh": "后撑坐姿收腿",
+    "en": "Seated Hands-Back Knee Tuck"
+  },
+  "purpose": {
+    "zh": "锻炼肚子前侧和大腿前抬力气，把收腿和直腿伸展连起来做。",
+    "en": "Works your front abs and hip lift strength cleanly from straight-leg extension into a chest tuck."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双手撑在身后垫上，双腿悬空伸直后再屈膝收向胸口。",
+        "en": "Plant your palms behind you, hover both straight legs, and tuck your knees toward your chest."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "手掌平贴垫面手指微朝外，肩膀往下沉别耸向耳朵。",
+        "en": "Keep your hands flat behind your hips with shoulders down away from your ears."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "往前伸直时把双膝真正打直悬停在空中，脚后跟全程别蹭到垫面。",
+        "en": "Fully straighten both knees at the bottom reach while keeping your heels clear above the mat."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "向前放腿时脚后跟落到垫子上歇力，或膝盖一直半弯没伸直。",
+      "en": "Dropping your heels onto the mat to rest or cutting the leg extension short with bent knees."
+    },
+    {
+      "zh": "耸肩缩脖子把全部重量砸向手腕。",
+      "en": "Shrugging your shoulders up into your neck and collapsing into your wrists."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "下腰觉得发紧就把腿伸高一点或缩小收放幅度，手腕不适可微微朝外转手指。",
+      "en": "Extend your legs higher to keep your lower back comfortable, and angle fingers outward if wrists pinch."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "abs",
+      "hip-flexors"
+    ],
+    "synergistMuscles": [
+      "quads",
+      "triceps"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "seated",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "悬空直腿伸开",
+      "en": "Extend legs straight"
+    },
+    "peak": {
+      "zh": "收膝贴近胸口",
+      "en": "Tuck knees in"
+    },
+    "end": {
+      "zh": "再打直不蹭垫",
+      "en": "Press legs out"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 10,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.2
+      },
+      {
+        "id": "hold",
+        "seconds": 0.8
+      },
+      {
+        "id": "back",
+        "seconds": 1.2
+      },
+      {
+        "id": "rest",
+        "seconds": 0.8
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "脚跟离垫打直腿",
+        "en": "Heels clear, knees straight",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "掌平贴垫别耸肩",
+        "en": "Palms flat, shoulders down",
+        "from": [
+          "cue2",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-side-plank-hip-dip",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-side-plank-hip-dip.js"
+  ],
+  "name": {
+    "zh": "前臂侧桥髋下沉上顶",
+    "en": "Side Plank Hip Dip"
+  },
+  "purpose": {
+    "zh": "集中练侧腰撑住和向上顶起的力量，上下放落把侧腹部捏紧。",
+    "en": "Builds side-waist strength as you dip smoothly and press your hips high in a forearm plank."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "前臂撑地直腿并拢，沉胯近垫后再上顶过直线。",
+        "en": "Brace on your forearm with legs straight and stacked, dip your hip near the mat, then press high."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "撑地那侧手肘刚好在肩膀正下方，前臂紧贴垫子不滑开，上方手叉好腰胯。",
+        "en": "Keep your bottom elbow stacked under your shoulder, forearm anchored flat, and top hand on your hip."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "胸口正对前方保持一条侧直线，双膝伸直上下顶髋时别把屁股往后撅。",
+        "en": "Stay chest-square with straight knees and lift vertically without pushing your seat backward."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "胯部直接砸落到垫子上歇力，或往上顶时胸口转向地板塌下肩膀。",
+      "en": "Dropping heavily onto the floor or rolling your top chest downward as fatigue sets in."
+    },
+    {
+      "zh": "膝盖弯曲缩腿，或者支撑肘部悄悄往头上越滑越远。",
+      "en": "Bending your knees or letting your supporting elbow slide out past your shoulder."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "手肘下垫一层厚瑜伽垫防硌疼；觉得太吃力时可以先改成前后错开双脚踩地版本。",
+      "en": "Fold your mat once under your elbow for comfort, or stagger your feet if full stack feels heavy."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "obliques",
+      "hip-abductors"
+    ],
+    "synergistMuscles": [
+      "deltoids",
+      "glutes"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "side-lying",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "left",
+  "phases": {
+    "start": {
+      "zh": "直腿侧桥慢沉胯",
+      "en": "Dip hip near mat"
+    },
+    "peak": {
+      "zh": "侧腰发力上顶高",
+      "en": "Press hip above line"
+    },
+    "end": {
+      "zh": "归回侧直成一线",
+      "en": "Align straight plank"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "sideSwitchSeconds": 8,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.4
+      },
+      {
+        "id": "hold",
+        "seconds": 0.6
+      },
+      {
+        "id": "back",
+        "seconds": 1.5
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 3.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "侧胯悬空不砸垫",
+        "en": "Keep hip off mat",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "双腿打直胸朝前",
+        "en": "Legs straight, chest forward",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

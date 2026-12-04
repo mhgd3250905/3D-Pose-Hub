@@ -1,0 +1,140 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-carioca-walk",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-carioca-walk.js"
+  ],
+  "name": {
+    "zh": "慢速交叉步横移",
+    "en": "Slow Carioca Lateral Walk"
+  },
+  "purpose": {
+    "zh": "边横移边轮换前后交叉迈步，让脚踝、膝和胯配合更灵活。",
+    "en": "Combines front and back cross-steps side to side so your hips, knees, and ankles stay nimble."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "胸口朝正前，两脚一前一后绕步横移不跳。",
+        "en": "Face your chest forward and weave smoothly front and back side to side without hopping."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "膝盖保持微微弯曲，双手端在身前两侧帮忙找平衡，步子踩实再迈下一脚。",
+        "en": "Stay tall with soft knees, hands poised at waist level for balance, and plant one foot before lifting the next."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "让胯随着交叉迈步自然左右拧转，上肩和目光始终看着正前方。",
+        "en": "Let your hips turn smoothly underneath you while your shoulders and eyes stay square forward."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "跨步时把整个肩膀跟着一起大拧歪，变成斜着身子走。",
+      "en": "Rotating your whole upper body sideways along with your hips instead of staying facing front."
+    },
+    {
+      "zh": "双脚同时离地蹦跳抢节奏，或者前脚掌蹭地拖动。",
+      "en": "Hopping between steps or dragging your crossing foot across the floor."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "地上保持干爽不打滑，刚练时慢走小步，踩稳一步再出下一脚。",
+      "en": "Use clear non-slip footing and take unhurried steps until the crossover rhythm feels steady."
+    }
+  ],
+  "tags": {
+    "category": "mobility",
+    "activeMuscles": [
+      "hip-rotators",
+      "adductors"
+    ],
+    "synergistMuscles": [
+      "calves",
+      "obliques"
+    ],
+    "equipment": [],
+    "position": "standing",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "胸口正朝前站稳",
+      "en": "Face chest forward"
+    },
+    "peak": {
+      "zh": "前后绕步不跳跃",
+      "en": "Step front and back"
+    },
+    "end": {
+      "zh": "慢速侧步回位",
+      "en": "Return smoothly"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "perSide": "alternate",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 1.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

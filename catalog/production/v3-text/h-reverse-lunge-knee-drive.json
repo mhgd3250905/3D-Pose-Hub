@@ -1,0 +1,170 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-reverse-lunge-knee-drive",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-reverse-lunge-knee-drive.js"
+  ],
+  "name": {
+    "zh": "后撤弓步接提膝",
+    "en": "Reverse Lunge to Knee Drive"
+  },
+  "purpose": {
+    "zh": "把单腿下蹲力量和往上站直提膝的平衡练到一块，动作连贯流畅。",
+    "en": "Connects single-leg squat drive smoothly into a tall single-leg knee lift without jumping."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "后撤蹲成弓步，靠前腿蹬直站稳把后膝抬平胯。",
+        "en": "Step back into a lunge, then push through your front heel to stand with knee up."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "下蹲时前腿膝盖对正脚尖，后膝轻轻停在快碰垫的位置别砸垫子。",
+        "en": "Track your front knee over your second toe while hovering your back knee softly above the floor."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "提膝站到最高点时支撑腿膝盖彻底站直、支撑脚贴平地面不离地。",
+        "en": "Fully straighten your standing knee on top with your planted foot flat—no hop on takeoff."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "蹬起提膝时支撑腿还弯着膝盖没站直，或者踮脚离地蹦一下。",
+      "en": "Leaving the standing knee half-bent on top or hopping your stance foot off the ground."
+    },
+    {
+      "zh": "后撤蹲低时前脚后跟掀起来，或前膝盖往里歪。",
+      "en": "Letting your front heel lift or front knee cave inward at the bottom."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "单腿站定提膝如果左右晃，把后撤步子迈小半步，先站稳再收紧抬膝。",
+      "en": "Take a shorter step back and slow down at the top if single-leg balance wobbles."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "quads",
+      "glutes"
+    ],
+    "synergistMuscles": [
+      "hip-flexors",
+      "calves"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "standing",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "后撤下蹲成弓步",
+      "en": "Step into reverse lunge"
+    },
+    "peak": {
+      "zh": "直腿站稳高提膝",
+      "en": "Drive high knee tall"
+    },
+    "end": {
+      "zh": "踩回原地换脚做",
+      "en": "Step down squarely"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 10,
+    "restSeconds": 45
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "perSide": "alternate",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.6
+      },
+      {
+        "id": "hold",
+        "seconds": 0.4
+      },
+      {
+        "id": "back",
+        "seconds": 2.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "后撤蹲低别砸膝，前脚踩平",
+        "en": "Hover back knee softly, front heel flat",
+        "from": [
+          "cue2",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "支撑腿打直不跳跃",
+        "en": "Standing leg straight, no hop",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

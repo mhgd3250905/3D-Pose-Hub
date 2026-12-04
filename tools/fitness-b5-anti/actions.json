@@ -1,0 +1,160 @@
+{
+  "brief": "健身动作补全 · 第五批（antigravity/fitness-b5-anti，基于 mhgd 下一单）",
+  "actions": [
+    {
+      "id": "h-carioca-walk",
+      "nameZh": "慢速交叉步横移",
+      "nameEn": "Slow Carioca Lateral Walk",
+      "item": "慢速交叉步横移（不跳，前交叉→侧步解开→后交叉→侧步回中，胸口与头始终朝前）",
+      "plans": "站立微屈膝、双手自然平端；慢速向右/左横移交叉步（前跨一步→侧步解开→后穿一步→侧步解开，再对称回位），全脚掌落步不跳跃，胸口始终正朝前方。正前机位。",
+      "spec": "drill-anim/specs/h-carioca-walk.js",
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": false,
+      "camera": {
+        "dir": [0.1, 0.16, 1],
+        "fit": ["head", "leftToe", "rightToe", "leftPalm", "rightPalm", "pelvis", "leftKnee", "rightKnee"],
+        "pad": 0.14, "k": 1.0, "at": 3.0
+      },
+      "checks": { "pins": [], "allowContact": [] },
+      "sheetFrames": [27, 87, 147, 207],
+      "sheetLabels": ["crossR_front", "crossR_back", "crossL_front", "crossL_back"],
+      "sheetViews": "cam:0.1,0.16,1;side:1,0.15,0;top:0,1,0.001:-1,0,0;q34:0.75,0.22,0.75",
+      "deps": [
+        "drill-anim/specs/_fb4a-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/flare2-r3.mjs",
+        "drill-anim/lib/flare2-r2.mjs",
+        "tools/fitness-b5-anti/v5/v5r2-ext.js"
+      ]
+    },
+    {
+      "id": "h-seated-knee-tuck",
+      "nameZh": "后撑坐姿收腿",
+      "nameEn": "Seated Hands-Back Knee Tuck",
+      "item": "后撑坐垫双腿悬空伸直（膝近175°）再屈膝收拢向胸口（2-1-1，掌贴垫不滑、脚不蹭垫）",
+      "plans": "坐于垫上、上身后倾双手撑于体后（掌平压垫），双腿悬空伸直→曲膝收大腿贴近胸口停 1s→缓慢伸直回悬停。正侧偏前机位。",
+      "spec": "drill-anim/specs/h-seated-knee-tuck.js",
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": true,
+      "camera": {
+        "dir": [1, 0.25, 0.35],
+        "fit": ["head", "leftPalm", "rightPalm", "leftToe", "rightToe", "pelvis", "leftKnee", "rightKnee"],
+        "pad": 0.14, "k": 1.0, "at": 2.0
+      },
+      "checks": {
+        "pins": [
+          { "bone": "leftHand", "hub": "leftWrist", "when": [[0, 8]] },
+          { "bone": "rightHand", "hub": "rightWrist", "when": [[0, 8]] }
+        ],
+        "allowContact": ["thighL|shinL", "thighR|shinR"]
+      },
+      "sheetFrames": [6, 30, 60, 90],
+      "sheetLabels": ["ext_hover", "tucking", "tuck_peak", "extending"],
+      "sheetViews": "cam:1,0.25,0.35;front:0.05,0.2,1;top:0,1,0.001:-1,0,0;q34:0.75,0.3,0.75",
+      "deps": [
+        "drill-anim/specs/_fb4a-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/flare2-r3.mjs",
+        "drill-anim/lib/flare2-r2.mjs",
+        "tools/fitness-b5-anti/v5/v5r2-ext.js"
+      ]
+    },
+    {
+      "id": "h-pilates-saw",
+      "nameZh": "分腿坐锯式转体前伸",
+      "nameEn": "Seated Pilates Saw",
+      "item": "坐姿直腿分腿+双臂T字平举，上身向侧扭转后对侧手沿小脚趾外侧前伸锯动（另一臂后上扬，左/右各一轮）",
+      "plans": "分腿直膝坐稳、脚尖朝上、双臂平举成 T；先转体朝左腿→右手伸向左小脚趾外侧（左手往后上方拉伸）→回正后换对侧。正前俯斜 30° 机位。",
+      "spec": "drill-anim/specs/h-pilates-saw.js",
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": true,
+      "camera": {
+        "dir": [0.35, 0.52, 1],
+        "fit": ["head", "leftToe", "rightToe", "leftPalm", "rightPalm", "pelvis", "leftKnee", "rightKnee"],
+        "pad": 0.14, "k": 1.0, "at": 2.25
+      },
+      "checks": {
+        "pins": [
+          { "bone": "leftFoot", "hub": "leftToe", "when": [[0, 9]] },
+          { "bone": "rightFoot", "hub": "rightToe", "when": [[0, 9]] }
+        ],
+        "allowContact": []
+      },
+      "gap": "handR:footL:auto,handL:footR:auto",
+      "sheetFrames": [6, 67, 135, 202],
+      "sheetLabels": ["tall_T", "saw_left_foot", "center_reset", "saw_right_foot"],
+      "sheetViews": "cam:0.35,0.52,1;side:1,0.22,0;top:0,1,0.001:-1,0,0;q34:-0.7,0.4,0.8",
+      "deps": [
+        "drill-anim/specs/_fb4a-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/flare2-r3.mjs",
+        "drill-anim/lib/flare2-r2.mjs",
+        "tools/fitness-b5-anti/v5/v5r2-ext.js"
+      ]
+    },
+    {
+      "id": "h-reverse-lunge-knee-drive",
+      "nameZh": "后撤弓步接提膝",
+      "nameEn": "Reverse Lunge to Knee Drive",
+      "item": "单腿后撤步蹲成弓步后蹬直支撑腿（不跳），摆动腿连贯高提膝至髋高配协调摆臂（左/右交替）",
+      "plans": "站姿→右脚后撤垫掌蹲至后膝近垫（前膝对正脚尖）→重心压左脚跟蹬直站起同时右腿高提膝平髋、左臂摆前，再换左侧。正侧偏前机位，支撑腿真伸直不跳。",
+      "spec": "drill-anim/specs/h-reverse-lunge-knee-drive.js",
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": true,
+      "camera": {
+        "dir": [1, 0.16, 0.35],
+        "fit": ["head", "leftToe", "rightToe", "pelvis", "leftKnee", "rightKnee", "leftElbow", "rightElbow"],
+        "pad": 0.14, "k": 1.0, "at": 1.7
+      },
+      "checks": {
+        "pins": [
+          { "bone": "leftFoot", "hub": "leftToe", "when": [[0, 3.8]] },
+          { "bone": "rightFoot", "hub": "rightToe", "when": [[4.2, 7.8]] }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [3, 51, 94, 171],
+      "sheetLabels": ["stand", "lunge_R_low", "drive_R_up", "lunge_L_low"],
+      "sheetViews": "cam:1,0.16,0.35;front:0.05,0.16,1;top:0,1,0.001:-1,0,0;q34:-0.65,0.22,0.8",
+      "deps": [
+        "drill-anim/specs/_fb4a-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/flare2-r3.mjs",
+        "drill-anim/lib/flare2-r2.mjs",
+        "tools/fitness-b5-anti/v5/v5r2-ext.js"
+      ]
+    },
+    {
+      "id": "h-side-plank-hip-dip",
+      "nameZh": "前臂侧桥髋下沉上顶",
+      "nameEn": "Side Plank Hip Dip",
+      "item": "左前臂撑地直腿叠脚侧桥，慢沉髋近垫（不砸垫）再用力上顶过中线挤压（2次/7s，手插髋）",
+      "plans": "左前臂垂直撑地、两腿伸直并拢叠足成侧桥→可控下沉下侧髋近垫面悬停→向上顶髋微过直线挤压停顿（右手叉髋）。正前微俯机位。",
+      "spec": "drill-anim/specs/h-side-plank-hip-dip.js",
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": true,
+      "camera": {
+        "dir": [0.18, 0.14, 1],
+        "fit": ["head", "leftPalm", "leftElbow", "leftToe", "rightToe", "pelvis", "rightShoulder"],
+        "pad": 0.18, "k": 1.0, "at": 1.4
+      },
+      "checks": {
+        "pins": [
+          { "bone": "leftHand", "hub": "leftWrist", "when": [[0, 7]] },
+          { "bone": "leftFoot", "hub": "leftToe", "when": [[0, 7]] }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [4, 42, 76, 147],
+      "sheetLabels": ["plank_neutral", "hip_dip_low", "hip_press_up", "dip2_low"],
+      "sheetViews": "cam:0.18,0.14,1;side:1,0.18,0;top:0,1,0.001:-1,0,0;q34:-0.55,0.25,0.85",
+      "deps": [
+        "drill-anim/specs/_fb4a-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/flare2-r3.mjs",
+        "drill-anim/lib/flare2-r2.mjs",
+        "tools/fitness-b5-anti/v5/v5r2-ext.js"
+      ]
+    }
+  ]
+}
