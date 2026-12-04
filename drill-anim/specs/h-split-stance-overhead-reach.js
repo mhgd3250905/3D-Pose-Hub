@@ -3,15 +3,17 @@
 // hold, lower; ribs down, no arching of the low back. Then step to switch legs (the back foot steps through to the front, the old front
 // foot steps back) and repeat on the other leg.
 // 10.667 s loop (320 frames) = two halves of 5.333 s: A = left foot front (the stance of h-split-stance-single-arm-band-row), B = its
-// mirror. Each half: still 0-0.3 s, raise 0.3-1.5 s, hold 1.5-2.5 s, lower 2.5-3.7 s, still 3.7-3.9 s, switch 3.9-5.333 s (back foot
-// steps forward to beside the front foot 3.9-4.6 s, then the old front foot steps back 4.6-5.333 s; pelvis follows the feet).
+// mirror. Each half: still 0-0.3 s, raise 0.3-1.5 s, hold 1.5-2.5 s, lower 2.5-3.7 s, still 3.7-3.8 s, switch 3.8-5.1 s (back foot
+// steps forward to beside the front foot 3.8-4.45 s, then the old front foot steps back 4.45-5.1 s; pelvis follows the feet), still
+// 5.1-5.333 s (so the last frame equals the first).
 // t = 0 = 10.667 s (stance A, arms down; loop closes).
 // Closed form on the training-human-v3-armfix rest (drill-anim/specs/_home-armfix-r1.mjs), no solver. Feet: floor mode (engine
 // footPose), the back foot pitched PITCH deg toes-down (heel up, toes on the floor), stepping feet lifted LIFT m on a sine arc.
 // Arms (chest coordinates): flexion phi from hanging to overhead in a plane ABD deg out, elbows ELB deg soft, palms facing each other.
 // Round 2: round 1 turned the elbow pit with the flexion (forward -> up -> back) and read V5 pinch 0.840-0.846 with the arms up
 // (V5 elbow pit 120-174 deg off): pit now forward (hanging) -> toward the midline (arms level) -> forward again (overhead), as the
-// front raise and the towel side bend that pass. Foot pins are checked per planted window (the switch steps move the feet).
+// front raise and the towel side bend that pass: V5 0.852 (hub 0.993), but f319 caught the end of the switch step (foot 8.5 mm up):
+// the switch now ends at 5.1 s of each half. Foot pins are checked per planted window (the switch steps move the feet).
 // Frame: +Z front, +X = body left, floor y = 0.
 import { build, sg, r4 } from './_home-armfix-r1.mjs';
 import { win } from './_fb3h-body.mjs';
@@ -25,7 +27,7 @@ export const rOf = t => { const x = u(t) % HALF; return x < 2.5 ? win(x, 0.3, 1.
 // stance as a function of time: which half, and the step phases s1 (back foot forward) / s2 (front foot back)
 function stance(t) {
   const x = u(t), h = x < HALF ? 0 : 1, y = x - h * HALF;
-  const s1 = win(y, 3.9, 4.6), s2 = win(y, 4.6, 5.333);
+  const s1 = win(y, 3.8, 4.45), s2 = win(y, 4.45, 5.1);
   const frontSide = h === 0 ? 'left' : 'right', backSide = h === 0 ? 'right' : 'left';
   return { s1, s2, frontSide, backSide, y };
 }
@@ -34,10 +36,10 @@ function footAt(t, s) {
   const S = stance(t), c = CAL, g = sg(s);
   if (s === S.backSide) {        // steps forward in s1 (heel down as it goes), then is the new front foot
     return { at: [g * c.FX, c.ZB + (c.ZF - c.ZB) * S.s1], heading: g * (c.HB + (c.HF - c.HB) * S.s1), pitch: c.PITCH * (1 - S.s1),
-      lift: c.LIFT * arc(S.y, 3.9, 4.6) };
+      lift: c.LIFT * arc(S.y, 3.8, 4.45) };
   }
   return { at: [g * c.FX, c.ZF + (c.ZB - c.ZF) * S.s2], heading: g * (c.HF + (c.HB - c.HF) * S.s2), pitch: c.PITCH * S.s2,
-    lift: c.LIFT * arc(S.y, 4.6, 5.333) };
+    lift: c.LIFT * arc(S.y, 4.45, 5.1) };
 }
 const pelvisAt = t => { const S = stance(t), c = CAL, g = S.frontSide === 'left' ? 1 : -1;
   const zMid = (c.ZF + c.ZB) / 2, dz = (c.ZF - zMid) * (S.s1 - S.s2);

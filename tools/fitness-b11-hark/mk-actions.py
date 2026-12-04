@@ -34,9 +34,9 @@ A = [
   pen='handL:head,handR:head', T=10.667, frames=[0, 45, 200, 319],
   labels=['start: split stance, arms down', 'hold: arms overhead', 'other leg forward, arms overhead', 'last frame = first frame'],
   cam='-1,0.15,0.45', related='h-split-stance-single-arm-band-row',
-  pins=[{'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[0, 3.9]], 'label': 'back-R'}, {'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[4.6, 9.933]], 'label': 'front-R'},
-        {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[0, 4.6]], 'label': 'front-L'}, {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[5.333, 9.233]], 'label': 'back-L'},
-        {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[9.933, 10.667]], 'label': 'front-L2'}]),
+  pins=[{'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[0, 3.8]], 'label': 'back-R'}, {'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[4.45, 9.133]], 'label': 'front-R'},
+        {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[0, 4.45]], 'label': 'front-L'}, {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[5.1, 9.133]], 'label': 'back-L'},
+        {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[10.433, 10.667]], 'label': 'front-L2'}]),
 ]
 out = []
 for a in A:
