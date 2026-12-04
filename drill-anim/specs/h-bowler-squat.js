@@ -41,10 +41,10 @@ function sweepAnkle(t) {
   return [+ax.toFixed(5), +ay.toFixed(5), +az.toFixed(5)];
 }
 
-const ARM_REACH = 0.462;
+const ARM_REACH = 0.472;
 const hand = s => {
   if (s === 'right') {
-    // Reaches downward & clearly IN FRONT of standing left shin at exact 0.462 m from right shoulder (0 warnings, >+30 mm thighL clearance)
+    // Reaches downward & clearly IN FRONT of standing left shin at exact 0.472 m (~156 deg) with aligned palm/pole to keep elbowTwist small
     return {
       mode: 'free', frame: 'world', relax: 0,
       wrist: t => {
@@ -56,15 +56,19 @@ const hand = s => {
       },
       finger: t => {
         const u = p(t);
-        const fx = 0.28 * u, fy = -0.88 + 0.18 * u, fz = 0.25 + 0.42 * u;
+        const fx = 0.24 * u - 0.05 * (1 - u), fy = -0.94 + 0.32 * u, fz = 0.20 + 0.56 * u;
         const l = Math.hypot(fx, fy, fz);
         return [+(fx / l).toFixed(5), +(fy / l).toFixed(5), +(fz / l).toFixed(5)];
       },
-      normal: [0.8, 0, -0.5],
-      pole: [-0.36, 0.72, -0.10],
+      normal: [0.92, 0.10, -0.38],
+      pole: t => {
+        const u = p(t);
+        const S = bodyX(pelvis(t), hipsAt(t), waistAt(t)).shoulder('right');
+        return [+(S[0] - 0.22).toFixed(4), +(S[1] - 0.16).toFixed(4), +(S[2] - 0.14 + 0.12 * u).toFixed(4)];
+      },
     };
   }
-  // Left arm sweeps backward-upward behind torso at exact 0.462 m from left shoulder
+  // Left arm sweeps backward-upward behind torso at exact 0.472 m (~156 deg) with zero twist
   return {
     mode: 'free', frame: 'world', relax: 0,
     wrist: t => {
@@ -76,12 +80,16 @@ const hand = s => {
     },
     finger: t => {
       const u = p(t);
-      const fx = 0.15 * u, fy = -0.75 + 0.55 * u, fz = -0.65 * u;
+      const fx = 0.12 + 0.08 * u, fy = -0.98 + 0.42 * u, fz = 0.05 - 0.85 * u;
       const l = Math.hypot(fx, fy, fz) || 1;
       return [+(fx / l).toFixed(5), +(fy / l).toFixed(5), +(fz / l).toFixed(5)];
     },
-    normal: [-1, 0, 0],
-    pole: [0.35, 0.85, -0.25],
+    normal: [-0.92, -0.25, -0.28],
+    pole: t => {
+      const u = p(t);
+      const S = bodyX(pelvis(t), hipsAt(t), waistAt(t)).shoulder('left');
+      return [+(S[0] + 0.22).toFixed(4), +(S[1] - 0.10).toFixed(4), +(S[2] - 0.28 - 0.05 * u).toFixed(4)];
+    },
   };
 };
 

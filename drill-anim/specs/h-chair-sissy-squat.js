@@ -57,13 +57,13 @@ const P = build(DUR, {
   hips: { up: [0, 1, 0], front: [0, 0, 1], rot: [[[1, 0, 0], t => +(-2 - 31 * p(t)).toFixed(2)]] },
   chest: { waist: [[[1, 0, 0], 0]] },
   hands: {
-    left: { mode: 'free', frame: 'world', relax: 0, palmAt: [0.48, 0.988, -0.099], finger: [0, 0, 1], normal: [0, -1, 0], pole: [0.68, 0.96, -0.25] },
+    left: { mode: 'free', frame: 'world', relax: 0, palmAt: [0.46, 1.04, 0.24], finger: [0, 0, 1], normal: [0, -1, 0], pole: [0.68, 1.00, 0.05] },
     right: {
       mode: 'free', frame: 'chest', relax: 0,
-      wrist: t => armWrist('right', 16 + 14 * p(t), 22, 0.465).map(v => +v.toFixed(5)),
+      wrist: t => armWrist('right', 16 + 14 * p(t), 22, 0.468).map(v => +v.toFixed(5)),
       finger: t => armDir('right', 16 + 14 * p(t), 22).map(v => +v.toFixed(5)),
-      normal: [1, 0, 0],
-      poleUp: [-0.45, 0.90, -0.20],
+      normal: [-0.85, -0.35, -0.38],
+      poleUp: [-0.25, 0.92, -0.25],
     },
   },
   feet: { left: foot('left'), right: foot('right') },
@@ -90,7 +90,7 @@ export default {
   camera: { dir: [-0.88, 0.20, 0.62], fit: ['head', 'leftToe', 'rightToe', 'leftPalm', 'rightPalm', 'pelvis', 'leftKnee', 'rightKnee'], pad: 0.16, k: 0.9, drift: 0, at: 2.5, fitTimeline: true },
   frame: { mode: 'fit', width: 820, height: 780, cx: 512, cy: 515 },
   stillAt: 2.5,
-  props: [{ type: 'chair', at: [0.52, 0, 0.08], yaw: 0, height: 0.45, width: 0.44, depth: 0.42, back: 0.58 }],
+  props: [{ type: 'chair', at: [0.51, 0, 0.42], yaw: 0, height: 0.45, width: 0.44, depth: 0.42, back: 0.61 }],
   keyFrames: [0.0, 1.3, 2.5, 5.95],
   qa: {
     pins: [{ c: 'handL', when: 'always' }],
