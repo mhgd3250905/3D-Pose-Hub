@@ -1,0 +1,129 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-horse-stance-lateral-raise",
+ "reviewStatus": "draft-ai-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-horse-stance-lateral-raise.js"
+ ],
+ "name": {
+  "zh": "马步双哑铃侧平举",
+  "en": "Horse Stance Dumbbell Lateral Raise"
+ },
+ "purpose": {
+  "zh": "蹲住马步不动，双手哑铃向两侧平举到肩高，练肩膀中束，同时练大腿前侧和内侧",
+  "en": "Hold a wide horse stance and raise two dumbbells out to the sides to shoulder height to work the side shoulders along with the front and inner thighs."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "双脚宽站开胯，膝盖对着脚尖蹲住，上身挺直",
+    "en": "Stand wide with the hips open, bend your knees over your toes and keep your upper body tall"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双手各握一只哑铃，垂在身体两侧稍前方",
+    "en": "Hold a dumbbell in each hand, hanging at your sides slightly in front of you"
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "手臂伸直，向两侧举到与肩同高，停一下",
+    "en": "With straight arms, raise the dumbbells out to the sides to shoulder height and pause"
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "慢慢放下，马步一直蹲住不起身",
+    "en": "Lower slowly and keep holding the stance the whole time"
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "膝盖往里扣",
+   "en": "Letting the knees cave in"
+  },
+  {
+   "zh": "举过肩膀或耸肩",
+   "en": "Raising above the shoulders or shrugging"
+  },
+  {
+   "zh": "借上身晃动把哑铃甩起来",
+   "en": "Swinging the upper body to throw the dumbbells up"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "选轻一点的哑铃，蹲的深度按自己能保持的来；膝盖、腰部或肩膀不舒服就站高一点或停下。",
+   "en": "Use light dumbbells and squat only as low as you can hold. Stand a little higher or stop if your knees, lower back or shoulders feel uncomfortable."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "quadriceps",
+   "adductors"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "垂臂",
+   "en": "Arms down"
+  },
+  "peak": {
+   "zh": "平举",
+   "en": "Arms level"
+  },
+  "end": {
+   "zh": "放下",
+   "en": "Lower"
+  }
+ },
+ "training": {
+  "kind": "rep",
+  "leadSeconds": 0.4,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.4
+   },
+   {
+    "id": "rest",
+    "seconds": 0.9
+   }
+  ],
+  "source": "spec h-db-horse-stance-lateral-raise (4 s per rep: still 0.4 s, up 1.2 s, hold 0.5 s, down 1.4 s, still 0.5 s; 2 reps per loop)"
+ }
+}

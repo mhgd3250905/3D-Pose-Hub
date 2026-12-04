@@ -9,10 +9,13 @@
 // Closed form on the training-human-v3-armfix rest (drill-anim/specs/_home-armfix-r1.mjs), no solver. Feet: floor mode (engine
 // footPose), the back foot pitched PITCH deg toes-down (heel up, toes on the floor), stepping feet lifted LIFT m on a sine arc.
 // Arms (chest coordinates): flexion phi from hanging to overhead in a plane ABD deg out, elbows ELB deg soft, palms facing each other.
+// Round 2: round 1 turned the elbow pit with the flexion (forward -> up -> back) and read V5 pinch 0.840-0.846 with the arms up
+// (V5 elbow pit 120-174 deg off): pit now forward (hanging) -> toward the midline (arms level) -> forward again (overhead), as the
+// front raise and the towel side bend that pass. Foot pins are checked per planted window (the switch steps move the feet).
 // Frame: +Z front, +X = body left, floor y = 0.
 import { build, sg, r4 } from './_home-armfix-r1.mjs';
 import { win } from './_fb3h-body.mjs';
-import { D2R, armOf, handOf, nrm } from './_fb11h-raise.mjs';
+import { D2R, armOf, handOf, nrm, slerpV } from './_fb11h-raise.mjs';
 
 const DUR = 32 / 3, HALF = 16 / 3;
 export const CAL = { PX: 0.018, PY: 0.914, FX: 0.132, ZF: 0.196, ZB: -0.26, HF: 5, HB: 7, PITCH: 25, LIFT: 0.06,
@@ -42,7 +45,8 @@ const pelvisAt = t => { const S = stance(t), c = CAL, g = S.frontSide === 'left'
 export function armU(r, s, c = CAL) {
   const g = sg(s), f = (c.PHI0 + (c.PHI1 - c.PHI0) * r) * D2R, ab = c.ABD * D2R;
   const a = nrm([g * Math.sin(ab), -Math.cos(f) * Math.cos(ab), Math.sin(f) * Math.cos(ab)]);
-  return armOf(s, a, [0, Math.sin(f), Math.cos(f)], [-g, 0, 0], c.ELB);
+  const u = f / (90 * D2R), pit = u <= 1 ? slerpV([0, 0, 1], [-g, 0, 0.0001], u) : slerpV([-g, 0, 0.0001], [0, 0, 1], Math.min(1, u - 1));
+  return armOf(s, a, pit, [-g, 0, 0], c.ELB);
 }
 const hand = s => handOf(s, t => armU(rOf(t), s));
 const foot = s => ({ mode: 'floor', at: t => r4(footAt(t, s).at), heading: t => +footAt(t, s).heading.toFixed(3),

@@ -33,13 +33,16 @@ A = [
   camera={'dir': [-1, 0.15, 0.45], 'fit': ['head', 'leftPalm', 'rightPalm', 'leftElbow', 'rightElbow', 'leftToe', 'rightToe', 'pelvis', 'leftKnee', 'rightKnee'], 'pad': 0.14, 'k': 1.0, 'at': 1.5},
   pen='handL:head,handR:head', T=10.667, frames=[0, 45, 200, 319],
   labels=['start: split stance, arms down', 'hold: arms overhead', 'other leg forward, arms overhead', 'last frame = first frame'],
-  cam='-1,0.15,0.45', related='h-split-stance-single-arm-band-row'),
+  cam='-1,0.15,0.45', related='h-split-stance-single-arm-band-row',
+  pins=[{'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[0, 3.9]], 'label': 'back-R'}, {'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[4.6, 9.933]], 'label': 'front-R'},
+        {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[0, 4.6]], 'label': 'front-L'}, {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[5.333, 9.233]], 'label': 'back-L'},
+        {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[9.933, 10.667]], 'label': 'front-L2'}]),
 ]
 out = []
 for a in A:
     out.append({'hands': {'left': 'native', 'right': 'native'}, 'exerciseMat': False, 'cameraScale': 1.2, 'gap': '', 'pen': a['pen'], 'deps': D,
       'id': a['id'], 'nameZh': a['nameZh'], 'nameEn': a['nameEn'], 'item': a['item'], 'plans': a['plans'], 'spec': 'drill-anim/specs/%s.js' % a['id'],
-      'camera': a['camera'], 'checks': {'pins': stand(a['T']), 'allowContact': []}, 'sheetFrames': a['frames'], 'sheetLabels': a['labels'],
+      'camera': a['camera'], 'checks': {'pins': a.get('pins') or stand(a['T']), 'allowContact': []}, 'sheetFrames': a['frames'], 'sheetLabels': a['labels'],
       'sheetViews': V(a['cam']), 'related': a['related'], 'status': 'draft'})
 p = os.path.join(ROOT, 'tools/fitness-b11-hark/actions.json')
 old = {x['id']: x for x in json.load(open(p))['actions']} if os.path.exists(p) else {}

@@ -1,0 +1,130 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-horse-stance-twist-reach",
+ "reviewStatus": "draft-ai-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-horse-stance-twist-reach.js"
+ ],
+ "name": {
+  "zh": "马步前平举转体",
+  "en": "Horse Stance Twist Reach"
+ },
+ "purpose": {
+  "zh": "蹲住马步，双臂前平举，胸口左右转动，练腰侧和大腿",
+  "en": "Hold a wide horse stance with both arms straight in front and turn the chest side to side to work the sides of the waist and the thighs."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "双脚宽站开胯，膝盖对着脚尖蹲住，上身挺直",
+    "en": "Stand wide with the hips open, bend your knees over your toes and keep your upper body tall"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双臂伸直前平举到肩高，掌心相对",
+    "en": "Raise both arms straight in front to shoulder height, palms facing each other"
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "胸口带着手臂向右转，骨盆和膝盖不动，停一下",
+    "en": "Turn your chest and arms to the right while your pelvis and knees stay still, and pause"
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "转回正中，再向左转",
+    "en": "Turn back to the centre, then to the left"
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "骨盆或膝盖跟着转",
+   "en": "Letting the pelvis or knees turn"
+  },
+  {
+   "zh": "手臂掉下来",
+   "en": "Letting the arms drop"
+  },
+  {
+   "zh": "转得太快",
+   "en": "Turning too fast"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "转体幅度按自己舒服的来，腰部或膝盖不舒服就减小幅度或站高一点。",
+   "en": "Turn only as far as is comfortable. Turn less or stand a little higher if your lower back or knees feel uncomfortable."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "obliques",
+   "quadriceps"
+  ],
+  "synergistMuscles": [
+   "adductors",
+   "deltoids"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "正中",
+   "en": "Centre"
+  },
+  "peak": {
+   "zh": "转体",
+   "en": "Turn"
+  },
+  "end": {
+   "zh": "回正",
+   "en": "Back to centre"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 0.4,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   },
+   {
+    "id": "rest",
+    "seconds": 0.933
+   }
+  ],
+  "source": "spec h-horse-stance-twist-reach (5.333 s per side: still 0.4 s, turn 1.5 s, hold 1.0 s, back 1.5 s, still 0.933 s; right then left)",
+  "perSide": "alternate"
+ }
+}

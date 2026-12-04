@@ -7,7 +7,9 @@
 // h-horse-stance-punch (fitness-b10; constants in drill-anim/specs/_fb11h-raise.mjs). Turn: the chest (with head and arms) rotates
 // about world Y at the waist; arms rigid in chest coordinates (forward, TO deg out, elbows ELB deg soft, pits in and up).
 // Turn sign: right-hand rule about +Y takes the front (+Z) toward +X = body LEFT, so the right turn (first half) is -TURN; checked on
-// the V5 joints (right turn: left shoulder forward of the right one; see the README).
+// the V5 joints: at the right hold (f78) the left upper-arm root is 105 mm forward and the right one 110 mm back (chest faces the body's
+// right, 35 deg), mirrored at the left hold (f234).
+// Round 2: round 1 (elbow pit medial and up) read V5 elbow pinch 0.844 (V5 elbow pit +-41 deg off): pit now straight toward the midline: V5 0.853, hub 0.998.
 // Frame: +Z front, +X = body left, floor y = 0.
 import { build, sg, r4 } from './_home-armfix-r1.mjs';
 import { win } from './_fb3h-body.mjs';
@@ -19,7 +21,7 @@ export const tOf = t => { const x = ((t % SIDE) + SIDE) % SIDE; return x < 2.9 ?
 export const angOf = t => { const u = ((t % DUR) + DUR) % DUR; return (u < SIDE ? -1 : 1) * CAL.TURN * tOf(t); };
 export function armR(s, c = CAL) {
   const g = sg(s);
-  return armOf(s, nrm([g * Math.sin(c.TO * D2R), Math.sin(c.TY * D2R), 1]), nrm([-g, 1, 0]), [-g, 0, 0], c.ELB);
+  return armOf(s, nrm([g * Math.sin(c.TO * D2R), Math.sin(c.TY * D2R), 1]), [-g, 0, 0.0001], [-g, 0, 0], c.ELB);
 }
 const hand = s => handOf(s, () => armR(s));
 const P = build(DUR, {
