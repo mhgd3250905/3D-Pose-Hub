@@ -16,8 +16,8 @@ T = {
   caution=('手腕或肩膀不舒服时，可以把手指转向身体两侧或减小抬髋高度；做不舒服就停下。', 'If your wrists or shoulders feel uncomfortable, turn your fingers out to the sides or lift the hips less, and stop if it does not feel right.'),
   tags=dict(category='strength', activeMuscles=['glute-max', 'hamstrings'], synergistMuscles=['deltoids', 'triceps'], equipment=['mat'], position='seated', difficulty=2),
   unilateral=False, phases=(('坐姿', 'Sitting'), ('桌面', 'Tabletop'), ('坐回', 'Lower')),
-  training=dict(kind='rep', leadSeconds=0.4, phases=[{'id': 'go', 'seconds': 1.2}, {'id': 'hold', 'seconds': 0.8}, {'id': 'back', 'seconds': 1.2}, {'id': 'rest', 'seconds': 0.8}],
-    source='spec h-reverse-tabletop-hip-lift (4 s per rep: sit 0.4 s, up 1.2 s, hold 0.8 s, down 1.2 s, sit 0.4 s; 2 reps per loop)')),
+  training=dict(kind='rep', leadSeconds=0.525, phases=[{'id': 'go', 'seconds': 1.2}, {'id': 'hold', 'seconds': 0.8}, {'id': 'back', 'seconds': 1.2}, {'id': 'rest', 'seconds': 1.05}],
+    source='spec h-reverse-tabletop-hip-lift (4.25 s per rep: sit 0.525 s, up 1.2 s, hold 0.8 s, down 1.2 s, sit 0.525 s; 2 reps per 8.5 s / 255-frame loop)')),
 }
 for i in sys.argv[1:]:
     a = T[i]

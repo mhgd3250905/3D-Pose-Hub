@@ -15,7 +15,7 @@ cd <Pose-Hub 工作树>
 git fetch origin qua/fitness-b12-hark
 git checkout --detach origin/qua/fitness-b12-hark
 git status --short --untracked-files=no      # 有输出就停下
-$out = 'F:/PoseHub-v3/runs/20261204_fitness-b12-hark'
+$out = 'F:/PoseHub-v3/runs/20261204_fitness-b12-hark-r2-m1'
 $ids = 'h-reverse-tabletop-hip-lift'
 foreach ($id in $ids) {
   node tools/neck-relief-r1/v5/render-masters-v5r2.mjs --recipe catalog/production/fitness-b12-hark/recipes/$id.json --root $out --profile tools/v5/profile-v5.json
@@ -32,8 +32,8 @@ foreach ($id in $ids) {
 ## 帧数
 | 动作 | 时长 | 帧数（30 fps） |
 |---|---|---|
-| h-reverse-tabletop-hip-lift | 8 s | 240 |
-| 合计 | | 240 |
+| h-reverse-tabletop-hip-lift | 8.5 s | 255 |
+| 合计 | | 255 |
 
 ## 看样重点
-- **反向桌面抬髋**：坐在垫上、双手在臀后（手指朝脚）、屈膝脚平放，手脚撑地抬髋到肩、髋、膝一线停 0.8 s 再坐回；看双手双脚是否全程不滑（沙箱 0.1 mm）、手掌是否贴垫（沙箱离垫约 1 mm）、坐姿臀部是否贴垫；顶点躯干是否水平、手臂是否伸直（175–177°）；**坐姿时头随躯干后仰约 28°，脸朝斜上方，请看是否显得仰头过度**；首尾帧相同。
+- **反向桌面抬髋**：坐在垫上、双手在臀后（手指朝脚）、屈膝脚平放，手脚撑地抬髋到肩、髋、膝一线停 0.8 s 再坐回（2026-12-04 接缝修正：一次 4.25 s，坐姿静止 0.4 → 0.525 s，循环点前后共 1.05 s 静止，255 帧；旧版 240 帧解码接缝 f239→f0 = 0.2512 超 0.25，换新输出目录 `20261204_fitness-b12-hark-r2-m1`）；看双手双脚是否全程不滑（沙箱 0.1 mm）、手掌是否贴垫（沙箱离垫约 1 mm）、坐姿臀部是否贴垫；顶点躯干是否水平、手臂是否伸直（175–177°）；**坐姿时头随躯干后仰约 28°，脸朝斜上方，请看是否显得仰头过度**；首尾帧相同。

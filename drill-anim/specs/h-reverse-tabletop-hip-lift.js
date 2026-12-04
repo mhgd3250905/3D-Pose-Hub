@@ -2,7 +2,10 @@
 // Sit on the mat, hands on the mat behind the hips (fingers toward the feet), knees bent, feet flat. Press through hands and feet to
 // lift the hips until shoulders, hips and knees make one line (tabletop), arms straight, pause, lower back to sitting. Hands and feet
 // stay put; head and neck follow the trunk.
-// 8 s loop = 2 reps of 4 s: sit 0-0.4, up 0.4-1.6, hold 1.6-2.4, down 2.4-3.6, sit 3.6-4.0; t = 0 = 8 s.
+// 8.5 s loop (255 frames) = 2 reps of 4.25 s: sit 0-0.525, up 0.525-1.725, hold 1.725-2.525, down 2.525-3.725, sit 3.725-4.25;
+// t = 0 = 8.5 s. Seam fix (2026-12-04): the 8 s / 240-frame version (sit 0.4 s each side) read decoded seam f239 -> f0 = 0.2512 on the
+// render machine (gate 0.25) although f239 = f0; each sit now gets 0.125 s more (move timing unchanged), so 1.05 s of exact neutral
+// straddles the loop point (f240..f254 and f0..f15 are the same pose, 31 frames). (8.5 s: whole frames at 30 fps and at the 12 fps preview, as b10 towel side bend.)
 // Closed form, no solver. Top pose by construction: trunk level (hips up = -Z, chest up = +Y), straight arms (elbow ARM deg)
 // vertical under the shoulders, hands at the floor (wrist WY), shins vertical under the knees, feet flat (free world ankles).
 // Hands and ankles are then fixed world points. For a lift d the pelvis travels on a line from the sitting point (P0) to the top
@@ -14,9 +17,9 @@ import { build } from './_home-armfix-r1.mjs';
 import { win, bisect, reach } from './_fb3h-body.mjs';
 import { REST, TH, SH, UA, FA, sg, r4, add, sub, mul, nrm, dot, cross, len, bodyX, midJoint, D2R } from './_fb12h.mjs';
 
-const DUR = 8, REP = 4;
+const DUR = 8.5, REP = 4.25;
 export const CAL = { ARM: 176, WY: 0.028, ANK_Y: 0.084, FX: 0.10, P0: [0, 0.113, 0.0], HX: 0.0 };
-export const dOf = t => { const x = ((t % REP) + REP) % REP; return x < 2 ? win(x, 0.4, 1.6) : 1 - win(x, 2.4, 3.6); };
+export const dOf = t => { const x = ((t % REP) + REP) % REP; return x < 2.125 ? win(x, 0.525, 1.725) : 1 - win(x, 2.525, 3.725); };
 const L = reach(UA, FA, CAL.ARM);
 export const hipsAt = th => ({ up: [0, Math.cos(th * D2R), -Math.sin(th * D2R)], front: [0, Math.sin(th * D2R), Math.cos(th * D2R)] });
 // top: trunk level; pelvis y so the shoulders sit L above the wrists

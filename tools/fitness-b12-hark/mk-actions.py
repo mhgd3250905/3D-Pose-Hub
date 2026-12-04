@@ -37,13 +37,13 @@ A = [
   allow=['thighL|thighR']),
  dict(id='h-reverse-tabletop-hip-lift', nameZh='反向桌面抬髋', nameEn='Reverse Tabletop Hip Lift',
   item='反向桌面抬髋（瑜伽垫，无器械）',
-  plans='坐在垫上，双手放在臀部后方的垫上、手指朝脚，屈膝、双脚平放；手脚撑地把髋抬起到肩、髋、膝成一线（桌面），手臂伸直，停 0.8 s，慢慢坐回；手和脚全程不滑动，头颈随躯干；一次 4 s，2 次 8 s，首尾帧相同',
+  plans='坐在垫上，双手放在臀部后方的垫上、手指朝脚，屈膝、双脚平放；手脚撑地把髋抬起到肩、髋、膝成一线（桌面），手臂伸直，停 0.8 s，慢慢坐回；手和脚全程不滑动，头颈随躯干；一次 4.25 s（坐姿静止 0.525 s 起、0.525 s 收），2 次 8.5 s（255 帧），循环点前后共 1.05 s 静止，首尾帧相同',
   camera={'dir': [1, 0.25, 0.25], 'fit': ['head', 'leftPalm', 'rightPalm', 'leftToe', 'rightToe', 'pelvis', 'leftKnee', 'rightKnee'], 'pad': 0.14, 'k': 0.9, 'at': 2.0},
-  pen='handL:torso,handR:torso', T=8, frames=[0, 30, 60, 239], mat=True, cs=1.15,
+  pen='handL:torso,handR:torso', T=8.5, frames=[0, 30, 60, 254], mat=True, cs=1.15,
   labels=['start: sitting, hands behind', 'lifting', 'top: tabletop, arms straight', 'last frame = first frame'],
   cam='1,0.25,0.25', views='cam:1,0.25,0.25;front:0.02,0.3,1;side:1,0.15,0.02;top:0.3,1,0.2', related='t-crab-reach',
-  pins=[{'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[0, 8]], 'label': 'foot-R'}, {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[0, 8]], 'label': 'foot-L'},
-        {'bone': 'leftHand', 'hub': 'leftPalm', 'when': [[0, 8]], 'label': 'hand-L'}, {'bone': 'rightHand', 'hub': 'rightPalm', 'when': [[0, 8]], 'label': 'hand-R'}]),
+  pins=[{'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[0, 8.5]], 'label': 'foot-R'}, {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[0, 8.5]], 'label': 'foot-L'},
+        {'bone': 'leftHand', 'hub': 'leftPalm', 'when': [[0, 8.5]], 'label': 'hand-L'}, {'bone': 'rightHand', 'hub': 'rightPalm', 'when': [[0, 8.5]], 'label': 'hand-R'}]),
 ]
 out = []
 for a in A:
