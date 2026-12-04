@@ -1,10 +1,10 @@
 // h-seated-straddle-side-bend 分腿坐侧屈 · antigravity/fitness-b8-anti
-// Long-seated wide straddle facing +Z. Right hand glides gently along inside of right leg while left arm arches overhead into a right side bend -> hold -> return upright (6.0 s, f179==f0).
+// Long-seated wide straddle facing +Z. Right hand glides gently along inside of right leg while left arm arches overhead into a right side bend -> hold -> return upright (6.5 s / 195 frames, 0.50 s head/tail neutral hold straddling loop).
 import { build } from '../lib/home-anim.mjs';
 import { perFrame, SHAPES } from '../lib/flare2-r3.mjs';
 import { REST, TH, SH, ez, lerp, reach, sg, bodyX } from './_fb4a-body.mjs';
 
-const DUR = 6.0;
+const DUR = 6.5;
 const STANCE_R = reach(TH, SH, 175.5);
 const HIP_Y = 0.088;
 const hipsFixed = { up: [0, 1, 0], front: [0, 0, 1], rot: [[[1, 0, 0], -6]] };
@@ -17,10 +17,10 @@ const STRADDLE_X = 0.44, ANK_Y = 0.074;
 const ANK_Z = +(Hl0[2] + Math.sqrt(STANCE_R * STANCE_R - (STRADDLE_X - Hl0[0]) ** 2 - (ANK_Y - Hl0[1]) ** 2)).toFixed(5);
 
 function bendAt(t) {
-  if (t < 0.25) return 0;
-  if (t < 2.00) return ez((t - 0.25) / 1.75);
-  if (t < 3.45) return 1;
-  if (t < 5.75) return 1 - ez((t - 3.45) / 2.30);
+  if (t < 0.50) return 0;
+  if (t < 2.25) return ez((t - 0.50) / 1.75);
+  if (t < 3.70) return 1;
+  if (t < 6.00) return 1 - ez((t - 3.70) / 2.30);
   return 0;
 }
 
@@ -96,11 +96,11 @@ export default {
   pose: { base: P.base, deltas: P.deltas },
   v5r2: { fps: 30, hands: { left: handFlat, right: handFlat } },
   highlight: { groups: ['obliques', 'adductors'], side: 'left', pulseTrack: 'stretch', pulseBase: 0.35 },
-  camera: { dir: [0.12, 0.34, 1], fit: ['head', 'leftPalm', 'rightPalm', 'leftToe', 'rightToe', 'pelvis'], pad: 0.14, k: 0.95, drift: 0, at: 2.6, fitTimeline: true },
+  camera: { dir: [0.12, 0.34, 1], fit: ['head', 'leftPalm', 'rightPalm', 'leftToe', 'rightToe', 'pelvis'], pad: 0.14, k: 0.95, drift: 0, at: 2.85, fitTimeline: true },
   frame: { mode: 'fit', width: 900, height: 740, cx: 512, cy: 520 },
-  stillAt: 2.6,
+  stillAt: 2.85,
   props: [{ type: 'mat', at: [0, 0, 0.30], size: [1.10, 1.35, 0.006], yaw: 0 }],
-  keyFrames: [0.0, 2.0, 3.3, 5.95],
+  keyFrames: [0.0, 2.25, 3.55, 6.4667],
   qa: {
     pins: [{ c: 'footL', when: 'always' }, { c: 'footR', when: 'always' }],
     straight: [{ j: 'knee.left', min: 170 }, { j: 'knee.right', min: 170 }],
