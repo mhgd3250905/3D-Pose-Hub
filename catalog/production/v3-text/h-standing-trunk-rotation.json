@@ -1,0 +1,167 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-standing-trunk-rotation",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-standing-trunk-rotation.js"
+  ],
+  "name": {
+    "zh": "站姿锁髋转体",
+    "en": "Standing Hip-Locked Trunk Rotation"
+  },
+  "purpose": {
+    "zh": "稳住下盘不动单靠上背拧转，练出转腰灵活度和身侧力量。",
+    "en": "Turns only your ribcage while locking your lower body forward to build waist mobility and rotation strength."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "胯和膝盖朝正前不动，胸口带着平举的双手向左右各转。",
+        "en": "Lock your hips and knees straight ahead while your chest and arms turn 45 degrees side to side."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "两脚略宽于肩微屈膝站稳，双臂伸直抬到胸前掌心相对隔开一拳距离。",
+        "en": "Stand softly wider than shoulder-width with straight arms raised in front, palms facing a fist apart."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "转到最远点定住片刻，头和目光随胸口一起转，不要用脖子多偷转角度。",
+        "en": "Let your head turn evenly with your chest at the 45-degree pause without twisting extra at the neck."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "转体时顺势把屁股、膝盖和后脚跟跟着一起拧向侧面。",
+      "en": "Letting your pelvis, knees, or feet pivot along with your shoulders."
+    },
+    {
+      "zh": "只是两只手和脖子自己在甩动，胸口其实没转多少。",
+      "en": "Swinging just your arms or turning your head past your shoulders while your chest barely moves."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "上背发紧时先缩小转角，全脚掌踏稳地面慢慢拧转。",
+      "en": "Keep your feet planted evenly and turn gently within a comfortable pain-free range."
+    }
+  ],
+  "tags": {
+    "category": "mobility",
+    "activeMuscles": [
+      "obliques"
+    ],
+    "synergistMuscles": [
+      "abs",
+      "deltoids"
+    ],
+    "equipment": [],
+    "position": "standing",
+    "difficulty": 1,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "下盘锁前胸带动",
+      "en": "Lock hips turn chest"
+    },
+    "peak": {
+      "zh": "转四十五度定住",
+      "en": "Pause at forty-five"
+    },
+    "end": {
+      "zh": "转回正中换另边",
+      "en": "Reset forward cleanly"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 10,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "perSide": "alternate",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 2.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 5.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "膝盖和胯对正前方，双脚踩稳不动",
+        "en": "Knees and hips stay square ahead",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "头跟着胸一起转，双掌保持一拳距",
+        "en": "Head turns with chest, hands fist-apart",
+        "from": [
+          "cue2",
+          "cue3"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-forearm-plank-knee-tap",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-forearm-plank-knee-tap.js"
+  ],
+  "name": {
+    "zh": "前臂平板交替点膝",
+    "en": "Forearm Plank Knee Taps"
+  },
+  "purpose": {
+    "zh": "轮换弯一条腿轻点垫子再蹬直，帮着练前腹在大腿摆动时锁稳腰胯。",
+    "en": "Challenges your abs and hips to stay level while alternating knees bend softly down to tap."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "跨与肩平直不动，一膝弯下轻点垫再伸直腿，换另一边。",
+        "en": "Hold hips steady as one knee dips gently to tap the mat and straightens back before alternating."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "撑地的另一条腿全程把膝盖绷直蹬稳，两肘压实肩膀下方。",
+        "en": "Keep your supporting knee locked straight and elbows pressed directly beneath your shoulders."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "点到垫子表面轻轻一带就伸回直腿，不要顺势两腿同时跪下来。",
+        "en": "Feather-tap the mat without dumping weight onto your knee, extending cleanly back to straight plank."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "每次点膝就把重重体重跪死在膝盖上，或腰部跟着下塌。",
+      "en": "Resting body weight onto the tapping knee or letting your lower back sag downward."
+    },
+    {
+      "zh": "点膝后腿收回时膝盖没真正打直，变成一直半弯腿撑着。",
+      "en": "Stopping half-bent on the return instead of fully straightening the leg again."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "垫面稍厚一点保护髌骨轻触；觉得摇晃时先双脚分开一点点增加底面积。",
+      "en": "Tap lightly onto a padded mat and widen your stance slightly if hips feel unsteady."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "abs",
+      "quads"
+    ],
+    "synergistMuscles": [
+      "deltoids",
+      "hip-flexors"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "plank",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "平直撑稳弯一膝",
+      "en": "Bend one knee down"
+    },
+    "peak": {
+      "zh": "轻点垫面不停压",
+      "en": "Feather-tap the mat"
+    },
+    "end": {
+      "zh": "伸直蹬稳换另一腿",
+      "en": "Straighten leg back"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 12,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "perSide": "alternate",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.0
+      },
+      {
+        "id": "hold",
+        "seconds": 0.5
+      },
+      {
+        "id": "back",
+        "seconds": 1.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 2.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 11,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

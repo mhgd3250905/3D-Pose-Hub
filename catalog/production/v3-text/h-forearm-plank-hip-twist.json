@@ -1,0 +1,166 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-forearm-plank-hip-twist",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-forearm-plank-hip-twist.js"
+  ],
+  "name": {
+    "zh": "前臂平板左右转髋",
+    "en": "Forearm Plank Hip Dips"
+  },
+  "purpose": {
+    "zh": "保持上身和前臂不动只左右转动下胯，重点拧紧左右侧腰。",
+    "en": "Rotates only your hips side to side in a steady forearm plank to target your side waist."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双肩正对垫子不动，只让胯和脚左右翻转下沉靠近垫面。",
+        "en": "Keep your shoulders square to the floor and roll only your hips and feet gently toward each side."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "前臂平板起势并拢双脚，胸口和目光一直垂看两掌之间不跟着歪。",
+        "en": "Start with feet together and eyes looking between your forearms so your chest stays facing down."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "向右转时右胯悬停离垫两指不砸地，回正平直后再转向左边。",
+        "en": "Stop each hip dip an inch clear above the mat, return to center, then rotate smoothly opposite."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "一侧手肘翘离垫子，肩膀跟着大转弯而不是单纯拧胯。",
+      "en": "Lifting one elbow off the floor and twisting your shoulders along with your hips."
+    },
+    {
+      "zh": "每下直接把胯重重摔在垫子上歇气，或屁股越做越塌。",
+      "en": "Slamming your hip onto the mat for rest or sagging your belly toward the floor."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "转动觉得下腰挤着不舒服时，转小一点角度，把注意力放回两边侧腰发力。",
+      "en": "Keep the hip roll smaller and squeeze your waist smoothly if your lower back feels compressed."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "obliques",
+      "abs"
+    ],
+    "synergistMuscles": [
+      "deltoids",
+      "serratus"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "plank",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "上身平直正对垫",
+      "en": "Hold square plank"
+    },
+    "peak": {
+      "zh": "单侧转胯近垫",
+      "en": "Roll hip near mat"
+    },
+    "end": {
+      "zh": "拧正回平换另边",
+      "en": "Center and alternate"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 12,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "perSide": "alternate",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.5
+      },
+      {
+        "id": "back",
+        "seconds": 1.5
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 3.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 4,
+        "role": "form",
+        "zh": "双肘压稳不动",
+        "en": "Elbows glued down",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 8,
+        "role": "halfway",
+        "zh": "侧胯悬空不砸垫",
+        "en": "Hips clear above mat",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 11,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

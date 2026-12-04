@@ -1,0 +1,169 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-bridge-knee-open",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-bridge-knee-open.js"
+  ],
+  "name": {
+    "zh": "臀桥开合膝",
+    "en": "Glute Bridge Knee Abduction"
+  },
+  "purpose": {
+    "zh": "在顶起臀桥最高点做双膝开合，把大臀和臀外侧一块练紧实。",
+    "en": "Adds controlled knee opening at the top of a glute bridge to fire both your main and outer glutes."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "顶起肩胯膝直线后稳住高度，双膝外开约三十度。",
+        "en": "Press into a straight shoulder-hip-knee bridge, hold the height, and open both knees out smoothly."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "仰躺双脚与胯同宽踩平垫面，两手掌贴体侧地面帮忙垫稳。",
+        "en": "Lie knees bent with feet hip-width flat on the mat and palms pressed lightly at your sides."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "膝盖外开时脚掌贴紧别往前滑开，开合两下后再慢慢把胯落回垫子。",
+        "en": "Keep your feet anchored as knees pulse open and closed twice before lowering hips softly down."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "双膝往外打开时屁股顺势跟着往下掉下来，没稳住顶桥高度。",
+      "en": "Letting your hips drop closer to the floor every time your knees swing apart."
+    },
+    {
+      "zh": "硬挺过头把肋骨高高顶起、腰反弓酸痛。",
+      "en": "Overarching your lower back and flaring your ribs past the straight line."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "大腿后侧如果抽紧，把双脚稍微往屁股方向拉近一指宽踩稳脚跟。",
+      "en": "Pull your heels slightly closer toward your seat if your hamstrings start to cramp."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "glutes",
+      "hip-abductors"
+    ],
+    "synergistMuscles": [
+      "hamstrings",
+      "abs"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "supine",
+    "difficulty": 1,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "顶起肩胯膝直线",
+      "en": "Lift straight bridge"
+    },
+    "peak": {
+      "zh": "稳住高度双膝外开",
+      "en": "Open knees steady"
+    },
+    "end": {
+      "zh": "合膝两回后落平",
+      "en": "Close knees and lower"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 8,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.2
+      },
+      {
+        "id": "hold",
+        "seconds": 4.4
+      },
+      {
+        "id": "back",
+        "seconds": 1.4
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 7.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "双膝往外开时臀部保住高度",
+        "en": "Keep hips lifted high as knees open",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "肋骨收平，脚掌稳稳贴牢垫面",
+        "en": "Ribs level, feet grounded flat",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

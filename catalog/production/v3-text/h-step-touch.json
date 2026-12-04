@@ -1,0 +1,143 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-step-touch",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-step-touch.js"
+  ],
+  "name": {
+    "zh": "侧点步律动",
+    "en": "Step-Touch Groove"
+  },
+  "purpose": {
+    "zh": "左右迈大步接点地加轻柔膝盖起伏，热身活动双腿同时带起心率。",
+    "en": "Easy side-to-side step and tap groove that warms up your legs and gets your breathing going."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "一脚横迈踩实接另脚并拢点地，顺着拍子微屈膝上下弹动。",
+        "en": "Step wide onto one foot, tap the other toe beside it, and keep a soft beat bounce."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双脚先并拢微屈膝，两臂自然弯肘垂在身旁随重心左右小幅摆动。",
+        "en": "Start knees soft and feet together, letting your relaxed arms swing easily with your weight shift."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "并拢那只脚只用脚尖轻点不压重心，下沉时臀腿顺畅接力再大步迈回另侧。",
+        "en": "Keep the tapping foot unweighted on the ball of the toe before stepping briskly back the other way."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "两膝全程僵直不弯曲，做成了硬邦邦的左右平移。",
+      "en": "Keeping both legs stiff and straight without the soft rhythmic knee dip."
+    },
+    {
+      "zh": "点地那只脚直接压实承受全身重量，拖慢反方向迈步。",
+      "en": "Shifting full weight onto the tapping foot instead of keeping it light on the toes."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "确保身旁有够迈两大步的空地，膝盖轻微带弹性即可，不要往下猛蹲。",
+      "en": "Leave clear floor space side to side and bounce lightly rather than dropping into deep squats."
+    }
+  ],
+  "tags": {
+    "category": "cardio",
+    "activeMuscles": [
+      "calves",
+      "glutes"
+    ],
+    "synergistMuscles": [
+      "quads"
+    ],
+    "equipment": [],
+    "position": "standing",
+    "difficulty": 1,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "屈膝向右迈大步",
+      "en": "Step wide right"
+    },
+    "peak": {
+      "zh": "收脚轻点伴微沉",
+      "en": "Tap toe with dip"
+    },
+    "end": {
+      "zh": "顺拍大步迈回左",
+      "en": "Step wide left"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 16,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "perSide": "alternate",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 0.75
+      },
+      {
+        "id": "back",
+        "seconds": 0.75
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 1.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 15,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

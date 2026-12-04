@@ -1,0 +1,164 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-supine-toe-tap",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-supine-toe-tap.js"
+  ],
+  "name": {
+    "zh": "仰卧屈膝交替点地",
+    "en": "Supine Alternating Toe Taps"
+  },
+  "purpose": {
+    "zh": "保持下腰紧紧贴垫、屈膝九十度轮换放脚点垫，温和练深腹锁腰能力。",
+    "en": "Trains deep lower-abs endurance while your lower back stays pressed into the mat."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "下腰平贴垫面、膝弯九十度不变，单腿放低轻点垫再抬回。",
+        "en": "Press your lower back down, keep knees fixed at 90 degrees, and lower one foot to tap."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双腿先抬成大腿垂直、小腿平行地面的桌面姿，两掌贴体侧平放。",
+        "en": "Set shins parallel to the floor over vertical thighs with both palms resting flat beside you."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "只靠大腿根往下摆动，脚跟或脚尖轻点就抬，另一条腿停稳在桌面姿。",
+        "en": "Lower softly from the hip joint without folding the knee while the opposite leg holds steady."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "靠弯曲折收膝盖把脚跟勾向屁股偷懒，而不是整条腿从胯往前下放。",
+      "en": "Cheating by folding the knee tighter to drop your foot straight down toward your glutes."
+    },
+    {
+      "zh": "腿往下落时下腰一下离开垫面拱起一条缝。",
+      "en": "Letting your lower back arch off the mat as the foot lowers toward the floor."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "觉得下腰要兜空离垫时，腿只下放一半高不一定要点到底，保住腰紧贴最关键。",
+      "en": "Stop partway down if your lower back starts lifting off the mat—keeping the back flat comes first."
+    }
+  ],
+  "tags": {
+    "category": "stability",
+    "activeMuscles": [
+      "abs"
+    ],
+    "synergistMuscles": [
+      "hip-flexors"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "supine",
+    "difficulty": 1,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "桌面姿稳住放单腿",
+      "en": "Lower one leg down"
+    },
+    "peak": {
+      "zh": "九十度轻点垫面",
+      "en": "Tap mat softly"
+    },
+    "end": {
+      "zh": "抬回桌面换另一脚",
+      "en": "Lift to tabletop"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 12,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "perSide": "alternate",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "back",
+        "seconds": 2.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 4,
+        "role": "form",
+        "zh": "下腰压实垫子，膝弯角度不动",
+        "en": "Lower back flat, fixed 90-degree knee",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 8,
+        "role": "halfway",
+        "zh": "靠大腿根摆落，脚轻点就起",
+        "en": "Hinge smoothly from the hip",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 11,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-forearm-plank-rock",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-forearm-plank-rock.js"
+  ],
+  "name": {
+    "zh": "前臂平板前后摆",
+    "en": "Forearm Plank Body Saw"
+  },
+  "purpose": {
+    "zh": "前臂平板时靠脚尖和肩膀前后移动，锻炼深层收腹抗晃力气。",
+    "en": "Shifts your braced plank back and forth over your elbows to challenge anti-sag abs strength."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "前臂压稳胯不塌高，蹬脚尖前后平移越肘再推回。",
+        "en": "Keep hips steady at one height as you rock forward past your elbows over planted toes and back."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "从前臂平板开始，两臂平行掌心朝下，头到脚后跟像一块平直木板。",
+        "en": "Start in a parallel forearm plank, palms flat down, body aligned cleanly from head to heels."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "先绷紧肚子锁平腰胯，只靠肩膀前后推拉带动整条身子滑移，屁股别撅高。",
+        "en": "Brace your stomach flat first so shoulders drive the glide without hiking or dropping your hips."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "往前或往后推时屁股突然高高撅起，或者腰一下塌向垫子。",
+      "en": "Piking your hips up or letting your lower back sag as you shift back."
+    },
+    {
+      "zh": "手肘在垫面上悄悄往前滑动，而不是脚尖蹬动身体前后走。",
+      "en": "Sliding your forearms forward across the mat instead of hinging over anchored elbows."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "手肘下垫厚点防磨，一旦下腰开始发酸发塌就缩小移动幅度。",
+      "en": "Pad your elbows with a folded mat and shrink the glide distance before your lower back sags."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "abs",
+      "serratus"
+    ],
+    "synergistMuscles": [
+      "deltoids",
+      "quads"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "plank",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "平直撑地往前移",
+      "en": "Rock forward tall"
+    },
+    "peak": {
+      "zh": "肩过肘前定住",
+      "en": "Glide past elbows"
+    },
+    "end": {
+      "zh": "推回略过肘后方",
+      "en": "Press back smoothly"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 10,
+    "restSeconds": 45
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 2.0
+      },
+      {
+        "id": "rest",
+        "seconds": 1.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "肚子绷平锁好腰胯，别塌下也别撅高",
+        "en": "Hips level, brace tight without sagging",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "前臂压稳不滑，靠肩膀和脚尖移动",
+        "en": "Forearms anchored, glide smoothly",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

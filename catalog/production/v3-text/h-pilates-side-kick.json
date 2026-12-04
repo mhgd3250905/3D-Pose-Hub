@@ -1,0 +1,172 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-pilates-side-kick",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-pilates-side-kick.js"
+  ],
+  "name": {
+    "zh": "侧卧前后摆腿",
+    "en": "Pilates Side Kick Forward and Back"
+  },
+  "purpose": {
+    "zh": "侧躺撑好单边悬空前后摆动直腿，同时练臀腿外侧和侧腰定身力气。",
+    "en": "Stabilizes your waist and side hip while your straight top leg swings crisply forward and back."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "身子稳直不前后晃，上面直腿先勾脚前摆再绷脚后踢。",
+        "en": "Keep your trunk steady as your straight top leg kicks forward with flexed foot and sweeps back."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "侧卧用下侧前臂撑稳、另一手扶在胸前垫面，双腿打直叠放略向前收一点。",
+        "en": "Prop on your bottom forearm, rest your top hand lightly in front, legs straight and angled slightly forward."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "整个摆腿过程上面腿维持与胯同高不掉下来，膝盖一直保持打直。",
+        "en": "Hold the swinging leg evenly at hip height with a straight knee throughout the front and back sweep."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "前踢时弯膝盖，或者顺着把屁股往后拱弓腰跟着一起晃。",
+      "en": "Bending the knee on the front swing or tucking your lower back round behind you."
+    },
+    {
+      "zh": "往后踢过中线时跟着向前趴胸仰腰借高度。",
+      "en": "Arching your lower back or rolling your top chest forward as the leg reaches back."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "下侧手肘和侧胯压在厚垫子上防硌，向后踢不顺时摆小一点角度即可。",
+      "en": "Pad your bottom hip and elbow on a folded mat, and keep the backward sweep gentle."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "hip-abductors",
+      "glutes"
+    ],
+    "synergistMuscles": [
+      "obliques",
+      "hip-flexors"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "side-lying",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "phases": {
+    "start": {
+      "zh": "抬平胯勾脚前摆",
+      "en": "Flex foot kick ahead"
+    },
+    "peak": {
+      "zh": "定住前摆换绷脚",
+      "en": "Pause then point toe"
+    },
+    "end": {
+      "zh": "向后摆腿再回落",
+      "en": "Sweep back and stack"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "sideSwitchSeconds": 8,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 0.5
+      },
+      {
+        "id": "back",
+        "seconds": 2.5
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 5.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "腰胯定稳别晃，腿保持跟胯同高",
+        "en": "Waist still, leg level with hip",
+        "from": [
+          "cue1",
+          "cue3"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "手轻扶胸前垫，膝盖打直不弯腿",
+        "en": "Light support hand, keep knee straight",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}
