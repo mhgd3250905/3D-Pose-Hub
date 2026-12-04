@@ -13,7 +13,7 @@
 | 2 | `h-db-staggered-stance-rdl` | 错步哑铃罗马尼亚硬拉 | `6.5 s / 195 f` | 前膝微屈 `159.6–159.9°`，后膝 `103.6–117.0°`，肘 `173.9–176.6°` | 双脚 `0.0 mm`（后脚跟抬起前脚掌轻点地），哑铃下放至小腿中段 `351 mm` | `0.0 mm` | `+85.2 mm` | **`0.843`** | `0 / 0` | [sheet](previews/h-db-staggered-stance-rdl-sheet.png) |
 | 3 | `h-side-plank-leg-lift` | 侧平板上腿外展 | `6.5 s / 195 f` | 双膝全程伸直 `174.3–175.8°`（`>= 172°`），撑肘 `94.0°`，上臂 `175.1°` | 左前臂 `+2.6 mm`，左掌 `+1.9 mm`，左脚 `+2.6 mm`，上腿抬高 `~40.5 cm` | `0.0 mm` | `+14.0 mm` | **`0.844`** | `0 / 0` | [sheet](previews/h-side-plank-leg-lift-sheet.png) |
 | 4 | `h-prone-y-raise` | 俯卧 Y 字举臂 | `6.5 s / 195 f` | 双肘 `175.1–175.7°`，双膝 `174.5°`，竖掌拇指朝上 | 胸 `+1.8 mm`，额头 `+4.9 mm`，小腿 `+1.6 / +2.3 mm`，脚 `-3.6 / -3.8 mm`，手 `+7.2 mm` | `—` | `+47.6 mm` | **`0.840`** | `0 / 0` | [sheet](previews/h-prone-y-raise-sheet.png) |
-| 5 | `h-db-chair-supported-row` | 扶椅单臂哑铃划船 | `6.5 s / 195 f` | 划船臂底端伸直 `175.6°`（`>= 172°`）→ 肋侧 `98.9°`；扶椅左肘 `148.0°` | 双脚 `0.0 mm`，左掌稳扶椅背上缘，双膝 `150.9 / 139.6°` | `0.0 mm` | `+93.8 mm` | **`0.801`** | `0 / 0` | [sheet](previews/h-db-chair-supported-row-sheet.png) |
+| 5 | `h-db-chair-supported-row` | 扶椅单臂哑铃划船 | `6.5 s / 195 f` | 划船臂底端伸直 `175.6°`（`>= 172°`）→ 肋侧 `98.9°`；扶椅左肘 `162.7°`（退修拉升） | 双脚 `0.0 mm`，左掌稳扶椅背上缘，双膝 `150.9 / 139.6°` | `0.0 mm` | `+93.8 mm` | **`0.815`** | `0 / 0` | [sheet](previews/h-db-chair-supported-row-sheet.png) |
 | 6 | `h-supine-alternating-leg-lower` | 仰卧交替直腿下放 | `8.5 s / 255 f` | 双膝全程伸直 `175.1–176.1°`（`>= 172°`），双腿竖直交替下放 | 下背/躯干 `+2.2 mm`，双掌 `+1.9 / +2.7 mm`，单腿下放足跟离垫 **`+46.9 mm`**（约 5 cm） | `0.0 mm` | `+7.8 mm` | **`0.830`** | `0 / 0` | [sheet](previews/h-supine-alternating-leg-lower-sheet.png) |
 
 ## 说明与未做

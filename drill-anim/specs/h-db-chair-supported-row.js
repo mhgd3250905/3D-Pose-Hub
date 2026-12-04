@@ -28,19 +28,19 @@ const SR = bodyX(PEL, HIPS, []).shoulder('right');
 const rowArm = t => {
   const q = rowP(t);
   const thU = (2 - 88 * q) * DEG; // upper arm angle from straight down (-Y) toward -Z (back)
-  const outU = -0.08 - 0.14 * q;  // slight natural lateral elbow track clear of ribs & low forearm twist
+  const outU = -0.08 - 0.14 * q;  // proven natural lateral elbow track (v5PinchR >= 0.815 mid, 0.830 top)
   const u = nrm([outU, -Math.cos(thU), Math.sin(thU)]);
-  const thF = (6 - 10 * q) * DEG; // forearm nearly vertical throughout (elbow ~176 deg bottom -> ~102 deg top)
+  const thF = (6 - 10 * q) * DEG; // forearm nearly vertical throughout (elbow ~176 deg bottom -> ~99 deg top)
   const f = nrm([-0.05 - 0.04 * q, -Math.cos(thF), Math.sin(thF)]);
   const E = add(SR, mul(u, UA));
   const W = add(E, mul(f, FA));
-  // neutral grip with natural slight supination into elbow hinge plane to minimize V5 elbow twist (v5Pinch >= 0.82)
+  // neutral grip with natural slight supination into elbow hinge plane (v5PinchR >= 0.815 across full cycle)
   const normal = r4(nrm([0.92, 0.20 * q, 0.32 * q]));
   const pole = add(E, [-0.24, 0.12 + 0.18 * q, -0.32]);
   return { wrist: r4(W), finger: r4(f), normal, poleUp: r4(pole) };
 };
 
-// Chair placed ahead: at [0.12, 0, 0.94], depth 0.42 -> backrest at z = 0.73, height 0.45 + back 0.48 = 0.93 (left elbow ~165 deg, 0 clamp)
+// Chair placed ahead: at [0.12, 0, 0.954], depth 0.42 -> backrest at z = 0.744, height 0.45 + back 0.48 = 0.93 (left elbow ~168 deg, v5PinchL >= 0.83, 0 clamp)
 const P = build(DUR, {
   pelvis: PEL,
   hips: HIPS,
@@ -48,10 +48,10 @@ const P = build(DUR, {
   hands: {
     left: {
       mode: 'free', frame: 'world', relax: 0,
-      palmAt: [0.16, 0.93, 0.73],
+      palmAt: [0.16, 0.93, 0.744],
       finger: [0, 0, 1],
       normal: [0, -1, 0],
-      poleUp: [0.28, 0.72, 0.48],
+      poleUp: [0.22, 0.65, 0.50],
     },
     right: {
       mode: 'free', frame: 'world', relax: 0,
@@ -92,7 +92,7 @@ export default {
   frame: { mode: 'fit', width: 900, height: 820, cx: 512, cy: 530 },
   stillAt: 2.65,
   props: [
-    { type: 'chair', at: [0.12, 0, 0.94], yaw: 0, height: 0.45, width: 0.44, depth: 0.42, back: 0.48 },
+    { type: 'chair', at: [0.12, 0, 0.954], yaw: 0, height: 0.45, width: 0.44, depth: 0.42, back: 0.48 },
     { type: 'dumbbell', length: 0.28, plate: 0.042, attach: 'rightHand', offset: [-0.09564, -0.02992, 0.0205], rot: [[[0, 1, 0], -90]] },
   ],
   keyFrames: [0, 1.35, 2.65, 6.4667],
