@@ -1,0 +1,89 @@
+{
+  "format": "pose-hub-action-plan@1",
+  "base": "origin/main 9f22b132",
+  "brief": "健身动作 fitness-b7（Hark 分支 qua/fitness-b7-hark，mhgd 2026-12-04）：哑铃直立划船、哑铃深蹲推举；只出沙箱预览拼图，mp4 交渲染机",
+  "status": "sandbox-preview",
+  "actions": [
+    {
+      "id": "h-db-upright-row",
+      "nameZh": "哑铃直立划船",
+      "nameEn": "Dumbbell Upright Row",
+      "item": "哑铃直立划船（双手各一只轻哑铃）",
+      "plans": "站姿，双手各握一只轻哑铃正握垂于大腿前，握距与肩同宽；(1) 沿身体前侧上拉，肘部带动向外向上 (2) 拉到胸下方，肘略高于手，上臂约与地面平行（不超过肩高）(3) 停 0.5 s (4) 下放到肘部真正伸直；躯干直立不后仰，头颈中立，手腕在握把上保持中立；一次 5 s，循环 2 次 10 s；哑铃沿用 b5 h-db-cuban-press / b6 h-db-arnold-press 双手握铃做法（recipe 手 native + v5.grip 右手 + v5.grip2 左手 + spec 哑铃各自对准握槽，哑铃片半径 40 mm）",
+      "spec": "drill-anim/specs/h-db-upright-row.js",
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "camera": {
+        "dir": [
+          -0.42,
+          0.1,
+          0.9
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.0
+      },
+      "cameraScale": 1.2,
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "gap": "",
+      "sheetFrames": [
+        0,
+        36,
+        60,
+        105
+      ],
+      "sheetLabels": [
+        "start: arms straight, dumbbells in front of thighs",
+        "pulling: elbows lead out and up",
+        "top hold: hands below chest, elbows above hands",
+        "lowering"
+      ],
+      "sheetViews": "cam:-0.42,0.1,0.9;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.17",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "related": "h-db-cuban-press",
+      "pen": "handL:head,handR:head"
+    }
+  ]
+}

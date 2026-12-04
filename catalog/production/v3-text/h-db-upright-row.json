@@ -1,0 +1,130 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-upright-row",
+ "reviewStatus": "ai-draft-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-upright-row.js"
+ ],
+ "name": {
+  "zh": "哑铃直立划船",
+  "en": "Dumbbell Upright Row"
+ },
+ "purpose": {
+  "zh": "练肩膀中间和上背部，把哑铃沿身体前侧往上拉",
+  "en": "Works the sides of your shoulders and your upper back as you pull the dumbbells up along the front of your body."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "站直，双手正握哑铃垂在大腿前，握距与肩同宽",
+    "en": "Stand tall holding a dumbbell in each hand in front of your thighs, palms facing you, hands shoulder-width apart"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "手肘带着往外往上拉，哑铃贴着身体前侧上升",
+    "en": "Lead with your elbows, pulling out and up, and keep the dumbbells close to the front of your body"
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "拉到胸口下方，手肘比手略高、上臂大约和地面平行，停半秒",
+    "en": "Stop just below your chest with your elbows a little higher than your hands and upper arms about level, and pause for half a second"
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "慢慢放下，直到手臂完全伸直",
+    "en": "Lower slowly until your arms are fully straight"
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "手肘抬得比肩膀还高",
+   "en": "Lifting your elbows higher than your shoulders"
+  },
+  {
+   "zh": "身体后仰借力",
+   "en": "Leaning back to swing the weight up"
+  },
+  {
+   "zh": "手腕向下折，手比手肘还高",
+   "en": "Bending your wrists so your hands end up higher than your elbows"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "用轻一点的哑铃，动作放慢，手肘不要超过肩膀高度。肩膀不舒服就停下。",
+   "en": "Use lighter dumbbells, move slowly and keep your elbows no higher than your shoulders. Stop if your shoulders feel uncomfortable."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "deltoids",
+   "trapezius"
+  ],
+  "synergistMuscles": [
+   "biceps",
+   "forearms"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "肘带着上拉",
+   "en": "Pull up"
+  },
+  "peak": {
+   "zh": "胸下停住",
+   "en": "Pause"
+  },
+  "end": {
+   "zh": "放到伸直",
+   "en": "Lower"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.4
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.9
+   },
+   {
+    "id": "rest",
+    "seconds": 1.2
+   }
+  ],
+  "source": "spec h-db-upright-row (5 s per rep: still 0.5 s, up 1.4 s, hold 0.5 s, down 1.9 s, still 0.7 s)"
+ }
+}
