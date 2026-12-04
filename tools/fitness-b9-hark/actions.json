@@ -523,6 +523,117 @@
       "sheetViews": "cam:1,0.2,0.35;front:0,0.15,1;side:1,0.1,0.02;back:-0.4,0.4,-1",
       "related": "h-reverse-lunge-r5",
       "status": "skipped-check-crash"
+    },
+    {
+      "hands": {
+        "left": "support",
+        "right": "support"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.2,
+      "gap": "",
+      "pen": "",
+      "deps": [
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-supine-band-march",
+      "nameZh": "仰卧套脚弹力带交替提膝",
+      "nameEn": "Supine Mini-Band March",
+      "item": "仰卧套脚弹力带交替提膝（迷你弹力带套在双脚足弓处）",
+      "plans": "仰卧在瑜伽垫上，屈膝双脚踩地（选脚踩地起始，比 90/90 起始稳：脚跟、骶骨、肩、头都在地上），迷你弹力带套在双脚足弓/前脚掌；双臂放身体两侧、掌心向下贴地；头枕地、颈中立；一侧膝向胸提起，对侧脚踩住地面抵住弹力带，停 0.6 s，慢慢放回，再换另一侧；8 s 右、左各 1 次，首尾帧相同；身体照 main h-supine-cross-knee-press（右手撑地镜像到左手，右膝提起轨迹两腿轮流用），弹力带照 glute-max-B 的 band 道具画在两脚之间",
+      "spec": "drill-anim/specs/h-supine-band-march.js",
+      "camera": {
+        "dir": [
+          -0.32,
+          0.6,
+          1
+        ],
+        "fit": [
+          "head",
+          "pelvis",
+          "leftPalm",
+          "rightPalm",
+          "leftKnee",
+          "rightKnee",
+          "leftToe",
+          "rightToe"
+        ],
+        "pad": 0.12,
+        "k": 1.0,
+        "at": 1.8
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "palm-L"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "palm-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                4.3
+              ],
+              [
+                7.4,
+                8
+              ]
+            ],
+            "label": "plant-L"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                0.3
+              ],
+              [
+                3.4,
+                8
+              ]
+            ],
+            "label": "plant-R"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        45,
+        165,
+        239
+      ],
+      "sheetLabels": [
+        "start: both feet planted, band round the arches",
+        "right knee up toward the chest, left foot holds",
+        "left knee up, right foot holds",
+        "last frame = first frame"
+      ],
+      "sheetViews": "cam:-0.32,0.6,1;side:0,0.1,1;top:0,1,0.001:-1,0,0;feet-end:1,0.35,0.05",
+      "related": "h-supine-cross-knee-press",
+      "status": "sandbox-preview"
     }
   ]
 }
