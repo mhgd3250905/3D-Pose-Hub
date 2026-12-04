@@ -1,7 +1,7 @@
 // h-wall-leg-swing-fb 扶墙前后摆腿 (Wall-Supported Front-Back Leg Swing, right leg; the App mirrors it for the left) · fitness-b1
 // (2026-12-04, sandbox draft). Standing side-on to the wall, the LEFT palm flat on the wall at about shoulder height, the right arm
 // hanging relaxed. The standing left leg stays straight with the foot flat; the right leg swings like a pendulum in the sagittal
-// plane: forward-up to ~65 deg, back through the bottom (the knee softens a little there so the toes clear the floor) to ~30 deg
+// plane: forward-up to ~65 deg, back through the bottom (the knee softens a little there so the toes clear the floor) to ~35 deg
 // behind, about 1 s per stroke. The pelvis tips back a few degrees at the front of the swing and forward at the back (real hip
 // mechanics), the trunk stays tall, neck neutral. Frame of t-wall-leg-arc-swing: facing +Z, head +Y, body left = +X (wall side).
 // Loop 8 s: 0.3 s still, 3 forward / back swings, ease back to standing.
@@ -10,8 +10,8 @@ const DUR = 8, D2R = Math.PI / 180;
 const HIP_R = [-0.0815, 0.9157, 0.0037], LEG = 0.8255;   // v3 rig rest right hip; hip -> ankle for a ~174 deg knee (t-wall-leg-arc-swing)
 const WX = 0.72, HY = 1.26;
 // swing angle (deg, + = forward); cosine-eased between the turning points (pendulum: zero speed at the ends, fastest at the bottom)
-const th = keys([[0, 0], [0.3, 0], [1.1, 55], [2.1, -22], [3.1, 65], [4.1, -24], [5.1, 65], [6.1, -24], [7.0, 35], [7.7, 0]], DUR);
-const dip = a => Math.exp(-((a / 22) ** 2));                     // near the bottom of the arc
+const th = keys([[0, 0], [0.3, 0], [1.1, 55], [2.1, -32], [3.1, 65], [4.1, -36], [5.1, 65], [6.1, -36], [7.0, 35], [7.7, 0]], DUR);
+const dip = a => Math.exp(-((a / 13) ** 2));                     // near the bottom of the arc only (r2: straight leg at both ends)
 const moving = t => Math.min(1, Math.abs(th(t)) / 8 + (t > 0.3 && t < 7.7 ? 1 : 0));
 const legLen = t => LEG - 0.02 * dip(th(t)) * moving(t);        // the knee softens through the bottom (toe clearance)
 const ankle = t => { const a = th(t) / 1.1 * D2R,   // hips frame: the pelvis tilt adds ~10 % to the world swing
@@ -23,7 +23,8 @@ const freeHand = { mode: 'free', frame: 'world', wrist: [-0.24, 0.91, 0.06], fin
 const P = build(DUR, {
   pelvis: [0.02, 0.95, 0],
   hips: { up: [0, 1, 0], front: [0, 0, 1], rot: [[[1, 0, 0], tilt]] },
-  chest: { waist: [[[1, 0, 0], t => -tilt(t)], [[0, 0, 1], -4]] },
+  // r2 (Hark review: back swing too small): back to ~35 deg; the trunk leans forward a little with it (<= ~5 deg, no low-back arch)
+  chest: { waist: [[[1, 0, 0], t => -tilt(t) + 0.14 * Math.max(0, -th(t))], [[0, 0, 1], -4]] },
   hands: { left: wallHand, right: freeHand },
   feet: {
     left: { mode: 'floor', at: [0.10, 0.0], heading: 0, pitch: 0, poleLow: [0.15, 0.55, 1] },

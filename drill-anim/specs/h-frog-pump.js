@@ -17,8 +17,13 @@ const foot = s => ({ // s = -1 left (-Z), +1 right (+Z); toes point away from th
 spec.pose.base.feet = { left: foot(-1), right: foot(1) };
 // bottom: glutes resting on (not sunk into) the mat
 Object.assign(spec.pose.base.constraints.find(c => c.joint === 'pelvis'), { value: 0.152, weight: 2 });
-spec.pose.deltas.lift.hips = { rot: [[[0, 0, 1], 24]] };
-spec.pose.deltas.lift.chest = { waist: [[[0, 0, 1], -14]] };
+// bottom (r2): the back of the head rests on the mat (was 13 mm above it): the hub rig keeps the head rigid with the chest, so the
+// V5 head bone is extended a little (occiput down onto the mat, face to the ceiling, see tools/v5/runtime/v5-hub.js headFlexDeg)
+spec.v5 = { ...(spec.v5 ?? {}), headFlexDeg: -8 };
+// top (r2, Hark review): the pelvis clearly lifts off the mat, shoulders-hips close to one line (hip joint ~0.30 m, pelvis ~0.22 m clear)
+spec.pose.deltas.lift.hips = { rot: [[[0, 0, 1], 34]] };
+spec.pose.deltas.lift.chest = { waist: [[[0, 0, 1], -20.5]] };
+spec.pose.deltas.lift.constraints[3] = { value: 0.31, weight: 3 };
 const rep = st => [[st + 0.2, 0], [st + 1.2, 1], [st + 2.2, 1], [st + 3.9, 0]];
 spec.timeline.tracks.lift = [[0, 0], ...rep(0), ...rep(4).slice(0, 3), [7.9, 0]];
 spec.qa = { pins: [{ c: 'handR', when: 'always' }, { c: 'handL', when: 'always' }], allowContact: bridge.qa?.allowContact ?? [] };

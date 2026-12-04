@@ -11,7 +11,10 @@ const DUR = 6, HW = 0.215;
 // two-stage lift: the hips start rising first (pelvis leads), then the shoulders press back (true push-back order)
 const dog = keys([[0, 0], [0.5, 0], [2.5, 1], [3.5, 1], [5.5, 0]], DUR);
 const press = keys([[0, 0], [0.8, 0], [2.6, 1], [3.5, 1], [5.2, 0]], DUR);
-const hand = s => ({ mode: 'floor', at: [0, s * HW], finger: [-1, 0], pole: [0.42, 0.29, s * (HW + 0.30)] });
+// r2 (Hark review: V too shallow): hands 6 cm further toward the feet (hand-foot distance between plank and dog, as people do it;
+// the plank shoulders sit ~6 cm ahead of the wrists and the body stays one line), heels sink most of the way (heel 0.8)
+const HX = 0.05;
+const hand = s => ({ mode: 'floor', at: [HX, s * HW], finger: [-1, 0], pole: [0.42, 0.29, s * (HW + 0.30)] });
 // the ankle rolls about the fixed toe contact (toe x 1.198, ankle-to-ball 0.194, as _floor-pushup-r1); heels sink to pitch 38
 const pitchOf = heel => 76.2 - 38 * heel;
 const foot = (s, heel) => ({ mode: 'floor', at: [+(1.198 + 0.194 * Math.cos(pitchOf(heel) * Math.PI / 180)).toFixed(4), s * 0.10], heading: -90, pitch: pitchOf(heel) });
@@ -38,9 +41,10 @@ export default {
       solve: { vars: ['px', 'py', 'h0'], reg: { px: 1, py: 1, h0: 0.01 } },
     },
     deltas: {
-      dog: { pelvis: [0.63, 0.68, 0], hips: { rot: [[[0, 0, 1], 46]] }, feet: { left: foot(1, 1), right: foot(-1, 1) },
-        constraints: [{}, {}, {}, {}, {}, {}, {}, { value: 0.68, weight: 1.0 }] },
-      press: { constraints: [{}, {}, {}, {}, {}, {}, { value: 0.35 }, {}] },
+      // r2: inverted V with hands-arms-trunk one line (trunk ~49 deg up from the floor, shoulders fully flexed), hip angle ~90
+      dog: { pelvis: [0.66, 0.72, 0], hips: { rot: [[[0, 0, 1], 70]] }, feet: { left: foot(1, 0.45), right: foot(-1, 0.45) },
+        constraints: [{}, {}, {}, {}, {}, {}, {}, { value: 0.72, weight: 3.0 }] },
+      press: { constraints: [{}, {}, {}, {}, {}, {}, { value: 0.41, weight: 1.0 }, {}] },
     },
   },
   highlight: { groups: ['deltoids', 'hamstrings', 'calves'], side: 'both', pulseTrack: 'dog', pulseBase: 0.3 },

@@ -10,6 +10,7 @@
 import base from './h-tabletop-r4.js';
 import { keys } from '../lib/home-anim.mjs';
 import { track } from '../lib/ss-geo.mjs';
+const CHEST = -30;
 const DUR = 10, D2R = Math.PI / 180, TH = 0.41, SH = 0.425, LEGMAX = 0.832;
 const hip = s => [0.413, 0.459, s * 0.082];           // solved hip joints of the held table (s = +1 right / +Z, -1 left)
 const A0 = s => [0.86, 0.084, s * 0.11];             // planted ankle (h-tabletop feet)
@@ -64,5 +65,8 @@ spec.stillAt = 2.8;
 delete spec.shadow;
 // neck neutral: the hub head is rigid with the (extended) chest, so the chin tipped back; flex it toward the knees (as erectors-A)
 spec.v5 = { ...(spec.v5 ?? {}), headFlexDeg: 30 };
+// r2 (Hark review: chin still tipped back, headFlexDeg already at its 30 limit): a little upper-back flexion (chest curls toward the
+// knees, ribs down) so the head comes to neutral with the trunk, eyes to the ceiling
+spec.pose.base.chest = { waist: [[[0, 0, 1], CHEST]] };
 spec.qa = { pins: [{ c: 'handR', when: 'always' }, { c: 'handL', when: 'always' }], straight: [{ j: 'elbow.right', min: 168 }, { j: 'elbow.left', min: 168 }], allowContact: [] };
 export default spec;
