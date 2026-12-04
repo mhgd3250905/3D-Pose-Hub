@@ -82,14 +82,16 @@
   },
   {
    "nameZh": "毛巾滑行后撤弓步",
-   "newIds": [],
+   "newIds": [
+    "h-towel-slider-reverse-lunge"
+   ],
    "plannedId": "h-towel-slider-reverse-lunge",
    "existingIds": [
     "h-reverse-lunge-r5",
     "h-single-leg-towel-slider-curl"
    ],
-   "status": "not-started",
-   "note": "time limit (60 min) reached before this one; no files"
+   "status": "skipped-check-crash",
+   "note": "spec/recipe kept, no preview, NOT on the render card. Copy of main h-reverse-lunge-r5 (both reps right foot, back foot slides with LIFT 0 on a 6 mm towel prop). The sandbox V5 check never measured a frame: with r5's hands-native profile and with training-human-v2plus the check page closed at the first frame (check.mjs:375 page.evaluate: Target page closed); with the towel prop removed it hung > 100 s. A known-good spec (h-db-side-bend, frame 0) checked fine right after, so Chromium is healthy and the cause is in this spec set-up (suspect: r5's 'touch' hip hands with bisect solve under this check). Cause not fixed within the time limit."
   }
  ],
  "dedupe": {

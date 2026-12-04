@@ -2,7 +2,7 @@
 
 基线 `origin/main` `9f22b132`。V5 健身身体（`coach-v3r3-wristfix.glb` + toon，配方 model `training-human-v3-armfix@0.1.0-r2`；`coach-v3r3-wristfix` 只是外观），未改 pinnedSources、共享模型和默认值、`drill-anim/page/props.js`、index / ai-tags / candidates。只出沙箱预览，**未渲染 mp4、未经用户看样**；所有条目 `reviewed:false`、`releaseEligible:false`。
 
-mhgd 2026-12-04 清单 7 个，限时约 60 分钟：**2 个自检过（进渲染卡），3 个两轮修改后未过、跳过**（文件保留在分支上，不进渲染卡），**2 个到时未开始**（仰卧套脚弹力带交替提膝、毛巾滑行后撤弓步，无文件）。
+mhgd 2026-12-04 清单 7 个，限时约 60 分钟：**2 个自检过（进渲染卡），3 个两轮修改后未过、跳过**（文件保留在分支上，不进渲染卡），**1 个检查页崩溃、未出预览**（毛巾滑行后撤弓步，spec / recipe 在分支上），**1 个到时未开始**（仰卧套脚弹力带交替提膝，无文件）。
 
 工具照 b8：`tools/fitness-b9-hark/`（check / sheet / gen-recipes / preview / v5 扩展）从 `qua/fitness-b8-hark` 复制，只改目录名；`drill-anim/specs/_fb3h-body.mjs`（b3-hark 起的纯数学作图辅助，main 上没有）原样复制。
 
@@ -18,9 +18,9 @@ mhgd 2026-12-04 清单 7 个，限时约 60 分钟：**2 个自检过（进渲�
 | `h-db-bent-over-y-raise` | 俯身哑铃 Y 举 | 10 s（2 次 × 5 s，300 帧） | **两轮未过，跳过** · [spec](../../../drill-anim/specs/h-db-bent-over-y-raise.js) · [recipe](recipes/h-db-bent-over-y-raise.json) · [sheet](previews/h-db-bent-over-y-raise-sheet.png) |
 | `h-block-deficit-pushup` | 瑜伽砖深幅俯卧撑 | 8 s（2 次 × 4 s，240 帧） | **自检过**（V5 肘部比按推类 0.813 标准） · [spec](../../../drill-anim/specs/h-block-deficit-pushup.js) · [recipe](recipes/h-block-deficit-pushup.json) · [text](../v3-text/h-block-deficit-pushup.json) · [sheet](previews/h-block-deficit-pushup-sheet.png) |
 | `h-supine-band-march` | 仰卧套脚弹力带交替提膝 | — | **未开始**（到时） |
-| `h-towel-slider-reverse-lunge` | 毛巾滑行后撤弓步 | — | **未开始**（到时） |
+| `h-towel-slider-reverse-lunge` | 毛巾滑行后撤弓步 | 8 s（右侧 2 次，240 帧） | **检查页崩溃，未测到读数，跳过** · [spec](../../../drill-anim/specs/h-towel-slider-reverse-lunge.js) · [recipe](recipes/h-towel-slider-reverse-lunge.json) |
 
-跳过的 3 个只有 spec / recipe / 拼图，没写文案。
+跳过的 3 个只有 spec / recipe / 拼图，毛巾滑行后撤弓步只有 spec / recipe，都没写文案。
 
 ## 做法
 
@@ -40,6 +40,8 @@ mhgd 2026-12-04 清单 7 个，限时约 60 分钟：**2 个自检过（进渲�
 - **t-roll-calves**：泡沫轴–小腿 −4.5…+2.4 mm、手 1.2 / 2.1 mm、手钉点 0（hub 掌心漂移 4.7 mm）、肘 172° 都已在范围；没过的是 **求解告警 62/62 帧**（hub「手腕限制在原始手臂能够到达的位置」，第 1–3 轮都有，第 3 轮把手臂伸直目标 176° 降到 172° 也没消掉；同一套做法的 main `t-roll-hamstrings` 应该也有，未查证）和 **V5 肘部比 0.843**（第 2 轮 0.759，第 3 轮加 elbowTwist 后扭转 ≤ 3.2°；hub 0.991）。第 1 轮手离髋太近、躯干平躺、头陷地 25.7 mm，第 2 轮把泡沫轴往脚侧移 35 cm 修好。建议：手不用 floor 手（钉死在地上），改成跟求解出的肩走的 free 手，或把 reach 约束权重降下来。
 - **h-db-bent-over-y-raise**：告警 0、钉点 0、脚 0 mm、哑铃正常；**V5 肘部比**：第 1 轮 0.844（举到与躯干一线的 85%）、第 2 轮 0.845（举 78%、肘更直）、第 3 轮 **左 0.854 / 右 0.844**（举 68% + elbowTwist ±8°×举起程度；hub 0.996）。肘部比随举起下降，与肘角无关；第 3 轮左臂已过，右臂没变，下一轮建议只给右臂加大 elbowTwist 或右臂单独少举一点。
 - **h-standing-pyramid-fold**：告警 0、钉点 0、脚 0 mm、手掌离砖顶 0.7 / 1.6 mm；**V5 肘部比**：第 1 轮 0.837（肘 170°、扭转 ±10.7°）、第 2 轮 0.841（elbowTwist 把扭转消到 0，但肘仍 170°：肩比砖顶高出的距离大于臂长，手落在肩正下方、肘被迫弯）、第 3 轮 0.840（屈髋 99°、肘 174.6°，扭转又回到 ±8.8°；hub 0.986）。下一轮建议：屈髋 99° + elbowTwist ±8.8° 一起用。
+
+- **h-towel-slider-reverse-lunge**（未测到读数）：main `h-reverse-lunge-r5` 的复制，两次都是右脚、后脚踩 6 mm 毛巾沿地面滑（LIFT 0，脚跟照 r5 抬起），毛巾是贴在右脚下的 `mat`（`role: folded-towel`，同 `h-single-leg-towel-slider-curl`）。沙箱 V5 检查一帧都没测成：r5 原来的 hands-native profile 和改成 `training-human-v2plus` 后，检查页都在第一帧关闭（`check.mjs:375 page.evaluate: Target page … closed`）；去掉毛巾道具后卡住超过 100 s。紧接着用 `h-db-side-bend` 跑第 0 帧正常，说明 Chromium 本身没坏，问题在这个 spec 的设置（怀疑是 r5 的叉腰 `touch` 手 + bisect 求解在这套检查里不兼容），到时没查出来。下一轮建议：先用 main 自己的 r5 检查工具跑通 r5 原 spec，再换成这里的改动。
 
 注：瑜伽砖（`mat` + `block:true`）在沙箱预览图里不画，拼图上俯卧撑和金字塔前屈的手看起来悬空；砖由渲染器画（同 `t-tuck-lsit-hold`），接触读数是对砖的盒子测的。
 

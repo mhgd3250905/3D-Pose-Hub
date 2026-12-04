@@ -442,6 +442,87 @@
       "sheetViews": "cam:-0.56,0.34,1;front:-1,0.25,0.02;side:0,0.15,1;back:1,0.5,0.3",
       "related": "h-standard-pushup",
       "status": "sandbox-passing"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.2,
+      "gap": "",
+      "pen": "",
+      "deps": [
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/h-reverse-lunge-r3.js"
+      ],
+      "id": "h-towel-slider-reverse-lunge",
+      "nameZh": "毛巾滑行后撤弓步",
+      "nameEn": "Towel Slider Reverse Lunge",
+      "item": "毛巾滑行后撤弓步（右脚前掌踩一块折好的毛巾，光滑地面）",
+      "plans": "站直，双手叉腰，右脚前掌踩在一块折好的小毛巾上；重心在左（前）脚，右脚踩着毛巾沿地面向后滑（脚不离地），双膝下弯到后膝离地几厘米、前小腿约垂直，躯干直立略前倾，头颈中立；前脚跟发力，把毛巾脚拉回站直；8 s 右侧 2 次，首尾帧相同；做法照 main h-reverse-lunge-r5，只改为右脚两次、后脚滑行不抬（LIFT 0）、脚踩毛巾（6 mm）",
+      "spec": "drill-anim/specs/h-towel-slider-reverse-lunge.js",
+      "camera": {
+        "dir": [
+          1,
+          0.2,
+          0.35
+        ],
+        "fit": [
+          "head",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee",
+          "leftElbow",
+          "rightElbow",
+          "shoulderCenter",
+          "leftPalm",
+          "rightPalm"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.1
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "front-L"
+          }
+        ],
+        "allowContact": [
+          "handR|torso",
+          "forearmR|torso",
+          "handL|torso",
+          "forearmL|torso",
+          "thighL|shinL",
+          "thighR|shinR"
+        ]
+      },
+      "sheetFrames": [
+        0,
+        30,
+        63,
+        239
+      ],
+      "sheetLabels": [
+        "start: standing, right foot on the towel",
+        "sliding back",
+        "bottom: back knee above the floor",
+        "last frame = first frame"
+      ],
+      "sheetViews": "cam:1,0.2,0.35;front:0,0.15,1;side:1,0.1,0.02;back:-0.4,0.4,-1",
+      "related": "h-reverse-lunge-r5",
+      "status": "skipped-check-crash"
     }
   ]
 }

@@ -8,7 +8,7 @@
 - 身体：配方 model `training-human-v3-armfix 0.1.0-r2`，外观 `coach-v3r3-wristfix`（与 b2–b7 一致，渲染器内置）。
 - `h-db-side-bend` 只有右手 v5.grip + 一只 spec 哑铃（同 b8 农夫行走的右手），左手空手；`h-block-deficit-pushup` 无握槽、无哑铃，两块瑜伽砖是 spec `mat`（`block:true`）道具。
 - 本卡只有 2 个自检过的动作。`h-block-deficit-pushup` 的 V5 肘部比 0.822（下放中段），按推类 0.813 标准放进本卡。
-- `h-standing-pyramid-fold`、`t-roll-calves`、`h-db-bent-over-y-raise` 两轮修改后未过，已跳过：文件在分支上，**不要渲染**。`h-supine-band-march`、`h-towel-slider-reverse-lunge` 未做。
+- `h-standing-pyramid-fold`、`t-roll-calves`、`h-db-bent-over-y-raise` 两轮修改后未过，已跳过：文件在分支上，**不要渲染**。`h-towel-slider-reverse-lunge` 沙箱检查页崩溃、未测到读数（文件在分支上，**不要渲染**）；`h-supine-band-march` 未做。
 
 ## 命令（PowerShell，在本分支头提交上执行）
 ```powershell
