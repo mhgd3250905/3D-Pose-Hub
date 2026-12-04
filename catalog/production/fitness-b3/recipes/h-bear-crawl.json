@@ -1,0 +1,77 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-bear-crawl",
+  "nameZh": "熊爬前后往返",
+  "spec": "drill-anim/specs/h-bear-crawl.js",
+  "specSha256Lf": "10b4feb6d09d47f0038ccdcd94f5f04e448d5156ce0c001bf3f0465bccf56d47",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fitness-b3-crawl.mjs": "d75bea15ca5b51f0a8a5b9be163e687bd7e8f23029e0f9542eec4b4d3e07544a"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      0.48,
+      0.48,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.13,
+    "fitTimeline": true,
+    "at": 1.5,
+    "k": 1,
+    "drift": 0,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "Hold the knees low and clear of the mat. Move the opposite hand and foot together for two small steps forward, then two steps back."
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-bear-crawl.js",
+    "relatedPublishedAction": "h-bear-plank"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

@@ -1,0 +1,78 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-inchworm",
+  "nameZh": "毛毛虫手走",
+  "nameEn": "Inchworm Walk-Out",
+  "spec": "drill-anim/specs/h-inchworm.js",
+  "specSha256Lf": "7b560f0cc26087a657401f37463cf6805e5c138df16976ee82adb4d8380b67ea",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.12,
+      0.24
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.19,
+    "at": 5.75,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "level": 2,
+    "method": "From standing, fold with soft knees to both palms. Alternate four hand steps on each side to high plank, retrace the contacts, and return to standing. Feet remain stationary around the toe contacts.",
+    "reviewCamera": "侧面略偏前，核对垫面支撑、抬起的手先离垫再走，以及平板时肩胯脚跟的连线。"
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-inchworm.js"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

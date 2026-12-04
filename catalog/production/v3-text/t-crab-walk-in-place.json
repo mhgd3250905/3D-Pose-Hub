@@ -1,0 +1,106 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "t-crab-walk-in-place",
+  "sources": [
+    "drill-anim/specs/t-crab-walk-in-place.js"
+  ],
+  "name": {
+    "zh": "螃蟹步前后小走",
+    "en": "Crab Walk Forward-Back"
+  },
+  "purpose": {
+    "zh": "小步往返，练手臂和肩膀后侧、臀部和大腿后侧一起发力。",
+    "en": "Take small steps in rear support to train the back of your arms, shoulders, glutes, and hamstrings to work together."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "手撑在身后，膝盖弯着，屁股抬离垫。",
+        "en": "Plant your hands behind you, bend your knees, and lift your hips off the mat."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "指尖朝脚，右手跟左脚一起迈，再换一对。",
+        "en": "Point your fingers toward your feet. Step with your right hand and left foot, then switch pairs."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "朝脚的方向走两小步，再退两步，屁股始终悬空。",
+        "en": "Take two small steps toward your feet and two back, keeping your hips off the mat."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "迈步时屁股掉到垫上，或两只手一起离垫。",
+      "en": "The hips drop to the mat, or both hands lift at once."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "先从很小的步子开始，手腕或肩膀不舒服就停。",
+      "en": "Start with very small steps. Stop if your wrists or shoulders feel uncomfortable."
+    }
+  ],
+  "phases": {
+    "start": {
+      "zh": "屁股抬起",
+      "en": "Hips up"
+    },
+    "peak": {
+      "zh": "向前两步",
+      "en": "Two steps forward"
+    },
+    "end": {
+      "zh": "退回两步",
+      "en": "Two steps back"
+    }
+  },
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "tags": {
+    "category": "stability",
+    "position": "other",
+    "difficulty": 3,
+    "activeMuscles": [
+      "triceps",
+      "glute-max"
+    ],
+    "synergistMuscles": [
+      "deltoids",
+      "hamstrings"
+    ],
+    "equipment": [
+      "mat"
+    ]
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 6,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_cycle",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2
+      },
+      {
+        "id": "back",
+        "seconds": 2
+      }
+    ],
+    "source": "real-tempo r3"
+  }
+}

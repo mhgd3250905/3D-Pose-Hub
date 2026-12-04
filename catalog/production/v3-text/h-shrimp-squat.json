@@ -1,0 +1,107 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-shrimp-squat",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-shrimp-squat.js"
+  ],
+  "name": {
+    "zh": "虾式单腿蹲",
+    "en": "Shrimp Squat"
+  },
+  "purpose": {
+    "zh": "练单腿下蹲的力量和平衡。后腿弯起，让前腿承担重量。",
+    "en": "Build single-leg squat strength and balance while holding the bent leg behind you."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "一脚踩稳，另一腿向后弯，用空脚那侧的手握住脚背。",
+        "en": "Balance on one foot and hold the top of the lifted foot with the hand nearest it."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "支撑膝盖朝着脚尖，后膝靠近地面，空手可以向前伸。",
+        "en": "Track your standing knee over your toes, bring your back knee toward the floor, and reach your free hand forward for balance."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "靠支撑腿站起，握脚的手全程不松开。左右两边分开练。",
+        "en": "Rise with the standing leg while maintaining your foot grip. Train each side separately."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "后膝砸地、支撑脚跟抬起，或把脚往上硬拉。",
+      "en": "Dropping the back knee, raising the standing heel, or pulling the lifted foot hard."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "只蹲到能踩稳并站回来的深度，后膝可以留在地面上方。",
+      "en": "Choose a depth you can control and rise from. Let the back knee stop above the floor."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "quadriceps",
+      "glute-max"
+    ],
+    "synergistMuscles": [
+      "hip-abductors",
+      "calves"
+    ],
+    "equipment": [],
+    "position": "standing",
+    "difficulty": 3
+  },
+  "phases": {
+    "start": {
+      "zh": "单脚踩地，手握脚背",
+      "en": "Balance and hold the foot"
+    },
+    "peak": {
+      "zh": "后膝靠近地面",
+      "en": "Back knee near the floor"
+    },
+    "end": {
+      "zh": "握脚站回高位",
+      "en": "Rise with the foot held"
+    }
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "alternative": "h-doorframe-assisted-pistol-squat",
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 5,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_updown",
+    "perSide": "each-side-separately",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 3
+      },
+      {
+        "id": "back",
+        "seconds": 1
+      }
+    ],
+    "source": "real-tempo r3"
+  }
+}

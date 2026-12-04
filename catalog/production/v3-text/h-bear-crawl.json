@@ -1,0 +1,107 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-bear-crawl",
+  "sources": [
+    "drill-anim/specs/h-bear-crawl.js"
+  ],
+  "name": {
+    "zh": "熊爬前后往返",
+    "en": "Bear Crawl Forward-Back"
+  },
+  "purpose": {
+    "zh": "练肩膀和大腿前侧撑住身体，手脚换步时用肚子把身体撑稳。",
+    "en": "Train your shoulders and front thighs to support you, and use your abs to stay square as you switch steps."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "膝盖离垫约一拳，背放平。",
+        "en": "Keep your knees about a fist off the mat and your back flat."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "右手和左脚一起迈，换左手和右脚。",
+        "en": "Move your right hand with your left foot, then your left hand with your right foot."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "向前两小步，再退两小步，脚尖轻轻落垫。",
+        "en": "Take two small steps forward, then two back. Land softly on your toes."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "步子太大，屁股跟着抬高或左右翻。",
+      "en": "Overstepping makes your hips rise or roll from side to side."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "先能稳稳地撑住熊式，再开始迈步。",
+      "en": "Practise a steady bear hold before you start stepping."
+    }
+  ],
+  "phases": {
+    "start": {
+      "zh": "膝盖离垫",
+      "en": "Knees up"
+    },
+    "peak": {
+      "zh": "向前两步",
+      "en": "Two steps forward"
+    },
+    "end": {
+      "zh": "退回两步",
+      "en": "Two steps back"
+    }
+  },
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "tags": {
+    "category": "stability",
+    "position": "quadruped",
+    "difficulty": 3,
+    "activeMuscles": [
+      "abs",
+      "deltoids",
+      "quadriceps"
+    ],
+    "synergistMuscles": [
+      "obliques",
+      "serratus"
+    ],
+    "equipment": [
+      "mat"
+    ]
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 6,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_cycle",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2
+      },
+      {
+        "id": "back",
+        "seconds": 2
+      }
+    ],
+    "source": "real-tempo r3"
+  }
+}

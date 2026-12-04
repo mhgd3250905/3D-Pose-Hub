@@ -63,6 +63,7 @@ const hash = b => createHash('sha256').update(b).digest('hex');
 const textHash = file => hash(Buffer.from(fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n')));
 assert.equal(textHash(path.join(root, 'specs/_r3-doorway-pull-up.mjs')), '40a255599d4c2c86c213b70841f628d489bfbbe90dcde8c1ef137c5e89fa0397', 'R3 doorway pull-up helper changed');
 assert.equal(textHash(path.join(root, 'specs/_r3-doorway-head-clearance-r2.mjs')), '16bef359e163a4ae84aef7e2033507b62dc69e44af0579ab338538b7a20d8ec0', 'R3 review helper changed: specs/_r3-doorway-head-clearance-r2.mjs');
+assert.equal(textHash(path.join(root, 'specs/_fitness-b3-crawl.mjs')), 'd75bea15ca5b51f0a8a5b9be163e687bd7e8f23029e0f9542eec4b4d3e07544a', 'Fitness B3 crawl helper changed');
 for (const [file, expected] of Object.entries({
   '_thomas.mjs': '5154ceb449ecaee9aaa8c370f8712bf9778229ac5bf2b77c2d8626dc2b2c6d9a',
   '_thomas-pr106.mjs': 'bb034087440df871aab2854180fcc9680d0b63119feedafeb2312c50e14e36fd',

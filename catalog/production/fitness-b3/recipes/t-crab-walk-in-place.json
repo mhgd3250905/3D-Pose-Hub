@@ -1,0 +1,77 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-crab-walk-in-place",
+  "nameZh": "螃蟹步前后小走",
+  "spec": "drill-anim/specs/t-crab-walk-in-place.js",
+  "specSha256Lf": "03d5e464b54458ea710dafeac58fac30a9b893bff296e2dd87f8d07cfc04b2cb",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fitness-b3-crawl.mjs": "d75bea15ca5b51f0a8a5b9be163e687bd7e8f23029e0f9542eec4b4d3e07544a"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -0.17,
+      0.34,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.13,
+    "fitTimeline": true,
+    "at": 1.5,
+    "k": 1,
+    "drift": 0,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "Keep the hips raised in rear support. Move the opposite hand and foot together for two small steps toward the feet, then two steps back."
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/t-crab-walk-in-place.js",
+    "relatedPublishedAction": "h-tabletop"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
