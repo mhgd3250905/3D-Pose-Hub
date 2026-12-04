@@ -1,0 +1,79 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-towel-overhead-side-bend",
+  "nameZh": "毛巾过头侧屈",
+  "nameEn": "Towel Overhead Side Bend",
+  "spec": "drill-anim/specs/h-towel-overhead-side-bend.js",
+  "specSha256Lf": "3673c282dfa83fa6ee33019a165973b2f7f5bcbb6eeb7a5b4c53e62eea3f3a60",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.15,
+      0.12,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis"
+    ],
+    "at": 2.0
+  },
+  "cameraScale": 1.2,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作 fitness-b10（Hark 分支 qua/fitness-b10-hark，mhgd 2026-12-04）：马步交替冲拳、哥萨克蹲合掌停留、毛巾过头侧屈、坐椅后靠收腹抬膝；只出沙箱预览拼图，mp4 交渲染机：毛巾过头侧屈（双手宽握毛巾两端举过头）",
+    "plans": "站直，双脚略宽于髋，双手正握毛巾两端、宽握举过头顶，毛巾拉紧（肘微屈）；髋部正对不动，躯干向右侧屈约 20°，停 2 s，回正，再向左侧屈停 2 s 回正；躯干、手臂与头一体（颈中立），不转体、不前后倾；一侧 4 s，左右一轮 8 s，首尾帧相同；做法同 b9 h-db-side-bend（腰部绕 +Z 转为向身体左侧倒），双手 v5.grip + v5.grip2（无哑铃），毛巾为两手握槽中心之间的 band",
+    "selectedSpec": "drill-anim/specs/h-towel-overhead-side-bend.js",
+    "relatedPublishedAction": "o-stand-sidebend"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
