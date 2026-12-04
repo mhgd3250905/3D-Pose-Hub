@@ -7,7 +7,8 @@
 // of the thigh (AF forward, AI in) to level in front (TO out), forearm bent ELB deg with the elbow pit turning from forward (hanging)
 // to up (level), palm from back to down (overhand). Dumbbells: v5.grip right + v5.grip2 left (two-dumbbell set-up).
 // Round 2: round 1 (hanging 10 deg forward, elbow pit turning forward -> up) read V5 pinch 0.842 at the top (V5 elbow pit 86 deg off)
-// and the hands / dumbbells 13 / 29 mm into the thighs: pit now turns forward -> toward the midline, hanging 18 deg forward, 3 deg out.
+// and the hands / dumbbells 13 / 29 mm into the thighs: pit now turns forward -> toward the midline, hanging 18 deg forward, 3 deg out:
+// V5 pinch 0.851 (hub 0.992), hands 0 mm into the thighs, dumbbell-body clearance 27 mm.
 // Frame: +Z front, +X = body left, floor y = 0.
 import { build, sg, r4 } from './_home-armfix-r1.mjs';
 import { win } from './_fb3h-body.mjs';
