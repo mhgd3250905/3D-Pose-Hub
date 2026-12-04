@@ -1,13 +1,13 @@
 # 健身动作 · 第九批（Anti 分支 `antigravity/fitness-b9-anti`）
 
-基线 `origin/main` `9f22b132`（按 `d4bdaf8a-83b8-4b5f-8ec8-5325c2be6fed` 接单 9 项）。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未改 `pinnedSources`、共享模型、`index`、`ai-tags` 与默认配置。只出沙箱 `4×4` 拼图预览，**未渲染 mp4、未经人工看样定版**；所有条目保持 `reviewed:false`、`releaseEligible:false`。
+基线 `origin/main` `9f22b132`（按 `d4bdaf8a` 接单 9 项，并按 `adf6facd` 完成 `h-supine-toe-reach-crunch` 与 `h-plank-alternating-arm-reach` 退修一轮；7 项含 `h-typewriter-pushup` 已收）。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未改 `pinnedSources`、共享模型、`index`、`ai-tags` 与默认配置。只出沙箱 `4×4` 拼图预览，**未渲染 mp4、未经人工看样定版**；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（8 项 0 告警通过，1 项修满 2 轮保留待定）
+## 动作清单（全批 9 项均已确认/复修通过：8 项 0 告警通过，1 项已带 12 帧边界告警验收收单）
 
 | # | id | 名称 | 时长 | 状态 / 节奏说明 | 规格 / 配方 / 文案 / 拼图 |
 |---|---|---|---|---|---|
-| 1 | `h-supine-toe-reach-crunch` | 仰卧直腿触脚尖卷腹 | 6 s | 通过（84° 竖腿上举，卷腹向上够脚尖） | [spec](../../../drill-anim/specs/h-supine-toe-reach-crunch.js) · [recipe](recipes/h-supine-toe-reach-crunch.json) · [text](../v3-text/h-supine-toe-reach-crunch.json) · [sheet](previews/h-supine-toe-reach-crunch-sheet.png) |
-| 2 | `h-plank-alternating-arm-reach` | 直臂平板交替前伸手 | 6 s | 通过（三点支撑交替前伸臂平举，拇指朝上） | [spec](../../../drill-anim/specs/h-plank-alternating-arm-reach.js) · [recipe](recipes/h-plank-alternating-arm-reach.json) · [text](../v3-text/h-plank-alternating-arm-reach.json) · [sheet](previews/h-plank-alternating-arm-reach-sheet.png) |
+| 1 | `h-supine-toe-reach-crunch` | 仰卧直腿触脚尖卷腹 | 6 s | 退修通过（`knee=175.9°` 真伸直，`waist 3..41°` 肩胛明显离垫） | [spec](../../../drill-anim/specs/h-supine-toe-reach-crunch.js) · [recipe](recipes/h-supine-toe-reach-crunch.json) · [text](../v3-text/h-supine-toe-reach-crunch.json) · [sheet](previews/h-supine-toe-reach-crunch-sheet.png) |
+| 2 | `h-plank-alternating-arm-reach` | 直臂平板交替前伸手 | 6 s | 退修通过（全周期撑臂肘 `173.8..174.7°`、双膝 `176.0°` 一条直线） | [spec](../../../drill-anim/specs/h-plank-alternating-arm-reach.js) · [recipe](recipes/h-plank-alternating-arm-reach.json) · [text](../v3-text/h-plank-alternating-arm-reach.json) · [sheet](previews/h-plank-alternating-arm-reach-sheet.png) |
 | 3 | `h-sumo-shoulder-twist` | 马步压肩扭转 | 6 s | 通过（宽马步扶大腿内侧交替压肩转胸） | [spec](../../../drill-anim/specs/h-sumo-shoulder-twist.js) · [recipe](recipes/h-sumo-shoulder-twist.json) · [text](../v3-text/h-sumo-shoulder-twist.json) · [sheet](previews/h-sumo-shoulder-twist-sheet.png) |
 | 4 | `h-knuckle-pushup` | 拳面俯卧撑 | 6 s | 通过（`SHAPES.floorFist` 拳面直腕俯卧撑） | [spec](../../../drill-anim/specs/h-knuckle-pushup.js) · [recipe](recipes/h-knuckle-pushup.json) · [text](../v3-text/h-knuckle-pushup.json) · [sheet](previews/h-knuckle-pushup-sheet.png) |
 | 5 | `h-bear-bird-dog` | 熊式悬膝对侧伸展 | 6 s | 通过（双膝悬空离垫 +15~16 mm 交替对侧伸展） | [spec](../../../drill-anim/specs/h-bear-bird-dog.js) · [recipe](recipes/h-bear-bird-dog.json) · [text](../v3-text/h-bear-bird-dog.json) · [sheet](previews/h-bear-bird-dog-sheet.png) |
@@ -19,8 +19,8 @@
 ## 沙箱自检（`tools/fitness-b9-anti/check.mjs`，stride 9，V5 蒙皮网格；下述肘夹均为 V5 实测读数 `v5PinchMin`，完整明细见 `previews/<id>.metrics.json`）
 
 - 全部 9/9 双语文本 `text.py --tempo` 通过（`failed: 0, warnings: 0`），无禁用医疗词汇；全部 9/9 `pageErrors = 0`、贴地误差均在 `[-0.1, +1.9] mm`、全部胶囊自碰间隙 `>= +35.4 mm`、首位闭环 `loop_mm <= 1.15 mm`（其余 8 项 `0.0 mm`）。
-- **1. `h-supine-toe-reach-crunch`**（23 帧）：`warn=0, err=0, posErr=0.0 mm`；`v5PinchMin 0.840`；`elbow 172.4..172.5°`、`knee 168.4°`；`floorWorst torso +1.9 mm`；`selfClipWorst +61.8 mm`（`shinR|thighL`）。
-- **2. `h-plank-alternating-arm-reach`**（22 帧）：`warn=0, err=0, posErr=0.0 mm`；`v5PinchMin 0.816`；`elbow 154.7..164.5°`、`knee 164.0..165.4°`；`floorWorst footR 0.0 mm`（`handL/R +1.9/+2.7 mm`）；`pins 0.0 mm`；`selfClipWorst +157.0 mm`。
+- **1. `h-supine-toe-reach-crunch`**（23 帧，退修后）：`warn=0, err=0, posErr=0.0 mm`；`v5PinchMin 0.842`；`elbow 174.8..174.9°`、`knee 175.9°`（真伸直）；`waist 3..41°` 上背与肩胛明显离垫、`floorWorst torso +0.2 mm`；`selfClipWorst +56.7 mm`（`forearmR|shinR`）。
+- **2. `h-plank-alternating-arm-reach`**（22 帧，退修后）：`warn=0, err=0, posErr=0.0 mm`；`v5PinchMin 0.843`；`elbow 173.8..174.7°`（撑臂与前伸臂均 `>=172°`）、`knee 176.0°`（双膝全程 `>=172°` 一条直线）；`floorWorst footR 0.0 mm`（`handL/R +1.9/+2.7 mm`）；`pins 0.0 mm`；`selfClipWorst +113.3 mm`。
 - **3. `h-sumo-shoulder-twist`**（21 帧）：`warn=0, err=0, posErr=0.0 mm`；`v5PinchMin 0.789`；`elbow 102.2..108.3°`、`knee 85.1°`；`floorWorst footR 0.0 mm`；`pins 0.0 mm`；`kneeToe +6.2 mm`；`selfClipWorst +63.9 mm`（`forearmL|thighL`）。
 - **4. `h-knuckle-pushup`**（23 帧）：`warn=0, err=0, posErr=0.0 mm`；`v5PinchMin 0.736`（深俯卧撑 88° 屈肘）；`elbow 88.0..176.9°`、`knee 176.7..177.9°`；`floorWorst footR 0.0 mm`（`handL/R 拳面 +1.4/+1.5 mm`）；`pins(leftHand/rightHand) 0.0 mm`；`selfClipWorst +60.4 mm`。
 - **5. `h-bear-bird-dog`**（22 帧）：`warn=0, err=0, posErr=0.0 mm`；`v5PinchMin 0.834`；`elbow 166.5..170.3°`、`knee 83.8..171.1°`；`floorWorst footR +0.9 mm`（悬空膝/胫 `thigh +16.1/+16.4 mm, shin +14.8/+14.9 mm`，撑手 `handL/R +1.9/+2.7 mm`）；`selfClipWorst +52.4 mm`。

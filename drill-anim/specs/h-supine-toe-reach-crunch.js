@@ -1,8 +1,8 @@
 // h-supine-toe-reach-crunch 仰卧直腿触脚尖卷腹 · antigravity/fitness-b9-anti
-// Supine on mat, straight legs raised almost vertically (~82 deg) hip-width apart;
-// upper trunk curls smoothly upward as straight arms reach toward toes, hold briefly, then lower cleanly (6.0 s, f179 == f0).
-import { build, armWrist, armDir, REST, leg } from './_home-armfix-r1.mjs';
-import { ez } from './_fb4a-body.mjs';
+// Supine on mat, straight legs raised vertical (~84 deg, knees >= 172 deg true straight);
+// deeper upper trunk curl (waist 3 -> 41 deg) lifting shoulder blades visibly clear of the mat as straight arms reach up toward toes (6.0 s, f179 == f0).
+import { build, armWrist, armDir } from './_home-armfix-r1.mjs';
+import { ez, bodyX, reach, TH, SH, UA, FA } from './_fb4a-body.mjs';
 import { perFrame, SHAPES } from '../lib/flare2-r3.mjs';
 
 const DUR = 6.0;
@@ -16,27 +16,27 @@ function p(t) {
   return 0;
 }
 
-const PY = 0.139;
-const TH = 0.409739814, SH = 0.416772719;
-const LEG_ANG = 84 * DEG, KNEE_BEND = 3 * DEG;
+const PY = 0.141;
+const HIPS = { up: [1, 0, 0], front: [0, 1, 0], rot: [[[0, 0, 1], 4]] };
+const X0 = bodyX([0, PY, 0], HIPS, []);
+const LEG_R = reach(TH, SH, 175.5);
+const ARM_R = reach(UA, FA, 175.0);
+const LEG_ANG = 84 * DEG;
 const HIP_Z = 0.095;
 
 function legAnkle(side) {
   const sg = side === 'left' ? 1 : -1;
-  // Supine hips.up = [1,0,0], front = [0,1,0] -> hips world at rest approx [-0.047, PY - 0.0476, sg*0.0815]
-  const hx = -0.0476, hy = PY - 0.012;
-  const kx = hx - TH * Math.cos(LEG_ANG), ky = hy + TH * Math.sin(LEG_ANG);
-  const shin = LEG_ANG - KNEE_BEND;
-  const ax = kx - SH * Math.cos(shin), ay = ky + SH * Math.sin(shin);
+  const H0 = X0.hip(side);
+  const ax = H0[0] - LEG_R * Math.cos(LEG_ANG), ay = H0[1] + LEG_R * Math.sin(LEG_ANG);
   return [+ax.toFixed(5), +ay.toFixed(5), +(sg * HIP_Z).toFixed(5)];
 }
 
 const hand = s => {
   const sg = s === 'left' ? 1 : -1;
-  const phi = t => 82 + 8 * p(t); // reach sharply upward toward the toes as upper torso curls up
+  const phi = t => 82 + 2 * p(t); // reaches nearly vertically up toward toes as trunk curls 41 deg
   return {
     mode: 'free', frame: 'chest',
-    wrist: t => armWrist(s, phi(t), 4, 0.4838).map(v => +v.toFixed(5)),
+    wrist: t => armWrist(s, phi(t), 4, ARM_R).map(v => +v.toFixed(5)),
     finger: t => armDir(s, phi(t), 4).map(v => +v.toFixed(5)),
     normal: [-sg * 0.85, 0, -0.52],
     poleUp: [sg * 0.45, 0.25, -1.0],
@@ -49,15 +49,15 @@ const foot = s => {
   return {
     mode: 'free', frame: 'world',
     ankle: legAnkle(s),
-    pole: [0.32, 0.56, sg * HIP_Z],
+    pole: [0.35, 0.56, sg * HIP_Z],
     rot: [[[0, 1, 0], -90], [[0, 0, 1], -168]],
   };
 };
 
 const P = build(DUR, {
   pelvis: [0, PY, 0],
-  hips: { up: [1, 0, 0], front: [0, 1, 0], rot: [[[0, 0, 1], 4]] },
-  chest: { waist: [[[0, 0, 1], t => +(3 + 30 * p(t)).toFixed(3)]] },
+  hips: HIPS,
+  chest: { waist: [[[0, 0, 1], t => +(3 + 38 * p(t)).toFixed(3)]] },
   hands: { left: hand('left'), right: hand('right') },
   feet: { left: foot('left'), right: foot('right') },
   constraints: [],
@@ -87,7 +87,7 @@ export default {
   keyFrames: [0.0, 1.4, 2.5, 5.95],
   qa: {
     pins: [],
-    straight: [{ j: 'elbow.left', min: 168 }, { j: 'elbow.right', min: 168 }, { j: 'knee.left', min: 168 }, { j: 'knee.right', min: 168 }],
+    straight: [{ j: 'elbow.left', min: 170 }, { j: 'elbow.right', min: 170 }, { j: 'knee.left', min: 172 }, { j: 'knee.right', min: 172 }],
     allowContact: [],
   },
 };

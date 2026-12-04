@@ -1,11 +1,12 @@
 // h-plank-alternating-arm-reach 直臂平板交替前伸手 · antigravity/fitness-b9-anti
 // High plank (-X head, face -Y, +Z left), feet planted slightly wider for anti-rotation stability.
-// Alternating straight arms reach forward along a level+up arc (fingers always horizontal forward/thumb up), hold briefly, return cleanly (6.0 s, f179 == f0).
+// Supporting elbow >= 172 deg, both knees >= 172 deg, straight plank line throughout; alternating arm reaches smoothly forward along exact shoulder-radius arc (6.0 s, f179 == f0).
 import { build } from '../lib/home-anim.mjs';
-import { ez, bodyX } from './_fb4a-body.mjs';
+import { ez, bodyX, reach, UA, FA } from './_fb4a-body.mjs';
 import { perFrame, SHAPES, mix } from '../lib/flare2-r3.mjs';
 
 const DUR = 6.0;
+const DEG = Math.PI / 180;
 
 function leftReach(t) {
   if (t < 0.20) return 0;
@@ -23,11 +24,13 @@ function rightReach(t) {
   return 0;
 }
 
-const PELVIS_X = 0.435, PELVIS_Y = 0.386, PITCH = -15.5;
+// Solved against bodyX so planted elbow ~ 173.5 deg and both knees ~ 174.5 deg with zero length-clamp warnings
+const PELVIS_X = 0.435, PELVIS_Y = 0.3921, PITCH = -15.5;
 const HIPS = { up: [-1, 0, 0], front: [0, -1, 0], rot: [[[0, 0, 1], PITCH]] };
 const X0 = bodyX([PELVIS_X, PELVIS_Y, 0], HIPS, []);
 const SL0 = X0.shoulder('left'), SR0 = X0.shoulder('right');
-const HZ = 0.20, ARM_R = 0.480;
+const HZ = 0.20, ARM_R = reach(UA, FA, 174.0);
+const ANG0 = Math.atan2(0.031 - SL0[1], 0.0 - SL0[0]); // exact shoulder->planted-wrist angle (~ -95.5 deg)
 
 const reachHand = (s, wFn) => {
   const sg = s === 'left' ? 1 : -1;
@@ -38,16 +41,16 @@ const reachHand = (s, wFn) => {
       mode: 'free', frame: 'world', relax: 0,
       wrist: t => {
         const u = wFn(t);
-        const shiftZ = -0.012 * leftReach(t) + 0.012 * rightReach(t);
-        const ang = (-82 - 95 * u) * (Math.PI / 180);
-        const wx = Math.min(0.0, S0[0] + ARM_R * Math.cos(ang));
-        const wy = Math.max(0.036, S0[1] + ARM_R * Math.sin(ang));
-        return [+wx.toFixed(5), +wy.toFixed(5), +(sg * HZ + shiftZ * 0.3).toFixed(5)];
+        const shiftZ = 0;
+        const ang = ANG0 + (-Math.PI - ANG0) * u; // smooth circular arc from planted (-95.5 deg) to level ahead (-180 deg)
+        const wx = S0[0] + ARM_R * Math.cos(ang);
+        const wy = Math.max(0.032, S0[1] + ARM_R * Math.sin(ang));
+        return [+wx.toFixed(5), +wy.toFixed(5), +(sg * HZ).toFixed(5)];
       },
-      // Fingers always point forward (-X) during lift+reach so fingertips never dip downward into the mat!
+      // Fingers point horizontally forward (-X) during lift+reach so fingertips never dip into the mat
       finger: t => {
         const u = wFn(t);
-        const fy = 0.08 * Math.sin(Math.PI * u) + 0.05 * u;
+        const fy = 0.08 * Math.sin(Math.PI * u) + 0.04 * u;
         const fl = Math.hypot(1, fy);
         return [+(-1 / fl).toFixed(5), +(fy / fl).toFixed(5), 0];
       },
@@ -68,13 +71,13 @@ const handShapes = fn => perFrame(DUR, t => {
 });
 
 const P = build(DUR, {
-  pelvis: t => [PELVIS_X, PELVIS_Y, +(-0.012 * leftReach(t) + 0.012 * rightReach(t)).toFixed(5)],
+  pelvis: [PELVIS_X, PELVIS_Y, 0],
   hips: HIPS,
   chest: { waist: [[[0, 0, 1], 0]] },
   hands: { left: reachHand('left', leftReach), right: reachHand('right', rightReach) },
   feet: {
-    left: { mode: 'floor', at: [1.288, 0.13], heading: -90, pitch: 66, pole: [0.85, 0.35, 0.13] },
-    right: { mode: 'floor', at: [1.288, -0.13], heading: -90, pitch: 66, pole: [0.85, 0.35, -0.13] },
+    left: { mode: 'floor', at: [1.2940, 0.13], heading: -90, pitch: 66, pole: [0.85, 0.35, 0.13] },
+    right: { mode: 'floor', at: [1.2940, -0.13], heading: -90, pitch: 66, pole: [0.85, 0.35, -0.13] },
   },
   constraints: [],
   solve: { vars: [], reg: {} },
@@ -97,11 +100,11 @@ export default {
   camera: { dir: [-0.45, 0.36, 1], fit: ['head', 'leftPalm', 'rightPalm', 'leftToe', 'rightToe', 'pelvis', 'leftElbow', 'rightElbow'], pad: 0.14, k: 0.9, drift: 0, at: 1.5, fitTimeline: true },
   frame: { mode: 'fit', width: 840, height: 780, cx: 512, cy: 520 },
   stillAt: 1.5,
-  props: [{ type: 'mat', at: [0.50, 0, 0], size: [1.90, 0.66, 0.006] }],
+  props: [{ type: 'mat', at: [0.50, 0, 0], size: [1.92, 0.66, 0.006] }],
   keyFrames: [0.0, 1.5, 2.95, 4.4],
   qa: {
     pins: [{ c: 'footL', when: 'always' }, { c: 'footR', when: 'always' }, { c: 'handL', when: 'params.reach<0.001' }, { c: 'handR', when: 'params.reach<0.001' }],
-    straight: [{ j: 'knee.left', min: 168 }, { j: 'knee.right', min: 168 }],
+    straight: [{ j: 'knee.left', min: 172 }, { j: 'knee.right', min: 172 }],
     allowContact: [],
   },
 };
