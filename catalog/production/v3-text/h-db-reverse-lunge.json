@@ -1,0 +1,167 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-db-reverse-lunge",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-db-reverse-lunge.js"
+  ],
+  "name": {
+    "zh": "双手哑铃后撤步弓步蹲",
+    "en": "Dumbbell Reverse Lunge"
+  },
+  "purpose": {
+    "zh": "锻炼大腿前侧与臀部力量，同时提升双腿左右协调与平衡。",
+    "en": "Strengthens thighs, glutes, and single-leg balance under smooth dumbbell load."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "垂握哑铃向后撤步下蹲，后膝离地二厘米。",
+        "en": "Hang dumbbells down, step one foot back, hover rear knee cleanly."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "后膝快近垫面时悬住不碰地，前小腿近竖直。",
+        "en": "Stop rear knee just off the mat while keeping front shin vertical."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "前脚掌与脚跟稳稳踩实起身合脚，左右交替做。",
+        "en": "Drive firmly through the front foot to stand tall and switch sides."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "蹲得太深导致后膝直接磕撞垫面卸力。",
+      "en": "Dropping too far so the rear knee rests or knocks onto the mat."
+    },
+    {
+      "zh": "双臂前后甩摆借力或弯腰含胸带哑铃。",
+      "en": "Swinging the dumbbells or rounding the chest forward during ascent."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "膝盖受力明显可先使用轻哑铃，后撤步幅保持舒适。",
+      "en": "Use lighter weights and a comfortable step length if front knee strains."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "quadriceps",
+      "glute-max"
+    ],
+    "synergistMuscles": [
+      "hamstrings",
+      "forearms"
+    ],
+    "equipment": [
+      "dumbbell",
+      "mat"
+    ],
+    "position": "standing",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "phases": {
+    "start": {
+      "zh": "垂铃立正站稳",
+      "en": "Stand tall with dumbbells"
+    },
+    "peak": {
+      "zh": "撤步悬膝弓步",
+      "en": "Rear knee hovers off mat"
+    },
+    "end": {
+      "zh": "前腿蹬直合步",
+      "en": "Drive tall and switch"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 10,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 4.0
+      },
+      {
+        "id": "back",
+        "seconds": 4.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 8.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "后膝快近垫面时悬停，别砸在地上",
+        "en": "Hover rear knee cleanly above mat",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "上身立直双臂垂稳，靠前腿发力站",
+        "en": "Keep chest tall and arms quiet",
+        "from": [
+          "cue1",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

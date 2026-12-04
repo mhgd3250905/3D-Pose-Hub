@@ -1,0 +1,166 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-db-single-leg-rdl",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-db-single-leg-rdl.js"
+  ],
+  "name": {
+    "zh": "单手哑铃单腿罗马尼亚硬拉",
+    "en": "Single-Arm Dumbbell Single-Leg RDL"
+  },
+  "purpose": {
+    "zh": "单腿负荷强化大腿后侧和臀部，同时锻炼单腿平衡与腰腹控制。",
+    "en": "Builds single-leg thigh-back strength, glute stability, and waist balance."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "左膝微屈踩稳，异手垂铃，俯身后举成直线。",
+        "en": "Soften stance knee, hang one dumbbell, line up trunk and rear leg."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "俯身到最高处时头背与后腿接近水平直线，哑铃悬在肩下。",
+        "en": "Form one near-horizontal line at peak while dumbbell hangs plumb."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "全程骨盆摆平不往外掀，由支撑腿臀部和大腿后侧拉直站稳。",
+        "en": "Keep pelvis square and use the stance glute to rise upright."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "抬高后腿那一侧骨盆往外掀开，身体跟着扭转。",
+      "en": "Opening and twisting the lifted hip outward toward the side."
+    },
+    {
+      "zh": "支撑膝完全绷死反张，或者含胸弯腰硬拽。",
+      "en": "Locking out the stance knee rigidly or rounding the upper spine forward."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "先练好空手单腿平衡再加哑铃，旁侧可留墙面或椅子扶手备用。",
+      "en": "Practice single-leg balance unloaded first or stand near a chair."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "hamstrings",
+      "glute-max"
+    ],
+    "synergistMuscles": [
+      "erector-spinae",
+      "glute-med"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "position": "standing",
+    "difficulty": 3,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "left",
+  "phases": {
+    "start": {
+      "zh": "微屈单脚立正",
+      "en": "Soft stance knee tall"
+    },
+    "peak": {
+      "zh": "俯身成水平直线",
+      "en": "Trunk and leg level"
+    },
+    "end": {
+      "zh": "推臀起身站直",
+      "en": "Drive hips tall"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 8,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.5
+      },
+      {
+        "id": "back",
+        "seconds": 3.5
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "支撑膝维持微屈，上身与后腿像直杆对齐",
+        "en": "Stance knee soft, back and leg aligned",
+        "from": [
+          "cue1",
+          "cue2"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "骨盆摆正别外掀，哑铃自然悬在肩下",
+        "en": "Hips stay square, arm hangs straight",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

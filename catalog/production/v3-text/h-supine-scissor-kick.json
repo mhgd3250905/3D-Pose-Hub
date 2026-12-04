@@ -1,0 +1,171 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-supine-scissor-kick",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-supine-scissor-kick.js"
+  ],
+  "name": {
+    "zh": "仰卧直腿剪刀交叉",
+    "en": "Supine Scissor Kicks"
+  },
+  "purpose": {
+    "zh": "强化下腹收紧与悬空交错摆腿时腰背贴垫的抗反弓控制。",
+    "en": "Strengthens lower abs while legs stay raised without lifting your lower back."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "下背贴垫，双直腿抬起约二十度左右交叉。",
+        "en": "Lower back flat, straight legs raised 15 to 30 degrees, crisscross."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双腿全程绷直，像剪刀一样左右上下交替错位摆动，足跟不碰垫。",
+        "en": "Keep knees locked straight while crossing legs smoothly over and under."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "腹部持续向内收稳，头肩放松靠垫别仰颈抢力。",
+        "en": "Keep belly braced inward while neck and shoulders rest gently on the mat."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "腿放得太低造成下腰离开垫面悬空。",
+      "en": "Allowing the lower back to arch off the mat as legs fatigue."
+    },
+    {
+      "zh": "双膝弯折上下勾腿借力。",
+      "en": "Bending the knees during crosses instead of keeping legs straight."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "一旦腰后侧离开垫面，就把双腿抬高几度重新压实下背。",
+      "en": "Raise legs slightly higher toward 30 degrees anytime lower back lifts."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "abs",
+      "hip-flexors"
+    ],
+    "synergistMuscles": [
+      "quadriceps"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "supine",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "贴背直腿悬空",
+      "en": "Lower back flat, legs up"
+    },
+    "peak": {
+      "zh": "左右上下剪刀交叉",
+      "en": "Crisscross straight legs"
+    },
+    "end": {
+      "zh": "匀速换腿错开",
+      "en": "Alternate clean crosses"
+    }
+  },
+  "defaultDose": {
+    "mode": "time",
+    "sets": 3,
+    "seconds": 30,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "steady_cycle",
+    "leadSeconds": 1,
+    "cycleSeconds": 2.0,
+    "cycles": 15,
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 6,
+        "role": "posture",
+        "zh": "下腰紧紧贴垫不拱起，双腿始终绷直",
+        "en": "Lower back stays flat, knees straight",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 15,
+        "role": "halfway",
+        "zh": "时间过半，双腿均匀交叉",
+        "en": "Halfway, keep legs crossing steadily",
+        "from": [
+          "cue2"
+        ]
+      },
+      {
+        "at": 21,
+        "role": "form",
+        "zh": "肚子收稳接着喘气，双肩脖子放松",
+        "en": "Belly braced, keep breathing, neck relaxed",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "at": 27,
+        "key": "n.3"
+      },
+      {
+        "at": 28,
+        "key": "n.2"
+      },
+      {
+        "at": 29,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

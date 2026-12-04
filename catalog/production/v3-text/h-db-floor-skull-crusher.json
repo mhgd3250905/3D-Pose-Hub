@@ -1,0 +1,165 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-db-floor-skull-crusher",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-db-floor-skull-crusher.js"
+  ],
+  "name": {
+    "zh": "仰卧哑铃臂屈伸",
+    "en": "Dumbbell Floor Skull Crusher"
+  },
+  "purpose": {
+    "zh": "锻炼大臂后侧肌肉，仰在垫面上能减少借力晃动。",
+    "en": "Trains the backs of your arms while the mat supports your back."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "屈膝仰卧，大臂竖直不动，只弯伸手肘。",
+        "en": "Lie knees bent, keep upper arms vertical, bend elbows only."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "掌心相对握哑铃，落到额头两侧留出安全距离。",
+        "en": "Keep palms facing inward and dip dumbbells gently beside your temples."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "靠大臂后侧把哑铃推至手臂伸直，顶部停稳再落下。",
+        "en": "Use the backs of your arms to reach straight overhead cleanly."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "落下时大臂跟着往头顶或腿侧来回晃动。",
+      "en": "Swinging upper arms forward or backward instead of keeping them vertical."
+    },
+    {
+      "zh": "手肘往两边张太开，大臂后侧不受力。",
+      "en": "Flaring elbows wide sideways instead of tracking over shoulders."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "先用轻重量，手肘发紧就减小底部弯曲角度。",
+      "en": "Start with light weights and shorten the bottom bend if elbows feel tight."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "triceps"
+    ],
+    "synergistMuscles": [
+      "deltoids",
+      "forearms"
+    ],
+    "equipment": [
+      "dumbbell",
+      "mat"
+    ],
+    "position": "supine",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "竖臂举稳起",
+      "en": "Stack arms vertically"
+    },
+    "peak": {
+      "zh": "曲肘落额侧",
+      "en": "Bend to temple sides"
+    },
+    "end": {
+      "zh": "伸肘举回顶",
+      "en": "Extend arms straight"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 10,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.5
+      },
+      {
+        "id": "back",
+        "seconds": 3.5
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "大臂竖直贴稳，只让小臂折向额头两旁",
+        "en": "Keep upper arms still, elbows fixed",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "肘尖朝前方别外扩，双肩沉在垫上",
+        "en": "Elbows stay tucked, shoulders on mat",
+        "from": [
+          "cue2",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

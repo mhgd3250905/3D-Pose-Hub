@@ -1,0 +1,170 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-plank-shoulder-tap",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-plank-shoulder-tap.js"
+  ],
+  "name": {
+    "zh": "高平板交替触肩",
+    "en": "High Plank Alternating Shoulder Tap"
+  },
+  "purpose": {
+    "zh": "锻炼腰腹抗晃能力与单臂撑地时的肩部耐力。",
+    "en": "Builds anti-rotation waist stability and shoulder endurance on single-arm support."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "高平板宽脚撑稳，手肘膝盖绷直，轻触异肩。",
+        "en": "Set a wide straight plank and tap each alternate shoulder without swaying."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "单手抬离时把另一掌按进垫面，骨盆保持平整别歪斜。",
+        "en": "Press firmly through the planted hand so hips stay level when tapping."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "触肩轻点即可，双腿始终绷直成一条斜直线。",
+        "en": "Tap lightly across the chest and keep legs straight from head to heels."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "抬手瞬间臀部明显左右晃动或外翻。",
+      "en": "Letting hips swing or tilt wide sideways each time a hand lifts."
+    },
+    {
+      "zh": "撑地手臂微微弯曲或腰腹往下塌。",
+      "en": "Softening the supporting elbow or sagging through the waist."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "若身体容易晃动，可适当放宽双脚站距并放稳动作。",
+      "en": "Step feet slightly wider apart if hips start wobbling sideways."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "abs",
+      "deltoids"
+    ],
+    "synergistMuscles": [
+      "obliques",
+      "triceps"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "plank",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "left",
+  "phases": {
+    "start": {
+      "zh": "宽距直臂撑平",
+      "en": "Wide straight-arm plank"
+    },
+    "peak": {
+      "zh": "抬手轻触另一肩",
+      "en": "Tap alternate shoulder"
+    },
+    "end": {
+      "zh": "落掌换边继续",
+      "en": "Plant palm and switch"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 10,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 3.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "支撑臂伸直推垫，骨盆摆平别跟着扭",
+        "en": "Supporting arm straight, hips stay flat",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "双膝绷直踩宽，抬手时别咬牙憋气",
+        "en": "Knees stay locked straight, keep breathing",
+        "from": [
+          "cue1",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-chair-seated-db-shoulder-press",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-chair-seated-db-shoulder-press.js"
+  ],
+  "name": {
+    "zh": "椅坐双哑铃推举",
+    "en": "Chair Seated Dumbbell Shoulder Press"
+  },
+  "purpose": {
+    "zh": "坐姿平稳推举，重点锻炼肩部前后侧与大臂后侧力量。",
+    "en": "Builds shoulder pressing strength and arm lockout from a steady seated base."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "稳坐双脚踩平，肩高起举，向上推至手臂伸直。",
+        "en": "Sit tall, feet flat, press dumbbells from shoulder height to straight overhead."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "腰腹收稳、肋骨下沉别挺腰，手肘微朝前推起更顺肩。",
+        "en": "Brace waist and keep ribs down as elbows glide smoothly overhead."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "顶部手肘充分伸直停一拍，再有控制地下放回耳侧肩高。",
+        "en": "Lock arms cleanly at top before easing weights to shoulder level."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "往上举哑铃时挺肚子塌腰或仰脖子借力。",
+      "en": "Arching your lumbar spine backward or craning the neck upward while pressing."
+    },
+    {
+      "zh": "下放到底手肘落得过低歪斜，或手腕往后折。",
+      "en": "Collapsing elbows too low or letting wrists bend backward."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "坐不带滑轮的稳固椅子；肩前侧发紧可把大臂往前收一点。",
+      "en": "Use a sturdy chair without wheels and angle elbows slightly forward."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "deltoids",
+      "triceps"
+    ],
+    "synergistMuscles": [
+      "traps",
+      "abs"
+    ],
+    "equipment": [
+      "dumbbell",
+      "chair"
+    ],
+    "position": "seated",
+    "difficulty": 1,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "坐正肩高起举",
+      "en": "Start at shoulder height"
+    },
+    "peak": {
+      "zh": "举至头顶伸直",
+      "en": "Press straight overhead"
+    },
+    "end": {
+      "zh": "控稳落回肩侧",
+      "en": "Return to shoulder height"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 10,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.4
+      },
+      {
+        "id": "back",
+        "seconds": 3.6
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "坐正踩实，肋骨收住别靠塌腰借力",
+        "en": "Feet flat, ribs down without waist arching",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "手腕立稳对准肘，大臂微前带顺势上举",
+        "en": "Wrists stacked over elbows, shoulders relaxed",
+        "from": [
+          "cue2",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}
