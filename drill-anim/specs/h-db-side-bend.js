@@ -14,12 +14,15 @@
 // Round 3: round 2 hung the right forearm and the dumbbell 15 mm into the front of the right thigh at the pause (the shoulder moves
 // out only ~0.1 m in a 20 deg bend) and read V5 elbow pinch 0.849: the right arm now opens a further ABD_B deg (world) with the bend
 // so the dumbbell clears the outside of the thigh, and both elbows straighten 174 -> 176 deg.
+// Round 4 (Hark, 2026-12-04, after render node 1 caught it): rounds 2-3 actually bent toward the EMPTY left hand; in this rig a
+// + waist roll about world Z leans the trunk to the body RIGHT (dumbbell side). BEND back to +20; ABD_B 12 -> 0 (no longer needed:
+// bending toward the dumbbell moves the right shoulder out, so the plumb arm clears the thigh by >=69 mm on its own).
 // Frame: +Z front, +X = body left, floor y = 0.
 import { build, REST, UA, FA, sg, r4 } from './_home-armfix-r1.mjs';
 import { add, sub, mul, nrm, dot, cross, win, rotV } from './_fb3h-body.mjs';
 
 const DUR = 10, REP = 5;
-export const CAL = { PY: 0.956, ANK_Y: 0.084, FX: 0.10, FZ: 0.035, BEND: -20, ABD: 10, ABD_B: 12, ABD_L: 10, ELB: 176, DBZ: -0.006, CX: -0.09564, CY: -0.02992 };
+export const CAL = { PY: 0.956, ANK_Y: 0.084, FX: 0.10, FZ: 0.035, BEND: 20, ABD: 10, ABD_B: 0, ABD_L: 10, ELB: 176, DBZ: -0.006, CX: -0.09564, CY: -0.02992 };
 const D2R = Math.PI / 180;
 export const bendOf = t => { const x = ((t % REP) + REP) % REP; return x < 2.4 ? win(x, 0.5, 2.0) : 1 - win(x, 2.4, 4.3); };
 const angOf = t => CAL.BEND * bendOf(t);
