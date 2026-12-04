@@ -26,7 +26,7 @@ mhgd 2026-12-04 清单 4 个 + 余量 2 个，限时约 60 分钟：%s
 
 工具照 b10：`tools/fitness-b11-hark/`（check / sheet / gen-recipes / preview / v5 扩展）从 `qua/fitness-b10-hark` 复制，只改目录名；新增 `mk-actions.py`（写 actions.json）、`mk-text.py`（文案草稿，含禁词检查）、`mk-docs.py`（本文件）。共用的马步 / 手臂闭式函数放在 `drill-anim/specs/_fb11h-raise.mjs`（马步常数照抄 b10 `h-horse-stance-punch`）。
 
-查重（2026-12-04）：拉取全部远端分支后，6 个新 id 与 6 个中文名在 main 与 233 个远端分支的 catalog / drill-anim 下 `git grep` 均无命中。
+查重（2026-12-04）：拉取全部远端分支后，6 个新 id 与 6 个中文名在 234 个远端引用（含 origin/main）的 catalog / drill-anim 下 `git grep` 均无命中。
 
 ## 动作
 

@@ -42,6 +42,18 @@ T = {
   unilateral=True, phases=(('正中', 'Centre'), ('转体', 'Turn'), ('回正', 'Back to centre')),
   training=dict(kind='rep_alternate', leadSeconds=0.4, phases=[{'id': 'go', 'seconds': 1.5}, {'id': 'hold', 'seconds': 1.0}, {'id': 'back', 'seconds': 1.5}, {'id': 'rest', 'seconds': 0.933}],
     source='spec h-horse-stance-twist-reach (5.333 s per side: still 0.4 s, turn 1.5 s, hold 1.0 s, back 1.5 s, still 0.933 s; right then left)', perSide='alternate')),
+ 'h-split-stance-overhead-reach': dict(name=('分腿站双臂上举', 'Split Stance Overhead Reach'),
+  purpose=('前后分腿站稳，双臂伸直举过头顶，练肩膀和核心稳定，左右腿轮流在前', 'Hold a split stance and raise both straight arms overhead to work the shoulders and core control, switching the front leg.'),
+  cues=[('前后分腿站，前脚全脚掌踩地，后脚跟抬起', 'Stand in a split stance, front foot flat and back heel lifted'),
+        ('双臂伸直从前方举过头顶，停一下', 'Raise both straight arms forward and up overhead and pause'),
+        ('肋骨收住，腰不往前塌', 'Keep your ribs down and do not arch your lower back'),
+        ('放下手臂，踏步换腿再做', 'Lower your arms, step to switch legs and repeat')],
+  errors=[('举手时腰往前塌、肚子往前顶', 'Arching the lower back and pushing the belly forward'), ('耸肩', 'Shrugging'), ('后脚跟落地或身体晃动', 'Dropping the back heel or wobbling')],
+  caution=('手臂举到自己舒服的高度就好，肩膀不舒服就减小幅度；站不稳时把两脚左右距离放宽一点。', 'Raise your arms only as high as is comfortable and make the lift smaller if your shoulders feel uncomfortable. Widen your stance a little if you feel unsteady.'),
+  tags=dict(category='mobility', activeMuscles=['deltoids', 'core'], synergistMuscles=['glutes', 'upper-back'], equipment=[], position='standing', difficulty=1),
+  unilateral=True, phases=(('垂臂', 'Arms down'), ('上举', 'Arms overhead'), ('放下', 'Lower')),
+  training=dict(kind='rep', leadSeconds=0.3, phases=[{'id': 'go', 'seconds': 1.2}, {'id': 'hold', 'seconds': 1.0}, {'id': 'back', 'seconds': 1.2}, {'id': 'rest', 'seconds': 1.633}],
+    source='spec h-split-stance-overhead-reach (5.333 s per side: still 0.3 s, up 1.2 s, hold 1.0 s, down 1.2 s, still 0.1 s, switch step 1.3 s, still 0.233 s; left leg front, then right)', perSide='alternate')),
 }
 for i in sys.argv[1:]:
     a = T[i]
