@@ -1,0 +1,171 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-bear-bird-dog",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-bear-bird-dog.js"
+  ],
+  "name": {
+    "zh": "熊式悬膝对侧伸展",
+    "en": "Bear Plank Bird Dog"
+  },
+  "purpose": {
+    "zh": "保持双膝悬空同时交替伸展对侧手脚，高强度锻炼腹部稳态和臀肩联动控制。",
+    "en": "Challenges abdominal anti-rotation and hip-shoulder coordination by extending opposite limbs from a hovering bear plank."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双膝始终悬空离垫，一臂配另侧腿前后伸平。",
+        "en": "Hover your knees clear of the mat and extend opposite arm and leg cleanly in turn."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "撑地那条腿的脚尖蹬实垫面、膝盖稳稳离地约三厘米不碰垫子。",
+        "en": "Keep the planted knee hovering just above the mat with weight grounded through tucked toes."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "后背像平放托盘般不歪不晃，伸腿抬到与屁股齐平即定住。",
+        "en": "Keep your back flat like a tabletop and raise the extended leg just to hip height."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "一伸对侧手腿时，支撑侧膝盖顺势往下砸回垫子上借力。",
+      "en": "Dropping the supporting knee down onto the mat while extending the opposite limbs."
+    },
+    {
+      "zh": "腰部为了把腿踢更高而猛地塌下去，骨盆扭向一边。",
+      "en": "Overarching the lower back to kick the leg too high and twisting the pelvis sideways."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "悬膝支撑吃力可先把双腿交替前伸改成极小幅度微抬，确保腰背不酸痛。",
+      "en": "Keep extensions slow and controlled; pause in bear hover if wrists or thighs fatigue."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "abs",
+      "glutes"
+    ],
+    "synergistMuscles": [
+      "quadriceps",
+      "deltoids",
+      "erectors"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "quadruped",
+    "difficulty": 3,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "left",
+  "phases": {
+    "start": {
+      "zh": "熊式悬膝撑稳",
+      "en": "Hold hovering bear plank"
+    },
+    "peak": {
+      "zh": "一臂配另腿伸平",
+      "en": "Extend opposite arm and leg"
+    },
+    "end": {
+      "zh": "稳落悬膝换边",
+      "en": "Return to hover and switch"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 8,
+    "restSeconds": 35
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 3.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "支撑侧膝盖咬住离垫三厘米，别往下靠垫面",
+        "en": "Keep planted knee hovering above mat",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "后背稳成平桌面，腿蹬到跟臀齐高就好",
+        "en": "Back flat, lift leg to hip level",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

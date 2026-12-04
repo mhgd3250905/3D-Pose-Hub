@@ -1,0 +1,170 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-plank-alternating-arm-reach",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-plank-alternating-arm-reach.js"
+  ],
+  "name": {
+    "zh": "直臂平板交替前伸手",
+    "en": "High Plank Alternating Arm Reach"
+  },
+  "purpose": {
+    "zh": "在三点支撑条件下交替向前伸手，强化腹部防歪斜控制和肩部支撑力量。",
+    "en": "Builds anti-rotation abdominal control and shoulder endurance while alternating arm reaches from high plank."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "平板撑稳骨盆不动，双臂交替朝前方伸平再放回。",
+        "en": "Hold hips level in high plank and alternate smooth straight-arm reaches forward."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "单手抬离时把对侧手掌按实垫面，臀部不要跟着往旁扭斜。",
+        "en": "Press steadily into your planted palm without letting hips twist sideways."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "前伸手臂沿着耳侧顺直拉平、拇指朝天，短暂定住再落回原位。",
+        "en": "Extend each arm level near your ear with thumb pointing up before placing it back."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "一只手离开垫子后身体明显向一侧塌腰翻胯。",
+      "en": "Dropping or twisting one hip outward as soon as the opposite hand lifts."
+    },
+    {
+      "zh": "为了把臂举起来而把臀部翘高做成倒三角撑地。",
+      "en": "Piking hips high upward instead of keeping a flat straight plank line."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "手腕受压明显可先缩短单次伸手停留时间，双脚分开略宽更易稳住平衡。",
+      "en": "Widen your foot stance slightly for extra balance and shorten reach holds if wrists tire."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "abs",
+      "deltoids"
+    ],
+    "synergistMuscles": [
+      "obliques",
+      "triceps"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "plank",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "left",
+  "phases": {
+    "start": {
+      "zh": "高平板稳撑起",
+      "en": "Set steady high plank"
+    },
+    "peak": {
+      "zh": "单臂朝前方伸直",
+      "en": "Reach one arm forward"
+    },
+    "end": {
+      "zh": "稳落回换边做",
+      "en": "Return palm and switch"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 10,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 3.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "支撑手稳稳推垫子，臀部别跟着翻向一侧",
+        "en": "Keep planted palm firm, hips flat",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "身体保持一条斜直线，别撅屁股偷省力",
+        "en": "Keep flat plank line without piking",
+        "from": [
+          "cue1",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

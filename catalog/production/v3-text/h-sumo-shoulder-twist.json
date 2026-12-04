@@ -1,0 +1,170 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-sumo-shoulder-twist",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-sumo-shoulder-twist.js"
+  ],
+  "name": {
+    "zh": "马步压肩扭转",
+    "en": "Sumo Squat Shoulder Twist"
+  },
+  "purpose": {
+    "zh": "保持宽蹲稳住下盘同时交替压肩扭转，拉开大腿内侧并带动上背转动舒展。",
+    "en": "Opens the inner thighs while gently mobilizing your upper back and shoulders inside a steady wide squat."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "马步蹲稳扶住大腿，交替压低一侧肩膀扭转上背。",
+        "en": "Stay low in a wide sumo stance and press one shoulder inward as your chest twists."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "脚尖朝斜外侧踩实，双膝顺着脚尖方向外展不内扣。",
+        "en": "Turn feet out slightly and keep knees tracking wide over your toes throughout."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "压肩时用手轻推住同侧大腿内侧，扭转时后背拉直不要弯腰缩背。",
+        "en": "Press hand softly against inner thigh while lengthening your upper back through each turn."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "一压肩膝盖就顺势向里塌合，两脚内侧翘起离地。",
+      "en": "Letting your knees cave inward or ankles roll as you twist to the opposite side."
+    },
+    {
+      "zh": "下盘随着扭转站起落高，或者驼着后背低头缩成一团。",
+      "en": "Bobbing hips up and down or rounding the upper back forward instead of rotating smoothly."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "膝盖或胯前侧感到卡紧可略垫高臀部站姿幅度，平稳转动到微绷感位置即可。",
+      "en": "Raise your squat stance slightly if hips or knees feel tight and turn cleanly within mild stretch."
+    }
+  ],
+  "tags": {
+    "category": "mobility",
+    "activeMuscles": [
+      "adductors",
+      "obliques"
+    ],
+    "synergistMuscles": [
+      "quadriceps",
+      "deltoids"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "standing",
+    "difficulty": 1,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "left",
+  "phases": {
+    "start": {
+      "zh": "宽马步扶腿蹲稳",
+      "en": "Sink into wide squat"
+    },
+    "peak": {
+      "zh": "压肩转动上背",
+      "en": "Press shoulder and twist"
+    },
+    "end": {
+      "zh": "回正换边扭转",
+      "en": "Center and switch sides"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 3.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "双膝顺着脚尖往外撑开，别顺着动作向里扣",
+        "en": "Keep knees open over toes as you twist",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "后背挺长平稳转动，蹲高的位置保持不变",
+        "en": "Lengthen upper back, keep hips steady",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

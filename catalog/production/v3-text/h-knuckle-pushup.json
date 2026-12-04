@@ -1,0 +1,170 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-knuckle-pushup",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-knuckle-pushup.js"
+  ],
+  "name": {
+    "zh": "拳面俯卧撑",
+    "en": "Knuckle Push-Up"
+  },
+  "purpose": {
+    "zh": "改用拳面支撑保持手腕平直，专注锻炼胸肌、三头肌和前臂握撑力量。",
+    "en": "Strengthens the chest, triceps, and forearms while keeping the wrists neutral on closed-fist knuckles."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "前两指节稳稳撑垫，手腕打直顺势下沉推起。",
+        "en": "Press through your first two knuckles with straight wrists as you lower and push up."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "拳心相对、拇指朝前，前臂和手背始终连成一条直杆不打折。",
+        "en": "Keep palms facing inward, thumbs forward, and backs of hands inline with forearms."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "头肩臀腿绷成斜直线一起往下落，手肘朝斜后约四十五度角收开。",
+        "en": "Lower head, hips, and heels together in one straight line with elbows angled slightly back."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "撑地时重心歪向小指一侧翻腕，或者手腕往前打折压痛关节。",
+      "en": "Rolling weight outward onto the small knuckles or bending the wrists inward."
+    },
+    {
+      "zh": "下压时腰腹先塌下去贴向垫面，屁股掉在前头。",
+      "en": "Letting your hips sag ahead of your chest during the descent or press."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "手背前指节压硬垫不适应可叠一层软垫起步，拳稳后再稳步加次数。",
+      "en": "Use a folded mat under your knuckles for comfort and keep wrists rigid under load."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "chest",
+      "triceps"
+    ],
+    "synergistMuscles": [
+      "forearms",
+      "deltoids",
+      "abs"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "plank",
+    "difficulty": 3,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "拳面撑垫直腕站定",
+      "en": "Set straight-wrist fists"
+    },
+    "peak": {
+      "zh": "屈肘下沉稳住",
+      "en": "Lower smoothly near mat"
+    },
+    "end": {
+      "zh": "发力推回起始位",
+      "en": "Press back to straight arms"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 8,
+    "restSeconds": 45
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 3.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "把重心压在食指和中指拳面，手腕千万别弯折",
+        "en": "Keep weight on front two knuckles, wrists straight",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "头肩胯脚绷成一条整线上下，别先塌腰",
+        "en": "Move chest and hips together in one line",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

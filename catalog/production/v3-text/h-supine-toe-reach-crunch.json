@@ -1,0 +1,167 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-supine-toe-reach-crunch",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-supine-toe-reach-crunch.js"
+  ],
+  "name": {
+    "zh": "仰卧直腿触脚尖卷腹",
+    "en": "Supine Toe Reach Crunch"
+  },
+  "purpose": {
+    "zh": "双腿竖起固定后上方伸手卷起上背，集中锻炼上腹肌群。",
+    "en": "Targets the upper abs by curling your shoulders up toward vertically raised straight legs."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "直腿竖稳，上背卷起双臂朝脚尖伸去再落回。",
+        "en": "Keep straight legs vertical, curl your upper back up, and reach arms toward your toes."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "整个过程下背稳稳压实垫面，不要借腿前后甩动起腰。",
+        "en": "Press your lower back into the mat without swinging your legs for momentum."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "下巴与胸口留一拳空隙，用腹部发力带起肩胛离开垫子。",
+        "en": "Keep neck relaxed with chin off your chest and lift through upper abdominal curl."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "伸手时只往前仰着甩脖子，肩胛骨没有真正抬离垫面。",
+      "en": "Pulling forward with your chin and neck while shoulders stay low on the mat."
+    },
+    {
+      "zh": "双腿跟着身体一起往前晃动，借惯性去够手。",
+      "en": "Rocking your raised legs back and forth instead of holding them steady over your hips."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "大腿后侧偏紧可让膝盖带着极微弯度竖起，腰腹不舒服就减小卷起幅度。",
+      "en": "Allow a slight soft knee bend if hamstrings feel tight and keep the curl smooth."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "abs"
+    ],
+    "synergistMuscles": [
+      "hip-flexors"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "supine",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "仰卧直腿竖稳",
+      "en": "Hold legs vertically up"
+    },
+    "peak": {
+      "zh": "卷起上背触脚尖",
+      "en": "Curl and reach toward toes"
+    },
+    "end": {
+      "zh": "上背平滑落回垫",
+      "en": "Lower shoulders back down"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 12,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 3.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 4,
+        "role": "form",
+        "zh": "下背压实垫面，别借腿晃动带起腰",
+        "en": "Glue waist to mat, keep legs steady",
+        "from": [
+          "cue2",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 8,
+        "role": "halfway",
+        "zh": "肩胛稳稳卷离垫子，脖子放轻松别前伸",
+        "en": "Lift shoulder blades cleanly, relax neck",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 11,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}
