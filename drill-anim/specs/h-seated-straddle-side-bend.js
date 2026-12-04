@@ -13,7 +13,7 @@ const pelPos = [0, +(HIP_Y - b0.hip('left')[1]).toFixed(5), 0];
 const X0 = bodyX(pelPos, hipsFixed, []);
 const Hl0 = X0.hip('left');
 
-const STRADDLE_X = 0.44, ANK_Y = 0.090;
+const STRADDLE_X = 0.44, ANK_Y = 0.074;
 const ANK_Z = +(Hl0[2] + Math.sqrt(STANCE_R * STANCE_R - (STRADDLE_X - Hl0[0]) ** 2 - (ANK_Y - Hl0[1]) ** 2)).toFixed(5);
 
 function bendAt(t) {

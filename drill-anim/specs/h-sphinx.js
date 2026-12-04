@@ -7,15 +7,16 @@ import { TH, SH, FA, ez, lerp, reach, sg, bodyX } from './_fb4a-body.mjs';
 
 const DUR = 6.0;
 const LEG_R = reach(TH, SH, 175.5);
-const hipsFixed = { up: [-1, 0, 0], front: [0, -1, 0], rot: [[[0, 0, 1], -3]] };
-const b0 = bodyX([0, 0, 0], hipsFixed, [[[0, 0, 1], -25]]);
+const hipsFixed = { up: [-1, 0, 0], front: [0, -1, 0], rot: [[[0, 0, 1], -2]] };
+const b0 = bodyX([0, 0, 0], hipsFixed, [[[0, 0, 1], -29]]);
 const pelPos = [0.22, +(0.146 - b0.hip('left')[1]).toFixed(5), 0];
-const X0 = bodyX(pelPos, hipsFixed, [[[0, 0, 1], -25]]);
+const X0 = bodyX(pelPos, hipsFixed, [[[0, 0, 1], -29]]);
 const Hl0 = X0.hip('left'), Sl0 = X0.shoulder('left');
 
 const ANK_Y = 0.064, FOOT_Z = 0.11;
 const ANK_X = +(Hl0[0] + Math.sqrt(LEG_R * LEG_R - (ANK_Y - Hl0[1]) ** 2)).toFixed(5);
-const ELB_X = +(Sl0[0] - 0.12).toFixed(4);
+// Forearms flat on mat (+1..+4 mm) directly under shoulders (~90..98 deg elbow bend)
+const ELB_X = +(Sl0[0] - 0.025).toFixed(4);
 const WRIST_X = +(ELB_X - FA).toFixed(4);
 
 function breathAt(t) {
@@ -30,7 +31,7 @@ const sphinxHand = s => ({
   mode: 'floor',
   at: [WRIST_X, sg(s) * 0.16],
   finger: [-1, 0],
-  pole: [ELB_X, 0.085, sg(s) * 0.16],
+  pole: [ELB_X, 0.072, sg(s) * 0.16],
 });
 
 const sphinxFoot = s => ({
@@ -43,7 +44,7 @@ const sphinxFoot = s => ({
 const P = build(DUR, {
   pelvis: pelPos,
   hips: hipsFixed,
-  chest: { waist: [[[0, 0, 1], t => +lerp(-25, -32, breathAt(t)).toFixed(2)]] },
+  chest: { waist: [[[0, 0, 1], t => +lerp(-29, -31.5, breathAt(t)).toFixed(2)]] },
   hands: { left: sphinxHand('left'), right: sphinxHand('right') },
   feet: { left: sphinxFoot('left'), right: sphinxFoot('right') },
   constraints: [],

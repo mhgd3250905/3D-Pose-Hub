@@ -6,7 +6,7 @@ import { perFrame, SHAPES } from '../lib/flare2-r3.mjs';
 import { TH, SH, ez, lerp, sg, bodyX } from './_fb4a-body.mjs';
 
 const DUR = 6.0;
-const HIP_Y = 0.270;
+const HIP_Y0 = 0.256, HIP_Y1 = 0.267;
 const KNEE_X = 0.14, KNEE_Y = 0.056, KNEE_Z = 0.34;
 const ANK_X = +(KNEE_X + Math.sqrt(SH * SH - (0.060 - KNEE_Y) ** 2)).toFixed(4);
 
@@ -21,20 +21,20 @@ function rockAt(t) {
 
 const hipsFixed = { up: [-1, 0, 0], front: [0, -1, 0], rot: [] };
 const b0 = bodyX([0, 0, 0], hipsFixed, []);
-const PY = +(HIP_Y - b0.hip('left')[1]).toFixed(5);
-const hipDx = b0.hip('left')[0]; // hip X relative to pelvis
+const hipDy = b0.hip('left')[1], hipDx = b0.hip('left')[0];
 
 function pelAt(t) {
-  // Neutral hipX = KNEE_X - 0.185 (thigh dist ~0.377 < TH 0.4097); rocks back +0.11 m toward +X
-  const targetHipX = lerp(KNEE_X - 0.185, KNEE_X - 0.075, rockAt(t));
-  return [+(targetHipX - hipDx).toFixed(5), PY, 0];
+  const u = rockAt(t);
+  const targetHipX = lerp(KNEE_X - 0.145, KNEE_X - 0.060, u);
+  const targetHipY = lerp(HIP_Y0, HIP_Y1, u);
+  return [+(targetHipX - hipDx).toFixed(5), +(targetHipY - hipDy).toFixed(5), 0];
 }
 
 const frogHand = s => ({
   mode: 'floor',
-  at: [-0.46, sg(s) * 0.16],
+  at: [-0.535, sg(s) * 0.16],
   finger: [-1, 0],
-  pole: [-0.22, 0.08, sg(s) * 0.34],
+  pole: [-0.30, 0.062, sg(s) * 0.18],
 });
 
 const frogFoot = s => {
@@ -50,7 +50,7 @@ const frogFoot = s => {
 
 const P = build(DUR, {
   pelvis: pelAt,
-  hips: hipsFixed,
+  hips: { up: [-1, 0, 0], front: [0, -1, 0], rot: [[[0, 0, 1], t => +(-4.2 * rockAt(t)).toFixed(2)]] },
   chest: { waist: [[[0, 0, 1], 0]] },
   hands: { left: frogHand('left'), right: frogHand('right') },
   feet: { left: frogFoot('left'), right: frogFoot('right') },
