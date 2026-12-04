@@ -6,7 +6,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 P = json.load(open(os.path.join(ROOT, 'tools/fitness-b11-hark/actions.json')))['actions']
 M = {a['id']: json.load(open(os.path.join(ROOT, 'catalog/production/fitness-b11-hark/previews/%s.metrics.json' % a['id'])))
      for a in P if os.path.exists(os.path.join(ROOT, 'catalog/production/fitness-b11-hark/previews/%s.metrics.json' % a['id']))}
-FR = {'h-db-horse-stance-lateral-raise': (8, 240), 'h-db-standing-alternating-front-raise': (8, 240), 'h-horse-stance-twist-reach': (10.667, 320), 'h-split-stance-overhead-reach': (10.667, 320)}
+FR = {'h-db-horse-stance-lateral-raise': (8, 240), 'h-db-standing-alternating-front-raise': (8, 240), 'h-horse-stance-twist-reach': (10.667, 320), 'h-split-stance-overhead-reach': (10.667, 320), 'h-tall-kneeling-overhead-reach': (10, 300), 'h-half-kneeling-overhead-reach': (10.667, 320)}
 NOTE = json.load(open(os.path.join(ROOT, 'tools/fitness-b11-hark/notes.json'), encoding='utf-8'))
 passing = [a for a in P if a['status'] == 'sandbox-passing']
 rows = []
@@ -17,7 +17,8 @@ for a in P:
     if a['status'] == 'sandbox-passing': links += ' · [text](../v3-text/%s.json)' % a['id']
     if a['id'] in M: links += ' · [sheet](previews/%s-sheet.png)' % a['id']
     rows.append('| `%s` | %s | %s s（%d 帧） | %s%s |' % (a['id'], a['nameZh'], d, n, st, links))
-rows += ['| `h-tall-kneeling-overhead-reach` | 跪立双臂上举 | — | **未开始**（到时） |', '| `h-half-kneeling-overhead-reach` | 半跪双臂上举 | — | **未开始**（到时） |']
+ids = {a['id'] for a in P}
+rows += [r for i, r in (('h-tall-kneeling-overhead-reach', '| `h-tall-kneeling-overhead-reach` | 跪立双臂上举 | — | **未开始**（到时） |'), ('h-half-kneeling-overhead-reach', '| `h-half-kneeling-overhead-reach` | 半跪双臂上举 | — | **未开始**（到时） |')) if i not in ids]
 readme = """# 健身动作 · 第十一批（Hark 分支 `qua/fitness-b11-hark`）
 
 基线 `origin/qua/fitness-b10-hark` `5ab49833`（含 b10 马步、v5r2 握拳、毛巾侧屈）。V5 健身身体（`coach-v3r3-wristfix.glb` + toon，配方 model `training-human-v3-armfix@0.1.0-r2`；`coach-v3r3-wristfix` 只是外观），未改 pinnedSources、共享模型和默认值、`drill-anim/page/props.js`、index / ai-tags / candidates。只出沙箱预览，**未渲染 mp4、未经用户看样**；所有条目 `reviewed:false`、`releaseEligible:false`。
@@ -46,8 +47,8 @@ fam = {'format': 'pose-hub-motion-family@1', 'id': 'fitness-b11-hark',
   'name': {'zh': '健身动作 · 第十一批（Hark 分支 qua/fitness-b11-hark）', 'en': 'Fitness Movements, Batch 11 (Hark branch qua/fitness-b11-hark)'},
   'baselinePack': 'r2-v44', 'scenes': ['home'], 'reviewed': False, 'releaseEligible': False,
   'groups': [{'nameZh': a['nameZh'], 'newIds': [a['id']], 'plannedId': a['id'], 'existingIds': [a['related']] if a['related'] else [], 'status': a['status'], 'note': NOTE['family'][a['id']]} for a in P]
-  + [{'nameZh': '跪立双臂上举', 'newIds': [], 'plannedId': 'h-tall-kneeling-overhead-reach', 'existingIds': ['h-tall-kneeling-hip-hinge'], 'status': 'not-started', 'note': 'not started (60 min box).'},
-     {'nameZh': '半跪双臂上举', 'newIds': [], 'plannedId': 'h-half-kneeling-overhead-reach', 'existingIds': ['s-kneel-hipflex'], 'status': 'not-started', 'note': 'not started (60 min box).'}]}
+  + [g for g in [{'nameZh': '跪立双臂上举', 'newIds': [], 'plannedId': 'h-tall-kneeling-overhead-reach', 'existingIds': ['h-tall-kneeling-hip-hinge'], 'status': 'not-started', 'note': 'not started (60 min box).'},
+     {'nameZh': '半跪双臂上举', 'newIds': [], 'plannedId': 'h-half-kneeling-overhead-reach', 'existingIds': ['s-kneel-hipflex'], 'status': 'not-started', 'note': 'not started (60 min box).'}] if g['plannedId'] not in ids]}
 json.dump(fam, open(os.path.join(ROOT, 'catalog/production/fitness-b11-hark/family.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = sum(FR[a['id']][1] for a in passing)
 card = """# 渲染任务卡：健身动作第十一批（Hark，`qua/fitness-b11-hark`）—— V5 样片

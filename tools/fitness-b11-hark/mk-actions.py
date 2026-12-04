@@ -4,6 +4,8 @@ import json, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 D = ['drill-anim/specs/_fb3h-body.mjs', 'drill-anim/specs/_home-armfix-r1.mjs', 'drill-anim/specs/_fb11h-raise.mjs']
 stand = lambda T: [{'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[0, T]], 'label': 'stand-R'}, {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[0, T]], 'label': 'stand-L'}]
+kpins = lambda T: [{'bone': 'leftFoot', 'hub': 'leftToe', 'when': [[0, T]], 'label': 'instep-L'}, {'bone': 'rightFoot', 'hub': 'rightToe', 'when': [[0, T]], 'label': 'instep-R'},
+  {'bone': 'leftShin', 'hub': 'leftKnee', 'when': [[0, T]], 'label': 'knee-L'}, {'bone': 'rightShin', 'hub': 'rightKnee', 'when': [[0, T]], 'label': 'knee-R'}]
 V = lambda cam: 'cam:%s;front:0,0.1,1;side:-1,0.12,0.02;top:0.2,1,0.6' % cam
 A = [
  dict(id='h-db-horse-stance-lateral-raise', nameZh='马步双哑铃侧平举', nameEn='Horse Stance Dumbbell Lateral Raise',
@@ -37,13 +39,21 @@ A = [
   pins=[{'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[0, 3.8]], 'label': 'back-R'}, {'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[4.45, 9.133]], 'label': 'front-R'},
         {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[0, 4.45]], 'label': 'front-L'}, {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[5.1, 9.133]], 'label': 'back-L'},
         {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[10.433, 10.667]], 'label': 'front-L2'}]),
+ dict(id='h-tall-kneeling-overhead-reach', nameZh='跪立双臂上举', nameEn='Tall-Kneeling Overhead Reach',
+  item='跪立双臂上举（瑜伽垫，无器械）',
+  plans='瑜伽垫上跪立（同 fitness-b2 h-tall-kneeling-hip-hinge 的跪立：膝与髋同宽、小腿与脚背贴垫、脚尖朝后），夹臀、骨盆中立、上身直立；双臂伸直从体侧经前平举（停 0.3 s）继续上举过头顶，停 1 s，慢慢放下；肋骨不外翻、不塌腰，头颈中立；双膝 / 小腿 / 脚背全程贴垫不动；一次 5 s，2 次 10 s（300 帧），首尾帧相同',
+  camera={'dir': [0.55, 0.15, 1], 'fit': ['head', 'leftPalm', 'rightPalm', 'leftElbow', 'rightElbow', 'leftToe', 'rightToe', 'pelvis', 'leftKnee', 'rightKnee'], 'pad': 0.14, 'k': 1.0, 'at': 2.9},
+  pen='handL:head,handR:head', T=10, frames=[0, 43, 87, 299], mat=True, cs=1.0,
+  labels=['start: tall kneeling, arms down', 'pause: arms level in front', 'hold: arms overhead', 'last frame = first frame'],
+  cam='0.55,0.15,1', views='cam:0.55,0.15,1;front:1,0.1,0;side:0.02,0.12,1;top:0.6,1,0.3', related='h-tall-kneeling-hip-hinge',
+  pins=kpins(10), allow=['thighL|shinL', 'thighR|shinR'], deps=['drill-anim/lib/neck-relief-floor-r1.mjs']),
 ]
 out = []
 for a in A:
-    out.append({'hands': {'left': 'native', 'right': 'native'}, 'exerciseMat': False, 'cameraScale': 1.2, 'gap': '', 'pen': a['pen'], 'deps': D,
+    out.append({'hands': {'left': 'native', 'right': 'native'}, 'exerciseMat': a.get('mat', False), 'cameraScale': a.get('cs', 1.2), 'gap': '', 'pen': a['pen'], 'deps': D + a.get('deps', []),
       'id': a['id'], 'nameZh': a['nameZh'], 'nameEn': a['nameEn'], 'item': a['item'], 'plans': a['plans'], 'spec': 'drill-anim/specs/%s.js' % a['id'],
-      'camera': a['camera'], 'checks': {'pins': a.get('pins') or stand(a['T']), 'allowContact': []}, 'sheetFrames': a['frames'], 'sheetLabels': a['labels'],
-      'sheetViews': V(a['cam']), 'related': a['related'], 'status': 'draft'})
+      'camera': a['camera'], 'checks': {'pins': a.get('pins') or stand(a['T']), 'allowContact': a.get('allow', [])}, 'sheetFrames': a['frames'], 'sheetLabels': a['labels'],
+      'sheetViews': a.get('views') or V(a['cam']), 'related': a['related'], 'status': 'draft'})
 p = os.path.join(ROOT, 'tools/fitness-b11-hark/actions.json')
 old = {x['id']: x for x in json.load(open(p))['actions']} if os.path.exists(p) else {}
 for x in out:

@@ -54,6 +54,18 @@ T = {
   unilateral=True, phases=(('垂臂', 'Arms down'), ('上举', 'Arms overhead'), ('放下', 'Lower')),
   training=dict(kind='rep', leadSeconds=0.3, phases=[{'id': 'go', 'seconds': 1.2}, {'id': 'hold', 'seconds': 1.0}, {'id': 'back', 'seconds': 1.2}, {'id': 'rest', 'seconds': 1.633}],
     source='spec h-split-stance-overhead-reach (5.333 s per side: still 0.3 s, up 1.2 s, hold 1.0 s, down 1.2 s, still 0.1 s, switch step 1.3 s, still 0.233 s; left leg front, then right)', perSide='alternate')),
+ 'h-tall-kneeling-overhead-reach': dict(name=('跪立双臂上举', 'Tall-Kneeling Overhead Reach'),
+  purpose=('在垫子上跪直，夹紧臀部，双臂伸直举过头顶，练肩膀和核心稳定', 'Kneel tall on a mat with the glutes squeezed and raise both straight arms overhead to work the shoulders and core control.'),
+  cues=[('跪在垫子上，双膝与髋同宽，小腿和脚背贴垫', 'Kneel on the mat with knees hip-width apart, shins and the tops of your feet flat on the mat'),
+        ('夹紧臀部，骨盆摆正，上身挺直', 'Squeeze your glutes, keep your pelvis level and your upper body tall'),
+        ('双臂伸直向前举到肩高，再继续举过头顶，停一下', 'Raise both straight arms forward to shoulder height, then on up overhead, and pause'),
+        ('肋骨收住，腰不往前塌，慢慢放下', 'Keep your ribs down, do not arch your lower back, and lower slowly')],
+  errors=[('举手时腰往前塌、肚子往前顶', 'Arching the lower back and pushing the belly forward'), ('屁股往后坐向脚跟', 'Sitting the hips back toward the heels'), ('耸肩', 'Shrugging')],
+  caution=('膝盖下面垫软一点的垫子；手臂举到自己舒服的高度就好，膝盖或肩膀不舒服就停下。', 'Use a soft mat under your knees. Raise your arms only as high as is comfortable and stop if your knees or shoulders feel uncomfortable.'),
+  tags=dict(category='mobility', activeMuscles=['deltoids', 'core'], synergistMuscles=['glutes', 'upper-back'], equipment=['mat'], position='kneeling', difficulty=1),
+  unilateral=False, phases=(('垂臂', 'Arms down'), ('上举', 'Arms overhead'), ('放下', 'Lower')),
+  training=dict(kind='rep', leadSeconds=0.3, phases=[{'id': 'go', 'seconds': 2.1}, {'id': 'hold', 'seconds': 1.0}, {'id': 'back', 'seconds': 1.4}, {'id': 'rest', 'seconds': 0.5}],
+    source='spec h-tall-kneeling-overhead-reach (5 s per rep: still 0.3 s, forward to level 1.0 s, pause 0.3 s, up overhead 0.8 s, hold 1.0 s, down 1.4 s, still 0.2 s; 2 reps per loop)')),
 }
 for i in sys.argv[1:]:
     a = T[i]
