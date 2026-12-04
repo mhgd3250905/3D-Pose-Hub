@@ -1,6 +1,6 @@
 // h-supine-scissor-kick 仰卧直腿剪刀交叉 · antigravity/fitness-b10-anti
 // Supine on mat (-X head, +Y up, -Z left), lower back pressed flat against mat, hands planted beside hips.
-// Straight legs (knee >= 172 deg) hover 15-30 deg above mat and crisscross horizontally & vertically in clean quadrature without thigh/calf clipping (6.0 s, f179 == f0).
+// Straight legs (knee >= 172 deg) hover 30-45 deg above mat and crisscross horizontally & vertically in clean quadrature without thigh/calf clipping (6.0 s, f179 == f0).
 import { build, leg, r4, sg } from './_home-armfix-r1.mjs';
 import { add, mul, rotV, REST, TH, SH } from './_fb4a-body.mjs';
 import { perFrame, SHAPES, mix } from '../lib/flare2-r3.mjs';
@@ -14,11 +14,11 @@ const hipPitch = -8.0, waistPitch = 6.0;
 const HIPS = { up: [-1, 0, 0], front: [0, 1, 0], rot: [[axisZ, hipPitch]] };
 
 // Quadrature scissor path: phi = 2*PI*t/2
-// - Elevation: 22.5 +- 7.0 deg -> [15.5, 29.5] deg (inside 15-30 deg requirement; left-over-right at phi=0, right-over-left at phi=PI)
-// - Cross width: cos(2*phi) -> +1 (crossed past midline) when vertical diff is max (14 deg), -1 (wide V) when heights meet (22.5 deg)
+// - Elevation: 37.5 +- 7.5 deg -> [30.0, 45.0] deg clearly above mat (left-over-right at phi=0, right-over-left at phi=PI)
+// - Cross width: cos(2*phi) -> +1 (crossed past midline) when vertical diff is max (15 deg), -1 (wide V) when heights meet (37.5 deg)
 const elevDeg = (side, t) => {
   const phi = 2 * Math.PI * t / CYCLE;
-  return 22.5 + sg(side) * 7.0 * Math.cos(phi);
+  return 37.5 + sg(side) * 7.5 * Math.cos(phi);
 };
 // Lateral yaw angle (deg) around REST thigh: positive X in REST = body left = world -Z
 const abductDeg = (side, t) => {
@@ -29,8 +29,9 @@ const abductDeg = (side, t) => {
 };
 
 // Base thigh angle in supine REST frame (where legs point toward +feet = -Y in REST):
-// At hipPitch = -8, world leg horizontal = +8 deg in REST front (+Z), so elev above mat = thighFront - hipPitch
-const thighRestPitch = (side, t) => hipPitch + elevDeg(side, t);
+// At hipPitch = -8 (world +Z rot), -Y_rest tilts DOWN -8 deg below horizontal, so world elev = thighFront + hipPitch.
+// Therefore thighFront = elevDeg - hipPitch = elevDeg + 8 deg.
+const thighRestPitch = (side, t) => elevDeg(side, t) - hipPitch;
 
 const scissorFoot = side => ({
   mode: 'free', frame: 'hips',
