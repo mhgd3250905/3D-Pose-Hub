@@ -1,26 +1,25 @@
 // h-pilates-side-kick 侧卧前后摆腿 · antigravity/fitness-b6-anti
-// Right-side lying on right forearm (elbow directly under shoulder), body upright in coronal plane, straight legs slightly piked forward (+20 deg),
-// left palm rests gently on mat in front of chest. Top (left) straight leg lifts to hip height -> kicks forward ~70 deg (dorsiflexed foot, hold 0.5 s)
-// -> sweeps backward past midline ~-20 deg (pointed toe) -> returns center -> lowers to stacked (6.0 s). Trunk & pelvis stay rock steady.
+// Standard upright right-side lying (shoulders stacked, hips stacked, pelvis & chest facing straight +Z without rolling toward mat):
+// bottom (right) elbow bends forward on mat with right hand cradling right temple/head; top (left) palm presses mat in front of chest;
+// both straight legs pike slightly forward (+20 deg). Top left leg lifts -> kicks fwd +68 deg (dorsiflex, hold 0.5 s) -> sweeps back -20 deg (point toe) -> returns & stacks (6.0 s).
 import { build } from '../lib/home-anim.mjs';
 import { perFrame, SHAPES } from '../lib/flare2-r3.mjs';
-import { TH, SH, UA, FA, ez, lerp, reach, add, sub, bodyX } from './_fb4a-body.mjs';
+import { REST, TH, SH, UA, FA, ez, lerp, reach, add, sub, bodyX } from './_fb4a-body.mjs';
 
 const DUR = 6.0;
 const STANCE_R = reach(TH, SH, 175.5);
-// Right-side down: head -> -X, chest -> +Z, body left (+x_local = top) -> +Y.
-// Right hip rests cleanly on mat (hr.y = 0.095); ribcage props up on right forearm while chest rolls slightly fwd so left palm meets mat cleanly.
-const hipsFixed = { up: [-1, 0, 0], front: [0, 0, 1], rot: [[[0, 0, 1], -24], [[1, 0, 0], 14]] };
-const waistFixed = [[[0, 0, 1], -6], [[1, 0, 0], 24]];
+// Standard vertical side-lying: head -> -X, chest/pelvis facing straight +Z (ZERO rotX), body left -> +Y.
+// Gentle lateral angle (-12 deg pelvis, -2 deg waist) keeps both right hip (hr.y=0.095) and right shoulder (sr.y=0.097) comfortably on mat while shoulders/hips stay stacked vertically.
+const hipsFixed = { up: [-1, 0, 0], front: [0, 0, 1], rot: [[[0, 0, 1], -12]] };
+const waistFixed = [[[0, 0, 1], -2]];
 const Xraw = bodyX([0, 0, 0], hipsFixed, waistFixed);
-const pelPos = [0.24, +(0.095 - Xraw.hip('right')[1]).toFixed(5), 0];
+const pelPos = [0.32, +(0.095 - Xraw.hip('right')[1]).toFixed(5), 0];
 const X0 = bodyX(pelPos, hipsFixed, waistFixed);
-const ShR = X0.shoulder('right'), ShL = X0.shoulder('left');
-const dyR = Math.min(UA * 0.94, Math.max(0.14, ShR[1] - 0.056));
-const dxR = -Math.sqrt(Math.max(0.001, UA * UA - dyR * dyR));
-const ELB_R = [+(ShR[0] + dxR).toFixed(5), 0.056, +ShR[2].toFixed(5)];
-const WR_R = [ELB_R[0], 0.032, +(ELB_R[2] + FA).toFixed(5)];
-const POLE_R = [ELB_R[0], 0.056, +(ELB_R[2] - 0.35).toFixed(5)];
+const ShR = X0.shoulder('right'), ShL = X0.shoulder('left'), Hd0 = X0.up(REST.head);
+
+// Bottom (right) arm bent on mat, hand cradling right temple/cheek cleanly off the mat
+const WR_R = [+(Hd0[0] - 0.065).toFixed(5), +(Hd0[1] - 0.090).toFixed(5), +(Hd0[2] + 0.015).toFixed(5)];
+const POLE_R = [+(ShR[0] - 0.35).toFixed(5), 0.19, +(ShR[2] + 0.18).toFixed(5)];
 
 // Bottom right leg slightly piked forward ~20 deg resting cleanly on outer edge of mat
 const Hr0 = X0.hip('right'), Hl0 = X0.hip('left');
@@ -58,12 +57,12 @@ function topAnkle(t) {
   ];
 }
 
-// Left stabilizing hand planted gently on mat in front of chest within comfortable reach
+// Left stabilizing hand planted gently on mat in front of chest within comfortable reach (ShL[2] == 0 in upright side-lying)
 const CHEST_HAND = {
   mode: 'floor',
-  at: [+(ShL[0] + 0.05).toFixed(4), +(ShL[2] + 0.09).toFixed(4)],
-  finger: [0.35, 0.94],
-  pole: [+(ShL[0] - 0.14).toFixed(4), 0.28, +(ShL[2] + 0.16).toFixed(4)],
+  at: [+(ShL[0] + 0.05).toFixed(4), 0.16],
+  finger: [0.45, 0.89],
+  pole: [+(ShL[0] - 0.15).toFixed(4), 0.25, 0.15],
 };
 
 const P = build(DUR, {
@@ -71,7 +70,7 @@ const P = build(DUR, {
   hips: hipsFixed,
   chest: { waist: waistFixed },
   hands: {
-    right: { mode: 'free', frame: 'world', relax: 0, wrist: WR_R, finger: [0, 0, 1], normal: [0, -1, 0], pole: POLE_R },
+    right: { mode: 'free', frame: 'world', relax: 0, wrist: WR_R, finger: [-0.08, 0.72, -0.68], normal: [0.35, 0.72, 0.60], pole: POLE_R },
     left: CHEST_HAND,
   },
   feet: {

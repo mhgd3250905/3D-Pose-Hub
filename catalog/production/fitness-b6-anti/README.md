@@ -25,7 +25,7 @@
 - **h-supine-toe-tap**（30 帧）：`solverWarnFrames = 0`、`posErrWorst = 0.0 mm`；`elbowPinchMin 0.954`（V5 `0.807`）；`elbow 130.0..132.8°`、`knee 90.0°` 恒定；双手漂移 `0.0 mm`；`floorWorst = +1.9 mm`（全程不穿垫，`foot 27.6/29.4`、`torso 25.6 mm`）；`selfClipWorst +47.0 mm`；`kneeToeRange [0.0, 0.0] mm`。
 - **h-standing-trunk-rotation**（37 帧）：`solverWarnFrames = 0`、`posErrWorst = 0.2 mm`；`elbowPinchMin 0.920`（V5 `0.776`）；`elbow 126.6..126.8°`、`knee 178.3°`；双脚钉地漂移 `0.0 mm`；`floorWorst = +0.2 mm`；`selfClipWorst +57.8 mm`。胸带双臂与头同步 ±45° 旋转、掌心相向约一拳距、骨盆与双脚稳固朝正前。
 - **h-step-touch**（23 帧）：`solverWarnFrames = 0`、`posErrWorst = 0.0 mm`；`elbowPinchMin 0.890`（V5 `0.759`）；`elbow 92.9..119.9°`、`knee 110.9..169.7°`；`floorWorst = 0.0 mm`；`selfClipWorst +44.0 mm`；`kneeToeRange [-36.6, 30.6] mm`。**风险提示**：时长由原说明 `约90 BPM/5.6 s` 按 `30 fps` 整帧规则调整为 `6.0 s`（8 拍 × `0.75 s`，约 80 BPM）；横向迈大步单帧（`f18`）存在轻度 `kneeToe -34.1 mm`，目视站立与点地相位自然。
-- **h-pilates-side-kick**（24 帧）：`solverWarnFrames = 0`、`posErrWorst = 0.0 mm`；`elbowPinchMin 0.934`（V5 `0.796`）；`elbow 145.1°(L) / 94.3°(R)`、`knee 175.5°`；右前臂/左手/底脚漂移 `0.0 mm`；`floorWorst = -0.1 mm`（`forearmR -0.1`、`thighR 7.4`、`footR 0.1`、`handL/R 1.9/3.7 mm`）；`selfClipWorst +8.2 mm`。叠放与前勾踢 `+68°`/后绷摆 `-20°` 清晰、身体居中稳落在垫内。
+- **h-pilates-side-kick**（24 帧，按 `mhgd` 验收改一轮后复检）：`solverWarnFrames = 0`、`posErrWorst = 0.0 mm`、`pageErrors = 0`；`elbowPinchMin 0.850`（左 `0.850` / 右 `0.967`，V5 `0.728`）；`elbow 148.1°(L) / 56.7°(R)`、`knee 175.5°`；右手/左手/底脚漂移 `0.0 mm`；全部位离地正间隙（`footR 0.1`、`handL 1.9`、`thighR 10.5`、`upperArmR 13.9`、`forearmR 21.9`、`torso 24.0`、`head 205.1 mm`）。**说明**：改为标准垂直侧卧（胸与骨盆均直面 `+Z`、肩叠肩髋叠髋）、下侧屈肘手枕头、上侧手胸前撑垫、双腿前收 `20°` 叠放及前摆 `+68°`/后摆 `-20°`；**风险提示**：胶囊检测出现 `selfClipWorst forearmL|torso -28.0 mm`（左前臂在胸前向下撑垫时与躯干近似胶囊包络轻微重叠，4×4 拼图四视角目视左臂清晰置于胸前、无穿模）。
 
 ## 未做
 
