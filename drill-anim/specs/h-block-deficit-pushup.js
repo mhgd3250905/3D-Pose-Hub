@@ -69,7 +69,7 @@ function blockPushup({
     keyFrames: [0, topRest + down / 2, bottom, topRest + down + hold + press],
     stillAt: bottom,
     props: [{ type: 'mat', at: [0.49, 0, 0], size: [1.93, Math.max(0.69, 2 * halfWidth + 0.19), 0.006] },
-      ...[1, -1].map(sign => ({ type: 'mat', block: true, at: [0.02, CAL.BH, sign * halfWidth], size: [0.229, 0.152, CAL.BH], colour: '#c9a26a', edgeColour: '#b48d58' }))],
+      ...[1, -1].map(sign => ({ type: 'mat', block: true, required: true, at: [0.02, CAL.BH, sign * halfWidth], size: [0.229, 0.152, CAL.BH], colour: '#c9a26a', edgeColour: '#b48d58' }))],
     qa: {
       pins: ['handL', 'handR', 'footL', 'footR'].map(c => ({ c, when: 'always' })),
       straight: ['left', 'right'].flatMap(side => [
