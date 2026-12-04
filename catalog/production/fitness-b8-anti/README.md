@@ -2,12 +2,12 @@
 
 基线 `origin/main` `9f22b132`（按 `e9807cef` 改单仅交付前 5 项，并按 `95690415` 完成 3 项退修一轮）。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未改 `pinnedSources`、共享模型、`index`、`ai-tags` 与默认配置。只出沙箱 `4×4` 拼图预览，**未渲染 mp4、未经人工看样定版**；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（全部 5 项均通过沙箱自检，0 项跳过）
+## 动作清单（4 项入批，`h-seated-straddle-side-bend` 接缝两轮未过线已按规矩跳过不入库）
 
 | # | id | 名称 | 时长 | 节奏 / 说明 | 规格 / 配方 / 文案 / 拼图 |
 |---|---|---|---|---|---|
 | 1 | `h-frog-rock` | 青蛙式前后摇 | 6 s | 退修通过（前臂与膝胫全周期稳贴垫 `[-1.5, +3.3] mm`） | [spec](../../../drill-anim/specs/h-frog-rock.js) · [recipe](recipes/h-frog-rock.json) · [text](../v3-text/h-frog-rock.json) · [sheet](previews/h-frog-rock-sheet.png) |
-| 2 | `h-seated-straddle-side-bend` | 分腿坐侧屈 | 6.5 s (195f) | 首尾各补 0.25 s 静止段（首尾合计 1.0 s / 30 帧同姿跨接缝），脚跟 `+1.7 mm` | [spec](../../../drill-anim/specs/h-seated-straddle-side-bend.js) · [recipe](recipes/h-seated-straddle-side-bend.json) · [text](../v3-text/h-seated-straddle-side-bend.json) · [sheet](previews/h-seated-straddle-side-bend-sheet.png) |
+| 2 | `h-seated-straddle-side-bend` | 分腿坐侧屈 | 6.5 s (195f) | **已跳过不入库**（渲染接缝两轮未过线：`0.295 -> 0.267`，首尾右前臂内缘不一致，编码前 RGB 差 `0.035`） | [spec](../../../drill-anim/specs/h-seated-straddle-side-bend.js) · [recipe](recipes/h-seated-straddle-side-bend.json) · [text](../v3-text/h-seated-straddle-side-bend.json) · [sheet](previews/h-seated-straddle-side-bend-sheet.png) |
 | 3 | `h-chair-lateral-leg-swing` | 扶椅左右摆腿 | 6 s | 已收去渲染（外摆 +38°→前扫内收 -20°→回中） | [spec](../../../drill-anim/specs/h-chair-lateral-leg-swing.js) · [recipe](recipes/h-chair-lateral-leg-swing.json) · [text](../v3-text/h-chair-lateral-leg-swing.json) · [sheet](previews/h-chair-lateral-leg-swing-sheet.png) |
 | 4 | `h-half-kneeling-hip-rock` | 半跪髋前推摇 | 6 s | 已收去渲染（叉腰平推 +12 cm） | [spec](../../../drill-anim/specs/h-half-kneeling-hip-rock.js) · [recipe](recipes/h-half-kneeling-hip-rock.json) · [text](../v3-text/h-half-kneeling-hip-rock.json) · [sheet](previews/h-half-kneeling-hip-rock-sheet.png) |
 | 5 | `h-sphinx` | 狮身人面式 | 6 s | 退修通过（肘落肩下 `100.9..105.6°`，前臂贴垫 `+1.2 mm`） | [spec](../../../drill-anim/specs/h-sphinx.js) · [recipe](recipes/h-sphinx.json) · [text](../v3-text/h-sphinx.json) · [sheet](previews/h-sphinx-sheet.png) |
