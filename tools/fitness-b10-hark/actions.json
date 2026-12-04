@@ -267,6 +267,88 @@
       "sheetViews": "cam:-1,0.25,0.6;front:0,0.15,1;side:-1,0.12,0.02;back:0.3,0.4,-1",
       "related": "n-seated-knee-lift",
       "status": "skipped-two-rounds"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.2,
+      "gap": "",
+      "pen": "handL:head,handR:head",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-db-bent-over-y-raise",
+      "nameZh": "俯身哑铃 Y 举",
+      "nameEn": "Bent-Over Dumbbell Y Raise",
+      "item": "俯身哑铃 Y 举（双手各一只轻哑铃）",
+      "plans": "双脚与髋同宽，膝微屈，屈髋俯身约 45°，背平，头颈与躯干一线；双手各握一只轻哑铃，掌心相对，手臂垂在肩下；(1) 手臂伸长（肘微屈）向前向外举成 Y 字，举到约与躯干一线，拇指朝上 (2) 停 0.4 s (3) 慢慢放回垂下；躯干、髋、膝不动；一次 5 s，循环 2 次 10 s，首尾帧相同；俯身身体照 b8 h-db-bent-over-row，哑铃照 b8 h-db-farmer-walk（v5.grip 右手 + v5.grip2 左手）",
+      "spec": "drill-anim/specs/h-db-bent-over-y-raise.js",
+      "camera": {
+        "dir": [
+          -0.85,
+          0.15,
+          0.5
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.2
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        36,
+        66,
+        299
+      ],
+      "sheetLabels": [
+        "start: hinged 45 deg, arms hanging",
+        "raising into the Y",
+        "hold: arms in line with the trunk, thumbs up",
+        "last frame = first frame"
+      ],
+      "sheetViews": "cam:-0.85,0.15,0.5;front:0,0.1,1;side:-1,0.12,0.02;back:0.3,0.5,-1",
+      "related": "t-prone-y-raise",
+      "status": "skipped-two-rounds"
     }
   ]
 }

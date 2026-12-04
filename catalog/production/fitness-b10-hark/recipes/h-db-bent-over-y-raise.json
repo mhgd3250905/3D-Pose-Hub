@@ -1,0 +1,79 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-bent-over-y-raise",
+  "nameZh": "俯身哑铃 Y 举",
+  "nameEn": "Bent-Over Dumbbell Y Raise",
+  "spec": "drill-anim/specs/h-db-bent-over-y-raise.js",
+  "specSha256Lf": "507c7abf84204ff6f535d586a0f1a31c58ca10fe87382f0ce849eb79be69baa0",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.85,
+      0.15,
+      0.5
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis"
+    ],
+    "at": 2.2
+  },
+  "cameraScale": 1.2,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作 fitness-b10（Hark 分支 qua/fitness-b10-hark，mhgd 2026-12-04）：马步交替冲拳、哥萨克蹲合掌停留、毛巾过头侧屈、坐椅后靠收腹抬膝；只出沙箱预览拼图，mp4 交渲染机：俯身哑铃 Y 举（双手各一只轻哑铃）",
+    "plans": "双脚与髋同宽，膝微屈，屈髋俯身约 45°，背平，头颈与躯干一线；双手各握一只轻哑铃，掌心相对，手臂垂在肩下；(1) 手臂伸长（肘微屈）向前向外举成 Y 字，举到约与躯干一线，拇指朝上 (2) 停 0.4 s (3) 慢慢放回垂下；躯干、髋、膝不动；一次 5 s，循环 2 次 10 s，首尾帧相同；俯身身体照 b8 h-db-bent-over-row，哑铃照 b8 h-db-farmer-walk（v5.grip 右手 + v5.grip2 左手）",
+    "selectedSpec": "drill-anim/specs/h-db-bent-over-y-raise.js",
+    "relatedPublishedAction": "t-prone-y-raise"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
