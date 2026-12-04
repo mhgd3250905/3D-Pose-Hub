@@ -1,0 +1,106 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-plank-up-down",
+  "sources": [
+    "drill-anim/specs/h-plank-up-down.js"
+  ],
+  "name": {
+    "zh": "平板支撑上下",
+    "en": "Up-Down Plank"
+  },
+  "purpose": {
+    "zh": "用前臂和手掌交替撑地，练手臂和肚子一起发力。",
+    "en": "Move between forearm and palm support to train the arms and abs together."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "手撑在肩下，起落时两边髋保持平",
+        "en": "Plant the hands under your shoulders and keep both hips level."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "先用右手带头，两只手撑直后，先落右肘，再落左肘。",
+        "en": "Lead with the right hand, straighten both arms, and set the right and left elbows down in order."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "下一轮从左手开始，脚尖留在原地。",
+        "en": "Lead the other round with the left hand and keep both sets of toes in place."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "撑起时翻髋，落肘时腰往下沉。",
+      "en": "The hips roll on the way up, or the lower back sags on the way down."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "先能舒服地做前臂平板和手掌平板，再练两种撑法之间的转换。",
+      "en": "Practise both plank positions comfortably before moving between them."
+    }
+  ],
+  "phases": {
+    "start": {
+      "zh": "一只手先撑垫",
+      "en": "One palm plants"
+    },
+    "peak": {
+      "zh": "双手撑直",
+      "en": "Both arms straight"
+    },
+    "end": {
+      "zh": "两肘贴垫",
+      "en": "Both elbows on mat"
+    }
+  },
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "tags": {
+    "category": "stability",
+    "position": "plank",
+    "difficulty": 3,
+    "activeMuscles": [
+      "abs",
+      "triceps"
+    ],
+    "synergistMuscles": [
+      "obliques",
+      "serratus"
+    ],
+    "equipment": [
+      "mat"
+    ]
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 6,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_cycle",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2
+      },
+      {
+        "id": "back",
+        "seconds": 2
+      }
+    ],
+    "source": "real-tempo r3"
+  }
+}

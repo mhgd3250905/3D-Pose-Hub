@@ -1,0 +1,119 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-deep-squat-tspine-reach",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-deep-squat-tspine-reach.js"
+  ],
+  "name": {
+    "zh": "深蹲单手上举转体",
+    "en": "Deep Squat Reach and Turn"
+  },
+  "purpose": {
+    "zh": "双脚踩稳蹲着，练上背往两边转开。",
+    "en": "Practise turning your upper back with both feet planted in a squat."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "脚跟踩实，一手扶膝，另一手向上够",
+        "en": "Keep your heels down, brace one knee and reach the other hand up"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "在深蹲位置从胸口前开始转，两边交替。",
+        "en": "Start with both hands at chest height in a squat, then alternate sides."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "扶着的手轻搭膝盖，上身转开时别往一边歪。",
+        "en": "Rest the lower hand lightly on the knee and turn your chest without leaning sideways."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "脚跟抬起或膝盖往里倒。",
+      "en": "Heels lifting or knees falling inward."
+    },
+    {
+      "zh": "转体时整个人往一边歪。",
+      "en": "Leaning the whole body sideways instead of turning through the chest."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "脚跟踩不实就蹲浅一点。",
+      "en": "Use a shallower squat if your heels lift."
+    }
+  ],
+  "tags": {
+    "category": "mobility",
+    "activeMuscles": [
+      "upper-back",
+      "obliques"
+    ],
+    "synergistMuscles": [
+      "chest",
+      "deltoids"
+    ],
+    "equipment": [],
+    "position": "standing",
+    "difficulty": 3,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 5,
+    "restSeconds": 45
+  },
+  "phases": {
+    "start": {
+      "zh": "胸前开始",
+      "en": "Start at chest"
+    },
+    "peak": {
+      "zh": "上举看手",
+      "en": "Look toward hand"
+    },
+    "end": {
+      "zh": "手合胸前",
+      "en": "Hands to chest"
+    }
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2
+      },
+      {
+        "id": "hold",
+        "seconds": 1
+      },
+      {
+        "id": "back",
+        "seconds": 2
+      }
+    ],
+    "source": "real-tempo r3",
+    "perSide": "alternate",
+    "repUnit": "left+right"
+  },
+  "startingSide": "left"
+}

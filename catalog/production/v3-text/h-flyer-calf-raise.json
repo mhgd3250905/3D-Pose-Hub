@@ -1,0 +1,118 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-flyer-calf-raise",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-flyer-calf-raise.js",
+    "https://www.acefitness.org/resources/everyone/exercise-library/112/single-leg-stand/"
+  ],
+  "name": {
+    "zh": "单腿前倾举臂提踵",
+    "en": "Single-Leg Hinge to Overhead Calf Raise"
+  },
+  "purpose": {
+    "zh": "单脚站稳，从前倾、回正做到举手踮脚，练小腿和单脚平衡。",
+    "en": "Build calf strength and single-leg balance by linking a shallow forward hinge with an overhead heel raise."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "整只右脚先踩稳，膝盖微弯，屁股往后坐一点。",
+        "en": "Start with the whole right foot planted. Soften the knee and send the hips slightly back."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "前倾时双臂向后摆，回正后再把双手举过头顶。",
+        "en": "Sweep both arms behind as you hinge, then return upright before reaching overhead."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "踮脚时前脚掌压实，脚跟慢慢放回地面。",
+        "en": "Press through the ball of the foot as you rise, then lower the heel with control."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "脚掌向外滚，或举手时挺腰和仰头。",
+      "en": "Rolling onto the outside of the stance foot or arching the back and looking up."
+    },
+    {
+      "zh": "还没站直就踮脚，或另一只脚来回点地。",
+      "en": "Lifting the heel before standing tall or repeatedly tapping down the free foot."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "容易晃时把前倾和踮脚的幅度做小。",
+      "en": "If balance is difficult, use a smaller hinge and heel lift."
+    }
+  ],
+  "phases": {
+    "start": {
+      "zh": "单脚站稳向前倾",
+      "en": "Balance and lean forward"
+    },
+    "peak": {
+      "zh": "站直举手踮脚",
+      "en": "Reach up and tiptoe"
+    },
+    "end": {
+      "zh": "脚跟落回地面",
+      "en": "Set the heel down"
+    }
+  },
+  "tags": {
+    "category": "strength",
+    "position": "standing",
+    "difficulty": 3,
+    "activeMuscles": [
+      "calves"
+    ],
+    "synergistMuscles": [
+      "glute-max",
+      "core"
+    ],
+    "equipment": []
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 6,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_cycle",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1
+      },
+      {
+        "id": "back",
+        "seconds": 1
+      },
+      {
+        "id": "go",
+        "seconds": 1
+      },
+      {
+        "id": "back",
+        "seconds": 2
+      }
+    ],
+    "source": "real-tempo r3",
+    "perSide": "each-side-separately"
+  }
+}
