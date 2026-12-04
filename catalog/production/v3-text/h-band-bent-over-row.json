@@ -1,0 +1,131 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-band-bent-over-row",
+ "reviewStatus": "ai-draft-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-band-bent-over-row.js"
+ ],
+ "name": {
+  "zh": "踩带俯身双臂划船",
+  "en": "Bent-Over Band Row (Band Under Feet)"
+ },
+ "purpose": {
+  "zh": "只用一根弹力带练背：双脚踩住弹力带，俯身把两端拉向下肋",
+  "en": "A back workout with just one band: stand on the band, hinge forward and row both ends toward your lower ribs."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "双脚与髋同宽踩住弹力带中段，双手各握一端",
+    "en": "Stand on the middle of the band with your feet hip-width apart and hold one end in each hand"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "膝盖微屈，屈髋俯身到躯干约 45°，背部平直，手臂在肩膀下方伸直",
+    "en": "Soften your knees and hinge at your hips to about 45 degrees with a flat back, arms straight under your shoulders"
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "手肘贴近身体往后拉，双手拉到下肋旁，停一下",
+    "en": "Pull your elbows back close to your body until your hands reach your lower ribs, then pause"
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "慢慢放回到手臂伸直",
+    "en": "Return slowly until your arms are straight"
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "脚没踩稳，弹力带从脚下滑出",
+   "en": "Not standing firmly on the band so it slips out from under your feet"
+  },
+  {
+   "zh": "弓背或抬头看前方",
+   "en": "Rounding your back or lifting your head to look forward"
+  },
+  {
+   "zh": "放回时让弹力带把手臂弹回去",
+   "en": "Letting the band snap your arms back down"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "先检查弹力带有没有裂口，踩稳后再开始。腰背不舒服就停下。",
+   "en": "Check the band for nicks or tears and make sure it is secure under your feet before you start. Stop if your lower back feels uncomfortable."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "lats",
+   "upper-back"
+  ],
+  "synergistMuscles": [
+   "biceps",
+   "forearms",
+   "lower-back"
+  ],
+  "equipment": [
+   "resistance-band"
+  ],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 12,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "往后拉",
+   "en": "Row"
+  },
+  "peak": {
+   "zh": "下肋停住",
+   "en": "Pause"
+  },
+  "end": {
+   "zh": "放到伸直",
+   "en": "Lower"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.3
+   },
+   {
+    "id": "hold",
+    "seconds": 0.4
+   },
+   {
+    "id": "back",
+    "seconds": 1.9
+   },
+   {
+    "id": "rest",
+    "seconds": 1.4
+   }
+  ],
+  "source": "spec h-band-bent-over-row (5 s per rep: still 0.5 s, up 1.3 s, hold 0.4 s, down 1.9 s, still 0.9 s)"
+ }
+}

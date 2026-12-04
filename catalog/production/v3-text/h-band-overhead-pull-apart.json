@@ -1,0 +1,130 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-band-overhead-pull-apart",
+ "reviewStatus": "ai-draft-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-band-overhead-pull-apart.js"
+ ],
+ "name": {
+  "zh": "弹力带过头拉开",
+  "en": "Overhead Band Pull-Apart"
+ },
+ "purpose": {
+  "zh": "练上背和肩膀后侧，双手把头顶的弹力带向两侧拉开",
+  "en": "Works your upper back and the backs of your shoulders as you pull a band apart from overhead."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "站直，双手握住弹力带举过头顶，握距略宽于肩",
+    "en": "Stand tall holding a band overhead with your hands a little wider than your shoulders"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "手臂保持伸长，肋骨下沉，把弹力带向两侧拉开",
+    "en": "Keep your arms long and your ribs down as you pull the band apart"
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "双臂向外向下放到手约与头同高，弹力带经过头后，停半秒",
+    "en": "Lower your arms out to the sides until your hands are about head height with the band behind your head, and pause for half a second"
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "慢慢回到头顶",
+    "en": "Return slowly overhead"
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "腰往前顶、肋骨外翻",
+   "en": "Arching your lower back and flaring your ribs"
+  },
+  {
+   "zh": "耸肩缩脖子",
+   "en": "Shrugging your shoulders up toward your ears"
+  },
+  {
+   "zh": "回程太快让弹力带弹回去",
+   "en": "Letting the band snap back on the way up"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "用轻的弹力带，动作放慢。肩膀不舒服就停下。",
+   "en": "Use a light band and move slowly. Stop if your shoulders feel uncomfortable."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "upper-back",
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "rotator-cuff",
+   "lats"
+  ],
+  "equipment": [
+   "resistance-band"
+  ],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 12,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "向两侧拉开",
+   "en": "Pull apart"
+  },
+  "peak": {
+   "zh": "头高停住",
+   "en": "Pause"
+  },
+  "end": {
+   "zh": "回到头顶",
+   "en": "Return"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.8
+   },
+   {
+    "id": "rest",
+    "seconds": 1.2
+   }
+  ],
+  "source": "spec h-band-overhead-pull-apart (5 s per rep: still 0.5 s, down 1.5 s, hold 0.5 s, up 1.8 s, still 0.7 s)"
+ }
+}

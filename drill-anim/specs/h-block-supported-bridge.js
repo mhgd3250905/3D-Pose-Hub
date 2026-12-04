@@ -7,7 +7,7 @@
 // engine body()): the upper-back contact S0 (a rest point on the back at shoulder-blade height) stays on its lying mat point C; the
 // pelvis tilts BR deg (hips rot about world Z) and the chest CHEST deg, the pelvis position follows from the contact; both feet are
 // hub floor feet (flat, pinned); arms = the approved supine floor arms (drill-anim/lib/neck-relief-floor-r1.mjs supineBody, palms
-// 2 cm toward the head as in fitness-b3); head: v5r2 chin-in flexion = chest tilt, so the back of the head stays on the mat.
+// moved HAND_X along the mat so the arms lie long, elbows ~straight); head: v5r2 chin-in flexion = chest tilt, so the back of the head stays on the mat.
 // The block is a QA-measured box (props mat + block:true, as t-tuck-lsit-hold) standing on the mat top, its top face at BLK_H, centred
 // under the rest sacrum point SAC (BLK_DX along the body).
 // Frame (supine): head -X, face up +Y, body left -Z, mat top y = 0.
@@ -17,8 +17,8 @@ import { supineBody, MAT } from '../lib/neck-relief-floor-r1.mjs';
 import { add, sub, bodyX } from './_fb3h-body.mjs';
 
 export const DUR = 8;
-export const CAL = { BR: 22, CHEST: 7, S0: [0, 1.31, -0.105], FX: 0.52, FZ: 0.11, HEAD: 2.1, HEAD0: -6, CDROP: 0.003,
-  SAC: [0, 0.9, -0.105], BLK: [0.152, 0.229, 0.102], BLK_DX: 0 };
+export const CAL = { BR: 29, CHEST: 9.5, S0: [0, 1.31, -0.105], FX: 0.52, FZ: 0.11, HEAD: 2.1, HEAD0: -6, CDROP: 0.008,
+  SAC: [0, 0.9, -0.105], BLK: [0.152, 0.229, 0.102], BLK_DX: 0.02, HAND_X: 0.05 };
 const P0 = [0, 0.122, 0];
 const B0 = supineBody();
 const C = add([0, -CAL.CDROP, 0], add(P0, bodyX(P0, { up: [-1, 0, 0], front: [0, 1, 0], rot: [] }).up(CAL.S0).map((x, i) => x - P0[i])));
@@ -29,7 +29,7 @@ export const SACW = X.low(CAL.SAC);                                   // sacrum 
 const foot = s => ({ mode: 'floor', at: [CAL.FX, (s === 'left' ? -1 : 1) * CAL.FZ], heading: 90, pitch: 0 });
 const B = build(DUR, {
   pelvis: r4(P), hips, chest: { waist },
-  hands: Object.fromEntries(['left', 'right'].map(s => [s, { ...B0.hands[s], at: [0.02, B0.hands[s].at[1]] }])),
+  hands: Object.fromEntries(['left', 'right'].map(s => [s, { ...B0.hands[s], at: [CAL.HAND_X, B0.hands[s].at[1]] }])),
   feet: { left: foot('left'), right: foot('right') },
   constraints: [], solve: { vars: [], reg: {} },
 }, {});

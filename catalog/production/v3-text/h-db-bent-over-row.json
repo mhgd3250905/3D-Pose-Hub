@@ -1,0 +1,131 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-bent-over-row",
+ "reviewStatus": "ai-draft-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-bent-over-row.js"
+ ],
+ "name": {
+  "zh": "双哑铃俯身划船",
+  "en": "Bent-Over Dumbbell Row"
+ },
+ "purpose": {
+  "zh": "练背阔肌和上背部，俯身把两只哑铃拉向下肋",
+  "en": "Works your lats and upper back as you row two dumbbells toward your lower ribs from a hinged position."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "双脚与髋同宽，膝盖微屈，屈髋俯身到躯干约 45°，背部平直",
+    "en": "Stand with your feet hip-width apart, knees soft, and hinge at your hips until your trunk is about 45 degrees with a flat back"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双手各握一只哑铃，手臂在肩膀下方自然伸直",
+    "en": "Hold a dumbbell in each hand with your arms hanging straight under your shoulders"
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "手肘贴近身体往后拉，把哑铃拉到下肋旁，停一下",
+    "en": "Pull your elbows back close to your body until the dumbbells reach your lower ribs, then pause"
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "慢慢放下到手臂伸直，躯干角度保持不变",
+    "en": "Lower slowly until your arms are straight, keeping your trunk angle the same"
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "弓背或抬头看前方",
+   "en": "Rounding your back or lifting your head to look forward"
+  },
+  {
+   "zh": "用身体起伏借力把哑铃甩上来",
+   "en": "Rocking your body to swing the dumbbells up"
+  },
+  {
+   "zh": "手肘向外张得太开",
+   "en": "Flaring your elbows far out to the sides"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "选能控制的重量，背部始终平直。腰背不舒服就停下。",
+   "en": "Choose a weight you can control and keep your back flat throughout. Stop if your lower back feels uncomfortable."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "lats",
+   "upper-back"
+  ],
+  "synergistMuscles": [
+   "biceps",
+   "forearms",
+   "lower-back"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "往后拉",
+   "en": "Row"
+  },
+  "peak": {
+   "zh": "下肋停住",
+   "en": "Pause"
+  },
+  "end": {
+   "zh": "放到伸直",
+   "en": "Lower"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.3
+   },
+   {
+    "id": "hold",
+    "seconds": 0.4
+   },
+   {
+    "id": "back",
+    "seconds": 1.9
+   },
+   {
+    "id": "rest",
+    "seconds": 1.4
+   }
+  ],
+  "source": "spec h-db-bent-over-row (5 s per rep: still 0.5 s, up 1.3 s, hold 0.4 s, down 1.9 s, still 0.9 s)"
+ }
+}

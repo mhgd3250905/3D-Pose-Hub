@@ -1,0 +1,81 @@
+{
+ "format": "pose-hub-motion-family@1",
+ "id": "fitness-b8-hark",
+ "name": {
+  "zh": "健身动作 · 第八批（Hark 分支 qua/fitness-b8-hark）",
+  "en": "Fitness Movements, Batch 8 (Hark branch qua/fitness-b8-hark)"
+ },
+ "baselinePack": "r2-v44",
+ "scenes": [
+  "home"
+ ],
+ "reviewed": false,
+ "releaseEligible": false,
+ "groups": [
+  {
+   "nameZh": "双哑铃俯身划船",
+   "newIds": [
+    "h-db-bent-over-row"
+   ],
+   "existingIds": [
+    "h-db-row"
+   ],
+   "status": "skipped-two-rounds",
+   "note": "spec/recipe/text/preview kept, NOT on the render card. Warnings 0, foot pins 0, dumbbells in hand (handlePen 0.2 mm, plate-hand 9.5 mm, body clear 40.6 mm in r2; r0 -10.5 mm thigh, r1 -30 mm torso); V5 elbow pinch fails: r0 0.718, r1 0.727, r2 0.752 (elbow twist up to 81 deg). The elbowTwist compensation found later on h-band-bent-over-row (same arm path) is expected to fix it but was not run here (two-round limit)."
+  },
+  {
+   "nameZh": "弹力带过头拉开",
+   "newIds": [
+    "h-band-overhead-pull-apart"
+   ],
+   "existingIds": [
+    "h-band-pull-apart"
+   ],
+   "status": "sandbox-passing",
+   "note": "warnings 0, foot pins 0, hand-head 0, elbow 172-173 (soft), elbow twist <= 11.6 deg, V5 elbow pinch min 0.852 (hub 0.995); band hand to hand only, passes behind the head at the hold"
+  },
+  {
+   "nameZh": "瑜伽砖骶骨支撑桥",
+   "newIds": [
+    "h-block-supported-bridge"
+   ],
+   "existingIds": [
+    "o-floor-glute-bridge",
+    "h-bridge-march"
+   ],
+   "status": "skipped-two-rounds",
+   "note": "spec/recipe/text/preview kept (r2), NOT on the render card. Block (10 cm) clips into the pelvis: r0 -23.4 mm, r1 -14.5 mm, r2 -13.6 mm; r2 also has 41/41 solver-warning frames (arms over-reached) and V5 pinch 0.821 (r0/r1 0.832). Floor contacts in r1: shoulders -0.6 mm, head 4.6 mm, feet 0, hands 1-2 mm."
+  },
+  {
+   "nameZh": "踩带俯身双臂划船",
+   "newIds": [
+    "h-band-bent-over-row"
+   ],
+   "existingIds": [
+    "h-band-row",
+    "h-db-row"
+   ],
+   "status": "sandbox-passing",
+   "note": "warnings 0, foot pins 0, feet 0 mm, hub elbowTwist compensation -> V5 elbow twist <= 1.2 deg; V5 elbow pinch min 0.809 at elbow 140 deg (top 70 deg: 1.02), accepted at the b5 h-db-cuban-press row standard (0.813), flagged for mhgd"
+  },
+  {
+   "nameZh": "双哑铃农夫行走",
+   "newIds": [
+    "h-db-farmer-walk"
+   ],
+   "existingIds": [
+    "h-bilateral-farmer-hold-native"
+   ],
+   "status": "sandbox-passing",
+   "note": "walk in place, loop closed (t=0 = t=8 s, both feet on their spots); warnings 0, stance-foot pins 0 (hub 0), dumbbells in hand (handlePen 0.2 mm, plate-hand 9.5 mm, body clear 53.4 mm), V5 elbow pinch min 0.852, elbow twist <= 11.7 deg"
+  }
+ ],
+ "dedupe": {
+  "checked": "git grep on origin/main + file names (catalog/production, drill-anim/specs) on all 228 origin refs (2026-12-04) for bent-over-row|overhead-pull-apart|block-supported|supported-bridge|band-bent|farmer-walk and 俯身划船|过头拉开|瑜伽砖|骶骨|踩带|农夫行走: no id or file-name collision",
+  "h-db-bent-over-row": "h-db-row / h-db-row-lfx* = chair-supported one-arm row (lfx2 only mentions 'a flatter back as in a bent-over row'); no two-dumbbell free-standing bent-over row",
+  "h-band-overhead-pull-apart": "h-band-pull-apart = horizontal pull-apart at shoulder height; no overhead version",
+  "h-block-supported-bridge": "o-floor-glute-bridge / bridge family are active bridges without a block; 瑜伽砖 / 骶骨 hits on main are other actions (t-tuck-lsit-hold blocks)",
+  "h-band-bent-over-row": "h-band-row = seated band row; 踩带 hits are band curls (h-band-biceps-curl, h-standing-single-arm-band-curl)",
+  "h-db-farmer-walk": "h-bilateral-farmer-hold-native = static farmer hold; no walking version"
+ }
+}
