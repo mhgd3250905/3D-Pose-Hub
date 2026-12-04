@@ -9,6 +9,8 @@
 // lunging knee reads KS -> KB with the lunge; hips move back ZB * d and hinge H0 -> H1 deg; the chest turns back WB * d deg so the
 // trunk stays tall. Arms: two-bone chains to fixed wrist points in chest coordinates (goblet), elbows toward POLE.
 // Dumbbell = a world-level 'follow' prop centred on the two hands (upright).
+// Round 2: round 1 (wrists 0.215 m in front of the chest, elbows out, 94 deg) read V5 elbow pinch 0.756 and the forearms touched
+// (22 mm): wrists now 0.34 m forward, 0.06 m apart, elbows pointing down (elbow ~127 deg).
 import { build } from './_home-armfix-r1.mjs';
 import { win, bisect } from './_fb3h-body.mjs';
 import { handOf } from './_fb11h-raise.mjs';
@@ -16,7 +18,7 @@ import { ANK_Y, kneeDeg, hipsOf, pelvisYFor, armTo, REST, sg, r4, bodyX } from '
 
 const DUR = 8, HALF = 4;
 export const CAL = { SX: 0.10, SW: 0.62, LIFT: 0.05, TOE: 8, KS: 175, KB: 105, H0: 3, H1: 30, WB: 10, ZB: 0.09,
-  WX: 0.045, WY: 1.13, WZ: 0.215, PX: 0.30, PY: 0.85, PZ: 0.25 };
+  WX: 0.06, WY: 1.14, WZ: 0.34, PX: 0.15, PY: 0.6, PZ: 0.2 };
 const ph = t => ((t % DUR) + DUR) % DUR, sideOf = t => ph(t) < HALF ? 'right' : 'left', x4 = t => ph(t) % HALF;
 export const uOf = t => { const x = x4(t); return x < 2 ? win(x, 0.3, 1.0) : 1 - win(x, 3.3, 3.9); };
 export const dOf = t => { const x = x4(t); return x < 2.25 ? win(x, 1.0, 2.0) : 1 - win(x, 2.5, 3.3); };
@@ -60,7 +62,7 @@ export default {
   frame: { mode: 'fit', width: 800, cx: 512, cy: 520 },
   stillAt: 2.2,
   shadow: { joints: [], blobs: [], bands: [] },
-  props: [{ type: 'dumbbell', length: 0.30, plate: 0.040, follow: [{ bone: 'leftHand' }, { bone: 'rightHand' }], offset: [0, -0.10, 0.05], rot: [[[0, 0, 1], 90]] }],
+  props: [{ type: 'dumbbell', length: 0.30, plate: 0.040, follow: [{ bone: 'leftHand' }, { bone: 'rightHand' }], offset: [0, -0.10, 0.07], rot: [[[0, 0, 1], 90]] }],
   keyFrames: [0.2, 2.2, 6.2],
   qa: { pins: [], allowContact: [] },
   status: { reviewed: false, releaseEligible: false, qaStatus: 'sandbox-preview-awaiting-render-and-user-review' },

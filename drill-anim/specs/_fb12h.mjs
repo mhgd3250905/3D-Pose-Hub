@@ -26,4 +26,4 @@ export function armTo(s, W, pole, palm, S = REST.shoulder(s)) {
   const ua = sub(E, S), elbow = 180 - Math.acos(Math.max(-1, Math.min(1, dot(nrm(ua), F)))) / D2R;
   return { E, F, n, W, pole, elbow, finger: R(PF[s][0]), normal: R(PF[s][1]) };
 }
-export { REST, TH, SH, UA, FA, sg, r4, add, sub, mul, nrm, dot, cross, len, bodyX, D2R };
+export { REST, TH, SH, UA, FA, sg, r4, add, sub, mul, nrm, dot, cross, len, bodyX, midJoint, D2R };
