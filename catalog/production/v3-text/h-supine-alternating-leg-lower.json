@@ -1,0 +1,164 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-supine-alternating-leg-lower",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-supine-alternating-leg-lower.js"
+  ],
+  "name": {
+    "zh": "仰卧交替直腿下放",
+    "en": "Supine Alternating Straight-Leg Lowering"
+  },
+  "purpose": {
+    "zh": "强化下腹抗腰部反弓的稳定力量与单腿长杠杆控制。",
+    "en": "Strengthens lower abs to keep the lower back flat during straight-leg lowering."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "下背贴垫双腿竖直，交替单直腿下放离垫约五厘米。",
+        "en": "Lower back flat, legs vertical, alternate lowering one straight leg near the mat."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "一条腿稳稳竖直不动，另一条腿绷直落到离垫约五厘米处再抬起。",
+        "en": "Keep one leg steady and vertical while the other straight leg hovers 5 cm above mat."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "双掌轻压垫面辅助稳定，全程腹部收紧不让腰后侧悬空。",
+        "en": "Press palms lightly beside hips and brace belly so the lower back stays pressed down."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "腿落到接近地面时下腰拱起离开垫面。",
+      "en": "Letting the lower back arch off the mat near the bottom position."
+    },
+    {
+      "zh": "双膝弯折或上方固定腿跟着一起往前晃掉。",
+      "en": "Bending the knees or letting the vertical anchor leg drift forward."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "只要腰部刚有抬离垫面的趋势就立刻停住高度，循序加深幅度。",
+      "en": "Stop lowering as soon as your lower back begins to lift off the mat."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "abs",
+      "hip-flexors"
+    ],
+    "synergistMuscles": [
+      "quadriceps"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "supine",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "下背贴垫双腿竖直",
+      "en": "Lower back flat, legs vertical"
+    },
+    "peak": {
+      "zh": "单直腿近垫悬停",
+      "en": "One straight leg hovers low"
+    },
+    "end": {
+      "zh": "交替稳控回竖直",
+      "en": "Alternate smoothly to vertical"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 10,
+    "restSeconds": 45
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 4.25
+      },
+      {
+        "id": "back",
+        "seconds": 4.25
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 8.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "下腰紧紧贴垫不留缝，双膝全程保持绷直",
+        "en": "Lower back flat on mat, both knees straight",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "上方腿稳稳竖直定住，头肩放松正常呼吸",
+        "en": "Top leg stays vertical, shoulders and neck relaxed",
+        "from": [
+          "cue2",
+          "cue3"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

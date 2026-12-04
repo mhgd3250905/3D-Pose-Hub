@@ -1,0 +1,166 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-db-staggered-stance-rdl",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-db-staggered-stance-rdl.js"
+  ],
+  "name": {
+    "zh": "错步哑铃罗马尼亚硬拉",
+    "en": "Staggered-Stance Dumbbell RDL"
+  },
+  "purpose": {
+    "zh": "以前腿为主负荷强化臀部和大腿后侧，同时保留后脚点地维持稳定。",
+    "en": "Loads the front glute and hamstrings with light rear-toe balance support."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "后跟抬起轻点地，平背推臀放铃到小腿中段。",
+        "en": "Lift rear heel lightly, bend at hips flat-backed to mid-shin."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "前脚全掌踩实、前膝保持微屈，八成重心压在前腿脚底。",
+        "en": "Keep front foot flat and front knee soft with most weight over the front leg."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "哑铃贴着前腿垂直下垂，由前腿臀后发力把髋推正站起。",
+        "en": "Let weights glide close to the front leg and drive hips forward with the front glute."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "为了放得更低而弯腰驼背，或把重心全坐到后腿上。",
+      "en": "Rounding the back to reach lower or shifting weight onto the rear foot."
+    },
+    {
+      "zh": "下蹲过多变成弓步蹲，前膝大幅往前顶。",
+      "en": "Bending the front knee too far forward instead of pushing hips back."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "下放深度以背部完全平直、大腿后侧明显牵拉为准，不必硬碰地面。",
+      "en": "Stop around mid-shin as soon as your hamstrings feel full tension with a flat back."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "hamstrings",
+      "glute-max"
+    ],
+    "synergistMuscles": [
+      "erector-spinae",
+      "glute-med"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "position": "standing",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "left",
+  "phases": {
+    "start": {
+      "zh": "错步前膝微屈站稳",
+      "en": "Staggered stance, front knee soft"
+    },
+    "peak": {
+      "zh": "平背俯身到小腿",
+      "en": "Flat-back bend to mid-shin"
+    },
+    "end": {
+      "zh": "前臀发力推髋站直",
+      "en": "Drive hips tall"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 10,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.7
+      },
+      {
+        "id": "back",
+        "seconds": 3.8
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "后脚尖只轻点地，背部挺平向后送臀",
+        "en": "Light rear toe, flat back as hips push back",
+        "from": [
+          "cue1",
+          "cue2"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "前膝维持微屈角度，哑铃紧贴腿前垂直走",
+        "en": "Front knee stays soft, weights close to leg",
+        "from": [
+          "cue2",
+          "cue3"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

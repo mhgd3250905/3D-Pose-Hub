@@ -1,0 +1,165 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-prone-y-raise",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-prone-y-raise.js"
+  ],
+  "name": {
+    "zh": "俯卧 Y 字举臂",
+    "en": "Prone Y Raise"
+  },
+  "purpose": {
+    "zh": "强化下斜方肌与肩胛后缩稳定，改善含胸耸肩时的上背发力。",
+    "en": "Strengthens lower traps and upper-back shoulder blade control from the mat."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "胸额贴垫颈放平，双臂伸直成Y字，拇指朝上抬起。",
+        "en": "Chest and forehead on mat, neutral neck, lift straight Y-arms thumbs up."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双臂斜前展开约四十度保持伸直，先沉肩胛再把手臂抬离垫面。",
+        "en": "Extend arms about 40 degrees wide and draw shoulder blades down as you lift."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "全程额头与胸口轻贴垫面，只靠肩背发力不要仰头挺腰。",
+        "en": "Keep forehead and chest resting on the mat without craning the neck."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "抬手时跟着抬头离垫、过度反弓腰椎借力。",
+      "en": "Lifting the head or arching the lower back off the mat to raise the arms."
+    },
+    {
+      "zh": "双肩往耳朵方向耸起，或大拇指朝内旋转。",
+      "en": "Shrugging shoulders toward ears or turning thumbs inward toward the floor."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "肩顶紧绷时减小抬起幅度即可，额头下可垫一条折平的薄毛巾。",
+      "en": "Use a smaller lift if shoulders feel tight; place a thin towel under your forehead."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "trapezius",
+      "scapular",
+      "deltoids"
+    ],
+    "synergistMuscles": [
+      "erector-spinae"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "prone",
+    "difficulty": 1,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "俯卧Y字贴垫放松",
+      "en": "Prone Y arms resting"
+    },
+    "peak": {
+      "zh": "拇指朝上抬离垫面",
+      "en": "Lift Y-arms thumbs up"
+    },
+    "end": {
+      "zh": "控稳落回垫面",
+      "en": "Lower gently to mat"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 12,
+    "restSeconds": 45
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.6
+      },
+      {
+        "id": "back",
+        "seconds": 3.9
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 4,
+        "role": "form",
+        "zh": "额头胸口稳贴垫面，大拇指始终对准天花板",
+        "en": "Forehead and chest grounded, thumbs facing ceiling",
+        "from": [
+          "cue1",
+          "cue3"
+        ]
+      },
+      {
+        "afterRep": 8,
+        "role": "halfway",
+        "zh": "脖子放松远离双肩，双肘全程保持伸直",
+        "en": "Neck relaxed away from shoulders, elbows straight",
+        "from": [
+          "cue2",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 11,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-chair-seated-db-lateral-raise",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-chair-seated-db-lateral-raise.js"
+  ],
+  "name": {
+    "zh": "椅坐双哑铃侧平举",
+    "en": "Chair Seated Dumbbell Lateral Raise"
+  },
+  "purpose": {
+    "zh": "坐姿稳固上身，孤立锻炼肩部外侧线条与耐力。",
+    "en": "Builds side shoulder strength and control from a steady seated base."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "坐正脚踩平，肘微屈固定，双臂侧举到肩高。",
+        "en": "Sit tall, feet flat, keep soft elbows fixed, raise arms to shoulder height."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双臂沿体侧略微向前展开，举到与肩齐平即可，不耸肩。",
+        "en": "Lift arms slightly forward of your sides to shoulder level with relaxed traps."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "全过程手肘弯曲角度保持不变，手腕平直不向上翻折。",
+        "en": "Hold the same slight elbow angle throughout and keep wrists flat."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "靠耸肩或身体前后晃动把哑铃甩起来。",
+      "en": "Shrugging the shoulders or swinging the upper body to hoist the weights."
+    },
+    {
+      "zh": "举过头顶过高，或途中反复伸直再弯肘。",
+      "en": "Raising arms well above shoulder height or bending elbows unevenly."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "选轻中重量和稳固无滑轮椅子；肩前侧发紧就把大臂再往前带一点。",
+      "en": "Use light dumbbells on a sturdy wheel-free chair and angle arms slightly forward."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "deltoids"
+    ],
+    "synergistMuscles": [
+      "traps"
+    ],
+    "equipment": [
+      "dumbbell",
+      "chair"
+    ],
+    "position": "seated",
+    "difficulty": 1,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "坐正体侧微屈起举",
+      "en": "Sit tall, soft elbows"
+    },
+    "peak": {
+      "zh": "侧举至与肩齐平",
+      "en": "Raise to shoulder height"
+    },
+    "end": {
+      "zh": "控稳落回体侧",
+      "en": "Lower with control"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 12,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.6
+      },
+      {
+        "id": "back",
+        "seconds": 3.9
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 4,
+        "role": "form",
+        "zh": "双肩沉住别往上耸，肘弯角度全程不变",
+        "en": "Shoulders relaxed, keep soft elbow angle fixed",
+        "from": [
+          "cue1",
+          "cue3"
+        ]
+      },
+      {
+        "afterRep": 8,
+        "role": "halfway",
+        "zh": "举到与肩齐平就好，上身坐稳不晃动",
+        "en": "Stop right at shoulder height, sit tall",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 11,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

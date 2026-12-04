@@ -1,0 +1,167 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-db-chair-supported-row",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-db-chair-supported-row.js"
+  ],
+  "name": {
+    "zh": "扶椅单臂哑铃划船",
+    "en": "Chair-Back Supported Single-Arm Dumbbell Row"
+  },
+  "purpose": {
+    "zh": "单手扶椅背稳定上身，孤立强化单侧背阔肌与中上背拉力。",
+    "en": "Builds single-side lat and upper-back pulling strength with chair-back support."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "一手扶椅背平背俯身，另手直臂垂铃划向肋侧。",
+        "en": "Brace one palm on chair back, lean forward flat-backed, row to ribs."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "底端持铃手臂自然垂直到伸直，拉起时手肘贴近体侧向后带。",
+        "en": "Start with the rowing arm straight under shoulder, then pull elbow past ribs."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "全程双肩和骨盆摆正，不靠拧腰翻肩借力，左右两臂各做一组。",
+        "en": "Keep shoulders and hips square without twisting, then switch sides."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "把哑铃往胸前猛拽，导致身体跟着歪斜扭转。",
+      "en": "Jerking the dumbbell toward the chest while twisting the upper body."
+    },
+    {
+      "zh": "落到底端手臂没伸直就急着再拉，或圆背塌肩。",
+      "en": "Cutting the bottom arm extension short or rounding the upper spine."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "使用稳固无滑轮椅子，撑椅手垂直压实椅背上缘防滑移。",
+      "en": "Use a sturdy wheel-free chair and press straight through the backrest edge."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "lats",
+      "scapular"
+    ],
+    "synergistMuscles": [
+      "biceps",
+      "deltoids"
+    ],
+    "equipment": [
+      "dumbbell",
+      "chair"
+    ],
+    "position": "standing",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "phases": {
+    "start": {
+      "zh": "扶椅平背直臂垂铃",
+      "en": "Flat back, arm straight"
+    },
+    "peak": {
+      "zh": "贴肋拉肘收紧背阔",
+      "en": "Row dumbbell to ribs"
+    },
+    "end": {
+      "zh": "控稳落至直臂垂挂",
+      "en": "Extend arm straight"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 10,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.6
+      },
+      {
+        "id": "back",
+        "seconds": 3.9
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "背部挺平双肩齐平，手肘贴着肋侧走",
+        "en": "Flat spine, square shoulders, elbow tracks along ribs",
+        "from": [
+          "cue1",
+          "cue3"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "低位手臂充分垂顺，撑椅手稳稳扶住别耸肩",
+        "en": "Full arm stretch at start, support shoulder packed",
+        "from": [
+          "cue2",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

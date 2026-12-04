@@ -1,0 +1,166 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-side-plank-leg-lift",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-side-plank-leg-lift.js"
+  ],
+  "name": {
+    "zh": "侧平板上腿外展",
+    "en": "Forearm Side Plank Leg Lift"
+  },
+  "purpose": {
+    "zh": "在侧向支撑中同时强化腰侧腹斜肌和上方臀部外侧肌群。",
+    "en": "Strengthens side obliques and outer glutes together in a straight-leg side plank."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "前臂侧撑成直线，双腿绷直，上腿抬高约四十厘米。",
+        "en": "Hold a straight forearm side plank and lift the straight top leg about 40 cm."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "下方手肘对准肩正下方，顶高侧髋别往下塌腰。",
+        "en": "Stack your bottom elbow right under the shoulder and keep hips lifted high."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "抬腿时脚尖始终朝正前方，靠臀外侧发力不翻胯。",
+        "en": "Keep top toes pointing forward so your outer hip drives the lift."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "抬腿瞬间下方侧腰往下掉，或骨盆往后仰开。",
+      "en": "Letting the bottom hip sag toward the mat or rolling hips backward."
+    },
+    {
+      "zh": "上腿膝盖弯折或脚尖朝天花板翻转借力。",
+      "en": "Bending the top knee or rotating the top foot upward."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "下方肩关节感到挤压时，先收紧腋下主动推离垫面；难度过大可缩短组次。",
+      "en": "Press firmly through the bottom forearm so the shoulder stays active and stacked."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "obliques",
+      "glute-med"
+    ],
+    "synergistMuscles": [
+      "deltoids",
+      "glute-max"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "side-lying",
+    "difficulty": 3,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "phases": {
+    "start": {
+      "zh": "前臂侧撑双腿叠直",
+      "en": "Stacked straight side plank"
+    },
+    "peak": {
+      "zh": "上直腿向上抬高",
+      "en": "Lift straight top leg"
+    },
+    "end": {
+      "zh": "稳控落回叠放",
+      "en": "Lower smoothly onto bottom leg"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 10,
+    "restSeconds": 45
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.6
+      },
+      {
+        "id": "back",
+        "seconds": 3.9
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "下方侧腰始终顶高，双膝全程保持绷直",
+        "en": "Bottom hip lifted high, both knees straight",
+        "from": [
+          "cue1",
+          "cue2"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "脚尖朝前别往上翻，骨盆垂直垫面不歪斜",
+        "en": "Toes face forward, hips stacked upright",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}
