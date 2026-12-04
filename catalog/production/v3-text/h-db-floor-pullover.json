@@ -1,0 +1,170 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-db-floor-pullover",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-db-floor-pullover.js"
+  ],
+  "name": {
+    "zh": "仰卧屈膝哑铃上拉",
+    "en": "Dumbbell Floor Pullover"
+  },
+  "purpose": {
+    "zh": "同时练背阔肌和上胸，也能拉长肩后上举的活动范围。",
+    "en": "Builds lat and upper-chest pull strength while opening your overhead shoulder reach."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "手肘微屈固定，捧铃下放至头后近地再拉回。",
+        "en": "Keep elbows softly fixed, arc the dumbbell behind your head near the floor, then pull over chest."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "仰躺屈膝双脚踩实垫面，双手合捧一只哑铃上片托稳在胸正上方。",
+        "en": "Lie knees bent with feet flat, both palms cupping the top plate of one dumbbell over your chest."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "哑铃往头后放时下腰贴住垫子别拱起，哑铃悬在离地一指的位置不砸地。",
+        "en": "Press your lower back into the mat as your arms reach back, stopping the bell just off the floor."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "哑铃往后放时肋骨顶起来、下腰离垫反弓。",
+      "en": "Letting your ribs flare up and lower back arch off the mat as the weight goes overhead."
+    },
+    {
+      "zh": "把动作做成弯伸手肘的臂屈伸，而不是从腋下大臂画弧。",
+      "en": "Bending and extending the elbows like a skullcrusher instead of arcing from the shoulders."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "选用双手稳拿得住的哑铃重量，别在脸正上方脱手，肩顶不舒服就别放太低。",
+      "en": "Cup the top plate securely with both palms and stop short if your shoulders pinch overhead."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "lats",
+      "chest"
+    ],
+    "synergistMuscles": [
+      "triceps",
+      "serratus"
+    ],
+    "equipment": [
+      "dumbbell",
+      "mat"
+    ],
+    "position": "supine",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "微屈弧线下放",
+      "en": "Arc weight overhead"
+    },
+    "peak": {
+      "zh": "头后近地悬停",
+      "en": "Hover near floor"
+    },
+    "end": {
+      "zh": "腋下发力拉回",
+      "en": "Pull over chest"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 10,
+    "restSeconds": 45
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 3.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 2.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "手肘角度锁住，别变成弯胳膊",
+        "en": "Elbow angle locked, move from shoulders",
+        "from": [
+          "cue1",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "下腰贴实垫子，肋骨收平别拱起",
+        "en": "Lower back flat into the mat",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

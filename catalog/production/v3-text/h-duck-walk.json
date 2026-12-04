@@ -1,0 +1,140 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-duck-walk",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-duck-walk.js"
+  ],
+  "name": {
+    "zh": "深蹲鸭子步",
+    "en": "Duck Walk"
+  },
+  "purpose": {
+    "zh": "保持全蹲姿势前后迈步，同时练到大腿、臀部发力和蹲底平衡。",
+    "en": "Challenges your quads, glutes, and low-squat balance as you step forward and back."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "全蹲脚跟踩平、手臂平伸，保持蹲低小步向前走。",
+        "en": "Stay low in a flat-footed deep squat with arms forward and take short steps at one steady height."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "每迈一步先抬起脚掌往前放稳，不要拖着脚尖蹭地面。",
+        "en": "Lift each stepping foot cleanly off the floor rather than dragging your toes."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "向前走完四步后保持蹲低，原路往后退回四小步。",
+        "en": "Walk four short steps forward, stay crouched, then walk four short steps backward."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "每迈一步屁股就往上蹿一下、身体一起一伏。",
+      "en": "Bobbing your hips up higher with every step you take."
+    },
+    {
+      "zh": "脚后跟离地变成垫脚走，或迈步时脚尖拖地滑行。",
+      "en": "Rising onto your toes or dragging your feet across the floor."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "全蹲如果脚跟踩不实或膝盖前面发紧，先抬高半蹲再缩小步幅。",
+      "en": "Take a slightly higher squat and smaller steps if your heels lift or your knees complain."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "quads",
+      "glutes"
+    ],
+    "synergistMuscles": [
+      "calves",
+      "abs"
+    ],
+    "equipment": [],
+    "position": "standing",
+    "difficulty": 3,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "蹲低向前迈四步",
+      "en": "Walk four steps ahead"
+    },
+    "peak": {
+      "zh": "保持低胯踩平",
+      "en": "Keep hips level"
+    },
+    "end": {
+      "zh": "原路退回四步",
+      "en": "Step four steps back"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 45
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "perSide": "alternate",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 1.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

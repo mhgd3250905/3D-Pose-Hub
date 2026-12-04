@@ -1,0 +1,171 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-hip-hike",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-hip-hike.js"
+  ],
+  "name": {
+    "zh": "单腿站凳提髋",
+    "en": "Single-Leg Stool Hip Hike"
+  },
+  "purpose": {
+    "zh": "练站立腿侧面臀部发力，帮着走路跑步时骨边不左右晃。",
+    "en": "Strengthens the side glute of your standing leg so your hips stay level on one foot."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "站立腿膝盖伸直，把悬空一侧胯部先放沉再往上提过水平。",
+        "en": "Keep your standing knee straight as you let the free hip drop, then hike it slightly above level."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "一只脚稳踩凳边，另一条腿自然悬空在凳外，同侧手轻扶墙面找平衡。",
+        "en": "Stand on one foot at the edge of a step or low stool, free leg hanging off, fingertips lightly on a wall."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "只靠站立侧臀外侧上下抬落这一边胯，肩膀保持平正不跟着歪。",
+        "en": "Move only from the side of your standing hip while keeping your shoulders square and level."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "靠弯曲支撑腿膝盖来上下升降，而不是臀外侧在工作。",
+      "en": "Bending and straightening the standing knee instead of moving the hip."
+    },
+    {
+      "zh": "扶墙的手死劲撑墙，或者上身大幅度向侧面歪斜。",
+      "en": "Leaning hard into the wall or tipping your upper body sideways."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "用矮而稳固的台阶或方凳，手轻搭稳固墙面，避免脚滑。",
+      "en": "Use a sturdy low box or step with light wall support so you stay balanced."
+    }
+  ],
+  "tags": {
+    "category": "stability",
+    "activeMuscles": [
+      "glutes"
+    ],
+    "synergistMuscles": [
+      "obliques",
+      "quads"
+    ],
+    "equipment": [
+      "box"
+    ],
+    "position": "standing",
+    "difficulty": 1,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "left",
+  "phases": {
+    "start": {
+      "zh": "悬空侧先放沉",
+      "en": "Drop free hip"
+    },
+    "peak": {
+      "zh": "侧面夹紧提起",
+      "en": "Hike hip level"
+    },
+    "end": {
+      "zh": "再放低回底位",
+      "en": "Lower smoothly"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 10,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "sideSwitchSeconds": 8,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 2.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 5.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "支撑腿膝盖打直，扶墙手轻轻搭着",
+        "en": "Standing knee straight, light touch on wall",
+        "from": [
+          "cue1",
+          "cue2"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "肩膀放平，别拿上身左右摇晃",
+        "en": "Shoulders square, lift from standing glute",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

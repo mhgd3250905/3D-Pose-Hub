@@ -1,0 +1,156 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-shoulder-cars",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-shoulder-cars.js"
+  ],
+  "name": {
+    "zh": "站姿肩关节控制画圈",
+    "en": "Standing Shoulder CARs"
+  },
+  "purpose": {
+    "zh": "把肩膀整个活动范围顺着画一遍大圈，提高上举、后伸的可控角度。",
+    "en": "Takes your shoulder through its full controlled range so overhead and behind-back reach feel smoother."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "手臂伸直从正前举过头顶，翻掌心朝外往体后画完大圆。",
+        "en": "Sweep one straight arm up overhead, turn your palm out, and circle cleanly behind you."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双脚踩稳肩宽，闲着的手叉腰扶好骨边提醒自己别转胸口。",
+        "en": "Stand with feet planted and place your free hand on your waist so your chest stays facing forward."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "落到体侧后再沿相反方向从背后往头顶画回一圈，全程手肘打直。",
+        "en": "Reverse back up behind you and over the top with your elbow straight and ribs stacked."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "手臂往后转时跟着拧腰转向同侧来躲开紧绷区。",
+      "en": "Twisting your chest and ribs open as your arm reaches behind you."
+    },
+    {
+      "zh": "画到头顶后面就屈肘抄近道。",
+      "en": "Bending the elbow behind your head to cut the circle short."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "过头或向后某一段觉得顶或卡，就绕小半步避开挤压位置。",
+      "en": "Trace a slightly smaller arc around any spot at the top or back that feels pinched."
+    }
+  ],
+  "tags": {
+    "category": "mobility",
+    "activeMuscles": [
+      "deltoids",
+      "rotator-cuff"
+    ],
+    "synergistMuscles": [
+      "traps",
+      "serratus"
+    ],
+    "equipment": [],
+    "position": "standing",
+    "difficulty": 1,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "phases": {
+    "start": {
+      "zh": "直臂向前举高",
+      "en": "Reach straight arm up"
+    },
+    "peak": {
+      "zh": "过头翻掌后绕",
+      "en": "Flip palm behind"
+    },
+    "end": {
+      "zh": "经后反绕一圈",
+      "en": "Circle back overhead"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 4,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_cycle",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "sideSwitchSeconds": 6,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 8.0
+      },
+      {
+        "id": "back",
+        "seconds": 8.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 16.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 1,
+        "role": "form",
+        "zh": "胸口正对前方，手肘全程打直",
+        "en": "Chest square ahead, elbow straight",
+        "from": [
+          "cue2",
+          "cue3"
+        ]
+      },
+      {
+        "afterRep": 3,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

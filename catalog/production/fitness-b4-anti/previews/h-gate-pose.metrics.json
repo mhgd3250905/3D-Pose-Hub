@@ -1,0 +1,224 @@
+{
+ "id": "h-gate-pose",
+ "samples": 33,
+ "stride": 9,
+ "summary": {
+  "elbowMin": {
+   "left": 174,
+   "right": 174,
+   "window": "all"
+  },
+  "elbowMax": {
+   "left": 174,
+   "right": 174
+  },
+  "kneeMin": {
+   "left": 87,
+   "right": 175.9
+  },
+  "kneeMax": {
+   "left": 87,
+   "right": 175.9
+  },
+  "pins": {
+   "leftFoot": {
+    "frames": 33,
+    "driftMm": 0
+   },
+   "rightFoot": {
+    "frames": 33,
+    "driftMm": 0
+   },
+   "leftShin": {
+    "frames": 33,
+    "driftMm": 0
+   }
+  },
+  "hubPins": {
+   "leftAnkle": {
+    "frames": 33,
+    "driftMm": 0
+   },
+   "rightToe": {
+    "frames": 33,
+    "driftMm": 0
+   },
+   "leftKnee": {
+    "frames": 33,
+    "driftMm": 0
+   }
+  },
+  "hubElbowMin": {
+   "left": 174,
+   "right": 174
+  },
+  "posErrWorst": {
+   "mm": 0,
+   "bone": "leftFoot",
+   "f": 0
+  },
+  "floorMinMm": {
+   "forearmR": 337.9,
+   "upperArmR": 506.7,
+   "torso": 363.6,
+   "head": 858.6,
+   "upperArmL": 859.3,
+   "forearmL": 869,
+   "thighR": 231.1,
+   "shinR": 86.6,
+   "thighL": 15.3,
+   "shinL": 3.4,
+   "footR": 0.2,
+   "footL": 11,
+   "handL": 882.3,
+   "handR": 203.8
+  },
+  "floorWorst": [
+   "footR",
+   0.2
+  ],
+  "selfClipWorst": {
+   "mm": 41.7,
+   "pair": "forearmR|shinR",
+   "f": 189
+  },
+  "gap": {
+   "handR>shinR": {
+    "min": -2.7,
+    "max": 593.6,
+    "minContactCells": 0,
+    "fMin": 108,
+    "fMax": 0
+   }
+  },
+  "maxPosErrMm": 0,
+  "solverWarnFrames": 0,
+  "pageErrors": 0
+ },
+ "elbowPinchMin": 0.995,
+ "v5PinchMin": 0.849,
+ "kneeToeRange": [
+  -367.3,
+  -196.9
+ ],
+ "gapMin": {
+  "handR>shinR": -2.7
+ },
+ "gapMax": {
+  "handR>shinR": 593.6
+ },
+ "phases": [
+  {
+   "label": "T_arms",
+   "f": 6,
+   "t": 0.2,
+   "kneeL": 87.0297022877832,
+   "kneeR": 175.89098849762223,
+   "elbowL": 173.99027431859284,
+   "elbowR": 174.00222975470513,
+   "kneeToeL": -196.9,
+   "elbowPinchL": 0.997,
+   "v5PinchL": 0.854,
+   "kneeToeR": -367.3,
+   "elbowPinchR": 0.996,
+   "v5PinchR": 0.853,
+   "gaps": {
+    "handR>shinR": 593.6
+   },
+   "floor": {
+    "thighL": 15.3,
+    "shinL": 3.4,
+    "footR": 0.2,
+    "footL": 11
+   }
+  },
+  {
+   "label": "bending",
+   "f": 60,
+   "t": 2,
+   "kneeL": 87.0297022877832,
+   "kneeR": 175.89098849762223,
+   "elbowL": 173.98255822712767,
+   "elbowR": 173.9871186503604,
+   "kneeToeL": -196.9,
+   "elbowPinchL": 0.997,
+   "v5PinchL": 0.854,
+   "kneeToeR": -367.3,
+   "elbowPinchR": 1,
+   "v5PinchR": 0.852,
+   "gaps": {
+    "handR>shinR": 283.6
+   },
+   "floor": {
+    "thighL": 15.3,
+    "shinL": 3.4,
+    "footR": 0.2,
+    "footL": 11
+   }
+  },
+  {
+   "label": "hold_3s",
+   "f": 150,
+   "t": 5,
+   "kneeL": 87.0297022877832,
+   "kneeR": 175.89098849762223,
+   "elbowL": 174.01699857710545,
+   "elbowR": 173.9874377983174,
+   "kneeToeL": -196.9,
+   "elbowPinchL": 0.995,
+   "v5PinchL": 0.849,
+   "kneeToeR": -367.3,
+   "elbowPinchR": 0.999,
+   "v5PinchR": 0.854,
+   "gaps": {
+    "handR>shinR": -2.7
+   },
+   "floor": {
+    "thighL": 15.3,
+    "shinL": 3.4,
+    "footR": 0.2,
+    "footL": 11
+   }
+  },
+  {
+   "label": "return",
+   "f": 225,
+   "t": 7.5,
+   "kneeL": 87.0297022877832,
+   "kneeR": 175.89098849762223,
+   "elbowL": 173.98255822712764,
+   "elbowR": 173.98711865036026,
+   "kneeToeL": -196.9,
+   "elbowPinchL": 0.997,
+   "v5PinchL": 0.854,
+   "kneeToeR": -367.3,
+   "elbowPinchR": 1,
+   "v5PinchR": 0.852,
+   "gaps": {
+    "handR>shinR": 283.6
+   },
+   "floor": {
+    "thighL": 15.3,
+    "shinL": 3.4,
+    "footR": 0.2,
+    "footL": 11
+   }
+  }
+ ],
+ "floorMin": {
+  "thighL": 15.3,
+  "forearmL": 869,
+  "upperArmL": 859.3,
+  "footL": 11,
+  "shinL": 3.4,
+  "forearmR": 337.9,
+  "head": 858.6,
+  "upperArmR": 506.7,
+  "footR": 0.2,
+  "thighR": 231.1,
+  "torso": 363.6,
+  "handL": 882.3,
+  "handR": 203.8,
+  "shinR": 86.6
+ }
+}

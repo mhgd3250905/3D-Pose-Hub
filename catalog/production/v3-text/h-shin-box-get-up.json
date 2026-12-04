@@ -1,0 +1,172 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-shin-box-get-up",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-shin-box-get-up.js"
+  ],
+  "name": {
+    "zh": "90/90 起身到跪立",
+    "en": "Shin-Box Get-Up"
+  },
+  "purpose": {
+    "zh": "同时练到臀腿发力和胯关节转动，帮着把起身顶胯做得更顺。",
+    "en": "Builds glute drive and hip rotation while moving smoothly from a 90/90 sit into a tall kneel."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "膝盖和小腿压实垫子，夹臀往前上方顶起成高跪立。",
+        "en": "Press your shins down, squeeze your glutes, and lift into a tall kneel without using your hands."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "两腿一前一后屈膝摆成九十度坐垫上，上身立直、双手端在胸前。",
+        "en": "Sit in a 90/90 leg shape with an upright chest and hands tucked lightly in front."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "到最高点把胯完全展开停住片刻，再沿着原路线稳稳坐回垫面。",
+        "en": "Finish upright with hips extended on top, then fold your hips back down to the mat softly."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "起身时借猛甩上身惯性撞起来，或小腿翘离地面。",
+      "en": "Throwing your shoulders forward for momentum instead of driving through your shins and glutes."
+    },
+    {
+      "zh": "坐回时最后一段直接砸在垫子上，没有放轻落臀。",
+      "en": "Dropping heavily onto the floor on the way down."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "膝盖压垫觉得硬就在下面多垫一条毛巾，单侧觉得紧就缩小弯腿角度。",
+      "en": "Pad your knees with a towel or folded mat if kneeling feels hard on the floor."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "glutes",
+      "hip-rotators"
+    ],
+    "synergistMuscles": [
+      "quads",
+      "abs"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "kneeling",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "left",
+  "phases": {
+    "start": {
+      "zh": "九十坐姿预备",
+      "en": "Sit tall 90/90"
+    },
+    "peak": {
+      "zh": "夹臀顶起跪立",
+      "en": "Drive to tall kneel"
+    },
+    "end": {
+      "zh": "轻落坐回原位",
+      "en": "Sit down softly"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "sideSwitchSeconds": 8,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 2.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 5.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "小腿压实垫面，靠臀腿发力",
+        "en": "Shins anchored, lift from glutes",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "上身立直，落臀放轻别砸垫子",
+        "en": "Chest tall, set hips down softly",
+        "from": [
+          "cue2",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

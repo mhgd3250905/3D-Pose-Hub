@@ -1,0 +1,161 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-gate-pose",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-gate-pose.js"
+  ],
+  "name": {
+    "zh": "跪姿门闩式侧伸",
+    "en": "Kneeling Gate Pose Side Stretch"
+  },
+  "purpose": {
+    "zh": "拉开身侧肋间、腰侧和大腿内侧，让侧弯伸展更舒展。",
+    "en": "Opens your side ribs, waist, and inner thigh in a tall kneeling side stretch."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "胸口保持朝正前方，上臂贴近耳朵斜向伸腿一侧拉开腰肋。",
+        "en": "Keep your chest facing forward and reach your top arm overhead toward your straight leg."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "单膝跪垫、另一腿向正侧伸直整脚踩实，双臂先向两侧平举。",
+        "en": "Kneel on one knee, extend the other leg straight sideways with foot flat, arms out in a T."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "下面的手轻搭在小腿外侧滑下去，不要死压膝盖骨，深长呼吸。",
+        "en": "Rest your bottom hand lightly down your shin—never pushing onto the kneecap—and breathe evenly."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "侧弯时上身往前扣肩低头，变成斜着向前塌腰。",
+      "en": "Caving your top shoulder forward so the side bend turns into a forward slouch."
+    },
+    {
+      "zh": "下面那只手重重按在膝盖侧面借力支撑。",
+      "en": "Leaning your bottom hand heavily onto the side of your knee joint."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "跪地那侧膝盖下面可垫厚毛巾，大腿内侧发紧就稍收近一点伸直的脚。",
+      "en": "Place a folded towel under your kneeling knee and draw your straight leg slightly closer if tight."
+    }
+  ],
+  "tags": {
+    "category": "stretch",
+    "activeMuscles": [
+      "obliques",
+      "lats"
+    ],
+    "synergistMuscles": [
+      "adductors"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "kneeling",
+    "difficulty": 1,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "phases": {
+    "start": {
+      "zh": "伸腿平举侧弯",
+      "en": "Reach into side bend"
+    },
+    "peak": {
+      "zh": "贴耳拉长体侧",
+      "en": "Open side ribs"
+    },
+    "end": {
+      "zh": "抬臂立回正中",
+      "en": "Return upright"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 6,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "sideSwitchSeconds": 8,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 3.0
+      },
+      {
+        "id": "hold",
+        "seconds": 3.0
+      },
+      {
+        "id": "back",
+        "seconds": 2.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 8.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "胸口面向正前，别把肩膀往前扣",
+        "en": "Chest open forward, bottom hand light on shin",
+        "from": [
+          "cue1",
+          "cue3"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

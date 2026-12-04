@@ -1,0 +1,144 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-toy-soldier-kick",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-toy-soldier-kick.js"
+  ],
+  "name": {
+    "zh": "原地直腿前踢点手",
+    "en": "Toy Soldier Kick"
+  },
+  "purpose": {
+    "zh": "拉伸大腿后侧并活动胯部前抬，为跑跳前热身做好准备。",
+    "en": "Warms up your hamstrings and front hip range before running or lower-body work."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "站直不弯腰，单腿伸直踢向另一侧平举的手掌。",
+        "en": "Stand tall, keep your kicking knee straight, and tap your raised opposite hand."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "支撑脚全脚掌踩稳地面不踮脚，双手向前平举到肩高。",
+        "en": "Keep your standing heel flat on the floor with both arms reaching straight ahead at shoulder height."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "踢到脚尖轻碰指尖即可，不甩腰凑高度，落稳后再换另一边。",
+        "en": "Kick only as high as your hamstrings allow with a tall chest, then step down under smooth balance."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "踢腿时弯腰驼背去够脚尖，变成折腰而不是抬腿。",
+      "en": "Rounding your back and dropping your chest to meet your toes."
+    },
+    {
+      "zh": "踢腿那侧膝盖弯曲，或支撑脚跟翘起离地。",
+      "en": "Bending the kicking knee or letting your standing heel pop off the floor."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "大腿后侧偏紧时踢低一点，量力而行不硬甩腿。",
+      "en": "Kick lower if your hamstrings feel tight and never swing forcefully into a sharp pinch."
+    }
+  ],
+  "tags": {
+    "category": "mobility",
+    "activeMuscles": [
+      "hamstrings",
+      "hip-flexors"
+    ],
+    "synergistMuscles": [
+      "quads",
+      "glutes"
+    ],
+    "equipment": [],
+    "position": "standing",
+    "difficulty": 1,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "站直抬腿前踢",
+      "en": "Kick straight leg up"
+    },
+    "peak": {
+      "zh": "脚尖轻点指尖",
+      "en": "Tap opposite fingers"
+    },
+    "end": {
+      "zh": "落回站直换边",
+      "en": "Step down tall"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 12,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "perSide": "alternate",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 1.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 2.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 11,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

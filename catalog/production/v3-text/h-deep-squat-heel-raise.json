@@ -1,0 +1,166 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-deep-squat-heel-raise",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-deep-squat-heel-raise.js"
+  ],
+  "name": {
+    "zh": "全蹲位提踵",
+    "en": "Deep Squat Heel Raise"
+  },
+  "purpose": {
+    "zh": "在蹲到底的位置专门练小腿深层和脚踝力量，让全蹲更稳。",
+    "en": "Builds lower-calf and ankle strength at the bottom of a deep squat for steadier balance."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "保持全蹲深度不变，脚跟踮到前脚掌再轻落平。",
+        "en": "Stay low in your deep squat, lift your heels onto the balls of your feet, and lower flat."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双臂向前伸平保持平衡，背打直胸挺起，不要借着起身顶胯往上蹿。",
+        "en": "Reach both arms straight ahead for balance with an upright chest so your hips stay at one height."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "膝盖顺着第二脚趾方向向前微送，大脚趾球稳稳踩实别向脚外侧歪。",
+        "en": "Track your knees over your second toes and press evenly through the balls of your big toes."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "踮起脚跟时顺势把屁股抬高，变成半蹲而不是全蹲提踵。",
+      "en": "Rising halfway out of the squat as your heels come up."
+    },
+    {
+      "zh": "脚踝晃动外翻，把重量全压到小脚趾外侧。",
+      "en": "Rolling your ankles outward onto the outer edges of your feet."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "如果足弓或跟腱发紧，踮高一点即可，脚晃得厉害可以轻扶墙面或门框。",
+      "en": "Lightly touch a wall or doorframe for balance if your ankles wobble at the bottom."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "calves"
+    ],
+    "synergistMuscles": [
+      "quads",
+      "glutes"
+    ],
+    "equipment": [],
+    "position": "standing",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "蹲底保持踮脚跟",
+      "en": "Lift heels low"
+    },
+    "peak": {
+      "zh": "前脚掌踩稳定住",
+      "en": "Hold balls of feet"
+    },
+    "end": {
+      "zh": "脚跟轻落回地",
+      "en": "Lower heels flat"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 10,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 2.0
+      },
+      {
+        "id": "back",
+        "seconds": 2.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "高度保持蹲底，靠脚踝和小腿踮起来",
+        "en": "Stay low, lift only from ankles and calves",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "大脚趾球踩实，脚踝别往外歪",
+        "en": "Press through big toes, ankles steady",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

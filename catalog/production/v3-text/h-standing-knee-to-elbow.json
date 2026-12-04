@@ -1,0 +1,168 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-standing-knee-to-elbow",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-standing-knee-to-elbow.js"
+  ],
+  "name": {
+    "zh": "站姿对侧提膝碰肘",
+    "en": "Standing Cross-Body Knee to Elbow"
+  },
+  "purpose": {
+    "zh": "练腹斜肌和单腿站稳，原地就能让身体前后左右热起来。",
+    "en": "Trains your side abs and single-leg balance while getting your whole body warmed up standing."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "一条腿抬膝到腰高，转动胸口让另一侧手肘斜碰膝盖。",
+        "en": "Lift one knee to waist height and turn your upper chest so your opposite elbow meets it."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双手指尖轻搭在耳朵两侧，手肘向两边打开不要掰脖子。",
+        "en": "Rest fingertips lightly beside your ears with elbows wide, never pulling your head forward."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "膝肘轻碰后落稳踩实，再换另一条腿抬起扭转。",
+        "en": "Tap elbow and knee lightly without hunching, then step back squarely before alternating."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "用双手勾住后脑勺硬拽低头去凑膝盖。",
+      "en": "Clamping your hands behind your head and yanking your neck down."
+    },
+    {
+      "zh": "弯腰驼背，抬膝不到腰高就开始猛甩手肘。",
+      "en": "Hunching down low instead of lifting the knee up to meet your rotating ribcage."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "站不稳时动作做慢一点，把支撑脚大脚趾和小脚趾球都压实。",
+      "en": "Press your standing foot firmly down and slow the rhythm if balance wobbles."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "obliques",
+      "abs"
+    ],
+    "synergistMuscles": [
+      "hip-flexors",
+      "quads"
+    ],
+    "equipment": [],
+    "position": "standing",
+    "difficulty": 1,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "提膝斜转胸口",
+      "en": "Lift knee and twist"
+    },
+    "peak": {
+      "zh": "肘膝斜向轻碰",
+      "en": "Tap elbow to knee"
+    },
+    "end": {
+      "zh": "落脚站直换边",
+      "en": "Step down tall"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 12,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "perSide": "alternate",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 0.5
+      },
+      {
+        "id": "back",
+        "seconds": 1.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 3.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 4,
+        "role": "form",
+        "zh": "转胸口别拉脖子",
+        "en": "Twist through your chest",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 8,
+        "role": "halfway",
+        "zh": "抬膝到腰上身直",
+        "en": "Lift knee to waist",
+        "from": [
+          "cue1",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 11,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "brief": "健身动作补全 · 第四批（antigravity/fitness-b4，开哥 2026-12-04 同意，预览拼图交付）",
+  "actions": [
+    {
+      "id": "h-toy-soldier-kick",
+      "nameZh": "原地直腿前踢点手",
+      "nameEn": "Toy Soldier Kick",
+      "item": "原地直腿前踢点手（节奏 1-0-1，对侧手前平举，支撑脚不离地）",
+      "plans": "站立，对侧手前平举；一腿直膝向前上踢，脚尖点手，控制放回，换腿换手，节奏 1-0-1，原地不走，支撑脚不离地。正侧机位。",
+      "spec": "drill-anim/specs/h-toy-soldier-kick.js",
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": false,
+      "camera": {
+        "dir": [1, 0.14, 0.12],
+        "fit": ["head", "leftToe", "rightToe", "leftPalm", "rightPalm", "pelvis", "leftKnee", "rightKnee"],
+        "pad": 0.14, "k": 1.0, "at": 1.35
+      },
+      "checks": {
+        "pins": [
+          { "bone": "leftFoot", "hub": "leftToe", "when": [[0, 2.8]] },
+          { "bone": "rightFoot", "hub": "rightToe", "when": [[3.0, 5.8]] }
+        ],
+        "allowContact": []
+      },
+      "gap": "handL:footR:auto,handR:footL:auto",
+      "sheetFrames": [6, 40, 81, 130],
+      "sheetLabels": ["stand", "kickR_peak", "stand2", "kickL_peak"],
+      "sheetViews": "cam:1,0.14,0.12;front:0.05,0.15,1;top:0,1,0.001:-1,0,0;q34:0.75,0.25,0.75",
+      "deps": [
+        "drill-anim/specs/_fb4a-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/flare2-r3.mjs",
+        "drill-anim/lib/flare2-r2.mjs",
+        "tools/fitness-b4-anti/v5/v5r2-ext.js"
+      ]
+    },
+    {
+      "id": "h-shin-box-get-up",
+      "nameZh": "90/90 起身到跪立",
+      "nameEn": "Shin-Box Get-Up",
+      "item": "90/90 坐姿起身到高跪立（节奏 2-1-2，单侧，小腿膝贴垫不穿）",
+      "plans": "90/90 坐、躯干直、手离地；膝与小腿压垫，夹臀顶髋升到高跪立（髋全伸），控制坐回，节奏 2-1-2，单侧。正前 30° 机位，小腿膝贴垫不穿。",
+      "spec": "drill-anim/specs/h-shin-box-get-up.js",
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": true,
+      "camera": {
+        "dir": [0.55, 0.32, 1],
+        "fit": ["head", "leftToe", "rightToe", "leftKnee", "rightKnee", "pelvis", "leftElbow", "rightElbow"],
+        "pad": 0.14, "k": 1.0, "at": 2.9
+      },
+      "checks": {
+        "pins": [
+          { "bone": "leftFoot", "hub": "leftAnkle", "when": [[0, 6]] },
+          { "bone": "rightFoot", "hub": "rightAnkle", "when": [[0, 6]] },
+          { "bone": "leftShin", "hub": "leftKnee", "when": [[0, 6]] },
+          { "bone": "rightShin", "hub": "rightKnee", "when": [[0, 6]] }
+        ],
+        "allowContact": ["thighL|shinL", "thighR|shinR"]
+      },
+      "meshClip": "shinL:thighL,shinR:thighR",
+      "sheetFrames": [6, 42, 87, 132],
+      "sheetLabels": ["sit9090", "rising", "tall_kneel", "lowering"],
+      "sheetViews": "cam:0.55,0.32,1;side:1,0.18,0;top:0,1,0.001:-1,0,0;q34:-0.65,0.38,0.8",
+      "deps": [
+        "drill-anim/specs/_fb4a-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/flare2-r3.mjs",
+        "drill-anim/lib/flare2-r2.mjs",
+        "drill-anim/lib/foot-orient.mjs",
+        "tools/fitness-b4-anti/v5/v5r2-ext.js"
+      ]
+    },
+    {
+      "id": "h-hip-hike",
+      "nameZh": "单腿站凳提髋",
+      "nameEn": "Single-Leg Stool Hip Hike",
+      "item": "单腿站凳边提髋（悬空腿下沉→提回水平略高停 1s，节奏 2-1-2，单手扶墙）",
+      "plans": "单脚站凳边、另腿悬空凳外、单手轻扶墙；支撑膝伸直，悬空侧骨盆下沉→提回水平略高，停 1s，节奏 2-1-2。正前机位，脚与凳面贴合。",
+      "spec": "drill-anim/specs/h-hip-hike.js",
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": false,
+      "camera": {
+        "dir": [0, 0.14, 1],
+        "fit": ["head", "leftToe", "rightToe", "leftPalm", "rightPalm", "pelvis", "leftKnee", "rightKnee"],
+        "pad": 0.14, "k": 1.0, "at": 2.9
+      },
+      "checks": {
+        "pins": [{ "bone": "leftFoot", "hub": "leftToe", "when": [[0, 6]] }],
+        "allowContact": []
+      },
+      "sheetFrames": [6, 42, 87, 132],
+      "sheetLabels": ["drop_low", "hiking", "hike_peak", "lowering"],
+      "sheetViews": "cam:0,0.14,1;side:-1,0.16,0.08;top:0,1,0.001:-1,0,0;q34:-0.6,0.25,0.8",
+      "deps": [
+        "drill-anim/specs/_fb4a-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/flare2-r3.mjs",
+        "drill-anim/lib/flare2-r2.mjs",
+        "tools/fitness-b4-anti/v5/v5r2-ext.js"
+      ]
+    },
+    {
+      "id": "h-db-floor-pullover",
+      "nameZh": "仰卧屈膝哑铃上拉",
+      "nameEn": "Dumbbell Floor Pullover",
+      "item": "仰卧屈膝双手捧单哑铃弧线下放至头后近地再拉回（节奏 3-1-2，腰不拱）",
+      "plans": "仰卧屈膝，双手捧一只哑铃在胸上方肘微屈；臂角不变弧线下放到头后上臂近地，停，拉回，节奏 3-1-2，腰不拱。正侧机位，捧铃手型贴合（捧铃不着地）。",
+      "spec": "drill-anim/specs/h-db-floor-pullover.js",
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": true,
+      "camera": {
+        "dir": [0, 0.18, 1],
+        "fit": ["head", "leftToe", "rightToe", "pelvis", "leftPalm", "rightPalm", "leftElbow", "rightElbow", "leftKnee", "rightKnee"],
+        "pad": 0.14, "k": 1.0, "at": 4.0
+      },
+      "checks": {
+        "pins": [
+          { "bone": "leftFoot", "hub": "leftToe", "when": [[0, 7]] },
+          { "bone": "rightFoot", "hub": "rightToe", "when": [[0, 7]] }
+        ],
+        "allowContact": ["thighL|shinL", "thighR|shinR"]
+      },
+      "gap": "handL:handR:auto",
+      "sheetFrames": [6, 60, 120, 165],
+      "sheetLabels": ["top_chest", "lowering", "overhead_hold", "pulling"],
+      "sheetViews": "cam:0,0.18,1;front:1,0.35,0;top:0,1,0.001:-1,0,0;q34:-0.65,0.42,0.8",
+      "deps": [
+        "drill-anim/specs/_fb4a-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/flare2-r3.mjs",
+        "drill-anim/lib/flare2-r2.mjs",
+        "tools/fitness-b4-anti/v5/v5r2-ext.js"
+      ]
+    },
+    {
+      "id": "h-standing-knee-to-elbow",
+      "nameZh": "站姿对侧提膝碰肘",
+      "nameEn": "Standing Cross-Body Knee to Elbow",
+      "item": "双手指尖放耳侧，右腿支撑左膝抬至髋高，胸廓左转右肘斜碰左膝停0.5s后换侧（2-1-1）",
+      "plans": "双手指尖放耳侧肘外展；右腿支撑左膝抬至髋高，胸廓左转右肘斜碰左膝，停 0.5s，落回换侧，节奏 2-1-1。正前偏 30° 机位，肘膝轻触不穿，头随胸转。",
+      "spec": "drill-anim/specs/h-standing-knee-to-elbow.js",
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": false,
+      "camera": {
+        "dir": [0.5, 0.18, 1],
+        "fit": ["head", "leftToe", "rightToe", "leftElbow", "rightElbow", "leftKnee", "rightKnee", "pelvis"],
+        "pad": 0.14, "k": 1.0, "at": 2.4
+      },
+      "checks": {
+        "pins": [
+          { "bone": "rightFoot", "hub": "rightToe", "when": [[0, 4.2]] },
+          { "bone": "leftFoot", "hub": "leftToe", "when": [[4.5, 8.7]] }
+        ],
+        "allowContact": []
+      },
+      "gap": "forearmR:thighL:auto,forearmL:thighR:auto",
+      "meshClip": "forearmR:thighL,forearmL:thighR",
+      "sheetFrames": [6, 72, 138, 207],
+      "sheetLabels": ["stand", "touch_R2L", "stand2", "touch_L2R"],
+      "sheetViews": "cam:0.5,0.18,1;side:1,0.15,0;top:0,1,0.001:-1,0,0;q34:-0.65,0.22,0.8",
+      "deps": [
+        "drill-anim/specs/_fb4a-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/flare2-r3.mjs",
+        "drill-anim/lib/flare2-r2.mjs",
+        "tools/fitness-b4-anti/v5/v5r2-ext.js"
+      ]
+    },
+    {
+      "id": "h-gate-pose",
+      "nameZh": "跪姿门闩式侧伸",
+      "nameEn": "Kneeling Gate Pose Side Stretch",
+      "item": "高跪立右腿侧伸直，双臂侧平举后右侧屈左手过头伸向右停3s回正（3-3-2，胸不前扣）",
+      "plans": "高跪立右腿向右伸直脚掌着地；双臂侧平举→躯干右侧屈右手沿右腿下滑→左臂过头伸向右，停 3s，回正，节奏 3-3-2。正前机位，胸不前扣。",
+      "spec": "drill-anim/specs/h-gate-pose.js",
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": true,
+      "camera": {
+        "dir": [0, 0.18, 1],
+        "fit": ["head", "leftToe", "rightToe", "leftKnee", "rightKnee", "leftPalm", "rightPalm", "pelvis"],
+        "pad": 0.14, "k": 1.0, "at": 5.0
+      },
+      "checks": {
+        "pins": [
+          { "bone": "leftFoot", "hub": "leftAnkle", "when": [[0, 9]] },
+          { "bone": "rightFoot", "hub": "rightToe", "when": [[0, 9]] },
+          { "bone": "leftShin", "hub": "leftKnee", "when": [[0, 9]] }
+        ],
+        "allowContact": ["thighL|shinL"]
+      },
+      "gap": "handR:shinR:auto",
+      "sheetFrames": [6, 60, 150, 225],
+      "sheetLabels": ["T_arms", "bending", "hold_3s", "return"],
+      "sheetViews": "cam:0,0.18,1;side:1,0.18,0;top:0,1,0.001:-1,0,0;q34:-0.6,0.28,0.8",
+      "deps": [
+        "drill-anim/specs/_fb4a-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/flare2-r3.mjs",
+        "drill-anim/lib/flare2-r2.mjs",
+        "drill-anim/lib/foot-orient.mjs",
+        "tools/fitness-b4-anti/v5/v5r2-ext.js"
+      ]
+    },
+    {
+      "id": "h-duck-walk",
+      "nameZh": "深蹲鸭子步",
+      "nameEn": "Duck Walk",
+      "item": "全蹲前伸臂向前迈4小步后原路退回4小步（每步1s，髋高度不变，迈步脚不拖地）",
+      "plans": "全蹲脚跟着地、胸挺、双臂前伸；重心移左→右脚小步前迈落平→换左，前 4 步后原路退 4 步，每步 1s。正侧机位，髋高度不变，迈步脚不拖地。",
+      "spec": "drill-anim/specs/h-duck-walk.js",
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": false,
+      "camera": {
+        "dir": [1, 0.16, 0.14],
+        "fit": ["head", "leftToe", "rightToe", "pelvis", "leftKnee", "rightKnee", "leftPalm", "rightPalm"],
+        "pad": 0.14, "k": 1.0, "at": 2.5
+      },
+      "checks": {
+        "pins": [],
+        "allowContact": ["thighL|shinL", "thighR|shinR", "thighL|torso", "thighR|torso"]
+      },
+      "sheetFrames": [15, 45, 105, 165],
+      "sheetLabels": ["stepR_fwd", "stepL_fwd", "stepR2_fwd", "stepR_back"],
+      "sheetViews": "cam:1,0.16,0.14;front:0.05,0.16,1;top:0,1,0.001:-1,0,0;q34:0.7,0.25,0.75",
+      "deps": [
+        "drill-anim/specs/_fb4a-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/flare2-r3.mjs",
+        "drill-anim/lib/flare2-r2.mjs",
+        "tools/fitness-b4-anti/v5/v5r2-ext.js"
+      ]
+    },
+    {
+      "id": "h-shoulder-cars",
+      "nameZh": "站姿肩关节控制画圈",
+      "nameEn": "Standing Shoulder CARs",
+      "item": "左手叉腰右直臂前举过头后掌心外翻向后画大圈，再反向一圈（每圈8s，躯干不转）",
+      "plans": "右臂垂体侧、左手叉腰；直臂前举过头→掌心外翻→向后画大圈经体后下落，再反向一圈，一圈 8s。正侧机位，掌心翻转清楚，躯干不转。",
+      "spec": "drill-anim/specs/h-shoulder-cars.js",
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": false,
+      "camera": {
+        "dir": [-1, 0.16, 0.25],
+        "fit": ["head", "leftToe", "rightToe", "leftPalm", "rightPalm", "pelvis", "leftShoulder", "rightShoulder"],
+        "pad": 0.14, "k": 1.0, "at": 3.8
+      },
+      "checks": {
+        "pins": [
+          { "bone": "leftFoot", "hub": "leftToe", "when": [[0, 16]] },
+          { "bone": "rightFoot", "hub": "rightToe", "when": [[0, 16]] }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [6, 72, 120, 180],
+      "sheetLabels": ["side_start", "front_up", "top_flip", "back_down"],
+      "sheetViews": "cam:-1,0.16,0.25;front:0.05,0.16,1;top:0,1,0.001:-1,0,0;q34:-0.7,0.25,-0.7",
+      "deps": [
+        "drill-anim/specs/_fb4a-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/flare2-r3.mjs",
+        "drill-anim/lib/flare2-r2.mjs",
+        "tools/fitness-b4-anti/v5/v5r2-ext.js"
+      ]
+    },
+    {
+      "id": "h-deep-squat-heel-raise",
+      "nameZh": "全蹲位提踵",
+      "nameEn": "Deep Squat Heel Raise",
+      "item": "全蹲双臂前伸保持蹲深踮起脚跟至前脚掌停2s慢放（2-2-2，髋不起伏，与屈膝提踵已区隔）",
+      "plans": "全蹲双臂前伸；保持蹲深脚跟抬到前脚掌，停 2s，慢放，节奏 2-2-2。正侧低机位，髋不起伏。已对比 main 的 h-bent-knee-calf-raise（40°屈膝 vs 全蹲深，不同款）。",
+      "spec": "drill-anim/specs/h-deep-squat-heel-raise.js",
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": false,
+      "camera": {
+        "dir": [1, 0.08, 0.12],
+        "fit": ["head", "leftToe", "rightToe", "pelvis", "leftKnee", "rightKnee", "leftPalm", "rightPalm"],
+        "pad": 0.14, "k": 1.0, "at": 3.4
+      },
+      "checks": {
+        "pins": [
+          { "bone": "leftFoot", "hub": "leftToe", "when": [[0, 7]] },
+          { "bone": "rightFoot", "hub": "rightToe", "when": [[0, 7]] }
+        ],
+        "allowContact": ["thighL|shinL", "thighR|shinR", "thighL|torso", "thighR|torso"]
+      },
+      "sheetFrames": [6, 42, 102, 162],
+      "sheetLabels": ["squat_flat", "raising", "heel_up_2s", "lowering"],
+      "sheetViews": "cam:1,0.08,0.12;front:0.05,0.12,1;top:0,1,0.001:-1,0,0;q34:0.7,0.22,0.7",
+      "deps": [
+        "drill-anim/specs/_fb4a-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/flare2-r3.mjs",
+        "drill-anim/lib/flare2-r2.mjs",
+        "tools/fitness-b4-anti/v5/v5r2-ext.js"
+      ]
+    }
+  ]
+}
