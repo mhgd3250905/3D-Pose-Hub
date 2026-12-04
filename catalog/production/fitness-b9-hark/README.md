@@ -2,7 +2,7 @@
 
 基线 `origin/main` `9f22b132`。V5 健身身体（`coach-v3r3-wristfix.glb` + toon，配方 model `training-human-v3-armfix@0.1.0-r2`；`coach-v3r3-wristfix` 只是外观），未改 pinnedSources、共享模型和默认值、`drill-anim/page/props.js`、index / ai-tags / candidates。只出沙箱预览，**未渲染 mp4、未经用户看样**；所有条目 `reviewed:false`、`releaseEligible:false`。
 
-mhgd 2026-12-04 清单 7 个，限时约 60 分钟：**2 个自检过（进渲染卡），3 个两轮修改后未过、跳过**（文件保留在分支上，不进渲染卡），**1 个检查页崩溃、未出预览**（毛巾滑行后撤弓步，spec / recipe 在分支上），**1 个到时未开始**（仰卧套脚弹力带交替提膝，无文件）。
+mhgd 2026-12-04 清单 7 个，限时约 60 分钟：**2 个自检过（进渲染卡；晚间补做的仰卧套脚弹力带交替提膝也自检过，渲染卡共 3 个），3 个两轮修改后未过、跳过**（文件保留在分支上，不进渲染卡），**1 个检查页崩溃、未出预览**（毛巾滑行后撤弓步，spec / recipe 在分支上），**1 个到时未开始**（仰卧套脚弹力带交替提膝；2026-12-04 晚补做，见下）。
 
 工具照 b8：`tools/fitness-b9-hark/`（check / sheet / gen-recipes / preview / v5 扩展）从 `qua/fitness-b8-hark` 复制，只改目录名；`drill-anim/specs/_fb3h-body.mjs`（b3-hark 起的纯数学作图辅助，main 上没有）原样复制。
 
@@ -17,7 +17,7 @@ mhgd 2026-12-04 清单 7 个，限时约 60 分钟：**2 个自检过（进渲�
 | `t-roll-calves` | 泡沫轴滚压小腿 | 12 s（2 趟 × 6 s，360 帧） | **两轮未过，跳过** · [spec](../../../drill-anim/specs/t-roll-calves.js) · [recipe](recipes/t-roll-calves.json) · [sheet](previews/t-roll-calves-sheet.png) |
 | `h-db-bent-over-y-raise` | 俯身哑铃 Y 举 | 10 s（2 次 × 5 s，300 帧） | **两轮未过，跳过** · [spec](../../../drill-anim/specs/h-db-bent-over-y-raise.js) · [recipe](recipes/h-db-bent-over-y-raise.json) · [sheet](previews/h-db-bent-over-y-raise-sheet.png) |
 | `h-block-deficit-pushup` | 瑜伽砖深幅俯卧撑 | 8 s（2 次 × 4 s，240 帧） | **自检过**（V5 肘部比按推类 0.813 标准） · [spec](../../../drill-anim/specs/h-block-deficit-pushup.js) · [recipe](recipes/h-block-deficit-pushup.json) · [text](../v3-text/h-block-deficit-pushup.json) · [sheet](previews/h-block-deficit-pushup-sheet.png) |
-| `h-supine-band-march` | 仰卧套脚弹力带交替提膝 | — | **未开始**（到时） |
+| `h-supine-band-march` | 仰卧套脚弹力带交替提膝 | 8 s（右、左各 1 次，240 帧） | **自检过**（补做） · [spec](../../../drill-anim/specs/h-supine-band-march.js) · [recipe](recipes/h-supine-band-march.json) · [text](../v3-text/h-supine-band-march.json) · [sheet](previews/h-supine-band-march-sheet.png) |
 | `h-towel-slider-reverse-lunge` | 毛巾滑行后撤弓步 | 8 s（右侧 2 次，240 帧） | **检查页崩溃，未测到读数，跳过** · [spec](../../../drill-anim/specs/h-towel-slider-reverse-lunge.js) · [recipe](recipes/h-towel-slider-reverse-lunge.json) |
 
 跳过的 3 个只有 spec / recipe / 拼图，毛巾滑行后撤弓步只有 spec / recipe，都没写文案。
@@ -26,6 +26,7 @@ mhgd 2026-12-04 清单 7 个，限时约 60 分钟：**2 个自检过（进渲�
 
 - **单手哑铃站姿侧屈**（闭式，无求解器）：身体照 b8 `h-db-farmer-walk`，双脚不动、骨盆固定；胸（连头）在腰部绕世界 Z 侧屈 20°（本 rig 里 +Z 滚转是往身体右侧＝持铃侧倒，BEND = +20；第 4 轮更正）。右臂在世界里垂直下垂（在胸坐标里反转侧屈角），哑铃沿右大腿外侧下滑；左臂随躯干贴在左侧。右手 v5.grip + spec 哑铃（同农夫行走）；左手空手。每次 5 s：0.5 s 静止、0.5–2.0 s 侧屈、停 0.4 s、2.4–4.3 s 回正、0.7 s 静止。
 - **瑜伽砖深幅俯卧撑**（求解器，同 main `h-standard-pushup`）：`_floor-pushup-r1.mjs` 的复制，手改成 `fingertips` 手放在两块平放瑜伽砖顶面（10.2 cm，同 `t-tuck-lsit-hold`），骨盆初值和肘极点抬高砖高，底部 shoulderCenter −0.11（地面版 −0.055）、底部肘 72°（地面版 78°）；另加 hub `elbowTwist`（顶部 0、底部 ∓88°，随下放线性），抵消 V5 前臂拧转（87.6° → ≤ 4.2°）。胸口底部仍在砖面上方约 12 cm：比地面版相对手更深，但没有低于手的高度。
+- **仰卧套脚弹力带交替提膝**（闭式，无求解器）：身体照 main `h-supine-cross-knee-press`（`_home-armfix-r1` build，仰卧），选**脚踩地起始**（比 90/90 起始稳：脚跟、骶骨、肩、头都在地上）。右手 `fingertips` 掌心贴地镜像到左手；该动作的右膝提起轨迹（脚往髋收 16.7 cm、抬 51.3 cm、pitch −9°，膝约 90/90）两腿轮流用：每次 4 s，0.3 s 静止、1.2 s 提膝、停 0.6 s、1.2 s 放回、0.7 s 静止，先右后左。迷你弹力带用仓库已有的 `band` 道具（`drill-anim/page/props.js`，同 glute-max-B 套脚踝的环形带）：两根 band 在两只脚骨足弓处相连（`required: true`），提膝时从提起的脚拉到踩地的脚；沙箱预览里画出来了。
 - **扶砖金字塔式前屈**：前后分腿（脚 z ±0.45 m），髋前倾 95–99°（略过水平）、背平、头随躯干；骨盆按两腿伸直解出；双手 `fingertips` 放在竖放瑜伽砖（22.9 cm）顶面，砖位跟着肩算；静止 8 s。
 - **泡沫轴滚压小腿**：照 main `t-roll-hamstrings`（双手后撑、求解 px/py/h0、低头 40°），腿的摆放改成小腿后侧压在泡沫轴顶上（小腿深度表按第 1 轮读数拟合），滚压范围膝下 0.50 m → 踝上 0.72 m（离髋关节）。
 - **俯身哑铃 Y 举**：俯身身体照 b8 `h-db-bent-over-row`（复制 hinge，那个文件不在 main），直臂从下垂球面插值到 Y 字（离脊柱线 35°），掌心相对（顶端拇指朝上）；哑铃照农夫行走。
@@ -34,6 +35,8 @@ mhgd 2026-12-04 清单 7 个，限时约 60 分钟：**2 个自检过（进渲�
 
 - **h-db-side-bend**（第 3 轮 = 第 2 次修改后过，52 帧）：求解告警 0；位置误差 0；双脚钉点漂移 0（hub 也 0）；脚 0 mm 贴地；膝 174°；肘 175°；哑铃握持：握把入手 0.2 mm、片–手 9.5 mm、离身体 ≥ 69.4 mm；左前臂–左大腿 0.7 mm（贴着，不穿）；**V5 肘部比最低 0.852**（hub 0.996），V5 肘扭转 ≤ 12.4°。第 1 轮往空手一侧倒（符号反了）；第 2 轮哑铃和右前臂插进右大腿前侧 15 mm、V5 0.849。**第 4 轮（渲染 1 号机发现）**：第 2–3 轮其实是往空手侧倒，第 1 轮的判断错了；BEND 改回 +20、去掉随侧屈外展（ABD_B 0）。复检：告警 0、脚 0 mm、钉点漂移 0、握把入手 0.2 mm、片–手 9.5 mm、离身体 ≥69.4 mm、V5 0.852 / hub 0.997，末帧=首帧。
 - **h-block-deficit-pushup**（第 2 轮 = 第 1 次修改后过，43 帧）：求解告警 0；位置误差 0；双手钉点漂移 0（hub 也 0）；掌底离砖顶 0.7 / 1.6 mm；脚尖 −0.1 mm；膝 178.6°；肘 72–178°；**V5 肘部比最低 0.822**（下放中段、肘约 120°；底部 0.868 / 0.873；hub 0.959），按推类 0.813 标准过；V5 肘扭转 ≤ 4.2°（第 1 轮 87.6°、V5 0.75），补偿后拧转转到了腕部：V5 handTwist 最大 71°（看样重点看前臂/手腕有无糖纸拧）。颈部同 main 标准俯卧撑。
+
+- **h-supine-band-march**（第 2 轮 = 第 1 次修改后过，43 帧）：求解告警 0；位置误差 0；双手钉点、踩地脚钉点漂移 0（hub 也 0）；踩地脚 0 mm；掌底 1.9 / 2.8 mm；躯干（骶骨/背）−4.8 mm、头 4.1 mm（颈中立，头–颈连线与地面约 4°）；肘 177.7°；**V5 肘部比最低 0.851**（hub 0.997），V5 肘扭转 ≤ 1.5°（handTwist 77°）；末帧=首帧（关节差 0 mm）。上臂离地约 23–26 mm（直臂从肩斜到手，前臂 7 mm）。第 1 轮：手在 x 0.04 肘只有 140°、V5 0.814，脚 6 mm、头 9.9 mm 离地；第 2 轮手往脚侧移（HX 0.07）、upperArmTwist 60→23、脚 floor 0、胸滚转 1.8°。V5 肘部比 0.851 离 0.85 线很近，看样重点看肘内侧。
 
 ## 跳过（两轮修改后仍未过）
 
