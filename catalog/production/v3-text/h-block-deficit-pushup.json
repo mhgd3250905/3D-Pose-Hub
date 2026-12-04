@@ -1,0 +1,139 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-block-deficit-pushup",
+ "reviewStatus": "draft-ai-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-block-deficit-pushup.js"
+ ],
+ "name": {
+  "zh": "瑜伽砖深幅俯卧撑",
+  "en": "Deficit Push-Up on Yoga Blocks"
+ },
+ "purpose": {
+  "zh": "双手撑在两块瑜伽砖上做俯卧撑，比地面俯卧撑下得更深，练胸、肩前侧和手臂后侧",
+  "en": "Push up with each hand on a yoga block to lower further than a floor push-up, training the chest, front shoulders and triceps."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "双手各撑一块瑜伽砖，身体成一条直线",
+    "en": "Hands on two yoga blocks, body in one straight line"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "瑜伽砖平放，双手略宽于肩",
+    "en": "Lay the blocks flat and set your hands a little wider than your shoulders"
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "屈肘慢慢下放，手肘与身体约成 45°",
+    "en": "Bend your elbows to lower slowly, elbows about 45 degrees from your body"
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "胸口下到比平时更低的位置，停一下",
+    "en": "Lower your chest further than usual and pause"
+   }
+  },
+  {
+   "id": "cue5",
+   "primary": false,
+   "text": {
+    "zh": "手掌推砖，把身体推回手臂伸直",
+    "en": "Press the blocks away to push back up to straight arms"
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "塌腰或臀部翘起",
+   "en": "Letting the hips sag or pike up"
+  },
+  {
+   "zh": "抬头或低头",
+   "en": "Lifting or dropping the head"
+  },
+  {
+   "zh": "手肘向两侧大幅张开",
+   "en": "Flaring the elbows wide"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "把瑜伽砖放稳再撑。先用地面俯卧撑的幅度，肩膀不舒服就减小深度或换回地面俯卧撑。",
+   "en": "Set the blocks so they cannot slide before you press. Start with your floor push-up depth, and make it shallower or go back to floor push-ups if your shoulders feel uncomfortable."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "chest",
+   "triceps",
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "core",
+   "serratus"
+  ],
+  "equipment": [
+   "yoga-block"
+  ],
+  "position": "prone",
+  "difficulty": 3
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "撑直",
+   "en": "Arms straight"
+  },
+  "peak": {
+   "zh": "下到最深",
+   "en": "Lowest point"
+  },
+  "end": {
+   "zh": "推起",
+   "en": "Push up"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.55
+   },
+   {
+    "id": "hold",
+    "seconds": 0.2
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   },
+   {
+    "id": "rest",
+    "seconds": 1.05
+   }
+  ],
+  "source": "spec h-block-deficit-pushup (_floor-pushup-r1 timing: 4 s per rep, down 1.55 s, hold 0.2 s, press 1.2 s, still 0.525 s at each end)"
+ }
+}

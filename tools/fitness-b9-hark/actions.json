@@ -356,6 +356,92 @@
       "sheetViews": "cam:-0.95,0.15,0.3;front:0,0.2,1;side:-1,0.1,0.02;back:0.4,0.4,-1",
       "related": "h-close-stance-forward-fold-native",
       "status": "skipped-two-rounds"
+    },
+    {
+      "hands": {
+        "left": "support",
+        "right": "support"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.2,
+      "gap": "",
+      "pen": "",
+      "deps": [],
+      "id": "h-block-deficit-pushup",
+      "nameZh": "瑜伽砖深幅俯卧撑",
+      "nameEn": "Deficit Push-Up on Yoga Blocks",
+      "item": "瑜伽砖深幅俯卧撑（双手各撑一块平放的瑜伽砖）",
+      "plans": "俯卧撑起始：双手各撑在一块平放的瑜伽砖（高 10 cm）上，手掌平放，与肩同宽略宽，身体从头到脚跟一条直线，头颈中立；屈肘下放，比地面俯卧撑下得更深（底部肘 72°、肩线比地面版多降 5.5 cm；胸口仍在砖面上方约 12 cm），肘与身体约 30–45°，再推起到手臂伸直；8 s 两次，首尾帧相同；做法照 main h-standard-pushup（_floor-pushup-r1），手改成砖面上的 fingertips 手",
+      "spec": "drill-anim/specs/h-block-deficit-pushup.js",
+      "camera": {
+        "dir": [
+          -0.56,
+          0.34,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftShoulder",
+          "rightShoulder"
+        ],
+        "pad": 0.12,
+        "k": 1.0,
+        "at": 2.0
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "block-L"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "block-R"
+          }
+        ],
+        "allowContact": [
+          "upperArmR|torso",
+          "upperArmL|torso",
+          "forearmR|torso",
+          "forearmL|torso"
+        ]
+      },
+      "sheetFrames": [
+        0,
+        40,
+        62,
+        239
+      ],
+      "sheetLabels": [
+        "top: arms straight, hands on blocks",
+        "lowering",
+        "bottom: elbows 72 deg, deeper than the floor push-up",
+        "last frame = first frame"
+      ],
+      "sheetViews": "cam:-0.56,0.34,1;front:-1,0.25,0.02;side:0,0.15,1;back:1,0.5,0.3",
+      "related": "h-standard-pushup",
+      "status": "sandbox-passing"
     }
   ]
 }
