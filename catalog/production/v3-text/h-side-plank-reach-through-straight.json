@@ -1,0 +1,134 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-side-plank-reach-through-straight",
+ "reviewStatus": "ai-draft-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-side-plank-reach-through-straight.js"
+ ],
+ "name": {
+  "zh": "侧桥穿手转体（直臂）",
+  "en": "Straight-Arm Side Plank Reach-Through"
+ },
+ "purpose": {
+  "zh": "练腰两侧和肩膀，转身的时候身体也撑得住",
+  "en": "Works the sides of your waist and your shoulders, holding the plank while you twist."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "直臂侧桥，手掌在肩膀正下方，手肘伸直，上面的手伸向天花板",
+    "en": "Straight-arm side plank, hand right under your shoulder, elbow straight, top hand up to the ceiling"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "胸口转向地面，上面的手从胸口下面穿过去，伸向身后",
+    "en": "Turn your chest to the floor and thread the top hand under your chest toward the back"
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "停一下，再把手转回来指向天花板",
+    "en": "Pause, then bring the hand back up to the ceiling"
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "屁股一直抬着，做完一边换另一边",
+    "en": "Keep your hips up the whole time. Finish one side, then switch"
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "屁股往下掉",
+   "en": "Letting your hips sag"
+  },
+  {
+   "zh": "撑地的手没在肩膀下面",
+   "en": "Support hand not under your shoulder"
+  },
+  {
+   "zh": "做得太快甩手",
+   "en": "Swinging the arm fast"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "撑不住就把下面的膝盖跪在垫子上做。如果肩膀或手腕出现疼痛，停下。",
+   "en": "If it's too hard, put your bottom knee down. Stop if you feel pain in your shoulder or wrist."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "obliques",
+   "core"
+  ],
+  "synergistMuscles": [
+   "deltoids",
+   "abs",
+   "glutes"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "side-lying",
+  "difficulty": 3
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 6,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "手穿过去",
+   "en": "Reach through"
+  },
+  "peak": {
+   "zh": "停住",
+   "en": "Hold"
+  },
+  "end": {
+   "zh": "转回指天",
+   "en": "Back up"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 2.0
+   },
+   {
+    "id": "rest",
+    "seconds": 0.5
+   }
+  ],
+  "perSide": "each-side-separately",
+  "sideSwitchSeconds": 10,
+  "source": "brief tempo 2-1-2"
+ }
+}

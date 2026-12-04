@@ -1,0 +1,126 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-waiter-march",
+ "reviewStatus": "ai-draft-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-waiter-march.js"
+ ],
+ "name": {
+  "zh": "单手过头托哑铃原地踏步",
+  "en": "Single-Arm Overhead Dumbbell March"
+ },
+ "purpose": {
+  "zh": "练肩膀和腰两侧，一只手举着重量时身体保持正直",
+  "en": "Works your shoulder and the sides of your waist, keeping your body upright with weight overhead in one hand."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "一只手把哑铃举过头顶，手肘伸直，手腕在肩膀正上方",
+    "en": "Press one dumbbell overhead, elbow straight, wrist right above your shoulder"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "慢慢抬一边膝盖到屁股高，再慢慢放下，换另一边",
+    "en": "Slowly lift one knee to hip height, lower it slowly, then switch"
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "哑铃稳稳停在头顶，不晃不歪",
+    "en": "Keep the dumbbell steady overhead, no wobbling or tilting"
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "身体站直，别往一边歪",
+    "en": "Stand tall, don't lean to one side"
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "举着的手肘弯了",
+   "en": "Bending the overhead elbow"
+  },
+  {
+   "zh": "身体往一边歪",
+   "en": "Leaning to one side"
+  },
+  {
+   "zh": "哑铃跑到头前面或后面",
+   "en": "Letting the dumbbell drift in front of or behind your head"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "先用轻一点的哑铃。如果肩膀或腰部出现疼痛，停下。",
+   "en": "Start with a light dumbbell. Stop if you feel pain in your shoulder or back."
+  }
+ ],
+ "tags": {
+  "category": "stability",
+  "activeMuscles": [
+   "deltoids",
+   "obliques"
+  ],
+  "synergistMuscles": [
+   "core",
+   "hip-flexors",
+   "triceps"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 8,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "抬膝",
+   "en": "Lift"
+  },
+  "peak": {
+   "zh": "到位",
+   "en": "Up"
+  },
+  "end": {
+   "zh": "放下",
+   "en": "Down"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "back",
+    "seconds": 2.0
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "brief tempo 2-0-2"
+ }
+}

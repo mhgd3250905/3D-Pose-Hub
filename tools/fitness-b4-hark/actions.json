@@ -1,0 +1,172 @@
+{
+  "format": "pose-hub-action-plan@1",
+  "base": "origin/main 9f22b132",
+  "brief": "健身动作 fitness-b4（Hark 分支 qua/fitness-b4-hark，用户 2026-12-04）：只出沙箱预览拼图，mp4 交渲染机",
+  "status": "sandbox-preview",
+  "actions": [
+    {
+      "id": "h-db-waiter-march",
+      "nameZh": "单手过头托哑铃原地踏步",
+      "nameEn": "Single-Arm Overhead Dumbbell Waiter March",
+      "item": "单手过头托哑铃原地踏步（右手持铃）",
+      "plans": "站姿；右手持一只哑铃推到头顶锁肘、腕在肩正上方，中立握（掌心朝头、握把前后向），哑铃全程水平不晃；左右交替抬膝至髋高（大腿水平、小腿垂直），节奏 2-0-2；骨盆随支撑脚平移约 3 cm 不倾斜，躯干不侧倾；左手自然垂在体侧；正前偏 30° 机位（持铃侧）；哑铃沿用 main 单手握铃做法（deltoids-B-lfx2 / h-suitcase-march-lfx1：recipe 手 native + v5.grip 右手 + spec 哑铃对准握槽），哑铃片半径 40 mm",
+      "spec": "drill-anim/specs/h-db-waiter-march.js",
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "camera": {
+        "dir": [
+          -0.5,
+          0.12,
+          0.866
+        ],
+        "fit": [
+          "head",
+          "rightPalm",
+          "rightElbow",
+          "leftPalm",
+          "leftToe",
+          "rightToe",
+          "leftKnee",
+          "rightKnee",
+          "pelvis"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2
+      },
+      "cameraScale": 1.2,
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                4
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                4,
+                8
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "gap": "",
+      "meshClip": "forearmL:thighL,thighL:forearmL",
+      "sheetFrames": [
+        0,
+        30,
+        60,
+        180
+      ],
+      "sheetLabels": [
+        "both feet down",
+        "left knee rising",
+        "left knee at hip height",
+        "right knee at hip height"
+      ],
+      "sheetViews": "cam:-0.5,0.12,0.866;side:-1,0.12,0.02;front:0,0.1,1;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.17",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "related": "h-suitcase-march",
+      "pen": "forearmL:thighL,handL:thighL"
+    },
+    {
+      "id": "h-side-plank-reach-through-straight",
+      "nameZh": "侧桥穿手转体（直臂）",
+      "nameEn": "Straight-Arm Side Plank Reach-Through",
+      "item": "侧桥穿手转体（直臂版，单侧左手撑）",
+      "plans": "垫；直臂侧桥（左手掌平贴垫面在肩正下方、肘伸直、手指朝头），双腿伸直叠放、髋抬起成一线；上侧手先向上伸直指天，再转胸、上侧直臂从胸下与垫面之间穿过伸向身后（掌心朝上、手臂随胸一起转、肘不拧），停 1 s，回到指天；2-1-2，单侧；穿手阶段手臂在胸下不穿躯干、不碰撑地臂、手不进垫；撑地手贴垫；前上方斜机位看清穿手。上一版（qua/fitness-b3-hark 前臂侧桥 h-side-plank-reach-through）未过，改直臂",
+      "spec": "drill-anim/specs/h-side-plank-reach-through-straight.js",
+      "hands": {
+        "left": "support",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "camera": {
+        "dir": [
+          0.25,
+          0.3,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "rightElbow"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.8
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftHand",
+            "hub": "leftWrist",
+            "when": [
+              [
+                0,
+                11
+              ]
+            ]
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "allowContact": []
+      },
+      "gap": "handR:torso:auto,forearmR:torso:auto,handR:upperArmL:auto",
+      "meshClip": "upperArmR@0.35:torso,upperArmR@0.6:torso,forearmR:torso",
+      "sheetFrames": [
+        3,
+        36,
+        84,
+        126
+      ],
+      "sheetLabels": [
+        "arm up",
+        "sweeping down",
+        "threaded (hold)",
+        "opening"
+      ],
+      "sheetViews": "cam:0.25,0.3,1;low:0.1,0.04,1;head:1,0.2,0.12;back:-0.2,0.45,-1",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/flare2-r3.mjs",
+        "drill-anim/lib/flare2-r2.mjs"
+      ],
+      "related": "t-straight-arm-side-plank-switch",
+      "pen": "upperArmR@0.3:torso,forearmR:torso,handR:torso,upperArmR:upperArmL,forearmR:upperArmL,handR:forearmL"
+    }
+  ]
+}
