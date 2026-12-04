@@ -1,0 +1,73 @@
+{
+ "format": "pose-hub-motion-family@1",
+ "id": "fitness-b10-hark",
+ "name": {
+  "zh": "健身动作 · 第十批（Hark 分支 qua/fitness-b10-hark）",
+  "en": "Fitness Movements, Batch 10 (Hark branch qua/fitness-b10-hark)"
+ },
+ "baselinePack": "r2-v44",
+ "scenes": [
+  "home"
+ ],
+ "reviewed": false,
+ "releaseEligible": false,
+ "groups": [
+  {
+   "nameZh": "马步交替冲拳",
+   "newIds": [
+    "h-horse-stance-punch"
+   ],
+   "plannedId": "h-horse-stance-punch",
+   "existingIds": [],
+   "status": "sandbox-passing",
+   "note": "r2 (1 fix round). warnings 0, foot pins 0 (hub 0), feet 0 mm, knees 118 deg over the toes (off the toe line -22 mm), elbows 84-170 deg, V5 elbow pinch min 0.824 (push class 0.813; hub 0.961) after a hub elbowTwist table cancelled the V5 elbow roll (r1 -80..-99 deg, V5 0.678). Fists = v5r2 SHAPES.fist. No h-horse-stance base exists on main or any branch: stance built in the spec."
+  },
+  {
+   "nameZh": "哥萨克蹲合掌停留",
+   "newIds": [],
+   "plannedId": "h-cossack-prayer-hold",
+   "existingIds": [
+    "adductors-A-lfx1"
+   ],
+   "status": "not-started",
+   "note": "not started (60 min box). Base adductors-A-lfx1 is a solver spec layered on adductors-A-r2 (pelvis path / knee pole / twist bumps); the prayer hands (palm-to-palm clash) and the right elbow on the inside of the right knee need a new hand set-up and a contact target."
+  },
+  {
+   "nameZh": "毛巾过头侧屈",
+   "newIds": [
+    "h-towel-overhead-side-bend"
+   ],
+   "plannedId": "h-towel-overhead-side-bend",
+   "existingIds": [
+    "o-stand-sidebend",
+    "h-towel-pass"
+   ],
+   "status": "sandbox-passing",
+   "note": "r2 (1 fix round) + side-sign correction. warnings 0, foot pins 0 (hub 0), feet 0 mm, elbows 174 deg, towel = band between the two v5.grip channel centres (fixed in the hand bones, cannot slide), V5 elbow pinch min 0.852 (hub 0.996). r1 (elbow pits toward the midline) V5 0.842. Waist roll +Z = body RIGHT on the V5 joints (as b9 side bend r4; the brief said left)."
+  },
+  {
+   "nameZh": "坐椅后靠收腹抬膝",
+   "newIds": [
+    "h-chair-seated-knee-tuck"
+   ],
+   "plannedId": "h-chair-seated-knee-tuck",
+   "existingIds": [
+    "n-seated-knee-lift"
+   ],
+   "status": "skipped-two-rounds",
+   "note": "not on the render card. r1: hands 0.2/1.0 mm on the seat, pins 0, warnings 0, V5 0.851, but thigh skin 12.9 mm into the seat, pelvis skin 10.7 mm above it, thigh:torso 39-45 mm at the tuck. r2: thigh -5.6 mm, toes 1 mm, but hands over-reach (elbow 179.9, warnings 41/41, hands 7 mm off the seat), V5 0.844, thigh:torso 36 mm."
+  },
+  {
+   "nameZh": "俯身哑铃 Y 举（b9 接续）",
+   "newIds": [
+    "h-db-bent-over-y-raise"
+   ],
+   "plannedId": "h-db-bent-over-y-raise",
+   "existingIds": [
+    "t-prone-y-raise"
+   ],
+   "status": "skipped-two-rounds",
+   "note": "not on the render card. Taken over from qua/fitness-b9-hark (L 0.854 / R 0.844). Right arm only at the top: forearm roll ETWR 8 -> 0.844, 0 -> 0.848, -10 -> 0.843; elbow bend 2 deg + ETWR 2 -> 0.845. File left at ETWR 0."
+  }
+ ]
+}

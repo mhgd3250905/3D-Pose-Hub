@@ -5,7 +5,9 @@
 // 8 s loop = right then left, 4 s each: still 0-0.1 s, bend 0.1-1.1 s, hold 1.1-3.1 s, up 3.1-4.0 s; t = 0 = 8 s upright (loop closes).
 // Closed form on the training-human-v3-armfix rest (drill-anim/specs/_home-armfix-r1.mjs), no solver. Body as h-db-side-bend
 // (fitness-b9, branch qua/fitness-b9-hark): both feet planted, pelvis fixed, the chest (and head) rotate about world Z at the waist.
-// In this rig a + waist roll about world Z leans to the body LEFT, so the right bend is a - angle.
+// Waist roll sign: a + roll about world Z leans to the body RIGHT (checked on the V5 joints: -20 put the head 156 mm to +X = body
+// left), as b9 h-db-side-bend round 4 found; so the right bend (first half) is +BEND. (The b10 brief said + = left; the sandbox joint
+// readings say otherwise.)
 // Arms: rigid with the trunk (chest coordinates, constant): upper arms ABD deg out from vertical and AZ forward, forearms bent ELB deg
 // forward (elbows soft, elbow pits forward), palms forward (overhand), thumbs toward each other, so each fist's grip channel
 // (V5 hand bind +Z = thumb side) runs along the towel. Hand frame as h-db-bent-over-y-raise (fitness-b9).
@@ -22,8 +24,8 @@ const DUR = 8, SIDE = 4;
 export const CAL = { PY: 0.956, ANK_Y: 0.084, FX: 0.12, FZ: 0.035, BEND: 20, ABD: 27, AZ: 0.10, ELB: 7, PIT: 'front', CX: -0.09564, CY: -0.02992, DBZ: -0.006 };
 const D2R = Math.PI / 180;
 export const bendOf = t => { const x = ((t % SIDE) + SIDE) % SIDE; return x < 3.1 ? win(x, 0.1, 1.1) : 1 - win(x, 3.1, 4.0); };
-// right bend (first half) = - angle, left bend (second half) = + angle
-const angOf = t => { const u = ((t % DUR) + DUR) % DUR; return (u < SIDE ? -1 : 1) * CAL.BEND * bendOf(t); };
+// right bend (first half) = + angle, left bend (second half) = - angle
+const angOf = t => { const u = ((t % DUR) + DUR) % DUR; return (u < SIDE ? 1 : -1) * CAL.BEND * bendOf(t); };
 const foot = side => ({ mode: 'free', frame: 'world', ankle: r4([sg(side) * CAL.FX, CAL.ANK_Y, CAL.FZ]), rot: [],
   pole: r4([sg(side) * 0.12, CAL.PY - 0.05, 0.9]) });
 const PF = { left: [[0.98253144, 0.05483374, 0.17783482], [0.06068526, -0.99777448, -0.02762938]],
