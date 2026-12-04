@@ -1,0 +1,170 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-bowler-squat",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-bowler-squat.js"
+  ],
+  "name": {
+    "zh": "保龄球手单腿蹲",
+    "en": "Bowler Squat"
+  },
+  "purpose": {
+    "zh": "屈髋单腿下蹲并将悬空腿斜后交叉扫出，深度强化臀外侧和单腿骨盆控稳能力。",
+    "en": "Targets the standing glutes, outer hip, and pelvic control as you hinge into a single-leg squat with a diagonal rear leg sweep."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "单脚踩实微俯身下蹲，另侧腿斜后扫出悬空再回立。",
+        "en": "Squat slightly forward on one leg while sweeping the back foot behind off the floor."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "异侧手臂斜向下朝支撑小腿方向伸出，另一手顺势向后微摆保持平衡。",
+        "en": "Reach the opposite arm down near the standing shin as the same-side arm swings behind."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "后脚全程悬空轻摆不落地借力，用支撑侧臀腿力量把身体带直站稳。",
+        "en": "Keep the sweeping foot clear of the mat and drive up through the standing heel."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "后扫腿直接点在地面偷歇，或者支撑膝随着骨盆拧转向内大幅塌偏。",
+      "en": "Resting the back toes on the floor or letting your standing knee collapse inward."
+    },
+    {
+      "zh": "手为了够脚背而弯腰团背，后背没有保持挺长线条。",
+      "en": "Rounding your upper back deeply just to force the hand lower toward the shoe."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "如果单脚站立摇晃明显可减小交叉后扫幅度，先把骨盆端平踩稳。",
+      "en": "Start with a shorter rear leg sweep if single-leg balance feels shaky and hinge smoothly."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "glutes",
+      "hip-abductors"
+    ],
+    "synergistMuscles": [
+      "quadriceps",
+      "hamstrings"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "standing",
+    "difficulty": 3,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "left",
+  "phases": {
+    "start": {
+      "zh": "单脚踩稳立定身",
+      "en": "Set balanced single-leg stance"
+    },
+    "peak": {
+      "zh": "斜后扫腿俯身够",
+      "en": "Sweep leg diagonally behind"
+    },
+    "end": {
+      "zh": "推髋站直回正位",
+      "en": "Press upright cleanly"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 8,
+    "restSeconds": 45
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 3.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "悬空腿别点地借力，支撑膝盖稳朝前方",
+        "en": "Keep back foot hovered, standing knee straight ahead",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "后背拉直顺着胯往后坐，别团背往下够",
+        "en": "Hinge cleanly from hips with a long back",
+        "from": [
+          "cue1",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

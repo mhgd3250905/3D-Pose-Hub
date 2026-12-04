@@ -1,0 +1,169 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-typewriter-pushup",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-typewriter-pushup.js"
+  ],
+  "name": {
+    "zh": "打字机俯卧撑",
+    "en": "Typewriter Push-Up"
+  },
+  "purpose": {
+    "zh": "屈肘降至低位后左右水平横移切换单侧承重，高强度锻炼胸肌、三头肌与肩部稳控。",
+    "en": "Builds unilateral chest, triceps, and shoulder endurance by gliding horizontally from hand to hand at the bottom of a wide push-up."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "宽距屈肘沉到低位，水平横移过另侧再回中推起。",
+        "en": "Sink low into a wide push-up, glide side to side across hands, and press back up."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "横移时把胸口高度稳在一条水平线上滑过，另侧手肘顺势拉直撑住。",
+        "en": "Keep chest level along the glide while extending the trailing arm straight."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "双手指尖微朝外撑稳垫面，全程绷直腿和腰腹不塌下来。",
+        "en": "Turn fingers slightly outward and hold a tight plank body line through each glide."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "左右横移时先把屁股抬高躲开低位负荷，没有维持低位水平横走。",
+      "en": "Raising hips upward halfway through the side-to-side transition to reduce load."
+    },
+    {
+      "zh": "推离的那侧肩膀耸起歪向耳朵，身体出现大幅扭转。",
+      "en": "Hunching shoulders toward your ears or twisting the chest open sideways."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "觉得单臂推拉太重可缩小宽手距或垫高双手起步，肩关节紧绷就提前结束该组。",
+      "en": "Narrow hand spacing slightly or elevate hands onto a sturdy surface if shoulder load feels heavy."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "chest",
+      "triceps"
+    ],
+    "synergistMuscles": [
+      "deltoids",
+      "abs"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "plank",
+    "difficulty": 3,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "宽手距撑直起身",
+      "en": "Set wide high plank"
+    },
+    "peak": {
+      "zh": "低位左右横移压胸",
+      "en": "Glide level side to side"
+    },
+    "end": {
+      "zh": "回中推回高平板",
+      "en": "Center and press upward"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 6,
+    "restSeconds": 60
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 3.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "胸口压在低位水平滑到另边，别半路抬高偷懒",
+        "en": "Keep chest low and level across each glide",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 4,
+        "role": "halfway",
+        "zh": "肩膀下沉远离耳朵，双腿腰腹全程绷成一条线",
+        "en": "Shoulders down away from ears, plank tight",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-skater-squat",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-skater-squat.js"
+  ],
+  "name": {
+    "zh": "滑冰者单腿蹲",
+    "en": "Skater Squat"
+  },
+  "purpose": {
+    "zh": "单腿屈膝下蹲且后腿悬空不触地，集中锻炼单侧大腿前侧、臀肌和平衡能力。",
+    "en": "Strengthens the standing quad, glutes, and balance by lowering into a single-leg squat with the free leg tucked clear behind."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "单脚踩稳向后屈膝下蹲，后腿抬起保持悬空不碰垫。",
+        "en": "Squat on one leg with your free shin tucked behind off the floor."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "下蹲时双臂往前平举当平衡锤，支撑脚全脚掌紧贴地面别翘脚跟。",
+        "en": "Reach both arms straight ahead for balance while keeping the standing heel planted."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "支撑侧膝盖顺着脚尖正前方落蹲，在低处短停后再站直回正。",
+        "en": "Track standing knee over toes, pause lightly near bottom, then stand upright."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "下蹲到半途支撑膝往里塌歪，或者用后膝盖顺势砸垫借力反弹。",
+      "en": "Letting the standing knee cave inward or dropping the back knee onto the floor."
+    },
+    {
+      "zh": "下蹲过深时大幅弓腰低头，臀部反而没有向后坐开。",
+      "en": "Rounding the upper back excessively forward instead of sitting hips slightly back."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "单腿控制偏弱可先缩小下蹲深度或轻扶墙面练习，膝前发紧就及时停在舒服位置。",
+      "en": "Limit squat depth or rest one hand on a wall lightly if single-leg balance feels unsteady."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "quadriceps",
+      "glutes"
+    ],
+    "synergistMuscles": [
+      "hamstrings",
+      "abs"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "standing",
+    "difficulty": 3,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "left",
+  "phases": {
+    "start": {
+      "zh": "单脚屈膝站稳起",
+      "en": "Balance cleanly on one leg"
+    },
+    "peak": {
+      "zh": "单腿下蹲悬起后膝",
+      "en": "Squat low keeping shin clear"
+    },
+    "end": {
+      "zh": "蹬地站直回正位",
+      "en": "Drive back to tall stance"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 8,
+    "restSeconds": 45
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 3.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "撑地侧膝盖对准脚尖，别往里偏也别砸后膝",
+        "en": "Track knee over toes, keep back shin clear",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "双臂顺平抬稳，全脚掌实实压稳垫面",
+        "en": "Reach arms forward, keep whole foot grounded",
+        "from": [
+          "cue2",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

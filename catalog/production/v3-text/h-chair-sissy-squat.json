@@ -1,0 +1,168 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-chair-sissy-squat",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-chair-sissy-squat.js"
+  ],
+  "name": {
+    "zh": "扶椅西西深蹲",
+    "en": "Chair-Supported Sissy Squat"
+  },
+  "purpose": {
+    "zh": "单手扶稳椅背并踮脚向后仰落，把张力集中到大腿前侧以拉长收缩。",
+    "en": "Isolates the quadriceps under deep knee bend while leaning back in a straight line with chair support."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "手扶椅背踮起脚跟，双膝前送同时头肩髋整条直线后仰。",
+        "en": "Lift onto your toes with hand on chair, drive knees forward, and lean straight back."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "整个后仰下沉过程腰臀绷直成斜线，不要在腰部折叠成坐姿翘臀。",
+        "en": "Keep hips extended inline with ribs and thighs instead of folding forward at the waist."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "靠大腿前侧绷劲发力把身体拉直回站姿，扶椅手只轻借稳态不猛拽。",
+        "en": "Press upright smoothly through the front thighs while using the chair lightly for balance."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "下蹲时只顾着往后坐弯成普通深蹲，胯部打折使得大腿前侧失去牵拉张力。",
+      "en": "Sitting hips backward and bending at the waist instead of leaning the whole line back."
+    },
+    {
+      "zh": "单臂用力把椅子拽偏，或者脚尖外甩不稳。",
+      "en": "Yanking hard on the chair backrest or letting ankles wobble outward at the bottom."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "膝盖前侧感到明显不适就减小下沉幅度，动作平稳控制不要猛跌。",
+      "en": "Limit knee bend depth if fronts of knees feel stressed and keep movement smooth."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "quadriceps"
+    ],
+    "synergistMuscles": [
+      "calves",
+      "abs"
+    ],
+    "equipment": [
+      "chair"
+    ],
+    "position": "standing",
+    "difficulty": 3,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "扶稳椅背立直身",
+      "en": "Stand tall holding chair"
+    },
+    "peak": {
+      "zh": "踮脚送膝直线后仰",
+      "en": "Lean back straight on toes"
+    },
+    "end": {
+      "zh": "大腿发力拉直回",
+      "en": "Press smoothly back upright"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 8,
+    "restSeconds": 45
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 3.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "肩胯膝盖绷成一整条斜线，腰别往后折叠撅臀",
+        "en": "Keep shoulder, hip, and knee in one straight line",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "手只轻搭椅背扶定，靠大腿前侧绷劲站起",
+        "en": "Lightly touch chair and drive up through quads",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

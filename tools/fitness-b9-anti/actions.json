@@ -1,5 +1,5 @@
 {
-  "brief": "健身动作补全 · 第九批（antigravity/fitness-b9-anti，第 1 子批 5 项，全批 9 项）",
+  "brief": "健身动作补全 · 第九批（antigravity/fitness-b9-anti，全批 9 项）",
   "actions": [
     {
       "id": "h-supine-toe-reach-crunch",
@@ -79,6 +79,72 @@
       "sheetFrames": [0, 45, 89, 132],
       "sheetLabels": ["bear_f0", "ext_L_R", "center_f89", "ext_R_L"],
       "sheetViews": "cam:-0.25,0.38,1;side:0,0.22,1;top:0,1,0.001:-1,0,0;q34:-0.75,0.45,0.7",
+      "deps": ["drill-anim/specs/_fb4a-body.mjs", "drill-anim/specs/_home-armfix-r1.mjs", "drill-anim/lib/flare2-r3.mjs", "drill-anim/lib/flare2-r2.mjs", "tools/fitness-b9-anti/v5/v5r2-ext.js"]
+    },
+    {
+      "id": "h-skater-squat",
+      "nameZh": "滑冰者单腿蹲",
+      "nameEn": "Skater Squat",
+      "item": "单腿踩稳屈膝下蹲、后侧悬空屈膝不触地、双臂平举前伸平衡，短停后蹬起（6s）",
+      "plans": "左脚稳踩垫面、右膝弯曲抬离地面向后悬空，下蹲时双臂向前平举充当平衡锤、左膝对准脚尖方向落蹲后再站直。",
+      "spec": "drill-anim/specs/h-skater-squat.js",
+      "workingLeg": [[0, 6, "left"]],
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": true,
+      "camera": { "dir": [-0.82, 0.24, 0.65], "fit": ["head", "leftToe", "rightToe", "leftPalm", "rightPalm", "pelvis", "leftKnee", "rightKnee"], "pad": 0.16, "k": 0.9, "at": 2.5 },
+      "checks": { "pins": [{ "bone": "leftFoot", "hub": "leftToe", "when": [[0, 6]] }], "allowContact": [] },
+      "sheetFrames": [0, 42, 75, 179],
+      "sheetLabels": ["stand_f0", "squat_mid", "hold_low", "end_f179"],
+      "sheetViews": "cam:-0.82,0.24,0.65;side:1,0.18,0;top:0,1,0.001:0,0,-1;q34:0.65,0.3,0.75",
+      "deps": ["drill-anim/specs/_fb4a-body.mjs", "drill-anim/specs/_home-armfix-r1.mjs", "drill-anim/lib/flare2-r3.mjs", "drill-anim/lib/flare2-r2.mjs", "tools/fitness-b9-anti/v5/v5r2-ext.js"]
+    },
+    {
+      "id": "h-bowler-squat",
+      "nameZh": "保龄球手单腿蹲",
+      "nameEn": "Bowler Squat",
+      "item": "单脚踩稳微俯身下蹲、后腿斜后交叉扫出悬空、异侧手臂朝支撑小腿前外侧伸出平衡再站直（6s）",
+      "plans": "左脚踩稳微屈膝并俯身，右腿斜后方扫过左腿后侧悬空不触地，右手顺势朝左小腿前方低伸，左臂向后摆开后再站回正。",
+      "spec": "drill-anim/specs/h-bowler-squat.js",
+      "workingLeg": [[0, 6, "left"]],
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": true,
+      "camera": { "dir": [0.42, 0.25, 1], "fit": ["head", "leftToe", "rightToe", "leftPalm", "rightPalm", "pelvis", "leftKnee", "rightKnee"], "pad": 0.16, "k": 0.9, "at": 2.5 },
+      "checks": { "pins": [{ "bone": "leftFoot", "hub": "leftToe", "when": [[0, 6]] }], "allowContact": [] },
+      "sheetFrames": [0, 42, 75, 179],
+      "sheetLabels": ["stand_f0", "hinge_sweep", "hold_low", "end_f179"],
+      "sheetViews": "cam:0.42,0.25,1;side:1,0.18,0;top:0,1,0.001:0,0,-1;q34:-0.65,0.3,0.75",
+      "deps": ["drill-anim/specs/_fb4a-body.mjs", "drill-anim/specs/_home-armfix-r1.mjs", "drill-anim/lib/flare2-r3.mjs", "drill-anim/lib/flare2-r2.mjs", "tools/fitness-b9-anti/v5/v5r2-ext.js"]
+    },
+    {
+      "id": "h-chair-sissy-squat",
+      "nameZh": "扶椅西西深蹲",
+      "nameEn": "Chair-Supported Sissy Squat",
+      "item": "左手扶稳椅背踮起双脚跟、双膝前顶同时肩髋膝保持一条直线向后仰落再靠大腿前侧发力推直回立（6s）",
+      "plans": "左手轻扶椅背站定后踮起脚跟，双膝顺势向前推出同时上半身与大腿保持一条斜直线向后仰，停住后再发力伸直站回。",
+      "spec": "drill-anim/specs/h-chair-sissy-squat.js",
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": false,
+      "camera": { "dir": [-0.88, 0.20, 0.62], "fit": ["head", "leftToe", "rightToe", "leftPalm", "rightPalm", "pelvis", "leftKnee", "rightKnee"], "pad": 0.16, "k": 0.9, "at": 2.5 },
+      "checks": { "pins": [{ "bone": "leftHand", "hub": "leftWrist", "when": [[0, 6]] }], "allowContact": [] },
+      "sheetFrames": [0, 42, 75, 179],
+      "sheetLabels": ["stand_f0", "lean_back", "hold_sissy", "end_f179"],
+      "sheetViews": "cam:-0.88,0.20,0.62;side:1,0.18,0;top:0,1,0.001:0,0,-1;q34:0.6,0.28,0.78",
+      "deps": ["drill-anim/specs/_fb4a-body.mjs", "drill-anim/specs/_home-armfix-r1.mjs", "drill-anim/lib/flare2-r3.mjs", "drill-anim/lib/flare2-r2.mjs", "tools/fitness-b9-anti/v5/v5r2-ext.js"]
+    },
+    {
+      "id": "h-typewriter-pushup",
+      "nameZh": "打字机俯卧撑",
+      "nameEn": "Typewriter Push-Up",
+      "item": "宽手距高平板屈肘降至低位后，贴着低位水平从左手侧平移滑到右手侧再回中推起（6s）",
+      "plans": "宽手距指尖微朝外高平板起势，先对称降到低位，贴着低水平面把胸口平移滑向左侧、再整段横移滑到右侧，回中推回直臂。",
+      "spec": "drill-anim/specs/h-typewriter-pushup.js",
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": true,
+      "camera": { "dir": [-0.95, 0.72, 0.45], "fit": ["head", "leftShoulder", "rightShoulder", "leftPalm", "rightPalm", "leftElbow", "rightElbow", "pelvis", "leftKnee", "rightKnee", "leftToe", "rightToe"], "pad": 0.16, "k": 0.9, "at": 2.2 },
+      "checks": { "pins": [{ "bone": "leftHand", "hub": "leftWrist", "when": [[0, 6]] }, { "bone": "rightHand", "hub": "rightWrist", "when": [[0, 6]] }], "allowContact": [] },
+      "sheetFrames": [0, 66, 114, 179],
+      "sheetLabels": ["top_f0", "glide_L", "glide_R", "end_f179"],
+      "sheetViews": "cam:-0.95,0.72,0.45;side:0,0.22,1;top:0,1,0.001:-1,0,0;front:-1,0.28,0",
       "deps": ["drill-anim/specs/_fb4a-body.mjs", "drill-anim/specs/_home-armfix-r1.mjs", "drill-anim/lib/flare2-r3.mjs", "drill-anim/lib/flare2-r2.mjs", "tools/fitness-b9-anti/v5/v5r2-ext.js"]
     }
   ]
