@@ -1,0 +1,171 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-seated-straddle-side-bend",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-seated-straddle-side-bend.js"
+  ],
+  "name": {
+    "zh": "分腿坐侧屈",
+    "en": "Seated Straddle Side Bend"
+  },
+  "purpose": {
+    "zh": "宽幅分腿坐定后单臂过头画弧向侧弯腰，同时拉长侧腰线和大腿内侧。",
+    "en": "Opens tight inner thighs and side ribs together with an overhead reach across a wide seated straddle."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双腿大步分开坐稳，上手过头画弧向侧弯腰拉长侧腰。",
+        "en": "Sit wide and arch your top arm over into a side bend."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "两脚尖朝正上方勾直，下面那只手顺着大腿外侧向小腿方向滑着带引。",
+        "en": "Keep toes pointed upward as your lower hand slides gently along your leg."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "胸口正朝前面打开别往垫子扣下去，两边屁股都要压实垫子不悬空。",
+        "en": "Keep your chest open forward and press both sit bones squarely into the mat."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "侧屈时整个胸口直接扣向大腿转过去，侧腰根本没拉到。",
+      "en": "Rotating your chest down toward the floor instead of bending squarely sideways."
+    },
+    {
+      "zh": "弯向一侧时把另一边屁股跟着翘离开垫面。",
+      "en": "Letting your opposite hip lift off the mat as you reach."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "腿后侧偏紧可把双腿稍微往回并小一点角度，双手顺势量力伸远即可。",
+      "en": "Narrow your straddle slightly or bend knees softly if your inner thighs pull too hard."
+    }
+  ],
+  "tags": {
+    "category": "stretch",
+    "activeMuscles": [
+      "obliques",
+      "adductors"
+    ],
+    "synergistMuscles": [
+      "hamstrings"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "seated",
+    "difficulty": 1,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "phases": {
+    "start": {
+      "zh": "分腿坐直抬手",
+      "en": "Sit tall wide legs"
+    },
+    "peak": {
+      "zh": "侧弯过头延展",
+      "en": "Arc overhead sideways"
+    },
+    "end": {
+      "zh": "顺势坐直回中",
+      "en": "Rise upright cleanly"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "sideSwitchSeconds": 5,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.5
+      },
+      {
+        "id": "back",
+        "seconds": 2.5
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "两边屁股坐实垫子，胸口朝正前方打开",
+        "en": "Both hips grounded, chest open ahead",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "脚尖朝上蹬直，上方手臂过头伸远拉侧腰",
+        "en": "Toes up, reach long through your top fingers",
+        "from": [
+          "cue1",
+          "cue2"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

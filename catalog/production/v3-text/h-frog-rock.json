@@ -1,0 +1,167 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-frog-rock",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-frog-rock.js"
+  ],
+  "name": {
+    "zh": "青蛙式前后摇",
+    "en": "Frog Pose Rock-Back"
+  },
+  "purpose": {
+    "zh": "大幅度撑开双膝前后轻摇臀部，柔和舒展绷紧的大腿内侧和腹股沟。",
+    "en": "Gently opens the inner thighs and groin by rocking your hips back and forward between wide-planted knees."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双膝大开撑垫，屁股顺平线往后推坐再回正。",
+        "en": "Plant wide knees and forearms, then glide your hips smoothly back and forward."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "两条小腿向后平行摆正，让双脚内侧顺势平贴垫面。",
+        "en": "Keep both shins parallel behind your knees with inner feet resting flat."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "整个后推过程后背拉直不要塌腰，在最深处停一下感觉大腿内侧微绷。",
+        "en": "Keep your back long without arching lower ribs and pause briefly at the deep back end."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "往后推时顺势把肚皮往下塌成大弯腰，或者双脚往屁股中间并拢偷减难度。",
+      "en": "Letting your lower back sag downward or pulling both feet inward toward your hips."
+    },
+    {
+      "zh": "肩膀憋着耸起顶向耳朵，前臂没有踏实推垫子。",
+      "en": "Shrugging shoulders up toward your ears instead of pressing steadily through forearms."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "膝盖内侧压着垫子嫌硬可多折一层垫子防硌，向后推小幅试着拉到微绷即停。",
+      "en": "Fold an extra mat layer under your inner knees and glide back only into a mild stretch."
+    }
+  ],
+  "tags": {
+    "category": "stretch",
+    "activeMuscles": [
+      "adductors"
+    ],
+    "synergistMuscles": [
+      "glutes"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "quadruped",
+    "difficulty": 1,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "双膝大开撑定",
+      "en": "Set wide frog stance"
+    },
+    "peak": {
+      "zh": "后推停在深处",
+      "en": "Glide hips straight back"
+    },
+    "end": {
+      "zh": "平行推回前位",
+      "en": "Shift smoothly forward"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.5
+      },
+      {
+        "id": "back",
+        "seconds": 2.5
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "后背拉直别塌腰，双脚内侧踩在垫子上",
+        "en": "Back flat, keep shins parallel behind knees",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "顺平线稳稳往后推坐，肩膀往下沉稳撑垫",
+        "en": "Push hips level back, shoulders down",
+        "from": [
+          "cue1",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

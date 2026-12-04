@@ -1,0 +1,171 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-chair-lateral-leg-swing",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-chair-lateral-leg-swing.js"
+  ],
+  "name": {
+    "zh": "扶椅左右摆腿",
+    "en": "Chair-Supported Lateral Leg Swing"
+  },
+  "purpose": {
+    "zh": "扶稳椅背立定摆动一侧直腿来回横扫，轻松润开胯关节两侧活动度。",
+    "en": "Loosens stiff hip joints by swinging one straight leg smoothly side to side in front of your stance leg."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "手扶椅背站定不动，直腿先向旁摆高再扫到前侧横过对脚。",
+        "en": "Hold the chair steady and swing one straight leg smoothly side to side."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "支撑脚全脚掌踩稳地面，空着的那只手自然叉在腰侧帮着定住上身。",
+        "en": "Plant your standing foot flat and rest your free hand lightly on your hip."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "只从胯根甩开直腿画弧，上身保持立直不跟着向旁边大幅歪斜。",
+        "en": "Keep your trunk upright and swing smoothly from the hip without leaning sideways."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "摆腿时上身象钟摆一样向反方向猛歪借势。",
+      "en": "Tilting your shoulders far away to swing the leg higher."
+    },
+    {
+      "zh": "腿扫到内侧时直接从支撑脚旁边刮蹭过去，没带出一小步前空间。",
+      "en": "Clipping your standing ankle when swinging across the midline."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "找一把重实不会滑动的椅子扶稳，高度以腰侧顺畅无卡滞为主。",
+      "en": "Use a sturdy chair and swing only within a smooth, easy hip range."
+    }
+  ],
+  "tags": {
+    "category": "mobility",
+    "activeMuscles": [
+      "hip-abductors",
+      "adductors"
+    ],
+    "synergistMuscles": [
+      "glutes"
+    ],
+    "equipment": [
+      "chair"
+    ],
+    "position": "standing",
+    "difficulty": 1,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "phases": {
+    "start": {
+      "zh": "扶椅立稳起摆",
+      "en": "Hold chair stand tall"
+    },
+    "peak": {
+      "zh": "先外摆再前扫过",
+      "en": "Swing out and across"
+    },
+    "end": {
+      "zh": "轻松荡回中心位",
+      "en": "Sweep smoothly back down"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 10,
+    "restSeconds": 20
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "sideSwitchSeconds": 5,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 3.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "支撑脚全掌抓地踩牢，肩膀别跟着歪斜",
+        "en": "Standing foot planted, torso upright",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "腿稍微扫到前侧横过，别蹭撞到支撑腿",
+        "en": "Sweep slightly forward across standing shin",
+        "from": [
+          "cue1",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.20"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

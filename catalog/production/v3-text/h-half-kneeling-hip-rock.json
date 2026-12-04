@@ -1,0 +1,171 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-half-kneeling-hip-rock",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-half-kneeling-hip-rock.js"
+  ],
+  "name": {
+    "zh": "半跪髋前推摇",
+    "en": "Half-Kneeling Hip Flexor Rock"
+  },
+  "purpose": {
+    "zh": "半跪叉腰把胯水平向前推压再后回，深层舒展久坐紧绷的大腿前根。",
+    "en": "Rocks your pelvis straight forward in a half-kneeling stance to stretch tight hip flexors."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双手叉腰上身立直，把胯水平往前推拉开后腿前根。",
+        "en": "Hands on hips, glide pelvis forward to open the back hip."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "前脚整掌稳踩地面，后膝垫稳且后脚趾勾压着地别悬空。",
+        "en": "Plant your front foot flat with your back knee grounded and toes tucked."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "前推时腰背一直保持垂直竖直，只靠平移前移让后腿胯前侧慢慢拉深。",
+        "en": "Stay tall without overarching your lower back as you ease forward."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "只顾着把腰往后狠仰，或者前脚跟离开地面。",
+      "en": "Overarching your lower back instead of shifting pelvis forward, or lifting your front heel."
+    },
+    {
+      "zh": "前推过头导致后背往前压塌贴向前腿。",
+      "en": "Collapsing your chest forward toward your front thigh."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "跪在地上的膝盖下面多铺软垫子，推到胯前微拉紧停住即可。",
+      "en": "Pad your back knee on a thick mat and ease forward just into a gentle stretch."
+    }
+  ],
+  "tags": {
+    "category": "stretch",
+    "activeMuscles": [
+      "hip-flexors",
+      "quadriceps"
+    ],
+    "synergistMuscles": [
+      "glutes"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "half-kneeling",
+    "difficulty": 1,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "phases": {
+    "start": {
+      "zh": "半跪立直叉腰",
+      "en": "Set tall half-kneeling stance"
+    },
+    "peak": {
+      "zh": "水平前推停住",
+      "en": "Glide hips forward hold"
+    },
+    "end": {
+      "zh": "平稳推回起始",
+      "en": "Ease smoothly back upright"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "sideSwitchSeconds": 6,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.2
+      },
+      {
+        "id": "back",
+        "seconds": 2.8
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "前脚跟压稳地面，后背立直别往后弯腰",
+        "en": "Front heel grounded, lower back tall",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "胸口保持正前方立起，胯顺平往前移",
+        "en": "Chest tall, shift pelvis smoothly ahead",
+        "from": [
+          "cue1",
+          "cue3"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}
