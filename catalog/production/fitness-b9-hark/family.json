@@ -1,0 +1,105 @@
+{
+ "format": "pose-hub-motion-family@1",
+ "id": "fitness-b9-hark",
+ "name": {
+  "zh": "健身动作 · 第九批（Hark 分支 qua/fitness-b9-hark）",
+  "en": "Fitness Movements, Batch 9 (Hark branch qua/fitness-b9-hark)"
+ },
+ "baselinePack": "r2-v44",
+ "scenes": [
+  "home"
+ ],
+ "reviewed": false,
+ "releaseEligible": false,
+ "groups": [
+  {
+   "nameZh": "单手哑铃站姿侧屈",
+   "newIds": [
+    "h-db-side-bend"
+   ],
+   "plannedId": "h-db-side-bend",
+   "existingIds": [
+    "o-stand-sidebend"
+   ],
+   "status": "sandbox-passing",
+   "note": "r3 (2 fix rounds). warnings 0, foot pins 0 (hub 0), feet 0 mm, dumbbell handlePen 0.2 mm / plate-hand 9.5 mm / body clear 69.4 mm, left hand-thigh 0.7 mm, elbows 175 deg, V5 elbow pinch min 0.852 (hub 0.996), twist <= 12.4 deg. r1 bent to the wrong side (+waist roll = body left), r2 dumbbell 15 mm into the thigh and V5 0.849."
+  },
+  {
+   "nameZh": "扶砖金字塔式前屈",
+   "newIds": [
+    "h-standing-pyramid-fold"
+   ],
+   "plannedId": "h-standing-pyramid-fold",
+   "existingIds": [
+    "h-close-stance-forward-fold-native"
+   ],
+   "status": "skipped-two-rounds",
+   "note": "not on the render card. warnings 0, pins 0, feet 0 mm, palms 0.7 / 1.6 mm on the block tops; V5 elbow pinch r1 0.837 (twist +/-10.7), r2 0.841 (elbowTwist cancelled the twist, elbows still 170), r3 0.840 (hinge 99, elbows 174.6, twist back to +/-8.8; hub 0.986). Blocks (mat block:true) are not drawn in the sandbox preview."
+  },
+  {
+   "nameZh": "泡沫轴滚压小腿",
+   "newIds": [
+    "t-roll-calves"
+   ],
+   "plannedId": "t-roll-calves",
+   "existingIds": [
+    "t-roll-hamstrings"
+   ],
+   "status": "skipped-two-rounds",
+   "note": "not on the render card. Shin-roller -4.5..+2.4 mm, hands 1.2 / 2.1 mm, hand pins 0 (hub palm drift 4.7 mm), elbows 172; fails: solver warnings 62/62 (hub wrist reach limit, inherited from the t-roll-hamstrings set-up) and V5 pinch 0.843 (hub 0.991) after elbowTwist (r2 0.759)."
+  },
+  {
+   "nameZh": "俯身哑铃 Y 举",
+   "newIds": [
+    "h-db-bent-over-y-raise"
+   ],
+   "plannedId": "h-db-bent-over-y-raise",
+   "existingIds": [
+    "t-prone-y-raise"
+   ],
+   "status": "skipped-two-rounds",
+   "note": "not on the render card. warnings 0, pins 0, feet 0 mm, dumbbells in hand (handlePen 0.2 mm, body clear >= 22.7 mm); V5 pinch r1 0.844, r2 0.845, r3 L 0.854 / R 0.844 (hub 0.996): the pinch falls with the lift on the right arm only."
+  },
+  {
+   "nameZh": "瑜伽砖深幅俯卧撑",
+   "newIds": [
+    "h-block-deficit-pushup"
+   ],
+   "plannedId": "h-block-deficit-pushup",
+   "existingIds": [
+    "h-standard-pushup"
+   ],
+   "status": "sandbox-passing",
+   "note": "r2 (1 fix round). warnings 0, palm pins 0 (hub 0), palms 0.7 / 1.6 mm on the 10.2 cm block tops, toes -0.1 mm, knees 178.6, bottom elbow 72; V5 elbow pinch min 0.822 (push standard 0.813; hub 0.959) with elbowTwist (r1 0.75, twist 87.6 deg). Chest stops ~12 cm above the block tops (deeper than the floor push-up relative to the hands, not below hand level). Blocks are not drawn in the sandbox preview."
+  },
+  {
+   "nameZh": "仰卧套脚弹力带交替提膝",
+   "newIds": [],
+   "plannedId": "h-supine-band-march",
+   "existingIds": [],
+   "status": "not-started",
+   "note": "time limit (60 min) reached before this one; no files"
+  },
+  {
+   "nameZh": "毛巾滑行后撤弓步",
+   "newIds": [],
+   "plannedId": "h-towel-slider-reverse-lunge",
+   "existingIds": [
+    "h-reverse-lunge-r5",
+    "h-single-leg-towel-slider-curl"
+   ],
+   "status": "not-started",
+   "note": "time limit (60 min) reached before this one; no files"
+  }
+ ],
+ "dedupe": {
+  "checked": "file names under catalog/ + drill-anim/specs on all 231 origin refs (2026-12-04) for side-bend|sidebend|pyramid|roll-calves|calf-roll|foam-roll|y-raise|deficit-push|band-march|supine-band|slider-reverse|towel-slider|slider-lunge|towel-lunge, exact grep of the 7 ids on every ref, and git grep of the 7 Chinese names in catalog/production/v3-text + drill-anim/specs on all refs: no id, file-name or name collision",
+  "h-db-side-bend": "o-stand-sidebend / o-seated-sidebend (no dumbbell), h-seated-straddle-side-bend (fitness-b8-anti branch, seated)",
+  "h-standing-pyramid-fold": "h-close-stance-forward-fold-native (feet together, no blocks); no split-stance fold",
+  "t-roll-calves": "t-roll-hamstrings / t-roll-quads / ... (foam roller r1); no calves",
+  "h-db-bent-over-y-raise": "t-prone-y-raise (prone, no dumbbell)",
+  "h-block-deficit-pushup": "h-standard-pushup / h-decline-pushup / h-incline-pushup; no hands-on-blocks deficit",
+  "h-supine-band-march": "not checked beyond the file-name grep (no hit)",
+  "h-towel-slider-reverse-lunge": "h-single-leg-towel-slider-curl (supine curl), h-reverse-lunge* (stepping); no slider lunge"
+ }
+}
