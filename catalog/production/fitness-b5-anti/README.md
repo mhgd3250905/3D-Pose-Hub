@@ -12,13 +12,15 @@
 | 4 | `h-reverse-lunge-knee-drive` | 后撤弓步接提膝 | 8 s（左/右各 1 次） | 1.6-0.4-2 | [spec](../../../drill-anim/specs/h-reverse-lunge-knee-drive.js) · [recipe](recipes/h-reverse-lunge-knee-drive.json) · [text](../v3-text/h-reverse-lunge-knee-drive.json) · [sheet](previews/h-reverse-lunge-knee-drive-sheet.png) |
 | 5 | `h-side-plank-hip-dip` | 前臂侧桥髋下沉上顶 | 7 s（2 下，左前臂撑） | 1.4-0.6-1.5 | [spec](../../../drill-anim/specs/h-side-plank-hip-dip.js) · [recipe](recipes/h-side-plank-hip-dip.json) · [text](../v3-text/h-side-plank-hip-dip.json) · [sheet](previews/h-side-plank-hip-dip-sheet.png) |
 
-同批顺带按 `mhgd` 反馈完成对 `fitness-b4-anti` 中 `h-hip-hike` 的一轮复修（见 [b4 README](../fitness-b4-anti/README.md)）：提髋幅度由 `±6.5°` 调大到 `±9°`，凳面加宽至 `52 cm`，悬空右脚向外让开（`boxMinMm footR +79.5 mm`），`solverWarnFrames = 0`。
+同批按 `mhgd` 反馈处理完成：
+- `fitness-b4-anti` 中的 `h-hip-hike` 两轮未过（悬空脚视觉仍在凳面上方区间、正面视角提髋幅度几乎看不出），按规则**标为已跳过**并在 [b4 README](../fitness-b4-anti/README.md) 写明原因，不进渲染。
+- `h-seated-knee-tuck` 完成复修：补加颈部中性前屈使头随胸、不仰头；重调躯干后倾与后撑手距，消除手臂伸直边界告警（`solverWarnFrames = 0`）。
 
 ## 沙箱自检（`tools/fitness-b5-anti/check.mjs`，stride 9，V5 蒙皮网格；完整明细见 `previews/<id>.metrics.json`）
 
 - 5 项均 `pageErrors = 0`、`posErrWorst = 0.0 mm`。
 - **h-carioca-walk**（32 帧）：`solverWarnFrames = 0`；`elbowPinchMin 0.895`（V5 `0.758`）；`knee 120.5..157.7°`、`elbow 132.5°`；`floor footL/R 0.2 mm`；`kneeToeRange [-1.8, 101.1] mm`；胸与头全程朝正前 `+Z`、无跳跃。**风险提示**：两轮调整后过渡帧 `f216` 胶囊距离读数为 `shinL|thighR -53.7 mm`（交叉步换脚擦肩而过时的胶囊半径近似），4×4 拼图各相位目视两腿分明不穿插。
-- **h-seated-knee-tuck**（30 帧）：`elbowPinchMin 0.946`（V5 `0.822`）；伸直悬空相位 `knee 175.0°`（真伸直），收拢相位 `65.6°`；双手钉地漂移 `0.0 mm`；离地 `handL/R 1.9/2.7 mm`、`torso 5.9 mm`、`thigh 31.2–31.4 mm`、`foot 135.4 mm`；`selfClipWorst +14.7 mm`。**风险提示**：经两轮抬高臀底与拉近手距后，仅收腿时抬起的上身与固定手掌间有 20 帧手臂到达边界提示（`elbowMax 179.3°`、`solverWarnFrames 20`），拼图所见双臂自然支撑、肘关节饱满不变形。
+- **h-seated-knee-tuck**（30 帧，本轮复修后）：`solverWarnFrames = 0`（已消除手臂伸直边界告警）；`elbowMin..Max 123.4..144.7°`、`elbowPinchMin 0.907`（V5 `0.784`）；伸直悬空相位 `knee 175.0°`（真伸直），收拢 `60.2°`；`v5r2.head` 加 `24°→18°` 中性微收下颌，拼图见头随胸对齐不仰头；双手钉地漂移 `0.0 mm`；全部位正离地（`handL/R 1.9/2.7 mm`、`thigh 26.0–26.1 mm`、`torso 28.3 mm`、`foot 135.4 mm`）；`selfClipWorst +67.1 mm`。
 - **h-pilates-saw**（33 帧）：`solverWarnFrames = 0`；`elbowPinchMin 0.988`（V5 `0.839`）；`knee 173.2°` 恒定（直腿）、`elbow 165.5..174.2°`；双脚漂移 `0.0 mm`；离地 `thighR/L 14.2/14.8 mm`、`torso 27.0 mm`、`footL/R 16.8 mm`；`gap handR>footL 117.1 mm / handL>footR 116.5 mm`；`selfClipWorst +81.0 mm`。
 - **h-reverse-lunge-knee-drive**（30 帧）：`solverWarnFrames = 0`；`elbowPinchMin 0.875`（V5 `0.749`）；弓步下蹲 `knee 64.6°`、提膝站立支撑腿 `knee 175.3°`（真伸直不跳）；双支撑脚漂移 `0.0 mm`；`floor footL/R 0.0 mm`；`kneeToeRange [-10.2, 33.6] mm`；`selfClipWorst +68.0 mm`。
 - **h-side-plank-hip-dip**（28 帧）：`solverWarnFrames = 0`；`elbowPinchMin 0.963`（V5 `0.809`）；双腿并拢直膝 `knee 175.5°` 恒定；左撑手与左脚钉地漂移 `0.0 mm`；全部位正间隙不穿垫（`forearmL 0.3 mm`、`handL 1.9 mm`、`footL 4.0 mm`、`thighL 9.6 mm`、`torso 33.4 mm`）；`selfClipWorst shinL|thighR +8.0 mm`。

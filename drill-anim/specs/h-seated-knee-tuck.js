@@ -17,17 +17,17 @@ const rep = t => {
   return 1 - ez((lt - 2.4) / 1.2);
 };
 
-// Keep glutes/torso cleanly above mat top (0.006 m) throughout recline & upright tuck
+// Keep glutes/torso cleanly above mat top (0.006 m) and shoulder within comfortable arm reach (< 0.465 m) across all frames
 const pelAt = t => {
   const u = rep(t);
-  return [0, +(0.162 + 0.036 * u).toFixed(5), +(0.04 + 0.02 * u).toFixed(5)];
+  return [0, +(0.156 + 0.008 * u).toFixed(5), +(0.04 + 0.01 * u).toFixed(5)];
 };
 // Negative X rotation reclines pelvis & torso backward toward -Z hands
-const hipsAt = t => ({ up: [0, 1, 0], front: [0, 0, 1], rot: [[[1, 0, 0], -36 + 14 * rep(t)]] });
-const waistAt = t => [[[1, 0, 0], 4 + 14 * rep(t)]];
+const hipsAt = t => ({ up: [0, 1, 0], front: [0, 0, 1], rot: [[[1, 0, 0], -44 + 4 * rep(t)]] });
+const waistAt = t => [[[1, 0, 0], 4 + 4 * rep(t)]];
 
-// Palms planted flat BEHIND pelvis (z = -0.12) on mat top (comfortable elbow bend 145..170°, zero reach clamp & 0 mm drift)
-const HAND_X = 0.22, HAND_Z = -0.12;
+// Palms planted flat BEHIND pelvis (z = -0.185) on mat top (comfortable elbow bend ~128..146°, zero reach clamp & 0 mm drift)
+const HAND_X = 0.22, HAND_Z = -0.185;
 const supportHand = s => ({
   mode: 'floor',
   at: [sg(s) * HAND_X, HAND_Z],
@@ -51,8 +51,8 @@ const footAnkle = (s, t) => {
 
 const P = build(DUR, {
   pelvis: pelAt,
-  hips: { up: [0, 1, 0], front: [0, 0, 1], rot: [[[1, 0, 0], t => -36 + 14 * rep(t)]] },
-  chest: { waist: [[[1, 0, 0], t => 4 + 14 * rep(t)]] },
+  hips: { up: [0, 1, 0], front: [0, 0, 1], rot: [[[1, 0, 0], t => -44 + 4 * rep(t)]] },
+  chest: { waist: [[[1, 0, 0], t => 4 + 4 * rep(t)]] },
   hands: { left: supportHand('left'), right: supportHand('right') },
   feet: {
     left: {
@@ -73,6 +73,8 @@ const P = build(DUR, {
 }, { tuck: rep });
 
 const handFlat = perFrame(DUR, () => SHAPES.flat);
+// Neutral cervical flexion counters torso recline cleanly so chin stays neutral (not tilted upward toward ceiling)
+const headNeutral = perFrame(DUR, t => [+(24 - 6 * rep(t)).toFixed(2), 0, 0]);
 
 export default {
   id: 'h-seated-knee-tuck',
@@ -86,7 +88,7 @@ export default {
   v2plus: { outfit: 'compression', torso: 'base', limbs: 'base', hands: 'base', skin: 'realistic' },
   timeline: { duration: DUR, tracks: P.tracks },
   pose: { base: P.base, deltas: P.deltas },
-  v5r2: { fps: 30, hands: { left: handFlat, right: handFlat } },
+  v5r2: { fps: 30, head: headNeutral, hands: { left: handFlat, right: handFlat } },
   highlight: { groups: ['abs', 'hip-flexors'], side: 'both', pulseTrack: 'tuck', pulseBase: 0.3 },
   camera: { dir: [1, 0.25, 0.35], fit: ['head', 'leftPalm', 'rightPalm', 'leftToe', 'rightToe', 'pelvis', 'leftKnee', 'rightKnee'], pad: 0.14, k: 1.0, drift: 0, at: 2.0, fitTimeline: true },
   frame: { mode: 'fit', width: 880, height: 740, cx: 512, cy: 520 },
