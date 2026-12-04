@@ -1,0 +1,82 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-horse-stance-punch",
+  "nameZh": "马步交替冲拳",
+  "nameEn": "Horse Stance Alternating Punch",
+  "spec": "drill-anim/specs/h-horse-stance-punch.js",
+  "specSha256Lf": "811d2eefa8212c5d73ba7bfcd078b9ab06f18a3f6888eb3cf433bfed85b2bddd",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.45,
+      0.15,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 1.5
+  },
+  "cameraScale": 1.2,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作 fitness-b10（Hark 分支 qua/fitness-b10-hark，mhgd 2026-12-04）：马步交替冲拳、哥萨克蹲合掌停留、毛巾过头侧屈、坐椅后靠收腹抬膝；只出沙箱预览拼图，mp4 交渲染机：马步交替冲拳（无器械）",
+    "plans": "宽马步停住（双脚约两倍肩宽、脚尖略外开、膝盖对脚尖，上身直立）；双拳收在腰侧，右拳向正前方胸口高度冲出到肘伸直，停一下，收回腰侧；再换左拳；髋和腿不动、不转体，头颈中立；一侧 4 s，左右一轮 8 s，首尾帧相同；main 与各分支都没有 h-horse-stance 底座，马步在本 spec 里按膝角二分求骨盆高度；拳形用 v5r2 SHAPES.fist（同 t-kneeling-fist-plank 的 v5r2 握拳通道）",
+    "selectedSpec": "drill-anim/specs/h-horse-stance-punch.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
