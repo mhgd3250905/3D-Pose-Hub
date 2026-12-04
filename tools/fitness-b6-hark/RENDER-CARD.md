@@ -6,7 +6,7 @@
 - 整机同时只跑一个渲染。
 - 渲染器用 `tools/neck-relief-r1/v5/render-masters-v5r2.mjs`（main 已有）。
 - 身体：配方 model `training-human-v3-armfix 0.1.0-r2`，外观 `coach-v3r3-wristfix`（与 b2–b5 一致，渲染器内置）。
-- 本卡目前只有 `h-glute-bridge-march` 过了沙箱自检（空手、垫上动作）。其余三个做完后补进本卡。
+- 本卡目前只有 `h-prone-reverse-snow-angel` 过了沙箱自检（徒手、垫上动作）。`h-glute-bridge-march` 已撤下（与 h-bridge-march 重复），不要渲染。其余动作做完后补进本卡。
 
 ## 命令（PowerShell，在本分支头提交上执行）
 ```powershell
@@ -15,7 +15,7 @@ git fetch origin qua/fitness-b6-hark
 git checkout --detach origin/qua/fitness-b6-hark
 git status --short --untracked-files=no      # 有输出就停下
 $out = 'F:/PoseHub-v3/runs/20261204_fitness-b6-hark'
-$ids = 'h-glute-bridge-march'
+$ids = 'h-prone-reverse-snow-angel'
 foreach ($id in $ids) {
   node tools/neck-relief-r1/v5/render-masters-v5r2.mjs --recipe catalog/production/fitness-b6-hark/recipes/$id.json --root $out --profile tools/v5/profile-v5.json
   if ($LASTEXITCODE -ne 0) { throw "masters failed: $id" }
@@ -31,8 +31,8 @@ foreach ($id in $ids) {
 ## 帧数
 | 动作 | 时长 | 帧数（30 fps） |
 |---|---|---|
-| h-glute-bridge-march | 8 s | 240 |
+| h-prone-reverse-snow-angel | 8 s | 240 |
 | 合计 | 8 s | 240 |
 
 ## 看样重点
-- **臀桥交替提膝**：桥顶时肩–髋–膝大致一线（沿用 main `h-bridge-march` 桥顶，髋略低于肩膝连线约 11°，看是否要再抬髋）；提膝顶点（约 1.0 s、3.0 s、5.0 s、7.0 s）大腿近竖直、小腿与地面平行、膝约 88°；全程髋高和骨盆不动；支撑脚整个脚掌贴垫不滑（沙箱 1.5 mm、漂移 0）；双臂平放体侧、手掌贴垫；头随胸走。
+- **俯卧反向雪天使**：胸和双手一起抬起（约 0.3–1.0 s），胸只抬几厘米、头随胸走、眼看垫子；双臂伸直在垫子上方约 4 cm 画半圆，体侧 → T（约 2.2 s）→ 头顶 Y（3.3–3.8 s 停），原路收回再放下；肘全程伸直；髋和腿不离垫（大腿前侧沙箱离垫约 25 mm，看是否显眼）；Y 位时手是否超出垫子宽度。
