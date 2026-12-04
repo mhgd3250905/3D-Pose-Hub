@@ -1,0 +1,126 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-side-lying-leg-circle",
+ "reviewStatus": "ai-draft-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-side-lying-leg-circle.js"
+ ],
+ "name": {
+  "zh": "侧卧单腿画圈",
+  "en": "Side-Lying Leg Circles"
+ },
+ "purpose": {
+  "zh": "练髋部外侧和臀部的控制，侧卧时把上侧腿抬到髋高画小圈",
+  "en": "Builds control in your outer hip and glutes as you draw small circles with your top leg at hip height."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "侧卧，头枕在下侧手上，上侧手在胸前撑垫",
+    "en": "Lie on your side, head resting on your bottom hand, top hand on the mat in front of your chest"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "上侧腿伸直，抬到和髋一样高",
+    "en": "Keep your top leg straight and lift it to hip height"
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "脚画小圈，向前 4 圈，再反向 4 圈",
+    "en": "Draw small circles with your foot, 4 forward, then 4 the other way"
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "骨盆保持不动，不前后滚",
+    "en": "Keep your hips still; don't roll forward or back"
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "圈画得太大，骨盆跟着前后滚",
+   "en": "Making the circles so big that the hips roll"
+  },
+  {
+   "zh": "上侧腿弯膝或脚尖朝天",
+   "en": "Bending the top knee or turning the toes up to the ceiling"
+  },
+  {
+   "zh": "下侧腿离开垫子",
+   "en": "Letting the bottom leg lift off the mat"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "圈小一点、慢一点，髋部或腰背不舒服就停下。",
+   "en": "Keep the circles small and slow. Stop if your hip or back feels uncomfortable."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "hip-abductors",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "core"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "side-lying",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 1,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "抬腿",
+   "en": "Lift"
+  },
+  "peak": {
+   "zh": "画圈",
+   "en": "Circles"
+  },
+  "end": {
+   "zh": "放下",
+   "en": "Lower"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 9.6
+   },
+   {
+    "id": "back",
+    "seconds": 0.8
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "spec h-side-lying-leg-circle (lift 1.0 s, 4 forward circles 4.8 s, 4 reverse circles 4.8 s, lower 0.8 s; one rep = one 12 s loop)"
+ }
+}

@@ -1,88 +1,98 @@
 {
-  "format": "pose-hub-motion-family@1",
-  "id": "fitness-b6-hark",
-  "name": {
-    "zh": "健身动作 · 第六批（Hark 分支 qua/fitness-b6-hark）",
-    "en": "Fitness Movements, Batch 6 (Hark branch qua/fitness-b6-hark)"
+ "format": "pose-hub-motion-family@1",
+ "id": "fitness-b6-hark",
+ "name": {
+  "zh": "健身动作 · 第六批（Hark 分支 qua/fitness-b6-hark）",
+  "en": "Fitness Movements, Batch 6 (Hark branch qua/fitness-b6-hark)"
+ },
+ "baselinePack": "r2-v44",
+ "scenes": [
+  "home"
+ ],
+ "reviewed": false,
+ "releaseEligible": false,
+ "groups": [
+  {
+   "nameZh": "臀桥交替提膝",
+   "newIds": [],
+   "withdrawnIds": [
+    "h-glute-bridge-march"
+   ],
+   "existingIds": [
+    "h-bridge-march"
+   ],
+   "status": "withdrawn-duplicate",
+   "note": "mhgd 2026-12-04 15:49: duplicate of published h-bridge-march; spec/recipe/text/preview removed"
   },
-  "baselinePack": "r2-v44",
-  "scenes": [
-    "home"
-  ],
-  "reviewed": false,
-  "releaseEligible": false,
-  "groups": [
-    {
-      "nameZh": "臀桥交替提膝",
-      "newIds": [],
-      "withdrawnIds": [
-        "h-glute-bridge-march"
-      ],
-      "existingIds": [
-        "h-bridge-march"
-      ],
-      "status": "withdrawn-duplicate",
-      "note": "mhgd 2026-12-04 15:49: duplicate of published h-bridge-march; spec/recipe/text/preview removed"
-    },
-    {
-      "nameZh": "四点跪穿针转体",
-      "newIds": [],
-      "withdrawnIds": [
-        "h-quadruped-thread-the-needle"
-      ],
-      "existingIds": [
-        "h-kneeling-thread-needle"
-      ],
-      "status": "withdrawn-duplicate",
-      "note": "mhgd 2026-12-04 15:49: duplicate of published h-kneeling-thread-needle; never started"
-    },
-    {
-      "nameZh": "哑铃高平板拖拽",
-      "newIds": [
-        "h-db-plank-drag"
-      ],
-      "existingIds": [],
-      "status": "not-started",
-      "note": "not done in this run (time box)"
-    },
-    {
-      "nameZh": "壶铃仰卧锁臂侧翻",
-      "newIds": [
-        "h-kb-arm-bar"
-      ],
-      "existingIds": [],
-      "status": "not-started",
-      "note": "not done in this run (time box)"
-    },
-    {
-      "nameZh": "侧卧直腿画圈",
-      "newIds": [
-        "h-side-lying-leg-circle"
-      ],
-      "existingIds": [
-        "n-leg-circles"
-      ],
-      "status": "not-started",
-      "note": "backup promoted to the list by mhgd 15:49"
-    },
-    {
-      "nameZh": "俯卧反向雪天使",
-      "newIds": [
-        "h-prone-reverse-snow-angel"
-      ],
-      "existingIds": [],
-      "status": "sandbox-passing",
-      "note": "added by mhgd 15:49; arms sweep sides -> T -> Y about 4 cm above the mat, chest lifted ~3.6 cm"
-    }
-  ],
-  "dedupe": {
-    "checked": "git ls-tree drill-anim/specs on every origin ref (2026-12-04) for bridge-march|thread|plank-drag|pull-through|arm-bar|leg-circle",
-    "h-glute-bridge-march": "h-bridge-march (main) is the same family but only lifts the foot ~9 cm; kept as a separate action (mhgd: keep similar actions)",
-    "h-quadruped-thread-the-needle": "h-kneeling-thread-needle (main) threads without the open-up phase, right side only",
-    "h-db-plank-drag": "no plank drag / pull-through anywhere",
-    "h-kb-arm-bar": "no arm bar anywhere",
-    "h-side-lying-leg-circle": "n-leg-circles is the supine version (backup, only if one of the four is skipped)",
-    "h-prone-reverse-snow-angel": "t-prone-y-raise / t-prone-t-w lift arms in fixed Y/T/W; no sweep from the sides to overhead anywhere (git grep snow-angel: none)",
-    "withdrawn": "h-glute-bridge-march (dup of h-bridge-march) and h-quadruped-thread-the-needle (dup of h-kneeling-thread-needle), mhgd 2026-12-04 15:49"
+  {
+   "nameZh": "四点跪穿针转体",
+   "newIds": [],
+   "withdrawnIds": [
+    "h-quadruped-thread-the-needle"
+   ],
+   "existingIds": [
+    "h-kneeling-thread-needle"
+   ],
+   "status": "withdrawn-duplicate",
+   "note": "mhgd 2026-12-04 15:49: duplicate of published h-kneeling-thread-needle; never started"
+  },
+  {
+   "nameZh": "哑铃高平板拖拽",
+   "newIds": [],
+   "existingIds": [],
+   "status": "withdrawn",
+   "note": "mhgd 2026-12-04 16:04: withdrawn (would need a drill-anim/page/props.js change); never started",
+   "withdrawnIds": [
+    "h-db-plank-drag"
+   ]
+  },
+  {
+   "nameZh": "壶铃仰卧锁臂侧翻",
+   "newIds": [
+    "h-kb-arm-bar"
+   ],
+   "existingIds": [],
+   "status": "not-started",
+   "note": "not done (time box spent on the side-lying leg circle)"
+  },
+  {
+   "nameZh": "侧卧单腿画圈",
+   "newIds": [
+    "h-side-lying-leg-circle"
+   ],
+   "existingIds": [
+    "n-leg-circles"
+   ],
+   "status": "skipped-two-rounds",
+   "note": "spec/recipe/text/preview kept on the branch, NOT on the render card: leg circles pass (pins 0, knees 177, warnings 0), but the head does not rest on the bottom hand on V5 (head>handL gap 15.4 / 16.9 mm in r1 / r2), V5 elbow pinch 0.80 / 0.82 (< 0.85) and the bottom upper arm sits 9.4 mm into the mat in r2"
+  },
+  {
+   "nameZh": "俯卧反向雪天使",
+   "newIds": [
+    "h-prone-reverse-snow-angel"
+   ],
+   "existingIds": [],
+   "status": "sandbox-passing",
+   "note": "added by mhgd 15:49; arms sweep sides -> T -> Y about 4 cm above the mat, chest lifted ~3.6 cm"
+  },
+  {
+   "nameZh": "站姿双哑铃阿诺德推举",
+   "newIds": [
+    "h-db-arnold-press"
+   ],
+   "existingIds": [],
+   "status": "not-started",
+   "note": "added by mhgd 16:04 (if time allows); not started"
   }
+ ],
+ "dedupe": {
+  "checked": "git ls-tree drill-anim/specs on every origin ref (2026-12-04) for bridge-march|thread|plank-drag|pull-through|arm-bar|leg-circle",
+  "h-glute-bridge-march": "h-bridge-march (main) is the same family but only lifts the foot ~9 cm; kept as a separate action (mhgd: keep similar actions)",
+  "h-quadruped-thread-the-needle": "h-kneeling-thread-needle (main) threads without the open-up phase, right side only",
+  "h-db-plank-drag": "no plank drag / pull-through anywhere",
+  "h-kb-arm-bar": "no arm bar anywhere",
+  "h-side-lying-leg-circle": "n-leg-circles is the supine version (backup, only if one of the four is skipped)",
+  "h-prone-reverse-snow-angel": "t-prone-y-raise / t-prone-t-w lift arms in fixed Y/T/W; no sweep from the sides to overhead anywhere (git grep snow-angel: none)",
+  "withdrawn": "h-glute-bridge-march (dup of h-bridge-march) and h-quadruped-thread-the-needle (dup of h-kneeling-thread-needle), mhgd 2026-12-04 15:49"
+ }
 }

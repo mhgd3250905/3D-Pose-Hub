@@ -89,6 +89,105 @@
         "drill-anim/lib/neck-relief-floor-r1.mjs"
       ],
       "pen": "handL:thighL,handR:thighR,upperArmL:torso,upperArmR:torso"
+    },
+    {
+      "id": "h-side-lying-leg-circle",
+      "nameZh": "侧卧单腿画圈",
+      "nameEn": "Side-Lying Leg Circles",
+      "item": "侧卧单腿画圈（徒手）",
+      "plans": "左侧卧，下侧手臂垫头（上臂贴垫、肘在脸前着垫、头枕在下侧手上），上侧手掌在胸前撑垫；下侧腿伸直贴垫；上侧腿伸直抬到髋高（与垫平行），脚画小圈：向前 4 圈再反向 4 圈后放下；骨盆不前后滚；12 s 一次",
+      "spec": "drill-anim/specs/h-side-lying-leg-circle.js",
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "camera": {
+        "dir": [
+          0.1,
+          0.42,
+          0.9
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftElbow",
+          "rightElbow"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.1
+      },
+      "cameraScale": 1.15,
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                12
+              ]
+            ],
+            "label": "foot-L"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightWrist",
+            "when": [
+              [
+                0,
+                12
+              ]
+            ],
+            "label": "hand-R"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftWrist",
+            "when": [
+              [
+                0,
+                12
+              ]
+            ],
+            "label": "hand-L"
+          }
+        ],
+        "allowContact": [
+          "thighL|thighR",
+          "shinL|shinR",
+          "footL|footR",
+          "upperArmL|torso",
+          "forearmL|torso",
+          "upperArmR|torso"
+        ]
+      },
+      "gap": "head:handL:up",
+      "sheetFrames": [
+        0,
+        45,
+        81,
+        270
+      ],
+      "sheetLabels": [
+        "start: legs stacked, head on hand",
+        "top leg lifted to hip height",
+        "forward circle (top)",
+        "reverse circle"
+      ],
+      "sheetViews": "cam:0.1,0.42,0.9;side:0,0.06,1;end:-1,0.3,0.02;top:0,1,0.001:1,0,0",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/neck-relief-floor-r1.mjs"
+      ],
+      "pen": "handL:head,handR:torso,thighR:thighL"
     }
   ]
 }
