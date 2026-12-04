@@ -172,6 +172,190 @@
       "meshClip": "forearmL:thighL,forearmR:thighR",
       "related": "o-stand-sidebend",
       "status": "sandbox-passing"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.2,
+      "gap": "",
+      "pen": "handL:head,handR:head",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-db-bent-over-y-raise",
+      "nameZh": "俯身哑铃 Y 举",
+      "nameEn": "Bent-Over Dumbbell Y Raise",
+      "item": "俯身哑铃 Y 举（双手各一只轻哑铃）",
+      "plans": "双脚与髋同宽，膝微屈，屈髋俯身约 45°，背平，头颈与躯干一线；双手各握一只轻哑铃，掌心相对，手臂垂在肩下；(1) 手臂伸长（肘微屈）向前向外举成 Y 字，举到约与躯干一线，拇指朝上 (2) 停 0.4 s (3) 慢慢放回垂下；躯干、髋、膝不动；一次 5 s，循环 2 次 10 s，首尾帧相同；俯身身体照 b8 h-db-bent-over-row，哑铃照 b8 h-db-farmer-walk（v5.grip 右手 + v5.grip2 左手）",
+      "spec": "drill-anim/specs/h-db-bent-over-y-raise.js",
+      "camera": {
+        "dir": [
+          -0.85,
+          0.15,
+          0.5
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.2
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        36,
+        66,
+        299
+      ],
+      "sheetLabels": [
+        "start: hinged 45 deg, arms hanging",
+        "raising into the Y",
+        "hold: arms in line with the trunk, thumbs up",
+        "last frame = first frame"
+      ],
+      "sheetViews": "cam:-0.85,0.15,0.5;front:0,0.1,1;side:-1,0.12,0.02;back:0.3,0.5,-1",
+      "related": "t-prone-y-raise",
+      "status": "skipped-two-rounds"
+    },
+    {
+      "hands": {
+        "left": "support",
+        "right": "support"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.2,
+      "gap": "",
+      "pen": "",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-standing-pyramid-fold",
+      "nameZh": "扶砖金字塔式前屈",
+      "nameEn": "Pyramid Forward Fold on Blocks",
+      "item": "扶砖金字塔式前屈（前后分腿直腿前屈，双手扶两块瑜伽砖）",
+      "plans": "前后分腿站：右脚在前朝正前，左脚在后约 90 cm、脚尖外转约 30°，双脚跟踩实，双腿伸直，髋正对前方；背平从髋部向前屈到躯干略过水平，头颈与躯干一线，双手掌平放在前脚两侧两块竖放的瑜伽砖（23 cm）上，手臂伸长；静止保持 8 s，首尾帧相同",
+      "spec": "drill-anim/specs/h-standing-pyramid-fold.js",
+      "camera": {
+        "dir": [
+          -0.95,
+          0.15,
+          0.3
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "front-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "back-L"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "block-L"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "block-R"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        80,
+        160,
+        239
+      ],
+      "sheetLabels": [
+        "hold (t=0)",
+        "hold (t=2.7 s)",
+        "hold (t=5.3 s)",
+        "last frame = first frame"
+      ],
+      "sheetViews": "cam:-0.95,0.15,0.3;front:0,0.2,1;side:-1,0.1,0.02;back:0.4,0.4,-1",
+      "related": "h-close-stance-forward-fold-native",
+      "status": "skipped-two-rounds"
     }
   ]
 }
