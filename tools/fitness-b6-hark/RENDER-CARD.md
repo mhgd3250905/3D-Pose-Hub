@@ -6,7 +6,7 @@
 - 整机同时只跑一个渲染。
 - 渲染器用 `tools/neck-relief-r1/v5/render-masters-v5r2.mjs`（main 已有）。
 - 身体：配方 model `training-human-v3-armfix 0.1.0-r2`，外观 `coach-v3r3-wristfix`（与 b2–b5 一致，渲染器内置）。
-- 本卡目前只有 `h-prone-reverse-snow-angel` 过了沙箱自检（徒手、垫上动作）。`h-glute-bridge-march` 已撤下（与 h-bridge-march 重复），不要渲染。`h-side-lying-leg-circle` 两轮未过已跳过（文件在分支上，不要渲染）；`h-db-plank-drag` 已撤下；壶铃锁臂、阿诺德推举未做。
+- 本卡目前只有 `h-prone-reverse-snow-angel` 过了沙箱自检（徒手、垫上动作）。`h-glute-bridge-march` 已撤下（与 h-bridge-march 重复），不要渲染。`h-side-lying-leg-circle` 两轮未过已跳过（文件在分支上，不要渲染）；`h-db-plank-drag` 已撤下；`h-kb-arm-bar`、`h-db-arnold-press` 已做但未过 V5 自检（肘部比 < 0.85 等），文件在分支上，不要渲染。
 
 ## 命令（PowerShell，在本分支头提交上执行）
 ```powershell

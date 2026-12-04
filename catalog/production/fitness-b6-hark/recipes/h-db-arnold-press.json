@@ -1,0 +1,79 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-arnold-press",
+  "nameZh": "站姿双哑铃阿诺德推举",
+  "nameEn": "Standing Dumbbell Arnold Press",
+  "spec": "drill-anim/specs/h-db-arnold-press.js",
+  "specSha256Lf": "c2fc83706ce1d88b75fe06478f269f4609d3769bd483f2d85c2137534dd5bef0",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.42,
+      0.1,
+      0.9
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis"
+    ],
+    "at": 2.6
+  },
+  "cameraScale": 1.2,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作 fitness-b6（Hark 分支 qua/fitness-b6-hark，mhgd 2026-12-04；15:49 改单：撤下穿针、臀桥提膝（与已发布重复），改做平板拖拽、壶铃锁臂、侧卧腿画圈、俯卧反向雪天使）：只出沙箱预览拼图，mp4 交渲染机：站姿双哑铃阿诺德推举（双手各一只轻哑铃）",
+    "plans": "站姿，双手各握一只轻哑铃举在肩前下巴高度（肘弯曲在身体前方、掌心朝向自己、握把横向）；推起的同时转腕：双肘向两侧打开、掌心经朝内转到朝前，到头两侧时掌心朝前，继续推到手臂伸直过头 → 原路下放并把掌心转回朝向自己；躯干、骨盆、双脚不动，头随胸走（颈部中立）；一次 5 s，循环 2 次 10 s；哑铃沿用 b5 h-db-cuban-press 双手握铃做法（recipe 手 native + v5.grip 右手 + v5.grip2 左手 + spec 哑铃各自对准握槽，哑铃片半径 40 mm）",
+    "selectedSpec": "drill-anim/specs/h-db-arnold-press.js",
+    "relatedPublishedAction": "h-db-press"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

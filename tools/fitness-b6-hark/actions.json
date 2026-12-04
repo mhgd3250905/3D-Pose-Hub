@@ -188,6 +188,162 @@
         "drill-anim/lib/neck-relief-floor-r1.mjs"
       ],
       "pen": "handL:head,handR:torso,thighR:thighL"
+    },
+    {
+      "id": "h-kb-arm-bar",
+      "nameZh": "壶铃仰卧锁臂侧翻",
+      "nameEn": "Kettlebell Arm Bar",
+      "item": "壶铃仰卧锁臂侧翻（单手一只轻壶铃）",
+      "plans": "仰卧，右手握壶铃向天花板伸直（中立握、掌心朝身体中线、铃身靠在手腕和前臂背侧），右膝弯曲脚踩垫，左腿伸直贴垫，左臂伸直放在头上方的垫子上、掌心向上（翻身时手沿垫子向头顶方向滑几厘米，手臂保持伸直）；右脚蹬垫向左侧翻到侧卧，右腿跨过来、右膝落到身前垫子上方（离垫约 4–5 cm）；下侧腿伸直、踝略向后，壶铃臂全程垂直于地面；侧卧停 2 s，再原路翻回仰卧；头随胸走（颈部中立）；10 s 一次；壶铃用现有手骨道具（props.js kettlebell attach rightHand，提手顶对准 v5.grip 握槽）",
+      "spec": "drill-anim/specs/h-kb-arm-bar.js",
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "camera": {
+        "dir": [
+          -0.35,
+          0.6,
+          0.72
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftElbow",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 4.3
+      },
+      "cameraScale": 1.15,
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                1.6
+              ]
+            ],
+            "label": "foot-R push"
+          }
+        ],
+        "allowContact": [
+          "thighL|thighR",
+          "shinL|shinR",
+          "upperArmL|torso",
+          "upperArmR|torso"
+        ]
+      },
+      "gap": "",
+      "sheetFrames": [
+        0,
+        60,
+        129,
+        201
+      ],
+      "sheetLabels": [
+        "supine: bell arm vertical, right foot planted",
+        "rolling (bell arm stays vertical)",
+        "side-lying pause, right knee down",
+        "rolling back"
+      ],
+      "sheetViews": "cam:-0.35,0.6,0.72;side:0,0.06,1;end:1,0.3,0.02;top:0,1,0.001:1,0,0",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/neck-relief-floor-r1.mjs"
+      ],
+      "pen": "handL:head,thighR:thighL,shinR:thighL"
+    },
+    {
+      "id": "h-db-arnold-press",
+      "nameZh": "站姿双哑铃阿诺德推举",
+      "nameEn": "Standing Dumbbell Arnold Press",
+      "item": "站姿双哑铃阿诺德推举（双手各一只轻哑铃）",
+      "plans": "站姿，双手各握一只轻哑铃举在肩前下巴高度（肘弯曲在身体前方、掌心朝向自己、握把横向）；推起的同时转腕：双肘向两侧打开、掌心经朝内转到朝前，到头两侧时掌心朝前，继续推到手臂伸直过头 → 原路下放并把掌心转回朝向自己；躯干、骨盆、双脚不动，头随胸走（颈部中立）；一次 5 s，循环 2 次 10 s；哑铃沿用 b5 h-db-cuban-press 双手握铃做法（recipe 手 native + v5.grip 右手 + v5.grip2 左手 + spec 哑铃各自对准握槽，哑铃片半径 40 mm）",
+      "spec": "drill-anim/specs/h-db-arnold-press.js",
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "camera": {
+        "dir": [
+          -0.42,
+          0.1,
+          0.9
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.6
+      },
+      "cameraScale": 1.2,
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "gap": "",
+      "sheetFrames": [
+        0,
+        36,
+        48,
+        78
+      ],
+      "sheetLabels": [
+        "start: palms toward body at chin height",
+        "turning: palms in, elbows opening",
+        "palms forward beside the head",
+        "pressed overhead"
+      ],
+      "sheetViews": "cam:-0.42,0.1,0.9;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.17",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "related": "h-db-press",
+      "pen": "handL:head,handR:head"
     }
   ]
 }

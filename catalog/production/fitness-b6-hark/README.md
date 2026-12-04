@@ -10,8 +10,8 @@ mhgd 2026-12-04 15:49 改单：撤下两个与已发布动作重复的条目，�
 |---|---|---|---|
 | `h-prone-reverse-snow-angel` | 俯卧反向雪天使 | 8 s（一次） | 自检过 · [spec](../../../drill-anim/specs/h-prone-reverse-snow-angel.js) · [recipe](recipes/h-prone-reverse-snow-angel.json) · [text](../v3-text/h-prone-reverse-snow-angel.json) · [sheet](previews/h-prone-reverse-snow-angel-sheet.png) |
 | `h-side-lying-leg-circle` | 侧卧单腿画圈 | 12 s（一次：前 4 圈 + 反 4 圈） | **两轮未过，跳过（未进渲染卡）**，见「跳过」 · [spec](../../../drill-anim/specs/h-side-lying-leg-circle.js) · [recipe](recipes/h-side-lying-leg-circle.json) · [text](../v3-text/h-side-lying-leg-circle.json) · [sheet](previews/h-side-lying-leg-circle-sheet.png) |
-| `h-kb-arm-bar` | 壶铃仰卧锁臂侧翻 | — | 本轮未做（时间盒到） |
-| `h-db-arnold-press` | 站姿双哑铃阿诺德推举 | — | 本轮未做（mhgd 16:04 新增，时间允许才做） |
+| `h-kb-arm-bar` | 壶铃仰卧锁臂侧翻 | 10 s（一次） | **多轮未过，跳过（未进渲染卡）**，见「跳过」 · [spec](../../../drill-anim/specs/h-kb-arm-bar.js) · [recipe](recipes/h-kb-arm-bar.json) · [text](../v3-text/h-kb-arm-bar.json) · [sheet](previews/h-kb-arm-bar-sheet.png) |
+| `h-db-arnold-press` | 站姿双哑铃阿诺德推举 | 10 s（2 次 × 5 s） | **两轮未过，跳过（未进渲染卡）**，见「跳过」 · [spec](../../../drill-anim/specs/h-db-arnold-press.js) · [recipe](recipes/h-db-arnold-press.json) · [text](../v3-text/h-db-arnold-press.json) · [sheet](previews/h-db-arnold-press-sheet.png) |
 
 ### 撤下（withdrawn-duplicate）
 
@@ -40,8 +40,29 @@ mhgd 2026-12-04 15:49 改单：撤下两个与已发布动作重复的条目，�
 
 下一轮建议：改成「下侧手臂伸直过头、头枕上臂」不可行（腰部单关节，肩到头的距离降不下来，已数值验证）；可行方向是 touch 改在 V5 头网格上做（需要 check/渲染侧支持）或换成「头枕前臂」并把前臂抬到头下（需要小垫子道具）。spec / 配方 / 文案 / 拼图保留在分支上，**未写进渲染卡**。
 
+## 跳过：壶铃仰卧锁臂侧翻（m4，三轮未过）
+
+做法：闭式，不跑求解器；仰卧身体沿用 home 仰卧坐标（头 +X、仰卧时身体前方 +Y、身体左 +Z）。翻身 = 骨盆绕长轴（+X）转 R（0 → RMAX），再绕转后的前方轴加 TILT·sin²R（肩宽于髋，侧卧时肩端抬起，同 b5 侧卧身体）；骨盆高度取躯干截面椭圆（半厚 0.113、半宽 0.172）的支撑高度，再加按 r1 沙箱读数制的抬升表 LIFT(u)（翻到一半时躯干曾入垫 33 mm）。胸、头与骨盆刚性相连（颈部中立）。壶铃臂：世界系腕 = 右肩 + (0, 0.4845, 0)，全程垂直；中立握（掌心朝身体中线），手骨坐标同 h-db-cuban-press；壶铃用现有手骨道具（`props.js` kettlebell，attach rightHand，r 85 mm），提手顶对准 v5.grip 握槽（bone +Z，cx/cy 同古巴推举），铃身在手背偏前臂一侧。右腿：翻到 30° 前脚钉在垫上（蹬地），之后踝在骨盆系里过渡到侧卧上侧腿姿势（屈髋 95°、屈膝 110°、水平内收 14°，膝落在身前离垫约 4–5 cm）。左腿伸直贴垫，侧卧时踝向后收 10 cm。左臂伸直放在头上方垫子上，掌心向上，翻身时手沿垫子向头顶方向滑几厘米（保持肩–腕距离 0.474 m）。
+
+沙箱自检（stride 6，52 帧，最后一轮 r4）：求解告警 0，位置误差 0，蹬地脚钉点漂移 0；壶铃臂肘 175.5–176.2°、V5 肘部比 0.852–0.854；躯干 −2.8 mm、下侧上臂 5.1 mm、下侧大腿 4.3 mm 贴垫（r1 躯干 −31.6 mm 已修）。未过：
+- **V5 肘部比** 下侧（左）臂 0.841（< 0.85；r2 固定手腕时 0.80，r4 改为滑手后 0.841）。
+- **下侧手入垫 26.6 mm**（r4 让掌心随身体转一半后手掌边缘压进垫子）、下侧脚入垫 10.2 mm（RMAX 100° 时）。
+- **上下大腿网格重叠** 侧卧停顿时 35 mm（deep5 54；r2/r3 内收 24–32° 时 47–51 mm）；`shinR|thighL` 胶囊 −52 mm。
+
+下一轮建议：手腕 y 随掌心旋转抬高（或掌心保持朝上、只转肘极），RMAX 回到 90° 并把下侧踝高随翻身略抬；大腿重叠需要上侧腿更屈髋（>100°）配合下侧腿更后伸，或接受「上侧膝悬在垫上方」。
+
+## 跳过：站姿双哑铃阿诺德推举（m4，两轮未过）
+
+做法：闭式，不跑求解器；身体、脚、双手握哑铃设置照搬 b5 `h-db-cuban-press`（recipe 手 native + v5.grip 右手 + v5.grip2 左手，spec 哑铃对准握槽，哑铃片半径 40 mm）。一个上推进度 s（0..1）：大臂 s 0–0.5 从前屈约 45°（肘在胸前）球面插值到侧平举水平，s 0.5–1 在额状面 90° → 166°；肘内角 55° → 90° → 173°；前臂在「大臂 + 竖直」平面内；掌心绕前臂从朝向自己（略偏内 60°）转到朝前（s 0.6 转完）。2 次 × 5 s：0.6 s 静止、2.0 s 上推、0.5 s 停、1.7 s 下放。
+
+沙箱自检（stride 6，50 帧）：求解告警 0，位置误差 0，双脚钉点漂移 0；哑铃握持正常（握把入手 0.2 mm、片–手 9.5 mm、离身体 ≥ 94 mm）；hub 肘部比 ≥ 0.88。未过：
+- **V5 肘部比** 起始位 0.789（肘内角 55°、肘扭转 116°；r1 肘 42° 时 0.695），推举段 0.826–0.843（与 b5 古巴推举 0.813 同一水平，那一批已进渲染卡）。
+- r2 试过改起始肘角/掌心朝向、给肘极加 8° 旋转：起始位扭转只从 132° 降到 116°，推举段不变。
+
+判断：推举段的 0.83–0.84 是 V5 上举手臂的普遍读数，若开哥按古巴推举的标准接受，此动作画面是正常的（见拼图），可以直接放进渲染卡；起始位紧屈肘的 0.79 需要真机看是否有肘窝挤压。
+
 ## 未做
 
-- 壶铃锁臂侧翻、站姿双哑铃阿诺德推举：本轮时间盒用在侧卧腿画圈两轮上，未开工。
+- 壶铃锁臂侧翻、站姿双哑铃阿诺德推举：m4 已做，均未过 V5 自检，跳过（见上）。
 - 未登记 `drill-anim/data/home-pr-candidates.json`、`catalog/ai-tags/actions/`、语义候选与索引。
 - 未渲染 mp4（任务卡 `tools/fitness-b6-hark/RENDER-CARD.md`）。

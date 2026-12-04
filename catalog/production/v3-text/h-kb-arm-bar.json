@@ -1,0 +1,133 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-kb-arm-bar",
+ "reviewStatus": "ai-draft-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-kb-arm-bar.js"
+ ],
+ "name": {
+  "zh": "壶铃仰卧锁臂侧翻",
+  "en": "Kettlebell Arm Bar"
+ },
+ "purpose": {
+  "zh": "练肩膀的稳定和躯干转体，翻身时让举着壶铃的手臂一直保持竖直",
+  "en": "Builds shoulder stability and trunk rotation as you roll while keeping the kettlebell arm pointing straight up."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "仰卧，一只手握壶铃向天花板伸直，同侧膝盖弯曲、脚踩在垫子上",
+    "en": "Lie on your back with one arm straight up holding a kettlebell; bend the same-side knee and plant the foot"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "另一条腿伸直，另一只手放在垫子上",
+    "en": "Keep the other leg long and rest the other arm on the mat"
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "用踩地的脚推，慢慢翻到另一侧侧卧，上面的腿跨过来、膝盖落在身前",
+    "en": "Push through the planted foot and roll slowly onto your other side; the top leg crosses over and the knee comes down in front"
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "举壶铃的手臂始终竖直、手腕放直，在侧卧停一下再原路翻回",
+    "en": "Keep the bell arm vertical and the wrist straight; pause on your side, then roll back the same way"
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "翻身时手臂歪向一边",
+   "en": "Letting the bell arm drift off vertical as you roll"
+  },
+  {
+   "zh": "手腕往后折，壶铃压着手腕",
+   "en": "Bending the wrist back under the bell"
+  },
+  {
+   "zh": "翻得太快，用甩的力量",
+   "en": "Rolling too fast and using momentum"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "先用很轻的壶铃或不拿重物练熟，动作放慢，眼睛可以看着壶铃。肩膀不舒服就停下。",
+   "en": "Learn it with a very light kettlebell or no weight first, move slowly and keep an eye on the bell. Stop if your shoulder feels uncomfortable."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "rotator-cuff",
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "obliques",
+   "core"
+  ],
+  "equipment": [
+   "kettlebell",
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 3
+ },
+ "unilateral": true,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 5,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "翻身",
+   "en": "Roll"
+  },
+  "peak": {
+   "zh": "侧卧停住",
+   "en": "Pause on the side"
+  },
+  "end": {
+   "zh": "翻回",
+   "en": "Roll back"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.5
+   },
+   {
+    "id": "hold",
+    "seconds": 2.0
+   },
+   {
+    "id": "back",
+    "seconds": 2.5
+   },
+   {
+    "id": "rest",
+    "seconds": 3.0
+   }
+  ],
+  "perSide": "each-side-separately",
+  "sideSwitchSeconds": 10,
+  "source": "spec h-kb-arm-bar (still 0.8 s, roll 2.5 s, pause 2.0 s, roll back 2.5 s, still 2.2 s)"
+ }
+}

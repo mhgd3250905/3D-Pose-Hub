@@ -27,7 +27,7 @@ def metrics(s):
     for side, k in (('left', 'L'), ('right', 'R')):
         g = 1 if side == 'left' else -1
         A, T_, K = H[side + 'Ankle'], H[side + 'Toe'], H[side + 'Knee']
-        fd = [T_[0] - A[0], T_[2] - A[2]]; L = math.hypot(*fd); fd = [fd[0] / L, fd[1] / L]
+        fd = [T_[0] - A[0], T_[2] - A[2]]; L = math.hypot(*fd) or 1e-9; fd = [fd[0] / L, fd[1] / L]   # b6: guard toes straight up (supine)
         kv = [K[0] - A[0], K[2] - A[2]]
         # top view: knee centre offset from the ankle->toe line (mm), + = outside (little-toe side), - = caved in
         working = plan.get('workingLeg')   # optional: [[t0, t1, 'left'|'right'], ...] = only that leg's knee is scored in that window

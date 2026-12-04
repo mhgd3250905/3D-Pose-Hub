@@ -1,0 +1,129 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-arnold-press",
+ "reviewStatus": "ai-draft-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-arnold-press.js"
+ ],
+ "name": {
+  "zh": "站姿双哑铃阿诺德推举",
+  "en": "Standing Dumbbell Arnold Press"
+ },
+ "purpose": {
+  "zh": "练肩膀前侧和中间，推举时加入转腕，让肩膀在更大的范围里用力",
+  "en": "Works the front and sides of your shoulders, adding a turn of the wrists so your shoulders work through a bigger range."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "站直，双手各握一只哑铃举在肩膀前、下巴高度，掌心朝向自己",
+    "en": "Stand tall with a dumbbell in each hand in front of your shoulders at chin height, palms facing you"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "往上推的同时转手腕，手肘向两侧打开，掌心慢慢转到朝前",
+    "en": "Press up while turning your wrists: elbows open out to the sides and your palms turn to face forward"
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "推到手臂伸直，哑铃在头顶上方",
+    "en": "Press until your arms are straight with the dumbbells overhead"
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "原路慢慢放下，掌心转回朝向自己",
+    "en": "Lower slowly the same way, turning your palms back toward you"
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "推举时腰往后仰",
+   "en": "Arching your lower back as you press"
+  },
+  {
+   "zh": "先推再转，转腕和推举分成两段",
+   "en": "Pressing first and turning afterwards instead of together"
+  },
+  {
+   "zh": "耸肩，肩膀贴近耳朵",
+   "en": "Shrugging your shoulders up to your ears"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "用轻一点的哑铃，动作放慢，腹部收紧。肩膀不舒服就停下。",
+   "en": "Use lighter dumbbells, move slowly and keep your stomach tight. Stop if your shoulders feel uncomfortable."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "triceps",
+   "trapezius"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "转腕推起",
+   "en": "Turn and press"
+  },
+  "peak": {
+   "zh": "推到头顶",
+   "en": "Overhead"
+  },
+  "end": {
+   "zh": "原路放下",
+   "en": "Back down"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.7
+   },
+   {
+    "id": "rest",
+    "seconds": 0.8
+   }
+  ],
+  "source": "spec h-db-arnold-press (5 s per rep: still 0.6 s, up 2.0 s, hold 0.5 s, down 1.7 s, still 0.2 s)"
+ }
+}
