@@ -1,0 +1,172 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-seated-block-leg-lift-over",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-seated-block-leg-lift-over.js"
+  ],
+  "name": {
+    "zh": "坐姿直腿越砖",
+    "en": "Seated Straight-Leg Lift-Over"
+  },
+  "purpose": {
+    "zh": "长坐着抬直腿反复跨过瑜伽砖，练出单侧大腿前侧抬腿力量和胯部灵巧度。",
+    "en": "Builds front-thigh and hip-flexor lifting strength by sweeping one straight leg cleanly over a yoga block."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "屁股坐实上身立直，绷直腿抬高跨过砖来回点地。",
+        "en": "Sit tall and sweep your straight leg high over the block."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "两手在胯旁略后轻撑垫面帮着稳住上身，另一条腿伸直压实不动。",
+        "en": "Brace both hands lightly behind your hips while the resting leg stays grounded."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "每次抬过砖顶高一点再轻落点地，落完原路抬高跨回起始侧。",
+        "en": "Lift clearly over the block edge for a light tap, then sweep cleanly back."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "越砖抬高时膝盖跟着弯起来，或者上身整块往后倒着借力。",
+      "en": "Bending the lifted knee or leaning far back to swing the foot over."
+    },
+    {
+      "zh": "顺着抬腿把屁股顶离垫子，腰跟着塌成一团。",
+      "en": "Slouching your lower back or lifting one sit bone off the mat."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "大腿根容易发酸发抖，如果过不了砖顶先把瑜伽砖放矮一档即可。",
+      "en": "Set the block on its flattest side if clearing the top edge feels challenging."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "hip-flexors",
+      "quadriceps"
+    ],
+    "synergistMuscles": [
+      "abs"
+    ],
+    "equipment": [
+      "mat",
+      "yoga-block"
+    ],
+    "position": "seated",
+    "difficulty": 2,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "phases": {
+    "start": {
+      "zh": "立直坐稳准备",
+      "en": "Sit tall brace hands"
+    },
+    "peak": {
+      "zh": "直腿高跨越砖",
+      "en": "Lift high over block"
+    },
+    "end": {
+      "zh": "外侧轻点再跨回",
+      "en": "Tap outside and return"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "sideSwitchSeconds": 5,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.6
+      },
+      {
+        "id": "hold",
+        "seconds": 0.8
+      },
+      {
+        "id": "back",
+        "seconds": 2.6
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "坐骨压紧垫面，上身立直别往后仰着借力",
+        "en": "Sit tall without leaning back",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "膝盖全程绷直抬高，脚跟别蹭到瑜伽砖",
+        "en": "Knee locked straight cleanly over the block",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

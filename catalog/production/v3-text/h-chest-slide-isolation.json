@@ -1,0 +1,167 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-chest-slide-isolation",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-chest-slide-isolation.js"
+  ],
+  "name": {
+    "zh": "站姿胸腔左右平移",
+    "en": "Standing Rib-Cage Side Slide"
+  },
+  "purpose": {
+    "zh": "下盘和头都定死，只靠肋骨向左右平行滑动，练出上背与腰侧分离力气。",
+    "en": "Translates only your rib cage horizontally side to side while keeping pelvis and head upright and still."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "胯不动头摆正，只把胸口水平往左右滑动。",
+        "en": "Hips locked, glide your rib cage horizontally side to side."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "两脚与肩同宽踏稳，双臂向两侧平举掌心朝下，像放在平直轨道上一样滑。",
+        "en": "Stand shoulder-width with arms out to the sides as your chest glides along a level rail."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "到最外侧短停一下，双肩高低始终持平，脑袋保持竖直不跟着歪。",
+        "en": "Pause briefly at each side while keeping shoulders level and head straight up."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "向旁边一动就把整个身体歪成弯月斜靠过去，肩头一高一低。",
+      "en": "Side-bending your ribs like a crescent so one shoulder drops lower than the other."
+    },
+    {
+      "zh": "顺着把屁股和胯跟着朝反方向或同方向拧过去借位置。",
+      "en": "Letting your hips sway or twist along with your rib cage."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "只做水平小步幅平行滑移，侧腰感觉刚拉出微绷即可。",
+      "en": "Keep the horizontal glide smooth and modest without forcing your lower back."
+    }
+  ],
+  "tags": {
+    "category": "mobility",
+    "activeMuscles": [
+      "obliques"
+    ],
+    "synergistMuscles": [
+      "abs",
+      "deltoids"
+    ],
+    "equipment": [],
+    "position": "standing",
+    "difficulty": 1,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "下盘锁紧胸正中",
+      "en": "Hips locked center tall"
+    },
+    "peak": {
+      "zh": "胸口纯平横移定住",
+      "en": "Glide level side hold"
+    },
+    "end": {
+      "zh": "滑向另一侧后回中",
+      "en": "Slide opposite and center"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "perSide": "alternate",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.5
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 2.5
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "下盘定住不动，双肩拉平别一高一低",
+        "en": "Hips still, keep both shoulders level",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "脑袋竖直朝前看，胸口纯平向旁滑动",
+        "en": "Head upright, glide rib cage cleanly",
+        "from": [
+          "cue2",
+          "cue3"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

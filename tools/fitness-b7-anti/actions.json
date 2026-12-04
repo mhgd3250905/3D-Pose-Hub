@@ -1,0 +1,53 @@
+{
+  "brief": "健身动作补全 · 第七批（antigravity/fitness-b7-anti，mhgd 定单，3 项）",
+  "actions": [
+    {
+      "id": "h-toe-squat",
+      "nameZh": "跪坐勾趾足底拉伸",
+      "nameEn": "Toe Squat",
+      "item": "跪姿脚趾勾起踩地、臀坐脚跟，脊柱直立，双手放大腿；膝、脚趾、脚背接触地面 ±5 mm",
+      "plans": "跪姿勾脚趾踩稳垫面，上身挺直、双手轻放双腿前侧，臀部缓缓坐向脚跟深拉伸足底并停留，再微抬回正闭环。",
+      "spec": "drill-anim/specs/h-toe-squat.js",
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": true,
+      "camera": { "dir": [0.75, 0.28, 0.85], "fit": ["head", "leftPalm", "rightPalm", "leftKnee", "rightKnee", "leftToe", "rightToe", "pelvis"], "pad": 0.14, "k": 0.9, "at": 3.0 },
+      "checks": { "pins": [{ "bone": "leftFoot", "hub": "leftToe", "when": [[0, 6]] }, { "bone": "rightFoot", "hub": "rightToe", "when": [[0, 6]] }], "allowContact": ["thighL|shinL", "thighR|shinR", "thighL|footL", "thighR|footR", "torso|footL", "torso|footR", "handL|thighL", "handR|thighR", "forearmL|thighL", "forearmR|thighR"] },
+      "sheetFrames": [0, 42, 90, 179],
+      "sheetLabels": ["start_f0", "sit_heels", "deep_hold", "end_f179"],
+      "sheetViews": "cam:0.75,0.28,0.85;side:1,0.18,0;top:0,1,0.001:0,0,-1;q34:-0.65,0.35,0.75",
+      "deps": ["drill-anim/specs/_fb4a-body.mjs", "drill-anim/specs/_home-armfix-r1.mjs", "drill-anim/lib/flare2-r3.mjs", "drill-anim/lib/flare2-r2.mjs", "tools/fitness-b7-anti/v5/v5r2-ext.js"]
+    },
+    {
+      "id": "h-seated-block-leg-lift-over",
+      "nameZh": "坐姿直腿越砖",
+      "nameEn": "Seated Straight-Leg Lift-Over",
+      "item": "长坐，瑜伽砖放一侧大腿外侧，单腿伸直抬起越过砖到另一侧再回；坐骨贴地、躯干直立，砖为道具不可穿模",
+      "plans": "长坐姿挺直上身、双手于体侧略后轻撑垫面，右腿伸直抬高越过外侧瑜伽砖落向砖外侧轻点，再原路抬高越砖落回起始侧。",
+      "spec": "drill-anim/specs/h-seated-block-leg-lift-over.js",
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": true,
+      "camera": { "dir": [0.35, 0.36, 1], "fit": ["head", "leftPalm", "rightPalm", "leftToe", "rightToe", "pelvis", "rightKnee"], "pad": 0.14, "k": 0.9, "at": 1.6 },
+      "checks": { "pins": [{ "bone": "leftHand", "hub": "leftWrist", "when": [[0, 6]] }, { "bone": "rightHand", "hub": "rightWrist", "when": [[0, 6]] }, { "bone": "leftFoot", "hub": "leftToe", "when": [[0, 6]] }], "allowContact": [] },
+      "sheetFrames": [0, 45, 90, 179],
+      "sheetLabels": ["start_f0", "apex_over", "outer_tap", "end_f179"],
+      "sheetViews": "cam:0.35,0.36,1;side:1,0.22,0;top:0,1,0.001:0,0,-1;q34:-0.65,0.38,0.75",
+      "deps": ["drill-anim/specs/_fb4a-body.mjs", "drill-anim/specs/_home-armfix-r1.mjs", "drill-anim/lib/flare2-r3.mjs", "drill-anim/lib/flare2-r2.mjs", "tools/fitness-b7-anti/v5/v5r2-ext.js"]
+    },
+    {
+      "id": "h-chest-slide-isolation",
+      "nameZh": "站姿胸腔左右平移",
+      "nameEn": "Standing Rib-Cage Side Slide",
+      "item": "骨盆锁死不动，只有胸腔水平左右平移，头保持竖直，双手可侧平举或叉腰",
+      "plans": "与肩同宽站稳、骨盆与双腿锁定不动，双臂侧平举掌心朝下，胸腔带双臂纯粹水平向左侧滑移定住，再水平滑向右侧定住并回中闭环，头始终保持竖直。",
+      "spec": "drill-anim/specs/h-chest-slide-isolation.js",
+      "hands": { "left": "native", "right": "native" },
+      "exerciseMat": false,
+      "camera": { "dir": [0.04, 0.14, 1], "fit": ["head", "leftToe", "rightToe", "leftPalm", "rightPalm", "pelvis", "leftKnee", "rightKnee"], "pad": 0.14, "k": 1.0, "at": 1.7 },
+      "checks": { "pins": [{ "bone": "leftFoot", "hub": "leftToe", "when": [[0, 6]] }, { "bone": "rightFoot", "hub": "rightToe", "when": [[0, 6]] }], "allowContact": [] },
+      "sheetFrames": [0, 50, 125, 179],
+      "sheetLabels": ["center_f0", "slide_left", "slide_right", "end_f179"],
+      "sheetViews": "cam:0.04,0.14,1;front:0,0.08,1;top:0,1,0.001:0,0,-1;q34:-0.55,0.22,0.85",
+      "deps": ["drill-anim/specs/_fb4a-body.mjs", "drill-anim/specs/_home-armfix-r1.mjs", "drill-anim/lib/flare2-r3.mjs", "drill-anim/lib/flare2-r2.mjs", "tools/fitness-b7-anti/v5/v5r2-ext.js"]
+    }
+  ]
+}
