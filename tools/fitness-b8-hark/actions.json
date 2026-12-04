@@ -1,0 +1,476 @@
+{
+  "format": "pose-hub-action-plan@1",
+  "base": "origin/main 9f22b132",
+  "brief": "健身动作 fitness-b8（Hark 分支 qua/fitness-b8-hark，mhgd 2026-12-04）：双哑铃俯身划船、弹力带过头拉开、瑜伽砖骶骨支撑桥、踩带俯身双臂划船、双哑铃农夫行走；只出沙箱预览拼图，mp4 交渲染机",
+  "status": "sandbox-preview",
+  "actions": [
+    {
+      "id": "h-db-bent-over-row",
+      "nameZh": "双哑铃俯身划船",
+      "nameEn": "Bent-Over Dumbbell Row",
+      "item": "双哑铃俯身划船（双手各一只哑铃）",
+      "plans": "双脚与髋同宽，膝盖微屈，屈髋俯身到躯干约前倾 45°，背部平直，头颈与躯干成一线；双手各握一只哑铃，掌心相对，手臂在肩下自然伸直；(1) 把两只哑铃拉向下肋，肘部贴近身体向后走 (2) 顶端停 0.4 s (3) 下放到手臂伸直；躯干角度、髋和膝全程不动；一次 5 s，循环 2 次 10 s；哑铃沿用 b5 h-db-cuban-press / b7 h-db-upright-row 双手握铃做法（recipe 手 native + v5.grip 右手 + v5.grip2 左手 + spec 哑铃各自对准握槽，哑铃片半径 40 mm）",
+      "spec": "drill-anim/specs/h-db-bent-over-row.js",
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "camera": {
+        "dir": [
+          -0.85,
+          0.15,
+          0.5
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.0
+      },
+      "cameraScale": 1.2,
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "gap": "",
+      "sheetFrames": [
+        0,
+        39,
+        60,
+        99
+      ],
+      "sheetLabels": [
+        "start: hinged 45 deg, arms straight",
+        "pulling: elbows back along the body",
+        "top hold: dumbbells by the lower ribs",
+        "lowering"
+      ],
+      "sheetViews": "cam:-0.85,0.15,0.5;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.17",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "related": "h-db-row",
+      "pen": "handL:head,handR:head",
+      "status": "skipped-two-rounds"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.2,
+      "gap": "",
+      "pen": "handL:head,handR:head",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-band-overhead-pull-apart",
+      "nameZh": "弹力带过头拉开",
+      "nameEn": "Overhead Band Pull-Apart",
+      "item": "弹力带过头拉开（双手握一根轻弹力带，无固定点）",
+      "plans": "站姿，双脚与髋同宽，双手正握一根轻弹力带举过头顶，握距略宽于肩，手臂伸长（肘部微屈）；弹力带只靠双手拉住，无固定点；(1) 手臂保持伸长、肋骨下沉，把弹力带向两侧拉开，双臂向外向下放到手约与头同高，成宽 T 字（弹力带经过头后方）(2) 停 0.5 s (3) 慢慢回到头顶；躯干直立不塌腰，头颈中立；一次 5 s，循环 2 次 10 s；V5 手沿用 b5–b7 握槽（recipe 手 native + v5.grip 右手 + v5.grip2 左手，不带哑铃），弹力带为两拳握槽之间的一根 band",
+      "spec": "drill-anim/specs/h-band-overhead-pull-apart.js",
+      "camera": {
+        "dir": [
+          -0.42,
+          0.12,
+          0.9
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.2
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        36,
+        66,
+        105
+      ],
+      "sheetLabels": [
+        "start: band overhead",
+        "pulling apart, band passing behind the head",
+        "hold: hands about head height, wide T",
+        "returning overhead"
+      ],
+      "sheetViews": "cam:-0.42,0.12,0.9;front:0,0.1,1;side:-1,0.12,0.02;back:0.3,0.3,-1",
+      "related": "h-band-pull-apart",
+      "status": "in-progress"
+    },
+    {
+      "hands": {
+        "left": "support",
+        "right": "support"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.2,
+      "gap": "",
+      "pen": "",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/flare2-r2.mjs",
+        "drill-anim/lib/neck-relief-floor-r1.mjs",
+        "tools/fitness-b8-hark/v5/v5r2-ext.js"
+      ],
+      "id": "h-block-supported-bridge",
+      "nameZh": "瑜伽砖骶骨支撑桥",
+      "nameEn": "Block-Supported Bridge",
+      "item": "瑜伽砖骶骨支撑桥（骶骨下垫一块瑜伽砖，保持）",
+      "plans": "仰卧在垫子上，屈膝，双脚与髋同宽踩地，双臂放在身体两侧约 20°、掌心向下；抬起臀部，把一块瑜伽砖（最低一档，约 10 cm）横放在骶骨（骨盆后侧的平骨，不是腰）下面，身体放松压在砖上保持；肩、后脑和双脚贴垫，颈部放长；整段保持不动（8 s 循环是一个静止姿势，首尾帧相同）；瑜伽砖为 QA 测量盒（props mat + block:true，同 t-tuck-lsit-hold）",
+      "spec": "drill-anim/specs/h-block-supported-bridge.js",
+      "camera": {
+        "dir": [
+          0.45,
+          0.6,
+          0.8
+        ],
+        "fit": [
+          "head",
+          "pelvis",
+          "leftKnee",
+          "rightKnee",
+          "leftToe",
+          "rightToe",
+          "leftPalm",
+          "rightPalm"
+        ],
+        "pad": 0.13,
+        "k": 1.0,
+        "at": 2.0
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "plant-L"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "plant-R"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftWrist",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ]
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightWrist",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ]
+          }
+        ],
+        "allowContact": [
+          "upperArmL|torso",
+          "upperArmR|torso"
+        ]
+      },
+      "sheetFrames": [
+        0,
+        60,
+        120,
+        239
+      ],
+      "sheetLabels": [
+        "hold (t=0)",
+        "hold (t=2 s)",
+        "hold (t=4 s)",
+        "last frame = first frame"
+      ],
+      "sheetViews": "cam:0.45,0.6,0.8;side:0,0.12,1;front:1,0.3,0.02;under:0,-0.25,1",
+      "related": "o-floor-glute-bridge",
+      "status": "in-progress"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.2,
+      "gap": "",
+      "pen": "handL:head,handR:head",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/h-db-bent-over-row.js"
+      ],
+      "id": "h-band-bent-over-row",
+      "nameZh": "踩带俯身双臂划船",
+      "nameEn": "Bent-Over Band Row (Band Under Feet)",
+      "item": "踩带俯身双臂划船（双脚踩住一根长弹力带，无固定点）",
+      "plans": "双脚与髋同宽踩住一根长弹力带的中段，双手各握一端；弹力带只靠双脚踩住，无固定点；膝盖微屈，屈髋俯身到躯干约前倾 45°，背部平直，头颈与躯干成一线，手臂在肩下伸直；(1) 双手同时拉向下肋，肘部贴近身体向后走 (2) 顶端停 0.4 s (3) 下放到手臂伸直；躯干、髋、膝全程不动；一次 5 s，循环 2 次 10 s；身体与手臂路径同本批 h-db-bent-over-row；V5 手沿用 b5–b7 握槽（recipe 手 native + v5.grip 右手 + v5.grip2 左手，不带哑铃），弹力带为拳握槽到同侧脚底各一段、两脚底之间一段",
+      "spec": "drill-anim/specs/h-band-bent-over-row.js",
+      "camera": {
+        "dir": [
+          -0.85,
+          0.15,
+          0.5
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.0
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        39,
+        60,
+        99
+      ],
+      "sheetLabels": [
+        "start: hinged 45 deg, arms straight, band under the feet",
+        "pulling: elbows back along the body",
+        "top hold: hands by the lower ribs",
+        "lowering"
+      ],
+      "sheetViews": "cam:-0.85,0.15,0.5;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.17",
+      "related": "h-band-row",
+      "status": "in-progress"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.2,
+      "gap": "",
+      "pen": "handL:head,handR:head",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-db-farmer-walk",
+      "nameZh": "双哑铃农夫行走",
+      "nameEn": "Dumbbell Farmer Walk (in Place)",
+      "item": "双哑铃农夫行走（双手各一只哑铃，原地行走）",
+      "plans": "站直，双手各握一只哑铃垂在身体两侧，掌心朝大腿，手臂伸长、略离开身体，肩下沉向后，肋骨叠在骨盆上，头颈中立；原地小步行走：每只脚抬起约 10 cm 再直接落回原位，左右交替，每秒一步，骨盆随支撑脚平移约 2 cm（不倾斜、不侧弯），哑铃稳在体侧；8 s 循环每腿 4 步，t=0 与 t=8 s 双脚都在原位，循环闭合（末帧 = 首帧）；哑铃沿用 b5 h-db-cuban-press / b7 h-db-upright-row 双手握铃做法（recipe 手 native + v5.grip 右手 + v5.grip2 左手 + spec 哑铃各自对准握槽，哑铃片半径 40 mm）",
+      "spec": "drill-anim/specs/h-db-farmer-walk.js",
+      "camera": {
+        "dir": [
+          -0.5,
+          0.12,
+          0.866
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "leftKnee",
+          "rightKnee",
+          "pelvis"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 0.45
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                1
+              ],
+              [
+                1.9,
+                3
+              ],
+              [
+                3.9,
+                5
+              ],
+              [
+                5.9,
+                7
+              ],
+              [
+                7.9,
+                8
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0.9,
+                2
+              ],
+              [
+                2.9,
+                4
+              ],
+              [
+                4.9,
+                6
+              ],
+              [
+                6.9,
+                8
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        14,
+        44,
+        239
+      ],
+      "sheetLabels": [
+        "both feet down (t=0)",
+        "left foot up",
+        "right foot up",
+        "last frame = first frame"
+      ],
+      "sheetViews": "cam:-0.5,0.12,0.866;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.17",
+      "meshClip": "forearmL:thighL,forearmR:thighR",
+      "related": "h-bilateral-farmer-hold-native",
+      "status": "in-progress"
+    }
+  ]
+}
