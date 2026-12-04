@@ -1,0 +1,131 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-side-bend",
+ "reviewStatus": "draft-ai-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-side-bend.js"
+ ],
+ "name": {
+  "zh": "单手哑铃站姿侧屈",
+  "en": "Standing One-Dumbbell Side Bend"
+ },
+ "purpose": {
+  "zh": "单手提哑铃向体侧侧屈再拉回，练身体侧面的腹斜肌和腰侧力量",
+  "en": "Bend sideways with one dumbbell and pull back up to train the obliques and the sides of the waist."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "站直，右手握哑铃垂在体侧，掌心朝大腿",
+    "en": "Stand tall with a dumbbell in your right hand at your side, palm facing your thigh"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "髋部朝前不动，从腰部向哑铃一侧侧弯",
+    "en": "Keep your hips square and still and bend sideways at the waist toward the dumbbell"
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "哑铃沿大腿外侧往下滑，停一下",
+    "en": "Let the dumbbell slide down the outside of your thigh, then pause"
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "用另一侧腰把身体拉回站直",
+    "en": "Use the other side of your waist to pull yourself back up tall"
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "身体前倾或后仰",
+   "en": "Leaning forward or back"
+  },
+  {
+   "zh": "转体或髋部跟着移",
+   "en": "Twisting or shifting the hips"
+  },
+  {
+   "zh": "低头或歪头",
+   "en": "Dropping or tilting the head"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "选轻一些的哑铃，动作慢一点。腰部不舒服就减小幅度或停下。",
+   "en": "Choose a light dumbbell and move slowly. Make the bend smaller or stop if your lower back feels uncomfortable."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "obliques"
+  ],
+  "synergistMuscles": [
+   "core",
+   "forearms"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 12,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "站直",
+   "en": "Stand tall"
+  },
+  "peak": {
+   "zh": "侧屈",
+   "en": "Bend"
+  },
+  "end": {
+   "zh": "拉回",
+   "en": "Come up"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 0.4
+   },
+   {
+    "id": "back",
+    "seconds": 1.9
+   },
+   {
+    "id": "rest",
+    "seconds": 1.2
+   }
+  ],
+  "source": "spec h-db-side-bend (5 s per rep: still 0.5 s, bend 1.5 s, hold 0.4 s, up 1.9 s, still 0.7 s)",
+  "perSide": "each-side-separately"
+ }
+}

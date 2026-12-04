@@ -1,0 +1,177 @@
+{
+  "format": "pose-hub-action-plan@1",
+  "base": "origin/main 9f22b132",
+  "brief": "健身动作 fitness-b9（Hark 分支 qua/fitness-b9-hark，mhgd 2026-12-04）：单手哑铃站姿侧屈、扶砖金字塔式前屈、泡沫轴滚压小腿、俯身哑铃 Y 举、瑜伽砖深幅俯卧撑、仰卧套脚弹力带交替提膝、毛巾滑行后撤弓步；只出沙箱预览拼图，mp4 交渲染机",
+  "status": "sandbox-preview",
+  "actions": [
+    {
+      "hands": {
+        "left": "support",
+        "right": "support"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.2,
+      "gap": "",
+      "pen": "",
+      "deps": [
+        "drill-anim/lib/foam-roller-r1.mjs",
+        "drill-anim/lib/flare2-r2.mjs"
+      ],
+      "id": "t-roll-calves",
+      "nameZh": "泡沫轴滚压小腿",
+      "nameEn": "Foam Roller Calves",
+      "item": "泡沫轴滚压小腿（坐地，双手后撑，小腿压泡沫轴前后滚）",
+      "plans": "泡沫轴放松（瑜伽垫）：坐姿，泡沫轴横放在小腿下，双腿伸直并拢，双手在髋后撑地、手臂伸直，把臀部抬起，用手推着身体，从膝窝下方慢慢滚到脚踝上方再滚回（不压膝窝）；头颈中立微收下巴；一次 6 s，循环 2 次 12 s，首尾帧相同；做法同 t-roll-hamstrings（main），只换腿的摆放",
+      "spec": "drill-anim/specs/t-roll-calves.js",
+      "camera": {
+        "dir": [
+          -0.3,
+          0.35,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftShoulder",
+          "rightShoulder",
+          "leftKnee"
+        ],
+        "pad": 0.12,
+        "k": 0.72,
+        "at": 3.0
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                12
+              ]
+            ],
+            "label": "palm-L"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                12
+              ]
+            ],
+            "label": "palm-R"
+          }
+        ],
+        "allowContact": [
+          "thighL|thighR",
+          "shinL|shinR"
+        ]
+      },
+      "sheetFrames": [
+        0,
+        90,
+        135,
+        359
+      ],
+      "sheetLabels": [
+        "start: roller below the knees",
+        "roller above the ankles",
+        "rolling back",
+        "last frame = first frame"
+      ],
+      "sheetViews": "cam:-0.3,0.35,1;front:-1,0.3,0.15;side:0,0.2,1;back:1,0.4,0.3",
+      "related": "t-roll-hamstrings",
+      "status": "skipped-two-rounds"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.2,
+      "gap": "",
+      "pen": "handL:torso,handR:head",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-db-side-bend",
+      "nameZh": "单手哑铃站姿侧屈",
+      "nameEn": "Standing One-Dumbbell Side Bend",
+      "item": "单手哑铃站姿侧屈（右手握一只哑铃）",
+      "plans": "站直，双脚与髋同宽，右手握一只哑铃垂在体侧（掌心朝大腿），左手臂放松贴在躯干左侧；髋部保持正对、不动，从腰部向哑铃一侧侧屈约 20°，哑铃沿右大腿外侧垂直下滑，停 0.4 s，再用左侧腰把身体拉回直立；躯干与头一体（颈中立），不转体、不前后倾；一次 5 s，循环 2 次 10 s，首尾帧相同；哑铃沿用 b8 h-db-farmer-walk 握铃做法（recipe 手 native + v5.grip 右手 + spec 哑铃），左手空手",
+      "spec": "drill-anim/specs/h-db-side-bend.js",
+      "camera": {
+        "dir": [
+          -0.25,
+          0.12,
+          0.97
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.2
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        40,
+        66,
+        299
+      ],
+      "sheetLabels": [
+        "start: upright",
+        "bending toward the dumbbell",
+        "pause: bent ~20 deg",
+        "last frame = first frame"
+      ],
+      "sheetViews": "cam:-0.25,0.12,0.97;front:0,0.1,1;side:-1,0.12,0.02;back:0.3,0.3,-1",
+      "meshClip": "forearmL:thighL,forearmR:thighR",
+      "related": "o-stand-sidebend",
+      "status": "sandbox-passing"
+    }
+  ]
+}

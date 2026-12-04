@@ -1,0 +1,80 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-roll-calves",
+  "nameZh": "泡沫轴滚压小腿",
+  "nameEn": "Foam Roller Calves",
+  "spec": "drill-anim/specs/t-roll-calves.js",
+  "specSha256Lf": "cbc94b2bf4556533728d232e0138e8c83f0783121149db13a6cc84b970026475",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/foam-roller-r1.mjs": "7b2eba4faf4997a093e169b655ab4c1509db9c154aa313049b5a35d654e603b1",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 0.72,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.3,
+      0.35,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder",
+      "leftKnee"
+    ],
+    "at": 3.0
+  },
+  "cameraScale": 1.2,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作 fitness-b9（Hark 分支 qua/fitness-b9-hark，mhgd 2026-12-04）：单手哑铃站姿侧屈、扶砖金字塔式前屈、泡沫轴滚压小腿、俯身哑铃 Y 举、瑜伽砖深幅俯卧撑、仰卧套脚弹力带交替提膝、毛巾滑行后撤弓步；只出沙箱预览拼图，mp4 交渲染机：泡沫轴滚压小腿（坐地，双手后撑，小腿压泡沫轴前后滚）",
+    "plans": "泡沫轴放松（瑜伽垫）：坐姿，泡沫轴横放在小腿下，双腿伸直并拢，双手在髋后撑地、手臂伸直，把臀部抬起，用手推着身体，从膝窝下方慢慢滚到脚踝上方再滚回（不压膝窝）；头颈中立微收下巴；一次 6 s，循环 2 次 12 s，首尾帧相同；做法同 t-roll-hamstrings（main），只换腿的摆放",
+    "selectedSpec": "drill-anim/specs/t-roll-calves.js",
+    "relatedPublishedAction": "t-roll-hamstrings"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
