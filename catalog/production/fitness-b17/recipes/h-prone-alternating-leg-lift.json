@@ -1,0 +1,74 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-prone-alternating-leg-lift",
+  "nameZh": "俯卧交替直腿后抬",
+  "spec": "drill-anim/specs/h-prone-alternating-leg-lift.js",
+  "specSha256Lf": "a81a5383caa1ec81219acf9ade6b1164a66e5fc162f1b6aecd9273fccc6e6f74",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "tools/flare2-moves-r3/v5/v5r2-ext.js": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.1,
+    "k": 0.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.15,
+      0.1,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "rightAnkle",
+      "leftAnkle"
+    ],
+    "at": 2.0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "fitness-b17-draft",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview); V5 720p sample render pending on the render machine."
+  },
+  "source": {
+    "brief": "开哥 2026-12-04 Pose-Hub 健身动作第十七批 Hark 份"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
