@@ -18,7 +18,7 @@ const BEATS = [
   { t0: 3.00, t1: 3.75, rx: -0.34, lx: 0.08, mv: 'R', bounce: 1, swing: -1 }, // Beat 5: R steps wide right
   { t0: 3.75, t1: 4.50, rx: -0.34, lx: -0.18, mv: 'L', tap: true, bounce: 1, swing: -1 }, // Beat 6: L taps
   { t0: 4.50, t1: 5.25, rx: -0.34, lx: 0.07, mv: 'L', bounce: 1, swing: 1 },  // Beat 7: L steps big left back to start
-  { t0: 5.25, t1: 6.00, rx: -0.07, lx: 0.07, mv: 'R', tap: true, bounce: 1, swing: 1 },  // Beat 8: R closes & taps at start
+  { t0: 5.25, t1: 5.95, rx: -0.07, lx: 0.07, mv: 'R', tap: false, bounce: 1, swing: 0 }, // Beat 8: R closes smoothly back to exact start stance (0..5.95 -> f179==f0)
 ];
 // Initial foot positions at t=0: L=+0.07, R=-0.07
 const INIT = { rx: -0.07, lx: 0.07, swing: 0 };
@@ -92,7 +92,7 @@ const P = build(DUR, {
   feet: { left: foot('left', true), right: foot('right', false) },
   constraints: [],
   solve: { vars: [], reg: {} },
-}, { groove: t => (t % 1.4) / 1.4 });
+}, { groove: t => (t % 1.5) / 1.5 });
 
 const handRelax = perFrame(DUR, () => SHAPES.relax);
 

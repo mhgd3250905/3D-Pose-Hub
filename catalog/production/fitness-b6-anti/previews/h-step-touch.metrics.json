@@ -1,7 +1,7 @@
 {
  "id": "h-step-touch",
- "samples": 23,
- "stride": 9,
+ "samples": 180,
+ "stride": 1,
  "summary": {
   "elbowMin": {
    "left": 92.9,
@@ -13,12 +13,12 @@
    "right": 119.9
   },
   "kneeMin": {
-   "left": 111.2,
-   "right": 110.9
+   "left": 110.9,
+   "right": 111
   },
   "kneeMax": {
-   "left": 160.9,
-   "right": 169.7
+   "left": 172.6,
+   "right": 172.6
   },
   "pins": {},
   "hubPins": {},
@@ -32,20 +32,20 @@
    "f": 0
   },
   "floorMinMm": {
-   "forearmR": 967.3,
-   "upperArmR": 1080.5,
-   "torso": 783.3,
-   "head": 1378.2,
-   "upperArmL": 1080.4,
-   "forearmL": 967.1,
-   "thighR": 471.5,
-   "shinR": 122.8,
-   "thighL": 470.6,
-   "shinL": 123.4,
+   "forearmR": 964.3,
+   "upperArmR": 1077.6,
+   "torso": 779,
+   "head": 1375.1,
+   "upperArmL": 1077.6,
+   "forearmL": 964.1,
+   "thighR": 470.4,
+   "shinR": 122.5,
+   "thighL": 469.7,
+   "shinL": 122.3,
    "footR": 0,
    "footL": 0,
-   "handL": 842.9,
-   "handR": 845.5
+   "handL": 839.8,
+   "handR": 842.4
   },
   "floorWorst": [
    "footR",
@@ -64,11 +64,31 @@
  "v5PinchMin": 0.759,
  "kneeToeRange": [
   -36.6,
-  30.6
+  30.9
  ],
  "gapMin": {},
  "gapMax": {},
  "phases": [
+  {
+   "label": "start_f0",
+   "f": 0,
+   "t": 0,
+   "kneeL": 160.85915257496933,
+   "kneeR": 160.859152562767,
+   "elbowL": 102.86158910849959,
+   "elbowR": 102.8615673984133,
+   "kneeToeL": null,
+   "elbowPinchL": 0.917,
+   "v5PinchL": 0.787,
+   "kneeToeR": null,
+   "elbowPinchR": 0.925,
+   "v5PinchR": 0.79,
+   "gaps": {},
+   "floor": {
+    "footR": 0,
+    "footL": 0
+   }
+  },
   {
    "label": "step_R",
    "f": 18,
@@ -76,7 +96,7 @@
    "kneeL": 157.0066445723021,
    "kneeR": 141.875073843479,
    "elbowL": 93.5990499025954,
-   "elbowR": 117.87996241888335,
+   "elbowR": 117.87996241888337,
    "kneeToeL": null,
    "elbowPinchL": 0.892,
    "v5PinchL": 0.761,
@@ -96,7 +116,7 @@
    "kneeL": 116.19544494462724,
    "kneeR": 157.30687518657922,
    "elbowL": 92.91323453127696,
-   "elbowR": 119.89386648870469,
+   "elbowR": 119.8938664887047,
    "kneeToeL": 14.8,
    "elbowPinchL": 0.89,
    "v5PinchL": 0.759,
@@ -110,60 +130,40 @@
    }
   },
   {
-   "label": "step_L",
-   "f": 66,
-   "t": 2.2,
-   "kneeL": 158.76139295639666,
-   "kneeR": 169.70714479944456,
-   "elbowL": 119.42361486953426,
-   "elbowR": 93.06385048141244,
+   "label": "end_f179",
+   "f": 179,
+   "t": 5.967,
+   "kneeL": 160.85899830731503,
+   "kneeR": 160.85559124273058,
+   "elbowL": 102.86160704495312,
+   "elbowR": 102.86154836014619,
    "kneeToeL": null,
-   "elbowPinchL": 0.94,
-   "v5PinchL": 0.803,
+   "elbowPinchL": 0.917,
+   "v5PinchL": 0.787,
    "kneeToeR": null,
-   "elbowPinchR": 0.901,
-   "v5PinchR": 0.771,
+   "elbowPinchR": 0.925,
+   "v5PinchR": 0.79,
    "gaps": {},
    "floor": {
     "footR": 0,
-    "footL": 11.4
-   }
-  },
-  {
-   "label": "tap_R",
-   "f": 88,
-   "t": 2.933,
-   "kneeL": 159.5603682835382,
-   "kneeR": 117.98482366374864,
-   "elbowL": 119.89770605046701,
-   "elbowR": 92.91652696209168,
-   "kneeToeL": null,
-   "elbowPinchL": 0.94,
-   "v5PinchL": 0.804,
-   "kneeToeR": 14.7,
-   "elbowPinchR": 0.901,
-   "v5PinchR": 0.77,
-   "gaps": {},
-   "floor": {
-    "footR": 12.4,
     "footL": 0
    }
   }
  ],
  "floorMin": {
-  "forearmR": 967.3,
-  "upperArmR": 1080.5,
+  "head": 1375.1,
   "footL": 0,
-  "torso": 783.3,
-  "head": 1378.2,
-  "thighL": 470.6,
-  "thighR": 471.5,
-  "handR": 845.5,
-  "forearmL": 967.1,
-  "handL": 842.9,
+  "shinR": 122.5,
+  "handL": 839.8,
   "footR": 0,
-  "shinR": 122.8,
-  "upperArmL": 1080.4,
-  "shinL": 123.4
+  "shinL": 122.3,
+  "thighL": 469.7,
+  "torso": 779,
+  "forearmR": 964.3,
+  "thighR": 470.4,
+  "forearmL": 964.1,
+  "handR": 842.4,
+  "upperArmR": 1077.6,
+  "upperArmL": 1077.6
  }
 }
