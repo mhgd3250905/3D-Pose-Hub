@@ -485,6 +485,151 @@
       "sheetViews": "cam:0.55,0.15,1;front:1,0.1,0;side:0.02,0.12,1;top:0.6,1,0.3",
       "related": "h-tall-kneeling-hip-hinge",
       "status": "sandbox-passing"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.0,
+      "gap": "",
+      "pen": "handL:head,handR:head",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fb11h-raise.mjs",
+        "drill-anim/lib/neck-relief-floor-r1.mjs"
+      ],
+      "id": "h-half-kneeling-overhead-reach",
+      "nameZh": "半跪双臂上举",
+      "nameEn": "Half-Kneeling Overhead Reach",
+      "item": "半跪双臂上举（瑜伽垫，无器械）",
+      "plans": "瑜伽垫上半跪（同 s-kneel-hipflex 的半跪：后膝、小腿、脚背贴垫，前脚全掌着地、前膝约 90°），骨盆后倾、夹臀，上身直立；双臂伸直从前方举过头顶，停 1 s，慢慢放下；肋骨不外翻、不塌腰，头颈中立；然后经跪立换腿（前脚退回跪下，另一侧膝抬起、脚向前踩住）再做一次；一侧约 5.33 s，左右一轮约 10.7 s（320 帧），首尾帧相同",
+      "spec": "drill-anim/specs/h-half-kneeling-overhead-reach.js",
+      "camera": {
+        "dir": [
+          0.35,
+          0.15,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.0
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftShin",
+            "hub": "leftKnee",
+            "when": [
+              [
+                0,
+                4.5
+              ],
+              [
+                9.833,
+                10.667
+              ]
+            ],
+            "label": "knee-L"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftToe",
+            "when": [
+              [
+                0,
+                4.5
+              ],
+              [
+                9.833,
+                10.667
+              ]
+            ],
+            "label": "instep-L"
+          },
+          {
+            "bone": "rightShin",
+            "hub": "rightKnee",
+            "when": [
+              [
+                4.5,
+                9.833
+              ]
+            ],
+            "label": "knee-R"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightToe",
+            "when": [
+              [
+                4.5,
+                9.833
+              ]
+            ],
+            "label": "instep-R"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                3.8
+              ],
+              [
+                10.533,
+                10.667
+              ]
+            ],
+            "label": "front-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                5.2,
+                9.133
+              ]
+            ],
+            "label": "front-L"
+          }
+        ],
+        "allowContact": [
+          "thighL|shinL",
+          "thighR|shinR"
+        ]
+      },
+      "sheetFrames": [
+        60,
+        135,
+        220,
+        319
+      ],
+      "sheetLabels": [
+        "hold: arms overhead (left knee down)",
+        "switch: tall kneeling",
+        "hold: arms overhead (right knee down)",
+        "last frame = first frame"
+      ],
+      "sheetViews": "cam:0.35,0.15,1;front:1,0.1,0;side:0.02,0.12,1;top:0.6,1,0.3",
+      "related": "s-kneel-hipflex",
+      "status": "sandbox-passing"
     }
   ]
 }
