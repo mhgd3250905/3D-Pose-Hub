@@ -1,0 +1,126 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-v-up",
+ "reviewStatus": "ai-draft-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-v-up.js"
+ ],
+ "name": {
+  "zh": "折刀起",
+  "en": "V-Up"
+ },
+ "purpose": {
+  "zh": "练腹部，让躺着起身更有劲",
+  "en": "Works your abs so lifting yourself up from lying down feels stronger."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "躺平，手臂伸过头顶，腿伸直并拢",
+    "en": "Lie flat, arms overhead, legs straight and together"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "手和腿同时往上抬，在上面碰一下小腿",
+    "en": "Lift your arms and legs together and touch your shins up top"
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "用屁股撑住，膝盖保持伸直",
+    "en": "Balance on your butt and keep your knees straight"
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "慢慢放回，手脚轻轻落回垫子",
+    "en": "Lower slowly and set your arms and legs down softly"
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "甩手借力冲上去",
+   "en": "Swinging your arms to throw yourself up"
+  },
+  {
+   "zh": "放下时直接砸回垫子",
+   "en": "Dropping back onto the mat"
+  },
+  {
+   "zh": "膝盖弯得很厉害",
+   "en": "Bending your knees a lot"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "够不到小腿就碰膝盖，或者把腿稍微弯一点；腰不舒服就先停下。",
+   "en": "If you can't reach your shins, touch your knees or bend your legs a little. Stop if your lower back feels off."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "abs",
+   "hip-flexors"
+  ],
+  "synergistMuscles": [
+   "obliques",
+   "quadriceps"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 3
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "手脚同时抬",
+   "en": "Lift up"
+  },
+  "peak": {
+   "zh": "上面碰小腿",
+   "en": "Touch up top"
+  },
+  "end": {
+   "zh": "慢慢放回",
+   "en": "Lower slowly"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 2.0
+   },
+   {
+    "id": "rest",
+    "seconds": 0.5
+   }
+  ],
+  "source": "brief tempo 1-0-2"
+ }
+}

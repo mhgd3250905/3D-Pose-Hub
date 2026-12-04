@@ -1,0 +1,130 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "t-bridge-leg-up-rotate",
+ "reviewStatus": "ai-draft-needs-user-review",
+ "sources": [
+  "drill-anim/specs/t-bridge-leg-up-rotate.js"
+ ],
+ "name": {
+  "zh": "臀桥单腿上举左右转",
+  "en": "Single-Leg Bridge with Hip Turn"
+ },
+ "purpose": {
+  "zh": "练屁股和腰两侧，单腿撑着也能把髋稳住",
+  "en": "Works your glutes and the sides of your waist so your hips stay steady on one leg."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "仰卧屈膝，把屁股抬起来，肩膀贴着垫子",
+    "en": "Lie on your back, knees bent, lift your hips with your shoulders on the mat"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "一条腿伸直朝向天花板",
+    "en": "Straighten one leg up toward the ceiling"
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "屁股保持抬高，慢慢把髋转向一边，回到中间，再转向另一边",
+    "en": "Keep your hips up, slowly turn them to one side, back to the middle, then to the other side"
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "撑地的脚整只踩稳不动，放下这条腿再换另一条",
+    "en": "Keep the planted foot flat and still. Lower the leg, then switch"
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "转的时候屁股掉下去",
+   "en": "Letting your hips drop while you turn"
+  },
+  {
+   "zh": "撑地的脚掌翘起或滑动",
+   "en": "Lifting or sliding the planted foot"
+  },
+  {
+   "zh": "肩膀跟着离开垫子",
+   "en": "Rolling your shoulders off the mat"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "单腿撑不住就先两只脚都踩地做小幅转动；腰不舒服就转小一点。",
+   "en": "If one leg is too hard, keep both feet down and make small turns. If your lower back feels off, turn less."
+  }
+ ],
+ "tags": {
+  "category": "stability",
+  "activeMuscles": [
+   "glutes",
+   "obliques"
+  ],
+  "synergistMuscles": [
+   "hamstrings",
+   "abs",
+   "core"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 3
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 4,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "转向一边",
+   "en": "Turn to one side"
+  },
+  "peak": {
+   "zh": "停住",
+   "en": "Hold"
+  },
+  "end": {
+   "zh": "回到中间",
+   "en": "Back to the middle"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 2.0
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "brief tempo 2-1-2"
+ }
+}

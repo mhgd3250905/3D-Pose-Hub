@@ -1,0 +1,389 @@
+{
+ "format": "pose-hub-action-plan@1",
+ "base": "origin/main 9f22b132",
+ "brief": "健身动作 fitness-b3（Hark 分支 qua/fitness-b3-hark，用户 2026-12-04）：只出沙箱预览拼图，mp4 交渲染机",
+ "status": "sandbox-preview",
+ "actions": [
+  {
+   "id": "h-v-up",
+   "nameZh": "折刀起",
+   "nameEn": "V-Up",
+   "item": "折刀起（V 字起身）",
+   "plans": "垫；仰卧手过头、腿伸直；手脚同时上举在上方相触→放回；1-0-2；侧机位；指尖到脚踝上方小腿、不穿模；落回轻放不穿垫；与静态 t-vsit 区分",
+   "spec": "drill-anim/specs/h-v-up.js",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "exerciseMat": true,
+   "camera": {
+    "dir": [
+     0.05,
+     0.18,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftElbow",
+     "rightElbow"
+    ],
+    "pad": 0.12,
+    "k": 1.0,
+    "at": 1.5
+   },
+   "checks": {
+    "pins": [],
+    "allowContact": [
+     "thighL|thighR",
+     "shinL|shinR"
+    ]
+   },
+   "gap": "handL:shinL:auto,handR:shinR:auto",
+   "meshClip": "forearmL:thighL,forearmR:thighR",
+   "sheetFrames": [
+    6,
+    30,
+    45,
+    75
+   ],
+   "sheetLabels": [
+    "lying",
+    "rising",
+    "top",
+    "lowering"
+   ],
+   "sheetViews": "cam:0.05,0.18,1;front:1,0.35,0.02;top:0,1,0.001:-1,0,0;q34:-0.6,0.5,0.8",
+   "deps": [
+    "drill-anim/specs/_fb3h-body.mjs",
+    "drill-anim/specs/_home-armfix-r1.mjs",
+    "drill-anim/lib/flare2-r2.mjs",
+    "drill-anim/lib/neck-relief-floor-r1.mjs",
+    "tools/fitness-b3-hark/v5/v5r2-ext.js"
+   ],
+   "related": "t-vsit"
+  },
+  {
+   "id": "h-world-greatest-stretch",
+   "nameZh": "弓步转体伸展",
+   "nameEn": "World's Greatest Stretch",
+   "item": "弓步转体伸展（最伟大拉伸，单侧右腿在前）",
+   "plans": "垫；大弓步双手撑地于前脚内侧；同侧肘向下沉→同侧手转体向上指天→回撑地→臀后移伸直前腿；每步约 2 秒；单侧；正侧略高机位；撑地手掌贴地。以 main 的 vid-c-worlds-greatest-stretch（视频素材库 vr5-wgs，开哥 12-02 看过）为底改成 App 目录规格（去掉平板进出，重排时间）",
+   "spec": "drill-anim/specs/h-world-greatest-stretch.js",
+   "hands": {
+    "left": "native",
+    "right": "native"
+   },
+   "exerciseMat": true,
+   "camera": {
+    "dir": [
+     0,
+     0.35,
+     -1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftShoulder",
+     "rightShoulder",
+     "rightWrist",
+     "leftKnee",
+     "rightKnee"
+    ],
+    "pad": 0.12,
+    "k": 1.0,
+    "at": 6.3
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftWrist",
+      "when": [
+       [
+        0,
+        7.95
+       ]
+      ],
+      "label": "LW"
+     },
+     {
+      "bone": "leftHand",
+      "hub": "leftWrist",
+      "when": [
+       [
+        8.7,
+        11.35
+       ]
+      ],
+      "label": "LW5"
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightWrist",
+      "when": [
+       [
+        0,
+        0.95
+       ]
+      ],
+      "label": "RW"
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightWrist",
+      "when": [
+       [
+        7.95,
+        9.95
+       ]
+      ],
+      "label": "RW5"
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightWrist",
+      "when": [
+       [
+        11.15,
+        12
+       ]
+      ],
+      "label": "RW'"
+     }
+    ],
+    "allowContact": [
+     "torso|thighR"
+    ]
+   },
+   "gap": "",
+   "meshClip": "forearmR:thighR,upperArmR:thighR,thighR:forearmR,shinR:forearmR",
+   "sheetFrames": [
+    15,
+    102,
+    189,
+    285
+   ],
+   "sheetLabels": [
+    "lunge, palms inside the foot",
+    "elbow sinks",
+    "turn, reach up",
+    "hips back, front leg long"
+   ],
+   "sheetViews": "cam:0,0.35,-1;q34:-0.7,0.35,-0.7;front:-1,0.3,0.02;top:0,1,0.001:-1,0,0",
+   "deps": [
+    "drill-anim/specs/vid-c-worlds-greatest-stretch.js",
+    "drill-anim/lib/flare2-r2.mjs",
+    "tools/fitness-b3-hark/v5/v5r2-ext.js"
+   ],
+   "related": "vr5-wgs-side"
+  },
+  {
+   "id": "t-bridge-leg-up-rotate",
+   "nameZh": "臀桥单腿上举左右转",
+   "nameEn": "Single-Leg Bridge with Hip Turn",
+   "item": "臀桥单腿上举左右转（左右腿交替）",
+   "plans": "垫；仰卧臀桥；一腿伸直朝天→髋向一侧转→回中→另一侧→放腿换边；转体 2-1-2 交替；侧前上方机位；支撑脚全掌贴地不滑；与 h-bridge-march、glute-max-A 区分在髋的旋转",
+   "spec": "drill-anim/specs/t-bridge-leg-up-rotate.js",
+   "hands": {
+    "left": "support",
+    "right": "support"
+   },
+   "exerciseMat": true,
+   "camera": {
+    "dir": [
+     0.45,
+     0.6,
+     0.8
+    ],
+    "fit": [
+     "head",
+     "pelvis",
+     "leftKnee",
+     "rightKnee",
+     "leftToe",
+     "rightToe",
+     "leftPalm",
+     "rightPalm"
+    ],
+    "pad": 0.13,
+    "k": 1.0,
+    "at": 4.0
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftFoot",
+      "hub": "leftAnkle",
+      "when": [
+       [
+        0,
+        13.3
+       ]
+      ],
+      "label": "plant-L"
+     },
+     {
+      "bone": "rightFoot",
+      "hub": "rightAnkle",
+      "when": [
+       [
+        14.3,
+        26.6
+       ]
+      ],
+      "label": "plant-R"
+     },
+     {
+      "bone": "leftHand",
+      "hub": "leftWrist",
+      "when": [
+       [
+        0,
+        26.6
+       ]
+      ]
+     },
+     {
+      "bone": "rightHand",
+      "hub": "rightWrist",
+      "when": [
+       [
+        0,
+        26.6
+       ]
+      ]
+     }
+    ],
+    "allowContact": [
+     "upperArmL|torso",
+     "upperArmR|torso"
+    ]
+   },
+   "gap": "",
+   "meshClip": "thighL:thighR,thighR:thighL",
+   "sheetFrames": [
+    69,
+    129,
+    219,
+    279
+   ],
+   "sheetLabels": [
+    "R leg up (centre)",
+    "turn out, hold",
+    "back to centre",
+    "turn in, hold"
+   ],
+   "sheetViews": "cam:0.45,0.6,0.8;side:0,0.12,1;front:1,0.3,0.02;top:0,1,0.001:-1,0,0",
+   "deps": [
+    "drill-anim/specs/_fb3h-body.mjs",
+    "drill-anim/specs/_home-armfix-r1.mjs",
+    "drill-anim/lib/flare2-r2.mjs",
+    "drill-anim/lib/neck-relief-floor-r1.mjs",
+    "tools/fitness-b3-hark/v5/v5r2-ext.js"
+   ],
+   "related": "h-bridge-march",
+   "workingLeg": [
+    [
+     0,
+     13.3,
+     "left"
+    ],
+    [
+     14.3,
+     27,
+     "right"
+    ]
+   ]
+  },
+  {
+   "id": "h-side-plank-reach-through",
+   "nameZh": "侧桥穿手转体",
+   "nameEn": "Side Plank Reach-Through",
+   "item": "侧桥穿手转体（单侧）",
+   "plans": "垫；前臂侧桥；上手伸向天→手从身下穿过向后→回天；2-1-2 单侧；穿手阶段手臂在胸腹下方不穿躯干和垫；撑地前臂贴垫；能看清穿手的机位",
+   "spec": "drill-anim/specs/h-side-plank-reach-through.js",
+   "hands": {
+    "left": "support",
+    "right": "native"
+   },
+   "exerciseMat": true,
+   "camera": {
+    "dir": [
+     0.3,
+     0.25,
+     1
+    ],
+    "fit": [
+     "head",
+     "leftPalm",
+     "rightPalm",
+     "leftElbow",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "rightElbow"
+    ],
+    "pad": 0.14,
+    "k": 1.0,
+    "at": 2.8
+   },
+   "checks": {
+    "pins": [
+     {
+      "bone": "leftHand",
+      "hub": "leftWrist",
+      "when": [
+       [
+        0,
+        11
+       ]
+      ]
+     },
+     {
+      "bone": "leftFoot",
+      "hub": "leftAnkle",
+      "when": [
+       [
+        0,
+        11
+       ]
+      ]
+     }
+    ],
+    "allowContact": []
+   },
+   "gap": "forearmR:torso:auto,handR:torso:auto,handR:thighL:auto",
+   "meshClip": "forearmR:torso,upperArmR:torso,forearmR:upperArmL,upperArmR:upperArmL,forearmR:thighL",
+   "sheetFrames": [
+    3,
+    36,
+    84,
+    126
+   ],
+   "sheetLabels": [
+    "arm up",
+    "sweeping down",
+    "threaded (hold)",
+    "opening"
+   ],
+   "sheetViews": "cam:0.3,0.25,1;low:0.1,0.02,1;under:-0.2,0.05,-1;top:0,1,0.001:1,0,0",
+   "deps": [
+    "drill-anim/specs/_fb3h-body.mjs",
+    "drill-anim/specs/_home-armfix-r1.mjs",
+    "drill-anim/lib/flare2-r3.mjs",
+    "drill-anim/lib/flare2-r2.mjs",
+    "tools/fitness-b3-hark/v5/v5r2-ext.js"
+   ],
+   "related": "t-forearm-side-plank"
+  }
+ ]
+}

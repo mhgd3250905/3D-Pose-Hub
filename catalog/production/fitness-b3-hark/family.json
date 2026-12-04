@@ -1,0 +1,71 @@
+{
+  "format": "pose-hub-motion-family@1",
+  "id": "fitness-b3-hark",
+  "name": {
+    "zh": "健身动作 · 第三批（Hark 分支 qua/fitness-b3-hark）",
+    "en": "Fitness Movements, Batch 3 (Hark branch qua/fitness-b3-hark)"
+  },
+  "baselinePack": "r2-v44",
+  "scenes": [
+    "home"
+  ],
+  "reviewed": false,
+  "releaseEligible": false,
+  "groups": [
+    {
+      "nameZh": "折刀起",
+      "newIds": [
+        "h-v-up"
+      ],
+      "existingIds": [
+        "t-vsit",
+        "t-hollow-flutter-kick"
+      ]
+    },
+    {
+      "nameZh": "弓步转体伸展",
+      "newIds": [
+        "h-world-greatest-stretch"
+      ],
+      "existingIds": [
+        "vr5-wgs-side",
+        "vr5-wgs-q34",
+        "s-lizard"
+      ],
+      "basedOn": "drill-anim/specs/vid-c-worlds-greatest-stretch.js"
+    },
+    {
+      "nameZh": "臀桥单腿上举左右转",
+      "newIds": [
+        "t-bridge-leg-up-rotate"
+      ],
+      "existingIds": [
+        "h-bridge-march",
+        "glute-max-A",
+        "o-floor-glute-bridge"
+      ]
+    },
+    {
+      "nameZh": "侧桥穿手转体",
+      "newIds": [
+        "h-side-plank-reach-through"
+      ],
+      "existingIds": [
+        "t-forearm-side-plank",
+        "h-short-side-plank",
+        "h-kneeling-thread-needle"
+      ],
+      "status": "not-passing-sandbox-checks"
+    }
+  ],
+  "skipped": {},
+  "dedupe": {
+    "base": "origin/main 9f22b132",
+    "keywords": {
+      "vup/v-up/jackknife": "no hit (only static t-vsit / t-lsit-vsit-circles)",
+      "greatest/wgs": "vid-library-r5 video masters only (vr5-wgs-q34, vr5-wgs-side, vid-c-worlds-greatest-stretch.js), not an App catalog item: used as the base",
+      "bridge + rotate/leg-up": "no hit (h-bridge-march, glute-max-A, o-floor-glute-bridge, h-full-bridge-controlled-hold, h-hamstring-bridge-walkout, w-feet-on-chair-bridge: none turns the pelvis)",
+      "side-plank + thread/reach": "no hit (t-forearm-side-plank, h-short-side-plank, t-straight-arm-side-plank-switch static/switch; h-kneeling-thread-needle is kneeling)"
+    }
+  }
+}
