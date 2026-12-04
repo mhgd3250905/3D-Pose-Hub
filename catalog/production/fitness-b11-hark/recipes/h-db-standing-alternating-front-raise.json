@@ -1,0 +1,80 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-standing-alternating-front-raise",
+  "nameZh": "站姿哑铃交替前平举",
+  "nameEn": "Standing Alternating Dumbbell Front Raise",
+  "spec": "drill-anim/specs/h-db-standing-alternating-front-raise.js",
+  "specSha256Lf": "c6b4c20ea93a73ebdca3764eb7f828d2513bad79c1b1430dcbd54045dd592cf0",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fb11h-raise.mjs": "5f7f18bffc2d1a6db24b4d7e5ec08fb5bca6dde685688f2eeec846b81d6b27bb"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -1,
+      0.12,
+      0.55
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis"
+    ],
+    "at": 1.8
+  },
+  "cameraScale": 1.2,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作 fitness-b11（Hark 分支 qua/fitness-b11-hark，mhgd 2026-12-04）：马步双哑铃侧平举、站姿哑铃交替前平举、马步前平举转体、分腿站双臂上举（余量：跪立双臂上举、半跪双臂上举）；只出沙箱预览拼图，mp4 交渲染机：站姿哑铃交替前平举（双手各一只轻哑铃）",
+    "plans": "站直，双脚与髋同宽，双手各握一只哑铃放在大腿前，掌心朝后；右臂伸直（肘微屈）向前举到肩高，停 0.5 s，慢慢放下；再换左臂；躯干不晃，头颈中立；一侧 4 s，左右一轮 8 s，首尾帧相同；底座 h-db-front-raise，双手 v5.grip + v5.grip2",
+    "selectedSpec": "drill-anim/specs/h-db-standing-alternating-front-raise.js",
+    "relatedPublishedAction": "h-db-front-raise"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
