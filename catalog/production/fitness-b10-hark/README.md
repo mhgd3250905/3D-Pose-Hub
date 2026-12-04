@@ -14,7 +14,7 @@ mhgd 2026-12-04 清单 4 个 + 余量第 5 个，限时约 60 分钟：**2 个�
 |---|---|---|---|
 | `h-horse-stance-punch` | 马步交替冲拳 | 8 s（右、左各 4 s，240 帧） | **自检过**（V5 肘部比按推类 0.813） · [spec](../../../drill-anim/specs/h-horse-stance-punch.js) · [recipe](recipes/h-horse-stance-punch.json) · [text](../v3-text/h-horse-stance-punch.json) · [sheet](previews/h-horse-stance-punch-sheet.png) |
 | `h-cossack-prayer-hold` | 哥萨克蹲合掌停留 | — | **未开始**（到时） |
-| `h-towel-overhead-side-bend` | 毛巾过头侧屈 | 8 s（右、左各 4 s，240 帧） | **自检过** · [spec](../../../drill-anim/specs/h-towel-overhead-side-bend.js) · [recipe](recipes/h-towel-overhead-side-bend.json) · [text](../v3-text/h-towel-overhead-side-bend.json) · [sheet](previews/h-towel-overhead-side-bend-sheet.png) |
+| `h-towel-overhead-side-bend` | 毛巾过头侧屈 | 8.5 s（右、左各 4.25 s，255 帧；循环点前后 0.35 s 静止） | **自检过** · [spec](../../../drill-anim/specs/h-towel-overhead-side-bend.js) · [recipe](recipes/h-towel-overhead-side-bend.json) · [text](../v3-text/h-towel-overhead-side-bend.json) · [sheet](previews/h-towel-overhead-side-bend-sheet.png) |
 | `h-chair-seated-knee-tuck` | 坐椅后靠收腹抬膝 | 8 s（2 次 × 4 s，240 帧） | **两轮未过，跳过** · [spec](../../../drill-anim/specs/h-chair-seated-knee-tuck.js) · [recipe](recipes/h-chair-seated-knee-tuck.json) · [sheet](previews/h-chair-seated-knee-tuck-sheet.png) |
 | `h-db-bent-over-y-raise` | 俯身哑铃 Y 举（b9 接续） | 10 s（300 帧） | **两轮未过，跳过**（只调右臂） · [spec](../../../drill-anim/specs/h-db-bent-over-y-raise.js) · [recipe](recipes/h-db-bent-over-y-raise.json) |
 
@@ -27,7 +27,7 @@ mhgd 2026-12-04 清单 4 个 + 余量第 5 个，限时约 60 分钟：**2 个�
 ## 沙箱自检（`tools/fitness-b10-hark/check.mjs`，V5 蒙皮网格，stride 6；数值见 `previews/<id>.metrics.json`）
 
 - **h-horse-stance-punch**（第 2 轮 = 第 1 次修改后过，43 帧）：求解告警 0；位置误差 0；双脚钉点漂移 0（hub 也 0）；脚 0 mm 贴地；膝 118°、膝离脚尖线 −22 mm；肘 84–170°；拳–躯干穿插 0；**V5 肘部比最低 0.824**（左拳出拳停顿处；hub 0.961），按推类 0.813 过。第 1 轮 V5 0.678（V5 肘拧转 −80…−99°）。末帧=首帧。
-- **h-towel-overhead-side-bend**（第 2 轮过 + 侧屈方向改正，41 帧）：求解告警 0；位置误差 0.16 mm；双脚钉点漂移 0（hub 也 0）；脚 0 mm；肘 174°；手–头穿插 0；**V5 肘部比最低 0.852**（hub 0.996）。第 1 轮肘窝朝内 0.842，加 hub 前臂滚转 ±10° 不变；第 2 轮改肘窝朝前过。末帧=首帧。
+- **h-towel-overhead-side-bend**（第 2 轮过 + 侧屈方向改正 + 循环接缝修正，44 帧）：求解告警 0；位置误差 0.16 mm；双脚钉点漂移 0（hub 也 0）；脚 0 mm；肘 174°；手–头穿插 0；**V5 肘部比最低 0.852**（hub 0.996）。第 1 轮肘窝朝内 0.842，加 hub 前臂滚转 ±10° 不变；第 2 轮改肘窝朝前过。末帧=首帧。接缝修正（渲染机 240 帧版解码接缝 0.322 > 0.25：末帧仍在缓动收尾）：改 8.5 s / 255 帧，每侧回正后静止 0.2 s、开头静止 0.15 s，循环点前后 f249–f254、f0–f4 共 11 帧同一姿态（接缝处关节运动 0；旧版 f239→f0 腰部 0.068°、f238→f239 0.20°），自检复跑数值不变。
 
 ## 跳过 / 未做
 

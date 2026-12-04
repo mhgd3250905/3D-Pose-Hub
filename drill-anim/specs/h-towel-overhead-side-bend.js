@@ -2,7 +2,10 @@
 // Standing tall, feet a little wider than the hips, a towel held by its two ends in a wide overhand grip and raised overhead, pulled
 // taut (elbows soft). Keeping the hips square and still, bend the trunk sideways to the right, hold 2 s, come back to tall, then the
 // same to the left. Trunk, arms and head move as one (neck neutral), no twisting, no leaning forward or back.
-// 8 s loop = right then left, 4 s each: still 0-0.1 s, bend 0.1-1.1 s, hold 1.1-3.1 s, up 3.1-4.0 s; t = 0 = 8 s upright (loop closes).
+// 8.5 s loop (255 frames) = right then left, 4.25 s each: still 0-0.15 s, bend 0.15-1.15 s, hold 1.15-3.15 s, up 3.15-4.05 s, still
+// 4.05-4.25 s; t = 0 = 8.5 s upright (loop closes). Seam fix (2026-12-04): the 8 s / 240-frame version still eased in its last frames
+// (f239 -> f0 decoded seam 0.322 on the render machine, gate 0.25); now 0.35 s of exact neutral straddles the loop point (and the
+// side change): f249..f254 and f0..f4 are the same pose. (8.5 s: the capture plan needs whole frames at 30 fps and at 12 fps preview.)
 // Closed form on the training-human-v3-armfix rest (drill-anim/specs/_home-armfix-r1.mjs), no solver. Body as h-db-side-bend
 // (fitness-b9, branch qua/fitness-b9-hark): both feet planted, pelvis fixed, the chest (and head) rotate about world Z at the waist.
 // Waist roll sign: a + roll about world Z leans to the body RIGHT (checked on the V5 joints: -20 put the head 156 mm to +X = body
@@ -20,10 +23,10 @@
 import { build, REST, UA, FA, sg, r4 } from './_home-armfix-r1.mjs';
 import { add, sub, mul, nrm, dot, cross, win } from './_fb3h-body.mjs';
 
-const DUR = 8, SIDE = 4;
+const DUR = 8.5, SIDE = 4.25;
 export const CAL = { PY: 0.956, ANK_Y: 0.084, FX: 0.12, FZ: 0.035, BEND: 20, ABD: 27, AZ: 0.10, ELB: 7, PIT: 'front', CX: -0.09564, CY: -0.02992, DBZ: -0.006 };
 const D2R = Math.PI / 180;
-export const bendOf = t => { const x = ((t % SIDE) + SIDE) % SIDE; return x < 3.1 ? win(x, 0.1, 1.1) : 1 - win(x, 3.1, 4.0); };
+export const bendOf = t => { const x = ((t % SIDE) + SIDE) % SIDE; return x < 3.15 ? win(x, 0.15, 1.15) : 1 - win(x, 3.15, 4.05); };
 // right bend (first half) = + angle, left bend (second half) = - angle
 const angOf = t => { const u = ((t % DUR) + DUR) % DUR; return (u < SIDE ? 1 : -1) * CAL.BEND * bendOf(t); };
 const foot = side => ({ mode: 'free', frame: 'world', ankle: r4([sg(side) * CAL.FX, CAL.ANK_Y, CAL.FZ]), rot: [],
