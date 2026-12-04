@@ -1,0 +1,121 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-sumo-squat",
+ "reviewStatus": "ai-draft-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-sumo-squat.js"
+ ],
+ "name": {
+  "zh": "宽距相扑深蹲",
+  "en": "Sumo Squat"
+ },
+ "purpose": {
+  "zh": "练大腿内侧和屁股，蹲得深也站得稳",
+  "en": "Works your inner thighs and butt so you stay steady in a deep squat."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "两脚站宽、脚尖朝外，往下坐到大腿差不多平",
+    "en": "Feet wide, toes out, sit down until your thighs are about level"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "膝盖跟着脚尖的方向往外打开，别往里倒。",
+    "en": "Let your knees follow your toes out. Don't let them fall in."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "双手在胸前合拢，上身挺直，稍微往前倾一点。",
+    "en": "Hands together at your chest, body tall with a slight lean."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "慢慢蹲 2 秒，到底不停，用 1 秒站起来。",
+    "en": "Two seconds down, no pause at the bottom, one second up."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "膝盖往里扣",
+   "en": "Knees caving in."
+  },
+  {
+   "zh": "脚后跟离地",
+   "en": "Heels lifting."
+  },
+  {
+   "zh": "蹲的时候弯腰驼背",
+   "en": "Rounding your back on the way down."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "膝盖或大腿内侧不舒服就蹲浅一点，还不舒服就停。",
+   "en": "If your knees or inner thighs feel off, don't go as low. Stop if it still bothers you."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "adductors",
+   "glutes",
+   "quadriceps"
+  ],
+  "synergistMuscles": [
+   "hamstrings",
+   "core"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 12,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "往下坐",
+   "en": "Sit down"
+  },
+  "peak": {
+   "zh": "到底",
+   "en": "Bottom"
+  },
+  "end": {
+   "zh": "站起来",
+   "en": "Stand up"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2
+   },
+   {
+    "id": "back",
+    "seconds": 1
+   }
+  ],
+  "source": "brief tempo 2-0-1"
+ }
+}

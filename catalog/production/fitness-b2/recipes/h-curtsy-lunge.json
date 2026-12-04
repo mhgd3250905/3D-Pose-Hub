@@ -1,0 +1,77 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-curtsy-lunge",
+  "nameZh": "屈膝礼交叉弓步",
+  "nameEn": "Curtsy Lunge",
+  "spec": "drill-anim/specs/h-curtsy-lunge.js",
+  "specSha256Lf": "7c1ed2988e68ffc936605e6f4e53c1b519b9d242581656e1f6d842a87048a32f",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.5,
+      0.2,
+      0.87
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "at": 2.2
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作 fitness-b2（Hark 分支 qua/fitness-b2-hark，用户 2026-12-04）：只出沙箱预览拼图，mp4 交渲染机：屈膝礼交叉弓步（左右交替）",
+    "plans": "站立；一腿向斜后方交叉撤步→下蹲→蹬回；2-0-1 左右交替；正前偏 30°；前脚全掌着地、后脚前掌着地",
+    "selectedSpec": "drill-anim/specs/h-curtsy-lunge.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

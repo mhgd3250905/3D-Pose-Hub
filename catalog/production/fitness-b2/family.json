@@ -1,0 +1,46 @@
+{
+  "format": "pose-hub-motion-family@1",
+  "id": "fitness-b2",
+  "name": {
+    "zh": "健身动作 · 第二批（Hark 分支 qua/fitness-b2-hark）",
+    "en": "Fitness Movements, Batch 2 (Hark branch qua/fitness-b2-hark)"
+  },
+  "baselinePack": "r2-v44",
+  "scenes": [
+    "home"
+  ],
+  "reviewed": false,
+  "releaseEligible": false,
+  "groups": [
+    {
+      "nameZh": "宽距相扑深蹲",
+      "newIds": ["h-sumo-squat"],
+      "existingIds": ["h-sumo-pry", "h-squat", "h-goblet-squat"]
+    },
+    {
+      "nameZh": "屈膝礼交叉弓步",
+      "newIds": ["h-curtsy-lunge"],
+      "existingIds": ["h-reverse-lunge", "h-lateral-step-lunge"]
+    },
+    {
+      "nameZh": "俯卧抬头颈后伸",
+      "newIds": ["h-prone-neck-extension"],
+      "existingIds": ["t-quadruped-neck-control", "t-supine-chin-tuck-head-lift"]
+    }
+  ],
+  "skipped": {
+    "h-neck-isometric-hand": {
+      "reason": "库里已有同一动作 t-standing-neck-isometric（颈部静止抗阻）：站姿、头中立，手依次抵额头、右侧头、左侧头、后脑，头不动；full-body-gaps-r3 已按 V5 头部皮肤重新标定四个接触点（手头最小间隙 1.07–1.78 mm）。",
+      "existing": "t-standing-neck-isometric"
+    },
+    "h-wall-forearm-slide-liftoff": {
+      "reason": "库里已有同一动作 h-wall-forearm-slide-lift-off（面墙前臂滑举顶端离墙）：面墙站、前臂贴墙上滑过头、顶端离墙、贴回滑下，2-1-2 节奏，full-body-gaps-r3 第 8 项刚合入 main（墙面最大穿入 1.07 mm）；与 serratus-B 已区分。",
+      "existing": "h-wall-forearm-slide-lift-off"
+    }
+  },
+  "spokenNames": {
+    "h-sumo-squat": {"zh": "相扑深蹲", "en": "Sumo Squat"},
+    "h-curtsy-lunge": {"zh": "交叉后撤弓步", "en": "Curtsy Lunge"},
+    "h-prone-neck-extension": {"zh": "俯卧抬头", "en": "Prone Neck Extension"}
+  }
+}

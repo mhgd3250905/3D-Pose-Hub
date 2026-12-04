@@ -1,0 +1,275 @@
+{
+  "format": "pose-hub-action-plan@1",
+  "base": "origin/main 9f22b132",
+  "brief": "健身动作 fitness-b2（Hark 分支 qua/fitness-b2-hark，用户 2026-12-04）：只出沙箱预览拼图，mp4 交渲染机",
+  "status": "sandbox-preview",
+  "actions": [
+    {
+      "id": "h-sumo-squat",
+      "nameZh": "宽距相扑深蹲",
+      "nameEn": "Sumo Squat",
+      "item": "宽距相扑深蹲（动态版，与 h-sumo-pry 区分）",
+      "plans": "宽站脚尖外展；下蹲至大腿近水平、膝对脚尖→起身；2-0-1；正前机位；双手胸前合十",
+      "spec": "drill-anim/specs/h-sumo-squat.js",
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "camera": {
+        "dir": [
+          0.0,
+          0.22,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee",
+          "leftElbow",
+          "rightElbow"
+        ],
+        "pad": 0.16,
+        "k": 0.9,
+        "at": 2.25
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftFoot",
+            "hub": "leftToe",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ]
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightToe",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ]
+          }
+        ],
+        "allowContact": [
+          "handL|handR",
+          "forearmL|forearmR"
+        ]
+      },
+      "gap": "handL:torso:auto,handR:torso:auto,handL:handR:auto",
+      "sheetFrames": [
+        3,
+        38,
+        68,
+        83
+      ],
+      "sheetLabels": [
+        "stand",
+        "lowering",
+        "bottom",
+        "rising"
+      ],
+      "sheetViews": "cam:0,0.22,1;side:1,0.12,0.02;q45:0.7,0.25,0.7;top:0,1,0.001:0,0,-1",
+      "deps": []
+    },
+    {
+      "id": "h-curtsy-lunge",
+      "nameZh": "屈膝礼交叉弓步",
+      "nameEn": "Curtsy Lunge",
+      "item": "屈膝礼交叉弓步（左右交替）",
+      "plans": "站立；一腿向斜后方交叉撤步→下蹲→蹬回；2-0-1 左右交替；正前偏 30°；前脚全掌着地、后脚前掌着地",
+      "spec": "drill-anim/specs/h-curtsy-lunge.js",
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "camera": {
+        "dir": [
+          0.5,
+          0.2,
+          0.87
+        ],
+        "fit": [
+          "head",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee",
+          "leftElbow",
+          "rightElbow"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.2
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftFoot",
+            "hub": "leftToe",
+            "when": [
+              [
+                0,
+                3.5
+              ]
+            ],
+            "label": "front-rep1"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightToe",
+            "when": [
+              [
+                3.5,
+                7
+              ]
+            ],
+            "label": "front-rep2"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightToe",
+            "when": [
+              [
+                1.1,
+                2.5
+              ]
+            ],
+            "label": "back-rep1"
+          }
+        ],
+        "allowContact": [
+          "handR|torso",
+          "forearmR|torso",
+          "handL|torso",
+          "forearmL|torso",
+          "thighL|shinL",
+          "thighR|shinR"
+        ]
+      },
+      "gap": "handL:torso:auto,handR:torso:auto",
+      "meshClip": "thighR:thighL,thighL:thighR,thighR:shinL,thighL:shinR",
+      "sheetFrames": [
+        3,
+        36,
+        66,
+        84
+      ],
+      "sheetLabels": [
+        "stand",
+        "lowering",
+        "bottom",
+        "rising"
+      ],
+      "sheetViews": "cam:0.5,0.2,0.87;front:0,0.15,1;side:-1,0.12,0.02;top:0,1,0.001:0,0,-1",
+      "deps": [
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "workingLeg": [
+        [
+          0,
+          3.5,
+          "left"
+        ],
+        [
+          3.5,
+          7,
+          "right"
+        ]
+      ]
+    },
+    {
+      "id": "h-prone-neck-extension",
+      "nameZh": "俯卧抬头颈后伸",
+      "nameEn": "Prone Neck Extension",
+      "item": "俯卧抬头颈后伸",
+      "plans": "俯卧额头近地、双手放体侧；下巴微收抬头离地→保持→放下；2-2-2；侧机位头部能看清，幅度小，躯干贴垫不悬空",
+      "spec": "drill-anim/specs/h-prone-neck-extension.js",
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "camera": {
+        "dir": [
+          0.25,
+          0.22,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftElbow",
+          "rightElbow"
+        ],
+        "pad": 0.12,
+        "k": 0.8,
+        "at": 3.5
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ]
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ]
+          }
+        ],
+        "allowContact": [
+          "thighL|thighR",
+          "shinL|shinR",
+          "upperArmL|torso",
+          "upperArmR|torso"
+        ]
+      },
+      "gap": "",
+      "sheetFrames": [
+        6,
+        60,
+        105,
+        165
+      ],
+      "sheetLabels": [
+        "rest",
+        "lifting",
+        "hold",
+        "lowering"
+      ],
+      "sheetViews": "cam:0.25,0.22,1;side:0,0.12,1;q45:0.7,0.35,0.6;head:0.15,0.1,1:0,1,0:head,0.22",
+      "deps": [
+        "drill-anim/lib/flare2-r2.mjs",
+        "drill-anim/lib/neck-relief-floor-r1.mjs",
+        "tools/fitness-b2-hark/v5/v5r2-ext.js"
+      ],
+      "headLow": true
+    }
+  ]
+}
