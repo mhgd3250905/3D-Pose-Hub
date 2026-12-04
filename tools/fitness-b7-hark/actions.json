@@ -83,7 +83,92 @@
         "drill-anim/specs/_home-armfix-r1.mjs"
       ],
       "related": "h-db-cuban-press",
-      "pen": "handL:head,handR:head"
+      "pen": "handL:head,handR:head",
+      "status": "sandbox-passing"
+    },
+    {
+      "id": "h-db-squat-press",
+      "nameZh": "哑铃深蹲推举",
+      "nameEn": "Dumbbell Squat to Press",
+      "item": "哑铃深蹲推举（双手各一只轻哑铃）",
+      "plans": "站姿，双脚约与肩同宽、脚尖略外展，双手各握一只轻哑铃架在肩前，掌心相对；(1) 下蹲到大腿约与地面平行，脚跟着地，膝盖朝脚尖方向 (2) 站起，膝盖真正伸直 (3) 接着向上推举到肘部真正伸直，哑铃在肩正上方 (4) 放回肩前；不跳，头颈中立；一次 6 s，循环 2 次 12 s；哑铃沿用 b5 h-db-cuban-press / b6 h-db-arnold-press 双手握铃做法（recipe 手 native + v5.grip 右手 + v5.grip2 左手 + spec 哑铃各自对准握槽，哑铃片半径 40 mm）",
+      "spec": "drill-anim/specs/h-db-squat-press.js",
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "camera": {
+        "dir": [
+          -0.55,
+          0.12,
+          0.83
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 4.6
+      },
+      "cameraScale": 1.2,
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                12
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                12
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "gap": "",
+      "sheetFrames": [
+        0,
+        60,
+        105,
+        138
+      ],
+      "sheetLabels": [
+        "start: dumbbells racked, palms facing",
+        "bottom: thighs about parallel",
+        "standing, knees straight",
+        "pressed overhead"
+      ],
+      "sheetViews": "cam:-0.55,0.12,0.83;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.17",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "related": "h-db-press",
+      "pen": "handL:head,handR:head",
+      "status": "skipped-two-rounds"
     }
   ]
 }

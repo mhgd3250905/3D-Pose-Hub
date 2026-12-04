@@ -7,7 +7,8 @@
 - 渲染器用 `tools/neck-relief-r1/v5/render-masters-v5r2.mjs`（main 已有）。
 - 身体：配方 model `training-human-v3-armfix 0.1.0-r2`，外观 `coach-v3r3-wristfix`（与 b2–b6 一致，渲染器内置）。
 - 双哑铃握法与 b5 `h-db-cuban-press` / b6 `h-db-arnold-press` 相同（v5.grip + v5.grip2）。
-- `h-db-upright-row` V5 肘部比 0.800（上拉中段），按 b5 古巴推举（0.813）标准放进本卡，mhgd 看样定夺。
+- 本卡只有 `h-db-upright-row`。它的 V5 肘部比 0.800（上拉中段），按 b5 古巴推举（0.813）标准放进本卡，mhgd 看样定夺。
+- `h-db-squat-press` 两轮修改后 V5 肘部比仍未过（架肩 0.754 / 推起 0.783），已跳过：文件在分支上，**不要渲染**。
 
 ## 命令（PowerShell，在本分支头提交上执行）
 ```powershell

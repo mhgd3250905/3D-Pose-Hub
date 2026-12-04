@@ -1,0 +1,81 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-squat-press",
+  "nameZh": "哑铃深蹲推举",
+  "nameEn": "Dumbbell Squat to Press",
+  "spec": "drill-anim/specs/h-db-squat-press.js",
+  "specSha256Lf": "51572999d812185ac6fa5d4a0300d6a7e2357b2f2f7ca45f6f36378651b811d1",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.55,
+      0.12,
+      0.83
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 4.6
+  },
+  "cameraScale": 1.2,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作 fitness-b7（Hark 分支 qua/fitness-b7-hark，mhgd 2026-12-04）：哑铃直立划船、哑铃深蹲推举；只出沙箱预览拼图，mp4 交渲染机：哑铃深蹲推举（双手各一只轻哑铃）",
+    "plans": "站姿，双脚约与肩同宽、脚尖略外展，双手各握一只轻哑铃架在肩前，掌心相对；(1) 下蹲到大腿约与地面平行，脚跟着地，膝盖朝脚尖方向 (2) 站起，膝盖真正伸直 (3) 接着向上推举到肘部真正伸直，哑铃在肩正上方 (4) 放回肩前；不跳，头颈中立；一次 6 s，循环 2 次 12 s；哑铃沿用 b5 h-db-cuban-press / b6 h-db-arnold-press 双手握铃做法（recipe 手 native + v5.grip 右手 + v5.grip2 左手 + spec 哑铃各自对准握槽，哑铃片半径 40 mm）",
+    "selectedSpec": "drill-anim/specs/h-db-squat-press.js",
+    "relatedPublishedAction": "h-db-press"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
