@@ -1,0 +1,132 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-side-lying-oblique-v-up",
+ "reviewStatus": "ai-draft-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-side-lying-oblique-v-up.js"
+ ],
+ "name": {
+  "zh": "侧卧侧屈 V 字起",
+  "en": "Side-Lying Oblique V-Up"
+ },
+ "purpose": {
+  "zh": "练腰两侧，侧着把上身和双腿一起抬起来",
+  "en": "Works the sides of your waist by lifting your upper body and legs together while lying on your side."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "侧躺，身体成一直线，双腿伸直并拢",
+    "en": "Lie on your side in one straight line, legs straight and together"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "下面的手平放在身前的垫子上扶稳，上面的手顺着身体伸向脚",
+    "en": "Put your bottom hand flat on the mat in front of you for balance; reach your top arm along your body toward your feet"
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "收紧腰侧，上身和并拢的双腿同时抬起，像一个 V",
+    "en": "Tighten the side of your waist and lift your upper body and both legs together into a V"
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "停一下，再慢慢放下，头跟着身体走",
+    "en": "Pause, then lower slowly; keep your head in line with your body"
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "只抬腿或只抬上身",
+   "en": "Lifting only the legs or only the upper body"
+  },
+  {
+   "zh": "双腿分开",
+   "en": "Letting the legs come apart"
+  },
+  {
+   "zh": "用下面的手使劲撑起身体",
+   "en": "Pushing up hard with the bottom hand"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "慢慢做，抬到能控制的高度就好。腰背不舒服就停下。",
+   "en": "Move slowly and only lift as high as you can control. Stop if your back feels uncomfortable."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "obliques"
+  ],
+  "synergistMuscles": [
+   "abductors",
+   "core"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "side-lying",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 8,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "抬起",
+   "en": "Lift"
+  },
+  "peak": {
+   "zh": "停住",
+   "en": "Hold"
+  },
+  "end": {
+   "zh": "放下",
+   "en": "Lower"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 0.6
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   },
+   {
+    "id": "rest",
+    "seconds": 0.4
+   }
+  ],
+  "perSide": "each-side-separately",
+  "sideSwitchSeconds": 10,
+  "source": "spec h-side-lying-oblique-v-up (tempo 1.5-0.6-1.5)"
+ }
+}

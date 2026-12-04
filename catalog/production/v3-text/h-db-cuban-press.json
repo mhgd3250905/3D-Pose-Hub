@@ -1,0 +1,131 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-cuban-press",
+ "reviewStatus": "ai-draft-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-cuban-press.js"
+ ],
+ "name": {
+  "zh": "哑铃古巴推举",
+  "en": "Dumbbell Cuban Press"
+ },
+ "purpose": {
+  "zh": "练肩膀后侧和上背，让手臂举过头顶的动作更顺",
+  "en": "Works the backs of your shoulders and upper back, and makes lifting your arms overhead feel smoother."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "双手各拿一只轻哑铃，先把手肘向两侧提到肩膀高，手肘弯成直角",
+    "en": "Hold a light dumbbell in each hand and lift your elbows out to shoulder height, elbows bent at a right angle"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "大臂不动，把小臂往前、往上转到竖直，掌心朝前",
+    "en": "Keep your upper arms still and turn your forearms forward and up until they point straight up, palms forward"
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "再把哑铃推过头顶，手臂伸直",
+    "en": "Then press the dumbbells overhead until your arms are straight"
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "按原路慢慢放回来，身体站直不晃",
+    "en": "Come back down the same way, slowly, standing tall and steady"
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "提肘时耸肩",
+   "en": "Shrugging as you lift the elbows"
+  },
+  {
+   "zh": "转小臂时大臂跟着往下掉",
+   "en": "Letting the upper arms drop while turning the forearms"
+  },
+  {
+   "zh": "推举时腰往后仰",
+   "en": "Arching your lower back as you press"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "用很轻的哑铃，动作慢一点。肩膀不舒服就停下。",
+   "en": "Use very light dumbbells and move slowly. Stop if your shoulders feel uncomfortable."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "deltoids",
+   "rotator-cuff"
+  ],
+  "synergistMuscles": [
+   "trapezius",
+   "triceps"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "startingSide": null,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 8,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "提肘",
+   "en": "Elbows up"
+  },
+  "peak": {
+   "zh": "推到头顶",
+   "en": "Press up"
+  },
+  "end": {
+   "zh": "原路放回",
+   "en": "Back down"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 4.5
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 4.1
+   },
+   {
+    "id": "rest",
+    "seconds": 0.9
+   }
+  ],
+  "source": "spec h-db-cuban-press (10 s per rep)"
+ }
+}

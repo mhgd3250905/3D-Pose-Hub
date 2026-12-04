@@ -1,0 +1,132 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-camel-pose",
+ "reviewStatus": "ai-draft-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-camel-pose.js"
+ ],
+ "name": {
+  "zh": "跪姿骆驼式",
+  "en": "Kneeling Camel Pose"
+ },
+ "purpose": {
+  "zh": "舒展身体前侧，让胸口和大腿前侧打开",
+  "en": "Opens up the front of your body, stretching your chest and the fronts of your thighs."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "跪立，膝盖与髋同宽，脚尖回勾踩垫",
+    "en": "Kneel tall, knees hip-width, toes tucked under"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "先把髋往前推，胸口向上提，上背慢慢往后仰",
+    "en": "Push your hips forward, lift your chest and lean your upper back back slowly"
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "双手向后扶住脚跟，头跟着胸口走，不要单独往后仰头",
+    "en": "Reach back and hold your heels; let your head follow your chest, don't drop it back on its own"
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "停住呼吸几次，再按原路慢慢回到跪立",
+    "en": "Hold for a few breaths, then come back up the same way to tall kneeling"
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "髋往后坐，没有往前推",
+   "en": "Sitting the hips back instead of pushing them forward"
+  },
+  {
+   "zh": "脖子先往后仰",
+   "en": "Throwing the head back first"
+  },
+  {
+   "zh": "回来时猛地起身",
+   "en": "Snapping back up too fast"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "幅度量力而行，扶不到脚跟就只做到舒服的位置。腰背或脖子不舒服就停下。",
+   "en": "Only go as far as feels comfortable; if you can't reach your heels, stop where it feels right. Stop if your back or neck feels uncomfortable."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "hip-flexors",
+   "chest"
+  ],
+  "synergistMuscles": [
+   "abs",
+   "quadriceps",
+   "glutes"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "kneeling",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "startingSide": null,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 4,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "后仰",
+   "en": "Lean back"
+  },
+  "peak": {
+   "zh": "扶脚跟停住",
+   "en": "Hold"
+  },
+  "end": {
+   "zh": "回到跪立",
+   "en": "Come up"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.5
+   },
+   {
+    "id": "hold",
+    "seconds": 3.0
+   },
+   {
+    "id": "back",
+    "seconds": 2.5
+   },
+   {
+    "id": "rest",
+    "seconds": 1.0
+   }
+  ],
+  "source": "spec h-camel-pose (9 s per rep)"
+ }
+}

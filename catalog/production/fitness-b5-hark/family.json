@@ -1,0 +1,49 @@
+{
+  "format": "pose-hub-motion-family@1",
+  "id": "fitness-b5-hark",
+  "name": {
+    "zh": "健身动作 · 第五批（Hark 分支 qua/fitness-b5-hark）",
+    "en": "Fitness Movements, Batch 5 (Hark branch qua/fitness-b5-hark)"
+  },
+  "baselinePack": "r2-v44",
+  "scenes": [
+    "home"
+  ],
+  "reviewed": false,
+  "releaseEligible": false,
+  "groups": [
+    {
+      "nameZh": "跪姿骆驼式",
+      "newIds": ["h-camel-pose"],
+      "existingIds": ["quadriceps-A", "h-tall-kneeling-hip-hinge"],
+      "status": "sandbox-passing",
+      "note": "toes tucked under (heels up) so the palms reach the heels with the trunk ~57 deg back; head rigid with the chest"
+    },
+    {
+      "nameZh": "侧卧侧屈 V 字起",
+      "newIds": ["h-side-lying-oblique-v-up"],
+      "existingIds": ["h-side-lying-neck-lift", "h-v-up", "h-inner-thigh"],
+      "status": "sandbox-passing"
+    },
+    {
+      "nameZh": "盘腿坐到站起（不扶手）",
+      "newIds": ["h-cross-legged-sit-to-stand"],
+      "existingIds": ["h-chair-sit-to-stand", "h-shin-box-get-up"],
+      "status": "sandbox-passing"
+    },
+    {
+      "nameZh": "哑铃古巴推举",
+      "newIds": ["h-db-cuban-press"],
+      "existingIds": ["h-db-press", "h-shoulder-height-band-external-rotation", "h-db-waiter-march"],
+      "basedOn": "grip1 set-up of deltoids-B-lfx2 / h-suitcase-march-lfx1 / h-db-waiter-march, on both hands (v5.grip + v5.grip2)",
+      "status": "sandbox-passing"
+    }
+  ],
+  "dedupe": {
+    "checked": "git ls-tree on origin/main 9f22b132 and every remote branch (226 refs, 2026-12-04): all spec / recipe / v3-text ids matching camel|back-bend|side-lying|oblique|v-up|cross-leg|sit-to-stand|get-up|cuban|external-rot|press; git grep on v3-text and specs of every ref for 骆驼|盘腿|古巴|Cuban|camel|cross-legged|侧卧…起; main v3-text zh/en names for 侧卧|跪…后仰|站起|外旋|推举",
+    "h-camel-pose": "no camel / kneeling back-bend anywhere; nearest quadriceps-A 跪姿身体后倾 (kneeling lean-back, straight trunk, hands free)",
+    "h-side-lying-oblique-v-up": "no side-lying V-up anywhere; h-v-up (qua/fitness-b3-hark) is the supine V-up, obliques-A/B/C are bear kick-through / Pallof / woodchop",
+    "h-cross-legged-sit-to-stand": "no floor cross-legged rise anywhere; h-chair-sit-to-stand is from a chair, h-shin-box-get-up (antigravity/fitness-b4) is 90/90 to tall kneeling",
+    "h-db-cuban-press": "no Cuban press anywhere; h-db-press is a plain overhead press, h-shoulder-height-band-external-rotation a band 90/90 turn-out"
+  }
+}

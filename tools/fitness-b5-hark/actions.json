@@ -1,0 +1,386 @@
+{
+  "format": "pose-hub-action-plan@1",
+  "base": "origin/main 9f22b132",
+  "brief": "健身动作 fitness-b5（Hark 分支 qua/fitness-b5-hark，用户 2026-12-04）：只出沙箱预览拼图，mp4 交渲染机",
+  "status": "sandbox-preview",
+  "actions": [
+    {
+      "id": "h-db-cuban-press",
+      "nameZh": "哑铃古巴推举",
+      "nameEn": "Dumbbell Cuban Press",
+      "item": "哑铃古巴推举（双手各一只轻哑铃）",
+      "plans": "站姿，双手各握一只轻哑铃垂在大腿前（正握、掌心朝后、握把横向）；提肘到肩高（大臂水平、肘 90°、前臂垂直向下）→ 以大臂为轴把前臂向前、向上转到竖直（掌心朝前、哑铃在头两侧）→ 推举过头到手臂伸直 → 原路返回；躯干、骨盆、双脚不动，头随胸走（颈部中立）；一次 10 s；哑铃沿用 main 单手握铃做法（deltoids-B-lfx2 / h-suitcase-march-lfx1 / b4 h-db-waiter-march）用于双手：recipe 手 native + v5.grip 右手 + v5.grip2 左手 + spec 哑铃各自对准握槽，哑铃片半径 40 mm",
+      "spec": "drill-anim/specs/h-db-cuban-press.js",
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "camera": {
+        "dir": [
+          -0.42,
+          0.1,
+          0.9
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 5.2
+      },
+      "cameraScale": 1.2,
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "gap": "",
+      "sheetFrames": [
+        0,
+        63,
+        108,
+        156
+      ],
+      "sheetLabels": [
+        "arms down",
+        "elbows up 90/90",
+        "forearms turned up",
+        "pressed overhead"
+      ],
+      "sheetViews": "cam:-0.42,0.1,0.9;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.17",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "related": "h-db-press",
+      "pen": "handL:thighL,handR:thighR"
+    },
+    {
+      "id": "h-camel-pose",
+      "nameZh": "跪姿骆驼式",
+      "nameEn": "Kneeling Camel Pose",
+      "item": "跪姿骆驼式",
+      "plans": "跪立在垫上，双膝与髋同宽，脚尖回勾踩垫（脚跟立起）；髋往前推到膝盖前方，胸口上提、上背后仰，双手向后扶住脚跟（掌心贴脚跟后侧、手指朝下）；头随胸走，不单独后仰（颈部中立延续胸椎）；保持 3 s，原路回到跪立；后仰 2.5 s、保持 3 s、回 2.5 s，一次 9 s；V5 segmentedSpine 把腰部后伸分到脊柱",
+      "spec": "drill-anim/specs/h-camel-pose.js",
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "camera": {
+        "dir": [
+          0.25,
+          0.15,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee",
+          "leftElbow"
+        ],
+        "pad": 0.16,
+        "k": 1.0,
+        "at": 4.5
+      },
+      "cameraScale": 1.15,
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                9
+              ]
+            ],
+            "label": "foot-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                9
+              ]
+            ],
+            "label": "foot-L"
+          },
+          {
+            "bone": "leftShin",
+            "hub": "leftKnee",
+            "when": [
+              [
+                0,
+                9
+              ]
+            ],
+            "label": "knee-L"
+          },
+          {
+            "bone": "rightShin",
+            "hub": "rightKnee",
+            "when": [
+              [
+                0,
+                9
+              ]
+            ],
+            "label": "knee-R"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftWrist",
+            "when": [
+              [
+                3.0,
+                6.0
+              ]
+            ],
+            "label": "heel-L"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightWrist",
+            "when": [
+              [
+                3.0,
+                6.0
+              ]
+            ],
+            "label": "heel-R"
+          }
+        ],
+        "allowContact": [
+          "handL|footL",
+          "handR|footR"
+        ],
+        "lockElbows": [
+          [
+            3.0,
+            6.0
+          ]
+        ]
+      },
+      "gap": "handL:footL,handR:footR",
+      "sheetFrames": [
+        0,
+        54,
+        135,
+        216
+      ],
+      "sheetLabels": [
+        "tall kneeling",
+        "hips forward, leaning back",
+        "hands on heels (hold)",
+        "coming up"
+      ],
+      "sheetViews": "side:0,0.15,1;front:1,0.2,0.1;back:-0.75,0.35,0.6;hand:-0.6,0.3,-0.75:0,1,0:leftHand,0.16",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/lib/neck-relief-floor-r1.mjs"
+      ],
+      "related": "quadriceps-A",
+      "pen": "handL:footL,handR:footR,forearmL:shinL,forearmR:shinR,handL:shinL,forearmL:thighL,handL:thighL"
+    },
+    {
+      "id": "h-side-lying-oblique-v-up",
+      "nameZh": "侧卧侧屈 V 字起",
+      "nameEn": "Side-Lying Oblique V-Up",
+      "item": "侧卧侧屈 V 字起（左侧卧）",
+      "plans": "左侧卧在垫上，身体成一直线，双腿伸直并拢叠放；下侧（左）手臂向前平放垫上、掌心向下扶住保持平衡，上侧（右）手臂沿体侧伸向脚的方向；收紧腰侧，上身侧屈抬起（腰部侧屈 30°）的同时并拢的双腿一起向上抬（30°），以下侧髋为支点成 V，停一下再慢慢放下；头随胸走（颈部中立）；节奏 1.5-0.6-1.5，2 次 8 s",
+      "spec": "drill-anim/specs/h-side-lying-oblique-v-up.js",
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "camera": {
+        "dir": [
+          0,
+          0.3,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftElbow",
+          "rightElbow"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.2
+      },
+      "cameraScale": 1.15,
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftHand",
+            "hub": "leftWrist",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "mat-L"
+          }
+        ],
+        "allowContact": [
+          "thighL|thighR",
+          "shinL|shinR",
+          "upperArmL|torso",
+          "upperArmR|torso"
+        ]
+      },
+      "gap": "thighR:thighL,shinR:shinL",
+      "sheetFrames": [
+        0,
+        33,
+        66,
+        96
+      ],
+      "sheetLabels": [
+        "lying on the side",
+        "lifting",
+        "V at the top (hold)",
+        "lowering"
+      ],
+      "sheetViews": "cam:0,0.3,1;back:0.2,0.3,-1;top:0.15,1,0.4:-1,0,0;sh:0.5,0.25,1:0,1,0:leftUpperArm,0.2",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/lib/neck-relief-floor-r1.mjs"
+      ],
+      "related": "h-side-lying-neck-lift",
+      "pen": "handR:thighR,forearmR:thighR,upperArmL@0.3:torso,thighR:thighL,shinR:shinL"
+    },
+    {
+      "id": "h-cross-legged-sit-to-stand",
+      "nameZh": "盘腿坐到站起（不扶手）",
+      "nameEn": "Cross-Legged Sit to Stand (No Hands)",
+      "item": "盘腿坐到站起（不扶手）",
+      "plans": "盘腿坐在垫上（小腿在体前交叉、两脚在对侧大腿下，右小腿在前），双臂全程向前平举（手不碰地、不碰腿）；身体前倾、交叉的双脚收回并翻到脚掌踩地（右脚在左脚前、偏左），重心移到脚上，直接站起（双脚仍交叉）；再原路坐回：屈膝成交叉深蹲、臀部坐回垫面、小腿收回盘腿；头随胸走（颈部中立）；一次 12 s：坐 1 s、臀部不离垫把脚收回翻到脚掌 1.2 s、臀部抬起到脚上方 1.2 s、站起 2.2 s、站 1 s，原路返回",
+      "spec": "drill-anim/specs/h-cross-legged-sit-to-stand.js",
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "camera": {
+        "dir": [
+          0.55,
+          0.15,
+          0.83
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 3.0
+      },
+      "cameraScale": 1.15,
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                2.2,
+                10
+              ]
+            ],
+            "label": "planted-L"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                2.2,
+                10
+              ]
+            ],
+            "label": "planted-R"
+          }
+        ],
+        "allowContact": [
+          "thighL|shinL",
+          "thighR|shinR",
+          "shinL|shinR",
+          "thighL|thighR"
+        ]
+      },
+      "gap": "",
+      "sheetFrames": [
+        15,
+        66,
+        180,
+        315
+      ],
+      "sheetLabels": [
+        "sitting cross-legged",
+        "feet planted, hips on the mat",
+        "standing, feet crossed",
+        "sitting back down"
+      ],
+      "sheetViews": "cam:0.55,0.15,0.83;front:0,0.15,1;side:1,0.12,0.02;top:0,1,0.25:0,0,-1",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/neck-relief-floor-r1.mjs"
+      ],
+      "related": "h-chair-sit-to-stand",
+      "pen": "shinR:shinL,footL:shinR,footR:shinL,thighR:thighL,footL:thighR,footR:thighL"
+    }
+  ]
+}
