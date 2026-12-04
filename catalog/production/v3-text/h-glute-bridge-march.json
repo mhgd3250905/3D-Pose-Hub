@@ -1,0 +1,122 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-glute-bridge-march",
+ "reviewStatus": "ai-draft-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-glute-bridge-march.js"
+ ],
+ "name": {
+  "zh": "臀桥交替提膝",
+  "en": "Glute Bridge March"
+ },
+ "purpose": {
+  "zh": "练臀部和核心，在臀桥上保持骨盆稳定，左右交替把膝盖提起",
+  "en": "Works your glutes and core by keeping your hips up and level while you lift one knee at a time."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "仰卧屈膝，双脚踩垫，双臂平放身体两侧",
+    "en": "Lie on your back, knees bent, feet flat, arms flat by your sides"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "臀部发力抬起，肩、髋、膝成一条线",
+    "en": "Squeeze your glutes and lift your hips so your shoulders, hips and knees line up"
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "右膝提向胸口，小腿与地面平行，再放下",
+    "en": "Lift your right knee toward your chest until your shin is level with the floor, then set it down"
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "换左膝，髋部高度不掉，骨盆保持水平",
+    "en": "Switch to the left knee; keep your hips high and level"
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "提膝时髋部往下掉",
+   "en": "Letting the hips drop as the knee lifts"
+  },
+  {
+   "zh": "骨盆向一侧倾斜",
+   "en": "Letting the pelvis tip to one side"
+  },
+  {
+   "zh": "支撑脚只用脚尖或脚跟着地",
+   "en": "Pressing through only the toes or only the heel of the standing foot"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "动作放慢，髋部稳不住就先降低提膝高度。腰背不舒服就停下。",
+   "en": "Move slowly; if your hips cannot stay level, lift the knee less. Stop if your back feels uncomfortable."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "hamstrings",
+   "core"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "提膝",
+   "en": "Knee up"
+  },
+  "peak": {
+   "zh": "放下",
+   "en": "Down"
+  },
+  "end": {
+   "zh": "换边",
+   "en": "Switch"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   }
+  ],
+  "perSide": "alternating",
+  "source": "spec h-glute-bridge-march (1 s up, 1 s down, R/L alternating)"
+ }
+}
