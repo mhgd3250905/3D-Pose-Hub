@@ -1,0 +1,71 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-kneeling-fingertip-plank",
+  "nameZh": "跪姿指尖平板",
+  "spec": "drill-anim/specs/t-kneeling-fingertip-plank.js",
+  "specSha256Lf": "1be3b3e5107f2934b92e801c314267b80b4c9d4e9b243354514e40e8ff19e3d5",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.3,
+      0.22,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.14,
+    "k": 1,
+    "at": 4.5,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "drift": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "fitness-b3-draft",
+    "method": "Sandbox draft (CPU solve + V5 low-res preview), Hark 2026-12-04."
+  },
+  "source": {
+    "brief": "开哥 2026-12-04 Pose-Hub 健身动作第三批 Hark 份（candidates.md / candidates-r2.md）"
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
