@@ -202,8 +202,8 @@
       "exerciseMat": true,
       "camera": {
         "dir": [
-          0.25,
-          0.22,
+          0.3,
+          0.45,
           1
         ],
         "fit": [
@@ -216,8 +216,8 @@
           "leftElbow",
           "rightElbow"
         ],
-        "pad": 0.12,
-        "k": 0.8,
+        "pad": 0.16,
+        "k": 1,
         "at": 3.5
       },
       "checks": {
@@ -265,6 +265,415 @@
       ],
       "sheetViews": "cam:0.25,0.22,1;side:0,0.12,1;q45:0.7,0.35,0.6;head:0.15,0.1,1:0,1,0:head,0.22",
       "deps": [
+        "drill-anim/lib/flare2-r2.mjs",
+        "drill-anim/lib/neck-relief-floor-r1.mjs",
+        "tools/fitness-b2-hark/v5/v5r2-ext.js"
+      ],
+      "headLow": true,
+      "cameraScale": 1.0
+    },
+    {
+      "id": "h-tall-kneeling-hip-hinge",
+      "nameZh": "跪立髋铰链",
+      "nameEn": "Tall-Kneeling Hip Hinge",
+      "item": "跪立髋铰链（mhgd 补位，开哥 2026-12-04 同意）",
+      "plans": "高跪立膝髋同宽脚背贴垫；躯干保持直线、髋后坐到上身前倾约45°，停，夹臀顶回；2-1-1；脊柱不弯，膝小腿脚背始终贴垫，不坐脚跟；正侧机位",
+      "spec": "drill-anim/specs/h-tall-kneeling-hip-hinge.js",
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "camera": {
+        "dir": [
+          0,
+          0.12,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.16,
+        "k": 1,
+        "at": 3.0
+      },
+      "cameraScale": 1.0,
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftFoot",
+            "hub": "leftToe",
+            "when": [
+              [
+                0,
+                9
+              ]
+            ]
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightToe",
+            "when": [
+              [
+                0,
+                9
+              ]
+            ]
+          },
+          {
+            "bone": "leftShin",
+            "hub": "leftKnee",
+            "when": [
+              [
+                0,
+                9
+              ]
+            ]
+          },
+          {
+            "bone": "rightShin",
+            "hub": "rightKnee",
+            "when": [
+              [
+                0,
+                9
+              ]
+            ]
+          }
+        ],
+        "allowContact": [
+          "thighL|shinL",
+          "thighR|shinR",
+          "handL|thighL",
+          "handR|thighR"
+        ]
+      },
+      "gap": "handL:thighL,handR:thighR",
+      "meshClip": "forearmL:thighL,forearmR:thighR",
+      "sheetFrames": [
+        6,
+        45,
+        90,
+        120
+      ],
+      "sheetLabels": [
+        "tall kneel",
+        "hinging",
+        "hold 45°",
+        "driving up"
+      ],
+      "sheetViews": "cam:0,0.12,1;front:1,0.15,0.0;q45:0.7,0.35,0.7;back:-0.8,0.3,0.5",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/neck-relief-floor-r1.mjs"
+      ]
+    },
+    {
+      "id": "h-squat-to-stand",
+      "nameZh": "抓脚深蹲到体前屈往返",
+      "nameEn": "Squat to Stand",
+      "item": "抓脚深蹲到体前屈往返（mhgd 补位，开哥 2026-12-04 同意）",
+      "plans": "站立前屈手指勾脚尖；下沉深蹲（肘推膝外、挺胸、脚跟着地）→ 手不松抬臀伸膝到最大 → 回深蹲；2-1-2；手指与脚尖全程接触不穿模；正侧机位",
+      "spec": "drill-anim/specs/h-squat-to-stand.js",
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "camera": {
+        "dir": [
+          0,
+          0.12,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1,
+        "at": 3.0
+      },
+      "cameraScale": 1.0,
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftFoot",
+            "hub": "leftToe",
+            "when": [
+              [
+                0,
+                12
+              ]
+            ]
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightToe",
+            "when": [
+              [
+                0,
+                12
+              ]
+            ]
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                12
+              ]
+            ]
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                12
+              ]
+            ]
+          }
+        ],
+        "allowContact": [
+          "thighL|shinL",
+          "thighR|shinR",
+          "handL|footL",
+          "handR|footR",
+          "torso|thighL",
+          "torso|thighR"
+        ]
+      },
+      "gap": "handL:footL:up,handR:footR:up",
+      "meshClip": "forearmL:shinL,forearmR:shinR,upperArmL:thighL,upperArmR:thighR,forearmL:thighL,forearmR:thighR",
+      "sheetFrames": [
+        6,
+        45,
+        90,
+        135
+      ],
+      "sheetLabels": [
+        "fold",
+        "sinking",
+        "deep squat",
+        "rising"
+      ],
+      "sheetViews": "cam:0,0.12,1;front:1,0.25,0.15;elbow:1,-0.05,0.35:0,1,0:rightForearm,0.22;hand:0.6,0.5,0.6:0,1,0:rightHand,0.13",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/flare2-r2.mjs",
+        "tools/fitness-b2-hark/v5/v5r2-ext.js"
+      ]
+    },
+    {
+      "id": "h-side-lying-neck-lift",
+      "nameZh": "侧卧颈侧屈抬头",
+      "nameEn": "Side-Lying Neck Lift",
+      "item": "侧卧颈侧屈抬头（mhgd 补位，开哥 2026-12-04 同意）",
+      "plans": "侧卧头枕卷毛巾，身体一直线；头向上侧屈抬到与脊柱成线略高，停2s，慢放回；2-2-2；另侧镜像（单侧动画，另一侧分组做）；毛巾与头贴合；正前机位；毛巾用现成 foamRoller 道具按毛巾尺寸/颜色",
+      "spec": "drill-anim/specs/h-side-lying-neck-lift.js",
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "camera": {
+        "dir": [
+          0,
+          0.3,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftElbow",
+          "rightElbow"
+        ],
+        "pad": 0.16,
+        "k": 1,
+        "at": 3.5
+      },
+      "cameraScale": 1.0,
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ]
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ]
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftToe",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ]
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightToe",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ]
+          }
+        ],
+        "allowContact": [
+          "thighL|thighR",
+          "shinL|shinR",
+          "footL|footR",
+          "upperArmL|torso",
+          "upperArmR|torso",
+          "handR|thighR",
+          "forearmR|torso"
+        ]
+      },
+      "gap": "",
+      "meshClip": "thighR:thighL,shinR:shinL,thighR:shinL,forearmR:thighR",
+      "sheetFrames": [
+        6,
+        45,
+        105,
+        165
+      ],
+      "sheetLabels": [
+        "on towel",
+        "lifting",
+        "hold",
+        "lowering"
+      ],
+      "sheetViews": "cam:0,0.3,1;top:0,1,0.02:1,0,0;head:0.1,0.05,1:0,1,0:head,0.2;back:0.2,0.3,-1",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/flare2-r2.mjs",
+        "drill-anim/lib/neck-relief-floor-r1.mjs",
+        "tools/fitness-b2-hark/v5/v5r2-ext.js"
+      ],
+      "headLow": true
+    },
+    {
+      "id": "h-prone-scorpion",
+      "nameZh": "俯卧蝎子摆腿",
+      "nameEn": "Prone Scorpion",
+      "item": "俯卧蝎子摆腿（mhgd 补位，开哥 2026-12-04 同意）",
+      "plans": "俯卧，双臂T字掌心贴地；一腿屈膝约90°抬起，脚跟领着越过身体落到对侧，停1s，原路回，左右交替；2-1-2；两肩始终压地；机位后上方45°",
+      "spec": "drill-anim/specs/h-prone-scorpion.js",
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "camera": {
+        "dir": [
+          -0.75,
+          0.75,
+          0.35
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.16,
+        "k": 1,
+        "at": 3.0
+      },
+      "cameraScale": 1.0,
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                11
+              ]
+            ]
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "allowContact": [
+          "thighL|thighR",
+          "shinL|shinR",
+          "upperArmL|torso",
+          "upperArmR|torso"
+        ]
+      },
+      "gap": "",
+      "meshClip": "thighR:thighL,shinR:thighL,shinR:shinL,thighL:thighR,shinL:thighR,shinL:shinR",
+      "sheetFrames": [
+        3,
+        45,
+        85,
+        250
+      ],
+      "sheetLabels": [
+        "flat",
+        "heel over (R)",
+        "hold (R)",
+        "hold (L)"
+      ],
+      "sheetViews": "cam:-0.75,0.75,0.35;top:0,1,0.02:1,0,0;head:1,0.5,0.15;side:0,0.3,1",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
         "drill-anim/lib/flare2-r2.mjs",
         "drill-anim/lib/neck-relief-floor-r1.mjs",
         "tools/fitness-b2-hark/v5/v5r2-ext.js"

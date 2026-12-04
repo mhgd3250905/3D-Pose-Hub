@@ -1,0 +1,130 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-prone-scorpion",
+ "reviewStatus": "ai-draft-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-prone-scorpion.js"
+ ],
+ "name": {
+  "zh": "俯卧蝎子摆腿",
+  "en": "Prone Scorpion"
+ },
+ "purpose": {
+  "zh": "活动髋部和腰背，练习下半身转、上半身不动",
+  "en": "Moves your hips and back, and trains turning your lower body while your upper body stays put."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "一条腿弯膝，脚跟带着腿往另一边翻过去，脚尖点到对面的垫子",
+    "en": "Bend one knee and lead with the heel, swinging the leg over to tap your foot on the mat on the other side"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "趴着，两手向两边伸开成 T 字，手掌贴住垫子。",
+    "en": "Lie face down with your arms out in a T, palms flat on the mat."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "两个肩膀一直压在垫子上，别跟着转起来。",
+    "en": "Keep both shoulders pressed to the mat. Don't let them roll up."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "过去 2 秒、停 1 秒、原路回来 2 秒，左右轮流。",
+    "en": "Two seconds over, hold one, two seconds back the same way. Alternate legs."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "肩膀跟着离开垫子",
+   "en": "Shoulders lifting off the mat."
+  },
+  {
+   "zh": "甩腿借力，动作太快",
+   "en": "Swinging the leg fast to use momentum."
+  },
+  {
+   "zh": "膝盖伸直了去够",
+   "en": "Straightening the knee to reach."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "转到舒服的位置就停，不用硬够。如果腰部或髋部出现疼痛，停下。",
+   "en": "Only turn as far as feels comfortable. Stop if you feel pain in your back or hips."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "obliques",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "hip-flexors",
+   "core",
+   "lower-back"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "prone",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 6,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "翻过去",
+   "en": "Swing over"
+  },
+  "peak": {
+   "zh": "停住",
+   "en": "Hold"
+  },
+  "end": {
+   "zh": "原路回来",
+   "en": "Back"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 2.0
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "brief tempo 2-1-2"
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-tall-kneeling-hip-hinge",
+ "reviewStatus": "ai-draft-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-tall-kneeling-hip-hinge.js"
+ ],
+ "name": {
+  "zh": "跪立髋铰链",
+  "en": "Tall-Kneeling Hip Hinge"
+ },
+ "purpose": {
+  "zh": "练臀部和大腿后侧发力，学会用髋带动上身",
+  "en": "Trains your glutes and hamstrings, and teaches you to move from your hips."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "跪直，屁股往后推，上身跟着前倾到大约 45 度",
+    "en": "Kneel tall, push your hips back and let your upper body tip forward to about 45 degrees"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "膝盖和髋同宽，脚背贴垫，从头到屁股保持一条直线。",
+    "en": "Knees hip-width, tops of your feet on the mat, one straight line from head to hips."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "停一下，夹紧屁股，把髋往前顶回跪直。",
+    "en": "Pause, squeeze your glutes and drive your hips forward back to tall kneeling."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "屁股别坐到脚跟上，后倾 2 秒、停 1 秒、顶回 1 秒。",
+    "en": "Don't sit back on your heels. Two seconds back, hold one, one second up."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "弯腰驼背去够",
+   "en": "Rounding your back to reach."
+  },
+  {
+   "zh": "坐到脚跟上",
+   "en": "Sitting down on your heels."
+  },
+  {
+   "zh": "顶回来时腰往后仰",
+   "en": "Arching your lower back at the top."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "膝盖下面可以垫厚一点。如果膝盖或腰部出现疼痛，停下。",
+   "en": "Add extra padding under your knees if you like. Stop if you feel pain in your knees or back."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "synergistMuscles": [
+   "core",
+   "lower-back"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "kneeling",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "屁股往后",
+   "en": "Hips back"
+  },
+  "peak": {
+   "zh": "停住",
+   "en": "Hold"
+  },
+  "end": {
+   "zh": "夹臀顶回",
+   "en": "Squeeze up"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   }
+  ],
+  "source": "brief tempo 2-1-1"
+ }
+}
