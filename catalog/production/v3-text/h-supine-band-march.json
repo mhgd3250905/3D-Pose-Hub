@@ -1,0 +1,131 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-supine-band-march",
+ "reviewStatus": "draft-ai-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-supine-band-march.js"
+ ],
+ "name": {
+  "zh": "仰卧套脚弹力带交替提膝",
+  "en": "Supine Mini-Band March"
+ },
+ "purpose": {
+  "zh": "仰卧，迷你弹力带套在双脚上，左右轮流把膝盖提向胸口，练腹部和髋前侧，另一侧脚踩住地面抵住弹力带",
+  "en": "Lie on your back with a mini band round both feet and lift one knee toward your chest at a time, training the abs and the front of the hips while the other foot holds the floor against the band."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "仰卧屈膝，双脚踩地，弹力带套在两脚足弓",
+    "en": "Lie on your back, knees bent, feet flat, band round both arches"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双臂放在身体两侧，掌心贴地，头枕地",
+    "en": "Arms by your sides, palms on the floor, head resting down"
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "一侧膝盖提向胸口，另一只脚踩实地面",
+    "en": "Lift one knee toward your chest while the other foot stays planted"
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "慢慢放回，再换另一侧",
+    "en": "Lower it slowly, then switch sides"
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "腰部拱起离开地面",
+   "en": "Arching the lower back off the floor"
+  },
+  {
+   "zh": "踩地的脚被弹力带拉离地面",
+   "en": "Letting the band pull the planted foot off the floor"
+  },
+  {
+   "zh": "抬头或耸肩",
+   "en": "Lifting the head or shrugging the shoulders"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "先用阻力轻的弹力带，套稳在足弓再开始。腰或大腿根不舒服就减小提膝高度，或先不套弹力带练习。",
+   "en": "Start with a light band and make sure it sits securely on your arches. If your lower back or hips feel uncomfortable, lift the knee less, or practise without the band first."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "abs",
+   "hip-flexors"
+  ],
+  "synergistMuscles": [
+   "obliques",
+   "glute-max"
+  ],
+  "equipment": [
+   "mini-band",
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "双脚踩地",
+   "en": "Feet planted"
+  },
+  "peak": {
+   "zh": "膝盖提到最高",
+   "en": "Knee at the top"
+  },
+  "end": {
+   "zh": "放回换边",
+   "en": "Lower and switch"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.6
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   },
+   {
+    "id": "rest",
+    "seconds": 1.0
+   }
+  ],
+  "source": "spec h-supine-band-march (4 s per lift, alternating right then left: lift 1.2 s, hold 0.6 s, lower 1.2 s, still 1.0 s)"
+ }
+}
