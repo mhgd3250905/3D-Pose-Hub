@@ -5,7 +5,7 @@
 // right thigh (elbow point E fixed in the world, |shoulder - E| = upper arm). Only the forearm moves: it curls about the elbow hinge from
 // almost straight (elbow 174 deg) up toward the front of the shoulder (elbow ~55 deg) and lowers again; the upper arm stays on the thigh.
 // Supinated grip, thumb to the outside (same hand frame rule as h-db-curl), hub fist with the dumbbell rigid in it (library dumbbell
-// grasp, as h-db-lying-triceps-extension b8). The left hand rests open on the left thigh just above the knee.
+// grasp from lib/grip.mjs). The left hand rests open on the left thigh just above the knee.
 // Facing +Z, head +Y, body left = +X. Loop 8 s, two reps: 0.4 rest / 1.3 curl / 0.5 top / 1.6 lower / 0.2 rest.
 import { build, keys, sg, r4 } from '../lib/home-anim.mjs';
 import { UA, FA, DEG } from '../lib/ss-geo.mjs';
