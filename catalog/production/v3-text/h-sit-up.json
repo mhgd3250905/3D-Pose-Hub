@@ -1,0 +1,195 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-sit-up",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-sit-up.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "仰卧起坐（屈膝）",
+  "en": "Bent-Knee Sit-Up"
+ },
+ "purpose": {
+  "zh": "屈膝躺着，从躺平一路坐起来，练肚子，也带上大腿根前面",
+  "en": "Lie with your knees bent and come all the way up to sitting, working your abs and the fronts of your hips."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "双手交叉抱胸，先卷起上背，再一路坐直",
+    "en": "Arms crossed on your chest, curl up, then sit all the way up"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "膝盖弯着，脚掌踩实垫子，坐起来时脚别离地。",
+    "en": "Knees bent and feet flat on the mat; keep your feet down as you come up."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "坐直后慢慢往回躺，背一节一节放回垫子上。",
+    "en": "From the top, lower slowly and roll your back down onto the mat bit by bit."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "甩胳膊、借冲劲猛地坐起来",
+   "en": "Swinging your arms to throw yourself up."
+  },
+  {
+   "zh": "往回躺时一下子砸回垫子",
+   "en": "Dropping back onto the mat instead of lowering slowly."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "腰不舒服时改做卷腹，肩胛离开垫子就停",
+   "en": "If your low back bothers you, switch to crunches and stop once your shoulder blades leave the mat."
+  },
+  {
+   "zh": "坐不起来时双手往前伸着够膝盖，借一点力",
+   "en": "If you can't sit up yet, reach your arms toward your knees to help."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "abs"
+  ],
+  "synergistMuscles": [
+   "hip-flexors",
+   "obliques"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 12,
+  "restSeconds": 45
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   8,
+   15
+  ],
+  "restSeconds": [
+   30,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "卷起",
+   "en": "Curl up"
+  },
+  "peak": {
+   "zh": "坐直",
+   "en": "Sit tall"
+  },
+  "end": {
+   "zh": "慢慢躺回",
+   "en": "Roll down"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 2.0
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-r14 新写（Hark 2026-12-06）：屈膝脚踩垫、双手交叉抱胸，先卷上背再屈髋坐到上身接近竖直，慢放躺回；与 h-crunch 区别在全程坐起",
+    "真实节奏 1.5+0.5+2.0=4.0 s（动画同），顶点 <0.8 s → rep_updown；3×12，休息 45 s；doseRange 2–4 组 × 8–15 次",
+    "coverFrame 60（2.0 s，坐直顶点）"
+   ],
+   "flags": [
+    "预览顶点上身约 80°（离竖直差约 10°），手肘与大腿网格留 3 mm 以上间隙；动画坐起中段屁股最多离垫约 12 mm"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "脚掌一直贴着垫子，胳膊不甩",
+    "en": "Feet stay flat, arms stay crossed",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "背一节一节贴回垫子",
+    "en": "Back rolls onto the mat",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 11,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}
