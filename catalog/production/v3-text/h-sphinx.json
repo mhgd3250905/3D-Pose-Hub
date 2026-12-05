@@ -1,0 +1,170 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-sphinx",
+  "reviewStatus": "draft-ai-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-sphinx.js"
+  ],
+  "name": {
+    "zh": "狮身人面式",
+    "en": "Sphinx Pose"
+  },
+  "purpose": {
+    "zh": "趴在垫上用前臂撑起前半身，温和拉开胸腹和下背压力。",
+    "en": "Props smoothly on forearms from prone to gently open the chest and relieve stiff mid-back muscles."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双前臂平行撑在胸前，耻骨贴垫胸口稳稳抬头前展。",
+        "en": "Press forearms evenly to lift chest gently ahead."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "两只手肘摆在肩前下方与肩同宽，十指张开平贴垫子朝前。",
+        "en": "Set elbows shoulder-width slightly forward with flat palms facing ahead."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "双直腿向后微并拢脚背贴垫，肩膀往下沉远离耳朵别耸肩。",
+        "en": "Rest straight legs and tops of feet flat while keeping shoulders down away from ears."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "把脖子缩进肩膀里抬头干瞪，或者耻骨跟着翘起离开垫面。",
+      "en": "Sinking shoulders up toward ears or letting hips lift off the mat."
+    },
+    {
+      "zh": "两只手肘往两侧大大外撇出去撑不住胸口。",
+      "en": "Letting elbows flare wide out to the sides."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "下腰偏紧时把手肘稍微往前面垫边多挪一寸，减小腰部折角。",
+      "en": "Slide your elbows slightly farther forward if your lower back feels compressed."
+    }
+  ],
+  "tags": {
+    "category": "stretch",
+    "activeMuscles": [
+      "erectors",
+      "abs"
+    ],
+    "synergistMuscles": [
+      "deltoids"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "prone",
+    "difficulty": 1,
+    "scenes": [
+      "home",
+      "gym"
+    ]
+  },
+  "unilateral": false,
+  "phases": {
+    "start": {
+      "zh": "前臂平行撑定",
+      "en": "Forearms planted parallel"
+    },
+    "peak": {
+      "zh": "沉肩抬头展胸",
+      "en": "Lift chest gently tall"
+    },
+    "end": {
+      "zh": "缓落微调回环",
+      "en": "Settle gently back down"
+    }
+  },
+  "defaultDose": {
+    "mode": "time",
+    "sets": 2,
+    "seconds": 30,
+    "restSeconds": 15
+  },
+  "training": {
+    "kind": "hold",
+    "leadSeconds": 1,
+    "source": "static-hold r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 4,
+        "role": "posture",
+        "zh": "肩膀往下沉远离耳朵，双肘夹稳别外撇",
+        "en": "Drop shoulders from ears, elbows tucked",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "at": 13,
+        "role": "halfway",
+        "zh": "耻骨稳贴垫子不动，前臂轻轻往后拉展胸口",
+        "en": "Hips heavy, gently draw chest forward",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 21,
+        "role": "form",
+        "zh": "双腿顺直脚背贴紧垫子，脖子拉长看向正前方",
+        "en": "Legs relaxed behind, lengthen neck ahead",
+        "from": [
+          "cue2",
+          "cue3"
+        ]
+      },
+      {
+        "at": 27,
+        "key": "n.3"
+      },
+      {
+        "at": 28,
+        "key": "n.2"
+      },
+      {
+        "at": 29,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.15"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}
