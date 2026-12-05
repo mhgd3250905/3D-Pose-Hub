@@ -1607,3 +1607,14 @@ primaryCue｜屁股顶在桌面高度，一条腿伸直往上举（3.48 s）｜K
 g.rem.0｜抬腿时屁股一直顶着，别往下掉（2.97 s）｜Hips stay up while the leg rises（1.83 s）｜第2下后，一下 7.6s（减报数 n.3） 窗 zh 6.84s/en 6.84s｜zh pass；en pass
 g.rem.1｜撑地那只脚踩稳，两边胯一样高（2.83 s）｜Planted foot firm, both hips level（2.14 s）｜第4下后，一下 7.6s（减报数 n.5） 窗 zh 6.88s/en 6.72s｜zh pass；en pass
 
+
+## fix-r1 · Anti 新动作 h-sphinx、h-frog-rock（2026-12-05）
+
+同上管线（`checked_clip`，Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 审计），脚本 `/workspace/work/audit-r1-voice/gen_fixr1.py`、计划 `plan-fixr1.json`，音频 `/workspace/work/audit-r1-voice/<id>/<lang>/<clip>.m4a` + `result.json`（不进 git）。文本取 qua/fix-r1 重写后的 v3-text；phaseCues none，不生成 phase.*；共用词无缺。
+
+id｜句数｜pass｜fail
+---|---|---|---
+h-sphinx｜10（name、primaryCue、g.set.1–3 × zh/en）｜10｜0
+h-frog-rock｜8（name、primaryCue、g.rem.0–1 × zh/en）｜8｜0
+
+时间窗全部放得下：h-sphinx 计时句最长 zh 3.48 s / 窗 8.7 s，g.set.3 zh 2.86 s / 窗 5.7 s；h-frog-rock 一下 6.0 s，g.rem.1 zh 2.81 s / 窗 5.28 s。

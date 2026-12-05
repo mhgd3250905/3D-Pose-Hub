@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-sphinx",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-sphinx.js"
   ],
@@ -10,49 +10,53 @@
     "en": "Sphinx Pose"
   },
   "purpose": {
-    "zh": "趴在垫上用前臂撑起前半身，温和拉开胸腹和下背压力。",
-    "en": "Props smoothly on forearms from prone to gently open the chest and relieve stiff mid-back muscles."
+    "zh": "趴着用小臂撑起胸口，腰背轻轻往后弯，拉开肚子前面；比眼镜蛇式轻松",
+    "en": "Propped on your forearms, your back bends gently and the front of your belly opens up; an easier take on the Cobra."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "双前臂平行撑在胸前，耻骨贴垫胸口稳稳抬头前展。",
-        "en": "Press forearms evenly to lift chest gently ahead."
+        "zh": "小臂压住垫子，把胸口往前上方送",
+        "en": "Press your forearms down and lift your chest forward"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "两只手肘摆在肩前下方与肩同宽，十指张开平贴垫子朝前。",
-        "en": "Set elbows shoulder-width slightly forward with flat palms facing ahead."
+        "zh": "手肘在肩膀正下方，两条小臂平行，手掌平放、指尖朝前。",
+        "en": "Elbows right under your shoulders, forearms parallel, palms flat with fingers pointing forward."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "双直腿向后微并拢脚背贴垫，肩膀往下沉远离耳朵别耸肩。",
-        "en": "Rest straight legs and tops of feet flat while keeping shoulders down away from ears."
+        "zh": "胯、大腿和脚背一直贴着垫子，两腿伸直放松。",
+        "en": "Hips, thighs and the tops of your feet stay on the mat, legs long and relaxed."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "把脖子缩进肩膀里抬头干瞪，或者耻骨跟着翘起离开垫面。",
-      "en": "Sinking shoulders up toward ears or letting hips lift off the mat."
+      "zh": "肩膀耸到耳朵边，胸口塌在两臂中间",
+      "en": "Shrugging your shoulders to your ears and sagging between your arms."
     },
     {
-      "zh": "两只手肘往两侧大大外撇出去撑不住胸口。",
-      "en": "Letting elbows flare wide out to the sides."
+      "zh": "手肘往两边张开，或者胯翘离垫子",
+      "en": "Elbows sliding out wide, or hips lifting off the mat."
     }
   ],
   "cautions": [
     {
-      "zh": "下腰偏紧时把手肘稍微往前面垫边多挪一寸，减小腰部折角。",
-      "en": "Slide your elbows slightly farther forward if your lower back feels compressed."
+      "zh": "腰后面挤得难受时，手肘往前挪一点，胸口放低些",
+      "en": "If your lower back feels pinched, walk your elbows a little forward and let your chest drop a bit."
+    },
+    {
+      "zh": "下巴别往上翘，后脖子留长，眼睛看垫子前端",
+      "en": "Don't jut your chin up; keep the back of your neck long and look at the front of the mat."
     }
   ],
   "tags": {
@@ -68,37 +72,47 @@
       "mat"
     ],
     "position": "prone",
-    "difficulty": 1,
-    "scenes": [
-      "home",
-      "gym"
-    ]
+    "difficulty": 1
   },
   "unilateral": false,
-  "phases": {
-    "start": {
-      "zh": "前臂平行撑定",
-      "en": "Forearms planted parallel"
-    },
-    "peak": {
-      "zh": "沉肩抬头展胸",
-      "en": "Lift chest gently tall"
-    },
-    "end": {
-      "zh": "缓落微调回环",
-      "en": "Settle gently back down"
-    }
-  },
   "defaultDose": {
     "mode": "time",
     "sets": 2,
     "seconds": 30,
     "restSeconds": 15
   },
+  "phases": {
+    "start": {
+      "zh": "小臂撑好",
+      "en": "Set your forearms"
+    },
+    "peak": {
+      "zh": "胸口往前送",
+      "en": "Chest forward"
+    },
+    "end": {
+      "zh": "胸口放低",
+      "en": "Ease down"
+    }
+  },
   "training": {
     "kind": "hold",
     "leadSeconds": 1,
     "source": "static-hold r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "fix-r1（qua，2026-12-05）：Anti 新动作草稿按 STYLE r3 + §8 + §9 及 audit-r1 口径重写；en purpose 去掉 relieve 类说法，改为说清练哪里",
+        "按动画改要领：spec 手肘在肩膀正下方略靠后（ELB_X = 肩 +6.5 cm 朝脚），原文「肩前下方」改「肩膀正下方」；脚背、大腿、胯全程贴垫，胸口和视线随呼吸抬起",
+        "去掉不自然中文（抬头干瞪、多挪一寸、缓落微调回环），cue/commonErrors/cautions 中英逐句对齐；voiceGuide 三句改为直接取自 cue2/commonErrors[0]/cue3+cautions[1]",
+        "真实做法静止保持：hold 30 s × 2 组，休 15 s（动画为演示做了呼吸起伏，不计次数）；tags 去掉 scenes 与 audit 文本一致，difficulty 1",
+        "ai-tags 已建（catalog/ai-tags/actions/h-sphinx.json）"
+      ],
+      "flags": [
+        "查重：与 h-cobra 眼镜蛇式同为趴姿后弯，本条小臂撑地、静止保持，cobra 为手掌撑起的次数动作，判为不同动作；若要合并请定"
+      ]
+    }
   },
   "voiceGuide": {
     "format": "pose-hub-voice-guide@1",
@@ -117,31 +131,29 @@
       {
         "at": 4,
         "role": "posture",
-        "zh": "肩膀往下沉远离耳朵，双肘夹稳别外撇",
-        "en": "Drop shoulders from ears, elbows tucked",
+        "zh": "手肘在肩膀正下方，小臂平行压住垫子",
+        "en": "Elbows under your shoulders, forearms parallel",
         "from": [
-          "cue3",
-          "commonErrors[1]"
+          "cue2"
         ]
       },
       {
         "at": 13,
         "role": "halfway",
-        "zh": "耻骨稳贴垫子不动，前臂轻轻往后拉展胸口",
-        "en": "Hips heavy, gently draw chest forward",
+        "zh": "肩膀往下放，别把胸口塌在两臂中间",
+        "en": "Shoulders down, don't sag between your arms",
         "from": [
-          "cue1",
           "commonErrors[0]"
         ]
       },
       {
         "at": 21,
         "role": "form",
-        "zh": "双腿顺直脚背贴紧垫子，脖子拉长看向正前方",
-        "en": "Legs relaxed behind, lengthen neck ahead",
+        "zh": "胯和大腿贴住垫子，后脖子留长",
+        "en": "Hips and thighs stay down, neck long",
         "from": [
-          "cue2",
-          "cue3"
+          "cue3",
+          "cautions[1]"
         ]
       },
       {
