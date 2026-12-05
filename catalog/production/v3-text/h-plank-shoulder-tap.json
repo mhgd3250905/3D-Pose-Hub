@@ -1,0 +1,198 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-plank-shoulder-tap",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-plank-shoulder-tap.js",
+  "catalog/production/fitness-b10-anti/README.md"
+ ],
+ "name": {
+  "zh": "高平板交替触肩",
+  "en": "High Plank Alternating Shoulder Tap"
+ },
+ "purpose": {
+  "zh": "直臂撑着轮流摸肩，练一只手撑住时肚子和肩膀扛得住、屁股不晃",
+  "en": "Tap your shoulders one at a time from a high plank, training your belly and shoulders to hold you still on one hand."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "撑地的手使劲推地，摸肩时屁股不晃",
+    "en": "Push the floor away with the support hand, hips stay still as you tap"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "两脚分得比肩宽，手在肩膀正下方，胳膊和腿都伸直。",
+    "en": "Feet wider than your shoulders, hands under your shoulders, arms and legs straight."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "手轻轻摸到另一边肩膀前面就放回，不用拍。",
+    "en": "Lightly touch the front of the other shoulder and put the hand back; no slapping."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "左手摸一下、右手摸一下，算 1 次。",
+    "en": "A left tap and a right tap make one rep."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "一抬手屁股就左右晃",
+   "en": "Hips swaying side to side as a hand comes up."
+  },
+  {
+   "zh": "腰往下塌，或者屁股撅太高",
+   "en": "Lower back sagging, or butt piking up high."
+  },
+  {
+   "zh": "撑地的胳膊弯了",
+   "en": "Support arm bending."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "手腕疼就握拳撑，或改成跪着做",
+   "en": "If your wrists hurt, support on your fists or do it from your knees."
+  },
+  {
+   "zh": "做不满就把两脚再分开一点",
+   "en": "If you can't finish the set, spread your feet a little wider."
+  }
+ ],
+ "tags": {
+  "category": "stability",
+  "activeMuscles": [
+   "core",
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "triceps",
+   "chest",
+   "obliques"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "plank",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "抬手",
+   "en": "Hand up"
+  },
+  "peak": {
+   "zh": "摸肩",
+   "en": "Tap"
+  },
+  "end": {
+   "zh": "撑回地面",
+   "en": "Hand down"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 0.8
+   },
+   {
+    "id": "hold",
+    "seconds": 0.4
+   },
+   {
+    "id": "back",
+    "seconds": 0.8
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1：按 STYLE r3/§9 重写 b10-anti 草稿（原稿 rep_hold 2.0+1.0+3.0 照动画、未写 rep_alternate）",
+    "左右轮流 → rep_alternate，一侧 0.8+0.4+0.8=2.0 s，一左一右算 1 次（repSeconds 4.0）；每侧 3×8，休息 45 s；动画先抬左手 → startingSide left（共用词无「先做左边」，before 留空）"
+   ],
+   "flags": [
+    "与已有 rotator-cuff-A「俯撑交替触肩」是同一个动作（高平板宽脚交替摸肩），是否两条都留请开哥定"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "屁股别跟着手晃",
+    "en": "Keep your hips quiet",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "撑地那只胳膊伸直",
+    "en": "Support arm stays straight",
+    "from": [
+     "commonErrors[2]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

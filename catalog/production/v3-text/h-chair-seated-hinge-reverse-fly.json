@@ -1,0 +1,189 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-chair-seated-hinge-reverse-fly",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-chair-seated-hinge-reverse-fly.js",
+  "catalog/production/fitness-b15/README.md"
+ ],
+ "name": {
+  "zh": "坐椅前倾直臂后展",
+  "en": "Seated Chair Bent-Over Reverse Fly"
+ },
+ "purpose": {
+  "zh": "坐着前倾，直臂往两边打开，练上背和肩膀后侧，帮你把圆肩往后拉",
+  "en": "Seated and leaning forward, open straight arms out to the sides to work your upper back and rear shoulders."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "背挺平往前倾，直臂往两边打开到肩高",
+    "en": "Lean forward with a flat back, open straight arms to shoulder height"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "手从膝盖外侧开始，打开时手掌转向地面。",
+    "en": "Start with hands beside your knees; palms turn to the floor as you open."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "打开时两块肩胛骨往中间夹，脖子放松。",
+    "en": "Squeeze your shoulder blades together as you open; keep your neck relaxed."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "打开时耸肩",
+   "en": "Shrugging as the arms open."
+  },
+  {
+   "zh": "背弓起来，上身越抬越高",
+   "en": "Rounding the back or sitting up more and more."
+  },
+  {
+   "zh": "手肘弯着甩上去",
+   "en": "Swinging the arms up with bent elbows."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "前倾时腰发紧就倾小一点",
+   "en": "If your lower back tightens, lean less."
+  },
+  {
+   "zh": "想加量就拿两瓶水，别甩",
+   "en": "To add load, hold water bottles and don't swing."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "upper-back",
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "traps",
+   "scapular",
+   "erectors"
+  ],
+  "equipment": [
+   "chair"
+  ],
+  "position": "seated",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 12,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "打开",
+   "en": "Open"
+  },
+  "peak": {
+   "zh": "夹背",
+   "en": "Squeeze back"
+  },
+  "end": {
+   "zh": "合到膝旁",
+   "en": "Arms in"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   },
+   {
+    "id": "rest",
+    "seconds": 0.2
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：坐姿底座 + 背直前倾 35°，垂臂膝外侧↔直臂侧展 80°、掌心转下（b15 spec）",
+    "顶点停约 1 s → rep_hold，1.0+1.0+1.2+0.2=3.4 s；徒手 3×12，休息 45 s"
+   ],
+   "flags": [
+    "英文名用 Reverse Fly（健身常用名，非 text.py 术语）；中文「后展」是否改「直臂打开」请开哥定"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.4,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "肩膀别耸，脖子放松",
+    "en": "No shrug, neck relaxed",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "背挺平，上身别抬高",
+    "en": "Back flat, chest low",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 11,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

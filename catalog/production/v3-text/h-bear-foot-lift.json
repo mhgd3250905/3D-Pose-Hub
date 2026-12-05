@@ -1,0 +1,195 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-bear-foot-lift",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-bear-foot-lift.js",
+  "catalog/production/fitness-b12/README.md"
+ ],
+ "name": {
+  "zh": "熊式交替抬脚",
+  "en": "Bear Hold Alternating Foot Lift"
+ },
+ "purpose": {
+  "zh": "膝盖悬空撑住，再轮流抬脚，练肚子和肩膀把身体撑稳的力气",
+  "en": "Hover your knees in a bear hold and lift one foot at a time to build belly and shoulder strength."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "膝盖离地一拳，屁股不动，轮流抬起一只脚",
+    "en": "Knees hover, hips still, lift one foot at a time"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "手在肩膀正下方，膝盖在胯正下方，背像桌面一样平。",
+    "en": "Hands under shoulders, knees under hips, back flat like a tabletop."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "脚只抬离垫子一点，两边各抬一次算 1 下。",
+    "en": "Lift the foot just off the mat. One lift on each side counts as one."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "一抬脚屁股就往一边歪",
+   "en": "Hips tipping to one side as the foot lifts."
+  },
+  {
+   "zh": "膝盖落到垫子上歇着",
+   "en": "Letting the knees rest on the mat."
+  },
+  {
+   "zh": "屁股撅得很高",
+   "en": "Sticking the hips up high."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "手腕压着疼就握拳撑，或者撑在小哑铃上",
+   "en": "If your wrists hurt, make fists or hold small dumbbells to support."
+  },
+  {
+   "zh": "膝盖悬不住就先轻轻点地做",
+   "en": "If you can't keep the knees up, let them lightly touch the mat."
+  }
+ ],
+ "tags": {
+  "category": "stability",
+  "activeMuscles": [
+   "abs",
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "quadriceps",
+   "obliques",
+   "serratus"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "quadruped",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "抬脚",
+   "en": "Lift foot"
+  },
+  "peak": {
+   "zh": "悬住",
+   "en": "Hover"
+  },
+  "end": {
+   "zh": "落脚",
+   "en": "Foot down"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 0.8
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 0.8
+   },
+   {
+    "id": "rest",
+    "seconds": 0.4
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：熊式悬膝底座（b12 spec），先右脚后左脚",
+    "左右轮流 → rep_alternate，一侧 0.8+1.0+0.8+0.4=3.0 s，一左一右算 1 次；每侧 3×8，休息 45 s"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 1,
+    "role": "form",
+    "zh": "膝盖悬在离地一拳高，别贴着垫子歇",
+    "en": "Knees hover a fist off the mat",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "抬脚时屁股别歪，像背上放了杯水",
+    "en": "Hips level, like a cup of water on your back",
+    "from": [
+     "commonErrors[0]",
+     "cue2"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

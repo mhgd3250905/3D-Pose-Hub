@@ -1,0 +1,185 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-chair-seated-toe-raise",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-chair-seated-toe-raise.js",
+  "catalog/production/fitness-b16/README.md"
+ ],
+ "name": {
+  "zh": "坐椅勾脚尖",
+  "en": "Seated Chair Toe Raise"
+ },
+ "purpose": {
+  "zh": "坐着把脚尖往上勾，练小腿前面，走路、跑步时脚抬得更利索",
+  "en": "Seated toe raises work the front of your shins so your feet clear the ground better when you walk or run."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "脚后跟踩住地，脚尖往上勾到最高",
+    "en": "Heels on the floor, lift your toes as high as you can"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "坐在椅子前半段，膝盖在脚踝正上方。",
+    "en": "Sit on the front half of the chair with knees over your ankles."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "勾起时小腿前面发酸就对了。",
+    "en": "A burn in the front of your shins means you're doing it right."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "脚后跟跟着离地",
+   "en": "Heels lifting off the floor."
+  },
+  {
+   "zh": "勾得太浅，只动了脚趾",
+   "en": "Lifting only a little, just moving the toes."
+  },
+  {
+   "zh": "身子往后仰借力",
+   "en": "Leaning back to help the lift."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "小腿前面抽筋就停下揉一揉",
+   "en": "If your shins cramp, stop and rub them."
+  },
+  {
+   "zh": "太轻松就在脚背上压一本书",
+   "en": "If it's too easy, rest a book on top of your feet."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "tibialis"
+  ],
+  "synergistMuscles": [],
+  "equipment": [
+   "chair"
+  ],
+  "position": "seated",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 15,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "勾脚尖",
+   "en": "Toes up"
+  },
+  "peak": {
+   "zh": "勾住",
+   "en": "Hold"
+  },
+  "end": {
+   "zh": "脚尖落地",
+   "en": "Toes down"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 0.8
+   },
+   {
+    "id": "hold",
+    "seconds": 0.8
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   },
+   {
+    "id": "rest",
+    "seconds": 0.2
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：坐姿底座，双臂垂于椅侧，脚绕脚跟上勾 30°（b16 spec）",
+    "小幅动作，顶点停 0.8 s → rep_hold，0.8+0.8+1.0+0.2=2.8 s；3×15，休息 30 s"
+   ],
+   "flags": [
+    "与 h-tib-raise（靠墙勾脚尖）同练小腿前侧，坐姿版更易；中文名不重"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 2.8,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "脚后跟别离地",
+    "en": "Heels stay grounded",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "role": "halfway",
+    "zh": "脚尖勾到最高",
+    "en": "Toes lift high",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 14,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

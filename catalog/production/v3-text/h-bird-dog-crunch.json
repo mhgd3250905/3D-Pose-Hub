@@ -1,0 +1,196 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-bird-dog-crunch",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-bird-dog-crunch.js",
+  "drill-anim/specs/w-bird-dog-gc1.js",
+  "catalog/production/fitness-b8/README.md"
+ ],
+ "name": {
+  "zh": "鸟狗收膝碰肘",
+  "en": "Bird Dog Crunch"
+ },
+ "purpose": {
+  "zh": "鸟狗式伸平后把肘和膝收到肚子下相碰，练肚子和屁股",
+  "en": "A bird dog that pulls elbow and knee together under your belly to work your abs and butt."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "伸平手和腿，再收到肚子下面肘碰膝",
+    "en": "Reach arm and leg long, then bring elbow and knee together under you"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "伸出去时手、背、腿一条线，跟地面平。",
+    "en": "Reaching out, hand, back and leg form one line, level with the floor."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "肘膝相碰时背可以拱一点，撑地的手和膝盖不动。",
+    "en": "As they meet, let your back round a little; the support hand and knee stay put."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "腿抬太高，腰往下塌",
+   "en": "Lifting the leg too high so your lower back sags."
+  },
+  {
+   "zh": "身子往撑地那边歪",
+   "en": "Leaning toward the support side."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "撑地的手腕不舒服就握拳撑",
+   "en": "If your support wrist is uncomfortable, press through a fist."
+  }
+ ],
+ "tags": {
+  "category": "stability",
+  "activeMuscles": [
+   "abs",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "lower-back",
+   "deltoids",
+   "obliques"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "quadruped",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "伸平手腿",
+   "en": "Reach long"
+  },
+  "peak": {
+   "zh": "肘碰膝",
+   "en": "Elbow to knee"
+  },
+  "end": {
+   "zh": "再伸平",
+   "en": "Reach out"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 0.8
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：w-bird-dog-gc1 跪撑，伸平→停→肘膝相碰→伸平→回（b8 spec）；真实一侧做完再换 → each-side-separately",
+    "rep_hold 1.5+0.8+1.5=3.8 s；每侧 3×8，休息 45 s；跪撑原地换手脚，不写 sideSwitchSeconds"
+   ],
+   "flags": [
+    "动画先做右臂+左腿，startingSide 写 right 指先伸的手臂",
+    "catalog/ai-tags/actions/h-bird-dog-crunch.json 已建，difficulty 2 同步"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.8,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "腿抬到跟背一样高就够",
+    "en": "Leg only as high as your back",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "撑地的手和膝盖不动",
+    "en": "Support hand and knee stay planted",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边"
+  }
+ }
+}

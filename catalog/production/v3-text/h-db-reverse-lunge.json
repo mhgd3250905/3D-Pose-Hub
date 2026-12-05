@@ -1,0 +1,201 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-reverse-lunge",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-reverse-lunge.js",
+  "catalog/production/fitness-b10-anti/README.md"
+ ],
+ "name": {
+  "zh": "哑铃后撤步弓步蹲",
+  "en": "Dumbbell Reverse Lunge"
+ },
+ "purpose": {
+  "zh": "拎着哑铃往后撤一步蹲下，练大腿前面和屁股，膝盖压力比往前迈小",
+  "en": "Hold dumbbells and step back into a lunge to build your thighs and butt, easier on the knees than stepping forward."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "一只脚往后撤一大步，两腿弯下去，后膝快碰地",
+    "en": "Step one foot far back and sink until the back knee nearly touches"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "哑铃垂在身体两边，上身挺直，别往前趴。",
+    "en": "Dumbbells hang at your sides, chest tall, don't fold forward."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "前脚整个踩实，用前腿把自己蹬起来、后脚收回来。",
+    "en": "Keep the whole front foot planted and drive through it to stand and bring the back foot in."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "左右脚各撤一次，算 1 次。",
+    "en": "Stepping back once with each foot counts as one rep."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "蹲太猛，后膝磕到地上",
+   "en": "Dropping so hard the back knee bangs the floor."
+  },
+  {
+   "zh": "前膝往里倒",
+   "en": "Front knee caving in."
+  },
+  {
+   "zh": "上身往前趴，哑铃前后甩",
+   "en": "Leaning forward and swinging the dumbbells."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "站不稳就先不拿哑铃，扶着椅背做",
+   "en": "If you're wobbly, skip the dumbbells and hold a chair back."
+  },
+  {
+   "zh": "前膝疼就撤短一点、蹲浅一点",
+   "en": "If your front knee hurts, take a shorter step and go less deep."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "hamstrings",
+   "adductors",
+   "forearms"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "往后撤",
+   "en": "Step back"
+  },
+  "peak": {
+   "zh": "蹲低",
+   "en": "Sink"
+  },
+  "end": {
+   "zh": "蹬起收脚",
+   "en": "Drive up"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.8
+   },
+   {
+    "id": "back",
+    "seconds": 1.6
+   },
+   {
+    "id": "rest",
+    "seconds": 0.4
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1：按 STYLE r3/§9 重写 b10-anti 草稿（原稿 rep_updown 4.0+4.0 照动画，实为左右交替）",
+    "左右轮流 → rep_alternate，一侧 1.8+1.6+0.4=3.8 s，一左一右算 1 次（repSeconds 7.6）；每侧 3×8，休息 60 s；动画先撤右脚 → startingSide right（指先后撤的脚）",
+    "中文名「双手哑铃后撤步弓步蹲」去「双手」改「哑铃后撤步弓步蹲」"
+   ],
+   "flags": [
+    "startingSide right 指先往后撤的右脚（练的是前面的左腿），App 若按「练哪条腿」理解需反过来"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 7.6,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "前脚整个踩实，用前腿把自己蹬起来",
+    "en": "Whole front foot planted, drive up through that leg",
+    "from": [
+     "cue3"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "上身挺直，哑铃别前后甩",
+    "en": "Chest tall, don't swing the dumbbells",
+    "from": [
+     "cue2",
+     "commonErrors[2]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

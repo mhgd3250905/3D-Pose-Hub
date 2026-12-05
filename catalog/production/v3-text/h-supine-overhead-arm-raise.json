@@ -1,0 +1,181 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-supine-overhead-arm-raise",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-supine-overhead-arm-raise.js",
+  "catalog/production/fitness-b16/README.md"
+ ],
+ "name": {
+  "zh": "仰卧直臂上举过头",
+  "en": "Supine Overhead Arm Raise"
+ },
+ "purpose": {
+  "zh": "躺着把胳膊举过头顶，让肩膀往上举得更开、更顺",
+  "en": "Raise your arms overhead while lying down to open up your shoulders for reaching up."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "肋骨贴住垫子，两臂伸直举过头",
+    "en": "Ribs stay down, straight arms reach overhead"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "起手时手心朝下贴垫，举到胸口上方时转成掌心相对。",
+    "en": "Start palms down on the mat; by the time your arms pass over your chest, palms face each other."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "举到头后面能到哪儿到哪儿，手悬在垫子上方就够，不用硬贴地。",
+    "en": "Go as far behind your head as feels easy; hands hovering above the mat is plenty."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "手往头后够的时候腰拱起来、肋骨往上翻",
+   "en": "Arching your lower back and flaring your ribs as your hands go overhead."
+  },
+  {
+   "zh": "弯手肘把手凑到垫子上",
+   "en": "Bending your elbows to get your hands down to the mat."
+  },
+  {
+   "zh": "肩膀耸到耳朵边",
+   "en": "Shrugging your shoulders up to your ears."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "肩膀前面夹着疼，就只举到脸正上方",
+   "en": "If the front of your shoulder pinches, stop with your arms above your face."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "lats",
+   "upper-back",
+   "core"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 10,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "举过头",
+   "en": "Reach overhead"
+  },
+  "peak": {
+   "zh": "停在头后",
+   "en": "Hold behind head"
+  },
+  "end": {
+   "zh": "放回体侧",
+   "en": "Arms to sides"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：仰卧屈膝，双直臂从体侧经胸前举到头后悬停再原路放回（b16 spec），掌心起手朝下、过胸转相对",
+    "真实做法是肩膀上举活动、计次；顶点停约 1 s → rep_hold，1.5+1.0+1.5=4.0 s；活动类 2×10，休息 30 s"
+   ],
+   "flags": [
+    "归类 mobility（肩上举活动），若要算力量训练改 strength"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "腰别拱，肋骨贴着垫子",
+    "en": "Ribs down, no arching",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "胳膊伸直，手别硬够地",
+    "en": "Arms straight, hands just hover",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

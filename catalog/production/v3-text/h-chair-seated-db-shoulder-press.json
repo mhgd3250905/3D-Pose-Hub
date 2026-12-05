@@ -1,0 +1,179 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-chair-seated-db-shoulder-press",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-chair-seated-db-shoulder-press.js",
+  "catalog/production/fitness-b10-anti/README.md"
+ ],
+ "name": {
+  "zh": "坐椅哑铃推举",
+  "en": "Chair-Seated Dumbbell Shoulder Press"
+ },
+ "purpose": {
+  "zh": "坐着把哑铃往头顶推，练肩膀和大臂后面",
+  "en": "Press dumbbells overhead from a chair to build your shoulders and the backs of your arms."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "哑铃从耳朵旁边往上推，推到胳膊伸直",
+    "en": "Press from beside your ears until your arms are straight"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "坐直，两脚踩平，背别离开椅背太远。",
+    "en": "Sit tall with feet flat and your back close to the backrest."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "手肘在手腕正下方，往下放到哑铃和耳朵一样高。",
+    "en": "Elbows stay under your wrists; lower until the dumbbells are level with your ears."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "往上推时挺肚子、腰往后仰",
+   "en": "Pushing your belly out and leaning back as you press."
+  },
+  {
+   "zh": "手肘往两边张得太开，手腕往后折",
+   "en": "Flaring the elbows wide and bending the wrists back."
+  },
+  {
+   "zh": "耸着肩往上推",
+   "en": "Shrugging as you press."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "举过头时肩膀夹着疼，就只推到额头高度",
+   "en": "If your shoulders pinch overhead, press only to forehead height."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "deltoids",
+   "triceps"
+  ],
+  "synergistMuscles": [
+   "upper-back",
+   "core"
+  ],
+  "equipment": [
+   "dumbbell",
+   "chair"
+  ],
+  "position": "seated",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "往上推",
+   "en": "Press up"
+  },
+  "peak": {
+   "zh": "伸直",
+   "en": "Arms straight"
+  },
+  "end": {
+   "zh": "放到耳边",
+   "en": "To ear height"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 2.0
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1：按 STYLE r3/§9 重写 b10-anti 草稿（原稿书面腔、节奏 2.4+3.6 照动画）",
+    "真实节奏 1.5+0.5+2.0=4.0 s，rep_updown；3×10，休息 60 s",
+    "中文名「椅坐双哑铃推举」→「坐椅哑铃推举」，与 Hark 坐椅系列命名一致"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "肚子别挺，腰别往后仰",
+    "en": "Belly in, no leaning back",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "手肘在手腕正下方",
+    "en": "Elbows right under your wrists",
+    "from": [
+     "cue3"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

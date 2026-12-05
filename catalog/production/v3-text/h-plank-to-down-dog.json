@@ -1,0 +1,179 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-plank-to-down-dog",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-plank-to-down-dog.js",
+  "catalog/production/fitness-b1/README.md"
+ ],
+ "name": {
+  "zh": "平板到下犬往返",
+  "en": "Plank to Down Dog"
+ },
+ "purpose": {
+  "zh": "在平板和下犬之间来回推，活动肩膀、拉开大腿后侧",
+  "en": "Moving between plank and down dog opens your shoulders and stretches the backs of your legs."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手推地，屁股往后上方送成倒 V",
+    "en": "Push the floor away and send your hips up and back into a V"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "手和脚尖都不挪，只有屁股上下走。",
+    "en": "Hands and toes stay put; only your hips travel."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "倒 V 时手臂和背一条线，脚跟往地上沉。",
+    "en": "In the V, arms and back make one line and your heels sink toward the floor."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "背弓起来，屁股没往后送",
+   "en": "Rounding your back instead of sending your hips back."
+  },
+  {
+   "zh": "回平板时腰往下塌",
+   "en": "Lower back sagging when you return to plank."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "大腿后侧太紧就把膝盖微弯，先把背拉长",
+   "en": "If your hamstrings are tight, bend your knees a little and keep your back long."
+  },
+  {
+   "zh": "手腕撑久了酸就跪下歇一会儿再做",
+   "en": "If your wrists get achy, drop to your knees and rest before the next rep."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "deltoids",
+   "hamstrings"
+  ],
+  "synergistMuscles": [
+   "core",
+   "calves",
+   "triceps"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "plank",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 8,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "屁股往上送",
+   "en": "Hips up"
+  },
+  "peak": {
+   "zh": "脚跟往下沉",
+   "en": "Heels down"
+  },
+  "end": {
+   "zh": "回到平板",
+   "en": "Back to plank"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：b1 spec 平板→倒 V 停 1 s→平板；rep_hold 1.5+1.0+1.5=4.0 s；活动类 2×8，休息 30 s"
+   ],
+   "flags": [
+    "catalog/ai-tags/actions/h-plank-to-down-dog.json 已建，difficulty 2 同步"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "手和脚尖原地不挪",
+    "en": "Hands and toes stay put",
+    "from": [
+     "cue2"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "平板时腰别往下塌",
+    "en": "In the plank, keep your hips level",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

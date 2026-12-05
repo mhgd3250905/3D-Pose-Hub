@@ -1,0 +1,194 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-skandasana-hold",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-skandasana-hold.js",
+  "drill-anim/specs/adductors-A-lfx1.js",
+  "catalog/production/fitness-b10/README.md"
+ ],
+ "name": {
+  "zh": "侧弓步深蹲停留",
+  "en": "Skandasana Side Lunge Hold"
+ },
+ "purpose": {
+  "zh": "在侧弓步最低处停住，把大腿内侧拉开，顺便练大腿和屁股的力量",
+  "en": "Holding the bottom of a side lunge opens the inner thigh and builds leg and butt strength."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "坐到一侧脚上，另一条腿伸直、脚尖朝天",
+    "en": "Sit over one foot, other leg straight, toes up"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "蹲的那只脚后跟踩实，膝盖对着脚尖。",
+    "en": "Keep the bent leg's heel flat and its knee over your toes."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "两手往前伸，上身微微往前，帮你找平衡。",
+    "en": "Reach both arms forward and lean your chest slightly forward for balance."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "蹲的那只脚后跟抬起来，重心跑到脚尖",
+   "en": "The bent leg's heel lifts and your weight rolls onto the toes."
+  },
+  {
+   "zh": "伸直那条腿的膝盖弯了",
+   "en": "The straight leg's knee bends."
+  },
+  {
+   "zh": "背弓成一团，头往下掉",
+   "en": "Rounding your back and dropping your head."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "大腿内侧扯得发疼就别蹲那么低",
+   "en": "If the inner thigh pulls painfully, don't sit as low."
+  },
+  {
+   "zh": "蹲着那侧膝盖疼就站高一点，或者扶着椅背做",
+   "en": "If the bent knee hurts, stay higher or hold a chair back."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "adductors",
+   "quadriceps",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "hamstrings",
+   "core"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 3
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "time",
+  "sets": 2,
+  "seconds": 20,
+  "restSeconds": 15
+ },
+ "phases": {
+  "start": {
+   "zh": "坐到一侧",
+   "en": "Sit to one side"
+  },
+  "peak": {
+   "zh": "停在最低",
+   "en": "Hold low"
+  },
+  "end": {
+   "zh": "站起来",
+   "en": "Stand up"
+  }
+ },
+ "training": {
+  "kind": "hold",
+  "leadSeconds": 1,
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：姿态同 adductors-A-lfx1（哥萨克蹲），区别是到底停住（b10 spec）",
+    "名字是「停留」、真实练法是静止保持 → 计时 hold，每侧 2×20 s，休息 15 s；动画两侧各停 2.6 s 只是演示",
+    "startingSide right 指先蹲的那侧（动画先右侧下蹲）；站着换边，不写 sideSwitchSeconds"
+   ],
+   "flags": [
+    "真实练法也有左右来回、每侧停几秒的做法；本稿按每侧连续停 20 s 计时，若想按次数（每侧停 3–5 s 算 1 次）需开哥定",
+    "动画双臂前平举，未做瑜伽常见的胸前合掌（README 已注明）"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "hold",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "set": [
+   {
+    "at": 0,
+    "key": "p.go"
+   },
+   {
+    "at": 4,
+    "role": "posture",
+    "zh": "蹲的那只脚后跟踩实，重心别跑到脚尖",
+    "en": "Bent-leg heel flat, weight off your toes",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "at": 12,
+    "role": "halfway",
+    "zh": "伸直那条腿别弯，脚尖朝天",
+    "en": "Straight leg stays straight, toes up",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "at": 17,
+    "key": "n.3"
+   },
+   {
+    "at": 18,
+    "key": "n.2"
+   },
+   {
+    "at": 19,
+    "key": "n.1"
+   }
+  ],
+  "afterSet": {
+   "moreSetsSameSide": [
+    "p.rest",
+    "sec.15"
+   ],
+   "sideDone": [
+    "p.release",
+    "p.switch_left"
+   ],
+   "allDone": [
+    "p.release",
+    "p.nice"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边；站着换边，不设准备时间"
+  }
+ }
+}

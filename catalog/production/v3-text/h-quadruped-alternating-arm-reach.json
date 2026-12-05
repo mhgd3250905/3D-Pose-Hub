@@ -1,0 +1,197 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-quadruped-alternating-arm-reach",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-quadruped-alternating-arm-reach.js",
+  "catalog/production/fitness-b17/README.md"
+ ],
+ "name": {
+  "zh": "四点支撑交替前伸臂",
+  "en": "Quadruped Alternating Arm Reach"
+ },
+ "purpose": {
+  "zh": "跪撑着轮流把手往前伸，练一只手离地时身子不晃，是鸟狗式的简单版",
+  "en": "Reach one arm forward at a time from hands and knees; trains you to stay still on three points, an easier step before the bird dog."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "一只手往正前方伸平，背像桌面一样不歪",
+    "en": "Reach one arm forward, your back stays flat like a tabletop"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "手在肩膀正下方，膝盖在胯正下方，两条腿一直跪着不动。",
+    "en": "Hands under your shoulders, knees under your hips; both knees stay down."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "伸出去的手和背一样高，拇指朝上。",
+    "en": "The reaching arm lines up with your back, thumb up."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "左手一次、右手一次，合起来算 1 次。",
+    "en": "Left arm then right arm counts as one rep."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "抬手时身子往撑地那边歪、肩膀往下掉",
+   "en": "Shifting toward the support hand and letting that shoulder sag."
+  },
+  {
+   "zh": "腰往下塌，或者把头抬起来看前面",
+   "en": "Letting your lower back sag or lifting your head to look forward."
+  },
+  {
+   "zh": "手举得比背还高，耸着肩",
+   "en": "Raising the arm higher than your back and shrugging."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "撑地的手腕疼，就握拳撑或者垫块毛巾",
+   "en": "If your support wrist hurts, rest on your fist or put a folded towel under your hand."
+  },
+  {
+   "zh": "膝盖硌得疼就在膝盖下多垫一层",
+   "en": "If your knees ache on the floor, add more padding under them."
+  }
+ ],
+ "tags": {
+  "category": "stability",
+  "activeMuscles": [
+   "core",
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "upper-back"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "quadruped",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "伸手",
+   "en": "Reach"
+  },
+  "peak": {
+   "zh": "伸平停住",
+   "en": "Hold level"
+  },
+  "end": {
+   "zh": "手放回",
+   "en": "Hand down"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 1.2
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：四点跪撑，双膝始终着地，一只手前伸到与背齐平、拇指朝上，停后放回再换另一只（b17 spec，鸟狗式去掉伸腿）",
+    "左右轮流 → rep_alternate，一侧 1.2+1.2+1.0=3.4 s，一左一右算 1 次（repSeconds 6.8）；每侧 3×8，休息 30 s；动画先伸左手 → startingSide left（共用词无「先做左边」，before 留空）"
+   ],
+   "flags": [
+    "归类 stability（与 rotator-cuff-A 触肩同类），若统一按 strength 归改 category"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.8,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "背像桌面一样平，身子别往撑地那边歪",
+    "en": "Back flat like a tabletop, no leaning toward the support hand",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "手和背一样高就行，肩膀别耸",
+    "en": "Arm level with your back, shoulders down",
+    "from": [
+     "cue3",
+     "commonErrors[2]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

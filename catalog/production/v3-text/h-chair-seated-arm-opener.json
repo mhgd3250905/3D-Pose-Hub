@@ -1,0 +1,180 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-chair-seated-arm-opener",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-chair-seated-arm-opener.js",
+  "catalog/production/fitness-b14/README.md"
+ ],
+ "name": {
+  "zh": "坐椅双臂开合",
+  "en": "Seated Chair Arm Opener"
+ },
+ "purpose": {
+  "zh": "坐着把双臂从前面打开成一字，让胸口和上背活动开，久坐后做正合适",
+  "en": "Seated, open your arms from front to a T to loosen your chest and upper back, ideal after long sitting."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "坐直，双臂从前面往两边打开成一字",
+    "en": "Sit tall, open straight arms from front to a T"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "坐在椅子前半段，两脚踩实，背离开椅背。",
+    "en": "Sit on the front half of the chair, feet flat, back off the backrest."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "打开时肩胛骨往中间夹，手掌转向前。",
+    "en": "As you open, pinch your shoulder blades together and turn your palms forward."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "耸肩，肩膀贴到耳朵",
+   "en": "Shrugging the shoulders up to the ears."
+  },
+  {
+   "zh": "开手时上身往后仰、肚子往前顶",
+   "en": "Leaning back and pushing the belly out as the arms open."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "肩膀前面夹着疼，就打开得小一点",
+   "en": "If the front of the shoulder pinches, open the arms less."
+  },
+  {
+   "zh": "用带轮子的转椅容易滑，换成固定的椅子",
+   "en": "Rolling office chairs slide; use a chair without wheels."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "upper-back",
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "scapular"
+  ],
+  "equipment": [
+   "chair"
+  ],
+  "position": "seated",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 12,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "打开",
+   "en": "Open"
+  },
+  "peak": {
+   "zh": "夹背",
+   "en": "Squeeze back"
+  },
+  "end": {
+   "zh": "合到前面",
+   "en": "Arms forward"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 0.8
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   },
+   {
+    "id": "rest",
+    "seconds": 0.2
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：坐姿底座 o-seated-sidebend-r3 + 双臂前平举↔一字（b14 spec）",
+    "顶点停 0.8 s → rep_hold，1.0+0.8+1.0+0.2=3.0 s；活动类 2×12，休息 30 s"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "肩膀离耳朵远一点",
+    "en": "Shoulders away from ears",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "身子别往后仰",
+    "en": "Don't lean back",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 11,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

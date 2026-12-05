@@ -1,0 +1,181 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-prone-y-raise",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-prone-y-raise.js",
+  "catalog/production/fitness-b11-anti/README.md"
+ ],
+ "name": {
+  "zh": "俯卧 Y 字举臂",
+  "en": "Prone Y Arm Lift"
+ },
+ "purpose": {
+  "zh": "趴着把胳膊斜着往上举成 Y 字，练上背和肩膀后面，帮你把肩膀往后打开",
+  "en": "Lift your arms into a Y while lying face down to work your upper back and the backs of your shoulders."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "肩膀往后往下放，再把伸直的胳膊抬离垫子",
+    "en": "Shoulders back and down, then lift your straight arms off the mat"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "两臂往头前斜着伸成 Y 字，拇指朝天花板。",
+    "en": "Arms reach forward on a slant into a Y, thumbs pointing to the ceiling."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "额头和胸口轻轻贴着垫子，只是胳膊离地。",
+    "en": "Forehead and chest stay lightly on the mat; only the arms come up."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "跟着抬头、挺腰往上借力",
+   "en": "Lifting your head and arching your back to help."
+  },
+  {
+   "zh": "耸肩，肩膀往耳朵上跑",
+   "en": "Shrugging your shoulders up toward your ears."
+  },
+  {
+   "zh": "胳膊弯着抬",
+   "en": "Lifting with bent arms."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "肩膀前面夹着疼，就把胳膊往两边打开一点，抬低一点",
+   "en": "If the front of your shoulder pinches, open your arms a little wider and lift lower."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "upper-back",
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "lower-back"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "prone",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 12,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "抬手臂",
+   "en": "Lift arms"
+  },
+  "peak": {
+   "zh": "离地停住",
+   "en": "Hold up"
+  },
+  "end": {
+   "zh": "放回垫子",
+   "en": "Down to mat"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1：按 STYLE r3/§9 重写 b11-anti 草稿（原稿书面腔、节奏 2.6+3.9 照动画）",
+    "顶点停约 1 s → rep_hold，1.5+1.0+1.5=4.0 s；3×12，休息 45 s",
+    "英文名「Prone Y Raise」与 t-prone-y-raise 重名 → 改「Prone Y Arm Lift」"
+   ],
+   "flags": [
+    "与已有 t-prone-y-raise「俯卧 Y 字抬臂」是同一个动作，中文名只差一字，是否两条都留或合并请开哥定"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "额头贴垫，头别跟着抬",
+    "en": "Forehead on the mat, head stays down",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "肩膀离耳朵远点，拇指朝天",
+    "en": "Shoulders away from ears, thumbs up",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 11,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}
