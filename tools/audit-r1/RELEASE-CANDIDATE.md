@@ -1,6 +1,18 @@
 # 全库审核 r1 · 发布候选（r2-v45 候选，未发布）
 
-## 第 5 版候选（用户视角审阅修复 user-fix-r1，2026-12-05 23:30，mhgd 定夺）——当前有效
+## 第 6 版候选（冻结）（h-breaking-six-step-slow 一下 12 s → 10 s，2026-12-05 23:00 后）——当前有效
+
+分支 `qua/user-fix-r1`，数据提交 57011e90（在第 5 版 6a49d197 之上只改一处）。只在沙盒做：没有上传 R2、没有切指针、没有合 main、没有发飞书、没有重渲画面。
+
+- 改动：h-breaking-six-step-slow 每次用时 12 s → **10 s**，跟演示循环 10 s 对齐（约 1.67 s 一步）。training.phases（v3-text / 包内 training、poseHubText.training、rhythm.execution）go 5.6 → 4.6、back 5.6 → 4.6、rest 0.8 不变；voiceGuide.repSeconds 12.0 → 10.0。剂量 2×4 休 30 不变；doseRange `{sets:[2,2], reps:[2,6], restSeconds:[30,30]}` 只看次数，不变。其他动作一律不动。脚本 `tools/audit-r1/user-fix-r1/apply_r6.py`。
+- 语音：对照第 5 版包只有 g.rem.0 zh/en 两句节拍变（时间窗 11.28/11.21 → 9.28/9.21 s），Edge TTS 重录（zh Xiaoxiao / en Jenny，同一管线）2 句，HipLab 审计 **2/2 pass**（2.949 s / 2.554 s）；文本没变，出的音频与第 5 版逐字节一致，所以包里语音文件不变。明细 `tools/audit-r1/user-fix-r1/voice.md` 末尾，音频 `/workspace/work/user-fix-r1-voice/h-breaking-six-step-slow/`（第 5 版那两句备份在 `/workspace/work/user-fix-r1-voice.prev-v5/`）。
+- 候选包 `/workspace/work/pack-r1-audit-rc/`（第 5 版移到 `/workspace/work/pack-r1-audit-rc.prev-6a49d197/`，包名仍占位 r2-v45）：**1,630 个文件、48,448,582 字节**；`SHA256SUMS` 其 SHA-256 **`053d9d373160bcb6edb66a9e189174f88f5de2fd732ec41e39a77a7752587aa2`**，`sha256sum -c` 通过。catalog.json 10,487,527 字节 `76c7d1cdb002e9e430696ef008196ce8a4e23d58023804cd70615c8a2e5d87e9`；语义目录 674,154 字节 `35abd66975f0a3a014e5381bb04a80f0b4ca0aff9f23ca02d992d0670833fc74`。
+- 与第 5 版比：文件集合相同；变的只有 catalog.json、catalog/catalog.json（只 source.commit）、三个 channels/*.candidate.json（catalog_sha256）、plan.json（3 个 sha）、report.json。catalog.json 逐字段只差 h-breaking-six-step-slow 的上述秒数 / repSeconds 与随文本变的 sha（aiTags.source.textSha256Lf、rhythm.executionSource.sha256、trainingSemantics.evidence 的 v3-text 与 ai-tags 两项），外加 semanticCatalog.sha256、sourceCommit；其他 498 条无差异。
+- 重跑：`python3 tools/audit-r1/build_rc.py --out /workspace/work/pack-r1-audit-rc --source-commit 57011e90 --published-at 2026-12-05T23:30:00+08:00`，其余命令同第 3 版。
+
+校验（本版，全过）：text.py 498 条 0 失败 0 警告、`--tempo` 0；validate.py --strict OK（499/499）；check_rc.py --pack 499 项 0 错 0 警告（doseRange 查 498 条，只 breaking-airflare 未声明）；test_catalog_pointer 7/7；SDK Dart 预检（SDK main 5685891 / sdk 1.0.3）dev/beta/stable 三通道 r2-v44 → r2-v45 updated，catalog/语义 SHA 一致，499 项解析、498 AI、498 voiceGuide、4,034 句全部解析。
+
+## 第 5 版候选（用户视角审阅修复 user-fix-r1，2026-12-05 23:30，mhgd 定夺）（已被第 6 版取代）
 
 分支 `qua/user-fix-r1`（基于 45c76028，合入 qua/user-review-r1 @9b96d2e0 + hark/user-review-r1 @23495808），数据提交 b221d1e3。只在沙盒做：没有上传 R2、没有切指针、没有合 main、没有发飞书。画面文件不变。改动明细、没采纳的条目见 `tools/audit-r1/user-fix-r1/README.md`，逐条记录 `changes.json`，语音 `voice.md`。
 
