@@ -1094,3 +1094,516 @@ g.rem.1｜zh：时间点变（原 {'afterRep': 5, 'repSeconds': 4.5}）；en：�
 ---|---|---|---|---|---
 g.rem.0｜en：文本变（原「Keep your neck long」）、已发布包无此句音频｜—（未变）｜Shoulders down, away from your ears（2.02 s）｜第2下后，一下 3.5s（减报数 n.3） 窗 en 2.74s｜en pass
 
+## 追加：Hark 线 fitness-meta-r1 新条目 50 条（首次生成）
+
+Hark 线 meta-r1 新增条目里本沙盒原本没有任何语音的 50 条（渲染中 43 + 已出片 7），即上一版候选 `pending-missing-voice.json` 的 398 句。文本取 `release/fitness-r1-audit` 当前 v3-text；voiceGuide 从当前文本重建（编号同出包管线）；phaseCues none / 计时条目的相位词不生成。管线、参数、审计与上面 117 条完全相同（`gen.py` 的 `run_id` → `voice_fill_r2_v42.checked_clip`，zh-CN-XiaoxiaoNeural +6%、en-US-JennyNeural +4%、-16 LUFS，一次一个经 /workspace/bin/heavy）。计划 `plan-hark50.json`，脚本 `gen_hark50.py` / `report_hark50.py`，音频与明细同目录 `<id>/<lang>/<clip>.m4a`、`<id>/result.json`。
+
+- 条目：50；已处理 50
+- 生成句子：398（zh 199 / en 199），pass 398，fail 0
+- 换句末标点重试的：0 句
+
+### 审计不过（未改文本）
+
+无
+
+### 逐条（Hark 线 50）
+
+#### h-bear-foot-lift
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 6.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜熊式交替抬脚（1.39 s）｜Bear Hold Alternating Foot Lift（1.79 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜膝盖离地一拳，屁股不动，轮流抬起一只脚（3.65 s）｜Knees hover, hips still, lift one foot at a time（3.02 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜膝盖悬在离地一拳高，别贴着垫子歇（2.97 s）｜Knees hover a fist off the mat（1.62 s）｜第1下后，一下 6.0s（减报数 n.2） 窗 zh 5.28s/en 5.21s｜zh pass；en pass
+g.rem.1｜抬脚时屁股别歪，像背上放了杯水（2.95 s）｜Hips level, like a cup of water on your back（2.48 s）｜第4下后，一下 6.0s（减报数 n.5） 窗 zh 5.28s/en 5.12s｜zh pass；en pass
+
+#### h-bear-rock-back
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 4.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜熊式悬膝前后摇（1.58 s）｜Bear Hover Rock Back（1.23 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜膝盖悬空，屁股往脚后跟方向坐（2.86 s）｜Knees hover, sit your butt back toward your heels（2.55 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜膝盖高度不变，只动身子（2.23 s）｜Knee height stays the same（1.46 s）｜第2下后，一下 4.0s（减报数 n.3） 窗 zh 3.24s/en 3.24s｜zh pass；en pass
+g.rem.1｜往后坐时背是平的（1.60 s）｜Back stays flat going back（1.67 s）｜第6下后，一下 4.0s（减报数 n.7） 窗 zh 3.24s/en 3.07s｜zh pass；en pass
+
+#### h-bear-shoulder-tap
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 6.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜熊式支撑交替触肩（1.90 s）｜Bear Plank Shoulder Tap（1.30 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜膝盖悬空，一只手抬起去摸另一边肩膀（3.41 s）｜Knees hovering, lift one hand to tap the opposite shoulder（3.02 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜膝盖一直悬着，离地一点点（2.42 s）｜Knees hover just off the floor（1.60 s）｜第2下后，一下 6.0s（减报数 n.3） 窗 zh 5.24s/en 5.24s｜zh pass；en pass
+g.rem.1｜背像桌面一样平，屁股别晃（2.44 s）｜Back flat like a table, hips still（2.11 s）｜第5下后，一下 6.0s（减报数 n.6） 窗 zh 5.28s/en 5.07s｜zh pass；en pass
+
+#### h-bear-to-pike
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 4.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜熊式到折刀往返（1.53 s）｜Bear to Pike（0.88 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜手推地，屁股往天花板顶，腿伸直成倒 V（3.83 s）｜Push the floor away, hips to the ceiling, legs straight（3.13 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜胳膊伸直，头在两臂中间（2.23 s）｜Arms straight, head between them（1.76 s）｜第2下后，一下 4.0s（减报数 n.3） 窗 zh 3.24s/en 3.24s｜zh pass；en pass
+g.rem.1｜膝盖轻轻落，别砸垫子（2.14 s）｜Set your knees down softly, no banging（2.18 s）｜第5下后，一下 4.0s（减报数 n.6） 窗 zh 3.28s/en 3.07s｜zh pass；en pass
+
+#### h-bird-dog-crunch
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 3.8 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜鸟狗收膝碰肘（1.37 s）｜Bird Dog Crunch（1.09 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜伸平手和腿，再收到肚子下面肘碰膝（3.30 s）｜Reach arm and leg long, then bring elbow and knee together under you（3.65 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜腿抬到跟背一样高就够（1.81 s）｜Leg only as high as your back（1.56 s）｜第2下后，一下 3.8s（减报数 n.3） 窗 zh 3.04s/en 3.04s｜zh pass；en pass
+g.rem.1｜撑地的手和膝盖不动（1.74 s）｜Support hand and knee stay planted（1.81 s）｜第5下后，一下 3.8s（减报数 n.6） 窗 zh 3.08s/en 2.87s｜zh pass；en pass
+
+#### h-chair-seated-arm-opener
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 3.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜坐椅双臂开合（1.35 s）｜Seated Chair Arm Opener（1.35 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜坐直，双臂从前面往两边打开成一字（3.32 s）｜Sit tall, open straight arms from front to a T（2.81 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜肩膀离耳朵远一点（1.53 s）｜Shoulders low, neck long（1.76 s）｜第2下后，一下 3.0s（减报数 n.3） 窗 zh 2.24s/en 2.24s｜zh pass；en pass
+g.rem.1｜身子别往后仰（1.28 s）｜Don't lean back（0.91 s）｜第6下后，一下 3.0s（减报数 n.7） 窗 zh 2.24s/en 2.07s｜zh pass；en pass
+
+#### h-chair-seated-db-concentration-curl
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 3.5 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜坐椅哑铃集中弯举（1.65 s）｜Chair-Seated Dumbbell Concentration Curl（2.11 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜大臂靠住大腿内侧，只让小臂往上弯（3.39 s）｜Brace your upper arm on your inner thigh, only the forearm curls（3.34 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜大臂一直贴着大腿（1.65 s）｜Upper arm stays on your thigh（1.53 s）｜第2下后，一下 3.5s（减报数 n.3） 窗 zh 2.74s/en 2.74s｜zh pass；en pass
+g.rem.1｜上身别往后仰，别甩（2.11 s）｜No rocking back, no swinging（1.83 s）｜第5下后，一下 3.5s（减报数 n.6） 窗 zh 2.78s/en 2.57s｜zh pass；en pass
+
+#### h-chair-seated-db-lateral-raise
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 4.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜坐椅哑铃侧平举（1.46 s）｜Chair-Seated Dumbbell Lateral Raise（1.83 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜手肘微弯别动，两臂往两边举到肩膀高（3.67 s）｜Elbows softly bent and fixed, raise out to shoulder height（3.09 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜肩膀别耸，身子别晃（1.97 s）｜No shrugging, no rocking（1.67 s）｜第2下后，一下 4.0s（减报数 n.3） 窗 zh 3.24s/en 3.24s｜zh pass；en pass
+g.rem.1｜举到肩膀高就够，别再高（2.23 s）｜Shoulder height is the limit（1.39 s）｜第6下后，一下 4.0s（减报数 n.7） 窗 zh 3.24s/en 3.07s｜zh pass；en pass
+
+#### h-chair-seated-db-shoulder-press
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 4.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜坐椅哑铃推举（1.28 s）｜Chair-Seated Dumbbell Shoulder Press（1.81 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜哑铃从耳朵旁边往上推，推到胳膊伸直（3.48 s）｜Press from beside your ears until your arms are straight（2.58 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜肚子别挺，腰别往后仰（2.04 s）｜Belly in, no leaning back（1.65 s）｜第2下后，一下 4.0s（减报数 n.3） 窗 zh 3.24s/en 3.24s｜zh pass；en pass
+g.rem.1｜手肘在手腕正下方（1.76 s）｜Elbows right under your wrists（1.65 s）｜第5下后，一下 4.0s（减报数 n.6） 窗 zh 3.28s/en 3.07s｜zh pass；en pass
+
+#### h-chair-seated-heel-dig
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 7.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜坐椅交替伸腿脚跟点地（2.02 s）｜Chair-Seated Alternating Heel Dig（1.81 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜腿伸直往前送，勾脚尖让脚跟轻轻点地（3.53 s）｜Straighten your leg forward, toes up, heel taps the floor（3.25 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜膝盖伸直了，脚尖勾起来，再让脚跟点地（3.48 s）｜Straighten the knee and pull your toes up before the heel taps（2.83 s）｜第2下后，一下 7.0s（减报数 n.3） 窗 zh 6.24s/en 6.24s｜zh pass；en pass
+g.rem.1｜背挺直坐在前半截，别往椅背上靠（2.95 s）｜Sit tall on the front of the seat, not against the backrest（3.13 s）｜第5下后，一下 7.0s（减报数 n.6） 窗 zh 6.28s/en 6.07s｜zh pass；en pass
+
+#### h-chair-seated-hinge-reach
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 3.4 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜坐椅前倾直臂前伸（1.67 s）｜Seated Chair Lean and Reach（1.56 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜背挺平，从胯那里往前倾，两手往前够（3.46 s）｜Back flat, tip forward from the hips, reach ahead（2.83 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜背挺平，别弓背（1.60 s）｜Back flat, not rounded（1.60 s）｜第2下后，一下 3.4s（减报数 n.3） 窗 zh 2.64s/en 2.64s｜zh pass；en pass
+g.rem.1｜头跟背一条线（1.21 s）｜Head in line with back（1.18 s）｜第6下后，一下 3.4s（减报数 n.7） 窗 zh 2.64s/en 2.47s｜zh pass；en pass
+
+#### h-chair-seated-hinge-reverse-fly
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 3.4 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜坐椅前倾直臂后展（1.65 s）｜Seated Chair Bent-Over Reverse Fly（1.86 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜背挺平往前倾，直臂往两边打开到肩高（3.60 s）｜Lean forward with a flat back, open straight arms to shoulder height（3.58 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜肩膀别耸，脖子放松（1.95 s）｜No shrug, neck relaxed（1.79 s）｜第2下后，一下 3.4s（减报数 n.3） 窗 zh 2.64s/en 2.64s｜zh pass；en pass
+g.rem.1｜背挺平，上身别抬高（2.04 s）｜Back flat, chest low（1.56 s）｜第6下后，一下 3.4s（减报数 n.7） 窗 zh 2.64s/en 2.47s｜zh pass；en pass
+
+#### h-chair-seated-overhead-reach
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 3.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜坐椅双臂上举（1.35 s）｜Seated Chair Overhead Reach（1.62 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜坐直，双臂伸直举过头，掌心相对（3.34 s）｜Sit tall, straight arms overhead, palms facing（2.95 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜身子别往后倒（1.25 s）｜Don't tip back（0.88 s）｜第2下后，一下 3.0s（减报数 n.3） 窗 zh 2.24s/en 2.24s｜zh pass；en pass
+g.rem.1｜手往上够，肩往下沉（2.04 s）｜Reach up, shoulders sink（1.60 s）｜第6下后，一下 3.0s（减报数 n.7） 窗 zh 2.24s/en 2.07s｜zh pass；en pass
+
+#### h-chair-seated-toe-raise
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 2.8 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜坐椅勾脚尖（1.11 s）｜Seated Chair Toe Raise（1.39 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜脚后跟踩住地，脚尖往上勾到最高（3.02 s）｜Heels on the floor, lift your toes as high as you can（2.97 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜脚后跟别离地（1.30 s）｜Heels stay grounded（1.09 s）｜第2下后，一下 2.8s（减报数 n.3） 窗 zh 2.04s/en 2.04s｜zh pass；en pass
+g.rem.1｜脚尖勾到最高（1.30 s）｜Toes lift high（1.00 s）｜第7下后，一下 2.8s（减报数 n.8） 窗 zh 2.10s/en 2.01s｜zh pass；en pass
+
+#### h-crab-toe-touch
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 6.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜蟹式抬腿手摸脚（1.60 s）｜Crab Toe Touch（1.11 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜一条腿往天花板踢，另一边的手去够它（3.11 s）｜Kick one leg up and reach the opposite hand to it（2.48 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜手摸脚时屁股别坐地上（2.23 s）｜Hips stay up as you reach（1.39 s）｜第2下后，一下 6.0s（减报数 n.3） 窗 zh 5.24s/en 5.24s｜zh pass；en pass
+g.rem.1｜踢的那条腿伸直往上（1.93 s）｜Kicking leg stays straight（1.42 s）｜第4下后，一下 6.0s（减报数 n.5） 窗 zh 5.28s/en 5.12s｜zh pass；en pass
+
+#### h-db-floor-skull-crusher
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 4.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜仰卧哑铃臂屈伸（1.49 s）｜Dumbbell Floor Skull Crusher（1.56 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜大臂竖着别动，只弯手肘把哑铃放到额头两边（4.18 s）｜Upper arms stay upright, only the elbows bend to lower beside your forehead（3.85 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜大臂竖着，别往头顶晃（2.07 s）｜Upper arms upright, no swinging（1.97 s）｜第2下后，一下 4.0s（减报数 n.3） 窗 zh 3.24s/en 3.24s｜zh pass；en pass
+g.rem.1｜手肘朝天花板，别往两边张（2.48 s）｜Elbows to the ceiling, not out wide（2.02 s）｜第5下后，一下 4.0s（减报数 n.6） 窗 zh 3.28s/en 3.07s｜zh pass；en pass
+
+#### h-db-glute-bridge
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 4.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜哑铃臀桥（1.04 s）｜Dumbbell Glute Bridge（1.18 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜脚后跟踩实，夹紧屁股把哑铃往上顶（3.51 s）｜Drive through your heels and squeeze your butt to push the dumbbell up（2.79 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜脚后跟踩实，脚尖别使劲（2.39 s）｜Heels planted, toes stay relaxed（2.09 s）｜第2下后，一下 4.0s（减报数 n.3） 窗 zh 3.24s/en 3.24s｜zh pass；en pass
+g.rem.1｜顶到一条线就够，腰别拱（2.14 s）｜Straight line is enough, no arching（2.11 s）｜第6下后，一下 4.0s（减报数 n.7） 窗 zh 3.24s/en 3.07s｜zh pass；en pass
+
+#### h-db-reverse-lunge
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 7.6 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜哑铃后撤步弓步蹲（1.67 s）｜Dumbbell Reverse Lunge（1.25 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜一只脚往后撤一大步，两腿弯下去，后膝快碰地（4.25 s）｜Step one foot far back and sink until the back knee nearly touches（3.46 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜前脚整个踩实，用前腿把自己蹬起来（3.11 s）｜Whole front foot planted, drive up through that leg（2.58 s）｜第2下后，一下 7.6s（减报数 n.3） 窗 zh 6.84s/en 6.84s｜zh pass；en pass
+g.rem.1｜上身挺直，哑铃别前后甩（2.44 s）｜Chest tall, don't swing the dumbbells（2.16 s）｜第5下后，一下 7.6s（减报数 n.6） 窗 zh 6.88s/en 6.67s｜zh pass；en pass
+
+#### h-db-single-leg-rdl
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 4.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜哑铃单腿罗马尼亚硬拉（2.11 s）｜Single-Leg Dumbbell RDL（1.70 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜屁股往后推，上身和后腿像跷跷板一起倒下（4.04 s）｜Push your hips back; chest and back leg tip together like a seesaw（3.65 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜胯骨朝地，身子别转开（2.11 s）｜Hip bones face the floor（1.44 s）｜第2下后，一下 4.0s（减报数 n.3） 窗 zh 3.24s/en 3.24s｜zh pass；en pass
+g.rem.1｜支撑腿膝盖微弯，背别驼（2.42 s）｜Soft support knee, flat back（1.90 s）｜第5下后，一下 4.0s（减报数 n.6） 窗 zh 3.28s/en 3.07s｜zh pass；en pass
+
+#### h-db-staggered-stance-rdl
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 4.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜错步哑铃罗马尼亚硬拉（2.07 s）｜Staggered-Stance Dumbbell RDL（1.83 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜重心压在前脚，屁股往后顶，哑铃贴着前腿滑下（4.30 s）｜Weight on the front foot, drive your hips back, dumbbells skim down the front leg（4.04 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜重心放在前脚上（1.49 s）｜Weight on the front foot（1.18 s）｜第2下后，一下 4.0s（减报数 n.3） 窗 zh 3.24s/en 3.24s｜zh pass；en pass
+g.rem.1｜背挺平，别驼背（1.60 s）｜Flat back, no rounding（1.60 s）｜第5下后，一下 4.0s（减报数 n.6） 窗 zh 3.28s/en 3.07s｜zh pass；en pass
+
+#### h-db-sumo-squat
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 3.8 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜哑铃相扑深蹲（1.28 s）｜Dumbbell Sumo Squat（1.21 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜脚站宽、脚尖朝外，膝盖顺着脚尖往下蹲（3.83 s）｜Wide stance, toes out, knees follow your toes as you squat（3.51 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜膝盖对着脚尖，别往里倒（2.18 s）｜Knees point over your toes（1.53 s）｜第2下后，一下 3.8s（减报数 n.3） 窗 zh 3.04s/en 3.04s｜zh pass；en pass
+g.rem.1｜胸口挺着，脚后跟踩实（2.21 s）｜Chest up, heels planted（1.62 s）｜第6下后，一下 3.8s（减报数 n.7） 窗 zh 3.04s/en 2.87s｜zh pass；en pass
+
+#### h-db-windmill
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 4.5 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜哑铃风车（1.00 s）｜Dumbbell Windmill（1.00 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜眼睛盯着哑铃，屁股往外推，上身侧着往下（3.76 s）｜Eyes on the dumbbell, push your hip out and fold sideways（2.90 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜举铃的手臂一直竖着朝天（2.28 s）｜Dumbbell arm points straight up（1.49 s）｜第2下后，一下 4.5s（减报数 n.3） 窗 zh 3.74s/en 3.74s｜zh pass；en pass
+g.rem.1｜侧着往下折，别往前弯腰（2.25 s）｜Fold to the side, not forward（1.76 s）｜第4下后，一下 4.5s（减报数 n.5） 窗 zh 3.78s/en 3.62s｜zh pass；en pass
+
+#### h-double-pigeon
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；计时 30 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜坐姿双鸽式（1.21 s）｜Double Pigeon（0.88 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜两条小腿上下叠齐，背挺直往前倾（3.20 s）｜Stack your shins and lean forward with a long back（2.62 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.set.1｜两条小腿上下叠齐，脚勾着（2.60 s）｜Shins stacked, both feet flexed（2.11 s）｜@4s→12s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.2｜背拉长往前倾，别弓着趴（2.25 s）｜Long back as you lean, no rounding（2.04 s）｜@12s→20s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.3｜上面膝盖翘就让它翘，别硬压（2.76 s）｜Let the top knee sit high, don't force it（2.37 s）｜@20s→27s 窗 zh 6.70s/en 6.70s｜zh pass；en pass
+
+#### h-frog-pump
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 3.5 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜青蛙泵臀桥（1.23 s）｜Frog Pump（0.79 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜脚掌对脚掌，用脚外侧推地把胯顶起（3.23 s）｜Soles together, press through the outer edges of your feet and lift your hips（3.76 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜脚掌贴紧，膝盖往外倒（2.14 s）｜Soles pressed, knees out wide（1.79 s）｜第2下后，一下 3.5s（减报数 n.3） 窗 zh 2.74s/en 2.74s｜zh pass；en pass
+g.rem.1｜肋骨往下收，腰别拱（2.00 s）｜Ribs down, back stays flat（1.95 s）｜第6下后，一下 3.5s（减报数 n.7） 窗 zh 2.74s/en 2.57s｜zh pass；en pass
+
+#### h-hollow-arch-roll
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 8.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜空心拱背侧滚（1.35 s）｜Hollow to Arch Roll（1.16 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜全身绷成一块，整个人一起翻到趴着（3.09 s）｜Stay tight as one piece and roll over onto your belly（2.69 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜肩膀和腿一起翻，身子别拧（2.53 s）｜Shoulders and legs turn together, no twisting（2.62 s）｜第1下后，一下 8.0s（减报数 n.2） 窗 zh 7.28s/en 7.21s｜zh pass；en pass
+g.rem.1｜仰着时腰贴住地面（1.67 s）｜Face up, low back stays down（1.86 s）｜第3下后，一下 8.0s（减报数 n.4） 窗 zh 7.24s/en 7.14s｜zh pass；en pass
+
+#### h-horse-stance
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；计时 30 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜马步静蹲（0.91 s）｜Horse Stance Hold（1.02 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜两脚宽站，屁股往下坐，大腿接近水平（3.69 s）｜Wide stance, sit straight down until your thighs are nearly level（3.55 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.set.1｜膝盖往外撑，对着脚尖（2.11 s）｜Knees pushed out over your toes（1.67 s）｜@4s→12s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.2｜上身立直，屁股别往后撅（2.32 s）｜Chest tall, butt not sticking out（2.07 s）｜@12s→20s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.3｜脚后跟整个踩在地上（1.74 s）｜Whole heel pressed into the floor（1.65 s）｜@20s→27s 窗 zh 6.70s/en 6.70s｜zh pass；en pass
+
+#### h-horse-stance-arm-opener
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 3.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜马步双臂开合（1.35 s）｜Horse Stance Arm Opener（1.28 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜蹲住马步，双臂从前面往两边打开成一字（3.62 s）｜Hold the horse stance, open straight arms out to a T（2.88 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜蹲着别起身（1.09 s）｜Stay low in the stance（1.30 s）｜第2下后，一下 3.0s（减报数 n.3） 窗 zh 2.24s/en 2.24s｜zh pass；en pass
+g.rem.1｜肩胛骨往中间夹（1.67 s）｜Squeeze your shoulder blades（1.42 s）｜第6下后，一下 3.0s（减报数 n.7） 窗 zh 2.24s/en 2.07s｜zh pass；en pass
+
+#### h-horse-stance-overhead-reach
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 3.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜马步双臂上举（1.35 s）｜Horse Stance Overhead Reach（1.53 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜蹲住马步，双臂伸直举过头，掌心相对（3.62 s）｜Hold the horse stance, straight arms overhead, palms facing（3.32 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜肋骨收住，腰别挺（1.79 s）｜Ribs in, back not arched（1.76 s）｜第2下后，一下 3.0s（减报数 n.3） 窗 zh 2.24s/en 2.24s｜zh pass；en pass
+g.rem.1｜腿一直蹲着（1.09 s）｜Legs stay low（1.02 s）｜第6下后，一下 3.0s（减报数 n.7） 窗 zh 2.24s/en 2.07s｜zh pass；en pass
+
+#### h-horse-stance-side-bend
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 7.2 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜马步单臂过头侧屈（1.62 s）｜Horse Stance Overhead Side Bend（1.76 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜一只手举过头，往另一边侧弯，腿蹲住不动（3.71 s）｜One arm overhead, bend to the other side, legs stay low（3.27 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜胸口朝前，像夹在两块玻璃中间往侧面弯（3.83 s）｜Chest forward, bend between two panes of glass（2.74 s）｜第1下后，一下 7.2s（减报数 n.2） 窗 zh 6.48s/en 6.41s｜zh pass；en pass
+g.rem.1｜下面的手别撑大腿，腿一直蹲着（2.79 s）｜Bottom hand off the thigh, legs stay low（2.25 s）｜第3下后，一下 7.2s（减报数 n.4） 窗 zh 6.44s/en 6.34s｜zh pass；en pass
+
+#### h-jefferson-curl
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 6.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜杰斐逊卷体（1.23 s）｜Jefferson Curl（1.02 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜从头开始一节一节往下卷，膝盖一直伸直（3.81 s）｜Roll down from your head one segment at a time, knees straight（3.11 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜膝盖一直伸直，别变成蹲（2.28 s）｜Knees stay straight, no squatting（1.88 s）｜第2下后，一下 6.0s（减报数 n.3） 窗 zh 5.24s/en 5.24s｜zh pass；en pass
+g.rem.1｜上背先卷，胯最后才折（2.25 s）｜Upper back curls first, hips fold last（2.46 s）｜第4下后，一下 6.0s（减报数 n.5） 窗 zh 5.28s/en 5.12s｜zh pass；en pass
+
+#### h-kneel-to-squat
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 6.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜跪立到深蹲往返（1.42 s）｜Kneel to Squat（0.97 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜一只脚往前迈踩实，另一只脚跟上蹲到底（3.48 s）｜Step one foot forward, then bring the other up into a full squat（3.41 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜两只脚轮流先迈，膝盖轻轻放到垫子上（3.39 s）｜Lead with alternate feet each rep; set your knees down softly（3.18 s）｜第2下后，一下 6.0s（减报数 n.3） 窗 zh 5.24s/en 5.24s｜zh pass；en pass
+g.rem.1｜这次换另一只脚先迈，两边脚跟都踩地（3.18 s）｜Lead with the other foot this time; both heels down（2.67 s）｜第5下后，一下 6.0s（减报数 n.6） 窗 zh 5.28s/en 5.07s｜zh pass；en pass
+
+#### h-lateral-plank-walk
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 2.5 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜直臂平板横向行走（1.70 s）｜Lateral Plank Walk（1.23 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜同一侧的手和脚一起往旁边迈（2.60 s）｜Step the hand and foot on one side out together（2.35 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜屁股别左右晃（1.23 s）｜Hips stay level（0.97 s）｜第3下后，一下 2.5s（减报数 n.4） 窗 zh 1.74s/en 1.64s｜zh pass；en pass
+g.rem.1｜手肘一直伸直（1.39 s）｜Elbows stay straight（1.14 s）｜第6下后，一下 2.5s（减报数 n.7） 窗 zh 1.74s/en 1.57s｜zh pass；en pass
+
+#### h-overhead-reach-calf-raise
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 3.2 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜双臂上举提踵（1.39 s）｜Overhead Reach Calf Raise（1.60 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜双臂举过头，脚后跟踮高，整个人往上长（3.51 s）｜Arms overhead, rise high on your toes, grow tall（3.00 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜身子别往前倒（1.30 s）｜Don't tip forward（0.95 s）｜第2下后，一下 3.2s（减报数 n.3） 窗 zh 2.44s/en 2.44s｜zh pass；en pass
+g.rem.1｜大脚趾那边压地（1.39 s）｜Press the big toe side（1.30 s）｜第6下后，一下 3.2s（减报数 n.7） 窗 zh 2.44s/en 2.27s｜zh pass；en pass
+
+#### h-plank-to-down-dog
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 4.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜平板到下犬往返（1.56 s）｜Plank to Down Dog（1.09 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜手推地，屁股往后上方送成倒 V（2.93 s）｜Push the floor away and send your hips up and back into a V（3.16 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜手和脚尖原地不挪（1.81 s）｜Hands and toes stay put（1.37 s）｜第2下后，一下 4.0s（减报数 n.3） 窗 zh 3.24s/en 3.24s｜zh pass；en pass
+g.rem.1｜平板时腰别往下塌（1.88 s）｜In the plank, keep your hips level（1.88 s）｜第5下后，一下 4.0s（减报数 n.6） 窗 zh 3.28s/en 3.07s｜zh pass；en pass
+
+#### h-prone-alternating-leg-lift
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 7.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜俯卧交替直腿后抬（1.70 s）｜Prone Alternating Leg Lift（1.60 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜夹紧屁股，把伸直的腿往天花板抬（3.25 s）｜Squeeze your butt and lift the straight leg toward the ceiling（2.69 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜两边胯骨贴着垫子，别为了抬高扭身子（3.25 s）｜Both hip bones on the mat, no twisting to get higher（2.86 s）｜第2下后，一下 7.0s（减报数 n.3） 窗 zh 6.24s/en 6.24s｜zh pass；en pass
+g.rem.1｜腿伸直，用屁股带着腿往上走（2.69 s）｜Straight leg, let your butt do the lifting（2.25 s）｜第5下后，一下 7.0s（减报数 n.6） 窗 zh 6.28s/en 6.07s｜zh pass；en pass
+
+#### h-quadruped-alternating-arm-reach
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 6.8 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜四点支撑交替前伸臂（2.07 s）｜Quadruped Alternating Arm Reach（1.86 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜一只手往正前方伸平，背像桌面一样不歪（3.79 s）｜Reach one arm forward, your back stays flat like a tabletop（3.34 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜背像桌面一样平，身子别往撑地那边歪（3.25 s）｜Back flat like a tabletop, no leaning toward the support hand（3.25 s）｜第2下后，一下 6.8s（减报数 n.3） 窗 zh 6.04s/en 6.04s｜zh pass；en pass
+g.rem.1｜手和背一样高就行，肩膀别耸（2.65 s）｜Arm level with your back, shoulders down（2.23 s）｜第5下后，一下 6.8s（减报数 n.6） 窗 zh 6.08s/en 5.87s｜zh pass；en pass
+
+#### h-reverse-lunge-twist
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 8.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜后撤弓步转体（1.37 s）｜Reverse Lunge with Twist（1.42 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜后撤一步蹲低，上身转向前腿那一边（3.11 s）｜Step back into a low lunge and turn your chest toward the front leg（3.41 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜只转胸口，胯一直朝前（2.23 s）｜Only your chest turns, hips face forward（2.39 s）｜第2下后，一下 8.0s（减报数 n.3） 窗 zh 7.24s/en 7.24s｜zh pass；en pass
+g.rem.1｜前膝对着脚尖，别往里倒（2.18 s）｜Front knee over your toes, not caving in（2.32 s）｜第4下后，一下 8.0s（减报数 n.5） 窗 zh 7.28s/en 7.12s｜zh pass；en pass
+
+#### h-rolling-like-a-ball
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 3.3 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜团身滚背（0.97 s）｜Rolling Like a Ball（1.14 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜抱住小腿团成球，往后滚到肩胛骨（3.13 s）｜Hug your shins into a ball and roll back to your shoulder blades（3.04 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜只滚到肩胛骨那儿（1.46 s）｜Stop at your shoulder blades（1.49 s）｜第2下后，一下 3.3s（减报数 n.3） 窗 zh 2.54s/en 2.54s｜zh pass；en pass
+g.rem.1｜腿贴紧身子别甩（1.56 s）｜Knees tight, no swinging（1.62 s）｜第5下后，一下 3.3s（减报数 n.6） 窗 zh 2.58s/en 2.37s｜zh pass；en pass
+
+#### h-skandasana-hold
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；计时 30 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜侧弓步深蹲停留（1.56 s）｜Skandasana Side Lunge Hold（1.72 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜坐到一侧脚上，另一条腿伸直、脚尖朝天（3.60 s）｜Sit over one foot, other leg straight, toes up（2.93 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.set.1｜蹲的那只脚后跟踩实，重心别跑到脚尖（3.37 s）｜Bent-leg heel flat, weight off your toes（2.35 s）｜@4s→13s 窗 zh 8.70s/en 8.70s｜zh pass；en pass
+g.set.2｜伸直那条腿别弯，脚尖朝天（2.53 s）｜Straight leg stays straight, toes up（2.07 s）｜@13s→21s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.3｜两手往前伸，胸口微微往前，好找平衡（3.74 s）｜Arms reach forward, chest tips slightly forward for balance（3.32 s）｜@21s→27s 窗 zh 5.70s/en 5.70s｜zh pass；en pass
+
+#### h-standing-arm-circles
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 2.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜站姿直臂绕环（1.39 s）｜Standing Arm Circles（1.37 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜双臂侧平举，指尖往前画圈（2.60 s）｜Arms out to the sides, draw circles with your fingertips（2.97 s）｜开场（无固定时间窗）｜zh pass；en pass
+
+#### h-standing-figure4-squat
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 4.5 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜站姿4字单腿蹲（1.60 s）｜Standing Figure-4 Squat（1.60 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜像要坐椅子一样屁股往后，用站着的那条腿往下蹲（4.23 s）｜Sit back as if onto a chair and squat on the standing leg（2.97 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜站着那条腿膝盖对着脚尖（2.18 s）｜Standing knee tracks over your toes（1.95 s）｜第2下后，一下 4.5s（减报数 n.3） 窗 zh 3.74s/en 3.74s｜zh pass；en pass
+g.rem.1｜背挺平，像往身后椅子上坐（2.37 s）｜Flat back, sit back like into a chair（2.30 s）｜第4下后，一下 4.5s（减报数 n.5） 窗 zh 3.78s/en 3.62s｜zh pass；en pass
+
+#### h-standing-y-raise
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 3.4 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜站姿 Y 字上举（1.44 s）｜Standing Y Raise（1.30 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜直臂从身体两侧经前面举成 Y 字（2.90 s）｜Raise straight arms up the front into a Y（2.18 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜肩膀往下放，别耸（1.79 s）｜Shoulders down, no shrug（1.70 s）｜第2下后，一下 3.4s（减报数 n.3） 窗 zh 2.64s/en 2.64s｜zh pass；en pass
+g.rem.1｜两手比肩宽，举成 Y（2.00 s）｜Hands wide, make a Y（1.60 s）｜第6下后，一下 3.4s（减报数 n.7） 窗 zh 2.64s/en 2.47s｜zh pass；en pass
+
+#### h-sumo-squat-calf-raise
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 3.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜马步提踵（0.95 s）｜Horse Stance Calf Raise（1.42 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜蹲住马步不起身，只把脚后跟踮起来（2.95 s）｜Stay in the horse stance, lift only your heels（2.60 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜蹲着别起身（1.09 s）｜Stay low in the squat（1.28 s）｜第2下后，一下 3.0s（减报数 n.3） 窗 zh 2.24s/en 2.24s｜zh pass；en pass
+g.rem.1｜膝盖对着脚尖（1.35 s）｜Knees over your toes（1.28 s）｜第6下后，一下 3.0s（减报数 n.7） 窗 zh 2.24s/en 2.07s｜zh pass；en pass
+
+#### h-supine-alternating-leg-lower
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 7.6 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜仰卧交替直腿下放（1.70 s）｜Supine Alternating Leg Lower（1.81 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜腰贴住垫子，一条直腿往下放，另一条竖着不动（3.99 s）｜Lower back on the mat; lower one straight leg while the other stays up（3.55 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜腰一直贴着垫子，别拱起来（2.32 s）｜Lower back stays pressed to the mat（1.86 s）｜第2下后，一下 7.6s（减报数 n.3） 窗 zh 6.84s/en 6.84s｜zh pass；en pass
+g.rem.1｜两条腿都伸直，上面那条别跟着掉（2.90 s）｜Both legs straight, the top leg stays up（2.42 s）｜第5下后，一下 7.6s（减报数 n.6） 窗 zh 6.88s/en 6.67s｜zh pass；en pass
+
+#### h-supine-bent-knee-fallout
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 8.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜仰卧屈膝单腿外倒（1.74 s）｜Supine Bent-Knee Fallout（1.46 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜一侧膝盖往外倒，另一边胯骨别离地（3.16 s）｜Let one knee fall open, other hip stays down（2.58 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜两边胯骨像车灯一样照着天花板（2.81 s）｜Hip bones shine at the ceiling like headlights（2.28 s）｜第2下后，一下 8.0s（减报数 n.3） 窗 zh 7.24s/en 7.24s｜zh pass；en pass
+g.rem.1｜腰贴着垫子，膝盖别往下甩（2.46 s）｜Lower back on the mat, don't drop the knee（2.21 s）｜第4下后，一下 8.0s（减报数 n.5） 窗 zh 7.28s/en 7.12s｜zh pass；en pass
+
+#### h-supine-overhead-arm-raise
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 4.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜仰卧直臂上举过头（1.67 s）｜Supine Overhead Arm Raise（1.62 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜肋骨贴住垫子，两臂伸直举过头（2.97 s）｜Ribs stay down, straight arms reach overhead（2.46 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜腰别拱，肋骨贴着垫子（2.09 s）｜Ribs down, no arching（1.67 s）｜第2下后，一下 4.0s（减报数 n.3） 窗 zh 3.24s/en 3.24s｜zh pass；en pass
+g.rem.1｜胳膊伸直，手别硬够地（2.07 s）｜Arms straight, hands just hover（1.83 s）｜第5下后，一下 4.0s（减报数 n.6） 窗 zh 3.28s/en 3.07s｜zh pass；en pass
+
+#### h-towel-slider-pike
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 4.0 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜毛巾滑行直腿折体（1.97 s）｜Towel Slider Pike（1.14 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜腿伸直，屁股往上提，把脚拉到手这边（3.67 s）｜Legs straight, lift your hips and pull your feet toward your hands（3.39 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜腿一直伸直，别弯膝盖（2.11 s）｜Keep both legs long and straight（1.76 s）｜第2下后，一下 4.0s（减报数 n.3） 窗 zh 3.24s/en 3.24s｜zh pass；en pass
+g.rem.1｜手别挪，肩膀在手腕上方（2.35 s）｜Hands stay put, shoulders over wrists（2.25 s）｜第5下后，一下 4.0s（减报数 n.6） 窗 zh 3.28s/en 3.07s｜zh pass；en pass
+
+#### h-wall-leg-swing-fb
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 2.4 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜扶墙前后摆腿（1.42 s）｜Wall-Supported Front-to-Back Leg Swing（2.00 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜像钟摆一样让腿前后自然摆（2.39 s）｜Let your leg swing forward and back like a pendulum（2.58 s）｜开场（无固定时间窗）｜zh pass；en pass
+
+#### t-kneeling-fingertip-plank
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；计时 15 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜跪姿指尖平板（1.37 s）｜Kneeling Fingertip Plank（1.39 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜手掌整个抬离地面，只用五个指肚撑住（3.18 s）｜Lift your whole palm and hold on five finger pads（2.53 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.set.1｜五个指肚撑住，手心别碰地（2.39 s）｜Five finger pads, palm off the floor（2.23 s）｜@4s→9s 窗 zh 4.70s/en 4.70s｜zh pass；en pass
+g.set.2｜肩膀压在手正上方（1.81 s）｜Shoulders stay over your hands（1.53 s）｜@9s→12s 窗 zh 2.70s/en 2.70s｜zh pass；en pass
+
+#### t-tabletop-leg-raise
+来源：hark（fitness-meta-r1 新增）；已发布语音：无；次数 一下 7.6 s
+
+句｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---
+name｜桌面后撑单腿上举（1.93 s）｜Tabletop Leg Raise（1.30 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜屁股顶在桌面高度，一条腿伸直往上举（3.48 s）｜Keep your hips table-high and raise one straight leg（2.55 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜抬腿时屁股一直顶着，别往下掉（2.97 s）｜Hips stay up while the leg rises（1.83 s）｜第2下后，一下 7.6s（减报数 n.3） 窗 zh 6.84s/en 6.84s｜zh pass；en pass
+g.rem.1｜撑地那只脚踩稳，两边胯一样高（2.83 s）｜Planted foot firm, both hips level（2.14 s）｜第4下后，一下 7.6s（减报数 n.5） 窗 zh 6.88s/en 6.72s｜zh pass；en pass
+

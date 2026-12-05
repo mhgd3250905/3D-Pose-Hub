@@ -1,0 +1,253 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "s-9090",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/s-9090-r4.js"
+ ],
+ "name": {
+  "zh": "90/90 坐姿拉胯",
+  "en": "90/90 Hip Stretch"
+ },
+ "purpose": {
+  "zh": "拉开前腿那边的屁股和胯外侧",
+  "en": "Stretches the butt and outer hip of your front leg."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "背挺直，上身朝前腿小腿上方慢慢前倾",
+    "en": "Long back, slowly lean forward over your front shin"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "前腿和侧腿都弯成直角，两边屁股坐稳在地上。",
+    "en": "Both knees bent at right angles, both sides of your butt settled on the floor."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "胸口对着前腿小腿往前倾，倾到前腿屁股后面有拉的感觉。",
+    "en": "Lean your chest over your front shin until you feel it behind the front hip."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "膝盖不该疼，疼了就是倾太多。",
+    "en": "Your knees shouldn't hurt; if they do, you're leaning too far."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "弓背往下压",
+   "en": "Rounding your back to go deeper."
+  },
+  {
+   "zh": "后腿那边屁股翘起来离地",
+   "en": "Back-leg side of your butt lifting off the floor."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "膝盖疼就少倾点或屁股下面垫高，还疼就停",
+   "en": "If your knees hurt, lean less or sit on a cushion. Stop if it still hurts."
+  },
+  {
+   "zh": "侧腿那边膝盖别着疼，就把侧腿往后挪一点、角度开大",
+   "en": "If the side knee feels twisted, move that leg back to open the angle."
+  }
+ ],
+ "tags": {
+  "category": "stretch",
+  "activeMuscles": [
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "abductors",
+   "lower-back"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "seated",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "time",
+  "sets": 2,
+  "seconds": 30,
+  "restSeconds": 15
+ },
+ "phases": {
+  "start": {
+   "zh": "胸口对前小腿",
+   "en": "Chest over shin"
+  },
+  "peak": {
+   "zh": "两边屁股坐稳",
+   "en": "Both hips down"
+  },
+  "end": {
+   "zh": "胸口再靠前",
+   "en": "Chest forward more"
+  }
+ },
+ "training": {
+  "kind": "hold",
+  "leadSeconds": 1,
+  "perSide": "each-side-separately",
+  "source": "user-decision static-hold r2",
+  "sideSwitchSeconds": 10
+ },
+ "review": {
+  "r2": {
+   "changes": [
+    "改名：动画没有「换髋」→ 90/90坐姿髋部拉伸",
+    "剂量 30 s 保持 → 每侧 2 组×4 次（rep_hold，stretchLoop）",
+    "primary 去掉「从髋部」，口令「保持呼吸」→「停住呼吸」",
+    "按用户决定改为静态保持计时，动画只作示意",
+    "剂量 → 每侧 2 组×30 秒，休息 15 秒；口令/要点改为进入-保持-呼气放松，去掉来回/计数描述",
+    "用户已定：改名、计时/计次、每侧/起始侧、计数单位按最终口径处理，相关待定项清除",
+    "最终口径：按真实做法定（2026-11-01）"
+   ],
+   "flags": []
+  },
+  "r3": {
+   "changes": [
+    "剂量 每侧 2 组×30 秒、休息 15 秒不变",
+    "新增 sideSwitchSeconds 10（90/90 换边两腿要重新摆）",
+    "名称「90/90坐姿髋部拉伸」→「90/90 坐姿拉胯」；「臀部和髋外侧」→「屁股和胯外侧」",
+    "难度 v3 1 / ai-tags 2 → 统一 2",
+    "「别来回颠」→「别一下一下往下压」",
+    "r3 第二遍（去套话，2026-11-14）：8 句跨动作重复的套话按本动作的真实做法重写（见核对记录「r3 第二遍」）",
+    "audit-r1 D（2026-12-05）：cue2/cue3 都写「胸口对着前腿」、commonErrors[1]/[2] 都写屁股离地，改成各说一件事（口径 4）"
+   ],
+   "flags": [],
+   "audit": {
+    "dose": [
+     "2 组×每侧30 秒，休息 15 秒",
+     "2 组×每侧30 秒，休息 15 秒"
+    ],
+    "rep": [
+     "计时",
+     "计时"
+    ],
+    "difficulty": [
+     {
+      "v3": 1,
+      "ai": 2
+     },
+     2
+    ],
+    "voice": "口吻改写",
+    "frame": "一致：地面 90/90 坐、上身前倾、屁股/胯高亮（b22 第 5 行）",
+    "extreme": null
+   }
+  },
+  "voice-no-tempo-r1": {
+   "changes": [
+    "引导句 3 → 3 句：去掉节拍/速度指令和短口令，只留怎么做对的要领"
+   ],
+   "flags": [],
+   "by": "开哥 2026-11-14 23:45（SF 测试反馈）"
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 全库口径：r3 稿统一错误/注意各 2 条（原 3 错 1 注意）；错误删/并到 2 条；注意事项按动作实情补写/拆分到 2 条；voiceGuide 出处随序号更新（句子不变，不重录）"
+   ],
+   "flags": [],
+   "by": "qua H 组 2026-12-05 r2 全库口径"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "hold",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "set": [
+   {
+    "at": 0,
+    "key": "p.go"
+   },
+   {
+    "at": 4,
+    "role": "posture",
+    "zh": "胸口对着前小腿",
+    "en": "Chest over front shin",
+    "from": [
+     "cue3"
+    ]
+   },
+   {
+    "at": 12,
+    "role": "halfway",
+    "zh": "背挺直往前倾，不弓背压",
+    "en": "Long back as you lean, no rounding",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "at": 20,
+    "role": "form",
+    "zh": "两边屁股坐稳",
+    "en": "Both sit bones down",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "at": 27,
+    "key": "n.3"
+   },
+   {
+    "at": 28,
+    "key": "n.2"
+   },
+   {
+    "at": 29,
+    "key": "n.1"
+   }
+  ],
+  "afterSet": {
+   "moreSetsSameSide": [
+    "p.rest",
+    "sec.15"
+   ],
+   "sideDone": [
+    "p.release",
+    "p.switch_left"
+   ],
+   "allDone": [
+    "p.release",
+    "p.nice"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边；换边准备 10 秒（training.sideSwitchSeconds，App 未接入）"
+  }
+ }
+}
