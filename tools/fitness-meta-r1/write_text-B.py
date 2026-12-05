@@ -68,7 +68,7 @@ A['h-towel-overhead-side-bend'] = dict(
  changes=['左右轮流：startingSide right（spec 前半段右弯）、rep_alternate、repUnit left+right，剂量每侧 8 次、2 组、休 30 秒（活动类）',
           '节奏按真实带练：一侧一下 3.0 s（侧弯 1.0 / 停 1.0 / 回正 1.0），不照动画 4.25 s 的 2 秒停留；一左一右 = 6.0 s',
           '草稿 kind rep_hold + perSide alternate 改 rep_alternate；协同肌去掉 core'],
- flags=[], cover=(2.0, 'spec stillAt：右弯停留中段（spec 1.15–3.15 s 停留）'))
+ flags=['与 main o-stand-sidebend「站姿举手侧屈」相近：那条单手举高、只往一边弯、计时静态拉伸；本条双手拉毛巾过头、左右轮流动态侧弯计次，动作不同，照常做'], cover=(2.0, 'spec stillAt：右弯停留中段（spec 1.15–3.15 s 停留）'))
 
 A['h-db-horse-stance-lateral-raise'] = dict(
  name=B('马步双哑铃侧平举', 'Horse Stance Dumbbell Lateral Raise'),
@@ -107,7 +107,7 @@ A['h-db-standing-alternating-front-raise'] = dict(
  changes=['左右轮流：startingSide right、rep_alternate、repUnit left+right，剂量每侧 10 次',
           '节奏按真实带练：一侧一下 3.2 s（前抬 1.2 / 停 0.4 / 放下 1.6），不照动画 4 s；一左一右 = 6.4 s',
           '协同肌 chest 改 serratus/core（前平举主要靠肩前束，胸只是辅助）'],
- flags=[], cover=(1.8, 'spec stillAt：右臂平举到肩高（spec 1.6–2.1 s 顶点停留）'))
+ flags=['与 main h-db-front-raise「站姿双哑铃前平举」相近，但本条左右手轮流抬（rep_alternate），动作不同，照常做；是否两条都留请开哥定'], cover=(1.8, 'spec stillAt：右臂平举到肩高（spec 1.6–2.1 s 顶点停留）'))
 
 A['h-horse-stance-twist-reach'] = dict(
  name=B('马步前平举转体', 'Horse Stance Twist Reach'),
@@ -127,7 +127,7 @@ A['h-horse-stance-twist-reach'] = dict(
  changes=['左右轮流：startingSide right（spec 前半段右转）、rep_alternate、repUnit left+right，剂量每侧 8 次',
           '节奏按真实带练：一侧一下 3.0 s（转 1.2 / 停 0.6 / 转回 1.2），不照动画 5.33 s；一左一右 = 6.0 s',
           '协同肌加 glutes；去掉草稿「转得太快」一条（节奏不进文案）'],
- flags=[], cover=(2.5, 'spec stillAt：右转到位、胸口朝右（spec 1.9–2.9 s 停留中段）'))
+ flags=['同轮 hark/fitness-meta-r1 另有 h-horse-stance-* 系列（马步静蹲/双臂开合/上举/侧屈），与本条马步平举转体不同，照常做'], cover=(2.5, 'spec stillAt：右转到位、胸口朝右（spec 1.9–2.9 s 停留中段）'))
 
 A['h-split-stance-overhead-reach'] = dict(
  name=B('分腿站双臂上举', 'Split Stance Overhead Reach'),
@@ -191,27 +191,6 @@ A['h-half-kneeling-overhead-reach'] = dict(
  flags=['动画每举一次就经跪直换一次前腿；真实带练按一侧做完再换（each-side-separately + sideSwitchSeconds 10），换腿步骤只当演示',
         'startingSide 指在前的那只脚（right，即左膝跪地）；草稿 source 写「left knee down first」与此一致'],
  cover=(2.0, 'spec stillAt：双臂举过头顶停留中点（spec 1.5–2.5 s）'))
-
-A['h-reverse-tabletop-hip-lift'] = dict(
- name=B('反向桌面抬髋', 'Reverse Tabletop Hip Lift'),
- purpose=B('练屁股和大腿后面，手臂撑着还能把肩膀往后打开', 'Works your butt and hamstrings while your straight arms open the front of your shoulders.'),
- cues=[C(1, '手脚压住垫子，屁股往上顶到和肩、膝一样平', 'Press through hands and feet and lift your hips level with shoulders and knees', True),
-       C(2, '手指朝着脚，手臂一直伸直，小腿竖在膝盖正下方。', 'Fingers toward your feet, arms straight, shins upright under your knees.'),
-       C(3, '顶上去时肚子平得能放一碗水，整个人像张桌子。', 'At the top your belly is flat enough to balance a bowl of water, like a tabletop.')],
- commonErrors=[B('屁股没顶平就往下落', 'Dropping before the hips get level.'),
-               B('肩膀缩到耳朵边，脖子往前探', 'Shoulders hunched to your ears, head poking forward.')],
- cautions=[B('手腕撑着疼就把手指转向身体两侧', 'If your wrists hurt, turn your fingers out to the sides.')],
- tags=dict(category='strength', activeMuscles=['glute-max', 'hamstrings'], synergistMuscles=['triceps', 'deltoids'], equipment=['mat'], position='seated', difficulty=2),
- unilateral=False, defaultDose=dict(mode='reps', sets=3, reps=10, restSeconds=45),
- phases=dict(start=B('推地顶髋', 'Lift hips'), peak=B('身体平直', 'Flat as a table'), end=B('坐回垫上', 'Sit down')),
- kind='rep_hold', ph=[1.2, 1.0, 1.5],
- rem=[R(2, 'form', '屁股顶到和膝一样平', 'Hips level with your knees', ['cue1', 'commonErrors[0]']),
-      R(6, 'halfway', '肩膀离开耳朵，脖子别探', 'Shoulders down, head not poking', ['commonErrors[1]'])],
- changes=['用修正版 spec（qua/fitness-b12-hark @6b7c43eb，8.5 s / 255 帧）',
-          '节奏按真实带练：一下 3.7 s（顶起 1.2 / 顶点停 1.0 / 坐回 1.5），不照动画 4.25 s；顶点 ≥0.8 s 用 rep_hold；草稿 kind rep（非法值）改掉',
-          '去掉草稿「手脚在垫上滑动」一条和「做不舒服就停下」套话；cues 4 → 3'],
- flags=['main 已有 h-tabletop「桌面式后撑抬髋」（手和脚后跟推地把屁股抬到膝高，3×10），动作与本条很接近，名字不重但可能算同一动作，请开哥定是否两条都留'],
- cover=(2.0, 'spec stillAt：顶到桌面位、肩髋膝一线（spec 1.725–2.525 s 顶点停留）'))
 
 A['h-pistol-box-squat'] = dict(
  name=B('单腿坐椅站起', 'Single-Leg Box Squat to Chair'),
