@@ -86,7 +86,24 @@ A = [
   labels=['bottom: hinged, dumbbell between the feet', 'high pull: elbow high', 'turnover: elbow under, palm forward', 'overhead lockout'],
   cam='-0.6,0.12,0.8', views='cam:-0.6,0.12,0.8;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.2', related='h-kb-swing',
   deps=['drill-anim/specs/_fr14q.mjs'], b3=True),
+ dict(id='h-db-tate-press', nameZh='哑铃泰特推举', nameEn='Dumbbell Tate Press',
+  item='哑铃泰特推举（仰卧屈膝，双手各一只哑铃；r14 第四批）',
+  plans='仰卧屈膝、双脚踩垫；双手各握一只哑铃伸直在胸上方（肘 ≥172°），掌心朝脚、两只哑铃两头相对成一线；屈肘时肘向外张，前臂向内倒，哑铃内侧一头向下、向内落到下胸口轻碰（不穿入），上臂不放到垫面；再伸肘推回；不落向额头（区别于 h-db-floor-skull-crusher）、肘不贴身下放（区别于 h-db-floor-press）；一次 3.5 s（顶 0.3、下放 1.4、轻碰 0.3、推回 1.2、顶 0.3），2 次 7 s，首尾帧相同；身体沿用 h-db-floor-skull-crusher 仰卧屈膝，哑铃沿用 h-db-squat-press 双手握铃做法',
+  camera={'dir': [0.65, 0.55, 0.85], 'fit': ['head', 'leftToe', 'rightToe', 'pelvis', 'leftPalm', 'rightPalm', 'leftElbow', 'rightElbow', 'leftKnee', 'rightKnee'], 'pad': 0.16, 'k': 0.88, 'at': 1.85},
+  pen='handL:torso,handR:torso,forearmL:torso,forearmR:torso,handL:head,handR:head', T=7, frames=[0, 30, 55, 90], mat=True, cs=1.15,
+  labels=['top: arms straight, dumbbells end to end', 'elbows out, forearms tipping in', 'bottom: inner plates on the chest', 'pressing back up'],
+  cam='0.65,0.55,0.85', views='cam:0.65,0.55,0.85;feet:1,0.35,0.02;side:0.02,0.15,-1;top:0.15,1,0.02', related='h-db-floor-skull-crusher',
+  deps=[], b4=True),
+ dict(id='h-db-z-press', nameZh='坐地哑铃推举', nameEn='Dumbbell Z Press',
+  item='坐地哑铃推举（坐垫上双腿伸直并拢，双手各一只哑铃；r14 第四批）',
+  plans='坐在垫上，双腿向前伸直并拢（膝 ≥172°）、脚跟着垫脚尖朝上，躯干直立不后仰、背后无靠；双手各握一只哑铃架在肩前、掌心相对；向上推到头顶锁肘（肘 ≥172°）、哑铃在肩正上方，再放回肩前；区别于站姿 h-db-press、坐椅有靠 h-chair-seated-db-shoulder-press；一次 3.5 s（架肩 0.3、推起 1.2、顶 0.4、下放 1.3、架肩 0.3），2 次 7 s，首尾帧相同；手臂路径与 hub elbowTwist 补偿沿用 h-db-squat-press（r14 第 2 轮），坐姿沿用 h-floor-seated-twist 长坐',
+  camera={'dir': [-0.75, 0.15, 0.65], 'fit': ['head', 'leftPalm', 'rightPalm', 'leftElbow', 'rightElbow', 'leftToe', 'rightToe', 'pelvis', 'leftKnee', 'rightKnee'], 'pad': 0.14, 'k': 1.0, 'at': 1.6},
+  pen='handL:head,handR:head,footL:footR', T=7, frames=[0, 27, 48, 80], mat=True, cs=1.15,
+  labels=['rack: long sit, dumbbells at the shoulders', 'pressing up', 'top: elbows locked over the shoulders', 'lowering to the shoulders'],
+  cam='-0.75,0.15,0.65', views='cam:-0.75,0.15,0.65;front:0,0.1,1;side:-1,0.12,0.02;top:0.2,1,0.6', related='h-db-press',
+  deps=[], b4=True),
 ]
+B4 = '健身动作库 r14 第四批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 05:39 派单）：哑铃泰特推举、坐地哑铃推举；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B3 = '健身动作库 r14 第三批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 04:34 派单）：哑铃俯撑划船、单臂哑铃抓举；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B2 = '健身动作库 r14 第二批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 03:37 派单）：抱膝跳、后踢腿跑、原地高抬腿跑；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 out = []
@@ -94,7 +111,7 @@ for a in A:
     out.append({'hands': {'left': a.get('handsMode', 'native'), 'right': a.get('handsMode', 'native')}, 'exerciseMat': a.get('mat', False), 'cameraScale': a.get('cs', 1.2), 'gap': a.get('gap', ''), 'pen': a['pen'], 'deps': D + a.get('deps', []),
       'id': a['id'], 'nameZh': a['nameZh'], 'nameEn': a['nameEn'], 'item': a['item'], 'plans': a['plans'], 'spec': a.get('spec', 'drill-anim/specs/%s.js' % a['id']),
       'camera': a['camera'], 'checks': {'pins': a['pins'] if 'pins' in a else stand(a['T']), 'allowContact': a.get('allow', [])}, 'sheetFrames': a['frames'], 'sheetLabels': a['labels'],
-      'sheetViews': a.get('views') or V(a['cam']), 'related': a['related'], 'status': 'draft', **({'meshClip': a['meshClip']} if a.get('meshClip') else {}), **({'air': a['air'], 'ground': a['ground']} if a.get('ground') else {}), **({'air': a['air'], 'groundL': a['groundL'], 'groundR': a['groundR']} if a.get('groundL') else {}), **({'brief': B2} if a.get('b2') else {}), **({'brief': B3} if a.get('b3') else {})})
+      'sheetViews': a.get('views') or V(a['cam']), 'related': a['related'], 'status': 'draft', **({'meshClip': a['meshClip']} if a.get('meshClip') else {}), **({'air': a['air'], 'ground': a['ground']} if a.get('ground') else {}), **({'air': a['air'], 'groundL': a['groundL'], 'groundR': a['groundR']} if a.get('groundL') else {}), **({'brief': B2} if a.get('b2') else {}), **({'brief': B3} if a.get('b3') else {}), **({'brief': B4} if a.get('b4') else {})})
 p = os.path.join(ROOT, 'tools/fitness-r14-qua/actions.json')
 old = {x['id']: x for x in json.load(open(p))['actions']} if os.path.exists(p) else {}
 for x in out:

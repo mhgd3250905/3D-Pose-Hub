@@ -141,6 +141,22 @@ T['h-db-single-arm-snatch'] = dict(
     confidence='high',
     diffReason='髋铰链加爆发上拉、翻腕过头锁肘，动作链长、要求协调和肩部活动度，入门者需先练轻重量，定 3')
 
+T['h-db-tate-press'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='mat', floorRequired=True, impact='none', sweat='light',
+    requiredEquipment=['dumbbell', 'mat'], optionalEquipment=[], substitutes=[{'for': 'dumbbell', 'use': ['water-bottle'], 'loadNote': 'lighter'}],
+    trainingType=['strength'], movementPattern=['isolation'],
+    contraction=['dynamic'], plane=['frontal'], bodyRegion=['upper'],
+    primaryMuscles=['triceps'], secondaryMuscles=['chest'], stabilizers=['deltoids', 'rotator-cuff', 'forearms'],
+    joints=[{'joint': 'elbow', 'actions': ['flexion', 'extension']}, {'joint': 'shoulder', 'actions': ['abduction', 'adduction']}],
+    intensity='moderate', prerequisites=['floor-transfer'], laterality='bilateral',
+    jointStress=js(shoulder='low', wrist='low'),
+    populationNotes=[], sessionRole=['main'], goals=['hypertrophy', 'strength'],
+    alternatives=['h-db-floor-skull-crusher'], regressions=['h-db-floor-skull-crusher'], progressions=[],
+    aiSummary={'zh': '仰卧屈膝，双哑铃在胸上方两头相对，肘向外张把哑铃内侧一头落到胸口轻碰，再伸肘推回，练大臂后面。',
+               'en': 'Lying, knees bent, dumbbells end to end over the chest; flare the elbows to lower the inner ends to the chest, then press back up for the triceps.'},
+    confidence='medium',
+    diffReason='仰卧小重量、单关节伸肘为主，但肘外张下落轨迹需要控制、哑铃要轻碰胸口，定 2')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

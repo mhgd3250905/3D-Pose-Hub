@@ -254,6 +254,36 @@ T['h-db-single-arm-snatch'] = dict(
     flags=['与 h-kb-swing（壶铃摆荡）区分：摆荡是双手握壶铃、靠伸髋把壶铃荡到胸口高度就落回；本条单手、一直拉过头顶并锁肘',
            ])
 
+T['h-db-tate-press'] = dict(
+    name=zhen('哑铃泰特推举', 'Dumbbell Tate Press'),
+    purpose=zhen('躺着用两只哑铃练手臂后侧，肘往外张、哑铃往胸口收，推的时候手臂后侧使劲', 'Lie on your back with two dumbbells and work the backs of your arms: elbows flare out, the dumbbells come in to your chest, and your triceps push them back up.'),
+    cues=[c(1, '手肘往外张，哑铃内侧一头落到胸口', 'Flare your elbows out and lower the inner ends to your chest', True),
+          c(2, '仰卧屈膝、双脚踩垫，两手把哑铃举在胸口正上方，手臂伸直、掌心朝脚，两只哑铃头对头排成一条线。', 'Lie on your back, knees bent, feet flat. Hold the dumbbells straight up over your chest, palms facing your feet, the two dumbbells end to end in one line.'),
+          c(3, '哑铃轻轻碰到胸口就停，别砸下去；手臂后侧发力把手肘伸直，推回起始位置。', 'Stop as soon as they lightly touch your chest, no dropping. Straighten your elbows with the backs of your arms to press back to the start.')],
+    errors=[zhen('把哑铃落向额头或头两边，做成了仰卧臂屈伸', 'Bringing the dumbbells toward your forehead, which turns it into a skull crusher.'),
+            zhen('手肘贴着身体往下放，大臂落到垫子上，做成了地板卧推', 'Tucking your elbows and lowering your upper arms to the mat, which turns it into a floor press.')],
+    cautions=[zhen('先用轻哑铃，下放时盯着哑铃，慢慢碰到胸口', 'Start light and keep your eyes on the dumbbells as you lower them slowly to your chest.'),
+              zhen('手肘内侧或手腕不舒服就停下，换更轻的哑铃，或只放到一半', 'If your inner elbows or wrists feel uncomfortable, stop, then go lighter or lower only halfway.')],
+    tags={'category': 'strength', 'activeMuscles': ['triceps'], 'synergistMuscles': ['chest', 'deltoids'], 'equipment': ['dumbbell', 'mat'], 'position': 'supine', 'difficulty': 2},
+    unilateral=False,
+    dose={'mode': 'reps', 'sets': 3, 'reps': 10, 'restSeconds': 60},
+    phases={'start': zhen('手臂伸直', 'Arms straight'), 'peak': zhen('哑铃碰胸口', 'Light touch on the chest'), 'end': zhen('伸肘推回', 'Press back up')},
+    training={'kind': 'rep_updown', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 1.5}, {'id': 'hold', 'seconds': 0.3}, {'id': 'back', 'seconds': 1.2}, {'id': 'rest', 'seconds': 0.5}],
+              'source': 'real-tempo r3'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 3.5, 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 2, 'role': 'form', 'zh': '手肘向两边打开', 'en': 'Elbows open to the sides', 'from': ['cue1', 'commonErrors[0]']},
+                         {'afterRep': 6, 'role': 'halfway', 'zh': '哑铃轻碰胸口', 'en': 'Dumbbells just touch your chest', 'from': ['cue3', 'commonErrors[1]']},
+                         {'afterRep': 9, 'key': 'p.last_rep'}],
+           'afterSet': {'moreSets': ['p.rest', 'sec.60'], 'allDone': ['p.nice']}},
+    changes=['fitness-r14 第四批（qua，2026-12-06）新动作，mhgd 05:39 派单：仰卧屈膝，哑铃伸直在胸上方、掌心朝脚、两头相对；屈肘时肘外张、哑铃内侧一头向内下落轻碰下胸口，再伸肘推回',
+             '双侧同时，3 组 × 10 次，休 60 秒；一下 3.5 s（下放 1.5 / 轻碰 0.3 / 推回 1.2 / 0.5），在 3–4 s 常规内；难度 2',
+             '演示 2 次 × 3.5 s；底部肘约 61°、哑铃内侧片离胸口约 3 mm（轻碰不穿入），大臂随肘外张约 65°，肘不落到垫面'],
+    flags=['与 h-db-floor-skull-crusher（仰卧哑铃臂屈伸：大臂竖直不动，哑铃落向额头/头两侧）区分：本条肘外张、哑铃落向胸口',
+           '与 h-db-floor-press（哑铃地板卧推：肘贴近身体、大臂下放到碰地，主练胸）区分：本条大臂不下放到垫面、哑铃两头相对向内收，主练手臂后侧',
+           '派单写「上臂基本不动」：哑铃要碰到胸口，大臂只能随肘外张打开约 65°（肘高约与肩平、不落垫）；若要求大臂更竖直，哑铃到不了胸口，请审核定'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:
