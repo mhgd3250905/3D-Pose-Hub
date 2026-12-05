@@ -10,14 +10,18 @@
 
 ## 汇总
 
-- 条目：117（qua 84 + qua-r2 新增 3（其中 2 条与 qua 重复）+ Hark 33，去重）；已处理 22
-- 生成句子：125（zh 62 / en 63），pass 125，fail 0
+- 条目：117（qua 84 + qua-r2 新增 3（其中 2 条与 qua 重复）+ Hark 33，去重）；已处理 43
+- 生成句子：264（zh 132 / en 132），pass 264，fail 0
 - 无变化句（只核对）：—
 
 
 ## 审计不过（未改文本）
 
 无
+
+## 共用词放不下（未改）
+
+- h-jumping-jack：zh p.last_rep+报数 1.60s > 一下 1.6s（共用词，未改）
 
 ## 逐条
 
@@ -217,47 +221,201 @@ g.rem.0｜zh：文本变（新增句）、无已发布语音；en：文本变（
 g.rem.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜屁股别砸地，腰别塌太狠（2.28 s）｜Don't let your hips drop to the floor（1.70 s）｜第4下后，一下 4.5s（减报数 n.5） 窗 zh 3.78s/en 3.62s｜zh pass；en pass
 
 ### h-hip-gate
-来源：hark；已发布语音：v44/r2-v14；次数 一下 5.0 s；**未处理**
+来源：hark；已发布语音：v44/r2-v14；次数 一下 5.0 s
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：文本变（原「扶椅站姿开髋门」）、已发布包无此句音频｜扶椅站姿开胯门（1.51 s）｜—（未变）｜开场（无固定时间窗）｜zh pass
+
 ### h-jumping-jack
-来源：hark；已发布语音：无；次数 一下 1.6 s（原无 voiceGuide）；**未处理**
+来源：hark；已发布语音：无；次数 一下 1.6 s（原无 voiceGuide）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜标准开合跳（1.16 s）｜Jumping Jack（0.88 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「两脚一起跳开，双臂从身体两侧举过头。」）、无已发布语音；en：文本变（原「Jump both feet apart as your arms sweep overhead.」）、无已发布语音｜跳开时双手从两边甩过头顶，落地脚轻（3.69 s）｜Jump out as your arms sweep overhead, land softly（2.69 s）｜开场（无固定时间窗）｜zh pass；en pass
+
 ### h-kneeling-ab-wheel-rollout
-来源：hark；已发布语音：v44/r2-v42；次数 一下 4.0 s（原 6.6 s）；**未处理**
+来源：hark；已发布语音：v44/r2-v42；次数 一下 4.0 s（原 6.6 s）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+primaryCue｜zh：文本变（原「肋骨别往前翻，腰别往下掉。」）、已发布包无此句音频；en：文本变（原「Keep your lower ribs from flaring and your waist from dropping.」）、已发布包无此句音频｜肋骨往里收，腰别往下掉，轮子走直线（3.37 s）｜Ribs down, waist up, roll the wheel in a straight line（3.11 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：文本变（原「腰别往下塌，肋骨别往前翻」）、已发布包无此句音频；en：文本变（原「Don't let your waist sag or your ribs flare」）、已发布包无此句音频｜腰别往下塌，肋骨往里收（2.28 s）｜Waist up, ribs pulled in（1.58 s）｜第1下后，一下 4.0s（减报数 n.2） 窗 zh 3.28s/en 3.21s｜zh pass；en pass
+g.rem.1｜zh：文本变（原「腰不舒服就滚近一点，别硬够」）、已发布包无此句音频；en：文本变（原「If your back complains, roll a shorter distance」）、已发布包无此句音频｜腰发紧就滚近一点（1.76 s）｜Tight back? Roll a little shorter（2.67 s）｜第3下后，一下 4.0s（减报数 n.4） 窗 zh 3.24s/en 3.14s｜zh pass；en pass
+
 ### h-lateral-squat-walk
-来源：hark；已发布语音：无；次数 一下 5.0 s（原无 voiceGuide）；**未处理**
+来源：hark；已发布语音：无；次数 一下 5.0 s（原无 voiceGuide）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜半蹲侧向走（1.14 s）｜Lateral Squat Walk（1.21 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「先半蹲，脚尖朝前，保持这个高度往右走。」）、无已发布语音；en：文本变（原「Half squat with your toes forward and stay low as you move right.」）、无已发布语音｜一直蹲着别站起来，脚尖朝前往旁边迈（3.30 s）｜Stay low, toes forward, step out to the side（2.95 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜一直蹲着，迈步时别站直（2.28 s）｜Stay low, don't pop up between steps（2.39 s）｜第1下后，一下 5.0s（减报数 n.2） 窗 zh 4.28s/en 4.21s｜zh pass；en pass
+g.rem.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜两脚始终留个胯宽，别并到一起（2.74 s）｜Keep your feet hip-width, never together（2.09 s）｜第3下后，一下 5.0s（减报数 n.4） 窗 zh 4.24s/en 4.14s｜zh pass；en pass
+
 ### h-long-lever-copenhagen-hold
-来源：hark；已发布语音：v44/r2-v42；计时 15 s（原 8 s）；**未处理**
+来源：hark；已发布语音：v44/r2-v42；计时 15 s（原 8 s）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+primaryCue｜zh：文本变（原「上侧脚踝搭凳面，前臂撑地，把胯抬平。」）、已发布包无此句音频；en：文本变（原「Set the top ankle on the seat, press through your forearm, and lift your hips.」）、已发布包无此句音频｜上面的脚踝搭在凳子上，胯抬平别往下掉（3.46 s）｜Top ankle on the bench, hips lifted level（2.39 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.set.1｜zh：文本变（原「胯抬平别掉」）、已发布包无此句音频；en：文本变（原「Hips level, don't drop」）、已发布包无此句音频｜胯抬平，别往下掉（1.74 s）｜Hips level, don't let them drop（1.81 s）｜@3s→8s 窗 zh 4.70s/en 4.70s｜zh pass；en pass
+g.set.2｜zh：文本变（新增句）、已发布包无此句音频；en：文本变（新增句）、已发布包无此句音频｜胸口朝前，下面的脚别踩地（2.42 s）｜Chest facing forward, bottom foot stays up（2.53 s）｜@8s→12s 窗 zh 3.70s/en 3.70s｜zh pass；en pass
+
 ### h-low-foot-assisted-elbow-support-shift
-来源：hark；已发布语音：v44/r2-v42；次数 一下 6.0 s（原 8.0 s）；**未处理**
+来源：hark；已发布语音：v44/r2-v42；次数 一下 6.0 s（原 8.0 s）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+primaryCue｜zh：文本变（原「双掌撑地，慢慢把肩向前移，双肘贴近腰腹。」）、已发布包无此句音频；en：文本变（原「Plant both palms, shift your shoulders forward and keep your elbows close to your waist.」）、已发布包无此句音频｜手肘顶在腰两侧，肩膀慢慢往前移（3.18 s）｜Elbows into your waist, shift your shoulders forward（2.60 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：文本变（原「手肘夹在腰两侧，头别碰地」）、已发布包无此句音频；en：文本变（原「Elbows tight to your waist, head off the floor」）、已发布包无此句音频｜手肘顶在腰两侧，头别碰地（2.58 s）｜Elbows into your waist, head off the floor（2.25 s）｜第1下后，一下 6.0s（减报数 n.2） 窗 zh 5.28s/en 5.21s｜zh pass；en pass
+
 ### h-march-in-place
-来源：hark；已发布语音：无；次数 一下 3.0 s（原无 voiceGuide）；**未处理**
+来源：hark；已发布语音：无；次数 一下 3.0 s（原无 voiceGuide）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜原地踏步摆臂（1.23 s）｜March in Place with Arm Swing（1.60 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「右膝抬起时左手向前摆，换脚也换手。」）、无已发布语音；en：文本变（原「Bring your left hand forward as your right knee lifts, then alternate.」）、无已发布语音｜抬起哪边膝盖，就把另一边的手往前摆（3.13 s）｜Whichever knee comes up, swing the opposite hand forward（2.88 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜手和膝盖交叉着摆（1.74 s）｜Opposite arm, opposite knee（1.60 s）｜第3下后，一下 3.0s（减报数 n.4） 窗 zh 2.24s/en 2.14s｜zh pass；en pass
+g.rem.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜踏在原地别往前走（1.65 s）｜Stay on the same spot（1.37 s）｜第8下后，一下 3.0s（减报数 n.9） 窗 zh 2.28s/en 2.14s｜zh pass；en pass
+
 ### h-pause-pushup
-来源：hark；已发布语音：无；次数 一下 4.0 s（原无 voiceGuide）；**未处理**
+来源：hark；已发布语音：无；次数 一下 4.0 s（原无 voiceGuide）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜底部停顿俯卧撑（1.44 s）｜Paused Push-Up（0.95 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「胸口在垫面上方停稳，再推地。」）、无已发布语音；en：文本变（原「Keep your chest just off the floor throughout the pause.」）、无已发布语音｜胸口停在离地一拳高，停稳了再推起来（3.11 s）｜Stop with your chest a fist off the floor, then press up（3.04 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜胸口离地一拳，别趴在垫子上（2.46 s）｜Chest a fist off the floor（1.46 s）｜第2下后，一下 4.0s（减报数 n.3） 窗 zh 3.24s/en 3.24s｜zh pass；en pass
+g.rem.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜一条直线，屁股别往下掉（2.23 s）｜One straight line, hips up（1.67 s）｜第4下后，一下 4.0s（减报数 n.5） 窗 zh 3.28s/en 3.12s｜zh pass；en pass
+
 ### h-prone-lat-pulldown
-来源：hark；已发布语音：v44/r2-v42；次数 一下 4.0 s；**未处理**
+来源：hark；已发布语音：v44/r2-v42；次数 一下 4.0 s
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+primaryCue｜zh：文本变（原「胸口贴近地面，弯肘拉向肋骨旁。」）、已发布包无此句音频；en：文本变（原「Keep your chest down and bend your elbows toward your ribs.」）、已发布包无此句音频｜胸口贴地，手肘往肋骨两边拉（2.76 s）｜Chest down, pull your elbows to your ribs（2.39 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：文本变（原「胸口贴地，头别抬」）、已发布包无此句音频；en：文本变（原「Chest down, don't lift your head」）、已发布包无此句音频｜胸口贴地，头别往上抬（2.23 s）｜Chest down, head stays low（1.83 s）｜第2下后，一下 4.0s（减报数 n.3） 窗 zh 3.24s/en 3.24s｜zh pass；en pass
+
 ### h-prone-pec-stretch
-来源：hark；已发布语音：无；计时 30 s；**未处理**
+来源：hark；已发布语音：无；计时 30 s
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜俯卧单臂开胸拉伸（1.79 s）｜Prone Single-Arm Chest Stretch（1.74 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「右手贴地，左掌轻推，把左肩慢慢转向上方。」）、无已发布语音；en：文本变（原「Keep your right palm down and gently lift your left shoulder by pressing with your left palm.」）、无已发布语音｜伸开的手贴着地，另一只手轻推，身子往上翻（3.95 s）｜Outstretched hand stays down, other hand pushes, roll your body open（3.99 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.set.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜伸开的手贴住地面，别跟着拖（2.58 s）｜Outstretched hand stays planted on the floor（2.28 s）｜@4s→12s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.2｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜翻到胸口有拉扯感就够了（2.02 s）｜Roll only until you feel the stretch（2.02 s）｜@12s→20s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.3｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜肩膀前面夹着，就把手臂放低（2.58 s）｜Shoulder pinching? Bring your arm down a little（3.02 s）｜@20s→27s 窗 zh 6.70s/en 6.70s｜zh pass；en pass
+
 ### h-prone-y-back-extension-hold
-来源：hark；已发布语音：v44/r2-v42；次数 一下 5.0 s（原 5.95 s）；**未处理**
+来源：hark；已发布语音：v44/r2-v42；次数 一下 5.0 s（原 5.95 s）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+primaryCue｜zh：文本变（原「腿还贴地，胸口和双手一起轻抬。」）、已发布包无此句音频；en：文本变（原「Keep your legs down and lift your chest and both hands together.」）、已发布包无此句音频｜腿贴着地，胸口和两手一起轻轻抬起（3.48 s）｜Legs down, lift your chest and both hands together（2.90 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：时间点变（原 {'afterRep': 1, 'repSeconds': 5.95}）；en：文本变（原「Legs stay down, chest and hands lift together」）、已发布包无此句音频｜腿贴着地，胸口和手一起抬（2.53 s）｜Legs down, chest and hands rise together（2.44 s）｜第1下后，一下 5.0s（减报数 n.2） 窗 zh 4.28s/en 4.21s｜zh pass；en pass
+g.rem.1｜zh：文本变（原「手斜着往头顶伸，腰别硬折」）、已发布包无此句音频；en：文本变（原「Reach diagonally overhead, don't crank your lower back」）、已发布包无此句音频｜肩膀离耳朵远点，手别往下垂（2.65 s）｜Shoulders away from ears, arms reaching long（2.44 s）｜第3下后，一下 5.0s（减报数 n.4） 窗 zh 4.24s/en 4.14s｜zh pass；en pass
+
 ### h-seated-reachback
-来源：qua；已发布语音：v44/r2-v14；计时 30 s；**未处理**
+来源：qua；已发布语音：v44/r2-v14；计时 30 s
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+g.set.3｜zh：文本变（原「胸口挺起，肩往后开」）、已发布包无此句音频；en：文本变（原「Chest up, shoulders open」）、已发布包无此句音频｜屁股挪到肩膀前面有拉感就够，别硬挪（3.39 s）｜Scoot only until the shoulders stretch, don't force it（2.90 s）｜@20s→27s 窗 zh 6.70s/en 6.70s｜zh pass；en pass
+
 ### h-seated-towel-calf-stretch
-来源：qua；已发布语音：无；计时 30 s；**未处理**
+来源：qua；已发布语音：无；计时 30 s
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜坐姿毛巾直膝小腿拉伸（2.16 s）｜Seated Straight-Knee Calf Stretch with Towel（2.02 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「脚跟留在垫上，轻拉毛巾，让右脚掌朝小腿靠近。」）、无已发布语音；en：文本变（原「Rest your heel on the mat and draw your forefoot toward your shin with the towel.」）、无已发布语音｜腿伸直，用毛巾把脚掌往身体这边拉（3.27 s）｜Leg straight, use the towel to draw your forefoot toward you（2.95 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.set.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜膝盖朝天，腿一直伸直（2.23 s）｜Kneecap up, leg stays straight（1.88 s）｜@4s→13s 窗 zh 8.70s/en 8.70s｜zh pass；en pass
+g.set.2｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜背挺直坐高，别为了够脚弓背（2.42 s）｜Sit tall, no rounding to reach the foot（2.37 s）｜@13s→21s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.3｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜脚跟上面扯得刺疼，毛巾就放松点（2.95 s）｜Sharp pull above the heel? Ease off the towel（3.09 s）｜@21s→27s 窗 zh 5.70s/en 5.70s｜zh pass；en pass
+
 ### h-self-resisted-row
-来源：qua；已发布语音：无；次数 一下 3.5 s（原 4 s）；**未处理**
+来源：qua；已发布语音：无；次数 一下 3.5 s（原 4 s）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜站姿徒手自阻划船（1.79 s）｜Standing Self-Resisted Row（1.60 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「左掌给右腕向前的阻力，右肘沿身侧往后拉。」）、无已发布语音；en：文本变（原「Press forward on your right wrist as you pull your right elbow back beside your ribs.」）、无已发布语音｜另一只手顶住手腕，手肘贴着肋骨往后拉（3.55 s）｜Other hand presses on the wrist as your elbow rows back past your ribs（3.48 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：文本变（原「双肩朝前，肘往后拉」）、无已发布语音；en：文本变（原「Face forward and draw your elbow back」）、无已发布语音｜手肘贴着肋骨往后走（1.88 s）｜Elbow rows back past your ribs（1.81 s）｜第2下后，一下 3.5s（减报数 n.3） 窗 zh 2.74s/en 2.74s｜zh pass；en pass
+g.rem.1｜zh：文本变（原「掌心贴稳手腕」）、无已发布语音；en：文本变（原「Keep your palm against your wrist」）、无已发布语音｜两只手一直较着劲（1.70 s）｜Keep both hands pressing（1.35 s）｜第5下后，一下 3.5s（减报数 n.6） 窗 zh 2.78s/en 2.57s｜zh pass；en pass
+
 ### h-shoulder-height-band-external-rotation
-来源：qua；已发布语音：v44/r2-v42；次数 一下 3.5 s（原 4.0 s）；**未处理**
+来源：qua；已发布语音：v44/r2-v42；次数 一下 3.5 s（原 4.0 s）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+primaryCue｜zh：文本变（原「右大臂向右平举，肘与肩同高、弯成直角。」）、已发布包无此句音频；en：文本变（原「Lift your right upper arm sideways to shoulder height. Keep your elbow bent 90 degrees.」）、已发布包无此句音频｜手肘和肩一样高，小臂往上转到竖直（3.25 s）｜Elbow at shoulder height, rotate your forearm up to vertical（3.00 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：文本变（原「手肘和肩一样高，别往下垂」）、已发布包无此句音频；en：文本变（原「Elbow level with your shoulder, no drooping」）、已发布包无此句音频｜手肘一直和肩一样高（1.83 s）｜Elbow stays at shoulder height（1.56 s）｜第2下后，一下 3.5s（减报数 n.3） 窗 zh 2.74s/en 2.74s｜zh pass；en pass
+g.rem.1｜zh：文本变（原「手腕伸直，肩膀别耸」）、已发布包无此句音频；en：文本变（原「Straight wrist, no shrugging」）、已发布包无此句音频｜手腕伸直，肩膀不提（2.02 s）｜Wrist straight, shoulder down（1.74 s）｜第5下后，一下 3.5s（减报数 n.6） 窗 zh 2.78s/en 2.57s｜zh pass；en pass
+
 ### h-side-lying-quad-stretch
-来源：qua；已发布语音：无；计时 30 s；**未处理**
+来源：qua；已发布语音：无；计时 30 s
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜侧卧拉带大腿前侧拉伸（2.18 s）｜Side-Lying Quad Stretch with Strap（1.86 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「左侧卧，带子套在右脚，右手引着脚跟靠近臀部。」）、无已发布语音；en：文本变（原「Lie on your left side and guide your right heel inward with the strap.」）、无已发布语音｜带子套住上面那只脚，把脚跟往屁股拉（3.13 s）｜Loop the strap on your top foot and draw the heel toward your butt（3.16 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.set.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜上面的膝盖朝前，和下面的膝盖对齐（3.16 s）｜Top knee forward, lined up with the bottom knee（2.25 s）｜@4s→13s 窗 zh 8.70s/en 8.70s｜zh pass；en pass
+g.set.2｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜腰别往前顶，大腿前面有拉感就够（2.97 s）｜Lower back stays quiet, a pull in the thigh is enough（2.90 s）｜@13s→21s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.3｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜身子侧着别往后翻（1.88 s）｜Stay on your side, no rolling back（2.11 s）｜@21s→27s 窗 zh 5.70s/en 5.70s｜zh pass；en pass
+
 ### h-single-leg-balance-hold
-来源：qua；已发布语音：无；计时 20 s（原 10 s）；**未处理**
+来源：qua；已发布语音：无；计时 20 s（原 10 s）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜徒手单脚静站（1.35 s）｜Single-Leg Balance Hold（1.39 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「重心移到右脚，站稳再抬左脚。」）、无已发布语音；en：文本变（原「Shift onto your right foot before lifting your left foot.」）、无已发布语音｜重心先移到站的那只脚，再把另一只脚抬起（3.51 s）｜Shift onto your standing foot first, then lift the other（3.00 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.set.1｜zh：文本变（原「两边髋一样高」）、无已发布语音；en：文本变（原「Keep your hips level」）、无已发布语音｜眼睛盯住前面一个点（1.62 s）｜Eyes on one spot ahead（1.28 s）｜@4s→11s 窗 zh 6.70s/en 6.70s｜zh pass；en pass
+g.set.2｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜抬脚那边的胯别往下掉（1.88 s）｜Don't let the lifted hip drop（1.42 s）｜@11s→17s 窗 zh 5.70s/en 5.70s｜zh pass；en pass
+
 ### h-single-leg-pushup
-来源：qua；已发布语音：无；次数 一下 7.0 s（原无 voiceGuide）；**未处理**
+来源：qua；已发布语音：无；次数 一下 7.0 s（原无 voiceGuide）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜单腿俯卧撑（1.16 s）｜Single-Leg Push-Up（1.18 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「一脚轻轻抬起，两边髋一样高。」）、无已发布语音；en：文本变（原「Lift one foot slightly and keep the hips level.」）、无已发布语音｜一只脚抬离地面，身子像木板一样整个下去（3.74 s）｜One foot off the floor, lower your body as one plank（2.95 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜抬起的腿只离地一拳高（2.07 s）｜Lifted leg just off the floor（1.70 s）｜第1下后，一下 7.0s（减报数 n.2） 窗 zh 6.28s/en 6.21s｜zh pass；en pass
+g.rem.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜胸口和胯一起往下走（2.04 s）｜Chest and hips move together（1.56 s）｜第3下后，一下 7.0s（减报数 n.4） 窗 zh 6.24s/en 6.14s｜zh pass；en pass
+
 ### h-single-leg-towel-slider-curl
-来源：qua；已发布语音：v44/r2-v42；次数 一下 4.5 s（原 8.0 s）；**未处理**
+来源：qua；已发布语音：v44/r2-v42；次数 一下 4.5 s（原 8.0 s）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+primaryCue｜zh：文本变（原「胯抬着，一只脚跟压毛巾滑出去再拉回。」）、已发布包无此句音频；en：文本变（原「Keep your hips up while one heel slides the towel out and pulls it back.」）、已发布包无此句音频｜屁股一直抬着，脚后跟把毛巾拉回来（3.02 s）｜Hips stay up as your heel drags the towel back（2.23 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：文本变（原「胯一直离地，脚跟别滑出毛巾」）、已发布包无此句音频；en：文本变（原「Hips stay off the floor, heel stays on the towel」）、已发布包无此句音频｜屁股一直抬着，别碰地（2.09 s）｜Hips stay up off the floor（1.39 s）｜第2下后，一下 4.5s（减报数 n.3） 窗 zh 3.74s/en 3.74s｜zh pass；en pass
+g.rem.1｜zh：文本变（原「空着的脚悬在上面，别踩地帮忙」）、已发布包无此句音频；en：文本变（原「Keep the free foot up, don't let it help」）、已发布包无此句音频｜空着的脚别踩下来（1.51 s）｜Free foot stays in the air（1.44 s）｜第4下后，一下 4.5s（减报数 n.5） 窗 zh 3.78s/en 3.62s｜zh pass；en pass
+
 ### h-skater-bound
-来源：qua；已发布语音：无；次数 一下 3.6 s（原无 voiceGuide）；**未处理**
+来源：qua；已发布语音：无；次数 一下 3.6 s（原无 voiceGuide）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜滑冰侧跳（0.97 s）｜Skater Bound（0.93 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「右脚踩稳，膝盖微弯，左脚收在身后。」）、无已发布语音；en：文本变（原「Balance on your right foot with the knee bent and your left foot tucked behind.」）、无已发布语音｜一只脚往旁边蹬出去，用另一只脚轻轻落稳（3.55 s）｜Push off sideways from one foot and land softly on the other（3.11 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜落地的膝盖对着脚尖（1.76 s）｜Landing knee over your toes（1.56 s）｜第2下后，一下 3.6s（减报数 n.3） 窗 zh 2.84s/en 2.84s｜zh pass；en pass
+g.rem.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜后脚收在身后别着地（1.81 s）｜Back foot stays off the floor（1.53 s）｜第4下后，一下 3.6s（减报数 n.5） 窗 zh 2.88s/en 2.72s｜zh pass；en pass
+
 ### h-spiderman-pushup
-来源：qua；已发布语音：无；次数 一下 7.6 s（原无 voiceGuide）；**未处理**
+来源：qua；已发布语音：无；次数 一下 7.6 s（原无 voiceGuide）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜蜘蛛侠俯卧撑（1.32 s）｜Spiderman Push-Up（1.16 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「弯肘时把一边膝盖带向这一边的手肘。」）、无已发布语音；en：文本变（原「Bring the knee toward the elbow on that side as you lower.」）、无已发布语音｜往下的同时，膝盖从身侧往同一边手肘靠（3.76 s）｜As you lower, bring your knee up the side toward the same elbow（3.04 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜膝盖从身体外侧往手肘走（2.44 s）｜Knee travels outside toward the elbow（1.95 s）｜第1下后，一下 7.6s（减报数 n.2） 窗 zh 6.88s/en 6.81s｜zh pass；en pass
+g.rem.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜腰别扭，胸口照样往下（2.11 s）｜No twisting, chest still lowers（2.11 s）｜第3下后，一下 7.6s（减报数 n.4） 窗 zh 6.84s/en 6.74s｜zh pass；en pass
+
 ### h-split-stance-single-arm-band-row
 来源：qua；已发布语音：v44/r2-v42；次数 一下 3.5 s（原 4.0 s）；**未处理**
 ### h-staggered-pushup
