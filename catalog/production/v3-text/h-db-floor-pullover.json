@@ -1,0 +1,182 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-floor-pullover",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-floor-pullover.js"
+ ],
+ "name": {
+  "zh": "仰卧屈膝哑铃上拉",
+  "en": "Dumbbell Floor Pullover"
+ },
+ "purpose": {
+  "zh": "练背两侧和胸口，也让胳膊举过头顶更顺",
+  "en": "Works the sides of your back and your chest, and helps your arms reach overhead more freely."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "双手捧住哑铃，手肘微弯，往头后放再拉回胸口上方",
+    "en": "Cup the dumbbell with soft elbows, take it behind your head and pull it back over your chest"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "屈膝躺平，两脚踩实，两手掌心托住哑铃一头。",
+    "en": "Lie on your back, knees bent and feet flat; both palms cradle one end of the dumbbell."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "哑铃到头后时腰贴住垫子，哑铃停在地面上方，别磕地。",
+    "en": "As the dumbbell goes behind your head, keep your lower back on the mat and stop before it touches the floor."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "哑铃往后放时腰拱起来离开垫子",
+   "en": "Lower back arching off the mat as the weight goes back."
+  },
+  {
+   "zh": "手肘一会儿弯一会儿直，变成了推举",
+   "en": "Bending and straightening the elbows so it turns into a press."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "肩膀到头后卡着疼时，只放到耳朵旁边就拉回来",
+   "en": "If your shoulder pinches overhead, stop at ear level."
+  },
+  {
+   "zh": "先用轻哑铃，两手托不牢就别加重",
+   "en": "Start light; if your grip on the end feels shaky, don't go heavier."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "lats",
+   "chest"
+  ],
+  "synergistMuscles": [
+   "triceps",
+   "serratus",
+   "core"
+  ],
+  "equipment": [
+   "dumbbell",
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "往头后放",
+   "en": "Reach back"
+  },
+  "peak": {
+   "zh": "停在头后",
+   "en": "Stretch overhead"
+  },
+  "end": {
+   "zh": "拉回胸口",
+   "en": "Pull over chest"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.5
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 C（qua，2026-12-05）",
+    "草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写（名称保留）",
+    "节奏按真实带练：一下 4.5 s（往头后放 2.5 / 底部 0.5 / 拉回 1.5），不照动画 7 s；顶点 <0.8 s 改 rep_updown",
+    "剂量 3 组 × 10 次，休息 45→60 秒（与样板力量动作一致）"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "腰贴住垫子，别跟着拱起来",
+    "en": "Lower back stays flat on the mat",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "手肘一直微弯，角度别变",
+    "en": "Keep the same soft bend in your elbows",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

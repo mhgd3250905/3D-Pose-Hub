@@ -1,0 +1,183 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-toy-soldier-kick",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-toy-soldier-kick.js"
+ ],
+ "name": {
+  "zh": "直腿前踢碰手",
+  "en": "Toy Soldier Kick"
+ },
+ "purpose": {
+  "zh": "让大腿后面和胯活动开，跑跳前热身用",
+  "en": "Loosens the backs of your thighs and your hips before running or jumping."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "腿伸直往前踢，脚尖去碰另一边伸出的手",
+    "en": "Kick a straight leg up toward the opposite outstretched hand"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "站着的那只脚整个脚掌踩地，上身挺直，别弯腰去凑脚尖。",
+    "en": "Keep the standing foot flat and your chest tall; don't bend over to meet your toes."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "右腿先踢，左右各踢一次算 1 次；够不到手就踢到哪儿算哪儿。",
+    "en": "Right leg kicks first; one kick with each leg counts as one. If you can't reach your hand, kick as high as is comfortable."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "为了踢高弯腰驼背，上身往前扑",
+   "en": "Rounding your back and lunging forward to kick higher."
+  },
+  {
+   "zh": "踢的那条腿膝盖弯了",
+   "en": "Bending the kicking knee."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "大腿后面拉得发紧时，踢低一点，别甩着硬踢",
+   "en": "If the back of your thigh pulls tight, kick lower and don't fling the leg."
+  },
+  {
+   "zh": "单腿站不稳时，站在墙边，一只手扶墙",
+   "en": "If balance is shaky, stand next to a wall and touch it with one hand."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "hamstrings",
+   "hip-flexors"
+  ],
+  "synergistMuscles": [
+   "quadriceps",
+   "core"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 8,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "抬腿前踢",
+   "en": "Kick up"
+  },
+  "peak": {
+   "zh": "脚碰到手",
+   "en": "Touch your hand"
+  },
+  "end": {
+   "zh": "落脚站稳",
+   "en": "Step down"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 C（qua，2026-12-05）",
+    "名称「原地直腿前踢点手」改「直腿前踢碰手」：「点手」听不懂，「原地」多余",
+    "草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "左右轮流：rep_alternate、repUnit left+right、剂量每侧 8 次；startingSide right（spec 0–3 s 右腿先踢）",
+    "节奏按真实带练：一侧一下 2.4 s（踢起 1.2 / 落下 1.2），小幅热身动作；一左一右计 1 次 = 4.8 s",
+    "肌群码改库内常用 quadriceps/core；tags.scenes 移到 ai-tags"
+   ],
+   "flags": [
+    "unilateral 保持 false（左右轮流），与样板后撤弓步接提膝（unilateral true + alternate）写法不同；按 text.py 两种都放行，发布若要统一请定"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.8,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "上身挺直，别弯腰去凑脚尖",
+    "en": "Chest tall, don't bend to your toes",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "踢的那条腿膝盖伸直",
+    "en": "Keep the kicking knee straight",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

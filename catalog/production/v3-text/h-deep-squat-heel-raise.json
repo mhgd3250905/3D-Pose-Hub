@@ -1,0 +1,176 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-deep-squat-heel-raise",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-deep-squat-heel-raise.js"
+ ],
+ "name": {
+  "zh": "全蹲位提踵",
+  "en": "Deep Squat Heel Raise"
+ },
+ "purpose": {
+  "zh": "蹲到底再踮脚，练小腿和脚踝，蹲得更稳",
+  "en": "Rising onto your toes at the bottom of a squat builds your calves and ankles for a steadier squat."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "屁股高度不变，踮起脚后跟到前脚掌，再轻轻放平",
+    "en": "Keep hips at one height, rise onto the balls of your feet and set heels down softly"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "两手往前平伸帮平衡，胸口挺起来，背别弓。",
+    "en": "Arms reach forward for balance, chest up, back not rounded."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "踮起时大脚趾那边踩实，脚别往外侧翻，膝盖对着脚尖。",
+    "en": "On your toes, press through the big-toe side so your feet don't roll out; knees track over your toes."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "踮脚时屁股跟着往上抬",
+   "en": "Hips rising as you go up on your toes."
+  },
+  {
+   "zh": "脚往外侧翻，小脚趾那边吃力",
+   "en": "Rolling onto the outer edges of your feet."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "蹲到底脚后跟就离地的人，先扶着门框或椅背做",
+   "en": "If your heels already lift at the bottom, hold a doorframe or chair back."
+  },
+  {
+   "zh": "膝盖蹲深了疼时，蹲高一点再踮",
+   "en": "If deep squatting hurts your knees, sit a little higher before rising."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "calves"
+  ],
+  "synergistMuscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 10,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "踮起脚跟",
+   "en": "Rise up"
+  },
+  "peak": {
+   "zh": "踮着停住",
+   "en": "Stay on your toes"
+  },
+  "end": {
+   "zh": "脚跟放平",
+   "en": "Heels down"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 C（qua，2026-12-05）",
+    "草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写（名称保留）",
+    "节奏按真实带练：一下 3.2 s（踮起 1.0 / 顶点停 1.0 / 放平 1.2），小幅动作，不照动画 2-2-2；顶点 ≥0.8 s 保持 rep_hold",
+    "肌群码改库内常用 quadriceps；cautions 写扶门框/椅背和蹲高一点的退法"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.2,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "屁股高度别变",
+    "en": "Hips stay level",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "大脚趾那边踩实",
+    "en": "Press through big toes",
+    "from": [
+     "cue3"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-step-touch",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-step-touch.js"
+ ],
+ "name": {
+  "zh": "侧点步律动",
+  "en": "Step-Touch"
+ },
+ "purpose": {
+  "zh": "左右迈步加脚尖点地，轻松把腿活动开、心跳带起来",
+  "en": "Side steps with a toe tap warm up your legs and get your heart rate up."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "往一边迈一大步踩实，另一只脚并过来用脚尖轻点",
+    "en": "Step wide to one side and bring the other foot in for a light toe tap"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "膝盖微弯，迈步和点地时都顺势往下沉一点，两手跟着自然摆。",
+    "en": "Knees soft; dip a little on each step and tap, and let your arms swing naturally."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "点地那只脚别踩实，直接往回迈；右脚先迈，左右各迈一次算 1 次。",
+    "en": "The tapping foot takes no weight and steps straight back out. Right foot first; one step each way counts as one."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "点地的脚也踩实了，重心跟不上",
+   "en": "Putting full weight on the tapping foot."
+  },
+  {
+   "zh": "腿伸得笔直，一点都不弯",
+   "en": "Legs locked straight with no knee bend."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "膝盖一弯就疼时，步子迈小、别往下沉",
+   "en": "If bending your knees hurts, take smaller steps and skip the dip."
+  },
+  {
+   "zh": "楼下有人时穿软底鞋，脚轻轻落地",
+   "en": "If someone lives below you, wear soft shoes and land lightly."
+  }
+ ],
+ "tags": {
+  "category": "cardio",
+  "activeMuscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "calves",
+   "abductors"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 12,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "侧迈一步",
+   "en": "Step out"
+  },
+  "peak": {
+   "zh": "脚尖点地",
+   "en": "Tap your toe"
+  },
+  "end": {
+   "zh": "往回迈步",
+   "en": "Step back"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 C（qua，2026-12-05）",
+    "英文名去掉 Groove；草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写（中文名保留）",
+    "rep_alternate、left+right、剂量每侧 12 次；startingSide right（spec 右脚先往右迈）",
+    "节奏按真实带练：一侧一下 2.0 s（迈步 1.0 / 点地 1.0），草稿 1.5 s（80 BPM 两拍）；一左一右 = 4.0 s",
+    "肌群改 quadriceps/glutes 主动、calves/abductors 协同"
+   ],
+   "flags": [
+    "查重：与 h-step-jack 低冲击开合跳相近；那条是单脚出去再收回、双臂上举，本条是左右横移迈步加脚尖点地，按不同动作照常做",
+    "跟音乐的有氧律动常见 1.5 s 一侧（草稿 80 BPM）；按「简单小幅 2–3 s」取 2.0 s，若要贴音乐请定"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "点地的脚别踩实",
+    "en": "Tapping foot stays light",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "role": "halfway",
+    "zh": "膝盖一直微微弯着",
+    "en": "Keep your knees soft",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 11,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}
