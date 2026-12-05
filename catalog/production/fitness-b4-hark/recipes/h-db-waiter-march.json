@@ -1,0 +1,80 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-waiter-march",
+  "nameZh": "单手过头托哑铃原地踏步",
+  "nameEn": "Single-Arm Overhead Dumbbell March",
+  "spec": "drill-anim/specs/h-db-waiter-march.js",
+  "specSha256Lf": "153cfd3fe7530fe6ef70f600cee1f7f867e599ae05dc5868910fe35a6c863362",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.5,
+      0.12,
+      0.866
+    ],
+    "fit": [
+      "head",
+      "rightPalm",
+      "rightElbow",
+      "leftPalm",
+      "leftToe",
+      "rightToe",
+      "leftKnee",
+      "rightKnee",
+      "pelvis"
+    ],
+    "at": 2
+  },
+  "cameraScale": 1.2,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作 fitness-b4（Hark 分支 qua/fitness-b4-hark，用户 2026-12-04）：只出沙箱预览拼图，mp4 交渲染机：单手过头托哑铃原地踏步（右手持铃）",
+    "plans": "站姿；右手持一只哑铃推到头顶锁肘、腕在肩正上方，中立握（掌心朝头、握把前后向），哑铃全程水平不晃；左右交替抬膝至髋高（大腿水平、小腿垂直），节奏 2-0-2；骨盆随支撑脚平移约 3 cm 不倾斜，躯干不侧倾；左手自然垂在体侧；正前偏 30° 机位（持铃侧）；哑铃沿用 main 单手握铃做法（deltoids-B-lfx2 / h-suitcase-march-lfx1：recipe 手 native + v5.grip 右手 + spec 哑铃对准握槽），哑铃片半径 40 mm",
+    "selectedSpec": "drill-anim/specs/h-db-waiter-march.js",
+    "relatedPublishedAction": "h-suitcase-march"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

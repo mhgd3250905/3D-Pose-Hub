@@ -1,0 +1,185 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-sumo-shoulder-twist",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-sumo-shoulder-twist.js"
+ ],
+ "name": {
+  "zh": "马步压肩扭转",
+  "en": "Sumo Squat Shoulder Twist"
+ },
+ "purpose": {
+  "zh": "马步开胯，同时让上背左右转开，练腿前热身很好用",
+  "en": "Opens the hips in a wide squat while turning the upper back side to side; a great warm-up."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手撑大腿，一侧肩膀往前下压，上背转过去",
+    "en": "Hands on thighs, press one shoulder forward and turn your upper back"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双脚比肩宽很多、脚尖朝外，蹲到大腿接近水平，扭的时候屁股高度不变。",
+    "en": "Feet very wide, toes out, sink until thighs are nearly level; hips stay at the same height as you turn."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "两边肩膀轮流压，这边压完那边也压一回，才算 1 次。",
+    "en": "Shoulders take turns; one press on each side makes one."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "一扭身子屁股就站高了",
+   "en": "Standing up out of the squat every time you twist."
+  },
+  {
+   "zh": "膝盖往里倒，没对着脚尖",
+   "en": "Knees caving in instead of tracking over the toes."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "大腿内侧拉得太紧时站高一点、两脚收窄一点",
+   "en": "If your inner thighs feel too tight, stand a bit higher and bring your feet in."
+  },
+  {
+   "zh": "膝盖不舒服时蹲浅一些，手撑的位置往上挪",
+   "en": "If your knees complain, squat shallower and move your hands higher up your thighs."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "adductors",
+   "obliques"
+  ],
+  "synergistMuscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 8,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "压肩转身",
+   "en": "Press and turn"
+  },
+  "peak": {
+   "zh": "转到有感觉",
+   "en": "Feel the twist"
+  },
+  "end": {
+   "zh": "转回正面",
+   "en": "Face forward"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.8
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 D（qua，2026-12-05）：Anti 草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "spec 用复修版 origin/antigravity/fitness-b9-anti @e3b1ff3f（6.5 s / 195 帧，首尾补 0.5 s 中立）",
+    "左右轮流 → rep_alternate：一侧一下 3.0 s（压肩转 1.2 / 停 0.8 / 转回 1.0），左右各一次计 1 次 = 6.0 s；startingSide left（spec 0.5–3.1 s 先压左肩）",
+    "剂量 2 组 × 每侧 8 次，休 30 s；文案用「开胯」",
+    "difficulty 1 → 2：整组要一直蹲住宽马步（约 50 s），需要一点腿部力量和大腿内侧柔韧",
+    "器械去掉 mat（站姿不需要垫子）；协同肌 deltoids 换 glutes（肩只是压，不发力推举）",
+    "ai-tags 已建（catalog/ai-tags/actions/h-sumo-shoulder-twist.json），difficulty 2 两边同值；未登记 candidates/index/production family",
+    "mhgd 审改（qua，2026-12-05）：第 5 次后的提醒改为「膝盖往外撑，跟脚尖一个方向」"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "扭的时候屁股高度别变，一直蹲着",
+    "en": "Hips stay low the whole time you twist",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "膝盖往外撑，跟脚尖一个方向",
+    "en": "Push your knees out in line with your toes",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

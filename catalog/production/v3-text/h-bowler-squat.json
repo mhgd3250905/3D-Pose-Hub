@@ -1,0 +1,193 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-bowler-squat",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-bowler-squat.js"
+ ],
+ "name": {
+  "zh": "保龄球手单腿蹲",
+  "en": "Bowler Squat"
+ },
+ "purpose": {
+  "zh": "单腿蹲加斜着够地，专练屁股外侧和单腿站稳",
+  "en": "A one-leg squat with a cross-body reach that works the side of your butt and one-leg balance."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "后腿往斜后方划，另一侧手去够站腿脚外侧",
+    "en": "Sweep the back leg diagonally behind; the opposite hand reaches past the standing foot"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "像打保龄球出手那样，屁股往后坐、上身往前倒，后背是平的。",
+    "en": "Like rolling a bowling ball: hips back, chest forward, back flat."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "后脚整组悬空不着地，站着那只脚踩实，夹紧屁股站直。",
+    "en": "The back foot never touches down; standing foot flat, squeeze your butt to stand tall."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "站腿膝盖跟着往里倒，胯往外顶",
+   "en": "Standing knee caving in and the hip jutting out to the side."
+  },
+  {
+   "zh": "弯腰去够，背拱得像虾米",
+   "en": "Rounding your back to reach instead of sitting the hips back."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "站不稳就一只手扶墙或椅背，够得浅一点",
+   "en": "If you're wobbly, hold a wall or chair back and don't reach as far."
+  },
+  {
+   "zh": "腰后面发紧时少往前倒，手够到小腿就行",
+   "en": "If your lower back tightens, lean less and reach only to the shin."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "glutes",
+   "abductors"
+  ],
+  "synergistMuscles": [
+   "quadriceps",
+   "hamstrings"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 3
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 6,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "后腿斜划",
+   "en": "Sweep back"
+  },
+  "peak": {
+   "zh": "伸手够地",
+   "en": "Reach down"
+  },
+  "end": {
+   "zh": "站直收腿",
+   "en": "Stand tall"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.6
+   },
+   {
+    "id": "back",
+    "seconds": 1.4
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 D（qua，2026-12-05）：Anti 草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "节奏按真实带练：rep_updown 一下 4.2 s（下蹲够地 2.2 / 底部 0.6 / 站起 1.4），Anti rep_hold 6 s 重算",
+    "单侧分开做：each-side-separately、startingSide left（spec 左腿站、右腿斜后划）；站姿原地换腿不加 sideSwitchSeconds；剂量 3 组 × 每侧 6 次，休 60 s",
+    "肌群 hip-abductors 改用库内码 abductors；器械去掉 mat（站姿、后脚悬空）",
+    "ai-tags 已建（catalog/ai-tags/actions/h-bowler-squat.json），difficulty 3 两边同值；未登记 candidates/index/production family"
+   ],
+   "flags": [
+    "spec 取自 origin/antigravity/fitness-b9-anti @e3b1ff3f（Anti 正在退修本动作）：spec 可能随退修更新，若更新需重跑 definition/语音"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.2,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "屁股往后坐，背是平的",
+    "en": "Hips back and your back flat",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "站腿膝盖别往里倒",
+    "en": "Standing knee doesn't cave in",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_right"
+   ]
+  },
+  "sides": {
+   "order": [
+    "left",
+    "right"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边"
+  }
+ }
+}

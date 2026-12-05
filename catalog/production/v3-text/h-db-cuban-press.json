@@ -1,0 +1,185 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-cuban-press",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-cuban-press.js"
+ ],
+ "name": {
+  "zh": "哑铃古巴推举",
+  "en": "Dumbbell Cuban Press"
+ },
+ "purpose": {
+  "zh": "练肩膀后面和上背，让胳膊往外转、往上举更顺",
+  "en": "Works the back of your shoulders and upper back so turning the arms out and reaching overhead feel smoother."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手肘提到肩高，小臂往上转直，再推过头顶",
+    "en": "Elbows to shoulder height, turn the forearms up, then press overhead"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "提肘时大臂和地面平行，手肘弯成直角，哑铃垂在手肘下面。",
+    "en": "As you lift, upper arms level, elbows bent to a right angle, dumbbells hanging below them."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "转小臂时大臂不动，转到小臂竖直、掌心朝前。",
+    "en": "Upper arms stay put while the forearms turn up until they're vertical, palms forward."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "提肘时肩膀往上顶到耳朵边",
+   "en": "Hiking your shoulders up to your ears as you lift."
+  },
+  {
+   "zh": "转小臂时手肘往下掉",
+   "en": "Elbows dropping as the forearms turn."
+  },
+  {
+   "zh": "推过头时腰往后仰",
+   "en": "Arching your lower back as you press overhead."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "用很轻的哑铃，矿泉水瓶也行",
+   "en": "Use very light dumbbells; water bottles work too."
+  },
+  {
+   "zh": "转小臂时肩膀里面疼，就只转到一半",
+   "en": "If your shoulder hurts inside as you turn, only turn halfway."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "deltoids",
+   "rotator-cuff"
+  ],
+  "synergistMuscles": [
+   "upper-back",
+   "triceps"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "提肘转臂",
+   "en": "Lift and turn"
+  },
+  "peak": {
+   "zh": "推过头顶",
+   "en": "Press overhead"
+  },
+  "end": {
+   "zh": "原路放回",
+   "en": "Reverse it"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 3.0
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 2.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 A（qua，2026-12-05）：qua b5 草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "节奏按真实带练：一下 6.0 s（提肘+转臂+推 3.0 / 顶点 0.5 / 原路放回 2.5），三段式大幅动作取 4–6 s 上沿，不照动画 10 s；顶点 <0.8 s 用 rep_updown；剂量 2×8 → 3 组 × 8 次，休息 60 秒",
+    "协同肌 trapezius（库内无此码）→ upper-back；cues 4 → 3",
+    "voiceGuide 2 句要领 + p.last_rep，phaseCues none"
+   ],
+   "flags": [
+    "coverFrame 158（5.25 s 头顶伸直顶点，与阿诺德推举样板同口径）；若封面要突出古巴推举特有的「90/90 转臂」可改 108（3.6 s 小臂转到竖直）"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "转小臂时大臂端平，手肘别掉",
+    "en": "Upper arms stay level as the forearms turn",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "提肘时肩膀放低，别耸起来",
+    "en": "Keep your shoulders low as the elbows rise",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

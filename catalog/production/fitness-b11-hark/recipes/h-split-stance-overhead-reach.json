@@ -1,0 +1,82 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-split-stance-overhead-reach",
+  "nameZh": "分腿站双臂上举",
+  "nameEn": "Split Stance Overhead Reach",
+  "spec": "drill-anim/specs/h-split-stance-overhead-reach.js",
+  "specSha256Lf": "dd5240b0ea7e8ba331c2e7afa19e13231129e254ae4bf29980a2973b25055cb6",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fb11h-raise.mjs": "5f7f18bffc2d1a6db24b4d7e5ec08fb5bca6dde685688f2eeec846b81d6b27bb"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -1,
+      0.15,
+      0.45
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 1.5
+  },
+  "cameraScale": 1.2,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作 fitness-b11（Hark 分支 qua/fitness-b11-hark，mhgd 2026-12-04）：马步双哑铃侧平举、站姿哑铃交替前平举、马步前平举转体、分腿站双臂上举（余量：跪立双臂上举、半跪双臂上举）；只出沙箱预览拼图，mp4 交渲染机：分腿站双臂上举（无器械）",
+    "plans": "前后分腿站（同 h-split-stance-single-arm-band-row 的站姿），后脚跟抬起、前脚全掌；双臂垂于体侧，伸直从前方举过头顶，停 1 s，放下；肋骨不外翻、不塌腰；一侧两次后换腿（踏步换前后脚）再做两次；首尾帧相同",
+    "selectedSpec": "drill-anim/specs/h-split-stance-overhead-reach.js",
+    "relatedPublishedAction": "h-split-stance-single-arm-band-row"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

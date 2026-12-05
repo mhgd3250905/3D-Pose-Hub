@@ -1,0 +1,182 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-forearm-plank-rock",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-forearm-plank-rock.js"
+ ],
+ "name": {
+  "zh": "前臂平板前后摆",
+  "en": "Forearm Plank Rock"
+ },
+ "purpose": {
+  "zh": "前臂撑着身体往前往后挪，练肚子和肩膀扛得住",
+  "en": "Rocking forward and back in a forearm plank trains your abs and shoulders to hold you steady."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "身体绷成一块板，脚尖蹬着往前挪过手肘，再往后推",
+    "en": "Body stiff as a board, push off your toes to slide forward past your elbows, then back"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "手肘在肩膀正下方，头到脚后跟一条直线。",
+    "en": "Elbows under your shoulders, one straight line from head to heels."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "只靠肩膀前后推，屁股别撅高、腰别塌；往前再往后算 1 次。",
+    "en": "Move from your shoulders only; hips don't pike or sag. Forward and back is one rep."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "往前挪时腰往下塌",
+   "en": "Lower back sagging as you shift forward."
+  },
+  {
+   "zh": "屁股撅起来，身体像个小山",
+   "en": "Hips piking up into a tent."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "腰发酸时，前后挪的距离小一点，或者膝盖跪着做",
+   "en": "If your lower back aches, rock a shorter distance or do it from your knees."
+  },
+  {
+   "zh": "手肘压在硬地上疼，就垫条毛巾",
+   "en": "If your elbows hurt on a hard floor, pad them with a towel."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "abs",
+   "serratus"
+  ],
+  "synergistMuscles": [
+   "deltoids",
+   "quadriceps"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "plank",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "往前挪",
+   "en": "Rock forward"
+  },
+  "peak": {
+   "zh": "过肘停住",
+   "en": "Past the elbows"
+  },
+  "end": {
+   "zh": "推回原位",
+   "en": "Push back"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 0.8
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 C（qua，2026-12-05）",
+    "按次数计（mhgd 已定）：前后摆是一前一后来回动的动态动作，真实带练按来回次数数，不当计时平板；往前再往后算 1 次",
+    "英文名 Body Saw 改 Forearm Plank Rock（库里 slider body saw 是另一个动作）；草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "节奏按真实带练：一下 3.5 s（往前挪 1.5 / 过肘停 0.8 / 推回 1.2），不照动画 6 s 2-1-2-1；顶点 0.8 s 用 rep_hold",
+    "肌群码 quads 改库内常用 quadriceps"
+   ],
+   "flags": [
+    "查重：与 h-slider-body-saw（直臂、脚踩滑盘前后滑）相近；本条前臂撑、脚尖蹬地无器械，按不同动作照常做"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "腰别塌，屁股别撅高",
+    "en": "No sagging, no piking",
+    "from": [
+     "commonErrors[0]",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "手肘在肩膀正下方",
+    "en": "Elbows under your shoulders",
+    "from": [
+     "cue2"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

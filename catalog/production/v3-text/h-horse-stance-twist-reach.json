@@ -1,0 +1,183 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-horse-stance-twist-reach",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-horse-stance-twist-reach.js"
+ ],
+ "name": {
+  "zh": "马步前平举转体",
+  "en": "Horse Stance Twist Reach"
+ },
+ "purpose": {
+  "zh": "练腰两侧转身的力量，同时蹲马步练大腿",
+  "en": "Trains your waist to turn while the horse stance works your thighs."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "膝盖和胯朝前不动，只转胸口带着手臂走",
+    "en": "Knees and hips face forward; turn only your chest and arms"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "两臂伸直平举在胸前，像捧着一个大箱子，转的时候别掉下来。",
+    "en": "Arms straight out in front like holding a big box; don't let them drop as you turn."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "转完一边再转另一边，两边都转到才算 1 次。",
+    "en": "Turn to one side, then the other; both directions together make one rep."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "转身时膝盖也跟着往里倒",
+   "en": "Knees caving in as you turn."
+  },
+  {
+   "zh": "手臂越转越低，箱子快掉了",
+   "en": "Arms sinking lower with every turn."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "腰拧着不舒服就转小一点，胸口朝斜前方就够",
+   "en": "If your back feels twisted, turn less; chest facing a front corner is plenty."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "obliques",
+   "quadriceps"
+  ],
+  "synergistMuscles": [
+   "adductors",
+   "deltoids",
+   "glutes"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "胸口转开",
+   "en": "Turn"
+  },
+  "peak": {
+   "zh": "转到侧边",
+   "en": "Turned"
+  },
+  "end": {
+   "zh": "转回正面",
+   "en": "Face front"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.6
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1（qua 批次 B，2026-12-05）：草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "左右轮流：startingSide right（spec 前半段右转）、rep_alternate、repUnit left+right，剂量每侧 8 次",
+    "节奏按真实带练：一侧一下 3.0 s（转 1.2 / 停 0.6 / 转回 1.2），不照动画 5.33 s；一左一右 = 6.0 s",
+    "协同肌加 glutes；去掉草稿「转得太快」一条（节奏不进文案）",
+    "同轮 hark/fitness-meta-r1 另有 h-horse-stance-* 系列（静蹲/开合/上举/侧屈），与本条不同，照常做",
+    "单侧/轮流 cue 不写死左右（STYLE §4）；ai-tags 已建，difficulty 2 与 v3-text 同值，textSha 钉当前文本；未登记 candidates/index"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "膝盖朝前，别跟着胸口转",
+    "en": "Knees face forward, only the chest turns",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "手臂一直平举，别越转越低",
+    "en": "Keep your arms level as you turn",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

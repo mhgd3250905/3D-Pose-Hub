@@ -1,0 +1,188 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-cross-legged-sit-to-stand",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-cross-legged-sit-to-stand.js"
+ ],
+ "name": {
+  "zh": "盘腿坐到站起（不扶手）",
+  "en": "Cross-Legged Sit to Stand (No Hands)"
+ },
+ "purpose": {
+  "zh": "练腿和屁股的力气和身体协调，不用手也能从地上站起来",
+  "en": "Builds leg and glute strength and coordination so you can get up off the floor without your hands."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "上身前倾，重心压到脚上，手不碰地直接站起",
+    "en": "Lean forward, get your weight over your feet, and stand without your hands"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "盘腿坐好，两臂往前平举，整个过程手都举着。",
+    "en": "Sit cross-legged with both arms reaching forward, and keep them there the whole time."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "坐回垫子时先蹲低，屁股轻轻落到垫子上再盘回腿。",
+    "en": "To sit back down, squat low first and let your hips touch down softly before the legs fold."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "手撑地或撑腿借力",
+   "en": "Pushing off the floor or your legs with your hands."
+  },
+  {
+   "zh": "重心还在屁股上就硬站",
+   "en": "Trying to stand before your weight is over your feet."
+  },
+  {
+   "zh": "坐下时一屁股砸回垫子",
+   "en": "Dropping onto the mat when you sit back down."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "站不起来就先扶着椅子练，或者一只手轻撑地",
+   "en": "If you can't get up yet, hold a chair or touch one hand to the floor."
+  },
+  {
+   "zh": "膝盖拧着疼就别盘腿，改成两脚平放蹲起",
+   "en": "If your knees feel twisted, uncross the legs and stand up from a flat-footed squat."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "hip-flexors",
+   "adductors",
+   "abs",
+   "calves"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "seated",
+  "difficulty": 3
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 5,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "前倾站起",
+   "en": "Lean and rise"
+  },
+  "peak": {
+   "zh": "站直",
+   "en": "Stand tall"
+  },
+  "end": {
+   "zh": "蹲低坐回",
+   "en": "Squat and sit"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.5
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 3.0
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 A（qua，2026-12-05）：qua b5 草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "节奏按真实带练：一下 6.0 s（站起 2.5 / 站直 0.5 / 坐回 3.0），不照草稿动画 12 s；顶点 <0.8 s 用 rep_updown；剂量 2×5 → 3 组 × 5 次，休息 60 秒",
+    "cues 4 → 3（站起、开始姿势、坐回）；cautions 改具体退法（扶椅、单手撑地、不盘腿）",
+    "voiceGuide 2 句要领（第 1、3 下后）+ p.last_rep，phaseCues none"
+   ],
+   "flags": [
+    "coverFrame 102（3.4 s 交叉脚深蹲、手不碰地）比站直帧更能看出「不扶手从地上起」；如要站直帧可用 183（6.1 s）"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 1,
+    "role": "form",
+    "zh": "两臂一直往前举，手别碰地",
+    "en": "Arms stay forward, hands off the floor",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 3,
+    "role": "halfway",
+    "zh": "重心先到脚上，屁股再离地",
+    "en": "Weight onto your feet before your hips lift",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

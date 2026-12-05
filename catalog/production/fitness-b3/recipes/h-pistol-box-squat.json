@@ -1,0 +1,78 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-pistol-box-squat",
+  "nameZh": "单腿坐椅站起",
+  "nameEn": "Single-Leg Box Squat to Chair",
+  "spec": "drill-anim/specs/h-pistol-box-squat-r2.js",
+  "specSha256Lf": "8308d1d8c22b4354691748fa10880a33123d1015381d79123477b419a90d532e",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.055,
+      0.045
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.215,
+    "k": 1,
+    "drift": 0,
+    "at": 3,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "The right leg supports the 3-second descent, 1-second light chair touch and 1-second rise. The raised left heel stays clearly separated from the floor throughout the side view."
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-pistol-box-squat-r2.js",
+    "relatedPublishedAction": "h-doorframe-assisted-pistol-squat",
+    "renderer": "tools/v5/render-masters-v5.mjs"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

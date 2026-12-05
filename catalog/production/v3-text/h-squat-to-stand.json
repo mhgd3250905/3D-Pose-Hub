@@ -1,0 +1,185 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-squat-to-stand",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-squat-to-stand.js"
+ ],
+ "name": {
+  "zh": "抓脚尖深蹲到体前屈",
+  "en": "Toe-Grab Squat to Stand"
+ },
+ "purpose": {
+  "zh": "让胯、大腿内侧和大腿后面活动开，练稳稳蹲到底",
+  "en": "Loosens your hips, inner thighs and hamstrings, and teaches you to sink into a deep, steady squat."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手指勾住鞋尖不松手，屁股往下蹲到底",
+    "en": "Keep your fingers hooked on your toes and sink all the way down"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "蹲到最低时脚后跟踩实，胸口往上抬，手肘在膝盖里面把膝盖往外撑。",
+    "en": "At the bottom, heels down, chest up, elbows inside the knees pushing them out."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "手还勾着鞋尖，屁股往天花板抬，膝盖能伸多直伸多直。",
+    "en": "Hands still on your toes, lift your hips toward the ceiling and straighten your knees as far as they go."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "蹲的时候脚跟抬起来，人往前栽",
+   "en": "Heels coming up so you tip forward onto your toes."
+  },
+  {
+   "zh": "起身时手离开了鞋尖",
+   "en": "Letting go of your toes on the way up."
+  },
+  {
+   "zh": "膝盖往里倒，跟脚尖不在一个方向",
+   "en": "Knees caving in instead of following your toes."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "大腿后面紧，膝盖弯着点也行，别硬伸直",
+   "en": "If your hamstrings are tight, keep a bend in the knees. Don't force them straight."
+  },
+  {
+   "zh": "起身头晕时，先在蹲位多待一会儿再起",
+   "en": "If you get dizzy standing up, stay in the squat a moment before you rise."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "hamstrings",
+   "adductors"
+  ],
+  "synergistMuscles": [
+   "glutes",
+   "quadriceps",
+   "calves"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 8,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "抓脚下蹲",
+   "en": "Sink down"
+  },
+  "peak": {
+   "zh": "蹲在最低",
+   "en": "Sit deep"
+  },
+  "end": {
+   "zh": "抬臀伸腿",
+   "en": "Hips up"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 2.0
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 A（qua，2026-12-05）：qua b2 草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "改名「抓脚深蹲到体前屈往返」→「抓脚尖深蹲到体前屈」（去「往返」书面词，全库无重名）；英文名加 Toe-Grab 与常见 squat to stand 区分",
+    "节奏按真实带练：一下 5.0 s（蹲下 2.0 / 蹲底停 1.0 / 抬臀伸腿 2.0），顶点 ≥0.8 s 用 rep_hold；剂量 2 组 × 8 次，休息 30 秒",
+    "肌群去掉 core（活动类，草稿多列）；草稿 cue4 念节奏的句子删掉；cues 4 → 3",
+    "「蹲底」作 hold、「体前屈」作起点：计数以蹲—起为一下，与动画一致",
+    "voiceGuide 2 句要领 + p.last_rep，phaseCues none"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 5.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "脚后跟踩实，胸口往上抬",
+    "en": "Heels flat, chest lifted",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "手肘把膝盖往外撑，别让膝盖往里倒",
+    "en": "Elbows push the knees out, don't let them cave",
+    "from": [
+     "cue2",
+     "commonErrors[2]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

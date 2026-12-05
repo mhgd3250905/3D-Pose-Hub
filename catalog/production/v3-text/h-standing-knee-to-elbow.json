@@ -1,0 +1,185 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-standing-knee-to-elbow",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-standing-knee-to-elbow.js"
+ ],
+ "name": {
+  "zh": "站姿提膝碰肘",
+  "en": "Standing Knee to Elbow"
+ },
+ "purpose": {
+  "zh": "练肚子两侧和单腿站稳，站着就能把身体活动热",
+  "en": "Works the sides of your waist and one-leg balance; a quick standing warm-up."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "膝盖抬到腰高，转胸口让另一边手肘去碰它",
+    "en": "Lift your knee to waist height and turn your chest so the other elbow meets it"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "指尖轻搭在耳朵边，手肘往两边张开，别抱头拽脖子。",
+    "en": "Fingertips lightly by your ears, elbows wide; don't pull on your neck."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "两边轮流抬膝，两边都碰过一次记 1 次；站着的腿踩稳别晃。",
+    "en": "Alternate knees; once both sides have touched, that is one rep. Keep the standing leg steady."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "低头弯腰去找膝盖，膝盖没抬起来",
+   "en": "Hunching down to meet a knee that barely lifts."
+  },
+  {
+   "zh": "手拽着脖子往下拉",
+   "en": "Pulling on your neck with your hands."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "单腿站着晃时，膝盖抬低一点，碰不到也没关系",
+   "en": "If you wobble on one leg, lift the knee lower; it's fine if they don't touch."
+  },
+  {
+   "zh": "脖子发酸时，手离开头，两手交叉放在胸前",
+   "en": "If your neck gets sore, take your hands off your head and cross them over your chest."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "obliques",
+   "abs"
+  ],
+  "synergistMuscles": [
+   "hip-flexors",
+   "quadriceps"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 10,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "抬膝转身",
+   "en": "Knee up, turn"
+  },
+  "peak": {
+   "zh": "肘碰膝盖",
+   "en": "Elbow to knee"
+  },
+  "end": {
+   "zh": "落脚站好",
+   "en": "Step down"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.3
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 C（qua，2026-12-05）",
+    "名称「站姿对侧提膝碰肘」改「站姿提膝碰肘」：「对侧」是念句禁用术语；英文去掉 Cross-Body",
+    "草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "左右轮流：rep_alternate、repUnit left+right、每侧 10 次；startingSide left（spec 0–4.5 s 左膝先抬、右肘去碰）",
+    "节奏按真实带练：一侧一下 3.0 s（抬膝转身 1.3 / 碰肘 0.5 / 落脚 1.2），不照动画 4.5 s；一左一右计 1 次 = 6.0 s",
+    "肌群码改库内常用 quadriceps；手放耳边，cautions 写脖子酸的退法",
+    "startingSide left（先抬的膝盖），无 p.left_first 共用词，voiceGuide 不加 before"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "胸口转向膝盖，别低头弯腰去找",
+    "en": "Turn your chest to the knee, don't hunch down",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "手肘张开，手别拽着脖子",
+    "en": "Elbows wide, hands off your neck",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

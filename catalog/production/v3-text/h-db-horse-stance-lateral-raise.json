@@ -1,0 +1,175 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-horse-stance-lateral-raise",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-horse-stance-lateral-raise.js"
+ ],
+ "name": {
+  "zh": "马步双哑铃侧平举",
+  "en": "Horse Stance Dumbbell Lateral Raise"
+ },
+ "purpose": {
+  "zh": "练肩膀两侧，同时蹲住马步练大腿",
+  "en": "Builds the sides of your shoulders while the horse stance works your thighs."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "马步蹲住别起，两臂往两边抬到肩膀高",
+    "en": "Stay low in the stance and raise both arms out to shoulder height"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "手肘微微弯着，抬到和肩一样平就停，别往上耸肩。",
+    "en": "Elbows slightly bent; stop level with your shoulders, no shrugging."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "膝盖往外撑着对准脚尖，屁股像坐在一张矮凳上。",
+    "en": "Push your knees out over your toes, like sitting on a low stool."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "举到最高时肩膀耸到耳朵边",
+   "en": "Shoulders creeping up to your ears at the top."
+  },
+  {
+   "zh": "举着举着人站起来了，马步越蹲越高",
+   "en": "Slowly standing up out of the stance as the set goes on."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "膝盖不舒服就蹲高一点，哑铃换轻的",
+   "en": "If your knees complain, stand a bit higher and use lighter dumbbells."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "quadriceps",
+   "adductors",
+   "glutes"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "两臂侧抬",
+   "en": "Raise out"
+  },
+  "peak": {
+   "zh": "抬到肩平",
+   "en": "Shoulder height"
+  },
+  "end": {
+   "zh": "手臂放下",
+   "en": "Lower down"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.8
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1（qua 批次 B，2026-12-05）：草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "节奏按真实带练：一下 3.5 s（侧抬 1.2 / 停 0.5 / 放下 1.8），不照动画 4 s；草稿 kind rep（非法值）改 rep_updown",
+    "协同肌加 glutes（马步蹲住）；cues 4 → 3，去掉「腰部或肩膀不舒服就停下」套话",
+    "单侧/轮流 cue 不写死左右（STYLE §4）；ai-tags 已建，difficulty 2 与 v3-text 同值，textSha 钉当前文本；未登记 candidates/index"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "肩膀别往耳朵边耸",
+    "en": "Keep shoulders away from ears",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "屁股一直坐在矮凳高度",
+    "en": "Stay sitting on that low stool",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}
