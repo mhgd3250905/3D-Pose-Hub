@@ -2,11 +2,12 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（1 项，12-04 b7 跳过项重试通过）
+## 动作清单（2 项，均在 3 轮内过线）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
 | 1 | `h-toe-squat` | 跪坐勾趾足底拉伸（Toe Squat） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮内过线） | [spec](../../../drill-anim/specs/h-toe-squat.js) · [recipe](recipes/h-toe-squat.json) · [text](../v3-text/h-toe-squat.json) · [ai-tags](../../ai-tags/actions/h-toe-squat.json) · [sheet](previews/h-toe-squat-sheet.png) |
+| 2 | `h-elbow-lever-prep` | 肘杠杆预备（Elbow Lever Prep） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮内过线） | [spec](../../../drill-anim/specs/h-elbow-lever-prep.js) · [recipe](recipes/h-elbow-lever-prep.json) · [text](../v3-text/h-elbow-lever-prep.json) · [ai-tags](../../ai-tags/actions/h-elbow-lever-prep.json) · [sheet](previews/h-elbow-lever-prep-sheet.png) |
 
 ## 修复说明与沙箱 V5 校验（Round 3 定版）
 
@@ -36,3 +37,27 @@
 | `g.set.1`（`at: 4`） | 3.16 s / -16.1 | 2.51 s / -16.1 | 8.7 s | pass / pass |
 | `g.set.2`（`at: 13`） | 3.41 s / -16.0 | 2.60 s / -16.2 | 7.7 s | pass / pass |
 | `g.set.3`（`at: 21`） | 4.06 s / -16.0 | 3.27 s / -16.1 | 5.7 s | pass / pass |
+
+---
+
+## `h-elbow-lever-prep`（肘杠杆预备 · r14 第二批，Round 3 定版）
+
+- **V5 数值结果（`stride 9` 22 帧 + `stride 3` 60 帧，完整明细见 [h-elbow-lever-prep.metrics.json](previews/h-elbow-lever-prep.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.0 mm`
+  - `elbow = 83.4..86.5°`（L=R）、`knee = 100.6..108.6°`（L=R）
+  - `elbowPinchMin = 0.876`（悬停位 `0.915`，>= 0.85 PASS）、`v5PinchMin = 0.739`（4×4 视觉复核确认腕部与肘部体积自然、无收窄/扭曲）
+  - 双手钉地漂移 `0.0 mm`、`handL/R = +1.9/+2.7 mm`（指尖朝外约 57°、`handTwist = -60°`）；`f0/f179` 脚尖轻触垫 `footL/R = +1.5/+1.5 mm`、`shinL/R = +30.2/+31.5 mm`；`f48/f90` 悬停 2.7 s：`footL/R = +299.5 mm`、`shinL/R = +146.7 mm`、`head = +196.5..+252.4 mm`、`selfClipWorst = +109.6 mm`
+- **预览验证**：
+  - 4×4 拼图：[h-elbow-lever-prep-sheet.png](previews/h-elbow-lever-prep-sheet.png)（`cam / side / top / q34` × `f0 / f48 / f90 / f179`，视觉复核 **PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-elbow-lever-prep-preview.mp4`，按 `.gitignore` 不入 Git）：60 帧 @ 10 fps = 6.0 s（360×360，58 KB），首尾帧平均像素差 `0.0261`。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-elbow-lever-prep.json](../v3-text/h-elbow-lever-prep.json)）：STYLE r3 + §8 + §9，`rep_hold` `3 组 × 6 次，休 45 s`（单次 6.0 s：`go 1.3 / hold 2.7 / back 1.3 / rest 0.7`），含 `doseRange`（`sets 2–4 / reps 4–8 / restSeconds 30–60`）与 `coverFrame: 90`；`text.py --ids h-elbow-lever-prep --tempo --weak --dupes` 返回 `checked: 1, failed: 0, warnings: 0, weakWords: 0, tempoHits: 0, dupeSentences: 0`。
+  - `ai-tags`（[h-elbow-lever-prep.json](../../ai-tags/actions/h-elbow-lever-prep.json)）：`scenes: ["home", "gym", "hotel"]`、`requiredEquipment: ["mat"]`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `501/501 OK`，`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-elbow-lever-prep/`，不入 Git）：8/8 全部 `passed`，所有 `voiceGuide` 提醒句均落入 `5.0 s` 时间窗：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.09 s / -16.1 | 1.09 s / -16.2 | — | pass / pass |
+| `primaryCue` | 4.57 s / -16.2 | 3.76 s / -16.7 | — | pass / pass |
+| `g.rem.0`（第 1 下后） | 2.90 s / -16.0 | 2.30 s / -16.2 | 5.0 s | pass / pass |
+| `g.rem.1`（第 3 下后） | 3.34 s / -16.1 | 2.86 s / -16.1 | 5.0 s | pass / pass |
