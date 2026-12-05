@@ -20,6 +20,7 @@
 | `h-db-squat-press` | 哑铃深蹲推举 | 12 s（2 次 × 6 s，360 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-squat-press.js) · [recipe](recipes/h-db-squat-press.json) · [text](../v3-text/h-db-squat-press.json) · [ai-tags](../../ai-tags/actions/h-db-squat-press.json) · [sheet](previews/h-db-squat-press-sheet.png) |
 | `h-tuck-jump` | 抱膝跳 | 6 s（3 跳 × 2.0 s，180 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-tuck-jump.js) · [recipe](recipes/h-tuck-jump.json) · [text](../v3-text/h-tuck-jump.json) · [ai-tags](../../ai-tags/actions/h-tuck-jump.json) · [sheet](previews/h-tuck-jump-sheet.png) |
 | `h-butt-kicks` | 后踢腿跑 | 5 s（5 对 × 1.0 s，150 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-butt-kicks.js) · [recipe](recipes/h-butt-kicks.json) · [text](../v3-text/h-butt-kicks.json) · [ai-tags](../../ai-tags/actions/h-butt-kicks.json) · [sheet](previews/h-butt-kicks-sheet.png) |
+| `h-high-knees` | 原地高抬腿跑 | 5 s（5 对 × 1.0 s，150 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-high-knees.js) · [recipe](recipes/h-high-knees.json) · [text](../v3-text/h-high-knees.json) · [ai-tags](../../ai-tags/actions/h-high-knees.json) · [sheet](previews/h-high-knees-sheet.png) |
 
 ## 自检（`check.mjs` V5 蒙皮网格 stride 6；数值见 `previews/<id>.metrics.json`）
 
@@ -43,6 +44,8 @@
 - **h-butt-kicks**：新 spec，闭式（新共用 `drill-anim/specs/_fr14q2-run.mjs` runCycle，原地跑步周期，高抬腿也用它）：一左一右 1.0 s，每条腿 0–0.40 前脚掌着地（落地 16° → 中段 7° → 蹬离 26°，前脚掌不滑），0.40–1.0 摆动：在关节角空间（大腿屈角、膝屈角）从蹬离插到最高点 0.70（大腿朝下 −4°、膝屈 140°，脚跟踢到屁股高度后方）再到落地；换脚时双脚短暂离地；骨盆每步上下 1.2 cm、向支撑脚移 1.2 cm；上身前倾 3°；手臂屈肘 95°、上臂 6°±24° 前后摆，与同侧脚同相（脚着地时同侧手在前）。5 对 5 s，右脚先踢。
   轮次：第 1 轮 V5 肘扭转 82°、肘夹 0.716 → 第 2 轮加 hub elbowTwist 常数补偿 −侧号·82°：扭转 ≤3°、肘夹 0.852；但摆动按位移直线插值，中段大腿往前摆（像高抬腿），且脚尖朝下时 floor 模式按脚尖最低点抬脚、脚踝高了 9 cm → 第 3 轮改关节角插值 + 摆动脚 footDrop（脚尖点）模型，峰值改 −4°/140°，即过。
   自检：求解告警 0、位置误差 0；jumpcheck（mp4 每 3 帧）着地窗口脚最低 −0.1…0 mm、前脚掌滑移 2.7 mm；换脚瞬间（拼图 f14）离地脚 14.6 mm、另一脚 0.1 mm（低冲击小跑，腾空很短）；摆动最高膝 40°（V5），支撑膝 135–150°（跑步不要求伸直）；**V5 肘夹 0.852、hub 0.992**，肘扭转 ≤3°；脚–躯干 / 手–躯干穿插 0，胶囊最近 forearm|torso +56 mm；循环：周期函数，seamcheck 末帧→首帧步长 = 片内最大步长（ratio 1.0，无跳变）；mp4 50 张不出框。
+- **h-high-knees**：新 spec，与后踢腿跑共用 `_fr14q2-run.mjs` runCycle（同一套前脚掌着地、关节角摆动、elbowTwist −82° 前臂补偿），只换参数：摆动最高点 0.65（大腿屈 88°≈水平、膝屈 96°、小腿垂在膝下、脚尖略朝下 28°），手臂 8°±34° 屈肘 92°，骨盆每步起伏 1.5 cm、上身前倾 1°；一左一右 1.0 s × 5，右膝先抬。与 h-march-in-place 区分：跑动节奏、膝抬到髋高、换脚时双脚离地（review.flags 已写）。
+  第 1 轮即过。自检：求解告警 0、位置误差 0；jumpcheck（mp4 每 3 帧）着地窗口脚最低 −0.1…0 mm、前脚掌滑移 2.6 mm；换脚瞬间（拼图 f13）双脚离地 9.5 / 11.9 mm；抬腿膝 79–83°、支撑膝 136–150°；**V5 肘夹 0.852、hub 0.991**，肘扭转 ≤8°；手–大腿 / 手–躯干 / 脚–对侧小腿穿插 0，胶囊最近 forearm|torso +52.5 mm；循环：seamcheck ratio 1.0（无跳变）；mp4 50 张不出框。
 
 ## 元数据（`tools/fitness-r14-qua/meta.json`；语音产物在沙箱 `/workspace/work/r14q-voice`，不进 Git）
 
@@ -53,6 +56,7 @@
 | `h-db-squat-press` | {"mode": "reps", "sets": 3, "reps": 10, "restSeconds": 60} | rep_updown | 138 / 360（4.6 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 | `h-tuck-jump` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 60} | rep_updown | 34 / 180（1.14 s） | home, gym, outdoor | 10+4=14，technical-passed，auditFailed [] |
 | `h-butt-kicks` | {"mode": "reps", "sets": 3, "reps": 15, "restSeconds": 30} | rep_alternate / alternate | 21 / 150（0.7 s） | home, gym, hotel, outdoor | 10+4=14，technical-passed，auditFailed [] |
+| `h-high-knees` | {"mode": "reps", "sets": 3, "reps": 15, "restSeconds": 30} | rep_alternate / alternate | 20 / 150（0.65 s） | home, gym, hotel, outdoor | 10+4=14，technical-passed，auditFailed [] |
 
 语音：Edge zh-CN-XiaoxiaoNeural +6% / en-US-JennyNeural +4%，`tools/fitness-meta-r1/voice_fill.py`；人工试听 pending。doseRange 按 r1 规则（次数 [d//2, d+d//2]、秒数 [d//2, 2d]，组数与休息为默认值单点）。family `fitness-r14-qua` 已加进 `tools/ai-tags/validate.py` 的 CANDIDATE_FAMILIES；`catalog/ai-tags/library-index.md` 用 `tools/ai-tags/index.py` 重新生成（基线上已 stale，一并带上其余候选）。
 

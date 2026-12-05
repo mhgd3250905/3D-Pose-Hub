@@ -161,6 +161,36 @@ T['h-butt-kicks'] = dict(
              '演示右脚先踢（startingSide right），一左一右 1.0 s × 5 对；文字不写死左右'],
     flags=['真实带练常是 20–30 秒计时、步频更快（一侧约 0.5 s）；按派单写交替计次，节奏取原地踏步同口径 1.5 s/侧，App 报数会比快跑慢，是否改计时请定'])
 
+T['h-high-knees'] = dict(
+    name=zhen('原地高抬腿跑', 'High Knees'),
+    purpose=zhen('原地快跑，把膝盖抬到胯那么高，练大腿前面和胯前，让心跳很快上来', 'Run on the spot driving your knees up to hip height to work the front of your thighs and hips and get your heart rate up fast.'),
+    cues=[c(1, '膝盖抬到和胯一样高，前脚掌着地', 'Drive your knees up to hip height, land on the balls of your feet', True),
+          c(2, '上身挺直别往后仰，手肘弯着，跟腿交替前后摆。', 'Stay tall without leaning back; elbows bent, arms swinging opposite your legs.'),
+          c(3, '两边膝盖都抬过一次，算 1 次。', 'One knee lift on each side counts as 1.')],
+    errors=[zhen('膝盖只抬到一半，变成原地小碎步', 'Knees only halfway up, turning it into small shuffling steps.'),
+            zhen('上身往后仰，靠甩腰把腿抬上去', 'Leaning back and swinging your hips to get the knee up.')],
+    cautions=[zhen('跑不动就改成原地高抬腿走，不腾空，一条腿一条腿抬', 'Too much? Walk it instead: no hopping, one knee up at a time.'),
+              zhen('落地要轻，膝盖或脚踝不舒服就放慢、抬低一点', 'Land softly; if your knees or ankles complain, slow down and lift lower.')],
+    tags={'category': 'cardio', 'activeMuscles': ['hip-flexors', 'quadriceps'], 'synergistMuscles': ['calves', 'abs'], 'equipment': [], 'position': 'standing', 'difficulty': 2},
+    unilateral=True, startingSide='right',
+    dose={'mode': 'reps', 'sets': 3, 'reps': 15, 'restSeconds': 30},
+    phases={'start': zhen('提膝到胯', 'Knee to hip'), 'peak': zhen('大腿抬平', 'Thigh level'), 'end': zhen('落地换脚', 'Land, other knee')},
+    training={'kind': 'rep_alternate', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 0.7}, {'id': 'back', 'seconds': 0.8}],
+              'perSide': 'alternate', 'repUnit': 'left+right', 'source': 'real-tempo r3'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 3.0, 'repUnit': 'left+right', 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 3, 'role': 'form', 'zh': '膝盖抬到胯那么高', 'en': 'Knees to hip height', 'from': ['cue1', 'commonErrors[0]']},
+                         {'afterRep': 8, 'role': 'halfway', 'zh': '上身别往后仰', 'en': "Don't lean back", 'from': ['cue2', 'commonErrors[1]']},
+                         {'afterRep': 14, 'key': 'p.last_rep'}],
+           'before': ['p.right_first'],
+           'afterSet': {'moreSets': ['p.rest', 'sec.30'], 'allDone': ['p.nice']}},
+    changes=['fitness-r14 第二批（qua，2026-12-06）新动作，mhgd 03:37 派单：原地快速交替抬膝至髋高、前脚掌着地、手臂配合摆动',
+             '轮流计次按 h-march-in-place 写法：一左一右算 1 次，每侧 15 次 × 3 组，休 30 秒；一侧一下 1.5 s（0.7 / 0.8）；难度 2',
+             '演示右膝先抬（startingSide right），一左一右 1.0 s × 5 对；与后踢腿跑共用原地跑步周期'],
+    flags=['与 h-march-in-place（原地踏步摆臂）近似：本条是跑动节奏、膝抬到髋高、换脚有短暂腾空，按 mhgd 定保留',
+           '真实带练常是 20–30 秒计时、步频更快（一侧约 0.4 s）；按派单写交替计次，节奏取原地踏步同口径 1.5 s/侧，是否改计时请定'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:

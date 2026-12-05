@@ -89,6 +89,21 @@ T['h-butt-kicks'] = dict(
     confidence='high',
     diffReason='原地小跑踢腿、低冲击，谁都能做，定 1')
 
+T['h-high-knees'] = dict(
+    scenes=['home', 'gym', 'hotel', 'outdoor'], space='in-place', floorRequired=False, impact='high', sweat='high',
+    requiredEquipment=[], optionalEquipment=[], substitutes=[], trainingType=['cardio'], movementPattern=['gait'],
+    contraction=['dynamic'], plane=['sagittal'], bodyRegion=['lower', 'core'],
+    primaryMuscles=['hip-flexors', 'quadriceps'], secondaryMuscles=['calves', 'glute-max'], stabilizers=['abs'],
+    joints=[{'joint': 'hip', 'actions': ['flexion', 'extension']}, {'joint': 'knee', 'actions': ['flexion', 'extension']},
+            {'joint': 'ankle', 'actions': ['plantarflexion', 'dorsiflexion']}, {'joint': 'shoulder', 'actions': ['flexion', 'extension']}],
+    intensity='high', prerequisites=[], laterality='alternating', jointStress=js(knee='low', ankle='low', hip='low'),
+    populationNotes=[], sessionRole=['warmup', 'main'], goals=['fat-loss', 'performance'],
+    alternatives=['h-march-in-place', 'h-butt-kicks'], regressions=['h-march-in-place'], progressions=[],
+    aiSummary={'zh': '原地快跑，膝盖交替抬到髋高、前脚掌着地，手臂屈肘配合摆动，快速提心率。',
+               'en': 'Run on the spot driving each knee up to hip height, landing on the balls of the feet with the arms pumping.'},
+    confidence='high',
+    diffReason='原地跑、膝到髋高需要一点心肺和协调，入门者能做但难持续，定 2')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)
