@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-wall-supported-bent-knee-single-leg-calf-raise",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-wall-supported-bent-knee-single-leg-calf-raise.js",
     "https://e3rehab.com/calf-muscle-strain-injury/#knee-bent-heel-raises"
@@ -11,49 +11,53 @@
     "en": "Wall-Supported Bent-Knee Single-Leg Calf Raise"
   },
   "purpose": {
-    "zh": "练屈着膝盖时用一只脚踮起的力量，让 Breaking 低位换步更稳。",
-    "en": "Build calf strength with a bent knee for steadier low steps in breaking."
+    "zh": "弯着膝盖单脚踮起，练小腿靠下那段，低位步法踩得更稳",
+    "en": "Rising on one foot with a bent knee trains the lower calf so low footwork feels steadier."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "单脚踩住，膝盖一直微弯，抬起脚跟。",
-        "en": "Stand on one foot. Keep the knee bent as you lift your heel."
+        "zh": "膝盖一直弯着，单脚把脚后跟抬起来",
+        "en": "Knee stays bent, rise onto the ball of one foot"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "双手轻扶墙，另一只脚留在空中。膝盖朝着脚尖方向。",
-        "en": "Rest both hands lightly on a wall. Keep the other foot off the floor and the knee pointed the same way as the toes."
+        "zh": "两手轻扶墙，另一只脚离地，膝盖对着脚尖。",
+        "en": "Hands lightly on the wall, other foot off the floor, knee over your toes."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "前脚掌贴地，脚跟抬起来停一下，再慢慢落回地面。两侧分开练。",
-        "en": "Keep the ball of the foot down. Lift and pause, then slowly return the heel to the floor. Train each side separately."
+        "zh": "踮到最高停一下，脚后跟一点点落回地面。",
+        "en": "Pause at the top, then let the heel sink back to the floor."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "脚跟抬高时膝盖跟着伸直，或跷向小脚趾。",
-      "en": "Straightening the knee or rolling onto the little toe as you rise."
+      "zh": "一踮脚膝盖就伸直了",
+      "en": "Knee straightening as you rise."
     },
     {
-      "zh": "脚跟砸回地面，或用另一只脚帮忙蹬。",
-      "en": "Dropping the heel or pushing off with your other foot."
+      "zh": "往小脚趾那边歪，或者另一只脚落地帮忙蹬",
+      "en": "Rolling onto the little toe, or the other foot touching down to help."
     }
   ],
   "cautions": [
     {
-      "zh": "能稳稳站住再提踵。小腿或脚跟疼就停。",
-      "en": "Find your balance before rising. Stop if your calf or heel hurts."
+      "zh": "先单脚站稳了再踮",
+      "en": "Get steady on one foot before you rise."
+    },
+    {
+      "zh": "脚后跟或跟腱刺疼就踮低一点",
+      "en": "If your heel or Achilles hurts sharply, rise less."
     }
   ],
   "tags": {
@@ -74,22 +78,22 @@
   "startingSide": "left",
   "defaultDose": {
     "mode": "reps",
-    "sets": 2,
-    "reps": 8,
+    "sets": 3,
+    "reps": 10,
     "restSeconds": 45
   },
   "phases": {
     "start": {
-      "zh": "脚跟抬起",
-      "en": "Lift your heel"
+      "zh": "踮起来",
+      "en": "Rise"
     },
     "peak": {
       "zh": "踮住",
-      "en": "Pause at the top"
+      "en": "Top"
     },
     "end": {
-      "zh": "脚跟慢慢落地",
-      "en": "Lower the heel slowly"
+      "zh": "脚跟落地",
+      "en": "Heel down"
     }
   },
   "training": {
@@ -98,23 +102,23 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 1.3
+        "seconds": 1.2
       },
       {
         "id": "hold",
-        "seconds": 0.35
+        "seconds": 0.5
       },
       {
         "id": "back",
-        "seconds": 1.65
+        "seconds": 1.8
       },
       {
         "id": "rest",
-        "seconds": 0.7
+        "seconds": 0.5
       }
     ],
     "perSide": "each-side-separately",
-    "source": "8-second animation, two 4-second reps"
+    "source": "real-tempo r3"
   },
   "alternative": "h-supported-single-leg-calf",
   "review": {
@@ -123,6 +127,14 @@
         "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、commonErrors[1]、cue1、cue2，其余为共用词（报数/最后一次/休息/换边）"
       ],
       "flags": []
+    },
+    "audit-r1": {
+      "changes": [
+        "旧稿按 STYLE r3 整条重写：教练口吻、主提示去句号、常见错误/注意事项各 2 条、引导句重写",
+        "节奏 4.0 s 不变，相位取整（1.2/0.5/1.8/0.5），source 改 real-tempo r3；剂量 2×8 → 3×10 每侧（力量类 3 组）"
+      ],
+      "flags": [],
+      "by": "qua 审核 r1 B 组 2026-12-05"
     }
   },
   "voiceGuide": {
@@ -144,29 +156,27 @@
       {
         "afterRep": 2,
         "role": "form",
-        "zh": "膝盖一直微弯，对着脚尖",
+        "zh": "膝盖弯着不伸直，对着脚尖",
         "en": "Knee stays bent over your toes",
         "from": [
           "cue1",
-          "cue2"
+          "commonErrors[0]"
         ]
       },
       {
         "afterRep": 5,
         "role": "halfway",
-        "zh": "别歪到小脚趾，另一只脚别蹬",
-        "en": "Don't roll onto the little toe",
+        "zh": "重心在大脚趾那边",
+        "en": "Weight on the big-toe side",
         "from": [
-          "commonErrors[0]",
           "commonErrors[1]"
         ]
       },
       {
-        "afterRep": 7,
+        "afterRep": 9,
         "key": "p.last_rep"
       }
     ],
-    "before": [],
     "afterSet": {
       "moreSets": [
         "p.rest",
@@ -179,6 +189,7 @@
         "p.switch_right"
       ]
     },
+    "before": [],
     "sides": {
       "order": [
         "left",

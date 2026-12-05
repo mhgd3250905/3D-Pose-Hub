@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-wall-single-leg-tibialis-long-hold",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-wall-single-leg-tibialis-long-hold.js"
   ],
@@ -10,37 +10,53 @@
     "en": "Wall Single-Leg Tibialis Hold"
   },
   "purpose": {
-    "zh": "用一只脚抬脚尖并停留，练小腿前侧。",
-    "en": "Raise and hold the toes of one foot to train the front of your shin."
+    "zh": "一只脚勾起脚尖停住，专练小腿前面",
+    "en": "Lift and hold the toes of one foot to train the front of your shin."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "背靠墙，抬脚尖时脚跟留在地上。",
-        "en": "Keep your back against the wall and your working heel down."
+        "zh": "背靠墙，一只脚勾起脚尖停住，脚后跟不离地",
+        "en": "Back on the wall, lift one foot's toes and hold, heel stays down"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "工作脚跟离墙约一脚半，另一侧脚尖轻点地。工作脚脚尖抬到最高处停两秒，再慢慢放低。",
-        "en": "Set the working heel one and a half foot lengths from the wall. Balance lightly on the other toes, hold the working toes up two seconds, then lower slowly."
+        "zh": "脚后跟离墙一脚半远，另一只脚脚尖轻轻点地帮着站稳。",
+        "en": "Heels about a foot and a half from the wall; the other foot's toes rest lightly on the floor for balance."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "勾到最高停两秒，再一点点放下，别拍地。",
+        "en": "Hold the toes up for two seconds, then lower them without slapping."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "抬脚尖时脚跟也抬起，或用身体离墙借力。",
-      "en": "Lifting your working heel or pulling your body away from the wall."
+      "zh": "脚后跟跟着抬起来",
+      "en": "Heel coming up with the toes."
+    },
+    {
+      "zh": "身子离开墙往前借劲",
+      "en": "Peeling off the wall to help the lift."
     }
   ],
   "cautions": [
     {
-      "zh": "小腿前侧或脚踝痛时先减小脚尖高度。",
-      "en": "Use a smaller toe lift if the shin or ankle hurts."
+      "zh": "脚踝前面刺疼就勾低一点",
+      "en": "If the front of your ankle hurts sharply, lift the toes less."
+    },
+    {
+      "zh": "一只脚做不满，就两只脚一起勾",
+      "en": "If one foot tires out, finish with both feet together."
     }
   ],
   "tags": {
@@ -59,46 +75,43 @@
   "startingSide": "left",
   "phases": {
     "start": {
-      "zh": "背靠墙站稳",
-      "en": "Set up against the wall"
+      "zh": "勾脚尖",
+      "en": "Toes up"
     },
     "peak": {
-      "zh": "脚尖抬起停留",
-      "en": "Hold the toes up"
+      "zh": "停两秒",
+      "en": "Hold two seconds"
     },
     "end": {
-      "zh": "轻放脚尖",
-      "en": "Set the toes down"
+      "zh": "放下脚尖",
+      "en": "Toes down"
     }
   },
   "defaultDose": {
     "mode": "reps",
     "sets": 2,
-    "reps": 6,
+    "reps": 8,
     "restSeconds": 45
   },
   "training": {
-    "kind": "rep_updown",
-    "perSide": "each-side-separately",
+    "kind": "rep_hold",
+    "leadSeconds": 1,
     "phases": [
       {
         "id": "go",
-        "seconds": 1.2
+        "seconds": 1.0
       },
       {
         "id": "hold",
-        "seconds": 2
+        "seconds": 2.0
       },
       {
         "id": "back",
-        "seconds": 3
-      },
-      {
-        "id": "rest",
-        "seconds": 1.3
+        "seconds": 2.0
       }
     ],
-    "source": "third-batch draft movement standard"
+    "perSide": "each-side-separately",
+    "source": "real-tempo r3"
   },
   "review": {
     "r2": {
@@ -106,6 +119,16 @@
         "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 cautions[0]、commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
       ],
       "flags": []
+    },
+    "audit-r1": {
+      "changes": [
+        "旧稿按 STYLE r3 整条重写：教练口吻、主提示去句号、常见错误/注意事项各 2 条、引导句重写",
+        "节奏 7.5 s → 5.0 s（勾 1.0 / 停 2.0 / 放 2.0），顶点停 2 s 是本动作「长停」要求，改 rep_hold；剂量每侧 6 → 8 次；source 改 real-tempo r3"
+      ],
+      "flags": [
+        "中文名「靠墙单腿抬脚尖长停」「长停」念着别扭，建议改「靠墙单腿勾脚尖停留」，需重录名称语音，请定"
+      ],
+      "by": "qua 审核 r1 B 组 2026-12-05"
     }
   },
   "voiceGuide": {
@@ -117,7 +140,7 @@
       "enWordsPerSecond": 2.5
     },
     "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 7.5,
+    "repSeconds": 5.0,
     "phaseCues": "none",
     "count": {
       "key": "n.{rep}",
@@ -125,30 +148,29 @@
     },
     "reminders": [
       {
-        "afterRep": 1,
+        "afterRep": 2,
         "role": "form",
-        "zh": "脚跟贴着地，背一直靠墙",
-        "en": "Heel on the floor, back against the wall",
+        "zh": "脚后跟压在地上，背贴着墙",
+        "en": "Heel down, back against the wall",
         "from": [
           "cue1",
           "commonErrors[0]"
         ]
       },
       {
-        "afterRep": 3,
+        "afterRep": 5,
         "role": "safety",
-        "zh": "脚踝不舒服就少抬一点脚尖",
-        "en": "If your ankle hurts, lift the toes less",
+        "zh": "脚踝前面刺疼就勾低一点",
+        "en": "Sharp ankle pain? Lift the toes less",
         "from": [
           "cautions[0]"
         ]
       },
       {
-        "afterRep": 5,
+        "afterRep": 7,
         "key": "p.last_rep"
       }
     ],
-    "before": [],
     "afterSet": {
       "moreSets": [
         "p.rest",
@@ -161,6 +183,7 @@
         "p.switch_right"
       ]
     },
+    "before": [],
     "sides": {
       "order": [
         "left",

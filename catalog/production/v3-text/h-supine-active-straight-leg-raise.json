@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-supine-active-straight-leg-raise",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-supine-active-straight-leg-raise-r2.js"
   ],
@@ -10,45 +10,53 @@
     "en": "Supine Active Straight-Leg Raise"
   },
   "purpose": {
-    "zh": "练不用手帮忙就能把腿抬高，让大腿后侧在抬腿时逐渐拉开。",
-    "en": "Practice lifting a straight leg without using your hands while the back of the thigh lengthens."
+    "zh": "不用手帮忙把直腿抬高，练大腿根前面抬腿的劲，也拉开大腿后面",
+    "en": "Lift a straight leg with no hands to build the front of your hip and stretch the back of your thigh."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "一边脚跟贴地，另一条腿伸直慢慢抬高。",
-        "en": "Keep one heel down and slowly lift the other leg straight up."
+        "zh": "一条腿伸直往上抬，另一只脚跟贴地",
+        "en": "Lift one straight leg up, other heel stays down"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "仰卧，两手放在身侧。抬腿时头颈放松，背和另一条腿留在地面。",
-        "en": "Lie on your back with your hands at your sides. Relax your head and neck, and keep your back and other leg down."
+        "zh": "仰躺，两手放在身体两边，头和脖子放松。",
+        "en": "Lie on your back, hands by your sides, head and neck relaxed."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "抬到大腿后侧有一点拉感就停一下，再慢慢落回。两侧分开练。",
-        "en": "Pause when you feel a gentle stretch at the back of the thigh, then lower slowly. Train each side separately."
+        "zh": "抬到大腿后面有点拉就停一下，再放回地上。",
+        "en": "Pause when the back of your thigh pulls a little, then lower it to the floor."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "靠甩腿抬高，或抬腿时弯膝、另一侧脚跟离地。",
-      "en": "Kicking for height, bending the lifted knee or letting the other heel come up."
+      "zh": "甩腿往上踢，靠惯性抬高",
+      "en": "Kicking the leg up with momentum."
+    },
+    {
+      "zh": "抬起的膝盖弯了，或者另一只脚跟离地",
+      "en": "Bending the lifted knee or letting the other heel come up."
     }
   ],
   "cautions": [
     {
-      "zh": "只抬到能慢慢放回的高度。腿发麻或疼痛就停。",
-      "en": "Lift only as high as you can lower slowly. Stop if the leg tingles or hurts."
+      "zh": "只抬到能慢慢放下来的高度",
+      "en": "Only lift as high as you can lower slowly."
+    },
+    {
+      "zh": "腿发麻或者大腿后面刺疼，就别抬那么高",
+      "en": "If your leg tingles or the back of your thigh hurts sharply, lift lower."
     }
   ],
   "tags": {
@@ -68,46 +76,42 @@
   "phases": {
     "start": {
       "zh": "直腿抬起",
-      "en": "Lift your straight leg"
+      "en": "Lift the leg"
     },
     "peak": {
-      "zh": "高处稍停",
-      "en": "Pause at the top"
+      "zh": "高处停住",
+      "en": "Pause up high"
     },
     "end": {
-      "zh": "慢慢落回",
-      "en": "Lower the leg slowly"
+      "zh": "放回地上",
+      "en": "Lower it"
     }
   },
   "defaultDose": {
     "mode": "reps",
     "sets": 2,
-    "reps": 6,
+    "reps": 8,
     "restSeconds": 30
   },
   "training": {
-    "kind": "rep_updown",
+    "kind": "rep_hold",
     "leadSeconds": 1,
     "phases": [
       {
         "id": "go",
-        "seconds": 1.65
+        "seconds": 1.5
       },
       {
         "id": "hold",
-        "seconds": 1.95
+        "seconds": 1.0
       },
       {
         "id": "back",
-        "seconds": 3.2
-      },
-      {
-        "id": "rest",
-        "seconds": 1.2
+        "seconds": 1.5
       }
     ],
-    "source": "8-second source animation",
-    "perSide": "each-side-separately"
+    "perSide": "each-side-separately",
+    "source": "real-tempo r3"
   },
   "startingSide": "right",
   "review": {
@@ -116,6 +120,14 @@
         "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、cue1、cue2，其余为共用词（报数/最后一次/休息/换边）"
       ],
       "flags": []
+    },
+    "audit-r1": {
+      "changes": [
+        "旧稿按 STYLE r3 整条重写：教练口吻、主提示去句号、常见错误/注意事项各 2 条、引导句重写",
+        "节奏按真实带练：8 s 动画节奏 → 4.0 s（抬 1.5 / 停 1.0 / 放 1.5），顶点停 ≥0.8 s 改 rep_hold；剂量每侧 6 → 8 次（活动类 2 组 6–10 次）"
+      ],
+      "flags": [],
+      "by": "qua 审核 r1 B 组 2026-12-05"
     }
   },
   "voiceGuide": {
@@ -127,7 +139,7 @@
       "enWordsPerSecond": 2.5
     },
     "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 8.0,
+    "repSeconds": 4.0,
     "phaseCues": "none",
     "count": {
       "key": "n.{rep}",
@@ -135,31 +147,28 @@
     },
     "reminders": [
       {
-        "afterRep": 1,
+        "afterRep": 2,
         "role": "form",
-        "zh": "另一侧脚跟贴着地，头颈放松",
-        "en": "Other heel stays down, head and neck relaxed",
+        "zh": "另一只脚跟一直贴着地",
+        "en": "Keep the other heel on the floor",
         "from": [
           "cue1",
-          "cue2"
+          "commonErrors[1]"
         ]
       },
       {
-        "afterRep": 3,
+        "afterRep": 5,
         "role": "halfway",
-        "zh": "抬起的膝盖别弯，别靠甩腿",
-        "en": "Keep the lifted knee straight, no kicking",
+        "zh": "抬起的那条腿膝盖伸直，别甩",
+        "en": "Lifted knee stays straight, no kicking",
         "from": [
           "commonErrors[0]"
         ]
       },
       {
-        "afterRep": 5,
+        "afterRep": 7,
         "key": "p.last_rep"
       }
-    ],
-    "before": [
-      "p.right_first"
     ],
     "afterSet": {
       "moreSets": [
@@ -173,6 +182,9 @@
         "p.switch_left"
       ]
     },
+    "before": [
+      "p.right_first"
+    ],
     "sides": {
       "order": [
         "right",
