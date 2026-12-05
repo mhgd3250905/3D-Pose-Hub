@@ -2,13 +2,14 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（3 项通过，1 项 3 轮未过已跳过）
+## 动作清单（4 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
 | 1 | `h-toe-squat` | 跪坐勾趾足底拉伸（Toe Squat） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮内过线） | [spec](../../../drill-anim/specs/h-toe-squat.js) · [recipe](recipes/h-toe-squat.json) · [text](../v3-text/h-toe-squat.json) · [ai-tags](../../ai-tags/actions/h-toe-squat.json) · [sheet](previews/h-toe-squat-sheet.png) |
 | 2 | `h-elbow-lever-prep` | 肘杠杆预备（Elbow Lever Prep） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮内过线） | [spec](../../../drill-anim/specs/h-elbow-lever-prep.js) · [recipe](recipes/h-elbow-lever-prep.json) · [text](../v3-text/h-elbow-lever-prep.json) · [ai-tags](../../ai-tags/actions/h-elbow-lever-prep.json) · [sheet](previews/h-elbow-lever-prep-sheet.png) |
 | 3 | `h-puppy-pose` | 小狗伸展式（Extended Puppy Pose） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（2 轮过线） | [spec](../../../drill-anim/specs/h-puppy-pose.js) · [recipe](recipes/h-puppy-pose.json) · [text](../v3-text/h-puppy-pose.json) · [ai-tags](../../ai-tags/actions/h-puppy-pose.json) · [sheet](previews/h-puppy-pose-sheet.png) |
+| 4 | `h-upward-dog` | 上犬式（Upward-Facing Dog） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮过线） | [spec](../../../drill-anim/specs/h-upward-dog.js) · [recipe](recipes/h-upward-dog.json) · [text](../v3-text/h-upward-dog.json) · [ai-tags](../../ai-tags/actions/h-upward-dog.json) · [sheet](previews/h-upward-dog-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -93,3 +94,30 @@
 | `g.set.1`（`at: 4`） | 3.18 s / -16.1 | 2.58 s / -16.0 | 8.7 s | pass / pass |
 | `g.set.2`（`at: 13`） | 3.09 s / -16.1 | 2.86 s / -16.1 | 7.7 s | pass / pass |
 | `g.set.3`（`at: 21`） | 4.02 s / -16.0 | 3.51 s / -16.2 | 5.7 s | pass / pass |
+
+---
+
+## `h-upward-dog`（上犬式 · r14 第三批，Round 3 定版）
+
+- **与 `h-cobra`（眼镜蛇式）区分保留**：已登记在 [h-upward-dog.json](../v3-text/h-upward-dog.json) `review.r3.flags`——上犬式要求双臂完全撑直（`elbow >= 172°`）且大腿与膝盖整体离地（仅双掌与脚背接触垫面），与屈肘且下肢贴垫的 `h-cobra` 明确并存保留。
+- **V5 数值结果（`stride 9` 22 帧 + `stride 3` 60 帧，完整明细见 [h-upward-dog.metrics.json](previews/h-upward-dog.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.0 mm`、`loop_mm = 0.028 mm`
+  - **直臂直腿全相位达标**：`elbow = 66.4..173.1°`（L=R，撑起保持段 `173.1° >= 172°` PASS）、`knee = 173.5..173.5°`（L=R，全程直腿）
+  - **`elbowPinchMin = 0.894`（>= 0.85 PASS，保持段 `0.996/0.997`）**、`v5PinchMin = 0.763`（出现于中段屈肘撑起，保持段 `0.85+`；4×4 视觉复核确认肘腕轮廓自然、无收窄/扭曲）
+  - 四点钉地全周期漂移 `0.0 mm`（`leftHand / rightHand / leftFoot / rightFoot`，60 帧全为 `0.0 mm`）
+  - 垫面贴合与离地净空：脚背稳贴垫面 `footL/R = -0.1/+1.6 mm`、平掌贴垫 `handL/R = +1.9/+2.7 mm`、`shinL/R = +5.2/+5.5 mm`、`torso = +7.5 mm`、`head = +205.0 mm`；撑起保持段大腿与膝盖明显腾空（`thighL/R` 最低 `+28.0/+31.5 mm` 于俯卧起始，保持段 `f90` 腾空 `+114 mm`）、`selfClipWorst = +71.6 mm`
+- **预览验证**：
+  - 4×4 拼图：[h-upward-dog-sheet.png](previews/h-upward-dog-sheet.png)（`cam / side / top / q34` × `f0 / f48 / f90 / f179`，视觉复核 **PASS**，垫面平移居中 `at: [0.22,0,0], size: [2.05,0.72]` 完整包纳头顶与脚尖）
+  - 低分辨率预览视频（本地 `output/r14/h-upward-dog-preview.mp4`，按 `.gitignore` 不入 Git）：60 帧 @ 10 fps = 6.0 s（360×360，43 KB），首尾帧平均像素差 `0.0000`（无跳变闭环）。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-upward-dog.json](../v3-text/h-upward-dog.json)）：STYLE r3 + §8 + §9，静态拉伸 `2 组 × 30 s，休 15 s`，含 `doseRange`（`sets 1–3 / seconds 15–45 / restSeconds 10–30`）、`coverFrame: 90`、`review.r3.flags`（`h-cobra` 区分保留说明）；`text.py --ids h-upward-dog --tempo --weak --dupes` 返回 `checked: 1, failed: 0, warnings: 0, weakWords: 0, tempoHits: 0, dupeSentences: 0`。
+  - `ai-tags`（[h-upward-dog.json](../../ai-tags/actions/h-upward-dog.json)）：`scenes: ["home", "gym", "hotel"]`、`requiredEquipment: ["mat"]`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `503/503 OK`，`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-upward-dog/`，不入 Git）：10/10 全部 `passed`，所有 `voiceGuide` 句均完整落入时间窗：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 0.88 s / -16.1 | 1.16 s / -16.2 | — | pass / pass |
+| `primaryCue` | 4.11 s / -16.2 | 4.76 s / -16.1 | — | pass / pass |
+| `g.set.1`（`at: 4`） | 3.09 s / -16.1 | 2.90 s / -16.1 | 8.7 s | pass / pass |
+| `g.set.2`（`at: 13`） | 3.27 s / -16.1 | 2.62 s / -16.1 | 7.7 s | pass / pass |
+| `g.set.3`（`at: 21`） | 3.25 s / -16.2 | 3.11 s / -16.1 | 5.7 s | pass / pass |
