@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（6 项通过，1 项 3 轮未过已跳过）
+## 动作清单（7 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -12,6 +12,7 @@
 | 4 | `h-upward-dog` | 上犬式（Upward-Facing Dog） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮 + 1 轮审修定版） | [spec](../../../drill-anim/specs/h-upward-dog.js) · [recipe](recipes/h-upward-dog.json) · [text](../v3-text/h-upward-dog.json) · [ai-tags](../../ai-tags/actions/h-upward-dog.json) · [sheet](previews/h-upward-dog-sheet.png) |
 | 5 | `h-warrior-two` | 战士二式（Warrior II） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-warrior-two.js) · [recipe](recipes/h-warrior-two.json) · [text](../v3-text/h-warrior-two.json) · [ai-tags](../../ai-tags/actions/h-warrior-two.json) · [sheet](previews/h-warrior-two-sheet.png) |
 | 6 | `h-boat-pose` | 屈膝船式（Bent-Knee Boat Pose） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-boat-pose.js) · [recipe](recipes/h-boat-pose.json) · [text](../v3-text/h-boat-pose.json) · [ai-tags](../../ai-tags/actions/h-boat-pose.json) · [sheet](previews/h-boat-pose-sheet.png) |
+| 7 | `h-extended-side-angle` | 侧角伸展式（Extended Side Angle） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-extended-side-angle.js) · [recipe](recipes/h-extended-side-angle.json) · [text](../v3-text/h-extended-side-angle.json) · [ai-tags](../../ai-tags/actions/h-extended-side-angle.json) · [sheet](previews/h-extended-side-angle-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -178,3 +179,29 @@
 | `primaryCue` | 4.20 s / -16.1 | 4.57 s / -16.1 | — | pass / pass |
 | `g.set.1`（`at: 4`） | 2.90 s / -16.2 | 2.53 s / -16.2 | 6.7 s | pass / pass |
 | `g.set.2`（`at: 11`） | 3.23 s / -16.0 | 2.83 s / -16.2 | 5.7 s | pass / pass |
+
+---
+
+## `h-extended-side-angle`（侧角伸展式 · r14 第六批，Round 3 定版，`unilateral`，`startingSide: "left"`）
+
+- **查重与 `h-warrior-two` / `h-triangle-stretch` 区分**：已登记于 [h-extended-side-angle.json](../v3-text/h-extended-side-angle.json) `review.r3.flags`——本条由战士二式脚位进入，前膝屈约 90° 对第二三脚趾、后腿伸直（`>= 172°`），上身侧倾、前侧前臂轻搭前大腿中段（不压膝），上方手臂经耳侧向斜上方伸直与后脚跟成一条长斜线，胸口侧开、视线向上方手臂；与上身直立双臂平举的 `h-warrior-two` 及前腿伸直的 `h-triangle-stretch` 明确区分。
+- **V5 数值结果（`stride 9` 22 帧 + `stride 3` 60 帧，完整明细见 [h-extended-side-angle.metrics.json](previews/h-extended-side-angle.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.0 mm`、`loop_mm = 0.000 mm`
+  - **关键姿态与斜线达标**：前膝（左）`173.4° -> 91.0°`（垂直于脚踝上方对准第二三脚趾）、后腿（右）全程 `173.5°`（`>= 172°` PASS）、上方右臂全程 `173.3..175.3°`（`>= 172°` PASS，保持段沿 `41.0°` 经耳侧斜上伸直，后脚跟至指尖斜线 `47.2°`）、胸口 `100%` 朝侧方打开（`torsoFwd = [0, 0, 1]`）、视线自然看向上方手臂
+  - **前臂轻搭大腿中段零穿模**：`f90_gap(forearmL>thighL) = +0.7 mm`（19 个 8 mm 接触格，零穿模、零悬空，位于膝后约 28 cm 大腿中段，不压膝盖）；`elbowPinchMin = 0.937`（>= 0.85 PASS）、`v5PinchMin = 0.788`（视觉复核肘腕轮廓清晰无穿模/畸变）
+  - 双脚 60 帧钉地漂移 `0.0 mm`、贴垫 `footL/R = 0.0 / 0.0 mm`（前脚 `heading +90°`，后脚 `heading +10°` 横扣踩实）
+- **预览验证**：
+  - 4×4 拼图：[h-extended-side-angle-sheet.png](previews/h-extended-side-angle-sheet.png)（`cam / front / side / top` × `f0 / f48 / f90 / f179`，终审视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-extended-side-angle-preview.mp4`，按 `.gitignore` 不入 Git）：60 帧 @ 10 fps = 6.0 s（360×360，60 KB），首尾帧平均像素差 `0.0000`（无跳变闭环）。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-extended-side-angle.json](../v3-text/h-extended-side-angle.json)）：STYLE r3 + §8 + §9，`unilateral: true`，`startingSide: "left"`，每侧静态保持 `2 组 × 30 s，休 15 s`，难度 `2`，含 `doseRange`（`sets 1–3 / seconds 15–45 / restSeconds 15–30`）、`coverFrame: 90`、`review.r3.flags`；`text.py --ids h-extended-side-angle --tempo --weak --dupes` 返回 `checked: 1, failed: 0, warnings: 0, weakWords: 0, tempoHits: 0, dupeSentences: 0`。
+  - `ai-tags`（[h-extended-side-angle.json](../../ai-tags/actions/h-extended-side-angle.json)）：`scenes: ["home", "gym", "hotel", "outdoor"]`、`requiredEquipment: ["mat"]`、`laterality: "unilateral"`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `506/506 OK`，`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-extended-side-angle/`，不入 Git）：10/10 全部 `passed`，所有 `voiceGuide` 句均完整落入时间窗：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.23 s / -16.2 | 1.30 s / -16.1 | — | pass / pass |
+| `primaryCue` | 4.74 s / -16.1 | 4.44 s / -16.1 | — | pass / pass |
+| `g.set.1`（`at: 4`） | 3.55 s / -16.1 | 3.04 s / -16.2 | 8.7 s | pass / pass |
+| `g.set.2`（`at: 13`） | 3.39 s / -16.2 | 2.72 s / -16.1 | 7.7 s | pass / pass |
+| `g.set.3`（`at: 21`） | 3.81 s / -16.2 | 3.04 s / -16.1 | 5.7 s | pass / pass |

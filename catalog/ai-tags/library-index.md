@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 505 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 165 个设计候选。
+本表按稳定 ID 收录 506 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 166 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -364,7 +364,7 @@
 | [低冲击开合跳](actions/h-step-jack.json)<br>Low-Impact Step Jack | [双语说明](../production/v3-text/h-step-jack.json) | r2-v44 已收录 | 全身 | 徒手 | 居家、健身房、户外、酒店 | 不跳的开合跳，楼下听不到，适合酒店或居家热身提心率。 |
 | [低冲击开合踏步+大绕环](actions/t-step-jack-arm-circles.json)<br>Step Jack with Arm Circles | [双语说明](../production/v3-text/t-step-jack-arm-circles.json) | r2-v44 已收录 | 全身 | 徒手 | 居家、健身房 | 双脚轮流侧踏，双臂先上举再绕环，全程留一只脚着地。 |
 
-## 活动度（87）
+## 活动度（88）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -378,6 +378,7 @@
 | [坐椅双臂上举](actions/h-chair-seated-overhead-reach.json)<br>Seated Chair Overhead Reach | [双语说明](../production/v3-text/h-chair-seated-overhead-reach.json) | 设计候选 | 上肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 坐在椅子上双臂反复上举，活动肩和上背，办公室久坐间隙或年长者都适合。 |
 | [跪姿扶椅开上背](actions/h-chair-tspine.json)<br>Kneeling Chair Upper-Back Opener | [双语说明](../production/v3-text/h-chair-tspine.json) | r2-v44 已收录 | 上肢 | 椅子/凳子、瑜伽垫 | 居家、健身房、酒店 | 跪姿扶椅打开上背和肩，适合久坐圆背的热身。 |
 | [扶稳台直臂左右移重](actions/h-countertop-wrist-weight-shift.json)<br>Countertop Straight-Arm Weight Shift | [双语说明](../production/v3-text/h-countertop-wrist-weight-shift.json) | r2-v44 已收录 | 上肢 | 桌子/台面 | 居家 | 双掌扶稳固台、两脚踩实，胸口和髋一起向左右移重，练手腕的轻度承重。 |
+| [侧角伸展式](actions/h-extended-side-angle.json)<br>Extended Side Angle | [双语说明](../production/v3-text/h-extended-side-angle.json) | 设计候选 | 全身、下肢 | 瑜伽垫 | 居家、健身房、酒店、户外 | 宽弓步侧倾、前臂轻搭大腿中段、上方手臂经耳侧斜上伸直与后脚跟成一条斜线的侧角等长停留，难度 2。 |
 | [全桥后弯（停 3 秒）](actions/h-full-bridge-controlled-hold.json)<br>Full Bridge, Three-Second Hold | [双语说明](../production/v3-text/h-full-bridge-controlled-hold.json) | r2-v44 已收录 | 全身 | 徒手 | 居家 | 用双脚和双掌推成全桥，练肩部、背部和髋前的活动范围。 |
 | [半跪双臂上举](actions/h-half-kneeling-overhead-reach.json)<br>Half-Kneeling Overhead Reach | [双语说明](../production/v3-text/h-half-kneeling-overhead-reach.json) | 设计候选 | 上肢、核心 | 徒手 | 居家、健身房、酒店 | 半跪、跪着那侧屁股夹紧，双臂伸直举过头停一下，一侧做完换腿，练举手不顶腰、拉胯前。 |
 | [90/90 髋主动转换](actions/h-hands-free-active-9090-transfer.json)<br>Hands-Free Active 90/90 Hip Transfer | [双语说明](../production/v3-text/h-hands-free-active-9090-transfer.json) | r2-v44 已收录 | 下肢、核心 | 徒手 | 居家 | 不靠手支撑，练双髋主动把膝盖从一侧转向另一侧。 |

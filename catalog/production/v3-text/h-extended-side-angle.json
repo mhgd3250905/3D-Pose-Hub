@@ -1,0 +1,215 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-extended-side-angle",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-extended-side-angle.js"
+  ],
+  "name": {
+    "zh": "侧角伸展式",
+    "en": "Extended Side Angle"
+  },
+  "purpose": {
+    "zh": "在宽弓步里把上身向前腿一侧倾斜、前臂轻搭大腿，上方手臂经耳侧拉成一条长斜线，同时练大腿耐力和拉开体侧",
+    "en": "Hold a wide lunge with your torso angled over the front thigh and top arm reaching past your ear to build leg strength and lengthen your side body."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "前臂轻搭前大腿，上臂经耳侧斜上伸直，胸口打开",
+        "en": "Rest your front forearm on your thigh, reach your top arm past your ear, chest open"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "前膝屈到直角对准脚尖，后腿蹬直、后脚横扣踩实，前臂轻放腿上别压膝盖。",
+        "en": "Bend your front knee to a right angle over your toes, straighten your back leg, and keep your forearm on mid-thigh off the knee."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "从后脚跟到上方指尖拉成一条斜线，胸口朝侧面打开、别扣向地面，视线看向上方手臂。",
+        "en": "Form one long diagonal from your back heel to your top fingertips, keep your chest open to the side, and look toward your raised arm."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "胸口往下扣向地面，或者把全身重量死压在前侧手臂和膝盖上",
+      "en": "Letting your chest collapse toward the floor or dumping your weight onto your front arm and knee."
+    },
+    {
+      "zh": "后腿膝盖打弯，或者前膝盖往内侧塌",
+      "en": "Letting your back knee bend or your front knee cave inward."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "前臂只轻轻搭在大腿中段，不要压在膝盖关节上；前膝不舒服就减小下蹲深度",
+      "en": "Rest your forearm lightly on mid-thigh rather than the knee joint; bend less deeply if your front knee feels sore."
+    },
+    {
+      "zh": "抬头看上方手臂觉得脖子紧时，改为平看侧面或微看前脚方向",
+      "en": "If looking up toward your top arm strains your neck, look straight to the side or gently down toward your front foot."
+    }
+  ],
+  "tags": {
+    "category": "mobility",
+    "activeMuscles": [
+      "quadriceps",
+      "obliques",
+      "adductors"
+    ],
+    "synergistMuscles": [
+      "glutes",
+      "lats",
+      "deltoids"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "standing",
+    "difficulty": 2
+  },
+  "unilateral": true,
+  "startingSide": "left",
+  "defaultDose": {
+    "mode": "time",
+    "sets": 2,
+    "seconds": 30,
+    "restSeconds": 15
+  },
+  "doseRange": {
+    "sets": [
+      1,
+      3
+    ],
+    "seconds": [
+      15,
+      45
+    ],
+    "restSeconds": [
+      15,
+      30
+    ]
+  },
+  "coverFrame": 90,
+  "phases": {
+    "start": {
+      "zh": "大步站稳",
+      "en": "Set a wide lunge"
+    },
+    "peak": {
+      "zh": "侧倾伸展",
+      "en": "Angle torso, reach long"
+    },
+    "end": {
+      "zh": "起身上站",
+      "en": "Rise back to stand"
+    }
+  },
+  "training": {
+    "kind": "hold",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "source": "static-hold r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "fitness-r14-anti（2026-12-06）：按 STYLE r3 + §8 + §9 + 12-05 标准编写新动作完整包",
+        "单侧静态保持每侧 2 组 × 30 秒、休 15 秒（doseRange 15–45 s），难度 2，startingSide left（左脚在前），coverFrame 90",
+        "已建 ai-tags 并跑 Xiaoxiao +6% / Jenny +4% 语音审计"
+      ],
+      "flags": [
+        "查重与区分：已查重无此条；与 h-warrior-two（战士二式，上身直立、双臂侧平举）及 h-triangle-stretch（三角伸展式，前腿伸直、手触小腿或垫面）明确区分——本条前膝屈约 90°、上身侧倾、前臂轻搭前大腿（不压膝）、上方手臂经耳侧斜上伸直与后腿成一条斜线。"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 4,
+        "role": "posture",
+        "zh": "前臂轻搭大腿别压膝，胸口朝侧面打开",
+        "en": "Rest your forearm lightly on mid-thigh, keep your chest open",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 13,
+        "role": "halfway",
+        "zh": "后腿蹬直踩实，上方手臂经耳侧拉长",
+        "en": "Keep your back leg straight and reach long past your ear",
+        "from": [
+          "cue2",
+          "cue3"
+        ]
+      },
+      {
+        "at": 21,
+        "role": "posture",
+        "zh": "前膝对准脚尖别内塌，视线看向上方手臂",
+        "en": "Keep your front knee over your toes, gaze toward your top arm",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "at": 27,
+        "key": "n.3"
+      },
+      {
+        "at": 28,
+        "key": "n.2"
+      },
+      {
+        "at": 29,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSetsSameSide": [
+        "p.rest",
+        "sec.15"
+      ],
+      "sideDone": [
+        "p.release",
+        "p.switch_right"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    },
+    "sides": {
+      "order": [
+        "left",
+        "right"
+      ],
+      "perSide": "each-side-separately",
+      "note": "先做左侧（左脚在前）全部组，再换右侧（右脚在前）；站着换边，不设准备时间"
+    }
+  }
+}
