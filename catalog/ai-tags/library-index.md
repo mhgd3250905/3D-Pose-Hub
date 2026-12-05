@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 506 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 166 个设计候选。
+本表按稳定 ID 收录 508 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 168 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（287）
+## 力量（289）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -61,6 +61,7 @@
 | [扶墙提踵](actions/h-calf-raise.json)<br>Wall-Supported Calf Raise | [双语说明](../production/v3-text/h-calf-raise.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 扶墙提踵是练小腿的入门动作，工位旁随时能做。 |
 | [椅子反撑](actions/h-chair-dip.json)<br>Chair Dip | [双语说明](../production/v3-text/h-chair-dip.json) | r2-v44 已收录 | 上肢 | 椅子/凳子 | 居家、健身房、酒店 | 只要一把稳固椅子就能练三头肌，肩前侧敏感者慎用。 |
 | [扶椅站姿后踢腿](actions/h-chair-kickback.json)<br>Chair-Supported Standing Kickback | [双语说明](../production/v3-text/h-chair-kickback.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅站姿后踢腿，工位旁就能激活臀部。 |
+| [幻椅式](actions/h-chair-pose.json)<br>Chair Pose | [双语说明](../production/v3-text/h-chair-pose.json) | 设计候选 | 下肢、全身 | 瑜伽垫 | 居家、健身房、酒店、户外 | 双脚与髋同宽、屈髋屈膝下坐至膝约 105°、脊柱直背前倾约 34°、双臂经耳侧斜上伸直的幻椅式等长停留，难度 2。 |
 | [坐椅哑铃集中弯举](actions/h-chair-seated-db-concentration-curl.json)<br>Chair-Seated Dumbbell Concentration Curl | [双语说明](../production/v3-text/h-chair-seated-db-concentration-curl.json) | 设计候选 | 上肢 | 哑铃、椅子/凳子 | 居家、健身房、酒店 | 坐椅前倾、大臂靠大腿内侧单臂弯举，借不了力，专练大臂前面。 |
 | [坐椅哑铃侧平举](actions/h-chair-seated-db-lateral-raise.json)<br>Chair-Seated Dumbbell Lateral Raise | [双语说明](../production/v3-text/h-chair-seated-db-lateral-raise.json) | 设计候选 | 上肢 | 哑铃、椅子/凳子 | 居家、健身房、酒店 | 坐椅双手哑铃往两边举到肩高，坐着甩不了身子，专练肩膀两侧。 |
 | [坐椅哑铃推举](actions/h-chair-seated-db-shoulder-press.json)<br>Chair-Seated Dumbbell Shoulder Press | [双语说明](../production/v3-text/h-chair-seated-db-shoulder-press.json) | 设计候选 | 上肢 | 哑铃、椅子/凳子 | 居家、健身房、酒店 | 坐椅双手哑铃往头顶推，练肩膀和大臂后面，坐着腰不借力。 |
@@ -206,6 +207,7 @@
 | [靠墙单腿勾脚尖停留](actions/h-wall-single-leg-tibialis-long-hold.json)<br>Wall Single-Leg Tibialis Hold | [双语说明](../production/v3-text/h-wall-single-leg-tibialis-long-hold.json) | r2-v44 已收录 | 下肢 | 墙 | 居家 | 用一只脚抬脚尖并停留，练小腿前侧。 |
 | [扶墙屈膝单腿提踵](actions/h-wall-supported-bent-knee-single-leg-calf-raise.json)<br>Wall-Supported Bent-Knee Single-Leg Calf Raise | [双语说明](../production/v3-text/h-wall-supported-bent-knee-single-leg-calf-raise.json) | r2-v44 已收录 | 下肢 | 墙 | 居家、健身房、酒店 | 双手轻扶墙，单腿微弯膝，抬起脚跟再慢慢落地。另一只脚始终离地，两侧分开练。 |
 | [扶墙徒手臂屈伸](actions/h-wall-triceps-extension.json)<br>Wall Triceps Extension | [双语说明](../production/v3-text/h-wall-triceps-extension.json) | 设计候选 | 上肢 | 墙 | 居家、办公室、酒店、健身房 | 双手扶墙，手肘弯曲让前臂靠近墙，再伸肘推直身体，重点练上臂后侧。 |
+| [战士一式](actions/h-warrior-one.json)<br>Warrior I | [双语说明](../production/v3-text/h-warrior-one.json) | 设计候选 | 下肢、全身 | 瑜伽垫 | 居家、健身房、酒店、户外 | 髋与胸口朝正前方、后脚外转约 45° 全掌踩实、前膝约 90°、双臂经耳侧举直的战士一式等长停留，难度 2。 |
 | [战士二式](actions/h-warrior-two.json)<br>Warrior II | [双语说明](../production/v3-text/h-warrior-two.json) | 设计候选 | 下肢、全身 | 瑜伽垫 | 居家、健身房、酒店、户外 | 宽距弓步配合髋朝侧方、上身直立、双臂侧平举的等长停留，练股四头肌与臀腿耐力，同时打开髋部。 |
 | [宽距俯卧撑](actions/h-wide-pushup.json)<br>Wide Push-Up | [双语说明](../production/v3-text/h-wide-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 双掌宽于肩，胸口降到两手之间再推起，练习宽手位的水平推。 |
 | [徒手单腿罗马尼亚硬拉](actions/hamstrings-A.json)<br>Bodyweight Single-Leg Romanian Deadlift | [双语说明](../production/v3-text/hamstrings-A.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 不扶的单腿罗马尼亚硬拉，练大腿后侧和单腿稳定，扶椅版做稳后再选。 |

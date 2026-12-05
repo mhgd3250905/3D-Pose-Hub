@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（7 项通过，1 项 3 轮未过已跳过）
+## 动作清单（9 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -13,6 +13,8 @@
 | 5 | `h-warrior-two` | 战士二式（Warrior II） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-warrior-two.js) · [recipe](recipes/h-warrior-two.json) · [text](../v3-text/h-warrior-two.json) · [ai-tags](../../ai-tags/actions/h-warrior-two.json) · [sheet](previews/h-warrior-two-sheet.png) |
 | 6 | `h-boat-pose` | 屈膝船式（Bent-Knee Boat Pose） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-boat-pose.js) · [recipe](recipes/h-boat-pose.json) · [text](../v3-text/h-boat-pose.json) · [ai-tags](../../ai-tags/actions/h-boat-pose.json) · [sheet](previews/h-boat-pose-sheet.png) |
 | 7 | `h-extended-side-angle` | 侧角伸展式（Extended Side Angle） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-extended-side-angle.js) · [recipe](recipes/h-extended-side-angle.json) · [text](../v3-text/h-extended-side-angle.json) · [ai-tags](../../ai-tags/actions/h-extended-side-angle.json) · [sheet](previews/h-extended-side-angle-sheet.png) |
+| 8 | `h-warrior-one` | 战士一式（Warrior I） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（首轮一次定版，`unilateral`） | [spec](../../../drill-anim/specs/h-warrior-one.js) · [recipe](recipes/h-warrior-one.json) · [text](../v3-text/h-warrior-one.json) · [ai-tags](../../ai-tags/actions/h-warrior-one.json) · [sheet](previews/h-warrior-one-sheet.png) |
+| 9 | `h-chair-pose` | 幻椅式（Chair Pose） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（首轮一次定版，`bilateral`） | [spec](../../../drill-anim/specs/h-chair-pose.js) · [recipe](recipes/h-chair-pose.json) · [text](../v3-text/h-chair-pose.json) · [ai-tags](../../ai-tags/actions/h-chair-pose.json) · [sheet](previews/h-chair-pose-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -205,3 +207,55 @@
 | `g.set.1`（`at: 4`） | 3.55 s / -16.1 | 3.04 s / -16.2 | 8.7 s | pass / pass |
 | `g.set.2`（`at: 13`） | 3.39 s / -16.2 | 2.72 s / -16.1 | 7.7 s | pass / pass |
 | `g.set.3`（`at: 21`） | 3.81 s / -16.2 | 3.04 s / -16.1 | 5.7 s | pass / pass |
+
+---
+
+## `h-warrior-one`（战士一式 · r14 第七批，Round 1 一次定版，`unilateral`，`startingSide: "left"`）
+
+- **查重与 `h-warrior-two` / `s-lizard` 区分**：已登记于 [h-warrior-one.json](../v3-text/h-warrior-one.json) `review.r3.flags`——本条前后大步弓步、髋与胸口朝正前方（`+X`）、前脚朝正前、后脚外转约 `45°` 全脚掌踩实垫面、前膝约 `90°` 正对脚踝上方、后腿全程伸直（`>= 172°`）、双臂经耳侧垂直上举伸直（`>= 172°`）、视线平视前方微抬；与髋胸朝侧、双臂侧平举的 `h-warrior-two` 及双手撑垫低位开髋的 `s-lizard` 明确区分。
+- **V5 数值结果（`stride 9` 22 帧 + `stride 3` 60 帧，完整明细见 [h-warrior-one.metrics.json](previews/h-warrior-one.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.03 mm`、`loopMm = 0.000 mm`
+  - **关键姿态达标**：前膝（左）`173.3° -> 92.0°`（`kneeL_x = 0.5590` 稳落 `ankleL_x = 0.5434` 上方，距 `toeL_x = 0.7234` 退后 `16.4 cm`、零内扣）、后腿（右）全程 `173.5°`（`>= 172°` PASS）、双臂全程 `173.3..173.4°`（`>= 172°` PASS，`armLeanFwd = 0.0°` 经耳侧垂直上举、掌心相对）、髋胸朝正前（`torsoFwd = [0.998, 0.07, 0]`）、视线平视微抬（`headFwd = [0.970, 0.242, 0]`，约 `+14°`）
+  - **轮廓与净空**：`elbowPinchMin = 0.988`（>= 0.85 PASS）、`v5PinchMin = 0.842`、`selfClipWorst = +13.7 mm`（`forearmL|thighL`，全程无穿模）
+  - 双脚 60 帧钉地漂移 `0.0 mm`、贴垫 `footL/R = 0.0 / 0.0 mm`（左脚 `leftFootFwd = [1, 0, 0]`，右脚 `rightFootFwd = [0.707, 0, 0.707]` 精准外转 `45°` 全掌踩实）
+- **预览验证**：
+  - 4×4 拼图：[h-warrior-one-sheet.png](previews/h-warrior-one-sheet.png)（`cam / side / front / top` × `f0 / f48 / f90 / f179`，首轮视觉复核 **ONE-SHOT PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-warrior-one-preview.mp4`，按 `.gitignore` 不入 Git）：60 帧 @ 10 fps = 6.0 s（360×360，60 KB），首尾帧平均像素差 `0.0000`（无跳变闭环）。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-warrior-one.json](../v3-text/h-warrior-one.json)）：STYLE r3 + §8 + §9，`unilateral: true`，`startingSide: "left"`，每侧静态保持 `2 组 × 30 s，休 15 s`，难度 `2`，含 `doseRange`（`sets 1–3 / seconds 15–45 / restSeconds 15–30`）、`coverFrame: 90`、`review.r3.flags`；`text.py --tempo --weak --dupes` 返回 0 报错 0 警告 0 弱词 0 重复。
+  - `ai-tags`（[h-warrior-one.json](../../ai-tags/actions/h-warrior-one.json)）：`scenes: ["home", "gym", "hotel", "outdoor"]`、`requiredEquipment: ["mat"]`、`laterality: "unilateral"`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `508/508 OK`，`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-warrior-one/`，不入 Git）：10/10 全部 `passed`，所有 `voiceGuide` 句均完整落入时间窗：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 0.91 s / -16.1 | 0.91 s / -16.1 | — | pass / pass |
+| `primaryCue` | 5.15 s / -16.0 | 4.53 s / -16.1 | — | pass / pass |
+| `g.set.1`（`at: 4`） | 3.32 s / -16.1 | 3.02 s / -16.0 | 8.7 s | pass / pass |
+| `g.set.2`（`at: 13`） | 2.90 s / -16.0 | 2.51 s / -16.2 | 7.7 s | pass / pass |
+| `g.set.3`（`at: 21`） | 3.39 s / -16.0 | 2.83 s / -16.1 | 5.7 s | pass / pass |
+
+---
+
+## `h-chair-pose`（幻椅式 · r14 第七批，Round 1 一次定版，`bilateral`）
+
+- **查重与 `w-wall-sit` / 常规深蹲区分**：已登记于 [h-chair-pose.json](../v3-text/h-chair-pose.json) `review.r3.flags`——本条为无墙等长保持，双脚与髋同宽平行踩实、屈髋屈膝向后下坐至膝约 `105°`（膝盖不过度超脚尖）、长直背前倾约 `33°`、双臂经耳侧斜上伸直与躯干共线；与背部贴墙直立、双臂不上举的 `w-wall-sit` 及动态反复蹲起的深蹲类动作明确区分。
+- **V5 数值结果（`stride 9` 22 帧 + `stride 3` 60 帧，完整明细见 [h-chair-pose.metrics.json](previews/h-chair-pose.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.02 mm`、`loopMm = 0.000 mm`
+  - **关键姿态与共线达标**：双膝对称 `173.5° -> 105.1°`（稳落 `100–110°` 正中，`kneeL_x = 0.1285` 位于 `toeL_x = 0.1800` 后方 `5.2 cm`、零内扣）、直背前倾 `torsoLeanFwd = 33.2°`（稳落 `30–40°` 正中）、双臂全程 `173.3..173.4°`（`>= 172°` PASS，`armLeanFwd = 34.0°`，与躯干共线偏差仅 `0.8°`）
+  - **轮廓与净空**：`elbowPinchMin = 0.985`（>= 0.85 PASS）、`v5PinchMin = 0.840`、`selfClipWorst = +17.9 mm`（`forearmL|thighL`，全程无穿模）
+  - 双脚 60 帧钉地漂移 `0.0 mm`、贴垫 `footL/R = 0.0 / 0.0 mm`（双脚平行朝正前 `leftFootFwd = rightFootFwd = [1, 0, 0]`）
+- **预览验证**：
+  - 4×4 拼图：[h-chair-pose-sheet.png](previews/h-chair-pose-sheet.png)（`cam / side / front / top` × `f0 / f48 / f90 / f179`，首轮视觉复核 **ONE-SHOT PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-chair-pose-preview.mp4`，按 `.gitignore` 不入 Git）：60 帧 @ 10 fps = 6.0 s（360×360，58 KB），首尾帧平均像素差 `0.0000`（无跳变闭环）。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-chair-pose.json](../v3-text/h-chair-pose.json)）：STYLE r3 + §8 + §9，`unilateral: false`，双侧静态保持 `3 组 × 30 s，休 30 s`，难度 `2`，含 `doseRange`（`sets 2–4 / seconds 20–45 / restSeconds 20–45`）、`coverFrame: 90`、`review.r3.flags`；`text.py --tempo --weak --dupes` 返回 0 报错 0 警告 0 弱词 0 重复。
+  - `ai-tags`（[h-chair-pose.json](../../ai-tags/actions/h-chair-pose.json)）：`scenes: ["home", "gym", "hotel", "outdoor"]`、`requiredEquipment: ["mat"]`、`laterality: "bilateral"`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `508/508 OK`，`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-chair-pose/`，不入 Git）：10/10 全部 `passed`，所有 `voiceGuide` 句均完整落入时间窗：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 0.74 s / -16.1 | 0.84 s / -16.2 | — | pass / pass |
+| `primaryCue` | 4.60 s / -16.0 | 4.18 s / -16.2 | — | pass / pass |
+| `g.set.1`（`at: 4`） | 3.32 s / -16.0 | 2.79 s / -16.1 | 8.7 s | pass / pass |
+| `g.set.2`（`at: 13`） | 2.88 s / -16.2 | 2.65 s / -16.1 | 7.7 s | pass / pass |
+| `g.set.3`（`at: 21`） | 2.79 s / -16.2 | 2.93 s / -16.2 | 5.7 s | pass / pass |
