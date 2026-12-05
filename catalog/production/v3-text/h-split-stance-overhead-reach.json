@@ -1,0 +1,183 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-split-stance-overhead-reach",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-split-stance-overhead-reach.js"
+ ],
+ "name": {
+  "zh": "分腿站双臂上举",
+  "en": "Split Stance Overhead Reach"
+ },
+ "purpose": {
+  "zh": "练手臂往上举的范围，举过头时腰也不往前顶",
+  "en": "Opens up your overhead reach and teaches you to lift your arms without arching your back."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "前后分腿站好，两臂伸直举过头，肋骨往下收",
+    "en": "Stand in a split stance, reach both arms overhead, ribs down"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "前脚整个踩实，后脚跟抬起；两脚左右留一拳宽，别踩成一条线。",
+    "en": "Front foot flat, back heel up; keep your feet a fist apart side to side, not on one line."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "一只脚在前做完这一侧的次数，再把另一只脚换到前面。",
+    "en": "Do all your reps with one foot in front, then switch feet."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "手一举过头，肚子就往前挺、腰往后折",
+   "en": "Belly pushing forward and back arching as the arms go up."
+  },
+  {
+   "zh": "举手时肩膀跟着耸到耳朵边",
+   "en": "Shoulders shrugging up to your ears as you reach."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "肩膀卡着举不直时，举到能举的高度就停",
+   "en": "If your shoulders feel blocked, stop where your arms go comfortably."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "deltoids",
+   "abs"
+  ],
+  "synergistMuscles": [
+   "upper-back",
+   "glutes"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 8,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "两臂上举",
+   "en": "Reach up"
+  },
+  "peak": {
+   "zh": "举过头顶",
+   "en": "Overhead"
+  },
+  "end": {
+   "zh": "手臂放下",
+   "en": "Arms down"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.3
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1（qua 批次 B，2026-12-05）：草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "单侧分开做：左脚在前（spec 前半段 A 姿势）先做完每侧 8 次再换右脚在前；站着踏步换脚不加 sideSwitchSeconds",
+    "节奏按真实带练：一下 3.5 s（上举 1.2 / 头顶停 1.0 / 放下 1.3），不照动画 5.33 s；顶点 ≥0.8 s 用 rep_hold；草稿 kind rep（非法值）改掉",
+    "剂量 3×10 → 2×每侧 8、休 30 秒（活动类）",
+    "startingSide 指在前的那只脚（left）",
+    "单侧/轮流 cue 不写死左右（STYLE §4）；ai-tags 已建，difficulty 1 与 v3-text 同值，textSha 钉当前文本；未登记 candidates/index"
+   ],
+   "flags": [
+    "动画每举一次就踏步换一次前脚；真实带练按一侧做完再换（each-side-separately），换脚步骤只当演示。若要照动画每下换脚，需改 rep_alternate"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "肋骨往下收，别挺肚子",
+    "en": "Ribs down, belly stays in",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "肩膀往下沉，别挤着耳朵",
+    "en": "Arms up, shoulders stay low",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "sideDone": [
+    "p.switch_right"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

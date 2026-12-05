@@ -1,0 +1,78 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-supine-band-march",
+  "nameZh": "仰卧套脚弹力带交替提膝",
+  "nameEn": "Supine Mini-Band March",
+  "spec": "drill-anim/specs/h-supine-band-march.js",
+  "specSha256Lf": "ea02e3b813dcae440c4dbefcd643302f77d8b1ee8cb5992930095763d2420b5f",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.32,
+      0.6,
+      1
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
+    ],
+    "at": 1.8
+  },
+  "cameraScale": 1.2,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作 fitness-b9（Hark 分支 qua/fitness-b9-hark，mhgd 2026-12-04）：单手哑铃站姿侧屈、扶砖金字塔式前屈、泡沫轴滚压小腿、俯身哑铃 Y 举、瑜伽砖深幅俯卧撑、仰卧套脚弹力带交替提膝、毛巾滑行后撤弓步；只出沙箱预览拼图，mp4 交渲染机：仰卧套脚弹力带交替提膝（迷你弹力带套在双脚足弓处）",
+    "plans": "仰卧在瑜伽垫上，屈膝双脚踩地（选脚踩地起始，比 90/90 起始稳：脚跟、骶骨、肩、头都在地上），迷你弹力带套在双脚足弓/前脚掌；双臂放身体两侧、掌心向下贴地；头枕地、颈中立；一侧膝向胸提起，对侧脚踩住地面抵住弹力带，停 0.6 s，慢慢放回，再换另一侧；8 s 右、左各 1 次，首尾帧相同；身体照 main h-supine-cross-knee-press（右手撑地镜像到左手，右膝提起轨迹两腿轮流用），弹力带照 glute-max-B 的 band 道具画在两脚之间",
+    "selectedSpec": "drill-anim/specs/h-supine-band-march.js",
+    "relatedPublishedAction": "h-supine-cross-knee-press"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

@@ -1,0 +1,187 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-half-kneeling-overhead-reach",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-half-kneeling-overhead-reach.js"
+ ],
+ "name": {
+  "zh": "半跪双臂上举",
+  "en": "Half-Kneeling Overhead Reach"
+ },
+ "purpose": {
+  "zh": "半跪着拉长胯前面，同时练举手过头腰不往前顶",
+  "en": "Half kneeling stretches the front of your hip while you practise reaching overhead without arching."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "跪着那条腿的屁股夹紧，两臂伸直举过头",
+    "en": "Squeeze the butt on the kneeling side and reach both arms overhead"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "前脚整个踩地、前膝弯成直角；后膝、小腿和脚背贴垫子。",
+    "en": "Front foot flat with the knee at a right angle; back knee, shin and foot on the mat."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "一侧做完全部次数，再换另一条腿跪下、另一只脚在前。",
+    "en": "Do all your reps on one side, then kneel on the other knee."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "举手时腰往前顶，胯前面反倒没拉到",
+   "en": "Arching your back as you reach, so the front of the hip never stretches."
+  },
+  {
+   "zh": "上身往前倾，或者往一边歪",
+   "en": "Leaning forward or tipping to one side."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "跪着的膝盖疼就垫条毛巾；晃的话两脚左右再分开点",
+   "en": "Pad the kneeling knee with a towel; widen your feet side to side if you wobble."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "deltoids",
+   "abs"
+  ],
+  "synergistMuscles": [
+   "glutes",
+   "hip-flexors"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "half-kneeling",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 8,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "两臂上举",
+   "en": "Reach up"
+  },
+  "peak": {
+   "zh": "举到头顶",
+   "en": "Arms overhead"
+  },
+  "end": {
+   "zh": "手臂放下",
+   "en": "Arms down"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "perSide": "each-side-separately",
+  "sideSwitchSeconds": 10,
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1（qua 批次 B，2026-12-05）：草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "单侧分开做：右脚在前（spec 前半段左膝跪地、右脚在前）先做完每侧 8 次再换；换跪姿方向加 sideSwitchSeconds 10",
+    "节奏按真实带练：一下 4.0 s（上举 1.5 / 头顶停 1.0 / 放下 1.5），不照动画 5.33 s；顶点 ≥0.8 s 用 rep_hold；草稿 kind rep（非法值）改掉",
+    "体位 kneeling → half-kneeling；协同肌 upper-back 换 hip-flexors（半跪拉胯前）；文案去掉「骨盆后倾」",
+    "startingSide 指在前的那只脚（right，即左膝跪地），与草稿 source「left knee down first」一致",
+    "单侧/轮流 cue 不写死左右（STYLE §4）；ai-tags 已建，difficulty 1 与 v3-text 同值，textSha 钉当前文本；未登记 candidates/index"
+   ],
+   "flags": [
+    "动画每举一次就经跪直换一次前腿；真实带练按一侧做完再换（each-side-separately + sideSwitchSeconds 10），换腿步骤只当演示"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "跪着那边的屁股一直夹紧",
+    "en": "Keep the kneeling-side butt squeezed",
+    "from": [
+     "cue1"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "上身立直，别往前倾",
+    "en": "Stay tall, no leaning forward",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}
