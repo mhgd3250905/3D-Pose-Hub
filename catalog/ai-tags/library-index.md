@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 501 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 161 个设计候选。
+本表按稳定 ID 收录 502 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 162 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -454,7 +454,7 @@
 | [面墙画弧摆腿](actions/t-wall-leg-arc-swing.json)<br>Wall Crescent Leg Arc | [双语说明](../production/v3-text/t-wall-leg-arc-swing.json) | r2-v44 已收录 | 下肢 | 墙 | 居家、办公室、健身房 | 面对墙双手扶墙，一条腿伸直从身体左前上方画一个大弧扫到右侧高处，唤醒大腿内侧和屁股外侧。 |
 | [宽距侧蹲（一腿伸直）左右移](actions/t-wide-side-squat-shift.json)<br>Straight-Leg Side Squat Shift | [双语说明](../production/v3-text/t-wide-side-squat-shift.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房 | 打开大腿内侧和髋，左右移重心，为腿部动作热身 |
 
-## 静态拉伸（63）
+## 静态拉伸（64）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -478,6 +478,7 @@
 | [跪姿脚背拉伸](actions/h-kneeling-instep-stretch.json)<br>Kneeling Top-of-Foot Stretch | [双语说明](../production/v3-text/h-kneeling-instep-stretch.json) | r2-v44 已收录 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 跪坐拉伸脚背和小腿前侧，适合需要能跪的人训练后放松。 |
 | [站姿过头手臂后侧拉伸](actions/h-overhead-triceps-stretch.json)<br>Standing Overhead Triceps Stretch | [双语说明](../production/v3-text/h-overhead-triceps-stretch.json) | r2-v44 已收录 | 上肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 站着就能做的上臂后侧和腋下拉伸，适合推类训练后或工间。 |
 | [俯卧单臂开胸拉伸](actions/h-prone-pec-stretch.json)<br>Prone Single-Arm Chest Stretch | [双语说明](../production/v3-text/h-prone-pec-stretch.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 俯卧伸开右臂并保持贴地，左手轻推带身体转开，拉伸右胸和肩前，随后换边。 |
+| [小狗伸展式](actions/h-puppy-pose.json)<br>Extended Puppy Pose | [双语说明](../production/v3-text/h-puppy-pose.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 四足跪姿保持屁股在膝盖正上方，双臂伸直往前够、胸口往垫面下沉，深度拉开肩膀、胸前与上背，适合久坐后或练后放松。 |
 | [坐姿后撑滑臀](actions/h-seated-reachback.json)<br>Seated Reach-Back Shoulder Stretch | [双语说明](../production/v3-text/h-seated-reachback.json) | r2-v44 已收录 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 坐地后撑往前滑臀，拉伸胸口和肩前侧，适合训练后放松。 |
 | [坐姿毛巾直膝小腿拉伸](actions/h-seated-towel-calf-stretch.json)<br>Seated Straight-Knee Calf Stretch with Towel | [双语说明](../production/v3-text/h-seated-towel-calf-stretch.json) | 设计候选 | 下肢 | 瑜伽垫、毛巾 | 居家、健身房、酒店 | 坐姿腿伸直、脚跟着地，毛巾绕前脚掌往回拉，拉伸小腿后侧；每侧分别计时。 |
 | [侧卧拉带大腿前侧拉伸](actions/h-side-lying-quad-stretch.json)<br>Side-Lying Quad Stretch with Strap | [双语说明](../production/v3-text/h-side-lying-quad-stretch.json) | 设计候选 | 下肢 | 瑜伽垫、长弹力带 | 居家、健身房、酒店 | 侧躺，拉带套住上面那只脚，把脚跟拉向屁股，拉伸大腿前侧；每侧计时后翻身换边。 |
