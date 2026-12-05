@@ -1,0 +1,176 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-tall-kneeling-overhead-reach",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-tall-kneeling-overhead-reach.js"
+ ],
+ "name": {
+  "zh": "跪立双臂上举",
+  "en": "Tall-Kneeling Overhead Reach"
+ },
+ "purpose": {
+  "zh": "跪着把腿和屁股锁住，专练举手过头时腰不往前顶",
+  "en": "Kneeling takes your legs out of it so you practise reaching overhead without arching your back."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "跪直夹紧屁股，两臂伸直举过头顶",
+    "en": "Kneel tall, squeeze your butt and reach both arms overhead"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "先平举到肩高，再接着往上举，手臂贴到耳朵边。",
+    "en": "Raise to shoulder height first, then on up beside your ears."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "从膝盖到头顶一条直线，屁股别往脚跟坐。",
+    "en": "Knees to head in one line; don't sit back toward your heels."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "手举高了，肋骨跟着往前翻、腰塌下去",
+   "en": "Ribs flaring and lower back sagging as the arms go up."
+  },
+  {
+   "zh": "屁股往后坐，人跪不直",
+   "en": "Hips drifting back so you're not kneeling tall."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "膝盖跪着疼就多垫一层垫子或叠条毛巾",
+   "en": "If your knees hurt, put a folded towel or extra mat under them."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "deltoids",
+   "core"
+  ],
+  "synergistMuscles": [
+   "glutes",
+   "upper-back"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "kneeling",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 10,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "向前平举",
+   "en": "Raise forward"
+  },
+  "peak": {
+   "zh": "举过头顶",
+   "en": "Overhead"
+  },
+  "end": {
+   "zh": "两臂放下",
+   "en": "Arms down"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1（qua 批次 B，2026-12-05）：草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "节奏按真实带练：一下 4.0 s（平举再上举 1.5 / 头顶停 1.0 / 放下 1.5），不照动画 5 s；顶点 ≥0.8 s 用 rep_hold；草稿 kind rep（非法值）改掉",
+    "剂量 3×10 → 2×10、休 30 秒（活动类）；cues 4 → 3"
+   ],
+   "flags": [
+    "difficulty 1 只写在 v3-text 与 ai-tags（同值），未登记 candidates/index"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "屁股夹紧，人别往后坐",
+    "en": "Squeeze your butt, stay kneeling tall",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "肋骨别往前翻，腰别塌",
+    "en": "Ribs down, no sagging lower back",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

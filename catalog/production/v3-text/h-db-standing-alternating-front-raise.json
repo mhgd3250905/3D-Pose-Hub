@@ -1,0 +1,182 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-standing-alternating-front-raise",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-standing-alternating-front-raise.js"
+ ],
+ "name": {
+  "zh": "站姿哑铃交替前平举",
+  "en": "Standing Alternating Dumbbell Front Raise"
+ },
+ "purpose": {
+  "zh": "练肩膀前面，一次只抬一边，更容易站稳不晃",
+  "en": "Builds the front of your shoulders, one arm at a time so it's easier to stay still."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手臂伸直往前抬到肩膀高，身子别往后仰",
+    "en": "Raise a straight arm forward to shoulder height without leaning back"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "掌心朝下，抬到和肩一样平就够，别举过头。",
+    "en": "Palm down; stop level with your shoulder, not overhead."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "右手先抬，左右手都抬过一回算 1 次。",
+    "en": "Right arm first; it's one rep once each arm has had a go."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "靠身子往后一仰把哑铃甩上去",
+   "en": "Leaning back to swing the dumbbell up."
+  },
+  {
+   "zh": "抬手那边的肩膀跟着往上耸",
+   "en": "Shrugging the shoulder on the lifting side."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "肩膀前面疼就抬低一点，抬到胸口高也行",
+   "en": "If the front of your shoulder hurts, only lift to chest height."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "serratus",
+   "core"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "手臂前抬",
+   "en": "Raise forward"
+  },
+  "peak": {
+   "zh": "和肩一样平",
+   "en": "Level with shoulder"
+  },
+  "end": {
+   "zh": "放回腿前",
+   "en": "Back to thigh"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.4
+   },
+   {
+    "id": "back",
+    "seconds": 1.6
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1（qua 批次 B，2026-12-05）：草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "左右轮流：startingSide right、rep_alternate、repUnit left+right，剂量每侧 10 次",
+    "节奏按真实带练：一侧一下 3.2 s（前抬 1.2 / 停 0.4 / 放下 1.6），不照动画 4 s；一左一右 = 6.4 s",
+    "协同肌 chest 改 serratus/core（前平举主要靠肩前束，胸只是辅助）"
+   ],
+   "flags": [
+    "difficulty 1 只写在 v3-text 与 ai-tags（同值），未登记 candidates/index"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.4,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "身子站直，别往后仰着借力",
+    "en": "Stand tall, no leaning to lift",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "抬到和肩一样平就够了",
+    "en": "Shoulder height is high enough",
+    "from": [
+     "cue2"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

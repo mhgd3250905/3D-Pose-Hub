@@ -1,0 +1,81 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-reverse-tabletop-hip-lift",
+  "nameZh": "反向桌面抬髋",
+  "nameEn": "Reverse Tabletop Hip Lift",
+  "spec": "drill-anim/specs/h-reverse-tabletop-hip-lift.js",
+  "specSha256Lf": "cf0c1edd95395f91cdaf3f76b3cdd3435eea16527af8349915d3cb58bd093b86",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fb11h-raise.mjs": "5f7f18bffc2d1a6db24b4d7e5ec08fb5bca6dde685688f2eeec846b81d6b27bb",
+    "drill-anim/specs/_fb12h.mjs": "ca7e8996528a5676b667e4fe30cb02e83331a2247a95ab7d340256576139f91d"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 0.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      1,
+      0.25,
+      0.25
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 2.0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作 fitness-b12（Hark 分支 qua/fitness-b12-hark，mhgd 2026-12-04）：高脚杯持铃侧弓步、哑铃相扑硬拉、单臂哑铃地板卧推、反向桌面抬髋；只出沙箱预览拼图，mp4 交渲染机：反向桌面抬髋（瑜伽垫，无器械）",
+    "plans": "坐在垫上，双手放在臀部后方的垫上、手指朝脚，屈膝、双脚平放；手脚撑地把髋抬起到肩、髋、膝成一线（桌面），手臂伸直，停 0.8 s，慢慢坐回；手和脚全程不滑动，头颈随躯干；一次 4.25 s（坐姿静止 0.525 s 起、0.525 s 收），2 次 8.5 s（255 帧），循环点前后共 1.05 s 静止，首尾帧相同",
+    "selectedSpec": "drill-anim/specs/h-reverse-tabletop-hip-lift.js",
+    "relatedPublishedAction": "t-crab-reach"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
