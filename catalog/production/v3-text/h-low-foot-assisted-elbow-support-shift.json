@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-low-foot-assisted-elbow-support-shift",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-low-foot-assisted-elbow-support-shift-r2.js"
   ],
@@ -10,45 +10,53 @@
     "en": "Feet-Assisted Low Elbow Support Shift"
   },
   "purpose": {
-    "zh": "练双脚仍在地面时的低位前移，为街舞龟撑定格打基础。",
-    "en": "Practice shifting forward with both feet down as preparation for a Turtle Freeze."
+    "zh": "双脚还踩着地，练手肘顶住腰往前移重心，为街舞龟撑定格打基础",
+    "en": "With your feet still on the floor, practise shifting forward onto elbows tucked into your waist, the base for a turtle freeze."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "双掌撑地，慢慢把肩向前移，双肘贴近腰腹。",
-        "en": "Plant both palms, shift your shoulders forward and keep your elbows close to your waist."
+        "zh": "手肘顶在腰两侧，肩膀慢慢往前移",
+        "en": "Elbows into your waist, shift your shoulders forward"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "双手约肩宽，指尖朝斜前方。双脚尖留地，眼睛看手前方。",
-        "en": "Set your hands shoulder-width with fingers pointing diagonally forward. Keep both sets of toes down and look just ahead of your hands."
+        "zh": "双手和肩一样宽，指尖朝斜前方，脚尖踩地，眼睛看手前面。",
+        "en": "Hands shoulder-width, fingers angled forward, toes on the floor, eyes just ahead of your hands."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "肘弯到接近直角，在肚脐两侧稳住。头颈保持悬空，再慢慢退回。",
-        "en": "Pause with your elbows bent near a right angle and close to either side of the navel. Keep your head and neck clear, then shift back."
+        "zh": "手肘弯到差不多直角、卡在肚脐两边，停住后再往后退。",
+        "en": "Elbows bent to about a right angle and tucked beside your belly button; stay there, then shift back."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "肘向外撇、髋向后坐，或用头接触地面。",
-      "en": "Flaring the elbows, sitting the hips back, or touching the floor with the head."
+      "zh": "手肘往外撇，顶不住腰",
+      "en": "Elbows flaring out so they can't support your waist."
+    },
+    {
+      "zh": "屁股往后坐，或者头碰到地",
+      "en": "Sitting your hips back or touching your head to the floor."
     }
   ],
   "cautions": [
     {
-      "zh": "用不打滑的平地，头颈保持离地。手腕或肩膀疼就停。",
-      "en": "Use a flat, nonslip surface. Keep your head and neck clear. Stop if the wrist or shoulder hurts."
+      "zh": "撑不住就少往前移一点，重量多留在脚上",
+      "en": "Too much? Shift less and keep more weight on your feet."
+    },
+    {
+      "zh": "手腕撑得发酸时指尖往外多转一点",
+      "en": "If your wrists get sore, turn your fingers a bit more outward."
     }
   ],
   "tags": {
@@ -74,54 +82,42 @@
   "alternative": "t-straight-arm-side-plank-switch",
   "phases": {
     "start": {
-      "zh": "慢慢前移",
+      "zh": "往前移",
       "en": "Shift forward"
     },
     "peak": {
-      "zh": "肘贴腰腹",
-      "en": "Brace the elbows"
+      "zh": "肘顶腰停住",
+      "en": "Elbows in, stay"
     },
     "end": {
-      "zh": "慢慢退回",
+      "zh": "往后退",
       "en": "Shift back"
     }
   },
   "defaultDose": {
     "mode": "reps",
     "sets": 2,
-    "reps": 3,
+    "reps": 4,
     "restSeconds": 45
   },
   "training": {
-    "kind": "rep_updown",
-    "leadSeconds": 0.65,
+    "kind": "rep_hold",
+    "leadSeconds": 1,
     "phases": [
       {
         "id": "go",
-        "seconds": 2.15
+        "seconds": 2.0
       },
       {
         "id": "hold",
-        "seconds": 2.1
+        "seconds": 2.0
       },
       {
         "id": "back",
-        "seconds": 2.35
-      },
-      {
-        "id": "rest",
-        "seconds": 1.4
+        "seconds": 2.0
       }
     ],
-    "source": "spec-timeline r2: forward lean, hold and return"
-  },
-  "review": {
-    "r2": {
-      "changes": [
-        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：1 句自写讲解，取自 commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
-      ],
-      "flags": []
-    }
+    "source": "real-tempo r3"
   },
   "voiceGuide": {
     "format": "pose-hub-voice-guide@1",
@@ -132,7 +128,7 @@
       "enWordsPerSecond": 2.5
     },
     "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 8.0,
+    "repSeconds": 6.0,
     "phaseCues": "none",
     "count": {
       "key": "n.{rep}",
@@ -142,15 +138,15 @@
       {
         "afterRep": 1,
         "role": "form",
-        "zh": "手肘夹在腰两侧，头别碰地",
-        "en": "Elbows tight to your waist, head off the floor",
+        "zh": "手肘顶在腰两侧，头别碰地",
+        "en": "Elbows into your waist, head off the floor",
         "from": [
           "cue1",
-          "commonErrors[0]"
+          "commonErrors[1]"
         ]
       },
       {
-        "afterRep": 2,
+        "afterRep": 3,
         "key": "p.last_rep"
       }
     ],
@@ -162,6 +158,24 @@
       "allDone": [
         "p.nice"
       ]
+    }
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：1 句自写讲解，取自 commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": []
+    },
+    "audit-r1": {
+      "changes": [
+        "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
+        "节奏 8.0 → 6.0 s（前移 2.0 / 停 2.0 / 退回 2.0），停 2 s 改 rep_hold",
+        "剂量每组 3 → 4 次（一下变短）",
+        "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）"
+      ],
+      "flags": [],
+      "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）"
     }
   }
 }

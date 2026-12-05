@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-long-lever-copenhagen-hold",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-long-lever-copenhagen-hold-r3.js",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6797385/"
@@ -11,45 +11,53 @@
     "en": "Long-Lever Copenhagen Plank"
   },
   "purpose": {
-    "zh": "练大腿内侧和侧腰的力量，让胯在侧撑时不往下掉。",
-    "en": "Build inner-thigh and side-waist strength to keep the hips lifted in a side plank."
+    "zh": "练大腿内侧和侧腰，侧撑时把胯撑住不往下掉",
+    "en": "Builds your inner thighs and the sides of your waist by holding your hips up in a side plank."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "上侧脚踝搭凳面，前臂撑地，把胯抬平。",
-        "en": "Set the top ankle on the seat, press through your forearm, and lift your hips."
+        "zh": "上面的脚踝搭在凳子上，胯抬平别往下掉",
+        "en": "Top ankle on the bench, hips lifted level"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "撑地的手肘放在肩膀正下方。上腿伸长，下腿悬空。",
-        "en": "Set your bottom elbow directly under your shoulder. Keep your top leg long and your bottom leg off the floor."
+        "zh": "撑地的手肘在肩膀正下方，上面的腿伸直，下面的腿悬空。",
+        "en": "Bottom elbow right under your shoulder, top leg straight, bottom leg off the floor."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "让肩、胯和上腿差不多成一条线。撑稳后放低胯和下腿，再练另一侧。",
-        "en": "Keep your shoulder, hips, and top leg nearly in one line. Lower your hips and bottom leg after the hold, and train the other side."
+        "zh": "肩膀、胯、上面那条腿差不多一条线，一侧做完再翻身换另一侧。",
+        "en": "Shoulder, hips and top leg in roughly one line. Finish one side, then roll over for the other."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "胯往下掉、胸口翻向地面，或让下面的脚撑地。",
-      "en": "Dropping your hips, rolling your chest toward the floor, or resting the lower foot on the floor."
+      "zh": "胯往下掉，身子折起来",
+      "en": "Hips dropping so your body folds."
+    },
+    {
+      "zh": "胸口往地面翻，或下面的脚偷偷踩地",
+      "en": "Rolling your chest toward the floor, or sneaking the bottom foot onto the floor."
     }
   ],
   "cautions": [
     {
-      "zh": "选稳固的矮凳或椅子。可以先练屈膝版。",
-      "en": "Use a sturdy low bench or chair. Start with the bent-knee version if this is too demanding."
+      "zh": "撑不住就把膝盖搭在凳子上，做短力臂版",
+      "en": "Can't hold it? Rest your knee on the bench instead for the short-lever version."
+    },
+    {
+      "zh": "凳子选结实不晃的，靠墙放",
+      "en": "Use a sturdy bench that doesn't wobble, pushed against a wall."
     }
   ],
   "tags": {
@@ -74,39 +82,28 @@
   "defaultDose": {
     "mode": "time",
     "sets": 2,
-    "seconds": 8,
+    "seconds": 15,
     "restSeconds": 45
   },
   "phases": {
     "start": {
       "zh": "搭脚撑肘",
-      "en": "Set your ankle and elbow"
+      "en": "Ankle up, elbow down"
     },
     "peak": {
       "zh": "胯撑平",
-      "en": "Keep your hips lifted"
+      "en": "Hips level"
     },
     "end": {
       "zh": "放低胯和腿",
-      "en": "Lower your hips and leg"
+      "en": "Lower your hips"
     }
   },
   "training": {
     "kind": "hold",
     "leadSeconds": 1,
     "perSide": "each-side-separately",
-    "source": "spec-timeline manual r2: 8 s cycle, lift 0.60–2.20 s, hold 2.20–5.70 s, lower 5.70–7.25 s",
     "sideSwitchSeconds": 10
-  },
-  "review": {
-    "r2": {
-      "changes": [
-        "补 voiceGuide（pose-hub-voice-guide@1，script-only，计时）：1 句自写讲解，取自 commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
-      ],
-      "flags": [
-        "每组只保持 8 秒，按 STYLE §8 时间轴只放得下 1 句自写讲解（第 3 秒）"
-      ]
-    }
   },
   "voiceGuide": {
     "format": "pose-hub-voice-guide@1",
@@ -125,28 +122,38 @@
       {
         "at": 3,
         "role": "posture",
-        "zh": "胯抬平别掉",
-        "en": "Hips level, don't drop",
+        "zh": "胯抬平，别往下掉",
+        "en": "Hips level, don't let them drop",
         "from": [
           "cue1",
           "commonErrors[0]"
         ]
       },
       {
-        "at": 5,
+        "at": 8,
+        "role": "halfway",
+        "zh": "胸口朝前，下面的脚别踩地",
+        "en": "Chest facing forward, bottom foot stays up",
+        "from": [
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "at": 12,
         "key": "n.3"
       },
       {
-        "at": 6,
+        "at": 13,
         "key": "n.2"
       },
       {
-        "at": 7,
+        "at": 14,
         "key": "n.1"
       }
     ],
     "afterSet": {
       "moreSetsSameSide": [
+        "p.release",
         "p.rest",
         "sec.45"
       ],
@@ -165,7 +172,27 @@
         "left"
       ],
       "perSide": "each-side-separately",
-      "note": "一侧全部组做完再换边；换边准备 10 秒（training.sideSwitchSeconds，App 未接入）"
+      "note": "一侧全部组做完再换边"
+    }
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "补 voiceGuide（pose-hub-voice-guide@1，script-only，计时）：1 句自写讲解，取自 commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": [
+        "每组只保持 8 秒，按 STYLE §8 时间轴只放得下 1 句自写讲解（第 3 秒）"
+      ]
+    },
+    "audit-r1": {
+      "changes": [
+        "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
+        "剂量每侧 8 → 15 秒（8 秒是动画一圈的长度，真实侧撑保持 15 秒起；STYLE §5 保持 15–30 s），voiceGuide 时间轴相应改为 2 句",
+        "training 去掉动画时间轴 source",
+        "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）"
+      ],
+      "flags": [],
+      "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）"
     }
   }
 }
