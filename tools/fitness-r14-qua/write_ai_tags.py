@@ -207,6 +207,42 @@ T['h-db-half-kneeling-press'] = dict(
     confidence='medium',
     diffReason='单手过头推举加半跪窄支撑，需要稳住躯干不侧倾，但动作路径简单、重量可轻，定 2')
 
+T['h-db-hang-clean'] = dict(
+    scenes=['home', 'gym'], space='in-place', floorRequired=False, impact='low', sweat='high',
+    requiredEquipment=['dumbbell'], optionalEquipment=[], substitutes=[{'for': 'dumbbell', 'use': ['water-bottle'], 'loadNote': 'lighter'}],
+    trainingType=['strength', 'cardio'], movementPattern=['hinge'],
+    contraction=['dynamic'], plane=['sagittal'], bodyRegion=['full'],
+    primaryMuscles=['glute-max', 'hamstrings', 'quadriceps'], secondaryMuscles=['upper-traps', 'deltoids', 'calves'], stabilizers=['abs', 'erectors', 'forearms'],
+    joints=[{'joint': 'hip', 'actions': ['flexion', 'extension']}, {'joint': 'knee', 'actions': ['flexion', 'extension']},
+            {'joint': 'shoulder', 'actions': ['abduction', 'flexion']}, {'joint': 'elbow', 'actions': ['flexion', 'extension']},
+            {'joint': 'scapulothoracic', 'actions': ['elevation']}, {'joint': 'forearm', 'actions': ['supination', 'pronation']}],
+    intensity='high', prerequisites=['hip-hinge'], laterality='bilateral',
+    jointStress=js(lumbar='low', knee='low', wrist='low', hip='low', shoulder='low'),
+    populationNotes=[], sessionRole=['main'], goals=['performance', 'fat-loss', 'strength'],
+    alternatives=['h-db-single-arm-snatch', 'h-kb-swing'], regressions=['h-kb-swing'], progressions=['h-db-single-arm-snatch'],
+    aiSummary={'zh': '双手各一只哑铃从大腿前屈髋下放到膝上方，伸髋伸膝爆发、肘高上提后翻肘把哑铃接到肩前（微屈膝缓冲），站直后放回大腿，练全身爆发力。',
+               'en': 'Two dumbbells from the thighs: hinge to just above the knees, drive the hips and knees straight, pull elbows high and flip them to catch at the shoulders with a small knee dip, stand, lower.'},
+    confidence='medium',
+    diffReason='髋铰链加爆发上拉、翻肘接铃，动作顺序要练、要求手脚配合，入门者需先用轻哑铃练顺序，定 3')
+
+T['h-db-overhead-squat'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='in-place', floorRequired=False, impact='none', sweat='moderate',
+    requiredEquipment=['dumbbell'], optionalEquipment=[], substitutes=[{'for': 'dumbbell', 'use': ['water-bottle'], 'loadNote': 'lighter'}],
+    trainingType=['strength'], movementPattern=['squat'],
+    contraction=['dynamic', 'isometric'], plane=['sagittal'], bodyRegion=['lower', 'upper', 'core'],
+    primaryMuscles=['quadriceps', 'glute-max', 'deltoids'], secondaryMuscles=['adductors', 'upper-traps', 'triceps'], stabilizers=['abs', 'erectors', 'serratus'],
+    joints=[{'joint': 'hip', 'actions': ['flexion', 'extension']}, {'joint': 'knee', 'actions': ['flexion', 'extension']},
+            {'joint': 'ankle', 'actions': ['dorsiflexion']}, {'joint': 'shoulder', 'actions': ['isometric-hold']},
+            {'joint': 'scapulothoracic', 'actions': ['upward-rotation']}],
+    intensity='moderate', prerequisites=['overhead-range', 'deep-squat-range'], laterality='bilateral',
+    jointStress=js(shoulder='moderate', knee='low', lumbar='low', hip='low', wrist='low'),
+    populationNotes=[], sessionRole=['main'], goals=['strength', 'mobility'],
+    alternatives=['h-db-squat-press', 'h-goblet-squat'], regressions=['h-goblet-squat', 'h-horse-stance-overhead-reach'], progressions=[],
+    aiSummary={'zh': '双手哑铃锁在头顶，胸口挺直下蹲到大腿约水平再站起，手臂全程不动，练腿和屁股，也练肩膀与上背托住重量。',
+               'en': 'Two dumbbells locked overhead; squat to thighs about level and stand, arms still and chest tall, for legs, glutes and a steady overhead hold.'},
+    confidence='medium',
+    diffReason='过头锁肘加全蹲，需要肩膀活动度和上背力量把哑铃稳在头顶，入门者常手臂前倒，定 3')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

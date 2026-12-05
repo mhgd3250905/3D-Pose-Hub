@@ -1360,6 +1360,177 @@
       "related": "h-db-press",
       "status": "sandbox-passing",
       "brief": "健身动作库 r14 第五批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 06:14 派单）：侧卧哑铃侧平举、单膝跪姿单臂哑铃推举；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handL:thighL,handR:thighR,forearmL:thighL,forearmR:thighR,handL:head,handR:head,handL:torso,handR:torso",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs"
+      ],
+      "id": "h-db-hang-clean",
+      "nameZh": "双哑铃悬垂翻",
+      "nameEn": "Dumbbell Hang Clean",
+      "item": "双哑铃悬垂翻（双手各一只哑铃；r14 第六批）",
+      "plans": "站姿，双手各握一只哑铃垂在大腿前（掌心朝大腿、握把左右横）；微屈膝屈髋、背平，把哑铃下放到膝盖上方（悬垂位）；快速伸髋伸膝（站直相位膝 ≥172°），哑铃贴身上提、肘高往外，顺势翻肘把哑铃接到肩前（架铃位：肘向前、掌心相对），接铃同时微屈膝缓冲，再站直；之后把哑铃放回大腿前；一次 4.0 s（站 0.3、下放 0.7、悬垂 0.2、发力上拉翻肘 0.6、缓冲站直 0.55、架铃 0.25、放回 1.0、站 0.4），2 次 8 s，首尾帧相同；身体写法同 h-db-single-arm-snatch（屈髋插值 + 接铃屈膝），手臂世界坐标关键帧同抓举，双手握铃同 h-db-squat-press",
+      "spec": "drill-anim/specs/h-db-hang-clean.js",
+      "camera": {
+        "dir": [
+          -0.6,
+          0.12,
+          0.8
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.4
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        33,
+        47,
+        54,
+        72
+      ],
+      "sheetLabels": [
+        "hang: dumbbells just above the knees",
+        "high pull: elbows high and out",
+        "catch: rack with a knee dip",
+        "standing tall in the rack"
+      ],
+      "sheetViews": "cam:-0.6,0.12,0.8;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.2",
+      "related": "h-db-single-arm-snatch",
+      "status": "skipped-three-rounds",
+      "brief": "健身动作库 r14 第六批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 06:48 派单）：双哑铃悬垂翻、哑铃过头深蹲；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handL:head,handR:head,forearmL:head,forearmR:head",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-db-overhead-squat",
+      "nameZh": "哑铃过头深蹲",
+      "nameEn": "Dumbbell Overhead Squat",
+      "item": "哑铃过头深蹲（两只轻哑铃，双手举过头；r14 第六批）",
+      "plans": "双脚约与肩同宽、脚尖略外开，双手各握一只哑铃推到头顶锁肘（肘 ≥172°），掌心朝前偏内；保持手臂锁在头顶、胸口尽量直立，下蹲到大腿约水平，脚后跟踩实、膝对脚尖，再站起到膝伸直（≥172°）；手臂全程在脚掌中段上方附近；一次 4.0 s（静 0.4、下蹲 1.6、底 0.3、站起 1.3、静 0.4），2 次 8 s，首尾帧相同；身体沿用 h-db-squat-press 深蹲写法（底部前倾 36° → 28°），手臂取 h-db-squat-press 头顶锁肘位并按前倾往后补 70%，双手握铃同 h-db-squat-press",
+      "spec": "drill-anim/specs/h-db-overhead-squat.js",
+      "camera": {
+        "dir": [
+          -0.6,
+          0.12,
+          0.8
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.15
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        36,
+        64,
+        90
+      ],
+      "sheetLabels": [
+        "start: dumbbells locked overhead",
+        "squatting down, arms stay up",
+        "bottom: thighs about parallel",
+        "standing back up"
+      ],
+      "sheetViews": "cam:-0.6,0.12,0.8;front:0,0.1,1;side:-1,0.12,0.02;top:0.2,1,0.6",
+      "related": "h-db-squat-press",
+      "status": "draft",
+      "brief": "健身动作库 r14 第六批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 06:48 派单）：双哑铃悬垂翻、哑铃过头深蹲；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
     }
   ]
 }

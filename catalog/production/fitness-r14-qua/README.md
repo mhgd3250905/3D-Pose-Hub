@@ -1,4 +1,4 @@
-# 健身动作库 r14 第一至五批 · qua 线（分支 `qua/fitness-r14`）
+# 健身动作库 r14 第一至六批 · qua 线（分支 `qua/fitness-r14`）
 
 基线 `origin/qua/user-fix-r1` `f6e6ace6`（audit-r1 rc v6 冻结）。mhgd 2026-12-06 派单（开哥 02:07 交办），qua 4 条，按顺序一条做全：站姿三角式拉伸、靠墙倒立屈臂下放、双哑铃俯身划船（重试）、哑铃深蹲推举（重试，各 3 轮不过即跳）。
 
@@ -9,6 +9,8 @@
 第四批（mhgd 05:39 派单，同分支）：哑铃泰特推举、坐地哑铃推举（各 3 轮不过即跳；坐地推举先查重，库里无同动作）。
 
 第五批（mhgd 06:14 派单，同分支）：侧卧哑铃侧平举、单膝跪姿单臂哑铃推举（各 3 轮不过即跳）。
+
+第六批（mhgd 06:48 派单，同分支）：双哑铃悬垂翻、哑铃过头深蹲（各 3 轮不过即跳；两条都先查重：库里无悬垂翻 / clean，无哑铃或徒手过头深蹲）。
 
 只出沙箱预览（V5 低清拼图 + 低清 mp4；mp4 按 `.gitignore` 不进 Git，在沙箱 `output/fitness-r14-qua/<id>-preview.mp4`，已随回报发到飞书话题），**未渲染成片、未上传 R2、未切指针、未合 main、未开 PR**；配方 `reviewed:false`、`releaseEligible:false`。
 
@@ -33,6 +35,7 @@
 | `h-db-z-press` | 坐地哑铃推举 | 7 s（2 次 × 3.5 s，210 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-z-press.js) · [recipe](recipes/h-db-z-press.json) · [text](../v3-text/h-db-z-press.json) · [ai-tags](../../ai-tags/actions/h-db-z-press.json) · [sheet](previews/h-db-z-press-sheet.png) |
 | `h-db-side-lying-lateral-raise` | 侧卧哑铃侧平举 | 7 s（右手 2 次 × 3.5 s，210 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-side-lying-lateral-raise.js) · [recipe](recipes/h-db-side-lying-lateral-raise.json) · [text](../v3-text/h-db-side-lying-lateral-raise.json) · [ai-tags](../../ai-tags/actions/h-db-side-lying-lateral-raise.json) · [sheet](previews/h-db-side-lying-lateral-raise-sheet.png) |
 | `h-db-half-kneeling-press` | 单膝跪姿单臂哑铃推举 | 7 s（右手 2 次 × 3.5 s，210 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-half-kneeling-press.js) · [recipe](recipes/h-db-half-kneeling-press.json) · [text](../v3-text/h-db-half-kneeling-press.json) · [ai-tags](../../ai-tags/actions/h-db-half-kneeling-press.json) · [sheet](previews/h-db-half-kneeling-press-sheet.png) |
+| `h-db-hang-clean` | 双哑铃悬垂翻 | 8 s（2 次 × 4.0 s，240 帧） | **3 轮未过，跳过**（0.80 档交审核） · [spec](../../../drill-anim/specs/h-db-hang-clean.js) · [recipe](recipes-skipped/h-db-hang-clean.json) · [sheet](previews/h-db-hang-clean-sheet.png) |
 
 ## 自检（`check.mjs` V5 蒙皮网格 stride 6；数值见 `previews/<id>.metrics.json`）
 
@@ -76,6 +79,9 @@
 - **h-db-half-kneeling-press**：新 spec，闭式不跑求解器。查重：全库无半跪单臂哑铃推举（相近 deltoids-C 地雷杆半跪斜推、h-db-press 站姿双手、h-db-z-press 坐地双手）。身体取 h-half-kneeling-overhead-reach 的半跪静止姿（B 半：右膝着垫、左脚在前踩地；骨盆后倾 6° 在胸部反转，躯干直立；跪地点、踝高与脚背转角同 h-tall-kneeling-hip-hinge），前膝 84°、后膝 92.5°。推举臂（右）原样取 h-db-z-press（= h-db-squat-press 第 2 轮）胸坐标路径与 hub elbowTwist 补偿（公式 + 残差表 PRES），只由推举进度驱动；单手握铃同 h-db-z-press。另一只手臂（左）世界坐标在体侧自然下垂（肘约 152°、掌心朝身体）。一次 3.5 s（架肩 0.3、推起 1.2、顶 0.4、放回 1.3、架肩 0.3），2 次 7 s；cue 点 0.7 / 1.5 / 2.57 s。
   轮次：第 1 轮左手搭前腿大腿上：手 / 前臂插进大腿 43 / 29 mm、左肘 V5 扭转 59°、V5 肘夹 0.795 → 第 2 轮左臂改体侧自然下垂，即过。
   自检：求解告警 0、位置误差 0；双脚与左手钉点 V5/hub 0/0 mm；头顶肘 176.6°（伸直相位 ≥172°），架肩肘 54°；**V5 肘夹 0.813（mp4 每 3 帧全程最低，右臂放回段，正好在线，与 h-db-squat-press 同一套手臂）、hub 0.954**；离垫：前脚 0 mm、后脚 −0.1 mm（容差内）、后小腿 3.8 mm、后大腿 21.9 mm——不入垫；哑铃握持正常（握把入手 0.2 mm、片–手 9.5 mm），哑铃–身体 ≥94.2 mm；手 / 前臂–头、左手 / 前臂–大腿 / 躯干网格穿插 0；胶囊最近 forearmR|torso 68.1 mm 为架肩位前臂贴胸前的胶囊重叠（网格未查此对，哑铃离身 ≥94 mm）；循环：spec 14 条轨道首尾/末帧差 0；mp4 70 张配方机位不出框（边缘 0 像素）。架肩位哑铃在侧视里略在下巴前（同 z-press，flag）。
+- **h-db-hang-clean**：**3 轮未过，跳过（V5 肘夹 0.808，0.80 档交 mhgd 定）**。查重：全库 v3-text / release-text 与全部远端分支 specs 无悬垂翻 / clean 同动作。新 spec，闭式不跑求解器。身体同 h-db-single-arm-snatch 写法：踝固定（踝距 26 cm、脚尖外开 12°），骨盆与躯干前倾 = 站立 + q·(悬垂 − 站立) + c·(接铃缓冲 − 站立)，q 为屈髋进度（悬垂位骨盆后移 15 cm、前倾 38°、膝 146°），c 为接铃屈膝（膝约 150°、前倾 5°）。双臂世界坐标关键帧（a/F/n 各自 slerp，左右镜像）：大腿前（掌心朝大腿、握把左右横）→ 膝上方悬垂 → 伸髋时贴身 → 高拉（肘高往外、前臂下垂）→ 翻肘 → 架铃（腕在肩前 20 cm、肩高，肘朝前下，肘 48°，掌心相对）→ 放回（前臂水平、掌心转向下）→ 大腿前；双手握铃同 h-db-squat-press（片 40 mm、长 0.28 m）；hub elbowTwist = 负的实测扭转表（每 2 帧）。一次 4.0 s × 2。
+  轮次：第 1 轮站立手插进大腿 59 mm、哑铃片入大腿 20 mm，架铃位 V5 肘扭转 140°、V5 肘夹 0.694 → 第 2 轮手前移（腕 z +0.14）、按实测扭转表补偿：扭转 0、架铃 0.88–0.90，但前臂竖直、腕在鼻子高度，哑铃挡在脸前 → 第 3 轮架铃改由腕目标（肩前 20 cm、肩高）反解、接铃缓冲改浅（膝 150°）、扭转残差再补：拼图全对，但 mp4 每 3 帧在高拉起步（f45，肘 133°、肘窝朝侧）读到 0.808；同轮试上臂滚转凸包 ±30°（单臂抓举第 3 轮做法）：0.806 / 0.795，无效，撤回。
+  自检（第 3 轮）：求解告警 0、位置误差 0；双脚钉点 V5/hub 0/0 mm；站直膝 174.4°（≥172°），悬垂伸臂肘 177°；**V5 肘夹 0.808（mp4 每 3 帧全程最低，f45 / f165 高拉起步肘 133°）**，stride 6 拼图 0.840、hub 0.947；肘扭转 ≤3°；哑铃握持正常（握把入手 0.1–0.2 mm、片–手 4.1 mm），哑铃–身体 ≥6.6 mm（站立时片在大腿前）、架铃位 ≥60 mm（不压肩、不进头）；手 / 前臂–大腿、手–头、手–躯干网格穿插 0；循环：spec 31 条轨道首尾/末帧差 0；mp4 80 张配方机位不出框（边缘 0 像素）。文本 / ai-tags 已写进 `write_text.py` / `write_ai_tags.py`（未生成文件、不登记 family）；mhgd 若接受 0.80 档，跑两个脚本 + 语音 + meta 即可收。
 
 ## 元数据（`tools/fitness-r14-qua/meta.json`；语音产物在沙箱 `/workspace/work/r14q-voice`，不进 Git）
 

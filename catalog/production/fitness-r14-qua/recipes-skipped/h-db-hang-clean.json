@@ -1,0 +1,82 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-hang-clean",
+  "nameZh": "双哑铃悬垂翻",
+  "nameEn": "Dumbbell Hang Clean",
+  "spec": "drill-anim/specs/h-db-hang-clean.js",
+  "specSha256Lf": "ebb888ea784a3653013bdd5553b234da3b2d1ee99fd45b784465325d0df48e0e",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fr14q.mjs": "8d053f4a94ff812d41a8157cc9dd11e964707d917763ad6e26e9de059712f131"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.6,
+      0.12,
+      0.8
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 2.4
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14 第六批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 06:48 派单）：双哑铃悬垂翻、哑铃过头深蹲；沙箱预览（拼图 + 低清 mp4），成片交渲染机：双哑铃悬垂翻（双手各一只哑铃；r14 第六批）",
+    "plans": "站姿，双手各握一只哑铃垂在大腿前（掌心朝大腿、握把左右横）；微屈膝屈髋、背平，把哑铃下放到膝盖上方（悬垂位）；快速伸髋伸膝（站直相位膝 ≥172°），哑铃贴身上提、肘高往外，顺势翻肘把哑铃接到肩前（架铃位：肘向前、掌心相对），接铃同时微屈膝缓冲，再站直；之后把哑铃放回大腿前；一次 4.0 s（站 0.3、下放 0.7、悬垂 0.2、发力上拉翻肘 0.6、缓冲站直 0.55、架铃 0.25、放回 1.0、站 0.4），2 次 8 s，首尾帧相同；身体写法同 h-db-single-arm-snatch（屈髋插值 + 接铃屈膝），手臂世界坐标关键帧同抓举，双手握铃同 h-db-squat-press",
+    "selectedSpec": "drill-anim/specs/h-db-hang-clean.js",
+    "relatedPublishedAction": "h-db-single-arm-snatch"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
