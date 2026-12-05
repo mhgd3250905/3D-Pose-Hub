@@ -73,3 +73,12 @@ t-straddle-active-lift｜name｜en｜Straddle Leg Lift, Hands at Sides｜文本�
 t-wall-leg-arc-swing｜primaryCue｜zh｜腿伸直、脚背绷直，从支撑腿前方画大弧到同一侧高处｜文本变（原「腿伸直、脚背绷直，从左前上方画大弧到右侧高处」）｜5.039 s｜开场｜pass
 t-wide-side-squat-shift｜name｜zh｜宽距侧蹲（一腿伸直）左右移｜文本变（原「宽距侧蹲左右移重心」）｜2.624 s｜开场｜pass
 t-wide-side-squat-shift｜name｜en｜Straight-Leg Side Squat Shift｜文本变（原「Wide Side Squat Shift」）｜1.718 s｜开场｜pass
+
+## rc v6 追加：h-breaking-six-step-slow 一下 12 s → 10 s
+
+对照 rc v5 包（qua/user-fix-r1 @6a49d197），计划 `plan-r6.json`（`plan_r6.py` / `gen_r6.py`）。2 句，zh 1 / en 1，全部 pass。
+
+id｜句｜语言｜文本｜原因｜时长｜时间窗｜审计
+---|---|---|---|---|---|---|---
+h-breaking-six-step-slow｜g.rem.0｜zh｜每次只挪一只脚，踩实了再换重心｜节拍变（repSeconds 12.0 → 10.0）｜2.949 s｜9.282｜pass
+h-breaking-six-step-slow｜g.rem.0｜en｜One foot at a time, plant it before you shift｜节拍变（repSeconds 12.0 → 10.0）｜2.554 s｜9.212｜pass

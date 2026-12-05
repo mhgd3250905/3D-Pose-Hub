@@ -10,12 +10,12 @@
   - 语音解析加 `/workspace/work/user-fix-r1-voice` 优先（来源 `audit-r1-user-fix-r1`）。
   - 全库 doseRange 统一按 r1 规则：次数 [d//2, d+d//2]、秒数 [d//2, 2d]（下限至少 1），只改单点、未声明、或改了默认值后不再包含默认值的；组数和休息不动（未声明的记成默认值单点；默认值改了就只扩到包含新默认值）。`doseRangeSource` → `audit-r1-user-fix-r1-20261205-widened`。`FIXED_DOSE_RANGE` 为空：没找到来源明确要求固定的（flare2 的「单点」是「表没给范围先记单点」，不是要求固定）。
   - r2-v44 记录里单独维护的字段补跟：4 条 scenes 跟 ai-tags（`SCENES_FROM_AI_TAGS`）、15 条器械（`USERFIX_EQUIPMENT`）、改了节奏的动作 rhythm.execution 跟文字（`USERFIX_TEMPO`，r2-v44 的字符串形式保留形式只换数值）。
-- `text.py`：`LONG_REP_OK` 加 h-breaking-six-step-slow（一下 12 s）。
+- `text.py`：`LONG_REP_OK` 加 h-breaking-six-step-slow（一下 12 s；rc v6 改 10 s）。
 - 语音：`plan_userfix.py` 对照 rc v4 包挑「文本变」或「节拍变」（次数句 repSeconds 变、计时句 at/下一事件变）的句子，`gen_userfix.py` 生成，明细 `voice.md`。
 
 ## 改动
 
-- **P1**（7 条）：t-hanging-leg-raise 难度 3、3×5；t-wall-leg-arc-swing、glute-max-A-straight-line 去掉写死的左右（「支撑腿 / 动作腿 / 同一侧 / 另一侧」，中英），后者卡片 2+2、改名「热身单腿臀桥（顶到一条线）」；h-breaking-six-step-slow 一下 12 s（go 5.6 / back 5.6 / rest 0.8），语音同步；h-bridge-march 语音节拍对齐动作相位 4.0 s（文字相位改成 0.6/0.6/0.6/0.2，和包里 rhythm.execution 一致）；h-jumping-jack 3×20 休 30；h-chair-tspine 注意事项改成两手平放椅面。h-band-pallof 维持隐藏、不改。
+- **P1**（7 条）：t-hanging-leg-raise 难度 3、3×5；t-wall-leg-arc-swing、glute-max-A-straight-line 去掉写死的左右（「支撑腿 / 动作腿 / 同一侧 / 另一侧」，中英），后者卡片 2+2、改名「热身单腿臀桥（顶到一条线）」；h-breaking-six-step-slow 一下 12 s（go 5.6 / back 5.6 / rest 0.8），语音同步（rc v6 再改 10 s，见文末）；h-bridge-march 语音节拍对齐动作相位 4.0 s（文字相位改成 0.6/0.6/0.6/0.2，和包里 rhythm.execution 一致）；h-jumping-jack 3×20 休 30；h-chair-tspine 注意事项改成两手平放椅面。h-band-pallof 维持隐藏、不改。
 - **共性 8**：281 条 doseRange 变（单点 240、未声明 35、改默认值后重算 6）。
 - **共性 9**：50 条卡片改成 2 错误 + 2 注意（mhgd 那半 48 条 + glute-max-A-straight-line + h-frog-rock）；多出的那条错误大多改写成第 2 条注意事项，语音 `from` 引用同步改。
 - **P2**：80 条（文字 / ai-tags 77 条 + 只改 scenes 3 条）。其中弹力带 door-anchor 除清单点名的 quadriceps-B、rotator-cuff-B、t-spanish-squat 外，另补了 11 条要领里已写「拴/固定」的弹力带动作（h-band-chest-fly、h-band-face-pull、h-band-hip-extension、h-band-shoulder-ir、h-band-standing-abduction、h-band-standing-adduction、h-band-stepout、h-band-straight-leg-raise、h-band-triceps-pressdown、lats-B、obliques-B）；h-band-pallof 不动。
@@ -38,3 +38,10 @@
 ## 需重渲
 
 无。h-breaking-six-step-slow 的每次用时只在 training / voiceGuide，演示循环（300 帧 10 s，videoLoopIsTrainingDose=false）不绑定，所以直接改了；其余条目都只动文字或元数据。
+
+## rc v6 追加（2026-12-05 23:00 后，只改一处）
+
+- h-breaking-six-step-slow 每次用时 12 s → **10 s**，跟演示循环 10 s 对齐（约 1.67 s 一步）：training.phases go/back 5.6 → 4.6，rest 0.8 不变；voiceGuide.repSeconds 12.0 → 10.0；包里 rhythm.execution 随 USERFIX_TEMPO 跟文字。脚本 `apply_r6.py`。
+- 剂量 2×4 休 30 不变；doseRange 只看次数（[2,6]），每次用时不参与，不变。
+- 语音：`plan_r6.py` 对照 rc v5 包只挑出 g.rem.0 zh/en 两句（节拍变，时间窗 11.28/11.21 → 9.28/9.21 s），`gen_r6.py` 重录，两句 HipLab 审计 pass（文本没变，Edge TTS 出的音频与 v5 逐字节一致）。v5 那两句备份在 `/workspace/work/user-fix-r1-voice.prev-v5/`。
+- 其他动作不动；仍不需重渲（videoLoopIsTrainingDose=false）。

@@ -108,11 +108,11 @@
   "phases": [
    {
     "id": "go",
-    "seconds": 5.6
+    "seconds": 4.6
    },
    {
     "id": "back",
-    "seconds": 5.6
+    "seconds": 4.6
    },
    {
     "id": "rest",
@@ -130,7 +130,7 @@
    "enWordsPerSecond": 2.5
   },
   "sharedVocabulary": "catalog/voice-v2/script.json#common",
-  "repSeconds": 12.0,
+  "repSeconds": 10.0,
   "phaseCues": "none",
   "count": {
    "key": "n.{rep}",
@@ -184,7 +184,8 @@
    "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
    "changes": [
     "training.phases {'go': 5.6, 'back': 5.6, 'rest': 0.8} → 一下 12.0 s（voiceGuide.repSeconds 同步）",
-    "要领 3：六步是同方向绕一圈回到俯撑，不是原路退回（qua P2）"
+    "要领 3：六步是同方向绕一圈回到俯撑，不是原路退回（qua P2）",
+    "rc v6：training.phases {'go': 5.6, 'back': 5.6, 'rest': 0.8} → {'go': 4.6, 'back': 4.6, 'rest': 0.8}，一下 12.0 → 10.0 s，对齐演示循环 10 s（约 1.67 s 一步）；voiceGuide.repSeconds 同步"
    ]
   }
  }
