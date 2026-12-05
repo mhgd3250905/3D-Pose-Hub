@@ -1,0 +1,193 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-skater-squat",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-skater-squat.js"
+ ],
+ "name": {
+  "zh": "滑冰者单腿蹲",
+  "en": "Skater Squat"
+ },
+ "purpose": {
+  "zh": "单腿往下蹲，练大腿前面和屁股，也练单腿站得稳",
+  "en": "A one-leg squat that builds your thighs and butt and one-leg balance."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "屁股往后坐，后腿膝盖往地面轻轻靠",
+    "en": "Sit your hips back and let the back knee drift toward the floor"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "后腿弯着悬在身后，双手往前伸到肩高，帮你配重。",
+    "en": "Bend the back leg behind you and reach your arms forward to shoulder height as a counterweight."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "站着那只脚整个脚掌踩实，蹲到最低停一下，用脚后跟蹬起来。",
+    "en": "Keep the whole standing foot down; pause at the bottom and drive up through the heel."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "站着那条腿的膝盖往里倒",
+   "en": "Standing knee caving in."
+  },
+  {
+   "zh": "后腿膝盖砸到地上借力弹起来",
+   "en": "Dropping the back knee onto the floor and bouncing off it."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "做不满就一只手扶椅背，或者只蹲一半",
+   "en": "If you can't finish, hold a chair back or squat halfway."
+  },
+  {
+   "zh": "膝盖前面疼时蹲浅一点，屁股多往后坐",
+   "en": "If the front of your knee hurts, squat shallower and sit back more."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "hamstrings",
+   "abs"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 3
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 6,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "屁股后坐",
+   "en": "Sit back"
+  },
+  "peak": {
+   "zh": "蹲到最低",
+   "en": "Bottom"
+  },
+  "end": {
+   "zh": "蹬地站起",
+   "en": "Drive up"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.6
+   },
+   {
+    "id": "back",
+    "seconds": 1.4
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 D（qua，2026-12-05）：Anti 草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "节奏按真实带练：rep_updown 一下 4.2 s（下蹲 2.2 / 底部 0.6 / 站起 1.4，单腿大幅），Anti rep_hold 6 s 重算",
+    "单侧分开做：each-side-separately、startingSide left（spec 左脚站、右腿悬后）；站姿原地换腿不加 sideSwitchSeconds；剂量 3 组 × 每侧 6 次，休 60 s",
+    "器械去掉 mat（spec 后膝不着地，垫子可选，写进 ai-tags optionalEquipment）"
+   ],
+   "flags": [
+    "查重（开哥 10:43 同一动作只留一条）：与 h-shrimp-squat 虾式单腿蹲（origin/qua/fitness-b3，手握后脚背）相近：本条后脚不握、双手前伸配重，判为不同动作",
+    "difficulty 3 只写在 v3-text 与 ai-tags（同值），未登记 candidates/index/production family"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.2,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "站着的膝盖对着脚尖",
+    "en": "Standing knee points over your toes",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "后腿膝盖轻轻靠近地面，别砸",
+    "en": "Back knee drifts down softly, no bouncing",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_right"
+   ]
+  },
+  "sides": {
+   "order": [
+    "left",
+    "right"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边"
+  }
+ }
+}

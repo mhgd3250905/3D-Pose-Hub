@@ -1,0 +1,180 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-typewriter-pushup",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-typewriter-pushup.js"
+ ],
+ "name": {
+  "zh": "打字机俯卧撑",
+  "en": "Typewriter Push-Up"
+ },
+ "purpose": {
+  "zh": "宽距俯卧撑在最低处左右平移，轮流把重量压到一只手上，练胸和手臂后面",
+  "en": "A wide push-up that shifts side to side at the bottom, loading one arm at a time for chest and triceps."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "胸口贴近地面，平着移到一只手上方再移到另一边",
+    "en": "Chest near the floor, glide over one hand, then the other"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双手比肩宽很多，移到哪边哪边手肘弯，另一只胳膊伸直。",
+    "en": "Hands very wide; the side you shift toward bends, the other arm goes straight."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "先往左移再往右移，回到中间推起来算 1 次。",
+    "en": "Shift left first, then right; back to the middle and press up, that's one."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "平移时身子升高了，变成先推起再挪",
+   "en": "Rising up as you shift, so it becomes a push-up and then a shuffle."
+  },
+  {
+   "zh": "屁股翘起来或者腰塌下去",
+   "en": "Hips piking up or the lower back sagging."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "做不满就膝盖跪地做",
+   "en": "If you can't finish, do it from your knees."
+  },
+  {
+   "zh": "肩膀前面疼时双手收窄一点、移得小一点",
+   "en": "If the front of your shoulder hurts, bring your hands in and shift less."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "chest",
+   "triceps"
+  ],
+  "synergistMuscles": [
+   "deltoids",
+   "abs"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "plank",
+  "difficulty": 3
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 6,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "俯身到底",
+   "en": "Drop low"
+  },
+  "peak": {
+   "zh": "左右平移",
+   "en": "Slide across"
+  },
+  "end": {
+   "zh": "推地撑起",
+   "en": "Press up"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 3.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 D（qua，2026-12-05）：Anti 草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "节奏按真实带练：rep_hold 一下 5.0 s（俯身 1.0 / 底部左右平移 3.0 / 撑起 1.0），左右各移一趟在同一下里，计 1 次；Anti 6 s 重算",
+    "一次俯卧撑里左右都做 → unilateral false，cue3 写明先左后右（spec 1.05–2.35 s 先移向左手）；剂量 3 组 × 6 次，休 60 s"
+   ],
+   "flags": [
+    "difficulty 3 只写在 v3-text 与 ai-tags（同值），未登记 candidates/index/production family"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 5.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "平移时胸口一直贴近地面",
+    "en": "Chest stays low as you glide across",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "屁股不翘，腰也不塌",
+    "en": "Hips level, no piking or sagging",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

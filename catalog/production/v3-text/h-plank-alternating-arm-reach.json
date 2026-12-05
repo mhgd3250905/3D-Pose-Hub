@@ -1,0 +1,185 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-plank-alternating-arm-reach",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-plank-alternating-arm-reach.js"
+ ],
+ "name": {
+  "zh": "直臂平板交替前伸手",
+  "en": "High Plank Alternating Arm Reach"
+ },
+ "purpose": {
+  "zh": "练肚子和肩膀，一只手离地时身子照样不歪不转",
+  "en": "Builds abs and shoulders by keeping your body square while one hand leaves the floor."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "一只手伸向前方时，屁股和肩膀都别转",
+    "en": "Reach one arm forward without letting hips or shoulders turn"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双脚比肩稍宽，从头到脚跟一条直线，屁股别翘也别塌。",
+    "en": "Feet a bit wider than your shoulders; head to heels in one line, hips neither up nor sagging."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "左手先伸，左右手各伸一次算 1 次。",
+    "en": "Left hand goes first; one reach with each hand counts as one."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "伸手时屁股往一边晃，或者翘高",
+   "en": "Hips swaying to one side or popping up as you reach."
+  },
+  {
+   "zh": "撑地那只手的手肘弯了，肩膀往下沉",
+   "en": "The support elbow bending and the shoulder sinking."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "做不满时膝盖跪地，用跪姿平板来伸手",
+   "en": "If you can't finish, drop your knees and reach from a kneeling plank."
+  },
+  {
+   "zh": "手腕疼时握拳撑地，让手腕立直",
+   "en": "If your wrists hurt, make fists so your wrists stay straight."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "abs",
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "obliques",
+   "triceps"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "plank",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "伸手向前",
+   "en": "Reach forward"
+  },
+  "peak": {
+   "zh": "伸直别晃",
+   "en": "Stay square"
+  },
+  "end": {
+   "zh": "手落回地",
+   "en": "Hand down"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 D（qua，2026-12-05）：Anti 草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "左右手轮流 → rep_alternate（Anti 写 rep_hold 且缺 perSide）：一侧一下 3.0 s（伸 1.0 / 停 1.0 / 收 1.0），左右各一次计 1 次 = 6.0 s",
+    "startingSide left（spec 0.2–2.8 s 左手先伸）；剂量 3 组 × 每侧 8 次，休 45 s；spec 取 Anti 最新 44d0b9c5 复修版"
+   ],
+   "flags": [
+    "查重（开哥 10:43 同一动作只留一条）：与 h-quadruped-alternating-arm-reach 四点支撑交替前伸臂（跪撑）相近：本条直臂平板、膝盖离地，判为不同（进阶版）",
+    "difficulty 2 只写在 v3-text 与 ai-tags（同值），未登记 candidates/index/production family"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "伸手的时候，屁股像顶着一碗水别洒",
+    "en": "Keep your hips level, like balancing a bowl of water",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "撑地那条胳膊伸直，把地往下推",
+    "en": "Keep the support arm straight and push the floor away",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

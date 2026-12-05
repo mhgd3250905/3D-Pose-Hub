@@ -1,0 +1,189 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-bear-bird-dog",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-bear-bird-dog.js"
+ ],
+ "name": {
+  "zh": "熊式悬膝鸟狗",
+  "en": "Bear Plank Bird Dog"
+ },
+ "purpose": {
+  "zh": "膝盖悬空做鸟狗，比普通鸟狗更练肚子、屁股和肩膀",
+  "en": "A bird dog with your knees hovering, much harder on your abs, glutes and shoulders than the regular one."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "膝盖离地悬着，伸一只手和另一侧的腿",
+    "en": "Knees hover; reach one arm and the opposite leg"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双手在肩膀下面、膝盖在胯下面，膝盖只离地一点点，背平得能放一杯水。",
+    "en": "Hands under shoulders, knees under hips and just off the floor; back flat enough to balance a cup."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "左手和右腿先伸，两边各伸一次算 1 次；撑地那侧的膝盖整组都不落地。",
+    "en": "Left arm and right leg go first; one reach each side counts as one. The support knee never touches down."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "伸腿时屁股往一边翻，腿踢得比屁股还高",
+   "en": "Hips rolling open and the leg kicking higher than your butt."
+  },
+  {
+   "zh": "撑地那侧的膝盖落到垫子上歇着",
+   "en": "Letting the support knee drop to the mat for a rest."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "做不满时膝盖跪地，先做普通鸟狗",
+   "en": "If you can't finish, put your knees down and do a regular bird dog."
+  },
+  {
+   "zh": "手腕吃不住劲时，手指张开抓地分担一下",
+   "en": "If your wrists complain, spread your fingers and grip the floor to share the load."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "abs",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "quadriceps",
+   "deltoids",
+   "lower-back"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "quadruped",
+  "difficulty": 3
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 6,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "伸手蹬腿",
+   "en": "Reach out"
+  },
+  "peak": {
+   "zh": "身子放平",
+   "en": "Stay flat"
+  },
+  "end": {
+   "zh": "手脚收回",
+   "en": "Tuck back in"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 D（qua，2026-12-05）：Anti 草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "改名「熊式悬膝对侧伸展」→「熊式悬膝鸟狗」：「对侧伸展」书面，鸟狗是常用叫法；已与 main + 全部远端分支查重（库内有「鸟狗式」，不重名）",
+    "左右轮流 → rep_alternate（Anti 写 rep_hold 且缺 perSide）：一侧一下 3.4 s（伸 1.2 / 停 1.0 / 收 1.2），左右各一次计 1 次 = 6.8 s",
+    "startingSide left：spec 0.2–2.8 s 左手 + 右腿先伸，按先伸的手臂记；剂量 3 组 × 每侧 6 次，休 45 s",
+    "肌群 erectors 改用库内码 lower-back"
+   ],
+   "flags": [
+    "startingSide 按先伸的手臂（左手）记；若约定按伸出的腿记应为 right",
+    "查重（开哥 10:43 同一动作只留一条）：与 w-bird-dog 鸟狗式（膝盖跪地）相近：本条膝盖悬空熊式支撑，判为不同（进阶版）",
+    "difficulty 3 只写在 v3-text 与 ai-tags（同值），未登记 candidates/index/production family"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.8,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "腿往后蹬到和屁股一样高就够，别往上踢",
+    "en": "Kick back only to hip height, not higher",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "撑地那侧膝盖一直悬着，别落到垫子上",
+    "en": "The support knee keeps hovering, never resting on the mat",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}
