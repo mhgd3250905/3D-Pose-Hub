@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-hamstring-bridge-walkout",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-hamstring-bridge-walkout.js"
   ],
@@ -10,49 +10,53 @@
     "en": "Hamstring Bridge Walkout"
   },
   "purpose": {
-    "zh": "在臀部抬起时，让大腿后侧接力把脚跟一步步走远，再走回身边。",
-    "en": "Keep your hips raised while the hamstrings work as your heels step away and back."
+    "zh": "屁股抬着，脚跟一步步往外走，练大腿后面和屁股",
+    "en": "Keep your hips up while your heels walk out and back to work your hamstrings and glutes."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "仰卧，脚跟踩垫、脚尖翘起，先抬起臀部。",
-        "en": "Lie on your back, dig in your heels, lift your toes, and raise your hips."
+        "zh": "屁股一直抬着，脚跟小步往外走再走回",
+        "en": "Hips stay up as your heels take small steps out and back"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "右脚跟先迈一小步，左脚跟跟上。每次先踩稳一边，再抬另一边。",
-        "en": "Step the right heel away first, then the left. Plant one heel before lifting the other."
+        "zh": "仰躺，脚跟踩垫、脚尖翘起，先把屁股抬起来。",
+        "en": "Lie on your back, dig your heels in, toes up, and lift your hips first."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "左右各迈两小步走远，再交替走回。双脚回到原位后放下臀部，算一次。",
-        "en": "Take two small steps per heel away, then walk them back. Lower your hips to finish one repetition."
+        "zh": "两只脚跟轮流各走两小步出去，再轮流走回来，放下屁股算 1 次。",
+        "en": "Heels take turns, two small steps each going out, then walk back in. Lower your hips to finish 1 rep."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "两个脚跟一起往外滑。",
-      "en": "Sliding both heels away together."
+      "zh": "两只脚跟一起往外滑",
+      "en": "Sliding both heels out at the same time."
     },
     {
-      "zh": "脚越走越远，臀部也跟着掉到垫上。",
-      "en": "Letting the hips drop to the mat as the heels move away."
+      "zh": "越走越远，屁股掉到垫子上",
+      "en": "Walking out too far so your hips drop to the mat."
     }
   ],
   "cautions": [
     {
-      "zh": "先用短步，选平稳防滑的垫面，让脚跟落下就能踩牢。",
-      "en": "Use short steps on a nonslip surface so each heel can plant securely."
+      "zh": "大腿后面快抽筋时步子收小，别走那么远",
+      "en": "If your hamstrings feel close to cramping, take shorter steps and don't go as far."
+    },
+    {
+      "zh": "垫子要防滑，脚跟每步都踩实",
+      "en": "Use a nonslip mat and plant each heel firmly."
     }
   ],
   "tags": {
@@ -74,7 +78,7 @@
   "alternative": "o-floor-glute-bridge",
   "phases": {
     "start": {
-      "zh": "抬起臀部",
+      "zh": "抬起屁股",
       "en": "Lift your hips"
     },
     "peak": {
@@ -82,8 +86,8 @@
       "en": "Walk heels out"
     },
     "end": {
-      "zh": "走回再放下",
-      "en": "Walk back and lower"
+      "zh": "走回放下",
+      "en": "Walk back in"
     }
   },
   "defaultDose": {
@@ -98,20 +102,85 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 3.8
+        "seconds": 2.5
       },
       {
         "id": "hold",
-        "seconds": 0.6
+        "seconds": 0.5
       },
       {
         "id": "back",
-        "seconds": 4.15
+        "seconds": 2.5
       },
       {
         "id": "rest",
-        "seconds": 0.45
+        "seconds": 0.5
       }
-    ]
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 1,
+        "role": "form",
+        "zh": "一只脚跟踩实了，另一只再走",
+        "en": "Plant one heel before moving the other",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 3,
+        "role": "halfway",
+        "zh": "屁股别掉，走不动就少走一步",
+        "en": "Keep your hips up; take fewer steps if needed",
+        "from": [
+          "commonErrors[1]",
+          "cautions[0]"
+        ]
+      },
+      {
+        "afterRep": 4,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
+        "cue2 去掉「右脚跟先」（STYLE §4）",
+        "节奏 9.0 s（动画）→ 6.0 s（一下含 4 步出 4 步回，2.5/0.5/2.5/0.5）",
+        "新增 voiceGuide（2 句讲解）",
+        "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）"
+      ],
+      "flags": [],
+      "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）"
+    }
   }
 }

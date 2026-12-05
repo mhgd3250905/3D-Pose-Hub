@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-full-bridge-controlled-hold",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-full-bridge-controlled-hold-r4.js"
   ],
@@ -10,37 +10,53 @@
     "en": "Full Bridge, Three-Second Hold"
   },
   "purpose": {
-    "zh": "用双脚和双掌推成全桥，练肩部、背部和髋前的活动范围。",
-    "en": "Press into a full bridge through both palms and feet to practise reaching through the shoulders, back and hips."
+    "zh": "把身体推成拱桥，打开肩膀、上背和胯前面，同时练手臂和屁股的撑劲",
+    "en": "Press up into a full bridge to open your shoulders, upper back and front of the hips while your arms and glutes hold you up."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "推起时头顶掠过地面，停留时头离地。",
-        "en": "Brush past the floor on the way up. Keep your head clear at the top."
+        "zh": "手脚一起推地，把肚子顶向天花板",
+        "en": "Push through hands and feet and lift your belly to the ceiling"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "重量由双脚和双掌支撑。双脚平行，膝盖对准脚踝。退出时收下巴，上背、下背和臀部依次贴地。",
-        "en": "Support your weight on both feet and palms. Keep the feet parallel and knees aligned with ankles. Tuck the chin and lower the upper back, lower back and hips in order."
+        "zh": "仰躺，两手放耳朵旁、指尖朝脚，双脚平行踩地，膝盖对着脚。",
+        "en": "Lie on your back, hands by your ears with fingers toward your feet, feet parallel and knees pointing over them."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "顶上停 3 秒，下来时先收下巴，上背、腰、屁股一段段落地。",
+        "en": "Stay at the top for 3 seconds, then tuck your chin and roll down: upper back, waist, then butt."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "用头顶撑住身体，或把肘、膝向两侧甩开。",
-      "en": "Using the crown as a support or letting the elbows and knees flare out."
+      "zh": "用头顶着地撑住身体",
+      "en": "Resting your weight on the top of your head."
+    },
+    {
+      "zh": "手肘和膝盖往两边撇开",
+      "en": "Letting your elbows and knees splay out."
     }
   ],
   "cautions": [
     {
-      "zh": "肩、手腕或颈部不舒服时停下。",
-      "en": "Stop if your shoulders, wrists or neck feel uncomfortable."
+      "zh": "推不起来就先做臀桥，或两手撑在床边垫高再推",
+      "en": "Can't press up? Start with glute bridges, or put your hands on the edge of a bed."
+    },
+    {
+      "zh": "手腕或肩膀撑得发紧时少推一点高度",
+      "en": "If your wrists or shoulders feel tight, don't press as high."
     }
   ],
   "tags": {
@@ -62,16 +78,16 @@
   "unilateral": false,
   "phases": {
     "start": {
-      "zh": "脚掌双手支撑",
-      "en": "Set hands and feet"
+      "zh": "手脚推地",
+      "en": "Press up"
     },
     "peak": {
-      "zh": "手臂接近直线",
-      "en": "Reach near straight arms"
+      "zh": "顶上停住",
+      "en": "Stay at the top"
     },
     "end": {
-      "zh": "收下巴依次落背",
-      "en": "Tuck and lower in order"
+      "zh": "收下巴落背",
+      "en": "Roll down"
     }
   },
   "defaultDose": {
@@ -81,34 +97,27 @@
     "restSeconds": 90
   },
   "training": {
-    "kind": "rep_updown",
+    "kind": "rep_hold",
+    "leadSeconds": 1,
     "phases": [
       {
         "id": "go",
-        "seconds": 3
+        "seconds": 2.0
       },
       {
         "id": "hold",
-        "seconds": 3
+        "seconds": 3.0
       },
       {
         "id": "back",
-        "seconds": 3
+        "seconds": 2.0
       },
       {
         "id": "rest",
-        "seconds": 1
+        "seconds": 1.0
       }
     ],
-    "source": "third-batch draft movement standard"
-  },
-  "review": {
-    "r2": {
-      "changes": [
-        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：1 句自写讲解，取自 commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
-      ],
-      "flags": []
-    }
+    "source": "real-tempo r3"
   },
   "voiceGuide": {
     "format": "pose-hub-voice-guide@1",
@@ -119,7 +128,7 @@
       "enWordsPerSecond": 2.5
     },
     "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 10,
+    "repSeconds": 8.0,
     "phaseCues": "none",
     "count": {
       "key": "n.{rep}",
@@ -130,10 +139,10 @@
         "afterRep": 1,
         "role": "form",
         "zh": "头离开地面，别用头顶撑着",
-        "en": "Keep your head off the floor, don't lean on it",
+        "en": "Head off the floor, don't lean on it",
         "from": [
-          "cue1",
-          "commonErrors[0]"
+          "commonErrors[0]",
+          "cue1"
         ]
       },
       {
@@ -149,6 +158,26 @@
       "allDone": [
         "p.nice"
       ]
+    }
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：1 句自写讲解，取自 commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": []
+    },
+    "audit-r1": {
+      "changes": [
+        "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
+        "节奏 10 s → 8.0 s（推起 2.0 / 顶上停 3.0 / 落下 2.0 / 1.0），顶点停 3 s 改 rep_hold；8 s 在 text.py 上限内，不用加 LONG_REP_OK",
+        "难度：ai-tags 4→3（封顶 3）",
+        "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）"
+      ],
+      "flags": [
+        "器械拼写 pull-up-bar/pullup-bar 不在本条；findings 中的 LONG_REP_OK 问题已因节奏改 8.0 s 消失"
+      ],
+      "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）"
     }
   }
 }
