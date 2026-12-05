@@ -1,0 +1,212 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-side-plank-hip-dip",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-side-plank-hip-dip.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "屈膝侧平板臀部下沉上抬",
+  "en": "Bent-Knee Side Plank Hip Dip"
+ },
+ "purpose": {
+  "zh": "屈膝侧撑，屁股往下沉再抬回来，练侧腰和屁股外侧",
+  "en": "In a bent-knee side plank, lower your hips toward the mat and lift them back up, working the sides of your waist and your outer hips."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手肘在肩膀正下方，屁股慢慢往下沉，再抬回一条线",
+    "en": "Elbow under your shoulder, lower your hips slowly, then lift back into a straight line"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "下面这条腿的膝盖和小腿贴着垫子，两条腿叠在一起不分开。",
+    "en": "Keep your bottom knee and shin on the mat, with both legs stacked together."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "抬回来靠侧腰发力，肩膀到膝盖一条线就停；一侧做完所有组，再换另一侧。",
+    "en": "Lift with the side of your waist and stop when your shoulder and knee are in one line; finish all sets on one side, then switch."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "屁股一下子砸下去，不是慢慢沉",
+   "en": "Dropping your hips fast instead of lowering with control."
+  },
+  {
+   "zh": "身子往前翻或往后倒，不再叠着",
+   "en": "Rolling forward or back so your body is no longer stacked."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "肩膀前面夹着疼就先停，别硬撑",
+   "en": "If the front of your shoulder pinches, stop. Don't push through it."
+  },
+  {
+   "zh": "手肘压在地上硌得疼，就在下面垫条毛巾",
+   "en": "If your elbow digs into the floor, put a folded towel under it."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "obliques"
+  ],
+  "synergistMuscles": [
+   "abs",
+   "abductors",
+   "deltoids"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "side-lying",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   8,
+   15
+  ],
+  "restSeconds": [
+   30,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "下沉",
+   "en": "Lower"
+  },
+  "peak": {
+   "zh": "沉到底",
+   "en": "Bottom"
+  },
+  "end": {
+   "zh": "抬回",
+   "en": "Lift"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "perSide": "each-side-separately",
+  "sideSwitchSeconds": 10,
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-r14 第二批新写（Hark 2026-12-06）：重试 12-04 直腿版（7 轮跳过），改屈膝短杠杆——左前臂撑、左膝和小腿贴垫、两腿屈膝叠放；顶点姿势即库内 h-short-side-plank 屈膝侧平板，屁股下沉约 10 cm 再抬回一条线，右手扶髋",
+    "单侧示范左侧在下 → unilateral，startingSide left，一侧做完再换；地面换边 sideSwitchSeconds 10（同 h-short-side-plank）",
+    "真实节奏 1.5+0.5+1.5=3.5 s（动画 1.4/0.3/1.4，顶点停 0.9 s），rep_updown；每侧 3×10，休息 45 s；doseRange 2–4 组 × 8–15 次",
+    "coverFrame 57（1.9 s，沉到底）"
+   ],
+   "flags": [
+    "与 h-short-side-plank 屈膝侧平板（静态停留）同一支撑姿势，区别在髋部上下动态，保留为独立动作",
+    "撑地前臂、手肘与下侧膝盖全程世界坐标不动（0 mm 漂移），最低点躯干离垫约 49 mm；下侧小腿网格比垫面低约 4 mm，沿用 h-short-side-plank 原姿势（顶点帧与其一致）"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "手肘一直在肩膀下",
+    "en": "Elbow stays under your shoulder",
+    "from": [
+     "cue1"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "两腿叠着，膝盖贴垫",
+    "en": "Legs stacked, knee on the mat",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_right"
+   ]
+  },
+  "before": [],
+  "sides": {
+   "order": [
+    "left",
+    "right"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边"
+  }
+ }
+}
