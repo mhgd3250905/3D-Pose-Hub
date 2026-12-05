@@ -284,6 +284,37 @@ T['h-db-tate-press'] = dict(
            '与 h-db-floor-press（哑铃地板卧推：肘贴近身体、大臂下放到碰地，主练胸）区分：本条大臂不下放到垫面、哑铃两头相对向内收，主练手臂后侧',
            '派单写「上臂基本不动」：哑铃要碰到胸口，大臂只能随肘外张打开约 65°（肘高约与肩平、不落垫）；若要求大臂更竖直，哑铃到不了胸口，请审核定'])
 
+T['h-db-z-press'] = dict(
+    name=zhen('坐地哑铃推举', 'Dumbbell Z Press'),
+    purpose=zhen('坐在地上、两腿伸直、背后不靠东西，把哑铃推过头顶，练肩膀和手臂后侧，腰腹得自己把上身撑直', 'Sit on the floor with your legs straight and nothing behind you, and press the dumbbells overhead. It works your shoulders and triceps while your stomach and back muscles hold you upright.'),
+    cues=[c(1, '上身坐直不后仰，把哑铃推到头顶正上方', 'Sit tall without leaning back and press the dumbbells right over your head', True),
+          c(2, '坐在垫上，两腿向前伸直并拢、脚尖朝上；哑铃架在肩前，掌心相对。', 'Sit on the mat with your legs straight out and together, toes up; dumbbells at the front of your shoulders, palms facing each other.'),
+          c(3, '推到手臂伸直、哑铃在肩膀正上方，再慢慢放回肩前；整组上身都不往后靠。', 'Press until your arms are straight with the dumbbells over your shoulders, then lower them slowly to your shoulders. Stay upright for the whole set.')],
+    errors=[zhen('推的时候上身往后仰，肚子往前挺', 'Leaning back and pushing your belly forward as you press.'),
+            zhen('膝盖弯起来，或者两腿岔得很开来借力坐稳', 'Bending your knees or spreading your legs wide to prop yourself up.')],
+    cautions=[zhen('大腿后面太紧、腿伸直就坐不直时，改成屈膝盘坐再推', 'If tight hamstrings stop you sitting tall with straight legs, sit cross-legged and press from there.'),
+              zhen('手臂举过头顶时肩膀发紧，就换轻一点的哑铃，推到手臂快伸直为止', 'If your shoulders feel tight overhead, use lighter dumbbells and stop just short of straight arms.')],
+    tags={'category': 'strength', 'activeMuscles': ['deltoids', 'triceps'], 'synergistMuscles': ['abs', 'upper-back'], 'equipment': ['dumbbell', 'mat'], 'position': 'seated', 'difficulty': 3},
+    unilateral=False,
+    dose={'mode': 'reps', 'sets': 3, 'reps': 8, 'restSeconds': 60},
+    phases={'start': zhen('坐直架肩', 'Sit tall, rack'), 'peak': zhen('推过头顶', 'Press overhead'), 'end': zhen('放回肩前', 'Back to shoulders')},
+    training={'kind': 'rep_updown', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 1.2}, {'id': 'hold', 'seconds': 0.4}, {'id': 'back', 'seconds': 1.3}, {'id': 'rest', 'seconds': 0.6}],
+              'source': 'real-tempo r3'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 3.5, 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 2, 'role': 'form', 'zh': '上身坐直不后仰', 'en': 'Sit tall, no leaning back', 'from': ['cue1', 'commonErrors[0]']},
+                         {'afterRep': 5, 'role': 'halfway', 'zh': '两腿伸直贴着垫子', 'en': 'Legs straight along the mat', 'from': ['cue2', 'commonErrors[1]']},
+                         {'afterRep': 7, 'key': 'p.last_rep'}],
+           'afterSet': {'moreSets': ['p.rest', 'sec.60'], 'allDone': ['p.nice']}},
+    changes=['fitness-r14 第四批（qua，2026-12-06）新动作，mhgd 05:39 派单：坐垫上双腿伸直并拢、躯干直立不后仰，双手哑铃从肩前推到头顶锁肘再放回',
+             '查重：库里无坐地推举同动作（近似有站姿 h-db-press、坐椅 h-chair-seated-db-shoulder-press）',
+             '双侧同时，3 组 × 8 次，休 60 秒；一下 3.5 s（推起 1.2 / 顶端 0.4 / 放回 1.3 / 0.6），在 3–4 s 常规内；难度 3（无靠背、直腿坐对腰腹和大腿后侧有要求），cautions 退阶屈膝盘坐',
+             '演示 2 次 × 3.5 s；手臂路径与前臂补偿沿用 h-db-squat-press'],
+    flags=['与 h-db-press（站姿哑铃推举）区分：本条坐地直腿、背后无靠，下肢不能借力',
+           '与 h-chair-seated-db-shoulder-press（坐椅推举，有椅面和靠背）区分：本条坐在地上、腿伸直并拢、上身自己撑直',
+           '架肩位手臂路径同 h-db-squat-press（肘约 54°，哑铃在侧视里略在下巴前），如需更贴肩请审核定'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:

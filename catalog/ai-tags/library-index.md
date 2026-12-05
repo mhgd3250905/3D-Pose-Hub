@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 508 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 168 个设计候选。
+本表按稳定 ID 收录 509 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 169 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（290）
+## 力量（291）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -111,6 +111,7 @@
 | [哑铃泰特推举](actions/h-db-tate-press.json)<br>Dumbbell Tate Press | [双语说明](../production/v3-text/h-db-tate-press.json) | 设计候选 | 上肢 | 哑铃、瑜伽垫 | 居家、健身房、酒店 | 仰卧屈膝，双哑铃在胸上方两头相对，肘向外张把哑铃内侧一头落到胸口轻碰，再伸肘推回，练大臂后面。 |
 | [哑铃直立划船](actions/h-db-upright-row.json)<br>Dumbbell Upright Row | [双语说明](../production/v3-text/h-db-upright-row.json) | 设计候选 | 上肢 | 哑铃 | 居家、健身房 | 站姿双哑铃从大腿前沿身体拉到胸口下方，手肘领路、不超过肩高，练肩膀侧面和上斜方。 |
 | [哑铃风车](actions/h-db-windmill.json)<br>Dumbbell Windmill | [双语说明](../production/v3-text/h-db-windmill.json) | 设计候选 | 全身 | 哑铃 | 居家、健身房 | 单臂举哑铃侧折的进阶动作，练腰侧、肩稳定和胯的活动度。 |
+| [坐地哑铃推举](actions/h-db-z-press.json)<br>Dumbbell Z Press | [双语说明](../production/v3-text/h-db-z-press.json) | 设计候选 | 上肢、核心 | 哑铃、瑜伽垫 | 居家、健身房、酒店 | 坐地双腿伸直并拢、背后无靠，双手哑铃从肩前推到头顶锁肘，练肩膀和大臂后面，上身靠腰腹坐直。 |
 | [站姿哑铃翻掌弯举](actions/h-db-zottman-curl.json)<br>Standing Dumbbell Zottman Curl | [双语说明](../production/v3-text/h-db-zottman-curl.json) | r2-v44 已收录 | 上肢 | 哑铃 | 居家、健身房、酒店 | 上举正握、下放反握，一个动作练二头和前臂。 |
 | [下斜俯卧撑（脚抬高）](actions/h-decline-pushup.json)<br>Feet-Elevated Push-Up | [双语说明](../production/v3-text/h-decline-pushup.json) | 设计候选 | 上肢 | 瑜伽垫、椅子/凳子 | 居家、健身房、酒店 | 脚尖撑稳高台，双掌在地。保持身体成一直线，把胸口降到两手之间再推起。 |
 | [全蹲位提踵](actions/h-deep-squat-heel-raise.json)<br>Deep Squat Heel Raise | [双语说明](../production/v3-text/h-deep-squat-heel-raise.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店、办公室、户外 | 保持全蹲高度不变，脚后跟踮起到前脚掌再放平，练小腿和蹲底脚踝。 |

@@ -157,6 +157,23 @@ T['h-db-tate-press'] = dict(
     confidence='medium',
     diffReason='仰卧小重量、单关节伸肘为主，但肘外张下落轨迹需要控制、哑铃要轻碰胸口，定 2')
 
+T['h-db-z-press'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='mat', floorRequired=True, impact='none', sweat='light',
+    requiredEquipment=['dumbbell', 'mat'], optionalEquipment=[], substitutes=[{'for': 'dumbbell', 'use': ['water-bottle'], 'loadNote': 'lighter'}],
+    trainingType=['strength'], movementPattern=['push-vertical'],
+    contraction=['dynamic'], plane=['sagittal'], bodyRegion=['upper', 'core'],
+    primaryMuscles=['deltoids', 'triceps'], secondaryMuscles=['upper-traps', 'serratus'], stabilizers=['abs', 'erectors', 'obliques'],
+    joints=[{'joint': 'shoulder', 'actions': ['flexion', 'abduction']}, {'joint': 'elbow', 'actions': ['extension', 'flexion']},
+            {'joint': 'scapulothoracic', 'actions': ['upward-rotation']}],
+    intensity='moderate', prerequisites=['overhead-range', 'floor-transfer'], laterality='bilateral',
+    jointStress=js(shoulder='low', lumbar='low'),
+    populationNotes=[], sessionRole=['main'], goals=['strength', 'hypertrophy'],
+    alternatives=['h-db-press', 'h-chair-seated-db-shoulder-press'], regressions=['h-chair-seated-db-shoulder-press'], progressions=[],
+    aiSummary={'zh': '坐地双腿伸直并拢、背后无靠，双手哑铃从肩前推到头顶锁肘，练肩膀和大臂后面，上身靠腰腹坐直。',
+               'en': 'Long-sit with legs straight and together, no back support; press two dumbbells from the shoulders to locked arms overhead.'},
+    confidence='medium',
+    diffReason='坐地直腿无靠背，躯干要自己撑直、大腿后侧要有柔韧，下肢无法借力，比站姿/坐椅推举难，定 3')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)
