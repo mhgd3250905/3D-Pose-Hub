@@ -45,7 +45,7 @@ A['h-toy-soldier-kick'] = dict(
           '左右轮流：rep_alternate、repUnit left+right、剂量每侧 8 次；startingSide right（spec 0–3 s 右腿先踢）',
           '节奏按真实带练：一侧一下 2.4 s（踢起 1.2 / 落下 1.2），小幅热身动作；一左一右计 1 次 = 4.8 s',
           '肌群码改库内常用 quadriceps/core；tags.scenes 移到 ai-tags',
-          'unilateral 保持 false（左右轮流），与样板后撤弓步接提膝（unilateral true + alternate）写法不同；按 text.py 两种都放行，发布若要统一请定'],
+          '左右轮流同样板：unilateral true + startingSide + perSide alternate'],
  flags=[]
 )
 
@@ -447,7 +447,8 @@ def build(aid, a):
          'sources': [f'drill-anim/specs/{aid}.js'], 'name': bi(*a['name']), 'purpose': bi(*a['purpose']), 'cues': a['cues'],
          'commonErrors': [bi(*x) for x in a['errors']], 'cautions': [bi(*x) for x in a['cautions']], 'tags': a['tags'],
          'unilateral': a['unilateral']}
-    if a['unilateral']: t['startingSide'] = a['start']
+    if a['training'].get('perSide') == 'alternate': t['unilateral'] = True   # as sample h-reverse-lunge-knee-drive (unilateral true + alternate)
+    if t['unilateral']: t['startingSide'] = a['start']
     t['defaultDose'] = a['dose']
     t['phases'] = dict(zip(('start', 'peak', 'end'), [bi(*p) for p in a['phases']]))
     tr = a['training']
@@ -476,7 +477,7 @@ def build(aid, a):
     vg.update({'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
                'reminders': a['reminders'] + [{'afterRep': N - 1, 'key': 'p.last_rep'}]})
     side = a.get('start')
-    if side == 'right' and (a['unilateral'] or tr.get('perSide') == 'alternate'): vg['before'] = ['p.right_first']
+    if side == 'right' and t['unilateral']: vg['before'] = ['p.right_first']
     after = {'moreSets': ['p.rest', f"sec.{a['dose']['restSeconds']}"], 'allDone': ['p.nice']}
     if tr.get('perSide') == 'each-side-separately':
         after['sideDone'] = ['p.switch_left' if side == 'right' else 'p.switch_right']
