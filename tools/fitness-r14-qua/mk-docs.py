@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""fitness-r14 (qua, 2026-12-06): writes catalog/production/fitness-r14-qua/{README.md,family.json} from actions.json statuses,
+   notes.json (per-action how / self-check / skip text) and meta.json (cover frame, scenes, voice). Only sandbox-passing actions with a
+   v3-text go into the family groups (tools/ai-tags/validate.py requires family newIds == recipes/ == local texts)."""
+import json, os
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+J = lambda p: json.load(open(os.path.join(ROOT, p), encoding='utf-8'))
+P = J('tools/fitness-r14-qua/actions.json')['actions']
+N = J('tools/fitness-r14-qua/notes.json')
+META = {m['id']: m for m in J('tools/fitness-r14-qua/meta.json')['actions']} if os.path.exists(os.path.join(ROOT, 'tools/fitness-r14-qua/meta.json')) else {}
+done = [a for a in P if a['status'] == 'sandbox-passing' and os.path.exists(os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % a['id']))]
+ST = {'sandbox-passing': '**自检过，元数据全套**', 'skipped-three-rounds': '**3 轮未过，跳过**', 'draft': '进行中'}
+rows = []
+for a in P:
+    i = a['id']; pre = 'catalog/production/fitness-r14-qua/previews/'
+    sk = a['status'].startswith('skipped')
+    links = ' · [spec](../../../drill-anim/specs/%s.js) · [recipe](%s/%s.json)' % (i, 'recipes-skipped' if sk else 'recipes', i)
+    if a in done: links += ' · [text](../v3-text/%s.json) · [ai-tags](../../ai-tags/actions/%s.json)' % (i, i)
+    if os.path.exists(os.path.join(ROOT, pre + i + '-sheet.png')): links += ' · [sheet](previews/%s-sheet.png)' % i
+    rows.append('| `%s` | %s | %s | %s%s |' % (i, a['nameZh'], N['dur'].get(i, '—'), ST.get(a['status'], a['status']), links))
+meta_rows = []
+for a in done:
+    m = META.get(a['id'])
+    if not m: continue
+    v = m['voice']
+    meta_rows.append('| `%s` | %s | %s | %d / %d（%s s） | %s | %d+%d=%d，%s，auditFailed %s |' % (
+        a['id'], json.dumps(m['dose'], ensure_ascii=False), m['trainingKind'] + (' / ' + m['perSide'] if m.get('perSide') else ''),
+        m['coverFrame'], m['frames'], m['coverSeconds'], ', '.join(m['scenes']), v['baseClips'], v['guideClips'], v['clips'],
+        '/'.join(sorted(set(v['status']))), v['auditFailed'] or '[]'))
+readme = """# 健身动作库 r14 第一批 · qua 线（分支 `qua/fitness-r14`）
+
+基线 `origin/qua/user-fix-r1` `f6e6ace6`（audit-r1 rc v6 冻结）。mhgd 2026-12-06 派单（开哥 02:07 交办），qua 4 条，按顺序一条做全：%s
+
+只出沙箱预览（V5 低清拼图 + 低清 mp4；mp4 按 `.gitignore` 不进 Git，在沙箱 `output/fitness-r14-qua/<id>-preview.mp4`，已随回报发到飞书话题），**未渲染成片、未上传 R2、未切指针、未合 main、未开 PR**；配方 `reviewed:false`、`releaseEligible:false`。
+
+工具 `tools/fitness-r14-qua/`：check.mjs / sheet.py / preview.sh / gen-recipes.py / v5 扩展从 `qua/fitness-b12-hark` 复制（只改目录与端口）；新增 `mk-actions.py`（计划）、`preview-mp4.sh` + `flatten.py` + `edge.py`（配方机位每 3 帧一张、10 fps 实时 mp4，出框检查）、`loopcheck.mjs`（spec 轨道首尾/末帧比对）、`write_text.py`（v3-text）、`write_ai_tags.py`、`meta_check.py`（coverFrame / scenes / definitionComplete，从 fitness-meta-r1 复制）、`mk-docs.py`（本文件）。共用闭式作图 `drill-anim/specs/_fr14q.mjs`。
+
+查重（2026-12-06）：4 个 id 在全库 499 条（v3-text + release-text）与全部远端分支 `catalog/production/v3-text`、`drill-anim/specs` 无冲突；中文名无重名（相近已有：`o-stand-sidebend` 站姿举手侧屈、`t-wall-handstand-hold` 面墙靠墙倒立 / `t-wall-handstand-straddle-lower`、`h-band-bent-over-row` 踩带俯身双臂划船、`h-db-upright-row`）。`h-db-bent-over-row` 的 spec 已随 fitness-meta-r1 A 进了基线（未登记、无文本），`h-db-squat-press` 的 spec / 配方在 `qua/fitness-b7-hark`。
+
+## 动作
+
+| id | 名称 | 时长 | 状态 / 规格 / 配方 / 文案 / 预览 |
+|---|---|---|---|
+%s
+
+## 自检（`check.mjs` V5 蒙皮网格 stride 6；数值见 `previews/<id>.metrics.json`）
+
+%s
+
+## 元数据（`tools/fitness-r14-qua/meta.json`；语音产物在沙箱 `/workspace/work/r14q-voice`，不进 Git）
+
+| id | defaultDose | training | coverFrame / 帧数 | scenes | 语音 clips（基础+引导） |
+|---|---|---|---|---|---|
+%s
+
+语音：Edge zh-CN-XiaoxiaoNeural +6%% / en-US-JennyNeural +4%%，`tools/fitness-meta-r1/voice_fill.py`；人工试听 pending。doseRange 按 r1 规则（次数 [d//2, d+d//2]、秒数 [d//2, 2d]，组数与休息为默认值单点）。family `fitness-r14-qua` 已加进 `tools/ai-tags/validate.py` 的 CANDIDATE_FAMILIES；`catalog/ai-tags/library-index.md` 用 `tools/ai-tags/index.py` 重新生成（基线上已 stale，一并带上其余候选）。
+
+## 未改动 / 不做
+pinnedSources、共享模型与默认值、`drill-anim/page/`、candidates / 发布清单均未动；未推 main、未上传、未渲染成片、未切指针。
+""" % (N['summary'], '\n'.join(rows), '\n'.join('- **%s**：%s' % (k, v) for k, v in N['how'].items()), '\n'.join(meta_rows))
+open(os.path.join(ROOT, 'catalog/production/fitness-r14-qua/README.md'), 'w', encoding='utf-8', newline='\n').write(readme)
+fam = {'format': 'pose-hub-motion-family@1', 'id': 'fitness-r14-qua',
+  'name': {'zh': '健身动作库 r14 第一批（qua 线，qua/fitness-r14）', 'en': 'Fitness Library r14 Batch 1 (qua line, qua/fitness-r14)'},
+  'baselinePack': 'r2-v44', 'scenes': ['home'], 'reviewed': False, 'releaseEligible': False, 'release': 'fitness-r14',
+  'groups': [{'nameZh': a['nameZh'], 'newIds': [a['id']]} for a in done]}
+open(os.path.join(ROOT, 'catalog/production/fitness-r14-qua/family.json'), 'w', encoding='utf-8', newline='\n').write(json.dumps(fam, ensure_ascii=False, indent=2) + '\n')
+print('docs', len(done), [a['id'] for a in done])

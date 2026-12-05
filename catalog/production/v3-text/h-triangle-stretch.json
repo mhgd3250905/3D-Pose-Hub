@@ -1,0 +1,206 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-triangle-stretch",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-triangle-stretch.js"
+ ],
+ "name": {
+  "zh": "站姿三角式拉伸",
+  "en": "Standing Triangle Stretch"
+ },
+ "purpose": {
+  "zh": "拉开大腿后侧、大腿内侧和侧腰，顺带开胯",
+  "en": "Stretches the back and inside of your thighs and the side of your waist, and opens up your hips."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "上身往前脚那边侧倒，手轻轻搭在小腿上",
+    "en": "Tip sideways over your front leg and rest your hand on your shin"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "两脚分开约一条腿长，前脚尖转向正侧面，后脚尖稍微往里扣；两条腿都伸直。",
+    "en": "Step your feet about a leg length apart, turn the front toes straight out to the side and the back toes in a little; keep both legs straight."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "另一只手伸直指向天花板，两条胳膊连成一条竖线，胸口朝前；一侧做完再换另一侧。",
+    "en": "Reach the other arm straight up so both arms make one vertical line, chest facing forward. Finish one side before switching."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "为了手够得低，把前腿膝盖弯了",
+   "en": "Bending the front knee to reach lower."
+  },
+  {
+   "zh": "胸口往地上转，上身往前栽",
+   "en": "Rolling your chest toward the floor and folding forward."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "大腿后面拉得太紧时，手搭高一点，放在大腿上也行",
+   "en": "If the back of your thigh pulls too hard, rest your hand higher, even on your thigh."
+  },
+  {
+   "zh": "站不稳时，后脚跟贴着墙根站",
+   "en": "If you wobble, set your back heel against the wall."
+  }
+ ],
+ "tags": {
+  "category": "stretch",
+  "activeMuscles": [
+   "hamstrings",
+   "obliques"
+  ],
+  "synergistMuscles": [
+   "adductors"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "time",
+  "sets": 2,
+  "seconds": 30,
+  "restSeconds": 15
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   2
+  ],
+  "restSeconds": [
+   15,
+   15
+  ],
+  "seconds": [
+   15,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "张开双臂",
+   "en": "Arms wide"
+  },
+  "peak": {
+   "zh": "侧倒够小腿",
+   "en": "Tip to the shin"
+  },
+  "end": {
+   "zh": "两臂连一线",
+   "en": "Arms in one line"
+  }
+ },
+ "training": {
+  "kind": "hold",
+  "leadSeconds": 1,
+  "perSide": "each-side-separately",
+  "source": "timer"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14（qua，2026-12-06）新动作，mhgd 派单：宽站、前腿直膝、体侧倾手落小腿、另一臂指天",
+    "静态拉伸按 STYLE §5 每侧 2 组 × 30 秒，休 15 秒；站着原地换脚，不写 sideSwitchSeconds",
+    "演示右侧（startingSide right），文字不写死左右；hold 计时，voiceGuide 3 句要领 + 倒数"
+   ],
+   "flags": [],
+   "by": "qua 2026-12-06"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "hold",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "set": [
+   {
+    "at": 0,
+    "key": "p.go"
+   },
+   {
+    "at": 4,
+    "role": "posture",
+    "zh": "前腿膝盖伸直，手只是轻轻搭着",
+    "en": "Front knee straight, hand just resting on the shin",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "at": 13,
+    "role": "halfway",
+    "zh": "胸口朝前，上面的手往天花板够",
+    "en": "Chest faces forward, top hand reaches for the ceiling",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "at": 21,
+    "role": "safety",
+    "zh": "腿后面太紧，手就搭高一点",
+    "en": "Leg too tight? Rest your hand higher",
+    "from": [
+     "cautions[0]"
+    ]
+   },
+   {
+    "at": 27,
+    "key": "n.3"
+   },
+   {
+    "at": 28,
+    "key": "n.2"
+   },
+   {
+    "at": 29,
+    "key": "n.1"
+   }
+  ],
+  "afterSet": {
+   "moreSetsSameSide": [
+    "p.rest",
+    "sec.15"
+   ],
+   "sideDone": [
+    "p.release",
+    "p.switch_left"
+   ],
+   "allDone": [
+    "p.release",
+    "p.nice"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately"
+  }
+ }
+}

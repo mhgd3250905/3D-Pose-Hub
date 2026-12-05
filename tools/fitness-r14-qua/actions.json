@@ -1,0 +1,91 @@
+{
+  "format": "pose-hub-action-plan@1",
+  "base": "origin/qua/user-fix-r1 f6e6ace6",
+  "brief": "健身动作库 r14 第一批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 派单）：站姿三角式拉伸、靠墙倒立屈臂下放、双哑铃俯身划船（重试）、哑铃深蹲推举（重试）；沙箱预览（拼图 + 低清 mp4），成片交渲染机",
+  "status": "sandbox-preview",
+  "actions": [
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.15,
+      "gap": "handR:shinR",
+      "pen": "handR:shinR,handR:thighR,forearmR:thighR,forearmR:shinR",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs"
+      ],
+      "id": "h-triangle-stretch",
+      "nameZh": "站姿三角式拉伸",
+      "nameEn": "Standing Triangle Stretch",
+      "item": "站姿三角式拉伸（徒手，单侧计时拉伸）",
+      "plans": "宽站约 1.05 m，前脚（右）外转 90°、后脚内扣约 12°，两腿全程伸直（膝 176°）；双臂侧平举，上身向前脚一侧侧倾，前手落到小腿上段（膝下），另一臂伸直指天，两臂成一条竖线；保持后回到侧平举；10 s 一轮（0.6 s 静止、2.4 s 侧倾、4 s 保持、2.4 s 回正、0.6 s 静止），首尾帧相同；演示右侧，左侧为镜像",
+      "spec": "drill-anim/specs/h-triangle-stretch.js",
+      "camera": {
+        "dir": [
+          0,
+          0.12,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftWrist",
+          "rightWrist"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 5.0
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        54,
+        150,
+        299
+      ],
+      "sheetLabels": [
+        "start: wide stance, arms in a T",
+        "tipping over the front leg",
+        "hold: hand on the shin, top arm up",
+        "last frame = first frame"
+      ],
+      "sheetViews": "cam:0,0.12,1;side:-1,0.12,0.02;top:0.05,1,0.4;hand:-0.4,0.2,1:0,1,0:rightHand,0.18",
+      "related": "o-stand-sidebend",
+      "status": "sandbox-passing"
+    }
+  ]
+}
