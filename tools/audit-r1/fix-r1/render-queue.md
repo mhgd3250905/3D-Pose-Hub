@@ -184,8 +184,8 @@
 | 157 | `t-standing-shrug-release` | 耸肩-沉肩放松 | `catalog/production/extra-neck-roller-r1/recipes/t-standing-shrug-release.json` | `t-standing-shrug-release.js` `b4cb792d` | 12 s / 360 |  |
 | 158 | `t-supine-chin-tuck-head-lift` | 仰卧收下巴抬头 | `catalog/production/extra-neck-roller-r1/recipes/t-supine-chin-tuck-head-lift.json` | `t-supine-chin-tuck-head-lift.js` `f1e3ccc5` | 12 s / 360 |  |
 | 159 | `t-supine-head-rotation` | 仰卧左右转头 | `catalog/production/extra-neck-roller-r1/recipes/t-supine-head-rotation.json` | `t-supine-head-rotation.js` `abe1e5b0` | 16 s / 480 |  |
-| 160 | `h-sphinx` | — | from anti/fix-r1 | 以 anti/fix-r1 分支配方为准 | — | from anti/fix-r1（Anti 在修，本分支未改） |
-| 161 | `h-frog-rock` | — | from anti/fix-r1 | 以 anti/fix-r1 分支配方为准 | — | from anti/fix-r1（Anti 在修，本分支未改） |
+| 160 | `h-sphinx` | 狮身人面式 | `catalog/production/fitness-b8-anti/recipes/h-sphinx.json` | `h-sphinx.js` `b175e3fb` | 见配方 | anti/fix-r1 @b4f1b6f0 已并入（mhgd 审过） |
+| 161 | `h-frog-rock` | 青蛙式前后摇 | `catalog/production/fitness-b8-anti/recipes/h-frog-rock.json` | `h-frog-rock.js` `62455515` | 见配方 | anti/fix-r1 @b4f1b6f0 已并入（mhgd 审过） |
 
 共 161 条（43 + 59 + 3 + 54 + 2）。不在清单里：h-band-pallof（与 obliques-B 同一动作，不重渲，出包不给 App）。
 
