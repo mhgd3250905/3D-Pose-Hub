@@ -1,0 +1,195 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-lateral-shuffle",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-lateral-shuffle.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "侧向滑步",
+  "en": "Lateral Shuffle"
+ },
+ "purpose": {
+  "zh": "半蹲成运动准备姿势，向一边快速滑两步、再滑回来，练大腿、臀部侧面和左右移动的灵活，也能把心率带起来",
+  "en": "Drop into an athletic half squat and shuffle quickly two steps to one side and back. Works your thighs and the sides of your hips, sharpens side-to-side movement and gets your heart rate up."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "保持半蹲，向右滑两步，再向左滑两步回到原位",
+    "en": "Stay low, shuffle two steps right, then two steps left back to the start"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双脚比肩稍宽，膝盖弯曲对着脚尖，屈胯、背部平直，双手放在胸前。",
+    "en": "Feet a little wider than your shoulders, knees bent over your toes, hips back with a flat back, hands in front of your chest."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "前面的脚先往外迈，后面的脚蹬地跟上，两脚不交叉也不并拢；往右两步再往左两步算 1 下。",
+    "en": "Step the lead foot out and push off the trailing foot to follow; never cross or click your feet together. Two steps right and two steps left count as one."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "站起来了，身体一上一下地起伏",
+   "en": "Standing up tall and bobbing up and down."
+  },
+  {
+   "zh": "两只脚碰到一起，或者交叉",
+   "en": "Letting your feet touch or cross."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "想降低难度就放慢，步子小一点，不用蹲那么低",
+   "en": "To make it easier, slow down, take smaller steps and don't sit as low."
+  },
+  {
+   "zh": "找块不滑的地面，穿好运动鞋，身体两边各留出两三步的空地",
+   "en": "Use a non-slip floor, wear trainers and keep a few steps of clear space on each side."
+  }
+ ],
+ "tags": {
+  "category": "cardio",
+  "activeMuscles": [
+   "quadriceps",
+   "glutes",
+   "abductors"
+  ],
+  "synergistMuscles": [
+   "adductors",
+   "calves",
+   "abs"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 30
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   6,
+   15
+  ],
+  "restSeconds": [
+   20,
+   45
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "半蹲准备",
+   "en": "Athletic stance"
+  },
+  "peak": {
+   "zh": "向一边滑两步",
+   "en": "Shuffle two steps"
+  },
+  "end": {
+   "zh": "滑回原位",
+   "en": "Shuffle back"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-r14 第七批新写（Hark 2026-12-06）：半蹲运动姿势（基础站距两踝相距 38 cm，膝 121–133°，骨盆前倾 30°、背平，双手放在胸前、肘约 89°）；向身体右侧连滑两步、再向左连滑两步回到原位：每步前面的脚先外迈 22 cm（离地约 3 cm），后面的脚蹬地跟上 22 cm（离地约 2 cm），两踝间距在 38–60 cm 之间，双脚不交叉、不并拢；骨盆跟着两脚中点平移，每步下沉约 1 cm",
+    "真实节奏一侧（两步）1.5 s（每步 0.75 s，居家中等速度），往右两步＋往左两步算 1 下（3.0 s），与动画一致；rep_alternate；起始先往右；3×10，休息 30 s；doseRange 2–4 组 × 6–15 次；难度 2",
+    "coverFrame 9（0.3 s，右脚外跨）"
+   ],
+   "flags": [
+    "与 h-lateral-squat-walk 半蹲侧向走区分（派单 flags 未列，查重时发现，需开哥确认）：那条是力量动作，慢速一步一步侧走（8 s 走 8 步，2×5），每步脚收回到与胯同宽；本条是有氧/灵敏类，蹬地滑步（每步 0.75 s），运动准备姿势屈胯更多、双手在胸前，往返计次 3×10",
+    "与 n-slider-lateral 区分：那条脚踩滑盘在地上横滑；本条徒手，脚离地小步滑动",
+    "与 h-skater 类滑冰跳区分：滑冰跳单腿横跳落地；本条两脚交替小步、始终有一只脚着地，不腾空",
+    "与 h-carioca-walk 交叉步横移区分：交叉步两腿前后交叉；本条两脚不交叉",
+    "与 h-lateral-step-lunge 侧跨步弓步蹲区分：那条一步跨出蹲成侧弓步再收回；本条连续两步滑动、两腿同样弯曲"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "臀部往后坐，蹲低",
+    "en": "Hips back, stay low",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "两脚别并拢",
+    "en": "Keep your feet apart",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 512 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 172 个设计候选。
+本表按稳定 ID 收录 515 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 175 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -350,23 +350,26 @@
 | [鸟狗式](actions/w-bird-dog.json)<br>Bird Dog | [双语说明](../production/v3-text/w-bird-dog.json) | r2-v44 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 跪撑练腰腹稳定和异侧手脚配合，腰不舒服的人做核心首选之一。 |
 | [死虫式](actions/w-dead-bug.json)<br>Dead Bug | [双语说明](../production/v3-text/w-dead-bug.json) | r2-v44 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧交替伸出相对的手和腿，练习四肢移动时保持腰贴垫。 |
 
-## 平衡（5）
+## 平衡（7）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
+| [舞王式](actions/h-dancer-pose.json)<br>Dancer's Pose | [双语说明](../production/v3-text/h-dancer-pose.json) | 设计候选 | 全身 | 徒手 | 居家、办公室、健身房、酒店、户外 | 单腿站，同一侧手从内侧扶住后抬的脚踝、脚往后上方蹬手，另一臂前上举，练单腿平衡、拉大腿前侧；一侧做完再换。 |
+| [半月式](actions/h-half-moon-pose.json)<br>Half Moon Pose | [双语说明](../production/v3-text/h-half-moon-pose.json) | 设计候选 | 全身 | 瑜伽砖 | 居家、健身房、酒店、户外 | 单腿站、身体侧倒接近水平，下手扶瑜伽砖、上手指天、后腿抬平保持，练单腿平衡并开胯；一侧做完再换。 |
 | [徒手单脚静站](actions/h-single-leg-balance-hold.json)<br>Single-Leg Balance Hold | [双语说明](../production/v3-text/h-single-leg-balance-hold.json) | 设计候选 | 下肢、核心 | 徒手 | 居家、办公室、健身房、酒店、户外 | 重心移到一只脚上站稳，另一只脚抬起，胯保持水平；每侧计时，一侧做完换脚。 |
 | [单腿站三方向点地](actions/h-unsupported-star-reach-native.json)<br>Single-Leg Three-Way Toe Tap | [双语说明](../production/v3-text/h-unsupported-star-reach-native.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 不扶的单腿三向点地，练单腿平衡和臀部控制，扶椅版做稳后的进阶。 |
 | [扶椅单腿髋飞机](actions/o-supported-hip-airplane.json)<br>Chair-Supported Hip Airplane | [双语说明](../production/v3-text/o-supported-hip-airplane.json) | r2-v44 已收录 | 下肢、核心 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶着椅子练单腿站时髋部转动控制，适合办公室或热身，给跑步、舞步前的单腿稳定做准备。 |
 | [扶椅站姿交替抬膝](actions/o-supported-march.json)<br>Chair-Supported Alternating March | [双语说明](../production/v3-text/o-supported-march.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅交替抬膝练平衡，年长者、入门或工间活动首选。 |
 | [扶椅单腿三向点地](actions/o-supported-star-reach.json)<br>Chair-Supported Three-Direction Reach | [双语说明](../production/v3-text/o-supported-star-reach.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅单腿微蹲三向点地，练膝和髋的单腿稳定，跑跳前准备。 |
 
-## 有氧（8）
+## 有氧（9）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [波比跳](actions/h-burpee.json)<br>Burpee | [双语说明](../production/v3-text/h-burpee.json) | 设计候选 | 全身 | 徒手 | 居家、健身房、户外 | 蹲下撑地、双脚跳成高平板（不做俯卧撑）、跳回再向上跳起双手过头；比逐脚后撤立卧撑多了跳跃，强度更高。 |
 | [交叉开合跳](actions/h-cross-jack.json)<br>Cross Jack | [双语说明](../production/v3-text/h-cross-jack.json) | 设计候选 | 全身 | 徒手 | 居家、健身房、户外 | 开合跳的节奏，合拢时双臂胸前交叉、双脚前后交叉落地并左右换前脚，张开时手脚同时打开；标准开合跳的交叉版。 |
 | [标准开合跳](actions/h-jumping-jack.json)<br>Jumping Jack | [双语说明](../production/v3-text/h-jumping-jack.json) | 设计候选 | 全身 | 徒手 | 居家、健身房、户外 | 双脚同时跳开又并回，同时双臂从身侧举过头再放下，连续开合练心肺。 |
+| [侧向滑步](actions/h-lateral-shuffle.json)<br>Lateral Shuffle | [双语说明](../production/v3-text/h-lateral-shuffle.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、户外 | 半蹲运动姿势，向右滑两步再向左滑两步回原位，双脚不交叉不并拢，左右往返计次，带心率、练侧向移动。 |
 | [原地踏步摆臂](actions/h-march-in-place.json)<br>March in Place with Arm Swing | [双语说明](../production/v3-text/h-march-in-place.json) | 设计候选 | 全身 | 徒手 | 居家、办公室、健身房、酒店、户外 | 先抬右膝、摆左臂，再换脚。双脚轮流回到原处，适合低冲击热身。 |
 | [平板开合跳](actions/h-plank-jack.json)<br>Plank Jack | [双语说明](../production/v3-text/h-plank-jack.json) | 设计候选 | 全身 | 瑜伽垫 | 居家、健身房、酒店 | 直臂平板撑住不动，双脚同时小跳开合，髋不颠，低冲击练心肺和肚子。 |
 | [逐脚后撤立卧撑](actions/h-step-back-squat-thrust.json)<br>Step-Back Squat Thrust | [双语说明](../production/v3-text/h-step-back-squat-thrust.json) | 设计候选 | 全身 | 徒手 | 居家、健身房、酒店 | 从站姿蹲下撑地，两脚依次后退成高平板，再依次收回站起；站到站算一次，不跳。 |
