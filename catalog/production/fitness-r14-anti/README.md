@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（4 项通过，1 项 3 轮未过已跳过）
+## 动作清单（5 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -10,6 +10,7 @@
 | 2 | `h-elbow-lever-prep` | 肘杠杆预备（Elbow Lever Prep） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮内过线） | [spec](../../../drill-anim/specs/h-elbow-lever-prep.js) · [recipe](recipes/h-elbow-lever-prep.json) · [text](../v3-text/h-elbow-lever-prep.json) · [ai-tags](../../ai-tags/actions/h-elbow-lever-prep.json) · [sheet](previews/h-elbow-lever-prep-sheet.png) |
 | 3 | `h-puppy-pose` | 小狗伸展式（Extended Puppy Pose） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（2 轮过线） | [spec](../../../drill-anim/specs/h-puppy-pose.js) · [recipe](recipes/h-puppy-pose.json) · [text](../v3-text/h-puppy-pose.json) · [ai-tags](../../ai-tags/actions/h-puppy-pose.json) · [sheet](previews/h-puppy-pose-sheet.png) |
 | 4 | `h-upward-dog` | 上犬式（Upward-Facing Dog） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮 + 1 轮审修定版） | [spec](../../../drill-anim/specs/h-upward-dog.js) · [recipe](recipes/h-upward-dog.json) · [text](../v3-text/h-upward-dog.json) · [ai-tags](../../ai-tags/actions/h-upward-dog.json) · [sheet](previews/h-upward-dog-sheet.png) |
+| 5 | `h-warrior-two` | 战士二式（Warrior II） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-warrior-two.js) · [recipe](recipes/h-warrior-two.json) · [text](../v3-text/h-warrior-two.json) · [ai-tags](../../ai-tags/actions/h-warrior-two.json) · [sheet](previews/h-warrior-two-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -126,3 +127,29 @@
 | `g.set.1`（`at: 4`） | 3.09 s / -16.1 | 2.90 s / -16.1 | 8.7 s | pass / pass |
 | `g.set.2`（`at: 13`） | 3.27 s / -16.1 | 2.62 s / -16.1 | 7.7 s | pass / pass |
 | `g.set.3`（`at: 21`） | 3.25 s / -16.2 | 3.11 s / -16.1 | 5.7 s | pass / pass |
+
+---
+
+## `h-warrior-two`（战士二式 · r14 第四批，Round 3 定版，`unilateral`，`startingSide: "left"`）
+
+- **查重与 `h-skandasana-hold` 区分**：已登记于 [h-warrior-two.json](../v3-text/h-warrior-two.json) `review.r3.flags`——战士二式为宽站位、髋朝侧方、上身直立、前膝屈约 90° 且对第二三脚趾、后腿伸直（`>= 172°`）、双臂侧平举与地面平行、视线越过前手；与低坐一侧深屈髋膝、上身微前倾、另一脚勾脚尖的 `h-skandasana-hold` 明确区分。
+- **V5 数值结果（`stride 9` 22 帧 + `stride 3` 60 帧，完整明细见 [h-warrior-two.metrics.json](previews/h-warrior-two.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.18 mm`、`loop_mm = 0.000 mm`
+  - **关键关节角度全周期达标**：前膝（左）`173.7° -> 91.0°`（正对第二三脚趾 `Z = 0.0000`，小腿垂直于脚踝上方无内扣）、后腿（右）全程 `173.5°`（`>= 172°` PASS）、双臂全程 `172.6..173.3°`（L=R，`>= 172°` PASS，保持段腕肩等高水平平举、掌心朝下）
+  - **`elbowPinchMin = 0.995`（>= 0.85 PASS）、`v5PinchMin = 0.852`（>= 0.813 PASS）**
+  - 双脚钉地全 60 帧漂移 `0.0 mm`、贴垫 `footL/R = 0.0 / 0.0 mm`（前脚 `heading +90°` 朝前 `+X`，后脚 `heading +10°` 横向微内扣约 80°）；保持段视线 `+68°` 越过前手（`headFwd = [0.927, 0, 0.375]`）；`selfClipWorst = +45.6 mm`
+- **预览验证**：
+  - 4×4 拼图：[h-warrior-two-sheet.png](previews/h-warrior-two-sheet.png)（`cam / front / side / top` × `f0 / f48 / f90 / f179`，视觉复核 **SPOTLESS PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-warrior-two-preview.mp4`，按 `.gitignore` 不入 Git）：60 帧 @ 10 fps = 6.0 s（360×360，67 KB），首尾帧平均像素差 `0.0000`（无跳变闭环）。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-warrior-two.json](../v3-text/h-warrior-two.json)）：STYLE r3 + §8 + §9，`unilateral: true`，`startingSide: "left"`，每侧静态保持 `2 组 × 30 s，休 15 s`，含 `doseRange`（`sets 1–3 / seconds 15–45 / restSeconds 15–30`）、`coverFrame: 90`、`review.r3.flags`（`h-skandasana-hold` 区分）；`text.py --ids h-warrior-two --tempo --weak --dupes` 返回 `checked: 1, failed: 0, warnings: 0, weakWords: 0, tempoHits: 0, dupeSentences: 0`。
+  - `ai-tags`（[h-warrior-two.json](../../ai-tags/actions/h-warrior-two.json)）：`scenes: ["home", "gym", "hotel", "outdoor"]`、`requiredEquipment: ["mat"]`、`laterality: "unilateral"`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `504/504 OK`，`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-warrior-two/`，不入 Git）：10/10 全部 `passed`，所有 `voiceGuide` 句均完整落入时间窗：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 0.98 s / -16.2 | 0.91 s / -16.1 | — | pass / pass |
+| `primaryCue` | 5.25 s / -16.2 | 4.60 s / -16.0 | — | pass / pass |
+| `g.set.1`（`at: 4`） | 3.13 s / -16.1 | 3.02 s / -16.2 | 8.7 s | pass / pass |
+| `g.set.2`（`at: 13`） | 3.00 s / -16.2 | 2.67 s / -16.1 | 7.7 s | pass / pass |
+| `g.set.3`（`at: 21`） | 3.11 s / -16.2 | 2.95 s / -16.2 | 5.7 s | pass / pass |

@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 503 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 163 个设计候选。
+本表按稳定 ID 收录 504 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 164 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（285）
+## 力量（286）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -205,6 +205,7 @@
 | [靠墙单腿勾脚尖停留](actions/h-wall-single-leg-tibialis-long-hold.json)<br>Wall Single-Leg Tibialis Hold | [双语说明](../production/v3-text/h-wall-single-leg-tibialis-long-hold.json) | r2-v44 已收录 | 下肢 | 墙 | 居家 | 用一只脚抬脚尖并停留，练小腿前侧。 |
 | [扶墙屈膝单腿提踵](actions/h-wall-supported-bent-knee-single-leg-calf-raise.json)<br>Wall-Supported Bent-Knee Single-Leg Calf Raise | [双语说明](../production/v3-text/h-wall-supported-bent-knee-single-leg-calf-raise.json) | r2-v44 已收录 | 下肢 | 墙 | 居家、健身房、酒店 | 双手轻扶墙，单腿微弯膝，抬起脚跟再慢慢落地。另一只脚始终离地，两侧分开练。 |
 | [扶墙徒手臂屈伸](actions/h-wall-triceps-extension.json)<br>Wall Triceps Extension | [双语说明](../production/v3-text/h-wall-triceps-extension.json) | 设计候选 | 上肢 | 墙 | 居家、办公室、酒店、健身房 | 双手扶墙，手肘弯曲让前臂靠近墙，再伸肘推直身体，重点练上臂后侧。 |
+| [战士二式](actions/h-warrior-two.json)<br>Warrior II | [双语说明](../production/v3-text/h-warrior-two.json) | 设计候选 | 下肢、全身 | 瑜伽垫 | 居家、健身房、酒店、户外 | 宽距弓步配合髋朝侧方、上身直立、双臂侧平举的等长停留，练股四头肌与臀腿耐力，同时打开髋部。 |
 | [宽距俯卧撑](actions/h-wide-pushup.json)<br>Wide Push-Up | [双语说明](../production/v3-text/h-wide-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 双掌宽于肩，胸口降到两手之间再推起，练习宽手位的水平推。 |
 | [徒手单腿罗马尼亚硬拉](actions/hamstrings-A.json)<br>Bodyweight Single-Leg Romanian Deadlift | [双语说明](../production/v3-text/hamstrings-A.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 不扶的单腿罗马尼亚硬拉，练大腿后侧和单腿稳定，扶椅版做稳后再选。 |
 | [滑盘腿弯举](actions/hamstrings-B.json)<br>Slider Leg Curl | [双语说明](../production/v3-text/hamstrings-B.json) | r2-v44 已收录 | 下肢 | 滑盘 | 居家、健身房 | 仰卧抬臀脚踩滑盘或毛巾做腿弯举，居家练大腿后侧的主力动作。 |
