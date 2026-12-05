@@ -1,0 +1,197 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-cross-jack",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-cross-jack.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "交叉开合跳",
+  "en": "Cross Jack"
+ },
+ "purpose": {
+  "zh": "开合跳的节奏，跳开时手脚一起打开，合拢时双臂在胸前交叉、双脚前后交叉落地，练心肺，肩膀和大腿内外侧也一起出力",
+  "en": "Jumping-jack rhythm: jump out with arms and legs wide, then jump in crossing your arms at your chest and your feet one in front of the other. Gets your heart rate up while working your shoulders and inner and outer thighs."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "跳开手脚同时打开，跳回手臂胸前交叉、双脚交叉落地",
+    "en": "Jump out wide, jump in crossing your arms at your chest and your feet"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "每次合拢换一只脚在前，手臂也换一只在上，左脚在前一次、右脚在前一次算 1 下。",
+    "en": "Switch the front foot and top arm each time you jump in; left in front then right in front counts as one."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "前脚掌轻轻落地，膝盖微弯；手臂伸直，打开到和肩差不多高。",
+    "en": "Land softly on the balls of your feet with soft knees; arms straight, opening to about shoulder height."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "落地膝盖绷直，脚跟咚地砸下来",
+   "en": "Landing stiff-legged with a thud on your heels."
+  },
+  {
+   "zh": "只交叉手不交叉脚，或者脚交叉太深绊到自己",
+   "en": "Crossing only your arms, or crossing your feet so far you trip."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "想低冲击就不跳，左右交替点步交叉",
+   "en": "For low impact, skip the jump and step your feet across, alternating sides."
+  },
+  {
+   "zh": "找块不滑的地面，穿好运动鞋再跳",
+   "en": "Use a non-slip floor and wear trainers."
+  }
+ ],
+ "tags": {
+  "category": "cardio",
+  "activeMuscles": [
+   "calves",
+   "deltoids",
+   "adductors"
+  ],
+  "synergistMuscles": [
+   "hip-abductors",
+   "chest",
+   "quadriceps"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 30
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   8,
+   20
+  ],
+  "restSeconds": [
+   20,
+   45
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "跳开",
+   "en": "Jump out"
+  },
+  "peak": {
+   "zh": "手脚交叉",
+   "en": "Cross"
+  },
+  "end": {
+   "zh": "换脚在前",
+   "en": "Switch front foot"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 0.75
+   },
+   {
+    "id": "back",
+    "seconds": 0.75
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-r14 第四批新写（Hark 2026-12-06）：开合跳节奏与起跳机制取 h-jumping-jack（每拍一跳、落地屈膝缓冲）；跳开时双臂向两侧打开到略高于肩、双脚约 0.31 m 外；合拢时双臂伸直在胸前交叉（掌心朝下，一只在上）、双脚前后交叉落地（前脚前 7.5 cm、后脚后 13.5 cm、各越过中线 1.5 cm），每次合拢换前脚与上方手臂（左前、右前交替）",
+    "真实节奏一侧 0.75+0.75=1.5 s（跳开+跳回），左右各一次算 1 下（3.0 s），与动画一致；rep_alternate；3×10，休息 30 s；doseRange 2–4 组 × 8–20 次；难度 2",
+    "coverFrame 44（1.47 s，右脚在前交叉落地）"
+   ],
+   "flags": [
+    "与 h-jumping-jack 标准开合跳近似（同为开合跳节奏与跳法），本条手臂胸前水平交叉、双脚前后交叉落地并左右换前脚，按开哥 12-06 指定近似保留为独立动作",
+    "低冲击退阶文案为不跳、左右交替点步交叉；库内 h-step-jack 低冲击开合跳为点步但不交叉",
+    "双肘 172.6–173°（伸直），落地屈膝最小 142°、腾空膝 173.6°；后脚膝盖外撇让它从前脚小腿后面通过"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "落地膝盖微弯",
+    "en": "Soft knees on landing",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "双脚也要交叉",
+    "en": "Cross your feet too",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}
