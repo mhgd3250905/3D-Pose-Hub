@@ -10,9 +10,13 @@ and the catalog pointer validator) and the immutable-path rules of the app-pack 
   resolves to a file of that action / voiceCommon in both languages;
 * every voice path is either an r2-v44 published object (same bytes/sha) or staged in the candidate
   with matching bytes/sha; no staged object reuses an r2-v44 path; no duplicate paths;
-* media of every r2-v44 action unchanged; actions added here (fitness-meta-r1 loops already on R2) carry
-  video/cover/thumbnail whose video matches its R2 HEAD/GET receipt and whose stills are staged with matching
-  bytes/sha; rolled-back actions (report rolledBackToR2v44) equal their r2-v44 record byte-for-byte;
+* media of every r2-v44 action unchanged except report mediaReplacedV44; those and every action added here carry
+  the SDK standard transparent set (<id>.rgb-alpha.mp4 720x1440 / .cover.alpha.webp 640 / .thumbnail.alpha.webp 192
+  under media/<id>/fitness-20261205/) whose bytes/sha equal the render receipts (/workspace/work/fix-r1-media/g1..g4,
+  re-read here independently; the media files themselves are not in the sandbox, so bytes/sha are checked against
+  the receipts only); poster is in the upload plan but not in files; no fitness-meta-r1 opaque loop or r2-v45 still is
+  referenced anywhere; availableForApp/Training true except report hiddenFromApp; rolled-back actions (report
+  rolledBackToR2v44) equal their r2-v44 record byte-for-byte;
 * SDK pose_hub_app_test_pack.dart structure rules: counts, completeness summary ids, review/availability flags,
   videoLoopIsTrainingDose false, media path/basename/downloadUrl rules, semantic drill agreement;
   mediaDistribution totals match.
@@ -22,6 +26,7 @@ Exit 1 on any error.
 import argparse
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 import sys
 
@@ -98,8 +103,34 @@ def main():
 
     old_actions = {x["id"]: x for x in v44["actions"]}
     mrec = json.loads((out / "media-receipts.json").read_bytes())
-    r2 = {r["id"]: r for r in mrec["r2"]}
     mobj = {m["path"]: m for m in mrec["objects"]}
+    # independent re-read of the render receipts
+    fx = Path("/workspace/work/fix-r1-media")
+    suffix = {"rgb-alpha.mp4": "video", "cover.alpha.webp": "cover", "thumbnail.alpha.webp": "thumbnail", "poster.alpha.webp": "poster"}
+    rec = {}
+    for aid, fs in json.loads((fx / "g1-receipts.json").read_bytes()).items():
+        for suf, r in fs.items():
+            rec[f"media/{aid}/fitness-20261205/{aid}.{suf}"] = ("g1", r["bytes"], r["sha256"], False)
+    for r in json.loads((fx / "g2-receipts.json").read_bytes())["items"]:
+        p = f"media/{r['id']}/fitness-20261205/{r['file']}"
+        if r["url"] != "https://media.uuugk.win/pack/r2-v1/" + p or not r["verified"]:
+            errors.append(f"g2 receipt {r['file']}: url/verified")
+        rec[p] = ("g2", r["bytes"], r["sha256"], True)
+    for g in ("g3", "g4"):
+        for name, (b, h) in json.loads((fx / f"{g}-receipts.json").read_bytes())["files"].items():
+            rec[f"media/{name.split('.')[0]}/fitness-20261205/{name}"] = (g, b, h, False)
+    for pth, (g, b, h, on) in rec.items():
+        m = mobj.get(pth)
+        if m is None or (m["bytes"], m["sha256"], m["alreadyOnR2"]) != (b, h, on):
+            errors.append(f"receipt {g} {pth} not in media-receipts with the same bytes/sha/onR2")
+    if set(mobj) != set(rec):
+        errors.append(f"media-receipts objects differ from the receipts: {sorted(set(mobj) ^ set(rec))[:5]}")
+    for name in ("catalog.json", "catalog/catalog.json", "pending-actions.json", "plan.json", "media-receipts.json"):
+        body = (out / name).read_text()
+        if ".loop.720." in body or re.search(r"media/[^\"]+/r2-v45/[^\"]+\.webp", body):
+            errors.append(f"{name} still mentions a fitness-meta-r1 opaque loop or its r2-v45 stills")
+    hidden = set(report.get("hiddenFromApp", {}))
+    replaced = set(report.get("mediaReplacedV44", []))
     old_media = {x["files"][k]["path"] for x in v44["actions"] for k in ("video", "cover", "thumbnail")}
     base_url = cat["mediaDistribution"]["baseUrl"]
     semantic = json.loads((out / "catalog/catalog.json").read_bytes())
@@ -159,24 +190,32 @@ def main():
     clips = 0
     for x in cat["actions"]:
         aid = x["id"]
-        if aid in old_actions:
+        if aid in old_actions and aid not in replaced:
             if x.get("files") != old_actions[aid].get("files"):
                 errors.append(f"{aid}: media changed")
         else:
-            r = r2.get(aid)
-            v = x["files"]["video"]
-            if r is None or r["head"] != 200 or not r.get("verified") or (v["path"], v["bytes"], v["sha256"]) != (r["path"], r["bytes"], r["sha256"]) \
-                    or v["downloadUrl"] != r["url"]:
-                errors.append(f"{aid}: video does not match its R2 receipt")
-            for k in ("cover", "thumbnail"):
+            want = {"video": ("rgb-alpha.mp4", 720, 1440), "cover": ("cover.alpha.webp", 640, 640),
+                    "thumbnail": ("thumbnail.alpha.webp", 192, 192)}
+            for k, (suf, w, h) in want.items():
                 f = x["files"][k]
-                m = mobj.get(f["path"])
-                if m is None or m["alreadyOnR2"] or rc(out / f["path"]) != {"bytes": f["bytes"], "sha256": f["sha256"]}:
-                    errors.append(f"{aid}: {k} not staged with matching bytes")
-            if x["files"]["cover"]["path"] in old_media or x["files"]["thumbnail"]["path"] in old_media:
-                errors.append(f"{aid}: staged still reuses an r2-v44 path")
-            if x.get("releaseEligible") is not False or x.get("reviewed") is not False:
+                p = f"media/{aid}/fitness-20261205/{aid}.{suf}"
+                r = rec.get(p)
+                if f["path"] != p or r is None or (f["bytes"], f["sha256"]) != (r[1], r[2]) or (f.get("width"), f.get("height")) != (w, h):
+                    errors.append(f"{aid}: {k} does not match its render receipt")
+                if k != "video" and f.get("alpha") is not True:
+                    errors.append(f"{aid}: {k} not alpha")
+                if p in old_media:
+                    errors.append(f"{aid}: {k} reuses an r2-v44 path")
+            if rec.get(f"media/{aid}/fitness-20261205/{aid}.poster.alpha.webp") is None:
+                errors.append(f"{aid}: no poster receipt")
+            if aid not in old_actions and (x.get("releaseEligible") is not False or x.get("reviewed") is not False):
                 errors.append(f"{aid}: new action must stay reviewed/releaseEligible false")
+            if x.get("assetStatus") != "ready":
+                errors.append(f"{aid}: assetStatus {x.get('assetStatus')}")
+        avail = aid not in hidden
+        if aid not in old_actions or aid in hidden:
+            if (x["availableForApp"], x["availableForTraining"]) != (avail, avail):
+                errors.append(f"{aid}: availableForApp/Training should be {avail}")
         files = (x.get("voice") or {}).get("files", [])
         by = {}
         for f in files:

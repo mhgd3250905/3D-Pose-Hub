@@ -7,11 +7,14 @@ Local only: never uploads, never writes pointers online. Output goes outside git
   voiceGuide recompiled from text (same rules as build_r2_v42.compiled_guide),
   voice clips resolved per clip: audit-r1 regenerated audio > r2-v44 published audio with
   the same text > fitness-meta-r1 audio with the same text. Media untouched.
-* Actions with v3-text but not in r2-v44 (fitness-meta-r1 103 + 54 older unpublished sources):
-  the fitness-meta-r1 loops already on R2 (pack/r2-v1/media/<id>/fitness-20261205/<id>.loop.720.mp4,
-  HEAD 200 + GET receipt from tools/audit-r1/meta_media.py) move into actions[] (releaseEligible false);
-  cover/thumbnail for them are stills from frame 0 staged here. The rest stay in pending-actions.json.
-* s-9090 rolls back to the r2-v44 record verbatim (text + voice); the new draft waits for the next batch.
+* Actions with v3-text but not in r2-v44 (fitness-meta-r1 103, 54 older unpublished sources, fix-r1 anti 2) move
+  into actions[] (releaseEligible false) once a render receipt carries their transparent media; the rest stay in
+  pending-actions.json. Recipe and frame count come from tools/audit-r1/fix-r1/render-queue.md and the spec timeline.
+* fix-r1 (2026-12-05): every action with a render receipt carries the SDK standard transparent media
+  (720x1440 rgb-alpha mp4 + cover/thumbnail alpha webp; poster goes to R2 but not into files) under
+  media/<id>/fitness-20261205/. Receipts: /workspace/work/fix-r1-media/g1..g4-receipts.json (g2 already on R2,
+  g1/g3/g4 upload pending). The fitness-meta-r1 opaque loops are no longer referenced. s-9090 takes the new
+  draft (text + audit-r1 voice) with the r7 film; h-short-side-plank takes the hl1 film.
 * Shared clips p.di / p.set / u.sets / p.last_set added to voiceCommon.
 """
 
@@ -48,12 +51,23 @@ NEW_COMMON = ("p.di", "p.set", "u.sets", "p.last_set")
 # audit-r1 failed this clip; mhgd agreed to keep the r2-v44 published clip (same text).
 KEEP_V44 = {("t-seated-straddle-lifts", "en", "g.rem.1")}
 # mhgd 2026-12-05: keep the r2-v44 record (text + voice + media) unchanged for this release.
-ROLLBACK_V44 = {"s-9090": "新稿（audit-r1 90/90 坐姿拉胯）与 s-9090-r4.js 重渲留下批；本次文本与语音退回 r2-v44"}
+# (2026-12-05 earlier: s-9090 was rolled back here; fix-r1 brought its new film, so the rollback is lifted.)
+ROLLBACK_V44 = {}
+# fix-r1: r2-v44 actions whose film is replaced by the fix-r1 render (text/voice follow the current v3-text as usual).
+REMEDIA_V44 = {
+    "s-9090": "fix-r1 #1：启用 audit-r1 新稿「90/90 坐姿拉胯」（静态计时）；画面换 s-9090-r7（r4 动作的修复版）SDK 透明成片，回执 g3。",
+    "h-short-side-plank": "fix-r1 #2：高亮改腹斜肌 + 腹直肌两侧（spec hl1，姿势同 lfx1），SDK 透明成片，回执 g3。",
+}
+FIX_MEDIA = Path("/workspace/work/fix-r1-media")
+RENDER_QUEUE = ROOT / "tools/audit-r1/fix-r1/render-queue.md"
+FIX_BRANCH, FIX_COMMIT = "qua/fix-r1", "d0a19015"
+ALPHA = {"video": "rgb-alpha.mp4", "cover": "cover.alpha.webp", "thumbnail": "thumbnail.alpha.webp", "poster": "poster.alpha.webp"}
+CTYPE = {"video": "video/mp4", "cover": "image/webp", "thumbnail": "image/webp", "poster": "image/webp"}
+MEDIA_BASE = "https://media.uuugk.win/pack/r2-v1/"
 # fix-r1 (mhgd 2026-12-05): released duplicate pairs keep both records; the later-added one is hidden from the App
 # (availableForApp/availableForTraining false), pending 开哥's final call. See catalog/production/fix-r1/README.md.
 HIDE_FROM_APP = {"h-band-pallof": "与 obliques-B 同一个动作（obliques-B-r2.js 直接复用 h-band-pallof-r2.js，文字/剂量相同）；"
                                   "h-band-pallof 后加（2026-10-18 vs 2026-10-09），先不给 App，待开哥定"}
-META_MEDIA = Path("/workspace/work/meta-media-r1")
 MEDIA_SET = "fitness-20261205"
 HARK50 = Path("/workspace/work/audit-r1-voice/plan-hark50.json")
 POS = {"other": "support", "side-lying": "side_lying", "half-kneeling": "kneeling"}
@@ -278,9 +292,11 @@ def media_lists():
 
 # Text vocabulary -> SDK pack vocabulary for actions entering actions[] here (tools/app-pack/normalize_r2_v1.py maps,
 # user-decided 2026-11-04; upper-back -> scapular and stability -> core as the majority of r2-v44 records do).
-NEW_MUSCLE = {"core": "abs", "glutes": "glute-max", "abductors": "hip-abductors", "upper-back": "scapular", "lower-back": "erectors"}
+NEW_MUSCLE = {"core": "abs", "glutes": "glute-max", "abductors": "hip-abductors", "upper-back": "scapular", "lower-back": "erectors",
+              # fix-r1: the pack taxonomy has no upper-traps; r2-v44 shrugs (h-db-shrug, h-db-overhead-shrug) carry scapular.
+              "traps": "scapular"}
 NEW_CATEGORY = {"stability": "core", "balance": "core", "assessment": "mobility"}
-NEW_POSITION = {"plank": "prone", "side-lying": "side_lying", "half-kneeling": "kneeling"}
+NEW_POSITION = {"plank": "prone", "side-lying": "side_lying", "half-kneeling": "kneeling", "other": "support"}  # other: as POS
 NEW_EQUIPMENT = {"resistance-band": "band", "mini-band": "band", "cable-machine": "cable", "ankle-strap": None, "d-handle": None,
                  "pull-up-bar": "pullup-bar", "gymnastic-rings": "rings", "stability-ball": "swiss-ball", "sliders": "slider",
                  "yoga-block": "block", "yoga-blocks": "block", "foam-block": "block", "stool": "chair"}
@@ -398,6 +414,94 @@ def action_and_drill(row, tax, known, urls):
     return action, drill
 
 
+# ---------- fix-r1 transparent media (render receipts) ----------
+def fix_media():
+    """id -> {group, onR2, objects{kind: {path, bytes, sha256}}} from the four render-machine receipts."""
+    out = {}
+    kind_of = {v: k for k, v in ALPHA.items()}
+
+    def split(name):
+        for suf, kind in kind_of.items():
+            if name.endswith("." + suf):
+                return name[: -len(suf) - 1], kind
+        raise ValueError(f"unknown media file {name}")
+
+    def put(group, aid, kind, size, digest, on_r2):
+        e = out.setdefault(aid, {"group": group, "onR2": on_r2, "objects": {}})
+        require(e["group"] == group, f"{aid}: in receipt groups {e['group']} and {group}")
+        require(kind not in e["objects"], f"{aid}: {kind} twice")
+        require(isinstance(size, int) and size > 0 and re.fullmatch(r"[0-9a-f]{64}", digest), f"{aid}/{kind}: receipt")
+        e["objects"][kind] = {"path": f"media/{aid}/{MEDIA_SET}/{aid}.{ALPHA[kind]}", "bytes": size, "sha256": digest}
+
+    for aid, fs in load(FIX_MEDIA / "g1-receipts.json").items():
+        for suf, r in fs.items():
+            put("g1", aid, kind_of[suf], r["bytes"], r["sha256"], False)
+    for r in load(FIX_MEDIA / "g2-receipts.json")["items"]:
+        aid, kind = split(r["file"])
+        require(aid == r["id"] and r["verified"] is True, f"{r['file']}: g2 receipt not verified")
+        put("g2", aid, kind, r["bytes"], r["sha256"], True)
+        require(r["url"] == MEDIA_BASE + out[aid]["objects"][kind]["path"], f"{r['file']}: g2 url")
+    g3 = load(FIX_MEDIA / "g3-receipts.json")
+    for g, data in (("g3", g3), ("g4", load(FIX_MEDIA / "g4-receipts.json"))):
+        for name, (size, digest) in data["files"].items():
+            aid, kind = split(name)
+            put(g, aid, kind, size, digest, False)
+    for aid, e in out.items():
+        require(set(e["objects"]) == set(ALPHA), f"{aid}: receipt kinds {sorted(e['objects'])}")
+    return out, g3["frames"], load(FIX_MEDIA / "g4-receipts.json").get("reframed", {})
+
+
+def render_queue():
+    """id -> {recipe, frames|None} from tools/audit-r1/fix-r1/render-queue.md (the committed render order)."""
+    rows = re.findall(r"^\| \d+ \| `([^`]+)` \| [^|]* \| `([^`]+)` \| [^|]* \| ([^|]*) \|", RENDER_QUEUE.read_text(), re.M)
+    q = {}
+    for aid, recipe, dur in rows:
+        m = re.search(r"/ (\d+)\s*$", dur.strip())
+        require(aid not in q, f"render queue lists {aid} twice")
+        q[aid] = {"recipe": recipe, "frames": int(m.group(1)) if m else None}
+    return q
+
+
+def spec_timing(specs):
+    raw = subprocess.check_output(["node", str(ROOT / "tools/audit-r1/spec_timing.mjs"), *sorted(set(specs))], cwd=ROOT)
+    return json.loads(raw)
+
+
+def alpha_row(aid, fm, recipe_path, timing, queue_frames):
+    recipe = load(ROOT / recipe_path)
+    t = timing[recipe["spec"]]
+    fps = recipe["output"]["fps"]
+    frames = round(t["duration"] * fps)
+    require(queue_frames is None or queue_frames == frames, f"{aid}: spec frames {frames} != render queue {queue_frames}")
+    still = t["stillAt"] if t["stillAt"] is not None else recipe["camera"].get("at", 0)
+    cover = min(max(round(still * fps), 0), frames - 1)
+    return {"id": aid, "fps": fps, "frames": frames, "coverFrame": cover, "sourceCommit": None, "recipe": recipe_path,
+            "manifest": f"{MEDIA_SET}/{aid}", "waiver": False, "manifestSha256": None, "layerManifestSha256": None,
+            "objects": {k: dict(fm["objects"][k]) for k in ("video", "cover", "thumbnail")}}, recipe
+
+
+def alpha_files(objects, urls):
+    files = {}
+    for kind in ("video", "cover", "thumbnail"):
+        obj = objects[kind]
+        width, height, _ = V41_SPECS[kind]
+        files[kind] = {**obj, "assetName": Path(obj["path"]).name, "downloadUrl": urls + obj["path"], "status": "ready",
+                       "width": width, "height": height,
+                       **({"codec": "h264", "pixelFormat": "yuv420p"} if kind == "video" else {"alpha": True})}
+    return files
+
+
+def alpha_staged(aid, fm, prefix):
+    return [{"id": aid, "kind": k, "path": o["path"], "objectKey": prefix + o["path"], "contentType": CTYPE[k],
+             "bytes": o["bytes"], "sha256": o["sha256"], "source": f"render receipt {fm['group']}",
+             "alreadyOnR2": fm["onR2"], "inCatalog": k != "poster"} for k, o in fm["objects"].items()]
+
+
+def alpha_qa(fm, note=None):
+    return {"metrics": {"status": "render-receipt-only", "receiptGroup": fm["group"], "onR2": fm["onR2"],
+                        "objects": fm["objects"], **({"note": note} if note else {})}}
+
+
 def build(out, source_commit, stamp):
     require(not out.exists() or not any(out.iterdir()), f"Output exists and is not empty: {out}")
     base_raw = (BASE / "catalog.json").read_bytes()
@@ -416,6 +520,12 @@ def build(out, source_commit, stamp):
     md = catalog["mediaDistribution"]
     prefix, base_url = md["objectKeyPrefix"], md["baseUrl"]
     require(len(catalog["actions"]) == 340, "unexpected r2-v44 size")
+    require(base_url == MEDIA_BASE, "media base url")
+    fixm, g3_frames, reframed = fix_media()
+    queue = render_queue()
+    require(set(fixm) <= set(queue), f"receipts outside the render queue: {sorted(set(fixm) - set(queue))}")
+    timing = spec_timing(load(ROOT / queue[i]["recipe"])["spec"] for i in fixm)
+    media_staged = []
 
     # ---- shared clips
     common_res = {(r["key"], r["language"]): r for r in load(COMMON_VOICE / "result.json")}
@@ -462,7 +572,7 @@ def build(out, source_commit, stamp):
         tax[section][code] = entry
         tax_added.append(f"{section}/{code}")
 
-    rolled_back, hidden = [], []
+    rolled_back, hidden, remediated, dose_range_reset = [], [], [], []
     for a in catalog["actions"]:
         aid = a["id"]
         if aid in HIDE_FROM_APP:
@@ -550,16 +660,45 @@ def build(out, source_commit, stamp):
         a["voice"]["files"] = files
         if rep:
             a["voice"]["revision"] = PACK
+        if aid in REMEDIA_V44 and a.get("doseRange"):
+            want = {k for k in text["defaultDose"] if k != "mode"}
+            if set(a["doseRange"]) != want:  # s-9090 reps -> time with the new draft: keep ranges of shared keys
+                a["doseRange"] = {k: a["doseRange"].get(k, [text["defaultDose"][k]] * 2) for k in text["defaultDose"] if k != "mode"}
+                dose_range_reset.append(aid)
+        if aid in REMEDIA_V44:
+            fm = fixm[aid]
+            row, recipe = alpha_row(aid, fm, queue[aid]["recipe"], timing, queue[aid]["frames"])
+            require(row["frames"] == g3_frames.get(aid, row["frames"]), f"{aid}: g3 frames")
+            a["files"] = alpha_files(row["objects"], base_url)
+            rh = a["rhythm"]
+            rh.update(fps=row["fps"], frames=row["frames"], durationSeconds=row["frames"] / row["fps"], coverFrame=row["coverFrame"])
+            if "sourceFrames" in rh:
+                rh.update(sourceFps=row["fps"], sourceFrames=row["frames"])
+            rh["execution"] = {**text["training"], **({"startingSide": text["startingSide"]} if text["unilateral"] else {})}
+            rh["executionSource"] = {"path": str(tpath.relative_to(ROOT)), "actionId": aid, "sha256": rc(raw)["sha256"]}
+            rp = queue[aid]["recipe"]
+            rsha = frc(ROOT / rp)["sha256"]
+            a["source"] = {"branch": FIX_BRANCH, "commit": FIX_COMMIT, "renderCommit": None,
+                           "spec": {"path": recipe["spec"], "sha256": recipe["specSha256Lf"]}, "mediaSet": MEDIA_SET,
+                           "model": f"{recipe['model']['profile']}@{recipe['model']['version']} / v5-toon"}
+            a["recipe"] = {"path": rp, "sha256": rsha, "fingerprint": f"sha256:{rsha}"}
+            a.update(sourceRevision=Path(recipe["spec"]).stem, mediaRevision=MEDIA_SET, revision=f"{aid}-{PACK}",
+                     packRevision=PACK, assetStatus="ready", repairReason=REMEDIA_V44[aid], qa=alpha_qa(fm))
+            catalog["latestOverrides"][aid] = Path(recipe["spec"]).stem
+            media_staged.extend(alpha_staged(aid, fm, prefix))
+            remediated.append(aid)
         d = drills.get(aid)
         if d is not None:
             d["name"] = text["name"]
-            for k in ("purpose", "cues", "defaultDose", "cautions", "level", "unilateral", "muscleGroups", "muscles",
+            for k in ("purpose", "cues", "defaultDose", "doseRange", "cautions", "level", "unilateral", "muscleGroups", "muscles",
                       "equipment", "position", "category", "contraindications", "alternative"):
                 if k in d and k in a:
                     d[k] = a[k]
             d.setdefault("review", {})["status"] = text["reviewStatus"]
 
-    # ---- fitness-meta-r1 loops already on R2 -> actions[]; everything else -> pending-actions.json
+    # ---- actions with fix-r1 transparent media -> actions[]: fitness-meta-r1 59 (g2, already on R2) first,
+    #      then every other v3-text action with a render receipt (g1 Hark 43, g3 h-pistol-box-squat, g4 54 + anti 2).
+    #      Anything left without media stays in pending-actions.json.
     v44_ids = {a["id"] for a in catalog["actions"]}
     meta_added = set(subprocess.check_output(
         ["git", "diff", "--name-only", "--diff-filter=A", V44_MAIN, META_BASE, "--", "catalog/production/v3-text"],
@@ -567,78 +706,70 @@ def build(out, source_commit, stamp):
     meta_added = {Path(p).stem for p in meta_added}
     rendered, unrendered = media_lists()
     require(meta_added == rendered | unrendered and len(meta_added) == 103, "fitness-meta-r1 media lists differ from the 103")
-    recs = {r["id"]: r for r in load(META_MEDIA / "receipts.json")["items"]}
-    stills = {(r["id"], r["kind"]): r for r in load(META_MEDIA / "stills.json")}
-    require(set(recs) == rendered, "media receipts do not cover exactly the rendered fitness-meta-r1 list")
-    attach = sorted(i for i, r in recs.items() if r["head"] == 200)
-    not_200 = {i: r["head"] for i, r in recs.items() if r["head"] != 200}
-    for i in attach:
-        r = recs[i]
-        require(r["verified"] and r["path"] == f"media/{i}/{MEDIA_SET}/{i}.loop.720.mp4" and r["url"] == base_url + r["path"]
-                and r["objectKey"] == prefix + r["path"], f"{i}: media receipt")
-        local = META_MEDIA / "dl" / f"{i}.loop.720.mp4"
-        require(frc(local) == {"bytes": r["bytes"], "sha256": r["sha256"]}, f"{i}: local loop differs from its receipt")
+    g2_ids = {i for i, e in fixm.items() if e["group"] == "g2"}
+    require(g2_ids == rendered, "g2 receipts do not cover exactly the rendered fitness-meta-r1 list")
+    texts = {t.stem for t in (ROOT / "catalog/production/v3-text").glob("*.json")}
+    later = sorted(i for i, e in fixm.items() if e["group"] != "g2" and i not in v44_ids)
+    require(set(later) <= texts, f"receipts without v3-text: {sorted(set(later) - texts)}")
+    require(set(REMEDIA_V44) == {i for i, e in fixm.items() if i in v44_ids}, "receipts for r2-v44 actions differ from REMEDIA_V44")
+    require(set(remediated) == set(REMEDIA_V44), "remediated actions")
+    attach = sorted(g2_ids) + later
     known = v44_ids | set(attach)
-    media_staged, attached_ids = [], []
+    attached_ids, batches = [], {}
     for aid in attach:
-        r = recs[aid]
+        fm = fixm[aid]
         text = load(ROOT / f"catalog/production/v3-text/{aid}.json")
         for code in mapped(text["tags"]["activeMuscles"], NEW_MUSCLE):
             ensure_tax("muscleGroups", code)
         for code in mapped(text["tags"]["equipment"], NEW_EQUIPMENT):
             ensure_tax("equipment", code)
-        recipe = family_flags(aid)
-        require(len(recipe) == 1, f"{aid}: expected one recipe")
-        objects = {"video": {"path": r["path"], "bytes": r["bytes"], "sha256": r["sha256"]}}
-        for kind in ("cover", "thumbnail"):
-            st = stills[(aid, kind)]
-            data = Path(st["file"]).read_bytes()
-            require(rc(data)["sha256"] == st["sha256"], f"{aid}: {kind} still")
-            rel = f"media/{aid}/{PACK}/{aid}.{kind}.webp"
-            objects[kind] = {"path": rel, **rc(data)}
-            media_staged.append({"id": aid, "kind": kind, "path": rel, "objectKey": prefix + rel, "contentType": "image/webp",
-                                 **rc(data), "source": f"frame 0 of {r['path']}", "alreadyOnR2": False, "_data": data})
-        media_staged.append({"id": aid, "kind": "video", "path": r["path"], "objectKey": r["objectKey"], "contentType": "video/mp4",
-                             "bytes": r["bytes"], "sha256": r["sha256"], "source": f"R2 {MEDIA_SET}", "alreadyOnR2": True})
-        fps = int(r["fps"]) if float(r["fps"]).is_integer() else r["fps"]
-        row = {"id": aid, "fps": fps, "frames": r["frames"], "coverFrame": 0, "sourceCommit": None,
-               "recipe": recipe[0]["recipe"], "manifest": f"{MEDIA_SET}/{aid}", "waiver": False,
-               "manifestSha256": None, "layerManifestSha256": None, "objects": objects}
+        flags = family_flags(aid)
+        rp = queue[aid]["recipe"]
+        require(rp in {f["recipe"] for f in flags}, f"{aid}: render-queue recipe {rp} not among {flags}")
+        row, recipe = alpha_row(aid, fm, rp, timing, queue[aid]["frames"])
+        require(row["frames"] == g3_frames.get(aid, row["frames"]), f"{aid}: g3 frames")
+        batch = ("fitness-meta-r1" if aid in meta_added
+                 else "unpublished-earlier-source" if git_json(META_BASE, f"catalog/production/v3-text/{aid}.json") is not None
+                 else "fix-r1-anti")
+        batches[aid] = batch
         app, drill = action_and_drill(row, tax, known, base_url)
-        app["files"]["video"].update(width=r["width"], height=r["height"], codec=r["codec"], pixelFormat=r["pixelFormat"],
-                                     packing="opaque-no-alpha")
-        for kind in ("cover", "thumbnail"):
-            app["files"][kind]["alpha"] = False
-        app["source"].update(branch="release/fitness-meta-r1", commit=META_BASE, renderCommit=None)
-        app["trainingSemantics"]["batchId"] = "fitness-meta-r1"
+        app["files"] = alpha_files(row["objects"], base_url)
+        g2 = fm["group"] == "g2"
+        app["source"].update(branch="release/fitness-meta-r1" if g2 else FIX_BRANCH, commit=META_BASE if g2 else FIX_COMMIT,
+                             renderCommit=None, mediaSet=MEDIA_SET)
+        app["trainingSemantics"]["batchId"] = batch
         guide, glines = compiled_guide(text, common, aid)
         miss = []
         files = voice_files(aid, text, glines, vi, base_url, prefix, staged, miss, sources, keep_phase=False)
         missing_voice.extend(miss)
+        note = f"视窗重取景 {reframed[aid]}" if aid in reframed else None
+        show = aid not in HIDE_FROM_APP
         app.update(
-            revision=f"{aid}-{PACK}", mediaRevision=MEDIA_SET, packRevision=PACK, family=recipe[0]["recipe"].split("/")[2],
-            repairReason=f"fitness-meta-r1 新增：R2 {MEDIA_SET} 已渲循环（不透明 720×720，非 rgb-alpha 打包）；"
-                         f"封面/缩略图取循环第 0 帧（{PACK} 候选新生成，未上传）。",
-            qa={"metrics": {"status": "unverified-no-render-receipt",
-                            "r2": {k: r[k] for k in ("head", "contentLength", "etag", "lastModified", "bytes", "sha256")}}},
-            availableForApp=False, availableForTraining=False, assetStatus="opaque-loop-no-alpha",
-            doseRangeSource="fitness-meta-r1-v3-text-default-dose", voiceGuide=guide,
+            revision=f"{aid}-{PACK}", mediaRevision=MEDIA_SET, packRevision=PACK, family=rp.split("/")[2],
+            repairReason=f"{batch}：渲染机 SDK 标准透明成片（720×1440 上 RGB 下 alpha，30 fps；封面/缩略图/海报 alpha webp），"
+                         f"回执 {fm['group']}（{'已在 R2' if fm['onR2'] else '待上传 R2'}）。" + (f"{note}。" if note else ""),
+            qa=alpha_qa(fm, note), availableForApp=show, availableForTraining=show, assetStatus="ready",
+            doseRangeSource=f"{batch}-v3-text-default-dose", voiceGuide=guide,
             voice={"status": "ready" if not miss else "partial", "revision": PACK, "files": files},
         )
-        app["recipe"]["family"] = recipe[0]["family"]
-        drill["tags"] = ["fitness-meta-r1"]
+        app["recipe"]["family"] = next(f["family"] for f in flags if f["recipe"] == rp)
+        drill["tags"] = [batch]
         catalog["actions"].append(app)
         semantic["drills"].append(drill)
         catalog["latestOverrides"][aid] = app["revision"]
+        media_staged.extend(alpha_staged(aid, fm, prefix))
         attached_ids.append(aid)
     if attached_ids:
         tsum = catalog["trainingSemantics"]
         for key, count in (("updatedActionIds", "updatedActionCount"), ("definitionCompleteIds", "definitionCompleteCount")):
             tsum[key].extend(i for i in attached_ids if i not in tsum[key])
             tsum[count] = len(tsum[key])
-        catalog["sourceRuns"].append({"batch": "fitness-meta-r1", "commit": META_BASE, "selectedActions": len(attached_ids),
-                                      "mediaSet": MEDIA_SET})
+        for batch in sorted(set(batches.values())):
+            ids = [i for i in attached_ids if batches[i] == batch]
+            catalog["sourceRuns"].append({"batch": batch, "commit": META_BASE if batch == "fitness-meta-r1" else FIX_COMMIT,
+                                          "selectedActions": len(ids), "mediaSet": MEDIA_SET})
         catalog.update(readyCount=len(catalog["actions"]), totalCount=len(catalog["actions"]))
+
     in_actions = {a["id"] for a in catalog["actions"]}
     pending = []
     pend_missing_voice = []
@@ -654,8 +785,7 @@ def build(out, source_commit, stamp):
         pend_missing_voice.extend(miss)
         flags = family_flags(aid)
         group = "fitness-meta-r1" if aid in meta_added else "unpublished-earlier-source"
-        media = (f"rendered-but-R2-loop-HEAD-{not_200[aid]}" if aid in not_200
-                 else "render-pending" if aid in unrendered else "never-rendered-for-app-pack")
+        media = ("render-pending" if aid in unrendered else "never-rendered-for-app-pack")
         tagp = ROOT / f"catalog/ai-tags/actions/{aid}.json"
         pending.append({
             "id": aid, "group": group, "mediaStatus": media, "files": {}, "availableForApp": False,
@@ -680,11 +810,15 @@ def build(out, source_commit, stamp):
     n, b, paths = vtot(catalog)
     mobjs = [x["files"][k] for x in catalog["actions"] for k in ("video", "cover", "thumbnail")]
     require(len({o["path"] for o in mobjs}) == len(mobjs), "media paths not unique")
+    require(not any(".loop.720." in o["path"] or "/r2-v45/" in o["path"] for o in mobjs),
+            "catalog still references a fitness-meta-r1 opaque loop or an r2-v45 still")
+    require({o["path"] for o in mobjs} - {o["path"] for x in json.loads(base_raw)["actions"] for o in x["files"].values()}
+            == {m["path"] for m in media_staged if m["inCatalog"]}, "new catalog media differ from the receipts")
     md.update(version=f"posehub-app-pack-{PACK}", voiceFiles=n, voiceBytes=b,
               mediaFiles=len(mobjs), mediaBytes=sum(o["bytes"] for o in mobjs),
-              note=f"{PACK} 候选（全库审核 r1）：r2-v44 的 340 项按审核后文本刷新文案、voiceGuide 与改动句语音（s-9090 退回 r2-v44）；"
-                   f"新增共用词 4 个；fitness-meta-r1 已在 R2 的 {len(attached_ids)} 条循环成片并入 actions（releaseEligible false，"
-                   f"不透明 720×720、封面/缩略图为第 0 帧）；其余新动作缺成片，见 pending-actions.json。")
+              note=f"{PACK} 候选（全库审核 r1 + fix-r1）：r2-v44 的 340 项按审核后文本刷新文案、voiceGuide 与改动句语音；"
+                   f"s-9090、h-short-side-plank 换 fix-r1 新成片；新增共用词 4 个；新增 {len(attached_ids)} 条动作，"
+                   f"全部为 SDK 标准透明成片（{MEDIA_SET}，releaseEligible false）；缺成片 {len(pending)} 条见 pending-actions.json。")
     catalog.update(pack=PACK, id=f"app-pack-{PACK}", previousPack=PREV, sourceCommit=source_commit)
     semantic["generatedAt"] = stamp
     semantic["source"].update(pack=PACK, previousPack=PREV, commit=source_commit)
@@ -744,13 +878,20 @@ def build(out, source_commit, stamp):
         "rolledBackToR2v44": {i: ROLLBACK_V44[i] for i in rolled_back},
         "hiddenFromApp": {i: HIDE_FROM_APP[i] for i in hidden},
         "mediaAttached": attached_ids, "mediaAttachedCount": len(attached_ids),
-        "mediaNot200": not_200, "pendingNoMedia": sorted(p["id"] for p in pending),
+        "mediaAttachedByBatch": {b: sorted(i for i in attached_ids if batches[i] == b) for b in sorted(set(batches.values()))},
+        "mediaReplacedV44": remediated, "doseRangeReset": dose_range_reset, "reframed": reframed,
+        "doseRangeKeysDifferFromDefaultDose": sorted(x["id"] for x in catalog["actions"] if x.get("doseRange") and
+                                                    set(x["doseRange"]) != {k for k in x["defaultDose"] if k != "mode"}),
+        "pendingNoMedia": sorted(p["id"] for p in pending),
         "mediaFiles": md["mediaFiles"], "mediaBytes": md["mediaBytes"],
-        "stagedMediaObjects": sum(1 for m in media_staged if not m["alreadyOnR2"]),
-        "stagedMediaBytes": sum(m["bytes"] for m in media_staged if not m["alreadyOnR2"]),
+        "mediaUploadPendingObjects": sum(1 for m in media_staged if not m["alreadyOnR2"]),
+        "mediaUploadPendingBytes": sum(m["bytes"] for m in media_staged if not m["alreadyOnR2"]),
+        "mediaAlreadyOnR2Objects": sum(1 for m in media_staged if m["alreadyOnR2"]),
     }
-    media_receipts = {"mediaSet": MEDIA_SET, "checkedAt": load(META_MEDIA / "receipts.json")["checkedAt"],
-                      "r2": [recs[i] for i in sorted(recs)], "objects": [{k: v for k, v in m.items() if k != "_data"} for m in media_staged]}
+    media_receipts = {"mediaSet": MEDIA_SET, "receipts": {g: str(FIX_MEDIA / f"{g}-receipts.json") for g in ("g1", "g2", "g3", "g4")},
+                      "g2CheckedAt": load(FIX_MEDIA / "g2-receipts.json")["checkedAt"], "reframed": reframed,
+                      "byId": {i: fixm[i] for i in sorted(set(attached_ids) | set(remediated))},
+                      "objects": media_staged}
     payloads = {"catalog.json": cat_body, "catalog/catalog.json": sem_body, "pending-actions.json": pend_body,
                 "voice-manifest.json": dump(manifest), "voice-receipts.json": dump(receipts),
                 "report.json": dump(report), "pending-missing-voice.json": dump(pend_missing_voice),
@@ -761,13 +902,7 @@ def build(out, source_commit, stamp):
         t.parent.mkdir(parents=True, exist_ok=True)
         t.write_bytes(s["_data"])
         require(frc(t) == {"bytes": s["bytes"], "sha256": s["sha256"]}, f"staged {s['path']}")
-    for m in media_staged:
-        if m["alreadyOnR2"]:
-            continue
-        t = out / m["path"]
-        t.parent.mkdir(parents=True, exist_ok=True)
-        t.write_bytes(m["_data"])
-        require(frc(t) == {"bytes": m["bytes"], "sha256": m["sha256"]}, f"staged {m['path']}")
+    # media files live on the render machine (g1/g3/g4) or on R2 (g2); the pack only carries their receipts.
     for name, data in payloads.items():
         t = out / name
         t.parent.mkdir(parents=True, exist_ok=True)
@@ -778,7 +913,8 @@ def build(out, source_commit, stamp):
         t.write_bytes(dump(ptr))
     plan = [{k: s[k] for k in ("path", "objectKey", "kind", "contentType", "bytes", "sha256", "inCatalog")} for s in staged]
     plan += [{"path": m["path"], "objectKey": m["objectKey"], "kind": "media", "contentType": m["contentType"],
-              "bytes": m["bytes"], "sha256": m["sha256"], "inCatalog": True, "alreadyOnR2": m["alreadyOnR2"]} for m in media_staged]
+              "bytes": m["bytes"], "sha256": m["sha256"], "inCatalog": m["inCatalog"], "alreadyOnR2": m["alreadyOnR2"],
+              "localFile": False, "source": m["source"]} for m in media_staged]
     plan += [{"path": p, "objectKey": f"pack/{PACK}/{p}", "kind": "catalog", "contentType": "application/json",
               "inCatalog": True, **rc(payloads[p])} for p in ("catalog/catalog.json", "report.json", "voice-receipts.json", "media-receipts.json", "catalog.json")]
     (out / "plan.json").write_bytes(dump(plan))
@@ -787,7 +923,8 @@ def build(out, source_commit, stamp):
     print("textChanged", len(text_changed), "byAudit", len(audit_changed), "guideRebuilt", len(guide_rebuilt),
           "voiceReplacedActions", len(voice_replaced), "missingVoiceInCatalog", len(missing_voice),
           "pendingMissingVoice", len(pend_missing_voice), "taxAdded", tax_added,
-          "mediaAttached", len(attached_ids), "mediaNot200", not_200, "rolledBack", rolled_back)
+          "mediaAttached", len(attached_ids), "remediated", remediated, "pending", len(pending),
+          "mediaUploadPending", report["mediaUploadPendingObjects"], report["mediaUploadPendingBytes"])
 
 
 def main():

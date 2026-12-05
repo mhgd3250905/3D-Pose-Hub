@@ -1,5 +1,49 @@
 # 全库审核 r1 · 发布候选（r2-v45 候选，未发布）
 
+## 第 3 版候选（fix-r1 收尾，2026-12-05 晚，mhgd 指令）——当前有效
+
+只在沙盒做：**没有**上传 R2、没有切指针、没有合 main、没有发飞书。包名仍占位 `r2-v45`。
+
+- 分支：`release/fitness-r1-audit` 合入 `qua/fix-r1 @d0a19015`（merge `ce1f9359`，0 冲突；含 anti/fix-r1 的 h-sphinx、h-frog-rock）。
+- 媒体：凡有渲染回执的动作一律用 SDK 标准透明四件套，路径 `media/<id>/fitness-20261205/<id>.{rgb-alpha.mp4, cover.alpha.webp, thumbnail.alpha.webp, poster.alpha.webp}`（R2 key 前缀 `pack/r2-v1/`）。catalog `files` 只登记 video/cover/thumbnail（SDK 只认这三类，同 r2-v44），poster 只进上传计划。字节/SHA 取回执：`/workspace/work/fix-r1-media/g1-receipts.json`（Hark 43）、`g2-receipts.json`（meta-r1 59，已在 R2）、`g3-receipts.json`（s-9090、h-short-side-plank、h-pistol-box-squat）、`g4-receipts.json`（54 + h-sphinx、h-frog-rock）。
+- meta-r1 59 条：不透明 `loop.720.mp4` 与沙盒第 0 帧封面/缩略图全部撤掉，换 g2 透明四件，`availableForApp/Training` 改回 true。
+- 新并入 100 条（Hark 43 + h-pistol-box-squat + 54 + anti 2）：从 pending 挪进 `actions[]`，有媒体即 `availableForApp/Training: true`；`reviewed/releaseEligible` 仍 false。配方取 `tools/audit-r1/fix-r1/render-queue.md`，帧数用 spec 时间轴（`tools/audit-r1/spec_timing.mjs`，与清单帧数、g3 回执帧数逐条核对一致）。
+- s-9090：解除 `ROLLBACK_V44`，启用新稿「90/90 坐姿拉胯」（静态计时，audit-r1 那 10 句语音）+ r7 新成片（g3）；`doseRange` 随剂量 reps→time 改为 `{sets:[1,2], seconds:[30,30], restSeconds:[0,60]}`；原 phase.*、g.rem.* 语音不再引用。
+- h-short-side-plank：换 hl1 新成片（g3），文本/语音同上一版。
+- h-band-pallof：`HIDE_FROM_APP`，`availableForApp/Training=false`（媒体不动）。
+- 词表补映射（我定的）：文本 `traps` → 包词 `scapular`（包内没有 upper-traps，r2-v44 的 h-db-shrug/h-db-overhead-shrug 同样落 scapular；影响 t-prone-y-raise、t-standing-levator-stretch、t-standing-neck-extensor-stretch、t-standing-shrug-release）；`position: other` → `support`（t-crab-reach，同 r2-v44 的 POS 规则）。
+- `coverFrame`（新 100 条 + 2 条换片）：回执没给封面帧，按 spec `stillAt`（无则配方 camera.at）×30 填，未与渲染机核对。
+- t-roll-hamstrings、t-roll-quads 视窗重取景（1080→1260 / 1080→1392）记在各自 `qa.metrics.note`。
+
+重跑：
+```sh
+python3 tools/audit-r1/build_rc.py --out /workspace/work/pack-r1-audit-rc --source-commit ce1f9359 --published-at 2026-12-05T16:00:00+08:00
+python3 tools/audit-r1/check_rc.py --pack /workspace/work/pack-r1-audit-rc
+(cd /workspace/work/pack-r1-audit-rc && find . -type f ! -name SHA256SUMS | LC_ALL=C sort | xargs sha256sum > SHA256SUMS)
+# SDK 预检（SDK main 5685891，packages/ugk_trainer_runtime 下，NO_PROXY=127.0.0.1,localhost）：
+#   cp tools/app-pack/r45_preflight_test.dart <sdk>/packages/ugk_trainer_runtime/test/_r45/
+#   R45_BASE_DIR=<repo>/release/app-pack-r2-v44 R45_PACK_DIR=/workspace/work/pack-r1-audit-rc R45_CHANNEL=dev|beta|stable flutter test --no-pub test/_r45/r45_preflight_test.dart
+```
+
+| 项 | 数 |
+|---|---|
+| catalog.json actions | **499** = r2-v44 340 + meta-r1 103 + 早期未出包 54 + anti 2；pending **0**；缺媒体 **0** |
+| availableForApp false | h-band-pallof（breaking-airflare 另有 availableForTraining false，同 r2-v44） |
+| 换媒体的 r2-v44 条目 | s-9090、h-short-side-plank |
+| 文本改了 / voiceGuide 重建 / 换语音（r2-v44 原有条目） | 273 / 67 / 62（比上一版各 +1：s-9090） |
+| 语音 | catalog 6,000 句 90,849,063 字节，0 缺句；本次新对象 1,575 句 30,685,287 字节（全部被 catalog 引用） |
+| 媒体 | catalog 1,497 个 132,769,252 字节；需新上传 **408** 件 **39,771,771** 字节（= g1 18,105,842 + g3 630,788 + g4 21,035,141），清单 `/workspace/work/fix-r1-media/upload-pending.txt`；g2 236 件 23,655,287 字节已在 R2 |
+| 上传计划 plan.json | 2,224 项：语音 1,575 + 媒体 644（408 待传 + 236 已在 R2）+ JSON 5 |
+
+候选包 `/workspace/work/pack-r1-audit-rc/`（上一版移到 `/workspace/work/pack-r1-audit-rc.prev-470f9787/`）：**1,588 个文件、47,449,234 字节**；`SHA256SUMS` 列其余 1,587 个文件，其 SHA-256 **`6dd546eba52c93db38316dd56e1f68fed4eb8126735e7448142980caab9ec407`**。catalog.json 10,471,996 字节 `7e6351ca47b6fa585347fe2904cee7572bd4fae1ae3e2726f0b77defd5b7bf7c`；语义目录 666,747 字节 `17abf71c2691fd64f6c312357ff2ef7cd3488bdb738b0aa4f898b5b4d09839f2`（498 drill）。
+
+校验（本版）：text.py 448 条 0 失败 0 警告、`--tempo` 0；validate.py --strict 499/499 OK（0 WARN）；check_rc.py 499 项 0 错 0 警告；test_catalog_pointer 7/7；**SDK Dart 预检**（SDK main 5685891 / sdk 1.0.3，本沙盒 Flutter）dev/beta/stable 三通道都从 r2-v44 更新到 r2-v45，catalog/语义 SHA 一致，499 项解析、toAiCatalog 0 problem、498 个 voiceGuide 解析、4,026 个可念句全部能在 CatalogVoiceIndex 找到。
+**本地验不了的**：102 条待传媒体文件不在沙盒，只按回执核字节/SHA（check_rc 独立重读四份回执）；尺寸/alpha/帧数没法对真文件解码，按渲染机回执说明（720×1440 上 RGB 下 alpha、30 fps）和 spec 帧数登记；g2 抽 1 条实测 720×1440 h264 300 帧、封面 640²/缩略图 192² RGBA，回执当日已逐文件回读 SHA。真机/App 播放没测。
+
+---
+
+以下为第 2 版候选记录（数字已被上面取代，留作历史）。
+
 分支 `release/fitness-r1-audit`：从 `release/fitness-meta-r1 @c035e7b5` 开，合入 `qua/audit-r1 @bd1a99d5`（快进，0 冲突）。audit 只改了 `catalog/production/v3-text` 和 `catalog/ai-tags/actions`，**family.json / recipes 一个没动**，meta-r1 新增 103 条的 `reviewed:false`、`releaseEligible:false` 原样保留。
 
 **第 2 版候选（2026-12-05，按 mhgd 新口径）**：① meta-r1 已渲 59 条循环成片（R2 `pack/r2-v1/media/<id>/fitness-20261205/<id>.loop.720.mp4`）逐条 HEAD + GET 取回执，59/59 返回 200，全部接进候选包，从 pending 挪进 `actions[]`（releaseEligible 仍 false）；② Hark 线 meta-r1 50 条新条目语音 398 句按当前文本生成，398/398 审计通过；③ s-9090 本次退回 r2-v44（文本+语音），新稿留下批；④ voiceGuide `none` 打包写 `first-2-reps`、h-short-side-plank 留下批、包名 r2-v45 不变；⑤ 重新出包并全部校验 0 错。
