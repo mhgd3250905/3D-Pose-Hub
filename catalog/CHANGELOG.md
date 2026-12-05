@@ -1,5 +1,11 @@
 # 动作目录 CHANGELOG
 
+## 发布分支（未上线）
+
+### release/fitness-meta-r1 · 2026-12-05
+
+- 新增 103 条健身训练动作元数据（31 个 family），剔除 9 条 toprock/uprock 与 t-quadruped-fingertip-palm-lift；通用语音补 p.di/p.set/u.sets/p.last_set。未上传、未切指针。详见 [tools/fitness-meta-r1/RELEASE.md](../tools/fitness-meta-r1/RELEASE.md)。
+
 ## App 公开 pack
 
 ### r2-v42 · 2026-12-03

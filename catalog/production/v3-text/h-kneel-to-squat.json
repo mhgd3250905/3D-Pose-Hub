@@ -38,6 +38,14 @@
     "zh": "跪回也一只脚一只脚来，膝盖轻轻放到垫子上。",
     "en": "Go back to kneeling one foot at a time, setting each knee down softly."
    }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "两只脚轮流先迈：这次左脚先，下次就右脚先。",
+    "en": "Alternate your lead foot: left first this rep, right first the next."
+   }
   }
  ],
  "commonErrors": [
@@ -127,7 +135,8 @@
    "flags": [
     "动画每次都是右脚先迈；真实练法常每次换脚领先，文案未写死方向，App 是否需要换脚提示请开哥定"
    ]
-  }
+  },
+  "-1": "release/fitness-meta-r1（Hark）：按开哥默认口径「跪立到深蹲每次提醒换脚」，加 cue4（两脚轮流先迈），第 2、5 次的两句提醒都写上换脚（STYLE 限每组 2 句自写提醒，未逐次加）"
  },
  "voiceGuide": {
   "format": "pose-hub-voice-guide@1",
@@ -148,9 +157,10 @@
    {
     "afterRep": 2,
     "role": "form",
-    "zh": "膝盖轻轻放到垫子上，别砸",
-    "en": "Set your knees down softly, no dropping",
+    "zh": "两只脚轮流先迈，膝盖轻轻放到垫子上",
+    "en": "Lead with alternate feet each rep; set your knees down softly",
     "from": [
+     "cue4",
      "cue3",
      "commonErrors[1]"
     ]
@@ -158,9 +168,10 @@
    {
     "afterRep": 5,
     "role": "halfway",
-    "zh": "蹲着时两只脚后跟都踩地",
-    "en": "Both heels flat in the squat",
+    "zh": "这次换另一只脚先迈，两边脚跟都踩地",
+    "en": "Lead with the other foot this time; both heels down",
     "from": [
+     "cue4",
      "cue2",
      "commonErrors[2]"
     ]
