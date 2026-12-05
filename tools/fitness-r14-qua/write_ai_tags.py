@@ -104,6 +104,25 @@ T['h-high-knees'] = dict(
     confidence='high',
     diffReason='原地跑、膝到髋高需要一点心肺和协调，入门者能做但难持续，定 2')
 
+T['h-db-renegade-row'] = dict(
+    scenes=['gym'], space='mat', floorRequired=True, impact='low', sweat='moderate',
+    requiredEquipment=['dumbbell', 'mat'], optionalEquipment=[], substitutes=[],
+    trainingType=['strength', 'stability-control'], movementPattern=['pull-horizontal', 'anti-rotation'],
+    contraction=['dynamic', 'isometric'], plane=['sagittal', 'transverse'], bodyRegion=['upper', 'core'],
+    primaryMuscles=['lats', 'scapular'], secondaryMuscles=['biceps', 'deltoids', 'abs'], stabilizers=['obliques', 'chest', 'triceps', 'glute-max'],
+    joints=[{'joint': 'shoulder', 'actions': ['extension']}, {'joint': 'elbow', 'actions': ['flexion', 'extension']},
+            {'joint': 'scapulothoracic', 'actions': ['retraction', 'protraction']}, {'joint': 'wrist', 'actions': ['isometric-hold']},
+            {'joint': 'lumbar-spine', 'actions': ['isometric-hold']}],
+    intensity='moderate', prerequisites=['wrist-loading', 'plank-30s'], laterality='alternating',
+    jointStress=js(shoulder='low', wrist='moderate', lumbar='low'),
+    populationNotes=[], sessionRole=['main'], goals=['strength', 'hypertrophy'],
+    alternatives=['h-db-row'], regressions=['h-db-row', 'h-plank-alternating-arm-reach'], progressions=[],
+    aiSummary={'zh': '双手撑哑铃做高位平板，左右轮流把哑铃划到肋旁再放回，髋不转，同时练背和核心抗旋。',
+               'en': 'High plank on two dumbbells, rowing one to the ribs at a time without letting the hips twist; back plus anti-rotation core.'},
+    confidence='high',
+    diffReason='俯撑单手支撑加划船、髋不能转，需要平板基础和手腕承重，入门者多做不满（退阶跪姿版），定 3',
+    notes=[{'field': 'scenes', 'existing': None, 'chosen': ['gym'], 'reason': '要撑在两只六角哑铃上，家用替代物（水瓶、背包）撑不住体重，没有可写的 substitutes；validate 规则下只留 gym（家里有六角哑铃也能做）'}])
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

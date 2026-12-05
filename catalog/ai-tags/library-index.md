@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 505 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 165 个设计候选。
+本表按稳定 ID 收录 506 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 166 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（287）
+## 力量（288）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -93,6 +93,7 @@
 | [单臂哑铃过头臂屈伸](actions/h-db-overhead-triceps-extension.json)<br>One-Arm Overhead Triceps Extension | [双语说明](../production/v3-text/h-db-overhead-triceps-extension.json) | r2-v44 已收录 | 上肢 | 哑铃 | 居家、健身房 | 单臂过头哑铃臂屈伸，拉长位练三头肌。 |
 | [站姿哑铃推举](actions/h-db-press.json)<br>Standing Dumbbell Shoulder Press | [双语说明](../production/v3-text/h-db-press.json) | r2-v44 已收录 | 上肢 | 哑铃 | 居家、健身房 | 站姿哑铃推举，练肩和上推力量的主力动作。 |
 | [哑铃罗马尼亚硬拉](actions/h-db-rdl.json)<br>Dumbbell Romanian Deadlift | [双语说明](../production/v3-text/h-db-rdl.json) | r2-v44 已收录 | 下肢 | 哑铃 | 居家、健身房 | 哑铃罗马尼亚硬拉，练大腿后侧和学会髋铰链的主力动作。 |
+| [哑铃俯撑划船](actions/h-db-renegade-row.json)<br>Dumbbell Renegade Row | [双语说明](../production/v3-text/h-db-renegade-row.json) | 设计候选 | 上肢、核心 | 哑铃、瑜伽垫 | 健身房 | 双手撑哑铃做高位平板，左右轮流把哑铃划到肋旁再放回，髋不转，同时练背和核心抗旋。 |
 | [站姿哑铃反握弯举](actions/h-db-reverse-curl.json)<br>Standing Dumbbell Reverse Curl | [双语说明](../production/v3-text/h-db-reverse-curl.json) | r2-v44 已收录 | 上肢 | 哑铃 | 居家、健身房、酒店 | 反握弯举练前臂伸肌和握力，平衡前臂。 |
 | [哑铃俯身飞鸟](actions/h-db-reverse-fly.json)<br>Bent-Over Dumbbell Reverse Fly | [双语说明](../production/v3-text/h-db-reverse-fly.json) | r2-v44 已收录 | 上肢 | 哑铃 | 居家、健身房 | 双手握轻哑铃，俯身把两臂向两边打开，练肩后面和上背。 |
 | [哑铃后撤步弓步蹲](actions/h-db-reverse-lunge.json)<br>Dumbbell Reverse Lunge | [双语说明](../production/v3-text/h-db-reverse-lunge.json) | 设计候选 | 下肢 | 哑铃 | 居家、健身房 | 双手拎哑铃左右轮流后撤步弓步蹲，练大腿和屁股。 |

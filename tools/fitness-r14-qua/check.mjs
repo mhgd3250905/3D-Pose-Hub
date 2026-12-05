@@ -203,6 +203,7 @@ try{
         const w=widths(P(B[s+'UpperArm']),P(B[s+'Forearm']),P(B[s+'Hand']),pts);const r=w.map((z,i)=>z&&x.ref[i]?z/x.ref[i]:null).filter(z=>z!==null);
         out[s]={minRatio:+Math.min(...r).toFixed(3),minWmm:+(Math.min(...w.filter(Boolean))*1000).toFixed(1)};}return out;};
     }
+    // fitness-r14 qua batch 3 (2026-12-06): + floorMm = lowest world y of the hex plate corners (props.js plate: radius `plate`, 6 segments, width 0.2 L at +-0.37 L).
     // fitness-b4-hark (2026-12-04): spec dumbbell held by a v5.grip hand (grip1 set-up). drill-anim/page/props.js dumbbell: handle
     // cylinder r 16 mm, length 0.55 L along local X; two hexagonal plates (radius = plate, apothem used as the inner radius) centred at
     // +-0.37 L, width 0.2 L. Per sample, in mm: plateHand = lowest signed distance of the gripping hand's skin to the plates (< 0 = in);
@@ -225,7 +226,8 @@ try{
       const axisDeg=Math.acos(Math.min(1,Math.abs(al.z)))*180/Math.PI,mid=b0.clone().add(b1).multiplyScalar(0.5);
       // distance of the channel centre (cx, cy, z) from the handle axis line, in the hand bone frame (bone scale ~1)
       const c=new T.Vector3(cx,cy,mid.z),dv=c.clone().sub(b0);const centreMm=dv.sub(al.clone().multiplyScalar(dv.dot(al))).length()*1000;
-      return {plateHandMm:+(plateHand*1000).toFixed(1),handlePenMm:+(handlePen*1000).toFixed(1),contact,bodyClearMm:+(bodyClear*1000).toFixed(1),bodyAt,
+      let floorY=1e9;for(const e of [-1,1])for(const h of [-1,1])for(let k=0;k<6;k++){const th=k*Math.PI/3,q=new T.Vector3(e*0.37*Ld+h*0.1*Ld,pr*Math.sin(th),pr*Math.cos(th)).applyMatrix4(o.matrixWorld);if(q.y<floorY)floorY=q.y;}
+      return {floorMm:+(floorY*1000).toFixed(1),plateHandMm:+(plateHand*1000).toFixed(1),handlePenMm:+(handlePen*1000).toFixed(1),contact,bodyClearMm:+(bodyClear*1000).toFixed(1),bodyAt,
         axisDeg:+axisDeg.toFixed(2),centreMm:+centreMm.toFixed(1),axisW:axisW.toArray().map(x=>+x.toFixed(4)),centreW:o.getWorldPosition(new T.Vector3()).toArray().map(x=>+x.toFixed(4))};};
     // fitness-b4-hark (2026-12-04): surface penetration of region A into region B by skinned normals: for each A vertex (past the
     // optional A@cut fraction along A's bone), the nearest B vertex q and its skinned normal n_q (linear blend of the bone rotations on

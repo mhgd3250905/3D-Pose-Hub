@@ -193,6 +193,36 @@ T['h-high-knees'] = dict(
     flags=['与 h-march-in-place（原地踏步摆臂）近似：本条是跑动节奏、膝抬到髋高、换脚有短暂腾空，按 mhgd 定保留',
            ])
 
+T['h-db-renegade-row'] = dict(
+    name=zhen('哑铃俯撑划船', 'Dumbbell Renegade Row'),
+    purpose=zhen('撑在两只哑铃上，一边一下把哑铃拉到肋骨旁，同时练背和肚子，身子还要稳住不转', 'Hold a high plank on two dumbbells and row one up to your ribs at a time, working your back and abs while you keep your hips from twisting.'),
+    cues=[c(1, '手肘贴着身体往后拉，屁股不转不塌', 'Drive your elbow back along your side, hips square and level', True),
+          c(2, '双手握住立在垫上的哑铃，撑在肩膀正下方；双脚比胯稍宽，从头到脚跟一条直线。', 'Grip two dumbbells standing on the mat, right under your shoulders; feet a little wider than your hips, body straight from head to heels.'),
+          c(3, '把哑铃拉到肋骨旁停一下，再放回原地换另一侧；两边各拉一次算 1 次。', 'Pause with the dumbbell by your ribs, set it back in the same spot and switch sides. One row on each side counts as 1.')],
+    errors=[zhen('拉起哑铃时身子跟着转，屁股翘起来或往一边歪', 'Twisting your torso, lifting or tipping your hips as you row.'),
+            zhen('腰往下塌，撑着的那只手肘弯了', 'Letting your lower back sag or bending your support elbow.')],
+    cautions=[zhen('做不满或身子总在转，就改成跪姿版，膝盖着垫再拉', 'Can’t keep it square? Drop to your knees and row from there.'),
+              zhen('用六角哑铃，放稳在垫上；手腕不舒服就停下', 'Use hex dumbbells that sit flat on the mat, and stop if your wrists hurt.')],
+    tags={'category': 'strength', 'activeMuscles': ['lats', 'upper-back'], 'synergistMuscles': ['abs', 'biceps', 'deltoids'], 'equipment': ['dumbbell', 'mat'], 'position': 'plank', 'difficulty': 3},
+    unilateral=True, startingSide='right',
+    dose={'mode': 'reps', 'sets': 3, 'reps': 8, 'restSeconds': 60},
+    phases={'start': zhen('撑稳拉起', 'Brace, row'), 'peak': zhen('拉到肋旁', 'Dumbbell to ribs'), 'end': zhen('放回换边', 'Set down, switch')},
+    training={'kind': 'rep_alternate', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 1.0}, {'id': 'hold', 'seconds': 0.5}, {'id': 'back', 'seconds': 1.5}],
+              'perSide': 'alternate', 'repUnit': 'left+right', 'source': 'real-tempo r3'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 6.0, 'repUnit': 'left+right', 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 2, 'role': 'form', 'zh': '拉的时候屁股别转，两边胯一样高', 'en': 'No twisting, keep your hips level', 'from': ['cue1', 'commonErrors[0]']},
+                         {'afterRep': 5, 'role': 'halfway', 'zh': '撑着的胳膊伸直，腰别往下塌', 'en': 'Support arm straight, don’t let your back sag', 'from': ['commonErrors[1]']},
+                         {'afterRep': 7, 'key': 'p.last_rep'}],
+           'before': ['p.right_first'],
+           'afterSet': {'moreSets': ['p.rest', 'sec.60'], 'allDone': ['p.nice']}},
+    changes=['fitness-r14 第三批（qua，2026-12-06）新动作，mhgd 04:34 派单：双手撑哑铃高位平板，一侧划船到肋旁，髋不转、不塌腰，放回换另一侧',
+             '轮流计次：两边各拉一次算 1 次，每侧 8 次 × 3 组，休 60 秒；一侧一下 3.0 s（上拉 1.0 / 顶端 0.5 / 下放 1.5）；难度 3，cautions 退阶跪姿版',
+             '演示右侧先拉（startingSide right），每侧 3 s、左右各一次 6 s；哑铃六角片平面着垫、握把沿身体方向'],
+    flags=['与 h-db-plank-drag（俯撑拖哑铃：哑铃在地上从身下拖到另一侧，不离地）区分：本条把哑铃垂直拉离地面到肋旁再放回原位',
+           '与 h-plank-shoulder-tap（直臂平板交替摸肩：徒手、手摸另一侧肩膀）区分：本条持哑铃、手肘向后划船，练背为主'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:

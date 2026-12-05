@@ -41,8 +41,8 @@ def metrics(s):
     if s.get('fm') and s['fm'].get('wall'): m['wall'] = s['fm']['wall']
     m['floor'] = {k: v for k, v in s['minY'].items() if v < 40}
     if s.get('pen'): m['pen'] = {k: v['mm'] for k, v in s['pen'].items()}
-    if s.get('db'): m['db'] = {k: s['db'][k] for k in ('plateHandMm', 'handlePenMm', 'contact', 'bodyClearMm', 'axisDeg', 'centreMm')}
-    if s.get('db2'): m['db2'] = {k: s['db2'][k] for k in ('plateHandMm', 'handlePenMm', 'contact', 'bodyClearMm', 'axisDeg', 'centreMm')}
+    if s.get('db'): m['db'] = {k: s['db'].get(k) for k in ('floorMm', 'plateHandMm', 'handlePenMm', 'contact', 'bodyClearMm', 'axisDeg', 'centreMm')}
+    if s.get('db2'): m['db2'] = {k: s['db2'].get(k) for k in ('floorMm', 'plateHandMm', 'handlePenMm', 'contact', 'bodyClearMm', 'axisDeg', 'centreMm')}
     m['elbowTwistL'] = s['arm']['left']['elbowTwistDeg']; m['elbowTwistR'] = s['arm']['right']['elbowTwistDeg']
     if plan.get('headLow'): m['headLow'] = s['minY'].get('head')
     return m

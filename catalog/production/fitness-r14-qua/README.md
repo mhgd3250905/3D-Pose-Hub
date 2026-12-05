@@ -1,8 +1,10 @@
-# 健身动作库 r14 第一、二批 · qua 线（分支 `qua/fitness-r14`）
+# 健身动作库 r14 第一、二、三批 · qua 线（分支 `qua/fitness-r14`）
 
 基线 `origin/qua/user-fix-r1` `f6e6ace6`（audit-r1 rc v6 冻结）。mhgd 2026-12-06 派单（开哥 02:07 交办），qua 4 条，按顺序一条做全：站姿三角式拉伸、靠墙倒立屈臂下放、双哑铃俯身划船（重试）、哑铃深蹲推举（重试，各 3 轮不过即跳）。
 
 第二批（mhgd 03:37 派单，同分支）：抱膝跳、后踢腿跑、原地高抬腿跑（各 3 轮不过即跳）。 跳跃/跑动动作的脚钉按腾空相位处理：`tools/fitness-r14-qua/jumpcheck.py` 只在着地窗口查脚贴地与前脚掌滑移、腾空窗口查脚离地（腾空帧不算钉地失败），站平窗口仍走 check.mjs 脚钉；数值存 `previews/<id>.jumpcheck.json`。
+
+第三批（mhgd 04:34 派单，同分支）：哑铃俯撑划船、单臂哑铃抓举（各 3 轮不过即跳）。俯撑划船的哑铃立在垫上、支撑手钉在哑铃上：`check.mjs` 的哑铃检查加了 `floorMm`（六角片角点最低世界 y），查哑铃不穿地、着垫。
 
 只出沙箱预览（V5 低清拼图 + 低清 mp4；mp4 按 `.gitignore` 不进 Git，在沙箱 `output/fitness-r14-qua/<id>-preview.mp4`，已随回报发到飞书话题），**未渲染成片、未上传 R2、未切指针、未合 main、未开 PR**；配方 `reviewed:false`、`releaseEligible:false`。
 
@@ -21,6 +23,7 @@
 | `h-tuck-jump` | 抱膝跳 | 6 s（3 跳 × 2.0 s，180 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-tuck-jump.js) · [recipe](recipes/h-tuck-jump.json) · [text](../v3-text/h-tuck-jump.json) · [ai-tags](../../ai-tags/actions/h-tuck-jump.json) · [sheet](previews/h-tuck-jump-sheet.png) |
 | `h-butt-kicks` | 后踢腿跑 | 5 s（5 对 × 1.0 s，150 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-butt-kicks.js) · [recipe](recipes/h-butt-kicks.json) · [text](../v3-text/h-butt-kicks.json) · [ai-tags](../../ai-tags/actions/h-butt-kicks.json) · [sheet](previews/h-butt-kicks-sheet.png) |
 | `h-high-knees` | 原地高抬腿跑 | 5 s（5 对 × 1.0 s，150 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-high-knees.js) · [recipe](recipes/h-high-knees.json) · [text](../v3-text/h-high-knees.json) · [ai-tags](../../ai-tags/actions/h-high-knees.json) · [sheet](previews/h-high-knees-sheet.png) |
+| `h-db-renegade-row` | 哑铃俯撑划船 | 6 s（左右各一次 × 3 s，180 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-renegade-row.js) · [recipe](recipes/h-db-renegade-row.json) · [text](../v3-text/h-db-renegade-row.json) · [ai-tags](../../ai-tags/actions/h-db-renegade-row.json) · [sheet](previews/h-db-renegade-row-sheet.png) |
 
 ## 自检（`check.mjs` V5 蒙皮网格 stride 6；数值见 `previews/<id>.metrics.json`）
 
@@ -46,6 +49,9 @@
   自检：求解告警 0、位置误差 0；jumpcheck（mp4 每 3 帧）着地窗口脚最低 −0.1…0 mm、前脚掌滑移 2.7 mm；换脚瞬间（拼图 f14）离地脚 14.6 mm、另一脚 0.1 mm（低冲击小跑，腾空很短）；摆动最高膝 40°（V5），支撑膝 135–150°（跑步不要求伸直）；**V5 肘夹 0.852、hub 0.992**，肘扭转 ≤3°；脚–躯干 / 手–躯干穿插 0，胶囊最近 forearm|torso +56 mm；循环：周期函数，seamcheck 末帧→首帧步长 = 片内最大步长（ratio 1.0，无跳变）；mp4 50 张不出框。
 - **h-high-knees**：新 spec，与后踢腿跑共用 `_fr14q2-run.mjs` runCycle（同一套前脚掌着地、关节角摆动、elbowTwist −82° 前臂补偿），只换参数：摆动最高点 0.65（大腿屈 88°≈水平、膝屈 96°、小腿垂在膝下、脚尖略朝下 28°），手臂 8°±34° 屈肘 92°，骨盆每步起伏 1.5 cm、上身前倾 1°；一左一右 1.0 s × 5，右膝先抬。与 h-march-in-place 区分：跑动节奏、膝抬到髋高、换脚时双脚离地（review.flags 已写）。
   第 1 轮即过。自检：求解告警 0、位置误差 0；jumpcheck（mp4 每 3 帧）着地窗口脚最低 −0.1…0 mm、前脚掌滑移 2.6 mm；换脚瞬间（拼图 f13）双脚离地 9.5 / 11.9 mm；抬腿膝 79–83°、支撑膝 136–150°；**V5 肘夹 0.852、hub 0.991**，肘扭转 ≤8°；手–大腿 / 手–躯干 / 脚–对侧小腿穿插 0，胶囊最近 forearm|torso +52.5 mm；循环：seamcheck ratio 1.0（无跳变）；mp4 50 张不出框。
+- **h-db-renegade-row**：新 spec，闭式不跑求解器。平板坐标同 h-plank-alternating-arm-reach（头朝 −X、面朝 −Y、+Z 身体左侧）：骨盆 (x, y)、俯仰角、踝 x 四元牛顿一次解出，使支撑臂肘 175.5° 够到撑地手腕、膝 175°、肩在手腕正上方、肩–髋–踝一直线（俯仰 −20.5°，手撑在哑铃上所以身体比徒手平板高）；躯干和骨盆全程不动（髋不转、不塌腰）。哑铃：沿用 h-db-squat-press 双手握铃（v5.grip 右 + grip2 左，片 55 mm），握把沿身体方向、掌心相对，绕握把转 30° 让六角片平面着垫；撑地手腕按「握把中心 = 片内切半径高」反解，手轴保持竖直（与前臂差 ≤2.5°）让握把水平。划船臂（世界坐标）：上臂 slerp(撑地方向 → 后上方 [0.93, 0.30, 外 0.12])、前臂 slerp(撑地方向 → 竖直向下)，W = S + UA·a + FA·F，整个上拉前臂基本竖直、顶端肘 72°、哑铃到肋旁；hub elbowTwist 补偿 −侧号·1.2·f·(1−0.0025f)（f = 180 − 肘角，深蹲推举同式）。每侧 3 s（静 0.3、拉 1.0、顶 0.4、放 1.0、静 0.3），右先左后 6 s。
+  轮次：第 1 轮按 footH(66) 估踝高 0.162 → 膝只有 151°（引擎 floor 脚实际踝高 0.240）；V5 肘夹 0.719（顶端扭转 −96°）；哑铃顶端穿躯干 12.9 mm、撑地哑铃片角插垫 6.3 mm（前臂斜 2.3° 带着握把斜）→ 第 2 轮踝高用实测 0.240、加 ETW 1.2、顶端上臂往外 0.12 往下、手轴竖直，即过。
+  自检：求解告警 0、位置误差 0；双脚钉点与撑地手（右 0–0.3 / 2.7–6 s，左 0–3.3 / 5.7–6 s）V5/hub 漂移 0/0 mm；撑地哑铃六角片着垫 +0.5 mm（不穿地）、握把倾斜 0°、轴晃 0°；膝 175.2°、支撑臂肘 175.6°（伸直相位 ≥172°）；**V5 肘夹 0.817（mp4 每 3 帧全程最低，左臂上拉初段肘约 125°；右 0.824）、hub 0.95**；肘扭转 ≤5°；哑铃–身体最近 20.3 mm（顶端哑铃片–大腿）、握把入手 0.1–0.2 mm、片–手 9.5 mm；手 / 前臂–躯干穿插 0；循环：spec 27 条轨道首尾/末帧差 0；mp4 60 张配方机位不出框（边缘 0 像素）。
 
 ## 元数据（`tools/fitness-r14-qua/meta.json`；语音产物在沙箱 `/workspace/work/r14q-voice`，不进 Git）
 
@@ -57,6 +63,7 @@
 | `h-tuck-jump` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 60} | rep_updown | 34 / 180（1.14 s） | home, gym, outdoor | 10+4=14，technical-passed，auditFailed [] |
 | `h-butt-kicks` | {"mode": "reps", "sets": 3, "reps": 15, "restSeconds": 30} | rep_alternate / alternate | 21 / 150（0.7 s） | home, gym, hotel, outdoor | 10+4=14，technical-passed，auditFailed [] |
 | `h-high-knees` | {"mode": "reps", "sets": 3, "reps": 15, "restSeconds": 30} | rep_alternate / alternate | 20 / 150（0.65 s） | home, gym, outdoor | 10+4=14，technical-passed，auditFailed [] |
+| `h-db-renegade-row` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 60} | rep_alternate / alternate | 45 / 180（1.5 s） | gym | 10+4=14，technical-passed，auditFailed [] |
 
 语音：Edge zh-CN-XiaoxiaoNeural +6% / en-US-JennyNeural +4%，`tools/fitness-meta-r1/voice_fill.py`；人工试听 pending。doseRange 按 r1 规则（次数 [d//2, d+d//2]、秒数 [d//2, 2d]，组数与休息为默认值单点）。family `fitness-r14-qua` 已加进 `tools/ai-tags/validate.py` 的 CANDIDATE_FAMILIES；`catalog/ai-tags/library-index.md` 用 `tools/ai-tags/index.py` 重新生成（基线上已 stale，一并带上其余候选）。
 
