@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-pause-pushup",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-pause-pushup.js"
   ],
@@ -10,31 +10,53 @@
     "en": "Paused Push-Up"
   },
   "purpose": {
-    "zh": "在靠近垫面的位置保持张力，再从静止推起。",
-    "en": "Hold tension near the floor before pressing from a dead stop."
+    "zh": "胸口停在离地一拳的地方再推起来，练胸口和大臂后面",
+    "en": "Pausing just off the floor before you press builds your chest and the backs of your arms."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "胸口在垫面上方停稳，再推地。",
-        "en": "Keep your chest just off the floor throughout the pause."
+        "zh": "胸口停在离地一拳高，停稳了再推起来",
+        "en": "Stop with your chest a fist off the floor, then press up"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "停顿时保持腹部收紧，再把整个身体一起推起。",
-        "en": "Stay braced through the pause and press the whole body up together."
+        "zh": "从头到脚跟一条直线，停的时候屁股别往下掉。",
+        "en": "Head to heels in one line; hips stay up during the pause."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "手肘贴着身体两边往后弯，别张成 T 字。",
+        "en": "Elbows bend back close to your sides, not out in a T."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "以胸口压垫代替主动停住。",
-      "en": "Resting the chest on the mat during the pause."
+      "zh": "胸口趴在垫子上歇着，不是自己停住",
+      "en": "Resting your chest on the mat instead of holding it up."
+    },
+    {
+      "zh": "停的时候塌腰",
+      "en": "Sagging your lower back during the pause."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "停不住就先跪着做停顿俯卧撑",
+      "en": "Can't hold the pause? Do it from your knees first."
+    },
+    {
+      "zh": "肩膀前面夹着疼就停得高一点",
+      "en": "If the front of your shoulder pinches, pause a little higher."
     }
   ],
   "tags": {
@@ -57,16 +79,16 @@
   "alternative": "h-standard-pushup",
   "phases": {
     "start": {
-      "zh": "控制下放",
-      "en": "Lower with control"
+      "zh": "往下放",
+      "en": "Lower"
     },
     "peak": {
-      "zh": "在低位保持",
-      "en": "Hold at the bottom"
+      "zh": "停住",
+      "en": "Hold"
     },
     "end": {
-      "zh": "推回起点",
-      "en": "Press back up"
+      "zh": "推起来",
+      "en": "Press up"
     }
   },
   "defaultDose": {
@@ -81,20 +103,81 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 1.2
+        "seconds": 1.5
       },
       {
         "id": "hold",
-        "seconds": 1.4
+        "seconds": 1.0
       },
       {
         "id": "back",
-        "seconds": 0.95
+        "seconds": 1.0
       },
       {
         "id": "rest",
-        "seconds": 0.45
+        "seconds": 0.5
       }
-    ]
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "胸口离地一拳，别趴在垫子上",
+        "en": "Chest a fist off the floor",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 4,
+        "role": "form",
+        "zh": "一条直线，屁股别往下掉",
+        "en": "One straight line, hips up",
+        "from": [
+          "cue2",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "口径示范（草稿→r3 标准）：书面腔改教练口语、主提示去句号、常见错补到 2 条、补 cautions、节奏按真实带练 [1.2, 1.4, 0.95, 0.45]→[1.5, 1.0, 1.0, 0.5]（source real-tempo r3）、补 voiceGuide（2 句讲解+最后一次，需新合成语音）；reviewStatus draft→ai-reviewed-r3"
+      ],
+      "flags": [],
+      "by": "Hark audit-r1-b 2026-12-05"
+    }
   }
 }

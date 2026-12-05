@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-decline-pushup",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-decline-pushup-r2.js"
   ],
@@ -10,31 +10,53 @@
     "en": "Feet-Elevated Push-Up"
   },
   "purpose": {
-    "zh": "脚放在稳定的高台上，从下斜的身体位置完成推起。",
-    "en": "Press with the feet elevated on a stable platform."
+    "zh": "脚踩在椅子上做俯卧撑，身子往下斜，胸口上面和肩膀练得更多",
+    "en": "Feet up on a chair tilts you downhill so your upper chest and shoulders do more work."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "脚尖撑实凳面，胸口落向两手之间。",
-        "en": "Plant your toes on the platform and lower your chest between your hands."
+        "zh": "脚尖踩稳椅面，胸口往两手中间放",
+        "en": "Toes on the chair, lower your chest between your hands"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "让胸口向双手之间下降，腹部收紧，保持脚、髋、肩连成一线。",
-        "en": "Lower your chest between the hands while keeping a straight line from feet to shoulders."
+        "zh": "从脚到肩一条直线，屁股别撅也别塌。",
+        "en": "Feet to shoulders in one line; hips don't pike or sag."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "两手比肩稍宽，推到手臂伸直。",
+        "en": "Hands a bit wider than your shoulders; push until your arms are straight."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "只低头碰地，髋一直举在高处。",
-      "en": "Dipping the head while keeping the hips high."
+      "zh": "只低头去碰地，屁股还撅在高处",
+      "en": "Dipping your head while your hips stay high."
+    },
+    {
+      "zh": "腰往下塌，肚子先碰地",
+      "en": "Lower back sagging so your belly reaches the floor first."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "椅子靠墙放稳，脚别踩在会滑的面上",
+      "en": "Brace the chair against a wall and keep your feet on a non-slip surface."
+    },
+    {
+      "zh": "做不满就把脚放回地上做普通俯卧撑",
+      "en": "Can't finish? Put your feet back on the floor for regular push-ups."
     }
   ],
   "tags": {
@@ -58,16 +80,16 @@
   "alternative": "h-standard-pushup",
   "phases": {
     "start": {
-      "zh": "控制下放",
-      "en": "Lower with control"
+      "zh": "往下放",
+      "en": "Lower"
     },
     "peak": {
-      "zh": "到达低位",
-      "en": "Reach the bottom"
+      "zh": "停一下",
+      "en": "Pause"
     },
     "end": {
-      "zh": "推回起点",
-      "en": "Press back up"
+      "zh": "撑起来",
+      "en": "Push up"
     }
   },
   "defaultDose": {
@@ -82,20 +104,80 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 1.4
+        "seconds": 1.5
       },
       {
         "id": "hold",
-        "seconds": 0.45
+        "seconds": 0.5
       },
       {
         "id": "back",
-        "seconds": 1.35
+        "seconds": 1.0
       },
       {
         "id": "rest",
-        "seconds": 0.8
+        "seconds": 0.5
       }
-    ]
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 3.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "屁股别撅高，身子一条线",
+        "en": "Hips down, one straight line",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 4,
+        "role": "form",
+        "zh": "胸口往两手中间放",
+        "en": "Chest between your hands",
+        "from": [
+          "cue1"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "口径示范（草稿→r3 标准）：书面腔改教练口语、主提示去句号、常见错补到 2 条、补 cautions、节奏按真实带练 [1.4, 0.45, 1.35, 0.8]→[1.5, 0.5, 1.0, 0.5]（source real-tempo r3）、补 voiceGuide（2 句讲解+最后一次，需新合成语音）；reviewStatus draft→ai-reviewed-r3"
+      ],
+      "flags": [],
+      "by": "Hark audit-r1-b 2026-12-05"
+    }
   }
 }
