@@ -158,8 +158,9 @@ T['h-butt-kicks'] = dict(
            'afterSet': {'moreSets': ['p.rest', 'sec.30'], 'allDone': ['p.nice']}},
     changes=['fitness-r14 第二批（qua，2026-12-06）新动作，mhgd 03:37 派单：原地小跑、脚跟交替后踢向臀部、上身直立、手臂自然摆，低冲击有氧',
              '轮流计次按库里 h-march-in-place 写法：一左一右算 1 次，每侧 15 次 × 3 组，休 30 秒；一侧一下 1.5 s（0.7 / 0.8），一左一右 3.0 s；难度 1',
-             '演示右脚先踢（startingSide right），一左一右 1.0 s × 5 对；文字不写死左右'],
-    flags=['真实带练常是 20–30 秒计时、步频更快（一侧约 0.5 s）；按派单写交替计次，节奏取原地踏步同口径 1.5 s/侧，App 报数会比快跑慢，是否改计时请定'])
+             '演示右脚先踢（startingSide right），一左一右 1.0 s × 5 对；文字不写死左右',
+             'mhgd 04:4x 审过定：保留计次（与 h-march-in-place 同口径，App 语音报数更好跟），不改计时；flag 结清'],
+    flags=[])
 
 T['h-high-knees'] = dict(
     name=zhen('原地高抬腿跑', 'High Knees'),
@@ -187,9 +188,10 @@ T['h-high-knees'] = dict(
            'afterSet': {'moreSets': ['p.rest', 'sec.30'], 'allDone': ['p.nice']}},
     changes=['fitness-r14 第二批（qua，2026-12-06）新动作，mhgd 03:37 派单：原地快速交替抬膝至髋高、前脚掌着地、手臂配合摆动',
              '轮流计次按 h-march-in-place 写法：一左一右算 1 次，每侧 15 次 × 3 组，休 30 秒；一侧一下 1.5 s（0.7 / 0.8）；难度 2',
-             '演示右膝先抬（startingSide right），一左一右 1.0 s × 5 对；与后踢腿跑共用原地跑步周期'],
+             '演示右膝先抬（startingSide right），一左一右 1.0 s × 5 对；与后踢腿跑共用原地跑步周期',
+             '计次 vs 计时：按 mhgd 对 h-butt-kicks 的决定（保留计次、同 h-march-in-place 口径）一并处理，不另设 flag'],
     flags=['与 h-march-in-place（原地踏步摆臂）近似：本条是跑动节奏、膝抬到髋高、换脚有短暂腾空，按 mhgd 定保留',
-           '真实带练常是 20–30 秒计时、步频更快（一侧约 0.4 s）；按派单写交替计次，节奏取原地踏步同口径 1.5 s/侧，是否改计时请定'])
+           ])
 
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
