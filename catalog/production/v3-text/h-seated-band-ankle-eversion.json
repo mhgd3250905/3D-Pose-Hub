@@ -1,160 +1,175 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "h-seated-band-ankle-eversion",
-  "sources": [
-    "drill-anim/specs/h-seated-band-ankle-eversion.js"
-  ],
-  "purpose": {
-    "zh": "练脚踝外侧，脚底向外翻时更有力。",
-    "en": "Strengthen the outside of the ankle when turning the sole outward."
+ "format": "pose-hub-action-text@1",
+ "id": "h-seated-band-ankle-eversion",
+ "sources": [
+  "drill-anim/specs/h-seated-band-ankle-eversion.js"
+ ],
+ "purpose": {
+  "zh": "练脚踝外侧，脚底向外翻时更有力。",
+  "en": "Strengthen the outside of the ankle when turning the sole outward."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "小腿不转，只把脚底翻向外侧",
+    "en": "Keep the shin still and tip the sole outward"
+   }
   },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "小腿不转，只把脚底翻向外侧",
-        "en": "Keep the shin still and tip the sole outward"
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "弹力带从脚的内侧拉住前脚掌。",
-        "en": "Set the band to pull the forefoot from the inside."
-      }
-    },
-    {
-      "id": "cue3",
-      "primary": false,
-      "text": {
-        "zh": "动作范围以膝盖不跟着转为准。",
-        "en": "Use a range that keeps the knee facing forward."
-      }
-    }
-  ],
-  "commonErrors": [
-    {
-      "zh": "膝盖跟着脚往外转。",
-      "en": "Turning the knee outward with the foot."
-    }
-  ],
-  "cautions": [
-    {
-      "zh": "固定好弹力带，带子绕前脚掌时要防滑。",
-      "en": "Secure the band and keep it from slipping off the forefoot."
-    }
-  ],
-  "phases": {
-    "start": {
-      "zh": "脚底向外翻",
-      "en": "Tip the sole outward"
-    },
-    "peak": {
-      "zh": "脚踝保持",
-      "en": "Keep the ankle still"
-    },
-    "end": {
-      "zh": "脚回正",
-      "en": "Return the foot"
-    }
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "弹力带从脚的内侧拉住前脚掌。",
+    "en": "Set the band to pull the forefoot from the inside."
+   }
   },
-  "name": {
-    "zh": "坐椅弹力带踝外翻",
-    "en": "Seated Resistance Band Ankle Eversion"
-  },
-  "reviewStatus": "ai-reviewed-r3-needs-user-review",
-  "tags": {
-    "category": "strength",
-    "position": "seated",
-    "difficulty": 2,
-    "activeMuscles": [
-      "peroneals"
-    ],
-    "synergistMuscles": [],
-    "equipment": [
-      "chair",
-      "band",
-      "door-anchor"
-    ]
-  },
-  "unilateral": true,
-  "startingSide": "right",
-  "defaultDose": {
-    "mode": "reps",
-    "sets": 3,
-    "reps": 10,
-    "restSeconds": 60
-  },
-  "training": {
-    "kind": "rep_updown",
-    "leadSeconds": 1,
-    "phases": [
-      {
-        "id": "go",
-        "seconds": 1
-      },
-      {
-        "id": "hold",
-        "seconds": 0.5
-      },
-      {
-        "id": "back",
-        "seconds": 1.5
-      }
-    ],
-    "source": "real-tempo r3",
-    "perSide": "each-side-separately",
-    "sideSwitchSeconds": 10
-  },
-  "voiceGuide": {
-    "format": "pose-hub-voice-guide@1",
-    "status": "script-only",
-    "mode": "reps",
-    "speechRate": {
-      "zhCharsPerSecond": 4,
-      "enWordsPerSecond": 2.5
-    },
-    "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 3.0,
-    "phaseCues": "none",
-    "count": {
-      "key": "n.{rep}",
-      "at": "rep-end"
-    },
-    "reminders": [
-      {
-        "afterRep": 9,
-        "key": "p.last_rep"
-      }
-    ],
-    "afterSet": {
-      "moreSets": [
-        "p.rest",
-        "sec.60"
-      ],
-      "allDone": [
-        "p.nice"
-      ],
-      "sideDone": [
-        "p.switch_left"
-      ]
-    },
-    "sides": {
-      "order": [
-        "right",
-        "left"
-      ],
-      "perSide": "each-side-separately"
-    }
-  },
-  "review": {
-    "r3": {
-      "changes": [
-        "姿势要点与画面待用户统一审样，训练以实际剂量和节奏执行。"
-      ],
-      "flags": []
-    }
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "动作范围以膝盖不跟着转为准。",
+    "en": "Use a range that keeps the knee facing forward."
+   }
   }
+ ],
+ "commonErrors": [
+  {
+   "zh": "膝盖跟着脚往外转。",
+   "en": "Turning the knee outward with the foot."
+  },
+  {
+   "zh": "回来时让弹力带把脚一下子拽回去。",
+   "en": "Letting the band snap your foot back instead of returning slowly."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "固定好弹力带，带子绕前脚掌时要防滑。",
+   "en": "Secure the band and keep it from slipping off the forefoot."
+  },
+  {
+   "zh": "脚踝外侧扯着疼，就换轻一点的弹力带、翻小一点。",
+   "en": "If the outside of your ankle pulls painfully, use a lighter band and tip less."
+  }
+ ],
+ "phases": {
+  "start": {
+   "zh": "脚底向外翻",
+   "en": "Tip the sole outward"
+  },
+  "peak": {
+   "zh": "脚踝保持",
+   "en": "Keep the ankle still"
+  },
+  "end": {
+   "zh": "脚回正",
+   "en": "Return the foot"
+  }
+ },
+ "name": {
+  "zh": "坐椅弹力带踝外翻",
+  "en": "Seated Resistance Band Ankle Eversion"
+ },
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "tags": {
+  "category": "strength",
+  "position": "seated",
+  "difficulty": 2,
+  "activeMuscles": [
+   "peroneals"
+  ],
+  "synergistMuscles": [],
+  "equipment": [
+   "chair",
+   "band",
+   "door-anchor"
+  ]
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 60
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "source": "real-tempo r3",
+  "perSide": "each-side-separately",
+  "sideSwitchSeconds": 10
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately"
+  }
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "姿势要点与画面待用户统一审样，训练以实际剂量和节奏执行。"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径：常见错 1→2；注意事项 1→2（未改念的句子）"
+   ],
+   "flags": [],
+   "by": "Hark audit-r1-f r2 2026-12-05"
+  }
+ }
 }

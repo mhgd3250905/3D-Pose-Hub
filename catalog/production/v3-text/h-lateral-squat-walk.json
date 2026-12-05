@@ -1,178 +1,179 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "h-lateral-squat-walk",
-  "reviewStatus": "ai-reviewed-r3-needs-user-review",
-  "sources": [
-    "drill-anim/specs/h-lateral-squat-walk.js"
-  ],
-  "name": {
-    "zh": "半蹲侧向走",
-    "en": "Lateral Squat Walk"
+ "format": "pose-hub-action-text@1",
+ "id": "h-lateral-squat-walk",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-lateral-squat-walk.js"
+ ],
+ "name": {
+  "zh": "半蹲侧向走",
+  "en": "Lateral Squat Walk"
+ },
+ "purpose": {
+  "zh": "半蹲着往旁边走，练屁股侧面和大腿前面",
+  "en": "Stay in a half squat while stepping sideways to work the sides of your butt and the fronts of your thighs."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "一直蹲着别站起来，脚尖朝前往旁边迈",
+    "en": "Stay low, toes forward, step out to the side"
+   }
   },
-  "purpose": {
-    "zh": "半蹲着往旁边走，练屁股侧面和大腿前面",
-    "en": "Stay in a half squat while stepping sideways to work the sides of your butt and the fronts of your thighs."
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "一只脚往旁边迈开，另一只脚跟上，两脚始终留一个胯宽。",
+    "en": "One foot steps out, the other follows, always keeping about hip-width between them."
+   }
   },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "一直蹲着别站起来，脚尖朝前往旁边迈",
-        "en": "Stay low, toes forward, step out to the side"
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "一只脚往旁边迈开，另一只脚跟上，两脚始终留一个胯宽。",
-        "en": "One foot steps out, the other follows, always keeping about hip-width between them."
-      }
-    },
-    {
-      "id": "cue3",
-      "primary": false,
-      "text": {
-        "zh": "往一边迈两步，再原路走回两步，算 1 次。",
-        "en": "Two steps one way, two steps back the other way: that's 1 rep."
-      }
-    }
-  ],
-  "commonErrors": [
-    {
-      "zh": "跟上的脚并拢或交叉",
-      "en": "Bringing your feet together or crossing them."
-    },
-    {
-      "zh": "每走一步就站直",
-      "en": "Standing up straight between steps."
-    }
-  ],
-  "cautions": [
-    {
-      "zh": "蹲着走累了就蹲浅一点，别直接站直",
-      "en": "If it gets tiring, squat a little higher, but don't stand all the way up."
-    },
-    {
-      "zh": "两边各留两步的空地，膝盖跟着脚尖走",
-      "en": "Leave room for two steps each way and keep your knees in line with your toes."
-    }
-  ],
-  "tags": {
-    "category": "strength",
-    "activeMuscles": [
-      "abductors",
-      "glutes",
-      "quadriceps"
-    ],
-    "synergistMuscles": [
-      "core",
-      "adductors"
-    ],
-    "equipment": [],
-    "position": "standing",
-    "difficulty": 1
-  },
-  "unilateral": false,
-  "alternative": "h-squat",
-  "phases": {
-    "start": {
-      "zh": "蹲低",
-      "en": "Stay low"
-    },
-    "peak": {
-      "zh": "迈开跟上",
-      "en": "Step and follow"
-    },
-    "end": {
-      "zh": "原路走回",
-      "en": "Walk back"
-    }
-  },
-  "defaultDose": {
-    "mode": "reps",
-    "sets": 2,
-    "reps": 5,
-    "restSeconds": 45
-  },
-  "training": {
-    "kind": "rep_cycle",
-    "leadSeconds": 1,
-    "phases": [
-      {
-        "id": "go",
-        "seconds": 2.5
-      },
-      {
-        "id": "back",
-        "seconds": 2.5
-      }
-    ],
-    "source": "real-tempo r3"
-  },
-  "voiceGuide": {
-    "format": "pose-hub-voice-guide@1",
-    "status": "script-only",
-    "mode": "reps",
-    "speechRate": {
-      "zhCharsPerSecond": 4,
-      "enWordsPerSecond": 2.5
-    },
-    "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 5.0,
-    "phaseCues": "none",
-    "count": {
-      "key": "n.{rep}",
-      "at": "rep-end"
-    },
-    "reminders": [
-      {
-        "afterRep": 1,
-        "role": "form",
-        "zh": "一直蹲着，迈步时别站直",
-        "en": "Stay low, don't pop up between steps",
-        "from": [
-          "cue1",
-          "commonErrors[1]"
-        ]
-      },
-      {
-        "afterRep": 3,
-        "role": "form",
-        "zh": "两脚始终留个胯宽，别并到一起",
-        "en": "Keep your feet hip-width, never together",
-        "from": [
-          "cue2",
-          "commonErrors[0]"
-        ]
-      },
-      {
-        "afterRep": 4,
-        "key": "p.last_rep"
-      }
-    ],
-    "afterSet": {
-      "moreSets": [
-        "p.rest",
-        "sec.45"
-      ],
-      "allDone": [
-        "p.nice"
-      ]
-    }
-  },
-  "review": {
-    "audit-r1": {
-      "changes": [
-        "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
-        "cues 去掉「往右/右脚迈开/左脚跟进」（STYLE §4），改「一只脚/另一只脚」",
-        "节奏 8.0 → 5.0 s（一下含 4 步，2.5/2.5）",
-        "新增 voiceGuide（2 句讲解）",
-        "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）"
-      ],
-      "flags": [],
-      "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）"
-    }
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "往一边迈两步，再原路走回两步，算 1 次。",
+    "en": "Two steps one way, two steps back the other way: that's 1 rep."
+   }
   }
+ ],
+ "commonErrors": [
+  {
+   "zh": "跟上的脚并拢或交叉",
+   "en": "Bringing your feet together or crossing them."
+  },
+  {
+   "zh": "每走一步就站直",
+   "en": "Standing up straight between steps."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "蹲着走累了就蹲浅一点，别直接站直",
+   "en": "If it gets tiring, squat a little higher, but don't stand all the way up."
+  },
+  {
+   "zh": "两边各留两步的空地，膝盖跟着脚尖走",
+   "en": "Leave room for two steps each way and keep your knees in line with your toes."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "abductors",
+   "glutes",
+   "quadriceps"
+  ],
+  "synergistMuscles": [
+   "abs",
+   "adductors"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "alternative": "h-squat",
+ "phases": {
+  "start": {
+   "zh": "蹲低",
+   "en": "Stay low"
+  },
+  "peak": {
+   "zh": "迈开跟上",
+   "en": "Step and follow"
+  },
+  "end": {
+   "zh": "原路走回",
+   "en": "Walk back"
+  }
+ },
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 5,
+  "restSeconds": 45
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.5
+   },
+   {
+    "id": "back",
+    "seconds": 2.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 5.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 1,
+    "role": "form",
+    "zh": "一直蹲着，迈步时别站直",
+    "en": "Stay low, don't pop up between steps",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "两脚始终留个胯宽，别并到一起",
+    "en": "Keep your feet hip-width, never together",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ },
+ "review": {
+  "audit-r1": {
+   "changes": [
+    "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
+    "cues 去掉「往右/右脚迈开/左脚跟进」（STYLE §4），改「一只脚/另一只脚」",
+    "节奏 8.0 → 5.0 s（一下含 4 步，2.5/2.5）",
+    "新增 voiceGuide（2 句讲解）",
+    "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）",
+    "r2 口径：tags.synergistMuscles: core→abs（全库口径，去重）"
+   ],
+   "flags": [],
+   "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）; Hark audit-r1-f r2 2026-12-05"
+  }
+ }
 }
