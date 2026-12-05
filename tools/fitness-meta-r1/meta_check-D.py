@@ -17,7 +17,6 @@ import text as T  # noqa: E402
 SCENES = {'home', 'office', 'gym', 'outdoor', 'hotel'}   # catalog/ai-tags/vocabulary.json dimensions.scenes
 # cover = representative peak frame (seconds into the loop); judged per action from the spec timeline, see README
 COVER_AT = {
- 'h-chest-slide-isolation': (1.7, 'spec stillAt：胸口滑到左侧最远处停留（1.35–1.85 s）'),
  'h-chair-lateral-leg-swing': (1.5, '右腿往外甩到最高点（spec 1.5 s 外摆 38°）；stillAt 1.8 s 已在往回扫途中，未采用'),
  'h-half-kneeling-hip-rock': (2.4, 'spec stillAt：胯前送到最远、胯前拉开停留（2.0–3.25 s）'),
  'h-supine-toe-reach-crunch': (2.5, 'spec stillAt：肩胛骨卷离垫子、手够脚尖顶点停留（1.95–3.05 s）'),

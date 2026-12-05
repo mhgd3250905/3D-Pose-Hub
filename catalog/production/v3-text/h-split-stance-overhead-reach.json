@@ -119,7 +119,8 @@
     "节奏按真实带练：一下 3.5 s（上举 1.2 / 头顶停 1.0 / 放下 1.3），不照动画 5.33 s；顶点 ≥0.8 s 用 rep_hold；草稿 kind rep（非法值）改掉",
     "剂量 3×10 → 2×每侧 8、休 30 秒（活动类）",
     "startingSide 指在前的那只脚（left）",
-    "单侧/轮流 cue 不写死左右（STYLE §4）；ai-tags 已建，difficulty 1 与 v3-text 同值，textSha 钉当前文本；未登记 candidates/index"
+    "单侧/轮流 cue 不写死左右（STYLE §4）；ai-tags 已建，difficulty 1 与 v3-text 同值，textSha 钉当前文本；未登记 candidates/index",
+    "mhgd 审改（qua，2026-12-05）：补 voiceGuide.sides（order left→right，与 startingSide 一致）；共享词表 catalog/voice-v2/script.json#common 没有 p.left_first（只有 p.right_first），开场不加 before，与库内其它 startingSide left 动作一致"
    ],
    "flags": [
     "动画每举一次就踏步换一次前脚；真实带练按一侧做完再换（each-side-separately），换脚步骤只当演示。若要照动画每下换脚，需改 rep_alternate"
@@ -178,6 +179,13 @@
    "allDone": [
     "p.nice"
    ]
+  },
+  "sides": {
+   "order": [
+    "left",
+    "right"
+   ],
+   "perSide": "each-side-separately"
   }
  }
 }

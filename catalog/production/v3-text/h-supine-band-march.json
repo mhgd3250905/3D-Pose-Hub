@@ -99,15 +99,15 @@
   "phases": [
    {
     "id": "go",
-    "seconds": 1.0
+    "seconds": 1.2
    },
    {
     "id": "hold",
-    "seconds": 0.5
+    "seconds": 0.6
    },
    {
     "id": "back",
-    "seconds": 1.0
+    "seconds": 1.2
    }
   ],
   "perSide": "alternate",
@@ -121,7 +121,8 @@
     "左右轮流提膝：unilateral true、startingSide right（spec 0.3–3.3 s 右膝先提）、rep_alternate、repUnit left+right，剂量每侧 10 次",
     "节奏按真实带练：一侧一下 2.5 s（提膝 1.0 / 顶点 0.5 / 放下 1.0），不照动画 4 s；一左一右计 1 次 = 5.0 s",
     "草稿 rep_hold 改 rep_alternate（动画就是左右轮流）；协同肌去掉 glute-max",
-    "单侧/轮流 cue 不写死左右（STYLE §4）；ai-tags 已建，difficulty 2 与 v3-text 同值，textSha 钉当前文本；未登记 candidates/index"
+    "单侧/轮流 cue 不写死左右（STYLE §4）；ai-tags 已建，difficulty 2 与 v3-text 同值，textSha 钉当前文本；未登记 candidates/index",
+    "mhgd 审改（qua，2026-12-05）：轮流动作一侧 2.5 s 不足 3 s，phases 按原比例放大到 3.0 s（1.0/0.5/1.0 → 1.2/0.6/1.2），一左一右 repSeconds 6.0"
    ],
    "flags": []
   }
@@ -135,7 +136,7 @@
    "enWordsPerSecond": 2.5
   },
   "sharedVocabulary": "catalog/voice-v2/script.json#common",
-  "repSeconds": 5.0,
+  "repSeconds": 6.0,
   "repUnit": "left+right",
   "phaseCues": "none",
   "count": {

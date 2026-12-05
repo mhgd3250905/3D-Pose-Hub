@@ -29,3 +29,6 @@
 
 ## 校验
 text.py 0 报错 0 警告，--tempo 0；ai-tags validate 本批 0 报错 0 警告（全库唯一 ERROR 为新 id 未登记 production family，属预期）；meta_check-D 11/11 definitionComplete、missingRequiredFields 为空；语音 11×(10+4) 段，均 technical-passed，auditFailed 为空，产出根 /workspace/work/meta-r1-out/packages/<id>/。
+
+## mhgd 审改（2026-12-05）
+- 剔除 h-chest-slide-isolation：按「舞步不收」规矩，删 v3-text、ai-tags、recipe（fitness-b7-anti）、spec，以及只有它用的 tools/fitness-b7-anti/v5/v5r2-ext.js；_fb4a-body.mjs 仍有其它动作在用，保留；语音包移到 /workspace/work/meta-r1-out/removed/。

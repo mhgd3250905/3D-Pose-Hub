@@ -37,6 +37,14 @@
     "zh": "像夹在两块玻璃中间弯，别往前趴、别往后仰。",
     "en": "Bend like you're between two panes of glass: no leaning forward or back."
    }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "一只手拿哑铃做完这一侧，再换到另一只手。",
+    "en": "Do every rep with the dumbbell in one hand, then move it to the other hand."
+   }
   }
  ],
  "commonErrors": [
@@ -119,7 +127,8 @@
     "单侧分开做：右手拿哑铃先做完每侧 12 次再换左手（spec 哑铃在右手）；站着换手不加 sideSwitchSeconds",
     "节奏按真实带练：一下 3.5 s（侧弯 1.5 / 停 0.5 / 拉回 1.5），不照动画 5 s；顶点 <0.8 s 用 rep_updown",
     "难度 2 → 1（轻哑铃站姿侧弯入门可做）；去掉草稿「低头歪头」一条，cues 4 → 3",
-    "单侧/轮流 cue 不写死左右（STYLE §4）；ai-tags 已建，difficulty 1 与 v3-text 同值，textSha 钉当前文本；未登记 candidates/index"
+    "单侧/轮流 cue 不写死左右（STYLE §4）；ai-tags 已建，difficulty 1 与 v3-text 同值，textSha 钉当前文本；未登记 candidates/index",
+    "mhgd 审改（qua，2026-12-05）：补 voiceGuide.sides（order right→left，与 startingSide 一致），要点加一句换边说明（不写死左右）"
    ],
    "flags": [
     "难度由草稿 2 改 1（入门就能做），如需保留 2 请定"
@@ -180,6 +189,13 @@
    "allDone": [
     "p.nice"
    ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately"
   }
  }
 }

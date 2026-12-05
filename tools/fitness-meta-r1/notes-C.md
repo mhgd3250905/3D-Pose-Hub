@@ -60,3 +60,6 @@
 - h-gate-pose 按 10:50 口径改成每侧保持 30 秒（hold），不再是往返计次。
 - 交替动作 startingSide 为 left 的（knee-to-elbow、carioca、pilates-saw）无 p.left_first 共用词，voiceGuide 不加 before；交替动作同样板写 unilateral true + startingSide。
 - voice_fill.py 每次运行会覆盖共享产出根的 voice-run.json（各批次互相覆盖），以 packages/<id>/ 下 manifest 为准。
+
+## mhgd 审改（2026-12-05）
+- 剔除 h-step-touch：按「舞步不收」规矩，删 v3-text、ai-tags、recipe（fitness-b6-anti）、spec；helper _fb4a-body.mjs / fitness-b6-anti v5r2-ext.js 仍有其它动作在用，保留；语音包移到 /workspace/work/meta-r1-out/removed/。

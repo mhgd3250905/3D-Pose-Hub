@@ -122,7 +122,8 @@
     "节奏按真实带练：一下 4.0 s（上举 1.5 / 头顶停 1.0 / 放下 1.5），不照动画 5.33 s；顶点 ≥0.8 s 用 rep_hold；草稿 kind rep（非法值）改掉",
     "体位 kneeling → half-kneeling；协同肌 upper-back 换 hip-flexors（半跪拉胯前）；文案去掉「骨盆后倾」",
     "startingSide 指在前的那只脚（right，即左膝跪地），与草稿 source「left knee down first」一致",
-    "单侧/轮流 cue 不写死左右（STYLE §4）；ai-tags 已建，difficulty 1 与 v3-text 同值，textSha 钉当前文本；未登记 candidates/index"
+    "单侧/轮流 cue 不写死左右（STYLE §4）；ai-tags 已建，difficulty 1 与 v3-text 同值，textSha 钉当前文本；未登记 candidates/index",
+    "mhgd 审改（qua，2026-12-05）：补 voiceGuide.sides（order right→left，与 startingSide 一致）"
    ],
    "flags": [
     "动画每举一次就经跪直换一次前腿；真实带练按一侧做完再换（each-side-separately + sideSwitchSeconds 10），换腿步骤只当演示"
@@ -182,6 +183,13 @@
    "allDone": [
     "p.nice"
    ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately"
   }
  }
 }

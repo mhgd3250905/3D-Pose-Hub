@@ -33,7 +33,6 @@ COVER_AT = {
  'h-bridge-knee-open': (2.6, 'spec stillAt：臀桥顶住、双膝第一次打开到最大'),
  'h-supine-toe-tap': (1.8, 'spec stillAt：右脚点到垫子的停留（1.7–2.1 s）'),
  'h-standing-trunk-rotation': (2.5, 'spec stillAt：胸口带手转到右侧最远的停留中点（2–3 s）'),
- 'h-step-touch': (1.4, '左脚并到右脚旁脚尖点地（第 2 拍末，1.4 s）；spec stillAt 0.7 s 是右脚迈出途中，未采用'),
 }
 
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()

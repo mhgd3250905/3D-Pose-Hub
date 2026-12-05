@@ -37,6 +37,14 @@
     "zh": "屁股轻轻点到椅面就起，别整个坐实了再起。",
     "en": "Just tap the seat and rise; don't settle all the way down first."
    }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "一条腿做完这一侧的次数，再换另一条腿站。",
+    "en": "Finish all your reps on one leg, then stand on the other."
+   }
   }
  ],
  "commonErrors": [
@@ -63,10 +71,10 @@
   "category": "strength",
   "activeMuscles": [
    "quadriceps",
-   "glute-max"
+   "glutes"
   ],
   "synergistMuscles": [
-   "hip-abductors",
+   "abductors",
    "adductors",
    "calves"
   ],
@@ -127,7 +135,8 @@
     "节奏按真实带练：一下 4.5 s（下蹲找椅 2.5 / 轻点 0.5 / 站起 1.5），不照动画 5 s 里椅面停 1 s；轻点 <0.8 s 用 rep_updown",
     "剂量 2×5 → 3×每侧 5、休 60 秒；单侧分开做、站着换腿不加 sideSwitchSeconds；hip-abductors 由主动肌移到协同",
     "sources 只列 r2 spec（recipe 指向 h-pistol-box-squat-r2.js；旧 h-pistol-box-squat.js 不在本分支）",
-    "单侧/轮流 cue 不写死左右（STYLE §4）；ai-tags 已建，difficulty 3 与 v3-text 同值，textSha 钉当前文本；未登记 candidates/index"
+    "单侧/轮流 cue 不写死左右（STYLE §4）；ai-tags 已建，difficulty 3 与 v3-text 同值，textSha 钉当前文本；未登记 candidates/index",
+    "mhgd 审改（qua，2026-12-05）：补 voiceGuide.sides（order right→left，与 startingSide 一致），要点加一句换边说明（不写死左右）；肌群码 glute-max→glutes、hip-abductors→abductors（v3-text 库内常用码；ai-tags 词表用 glute-max/hip-abductors，保持原样）"
    ],
    "flags": [
     "命名待开哥定：Codex 做的动作，id h-pistol-box-squat，暂用「单腿坐椅站起 / Single-Leg Box Squat to Chair」，与全库不重名"
@@ -188,6 +197,13 @@
    "allDone": [
     "p.nice"
    ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately"
   }
  }
 }
