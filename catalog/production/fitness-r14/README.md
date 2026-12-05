@@ -1,4 +1,4 @@
-# fitness-r14 · Pose-Hub 健身动作 r14（Hark 份，第一批～第四批，沙盒草稿，2026-12-06）
+# fitness-r14 · Pose-Hub 健身动作 r14（Hark 份，第一批～第五批，沙盒草稿，2026-12-06）
 
 Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支，未上传 R2、未切指针、未合 main。人体 `training-human-v3-armfix/0.1.0-r2`，V5 外观。
 未改 `drill-anim/models/current-approved-look.json` pinnedSources、`drill-anim/page/props.js` 与检查工具。配方 `reviewed/releaseEligible=false`。候选来源 `candidates-r14.md`。
@@ -15,6 +15,9 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 | h-prone-w-raise | 俯卧 W 字上提 | 第三批，预览通过（第 1 轮） | 60（2.0 s，顶端停） |
 | h-supine-scissor-kick | 仰卧剪刀腿 | 第四批，预览通过（第 3 轮） | 75（2.5 s，左腿在上交叉） |
 | h-cross-jack | 交叉开合跳 | 第四批，预览通过（第 3 轮） | 44（1.47 s，右脚在前交叉落地） |
+| h-jump-lunge | 弓步跳 | 第五批，预览通过（第 3 轮） | 16（0.53 s，起跳双腿伸直） |
+| h-pop-squat | 开合深蹲跳 | 第五批，预览通过（第 2 轮） | 36（1.2 s，宽距深蹲底） |
+| h-standing-side-crunch | 站姿侧屈提膝 | 第五批，预览通过（第 3 轮） | 45（1.5 s，侧屈到底、肘膝最近） |
 
 ## 检测记录（check-b3，30 fps 采样）
 - h-sit-up：8 s 两下；上身先卷后屈髋坐到约 80°；躯体最低点 −0.3～+12 mm（坐起中段屁股最多离垫约 12 mm）；交叉抱胸的前臂/上臂与大腿网格不穿模（最近 −6 mm 间隙）；首尾帧一致；无求解警告。
@@ -29,6 +32,10 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 
 - h-supine-scissor-kick（第四批）：5 s 两下（左上交叉＋右上交叉算 1 下，交替）。仰卧，骨盆后倾 8°、腰段 6° 让下背贴垫（躯干最低 −3.3 mm，垫 6 mm 基准差），头肩在垫上，双掌平放体侧 0 mm 漂移；双膝 175.8–176.6°；腿抬高 8–22°，脚踝离地 199–395 mm（打开时约 300 mm；脚底最低 126 mm）；打开时双脚各外开约 14.5°（踝 ±274 mm），合拢时各越过中线约 2.3 cm、上下错开交叉；两腿网格最近间隙 4.6 mm（无穿模）；周期函数首尾一致；无求解警告。第 1 轮交叉 8° 时小腿与大腿穿模 −18.7 mm；第 2 轮双脚只到中线、看不出交叉；第 3 轮加大上下错开（±7°）后通过。
 - h-cross-jack（第四批）：6 s 两下（左前合拢＋右前合拢算 1 下，交替）；跳法取 h-jumping-jack（每拍 0.75 s 一跳，离地最高约 6.7 cm，落地屈膝 142°、腾空 173.6°）。打开：双臂伸直侧平举略高于肩、双脚约 0.31 m 外；合拢：双臂伸直胸前交叉（掌心朝下，前脚同侧手臂在上），双脚前后交叉（前脚前 7.5 cm、后脚后 13.5 cm、各越过中线 1.5 cm）；双肘 172.6–173°；前臂交叉最近间隙 1.0 mm；双腿无穿模（后脚膝盖外撇从前脚小腿后面过）；首尾帧一致；无求解警告。第 1 轮双腿交叉穿模 −52 mm 且起跳脚踝超限，第 2 轮 −35 mm，第 3 轮改前后错开与后膝外撇后通过。
+
+- h-jump-lunge（第五批）：6 s 四跳＝两下（右前→左前→右前，左右各一次算 1 下，交替）。弓步取 h-reverse-lunge-r5 底部、整体平移到骨盆下方，前脚再前移 5 cm；底部前膝 78–83°、后膝约 70°，后小腿最低离地 67 mm（不碰地）；蹬起到双腿伸直离地（膝 172.9–173.3°，前脚跟抬起），空中换腿收膝约 128°，前脚掌落地顺势蹲到另一侧弓步；支撑阶段前脚掌（脚趾关节）0 mm 滑移；手叉腰，前臂与躯干最近 +34 mm；首尾帧一致；无求解警告。脚离地高度由「腿不超过 173.5°」闭式算出，所用踝高按本模型实测踝高表（俯角 0–60°）。第 1 轮：叉腰手 touch 贴合求解让检测页崩溃（去掉 touch，手位不变），起跳膝只到 143–149°、底部太深；第 2 轮：踝高估算偏低、腿被拉直到 180° 并触发「脚踝按真实腿长限制」；第 3 轮改实测踝高表与脚趾关节固定后通过。
+- h-pop-squat（第五批）：5 s 两下（跳开＋跳回算 1 下）。并脚站（双脚中心相距 13 cm）膝 173.4°、双臂下垂；小蹲摆臂后前脚掌蹬地双腿伸直离地（并脚起跳膝 173.0–173.3°），空中分腿，落成宽距（双脚中心相距 60 cm、脚尖外开 25°）蹲到底：膝 76.7°、大腿接近水平、上身前倾 24°，双臂伸直前举到肩高（肘 172.0–173.1°）；宽距起跳膝 173.1°；脚趾关节支撑时 0 mm 滑移；两腿最近 +33 mm；首尾帧一致；无求解警告。第 1 轮双臂在深蹲里外展约 30° 显得张开、并脚起跳膝只有 158°；第 2 轮手臂外展随前举收到 3°、并脚起跳骨盆提高后通过。
+- h-standing-side-crunch（第五批）：6 s 两下，示范右侧（单侧分开做）。双手抱在脑后、手肘张开；右膝屈约 105° 向外上提到约髋高（膝高 1.00 m，屈髋 95°、绕竖轴向外打开 75°），右髋上提 10°，躯干向右侧屈（腰段 52°、净约 42°，不转身），右肘向下靠近右膝（肘、膝关节中心最近 284 mm）；左腿支撑膝全程 176.8°（骨盆高度按支撑腿闭式求解），左脚 0 mm 滑移；首尾帧一致；无求解警告。第 1 轮手放耳侧挡脸、膝盖只到裆高、支撑膝被骨盆侧倾压到 160°；第 2 轮侧屈不够、肘离膝太远；第 3 轮发现外展绕 Z 轴只让小腿外甩、膝盖仍在正前方，改绕竖轴打开后通过。
 
 ## 跳过表（第二批）
 
@@ -56,3 +63,14 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 - h-supine-scissor-kick：库内 t-hollow-flutter-kick「空心体剪刀腿」为上下打腿（中文名含剪刀腿），t-supine-straddle-open-close 为腿竖直慢开合、不交叉；无水平开合交叉动作，做。Anti 12-05 fitness-b10-anti 做过同 id（上下＋左右交叉版），因渲染接缝超线跳过、未入库。
 - h-toe-touch-crunch：与库内 h-supine-toe-reach-crunch 同动作，跳过（见上表）。
 - h-cross-jack：近似 h-jumping-jack（标准开合跳）与 h-step-jack（低冲击开合跳），无交叉版本；按派单「近似保留」做，flag 写明。
+
+## 查重（第五批，开工前）
+
+在 lib499.tsv、all-ids.tsv、candidates*.md、v3-text 与远端全部分支（spec/v3-text/recipe 文件名）用中英多词查（弓步/lunge/换腿/switch/split jump/jump lunge/跳；pop squat/开合/深蹲跳/squat jump/sumo/相扑/jumping jack/in-out；侧屈/side bend/side crunch/oblique/腹斜/提膝/knee to elbow/站姿卷腹）：
+- h-jump-lunge：库内弓步类 h-forward-lunge、h-reverse-lunge、h-db-reverse-lunge、h-curtsy-lunge、h-lateral-step-lunge、h-reverse-lunge-knee-drive/-twist 均为走步、不跳；跳跃类 h-skater-bound 为单腿横向跳。candidates.md 第 46 条 t-lunge-switch-jump「弓步换腿跳」只在候选清单、任何分支都没有制作，做。
+- h-pop-squat：库内 t-squat-jump、o-squat-jump-stick 为原地垂直深蹲跳（站距不变），h-jumping-jack / h-step-jack 不下蹲，h-sumo-squat / h-db-sumo-squat 不跳；无并脚↔宽距跳换站距的深蹲，做。派单所写 h-squat-jump 库内无此 id（深蹲跳是 t-squat-jump）。
+- h-standing-side-crunch：库内 h-standing-knee-to-elbow 为对角转体（另一侧手肘斜碰前抬膝、左右交替）；侧屈类 h-db-side-bend、o-stand-sidebend、h-horse-stance-side-bend、h-towel-overhead-side-bend 均双脚站地；h-side-lying-oblique-v-up 为侧卧。无站姿同一侧肘膝侧屈，做。
+
+## 跳过表（第五批）
+
+无。

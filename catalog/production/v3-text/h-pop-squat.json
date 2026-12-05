@@ -1,0 +1,199 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-pop-squat",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-pop-squat.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "开合深蹲跳",
+  "en": "Pop Squat"
+ },
+ "purpose": {
+  "zh": "双脚并拢站好，小跳落成宽距深蹲，再跳回并拢站，练大腿前侧、臀部和大腿内侧，也能把心率带起来",
+  "en": "Start with your feet together, hop out into a wide squat, then hop back in. Works your thighs, glutes and inner thighs and gets your heart rate up."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "并脚站，跳开落成宽距深蹲，再跳回并脚",
+    "en": "Feet together, hop out into a wide squat, hop back in"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "落地双脚比肩宽很多，脚尖朝外，蹲到大腿接近水平，膝盖朝脚尖方向。",
+    "en": "Land with your feet well wider than your shoulders, toes turned out; sit until your thighs are about level, knees following your toes."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "蹲下时双臂向前伸到肩高帮助平衡，跳回时前脚掌轻轻落地；跳开再跳回算 1 下。",
+    "en": "Reach your arms forward to shoulder height in the squat; land softly on the balls of your feet when you hop in. Out and back in counts as one."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "膝盖往里扣，没对着脚尖",
+   "en": "Knees caving in instead of following your toes."
+  },
+  {
+   "zh": "落地腿绷直，脚跟砸地",
+   "en": "Landing stiff-legged and slamming your heels."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "想降低难度就不跳，左右侧步进深蹲",
+   "en": "To make it easier, skip the hop and step out to the side into the squat, alternating sides."
+  },
+  {
+   "zh": "找块不滑的地面，穿好运动鞋，蹲不到水平就蹲浅一点",
+   "en": "Use a non-slip floor and wear trainers; if level is too deep, squat a little higher."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps",
+   "glutes",
+   "adductors"
+  ],
+  "synergistMuscles": [
+   "calves",
+   "hamstrings",
+   "abs"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "startingSide": null,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   8,
+   15
+  ],
+  "restSeconds": [
+   30,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "跳开",
+   "en": "Hop out"
+  },
+  "peak": {
+   "zh": "宽距深蹲",
+   "en": "Wide squat"
+  },
+  "end": {
+   "zh": "跳回并脚",
+   "en": "Hop back in"
+  }
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.1
+   },
+   {
+    "id": "hold",
+    "seconds": 0.3
+   },
+   {
+    "id": "back",
+    "seconds": 1.1
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-r14 第五批新写（Hark 2026-12-06）：并脚站（双脚中心相距 13 cm、膝 173°、双臂下垂）→ 小蹲摆臂 → 前脚掌蹬地双腿伸直离地 → 空中分腿，前脚掌落成宽距（双脚中心相距 60 cm、脚尖外开 25°）→ 蹲到底（膝约 77°、大腿接近水平、上身前倾 24°，双臂伸直前举到肩高）→ 蹬起伸直离地 → 空中并腿 → 前脚掌落地屈膝缓冲 → 站直",
+    "真实节奏 1.1+0.3+1.1=2.5 s（跳开蹲下+底部+跳回），与动画一致；rep_cycle；3×10，休息 45 s；doseRange 2–4 组 × 8–15 次；难度 2",
+    "coverFrame 36（1.2 s，宽距深蹲底）"
+   ],
+   "flags": [
+    "与深蹲跳区分：库内深蹲跳为 t-squat-jump / o-squat-jump-stick（原地垂直跳、双脚距离不变），派单所写 h-squat-jump 库内无此 id；本条每次落地改变站距（并脚↔宽距），以宽距深蹲为底",
+    "与 h-jumping-jack 开合跳区分：开合跳双腿基本伸直、手臂过头；本条每次跳开都蹲成大腿接近水平的宽距深蹲",
+    "与 h-sumo-squat 宽距相扑深蹲区分：相扑深蹲双脚固定不跳；本条在并脚与宽距之间跳换站距；不跳的左右侧步进深蹲是本条退阶（cautions 已写）"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 2.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "膝盖对脚尖",
+    "en": "Knees follow toes",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "落地要轻柔",
+    "en": "Soft, quiet landings",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}
