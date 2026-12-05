@@ -27,3 +27,6 @@
 - 画面（逐帧 spec）：站姿条两脚踝间距 0.33 m、膝 168°（微屈）、转 45°、一侧 5 s（转 1.75 / 停 1 / 回 2）；马步条踝距 0.66 m、膝 118°（蹲住）、脚尖外展 14°、转 35°、一侧 5.33 s（静 0.4 / 转 1.5 / 停 1 / 回 1.5）。都是双臂前平举、胯不动转胸口。
 - 文字：站姿条是灵活性（松上背，难度 1，2×每侧 8）；马步条是力量（腰侧 + 大腿，难度 2，3×每侧 8，协同含内收肌、臀）。
 - 处理：马步条改名「马步前平举转体 / Horse Stance Twist Reach」→「**马步平举转体 / Horse Stance Trunk Rotation**」（动作里没有往前够，中英对齐；与「站姿平举转体 / Standing Trunk Rotation」同一套叫法）。v3-text、配方、family、spec 名同步；站姿条原 flag 清掉并写结论。名称语音 zh/en 两句已按新名重录（voice_fill，technical-passed），包目录 `/workspace/work/meta-r1-out/packages/h-horse-stance-twist-reach/` 已换，旧的移到 `meta-r1-out/removed/h-horse-stance-twist-reach.pre-fix-r1/`。id 不变。
+
+## h-supported-dumbbell-wrist-ulnar-deviation WARN（第 5 项）
+- ai-tags 加替代器械 `substitutes: [{for: dumbbell, use: [water-bottle], loadNote: lighter}]`（词表已有 water-bottle，默认场景含 home），对应 audit-r1 已定的「加水瓶替代」，文本注意事项本来就写了「换轻的哑铃或握水瓶」。场景仍只标 home，不改文字、不改中英文名。`validate.py --strict` WARN 1→0。
