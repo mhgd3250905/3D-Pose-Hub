@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "t-roll-upper-back",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/t-roll-upper-back-r2.js",
     "tools/extra-neck-roller-r1/standards/t-roll-upper-back.json"
@@ -11,65 +11,53 @@
     "en": "Foam Roller Upper Back"
   },
   "purpose": {
-    "zh": "用两脚推地，让泡沫轴在两片肩胛骨之间的上背缓缓滚动。",
-    "en": "Push through the feet to roll the upper back between the shoulder blades."
+    "zh": "两脚推地，用泡沫轴滚松肩胛骨之间的上背",
+    "en": "Push through your feet to roll out the upper back between your shoulder blades."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "双手托头，抬起臀部，在肩胛骨范围内滚，不滚腰",
-        "en": "Hands behind the head, hips up, roll only over the shoulder-blade area, not the lower back"
+        "zh": "手托后脑，屁股抬起，只在肩胛骨那段滚",
+        "en": "Hands behind your head, hips up, roll only across your shoulder blades"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "仰卧屈膝，双脚踩地与髋同宽，泡沫轴横放在肩胛骨下缘。",
-        "en": "Lie on your back with knees bent and feet hip-width apart, the roller across the bottom of the shoulder blades."
+        "zh": "仰躺弯膝，两脚踩地跟胯一样宽，轴横在肩胛骨下沿。",
+        "en": "Lie back with knees bent, feet hip-width, roller across the bottom of your shoulder blades."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "双手托住后脑，手肘向前收，下巴微收；手只托着头，不往前拉脖子。",
-        "en": "Cradle the back of the head, elbows in, chin slightly tucked; the hands only support the head, they do not pull the neck forward."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "脚踩地把臀部抬起，用腿推着身体，泡沫轴从肩胛骨下缘滚到肩胛骨上缘，再滚回来。",
-        "en": "Lift the hips and push with the legs so the roller travels from the bottom to the top of the shoulder blades, then back."
+        "zh": "手只托着头，手肘往里收，别往前拽脖子。",
+        "en": "Your hands just cradle your head, elbows in. Don't pull on your neck."
       }
     }
   ],
   "commonErrors": [
     {
       "zh": "滚到腰上",
-      "en": "Rolling onto the lower back."
+      "en": "Rolling onto your lower back."
     },
     {
-      "zh": "双手用力把头往前拉",
-      "en": "Pulling the head forward with the hands."
-    },
-    {
-      "zh": "拱腰、肋骨外翻",
-      "en": "Arching the lower back and flaring the ribs."
+      "zh": "手使劲把头往前拽",
+      "en": "Yanking your head forward with your hands."
     }
   ],
   "cautions": [
     {
-      "zh": "压力以能自然呼吸为准。出现刺痛或发麻时停下。",
-      "en": "Use pressure that lets you breathe comfortably. Stop if you feel sharp pain or numbness."
+      "zh": "只滚肩胛骨那一段，脖子和腰都留在轴外",
+      "en": "Roll only the shoulder-blade area; keep your neck and lower back off the roller."
     },
     {
-      "zh": "滚动局限在肩胛骨上缘和下缘之间的上背。颈部和腰部留在轴外。",
-      "en": "Keep the rolling path between the upper and lower edges of the shoulder blades, clear of the neck and lower back."
+      "zh": "想轻一点就让屁股贴着地滚",
+      "en": "For less pressure, keep your hips on the floor."
     }
   ],
   "tags": {
@@ -95,20 +83,124 @@
   },
   "phases": {
     "start": {
-      "zh": "肩胛骨下缘",
-      "en": "Bottom of the shoulder blades"
+      "zh": "肩胛骨下沿",
+      "en": "Bottom of blades"
     },
     "peak": {
-      "zh": "肩胛骨上缘",
-      "en": "Top of the shoulder blades"
+      "zh": "肩胛骨上沿",
+      "en": "Top of blades"
     },
     "end": {
-      "zh": "滚回下缘",
-      "en": "Back to the bottom"
+      "zh": "滚回下沿",
+      "en": "Roll back down"
     }
   },
   "training": {
     "kind": "hold",
     "leadSeconds": 1
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+        "audit-r1 D（2026-12-05）：补 voiceGuide"
+      ],
+      "flags": []
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 4,
+        "role": "posture",
+        "zh": "轴只在肩胛骨那一段走",
+        "en": "Roller stays on the shoulder blades",
+        "from": [
+          "cue1",
+          "cautions[0]"
+        ]
+      },
+      {
+        "at": 13,
+        "role": "posture",
+        "zh": "手托着头，不拽脖子",
+        "en": "Hands cradle your head, no pulling",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "at": 22,
+        "role": "posture",
+        "zh": "两脚推地，腿带着身子走",
+        "en": "Your feet push, your legs move you",
+        "from": [
+          "cue2"
+        ]
+      },
+      {
+        "at": 31,
+        "role": "halfway",
+        "zh": "肋骨往下收，腰别拱",
+        "en": "Ribs down, no arch in your lower back",
+        "from": [
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 40,
+        "role": "posture",
+        "zh": "手肘往里收，夹着脑袋",
+        "en": "Elbows in beside your head",
+        "from": [
+          "cue3"
+        ]
+      },
+      {
+        "at": 49,
+        "role": "safety",
+        "zh": "太重就让屁股贴着地滚",
+        "en": "Too much? Keep your hips on the floor",
+        "from": [
+          "cautions[1]"
+        ]
+      },
+      {
+        "at": 57,
+        "key": "n.3"
+      },
+      {
+        "at": 58,
+        "key": "n.2"
+      },
+      {
+        "at": 59,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.release",
+        "p.rest",
+        "sec.15"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    }
   }
 }

@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "t-roll-lateral-thigh",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/t-roll-lateral-thigh-r2.js",
     "tools/extra-neck-roller-r1/standards/t-roll-lateral-thigh.json"
@@ -11,65 +11,53 @@
     "en": "Foam Roller Outer Thigh"
   },
   "purpose": {
-    "zh": "用前臂和上方脚分担重量，泡沫轴沿下方大腿外侧肌肉来回移动。",
-    "en": "Support your weight with the forearm and top foot as you roll the muscles along the outside of the lower thigh."
+    "zh": "侧躺在泡沫轴上，滚松大腿外侧",
+    "en": "Lie on your side on a foam roller and roll out the outside of your thigh."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "左侧卧，上方脚踩地，侧腿贴轴。",
-        "en": "Lie on your left side with the top foot planted and the outer thigh on the roller."
+        "zh": "小臂撑住，轴在下面那条腿外侧来回滚",
+        "en": "On your forearm, roll the outside of your bottom thigh"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "侧卧，下方前臂撑地、手肘在肩膀正下方，下方肩膀往下压、远离耳朵。",
-        "en": "Lie on your side on the forearm, elbow under the shoulder, bottom shoulder pressed down away from the ear."
+        "zh": "侧躺，手肘在肩膀正下方，上面的腿跨到前面踩地分担体重。",
+        "en": "Lie on your side, elbow under your shoulder, top leg crossed in front with that foot down to take some weight."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "泡沫轴横放在下方大腿外侧，下方腿伸直；上方腿跨到前面，脚踩在垫上，帮忙分担体重。",
-        "en": "The roller goes across the outside of the bottom thigh, bottom leg straight; the top leg crosses in front with its foot flat on the mat to take some weight."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "沿大腿外侧肌肉向下慢滚，再滚回。做完左侧，换右侧卧。",
-        "en": "Roll slowly down the muscle on the outside of the thigh and back. Switch to the right after the left side."
+        "zh": "从胯下面滚到膝盖上面，一侧做完翻身换另一侧。",
+        "en": "Roll from just below your hip to just above your knee. Finish one side, then roll over for the other."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "髋往下塌",
-      "en": "Letting the hips sag."
+      "zh": "胯往下塌，整个人压在轴上",
+      "en": "Hips sagging so your full weight is on the roller."
     },
     {
-      "zh": "下方肩膀耸到耳边",
-      "en": "Shrugging the bottom shoulder up to the ear."
-    },
-    {
-      "zh": "在最痛的地方来回猛磨",
-      "en": "Grinding hard over the most painful spot."
+      "zh": "下面的肩膀耸到耳朵边",
+      "en": "Bottom shoulder shrugging up to your ear."
     }
   ],
   "cautions": [
     {
-      "zh": "压力以能自然呼吸为准。出现刺痛或发麻时停下。",
-      "en": "Use pressure that lets you breathe comfortably. Stop if you feel sharp pain or numbness."
+      "zh": "别滚到胯外侧的骨头和膝盖上",
+      "en": "Keep the roller off the bony point of your hip and off your knee."
     },
     {
-      "zh": "避开髋外侧的骨点、膝关节和最疼的地方。",
-      "en": "Keep the roller off the bony outer hip, the knee joint and spots that cause pain."
+      "zh": "太疼就让上面那只脚多踩点地",
+      "en": "If it's too intense, put more weight through your top foot."
     }
   ],
   "tags": {
@@ -95,16 +83,16 @@
   },
   "phases": {
     "start": {
-      "zh": "髋骨下方",
-      "en": "Below the hip bone"
+      "zh": "胯下面",
+      "en": "Below the hip"
     },
     "peak": {
-      "zh": "膝外侧上方",
-      "en": "Above the outer knee"
+      "zh": "膝盖上面",
+      "en": "Above the knee"
     },
     "end": {
-      "zh": "滚回髋骨下方",
-      "en": "Back below the hip bone"
+      "zh": "滚回胯下面",
+      "en": "Roll back up"
     }
   },
   "training": {
@@ -113,5 +101,109 @@
     "perSide": "each-side-separately",
     "sideSwitchSeconds": 10
   },
-  "startingSide": "left"
+  "startingSide": "left",
+  "review": {
+    "r3": {
+      "changes": [
+        "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+        "audit-r1 D（2026-12-05）：cue 去掉写死的「左侧卧/右侧卧」（STYLE §4），startingSide 仍 left（动画先滚左腿）",
+        "audit-r1 D（2026-12-05）：补 voiceGuide"
+      ],
+      "flags": []
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 4,
+        "role": "posture",
+        "zh": "上面那只脚踩实，分担体重",
+        "en": "Top foot planted to take some weight",
+        "from": [
+          "cue2"
+        ]
+      },
+      {
+        "at": 12,
+        "role": "posture",
+        "zh": "下面的肩膀往下放，别耸",
+        "en": "Bottom shoulder down, away from your ear",
+        "from": [
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "at": 20,
+        "role": "halfway",
+        "zh": "胯撑住，别整个塌在轴上",
+        "en": "Hips held up, not sagging onto the roller",
+        "from": [
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 28,
+        "role": "safety",
+        "zh": "别滚到胯骨和膝盖上",
+        "en": "Stay off the hip bone and knee",
+        "from": [
+          "cautions[0]"
+        ]
+      },
+      {
+        "at": 36,
+        "role": "safety",
+        "zh": "太疼就让上面那只脚多踩点地",
+        "en": "Too much? Lean on your top foot",
+        "from": [
+          "cautions[1]"
+        ]
+      },
+      {
+        "at": 42,
+        "key": "n.3"
+      },
+      {
+        "at": 43,
+        "key": "n.2"
+      },
+      {
+        "at": 44,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSetsSameSide": [
+        "p.rest",
+        "sec.15"
+      ],
+      "sideDone": [
+        "p.release",
+        "p.switch_right"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    },
+    "sides": {
+      "order": [
+        "left",
+        "right"
+      ],
+      "perSide": "each-side-separately"
+    }
+  }
 }

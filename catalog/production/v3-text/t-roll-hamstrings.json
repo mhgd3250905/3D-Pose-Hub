@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "t-roll-hamstrings",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/t-roll-hamstrings.js",
     "tools/extra-neck-roller-r1/standards/t-roll-hamstrings.json"
@@ -11,65 +11,53 @@
     "en": "Foam Roller Hamstrings"
   },
   "purpose": {
-    "zh": "双掌分担重量，用泡沫轴缓慢滚压大腿后侧肌肉。",
-    "en": "Use the hands for support while rolling the muscles at the backs of the thighs."
+    "zh": "两手撑地顶起屁股，用泡沫轴滚松大腿后面",
+    "en": "Hands down and hips up, roll out the backs of your thighs on a foam roller."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "双手撑地抬起臀部，从坐骨下方滚到膝窝上方",
-        "en": "Hands behind you, hips up, roll from below the sit bones to above the back of the knee"
+        "zh": "手撑地屁股抬起，轴在大腿后面来回滚",
+        "en": "Hands down, hips up, roll along the backs of your thighs"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "坐在垫上，泡沫轴横放在大腿下，双手撑在髋后方的垫子上，手臂伸直。",
-        "en": "Sit with the roller across the backs of the thighs, hands on the mat behind the hips, arms straight."
+        "zh": "坐着把轴横放在大腿下，两手撑在屁股后面，手臂伸直。",
+        "en": "Sit with the roller under your thighs, hands behind your hips, arms straight."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "推地把臀部抬离垫子，胸口打开，肩膀往下沉、远离耳朵，下巴微收，不要仰头。",
-        "en": "Press into the hands to lift the hips; open the chest, shoulders down away from the ears, chin slightly tucked, head not tipped back."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "用手推着身体前后移动，泡沫轴从坐骨下方滚到膝窝上方，再滚回来。",
-        "en": "Push with the hands so the roller travels from just below the sit bones to just above the back of the knee, then back."
+        "zh": "用手推着身子前后挪，从屁股下面滚到膝窝上面。",
+        "en": "Push with your hands to move back and forth, from just under your butt to just above the backs of your knees."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "滚进膝窝",
-      "en": "Rolling into the back of the knee."
+      "zh": "滚进膝窝里",
+      "en": "Rolling into the back of your knee."
     },
     {
-      "zh": "耸肩、头往后仰",
-      "en": "Shrugging and tipping the head back."
-    },
-    {
-      "zh": "撑地的手臂弯着、塌肩",
-      "en": "Bent, collapsing arms."
+      "zh": "耸着肩，头往后仰",
+      "en": "Shrugging with your head tipped back."
     }
   ],
   "cautions": [
     {
-      "zh": "压力以能自然呼吸为准。出现刺痛或发麻时停下。",
-      "en": "Use pressure that lets you breathe comfortably. Stop if you feel sharp pain or numbness."
+      "zh": "压着刺疼或发麻就挪开那个点",
+      "en": "Move off any spot that gives sharp pain or tingling."
     },
     {
-      "zh": "两端都停在肌肉上，避开坐骨和膝窝。",
-      "en": "Keep the roller on muscle, clear of the sit bones and the creases behind the knees."
+      "zh": "想压得重一点就把一条腿叠到另一条上",
+      "en": "For more pressure, stack one leg on the other."
     }
   ],
   "tags": {
@@ -94,20 +82,125 @@
   },
   "phases": {
     "start": {
-      "zh": "坐骨下方",
-      "en": "Below the sit bones"
+      "zh": "屁股下面",
+      "en": "Below your butt"
     },
     "peak": {
-      "zh": "膝窝上方",
-      "en": "Above the knee creases"
+      "zh": "膝窝上面",
+      "en": "Above the knees"
     },
     "end": {
-      "zh": "滚回坐骨下方",
-      "en": "Back below the sit bones"
+      "zh": "滚回屁股下",
+      "en": "Roll back up"
     }
   },
   "training": {
     "kind": "hold",
     "leadSeconds": 1
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+        "audit-r1 D（2026-12-05）：滚压按计时保留（真实做法按时间滚，动作是连续来回，不计次）",
+        "audit-r1 D（2026-12-05）：补 voiceGuide"
+      ],
+      "flags": []
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 4,
+        "role": "posture",
+        "zh": "轴停在膝窝上面，不滚进去",
+        "en": "Stop above the back of the knee",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 13,
+        "role": "posture",
+        "zh": "肩膀往下放，胸口打开",
+        "en": "Shoulders down, chest open",
+        "from": [
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "at": 22,
+        "role": "posture",
+        "zh": "手臂撑直，用手推着身子走",
+        "en": "Arms straight, your hands move you",
+        "from": [
+          "cue2",
+          "cue3"
+        ]
+      },
+      {
+        "at": 31,
+        "role": "halfway",
+        "zh": "紧的地方可以多压一会儿",
+        "en": "Spend a little longer on tight spots",
+        "from": [
+          "cue1"
+        ]
+      },
+      {
+        "at": 40,
+        "role": "breath",
+        "zh": "压着还能正常说话就对了",
+        "en": "You should still be able to talk",
+        "from": [
+          "cautions[0]"
+        ]
+      },
+      {
+        "at": 49,
+        "role": "safety",
+        "zh": "刺疼或发麻就挪开那个点",
+        "en": "Move off any spot that's sharp or tingly",
+        "from": [
+          "cautions[0]"
+        ]
+      },
+      {
+        "at": 57,
+        "key": "n.3"
+      },
+      {
+        "at": 58,
+        "key": "n.2"
+      },
+      {
+        "at": 59,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.release",
+        "p.rest",
+        "sec.15"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    }
   }
 }

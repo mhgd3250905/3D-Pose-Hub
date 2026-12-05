@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "t-roll-lats",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/t-roll-lats.js",
     "tools/extra-neck-roller-r1/standards/t-roll-lats.json"
@@ -11,65 +11,53 @@
     "en": "Foam Roller Lats"
   },
   "purpose": {
-    "zh": "左侧卧，由泡沫轴托住左侧背部靠外的肌肉，在腋下方小范围滚动。",
-    "en": "Lie on your left side and roll a short section of the outer back below the armpit."
+    "zh": "侧躺在泡沫轴上，滚松腋下往下那块侧背",
+    "en": "Lie on your side on a foam roller and roll out the side of your back below the armpit."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "左臂向头顶伸，在左侧背部小范围滚。",
-        "en": "Reach the left arm overhead and roll a short section of the left outer back."
+        "zh": "下面的手臂伸过头，轴在腋下往下的侧背滚",
+        "en": "Bottom arm overhead, roll the side of your back just below the armpit"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "侧卧，泡沫轴横放在身体下面，位置在腋下稍下方的侧背。",
-        "en": "Lie on your side with the roller across the side of the upper back, just below the armpit."
+        "zh": "侧躺，轴横在腋下稍下方，弯膝两腿叠好，上面的手扶胯。",
+        "en": "Lie on your side with the roller just below your armpit, knees bent and stacked, top hand on your hip."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "下方手臂伸直举过头，掌心朝下贴在垫上；屈膝，两腿叠在一起，上方手扶在髋上。",
-        "en": "Reach the bottom arm long overhead, palm down on the mat; bend the knees and stack the legs, top hand on the hip."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "轴贴左侧背部的肌肉，向腋下方向小幅移动再滚回。换边时转向右侧卧。",
-        "en": "Keep the roller under the left outer back. Roll a short distance toward the armpit and back. Turn onto your right side for the other side."
+        "zh": "只在侧背小范围滚，一侧做完翻身换另一侧。",
+        "en": "Roll only a short stretch of your side back. Finish one side, then roll over for the other."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "滚进腋窝",
-      "en": "Rolling into the armpit."
+      "zh": "滚进腋窝或滚到腰侧",
+      "en": "Rolling into the armpit or down onto your waist."
     },
     {
-      "zh": "滚到腰侧",
-      "en": "Rolling down onto the side of the waist."
-    },
-    {
-      "zh": "下方手臂弯着、耸肩",
+      "zh": "下面的手臂弯着、肩膀耸起来",
       "en": "Bending the bottom arm and shrugging."
     }
   ],
   "cautions": [
     {
-      "zh": "压力以能自然呼吸为准。出现刺痛或发麻时停下。",
-      "en": "Use pressure that lets you breathe comfortably. Stop if you feel sharp pain or numbness."
+      "zh": "别压在腋窝和肩膀的骨头上",
+      "en": "Keep the roller off your armpit and the bony point of your shoulder."
     },
     {
-      "zh": "避开腋窝、肩关节和突出肋骨。",
-      "en": "Keep the roller off the armpit, shoulder joint and prominent ribs."
+      "zh": "手发麻就把轴往下挪一点",
+      "en": "If your hand tingles, move the roller a little lower."
     }
   ],
   "tags": {
@@ -94,16 +82,16 @@
   },
   "phases": {
     "start": {
-      "zh": "肋骨中段",
-      "en": "Middle of the ribs"
+      "zh": "侧背中间",
+      "en": "Mid side"
     },
     "peak": {
       "zh": "腋下附近",
       "en": "Near the armpit"
     },
     "end": {
-      "zh": "滚回肋骨中段",
-      "en": "Back to the ribs"
+      "zh": "滚回中间",
+      "en": "Roll back"
     }
   },
   "training": {
@@ -112,5 +100,111 @@
     "perSide": "each-side-separately",
     "sideSwitchSeconds": 10
   },
-  "startingSide": "left"
+  "startingSide": "left",
+  "review": {
+    "r3": {
+      "changes": [
+        "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+        "audit-r1 D（2026-12-05）：purpose 原来只写体位，改成练哪儿；cue 去掉写死的「左」（STYLE §4），startingSide 仍 left",
+        "audit-r1 D（2026-12-05）：补 voiceGuide"
+      ],
+      "flags": []
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 4,
+        "role": "posture",
+        "zh": "下面的手臂一直伸过头",
+        "en": "Bottom arm stays reaching overhead",
+        "from": [
+          "cue1",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "at": 12,
+        "role": "posture",
+        "zh": "轴在腋下往下一点，别进腋窝",
+        "en": "Just below the armpit, not in it",
+        "from": [
+          "commonErrors[0]",
+          "cautions[0]"
+        ]
+      },
+      {
+        "at": 20,
+        "role": "halfway",
+        "zh": "两腿叠好，上面的手扶着胯",
+        "en": "Legs stacked, top hand on your hip",
+        "from": [
+          "cue2"
+        ]
+      },
+      {
+        "at": 28,
+        "role": "posture",
+        "zh": "别滚到腰上，侧背就够",
+        "en": "Stay off your waist, side back only",
+        "from": [
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 36,
+        "role": "safety",
+        "zh": "手发麻就把轴往下挪一点",
+        "en": "Hand tingling? Move the roller down a bit",
+        "from": [
+          "cautions[1]"
+        ]
+      },
+      {
+        "at": 42,
+        "key": "n.3"
+      },
+      {
+        "at": 43,
+        "key": "n.2"
+      },
+      {
+        "at": 44,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSetsSameSide": [
+        "p.rest",
+        "sec.15"
+      ],
+      "sideDone": [
+        "p.release",
+        "p.switch_right"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    },
+    "sides": {
+      "order": [
+        "left",
+        "right"
+      ],
+      "perSide": "each-side-separately"
+    }
+  }
 }
