@@ -28,12 +28,12 @@ A['h-toy-soldier-kick'] = dict(
  purpose=('让大腿后面和胯活动开，跑跳前热身用', 'Loosens the backs of your thighs and your hips before running or jumping.'),
  cues=C(('腿伸直往前踢，脚尖去碰另一边伸出的手', 'Kick a straight leg up toward the opposite outstretched hand'),
         ('站着的那只脚整个脚掌踩地，上身挺直，别弯腰去凑脚尖。', "Keep the standing foot flat and your chest tall; don't bend over to meet your toes."),
-        ('右腿先踢，左右各踢一次算 1 次；够不到手就踢到哪儿算哪儿。', "Right leg kicks first; one kick with each leg counts as one. If you can't reach your hand, kick as high as is comfortable.")),
+        ('两条腿轮流踢，一边踢一次合起来算 1 次；够不到手就踢到哪儿算哪儿。', "Kick with each leg in turn; one kick per leg makes one rep. If you can't reach your hand, kick as high as is comfortable.")),
  errors=[('为了踢高弯腰驼背，上身往前扑', 'Rounding your back and lunging forward to kick higher.'),
          ('踢的那条腿膝盖弯了', 'Bending the kicking knee.')],
  cautions=[('大腿后面拉得发紧时，踢低一点，别甩着硬踢', "If the back of your thigh pulls tight, kick lower and don't fling the leg."),
            ('单腿站不稳时，站在墙边，一只手扶墙', 'If balance is shaky, stand next to a wall and touch it with one hand.')],
- tags=dict(category='mobility', activeMuscles=['hamstrings', 'hip-flexors'], synergistMuscles=['quadriceps', 'core'], equipment=[], position='standing', difficulty=1),
+ tags=dict(category='mobility', activeMuscles=['hamstrings', 'hip-flexors'], synergistMuscles=['quadriceps', 'abs'], equipment=[], position='standing', difficulty=1),
  unilateral=False, start='right',
  dose=dict(mode='reps', sets=2, reps=8, restSeconds=30),
  phases=(('抬腿前踢', 'Kick up'), ('脚碰到手', 'Touch your hand'), ('落脚站稳', 'Step down')),
@@ -44,8 +44,9 @@ A['h-toy-soldier-kick'] = dict(
           '草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写',
           '左右轮流：rep_alternate、repUnit left+right、剂量每侧 8 次；startingSide right（spec 0–3 s 右腿先踢）',
           '节奏按真实带练：一侧一下 2.4 s（踢起 1.2 / 落下 1.2），小幅热身动作；一左一右计 1 次 = 4.8 s',
-          '肌群码改库内常用 quadriceps/core；tags.scenes 移到 ai-tags'],
- flags=['unilateral 保持 false（左右轮流），与样板后撤弓步接提膝（unilateral true + alternate）写法不同；按 text.py 两种都放行，发布若要统一请定']
+          '肌群码改库内常用 quadriceps/core；tags.scenes 移到 ai-tags',
+          'unilateral 保持 false（左右轮流），与样板后撤弓步接提膝（unilateral true + alternate）写法不同；按 text.py 两种都放行，发布若要统一请定'],
+ flags=[]
 )
 
 A['h-shin-box-get-up'] = dict(
@@ -58,7 +59,7 @@ A['h-shin-box-get-up'] = dict(
          ('跪起来后腰往前挺，屁股没夹紧', 'Arching your lower back at the top instead of squeezing your butt.')],
  cautions=[('膝盖压在硬地上疼时，垫子折两层再跪', 'If your knees hurt on a hard floor, fold the mat double.'),
            ('坐不进 90/90 时，两腿的角度放大一点，屁股下垫条折好的毛巾', "If you can't sit in 90/90, open the knee angles a bit and sit on a folded towel.")],
- tags=dict(category='strength', activeMuscles=['glutes', 'hip-rotators'], synergistMuscles=['quadriceps', 'core'], equipment=['mat'], position='kneeling', difficulty=2),
+ tags=dict(category='strength', activeMuscles=['glutes', 'hip-rotators'], synergistMuscles=['quadriceps', 'abs'], equipment=['mat'], position='kneeling', difficulty=2),
  unilateral=True, start='right',
  dose=dict(mode='reps', sets=2, reps=6, restSeconds=30),
  phases=(('顶胯跪起', 'Rise up'), ('跪直夹臀', 'Squeeze tall'), ('坐回垫子', 'Sit down')),
@@ -68,8 +69,9 @@ A['h-shin-box-get-up'] = dict(
  changes=['草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写（名称保留）',
           '单侧分开做：startingSide right（spec 右腿在前、左腿在侧后），each-side-separately；换边要重新坐成另一边 90/90，sideSwitchSeconds 8→10',
           '节奏按真实带练：一下 4.5 s（顶起 1.8 / 跪直停 1.0 / 坐回 1.7），大幅动作；剂量每侧 6 次',
-          '肌群码改库内常用 quadriceps/core'],
- flags=['startingSide 取「前腿」那侧（右腿在前）；90/90 起身两侧都发力，若 App 侧向口径要按后腿算请改']
+          '肌群码改库内常用 quadriceps/abs（腹部统一 abs）',
+          'startingSide 取「前腿」那侧（右腿在前）；90/90 起身两侧都发力，若 App 侧向口径要按后腿算请改'],
+ flags=[]
 )
 
 A['h-db-floor-pullover'] = dict(
@@ -82,7 +84,7 @@ A['h-db-floor-pullover'] = dict(
          ('手肘一会儿弯一会儿直，变成了推举', 'Bending and straightening the elbows so it turns into a press.')],
  cautions=[('肩膀到头后卡着疼时，只放到耳朵旁边就拉回来', 'If your shoulder pinches overhead, stop at ear level.'),
            ('先用轻哑铃，两手托不牢就别加重', "Start light; if your grip on the end feels shaky, don't go heavier.")],
- tags=dict(category='strength', activeMuscles=['lats', 'chest'], synergistMuscles=['triceps', 'serratus', 'core'], equipment=['dumbbell', 'mat'], position='supine', difficulty=2),
+ tags=dict(category='strength', activeMuscles=['lats', 'chest'], synergistMuscles=['triceps', 'serratus', 'abs'], equipment=['dumbbell', 'mat'], position='supine', difficulty=2),
  unilateral=False,
  dose=dict(mode='reps', sets=3, reps=10, restSeconds=60),
  phases=(('往头后放', 'Reach back'), ('停在头后', 'Stretch overhead'), ('拉回胸口', 'Pull over chest')),
@@ -100,7 +102,7 @@ A['h-standing-knee-to-elbow'] = dict(
  purpose=('练肚子两侧和单腿站稳，站着就能把身体活动热', 'Works the sides of your waist and one-leg balance; a quick standing warm-up.'),
  cues=C(('膝盖抬到腰高，转胸口让另一边手肘去碰它', 'Lift your knee to waist height and turn your chest so the other elbow meets it'),
         ('指尖轻搭在耳朵边，手肘往两边张开，别抱头拽脖子。', "Fingertips lightly by your ears, elbows wide; don't pull on your neck."),
-        ('左膝先抬，左右各碰一次记 1 次；站着的腿踩稳别晃。', 'Left knee goes first; a touch on each side makes one rep. Keep the standing leg steady.')),
+        ('两边轮流抬膝，两边都碰过一次记 1 次；站着的腿踩稳别晃。', 'Alternate knees; once both sides have touched, that is one rep. Keep the standing leg steady.')),
  errors=[('低头弯腰去找膝盖，膝盖没抬起来', 'Hunching down to meet a knee that barely lifts.'),
          ('手拽着脖子往下拉', 'Pulling on your neck with your hands.')],
  cautions=[('单腿站着晃时，膝盖抬低一点，碰不到也没关系', "If you wobble on one leg, lift the knee lower; it's fine if they don't touch."),
@@ -116,8 +118,9 @@ A['h-standing-knee-to-elbow'] = dict(
           '草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写',
           '左右轮流：rep_alternate、repUnit left+right、每侧 10 次；startingSide left（spec 0–4.5 s 左膝先抬、右肘去碰）',
           '节奏按真实带练：一侧一下 3.0 s（抬膝转身 1.3 / 碰肘 0.5 / 落脚 1.2），不照动画 4.5 s；一左一右计 1 次 = 6.0 s',
-          '肌群码改库内常用 quadriceps；手放耳边，cautions 写脖子酸的退法'],
- flags=['startingSide left（先抬的膝盖），无 p.left_first 共用词，voiceGuide 不加 before']
+          '肌群码改库内常用 quadriceps；手放耳边，cautions 写脖子酸的退法',
+          'startingSide left（先抬的膝盖），无 p.left_first 共用词，voiceGuide 不加 before'],
+ flags=[]
 )
 
 A['h-gate-pose'] = dict(
@@ -130,18 +133,21 @@ A['h-gate-pose'] = dict(
          ('手压着膝盖硬往下弯', 'Leaning on your knee to force a deeper bend.')],
  cautions=[('跪着的膝盖疼时，膝盖下面多垫一条毛巾', 'If the kneeling knee hurts, put a folded towel under it.'),
            ('腰侧拉得发紧时，弯小一点，不用硬够', "If the side of your waist feels tight, bend less; don't force the reach.")],
- tags=dict(category='mobility', activeMuscles=['obliques', 'lats'], synergistMuscles=['adductors'], equipment=['mat'], position='kneeling', difficulty=1),
+ tags=dict(category='stretch', activeMuscles=['obliques', 'lats'], synergistMuscles=['adductors'], equipment=['mat'], position='kneeling', difficulty=1),
  unilateral=True, start='right',
- dose=dict(mode='reps', sets=2, reps=6, restSeconds=30),
- phases=(('侧弯够远', 'Bend to the side'), ('停在最远', 'Stay long'), ('举臂立直', 'Come up tall')),
- training=dict(kind='rep_hold', phases=[('go', 2.0), ('hold', 2.0), ('back', 1.5)], perSide='each-side-separately', sideSwitchSeconds=10),
- reminders=[R(1, 'form', '胸口一直朝前，别往地上倒', 'Chest stays facing forward, not the floor', ['cue1', 'commonErrors[0]']),
-            R(3, 'halfway', '下面的手顺着小腿滑，别压膝盖', 'Slide your hand along the shin, not on the knee', ['cue3', 'commonErrors[1]'])],
+ dose=dict(mode='time', sets=2, seconds=30, restSeconds=15),
+ phases=(('跪好伸腿', 'Kneel, leg out'), ('侧弯够远', 'Bend to the side'), ('就停在这儿', 'Stay long')),
+ training=dict(kind='hold', perSide='each-side-separately', sideSwitchSeconds=10),
+ set=[{'at': 0, 'key': 'p.go'},
+      {'at': 4, 'role': 'posture', 'zh': '胸口一直朝前，别往地上倒', 'en': 'Chest faces forward, not the floor', 'from': ['cue1', 'commonErrors[0]']},
+      {'at': 13, 'role': 'halfway', 'zh': '下面的手顺着小腿放，别压膝盖', 'en': 'Bottom hand rests on the shin, not the knee', 'from': ['cue3', 'commonErrors[1]']},
+      {'at': 21, 'role': 'safety', 'zh': '腰侧发紧就弯小一点，别硬够', 'en': "If your waist feels tight, bend less", 'from': ['cautions[1]']},
+      {'at': 27, 'key': 'n.3'}, {'at': 28, 'key': 'n.2'}, {'at': 29, 'key': 'n.1'}],
  changes=['草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写（名称保留）',
-          '按动画的侧弯—停—立直往返做动态侧伸计次：category stretch→mobility，rep_hold 一下 5.5 s（侧弯 2.0 / 停 2.0 / 立直 1.5），不照动画 9 s 的 3 s 停留；剂量每侧 6 次',
-          'startingSide right（伸直腿那侧，spec 先往右弯）；换边要换跪的膝盖，sideSwitchSeconds 8→10'],
- flags=['查重：与 o-stand-sidebend 站姿过头侧弯、h-seated-straddle-side-bend 相近（都是侧弯），本条单膝跪、伸直腿侧弯，按不同动作照常做', '真实练法也常做成每侧静止保持 30 秒（STYLE §5 静态拉伸）；这里按动画往返做成动态计次，若要改成计时请定',
-        'startingSide 指伸直腿、往那边弯的一侧（被拉开的是另一侧身体）']
+          '按真实练法做静态侧弯拉伸：每侧保持 30 秒（STYLE §5 静态拉伸 / 10:50 口径），2 组，组间 15 秒；training hold（App 计时）；草稿 rep_hold 每侧 6 次改掉',
+          'startingSide right（伸直腿、往那边弯的一侧，spec 先往右弯）；换边要换跪的膝盖，sideSwitchSeconds 8→10',
+          'coverFrame 取 spec stillAt 5.0 s 侧弯到最远的停留中点'],
+ flags=['查重：与 o-stand-sidebend 站姿过头侧弯、h-seated-straddle-side-bend 都是侧弯，本条单膝跪、伸直腿侧弯，按不同动作照常做；若认为同一个请定']
 )
 
 A['h-duck-walk'] = dict(
@@ -149,12 +155,12 @@ A['h-duck-walk'] = dict(
  purpose=('蹲到底往前往后走，练大腿、屁股和蹲着的平衡', 'Walking in a deep squat builds your thighs, butt and balance at the bottom.'),
  cues=C(('蹲到底不起身，抬脚往前迈一小步再踩实', 'Stay low in a deep squat and take small steps, planting each foot'),
         ('脚后跟尽量踩平，两手往前平伸帮你找平衡。', 'Keep your heels as flat as you can and reach both arms forward for balance.'),
-        ('往前走四步再往后退四步；右脚先迈，左右脚各迈一步算 1 次。', 'Four steps forward, four steps back. Right foot first; one step with each foot makes one rep.')),
+        ('往前走四步再往后退四步；两只脚各迈出一步，算 1 次。', 'Four steps forward, four steps back; a step with each foot makes one rep.')),
  errors=[('走着走着屁股抬高，变成半蹲', 'Hips creeping up into a half squat as you go.'),
          ('脚尖蹭着地拖过去', 'Dragging your toes along the floor.')],
  cautions=[('膝盖蹲到底发疼时，蹲高一点走，或者换成普通深蹲', 'If your knees hurt at the bottom, walk a little higher or do regular squats instead.'),
            ('脚后跟踩不平、人往后倒时，先练蹲到底停住，再来走', 'If your heels lift or you tip backward, practice sitting in a deep squat before walking it.')],
- tags=dict(category='strength', activeMuscles=['quadriceps', 'glutes'], synergistMuscles=['calves', 'core'], equipment=[], position='standing', difficulty=3),
+ tags=dict(category='strength', activeMuscles=['quadriceps', 'glutes'], synergistMuscles=['calves', 'abs'], equipment=[], position='standing', difficulty=3),
  unilateral=False, start='right',
  dose=dict(mode='reps', sets=2, reps=8, restSeconds=45),
  phases=(('抬脚迈步', 'Step forward'), ('脚掌踩实', 'Plant the foot'), ('重心跟上', 'Shift your weight')),
@@ -162,11 +168,11 @@ A['h-duck-walk'] = dict(
  reminders=[R(2, 'form', '屁股一直蹲低，别抬成半蹲', 'Hips stay low the whole way', ['cue1', 'commonErrors[0]']),
             R(5, 'halfway', '脚掌离地再迈，别蹭着地', "Lift your feet, don't drag your toes", ['commonErrors[1]'])],
  changes=['草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写（名称保留）',
-          '按步计次：左右脚各迈一步算 1 次（rep_alternate、left+right），每侧 8 步 = 往前 4 步退 4 步走两趟；startingSide right（spec 右脚先迈）',
+          '按步计次：左右脚各迈一步算 1 次（rep_alternate、left+right），每侧 8 次 = 往前 4 步退 4 步做两遍；startingSide right（spec 右脚先迈）',
           '节奏按真实带练：一步 2.0 s（迈步 1.2 / 踩实换重心 0.8），全蹲走得慢，不照动画 1 s/步；一左一右 = 4.0 s',
-          '草稿 phases 只有 go 1.0 s，补全；肌群码改库内常用 quadriceps/core'],
- flags=['一步 2.0 s 是按全蹲入门者偏慢的节奏，比 STYLE「3–4 s/下」短，因为计数单位是一步；若要按「一趟 4 步」计次请定',
-        'difficulty 3：要能脚跟踩平蹲到底，入门者可能做不满']
+          '草稿 phases 只有 go 1.0 s，补全；肌群码改库内常用 quadriceps/abs',
+          'difficulty 3：要能脚跟踩平蹲到底，入门者可能做不满'],
+ flags=['一步 2.0 s 是按全蹲入门者偏慢的节奏，比 STYLE「3–4 s/下」短，因为计数单位是一步；若要按「往前 4 步再退回」整段计 1 次请定']
 )
 
 A['h-shoulder-cars'] = dict(
@@ -189,9 +195,10 @@ A['h-shoulder-cars'] = dict(
           '草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写',
           '单侧分开做：startingSide right（spec 右臂画圈、左手叉腰），站着原地换手，不写 sideSwitchSeconds（草稿 6 去掉）',
           '计数：一圈算 1 次，往前一圈、反着一圈轮流（spec 0–8 s 往前、8–16 s 反向）；rep_cycle 一圈 6.0 s（举到头顶 3.0 / 绕到身后落下 3.0），不照动画 8 s；剂量每侧 4 圈',
-          '肌群码 traps 不在库内常用码，改 scapular'],
- flags=['每侧只 4 次，次数组只放 1 句自写讲解（第 1 圈后）+ p.last_rep',
-        '一圈 6 s 比「画圈约 5 s」稍慢：肩关节大圈要慢画，按真实带练定']
+          '肌群码 traps 不在库内常用码，改 scapular',
+          '每侧只 4 次，次数组只放 1 句自写讲解（第 1 圈后）+ p.last_rep',
+          '一圈 6 s 比「画圈约 5 s」稍慢：肩关节大圈要慢画，按真实带练定'],
+ flags=[]
 )
 
 A['h-deep-squat-heel-raise'] = dict(
@@ -222,11 +229,11 @@ A['h-carioca-walk'] = dict(
  purpose=('交叉步横着走，让脚踝、膝盖和胯配合更灵活', 'Crossover side-stepping gets your ankles, knees and hips moving together.'),
  cues=C(('胸口朝前，后腿一次从前面、一次从后面交叉着横走', 'Chest faces forward as the trailing leg crosses in front, then behind, as you move sideways'),
         ('膝盖一直微微弯着，脚踩实了再迈下一步，不跳。', 'Keep your knees soft and plant each foot before the next step; no hopping.'),
-        ('往左走四步、再往右走四步回到原地，两边各走一趟算 1 次。', 'Four steps to the left, then four steps right back to the start; one trip each way counts as one.')),
+        ('往一边横走四步，再往另一边走四步回到原地，算 1 次。', 'Four steps to one side, then four steps the other way back to the start, counts as one rep.')),
  errors=[('胸口跟着胯一起转，变成侧着身走', 'Chest turning with the hips so you walk side-on.'),
          ('腿伸得笔直，交叉时绊脚', 'Locked knees that make you trip on the cross.')],
  cautions=[('交叉时总绊脚，就把步子迈小一点', 'If you keep catching your feet, take smaller steps.'),
-           ('地方不够宽时，每趟只走两步就往回走', "If you're short on room, take just two steps each way.")],
+           ('地方不够宽时，每边只走两步就往回走', "If you're short on room, take just two steps each way.")],
  tags=dict(category='mobility', activeMuscles=['hip-rotators', 'adductors'], synergistMuscles=['abductors', 'calves', 'obliques'], equipment=[], position='standing', difficulty=2),
  unilateral=False, start='left',
  dose=dict(mode='reps', sets=2, reps=4, restSeconds=30),
@@ -234,11 +241,11 @@ A['h-carioca-walk'] = dict(
  training=dict(kind='rep_alternate', phases=[('go', 4.0)], perSide='alternate', repUnit='left+right'),
  reminders=[R(1, 'form', '胸口一直朝前，只让胯跟着腿转', 'Chest faces forward, only your hips turn with the legs', ['cue1', 'commonErrors[0]'])],
  changes=['英文名去掉 Lateral（Slow Carioca Walk）；草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写',
-          '计数单位改「趟」：往一边走 4 步算一侧一下（spec 0–4.4 s 往左、4.4–8.85 s 往右回到原地），一左一右两趟算 1 次；rep_alternate、left+right、每侧 4 趟',
-          '节奏按真实带练：慢速交叉步约 1 s 一步，一趟 4.0 s，一左一右 = 8.0 s；草稿 go 1.0 s 只是一步',
-          'startingSide left（先往左走）；肌群码改库内常用 abductors'],
- flags=['每次 8 s 处在 text.py 上限，若想更短可改每趟 3 步；交叉的那条腿每个方向固定（往左时右腿交叉），所以「侧」按走的方向算',
-        '每侧只 4 次，次数组只放 1 句自写讲解 + p.last_rep；startingSide left，无 p.left_first，不加 before']
+          '计数单位「次」：往一边走 4 步算一侧一下（spec 0–4.4 s 往左、4.4–8.85 s 往右回到原地），一左一右算 1 次；rep_alternate、left+right、每侧 4 次',
+          '节奏按真实带练：慢速交叉步约 1 s 一步，往一边 4 步 4.0 s，一左一右 = 8.0 s；草稿 go 1.0 s 只是一步',
+          'startingSide left（先往左走）；肌群码改库内常用 abductors',
+          '每侧只 4 次，次数组只放 1 句自写讲解 + p.last_rep；startingSide left（先往左走），无 p.left_first，不加 before；交叉的那条腿每个方向固定，所以「侧」按走的方向算'],
+ flags=['每次 8 s 处在 text.py 上限，若想更短可改每侧走 3 步，请定']
 )
 
 A['h-pilates-saw'] = dict(
@@ -246,7 +253,7 @@ A['h-pilates-saw'] = dict(
  purpose=('坐着转身再往前够，让上背转得开，也拉一拉大腿后面', 'Twisting and reaching forward from a wide seat loosens your upper back and stretches the backs of your thighs.'),
  cues=C(('坐直分开腿，转身用手去够另一边脚的小脚趾外侧', 'Sit tall with legs wide, twist and reach your hand past the opposite little toe'),
         ('两边屁股坐稳在垫子上，转身往前够时，后面那边屁股别掀起来。', "Keep both sit bones on the mat; the back hip doesn't lift as you twist and reach."),
-        ('先往左腿转，左右各够一次算 1 次；后面那只手同时往后上方伸长。', 'Twist toward the left leg first; one reach to each side makes one rep. The back arm stretches long behind you.')),
+        ('两边轮流转，各够一次合起来算 1 次；后面那只手同时往后上方伸长。', 'Twist to each side in turn; a reach to both sides makes one rep. The back arm stretches long behind you.')),
  errors=[('屁股掀起一边去凑远', 'Lifting one hip to reach farther.'),
          ('只弯腰不转身，胸口冲着地', 'Folding forward without twisting, chest facing the floor.')],
  cautions=[('大腿后面太紧够不到脚时，膝盖微微弯一点', 'If tight backs of the thighs stop your reach, bend your knees slightly.'),
@@ -262,8 +269,9 @@ A['h-pilates-saw'] = dict(
           '草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写',
           '左右轮流：rep_alternate、left+right、每侧 6 次；startingSide left（spec 0–4.5 s 先转向左腿、右手够左脚）',
           '节奏按真实带练：一侧一下 4.0 s（转身前够 2.0 / 够到停 0.6 / 坐直 1.4），大幅动作；一左一右 = 8.0 s',
-          'difficulty 1→2：直腿分腿坐直并前够要一定柔韧；肌群码 erectors 改库内常用 lower-back'],
- flags=['startingSide left（先转向的那条腿），无 p.left_first，不加 before']
+          'difficulty 1→2：直腿分腿坐直并前够要一定柔韧；肌群码 erectors 改库内常用 lower-back',
+          'startingSide left（先转向的那条腿），无 p.left_first，不加 before'],
+ flags=[]
 )
 
 A['h-forearm-plank-rock'] = dict(
@@ -271,7 +279,7 @@ A['h-forearm-plank-rock'] = dict(
  purpose=('前臂撑着身体往前往后挪，练肚子和肩膀扛得住', 'Rocking forward and back in a forearm plank trains your abs and shoulders to hold you steady.'),
  cues=C(('身体绷成一块板，脚尖蹬着往前挪过手肘，再往后推', 'Body stiff as a board, push off your toes to slide forward past your elbows, then back'),
         ('手肘在肩膀正下方，头到脚后跟一条直线。', 'Elbows under your shoulders, one straight line from head to heels.'),
-        ('只靠肩膀前后推，屁股别撅高、腰别塌；往前再往后一趟算 1 次。', "Move from your shoulders only; hips don't pike or sag. Forward and back is one rep.")),
+        ('只靠肩膀前后推，屁股别撅高、腰别塌；往前再往后算 1 次。', "Move from your shoulders only; hips don't pike or sag. Forward and back is one rep.")),
  errors=[('往前挪时腰往下塌', 'Lower back sagging as you shift forward.'),
          ('屁股撅起来，身体像个小山', 'Hips piking up into a tent.')],
  cautions=[('腰发酸时，前后挪的距离小一点，或者膝盖跪着做', 'If your lower back aches, rock a shorter distance or do it from your knees.'),
@@ -283,7 +291,7 @@ A['h-forearm-plank-rock'] = dict(
  training=dict(kind='rep_hold', phases=[('go', 1.5), ('hold', 0.8), ('back', 1.2)]),
  reminders=[R(2, 'form', '腰别塌，屁股别撅高', 'No sagging, no piking', ['commonErrors[0]', 'commonErrors[1]']),
             R(5, 'halfway', '手肘在肩膀正下方', 'Elbows under your shoulders', ['cue2'])],
- changes=['按次数计（mhgd 已定）：前后摆是一前一后来回动的动态动作，真实带练按来回次数数，不当计时平板；往前再往后一趟算 1 次',
+ changes=['按次数计（mhgd 已定）：前后摆是一前一后来回动的动态动作，真实带练按来回次数数，不当计时平板；往前再往后算 1 次',
           '英文名 Body Saw 改 Forearm Plank Rock（库里 slider body saw 是另一个动作）；草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写',
           '节奏按真实带练：一下 3.5 s（往前挪 1.5 / 过肘停 0.8 / 推回 1.2），不照动画 6 s 2-1-2-1；顶点 0.8 s 用 rep_hold',
           '肌群码 quads 改库内常用 quadriceps'],
@@ -295,7 +303,7 @@ A['h-forearm-plank-hip-twist'] = dict(
  purpose=('前臂撑住，胯左右转，练腰两侧', 'Twisting your hips side to side in a forearm plank works the sides of your waist.'),
  cues=C(('肩膀和手肘不动，只转胯，让一边胯往垫子靠', 'Shoulders and elbows stay put; turn only your hips so one hip drops toward the mat'),
         ('两脚并拢，眼睛一直看两手中间，头别跟着歪。', "Feet together, eyes between your hands; your head doesn't tilt."),
-        ('胯停在离垫子两指高，别砸地；右边先转，左右各转一次算 1 次。', "Stop each hip two fingers above the mat, don't drop onto it. Right side first; a turn each way makes one rep.")),
+        ('胯停在离垫子两指高，别砸地；两边各转过一次，记 1 次。', "Stop each hip two fingers above the mat, don't drop onto it. A turn to each side makes one rep.")),
  errors=[('肩膀跟着胯一起翻，变成侧撑', 'Shoulders rolling with the hips into a side plank.'),
          ('胯砸到垫子上借力', 'Dropping your hip onto the mat.')],
  cautions=[('腰扭着不舒服时，转小一点', 'If twisting bothers your lower back, turn less.'),
@@ -319,7 +327,7 @@ A['h-forearm-plank-knee-tap'] = dict(
  purpose=('平板里轮流弯一条腿点地，练肚子撑得住不晃', 'Tapping one knee down at a time in a forearm plank trains your abs to stay steady.'),
  cues=C(('屁股和肩膀不动，一边膝盖弯下来轻点垫子再蹬直', 'Hips and shoulders stay still; bend one knee to tap the mat and straighten it'),
         ('另一条腿一直伸直蹬住，手肘压在肩膀正下方。', 'The other leg stays straight and pushing; elbows right under your shoulders.'),
-        ('点到就走，别两腿一起跪下；右膝先点，左右各点一次算 1 次。', "Just a light tap; don't kneel on both legs. Right knee first; a tap on each side is one rep.")),
+        ('点到就走，别两腿一起跪下；两个膝盖轮流点，都点过一次是 1 次。', "Just a light tap; don't kneel on both legs. Knees take turns, and both tapping once is one rep.")),
  errors=[('点膝时屁股往上撅或往下塌', 'Hips popping up or sagging as you tap.'),
          ('膝盖重重砸在垫子上', 'Banging the knee into the mat.')],
  cautions=[('膝盖碰垫子疼时，垫子折两层', 'If your knee hurts touching down, fold the mat double.'),
@@ -348,7 +356,7 @@ A['h-bridge-knee-open'] = dict(
          ('脚掌跟着往外滑或翻起来', 'Feet sliding or rolling as the knees open.')],
  cautions=[('大腿后面抽筋时，脚往屁股挪近一点', 'If the backs of your thighs cramp, walk your feet closer to your butt.'),
            ('腰酸时胯别顶太高，先夹紧屁股再起', "If your lower back aches, don't push your hips as high; squeeze your butt to lift.")],
- tags=dict(category='strength', activeMuscles=['glutes', 'abductors'], synergistMuscles=['hamstrings', 'core'], equipment=['mat'], position='supine', difficulty=1),
+ tags=dict(category='strength', activeMuscles=['glutes', 'abductors'], synergistMuscles=['hamstrings', 'abs'], equipment=['mat'], position='supine', difficulty=1),
  unilateral=False,
  dose=dict(mode='reps', sets=3, reps=8, restSeconds=30),
  phases=(('顶起胯', 'Lift your hips'), ('膝盖开合', 'Open the knees'), ('放下胯', 'Hips down')),
@@ -358,7 +366,7 @@ A['h-bridge-knee-open'] = dict(
  changes=['英文名去掉 Abduction（念句禁用术语）；草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写',
           '计数：顶起—开合两次—放下算 1 次（与 spec 一致：1.2–6.6 s 顶住时开合两次）',
           '节奏按真实带练：一下 6.0 s（顶起 1.0 / 顶住开合两次 3.6 / 放下 1.4），不照动画 8 s',
-          '肌群码 hip-abductors 不在 v3 常用码，改 abductors；core 代替 abs 协同'],
+          '肌群码 hip-abductors 不在 v3 常用码，改 abductors'],
  flags=['也可做成顶住不放、只数开合次数；这里按动画每次都放下']
 )
 
@@ -367,7 +375,7 @@ A['h-supine-toe-tap'] = dict(
  purpose=('腰贴着垫子轮流放腿点地，练肚子把腰按住', 'Tapping one foot down at a time while your lower back stays flat trains your abs.'),
  cues=C(('腰贴住垫子，膝盖弯着不变，一条腿往下轻点垫子', 'Lower back flat, knee angle fixed, lower one foot to tap the mat'),
         ('两条腿先抬成桌面：大腿竖直，小腿跟地面平行，手掌贴地。', 'Start in tabletop: thighs straight up, shins parallel to the floor, palms down.'),
-        ('只从大腿根往下摆，另一条腿停在原位；右脚先点，左右各点一次算 1 次。', 'Move only from the hip; the other leg stays where it is. Right foot first; one tap each side counts as one.')),
+        ('只从大腿根往下摆，另一条腿停在原位；两只脚轮流点，合起来点两下数 1 次。', 'Move only from the hip; the other leg stays where it is. Feet take turns, and two taps count as one rep.')),
  errors=[('腿往下放时腰拱起来离开垫子', 'Lower back arching off the mat as the leg goes down.'),
          ('膝盖越伸越直，腿往外甩', 'Straightening the knee so the leg swings out.')],
  cautions=[('腰拱起来压不住时，脚点得近一点、别放那么低', "If your back keeps arching, tap closer and don't go as low."),
@@ -390,7 +398,7 @@ A['h-standing-trunk-rotation'] = dict(
  purpose=('胯不动只转上身，让上背转得开', 'Turning only your upper body while your hips stay still loosens your upper back.'),
  cues=C(('胯和膝盖一直朝前，胸口带着平举的两手往一边转', 'Hips and knees face forward; your chest turns your straight arms to one side'),
         ('两脚比肩稍宽，膝盖微弯，两手往前平举到胸口高，中间隔一拳。', 'Feet a bit wider than your shoulders, knees soft, arms straight out at chest height a fist apart.'),
-        ('头跟着胸口一起转，别光扭脖子；先往右转，左右各转一次算 1 次。', 'Your head turns with your chest, not on its own. Right side first; a turn each way is one rep.')),
+        ('头跟着胸口一起转，别光扭脖子；往两边各转一回，算 1 次。', 'Your head turns with your chest, not on its own. One turn each way is one rep.')),
  errors=[('胯和膝盖跟着一起转过去', 'Hips and knees turning along with you.'),
          ('只是胳膊甩过去，胸口没转', 'Swinging the arms without turning the chest.')],
  cautions=[('腰扭着发紧时，转小一点，有拉开的感觉就够了', 'If your lower back feels tight, turn less; a gentle stretch is enough.'),
@@ -398,7 +406,7 @@ A['h-standing-trunk-rotation'] = dict(
  tags=dict(category='mobility', activeMuscles=['obliques'], synergistMuscles=['abs', 'deltoids'], equipment=[], position='standing', difficulty=1),
  unilateral=False, start='right',
  dose=dict(mode='reps', sets=2, reps=8, restSeconds=30),
- phases=(('往一边转', 'Turn to one side'), ('转到最远', 'As far as it goes'), ('转回正中', 'Back to center')),
+ phases=(('往一边转', 'Turn your chest'), ('转到最远', 'As far as it goes'), ('转回正中', 'Back to center')),
  training=dict(kind='rep_alternate', phases=[('go', 1.2), ('hold', 0.6), ('back', 1.0)], perSide='alternate', repUnit='left+right'),
  reminders=[R(2, 'form', '胯和膝盖一直朝前，只转上身', 'Hips face forward, only your upper body turns', ['cue1', 'commonErrors[0]']),
             R(5, 'halfway', '胸口带着手转，别光甩胳膊', "Turn your chest, don't just swing your arms", ['commonErrors[1]'])],
@@ -414,7 +422,7 @@ A['h-step-touch'] = dict(
  purpose=('左右迈步加脚尖点地，轻松把腿活动开、心跳带起来', 'Side steps with a toe tap warm up your legs and get your heart rate up.'),
  cues=C(('往一边迈一大步踩实，另一只脚并过来用脚尖轻点', 'Step wide to one side and bring the other foot in for a light toe tap'),
         ('膝盖微弯，迈步和点地时都顺势往下沉一点，两手跟着自然摆。', 'Knees soft; dip a little on each step and tap, and let your arms swing naturally.'),
-        ('点地那只脚别踩实，直接往回迈；右脚先迈，左右各迈一次算 1 次。', "The tapping foot takes no weight and steps straight back out. Right foot first; one step each way counts as one.")),
+        ('点地那只脚别踩实，直接往回迈；往两边各迈一次，计 1 次。', "The tapping foot takes no weight and steps straight back out. A step to each side counts as one rep.")),
  errors=[('点地的脚也踩实了，重心跟不上', 'Putting full weight on the tapping foot.'),
          ('腿伸得笔直，一点都不弯', 'Legs locked straight with no knee bend.')],
  cautions=[('膝盖一弯就疼时，步子迈小、别往下沉', 'If bending your knees hurts, take smaller steps and skip the dip.'),
@@ -443,6 +451,15 @@ def build(aid, a):
     t['defaultDose'] = a['dose']
     t['phases'] = dict(zip(('start', 'peak', 'end'), [bi(*p) for p in a['phases']]))
     tr = a['training']
+    if a['dose']['mode'] == 'time':
+        t['training'] = {'kind': 'hold', 'leadSeconds': 1, **{k: tr[k] for k in ('perSide', 'sideSwitchSeconds') if k in tr}, 'source': 'timer'}
+        t['review'] = {'r3': {'changes': [f'fitness-meta-r1 批次 C（qua，{DATE}）'] + a['changes'], 'flags': a['flags']}}
+        side = a.get('start')
+        t['voiceGuide'] = {'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'hold',
+            'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common', 'set': a['set'],
+            'afterSet': {'moreSetsSameSide': ['p.rest', f"sec.{a['dose']['restSeconds']}"], 'sideDone': ['p.release', 'p.switch_left' if side == 'right' else 'p.switch_right'], 'allDone': ['p.release', 'p.nice']},
+            'sides': {'order': [side, 'left' if side == 'right' else 'right'], 'perSide': 'each-side-separately', 'note': '一侧全部组做完再换边；换边准备 10 秒（training.sideSwitchSeconds，App 未接入）'}}
+        return t
     tt = {'kind': tr['kind'], 'leadSeconds': 1, 'phases': [{'id': i, 'seconds': s} for i, s in tr['phases']]}
     for k in ('perSide', 'repUnit', 'sideSwitchSeconds'):
         if k in tr: tt[k] = tr[k]
