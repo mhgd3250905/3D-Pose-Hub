@@ -48,10 +48,6 @@
   {
    "zh": "胳膊越画越往下掉",
    "en": "Arms drifting lower as you circle."
-  },
-  {
-   "zh": "身子跟着晃",
-   "en": "Swaying the body along with the arms."
   }
  ],
  "cautions": [
@@ -105,11 +101,11 @@
   "phases": [
    {
     "id": "go",
-    "seconds": 1.5
+    "seconds": 1.0
    },
    {
     "id": "back",
-    "seconds": 1.5
+    "seconds": 1.0
    }
   ],
   "source": "real-tempo r3"
@@ -121,9 +117,15 @@
     "连续画圈 → rep_cycle，一圈 1.5+1.5=3.0 s（真实带练比动画 1.4 s/圈慢些，按 3–4 s/次）；2×10（前 5 后 5），休息 20 s",
     "qua 审稿 1049：voiceGuide 第 5 下后的「后面五圈往后画」是指挥现在做什么（§8.3）且写死圈数，改「圈画大，胳膊别掉」（qua 原句超出一下 3 s 的长度，缩短）(from cue2, commonErrors[1])；换方向只留屏幕 cue3，App 不分方向计数"
    ],
-   "flags": [
-    "真实带练手臂绕环多为 1–2 s 一圈，本稿按 3 s 一圈（任务要求 3–4 s/次），开哥测后可调"
-   ]
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：commonErrors 3→2 条；删 身子跟着晃",
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：单条决定：改 2 s/圈（go 1.0 / back 1.0），repSeconds 2.0；一下 2 秒放不下自写讲解（≤ repSeconds−1），删 2 句引导，只留报数 + p.last_rep（只删不新录）"
+   ],
+   "flags": [],
+   "r2By": "qua audit-r1 第二轮 G 组 2026-12-05"
   }
  },
  "voiceGuide": {
@@ -135,33 +137,13 @@
    "enWordsPerSecond": 2.5
   },
   "sharedVocabulary": "catalog/voice-v2/script.json#common",
-  "repSeconds": 3.0,
+  "repSeconds": 2.0,
   "phaseCues": "none",
   "count": {
    "key": "n.{rep}",
    "at": "rep-end"
   },
   "reminders": [
-   {
-    "afterRep": 2,
-    "role": "form",
-    "zh": "胳膊和肩一样高",
-    "en": "Arms at shoulder height",
-    "from": [
-     "cue2",
-     "commonErrors[1]"
-    ]
-   },
-   {
-    "afterRep": 5,
-    "role": "halfway",
-    "zh": "圈画大，胳膊别掉",
-    "en": "Bigger circles, arms up",
-    "from": [
-     "cue2",
-     "commonErrors[1]"
-    ]
-   },
    {
     "afterRep": 9,
     "key": "p.last_rep"
