@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-wall-pushup",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-wall-pushup.js"
   ],
@@ -10,31 +10,43 @@
     "en": "Wall Push-Up"
   },
   "purpose": {
-    "zh": "借墙面减轻手臂负荷，练习整身前倾和推回。",
-    "en": "Practice lowering and pressing the body as a unit against a wall."
+    "zh": "推墙练胸口和手臂后面，地上俯卧撑做不了就从这儿开始",
+    "en": "Pushing off a wall builds your chest and triceps; start here if floor push-ups are too hard."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "双掌贴墙，身体从脚到肩一起前倾。",
-        "en": "Lean toward the wall in one line from heels to shoulders."
+        "zh": "身体一条直线往墙上倒，胸口贴近墙再推开",
+        "en": "Lean in as one straight line, chest near the wall, then push away"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "推墙时肩和髋一起向后移动。",
-        "en": "Move the shoulders and hips back together as you press."
+        "zh": "两手比肩稍宽按在墙上，跟胸口一样高，脚离墙一大步。",
+        "en": "Hands a bit wider than your shoulders on the wall at chest height, feet a big step back."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "手肘往斜下方弯，别向两边张开。",
+        "en": "Elbows bend down and back, not flared out to the sides."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "只伸脖子靠近墙，胸口留在原地。",
-      "en": "Reaching with the chin while the chest stays back."
+      "zh": "只把头往墙上凑，胸口没过去",
+      "en": "Poking your head at the wall while your chest stays back."
+    },
+    {
+      "zh": "屁股往后撅，身子折成两段",
+      "en": "Sticking your butt out so your body folds in half."
     }
   ],
   "tags": {
@@ -57,23 +69,23 @@
   "alternative": "h-incline-pushup",
   "phases": {
     "start": {
-      "zh": "靠近墙面",
-      "en": "Approach the wall"
+      "zh": "往墙上倒",
+      "en": "Lean in"
     },
     "peak": {
-      "zh": "到达低位",
-      "en": "Reach the bottom"
+      "zh": "胸口贴近墙",
+      "en": "Chest near wall"
     },
     "end": {
-      "zh": "推回起点",
-      "en": "Press back up"
+      "zh": "推开墙",
+      "en": "Push away"
     }
   },
   "defaultDose": {
     "mode": "reps",
-    "sets": 2,
+    "sets": 3,
     "reps": 10,
-    "restSeconds": 60
+    "restSeconds": 45
   },
   "training": {
     "kind": "rep_updown",
@@ -81,20 +93,91 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 1.45
+        "seconds": 1.5
       },
       {
         "id": "hold",
-        "seconds": 0.3
+        "seconds": 0.5
       },
       {
         "id": "back",
-        "seconds": 1.35
+        "seconds": 1.5
       },
       {
         "id": "rest",
-        "seconds": 0.9
+        "seconds": 0.5
       }
-    ]
+    ],
+    "source": "real-tempo r3"
+  },
+  "cautions": [
+    {
+      "zh": "太轻松就脚再往后退，或者换成扶桌子做",
+      "en": "Too easy? Step your feet farther back or use a table instead."
+    },
+    {
+      "zh": "肩膀前面疼就手放低一点、手肘收近身子",
+      "en": "If the front of your shoulder hurts, place your hands lower and keep your elbows closer in."
+    }
+  ],
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "脚后跟到头一条直线",
+        "en": "Heels to head in one line",
+        "from": [
+          "cue1",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "胸口贴墙，不是脑袋凑",
+        "en": "Chest to the wall, not your head",
+        "from": [
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "旧稿按 STYLE r3 整条重写：教练口吻、主提示去句号、常见错误/注意事项各 2 条、补 voiceGuide、phases 口令口语化",
+        "节奏 4.0 s（倒 1.5 / 停 0.5 / 推 1.5 / 歇 0.5）不变，source 改 real-tempo r3；剂量 2×10 休息 60 → 3×10 休息 45（入门力量 3 组）"
+      ],
+      "flags": [],
+      "by": "qua 审核 r1 B 组 2026-12-05"
+    }
   }
 }

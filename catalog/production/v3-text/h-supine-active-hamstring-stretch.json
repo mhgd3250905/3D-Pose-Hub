@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-supine-active-hamstring-stretch",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-supine-active-hamstring-stretch.js",
     "https://www.worcsacute.nhs.uk/leaflets/stretching-exercises-with-assistance-physiotherapy/"
@@ -11,45 +11,53 @@
     "en": "Supine Active Hamstring Stretch"
   },
   "purpose": {
-    "zh": "仰卧托住大腿，伸展膝盖来拉伸大腿后侧。",
-    "en": "Stretch the back of the thigh while supporting it with both hands."
+    "zh": "躺着抱住大腿把小腿伸直，拉开大腿后面",
+    "en": "Hug your thigh and straighten your lower leg to stretch the back of your thigh."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "抱住右大腿后面，大腿停在原处，慢慢伸直小腿。",
-        "en": "Cradle the back of your right thigh and keep it still as you straighten the knee."
+        "zh": "抱住大腿别动，把小腿慢慢伸直",
+        "en": "Hold your thigh still and straighten your lower leg"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "左脚踩稳，肩膀和后脑放在垫上。",
-        "en": "Plant your left foot and rest your shoulders and head on the mat."
+        "zh": "两手扣在大腿后面，大腿竖起来朝着天花板。",
+        "en": "Hands clasped behind your thigh, thigh pointing at the ceiling."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "大腿后侧有轻微拉感就停住。缓缓屈膝放下，换另一侧。",
-        "en": "Hold at a gentle stretch in the back of the thigh. Bend the knee slowly, lower the leg and switch sides."
+        "zh": "另一只脚踩地，头和肩膀放在垫子上。",
+        "en": "Other foot flat on the floor, head and shoulders down on the mat."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "伸膝时大腿也跟着往脚的方向落下。",
-      "en": "Letting the thigh drift away as the knee straightens."
+      "zh": "小腿一伸，大腿就往脚那边倒",
+      "en": "Thigh tipping away as the lower leg straightens."
+    },
+    {
+      "zh": "头和肩膀抬起来去够腿",
+      "en": "Lifting your head and shoulders to reach for the leg."
     }
   ],
   "cautions": [
     {
-      "zh": "两手托住大腿肌肉，避开膝盖后面的凹窝。",
-      "en": "Place your hands on the thigh above the crease behind the knee."
+      "zh": "手托在大腿上，别扣在膝盖后面的窝里",
+      "en": "Hold the thigh itself, not the soft spot behind the knee."
+    },
+    {
+      "zh": "大腿后面发麻或刺疼，就把膝盖弯回来一点",
+      "en": "If the back of your thigh tingles or hurts sharply, bend the knee back a little."
     }
   ],
   "tags": {
@@ -69,16 +77,16 @@
   "alternative": "o-seated-ham",
   "phases": {
     "start": {
-      "zh": "抱稳大腿",
-      "en": "Support the thigh"
+      "zh": "抱住大腿",
+      "en": "Hug the thigh"
     },
     "peak": {
-      "zh": "伸膝保持",
-      "en": "Extend and hold"
+      "zh": "伸直小腿",
+      "en": "Straighten the leg"
     },
     "end": {
-      "zh": "屈膝放松",
-      "en": "Bend to release"
+      "zh": "弯回膝盖",
+      "en": "Bend the knee"
     }
   },
   "defaultDose": {
@@ -90,7 +98,95 @@
   "training": {
     "kind": "hold",
     "leadSeconds": 1,
-    "perSide": "each-side-separately",
-    "sideSwitchSeconds": 8
+    "perSide": "each-side-separately"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 4,
+        "role": "posture",
+        "zh": "大腿竖着别动，只伸小腿",
+        "en": "Thigh stays up; only the shin moves",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 13,
+        "role": "halfway",
+        "zh": "头和肩膀放在垫子上，别去够腿",
+        "en": "Head and shoulders stay on the mat",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "at": 21,
+        "role": "safety",
+        "zh": "手托大腿，别扣膝盖后面的窝",
+        "en": "Grip the thigh, not behind the knee",
+        "from": [
+          "cautions[0]"
+        ]
+      },
+      {
+        "at": 27,
+        "key": "n.3"
+      },
+      {
+        "at": 28,
+        "key": "n.2"
+      },
+      {
+        "at": 29,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSetsSameSide": [
+        "p.rest",
+        "sec.15"
+      ],
+      "sideDone": [
+        "p.release",
+        "p.switch_left"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    },
+    "sides": {
+      "order": [
+        "right",
+        "left"
+      ],
+      "perSide": "each-side-separately",
+      "note": "一侧全部组做完再换边"
+    }
+  },
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "旧稿按 STYLE r3 整条重写：教练口吻、主提示去句号、常见错误/注意事项各 2 条、补计时 voiceGuide（4/13/21 秒三句）",
+        "仰卧原地换腿不算重新摆姿势，去掉 sideSwitchSeconds 8（STYLE §6）；文案不写死左右"
+      ],
+      "flags": [],
+      "by": "qua 审核 r1 B 组 2026-12-05"
+    }
   }
 }
