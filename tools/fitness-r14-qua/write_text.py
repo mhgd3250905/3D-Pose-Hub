@@ -48,6 +48,33 @@ T['h-triangle-stretch'] = dict(
              '静态拉伸按 STYLE §5 每侧 2 组 × 30 秒，休 15 秒；站着原地换脚，不写 sideSwitchSeconds',
              '演示右侧（startingSide right），文字不写死左右；hold 计时，voiceGuide 3 句要领 + 倒数'])
 
+T['h-wall-hspu-negative'] = dict(
+    name=zhen('靠墙倒立屈臂下放', 'Wall Handstand Push-Up Negative'),
+    purpose=zhen('面墙倒立，把头一点点放到垫子上，练肩膀和手臂后侧的推力，为倒立撑打底', 'Lower yourself from a chest-to-wall handstand until your head nears the mat, building shoulder and triceps strength for handstand push-ups.'),
+    cues=[c(1, '手肘往两边略往后弯，头一点点落向垫子', 'Bend your elbows out and a little back as your head sinks toward the mat', True),
+          c(2, '胸口朝墙倒立：双手与肩同宽、手指朝房间，脚尖轻贴墙，两腿并拢伸直。', 'Get into a chest-to-wall handstand: hands shoulder-width, fingers pointing into the room, toes lightly on the wall, legs straight and together.'),
+          c(3, '头落在双手前面一点，和两只手成三角形；到底就屈膝下墙，重新上墙再做下一次。', 'Bring your head to a spot just in front of your hands so they make a triangle. At the bottom, bend your knees, come off the wall and walk back up for the next rep.')],
+    errors=[zhen('越往下越快，最后一下砸到头', 'Speeding up near the bottom and dropping onto your head.'),
+            zhen('手肘直直往两边张开，肩膀没处使劲', 'Flaring your elbows straight out to the sides.')],
+    cautions=[zhen('肩膀或手腕疼时就停下，先练靠墙倒立保持', 'If your shoulders or wrists hurt, stop and go back to the wall handstand hold.'),
+              zhen('先学会侧翻或走下墙退出再练，头下面多垫一块软垫', 'Learn to cartwheel or walk off the wall before you start, and put extra padding under your head.')],
+    tags={'category': 'strength', 'activeMuscles': ['deltoids', 'triceps'], 'synergistMuscles': ['scapular', 'serratus', 'abs'], 'equipment': ['wall', 'mat'], 'position': 'other', 'difficulty': 3},
+    unilateral=False,
+    dose={'mode': 'reps', 'sets': 3, 'reps': 4, 'restSeconds': 90},
+    phases={'start': zhen('倒立撑直', 'Stack up'), 'peak': zhen('头近垫子', 'Head near the mat'), 'end': zhen('屈膝下墙', 'Knees down')},
+    training={'kind': 'rep_updown', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 3.0}, {'id': 'back', 'seconds': 3.0}],
+              'source': 'real-tempo r3'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 6.0, 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 1, 'role': 'form', 'zh': '手肘往两边略往后弯，别直直张开', 'en': 'Elbows bend out and a little back, not straight out', 'from': ['cue1', 'commonErrors[1]']},
+                         {'afterRep': 3, 'key': 'p.last_rep'}],
+           'afterSet': {'moreSets': ['p.rest', 'sec.90'], 'allDone': ['p.nice']}},
+    changes=['fitness-r14（qua，2026-12-06）新动作，mhgd 派单：面墙倒立、慢速屈肘下放到头接近地面、屈膝落下复位',
+             '节奏：复合一下 6 s（慢放 3 s + 屈膝下墙、重新上墙 3 s），超过 3–4 s 常规是因为每次都要下墙复位；剂量 3 组 × 4 次，休 90 秒，难度 3',
+             '演示循环回到顶端只是复位示意（动画未画下墙—上墙全过程），要领 cue3 写明真实做法'],
+    flags=['演示循环里从底部回到顶端看起来像推起，真实做法是屈膝下墙、重新上墙（cue3 已写）；是否要补画下墙—上墙全过程请审核定'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:

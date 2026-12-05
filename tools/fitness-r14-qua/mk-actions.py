@@ -15,10 +15,26 @@ A = [
   labels=['start: wide stance, arms in a T', 'tipping over the front leg', 'hold: hand on the shin, top arm up', 'last frame = first frame'],
   cam='0,0.12,1', views='cam:0,0.12,1;side:-1,0.12,0.02;top:0.05,1,0.4;hand:-0.4,0.2,1:0,1,0:rightHand,0.18', related='o-stand-sidebend',
   deps=['drill-anim/specs/_fr14q.mjs'], cs=1.15),
+ dict(id='h-wall-hspu-negative', nameZh='靠墙倒立屈臂下放', nameEn='Wall Handstand Push-Up Negative',
+  item='靠墙倒立屈臂下放（面墙倒立，瑜伽垫 + 墙）',
+  plans='面墙倒立（同 t-wall-handstand-hold：双手与肩同宽、掌根离墙约 22 cm、手指朝房间、手臂伸直、脚尖贴墙）；慢慢屈肘（肘向两侧略向后），身体下放到头接近垫面（头略在双手前方靠墙一侧，成三角），底部短停；之后回到顶端作为复位示意（真实做法：屈膝下墙、重新上墙）；10 s 一轮（1 s 顶端、4 s 下放、0.6 s 底部、3.2 s 回顶、1.2 s 顶端），首尾帧相同',
+  camera={'dir': [1, 0.12, 0.35], 'fit': ['head', 'leftPalm', 'rightPalm', 'leftToe', 'rightToe', 'pelvis', 'leftShoulder', 'rightShoulder'], 'pad': 0.12, 'k': 1.0, 'at': 5.3},
+  pen='handL:head,handR:head', T=10, frames=[0, 90, 159, 299], mat=True, cs=1.15, handsMode='support',
+  labels=['top: chest-to-wall handstand, arms straight', 'lowering', 'bottom: head just above the mat', 'last frame = first frame'],
+  cam='1,0.12,0.35', views='cam:1,0.12,0.35;front:0.02,0.1,1;side:1,0.05,0.02;top:0.3,1,0.3', related='t-wall-handstand-hold',
+  pins=[{'bone': 'leftHand', 'hub': 'leftPalm', 'when': [[0, 10]], 'label': 'hand-L'}, {'bone': 'rightHand', 'hub': 'rightPalm', 'when': [[0, 10]], 'label': 'hand-R'}],
+  deps=['drill-anim/specs/t-wall-handstand-hold.js', 'drill-anim/lib/ss-geo.mjs']),
+ dict(id='h-db-bent-over-row', nameZh='双哑铃俯身划船', nameEn='Bent-Over Dumbbell Row',
+  item='双哑铃俯身划船（双手各一只哑铃；12-04 b8 V5 肘夹 0.752 跳过，r14 重试）',
+  plans='双脚与髋同宽，膝盖微屈，屈髋俯身到躯干约前倾 45°，背部平直，头颈与躯干成一线；双手各握一只哑铃，手臂在肩下自然伸直；(1) 把两只哑铃拉向下肋，肘部贴近身体向后走 (2) 顶端停 0.4 s (3) 下放到手臂伸直；躯干、髋、膝全程不动；一次 5 s，循环 2 次 10 s；身体与手臂路径同 qua/fitness-b8-hark @c0978b01，r14 打开 hub elbowTwist 补偿（CAL.ETW，h-band-bent-over-row 同法）；哑铃沿用 b5–b8 双手握铃做法',
+  camera={'dir': [-0.85, 0.15, 0.5], 'fit': ['head', 'leftPalm', 'rightPalm', 'leftElbow', 'rightElbow', 'leftToe', 'rightToe', 'pelvis'], 'pad': 0.14, 'k': 1.0, 'at': 2.0},
+  pen='handL:head,handR:head', T=10, frames=[0, 39, 60, 99],
+  labels=['start: hinged 45 deg, arms straight', 'pulling: elbows back along the body', 'top hold: dumbbells by the lower ribs', 'lowering'],
+  cam='-0.85,0.15,0.5', views='cam:-0.85,0.15,0.5;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.17', related='h-db-row'),
 ]
 out = []
 for a in A:
-    out.append({'hands': {'left': 'native', 'right': 'native'}, 'exerciseMat': a.get('mat', False), 'cameraScale': a.get('cs', 1.2), 'gap': a.get('gap', ''), 'pen': a['pen'], 'deps': D + a.get('deps', []),
+    out.append({'hands': {'left': a.get('handsMode', 'native'), 'right': a.get('handsMode', 'native')}, 'exerciseMat': a.get('mat', False), 'cameraScale': a.get('cs', 1.2), 'gap': a.get('gap', ''), 'pen': a['pen'], 'deps': D + a.get('deps', []),
       'id': a['id'], 'nameZh': a['nameZh'], 'nameEn': a['nameEn'], 'item': a['item'], 'plans': a['plans'], 'spec': 'drill-anim/specs/%s.js' % a['id'],
       'camera': a['camera'], 'checks': {'pins': a.get('pins') or stand(a['T']), 'allowContact': a.get('allow', [])}, 'sheetFrames': a['frames'], 'sheetLabels': a['labels'],
       'sheetViews': a.get('views') or V(a['cam']), 'related': a['related'], 'status': 'draft', **({'meshClip': a['meshClip']} if a.get('meshClip') else {})})

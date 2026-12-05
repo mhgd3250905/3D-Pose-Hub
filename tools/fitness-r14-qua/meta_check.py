@@ -18,7 +18,8 @@ sys.path.insert(0, str(REPO / 'tools/action-package-v3'))
 import text as T  # noqa: E402
 SCENES = {'home', 'office', 'gym', 'outdoor', 'hotel'}   # catalog/ai-tags/vocabulary.json dimensions.scenes
 # cover = representative peak frame (seconds into the loop); judged per action from the spec timeline, see README
-COVER_AT = {'h-triangle-stretch': (5.0, 'spec stillAt：保持段中点（3.0–7.0 s），前手搭小腿、上臂指天、两腿伸直')}
+COVER_AT = {'h-triangle-stretch': (5.0, 'spec stillAt：保持段中点（3.0–7.0 s），前手搭小腿、上臂指天、两腿伸直'),
+            'h-wall-hspu-negative': (5.3, 'spec stillAt：底部停留中点（5.0–5.6 s），肘 88°、头离垫约 6 mm，最能说明「屈臂下放」')}
 
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 

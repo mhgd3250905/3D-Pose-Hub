@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""fitness-r14 (qua, 2026-12-06): copy of tools/fitness-b12-hark/gen-recipes.py; actions whose status starts with "skipped" go to
-   catalog/production/fitness-r14-qua/recipes-skipped/ (the family recipes/ folder must hold exactly the family newIds for tools/ai-tags/validate.py).
+"""fitness-r14 (qua, 2026-12-06): copy of tools/fitness-b12-hark/gen-recipes.py; only sandbox-passing actions go to recipes/; skipped ones to
+   catalog/production/fitness-r14-qua/recipes-skipped/, work in progress to recipes-draft/ (the family recipes/ folder must hold exactly the family newIds for tools/ai-tags/validate.py).
 fitness-b12-hark (2026-12-04): copy of tools/fitness-b8-hark (from b7)/gen-recipes.py, writes catalog/production/fitness-r14-qua/recipes.
    python3 tools/fitness-r14-qua/gen-recipes.py [--check]"""
 import hashlib, json, os, sys
@@ -30,11 +30,12 @@ for a in PLAN['actions']:
         'sampledOnly': True, 'fullCycleValidated': False, 'reviewed': False, 'userAccepted': False, 'releaseEligible': False,
     }
     text = json.dumps(r, ensure_ascii=False, indent=2) + '\n'
-    skip = a.get('status', '').startswith('skipped')
-    d = OUT + '-skipped' if skip else OUT
+    st = a.get('status', '')
+    d = OUT if st == 'sandbox-passing' else OUT + ('-skipped' if st.startswith('skipped') else '-draft')
     os.makedirs(d, exist_ok=True)
-    other = os.path.join(OUT if skip else OUT + '-skipped', a['id'] + '.json')
-    if os.path.exists(other) and not check: os.remove(other)
+    for other in (OUT, OUT + '-skipped', OUT + '-draft'):
+        o = os.path.join(other, a['id'] + '.json')
+        if other != d and os.path.exists(o) and not check: os.remove(o)
     f = os.path.join(d, a['id'] + '.json')
     old = open(f, encoding='utf-8').read() if os.path.exists(f) else None
     if old != text:

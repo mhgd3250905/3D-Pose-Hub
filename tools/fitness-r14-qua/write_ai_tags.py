@@ -25,6 +25,22 @@ T['h-triangle-stretch'] = dict(
     confidence='high',
     diffReason='站姿宽距直腿侧倒，要大腿后侧有一点柔韧、单侧站稳，定 2')
 
+T['h-wall-hspu-negative'] = dict(
+    scenes=['home', 'gym'], space='mat', floorRequired=True, impact='none', sweat='moderate',
+    requiredEquipment=['wall', 'mat'], optionalEquipment=[], substitutes=[], trainingType=['strength'], movementPattern=['push-vertical'],
+    contraction=['dynamic'], plane=['sagittal'], bodyRegion=['upper'],
+    primaryMuscles=['deltoids', 'triceps'], secondaryMuscles=['upper-traps', 'serratus'], stabilizers=['abs', 'forearms', 'scapular'],
+    joints=[{'joint': 'shoulder', 'actions': ['flexion']}, {'joint': 'elbow', 'actions': ['flexion']},
+            {'joint': 'scapulothoracic', 'actions': ['upward-rotation', 'elevation']}, {'joint': 'wrist', 'actions': ['extension']}],
+    intensity='high', prerequisites=['wrist-loading', 'overhead-range', 'plank-30s', 'pushup-10'], laterality='bilateral',
+    jointStress=js(shoulder='moderate', wrist='moderate', neck='low'),
+    populationNotes=[], sessionRole=['main'], goals=['strength', 'performance'],
+    alternatives=['h-pike-pushup'], regressions=['t-wall-handstand-hold', 'h-pike-pushup'], progressions=[],
+    aiSummary={'zh': '面墙倒立后慢慢屈肘，把头放到双手前方接近垫面，到底屈膝下墙再上墙，练肩和手臂后侧。',
+               'en': 'From a chest-to-wall handstand, bend the elbows slowly until the head nears the mat; come off the wall and reset each rep.'},
+    confidence='medium',
+    diffReason='要能稳住面墙倒立并控制慢放，入门者做不了，定 3（封顶）')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)
