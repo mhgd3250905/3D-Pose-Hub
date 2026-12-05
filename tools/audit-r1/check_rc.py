@@ -20,6 +20,9 @@ and the catalog pointer validator) and the immutable-path rules of the app-pack 
 * SDK pose_hub_app_test_pack.dart structure rules: counts, completeness summary ids, review/availability flags,
   videoLoopIsTrainingDose false, media path/basename/downloadUrl rules, semantic drill agreement;
   mediaDistribution totals match.
+* doseRange vs defaultDose for every action: keys equal (minus mode) and each default inside [lo, hi]; an absent or
+  empty doseRange counts as "no range declared"; semantic drills carry the same doseRange/defaultDose as their action;
+* coverFrame / frames of the fix-r1 renders equal /workspace/work/fix-r1-media/cover-frames.json (re-read here).
 Exit 1 on any error.
 """
 
@@ -294,6 +297,48 @@ def main():
         if "phase." in json.dumps(ph, ensure_ascii=False):
             warns.append(f"{aid}: rhythm has phase markers (phase words spoken)")
 
+    # ---- doseRange vs defaultDose (all actions) ----
+    no_range, dose_checked = [], 0
+    for x in cat["actions"]:
+        dd, dr = x.get("defaultDose"), x.get("doseRange")
+        if not dr:
+            no_range.append(x["id"])
+            continue
+        dose_checked += 1
+        if not dd:
+            errors.append(f"{x['id']}: doseRange without defaultDose")
+            continue
+        keys = {k for k in dd if k != "mode"}
+        if set(dr) != keys:
+            errors.append(f"{x['id']}: doseRange keys {sorted(dr)} != defaultDose keys {sorted(keys)}")
+        else:
+            for k in keys:
+                r = dr[k]
+                if not (isinstance(r, list) and len(r) == 2 and r[0] <= r[1] and r[0] <= dd[k] <= r[1]):
+                    errors.append(f"{x['id']}: defaultDose {k}={dd[k]} outside doseRange {r}")
+    sem = json.loads((out / "catalog/catalog.json").read_bytes())
+    acts = {x["id"]: x for x in cat["actions"]}
+    for d in sem.get("drills", []):
+        x = acts.get(d["id"])
+        if x is not None:
+            for k in ("doseRange", "defaultDose"):
+                if k in d and d[k] != x.get(k):
+                    errors.append(f"drill {d['id']}: {k} differs from action")
+    # ---- render-machine cover frames ----
+    cf = json.loads(Path("/workspace/work/fix-r1-media/cover-frames.json").read_bytes())
+    for aid, v in cf.items():
+        x = acts.get(aid)
+        if x is None:
+            errors.append(f"cover-frames {aid}: not in catalog")
+            continue
+        rh = x.get("rhythm") or {}
+        if rh.get("coverFrame") != v["cover"]:
+            errors.append(f"{aid}: coverFrame {rh.get('coverFrame')} != render {v['cover']}")
+        if rh.get("frames") != v["frames"] or rh.get("sourceFrames", v["frames"]) != v["frames"]:
+            errors.append(f"{aid}: frames {rh.get('frames')} != render {v['frames']}")
+        if not 0 <= v["cover"] < v["frames"]:
+            errors.append(f"{aid}: cover {v['cover']} outside frames")
+
     md = cat["mediaDistribution"]
     allv = cat["voiceCommon"]["files"] + [f for x in cat["actions"] for f in (x.get("voice") or {}).get("files", [])]
     if (md["voiceFiles"], md["voiceBytes"]) != (len(allv), sum(f["bytes"] for f in allv)):
@@ -303,7 +348,8 @@ def main():
         errors.append("media totals differ")
     res = {"actions": len(cat["actions"]), "guidesChecked": guides, "actionClips": clips,
            "commonClips": len(cat["voiceCommon"]["files"]), "stagedObjects": len(staged),
-           "errors": len(errors), "warnings": len(warns)}
+           "doseRangeChecked": dose_checked, "doseRangeNone": len(no_range),
+           "coverFramesChecked": len(cf), "errors": len(errors), "warnings": len(warns)}
     print(json.dumps(res, ensure_ascii=False))
     for e in errors[:50]:
         print("ERROR", e)

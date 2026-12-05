@@ -16,6 +16,9 @@ Local only: never uploads, never writes pointers online. Output goes outside git
   g1/g3/g4 upload pending). The fitness-meta-r1 opaque loops are no longer referenced. s-9090 takes the new
   draft (text + audit-r1 voice) with the r7 film; h-short-side-plank takes the hl1 film.
 * Shared clips p.di / p.set / u.sets / p.last_set added to voiceCommon.
+* 2026-12-05 (mhgd review): 11 published actions get doseRange keys/ranges aligned to defaultDose (DOSE_RANGE_ALIGN);
+  ranges declared as "= defaultDose" (*-v3-text-default-dose) are re-derived when the text moved defaultDose.
+  coverFrame of every fix-r1 render comes from the render machine (fix-r1-media/cover-frames.json), frames cross-checked.
 """
 
 import argparse
@@ -72,6 +75,43 @@ MEDIA_SET = "fitness-20261205"
 HARK50 = Path("/workspace/work/audit-r1-voice/plan-hark50.json")
 POS = {"other": "support", "side-lying": "side_lying", "half-kneeling": "kneeling"}
 AUTHORING = ("voiceGuide", "review")
+# Render-machine cover frames (2026-12-05 22:00): id -> {cover, poster, frames}, 0-based, one entry per fix-r1 render.
+# coverFrame comes from here (no longer stillAt x fps); frames must equal the spec-derived frame count.
+COVER_FRAMES = FIX_MEDIA / "cover-frames.json"
+_COVER = {}
+# mhgd 2026-12-05 review: published actions whose doseRange keys/ranges did not match defaultDose (r1 catalog kept
+# a seconds range on a reps dose, or the reverse). Ranges are taken from defaultDose with the r1 catalog convention
+# (reps [d//2, d + d//2], seconds [d//2, 2d]; sets / restSeconds keep the r1 range, widened to hold the default).
+# Value = (r1 doseRange expected in r2-v44, new doseRange). Voice and media untouched.
+DOSE_RANGE_ALIGN = {
+    "deltoids-A": ({"sets": [1, 4], "seconds": [15, 45], "restSeconds": [0, 60]}, {"sets": [1, 4], "reps": [4, 12], "restSeconds": [0, 60]}),
+    "erectors-A": ({"sets": [1, 4], "seconds": [15, 30], "restSeconds": [0, 60]}, {"sets": [1, 4], "reps": [5, 15], "restSeconds": [0, 60]}),
+    "h-catcow-quad": ({"sets": [1, 2], "seconds": [20, 80], "restSeconds": [0, 60]}, {"sets": [1, 2], "reps": [4, 12], "restSeconds": [0, 60]}),
+    "h-chair-tspine": ({"sets": [1, 2], "seconds": [15, 60], "restSeconds": [0, 60]}, {"sets": [1, 2], "reps": [4, 12], "restSeconds": [0, 60]}),
+    "h-cobra": ({"sets": [1, 2], "seconds": [15, 60], "restSeconds": [0, 60]}, {"sets": [1, 2], "reps": [4, 12], "restSeconds": [0, 60]}),
+    "h-knee-hug": ({"sets": [1, 2], "reps": [3, 9], "restSeconds": [0, 60]}, {"sets": [1, 2], "seconds": [15, 60], "restSeconds": [0, 60]}),
+    "h-standing-wrist-extensor-stretch": ({"sets": [1, 2], "seconds": [15, 60], "restSeconds": [0, 60]},
+                                          {"sets": [1, 2], "reps": [2, 7], "restSeconds": [0, 60]}),
+    "h-step-jack": ({"sets": [1, 3], "seconds": [20, 80], "restSeconds": [0, 60]}, {"sets": [1, 3], "reps": [5, 15], "restSeconds": [0, 60]}),
+    # audit-r1 dose: each side 3 x 30 s, rest 30 s
+    "h-suitcase-march": ({"sets": [1, 3], "reps": [5, 15], "restSeconds": [0, 60]}, {"sets": [1, 3], "seconds": [15, 60], "restSeconds": [0, 60]}),
+    "n-seated-ir-drop": ({"sets": [1, 2], "seconds": [15, 60], "restSeconds": [0, 60]}, {"sets": [1, 2], "reps": [3, 9], "restSeconds": [0, 60]}),
+    "o-seated-catcow": ({"sets": [1, 2], "seconds": [20, 80], "restSeconds": [0, 60]}, {"sets": [1, 2], "reps": [3, 9], "restSeconds": [0, 60]}),
+}
+
+
+def cover_frames():
+    if not _COVER:
+        _COVER.update(load(COVER_FRAMES))
+    return _COVER
+
+
+def dose_range_ok(dd, dr):
+    """doseRange keys == defaultDose keys (minus mode) and every default inside [lo, hi]. None / {} = no range declared."""
+    if not dr:
+        return True
+    keys = {k for k in dd if k != "mode"}
+    return set(dr) == keys and all(len(dr[k]) == 2 and dr[k][0] <= dd[k] <= dr[k][1] for k in keys)
 
 
 def require(cond, msg):
@@ -474,8 +514,12 @@ def alpha_row(aid, fm, recipe_path, timing, queue_frames):
     frames = round(t["duration"] * fps)
     require(queue_frames is None or queue_frames == frames, f"{aid}: spec frames {frames} != render queue {queue_frames}")
     still = t["stillAt"] if t["stillAt"] is not None else recipe["camera"].get("at", 0)
-    cover = min(max(round(still * fps), 0), frames - 1)
-    return {"id": aid, "fps": fps, "frames": frames, "coverFrame": cover, "sourceCommit": None, "recipe": recipe_path,
+    cf = cover_frames()[aid]
+    require(cf["frames"] == frames, f"{aid}: render frames {cf['frames']} != spec frames {frames}")
+    cover = cf["cover"]
+    require(0 <= cover < frames, f"{aid}: cover frame {cover} outside 0..{frames - 1}")
+    return {"id": aid, "fps": fps, "frames": frames, "coverFrame": cover,
+            "coverFrameStillAt": min(max(round(still * fps), 0), frames - 1), "sourceCommit": None, "recipe": recipe_path,
             "manifest": f"{MEDIA_SET}/{aid}", "waiver": False, "manifestSha256": None, "layerManifestSha256": None,
             "objects": {k: dict(fm["objects"][k]) for k in ("video", "cover", "thumbnail")}}, recipe
 
@@ -573,6 +617,7 @@ def build(out, source_commit, stamp):
         tax_added.append(f"{section}/{code}")
 
     rolled_back, hidden, remediated, dose_range_reset = [], [], [], []
+    dose_aligned, dose_rederived, cover_changed = {}, {}, {}
     for a in catalog["actions"]:
         aid = a["id"]
         if aid in HIDE_FROM_APP:
@@ -665,6 +710,18 @@ def build(out, source_commit, stamp):
             if set(a["doseRange"]) != want:  # s-9090 reps -> time with the new draft: keep ranges of shared keys
                 a["doseRange"] = {k: a["doseRange"].get(k, [text["defaultDose"][k]] * 2) for k in text["defaultDose"] if k != "mode"}
                 dose_range_reset.append(aid)
+        if aid in DOSE_RANGE_ALIGN:
+            old, new = DOSE_RANGE_ALIGN[aid]
+            require(a.get("doseRange") == old, f"{aid}: r2-v44 doseRange {a.get('doseRange')} != expected {old}")
+            a["doseRange"] = deepcopy(new)
+            a["doseRangeSource"] = "audit-r1-mhgd-20261205-aligned-to-default-dose"
+            dose_aligned[aid] = {"from": old, "to": new}
+        elif a.get("doseRange") and str(a.get("doseRangeSource", "")).endswith("-v3-text-default-dose"):
+            fresh = {k: [v, v] for k, v in text["defaultDose"].items() if k != "mode"}
+            if a["doseRange"] != fresh:  # range declared as "= defaultDose"; defaultDose moved with the audit-r1 text
+                dose_rederived[aid] = {"from": a["doseRange"], "to": fresh}
+                a["doseRange"] = fresh
+        require(dose_range_ok(text["defaultDose"], a.get("doseRange")), f"{aid}: doseRange {a.get('doseRange')} vs defaultDose")
         if aid in REMEDIA_V44:
             fm = fixm[aid]
             row, recipe = alpha_row(aid, fm, queue[aid]["recipe"], timing, queue[aid]["frames"])
@@ -672,6 +729,8 @@ def build(out, source_commit, stamp):
             a["files"] = alpha_files(row["objects"], base_url)
             rh = a["rhythm"]
             rh.update(fps=row["fps"], frames=row["frames"], durationSeconds=row["frames"] / row["fps"], coverFrame=row["coverFrame"])
+            if row["coverFrame"] != row["coverFrameStillAt"]:
+                cover_changed[aid] = {"stillAt": row["coverFrameStillAt"], "render": row["coverFrame"]}
             if "sourceFrames" in rh:
                 rh.update(sourceFps=row["fps"], sourceFrames=row["frames"])
             rh["execution"] = {**text["training"], **({"startingSide": text["startingSide"]} if text["unilateral"] else {})}
@@ -733,6 +792,8 @@ def build(out, source_commit, stamp):
                  else "fix-r1-anti")
         batches[aid] = batch
         app, drill = action_and_drill(row, tax, known, base_url)
+        if row["coverFrame"] != row["coverFrameStillAt"]:
+            cover_changed[aid] = {"stillAt": row["coverFrameStillAt"], "render": row["coverFrame"]}
         app["files"] = alpha_files(row["objects"], base_url)
         g2 = fm["group"] == "g2"
         app["source"].update(branch="release/fitness-meta-r1" if g2 else FIX_BRANCH, commit=META_BASE if g2 else FIX_COMMIT,
@@ -863,6 +924,10 @@ def build(out, source_commit, stamp):
         "pendingActions": {x["id"]: x["voice"]["files"] for x in pending},
         "sourceCounts": sources, "keptR2v44ByDecision": [f"{i}/{l}/{c}" for i, l, c in sorted(KEEP_V44)],
     }
+    require(set(dose_aligned) == set(DOSE_RANGE_ALIGN), f"doseRange align missed {sorted(set(DOSE_RANGE_ALIGN) - set(dose_aligned))}")
+    require(set(cover_frames()) == set(remediated) | set(attached_ids), "cover-frames.json ids != fix-r1 rendered actions")
+    bad_dose = [x["id"] for x in catalog["actions"] if x.get("defaultDose") and not dose_range_ok(x["defaultDose"], x.get("doseRange"))]
+    require(not bad_dose, f"doseRange vs defaultDose: {bad_dose}")
     report = {
         "pack": PACK, "candidate": True, "from": PREV, "sourceCommit": source_commit, "fromCatalog": base_rc,
         "catalog": cat_rc, "semanticCatalog": rc(sem_body), "actions": len(catalog["actions"]),
@@ -879,7 +944,10 @@ def build(out, source_commit, stamp):
         "hiddenFromApp": {i: HIDE_FROM_APP[i] for i in hidden},
         "mediaAttached": attached_ids, "mediaAttachedCount": len(attached_ids),
         "mediaAttachedByBatch": {b: sorted(i for i in attached_ids if batches[i] == b) for b in sorted(set(batches.values()))},
-        "mediaReplacedV44": remediated, "doseRangeReset": dose_range_reset, "reframed": reframed,
+        "mediaReplacedV44": remediated, "doseRangeReset": dose_range_reset,
+        "doseRangeAligned": dose_aligned, "doseRangeRederivedFromDefaultDose": dose_rederived,
+        "coverFrames": {"source": str(COVER_FRAMES), "sha256": frc(COVER_FRAMES)["sha256"], "count": len(cover_frames()),
+                        "changedFromStillAt": dict(sorted(cover_changed.items()))}, "reframed": reframed,
         "doseRangeKeysDifferFromDefaultDose": sorted(x["id"] for x in catalog["actions"] if x.get("doseRange") and
                                                     set(x["doseRange"]) != {k for k in x["defaultDose"] if k != "mode"}),
         "pendingNoMedia": sorted(p["id"] for p in pending),

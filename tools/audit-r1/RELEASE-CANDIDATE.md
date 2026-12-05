@@ -1,6 +1,66 @@
 # 全库审核 r1 · 发布候选（r2-v45 候选，未发布）
 
-## 第 3 版候选（fix-r1 收尾，2026-12-05 晚，mhgd 指令）——当前有效
+## 第 4 版候选（doseRange 对齐 + 渲染机封面帧，2026-12-05 22:00 后，mhgd 审）——当前有效
+
+只在沙盒做：没有上传 R2、没有切指针、没有合 main、没有发飞书。语音、画面文件不变（语音 1,575 个 staged 对象与上一版逐字节相同）。
+
+- 候选包 `/workspace/work/pack-r1-audit-rc/`（上一版移到 `/workspace/work/pack-r1-audit-rc.prev-2973d09e/`）：**1,588 个文件、47,463,159 字节**；`SHA256SUMS` 其 SHA-256 **`1a9db6c040c99b03667de428ae9c52b33ab6a41533fd5b35e265e1546ef7a32f`**，`sha256sum -c` 通过。catalog.json 10,472,331 字节 `803b8e54ce106820030029db73ccfafc2767b1d0e9941c04281602e1734d4ab2`；语义目录 666,725 字节 `84dbd2e849f95ab3518e0921a584eaa643f628108a8fc877467799b0d82bf5d8`。
+- 与上一版 catalog 的差异只有：`rhythm.coverFrame` 99 条、`doseRange` 21 条、`doseRangeSource` 11 条（及 sourceCommit / 语义目录回执）。
+- 重跑：`build_rc.py --out /workspace/work/pack-r1-audit-rc --source-commit 2973d09e --published-at 2026-12-05T22:00:00+08:00`，其余命令同上。
+
+### doseRange 对齐（build_rc.py `DOSE_RANGE_ALIGN`，doseRangeSource → `audit-r1-mhgd-20261205-aligned-to-default-dose`）
+
+规则：键 = defaultDose 去掉 mode；reps 取 [d//2, d+d//2]、seconds 取 [d//2, 2d]（r1 目录惯例）；sets/restSeconds 沿用 r1 范围（均已含默认值）。build 时先核对 r2-v44 旧值等于表内「改前」才改。
+
+| id | defaultDose | 改前 | 改后 |
+|---|---|---|---|
+| deltoids-A | `{"mode":"reps","sets":3,"reps":8,"restSeconds":45}` | `{"sets":[1,4],"seconds":[15,45],"restSeconds":[0,60]}` | `{"sets":[1,4],"reps":[4,12],"restSeconds":[0,60]}` |
+| erectors-A | `{"mode":"reps","sets":3,"reps":10,"restSeconds":45}` | `{"sets":[1,4],"seconds":[15,30],"restSeconds":[0,60]}` | `{"sets":[1,4],"reps":[5,15],"restSeconds":[0,60]}` |
+| h-catcow-quad | `{"mode":"reps","sets":2,"reps":8,"restSeconds":20}` | `{"sets":[1,2],"seconds":[20,80],"restSeconds":[0,60]}` | `{"sets":[1,2],"reps":[4,12],"restSeconds":[0,60]}` |
+| h-chair-tspine | `{"mode":"reps","sets":2,"reps":8,"restSeconds":20}` | `{"sets":[1,2],"seconds":[15,60],"restSeconds":[0,60]}` | `{"sets":[1,2],"reps":[4,12],"restSeconds":[0,60]}` |
+| h-cobra | `{"mode":"reps","sets":2,"reps":8,"restSeconds":20}` | `{"sets":[1,2],"seconds":[15,60],"restSeconds":[0,60]}` | `{"sets":[1,2],"reps":[4,12],"restSeconds":[0,60]}` |
+| h-knee-hug | `{"mode":"time","sets":2,"seconds":30,"restSeconds":15}` | `{"sets":[1,2],"reps":[3,9],"restSeconds":[0,60]}` | `{"sets":[1,2],"seconds":[15,60],"restSeconds":[0,60]}` |
+| h-standing-wrist-extensor-stretch | `{"mode":"reps","sets":2,"reps":5,"restSeconds":15}` | `{"sets":[1,2],"seconds":[15,60],"restSeconds":[0,60]}` | `{"sets":[1,2],"reps":[2,7],"restSeconds":[0,60]}` |
+| h-step-jack | `{"mode":"reps","sets":3,"reps":10,"restSeconds":30}` | `{"sets":[1,3],"seconds":[20,80],"restSeconds":[0,60]}` | `{"sets":[1,3],"reps":[5,15],"restSeconds":[0,60]}` |
+| h-suitcase-march | `{"mode":"time","sets":3,"seconds":30,"restSeconds":30}` | `{"sets":[1,3],"reps":[5,15],"restSeconds":[0,60]}` | `{"sets":[1,3],"seconds":[15,60],"restSeconds":[0,60]}` |
+| n-seated-ir-drop | `{"mode":"reps","sets":2,"reps":6,"restSeconds":30}` | `{"sets":[1,2],"seconds":[15,60],"restSeconds":[0,60]}` | `{"sets":[1,2],"reps":[3,9],"restSeconds":[0,60]}` |
+| o-seated-catcow | `{"mode":"reps","sets":2,"reps":6,"restSeconds":20}` | `{"sets":[1,2],"seconds":[20,80],"restSeconds":[0,60]}` | `{"sets":[1,2],"reps":[3,9],"restSeconds":[0,60]}` |
+
+⚠️ 我自己定的一处：全库检查还挂出另外 **10 条**（full-body-gaps r2，`doseRangeSource` 写明「= v3-text defaultDose」，范围是 [d,d]），audit-r1 改了 defaultDose 后范围没跟上，默认值落在范围外。按其来源规则从当前 defaultDose 重算（不是 mhgd 点名的 11 条，如不同意删掉 build_rc.py 里 `-v3-text-default-dose` 那段即可）：
+
+- h-kneeling-ab-wheel-rollout：`{"sets":[2,2],"reps":[5,5],"restSeconds":[75,75]}` → `{"sets":[2,2],"reps":[5,5],"restSeconds":[60,60]}`
+- h-long-lever-copenhagen-hold：`{"sets":[2,2],"seconds":[8,8],"restSeconds":[45,45]}` → `{"sets":[2,2],"seconds":[15,15],"restSeconds":[45,45]}`
+- h-low-foot-assisted-elbow-support-shift：`{"sets":[2,2],"reps":[3,3],"restSeconds":[45,45]}` → `{"sets":[2,2],"reps":[4,4],"restSeconds":[45,45]}`
+- h-prone-y-back-extension-hold：`{"sets":[2,2],"reps":[5,5],"restSeconds":[50,50]}` → `{"sets":[2,2],"reps":[5,5],"restSeconds":[45,45]}`
+- h-shoulder-height-band-external-rotation：`{"sets":[2,2],"reps":[8,8],"restSeconds":[45,45]}` → `{"sets":[2,2],"reps":[10,10],"restSeconds":[45,45]}`
+- h-straight-leg-table-inverted-row：`{"sets":[2,2],"reps":[5,5],"restSeconds":[75,75]}` → `{"sets":[2,2],"reps":[6,6],"restSeconds":[60,60]}`
+- h-supine-active-straight-leg-raise：`{"sets":[2,2],"reps":[6,6],"restSeconds":[30,30]}` → `{"sets":[2,2],"reps":[8,8],"restSeconds":[30,30]}`
+- h-wall-single-leg-tibialis-long-hold：`{"sets":[2,2],"reps":[6,6],"restSeconds":[45,45]}` → `{"sets":[2,2],"reps":[8,8],"restSeconds":[45,45]}`
+- h-wall-supported-bent-knee-single-leg-calf-raise：`{"sets":[2,2],"reps":[8,8],"restSeconds":[45,45]}` → `{"sets":[3,3],"reps":[10,10],"restSeconds":[45,45]}`
+- t-hollow-rock：`{"sets":[2,2],"reps":[6,6],"restSeconds":[50,50]}` → `{"sets":[2,2],"reps":[10,10],"restSeconds":[45,45]}`
+
+另：36 条没有声明 doseRange（null 或 {}，含 3 条 r1 留下的空 {}），按「未声明」放过，未改。
+
+### coverFrame（渲染机实际帧号）
+
+`/workspace/work/fix-r1-media/cover-frames.json`（161 条，0 起算，sha256 `dddb703033e7883515107842c2c9ac2f1d12d713c12a8901b78863ac6f96d4f7`）：161 条 coverFrame 改取 `cover`；帧数与 `frames` 161/161 一致（0 条不一致）；poster 全是 0。与上一版（stillAt×30 推算）不同的 **99 条**（旧 → 新）：
+
+h-alternating-heel-touch 28→146；h-archer-pushup 58→173；h-bear-foot-lift 6→117；h-bear-rock-back 6→75；h-bear-shoulder-tap 6→120；h-bear-to-pike 6→90；h-bird-dog-crunch 54→258；h-chair-lateral-leg-swing 54→45；h-chair-seated-arm-opener 84→174；h-chair-seated-db-concentration-curl 60→171；h-chair-seated-db-shoulder-press 72→74；h-chair-seated-heel-dig 60→168；h-chair-seated-hinge-reach 90→174；h-chair-seated-hinge-reverse-fly 96→180；h-chair-seated-overhead-reach 84→174；h-chair-seated-toe-raise 51→135；h-crab-toe-touch 78→80；h-cross-legged-sit-to-stand 90→102；h-db-arnold-press 48→84；h-db-cuban-press 90→158；h-db-floor-skull-crusher 75→156；h-db-glute-bridge 60→165；h-db-reverse-lunge 63→177；h-db-single-leg-rdl 75→76；h-db-staggered-stance-rdl 82→83；h-db-sumo-squat 60→174；h-decline-pushup 58→173；h-diamond-pushup 65→183；h-double-pigeon 60→555；h-frog-pump 51→156；h-frog-rock 66→83；h-hamstring-bridge-walkout 118→124；h-hollow-arch-roll 22→180；h-horse-stance-arm-opener 114→198；h-horse-stance-overhead-reach 114→198；h-horse-stance-side-bend 129→228；h-jefferson-curl 150→132；h-jumping-jack 20→120；h-lateral-plank-walk 90→98；h-lateral-squat-walk 24→138；h-march-in-place 10→130；h-overhead-reach-calf-raise 99→204；h-pause-pushup 64→163；h-pistol-box-squat 82→83；h-prone-alternating-leg-lift 60→159；h-quadruped-alternating-arm-reach 66→165；h-reverse-lunge-knee-drive 94→95；h-reverse-lunge-twist 3→207；h-rolling-like-a-ball 9→141；h-self-resisted-row 56→170；h-short-side-plank 0→120；h-single-leg-balance-hold 120→123；h-single-leg-pushup 58→173；h-skandasana-hold 0→276；h-skater-bound 30→150；h-sphinx 84→90；h-spiderman-pushup 58→173；h-split-stance-overhead-reach 45→60；h-staggered-pushup 65→183；h-standard-pushup 65→183；h-standing-arm-circles 100→201；h-standing-y-raise 60→156；h-step-back-squat-thrust 76→120；h-step-down-heel-tap 60→180；h-sumo-shoulder-twist 52→53；h-sumo-squat-calf-raise 114→198；h-supine-alternating-leg-lower 68→182；h-supine-bent-knee-fallout 75→210；h-supine-cross-knee-press 120→117；h-towel-slider-pike 90→89；h-toy-soldier-kick 40→41；h-wall-leg-swing-fb 93→150；h-wall-pushup 60→176；h-wall-triceps-extension 58→173；h-wide-pushup 65→183；n-passive-middle-split 72→82；o-bicycle-crunch 30→150；o-floor-glute-bridge 60→165；o-squat-jump-stick 53→156；s-9090 114→120；t-crab-reach 90→75；t-plyo-pushup 58→121；t-prone-y-raise 60→153；t-quadruped-neck-control 75→240；t-roll-chest-opener 120→143；t-roll-hamstrings 90→270；t-roll-lateral-thigh 90→270；t-roll-lats 90→270；t-roll-quads 90→270；t-roll-upper-back 90→270；t-spanish-squat 135→138；t-standing-chin-tuck 60→180；t-standing-levator-stretch 120→300；t-standing-neck-extensor-stretch 150→177；t-standing-scalene-stretch 120→300；t-standing-shrug-release 60→219；t-supine-chin-tuck-head-lift 90→231；t-supine-head-rotation 120→330；t-tabletop-leg-raise 84→83
+
+### check_rc.py 新增
+
+- 全 499 条：doseRange 键 = defaultDose 键（去 mode），且默认值在 [lo,hi] 内；语义目录 drill 的 doseRange/defaultDose 与动作一致。
+- 161 条渲染件：coverFrame / frames 与 cover-frames.json 一致。
+
+### 校验（本版，全过）
+
+- text.py：448 条 0 失败 0 警告；`--tempo` 0 命中。
+- validate.py --strict：499/499 OK，0 WARN。
+- check_rc.py --pack：499 项，doseRange 查 463 条（36 条未声明），封面帧 161 条，**0 错 0 警告**。
+- test_catalog_pointer：7/7。
+- SDK Dart 预检（SDK main 5685891 / sdk 1.0.3）：dev/beta/stable 三通道 r2-v44 → r2-v45 updated，catalog/语义 SHA 一致，499 项解析、498 AI、498 voiceGuide、4,026 句全部解析。
+
+## 第 3 版候选（fix-r1 收尾，2026-12-05 晚，mhgd 指令）（已被第 4 版取代）
 
 只在沙盒做：**没有**上传 R2、没有切指针、没有合 main、没有发飞书。包名仍占位 `r2-v45`。
 
