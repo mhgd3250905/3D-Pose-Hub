@@ -10,14 +10,16 @@
 
 ## 汇总
 
-- 条目：117（qua 84 + qua-r2 新增 3（其中 2 条与 qua 重复）+ Hark 33，去重）；已处理 89
-- 生成句子：509（zh 256 / en 253），pass 509，fail 0
-- 无变化句（只核对）：—
+- 条目：117（qua 84 + qua-r2 新增 3（其中 2 条与 qua 重复）+ Hark 33，去重）；已处理 117
+- 生成句子：724（zh 363 / en 361），pass 723，fail 1
+- 无变化句（只核对）：t-lsit-tuck-planche-switch
 
 
 ## 审计不过（未改文本）
 
-无
+id｜句｜语言｜文本｜原因
+---|---|---|---|---
+t-seated-straddle-lifts｜g.rem.1｜en｜Both legs straight｜ValueError: t-seated-straddle-lifts/en/g.rem.1.m4a: ['second half 10.8 dB quieter']。文本未变、只是一下 2.5→3.0 s；r2-v44 已发布同文本音频 g.rem.1 1.09 s（< 窗 2.07 s），可沿用；新合成的被审计判后半段偏轻，未改文本
 
 ## 共用词放不下（未改）
 
@@ -818,58 +820,277 @@ g.rem.0｜zh：文本变（新增句）、无已发布语音；en：文本变（
 g.rem.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜撑地的胳膊伸直，人别往下塌（2.58 s）｜Support arm straight, don't sink（1.90 s）｜第3下后，一下 7.0s（减报数 n.4） 窗 zh 6.24s/en 6.14s｜zh pass；en pass
 
 ### t-hollow-flutter-kick
-来源：qua；已发布语音：v44/r2-v42；次数 一下 3.0 s（原 2 s）；**未处理**
+来源：qua；已发布语音：v44/r2-v42；次数 一下 3.0 s（原 2 s）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+primaryCue｜zh：文本变（原「下背贴垫，两条腿轮流上下摆。」）、已发布包无此句音频；en：文本变（原「Keep the lower back down and alternate legs.」）、已发布包无此句音频｜腰贴住地，伸直的两腿轮流上下打（3.20 s）｜Lower back down, kick your straight legs up and down in turn（3.13 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：文本变（新增句）、已发布包无此句音频；en：文本变（新增句）、已发布包无此句音频｜腰一直压着地面（1.39 s）｜Lower back stays pressed down（1.67 s）｜第2下后，一下 3.0s（减报数 n.3） 窗 zh 2.24s/en 2.24s｜zh pass；en pass
+g.rem.1｜zh：文本变（新增句）、已发布包无此句音频；en：文本变（新增句）、已发布包无此句音频｜膝盖伸直，不甩腿（1.83 s）｜Knees straight, no flicking（1.70 s）｜第5下后，一下 3.0s（减报数 n.6） 窗 zh 2.28s/en 2.07s｜zh pass；en pass
+
 ### t-hollow-rock
-来源：qua；已发布语音：v44/r2-v42；次数 一下 3.0 s（原 2 s）；**未处理**
+来源：qua；已发布语音：v44/r2-v42；次数 一下 3.0 s（原 2 s）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+primaryCue｜zh：文本变（原「保持身体弯成一条弧线，轻轻前后摇。」）、已发布包无此句音频；en：文本变（原「Hold the same curved shape as you gently rock.」）、已发布包无此句音频｜身子绷成香蕉形，整块前后摇（2.79 s）｜Hold a banana shape and rock it as one piece（2.42 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：文本变（新增句）、已发布包无此句音频；en：文本变（新增句）、已发布包无此句音频｜头手腿绷着不松（1.51 s）｜Head, arms, legs stay tight（2.16 s）｜第2下后，一下 3.0s（减报数 n.3） 窗 zh 2.24s/en 2.24s｜zh pass；en pass
+g.rem.1｜zh：文本变（新增句）、已发布包无此句音频；en：文本变（新增句）、已发布包无此句音频｜靠后背滚，不甩腿（1.79 s）｜Roll, don't swing your legs（1.81 s）｜第5下后，一下 3.0s（减报数 n.6） 窗 zh 2.28s/en 2.07s｜zh pass；en pass
+
 ### t-lsit-open-close
-来源：qua；已发布语音：v44/r2-v14；次数 一下 3.0 s（原 2.5 s）；**未处理**
+来源：qua；已发布语音：v44/r2-v14；次数 一下 3.0 s（原 2.5 s）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+g.rem.0｜zh：时间点变（原 {'afterRep': 2, 'repSeconds': 2.5}）；en：时间点变（原 {'afterRep': 2, 'repSeconds': 2.5}）｜推地，肩膀下沉（1.74 s）｜Push, shoulders down（1.42 s）｜第2下后，一下 3.0s（减报数 n.3） 窗 zh 2.24s/en 2.24s｜zh pass；en pass
+
 ### t-lsit-tuck
-来源：qua；已发布语音：v44/r2-v14；次数 一下 3.0 s（原 2.5 s）；**未处理**
+来源：qua；已发布语音：v44/r2-v14；次数 一下 3.0 s（原 2.5 s）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+g.rem.0｜zh：时间点变（原 {'afterRep': 2, 'repSeconds': 2.5}）；en：时间点变（原 {'afterRep': 2, 'repSeconds': 2.5}）｜胳膊锁直，推地（1.49 s）｜Arms locked, push（1.39 s）｜第2下后，一下 3.0s（减报数 n.3） 窗 zh 2.24s/en 2.24s｜zh pass；en pass
+
 ### t-lsit-tuck-planche-switch
-来源：qua；已发布语音：v44/r2-v42；次数 一下 6.0 s；**未处理**
+来源：qua；已发布语音：v44/r2-v42；次数 一下 6.0 s
+
+念出来的句子与基线、已发布音频一致，无需生成（只核对）。
+
 ### t-plyo-pushup
-来源：qua；已发布语音：无；次数 一下 3.0 s（原无 voiceGuide）；**未处理**
+来源：qua；已发布语音：无；次数 一下 3.0 s（原无 voiceGuide）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜双手离地俯卧撑（1.51 s）｜Plyometric Push-Up（1.23 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「用力推地，手离地，软着陆」）、无已发布语音；en：文本变（原「Push hard, hands leave the floor, land soft」）、无已发布语音｜下到底使劲一推，两手离地，落地手肘弯着接住（4.30 s）｜Push hard from the bottom so your hands leave the floor, land on soft elbows（3.99 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜落地手肘弯着接住（1.67 s）｜Land with soft elbows（1.37 s）｜第1下后，一下 3.0s（减报数 n.2） 窗 zh 2.28s/en 2.21s｜zh pass；en pass
+g.rem.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜屁股不撅腰不塌（1.28 s）｜No piking, no sagging（1.67 s）｜第3下后，一下 3.0s（减报数 n.4） 窗 zh 2.24s/en 2.14s｜zh pass；en pass
+
 ### t-prone-y-raise
-来源：qua；已发布语音：无；次数 一下 4.0 s（原无 voiceGuide）；**未处理**
+来源：qua；已发布语音：无；次数 一下 4.0 s（原无 voiceGuide）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜俯卧 Y 字抬臂（1.32 s）｜Prone Y Raise（1.04 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「双臂成 Y，肩胛往下收，手臂抬起」）、无已发布语音；en：文本变（原「Arms in a Y, shoulder blades down, lift」）、无已发布语音｜手臂摆成 Y 字，肩胛骨往下收再抬手（3.55 s）｜Arms in a Y, draw your shoulder blades down, then lift（3.32 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜抬手靠肩胛骨，不靠耸肩（2.39 s）｜Shoulder blades lift, not a shrug（2.04 s）｜第2下后，一下 4.0s（减报数 n.3） 窗 zh 3.24s/en 3.24s｜zh pass；en pass
+g.rem.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜额头朝下，头不往上抬（2.09 s）｜Face down, head stays in line（1.93 s）｜第6下后，一下 4.0s（减报数 n.7） 窗 zh 3.24s/en 3.07s｜zh pass；en pass
+
 ### t-quadruped-neck-control
-来源：qua；已发布语音：无；次数 一下 4.0 s（原无 voiceGuide）；**未处理**
+来源：qua；已发布语音：无；次数 一下 4.0 s（原无 voiceGuide）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜四点支撑颈部控制（1.72 s）｜Quadruped Neck Control（1.35 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「头和背一条线，慢慢低头再回来」）、无已发布语音；en：文本变（原「Head in line with the back, nod down slowly and return」）、无已发布语音｜低头看膝盖，抬回跟背一条线就停（3.02 s）｜Nod toward your knees, come up just to line up with your back（3.02 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜眼睛看垫子，脸不往前仰（2.23 s）｜Eyes on the mat, face not lifting（2.02 s）｜第2下后，一下 4.0s（减报数 n.3） 窗 zh 3.24s/en 3.24s｜zh pass；en pass
+g.rem.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜背平着，低头时不拱（1.93 s）｜Back stays flat as you nod（1.53 s）｜第5下后，一下 4.0s（减报数 n.6） 窗 zh 3.28s/en 3.07s｜zh pass；en pass
+
 ### t-roll-chest-opener
-来源：qua；已发布语音：无；计时 30 s；**未处理**
+来源：qua；已发布语音：无；计时 30 s
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜纵向泡沫轴开胸（1.58 s）｜Foam Roller Chest Opener（1.39 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「纵躺在泡沫轴上，双臂从 W 慢慢滑到仙人掌位，呼吸保持」）、无已发布语音；en：文本变（原「Lie along the roller, slide the arms from a W into a goal-post shape, breathe and hold」）、无已发布语音｜顺着轴躺好，两臂摆成仙人掌往地上沉（3.74 s）｜Lie along the roller, arms in a goal-post shape sinking toward the floor（3.79 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.set.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜两臂自己往下沉，别使劲压（2.53 s）｜Let your arms sink, no forcing（1.97 s）｜@4s→12s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.2｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜肋骨往下收，腰贴着轴（2.11 s）｜Ribs down, lower back on the roller（2.11 s）｜@12s→20s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.3｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜手发麻就把手臂往下挪一点（2.48 s）｜Hands tingling? Slide your arms down a bit（3.23 s）｜@20s→27s 窗 zh 6.70s/en 6.70s｜zh pass；en pass
+
 ### t-roll-hamstrings
-来源：qua；已发布语音：无；计时 60 s；**未处理**
+来源：qua；已发布语音：无；计时 60 s
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜泡沫轴滚压大腿后侧（2.07 s）｜Foam Roller Hamstrings（1.35 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「双手撑地抬起臀部，从坐骨下方滚到膝窝上方」）、无已发布语音；en：文本变（原「Hands behind you, hips up, roll from below the sit bones to above the back of the knee」）、无已发布语音｜手撑地屁股抬起，轴在大腿后面来回滚（3.53 s）｜Hands down, hips up, roll along the backs of your thighs（3.32 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.set.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜轴停在膝窝上面，不滚进去（2.32 s）｜Stop above the back of the knee（1.46 s）｜@4s→13s 窗 zh 8.70s/en 8.70s｜zh pass；en pass
+g.set.2｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜肩膀往下放，胸口打开（2.14 s）｜Shoulders down, chest open（1.72 s）｜@13s→22s 窗 zh 8.70s/en 8.70s｜zh pass；en pass
+g.set.3｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜手臂撑直，用手推着身子走（2.46 s）｜Arms straight, your hands move you（1.81 s）｜@22s→31s 窗 zh 8.70s/en 8.70s｜zh pass；en pass
+g.set.4｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜紧的地方可以多压一会儿（1.93 s）｜Spend a little longer on tight spots（1.95 s）｜@31s→40s 窗 zh 8.70s/en 8.70s｜zh pass；en pass
+g.set.5｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜压着还能正常说话就对了（1.95 s）｜You should still be able to talk（1.58 s）｜@40s→49s 窗 zh 8.70s/en 8.70s｜zh pass；en pass
+g.set.6｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜刺疼或发麻就挪开那个点（2.30 s）｜Move off any spot that's sharp or tingly（2.14 s）｜@49s→57s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+
 ### t-roll-lateral-thigh
-来源：qua；已发布语音：无；计时 45 s；**未处理**
+来源：qua；已发布语音：无；计时 45 s
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜泡沫轴滚压大腿外侧（2.07 s）｜Foam Roller Outer Thigh（1.30 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「左侧卧，上方脚踩地，侧腿贴轴。」）、无已发布语音；en：文本变（原「Lie on your left side with the top foot planted and the outer thigh on the roller.」）、无已发布语音｜小臂撑住，轴在下面那条腿外侧来回滚（3.44 s）｜On your forearm, roll the outside of your bottom thigh（2.72 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.set.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜上面那只脚踩实，分担体重（2.48 s）｜Top foot planted to take some weight（1.88 s）｜@4s→12s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.2｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜下面的肩膀往下放，别耸（2.25 s）｜Bottom shoulder down, away from your ear（2.09 s）｜@12s→20s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.3｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜胯撑住，别整个塌在轴上（2.18 s）｜Hips held up, not sagging onto the roller（2.32 s）｜@20s→28s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.4｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜别滚到胯骨和膝盖上（1.88 s）｜Stay off the hip bone and knee（1.49 s）｜@28s→36s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.5｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜太疼就让上面那只脚多踩点地（2.76 s）｜Too much? Lean on your top foot（2.76 s）｜@36s→42s 窗 zh 5.70s/en 5.70s｜zh pass；en pass
+
 ### t-roll-lats
-来源：qua；已发布语音：无；计时 45 s；**未处理**
+来源：qua；已发布语音：无；计时 45 s
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜泡沫轴滚压背阔肌（1.72 s）｜Foam Roller Lats（1.11 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「左臂向头顶伸，在左侧背部小范围滚。」）、无已发布语音；en：文本变（原「Reach the left arm overhead and roll a short section of the left outer back.」）、无已发布语音｜下面的手臂伸过头，轴在腋下往下的侧背滚（3.76 s）｜Bottom arm overhead, roll the side of your back just below the armpit（3.51 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.set.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜下面的手臂一直伸过头（2.16 s）｜Bottom arm stays reaching overhead（1.74 s）｜@4s→12s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.2｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜轴在腋下往下一点，别进腋窝（2.58 s）｜Just below the armpit, not in it（1.90 s）｜@12s→20s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.3｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜两腿叠好，上面的手扶着胯（2.42 s）｜Legs stacked, top hand on your hip（1.97 s）｜@20s→28s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.4｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜别滚到腰上，侧背就够（2.04 s）｜Stay off your waist, side back only（2.11 s）｜@28s→36s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.5｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜手发麻就把轴往下挪一点（2.25 s）｜Hand tingling? Move the roller down a bit（2.97 s）｜@36s→42s 窗 zh 5.70s/en 5.70s｜zh pass；en pass
+
 ### t-roll-quads
-来源：qua；已发布语音：无；计时 60 s；**未处理**
+来源：qua；已发布语音：无；计时 60 s
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜泡沫轴滚压大腿前侧（2.11 s）｜Foam Roller Quads（1.16 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「前臂撑住，让轴沿大腿前侧滚。」）、无已发布语音；en：文本变（原「Support yourself on your forearms and roll the fronts of the thighs.」）、无已发布语音｜小臂撑住像平板，轴在大腿前面来回滚（3.53 s）｜Forearms down like a plank, roll the fronts of your thighs（3.00 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.set.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜肚子绷住，腰别往下塌（2.02 s）｜Belly tight, lower back not sagging（2.25 s）｜@4s→13s 窗 zh 8.70s/en 8.70s｜zh pass；en pass
+g.set.2｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜别滚到膝盖骨上（1.42 s）｜Stay off your kneecaps（1.25 s）｜@13s→22s 窗 zh 8.70s/en 8.70s｜zh pass；en pass
+g.set.3｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜眼睛看地，脖子放松（1.88 s）｜Eyes on the floor, neck relaxed（1.95 s）｜@22s→31s 窗 zh 8.70s/en 8.70s｜zh pass；en pass
+g.set.4｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜哪儿紧就在那儿多压几口气（1.95 s）｜Linger a bit on the tight spots（1.65 s）｜@31s→40s 窗 zh 8.70s/en 8.70s｜zh pass；en pass
+g.set.5｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜手臂拖着身子走，腿放松（2.35 s）｜Arms pull you along, legs relaxed（2.21 s）｜@40s→49s 窗 zh 8.70s/en 8.70s｜zh pass；en pass
+g.set.6｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜压得喘不上气就轻一点（2.04 s）｜If you can't breathe easy, ease off（1.97 s）｜@49s→57s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+
 ### t-roll-upper-back
-来源：qua；已发布语音：无；计时 60 s；**未处理**
+来源：qua；已发布语音：无；计时 60 s
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜泡沫轴滚压上背（1.46 s）｜Foam Roller Upper Back（1.30 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「双手托头，抬起臀部，在肩胛骨范围内滚，不滚腰」）、无已发布语音；en：文本变（原「Hands behind the head, hips up, roll only over the shoulder-blade area, not the lower back」）、无已发布语音｜手托后脑，屁股抬起，只在肩胛骨那段滚（3.67 s）｜Hands behind your head, hips up, roll only across your shoulder blades（3.85 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.set.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜轴只在肩胛骨那一段走（1.86 s）｜Roller stays on the shoulder blades（1.83 s）｜@4s→13s 窗 zh 8.70s/en 8.70s｜zh pass；en pass
+g.set.2｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜手托着头，不拽脖子（1.95 s）｜Hands cradle your head, no pulling（1.97 s）｜@13s→22s 窗 zh 8.70s/en 8.70s｜zh pass；en pass
+g.set.3｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜两脚推地，腿带着身子走（2.28 s）｜Your feet push, your legs move you（2.04 s）｜@22s→31s 窗 zh 8.70s/en 8.70s｜zh pass；en pass
+g.set.4｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜肋骨往下收，腰别拱（2.00 s）｜Ribs down, no arch in your lower back（2.35 s）｜@31s→40s 窗 zh 8.70s/en 8.70s｜zh pass；en pass
+g.set.5｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜手肘往里收，夹着脑袋（2.07 s）｜Elbows in beside your head（1.44 s）｜@40s→49s 窗 zh 8.70s/en 8.70s｜zh pass；en pass
+g.set.6｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜太重就让屁股贴着地滚（2.11 s）｜Too much? Keep your hips on the floor（2.83 s）｜@49s→57s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+
 ### t-seated-straddle-ext
-来源：qua；已发布语音：v44/r2-v14；次数 一下 3.0 s（原 2.5 s）；**未处理**
+来源：qua；已发布语音：v44/r2-v14；次数 一下 3.0 s（原 2.5 s）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+g.rem.0｜zh：时间点变（原 {'afterRep': 2, 'repSeconds': 2.5}）；en：时间点变（原 {'afterRep': 2, 'repSeconds': 2.5}）｜胸口朝前坐着（1.35 s）｜Chest facing forward（1.28 s）｜第2下后，一下 3.0s（减报数 n.3） 窗 zh 2.24s/en 2.24s｜zh pass；en pass
+g.rem.1｜zh：时间点变（原 {'afterRep': 5, 'repSeconds': 2.5}）；en：时间点变（原 {'afterRep': 5, 'repSeconds': 2.5}）｜两脚不碰地（1.11 s）｜Feet stay up（0.86 s）｜第5下后，一下 3.0s（减报数 n.6） 窗 zh 2.28s/en 2.07s｜zh pass；en pass
+
 ### t-seated-straddle-lifts
-来源：qua；已发布语音：v44/r2-v14；次数 一下 3.0 s（原 2.5 s）；**未处理**
+来源：qua；已发布语音：v44/r2-v14；次数 一下 3.0 s（原 2.5 s）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+g.rem.0｜zh：时间点变（原 {'afterRep': 2, 'repSeconds': 2.5}）；en：时间点变（原 {'afterRep': 2, 'repSeconds': 2.5}）｜上身前倾着（1.21 s）｜Lean forward slightly（1.35 s）｜第2下后，一下 3.0s（减报数 n.3） 窗 zh 2.24s/en 2.24s｜zh pass；en pass
+g.rem.1｜zh：时间点变（原 {'afterRep': 5, 'repSeconds': 2.5}）；en：时间点变（原 {'afterRep': 5, 'repSeconds': 2.5}）｜两条腿伸直（1.21 s）｜Both legs straight（—）｜第5下后，一下 3.0s（减报数 n.6） 窗 zh 2.28s/en 2.07s｜zh pass；en fail：ValueError: t-seated-straddle-lifts/en/g.rem.1.m4a: ['second half 10.8 dB quieter']
+
 ### t-spanish-squat
-来源：qua；已发布语音：无；计时 30 s；**未处理**
+来源：qua；已发布语音：无；计时 30 s
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜西班牙深蹲（1.16 s）｜Spanish Squat（1.02 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「弹力带拉住膝后，屁股往后坐」）、无已发布语音；en：文本变（原「Band behind the knees, sit the hips back」）、无已发布语音｜弹力带拉住膝后，屁股往后坐，小腿竖直（3.69 s）｜Band behind your knees, sit back, shins upright（2.95 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.set.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜身子往后靠，把带子拉紧（2.23 s）｜Lean back into the band（1.30 s）｜@4s→12s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.2｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜小腿竖直，膝盖不往前跑（2.37 s）｜Shins upright, knees not drifting forward（2.39 s）｜@12s→20s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.3｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜背挺平，两手往前伸（2.00 s）｜Back flat, arms reaching forward（2.09 s）｜@20s→27s 窗 zh 6.70s/en 6.70s｜zh pass；en pass
+
 ### t-standing-chin-tuck
-来源：qua；已发布语音：无；次数 一下 4.0 s（原无 voiceGuide）；**未处理**
+来源：qua；已发布语音：无；次数 一下 4.0 s（原无 voiceGuide）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜站姿收下巴（1.16 s）｜Standing Chin Tuck（1.18 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「头平着往后收，做出双下巴」）、无已发布语音；en：文本变（原「Glide the head straight back, make a double chin」）、无已发布语音｜眼睛平视，头平着往后收出双下巴（3.32 s）｜Eyes level, slide your head straight back into a double chin（3.04 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜眼睛一直平视前方（1.62 s）｜Eyes stay level, straight ahead（1.74 s）｜第2下后，一下 4.0s（减报数 n.3） 窗 zh 3.24s/en 3.24s｜zh pass；en pass
+g.rem.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜下巴往后平移，不往下点（2.16 s）｜Chin glides back, not down（1.81 s）｜第6下后，一下 4.0s（减报数 n.7） 窗 zh 3.24s/en 3.07s｜zh pass；en pass
+
 ### t-standing-levator-stretch
-来源：qua；已发布语音：无；计时 30 s；**未处理**
+来源：qua；已发布语音：无；计时 30 s
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：文本变（原「站姿肩胛提肌拉伸」）、无已发布语音；en：文本变（原「Standing Levator Scapulae Stretch」）、无已发布语音｜站姿转头低头拉后颈（2.04 s）｜Standing Turn-and-Nod Neck Stretch（1.90 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「脸朝左转，低头看左腋窝。」）、无已发布语音；en：文本变（原「Turn left and look down toward your left armpit.」）、无已发布语音｜脸转向一边，低头看那边的腋窝（2.93 s）｜Turn your face to one side and look down at that armpit（2.88 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.set.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜被拉那边的肩膀往下沉（1.95 s）｜Shoulder on the stretched side sinks（1.90 s）｜@4s→12s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.2｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜手只搭着后脑，不往下拽（2.28 s）｜Hand just rests, no pulling（1.88 s）｜@12s→20s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.3｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜脸转着，眼睛看腋窝（1.90 s）｜Face turned, eyes toward your armpit（2.00 s）｜@20s→27s 窗 zh 6.70s/en 6.70s｜zh pass；en pass
+
 ### t-standing-neck-extensor-stretch
-来源：qua；已发布语音：无；计时 30 s；**未处理**
+来源：qua；已发布语音：无；计时 30 s
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜站姿抱头低头（1.32 s）｜Standing Hands-Behind-Head Neck Stretch（2.18 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「双手搭后脑，下巴慢慢靠胸口」）、无已发布语音；en：文本变（原「Hands on the back of the head, chin slowly to the chest」）、无已发布语音｜两手搭后脑，下巴慢慢往胸口靠（2.81 s）｜Hands on the back of your head, ease your chin toward your chest（3.18 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.set.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜手轻轻搭着，不往下按（2.09 s）｜Hands rest lightly, no pressing（1.93 s）｜@4s→12s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.2｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜背挺直，只有脖子在弯（2.00 s）｜Back straight, only your neck bends（1.97 s）｜@12s→20s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.3｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜后脖子发紧就够，别压到疼（2.37 s）｜A tight pull is enough, never pain（2.18 s）｜@20s→27s 窗 zh 6.70s/en 6.70s｜zh pass；en pass
+
 ### t-standing-scalene-stretch
-来源：qua；已发布语音：无；计时 30 s；**未处理**
+来源：qua；已发布语音：无；计时 30 s
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：文本变（原「站姿斜角肌拉伸」）、无已发布语音；en：文本变（原「Standing Scalene Stretch」）、无已发布语音｜站姿歪头拉侧颈（1.58 s）｜Standing Side Neck Stretch（1.60 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「手按锁骨下方，头往另一边倒，下巴微抬」）、无已发布语音；en：文本变（原「Hand below the collarbone, head tilts away, chin up a little」）、无已发布语音｜手按住锁骨下面，头往另一边歪，下巴微抬（3.74 s）｜Hand below your collarbone, tilt your head away, chin up a little（3.27 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.set.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜手按住锁骨下面，肩膀放低（2.53 s）｜Hand under the collarbone, shoulder low（2.11 s）｜@4s→12s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.2｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜下巴只抬一点，不往后仰（2.09 s）｜Chin up a touch, no tipping back（2.00 s）｜@12s→20s 窗 zh 7.70s/en 7.70s｜zh pass；en pass
+g.set.3｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜手只轻轻按着，不使劲（2.16 s）｜Light pressure from your hand（1.37 s）｜@20s→27s 窗 zh 6.70s/en 6.70s｜zh pass；en pass
+
 ### t-standing-shrug-release
-来源：qua；已发布语音：无；次数 一下 4.0 s（原无 voiceGuide）；**未处理**
+来源：qua；已发布语音：无；次数 一下 4.0 s（原无 voiceGuide）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜耸肩-沉肩放松（1.58 s）｜Standing Shrug and Release（1.53 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「吸气耸肩到顶，呼气放下再下沉」）、无已发布语音；en：文本变（原「Breathe in, shrug up; breathe out, drop and sink」）、无已发布语音｜两肩耸向耳朵，再落下来往下沉一点（3.32 s）｜Shrug toward your ears, then let your shoulders drop and sink a little（3.44 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜头别往前探，下巴收着（2.09 s）｜Head stays back, chin tucked（1.83 s）｜第2下后，一下 4.0s（减报数 n.3） 窗 zh 3.24s/en 3.24s｜zh pass；en pass
+g.rem.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜手臂垂着，手肘不弯（2.02 s）｜Arms hang long, elbows straight（1.90 s）｜第6下后，一下 4.0s（减报数 n.7） 窗 zh 3.24s/en 3.07s｜zh pass；en pass
+
 ### t-supine-chin-tuck-head-lift
-来源：qua；已发布语音：无；计时 10 s；**未处理**
+来源：qua；已发布语音：无；计时 10 s
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：无已发布语音；en：无已发布语音｜仰卧收下巴抬头（1.49 s）｜Supine Chin Tuck Head Lift（1.67 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：无已发布语音；en：文本变（原「Tuck the chin first, then lift the head just off the mat」）、无已发布语音｜先收下巴，再把头抬离垫子一点点（2.86 s）｜Tuck your chin first, then lift your head just off the mat（3.11 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.set.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜下巴一直收着，头离垫一点（2.30 s）｜Chin tucked, head just off the mat（2.02 s）｜@3s→7s 窗 zh 3.70s/en 3.70s｜zh pass；en pass
+
 ### t-supine-head-rotation
-来源：qua；已发布语音：无；次数 一下 5.0 s（原无 voiceGuide）；**未处理**
+来源：qua；已发布语音：无；次数 一下 5.0 s（原无 voiceGuide）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+name｜zh：文本变（原「仰卧缓慢转头」）、无已发布语音；en：文本变（原「Supine Slow Head Rotation」）、无已发布语音｜仰卧左右转头（1.32 s）｜Supine Head Turns（1.25 s）｜开场（无固定时间窗）｜zh pass；en pass
+primaryCue｜zh：文本变（原「后脑贴垫，慢慢左右转头」）、无已发布语音；en：文本变（原「Head on the mat, turn slowly side to side」）、无已发布语音｜后脑贴着垫子，头往一边转再转向另一边（3.41 s）｜Head resting on the mat, turn to one side, then the other（3.18 s）｜开场（无固定时间窗）｜zh pass；en pass
+g.rem.0｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜后脑一直贴着垫子（1.53 s）｜Back of your head stays down（1.51 s）｜第2下后，一下 5.0s（减报数 n.3） 窗 zh 4.24s/en 4.24s｜zh pass；en pass
+g.rem.1｜zh：文本变（新增句）、无已发布语音；en：文本变（新增句）、无已发布语音｜转到舒服的地方就够，不硬转（2.39 s）｜Comfortable range only, no forcing（2.14 s）｜第4下后，一下 5.0s（减报数 n.5） 窗 zh 4.28s/en 4.12s｜zh pass；en pass
+
 ### t-wall-handstand-straddle-lower
-来源：qua；已发布语音：v44/r2-v42；次数 一下 5.0 s（原 6.0 s）；**未处理**
+来源：qua；已发布语音：v44/r2-v42；次数 一下 5.0 s（原 6.0 s）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+g.rem.0｜zh：时间点变（原 {'afterRep': 1, 'repSeconds': 6.0}）；en：时间点变（原 {'afterRep': 1, 'repSeconds': 6.0}）｜两腿一样快地分开，膝盖别弯（2.51 s）｜Legs open evenly, knees stay straight（2.25 s）｜第1下后，一下 5.0s（减报数 n.2） 窗 zh 4.28s/en 4.21s｜zh pass；en pass
+
 ### triceps-A
-来源：qua；已发布语音：v44/r2-v14；次数 一下 4.0 s（原 4.3 s）；**未处理**
+来源：qua；已发布语音：v44/r2-v14；次数 一下 4.0 s（原 4.3 s）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+g.rem.0｜zh：时间点变（原 {'afterRep': 2, 'repSeconds': 4.3}）；en：时间点变（原 {'afterRep': 2, 'repSeconds': 4.3}）｜手肘贴着身子往后弯（1.86 s）｜Elbows hug your sides（1.39 s）｜第2下后，一下 4.0s（减报数 n.3） 窗 zh 3.24s/en 3.24s｜zh pass；en pass
+g.rem.1｜zh：时间点变（原 {'afterRep': 5, 'repSeconds': 4.3}）；en：时间点变（原 {'afterRep': 5, 'repSeconds': 4.3}）｜顶端手臂完全伸直（1.74 s）｜Full lockout, elbows straight（1.83 s）｜第5下后，一下 4.0s（减报数 n.6） 窗 zh 3.28s/en 3.07s｜zh pass；en pass
+
 ### w-bird-dog
-来源：qua；已发布语音：v44/r2-v14；次数 一下 4.0 s（原 4.5 s）；**未处理**
+来源：qua；已发布语音：v44/r2-v14；次数 一下 4.0 s（原 4.5 s）
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+g.rem.0｜zh：时间点变（原 {'afterRep': 2, 'repSeconds': 4.5}）；en：时间点变（原 {'afterRep': 2, 'repSeconds': 4.5}）｜身子不晃，手脚往两头伸远（2.53 s）｜Body still, hand and foot reach long（2.14 s）｜第2下后，一下 4.0s（减报数 n.3） 窗 zh 3.24s/en 3.24s｜zh pass；en pass
+g.rem.1｜zh：时间点变（原 {'afterRep': 5, 'repSeconds': 4.5}）；en：时间点变（原 {'afterRep': 5, 'repSeconds': 4.5}）｜腿别抬太高（1.11 s）｜Not too high（0.95 s）｜第5下后，一下 4.0s（减报数 n.6） 窗 zh 3.28s/en 3.07s｜zh pass；en pass
+
 ### w-prone-swimmer
-来源：qua；已发布语音：v44/r2-v14；次数 一下 3.5 s；**未处理**
+来源：qua；已发布语音：v44/r2-v14；次数 一下 3.5 s
+
+句｜变化｜中文（时长）｜英文（时长）｜时间窗｜审计
+---|---|---|---|---|---
+g.rem.0｜en：文本变（原「Keep your neck long」）、已发布包无此句音频｜—（未变）｜Shoulders down, away from your ears（2.02 s）｜第2下后，一下 3.5s（减报数 n.3） 窗 en 2.74s｜en pass
+
