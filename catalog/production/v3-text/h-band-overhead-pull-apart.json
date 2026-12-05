@@ -1,0 +1,181 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-band-overhead-pull-apart",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-band-overhead-pull-apart.js"
+ ],
+ "name": {
+  "zh": "弹力带过头拉开",
+  "en": "Overhead Band Pull-Apart"
+ },
+ "purpose": {
+  "zh": "练上背和肩膀后面，帮你把肩膀往后打开",
+  "en": "Works your upper back and the back of your shoulders, helping open them up."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "胳膊伸长，把头顶的弹力带往两边拉开",
+    "en": "Arms long, pull the band apart overhead and out to the sides"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双手握带举过头顶，两手比肩宽一点，手肘微弯。",
+    "en": "Hold the band overhead, hands a little wider than your shoulders, elbows soft."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "胳膊往两边往下打开到手和头一样高，弹力带落到脑后。",
+    "en": "Open the arms out and down until your hands are at head height and the band sits behind your head."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "肚子往前挺，肋骨往外翻",
+   "en": "Pushing your belly forward and flaring your ribs."
+  },
+  {
+   "zh": "耸肩缩脖子",
+   "en": "Shrugging and shortening your neck."
+  },
+  {
+   "zh": "让弹力带把胳膊弹回头顶",
+   "en": "Letting the band snap your arms back overhead."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "用轻的弹力带，拉不开就把手握宽一点",
+   "en": "Use a light band; if you can't pull it apart, grip it wider."
+  },
+  {
+   "zh": "胳膊举过头就疼，就改成在胸前拉开",
+   "en": "If raising your arms overhead hurts, do the pull-apart in front of your chest."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "upper-back",
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "rotator-cuff",
+   "lats"
+  ],
+  "equipment": [
+   "resistance-band"
+  ],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 12,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "往两边拉开",
+   "en": "Pull apart"
+  },
+  "peak": {
+   "zh": "手到头高",
+   "en": "Hands to head height"
+  },
+  "end": {
+   "zh": "回到头顶",
+   "en": "Back overhead"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 A（qua，2026-12-05）：qua b8 草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "节奏按真实带练：一下 3.0 s（拉开 1.0 / 停 0.5 / 回头顶 1.5），轻阻力小动作；草稿 rest 1.2 s（动画静止段）去掉；顶点 <0.8 s 草稿 rep_hold → rep_updown；剂量 3 组 × 12 次，休息 45 秒",
+    "cues 4 → 3；voiceGuide 2 句要领 + p.last_rep，phaseCues none（一下 3 s，讲解句控制在 2 s 内）"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "肋骨收住，肚子别挺",
+    "en": "Ribs down, belly in",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "脖子拉长，别耸肩",
+    "en": "Long neck, no shrugging",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 11,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

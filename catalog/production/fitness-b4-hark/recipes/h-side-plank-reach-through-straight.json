@@ -1,0 +1,81 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-side-plank-reach-through-straight",
+  "nameZh": "侧桥穿手转体（直臂）",
+  "nameEn": "Straight-Arm Side Plank Reach-Through",
+  "spec": "drill-anim/specs/h-side-plank-reach-through-straight.js",
+  "specSha256Lf": "31ccaca09c0f75ace0a75fd9dbbdecfbcf4ac6b4469a4281aa06622ea927479c",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.25,
+      0.3,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "rightElbow"
+    ],
+    "at": 2.8
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作 fitness-b4（Hark 分支 qua/fitness-b4-hark，用户 2026-12-04）：只出沙箱预览拼图，mp4 交渲染机：侧桥穿手转体（直臂侧桥，单侧左手撑；穿手臂屈肘约 40°）",
+    "plans": "垫；直臂侧桥（左手掌平贴垫面在肩正下方、肘伸直、手指朝头），双腿伸直叠放、髋抬起成一线；上侧手先向上伸直指天，再转胸（约 125°，骨盆分担 12%），上侧手顺身体侧面往下扫、肘逐渐弯到约 140°，从胸下与垫面之间穿到撑地手另一侧（掌心朝上、手离垫约 5 cm、肘不拧），停 1 s，回到指天；2-1-2，单侧；穿手阶段上臂/前臂不穿躯干、不碰撑地臂、手不进垫；撑地肩全程正对手腕上方、撑地手贴垫；前上方斜机位看清穿手。r3（2026-12-04）：r2 直臂穿手上臂压进胸下 37.5 mm、指尖进垫、保持时撑地手掌抬起 7.4 mm，改为穿手臂屈肘；名称「直臂」指撑地臂（与 qua/fitness-b3-hark 前臂版 h-side-plank-reach-through 区分），id 保留",
+    "selectedSpec": "drill-anim/specs/h-side-plank-reach-through-straight.js",
+    "relatedPublishedAction": "t-straight-arm-side-plank-switch"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

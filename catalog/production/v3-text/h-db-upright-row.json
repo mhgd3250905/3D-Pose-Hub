@@ -1,0 +1,183 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-upright-row",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-upright-row.js"
+ ],
+ "name": {
+  "zh": "哑铃直立划船",
+  "en": "Dumbbell Upright Row"
+ },
+ "purpose": {
+  "zh": "练肩膀侧面和上背",
+  "en": "Works the sides of your shoulders and your upper back."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手肘带着往外往上拉，哑铃贴着身体上来",
+    "en": "Lead with your elbows out and up, dumbbells close to your body"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "站直，双手握哑铃垂在大腿前，两手距离和肩同宽。",
+    "en": "Stand tall with the dumbbells hanging in front of your thighs, hands shoulder-width apart."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "拉到哑铃在胸口下面，手肘比手稍高、但不超过肩膀。",
+    "en": "Pull until the dumbbells are just below your chest, elbows a bit higher than your hands but not above your shoulders."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "手肘抬得比肩膀还高",
+   "en": "Lifting the elbows above shoulder height."
+  },
+  {
+   "zh": "身子往后仰着把哑铃甩上来",
+   "en": "Leaning back to swing the weights up."
+  },
+  {
+   "zh": "手腕往下折，手比手肘还高",
+   "en": "Bending the wrists so the hands end up higher than the elbows."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "用轻哑铃，肩膀前面夹着疼就拉低一点",
+   "en": "Go light, and stop lower if the front of your shoulder pinches."
+  },
+  {
+   "zh": "手肘最高到肩膀那么高，别再往上",
+   "en": "Elbows go no higher than your shoulders."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "deltoids",
+   "upper-back"
+  ],
+  "synergistMuscles": [
+   "biceps",
+   "forearms"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "肘带着拉",
+   "en": "Elbows lead"
+  },
+  "peak": {
+   "zh": "拉到胸下",
+   "en": "Pull to chest"
+  },
+  "end": {
+   "zh": "放到伸直",
+   "en": "Lower to straight"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.8
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 A（qua，2026-12-05）：qua b7 草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "节奏按真实带练：一下 3.5 s（上拉 1.2 / 停 0.5 / 放下 1.8），草稿 rest 1.2 s（动画静止段）去掉；顶点 <0.8 s 草稿 rep_hold → rep_updown；剂量 3 组 × 10 次，休息 60 秒",
+    "主动肌 trapezius（库内无此码）→ upper-back；cues 4 → 3",
+    "voiceGuide 2 句要领 + p.last_rep，phaseCues none"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "手肘比手高，别超过肩",
+    "en": "Elbows above hands, below shoulders",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "身子站直，别往后仰",
+    "en": "Stand tall, no leaning back",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

@@ -1,0 +1,198 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-side-lying-oblique-v-up",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-side-lying-oblique-v-up.js"
+ ],
+ "name": {
+  "zh": "侧卧 V 字起",
+  "en": "Side-Lying Oblique V-Up"
+ },
+ "purpose": {
+  "zh": "练腰两侧，侧躺着把上身和双腿一起抬起来",
+  "en": "Works the sides of your waist by lifting your upper body and both legs together while lying on your side."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "上身和并拢的双腿一起抬，身体折成一个 V",
+    "en": "Lift your upper body and both legs together into a V"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "侧躺成一条直线，下面的手平放在胸前垫子上扶着，上面的手顺着身体往脚的方向伸。",
+    "en": "Lie on your side in one line, bottom hand flat on the mat in front of your chest, top hand reaching along your body toward your feet."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "两条腿像粘在一起，抬起放下都不分开。",
+    "en": "Keep your legs glued together the whole way."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "只抬腿或只抬上身，没有两头一起起",
+   "en": "Lifting only the legs or only the upper body."
+  },
+  {
+   "zh": "两条腿抬着抬着分开了",
+   "en": "Legs drifting apart as they rise."
+  },
+  {
+   "zh": "下面那只手使劲推地，把身体撑起来",
+   "en": "Pushing hard through the bottom hand to prop yourself up."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "抬不高没关系，离开垫子一点就够",
+   "en": "It's fine if you only lift a little off the mat."
+  },
+  {
+   "zh": "腰侧抽筋或腰疼，就只抬腿、上身躺着",
+   "en": "If your side cramps or your back hurts, lift only the legs and keep your upper body down."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "obliques"
+  ],
+  "synergistMuscles": [
+   "abductors",
+   "core"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "side-lying",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "两头一起抬",
+   "en": "Lift both ends"
+  },
+  "peak": {
+   "zh": "折成 V 字",
+   "en": "Make a V"
+  },
+  "end": {
+   "zh": "轻轻放平",
+   "en": "Lower softly"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "perSide": "each-side-separately",
+  "sideSwitchSeconds": 10,
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 A（qua，2026-12-05）：qua b5 草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "改名「侧卧侧屈 V 字起」→「侧卧 V 字起」（去「侧屈」书面词，全库无重名）",
+    "单侧分开做：perSide each-side-separately，换边要翻身 sideSwitchSeconds 10；startingSide right（躺左侧、右侧腰发力，口径 4）",
+    "节奏按真实带练：一下 3.5 s（抬 1.5 / 停 0.5 / 放 1.5），顶点 <0.8 s 草稿 rep_hold → rep_updown；剂量 2 组 × 每侧 10 次，休息 45 秒",
+    "cues 4 → 3；voiceGuide 2 句要领 + p.last_rep，phaseCues none，sideDone p.switch_left"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "上身和腿一起离开垫子",
+    "en": "Upper body and legs rise together",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "两条腿并拢，别分开",
+    "en": "Legs glued, no gap",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边；换边准备 10 秒（training.sideSwitchSeconds，App 未接入）"
+  }
+ }
+}
