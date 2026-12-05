@@ -1,231 +1,238 @@
 {
- "format": "pose-hub-action-text@1",
- "id": "h-hip-gate",
- "reviewStatus": "ai-reviewed-r3-needs-user-review",
- "sources": [
-  "drill-anim/specs/h-hip-gate-r2.js"
- ],
- "name": {
-  "zh": "扶椅站姿开髋门",
-  "en": "Chair-Supported Hip Gate Opener"
- },
- "purpose": {
-  "zh": "把胯活动开，腿往外打开、转起来更顺",
-  "en": "Loosens your hips so your leg opens out and turns more easily."
- },
- "cues": [
-  {
-   "id": "cue1",
-   "primary": true,
-   "text": {
-    "zh": "膝盖抬到跟胯一样高，往外画一圈放下",
-    "en": "Knee up to hip height, circle it out, then down"
-   }
-  },
-  {
-   "id": "cue2",
-   "primary": false,
-   "text": {
-    "zh": "一手扶椅背，肚脐和胸口一直朝前。",
-    "en": "One hand on the chair. Belly button and chest keep facing forward."
-   }
-  },
-  {
-   "id": "cue3",
-   "primary": false,
-   "text": {
-    "zh": "画一圈算 1 下，下一下反着画回来。",
-    "en": "One circle counts as one. The next one goes the other way."
-   }
-  }
- ],
- "commonErrors": [
-  {
-   "zh": "腿一转，身子也跟着转或往一边倒",
-   "en": "Body turning or tipping with the leg."
-  },
-  {
-   "zh": "甩着腿画，太快",
-   "en": "Swinging the leg round too fast."
-  }
- ],
- "cautions": [
-  {
-   "zh": "胯不舒服就把圈画小点，还疼就停",
-   "en": "If your hip feels off, make the circle smaller. Stop if it still hurts."
-  },
-  {
-   "zh": "椅子会滑就换把稳的、不带轮子的",
-   "en": "If the chair slides, use a sturdy one without wheels."
-  }
- ],
- "tags": {
-  "category": "mobility",
-  "activeMuscles": [
-   "hip-flexors",
-   "abductors"
+  "format": "pose-hub-action-text@1",
+  "id": "h-hip-gate",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-hip-gate-r2.js"
   ],
-  "synergistMuscles": [
-   "glutes",
-   "core"
-  ],
-  "equipment": [
-   "chair"
-  ],
-  "position": "standing",
-  "difficulty": 1
- },
- "unilateral": true,
- "startingSide": "right",
- "defaultDose": {
-  "mode": "reps",
-  "sets": 2,
-  "reps": 6,
-  "restSeconds": 20
- },
- "phases": {
-  "start": {
-   "zh": "抬膝",
-   "en": "Knee up"
+  "name": {
+    "zh": "扶椅站姿开胯门",
+    "en": "Chair-Supported Hip Gate Opener"
   },
-  "peak": {
-   "zh": "画圈",
-   "en": "Circle"
+  "purpose": {
+    "zh": "把胯活动开，腿往外打开、转起来更顺",
+    "en": "Loosens your hips so your leg opens out and turns more easily."
   },
-  "end": {
-   "zh": "放下",
-   "en": "Lower"
-  }
- },
- "training": {
-  "kind": "rep_cycle",
-  "leadSeconds": 1,
-  "phases": [
-   {
-    "id": "go",
-    "seconds": 1.2
-   },
-   {
-    "id": "hold",
-    "seconds": 2.4
-   },
-   {
-    "id": "back",
-    "seconds": 1.0
-   },
-   {
-    "id": "rest",
-    "seconds": 0.4
-   }
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "膝盖抬到跟胯一样高，往外画一圈放下",
+        "en": "Knee up to hip height, circle it out, then down"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "一手扶椅背，肚脐和胸口一直朝前。",
+        "en": "One hand on the chair. Belly button and chest keep facing forward."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "画一圈算 1 下，下一下反着画回来。",
+        "en": "One circle counts as one. The next one goes the other way."
+      }
+    }
   ],
-  "perSide": "each-side-separately",
-  "source": "real-tempo r3"
- },
- "review": {
-  "r2": {
-   "changes": [
-    "动画 8 秒「向外开门 1 次 + 反向关门 1 次」，按画圈循环计 rep_cycle（一下 4 s）",
-    "purpose 去掉「外旋/外展」；peak 口令「向外打开」改「画圈」以同时适用开门和关门",
-    "cue3 改成「下一次沿反方向」",
-    "计数单位保持不变，cue 写明 1 次是什么",
-    "最终口径：按真实做法定（2026-11-01）",
-    "用户已定：改名、计时/计次、每侧/起始侧、计数单位按最终口径处理，相关待定项清除"
-   ],
-   "flags": []
-  },
-  "r3": {
-   "changes": [
-    "节奏放慢：一圈 4.0 s → 5.0 s（开哥定，单腿站入门者约 5 秒一圈；不改动画）",
-    "剂量 2 组×每侧 6 次、休息 20 秒不变（sec.20 已补进共用词）",
-    "voiceGuide 第一句提醒挪到第 2 下之后（前 2 下念相位口令）",
-    "文字改教练口吻（「肚脐和胸口一直朝前」「别甩」）",
-    "难度 1/1 不变"
-   ],
-   "flags": [
-    "相位口令「画圈」不分开门/关门方向，靠 cue3 补足；是否要两套口令"
-   ],
-   "audit": {
-    "dose": [
-     "2 组×每侧6 次，休息 20 秒",
-     "2 组×每侧6 次，休息 20 秒"
+  "commonErrors": [
+    {
+      "zh": "腿一转，身子也跟着转或往一边倒",
+      "en": "Body turning or tipping with the leg."
+    },
+    {
+      "zh": "甩着腿画，太快",
+      "en": "Swinging the leg round too fast."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "胯不舒服就把圈画小点，还疼就停",
+      "en": "If your hip feels off, make the circle smaller. Stop if it still hurts."
+    },
+    {
+      "zh": "椅子会滑就换把稳的、不带轮子的",
+      "en": "If the chair slides, use a sturdy one without wheels."
+    }
+  ],
+  "tags": {
+    "category": "mobility",
+    "activeMuscles": [
+      "hip-flexors",
+      "abductors"
     ],
-    "rep": [
-     "4.0 s",
-     "5.0 s"
+    "synergistMuscles": [
+      "glutes",
+      "core"
     ],
-    "difficulty": [
-     {
-      "v3": 1,
-      "ai": 1
-     },
-     1
+    "equipment": [
+      "chair"
     ],
-    "voice": "口吻改写",
-    "frame": "一致：扶椅站姿、髋前侧/外侧高亮、椅子",
-    "extreme": null
-   }
+    "position": "standing",
+    "difficulty": 1
   },
-  "voice-no-tempo-r1": {
-   "changes": [
-    "去掉相位口令绑定（training.phases 的 phase.* 标记），voiceGuide.phaseCues 改为 none：前 2 下不再念「抬膝/画圈/放下」"
-   ],
-   "flags": [],
-   "by": "开哥 2026-11-14 23:45（SF 测试反馈）"
+  "unilateral": true,
+  "startingSide": "right",
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 6,
+    "restSeconds": 20
+  },
+  "phases": {
+    "start": {
+      "zh": "抬膝",
+      "en": "Knee up"
+    },
+    "peak": {
+      "zh": "画圈",
+      "en": "Circle"
+    },
+    "end": {
+      "zh": "放下",
+      "en": "Lower"
+    }
+  },
+  "training": {
+    "kind": "rep_cycle",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.2
+      },
+      {
+        "id": "hold",
+        "seconds": 2.4
+      },
+      {
+        "id": "back",
+        "seconds": 1.0
+      },
+      {
+        "id": "rest",
+        "seconds": 0.4
+      }
+    ],
+    "perSide": "each-side-separately",
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "动画 8 秒「向外开门 1 次 + 反向关门 1 次」，按画圈循环计 rep_cycle（一下 4 s）",
+        "purpose 去掉「外旋/外展」；peak 口令「向外打开」改「画圈」以同时适用开门和关门",
+        "cue3 改成「下一次沿反方向」",
+        "计数单位保持不变，cue 写明 1 次是什么",
+        "最终口径：按真实做法定（2026-11-01）",
+        "用户已定：改名、计时/计次、每侧/起始侧、计数单位按最终口径处理，相关待定项清除"
+      ],
+      "flags": []
+    },
+    "r3": {
+      "changes": [
+        "节奏放慢：一圈 4.0 s → 5.0 s（开哥定，单腿站入门者约 5 秒一圈；不改动画）",
+        "剂量 2 组×每侧 6 次、休息 20 秒不变（sec.20 已补进共用词）",
+        "voiceGuide 第一句提醒挪到第 2 下之后（前 2 下念相位口令）",
+        "文字改教练口吻（「肚脐和胸口一直朝前」「别甩」）",
+        "难度 1/1 不变"
+      ],
+      "flags": [
+        "相位口令「画圈」不分开门/关门方向，靠 cue3 补足；是否要两套口令"
+      ],
+      "audit": {
+        "dose": [
+          "2 组×每侧6 次，休息 20 秒",
+          "2 组×每侧6 次，休息 20 秒"
+        ],
+        "rep": [
+          "4.0 s",
+          "5.0 s"
+        ],
+        "difficulty": [
+          {
+            "v3": 1,
+            "ai": 1
+          },
+          1
+        ],
+        "voice": "口吻改写",
+        "frame": "一致：扶椅站姿、髋前侧/外侧高亮、椅子",
+        "extreme": null
+      }
+    },
+    "voice-no-tempo-r1": {
+      "changes": [
+        "去掉相位口令绑定（training.phases 的 phase.* 标记），voiceGuide.phaseCues 改为 none：前 2 下不再念「抬膝/画圈/放下」"
+      ],
+      "flags": [],
+      "by": "开哥 2026-11-14 23:45（SF 测试反馈）"
+    },
+    "audit-r1": {
+      "changes": [
+        "名称「扶椅站姿开髋门」→「扶椅站姿开胯门」（开胯类写开胯；英文不变）；需重新合成名称语音"
+      ],
+      "flags": [],
+      "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）"
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 5.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "halfway",
+        "zh": "胸口朝前，别跟着转",
+        "en": "Chest faces forward",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "key": "p.last_rep"
+      }
+    ],
+    "before": [
+      "p.right_first"
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.20"
+      ],
+      "allDone": [
+        "p.nice"
+      ],
+      "sideDone": [
+        "p.switch_left"
+      ]
+    },
+    "sides": {
+      "order": [
+        "right",
+        "left"
+      ],
+      "perSide": "each-side-separately",
+      "note": "一侧全部组做完再换边"
+    }
   }
- },
- "voiceGuide": {
-  "format": "pose-hub-voice-guide@1",
-  "status": "script-only",
-  "mode": "reps",
-  "speechRate": {
-   "zhCharsPerSecond": 4,
-   "enWordsPerSecond": 2.5
-  },
-  "sharedVocabulary": "catalog/voice-v2/script.json#common",
-  "repSeconds": 5.0,
-  "phaseCues": "none",
-  "count": {
-   "key": "n.{rep}",
-   "at": "rep-end"
-  },
-  "reminders": [
-   {
-    "afterRep": 2,
-    "role": "halfway",
-    "zh": "胸口朝前，别跟着转",
-    "en": "Chest faces forward",
-    "from": [
-     "cue2",
-     "commonErrors[0]"
-    ]
-   },
-   {
-    "afterRep": 5,
-    "key": "p.last_rep"
-   }
-  ],
-  "before": [
-   "p.right_first"
-  ],
-  "afterSet": {
-   "moreSets": [
-    "p.rest",
-    "sec.20"
-   ],
-   "allDone": [
-    "p.nice"
-   ],
-   "sideDone": [
-    "p.switch_left"
-   ]
-  },
-  "sides": {
-   "order": [
-    "right",
-    "left"
-   ],
-   "perSide": "each-side-separately",
-   "note": "一侧全部组做完再换边"
-  }
- }
 }

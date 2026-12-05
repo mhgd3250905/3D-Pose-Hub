@@ -5,7 +5,7 @@
   "status": "ai-draft",
   "source": {
     "text": "catalog/production/v3-text/h-half-kneeling-hip-rock.json",
-    "textSha256Lf": "2e3c16e5307365a5a0e469146e62c5ee20b7ba85f995c58dd84e8130d08ae7c9",
+    "textSha256Lf": "ccd9b7a02eba935fe6c0b07a5a3fcbc5718ae6c3cf934bff3927bde3670e435c",
     "spec": "drill-anim/specs/h-half-kneeling-hip-rock.js",
     "catalogV1": null
   },
@@ -49,10 +49,9 @@
   "bodyRegion": [
     "lower"
   ],
-  "primaryMuscles": [
-    "glute-max"
-  ],
+  "primaryMuscles": [],
   "secondaryMuscles": [
+    "glute-max",
     "abs"
   ],
   "stabilizers": [
@@ -125,6 +124,29 @@
       "existing": null,
       "chosen": 1,
       "reason": "fitness-meta-r1（2026-12-05）新动作，与 v3 tags.difficulty 同值：半跪动态拉伸，入门 1"
+    },
+    {
+      "field": "primaryMuscles/secondaryMuscles",
+      "existing": {
+        "primaryMuscles": [
+          "glute-max"
+        ],
+        "secondaryMuscles": [
+          "abs"
+        ]
+      },
+      "chosen": {
+        "primaryMuscles": [],
+        "secondaryMuscles": [
+          "glute-max",
+          "abs"
+        ],
+        "stretchedMuscles": [
+          "hip-flexors",
+          "quadriceps"
+        ]
+      },
+      "reason": "audit-r1 第二轮：以动画为准（spec highlight hip-flexors+quadriceps，pulseTrack stretch），主目标是被拉开的胯前面/大腿前面，按拉伸类惯例记在 stretchedMuscles；夹屁股只是辅助，glute-max 移到 secondaryMuscles，与 v3 文本 activeMuscles=hip-flexors/quadriceps、synergist=glutes 对齐"
     }
   ],
   "reviewNotes": [
