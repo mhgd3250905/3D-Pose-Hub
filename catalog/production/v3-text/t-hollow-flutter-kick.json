@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "t-hollow-flutter-kick",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/t-hollow-flutter-kick-r4.js"
   ],
@@ -10,37 +10,53 @@
     "en": "Hollow Body Flutter Kicks"
   },
   "purpose": {
-    "zh": "保持下背贴垫，让两腿交替上下摆，练腹部和抬腿。",
-    "en": "Keep your lower back on the mat and alternate legs up and down to train your abdomen and hip flexors."
+    "zh": "腰贴住地、两腿轮流上下打，练肚子和抬腿的力量",
+    "en": "Kick your legs up and down in turn with your lower back pressed down, building your abs and leg lift."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "下背贴垫，两条腿轮流上下摆。",
-        "en": "Keep the lower back down and alternate legs."
+        "zh": "腰贴住地，伸直的两腿轮流上下打",
+        "en": "Lower back down, kick your straight legs up and down in turn"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "胸口卷起，肩胛离垫。双臂向脚跟伸，双腿接近伸直。",
-        "en": "Curl your chest to lift the shoulder blades from the mat. Reach toward your heels and keep your legs nearly straight."
+        "zh": "仰躺，肩膀抬离地面，两手往脚的方向伸。",
+        "en": "Lie on your back, shoulders off the floor, arms reaching toward your feet."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "两条腿各往上打一次算 1 下，腿放多低看腰贴不贴得住。",
+        "en": "Each leg kicking up once counts as one. Only go as low as your lower back can stay down."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "一放低脚就拱腰，或靠屈膝甩腿。",
-      "en": "Arching your lower back when the foot drops, or kicking by bending the knees."
+      "zh": "腿一放低腰就拱起来",
+      "en": "Lower back arching as the legs drop."
+    },
+    {
+      "zh": "弯膝盖甩腿",
+      "en": "Bending your knees to flick the legs."
     }
   ],
   "cautions": [
     {
-      "zh": "只放到下背还能贴垫的高度。",
-      "en": "Only lower the feet as far as you can keep your lower back on the mat."
+      "zh": "腰离地就把腿抬高点打",
+      "en": "If your lower back lifts, kick with your legs higher."
+    },
+    {
+      "zh": "脖子酸就把头放回地上，只练腿",
+      "en": "If your neck aches, rest your head on the floor and just do the legs."
     }
   ],
   "tags": {
@@ -62,16 +78,16 @@
   "unilateral": false,
   "phases": {
     "start": {
-      "zh": "肩抬下背贴垫",
-      "en": "Lift shoulders and stay down"
+      "zh": "肩膀抬离地",
+      "en": "Shoulders up"
     },
     "peak": {
-      "zh": "一腿上另一腿下",
-      "en": "One leg up, one down"
+      "zh": "两腿轮流打",
+      "en": "Legs kick in turn"
     },
     "end": {
-      "zh": "两腿交换",
-      "en": "Switch the legs"
+      "zh": "腰贴住地",
+      "en": "Back stays down"
     }
   },
   "defaultDose": {
@@ -81,18 +97,19 @@
     "restSeconds": 45
   },
   "training": {
-    "kind": "rep_alternate",
+    "kind": "rep_cycle",
+    "leadSeconds": 1,
     "phases": [
       {
         "id": "go",
-        "seconds": 1
+        "seconds": 1.5
       },
       {
         "id": "back",
-        "seconds": 1
+        "seconds": 1.5
       }
     ],
-    "source": "fourth-batch draft movement standard"
+    "source": "real-tempo r3"
   },
   "review": {
     "r2": {
@@ -102,6 +119,14 @@
       "flags": [
         "一下 2 秒，放不下 ≥5 字的讲解句（STYLE §8），voiceGuide 只报数 + 最后一次"
       ]
+    },
+    "r3": {
+      "changes": [
+        "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+        "audit-r1 D（2026-12-05）：一左一右各打一次算 1 下，按口径用 rep_cycle（原 rep_alternate 无 perSide/repUnit）；一圈 3.0 s（原 2 s 偏快，口径 3–4 s）",
+        "audit-r1 D（2026-12-05）：补 2 句引导（一下 3 s 放得下 ≤8 字）"
+      ],
+      "flags": []
     }
   },
   "voiceGuide": {
@@ -113,13 +138,32 @@
       "enWordsPerSecond": 2.5
     },
     "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 2,
+    "repSeconds": 3.0,
     "phaseCues": "none",
     "count": {
       "key": "n.{rep}",
       "at": "rep-end"
     },
     "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "腰一直压着地面",
+        "en": "Lower back stays pressed down",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "膝盖伸直，不甩腿",
+        "en": "Knees straight, no flicking",
+        "from": [
+          "commonErrors[1]"
+        ]
+      },
       {
         "afterRep": 7,
         "key": "p.last_rep"

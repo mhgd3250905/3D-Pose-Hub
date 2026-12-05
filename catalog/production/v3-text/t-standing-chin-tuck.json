@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "t-standing-chin-tuck",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/t-standing-chin-tuck.js",
     "tools/extra-neck-roller-r1/standards/t-standing-chin-tuck.json"
@@ -11,61 +11,53 @@
     "en": "Standing Chin Tuck"
   },
   "purpose": {
-    "zh": "保持视线水平，练习把头轻轻向后平移。",
-    "en": "Practice gliding the head straight back while keeping the eyes level."
+    "zh": "练把头平着往后收，低头看手机久了头往前探时做",
+    "en": "Trains gliding your head straight back, good when your head drifts forward from looking at your phone."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "头平着往后收，做出双下巴",
-        "en": "Glide the head straight back, make a double chin"
+        "zh": "眼睛平视，头平着往后收出双下巴",
+        "en": "Eyes level, slide your head straight back into a double chin"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "站直，眼睛平视前方。",
-        "en": "Stand tall, eyes level."
+        "zh": "站直，肩膀放松垂着。",
+        "en": "Stand tall, shoulders relaxed."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "头往后平移，像有人轻推你的下巴，脸不低头也不抬头。",
-        "en": "Slide the head back as if someone gently pushes your chin; do not nod down or look up."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "停 2 秒，慢慢回到原位，重复。",
-        "en": "Hold 2 seconds, slowly come back, repeat."
+        "zh": "像有人轻轻推你的下巴，脸不低也不抬，收到头停一下。",
+        "en": "As if someone gently pushes your chin back. Don't nod down or look up; pause at the end."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "低头点头代替往后收",
+      "zh": "低头点头，不是往后收",
       "en": "Nodding down instead of gliding back."
     },
     {
-      "zh": "抬下巴、头往后仰",
-      "en": "Lifting the chin and tipping the head back."
-    },
-    {
-      "zh": "耸肩",
-      "en": "Shrugging."
+      "zh": "下巴抬起来，头往后仰",
+      "en": "Lifting your chin and tipping your head back."
     }
   ],
   "cautions": [
     {
-      "zh": "动作保持轻柔。如果出现疼痛、手臂麻木或头晕，停下。",
-      "en": "Keep the movement gentle. Stop if you feel pain, arm numbness or dizziness."
+      "zh": "后脖子有点紧是正常的，疼就收少一点",
+      "en": "A little tightness at the back of your neck is normal; if it hurts, glide back less."
+    },
+    {
+      "zh": "头晕或手发麻就别做了，歇一歇",
+      "en": "Stop and rest if you get dizzy or your hands tingle."
     }
   ],
   "tags": {
@@ -88,15 +80,15 @@
   "phases": {
     "start": {
       "zh": "平视站好",
-      "en": "Stand tall, eyes level"
+      "en": "Eyes level"
     },
     "peak": {
-      "zh": "往后收停住",
-      "en": "Glide back, hold"
+      "zh": "头往后收",
+      "en": "Glide back"
     },
     "end": {
-      "zh": "慢慢回原位",
-      "en": "Slowly back"
+      "zh": "回到原位",
+      "en": "Back to start"
     }
   },
   "training": {
@@ -105,20 +97,77 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 0.7
+        "seconds": 1.0
       },
       {
         "id": "hold",
-        "seconds": 2
+        "seconds": 2.0
       },
       {
         "id": "back",
-        "seconds": 0.8
+        "seconds": 1.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+        "audit-r1 D（2026-12-05）：节奏 4.0 s/次（收 1.0 / 停 2.0 / 回 1.0）"
+      ],
+      "flags": []
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "眼睛一直平视前方",
+        "en": "Eyes stay level, straight ahead",
+        "from": [
+          "cue1",
+          "commonErrors[1]"
+        ]
       },
       {
-        "id": "rest",
-        "seconds": 0.5
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "下巴往后平移，不往下点",
+        "en": "Chin glides back, not down",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
       }
-    ]
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.20"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
   }
 }

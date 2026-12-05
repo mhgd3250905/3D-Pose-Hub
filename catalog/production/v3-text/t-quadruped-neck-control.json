@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "t-quadruped-neck-control",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/t-quadruped-neck-control.js",
     "tools/extra-neck-roller-r1/standards/t-quadruped-neck-control.json"
@@ -11,61 +11,53 @@
     "en": "Quadruped Neck Control"
   },
   "purpose": {
-    "zh": "双手双膝撑地，练习低头并准确回到头背一条线。",
-    "en": "On hands and knees, lower the head and return it to line with the back."
+    "zh": "跪撑着练后脖子托住头，低头后回到跟背一条线",
+    "en": "On hands and knees, trains the back of your neck to carry your head: nod down, then return in line with your back."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "头和背一条线，慢慢低头再回来",
-        "en": "Head in line with the back, nod down slowly and return"
+        "zh": "低头看膝盖，抬回跟背一条线就停",
+        "en": "Nod to look at your knees, come up only until your head lines up with your back"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "双手在肩膀正下方，膝盖在髋部正下方，背平直。",
-        "en": "Hands under the shoulders, knees under the hips, back flat."
+        "zh": "跪撑，手在肩膀正下方，膝盖在胯正下方，背放平。",
+        "en": "Hands under shoulders, knees under hips, back flat."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "慢慢低头，眼睛看向膝盖。",
-        "en": "Slowly drop the head, eyes toward the knees."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "慢慢抬回和背一条线就停，不要抬头往前看。",
-        "en": "Bring it back to the line with the back and stop; do not look up."
+        "zh": "抬头时眼睛看着垫子，别仰脸往前看。",
+        "en": "On the way up, keep your eyes on the mat. Don't look forward."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "回来时抬头过头",
-      "en": "Lifting the head past the line on the way back."
+      "zh": "抬过头，仰着脸看前面",
+      "en": "Lifting past level to look forward."
     },
     {
-      "zh": "塌腰或拱背",
-      "en": "Sagging or rounding the back."
-    },
-    {
-      "zh": "动作太快",
-      "en": "Moving too fast."
+      "zh": "低头时背跟着拱起来",
+      "en": "Rounding your back as your head drops."
     }
   ],
   "cautions": [
     {
-      "zh": "动作保持轻柔。如果出现疼痛、手臂麻木或头晕，停下。",
-      "en": "Keep the movement gentle. Stop if you feel pain, arm numbness or dizziness."
+      "zh": "低头时后脖子有点拉就够，别往下压",
+      "en": "A light pull at the back of your neck is enough; don't press further."
+    },
+    {
+      "zh": "手臂发麻或头晕就停下歇会儿",
+      "en": "Stop and rest if your arms go numb or you feel dizzy."
     }
   ],
   "tags": {
@@ -93,12 +85,12 @@
       "en": "Head in line"
     },
     "peak": {
-      "zh": "低头停住",
-      "en": "Nod down, hold"
+      "zh": "低头看膝盖",
+      "en": "Nod down"
     },
     "end": {
-      "zh": "回到一条线",
-      "en": "Back to the line"
+      "zh": "抬回一条线",
+      "en": "Back in line"
     }
   },
   "training": {
@@ -107,20 +99,77 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 1.4
+        "seconds": 1.5
       },
       {
         "id": "hold",
-        "seconds": 1
+        "seconds": 1.0
       },
       {
         "id": "back",
-        "seconds": 1.6
+        "seconds": 1.5
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+        "audit-r1 D（2026-12-05）：节奏 4.0 s/次（低 1.5 / 停 1.0 / 抬 1.5；原 6 s 含 2 s rest）"
+      ],
+      "flags": []
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "眼睛看垫子，脸不往前仰",
+        "en": "Eyes on the mat, face not lifting",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
       },
       {
-        "id": "rest",
-        "seconds": 2
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "背平着，低头时不拱",
+        "en": "Back stays flat as you nod",
+        "from": [
+          "cue2",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
       }
-    ]
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.20"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
   }
 }

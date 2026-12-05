@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "t-standing-shrug-release",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/t-standing-shrug-release.js",
     "tools/extra-neck-roller-r1/standards/t-standing-shrug-release.json"
@@ -11,61 +11,53 @@
     "en": "Standing Shrug and Release"
   },
   "purpose": {
-    "zh": "双肩一起上提再下沉，练习肩胛骨上下移动。",
-    "en": "Raise and lower both shoulders to practice moving the shoulder blades up and down."
+    "zh": "两肩往上耸再往下沉，让肩膀和脖子松一松",
+    "en": "Shrug both shoulders up, then let them sink, to loosen your shoulders and neck."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "吸气耸肩到顶，呼气放下再下沉",
-        "en": "Breathe in, shrug up; breathe out, drop and sink"
+        "zh": "两肩耸向耳朵，再落下来往下沉一点",
+        "en": "Shrug toward your ears, then let your shoulders drop and sink a little"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "站直，手臂自然垂在体侧。",
-        "en": "Stand tall, arms hanging at your sides."
+        "zh": "站直，手臂垂在身体两边，手肘伸直。",
+        "en": "Stand tall, arms hanging by your sides, elbows straight."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "吸气，两肩往耳朵方向耸到最高，停 2 秒。",
-        "en": "Breathe in and lift both shoulders toward your ears; hold 2 seconds."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "呼气，让肩膀落下，再轻轻往下沉一点，停 1 秒。",
-        "en": "Breathe out, let them drop, then gently press them a little lower; hold 1 second."
+        "zh": "耸到顶停一下，放下时再往下多沉一点。",
+        "en": "Pause at the top. On the way down, let them sink a bit further."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "头往前伸",
-      "en": "Poking the head forward."
+      "zh": "脑袋往前探",
+      "en": "Poking your head forward."
     },
     {
-      "zh": "耸肩时弯手肘",
-      "en": "Bending the elbows while shrugging."
-    },
-    {
-      "zh": "动作太快、甩肩",
-      "en": "Bouncing the shoulders."
+      "zh": "甩着肩膀上下颠",
+      "en": "Bouncing your shoulders up and down."
     }
   ],
   "cautions": [
     {
-      "zh": "动作保持轻柔。如果出现疼痛、手臂麻木或头晕，停下。",
-      "en": "Keep the movement gentle. Stop if you feel pain, arm numbness or dizziness."
+      "zh": "肩膀上面酸胀是正常的，疼就耸低一点",
+      "en": "Some ache on top of your shoulders is normal; if it hurts, shrug lower."
+    },
+    {
+      "zh": "手臂发麻就停下歇会儿",
+      "en": "Stop and rest if your arms tingle."
     }
   ],
   "tags": {
@@ -81,44 +73,100 @@
   "unilateral": false,
   "defaultDose": {
     "mode": "reps",
-    "sets": 1,
+    "sets": 2,
     "reps": 10,
-    "restSeconds": 10
+    "restSeconds": 15
   },
   "phases": {
     "start": {
-      "zh": "站好",
-      "en": "Stand tall"
+      "zh": "耸到耳边",
+      "en": "Shrug up"
     },
     "peak": {
-      "zh": "耸到顶停住",
-      "en": "Shrug up, hold"
+      "zh": "顶上停一下",
+      "en": "Top"
     },
     "end": {
-      "zh": "放下再下沉",
-      "en": "Drop and sink"
+      "zh": "往下沉",
+      "en": "Sink down"
     }
   },
   "training": {
-    "kind": "rep_cycle",
+    "kind": "rep_hold",
     "leadSeconds": 1,
     "phases": [
       {
         "id": "go",
-        "seconds": 1.2
+        "seconds": 1.0
       },
       {
         "id": "hold",
-        "seconds": 2
+        "seconds": 1.5
       },
       {
         "id": "back",
-        "seconds": 1.6
+        "seconds": 1.5
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+        "audit-r1 D（2026-12-05）：rep_cycle → rep_hold（顶上停一下）：4.0 s/次（耸 1.0 / 停 1.5 / 沉 1.5），原 6 s 含吸呼气停顿",
+        "audit-r1 D（2026-12-05）：剂量 1×10 → 2×10，主提示去掉「吸气/呼气」口令"
+      ],
+      "flags": []
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "头别往前探，下巴收着",
+        "en": "Head stays back, chin tucked",
+        "from": [
+          "commonErrors[0]"
+        ]
       },
       {
-        "id": "rest",
-        "seconds": 1.2
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "手臂垂着，手肘不弯",
+        "en": "Arms hang long, elbows straight",
+        "from": [
+          "cue2"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
       }
-    ]
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.15"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
   }
 }
