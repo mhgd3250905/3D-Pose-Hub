@@ -9,8 +9,8 @@
 - t-quadruped-fingertip-palm-lift（recipe + spec）。
 - 已确认不在分支：h-chest-slide-isolation、h-step-touch（qua 已剔）；同一动作留旧条，已删的新重复 h-plank-shoulder-tap、h-prone-y-raise、h-side-plank-leg-lift、h-db-lying-triceps-extension 不在分支。
 
-## 近似变体 flag（保留，留旧 id 为主条）
-近似但收录：h-bear-shoulder-tap / rotator-cuff-A 一类肩触、仰卧哑铃臂屈伸 h-db-floor-skull-crusher（库内主条）。其余同名查重 0 条。
+## 近似变体 flag
+开哥 12-05 已定：同一动作只留库内旧条。h-plank-shoulder-tap≈rotator-cuff-A、h-prone-y-raise≈t-prone-y-raise、h-side-plank-leg-lift≈hip-abductors-A、h-db-lying-triceps-extension≈h-db-floor-skull-crusher 四组只留后者，新重复已删。本分支 103 条与库内中英文名查重 0 重名。
 
 ## 本分支按开哥默认口径的文本改动
 - h-duck-walk：一步 2.0 s → 3.0 s（1.8/1.2，repSeconds 6.0），左右轮流每侧约 3 秒。
