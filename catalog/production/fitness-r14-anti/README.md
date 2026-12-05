@@ -9,7 +9,7 @@
 | 1 | `h-toe-squat` | 跪坐勾趾足底拉伸（Toe Squat） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮内过线） | [spec](../../../drill-anim/specs/h-toe-squat.js) · [recipe](recipes/h-toe-squat.json) · [text](../v3-text/h-toe-squat.json) · [ai-tags](../../ai-tags/actions/h-toe-squat.json) · [sheet](previews/h-toe-squat-sheet.png) |
 | 2 | `h-elbow-lever-prep` | 肘杠杆预备（Elbow Lever Prep） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮内过线） | [spec](../../../drill-anim/specs/h-elbow-lever-prep.js) · [recipe](recipes/h-elbow-lever-prep.json) · [text](../v3-text/h-elbow-lever-prep.json) · [ai-tags](../../ai-tags/actions/h-elbow-lever-prep.json) · [sheet](previews/h-elbow-lever-prep-sheet.png) |
 | 3 | `h-puppy-pose` | 小狗伸展式（Extended Puppy Pose） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（2 轮过线） | [spec](../../../drill-anim/specs/h-puppy-pose.js) · [recipe](recipes/h-puppy-pose.json) · [text](../v3-text/h-puppy-pose.json) · [ai-tags](../../ai-tags/actions/h-puppy-pose.json) · [sheet](previews/h-puppy-pose-sheet.png) |
-| 4 | `h-upward-dog` | 上犬式（Upward-Facing Dog） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮过线） | [spec](../../../drill-anim/specs/h-upward-dog.js) · [recipe](recipes/h-upward-dog.json) · [text](../v3-text/h-upward-dog.json) · [ai-tags](../../ai-tags/actions/h-upward-dog.json) · [sheet](previews/h-upward-dog-sheet.png) |
+| 4 | `h-upward-dog` | 上犬式（Upward-Facing Dog） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮 + 1 轮审修定版） | [spec](../../../drill-anim/specs/h-upward-dog.js) · [recipe](recipes/h-upward-dog.json) · [text](../v3-text/h-upward-dog.json) · [ai-tags](../../ai-tags/actions/h-upward-dog.json) · [sheet](previews/h-upward-dog-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -97,18 +97,23 @@
 
 ---
 
-## `h-upward-dog`（上犬式 · r14 第三批，Round 3 定版）
+## `h-upward-dog`（上犬式 · r14 第三批，审修 1 轮定版）
 
-- **与 `h-cobra`（眼镜蛇式）区分保留**：已登记在 [h-upward-dog.json](../v3-text/h-upward-dog.json) `review.r3.flags`——上犬式要求双臂完全撑直（`elbow >= 172°`）且大腿与膝盖整体离地（仅双掌与脚背接触垫面），与屈肘且下肢贴垫的 `h-cobra` 明确并存保留。
+- **与 `h-cobra`（眼镜蛇式）区分保留**：已登记在 [h-upward-dog.json](../v3-text/h-upward-dog.json) `review.r3.flags`——上犬式要求双臂完全撑直（`elbow >= 172°`）且骨盆/大腿/膝盖整体离地（仅平掌与脚背着垫），与屈肘且下肢贴垫的 `h-cobra` 明确并存保留。
+- **审修 4 项形态整改（全项实测到位）**：
+  1. **头随胸抬、视线前方略向上**：`torso` 撑起至 `66°` 上扬开胸 + `v5r2.head = [-32, 0, 0]`，保持段 `head fwd(+Z) = [-0.990, +0.139, 0]`（视线稳定朝前方略向上 `+8.0°`，彻底消除低头看地）。
+  2. **胸椎/腰椎真实后伸 + 肩下沉后收**：改用 `chest.body = -16°` + `chest.waist = -47°`（配合 `hipPitch = -3°` 共 `66°` 分段渐进 J 型后伸弧线，启用 `v5.segmentedSpine: true`）与 `shoulders.shift = [0, -0.010, -0.026]`（启用 `v5.scapulaShift: true`），肩胛下沉后收远离耳朵、胸口向前上方送出，彻底消除上背发圆与耸肩。
+  3. **低骨盆（约 8–9 cm）明显上犬弧线**：`hipY` 由 `0.260 m` 压低至 `0.210 m`，保持段骨盆/躯干最低点离地 `+77.0 mm`、大腿 `+85.2/+84.8 mm`（明显低骨盆弧线而非俯卧撑直线，同时大腿与直腿膝盖 `173.5°` 清晰腾空）。
+  4. **脚背稳贴垫面（非脚尖踩地）**：修正脚踝世界旋转 `rot: [[[0,1,0], 90], [[1,0,0], 180], [[0,0,1], -6]]` 与 `ANK_Y = 0.033`，实测 `leftFoot fwd(+Z) = [+0.995, -0.105, 0]`（脚尖笔直向后 `+X`）、`up(+Y) = [-0.105, -0.995, 0]`（脚背平整压垫、脚底朝天），全程 `footR/L = +0.5/+0.6 mm`（俯卧起势）至 `+1.3/+1.5 mm`（保持段）。
 - **V5 数值结果（`stride 9` 22 帧 + `stride 3` 60 帧，完整明细见 [h-upward-dog.metrics.json](previews/h-upward-dog.metrics.json)）**：
-  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.0 mm`、`loop_mm = 0.028 mm`
-  - **直臂直腿全相位达标**：`elbow = 66.4..173.1°`（L=R，撑起保持段 `173.1° >= 172°` PASS）、`knee = 173.5..173.5°`（L=R，全程直腿）
-  - **`elbowPinchMin = 0.894`（>= 0.85 PASS，保持段 `0.996/0.997`）**、`v5PinchMin = 0.763`（出现于中段屈肘撑起，保持段 `0.85+`；4×4 视觉复核确认肘腕轮廓自然、无收窄/扭曲）
-  - 四点钉地全周期漂移 `0.0 mm`（`leftHand / rightHand / leftFoot / rightFoot`，60 帧全为 `0.0 mm`）
-  - 垫面贴合与离地净空：脚背稳贴垫面 `footL/R = -0.1/+1.6 mm`、平掌贴垫 `handL/R = +1.9/+2.7 mm`、`shinL/R = +5.2/+5.5 mm`、`torso = +7.5 mm`、`head = +205.0 mm`；撑起保持段大腿与膝盖明显腾空（`thighL/R` 最低 `+28.0/+31.5 mm` 于俯卧起始，保持段 `f90` 腾空 `+114 mm`）、`selfClipWorst = +71.6 mm`
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.71 mm`、`loop_mm = 0.000 mm`
+  - **直臂直腿全相位达标**：`elbow = 67.1..179.8°`（L=R，保持段直臂垂直撑于肩下无反折超伸）、`knee = 173.5..173.6°`（L=R，全程直腿）
+  - **`elbowPinchMin = 0.852`（60 帧全程 >= 0.85 PASS，保持段 `0.992/0.993`）**、`v5PinchMin = 0.717`（出现于俯卧屈肘，保持段 `0.851/0.842`；4×4 视觉复核确认肘腕轮廓自然、无收窄/扭曲）
+  - 四点钉地（60 帧）：双脚漂移 `0.0 mm`，双掌漂移 `0.4 mm`
+  - 垫面贴合与净空：俯卧起势贴垫扎实（`foot = +0.5/+0.6 mm`、`hand = +1.9/+2.7 mm`、`torso = +3.5 mm`、`shin = +5.0/+5.7 mm`）；保持段 `f90`（`foot = +1.3/+1.5 mm`、`hand = +2.6/+3.4 mm`、`torso = +77.0 mm`、`thigh = +85.2/+84.8 mm`、`head = +558.3 mm`）、`selfClipWorst = +65.5 mm`
 - **预览验证**：
-  - 4×4 拼图：[h-upward-dog-sheet.png](previews/h-upward-dog-sheet.png)（`cam / side / top / q34` × `f0 / f48 / f90 / f179`，视觉复核 **PASS**，垫面平移居中 `at: [0.22,0,0], size: [2.05,0.72]` 完整包纳头顶与脚尖）
-  - 低分辨率预览视频（本地 `output/r14/h-upward-dog-preview.mp4`，按 `.gitignore` 不入 Git）：60 帧 @ 10 fps = 6.0 s（360×360，43 KB），首尾帧平均像素差 `0.0000`（无跳变闭环）。
+  - 4×4 拼图：[h-upward-dog-sheet.png](previews/h-upward-dog-sheet.png)（`cam / side / top / q34` × `f0 / f48 / f90 / f179`，终审视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-upward-dog-preview.mp4`，按 `.gitignore` 不入 Git）：60 帧 @ 10 fps = 6.0 s（360×360，39 KB），首尾帧平均像素差 `0.0000`（无跳变闭环）。
 - **文案、AI 标签与语音审计**：
   - `v3-text`（[h-upward-dog.json](../v3-text/h-upward-dog.json)）：STYLE r3 + §8 + §9，静态拉伸 `2 组 × 30 s，休 15 s`，含 `doseRange`（`sets 1–3 / seconds 15–45 / restSeconds 10–30`）、`coverFrame: 90`、`review.r3.flags`（`h-cobra` 区分保留说明）；`text.py --ids h-upward-dog --tempo --weak --dupes` 返回 `checked: 1, failed: 0, warnings: 0, weakWords: 0, tempoHits: 0, dupeSentences: 0`。
   - `ai-tags`（[h-upward-dog.json](../../ai-tags/actions/h-upward-dog.json)）：`scenes: ["home", "gym", "hotel"]`、`requiredEquipment: ["mat"]`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `503/503 OK`，`tools/ai-tags/index.py --check` 通过。
