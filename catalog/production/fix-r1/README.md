@@ -30,3 +30,14 @@
 
 ## h-supported-dumbbell-wrist-ulnar-deviation WARN（第 5 项）
 - ai-tags 加替代器械 `substitutes: [{for: dumbbell, use: [water-bottle], loadNote: lighter}]`（词表已有 water-bottle，默认场景含 home），对应 audit-r1 已定的「加水瓶替代」，文本注意事项本来就写了「换轻的哑铃或握水瓶」。场景仍只标 home，不改文字、不改中英文名。`validate.py --strict` WARN 1→0。
+- 注：第 5 项的 ai-tags 改动随第 4 项提交（29ba9eb6）一起进了分支，第 5 项提交只补了这段说明。
+
+## 54 条可渲核对 + 渲染清单（第 6 项）
+- 54 条全部有配方、spec 文件在、配方 `specSha256Lf` 与 r2 依赖 sha 全部对得上；Node 直接导入 spec，时间轴 11 点采样无 NaN，54/54 可加载。双配方的 22 条 t-* 取 extra-* 版（v3-text sources 指的版本）。
+- 配方标 `design-only` 的 4 条（h-self-resisted-row、t-crab-reach、t-plyo-pushup、t-spanish-squat）和没有 adaptation 字段的 n-passive-middle-split 另跑了 V5 求解 + 4 帧低清预览：0 穿地、无求解告警、姿势正常。没有不能渲的。
+- 渲染清单 `tools/audit-r1/fix-r1/render-queue.md`，共 161 条：Hark 线 43 → meta-r1 59 补标准格式 → 第 1–3 项 3 条 → 54 条 + anti/fix-r1 的 h-sphinx、h-frog-rock。
+
+## 校验（本分支）
+- `python3 tools/action-package-v3/text.py`：446 条 0 失败 0 警告（weakWords 1，同改前）；`--tempo` 0。
+- `python3 tools/ai-tags/validate.py --strict`：497/497，0 ERROR，0 WARN（原 1 条已清）。
+- `python3 tools/audit-r1/check_rc.py --pack /workspace/work/pack-r1-audit-rc`：0 错 0 警告（候选包没重出，校验的是原候选包）。
