@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（5 项通过，1 项 3 轮未过已跳过）
+## 动作清单（6 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -11,6 +11,7 @@
 | 3 | `h-puppy-pose` | 小狗伸展式（Extended Puppy Pose） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（2 轮过线） | [spec](../../../drill-anim/specs/h-puppy-pose.js) · [recipe](recipes/h-puppy-pose.json) · [text](../v3-text/h-puppy-pose.json) · [ai-tags](../../ai-tags/actions/h-puppy-pose.json) · [sheet](previews/h-puppy-pose-sheet.png) |
 | 4 | `h-upward-dog` | 上犬式（Upward-Facing Dog） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮 + 1 轮审修定版） | [spec](../../../drill-anim/specs/h-upward-dog.js) · [recipe](recipes/h-upward-dog.json) · [text](../v3-text/h-upward-dog.json) · [ai-tags](../../ai-tags/actions/h-upward-dog.json) · [sheet](previews/h-upward-dog-sheet.png) |
 | 5 | `h-warrior-two` | 战士二式（Warrior II） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-warrior-two.js) · [recipe](recipes/h-warrior-two.json) · [text](../v3-text/h-warrior-two.json) · [ai-tags](../../ai-tags/actions/h-warrior-two.json) · [sheet](previews/h-warrior-two-sheet.png) |
+| 6 | `h-boat-pose` | 屈膝船式（Bent-Knee Boat Pose） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-boat-pose.js) · [recipe](recipes/h-boat-pose.json) · [text](../v3-text/h-boat-pose.json) · [ai-tags](../../ai-tags/actions/h-boat-pose.json) · [sheet](previews/h-boat-pose-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -153,3 +154,27 @@
 | `g.set.1`（`at: 4`） | 3.13 s / -16.1 | 3.02 s / -16.2 | 8.7 s | pass / pass |
 | `g.set.2`（`at: 13`） | 3.00 s / -16.2 | 2.67 s / -16.1 | 7.7 s | pass / pass |
 | `g.set.3`（`at: 21`） | 3.11 s / -16.2 | 2.95 s / -16.2 | 5.7 s | pass / pass |
+
+---
+
+## `h-boat-pose`（屈膝船式 · r14 第五批，Round 2 定版，`bilateral`）
+
+- **查重与 `t-vsit` 区分**：已登记于 [h-boat-pose.json](../v3-text/h-boat-pose.json) `review.r3.flags`——屈膝船式双手不撑地、双臂水平向前伸直掌心相对、靠坐骨着垫平衡停留；`t-vsit` 为双手撑地将整个臀部与双腿悬空推起。进阶提示（背挺直前提下「双腿伸直成 V」）已写入 `cautions[0]`。
+- **V5 数值结果（`stride 9` 22 帧 + `stride 3` 60 帧，完整明细见 [h-boat-pose.metrics.json](previews/h-boat-pose.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.02 mm`、`loop_mm = 0.000 mm`
+  - **核心姿态全相位达标**：保持段 `f90` 上身后倾 `44.0°`（背挺直不塌腰）、坐骨着垫 `torso = +1.6 mm`（坐姿起势 `f0` `torso = +2.7 mm`、`foot = 0.0 / 0.0 mm`）、双脚腾空 `+271.8 mm`、小腿水平 `shinDeg = -2.0°`（膝角 `93.0°`）、双臂水平前伸 `armDeg = 0.0°`（全周期 `elbow = 173.3..173.4° >= 172°` PASS，掌心相对拇指朝上）
+  - **`elbowPinchMin = 0.995`（>= 0.85 PASS）、`v5PinchMin = 0.852`（>= 0.813 PASS）**、`selfClipWorst = +33.6 mm`（双臂从膝外侧清晰通过无穿模）、60 帧最低贴垫 `torso = -1.8 mm`（在 `FLOOR_TOL = -2.0 mm` 内）
+- **预览验证**：
+  - 4×4 拼图：[h-boat-pose-sheet.png](previews/h-boat-pose-sheet.png)（`cam / side / front / top` × `f0 / f48 / f90 / f179`，终审视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-boat-pose-preview.mp4`，按 `.gitignore` 不入 Git）：60 帧 @ 10 fps = 6.0 s（360×360，62 KB），首尾帧平均像素差 `0.0000`（无跳变闭环）。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-boat-pose.json](../v3-text/h-boat-pose.json)）：STYLE r3 + §8 + §9，`bilateral` 静态保持 `3 组 × 20 s，休 30 s`，难度 `2`，含 `doseRange`（`sets 2–4 / seconds 15–30 / restSeconds 20–45`）、`coverFrame: 90`、`cautions[0]` 进阶「双腿伸直成 V」、`review.r3.flags`（`t-vsit` 区分）；`text.py --ids h-boat-pose --tempo --weak --dupes` 返回 `checked: 1, failed: 0, warnings: 0, weakWords: 0, tempoHits: 0, dupeSentences: 0`。
+  - `ai-tags`（[h-boat-pose.json](../../ai-tags/actions/h-boat-pose.json)）：`scenes: ["home", "gym", "hotel"]`、`requiredEquipment: ["mat"]`、`laterality: "bilateral"`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `505/505 OK`，`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-boat-pose/`，不入 Git）：8/8 全部 `passed`，所有 `voiceGuide` 句均完整落入时间窗：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.04 s / -16.0 | 1.14 s / -16.2 | — | pass / pass |
+| `primaryCue` | 4.20 s / -16.1 | 4.57 s / -16.1 | — | pass / pass |
+| `g.set.1`（`at: 4`） | 2.90 s / -16.2 | 2.53 s / -16.2 | 6.7 s | pass / pass |
+| `g.set.2`（`at: 11`） | 3.23 s / -16.0 | 2.83 s / -16.2 | 5.7 s | pass / pass |

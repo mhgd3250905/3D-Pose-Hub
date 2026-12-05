@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 504 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 164 个设计候选。
+本表按稳定 ID 收录 505 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 165 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（286）
+## 力量（287）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -52,6 +52,7 @@
 | [熊式到折刀往返](actions/h-bear-to-pike.json)<br>Bear to Pike | [双语说明](../production/v3-text/h-bear-to-pike.json) | 设计候选 | 上肢、核心、下肢 | 瑜伽垫 | 居家、健身房、酒店 | 熊式推到倒 V 往返，练肩和腹并拉开腿后侧，适合居家垫上热身或主练。 |
 | [屈膝踮脚](actions/h-bent-knee-calf-raise.json)<br>Bent-Knee Calf Raise | [双语说明](../production/v3-text/h-bent-knee-calf-raise.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 屈膝提踵重点练比目鱼肌，徒手站着随处能做。 |
 | [双手对抗弯举](actions/h-biceps-self.json)<br>Self-Resisted Biceps Curl | [双语说明](../production/v3-text/h-biceps-self.json) | r2-v44 已收录 | 上肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 没有任何器械时练二头肌，工位、酒店都能做。 |
+| [屈膝船式](actions/h-boat-pose.json)<br>Bent-Knee Boat Pose | [双语说明](../production/v3-text/h-boat-pose.json) | 设计候选 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 坐骨平衡、背挺直后倾约 45°、屈膝抬起小腿水平、双臂平伸掌心相对的腹部等长停留，难度 2。 |
 | [保龄球手单腿蹲](actions/h-bowler-squat.json)<br>Bowler Squat | [双语说明](../production/v3-text/h-bowler-squat.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店、户外 | 单腿蹲时后腿斜后划、手斜着够地，练屁股外侧和单腿站稳。 |
 | [臀桥开合膝](actions/h-bridge-knee-open.json)<br>Glute Bridge with Knee Opens | [双语说明](../production/v3-text/h-bridge-knee-open.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店 | 臀桥顶起后保持高度，双膝往外打开再并拢两次后放下，练屁股后面和侧面。 |
 | [臀桥交替踏步](actions/h-bridge-march.json)<br>Glute Bridge March | [双语说明](../production/v3-text/h-bridge-march.json) | r2-v44 已收录 | 下肢、核心 | 瑜伽垫 | 居家、健身房、酒店 | 臀桥保持中交替抬脚，练臀和骨盆稳定。 |

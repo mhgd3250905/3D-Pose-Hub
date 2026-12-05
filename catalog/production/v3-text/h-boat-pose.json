@@ -1,0 +1,190 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-boat-pose",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-boat-pose.js"
+  ],
+  "name": {
+    "zh": "屈膝船式",
+    "en": "Bent-Knee Boat Pose"
+  },
+  "purpose": {
+    "zh": "坐骨稳坐垫面，上身挺直后倾，双腿屈膝抬到小腿水平、双臂平伸停留，练腹部和腿根耐力",
+    "en": "Balance on your sit-bones with a straight reclined back, shins level, and straight arms forward to build abs and hip-flexor endurance."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "背挺直后倾，小腿抬平，双臂平伸掌心相对",
+        "en": "Lean back with a straight spine, lift your shins parallel to the floor, arms forward"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "用坐骨稳住身体，胸口轻轻挺起别塌腰，双脚离开垫子、膝盖弯成直角。",
+        "en": "Balance on your sit-bones, keep your chest tall without rounding your lower back, and bend your knees to right angles."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "两手向前伸直、掌心相对，肩膀放松往下沉，眼睛平看前方脚尖。",
+        "en": "Reach both arms straight ahead with palms facing each other, drop your shoulders, and look forward toward your toes."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "下背弓起来塌腰，重心往尾骨后面滚",
+      "en": "Rounding your lower back and rolling backward off your sit-bones."
+    },
+    {
+      "zh": "小腿往下掉不水平，或者耸肩含胸憋气",
+      "en": "Letting your shins droop below level, shrugging your shoulders, or holding your breath."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "觉得轻松想进阶时，在背挺直不塌腰的前提下慢慢把双腿伸直成 V 字；腰一弓就退回屈膝",
+      "en": "To progress once steady, slowly straighten your legs into a full V while keeping your back straight; bend your knees again if your lower back rounds."
+    },
+    {
+      "zh": "下背发紧或酸胀时，把脚放回垫子歇一下，或者上身少往后倾一点",
+      "en": "If your lower back feels strained, set your feet down to rest or lean back less far."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "abs",
+      "hip-flexors"
+    ],
+    "synergistMuscles": [
+      "quadriceps",
+      "erectors"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "seated",
+    "difficulty": 2
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "time",
+    "sets": 3,
+    "seconds": 20,
+    "restSeconds": 30
+  },
+  "doseRange": {
+    "sets": [
+      2,
+      4
+    ],
+    "seconds": [
+      15,
+      30
+    ],
+    "restSeconds": [
+      20,
+      45
+    ]
+  },
+  "coverFrame": 90,
+  "phases": {
+    "start": {
+      "zh": "坐稳屈膝",
+      "en": "Sit tall, knees bent"
+    },
+    "peak": {
+      "zh": "后倾抬腿",
+      "en": "Lean back, shins level"
+    },
+    "end": {
+      "zh": "放脚回坐",
+      "en": "Lower feet, sit up"
+    }
+  },
+  "training": {
+    "kind": "hold",
+    "leadSeconds": 1,
+    "source": "static-hold r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "fitness-r14-anti（2026-12-06）：按 STYLE r3 + §8 + §9 + 12-05 标准编写新动作完整包",
+        "双侧静态保持 3 组 × 20 秒、休 30 秒（doseRange 15–30 s），难度 2，coverFrame 90（后倾 45°、小腿水平膝约 93°、双臂水平前伸掌心相对），cautions 含双腿伸直成 V 进阶说明",
+        "已建 ai-tags 并跑 Xiaoxiao +6% / Jenny +4% 语音审计"
+      ],
+      "flags": [
+        "查重与区分：已查重无此条；与 t-vsit（手撑地 V 撑）明确区分——屈膝船式双手不撑地、双臂向前平举掌心相对、靠坐骨着垫平衡停留；t-vsit 为双手撑地将整个臀部与双腿推离地面悬空。"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 4,
+        "role": "posture",
+        "zh": "背挺直别塌腰，坐骨稳在垫子上",
+        "en": "Keep your back straight, balance on your sit-bones",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 11,
+        "role": "halfway",
+        "zh": "小腿保持水平，双臂平伸掌心相对",
+        "en": "Keep your shins level, arms straight forward palms in",
+        "from": [
+          "cue1",
+          "cue3"
+        ]
+      },
+      {
+        "at": 17,
+        "key": "n.3"
+      },
+      {
+        "at": 18,
+        "key": "n.2"
+      },
+      {
+        "at": 19,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.release",
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    }
+  }
+}
