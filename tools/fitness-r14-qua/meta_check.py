@@ -29,6 +29,8 @@ COVER_AT = {'h-triangle-stretch': (5.0, 'spec stillAt：保持段中点（3.0–
             'h-db-z-press': (1.6, 'spec stillAt：第 1 次头顶锁肘停留中点（1.5–1.7 s），坐地直腿、手臂伸直、哑铃在肩正上方，最能说明「坐地推举」'),
             'h-db-side-lying-lateral-raise': (1.6, 'spec stillAt：第 1 次顶端停留段（1.5–1.9 s），侧卧、上侧手臂伸直举到约垂直地面、下侧手臂当枕头，最能说明「侧卧侧平举」'),
             'h-db-half-kneeling-press': (1.6, 'spec stillAt：第 1 次头顶锁肘停留段（1.5–1.9 s），半跪、右手臂伸直、哑铃在肩正上方，最能说明「半跪单臂推举」'),
+            'h-db-hang-clean': (2.4, 'spec stillAt：第 1 次架铃站直停留段（2.35–2.6 s），肘朝前下、哑铃接在肩前、膝伸直，最能说明「悬垂翻」接铃'),
+            'h-db-overhead-squat': (2.15, 'spec stillAt：第 1 次底部停留中点（2.0–2.3 s），大腿约水平、手臂伸直锁在头顶、胸口挺着，最能说明「过头深蹲」'),
             'h-db-squat-press': (4.6, 'spec stillAt：推到头顶伸直、膝伸直（4.5–4.8 s 顶点停留中点）')}
 
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()

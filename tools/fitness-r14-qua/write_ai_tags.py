@@ -220,7 +220,7 @@ T['h-db-hang-clean'] = dict(
     jointStress=js(lumbar='low', knee='low', wrist='low', hip='low', shoulder='low'),
     populationNotes=[], sessionRole=['main'], goals=['performance', 'fat-loss', 'strength'],
     alternatives=['h-db-single-arm-snatch', 'h-kb-swing'], regressions=['h-kb-swing'], progressions=['h-db-single-arm-snatch'],
-    aiSummary={'zh': '双手各一只哑铃从大腿前屈髋下放到膝上方，伸髋伸膝爆发、肘高上提后翻肘把哑铃接到肩前（微屈膝缓冲），站直后放回大腿，练全身爆发力。',
+    aiSummary={'zh': '双手哑铃从大腿前屈髋下放到膝上方，伸髋爆发、肘高上提后翻肘接到肩前（微屈膝缓冲），站直再放回，练全身爆发力。',
                'en': 'Two dumbbells from the thighs: hinge to just above the knees, drive the hips and knees straight, pull elbows high and flip them to catch at the shoulders with a small knee dip, stand, lower.'},
     confidence='medium',
     diffReason='髋铰链加爆发上拉、翻肘接铃，动作顺序要练、要求手脚配合，入门者需先用轻哑铃练顺序，定 3')
