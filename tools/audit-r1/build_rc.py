@@ -44,6 +44,7 @@ BASE_SHA = None  # filled from publication.json at run time and cross-checked wi
 META_BASE = "c035e7b535ace2db0b591489c78d6c8121709c81"
 V44_MAIN = "9f22b132"
 AUDIT_VOICE = Path("/workspace/work/audit-r1-voice")
+USERFIX_VOICE = Path("/workspace/work/user-fix-r1-voice")  # user-fix-r1 (2026-12-05): regenerated sentences win over everything
 META_VOICE = Path("/workspace/work/meta-r1-out")
 COMMON_VOICE = Path("/workspace/work/pack-r1-audit-rc-src/common")
 EXTRA_VOICE = Path("/workspace/work/pack-r1-audit-rc-src/extra")  # h-db-farmer-walk zh name (renamed after meta voice)
@@ -112,6 +113,38 @@ def dose_range_ok(dd, dr):
         return True
     keys = {k for k in dd if k != "mode"}
     return set(dr) == keys and all(len(dr[k]) == 2 and dr[k][0] <= dd[k] <= dr[k][1] for k in keys)
+
+
+# user-fix-r1 (mhgd 2026-12-05): r1 rule for every action — reps [d//2, d+d//2], seconds [d//2, 2d] (lower bound >= 1);
+# applied where the range is a single point, missing, or no longer holds the default; sets / restSeconds keep their range
+# (single point = the default when no range was declared; widened only as far as needed to hold a changed default).
+USERFIX_DOSE_SOURCE = "audit-r1-user-fix-r1-20261205-widened"
+FIXED_DOSE_RANGE = {}  # id -> reason, for sources that require a fixed dose (none found)
+# pack equipment of r2-v44 records is curated separately from the text: carry the user-fix equipment edits over explicitly
+USERFIX_EQUIPMENT = {
+    **{i: (["door-anchor"], []) for i in ("quadriceps-B", "rotator-cuff-B", "t-spanish-squat", "h-band-chest-fly", "h-band-face-pull",
+                                          "h-band-hip-extension", "h-band-shoulder-ir", "h-band-standing-abduction",
+                                          "h-band-standing-adduction", "h-band-stepout", "h-band-straight-leg-raise",
+                                          "h-band-triceps-pressdown", "lats-B", "obliques-B")},
+    "g-cable-hip-abduction": ([], ["chair"]), "g-cable-hip-extension": ([], ["chair"]),
+}
+# training tempo changed by user-fix-r1: rhythm.execution follows the text even where r2-v44 kept its own string form
+USERFIX_TEMPO = {"h-breaking-six-step-slow", "h-bridge-march", "h-hamstring-bridge-walkout", "n-passive-middle-split",
+                 "h-wall-single-leg-tibialis-long-hold", "h-standing-arm-extension-stretch", "h-standing-wrist-extensor-stretch",
+                 "h-suitcase-march"}
+SCENES_FROM_AI_TAGS = {"h-band-face-pull", "h-bilateral-farmer-hold-native", "h-db-floor-fly", "h-db-overhead-triceps-extension"}
+
+
+def widened_range(dd, dr):
+    out = {}
+    for k in (k for k in dd if k != "mode"):
+        d, old = dd[k], (dr or {}).get(k)
+        if k in ("reps", "seconds"):
+            rule = [max(1, d // 2), d + d // 2] if k == "reps" else [max(1, d // 2), 2 * d]
+            out[k] = list(old) if old and old[0] < old[1] and old[0] <= d <= old[1] else rule
+        else:
+            out[k] = [d, d] if not old else [min(old[0], d), max(old[1], d)]
+    return out
 
 
 def require(cond, msg):
@@ -221,6 +254,13 @@ class VoiceIndex:
         for a in v44_actions:
             for f in (a.get("voice") or {}).get("files", []):
                 self.v44.setdefault(a["id"], []).append(f)
+        self.userfix = {}
+        if USERFIX_VOICE.is_dir():
+            for d in USERFIX_VOICE.iterdir():
+                res = d / "result.json"
+                if d.is_dir() and res.is_file():
+                    for s in load(res)["sentences"]:
+                        self.userfix[(d.name, s["lang"], s["clip"])] = s
         self.audit = {}
         self.hark50 = {p["id"] for p in load(HARK50)} if HARK50.is_file() else set()
         for d in AUDIT_VOICE.iterdir():
@@ -245,6 +285,13 @@ class VoiceIndex:
     def resolve(self, aid, lang, clip, expected):
         """Return (source, descriptor-or-staging info)."""
         exp = expected.strip()
+        s = self.userfix.get((aid, lang, clip))
+        if s and s["status"] == "pass" and s["text"].strip() == exp:
+            src = USERFIX_VOICE / s["path"]
+            data = src.read_bytes()
+            require(rc(data)["sha256"] == s["sha256"], f"{aid}/{lang}/{clip}: user-fix bytes differ from result.json")
+            return "audit-r1-user-fix-r1", {"data": data, "durationSeconds": s["durationSeconds"], "sourcePath": str(src),
+                                            "lufs": s["lufs"], "truePeak": s["truePeak"], "ttsInput": s.get("ttsInput")}
         s = self.audit.get((aid, lang, clip))
         if s and (aid, lang, clip) not in KEEP_V44 and s["status"] == "pass" and s["text"].strip() == exp:
             src = AUDIT_VOICE / s["path"]
@@ -682,6 +729,7 @@ def build(out, source_commit, stamp):
             rh["execution"] = {**text["training"], **({"startingSide": text["startingSide"]} if text["unilateral"] else {})}
         rh["executionStatus"] = text["reviewStatus"]
         rh["executionSource"]["sha256"] = rc(raw)["sha256"]
+        rh["executionSource"]["path"] = str(tpath.relative_to(ROOT))  # user-fix-r1: 50 texts moved into v3-text
         for ev in a.get("trainingSemantics", {}).get("evidence", []):
             if "sha256" in ev and (ROOT / ev["path"]).is_file() and ev["path"].endswith(".json") and "v3-text" in ev["path"]:
                 ev["sha256"] = rc(raw)["sha256"]
@@ -721,7 +769,7 @@ def build(out, source_commit, stamp):
             if a["doseRange"] != fresh:  # range declared as "= defaultDose"; defaultDose moved with the audit-r1 text
                 dose_rederived[aid] = {"from": a["doseRange"], "to": fresh}
                 a["doseRange"] = fresh
-        require(dose_range_ok(text["defaultDose"], a.get("doseRange")), f"{aid}: doseRange {a.get('doseRange')} vs defaultDose")
+        # (dose check moved to the user-fix-r1 pass after all actions are in)
         if aid in REMEDIA_V44:
             fm = fixm[aid]
             row, recipe = alpha_row(aid, fm, queue[aid]["recipe"], timing, queue[aid]["frames"])
@@ -830,6 +878,49 @@ def build(out, source_commit, stamp):
             catalog["sourceRuns"].append({"batch": batch, "commit": META_BASE if batch == "fitness-meta-r1" else FIX_COMMIT,
                                           "selectedActions": len(ids), "mediaSet": MEDIA_SET})
         catalog.update(readyCount=len(catalog["actions"]), totalCount=len(catalog["actions"]))
+
+    # ---- user-fix-r1 (2026-12-05, mhgd): every doseRange widened by the r1 rule, scenes of 4 r2-v44 records follow ai-tags
+    dose_widened, scenes_fixed, equipment_fixed, tempo_fixed = {}, {}, {}, []
+    drills_by = {d["id"]: d for d in semantic["drills"]}
+    for a in catalog["actions"]:
+        aid, dd = a["id"], a.get("defaultDose")
+        if aid in SCENES_FROM_AI_TAGS:
+            new_sc = [sc for sc in load(ROOT / f"catalog/ai-tags/actions/{aid}.json")["scenes"] if sc in tax["scenes"]]
+            if new_sc != a.get("scenes"):
+                scenes_fixed[aid] = {"from": a.get("scenes"), "to": new_sc}
+                a["scenes"], a["scenesSource"] = new_sc, "ai-tags-canonical-scene-intersection (audit-r1-user-fix-r1)"
+        if aid in USERFIX_EQUIPMENT:
+            add, rem = USERFIX_EQUIPMENT[aid]
+            eq = [c for c in a["equipment"] if c not in rem] + [c for c in add if c not in a["equipment"]]
+            for code in eq:
+                ensure_tax("equipment", code)
+            if eq != a["equipment"]:
+                equipment_fixed[aid] = {"from": a["equipment"], "to": eq}
+                a["equipment"] = eq
+                a["equipmentZh"] = "、".join(tax["equipment"][c]["zh"] for c in eq)
+        if aid in USERFIX_TEMPO:
+            text = load(ROOT / f"catalog/production/v3-text/{aid}.json")
+            ex = a["rhythm"].get("execution") or {}
+            want = {**text["training"], **({"startingSide": text["startingSide"]} if text["unilateral"] else {})}
+            if isinstance(ex.get("phases"), str):  # r2-v44 string form: keep the form, refresh the values
+                want = {**want, "phases": "; ".join(f"{p['id']}={p['seconds']:g}s" for p in text["training"]["phases"]),
+                        **({"reps": text["defaultDose"]["reps"]} if "reps" in text["defaultDose"] else {})}
+                want = {k: want[k] for k in ("kind", "leadSeconds", "phases", "source", "reps", "perSide", "repUnit", "startingSide") if k in want}
+            if want != ex:
+                tempo_fixed.append(aid)
+                a["rhythm"]["execution"] = want
+        if dd and aid not in FIXED_DOSE_RANGE:
+            new = widened_range(dd, a.get("doseRange"))
+            if new != a.get("doseRange"):
+                dose_widened[aid] = {"from": a.get("doseRange"), "to": new}
+                a["doseRange"], a["doseRangeSource"] = new, USERFIX_DOSE_SOURCE
+        if dd:
+            require(dose_range_ok(dd, a.get("doseRange")), f"{aid}: doseRange {a.get('doseRange')} vs defaultDose {dd}")
+        d = drills_by.get(aid)
+        if d is not None:
+            for k in ("doseRange", "scenes", "defaultDose", "equipment"):
+                if k in d and k in a:
+                    d[k] = a[k]
 
     in_actions = {a["id"] for a in catalog["actions"]}
     pending = []
@@ -946,6 +1037,8 @@ def build(out, source_commit, stamp):
         "mediaAttachedByBatch": {b: sorted(i for i in attached_ids if batches[i] == b) for b in sorted(set(batches.values()))},
         "mediaReplacedV44": remediated, "doseRangeReset": dose_range_reset,
         "doseRangeAligned": dose_aligned, "doseRangeRederivedFromDefaultDose": dose_rederived,
+        "userFixR1": {"doseRangeWidened": dose_widened, "fixedDoseRangeKept": FIXED_DOSE_RANGE, "scenesFixed": scenes_fixed,
+                      "equipmentFixed": equipment_fixed, "executionTempoFixed": sorted(tempo_fixed)},
         "coverFrames": {"source": str(COVER_FRAMES), "sha256": frc(COVER_FRAMES)["sha256"], "count": len(cover_frames()),
                         "changedFromStillAt": dict(sorted(cover_changed.items()))}, "reframed": reframed,
         "doseRangeKeysDifferFromDefaultDose": sorted(x["id"] for x in catalog["actions"] if x.get("doseRange") and

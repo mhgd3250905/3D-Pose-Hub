@@ -1,157 +1,163 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "h-jumping-jack",
-  "reviewStatus": "ai-reviewed-r3-needs-user-review",
-  "sources": [
-    "drill-anim/specs/h-jumping-jack.js",
-    "https://extension.umaine.edu/food-health/wp-content/uploads/sites/9/2024/09/5-Minute-Aerobic-Activity-Workout.pdf"
-  ],
-  "name": {
-    "zh": "标准开合跳",
-    "en": "Jumping Jack"
+ "format": "pose-hub-action-text@1",
+ "id": "h-jumping-jack",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-jumping-jack.js",
+  "https://extension.umaine.edu/food-health/wp-content/uploads/sites/9/2024/09/5-Minute-Aerobic-Activity-Workout.pdf"
+ ],
+ "name": {
+  "zh": "标准开合跳",
+  "en": "Jumping Jack"
+ },
+ "purpose": {
+  "zh": "原地跳开跳合，让心跳快起来，练落地轻、手脚配合",
+  "en": "Jump out and in on the spot to get your heart rate up and practise soft landings with your arms and legs in sync."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "跳开时双手从两边甩过头顶，落地脚轻",
+    "en": "Jump out as your arms sweep overhead, land softly"
+   }
   },
-  "purpose": {
-    "zh": "原地跳开跳合，让心跳快起来，练落地轻、手脚配合",
-    "en": "Jump out and in on the spot to get your heart rate up and practise soft landings with your arms and legs in sync."
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "落地时膝盖微弯，膝盖和脚尖朝同一个方向。",
+    "en": "Land with soft knees, pointing the same way as your toes."
+   }
   },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "跳开时双手从两边甩过头顶，落地脚轻",
-        "en": "Jump out as your arms sweep overhead, land softly"
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "落地时膝盖微弯，膝盖和脚尖朝同一个方向。",
-        "en": "Land with soft knees, pointing the same way as your toes."
-      }
-    },
-    {
-      "id": "cue3",
-      "primary": false,
-      "text": {
-        "zh": "跳回并脚、手放回身体两侧，一开一合算 1 次。",
-        "en": "Jump your feet back together and bring your arms down. Out and in is 1 rep."
-      }
-    }
-  ],
-  "commonErrors": [
-    {
-      "zh": "落地时膝盖往里扣",
-      "en": "Knees caving in when you land."
-    },
-    {
-      "zh": "落地脚跟砸地，咚咚响",
-      "en": "Landing hard on your heels with a loud thud."
-    }
-  ],
-  "cautions": [
-    {
-      "zh": "跳不动就改成一脚一脚往旁边迈的开合步",
-      "en": "Too much? Switch to step jacks, stepping one foot out at a time."
-    },
-    {
-      "zh": "身边和头顶留出甩手的地方",
-      "en": "Leave room beside you and overhead for your arms."
-    }
-  ],
-  "tags": {
-    "category": "cardio",
-    "activeMuscles": [
-      "calves",
-      "deltoids"
-    ],
-    "synergistMuscles": [
-      "quadriceps",
-      "hip-abductors"
-    ],
-    "equipment": [],
-    "position": "standing",
-    "difficulty": 2
-  },
-  "unilateral": false,
-  "alternative": "h-step-jack",
-  "phases": {
-    "start": {
-      "zh": "跳开",
-      "en": "Jump out"
-    },
-    "peak": {
-      "zh": "手举过头",
-      "en": "Arms overhead"
-    },
-    "end": {
-      "zh": "跳回并脚",
-      "en": "Jump in"
-    }
-  },
-  "defaultDose": {
-    "mode": "reps",
-    "sets": 2,
-    "reps": 10,
-    "restSeconds": 30
-  },
-  "training": {
-    "kind": "rep_cycle",
-    "leadSeconds": 1,
-    "phases": [
-      {
-        "id": "go",
-        "seconds": 0.8
-      },
-      {
-        "id": "back",
-        "seconds": 0.8
-      }
-    ],
-    "source": "real-tempo r3"
-  },
-  "voiceGuide": {
-    "format": "pose-hub-voice-guide@1",
-    "status": "script-only",
-    "mode": "reps",
-    "speechRate": {
-      "zhCharsPerSecond": 4,
-      "enWordsPerSecond": 2.5
-    },
-    "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 1.6,
-    "phaseCues": "none",
-    "count": {
-      "key": "n.{rep}",
-      "at": "rep-end"
-    },
-    "reminders": [
-      {
-        "afterRep": 9,
-        "key": "p.last_rep"
-      }
-    ],
-    "afterSet": {
-      "moreSets": [
-        "p.rest",
-        "sec.30"
-      ],
-      "allDone": [
-        "p.nice"
-      ]
-    }
-  },
-  "review": {
-    "audit-r1": {
-      "changes": [
-        "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
-        "节奏 1.6 s 一开一合保留（开合跳真实速度，3～4 s 不适用），source 改 real-tempo r3",
-        "新增 voiceGuide：一下太短放不下讲解句，只报数 + 最后一次",
-        "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）"
-      ],
-      "flags": [],
-      "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）"
-    }
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "跳回并脚、手放回身体两侧，一开一合算 1 次。",
+    "en": "Jump your feet back together and bring your arms down. Out and in is 1 rep."
+   }
   }
+ ],
+ "commonErrors": [
+  {
+   "zh": "落地时膝盖往里扣",
+   "en": "Knees caving in when you land."
+  },
+  {
+   "zh": "落地脚跟砸地，咚咚响",
+   "en": "Landing hard on your heels with a loud thud."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "跳不动就改成一脚一脚往旁边迈的开合步",
+   "en": "Too much? Switch to step jacks, stepping one foot out at a time."
+  },
+  {
+   "zh": "身边和头顶留出甩手的地方",
+   "en": "Leave room beside you and overhead for your arms."
+  }
+ ],
+ "tags": {
+  "category": "cardio",
+  "activeMuscles": [
+   "calves",
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "quadriceps",
+   "hip-abductors"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "alternative": "h-step-jack",
+ "phases": {
+  "start": {
+   "zh": "跳开",
+   "en": "Jump out"
+  },
+  "peak": {
+   "zh": "手举过头",
+   "en": "Arms overhead"
+  },
+  "end": {
+   "zh": "跳回并脚",
+   "en": "Jump in"
+  }
+ },
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 20,
+  "restSeconds": 30
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 0.8
+   },
+   {
+    "id": "back",
+    "seconds": 0.8
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 1.6,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 19,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ },
+ "review": {
+  "audit-r1": {
+   "changes": [
+    "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
+    "节奏 1.6 s 一开一合保留（开合跳真实速度，3～4 s 不适用），source 改 real-tempo r3",
+    "新增 voiceGuide：一下太短放不下讲解句，只报数 + 最后一次",
+    "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）"
+   ],
+   "flags": [],
+   "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "defaultDose {'mode': 'reps', 'sets': 2, 'reps': 10, 'restSeconds': 30} → {'mode': 'reps', 'sets': 3, 'reps': 20, 'restSeconds': 30}"
+   ]
+  }
+ }
 }

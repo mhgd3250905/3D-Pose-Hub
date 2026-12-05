@@ -1,0 +1,193 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "t-pbar-support-swing",
+ "reviewStatus": "draft-ai-needs-user-review",
+ "sources": [
+  "catalog/production/thomas-supplement-r1/brief-2026-11-19 (托马斯动作库补充-制作说明 item 11)",
+  "drill-anim/specs/t-pbar-support-swing.js",
+  "tools/thomas-sup/standards/t-pbar-support-swing.md"
+ ],
+ "name": {
+  "zh": "双杠支撑摆动",
+  "en": "Parallel Bar Support Swing"
+ },
+ "purpose": {
+  "zh": "练手臂撑住时身体还能摆，像真实支撑那样",
+  "en": "Trains straight-arm support while your body swings, like the real move."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手臂一直锁直，以肩为轴整个人前后摆",
+    "en": "Arms locked straight, swing your whole body from your shoulders"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "肩往下压，离耳朵远，肩膀一直停在手的正上方。",
+    "en": "Press your shoulders down away from your ears, and keep them right over your hands."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "腿并拢，从肩到脚一根棍，往前别折腰，往后别塌腰。",
+    "en": "Legs together, one stiff line from shoulders to feet: don't bend at the hips in front or sag your back behind."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "先小幅摆，前后一样高，都别高过杠面。",
+    "en": "Start small, same height in front and behind, never above the bars."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "手肘弯了或者耸肩",
+   "en": "Bending your elbows or shrugging."
+  },
+  {
+   "zh": "往前折腰甩腿，往后塌腰",
+   "en": "Bending at the hips to fling your legs forward, or sagging your back behind."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "肩膀前侧疼就把幅度改小",
+   "en": "If the front of your shoulders hurts, swing smaller."
+  },
+  {
+   "zh": "双杠要稳，摆到快收不住就停下，脚放下来",
+   "en": "Use solid bars; if a swing gets away from you, stop and put your feet down."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "triceps",
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "chest",
+   "core"
+  ],
+  "equipment": [
+   "dip-bars"
+  ],
+  "position": "other",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "向前摆",
+   "en": "Swing forward"
+  },
+  "peak": {
+   "zh": "前面最高",
+   "en": "Front"
+  },
+  "end": {
+   "zh": "向后摆",
+   "en": "Swing back"
+  }
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "back",
+    "seconds": 2.0
+   }
+  ],
+  "source": "thomas-sup r2 animation tempo (4 s per swing: 2 s forward, 2 s back; one forward + back = 1 rep)"
+ },
+ "thomasSupplement": {
+  "version": "r2",
+  "item": "11",
+  "thomasAngle": "9 后侧支撑 / 13 前侧支撑",
+  "camera": "正侧面",
+  "doseBrief": "3 组 × 10–20 次（一来一回 1 次）",
+  "status": "draft-awaiting-user-review",
+  "note": "defaultDose takes the low end of the brief range; the range is in doseBrief. r2: one rep 4 s (2 s forward, 2 s back), same amplitude every swing in the loop.",
+  "standard": "tools/thomas-sup/standards/t-pbar-support-swing.md"
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "手臂锁直，肩在手正上方",
+    "en": "Arms locked, shoulders right over hands",
+    "from": [
+     "cue1",
+     "cue2"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "肩到脚一根棍，别折腰",
+    "en": "One stiff line, no bending at hips",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ },
+ "review": {
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "卡片改 2 错误 + 2 注意：保留错误 「手肘弯了或者耸肩」、「往前折腰甩腿，往后塌腰」；「摆得太大收不住」改写进注意事项「双杠要稳，摆到快收不住就停下，脚放下来」"
+   ]
+  }
+ }
+}

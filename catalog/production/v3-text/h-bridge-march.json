@@ -110,15 +110,15 @@
   "phases": [
    {
     "id": "go",
-    "seconds": 1.0
+    "seconds": 0.6
    },
    {
     "id": "hold",
-    "seconds": 0.8
+    "seconds": 0.6
    },
    {
     "id": "back",
-    "seconds": 1.0
+    "seconds": 0.6
    },
    {
     "id": "rest",
@@ -185,6 +185,12 @@
    ],
    "flags": [],
    "by": "Hark 2026-12-05 全库审核 A；Hark 2026-12-05 全库审核 r2（全库口径）"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "training.phases {'go': 0.6, 'hold': 0.6, 'back': 0.6, 'rest': 0.2} → 一下 4.0 s（voiceGuide.repSeconds 同步）"
+   ]
   }
  },
  "voiceGuide": {
@@ -196,7 +202,7 @@
    "enWordsPerSecond": 2.5
   },
   "sharedVocabulary": "catalog/voice-v2/script.json#common",
-  "repSeconds": 6.0,
+  "repSeconds": 4.0,
   "repUnit": "left+right",
   "phaseCues": "none",
   "count": {

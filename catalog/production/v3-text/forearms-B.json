@@ -77,9 +77,9 @@
  "startingSide": "right",
  "defaultDose": {
   "mode": "reps",
-  "sets": 3,
+  "sets": 2,
   "reps": 15,
-  "restSeconds": 45
+  "restSeconds": 30
  },
  "phases": {
   "start": {
@@ -174,6 +174,12 @@
    ],
    "flags": [],
    "by": "Hark 2026-12-05 全库审核 r2（全库口径）"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "defaultDose {'mode': 'reps', 'sets': 3, 'reps': 15, 'restSeconds': 45} → {'mode': 'reps', 'sets': 2, 'reps': 15, 'restSeconds': 30}"
+   ]
   }
  },
  "voiceGuide": {
@@ -222,7 +228,7 @@
   "afterSet": {
    "moreSets": [
     "p.rest",
-    "sec.45"
+    "sec.30"
    ],
    "allDone": [
     "p.nice"

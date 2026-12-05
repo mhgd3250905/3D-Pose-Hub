@@ -1,182 +1,188 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "t-hollow-rock",
-  "reviewStatus": "ai-reviewed-r3-needs-user-review",
-  "sources": [
-    "drill-anim/specs/t-hollow-rock-r4.js"
-  ],
-  "name": {
-    "zh": "空心体摇摆",
-    "en": "Hollow Body Rock"
+ "format": "pose-hub-action-text@1",
+ "id": "t-hollow-rock",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/t-hollow-rock-r4.js"
+ ],
+ "name": {
+  "zh": "空心体摇摆",
+  "en": "Hollow Body Rock"
+ },
+ "purpose": {
+  "zh": "身子绷成一根香蕉前后摇，练肚子把形状撑住",
+  "en": "Rock back and forth in a banana shape, building abs that hold the shape."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "身子绷成香蕉形，整块前后摇",
+    "en": "Hold a banana shape and rock it as one piece"
+   }
   },
-  "purpose": {
-    "zh": "身子绷成一根香蕉前后摇，练肚子把形状撑住",
-    "en": "Rock back and forth in a banana shape, building abs that hold the shape."
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "仰躺，肩膀和腿都抬离地面，两手伸直跟着身子一起绷住。",
+    "en": "Lie on your back with shoulders and legs off the floor, arms straight and tight with the rest of you."
+   }
   },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "身子绷成香蕉形，整块前后摇",
-        "en": "Hold a banana shape and rock it as one piece"
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "仰躺，肩膀和腿都抬离地面，两手伸直跟着身子一起绷住。",
-        "en": "Lie on your back with shoulders and legs off the floor, arms straight and tight with the rest of you."
-      }
-    },
-    {
-      "id": "cue3",
-      "primary": false,
-      "text": {
-        "zh": "摇的时候头、手、腿的角度都不变，靠屁股和后背来回滚。",
-        "en": "As you rock, keep your head, arms and legs at the same angle and roll along your butt and back."
-      }
-    }
-  ],
-  "commonErrors": [
-    {
-      "zh": "甩腿借劲摇",
-      "en": "Swinging your legs to get moving."
-    },
-    {
-      "zh": "摇着摇着身子松了，香蕉形散掉",
-      "en": "Letting the shape go soft as you rock."
-    }
-  ],
-  "cautions": [
-    {
-      "zh": "形状撑不住就把膝盖弯一点做",
-      "en": "If you can't hold the shape, bend your knees a little."
-    },
-    {
-      "zh": "脖子酸就收下巴，眼睛看肚子",
-      "en": "If your neck aches, tuck your chin and look at your belly."
-    }
-  ],
-  "tags": {
-    "category": "strength",
-    "activeMuscles": [
-      "abs"
-    ],
-    "synergistMuscles": [
-      "hip-flexors",
-      "obliques"
-    ],
-    "equipment": [
-      "mat"
-    ],
-    "position": "supine",
-    "difficulty": 3
-  },
-  "unilateral": false,
-  "phases": {
-    "start": {
-      "zh": "绷成香蕉形",
-      "en": "Banana shape"
-    },
-    "peak": {
-      "zh": "往后摇",
-      "en": "Rock back"
-    },
-    "end": {
-      "zh": "往前摇",
-      "en": "Rock forward"
-    }
-  },
-  "defaultDose": {
-    "mode": "reps",
-    "sets": 2,
-    "reps": 10,
-    "restSeconds": 45
-  },
-  "training": {
-    "kind": "rep_cycle",
-    "leadSeconds": 1,
-    "phases": [
-      {
-        "id": "go",
-        "seconds": 1.5
-      },
-      {
-        "id": "back",
-        "seconds": 1.5
-      }
-    ],
-    "source": "real-tempo r3"
-  },
-  "review": {
-    "r2": {
-      "changes": [
-        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：0 句自写讲解，其余为共用词（报数/最后一次/休息/换边）"
-      ],
-      "flags": [
-        "一下 2 秒，放不下 ≥5 字的讲解句（STYLE §8），voiceGuide 只报数 + 最后一次",
-        "休息 50 秒没有共用词 sec.50（未合成），voiceGuide 休息只念 p.rest 不报秒数"
-      ]
-    },
-    "r3": {
-      "changes": [
-        "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
-        "audit-r1 D（2026-12-05）：一前一后 3.0 s 一圈（原 2 s），剂量 2×6 → 2×10、休息 50 → 45 s（共用词有 sec.45，原 50 s 不报秒数）",
-        "audit-r1 D（2026-12-05）：补 2 句引导"
-      ],
-      "flags": []
-    }
-  },
-  "voiceGuide": {
-    "format": "pose-hub-voice-guide@1",
-    "status": "script-only",
-    "mode": "reps",
-    "speechRate": {
-      "zhCharsPerSecond": 4,
-      "enWordsPerSecond": 2.5
-    },
-    "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 3.0,
-    "phaseCues": "none",
-    "count": {
-      "key": "n.{rep}",
-      "at": "rep-end"
-    },
-    "reminders": [
-      {
-        "afterRep": 2,
-        "role": "form",
-        "zh": "头手腿绷着不松",
-        "en": "Head, arms, legs stay tight",
-        "from": [
-          "cue3",
-          "commonErrors[1]"
-        ]
-      },
-      {
-        "afterRep": 5,
-        "role": "halfway",
-        "zh": "靠后背滚，不甩腿",
-        "en": "Roll, don't swing your legs",
-        "from": [
-          "commonErrors[0]"
-        ]
-      },
-      {
-        "afterRep": 9,
-        "key": "p.last_rep"
-      }
-    ],
-    "afterSet": {
-      "moreSets": [
-        "p.rest",
-        "sec.45"
-      ],
-      "allDone": [
-        "p.nice"
-      ]
-    }
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "摇的时候头、手、腿的角度都不变，靠屁股和后背来回滚。",
+    "en": "As you rock, keep your head, arms and legs at the same angle and roll along your butt and back."
+   }
   }
+ ],
+ "commonErrors": [
+  {
+   "zh": "甩腿借劲摇",
+   "en": "Swinging your legs to get moving."
+  },
+  {
+   "zh": "摇着摇着身子松了，香蕉形散掉",
+   "en": "Letting the shape go soft as you rock."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "形状撑不住就把膝盖弯一点做",
+   "en": "If you can't hold the shape, bend your knees a little."
+  },
+  {
+   "zh": "脖子酸就收下巴，眼睛看肚子",
+   "en": "If your neck aches, tuck your chin and look at your belly."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "abs"
+  ],
+  "synergistMuscles": [
+   "hip-flexors",
+   "obliques"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 3
+ },
+ "unilateral": false,
+ "phases": {
+  "start": {
+   "zh": "绷成香蕉形",
+   "en": "Banana shape"
+  },
+  "peak": {
+   "zh": "往后摇",
+   "en": "Rock back"
+  },
+  "end": {
+   "zh": "往前摇",
+   "en": "Rock forward"
+  }
+ },
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r2": {
+   "changes": [
+    "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：0 句自写讲解，其余为共用词（报数/最后一次/休息/换边）"
+   ],
+   "flags": [
+    "一下 2 秒，放不下 ≥5 字的讲解句（STYLE §8），voiceGuide 只报数 + 最后一次",
+    "休息 50 秒没有共用词 sec.50（未合成），voiceGuide 休息只念 p.rest 不报秒数"
+   ]
+  },
+  "r3": {
+   "changes": [
+    "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+    "audit-r1 D（2026-12-05）：一前一后 3.0 s 一圈（原 2 s），剂量 2×6 → 2×10、休息 50 → 45 s（共用词有 sec.45，原 50 s 不报秒数）",
+    "audit-r1 D（2026-12-05）：补 2 句引导"
+   ],
+   "flags": []
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "ai-tags alternatives 去掉 abs-A"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "头手腿绷着不松",
+    "en": "Head, arms, legs stay tight",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "靠后背滚，不甩腿",
+    "en": "Roll, don't swing your legs",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
 }

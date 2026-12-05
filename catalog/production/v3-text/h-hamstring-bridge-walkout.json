@@ -102,7 +102,7 @@
   "phases": [
    {
     "id": "go",
-    "seconds": 2.5
+    "seconds": 3.3
    },
    {
     "id": "hold",
@@ -110,11 +110,11 @@
    },
    {
     "id": "back",
-    "seconds": 2.5
+    "seconds": 3.2
    },
    {
     "id": "rest",
-    "seconds": 0.5
+    "seconds": 1.0
    }
   ],
   "source": "real-tempo r3"
@@ -128,7 +128,7 @@
    "enWordsPerSecond": 2.5
   },
   "sharedVocabulary": "catalog/voice-v2/script.json#common",
-  "repSeconds": 6.0,
+  "repSeconds": 8.0,
   "phaseCues": "none",
   "count": {
    "key": "n.{rep}",
@@ -182,6 +182,12 @@
    ],
    "flags": [],
    "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）; Hark audit-r1-f r2 2026-12-05"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "training.phases {'go': 3.3, 'hold': 0.5, 'back': 3.2, 'rest': 1.0} → 一下 8.0 s（voiceGuide.repSeconds 同步）"
+   ]
   }
  }
 }

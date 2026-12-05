@@ -69,14 +69,14 @@
   }
  },
  "name": {
-  "zh": "坐椅弹力带踝外翻",
-  "en": "Seated Resistance Band Ankle Eversion"
+  "zh": "坐椅弹力带脚底外翻",
+  "en": "Seated Band Sole Turn-Out"
  },
  "reviewStatus": "ai-reviewed-r3-needs-user-review",
  "tags": {
   "category": "strength",
   "position": "seated",
-  "difficulty": 2,
+  "difficulty": 1,
   "activeMuscles": [
    "peroneals"
   ],
@@ -93,7 +93,7 @@
   "mode": "reps",
   "sets": 3,
   "reps": 10,
-  "restSeconds": 60
+  "restSeconds": 30
  },
  "training": {
   "kind": "rep_updown",
@@ -133,6 +133,16 @@
   },
   "reminders": [
    {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "膝盖不动，只翻脚底",
+    "en": "Knee still, sole turns out",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
     "afterRep": 9,
     "key": "p.last_rep"
    }
@@ -140,7 +150,7 @@
   "afterSet": {
    "moreSets": [
     "p.rest",
-    "sec.60"
+    "sec.30"
    ],
    "allDone": [
     "p.nice"
@@ -170,6 +180,14 @@
    ],
    "flags": [],
    "by": "Hark audit-r1-f r2 2026-12-05"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "defaultDose {'mode': 'reps', 'sets': 3, 'reps': 10, 'restSeconds': 60} → {'mode': 'reps', 'sets': 3, 'reps': 10, 'restSeconds': 30}",
+    "难度 2 → 1",
+    "改名 坐椅弹力带踝外翻 / Seated Resistance Band Ankle Eversion → 坐椅弹力带脚底外翻 / Seated Band Sole Turn-Out"
+   ]
   }
  }
 }

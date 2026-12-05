@@ -1,0 +1,218 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "t-wall-leg-arc-swing",
+ "reviewStatus": "draft-ai-needs-user-review",
+ "sources": [
+  "Flare 练前热身 r4 2026-11-27（开哥 22:00 确认动作与剂量，只到样片；23:22 看样片改成高位大弧）：面墙画弧摆腿",
+  "drill-anim/specs/t-wall-leg-arc-swing.js",
+  "tools/flare-warmup-r4/standards/t-wall-leg-arc-swing.md"
+ ],
+ "name": {
+  "zh": "面墙画弧摆腿",
+  "en": "Wall Crescent Leg Arc"
+ },
+ "purpose": {
+  "zh": "面对墙双手扶墙，动作腿伸直从支撑腿前方、斜对着另一侧的上方画一个大弧，扫到动作腿这一侧的高处，唤醒大腿内侧和屁股外侧。",
+  "en": "Hands on a wall, sweep the straight working leg in a big high arc from up in front of the standing leg out to its own side, to wake up the inner thighs and the sides of the hips."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "腿伸直、脚背绷直，从支撑腿前方画大弧到同一侧高处",
+    "en": "Straight leg, toes pointed, big high arc from across the front out to the side"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "面对墙，双手扶墙、手臂几乎伸直，上身往墙那边前倾，肚子收紧；站得够远，腿从身前扫过时脚碰不到墙。",
+    "en": "Face the wall with your hands on it and arms almost straight, lean your chest toward the wall and brace your belly; stand far enough back that the foot clears the wall as it passes in front."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "动作腿伸直，先抬到支撑腿前方、斜对着另一侧的上方，尽量接近胯的高度，再画一条大弧经过身前，扫到动作腿这一侧的高处，最后腿轻轻落到地上。",
+    "en": "Lift the straight working leg up across the front of the standing leg, toward hip height, sweep it in one big arc past the front of your body and up out to its own side, and set it down gently."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "胯可以跟着腿自然转一点，上身和扶墙的手保持不动；站着的那条腿伸直踩稳，脚不挪。",
+    "en": "Let the hips turn a little with the leg while the upper body and the hands on the wall stay still; the standing leg stays straight and the foot stays put."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "腿抬不起来，只在地面附近摆",
+   "en": "Leg stays low, just swinging near the floor"
+  },
+  {
+   "zh": "膝盖弯了，弧画小了",
+   "en": "Bent knee, small arc"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "髋或大腿内侧有拉扯痛就把腿放低一点、弧画小一点，还不舒服就停",
+   "en": "If the hip or inner thigh pulls painfully, keep the leg lower and the arc smaller. Stop if it still hurts."
+  },
+  {
+   "zh": "腿从身前扫过时碰到墙，就往后退半步再做",
+   "en": "If your foot clips the wall as it passes, step back half a step."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "adductors",
+   "abductors"
+  ],
+  "synergistMuscles": [
+   "glutes",
+   "hip-flexors"
+  ],
+  "equipment": [
+   "wall"
+  ],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 1,
+  "reps": 8,
+  "restSeconds": 10
+ },
+ "doseRange": {
+  "sets": [
+   1,
+   2
+  ],
+  "reps": [
+   6,
+   12
+  ],
+  "restSeconds": [
+   0,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "腿抬到左前上方",
+   "en": "Leg up across the front"
+  },
+  "peak": {
+   "zh": "扫到右侧高处",
+   "en": "High out to the side"
+  },
+  "end": {
+   "zh": "腿落回地面",
+   "en": "Leg back on the floor"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 2,
+  "perSide": "each-side-separately",
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.2
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   },
+   {
+    "id": "rest",
+    "seconds": 0.6
+   }
+  ],
+  "source": "warmup r4 arc fix animation tempo (4 s per rep: 0.9 s up to the left-front, 0.1 s, 1.2 s sweep to the right side, 0.2 s, 1.0 s controlled lower, 0.6 s standing); 开哥：每侧 8 次"
+ },
+ "flareWarmup": {
+  "version": "r4",
+  "item": "面墙画弧摆腿",
+  "status": "draft-awaiting-user-review",
+  "doseStatus": "开哥定剂量（文字为 AI 草稿，未审）",
+  "camera": "身体左后斜上方（墙在画面后方不挡腿；看得清腿先抬到左前上方、从身前横扫到右侧高处，支撑腿和扶墙的手不动）",
+  "doseBrief": "开哥：每侧 8 次（右腿做，App 镜像左腿）",
+  "note": "Animation r4 arc fix (开哥 2026-11-27 23:22): RIGHT leg (startingSide right; the App mirrors for the left). 原版低位钟摆弃用，改高位大弧；面墙时经过正前方脚会低一些（腿+脚比手臂长，避免碰墙）。",
+  "standard": "tools/flare-warmup-r4/standards/t-wall-leg-arc-swing.md"
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "腿伸直，弧画高画大",
+    "en": "Straight leg, high and wide arc",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "form",
+    "zh": "上身和手都稳着不晃",
+    "en": "Upper body and hands stay still",
+    "from": [
+     "cue4"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.10"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ },
+ "review": {
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "去掉写死的左右：purpose、主提示、要领 3 改用「支撑腿 / 动作腿 / 同一侧 / 另一侧」（中英）",
+    "卡片改 2 错误 + 2 注意：保留错误 「腿抬不起来，只在地面附近摆」、「膝盖弯了，弧画小了」；「离墙太近，腿从身前过时碰到墙」改写进注意事项「腿从身前扫过时碰到墙，就往后退半步再做」"
+   ]
+  }
+ }
+}

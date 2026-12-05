@@ -87,7 +87,7 @@
   "mode": "reps",
   "sets": 2,
   "reps": 7,
-  "restSeconds": 60
+  "restSeconds": 30
  },
  "phases": {
   "start": {
@@ -166,7 +166,7 @@
   "afterSet": {
    "moreSets": [
     "p.rest",
-    "sec.60"
+    "sec.30"
    ],
    "allDone": [
     "p.nice"
@@ -187,6 +187,12 @@
    ],
    "flags": [],
    "by": "qua C 组 2026-12-05；qua H 组 2026-12-05 r2 全库口径"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "defaultDose {'mode': 'reps', 'sets': 2, 'reps': 7, 'restSeconds': 60} → {'mode': 'reps', 'sets': 2, 'reps': 7, 'restSeconds': 30}"
+   ]
   }
  }
 }

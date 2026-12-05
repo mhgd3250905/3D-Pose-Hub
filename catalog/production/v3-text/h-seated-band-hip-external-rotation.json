@@ -1,181 +1,198 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "h-seated-band-hip-external-rotation",
-  "sources": [
-    "drill-anim/specs/h-seated-band-hip-external-rotation.js"
-  ],
-  "purpose": {
-    "zh": "用弹力带练大腿从胯往外转的力量。",
-    "en": "Use a band to strengthen outward rotation at the hip."
+ "format": "pose-hub-action-text@1",
+ "id": "h-seated-band-hip-external-rotation",
+ "sources": [
+  "drill-anim/specs/h-seated-band-hip-external-rotation.js"
+ ],
+ "purpose": {
+  "zh": "用弹力带练大腿从胯往外转的力量。",
+  "en": "Use a band to strengthen outward rotation at the hip."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "膝盖留在原位，小腿往里摆",
+    "en": "Keep the knee in place and sweep the lower leg inward"
+   }
   },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "膝盖留在原位，小腿往里摆",
-        "en": "Keep the knee in place and sweep the lower leg inward"
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "坐稳，带子从练习腿的外侧拉住脚踝。",
-        "en": "Sit firmly with the band pulling the ankle from the working side."
-      }
-    },
-    {
-      "id": "cue3",
-      "primary": false,
-      "text": {
-        "zh": "两边臀部都留在椅面。",
-        "en": "Keep both sides of your seat on the chair."
-      }
-    }
-  ],
-  "commonErrors": [
-    {
-      "zh": "膝盖往外跑，或整个身体侧过去。",
-      "en": "Letting the knee drift out or leaning the whole body sideways."
-    },
-    {
-      "zh": "小腿甩出去，弹力带一下把腿弹回来",
-      "en": "Flinging the lower leg so the band snaps it back."
-    }
-  ],
-  "cautions": [
-    {
-      "zh": "先用轻带，固定点要牢，弹力带别擦到另一条腿。",
-      "en": "Use light resistance first with a secure anchor, and keep the band clear of the other leg."
-    },
-    {
-      "zh": "膝盖里面或胯里扭着疼，就摆小一点",
-      "en": "If the inside of your knee or your hip twinges, make the sweep smaller."
-    }
-  ],
-  "phases": {
-    "start": {
-      "zh": "小腿向里摆",
-      "en": "Sweep the foot inward"
-    },
-    "peak": {
-      "zh": "膝盖不挪",
-      "en": "Keep the knee still"
-    },
-    "end": {
-      "zh": "小腿回正",
-      "en": "Return the foot"
-    }
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "坐稳，带子从练习腿的外侧拉住脚踝。",
+    "en": "Sit firmly with the band pulling the ankle from the working side."
+   }
   },
-  "name": {
-    "zh": "坐椅弹力带髋外旋",
-    "en": "Seated Resistance Band Hip External Rotation"
-  },
-  "reviewStatus": "ai-reviewed-r3-needs-user-review",
-  "tags": {
-    "category": "strength",
-    "position": "seated",
-    "difficulty": 2,
-    "activeMuscles": [
-      "hip-rotators"
-    ],
-    "synergistMuscles": [
-      "glute-max"
-    ],
-    "equipment": [
-      "chair",
-      "band",
-      "door-anchor",
-      "ankle-strap"
-    ]
-  },
-  "unilateral": true,
-  "startingSide": "right",
-  "defaultDose": {
-    "mode": "reps",
-    "sets": 3,
-    "reps": 10,
-    "restSeconds": 60
-  },
-  "training": {
-    "kind": "rep_updown",
-    "leadSeconds": 1,
-    "phases": [
-      {
-        "id": "go",
-        "seconds": 1
-      },
-      {
-        "id": "hold",
-        "seconds": 0.5
-      },
-      {
-        "id": "back",
-        "seconds": 1.5
-      }
-    ],
-    "source": "real-tempo r3",
-    "perSide": "each-side-separately",
-    "sideSwitchSeconds": 10
-  },
-  "voiceGuide": {
-    "format": "pose-hub-voice-guide@1",
-    "status": "script-only",
-    "mode": "reps",
-    "speechRate": {
-      "zhCharsPerSecond": 4,
-      "enWordsPerSecond": 2.5
-    },
-    "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 3.0,
-    "phaseCues": "none",
-    "count": {
-      "key": "n.{rep}",
-      "at": "rep-end"
-    },
-    "reminders": [
-      {
-        "afterRep": 9,
-        "key": "p.last_rep"
-      }
-    ],
-    "afterSet": {
-      "moreSets": [
-        "p.rest",
-        "sec.60"
-      ],
-      "allDone": [
-        "p.nice"
-      ],
-      "sideDone": [
-        "p.switch_left"
-      ]
-    },
-    "sides": {
-      "order": [
-        "right",
-        "left"
-      ],
-      "perSide": "each-side-separately"
-    }
-  },
-  "review": {
-    "r3": {
-      "changes": [
-        "姿势要点与画面待用户统一审样，训练以实际剂量和节奏执行。"
-      ],
-      "flags": []
-    },
-    "audit-r1": {
-      "changes": [
-        "ai-tags 补 ankle-strap 替代（弹力带打环套脚踝），validate 不再报 gym-only WARN；文案、节奏、语音核对无误未改",
-        "r2 口径（全库审核第二轮 G 组 2026-12-05）：commonErrors 1→2 条；新写 「小腿甩出去，弹力带一下把腿弹回来」",
-        "r2 口径（全库审核第二轮 G 组 2026-12-05）：cautions 1→2 条；新写 「膝盖里面或胯里扭着疼，就摆小一点」"
-      ],
-      "flags": [],
-      "by": "qua audit-r1 A 组 2026-12-05",
-      "r2By": "qua audit-r1 第二轮 G 组 2026-12-05"
-    }
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "两边臀部都留在椅面。",
+    "en": "Keep both sides of your seat on the chair."
+   }
   }
+ ],
+ "commonErrors": [
+  {
+   "zh": "膝盖往外跑，或整个身体侧过去。",
+   "en": "Letting the knee drift out or leaning the whole body sideways."
+  },
+  {
+   "zh": "小腿甩出去，弹力带一下把腿弹回来",
+   "en": "Flinging the lower leg so the band snaps it back."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "先用轻带，固定点要牢，弹力带别擦到另一条腿。",
+   "en": "Use light resistance first with a secure anchor, and keep the band clear of the other leg."
+  },
+  {
+   "zh": "膝盖里面或胯里扭着疼，就摆小一点",
+   "en": "If the inside of your knee or your hip twinges, make the sweep smaller."
+  }
+ ],
+ "phases": {
+  "start": {
+   "zh": "小腿向里摆",
+   "en": "Sweep the foot inward"
+  },
+  "peak": {
+   "zh": "膝盖不挪",
+   "en": "Keep the knee still"
+  },
+  "end": {
+   "zh": "小腿回正",
+   "en": "Return the foot"
+  }
+ },
+ "name": {
+  "zh": "坐椅弹力带小腿向里摆",
+  "en": "Seated Band Shin Swing-In"
+ },
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "tags": {
+  "category": "strength",
+  "position": "seated",
+  "difficulty": 2,
+  "activeMuscles": [
+   "hip-rotators"
+  ],
+  "synergistMuscles": [
+   "glute-max"
+  ],
+  "equipment": [
+   "chair",
+   "band",
+   "door-anchor",
+   "ankle-strap"
+  ]
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 30
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "source": "real-tempo r3",
+  "perSide": "each-side-separately",
+  "sideSwitchSeconds": 10
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "只摆小腿，膝盖不动",
+    "en": "Shin swings, knee stays",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately"
+  }
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "姿势要点与画面待用户统一审样，训练以实际剂量和节奏执行。"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "ai-tags 补 ankle-strap 替代（弹力带打环套脚踝），validate 不再报 gym-only WARN；文案、节奏、语音核对无误未改",
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：commonErrors 1→2 条；新写 「小腿甩出去，弹力带一下把腿弹回来」",
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：cautions 1→2 条；新写 「膝盖里面或胯里扭着疼，就摆小一点」"
+   ],
+   "flags": [],
+   "by": "qua audit-r1 A 组 2026-12-05",
+   "r2By": "qua audit-r1 第二轮 G 组 2026-12-05"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "defaultDose {'mode': 'reps', 'sets': 3, 'reps': 10, 'restSeconds': 60} → {'mode': 'reps', 'sets': 3, 'reps': 10, 'restSeconds': 30}",
+    "改名 坐椅弹力带髋外旋 / Seated Resistance Band Hip External Rotation → 坐椅弹力带小腿向里摆 / Seated Band Shin Swing-In"
+   ]
+  }
+ }
 }

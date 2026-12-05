@@ -91,7 +91,7 @@
   "mode": "reps",
   "sets": 2,
   "reps": 7,
-  "restSeconds": 60
+  "restSeconds": 20
  },
  "training": {
   "kind": "rep_hold",
@@ -131,6 +131,16 @@
   },
   "reminders": [
    {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "胸口贴垫，肩别往前扣",
+    "en": "Chest down, shoulder not rolling in",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
     "afterRep": 6,
     "key": "p.last_rep"
    }
@@ -138,7 +148,7 @@
   "afterSet": {
    "moreSets": [
     "p.rest",
-    "sec.60"
+    "sec.20"
    ],
    "allDone": [
     "p.nice"
@@ -168,6 +178,12 @@
    ],
    "flags": [],
    "by": "Hark audit-r1-f r2 2026-12-05"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "defaultDose {'mode': 'reps', 'sets': 2, 'reps': 7, 'restSeconds': 60} → {'mode': 'reps', 'sets': 2, 'reps': 7, 'restSeconds': 20}"
+   ]
   }
  }
 }

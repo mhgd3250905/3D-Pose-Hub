@@ -34,16 +34,16 @@
    "id": "cue3",
    "primary": false,
    "text": {
-    "zh": "膝盖不用抬太高，先把重心挪到站着那条腿再抬。",
-    "en": "Knee only a little high. Shift onto your standing leg first, then lift."
+    "zh": "膝盖不用抬太高，先把重心挪到站着那条腿再抬；左右各抬一次记 1 下。",
+    "en": "Knee only a little high. Shift onto your standing leg first, then lift; one lift each side counts as one."
    }
   },
   {
    "id": "cue4",
    "primary": false,
    "text": {
-    "zh": "一只手提着走满时间，再换另一只手走一样的组数和时间。",
-    "en": "March the full time with the weight in one hand, then match the sets and time with the other hand."
+    "zh": "一只手提着做完所有组，再换另一只手做一样的组数和次数。",
+    "en": "Finish all sets with the weight in one hand, then match the sets and reps with the other hand."
    }
   }
  ],
@@ -87,9 +87,9 @@
  "unilateral": true,
  "startingSide": "right",
  "defaultDose": {
-  "mode": "time",
-  "sets": 3,
-  "seconds": 30,
+  "mode": "reps",
+  "sets": 2,
+  "reps": 10,
   "restSeconds": 30
  },
  "phases": {
@@ -107,10 +107,25 @@
   }
  },
  "training": {
-  "kind": "hold",
+  "kind": "rep_alternate",
   "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   }
+  ],
   "perSide": "each-side-separately",
-  "source": "timer"
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
  },
  "review": {
   "r2": {
@@ -168,25 +183,34 @@
    ],
    "flags": [],
    "r2By": "qua audit-r1 第二轮 G 组 2026-12-05"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "计时 3×30 s → 每手 2 组 × 10 次（左右各抬一次记 1 下，rep_alternate 一下 5.0 s），休息 30 s；语音改报数 + 两句要领（沿用原句）"
+   ]
   }
  },
  "voiceGuide": {
   "format": "pose-hub-voice-guide@1",
   "status": "script-only",
-  "mode": "hold",
+  "mode": "reps",
   "speechRate": {
    "zhCharsPerSecond": 4,
    "enWordsPerSecond": 2.5
   },
   "sharedVocabulary": "catalog/voice-v2/script.json#common",
-  "set": [
+  "repSeconds": 5.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
    {
-    "at": 0,
-    "key": "p.go"
-   },
-   {
-    "at": 4,
-    "role": "posture",
+    "afterRep": 2,
+    "role": "form",
     "zh": "两边胯一样高，抬腿时不往下掉",
     "en": "Hips level, no dropping on the lift",
     "from": [
@@ -195,8 +219,8 @@
     ]
    },
    {
-    "at": 12,
-    "role": "halfway",
+    "afterRep": 5,
+    "role": "form",
     "zh": "身子别往哑铃那边歪",
     "en": "Don't lean toward the weight",
     "from": [
@@ -205,39 +229,23 @@
     ]
    },
    {
-    "at": 20,
-    "role": "form",
-    "zh": "膝盖抬到半高就够，上身别晃",
-    "en": "Knee only halfway up, upper body still",
-    "from": [
-     "cue3"
-    ]
-   },
-   {
-    "at": 27,
-    "key": "n.3"
-   },
-   {
-    "at": 28,
-    "key": "n.2"
-   },
-   {
-    "at": 29,
-    "key": "n.1"
+    "afterRep": 9,
+    "key": "p.last_rep"
    }
   ],
+  "before": [
+   "p.right_first"
+  ],
   "afterSet": {
-   "moreSetsSameSide": [
+   "moreSets": [
     "p.rest",
     "sec.30"
    ],
-   "sideDone": [
-    "p.release",
-    "p.switch_left"
-   ],
    "allDone": [
-    "p.release",
     "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
    ]
   },
   "sides": {
@@ -246,7 +254,7 @@
     "left"
    ],
    "perSide": "each-side-separately",
-   "note": "一侧（提铃手）全部组做完再换手；站着原地换手，不加换边准备时间"
+   "note": "一侧全部组做完再换边"
   }
  }
 }

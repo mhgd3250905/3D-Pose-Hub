@@ -1,0 +1,202 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "t-quadruped-wrist-circle",
+ "reviewStatus": "draft-ai-needs-user-review",
+ "sources": [
+  "Flare 练前热身（开哥实战版）r1 2026-11-25（hark-mhgd 19:49 派单，开哥定稿 5 个动作，19:51 放行样片）：跪姿撑地上身绕圈（掌心）",
+  "drill-anim/specs/t-quadruped-wrist-circle.js",
+  "tools/flare-warmup-r1/standards/t-quadruped-wrist-circle.md"
+ ],
+ "name": {
+  "zh": "跪姿撑地上身绕圈（掌心）",
+  "en": "Quadruped Palm Circles"
+ },
+ "purpose": {
+  "zh": "跪姿撑地、双手不动，用上半身带着重心画圈，手腕在承重下转一圈各个角度",
+  "en": "On hands and knees with the hands fixed, circle your upper body to load the wrists through every angle."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "双手不动，上身带重心画圈",
+    "en": "Hands still, circle with your upper body"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "跪姿四点支撑：手在肩膀正下方、掌心贴地、手指朝前，手臂伸直。",
+    "en": "On hands and knees: hands under the shoulders, palms flat, fingers forward, arms straight."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "先画小圈，再慢慢画大；一个方向 5 圈，再反方向 5 圈。",
+    "en": "Start with small circles and grow them. 5 circles one way, then 5 the other way."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "手腕一直承重，手肘不弯，背保持平。",
+    "en": "Keep weight on the wrists, elbows straight, back flat."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "手掌离地或挪动",
+   "en": "Palms lifting or sliding"
+  },
+  {
+   "zh": "只晃屁股、肩膀不动",
+   "en": "Only the hips move, the shoulders stay"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "手腕刺疼就把圈画小，还疼就停",
+   "en": "If your wrist hurts sharply, make the circles smaller. Stop if it still hurts."
+  },
+  {
+   "zh": "先画小圈，手腕热了再画大",
+   "en": "Start with small circles and go bigger once your wrists warm up."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "forearms"
+  ],
+  "synergistMuscles": [
+   "deltoids"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "kneeling",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 1,
+  "reps": 10,
+  "restSeconds": 20
+ },
+ "doseRange": {
+  "sets": [
+   1,
+   2
+  ],
+  "reps": [
+   6,
+   20
+  ],
+  "restSeconds": [
+   0,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "肩在手腕上方",
+   "en": "Shoulders over wrists"
+  },
+  "peak": {
+   "zh": "画圈",
+   "en": "Circling"
+  },
+  "end": {
+   "zh": "换方向",
+   "en": "Switch direction"
+  }
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 2,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 4.0
+   }
+  ],
+  "perDirection": 5,
+  "source": "warmup r1 animation tempo (≈4 s per circle; loop 16 s = 2 circles one way growing from small, 2 the other way, back to centre); 开哥：一个方向 5 圈再反方向 5 圈，幅度由小到大"
+ },
+ "flareWarmup": {
+  "version": "r1",
+  "item": "跪姿撑地上身绕圈（掌心）",
+  "status": "draft-awaiting-user-review",
+  "doseStatus": "开哥定稿剂量（文字为 AI 草稿，未审）",
+  "camera": "侧前方（俯视可加，看得到肩膀画圈、手掌不动）",
+  "doseBrief": "开哥：一个方向 5 圈，再反方向 5 圈（10 圈 1 组）",
+  "note": "Animation r1: 16 s loop, counter-clockwise (seen from above, toward the body left first) 2 circles with the radius growing over the first, then reverse at the front point, 2 circles back, the last one shrinking to the centre.",
+  "standard": "tools/flare-warmup-r1/standards/t-quadruped-wrist-circle.md"
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "手掌贴住垫子，手肘一直伸直",
+    "en": "Palms flat, elbows straight the whole time",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "transition",
+    "zh": "后 5 圈反方向，由小到大",
+    "en": "Last five circles go the other way",
+    "from": [
+     "cue2"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.20"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ },
+ "review": {
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "卡片改 2 错误 + 2 注意：保留错误 「手掌离地或挪动」、「只晃屁股、肩膀不动」；「一上来就画很大的圈」改写进注意事项「先画小圈，手腕热了再画大」"
+   ]
+  }
+ }
+}

@@ -156,6 +156,7 @@ TEMPO_HITS: list[str] = []
 VG_MIN_ZH, VG_MIN_EN = 5, 3   # shorter self-written lines sound like barked commands (「腰别塌」「Hold」); say what right looks like
 VG_REPS_MAX_LINES, VG_REPS_MIN_SPACING = 2, 2   # reps: at most 2 self-written lines per set, >= 2 reps apart (counts already fill the set)
 LONG_REP_OK = {'deltoids-B'}   # 半程土耳其起立：一下约 14 s 是真实节奏（开哥 2026-11-14 同意）
+LONG_REP_OK |= {'h-breaking-six-step-slow'}   # Breaking 六步慢练：一下约 12 s（约 2 s 一步），mhgd 2026-12-05 用户视角审阅定
 
 
 def tempo_hits(zh: str, en: str) -> list[str]:
