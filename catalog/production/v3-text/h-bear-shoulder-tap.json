@@ -1,0 +1,194 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-bear-shoulder-tap",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-bear-shoulder-tap.js",
+  "drill-anim/specs/h-bear-plank-r4.js",
+  "drill-anim/specs/rotator-cuff-A-r2.js",
+  "catalog/production/fitness-b10/README.md"
+ ],
+ "name": {
+  "zh": "熊式支撑交替触肩",
+  "en": "Bear Plank Shoulder Tap"
+ },
+ "purpose": {
+  "zh": "膝盖悬空撑住、轮流抬手摸肩，练肚子和肩膀撑稳不晃",
+  "en": "Hovering your knees and tapping each shoulder trains your belly and shoulders to stay steady."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "膝盖悬空，一只手抬起去摸另一边肩膀",
+    "en": "Knees hovering, lift one hand to tap the opposite shoulder"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "膝盖离地一拳高，全程不落下。",
+    "en": "Knees stay a fist off the floor the whole time."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "左右各摸一次算 1 次，手放回原来的位置。",
+    "en": "One tap each side counts as 1; put each hand back where it was."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "抬手时屁股往一边晃",
+   "en": "Hips swaying to one side as the hand lifts."
+  },
+  {
+   "zh": "屁股翘得比肩膀高",
+   "en": "Hips piking higher than your shoulders."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "撑不住就让膝盖落地，跪着摸肩",
+   "en": "If you can't hold it, put your knees down and tap from kneeling."
+  }
+ ],
+ "tags": {
+  "category": "stability",
+  "activeMuscles": [
+   "abs",
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "quadriceps",
+   "serratus",
+   "obliques"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "quadruped",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "抬手摸肩",
+   "en": "Tap"
+  },
+  "peak": {
+   "zh": "摸住",
+   "en": "Touch"
+  },
+  "end": {
+   "zh": "手放回",
+   "en": "Hand down"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.6
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：h-bear-plank-r4 膝盖悬空 + rotator-cuff-A 触肩（b10 spec），右手先摸左肩",
+    "rep_alternate 一侧 1.2+0.6+1.2=3.0 s，左右算 1 次 6.0 s；每侧 3×8，休息 45 s",
+    "qua 审稿 1049：tags.activeMuscles 的 core 统一改 abs",
+    "ai-tags 已建（catalog/ai-tags/actions/h-bear-shoulder-tap.json），difficulty 2 与 tags.difficulty 同步"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "膝盖一直悬着，离地一点点",
+    "en": "Knees hover just off the floor",
+    "from": [
+     "cue2"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "背像桌面一样平，屁股别晃",
+    "en": "Back flat like a table, hips still",
+    "from": [
+     "commonErrors[0]",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "alternate",
+   "note": "左右轮流，一左一右算 1 次"
+  }
+ }
+}

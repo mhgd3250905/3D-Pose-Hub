@@ -1,0 +1,183 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-towel-slider-pike",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-towel-slider-pike.js",
+  "catalog/production/fitness-b5/README.md"
+ ],
+ "name": {
+  "zh": "毛巾滑行直腿折体",
+  "en": "Towel Slider Pike"
+ },
+ "purpose": {
+  "zh": "脚踩毛巾从平板滑成倒 V，练肚子和肩膀的力量",
+  "en": "Sliding from a plank into a pike on a towel builds strength in your belly and shoulders."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "腿伸直，屁股往上提，把脚拉到手这边",
+    "en": "Legs straight, lift your hips and pull your feet toward your hands"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "脚尖踩在叠好的毛巾上，地面要光滑。",
+    "en": "Balls of your feet on a folded towel, on a smooth floor."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "手不挪，肩膀一直在手腕正上方。",
+    "en": "Hands stay put; shoulders stay over your wrists."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "膝盖弯了，变成收膝",
+   "en": "Bending your knees so it turns into a tuck."
+  },
+  {
+   "zh": "脚滑出去时腰塌下去",
+   "en": "Lower back sagging as your feet slide out."
+  },
+  {
+   "zh": "肩膀往后跑到手后面",
+   "en": "Shoulders drifting behind your hands."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "提不起来就先弯膝做收膝滑行",
+   "en": "If you can't pike yet, start with bent-knee tucks on the towel."
+  },
+  {
+   "zh": "地毯上滑不动就换木地板或瓷砖",
+   "en": "If it won't slide on carpet, use a wood or tile floor."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "abs",
+   "hip-flexors"
+  ],
+  "synergistMuscles": [
+   "deltoids",
+   "serratus"
+  ],
+  "equipment": [
+   "towel"
+  ],
+  "position": "plank",
+  "difficulty": 3
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "提臀滑进",
+   "en": "Pike in"
+  },
+  "peak": {
+   "zh": "倒 V",
+   "en": "Pike"
+  },
+  "end": {
+   "zh": "滑回平板",
+   "en": "Slide out"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：b5 spec 平板→滑成倒 V 停 1 s→滑回；rep_hold 1.5+1.0+1.5=4.0 s；3×8，休息 60 s",
+    "ai-tags 已建（catalog/ai-tags/actions/h-towel-slider-pike.json），difficulty 3 与 tags.difficulty 同步"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "腿一直伸直，别弯膝盖",
+    "en": "Keep both legs long and straight",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "手别挪，肩膀在手腕上方",
+    "en": "Hands stay put, shoulders over wrists",
+    "from": [
+     "cue3",
+     "commonErrors[2]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

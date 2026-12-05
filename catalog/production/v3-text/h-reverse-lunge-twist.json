@@ -1,0 +1,189 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-reverse-lunge-twist",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-reverse-lunge-twist.js",
+  "drill-anim/specs/h-reverse-lunge.js",
+  "catalog/production/fitness-b8/README.md"
+ ],
+ "name": {
+  "zh": "后撤弓步转体",
+  "en": "Reverse Lunge with Twist"
+ },
+ "purpose": {
+  "zh": "后撤弓步蹲低时上身转向前腿，练腿和屁股，也让上背转开",
+  "en": "Turning your chest over the front leg at the bottom of a reverse lunge works your legs and butt and opens your upper back."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "后撤一步蹲低，上身转向前腿那一边",
+    "en": "Step back into a low lunge and turn your chest toward the front leg"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "转的时候只转胸口，胯一直朝正前方。",
+    "en": "Only your chest turns; your hips keep facing forward."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "前腿小腿竖直，后膝悬在地面上方；两条腿各做一次算 1 次。",
+    "en": "Front shin vertical, back knee just above the floor; one rep on each leg counts as 1."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "转身时前膝往里倒",
+   "en": "Front knee caving in as you turn."
+  },
+  {
+   "zh": "胯跟着一起转，身子歪了",
+   "en": "Hips twisting along so you lose balance."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "站不稳就先不转身，只做后撤弓步",
+   "en": "If you wobble, skip the twist and just do the reverse lunge."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "obliques",
+   "hamstrings"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 6,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "后撤蹲低",
+   "en": "Step back"
+  },
+  "peak": {
+   "zh": "转向前腿",
+   "en": "Turn"
+  },
+  "end": {
+   "zh": "收脚站直",
+   "en": "Step in"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：h-reverse-lunge 加底部转体（b8 spec），右脚先后撤（向左转）再换左脚",
+    "rep_alternate 一侧 1.5+1.0+1.5=4.0 s，左右算 1 次 8.0 s；每侧 3×6，休息 60 s",
+    "ai-tags 已建（catalog/ai-tags/actions/h-reverse-lunge-twist.json），difficulty 2 与 tags.difficulty 同步"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 8.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "只转胸口，胯一直朝前",
+    "en": "Only your chest turns, hips face forward",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "前膝对着脚尖，别往里倒",
+    "en": "Front knee over your toes, not caving in",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "alternate",
+   "note": "左右轮流，一左一右算 1 次"
+  }
+ }
+}

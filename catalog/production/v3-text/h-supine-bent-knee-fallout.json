@@ -1,0 +1,205 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-supine-bent-knee-fallout",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-supine-bent-knee-fallout.js",
+  "catalog/production/fitness-b16/README.md"
+ ],
+ "name": {
+  "zh": "仰卧屈膝单腿外倒",
+  "en": "Supine Bent-Knee Fallout"
+ },
+ "purpose": {
+  "zh": "躺着让一侧膝盖往外倒，开胯，同时练肚子让屁股别跟着转",
+  "en": "Lying down, let one knee fall out to open the hip while your belly keeps your pelvis still."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "一侧膝盖往外倒，另一边胯骨别离地",
+    "en": "Let one knee fall open, other hip stays down"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "仰躺屈膝，两脚踩垫，双手放在身体两侧。",
+    "en": "Lie on your back, knees bent, feet on the mat, hands by your sides."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "两边胯骨像车灯一样一直照着天花板。",
+    "en": "Both hip bones shine up at the ceiling like headlights the whole time."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "两边膝盖各倒一次，算 1 次。",
+    "en": "Each knee falls out once; that counts as one rep."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "膝盖往外倒时另一边屁股跟着抬起来",
+   "en": "The other side of your butt lifting as the knee falls out."
+  },
+  {
+   "zh": "腰拱离垫子",
+   "en": "Arching your lower back off the mat."
+  },
+  {
+   "zh": "膝盖甩下去，倒得太快",
+   "en": "Dropping the knee out fast instead of lowering it."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "大腿内侧扯得疼就倒小一点",
+   "en": "If the inner thigh pulls painfully, open less."
+  },
+  {
+   "zh": "躺平腰不舒服，就在膝盖下多屈一点",
+   "en": "If your lower back feels uncomfortable lying flat, bend the knees more."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "hip-rotators",
+   "abs"
+  ],
+  "synergistMuscles": [
+   "adductors",
+   "obliques"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 8,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "膝盖外倒",
+   "en": "Knee out"
+  },
+  "peak": {
+   "zh": "停住",
+   "en": "Hold"
+  },
+  "end": {
+   "zh": "收回",
+   "en": "Knee in"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 0.8
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   },
+   {
+    "id": "rest",
+    "seconds": 0.2
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：仰卧底座 h-supine-cross-knee-press，膝绕髋–踝连线外转 50°，骨盆不转（b16 spec）",
+    "README 名「仰卧屈膝单腿外倒（开胯）」去括号；左右轮流 → rep_alternate，一侧 1.5+0.8+1.5+0.2=4.0 s；每侧 2×8，休息 30 s",
+    "qua 审稿 1049：cue4 计数说明不写死左右（STYLE §4），改「两边膝盖各倒一次，算 1 次。」"
+   ],
+   "flags": [
+    "tags.activeMuscles 用 hip-rotators（开胯）+ abs（不让骨盆转）；也可视为纯活动类，开哥定"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 8.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "两边胯骨像车灯一样照着天花板",
+    "en": "Hip bones shine at the ceiling like headlights",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "腰贴着垫子，膝盖别往下甩",
+    "en": "Lower back on the mat, don't drop the knee",
+    "from": [
+     "commonErrors[1]",
+     "commonErrors[2]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

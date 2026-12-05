@@ -1,0 +1,180 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-jefferson-curl",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-jefferson-curl.js",
+  "catalog/production/fitness-b3/README.md"
+ ],
+ "name": {
+  "zh": "杰斐逊卷体",
+  "en": "Jefferson Curl"
+ },
+ "purpose": {
+  "zh": "站在矮台上拿轻哑铃一节一节卷下去，拉开整条后背和大腿后侧",
+  "en": "Rolling down one segment at a time with light dumbbells stretches your whole back and the backs of your legs."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "从头开始一节一节往下卷，膝盖一直伸直",
+    "en": "Roll down from your head one segment at a time, knees straight"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "站在矮台边上，哑铃垂到脚尖前面、比台面低。",
+    "en": "Stand on the edge of a low step; the dumbbells sink past your toes, below the step."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "起身反着来：屁股先回正，上背和头最后叠上去。",
+    "en": "Roll up in reverse: hips first, then your upper back, head stacks last."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "膝盖弯了，变成蹲着往下够",
+   "en": "Bending your knees so it turns into a squat-reach."
+  },
+  {
+   "zh": "一开始就从胯往下折，背是平的",
+   "en": "Folding from the hips first with a flat back."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "第一次用很轻的哑铃，甚至空手",
+   "en": "Start very light, or with no weight at all."
+  },
+  {
+   "zh": "后背发紧不舒服就只卷到膝盖高度",
+   "en": "If your back feels uncomfortable, only roll down to knee height."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "hamstrings",
+   "erectors"
+  ],
+  "synergistMuscles": [
+   "glutes"
+  ],
+  "equipment": [
+   "dumbbell",
+   "stairs"
+  ],
+  "position": "standing",
+  "difficulty": 3
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 6,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "一节节卷",
+   "en": "Roll down"
+  },
+  "peak": {
+   "zh": "垂着不动",
+   "en": "Hang"
+  },
+  "end": {
+   "zh": "一节节起",
+   "en": "Roll up"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.5
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 2.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：b3 spec 低台 + 双手轻哑铃，上背先卷、髋后折；动画 4-1-4 为演示，真实 rep_hold 2.5+1.0+2.5=6.0 s；2×6，休息 60 s",
+    "ai-tags 已建（catalog/ai-tags/actions/h-jefferson-curl.json），difficulty 3 与 tags.difficulty 同步"
+   ],
+   "flags": [
+    "负重卷背动作，是否进大众推荐、默认用多重的哑铃请开哥定（文案写「很轻甚至空手」，difficulty 3）"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "膝盖一直伸直，别变成蹲",
+    "en": "Knees stay straight, no squatting",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "上背先卷，胯最后才折",
+    "en": "Upper back curls first, hips fold last",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

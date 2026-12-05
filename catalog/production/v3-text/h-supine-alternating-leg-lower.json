@@ -1,0 +1,198 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-supine-alternating-leg-lower",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-supine-alternating-leg-lower.js",
+  "catalog/production/fitness-b11-anti/README.md"
+ ],
+ "name": {
+  "zh": "仰卧交替直腿下放",
+  "en": "Supine Alternating Leg Lower"
+ },
+ "purpose": {
+  "zh": "躺着两腿竖起，轮流放一条腿下去，练肚子把腰按在垫子上",
+  "en": "With both legs up, lower one at a time, training your belly to keep your lower back pressed to the mat."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "腰贴住垫子，一条直腿往下放，另一条竖着不动",
+    "en": "Lower back on the mat; lower one straight leg while the other stays up"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "两手手心朝下放在屁股旁边，按住垫子帮忙。",
+    "en": "Palms down beside your hips, pressing the mat to help."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "腿放到离地一拳左右，腰一离垫就别再往下了。",
+    "en": "Lower to about a fist above the floor, and stop sooner if your back starts to lift."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "左右腿各放一次，算 1 次。",
+    "en": "Lowering each leg once counts as one rep."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "腿往下走时腰拱起来离开垫子",
+   "en": "Lower back arching off the mat as the leg goes down."
+  },
+  {
+   "zh": "膝盖弯了，或者上面那条腿跟着往下掉",
+   "en": "Bending the knees, or letting the top leg drift down too."
+  },
+  {
+   "zh": "腿直接掉下去，脚跟砸地",
+   "en": "Letting the leg drop so the heel hits the floor."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "腰贴不住垫子，就少放一点，或者膝盖弯着做",
+   "en": "If your back won't stay down, lower less or bend your knees."
+  },
+  {
+   "zh": "腰后面发酸就先停",
+   "en": "If your lower back aches, stop for now."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "abs",
+   "hip-flexors"
+  ],
+  "synergistMuscles": [
+   "quadriceps"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "放一条腿",
+   "en": "Lower one leg"
+  },
+  "peak": {
+   "zh": "离地一拳",
+   "en": "Fist above floor"
+  },
+  "end": {
+   "zh": "抬回竖直",
+   "en": "Leg up"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   },
+   {
+    "id": "rest",
+    "seconds": 0.3
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1：按 STYLE r3/§9 重写 b11-anti 草稿（原稿 unilateral false、rep_updown 4.25+4.25 照动画）",
+    "左右轮流 → unilateral、rep_alternate，一侧 2.0+1.5+0.3=3.8 s，一左一右算 1 次（repSeconds 7.6）；每侧 3×8，休息 45 s；动画先放右腿 → startingSide right",
+    "qua 审稿 1049：tags.activeMuscles 的 core 统一改 abs"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 7.6,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "腰一直贴着垫子，别拱起来",
+    "en": "Lower back stays pressed to the mat",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "两条腿都伸直，上面那条别跟着掉",
+    "en": "Both legs straight, the top leg stays up",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

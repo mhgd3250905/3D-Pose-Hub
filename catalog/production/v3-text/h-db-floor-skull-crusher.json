@@ -1,0 +1,178 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-floor-skull-crusher",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-floor-skull-crusher.js",
+  "catalog/production/fitness-b10-anti/README.md"
+ ],
+ "name": {
+  "zh": "仰卧哑铃臂屈伸",
+  "en": "Dumbbell Floor Skull Crusher"
+ },
+ "purpose": {
+  "zh": "躺在地上弯伸手肘，专练大臂后面",
+  "en": "Bend and straighten your elbows lying on the floor to work the backs of your arms."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "大臂竖着别动，只弯手肘把哑铃放到额头两边",
+    "en": "Upper arms stay upright, only the elbows bend to lower beside your forehead"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "屈膝躺好，两手掌心相对握铃，胳膊先伸直举在肩膀正上方。",
+    "en": "Lie with knees bent, palms facing each other, arms straight above your shoulders."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "哑铃落到额头两边、离头一拳远，再用大臂后面把它推直。",
+    "en": "Lower the dumbbells to either side of your forehead, a fist away, then straighten using the backs of your arms."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "大臂跟着往头顶或往腿那边晃",
+   "en": "Upper arms swinging toward your head or your legs."
+  },
+  {
+   "zh": "手肘往两边张开",
+   "en": "Elbows flaring out to the sides."
+  },
+  {
+   "zh": "哑铃放得太快，差点碰到头",
+   "en": "Dropping the dumbbells so fast they nearly hit your head."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "手肘疼就换轻哑铃，只弯到不疼的深度",
+   "en": "If your elbows hurt, go lighter and only bend as far as stays pain-free."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "triceps"
+  ],
+  "synergistMuscles": [
+   "deltoids",
+   "forearms"
+  ],
+  "equipment": [
+   "dumbbell",
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "弯手肘",
+   "en": "Bend elbows"
+  },
+  "peak": {
+   "zh": "到额头边",
+   "en": "Beside forehead"
+  },
+  "end": {
+   "zh": "推直",
+   "en": "Straighten"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   },
+   {
+    "id": "rest",
+    "seconds": 0.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1：按 STYLE r3/§9 重写 b10-anti 草稿（原稿书面腔、节奏 2.5+3.5 照动画）",
+    "真实节奏：放 2.0 + 推直 1.5 + 顶部歇 0.5 = 4.0 s，rep_updown；3×10，休息 60 s"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "大臂竖着，别往头顶晃",
+    "en": "Upper arms upright, no swinging",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "手肘朝天花板，别往两边张",
+    "en": "Elbows to the ceiling, not out wide",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

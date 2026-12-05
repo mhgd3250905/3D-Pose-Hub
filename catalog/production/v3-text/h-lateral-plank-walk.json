@@ -1,0 +1,174 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-lateral-plank-walk",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-lateral-plank-walk.js",
+  "catalog/production/fitness-b5/README.md"
+ ],
+ "name": {
+  "zh": "直臂平板横向行走",
+  "en": "Lateral Plank Walk"
+ },
+ "purpose": {
+  "zh": "撑着平板横着走，练肩膀和肚子撑稳身体的力量",
+  "en": "Walking sideways in a plank builds shoulder and belly strength to hold your body steady."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "同一侧的手和脚一起往旁边迈",
+    "en": "Step the hand and foot on one side out together"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "另一边手脚跟上同样距离，手脚都走一步算 1 次。",
+    "en": "The other hand and foot follow the same distance; one full step counts as 1."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "往一边走 5 步，再往回走 5 步。",
+    "en": "Walk 5 steps one way, then 5 steps back."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "屁股左右晃或往上撅",
+   "en": "Hips swaying or piking up."
+  },
+  {
+   "zh": "手肘弯了",
+   "en": "Bending your elbows."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "手腕撑不住就改成跪姿平板横着走",
+   "en": "If your wrists tire, walk sideways from a kneeling plank."
+  }
+ ],
+ "tags": {
+  "category": "stability",
+  "activeMuscles": [
+   "deltoids",
+   "abs"
+  ],
+  "synergistMuscles": [
+   "triceps",
+   "serratus",
+   "glutes"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "plank",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "手脚迈出",
+   "en": "Step out"
+  },
+  "peak": {
+   "zh": "另一边跟上",
+   "en": "Follow"
+  },
+  "end": {
+   "zh": "平板撑稳",
+   "en": "Plank set"
+  }
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "back",
+    "seconds": 1.3
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：b5 spec 右手右脚先出、左手左脚跟上为一步，右 3 步再左 3 步；真实按每组 10 步（往一边 5、回 5）",
+    "rep_cycle 1.2+1.3=2.5 s 一步；3×10，休息 45 s",
+    "qua 审稿 1049：tags.activeMuscles 的 core 统一改 abs",
+    "ai-tags 已建（catalog/ai-tags/actions/h-lateral-plank-walk.json），difficulty 2 与 tags.difficulty 同步"
+   ],
+   "flags": [
+    "计数单位是「一步」（手脚都跟上算 1 次），动画一边只走 3 步"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 2.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "屁股别左右晃",
+    "en": "Hips stay level",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "手肘一直伸直",
+    "en": "Elbows stay straight",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

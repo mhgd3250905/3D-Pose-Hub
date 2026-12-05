@@ -1,0 +1,176 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-rolling-like-a-ball",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-rolling-like-a-ball.js",
+  "catalog/production/fitness-b7/README.md"
+ ],
+ "name": {
+  "zh": "团身滚背",
+  "en": "Rolling Like a Ball"
+ },
+ "purpose": {
+  "zh": "抱腿团成球前后滚，练肚子控着身体，也把后背滚松",
+  "en": "Rolling back and forth in a tight ball trains your belly to steer and loosens your back."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "抱住小腿团成球，往后滚到肩胛骨",
+    "en": "Hug your shins into a ball and roll back to your shoulder blades"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "滚到坐着时脚不落地，在屁股后面一点找平衡。",
+    "en": "Roll up to sitting with your feet off the floor, balancing just behind your sit bones."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "头一直朝膝盖低着，后脑别碰垫子。",
+    "en": "Keep your head tucked toward your knees; the back of your head never touches."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "往后滚太远，压到脖子",
+   "en": "Rolling too far onto your neck."
+  },
+  {
+   "zh": "球散了，靠甩腿才滚起来",
+   "en": "Opening the ball and swinging your legs to get up."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "后背硌着地疼就加厚垫子",
+   "en": "If your spine digs into the floor, use a thicker mat."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "abs"
+  ],
+  "synergistMuscles": [
+   "hip-flexors"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "seated",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 8,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "往后滚",
+   "en": "Roll back"
+  },
+  "peak": {
+   "zh": "肩胛着地",
+   "en": "Shoulder blades"
+  },
+  "end": {
+   "zh": "滚到坐稳",
+   "en": "Roll up"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 0.3
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   },
+   {
+    "id": "rest",
+    "seconds": 1.0
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：b7 spec 团身后滚到肩胛→前滚到坐骨平衡；rep_updown 1.0+0.3+1.0+1.0=3.3 s；2×8，休息 30 s",
+    "ai-tags 已建（catalog/ai-tags/actions/h-rolling-like-a-ball.json），difficulty 2 与 tags.difficulty 同步"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.3,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "只滚到肩胛骨那儿",
+    "en": "Stop at your shoulder blades",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "腿贴紧身子别甩",
+    "en": "Knees tight, no swinging",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

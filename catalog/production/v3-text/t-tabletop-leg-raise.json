@@ -1,0 +1,195 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "t-tabletop-leg-raise",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/t-tabletop-leg-raise.js",
+  "drill-anim/specs/h-tabletop-r4.js",
+  "catalog/production/fitness-b1/README.md"
+ ],
+ "name": {
+  "zh": "桌面后撑单腿上举",
+  "en": "Tabletop Leg Raise"
+ },
+ "purpose": {
+  "zh": "撑成桌面再轮流举腿，练屁股、手臂后面和腿抬起的力量",
+  "en": "Holding a reverse tabletop while raising each leg works your butt, the backs of your arms and your leg lift."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "屁股顶在桌面高度，一条腿伸直往上举",
+    "en": "Keep your hips table-high and raise one straight leg"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "先把膝盖收到胯上方，再蹬直指向天花板，左右各一次算 1 次。",
+    "en": "Draw the knee over your hip, then straighten the leg to the ceiling; one each side counts as 1."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "手放在屁股后面，手指朝脚，手臂伸直。",
+    "en": "Hands behind your hips, fingers toward your feet, arms straight."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "抬腿时屁股往下掉",
+   "en": "Hips dropping as the leg goes up."
+  },
+  {
+   "zh": "身子往抬腿那边歪",
+   "en": "Tipping toward the lifting leg."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "手腕撑着疼就把手指稍微朝外转",
+   "en": "If your wrists hurt, turn your fingers slightly outward."
+  },
+  {
+   "zh": "腿伸不直就弯着膝盖往上举",
+   "en": "If you can't straighten the leg, raise it with the knee bent."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "glutes",
+   "hip-flexors"
+  ],
+  "synergistMuscles": [
+   "hamstrings",
+   "triceps",
+   "core"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "seated",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 6,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "收膝蹬直",
+   "en": "Kick up"
+  },
+  "peak": {
+   "zh": "腿指天",
+   "en": "Leg high"
+  },
+  "end": {
+   "zh": "脚放回",
+   "en": "Foot down"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 0.8
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：h-tabletop-r4 后撑桌面，右腿先、左腿后各举一次（b1 spec）",
+    "rep_alternate，一侧 1.5+0.8+1.5=3.8 s，左右算 1 次 7.6 s；每侧 3×6，休息 45 s",
+    "ai-tags 已建（catalog/ai-tags/actions/t-tabletop-leg-raise.json），difficulty 2 与 tags.difficulty 同步"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 7.6,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "抬腿时屁股一直顶着，别往下掉",
+    "en": "Hips stay up while the leg rises",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "撑地那只脚踩稳，两边胯一样高",
+    "en": "Planted foot firm, both hips level",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "alternate",
+   "note": "左右轮流，一左一右算 1 次"
+  }
+ }
+}

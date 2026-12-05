@@ -1,0 +1,188 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-horse-stance-arm-opener",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-horse-stance-arm-opener.js",
+  "catalog/production/fitness-b13/README.md"
+ ],
+ "name": {
+  "zh": "马步双臂开合",
+  "en": "Horse Stance Arm Opener"
+ },
+ "purpose": {
+  "zh": "蹲住马步，双臂从前面打开成一字，练腿的耐力，也让胸口和上背活动开",
+  "en": "Hold a horse stance and open your arms from front to a T, building leg endurance and opening your chest and upper back."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "蹲住马步，双臂从前面往两边打开成一字",
+    "en": "Hold the horse stance, open straight arms out to a T"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "两脚比肩宽一倍，脚尖朝外，膝盖对着脚尖。",
+    "en": "Feet about twice shoulder width, toes out, knees over your toes."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "打开时肩胛骨往中间夹，手掌转向前。",
+    "en": "As you open, squeeze your shoulder blades together and turn your palms forward."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "开手时腿跟着站起来",
+   "en": "Standing up out of the squat as the arms open."
+  },
+  {
+   "zh": "耸肩，肩膀贴到耳朵",
+   "en": "Shrugging the shoulders toward the ears."
+  },
+  {
+   "zh": "胳膊打开时腰往前挺",
+   "en": "Arching the lower back forward as the arms open."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "膝盖前面发酸发疼，就站高一点，马步不用蹲那么低",
+   "en": "If the front of your knees aches, stand taller; the horse stance doesn't need to be that low."
+  },
+  {
+   "zh": "肩膀前面夹着疼，就打开得小一点",
+   "en": "If the front of the shoulder pinches, open the arms less."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps",
+   "upper-back"
+  ],
+  "synergistMuscles": [
+   "glutes",
+   "adductors",
+   "deltoids"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "打开",
+   "en": "Open"
+  },
+  "peak": {
+   "zh": "夹背",
+   "en": "Squeeze back"
+  },
+  "end": {
+   "zh": "合到前面",
+   "en": "Arms forward"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 0.8
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   },
+   {
+    "id": "rest",
+    "seconds": 0.2
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：马步底座 + 双臂前平举↔一字，掌心转前（b13 spec）",
+    "顶点停 0.8 s → rep_hold，1.0+0.8+1.0+0.2=3.0 s；3×10，休息 45 s；整组蹲着",
+    "qua 审稿 1049：撞句去重：cautions[0] 改「膝盖前面发酸发疼，就站高一点，马步不用蹲那么低」；voiceGuide 第 2 句改「肩胛骨往中间夹」(from cue3；qua 原句「…，脖子放松」超出一下 3 s 的长度，去掉后半句)"
+   ],
+   "flags": [
+    "与 h-sumo-squat-calf-raise 第 1 句讲解同为「蹲着别起身」的近似句，两动作场景一致保留"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "蹲着别起身",
+    "en": "Stay low in the stance",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "肩胛骨往中间夹",
+    "en": "Squeeze your shoulder blades",
+    "from": [
+     "cue3"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

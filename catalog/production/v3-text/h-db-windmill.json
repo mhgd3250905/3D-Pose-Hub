@@ -1,0 +1,195 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-windmill",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-windmill.js",
+  "catalog/production/fitness-b3/README.md"
+ ],
+ "name": {
+  "zh": "哑铃风车",
+  "en": "Dumbbell Windmill"
+ },
+ "purpose": {
+  "zh": "一手举铃、上身侧着往下折，练腰侧和肩膀的力量，也拉开胯",
+  "en": "With a dumbbell overhead you fold sideways, building strength in your sides and shoulder while opening the hips."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "眼睛盯着哑铃，屁股往外推，上身侧着往下",
+    "en": "Eyes on the dumbbell, push your hip out and fold sideways"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "举铃的手臂一直伸直、竖着朝天。",
+    "en": "The dumbbell arm stays straight and points at the ceiling."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "空手沿前腿内侧往下滑，举铃那侧的腿伸直。",
+    "en": "Your free hand slides down the inside of the front leg; the leg on the dumbbell side stays straight."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "举铃的手臂往前或往后倒",
+   "en": "The dumbbell arm drifting forward or back."
+  },
+  {
+   "zh": "往前弯腰，不是侧着往下折",
+   "en": "Bending forward instead of folding to the side."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "肩膀举着发晃就先空手或拿水瓶练",
+   "en": "If your shoulder feels shaky overhead, practice empty-handed or with a water bottle."
+  },
+  {
+   "zh": "大腿后侧太紧就只滑到膝盖高度",
+   "en": "If the backs of your legs are tight, only slide down to knee height."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "obliques",
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "hamstrings",
+   "glutes",
+   "core"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 3
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 6,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "屁股往外推",
+   "en": "Hip out"
+  },
+  "peak": {
+   "zh": "看着哑铃",
+   "en": "Eyes up"
+  },
+  "end": {
+   "zh": "站直",
+   "en": "Stand tall"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：b3 spec 右手举铃（App 镜像左）；底部停 1 s → rep_hold 2.0+1.0+1.5=4.5 s；每侧 3×6，休息 60 s",
+    "ai-tags 已建（catalog/ai-tags/actions/h-db-windmill.json），difficulty 3 与 tags.difficulty 同步"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "举铃的手臂一直竖着朝天",
+    "en": "Dumbbell arm points straight up",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "侧着往下折，别往前弯腰",
+    "en": "Fold to the side, not forward",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边"
+  }
+ }
+}
