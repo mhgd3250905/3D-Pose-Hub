@@ -1,6 +1,6 @@
 # audit-r1 · Hark A 组审核记录（111 条：abs-A … h-db-kickback）
 
-分支 `hark/audit-r1-a`，基于 `origin/release/fitness-meta-r1 @c035e7b5`。逐条核对介绍、打标、训练量、节奏、语音时长（中文 4.5 字/秒、英文 2.8 词/秒估算；沙盒 `ph-meta-voice/out/packages/` 有清单的 15 条按实测 durationSeconds）。
+分支 `hark/audit-r1-a`，基于 `origin/release/fitness-meta-r1 @c035e7b5`。逐条核对介绍、打标、训练量、节奏、语音时长（中文 4.5 字/秒、英文 2.8 词/秒估算；沙盒 `ph-meta-voice/out/packages/` 有清单的 17 条按实测 durationSeconds）。
 结论：105 条 r3 已审条目整体合格，没有医疗词、没有「开髋」，所有引导句都放得进各自时间窗（最长 4.7 s，落在 8 s 窗口里），计数与 repSeconds 一致。问题集中在 6 条 `draft-ai` 旧稿和少数重复句。
 
 ## 口径问题
