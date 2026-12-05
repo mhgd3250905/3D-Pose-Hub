@@ -11,3 +11,8 @@
 - 新 spec `h-short-side-plank-hl1.js`（基于 r2-v44 渲染用的 lfx1，原文件不动），配方 `recipes/h-short-side-plank.json`。
 - lfx1 只亮左侧腹斜肌；这个姿势左侧是贴地的一侧（左小臂、左膝撑地），正面机位下亮的是腰下沿，几乎看不到（audit-r1 flag）。改为腹斜肌 + 腹直肌、两侧都亮，与文本 activeMuscles（obliques、abs）一致。姿势、支撑、8 秒保持、机位不变。
 - 沙盒核对：drill-anim 旧 toon 页同一帧（f120）新旧对比，新版侧腰和腹部高亮清楚可见；V5 预览（check.mjs）姿势正常（左肘 82°、左小臂贴地 0.1 mm），但 V5 预览和 r2-v44 成片本身都不画肌肉高亮，最终效果以渲染机为准。
+
+## h-pistol-box-squat spec（第 3 项）
+- 依据：fitness-meta-r1 文本审核记录（v3-text review r3「不照动画 5 s 里椅面停 1 s；轻点 <0.8 s 用 rep_updown」「hip-abductors 由主动肌移到协同」）。
+- 新 spec `h-pistol-box-squat-r3.js`（r2 不动），配方 `recipes/h-pistol-box-squat.json`：一下 5 s（下 3 / 坐停 1 / 起 1）→ 4.5 s（下 2.5 / 轻点 0.5 / 起 1.5），与文本「轻点椅面就起、别坐实」和 voiceGuide repSeconds 4.5 一致；每个深度的姿势不变。高亮去掉髋外展肌，留股四头 + 臀大肌（右侧）。机位 at、stillAt 移到新最低点 2.75 s。
+- v3-text sources、ai-tags source.spec 指向 r3（文字未改）。V5 预览 5 帧：最低点大腿离椅面 0.3 mm（轻点到位），自穿模最大 4.7 mm（shinR|thighL，与 r2 同姿势），无穿地。2 号机 12-04 交的 150 帧 r2 成片作废，需按 r3 重渲。
