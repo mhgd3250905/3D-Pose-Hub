@@ -1,0 +1,553 @@
+{
+ "format": "pose-hub-fitness-meta-r1@1",
+ "batch": "fitness-meta-r1",
+ "owner": "qua",
+ "batch_letter": "D",
+ "actions": [
+  {
+   "id": "h-chest-slide-isolation",
+   "definitionComplete": true,
+   "missingRequiredFields": [],
+   "dose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 30
+   },
+   "trainingKind": "rep_alternate",
+   "perSide": "alternate",
+   "repUnit": "left+right",
+   "oneSideRepSeconds": 2.5,
+   "repSeconds": 5.0,
+   "startingSide": "left",
+   "difficulty": 1,
+   "coverFrame": 51,
+   "coverSeconds": 1.7,
+   "coverReason": "spec stillAt：胸口滑到左侧最远处停留（1.35–1.85 s）",
+   "frames": 180,
+   "fps": 30,
+   "scenes": [
+    "home",
+    "office",
+    "gym",
+    "hotel",
+    "outdoor"
+   ],
+   "scenesSource": "ai-tags-canonical-scene-intersection (build_r2_v41 口径)",
+   "text": {
+    "path": "catalog/production/v3-text/h-chest-slide-isolation.json",
+    "sha256": "97e3f5e510a15b32766e3a8055ff82ee57564fa1df3bf06721f7c5ab41aab276"
+   },
+   "voice": {
+    "root": "/workspace/work/meta-r1-out",
+    "definitionSha256": "c60331fc4a8c5f3110791530b66688674e63d7feee92e0abc5d299e5ac280940",
+    "voiceManifestSha256": "c57841a6428ad7698982b6272bb27bebfe8816e0e099f5240b1be5b323fe3bd5",
+    "voiceGuideManifestSha256": "5af0edf63d076833a2382ca7e63157ae6a06b63c041d6160eecbdb53cc6c1e8d",
+    "baseClips": 10,
+    "guideClips": 4,
+    "clips": 14,
+    "status": [
+     "technical-passed",
+     "technical-passed"
+    ],
+    "auditFailed": [],
+    "scheduleEarly": 1,
+    "manualListening": "pending"
+   }
+  },
+  {
+   "id": "h-chair-lateral-leg-swing",
+   "definitionComplete": true,
+   "missingRequiredFields": [],
+   "dose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 10,
+    "restSeconds": 20
+   },
+   "trainingKind": "rep_cycle",
+   "perSide": "each-side-separately",
+   "repUnit": null,
+   "oneSideRepSeconds": 2.5,
+   "repSeconds": 2.5,
+   "startingSide": "right",
+   "difficulty": 1,
+   "coverFrame": 45,
+   "coverSeconds": 1.5,
+   "coverReason": "右腿往外甩到最高点（spec 1.5 s 外摆 38°）；stillAt 1.8 s 已在往回扫途中，未采用",
+   "frames": 180,
+   "fps": 30,
+   "scenes": [
+    "home",
+    "office",
+    "gym",
+    "hotel"
+   ],
+   "scenesSource": "ai-tags-canonical-scene-intersection (build_r2_v41 口径)",
+   "text": {
+    "path": "catalog/production/v3-text/h-chair-lateral-leg-swing.json",
+    "sha256": "d3c6f25fc9b19980de833ccaa98697275b9f3776460f6f34ffea9c779c0ee264"
+   },
+   "voice": {
+    "root": "/workspace/work/meta-r1-out",
+    "definitionSha256": "7ab4888cb97b6bec38822219bc4a6bd87cfd8dc1ded4994e51a46e85e35c33f9",
+    "voiceManifestSha256": "391e6aa0490ccaf7beae42652448cc3ab5380267c358eb3d1170d70d1f63e017",
+    "voiceGuideManifestSha256": "3ca5a04e6cd6ba871c3f7d27385a43fa9dd0fe9a841b435eba446a0de5fe0c5c",
+    "baseClips": 10,
+    "guideClips": 4,
+    "clips": 14,
+    "status": [
+     "technical-passed",
+     "technical-passed"
+    ],
+    "auditFailed": [],
+    "scheduleEarly": 1,
+    "manualListening": "pending"
+   }
+  },
+  {
+   "id": "h-half-kneeling-hip-rock",
+   "definitionComplete": true,
+   "missingRequiredFields": [],
+   "dose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 30
+   },
+   "trainingKind": "rep_hold",
+   "perSide": "each-side-separately",
+   "repUnit": null,
+   "oneSideRepSeconds": 3.4,
+   "repSeconds": 3.4,
+   "startingSide": "right",
+   "difficulty": 1,
+   "coverFrame": 72,
+   "coverSeconds": 2.4,
+   "coverReason": "spec stillAt：胯前送到最远、胯前拉开停留（2.0–3.25 s）",
+   "frames": 180,
+   "fps": 30,
+   "scenes": [
+    "home",
+    "gym",
+    "hotel"
+   ],
+   "scenesSource": "ai-tags-canonical-scene-intersection (build_r2_v41 口径)",
+   "text": {
+    "path": "catalog/production/v3-text/h-half-kneeling-hip-rock.json",
+    "sha256": "2e3c16e5307365a5a0e469146e62c5ee20b7ba85f995c58dd84e8130d08ae7c9"
+   },
+   "voice": {
+    "root": "/workspace/work/meta-r1-out",
+    "definitionSha256": "bed7d3f288e1b2c9d7b0817a4e474cdac5e750c15a3b440518be1719526411ca",
+    "voiceManifestSha256": "c2b7b7ca96be84c354b431624eb3218cac0f5156b5b02f37c7e45733dc32f501",
+    "voiceGuideManifestSha256": "26d9b32778ef8742cb40c93b73865efae382c6b57bde871a8b88f4ca984b0881",
+    "baseClips": 10,
+    "guideClips": 4,
+    "clips": 14,
+    "status": [
+     "technical-passed",
+     "technical-passed"
+    ],
+    "auditFailed": [],
+    "scheduleEarly": 0,
+    "manualListening": "pending"
+   }
+  },
+  {
+   "id": "h-supine-toe-reach-crunch",
+   "definitionComplete": true,
+   "missingRequiredFields": [],
+   "dose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 12,
+    "restSeconds": 45
+   },
+   "trainingKind": "rep_hold",
+   "perSide": null,
+   "repUnit": null,
+   "oneSideRepSeconds": 3.5,
+   "repSeconds": 3.5,
+   "startingSide": null,
+   "difficulty": 2,
+   "coverFrame": 75,
+   "coverSeconds": 2.5,
+   "coverReason": "spec stillAt：肩胛骨卷离垫子、手够脚尖顶点停留（1.95–3.05 s）",
+   "frames": 180,
+   "fps": 30,
+   "scenes": [
+    "home",
+    "gym",
+    "hotel"
+   ],
+   "scenesSource": "ai-tags-canonical-scene-intersection (build_r2_v41 口径)",
+   "text": {
+    "path": "catalog/production/v3-text/h-supine-toe-reach-crunch.json",
+    "sha256": "4e3d54d18faf9b116dc3742ed7ab41058273802aa92f5336bd535b053bde6beb"
+   },
+   "voice": {
+    "root": "/workspace/work/meta-r1-out",
+    "definitionSha256": "2c08c249505246e17118fc797ce3b58c6bc762f59b325d60b76f038331cf3f25",
+    "voiceManifestSha256": "3f4921802448e424b0a5b9838f024bb5be4c66e29716b16e98b83ad66af667ce",
+    "voiceGuideManifestSha256": "15f447ba7f48c9c5d12e7faa71d16a5ecc37eb1f6e2724347d1a30d4c6fdeb35",
+    "baseClips": 10,
+    "guideClips": 4,
+    "clips": 14,
+    "status": [
+     "technical-passed",
+     "technical-passed"
+    ],
+    "auditFailed": [],
+    "scheduleEarly": 0,
+    "manualListening": "pending"
+   }
+  },
+  {
+   "id": "h-plank-alternating-arm-reach",
+   "definitionComplete": true,
+   "missingRequiredFields": [],
+   "dose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 8,
+    "restSeconds": 45
+   },
+   "trainingKind": "rep_alternate",
+   "perSide": "alternate",
+   "repUnit": "left+right",
+   "oneSideRepSeconds": 3.0,
+   "repSeconds": 6.0,
+   "startingSide": "left",
+   "difficulty": 2,
+   "coverFrame": 45,
+   "coverSeconds": 1.5,
+   "coverReason": "spec stillAt：左手伸直到最远停留（1.15–1.9 s）",
+   "frames": 180,
+   "fps": 30,
+   "scenes": [
+    "home",
+    "gym",
+    "hotel"
+   ],
+   "scenesSource": "ai-tags-canonical-scene-intersection (build_r2_v41 口径)",
+   "text": {
+    "path": "catalog/production/v3-text/h-plank-alternating-arm-reach.json",
+    "sha256": "b5b2b0d9c0c56e13b8457f99440716b9d61146390eaab52ac879e97042e97c0b"
+   },
+   "voice": {
+    "root": "/workspace/work/meta-r1-out",
+    "definitionSha256": "8ba81c52c67078fb86256787bf8eae82231e9c9a823db0cca760e64672a56bc9",
+    "voiceManifestSha256": "a31de5af69235bda28a80eccbbcddce2c36ecaba4ea02ef6c6e4ce1e6da262bd",
+    "voiceGuideManifestSha256": "ebd10efe36d99b216d47a9401041a15ab3da41e9d1f95be056f09f10a945c6f7",
+    "baseClips": 10,
+    "guideClips": 4,
+    "clips": 14,
+    "status": [
+     "technical-passed",
+     "technical-passed"
+    ],
+    "auditFailed": [],
+    "scheduleEarly": 2,
+    "manualListening": "pending"
+   }
+  },
+  {
+   "id": "h-sumo-shoulder-twist",
+   "definitionComplete": true,
+   "missingRequiredFields": [],
+   "dose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 30
+   },
+   "trainingKind": "rep_alternate",
+   "perSide": "alternate",
+   "repUnit": "left+right",
+   "oneSideRepSeconds": 3.0,
+   "repSeconds": 6.0,
+   "startingSide": "left",
+   "difficulty": 2,
+   "coverFrame": 53,
+   "coverSeconds": 1.75,
+   "coverReason": "spec stillAt：马步中左肩压到底、上背转到位停留（1.5–2.2 s）",
+   "frames": 195,
+   "fps": 30,
+   "scenes": [
+    "home",
+    "gym",
+    "hotel",
+    "outdoor"
+   ],
+   "scenesSource": "ai-tags-canonical-scene-intersection (build_r2_v41 口径)",
+   "text": {
+    "path": "catalog/production/v3-text/h-sumo-shoulder-twist.json",
+    "sha256": "0a3faf3cfecdbbe3bf7ed79dda697da04f5e74a1b706b8b0cd5ef392532d9dfa"
+   },
+   "voice": {
+    "root": "/workspace/work/meta-r1-out",
+    "definitionSha256": "152b6af6324bd1830a0dabffecdde918a2a604da5674549d642ce8895511b56a",
+    "voiceManifestSha256": "141d91812c223124519bfaa97e52f259dcfa4b4757e2248581a36570ac1d1e99",
+    "voiceGuideManifestSha256": "2ca78b3d17efcf85660d41adcbaeaf00578041b0107c446f145fe98b62560151",
+    "baseClips": 10,
+    "guideClips": 4,
+    "clips": 14,
+    "status": [
+     "technical-passed",
+     "technical-passed"
+    ],
+    "auditFailed": [],
+    "scheduleEarly": 2,
+    "manualListening": "pending"
+   }
+  },
+  {
+   "id": "h-bear-bird-dog",
+   "definitionComplete": true,
+   "missingRequiredFields": [],
+   "dose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 6,
+    "restSeconds": 45
+   },
+   "trainingKind": "rep_alternate",
+   "perSide": "alternate",
+   "repUnit": "left+right",
+   "oneSideRepSeconds": 3.4,
+   "repSeconds": 6.8,
+   "startingSide": "left",
+   "difficulty": 3,
+   "coverFrame": 45,
+   "coverSeconds": 1.5,
+   "coverReason": "spec stillAt：左手右腿伸直、膝盖悬空停留（1.15–1.9 s）",
+   "frames": 180,
+   "fps": 30,
+   "scenes": [
+    "home",
+    "gym",
+    "hotel"
+   ],
+   "scenesSource": "ai-tags-canonical-scene-intersection (build_r2_v41 口径)",
+   "text": {
+    "path": "catalog/production/v3-text/h-bear-bird-dog.json",
+    "sha256": "57cca0b4798f0254691b319458e8048b578b10163b1bf171bd735ce77c5083cf"
+   },
+   "voice": {
+    "root": "/workspace/work/meta-r1-out",
+    "definitionSha256": "419a18198b52070169aeeab4d3a718c88e058fd3a329022cc82b4abd1c51c7a4",
+    "voiceManifestSha256": "e9b4d57076d10b09c8bd531df399c996a779e65567def873fa0ddc5cd789a0a0",
+    "voiceGuideManifestSha256": "7304760b32d72a175dbe282f60c3c1ef3e69f8fb3383313b26ffda02449f999a",
+    "baseClips": 10,
+    "guideClips": 4,
+    "clips": 14,
+    "status": [
+     "technical-passed",
+     "technical-passed"
+    ],
+    "auditFailed": [],
+    "scheduleEarly": 2,
+    "manualListening": "pending"
+   }
+  },
+  {
+   "id": "h-skater-squat",
+   "definitionComplete": true,
+   "missingRequiredFields": [],
+   "dose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 6,
+    "restSeconds": 60
+   },
+   "trainingKind": "rep_updown",
+   "perSide": "each-side-separately",
+   "repUnit": null,
+   "oneSideRepSeconds": 4.2,
+   "repSeconds": 4.2,
+   "startingSide": "left",
+   "difficulty": 3,
+   "coverFrame": 75,
+   "coverSeconds": 2.5,
+   "coverReason": "spec stillAt：单腿蹲到最低停留（2.15–2.95 s）",
+   "frames": 180,
+   "fps": 30,
+   "scenes": [
+    "home",
+    "gym",
+    "hotel",
+    "outdoor"
+   ],
+   "scenesSource": "ai-tags-canonical-scene-intersection (build_r2_v41 口径)",
+   "text": {
+    "path": "catalog/production/v3-text/h-skater-squat.json",
+    "sha256": "3952b858c59c3127f36d381d7a4509a5b2c136c36c307503e3bd48a5407a54b4"
+   },
+   "voice": {
+    "root": "/workspace/work/meta-r1-out",
+    "definitionSha256": "7d442bf321fb05bcc67fee0d10f81a46df654218d5ac94452341431f50366f5d",
+    "voiceManifestSha256": "337a8bcaa87e853e02d34df94e99968e79128253424a625eeb0ecabff95a4716",
+    "voiceGuideManifestSha256": "0c33665c9368a7078c5b740589e5817f40ced7e5b7821ee3aada45e96d22b34a",
+    "baseClips": 10,
+    "guideClips": 4,
+    "clips": 14,
+    "status": [
+     "technical-passed",
+     "technical-passed"
+    ],
+    "auditFailed": [],
+    "scheduleEarly": 0,
+    "manualListening": "pending"
+   }
+  },
+  {
+   "id": "h-bowler-squat",
+   "definitionComplete": true,
+   "missingRequiredFields": [],
+   "dose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 6,
+    "restSeconds": 60
+   },
+   "trainingKind": "rep_updown",
+   "perSide": "each-side-separately",
+   "repUnit": null,
+   "oneSideRepSeconds": 4.2,
+   "repSeconds": 4.2,
+   "startingSide": "left",
+   "difficulty": 3,
+   "coverFrame": 75,
+   "coverSeconds": 2.5,
+   "coverReason": "spec stillAt：单腿蹲到最低、手够到站腿外侧停留（2.15–2.95 s）",
+   "frames": 180,
+   "fps": 30,
+   "scenes": [
+    "home",
+    "gym",
+    "hotel",
+    "outdoor"
+   ],
+   "scenesSource": "ai-tags-canonical-scene-intersection (build_r2_v41 口径)",
+   "text": {
+    "path": "catalog/production/v3-text/h-bowler-squat.json",
+    "sha256": "cdfe14379389a8bae8cdf13713de27a80135442bad560ea02d1bb977ec26daa0"
+   },
+   "voice": {
+    "root": "/workspace/work/meta-r1-out",
+    "definitionSha256": "2c404e8e8419b6fe92a0a6481e8b807b8b9a7d47970cfd81bfb92ad3f98876eb",
+    "voiceManifestSha256": "04cb7f3ad3a9b91418c09853fde91774ea7851fffffdd50fee606f3168aa4abe",
+    "voiceGuideManifestSha256": "a48d67d35a43d0c7ab37701c9acafc4000b22b9069a2e0c162b5a7a4f50a5cee",
+    "baseClips": 10,
+    "guideClips": 4,
+    "clips": 14,
+    "status": [
+     "technical-passed",
+     "technical-passed"
+    ],
+    "auditFailed": [],
+    "scheduleEarly": 0,
+    "manualListening": "pending"
+   }
+  },
+  {
+   "id": "h-chair-sissy-squat",
+   "definitionComplete": true,
+   "missingRequiredFields": [],
+   "dose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 8,
+    "restSeconds": 60
+   },
+   "trainingKind": "rep_updown",
+   "perSide": null,
+   "repUnit": null,
+   "oneSideRepSeconds": 4.2,
+   "repSeconds": 4.2,
+   "startingSide": null,
+   "difficulty": 3,
+   "coverFrame": 75,
+   "coverSeconds": 2.5,
+   "coverReason": "spec stillAt：膝盖前顶、身子后倒到最低停留（2.15–2.95 s）",
+   "frames": 180,
+   "fps": 30,
+   "scenes": [
+    "home",
+    "gym",
+    "hotel"
+   ],
+   "scenesSource": "ai-tags-canonical-scene-intersection (build_r2_v41 口径)",
+   "text": {
+    "path": "catalog/production/v3-text/h-chair-sissy-squat.json",
+    "sha256": "d85fce832242956eddf6a1601de7ddd6ec11442a85af352facbc0d94dc790560"
+   },
+   "voice": {
+    "root": "/workspace/work/meta-r1-out",
+    "definitionSha256": "531bdba0230325007554d110510a90b5bd8afa8ddf26646b7c1e29e88af9d8a5",
+    "voiceManifestSha256": "5127a61703a82e0b9433e339da848bbd2a577a83fd2218ab699795b8d686b38d",
+    "voiceGuideManifestSha256": "77aa59f9bf93ae6e2b309bb462e79cb489a4e42cfd55121a7511b4cea81ed25f",
+    "baseClips": 10,
+    "guideClips": 4,
+    "clips": 14,
+    "status": [
+     "technical-passed",
+     "technical-passed"
+    ],
+    "auditFailed": [],
+    "scheduleEarly": 0,
+    "manualListening": "pending"
+   }
+  },
+  {
+   "id": "h-typewriter-pushup",
+   "definitionComplete": true,
+   "missingRequiredFields": [],
+   "dose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 6,
+    "restSeconds": 60
+   },
+   "trainingKind": "rep_hold",
+   "perSide": null,
+   "repUnit": null,
+   "oneSideRepSeconds": 5.0,
+   "repSeconds": 5.0,
+   "startingSide": null,
+   "difficulty": 3,
+   "coverFrame": 66,
+   "coverSeconds": 2.2,
+   "coverReason": "spec stillAt：最低处平移到左手上方（左肘弯、右臂伸直，2.0–2.35 s）",
+   "frames": 180,
+   "fps": 30,
+   "scenes": [
+    "home",
+    "gym",
+    "hotel"
+   ],
+   "scenesSource": "ai-tags-canonical-scene-intersection (build_r2_v41 口径)",
+   "text": {
+    "path": "catalog/production/v3-text/h-typewriter-pushup.json",
+    "sha256": "10539294043f5defe2e26636b7e8fb2be1229c575ed904fc11aeebdb876c6cca"
+   },
+   "voice": {
+    "root": "/workspace/work/meta-r1-out",
+    "definitionSha256": "50437ee19525216cdda681ab5c9dd185c5f173e81cd605480fcdc67493bf3ed5",
+    "voiceManifestSha256": "ddf322cdb16756837941835a0ba2a987497e4ea80162e2e17bf527eebbfb5101",
+    "voiceGuideManifestSha256": "89c343a870926875037fdea1842e3dd016376b182b748d22e74be9d15f7d0d41",
+    "baseClips": 10,
+    "guideClips": 4,
+    "clips": 14,
+    "status": [
+     "technical-passed",
+     "technical-passed"
+    ],
+    "auditFailed": [],
+    "scheduleEarly": 4,
+    "manualListening": "pending"
+   }
+  }
+ ]
+}
