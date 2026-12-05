@@ -9,12 +9,12 @@ P = J('tools/fitness-r14-qua/actions.json')['actions']
 N = J('tools/fitness-r14-qua/notes.json')
 META = {m['id']: m for m in J('tools/fitness-r14-qua/meta.json')['actions']} if os.path.exists(os.path.join(ROOT, 'tools/fitness-r14-qua/meta.json')) else {}
 done = [a for a in P if a['status'] == 'sandbox-passing' and os.path.exists(os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % a['id']))]
-ST = {'sandbox-passing': '**自检过，元数据全套**', 'skipped-three-rounds': '**3 轮未过，跳过**', 'draft': '进行中'}
+ST = {'sandbox-passing': '**自检过，元数据全套**', 'skipped-three-rounds': '**3 轮未过，跳过**', 'skipped-dedupe': '**不收**：与 h-band-bent-over-row 同动作换器械，按去重规则不收（mhgd 定）', 'draft': '进行中'}
 rows = []
 for a in P:
     i = a['id']; pre = 'catalog/production/fitness-r14-qua/previews/'
     sk = a['status'].startswith('skipped')
-    links = ' · [spec](../../../drill-anim/specs/%s.js) · [recipe](%s/%s.json)' % (i, 'recipes-skipped' if sk else 'recipes', i)
+    links = ' · [spec](../../../%s) · [recipe](%s/%s.json)' % (a['spec'], 'recipes-skipped' if sk else 'recipes', i)
     if a in done: links += ' · [text](../v3-text/%s.json) · [ai-tags](../../ai-tags/actions/%s.json)' % (i, i)
     if os.path.exists(os.path.join(ROOT, pre + i + '-sheet.png')): links += ' · [sheet](previews/%s-sheet.png)' % i
     rows.append('| `%s` | %s | %s | %s%s |' % (i, a['nameZh'], N['dur'].get(i, '—'), ST.get(a['status'], a['status']), links))

@@ -32,6 +32,13 @@ A = [
   labels=['start: hinged 45 deg, arms straight', 'pulling: elbows back along the body', 'top hold: dumbbells by the lower ribs', 'lowering'],
   cam='-0.85,0.15,0.5', views='cam:-0.85,0.15,0.5;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.17', related='h-db-row',
   spec='drill-anim/specs/h-db-bent-over-row-r2.js', deps=['drill-anim/specs/h-db-bent-over-row.js']),
+ dict(id='h-db-squat-press', nameZh='哑铃深蹲推举', nameEn='Dumbbell Squat to Press',
+  item='哑铃深蹲推举（两只轻哑铃；12-04 b7 架肩位 V5 肘夹 0.754 跳过，r14 重试）',
+  plans='双脚约与肩同宽、脚尖略外开，双手各握一只哑铃架在肩前、掌心相对；(1) 下蹲到大腿约水平，脚跟踩实、膝对脚尖 (2) 站起到膝伸直 (3) 接着推举到手臂伸直、哑铃在肩正上方 (4) 放回肩前；不跳，头颈中立；一次 6 s，2 次 12 s；身体与手臂路径同 qua/fitness-b7-hark @2aa5343e 第 3 轮，r14 加 hub elbowTwist 补偿',
+  camera={'dir': [-0.55, 0.12, 0.83], 'fit': ['head', 'leftPalm', 'rightPalm', 'leftElbow', 'rightElbow', 'leftToe', 'rightToe', 'pelvis', 'leftKnee', 'rightKnee'], 'pad': 0.14, 'k': 1.0, 'at': 4.6},
+  pen='handL:head,handR:head', T=12, frames=[0, 60, 105, 138],
+  labels=['start: dumbbells racked, palms facing', 'bottom: thighs about parallel', 'standing, knees straight', 'pressed overhead'],
+  cam='-0.55,0.12,0.83', views='cam:-0.55,0.12,0.83;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.17', related='h-squat'),
 ]
 out = []
 for a in A:

@@ -75,6 +75,34 @@ T['h-wall-hspu-negative'] = dict(
              '演示循环回到顶端只是复位示意（动画未画下墙—上墙全过程），要领 cue3 写明真实做法'],
     flags=['演示循环里从底部回到顶端看起来像推起，真实做法是屈膝下墙、重新上墙（cue3 已写）；是否要补画下墙—上墙全过程请审核定'])
 
+T['h-db-squat-press'] = dict(
+    name=zhen('哑铃深蹲推举', 'Dumbbell Squat to Press'),
+    purpose=zhen('一下练全身：蹲下练腿和屁股，站起来顺势把哑铃推过头顶练肩膀', 'A full-body move: squat to work your legs and glutes, then stand and press the dumbbells overhead for your shoulders.'),
+    cues=[c(1, '站直的劲顺上去，把哑铃推到头顶正上方', 'Ride the stand straight into pressing the dumbbells right over your head', True),
+          c(2, '双脚与肩同宽、脚尖略朝外，哑铃架在肩前，掌心相对。', 'Feet shoulder-width, toes turned out a little, dumbbells resting at the front of your shoulders, palms facing each other.'),
+          c(3, '屁股往后坐到大腿差不多水平，膝盖对着脚尖、脚后跟踩实；推完把哑铃放回肩前再蹲。', 'Sit back until your thighs are about level, knees over your toes and heels down; after the press, bring the dumbbells back to your shoulders before the next squat.')],
+    errors=[zhen('蹲下时脚后跟抬起来，膝盖往里倒', 'Heels lifting and knees caving in as you squat.'),
+            zhen('推的时候腰往后折，肚子往前挺', 'Arching your lower back and pushing your belly forward as you press.')],
+    cautions=[zhen('肩膀举过头顶发紧时，换更轻的哑铃，推到耳朵高就行', 'If your shoulders feel tight overhead, use lighter dumbbells and press only to ear height.'),
+              zhen('膝盖蹲深了疼，就只蹲到半蹲', 'If your knees hurt in the deep part, squat only halfway.')],
+    tags={'category': 'strength', 'activeMuscles': ['quadriceps', 'glute-max', 'deltoids'], 'synergistMuscles': ['triceps', 'abs'], 'equipment': ['dumbbell'], 'position': 'standing', 'difficulty': 2},
+    unilateral=False,
+    dose={'mode': 'reps', 'sets': 3, 'reps': 10, 'restSeconds': 60},
+    phases={'start': zhen('蹲下', 'Squat'), 'peak': zhen('推过头顶', 'Press overhead'), 'end': zhen('放回肩前', 'Back to shoulders')},
+    training={'kind': 'rep_updown', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 3.0}, {'id': 'hold', 'seconds': 0.3}, {'id': 'back', 'seconds': 1.2}, {'id': 'rest', 'seconds': 0.5}],
+              'source': 'real-tempo r3'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 5.0, 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 2, 'role': 'form', 'zh': '脚后跟踩实，膝盖对着脚尖', 'en': 'Heels down, knees over your toes', 'from': ['cue3', 'commonErrors[0]']},
+                         {'afterRep': 6, 'role': 'halfway', 'zh': '推到头顶时肚子绷住，腰别往后折', 'en': 'Brace your belly overhead, no arching', 'from': ['commonErrors[1]']},
+                         {'afterRep': 9, 'key': 'p.last_rep'}],
+           'afterSet': {'moreSets': ['p.rest', 'sec.60'], 'allDone': ['p.nice']}},
+    changes=['fitness-r14（qua，2026-12-06）b7 跳过项重试：身体与手臂路径沿用 b7 第 3 轮，加前臂扭转补偿后 V5 肘夹过线',
+             '节奏：复合一下 5 s（蹲下 + 站起推上 3.0 / 顶端 0.3 / 放回肩前 1.2 / 0.5），蹲和推连在一起，超过 3–4 s 常规；剂量 3 组 × 10 次，休 60 秒，难度 2'],
+    flags=['与 h-db-press（哑铃推举）、h-goblet-squat（高脚杯深蹲）近似，但为蹲 + 推复合动作，按 mhgd 2026-12-06 定保留',
+           '架肩位哑铃在侧视图里偏下巴前（b7 已注），肘 54°；如需更贴肩请审核定'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:

@@ -19,7 +19,8 @@ import text as T  # noqa: E402
 SCENES = {'home', 'office', 'gym', 'outdoor', 'hotel'}   # catalog/ai-tags/vocabulary.json dimensions.scenes
 # cover = representative peak frame (seconds into the loop); judged per action from the spec timeline, see README
 COVER_AT = {'h-triangle-stretch': (5.0, 'spec stillAt：保持段中点（3.0–7.0 s），前手搭小腿、上臂指天、两腿伸直'),
-            'h-wall-hspu-negative': (5.3, 'spec stillAt：底部停留中点（5.0–5.6 s），肘 88°、头离垫约 6 mm，最能说明「屈臂下放」')}
+            'h-wall-hspu-negative': (5.3, 'spec stillAt：底部停留中点（5.0–5.6 s），肘 88°、头离垫约 6 mm，最能说明「屈臂下放」'),
+            'h-db-squat-press': (4.6, 'spec stillAt：推到头顶伸直、膝伸直（4.5–4.8 s 顶点停留中点）')}
 
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 

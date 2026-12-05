@@ -41,6 +41,23 @@ T['h-wall-hspu-negative'] = dict(
     confidence='medium',
     diffReason='要能稳住面墙倒立并控制慢放，入门者做不了，定 3（封顶）')
 
+T['h-db-squat-press'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='in-place', floorRequired=False, impact='none', sweat='high',
+    requiredEquipment=['dumbbell'], optionalEquipment=[], substitutes=[{'for': 'dumbbell', 'use': ['water-bottle', 'backpack'], 'loadNote': 'lighter'}],
+    trainingType=['strength', 'cardio'], movementPattern=['squat', 'push-vertical'],
+    contraction=['dynamic'], plane=['sagittal'], bodyRegion=['full'],
+    primaryMuscles=['quadriceps', 'glute-max', 'deltoids'], secondaryMuscles=['triceps', 'adductors', 'upper-traps'], stabilizers=['abs', 'erectors', 'calves'],
+    joints=[{'joint': 'hip', 'actions': ['flexion', 'extension']}, {'joint': 'knee', 'actions': ['flexion', 'extension']}, {'joint': 'ankle', 'actions': ['dorsiflexion']},
+            {'joint': 'shoulder', 'actions': ['flexion', 'abduction']}, {'joint': 'elbow', 'actions': ['extension']}, {'joint': 'scapulothoracic', 'actions': ['upward-rotation']}],
+    intensity='moderate', prerequisites=['overhead-range'], laterality='bilateral',
+    jointStress=js(knee='low', shoulder='low', lumbar='low'),
+    populationNotes=[], sessionRole=['main'], goals=['strength', 'fat-loss'],
+    alternatives=['h-goblet-squat', 'h-db-press'], regressions=['h-goblet-squat'], progressions=[],
+    aiSummary={'zh': '哑铃架肩深蹲到大腿水平，站起时顺势推过头顶再放回肩前，一个动作练腿、臀和肩。',
+               'en': 'Squat with dumbbells at the shoulders, then stand and press them overhead; legs, glutes and shoulders in one move.'},
+    confidence='high',
+    diffReason='轻哑铃复合动作，要会深蹲和过头推，入门者用轻重量能做，定 2')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

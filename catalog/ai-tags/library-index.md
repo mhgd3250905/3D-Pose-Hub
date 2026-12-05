@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 501 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 161 个设计候选。
+本表按稳定 ID 收录 502 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 162 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（286）
+## 力量（287）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -101,6 +101,7 @@
 | [单手哑铃站姿侧屈](actions/h-db-side-bend.json)<br>Standing One-Dumbbell Side Bend | [双语说明](../production/v3-text/h-db-side-bend.json) | 设计候选 | 核心 | 哑铃 | 居家、健身房 | 站姿单手拎哑铃，胯不动往哑铃侧弯再拉回，一侧做完换手，练腰两侧。 |
 | [哑铃单腿罗马尼亚硬拉](actions/h-db-single-leg-rdl.json)<br>Single-Leg Dumbbell RDL | [双语说明](../production/v3-text/h-db-single-leg-rdl.json) | 设计候选 | 下肢 | 哑铃 | 居家、健身房 | 单脚站、另一边手拎哑铃，上身和后腿一起前倒成一条线，练臀腿后侧和平衡。 |
 | [双哑铃原地分腿蹲](actions/h-db-split-squat.json)<br>Dumbbell Split Squat | [双语说明](../production/v3-text/h-db-split-squat.json) | r2-v44 已收录 | 下肢 | 哑铃 | 居家、健身房 | 双哑铃原地分腿蹲，负重练单腿力量。 |
+| [哑铃深蹲推举](actions/h-db-squat-press.json)<br>Dumbbell Squat to Press | [双语说明](../production/v3-text/h-db-squat-press.json) | 设计候选 | 全身 | 哑铃 | 居家、健身房、酒店 | 哑铃架肩深蹲到大腿水平，站起时顺势推过头顶再放回肩前，一个动作练腿、臀和肩。 |
 | [错步哑铃罗马尼亚硬拉](actions/h-db-staggered-stance-rdl.json)<br>Staggered-Stance Dumbbell RDL | [双语说明](../production/v3-text/h-db-staggered-stance-rdl.json) | 设计候选 | 下肢 | 哑铃 | 居家、健身房 | 前脚踩实、后脚点地的错步哑铃硬拉，重点练前腿的屁股和大腿后面。 |
 | [站姿哑铃交替前平举](actions/h-db-standing-alternating-front-raise.json)<br>Standing Alternating Dumbbell Front Raise | [双语说明](../production/v3-text/h-db-standing-alternating-front-raise.json) | 设计候选 | 上肢 | 哑铃 | 居家、健身房 | 站直，左右手轮流把哑铃伸直前平举到肩高，练肩前束。 |
 | [哑铃相扑深蹲](actions/h-db-sumo-squat.json)<br>Dumbbell Sumo Squat | [双语说明](../production/v3-text/h-db-sumo-squat.json) | 设计候选 | 下肢 | 哑铃 | 居家、健身房 | 宽站距脚尖外开，双手托一只哑铃往下蹲，练大腿前侧、内侧和屁股。 |
