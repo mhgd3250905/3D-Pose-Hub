@@ -1,0 +1,191 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-shin-box-get-up",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-shin-box-get-up.js"
+ ],
+ "name": {
+  "zh": "90/90 起身到跪立",
+  "en": "Shin-Box Get-Up"
+ },
+ "purpose": {
+  "zh": "练屁股发力和胯的转动，从 90/90 坐姿顶到跪直",
+  "en": "Trains your glutes and hip turning as you drive from a 90/90 sit up to tall kneeling."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "两个膝盖压住垫子，夹紧屁股把胯往前顶到跪直",
+    "en": "Press both knees into the mat and squeeze your butt to rise to tall kneeling"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "坐成 90/90：前腿和后腿都弯成直角，两手放在胸前，不撑地。",
+    "en": "Sit in 90/90: front and back legs both bent at right angles, hands in front of your chest, not on the floor."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "跪直时肩膀、胯、膝盖一条线，屁股别往后撅；一侧做完再换另一侧。",
+    "en": "At the top, shoulders, hips and knees line up; don't let your butt stick back. Finish one side before switching."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "起身时手撑地借力",
+   "en": "Pushing off the floor with your hands."
+  },
+  {
+   "zh": "跪起来后腰往前挺，屁股没夹紧",
+   "en": "Arching your lower back at the top instead of squeezing your butt."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "膝盖压在硬地上疼时，垫子折两层再跪",
+   "en": "If your knees hurt on a hard floor, fold the mat double."
+  },
+  {
+   "zh": "坐不进 90/90 时，两腿的角度放大一点，屁股下垫条折好的毛巾",
+   "en": "If you can't sit in 90/90, open the knee angles a bit and sit on a folded towel."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "glutes",
+   "hip-rotators"
+  ],
+  "synergistMuscles": [
+   "quadriceps",
+   "abs"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "kneeling",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 6,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "顶胯跪起",
+   "en": "Rise up"
+  },
+  "peak": {
+   "zh": "跪直夹臀",
+   "en": "Squeeze tall"
+  },
+  "end": {
+   "zh": "坐回垫子",
+   "en": "Sit down"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.8
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.7
+   }
+  ],
+  "perSide": "each-side-separately",
+  "sideSwitchSeconds": 10,
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 C（qua，2026-12-05）",
+    "草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写（名称保留）",
+    "单侧分开做：startingSide right（spec 右腿在前、左腿在侧后），each-side-separately；换边要重新坐成另一边 90/90，sideSwitchSeconds 8→10",
+    "节奏按真实带练：一下 4.5 s（顶起 1.8 / 跪直停 1.0 / 坐回 1.7），大幅动作；剂量每侧 6 次",
+    "肌群码改库内常用 quadriceps/abs（腹部统一 abs）",
+    "startingSide 取「前腿」那侧（右腿在前）；90/90 起身两侧都发力，若 App 侧向口径要按后腿算请改"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 1,
+    "role": "form",
+    "zh": "两个膝盖压住垫子，手别撑地",
+    "en": "Knees press the mat, hands off the floor",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 3,
+    "role": "halfway",
+    "zh": "跪直时屁股夹紧，腰别往前挺",
+    "en": "Squeeze your butt tall, don't arch your back",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  }
+ }
+}

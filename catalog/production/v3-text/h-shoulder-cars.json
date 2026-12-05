@@ -1,0 +1,176 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-shoulder-cars",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-shoulder-cars.js"
+ ],
+ "name": {
+  "zh": "站姿直臂肩部画圈",
+  "en": "Standing Straight-Arm Shoulder Circle"
+ },
+ "purpose": {
+  "zh": "把肩膀能转的范围走一遍大圈，让举手、往后够更顺",
+  "en": "Takes your shoulder around its full circle so reaching up and back feels freer."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "胳膊伸直，从前面举过头顶，再往身后画一个最大的圈",
+    "en": "Straight arm up in front, overhead, then around behind you in your biggest circle"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "另一只手叉腰，胸口一直朝前，身体别跟着转。",
+    "en": "Rest the other hand on your hip; your chest faces forward and your body doesn't turn with the arm."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "举过头顶时掌心翻向外；往前画一圈、反着画一圈，各算 1 次。",
+    "en": "Turn your palm outward as the arm passes overhead. One circle forward and one circle in reverse each count as one."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "胳膊往后画时身体跟着扭，腰往后仰",
+   "en": "Twisting your body or arching back as the arm goes behind."
+  },
+  {
+   "zh": "手肘弯了，圈画小了",
+   "en": "Bending the elbow so the circle shrinks."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "肩膀转到某个位置卡着疼时，那一段画小一点绕开",
+   "en": "If one part of the circle pinches your shoulder, make that part smaller and go around it."
+  },
+  {
+   "zh": "胳膊举不过头顶时，能举多高画多高，别耸肩硬抬",
+   "en": "If you can't get your arm overhead, circle as high as you can without shrugging."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "deltoids",
+   "rotator-cuff"
+  ],
+  "synergistMuscles": [
+   "scapular",
+   "serratus"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 4,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "往前举高",
+   "en": "Raise in front"
+  },
+  "peak": {
+   "zh": "翻掌向外",
+   "en": "Turn the palm out"
+  },
+  "end": {
+   "zh": "绕到身后",
+   "en": "Circle behind"
+  }
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 3.0
+   },
+   {
+    "id": "back",
+    "seconds": 3.0
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 C（qua，2026-12-05）",
+    "名称「站姿肩关节控制画圈」改「站姿直臂肩部画圈」：去掉书面词「控制」；英文去掉缩写 CARs",
+    "草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "单侧分开做：startingSide right（spec 右臂画圈、左手叉腰），站着原地换手，不写 sideSwitchSeconds（草稿 6 去掉）",
+    "计数：一圈算 1 次，往前一圈、反着一圈轮流（spec 0–8 s 往前、8–16 s 反向）；rep_cycle 一圈 6.0 s（举到头顶 3.0 / 绕到身后落下 3.0），不照动画 8 s；剂量每侧 4 圈",
+    "肌群码 traps 不在库内常用码，改 scapular",
+    "每侧只 4 次，次数组只放 1 句自写讲解（第 1 圈后）+ p.last_rep",
+    "一圈 6 s 比「画圈约 5 s」稍慢：肩关节大圈要慢画，按真实带练定"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 1,
+    "role": "form",
+    "zh": "胸口一直朝前，身体别跟着胳膊转",
+    "en": "Chest faces forward, only the arm moves",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 3,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  }
+ }
+}

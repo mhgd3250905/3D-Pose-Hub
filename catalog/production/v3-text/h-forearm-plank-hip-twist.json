@@ -1,0 +1,188 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-forearm-plank-hip-twist",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-forearm-plank-hip-twist.js"
+ ],
+ "name": {
+  "zh": "前臂平板左右转髋",
+  "en": "Forearm Plank Hip Twist"
+ },
+ "purpose": {
+  "zh": "前臂撑住，胯左右转，练腰两侧",
+  "en": "Twisting your hips side to side in a forearm plank works the sides of your waist."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "肩膀和手肘不动，只转胯，让一边胯往垫子靠",
+    "en": "Shoulders and elbows stay put; turn only your hips so one hip drops toward the mat"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "两脚并拢，眼睛一直看两手中间，头别跟着歪。",
+    "en": "Feet together, eyes between your hands; your head doesn't tilt."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "胯停在离垫子两指高，别砸地；两边各转过一次，记 1 次。",
+    "en": "Stop each hip two fingers above the mat, don't drop onto it. A turn to each side makes one rep."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "肩膀跟着胯一起翻，变成侧撑",
+   "en": "Shoulders rolling with the hips into a side plank."
+  },
+  {
+   "zh": "胯砸到垫子上借力",
+   "en": "Dropping your hip onto the mat."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "腰扭着不舒服时，转小一点",
+   "en": "If twisting bothers your lower back, turn less."
+  },
+  {
+   "zh": "做不满就膝盖跪着转",
+   "en": "If you can't finish the set, do it from your knees."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "obliques",
+   "abs"
+  ],
+  "synergistMuscles": [
+   "deltoids",
+   "serratus"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "plank",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "胯往下转",
+   "en": "Twist the hips"
+  },
+  "peak": {
+   "zh": "离垫两指",
+   "en": "Just above the mat"
+  },
+  "end": {
+   "zh": "转回中间",
+   "en": "Back to center"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.3
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 C（qua，2026-12-05）",
+    "按次数计（mhgd 已定）：左右轮流转胯是动态动作，真实带练按左右各转一次数 1 次，不当计时平板",
+    "英文名 Hip Dips 改 Hip Twist（与中文一致）；草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "rep_alternate、left+right、剂量每侧 8 次，休息 30→45 秒；startingSide right（spec 0–1.5 s 先转右边）",
+    "节奏按真实带练：一侧一下 2.5 s（转下 1.2 / 停 0.3 / 转回 1.0），草稿 3.0 s；一左一右 = 5.0 s"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 5.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "肩膀别跟着翻，只有胯在转",
+    "en": "Shoulders stay square, only the hips turn",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "胯悬在垫子上方，别砸地",
+    "en": "Hips hover above the mat, no dropping",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}
