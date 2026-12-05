@@ -1,6 +1,21 @@
 # 全库审核 r1 · 发布候选（r2-v45 候选，未发布）
 
-## 第 4 版候选（doseRange 对齐 + 渲染机封面帧，2026-12-05 22:00 后，mhgd 审）——当前有效
+## 第 5 版候选（用户视角审阅修复 user-fix-r1，2026-12-05 23:30，mhgd 定夺）——当前有效
+
+分支 `qua/user-fix-r1`（基于 45c76028，合入 qua/user-review-r1 @9b96d2e0 + hark/user-review-r1 @23495808），数据提交 b221d1e3。只在沙盒做：没有上传 R2、没有切指针、没有合 main、没有发飞书。画面文件不变。改动明细、没采纳的条目见 `tools/audit-r1/user-fix-r1/README.md`，逐条记录 `changes.json`，语音 `voice.md`。
+
+- 候选包 `/workspace/work/pack-r1-audit-rc/`（上一版移到 `/workspace/work/pack-r1-audit-rc.prev-45c76028/`）：**1,630 个文件、48,448,582 字节**；`SHA256SUMS` 其 SHA-256 **`f8517e3273a549f38712d50a6a4112c25c67d72c15a91da870fdc0cb1c2d83f2`**，`sha256sum -c` 通过。catalog.json 10,487,527 字节 `e35ed92716ca5a17a65f13d5d36dc196b6de13d73bf1c4417ac3fb64fdc73fd4`；语义目录 674,154 字节 `3dd6f5c8ad857fd0022398fe702b7976ae326b3174639ec11a2982f7606c72be`。
+- 改动：P1 7 条；共性 8 doseRange 281 条（单点 240、未声明 35、改默认值后重算 6，规则次数 [d//2, d+d//2]、秒数 [d//2, 2d]，组数/休息不动，必须固定的 0 条）；共性 9 卡片 2+2 50 条；P2 80 条。需重渲 0 条。
+- 语音：新录 66 句（zh 34 / en 32，全部 HipLab 审计 pass），build 时 user-fix 目录优先（来源 `audit-r1-user-fix-r1`）。staged 语音 1,617 件 31,508,147 字节；待传 R2 媒体仍 408 件 39,771,771 字节。
+- 51 条原先没有 v3-text 的 r2-v44 动作中 50 条移入 v3-text（只剩 breaking-airflare 在 release-text）。
+- 重跑：`python3 tools/audit-r1/build_rc.py --out /workspace/work/pack-r1-audit-rc --source-commit b221d1e3 --published-at 2026-12-05T23:30:00+08:00`，其余命令同第 3 版。
+
+校验（本版，全过）：text.py 498 条 0 失败 0 警告、`--tempo` 0；validate.py --strict OK（499/499）；check_rc.py --pack 499 项 0 错 0 警告（doseRange 查 498 条，只 breaking-airflare 未声明）；test_catalog_pointer 7/7；SDK Dart 预检（SDK main 5685891 / sdk 1.0.3）dev/beta/stable 三通道 r2-v44 → r2-v45 updated，catalog/语义 SHA 一致，499 项解析、498 AI、498 voiceGuide、4,034 句全部解析。
+
+给开哥：breaking-airflare 本轮没动（availableForApp=true，但没有 defaultDose / purpose / cues / 错误 / 注意，App 里点开只有名字和视频）。
+
+
+## 第 4 版候选（doseRange 对齐 + 渲染机封面帧，2026-12-05 22:00 后，mhgd 审）（已被第 5 版取代）
 
 只在沙盒做：没有上传 R2、没有切指针、没有合 main、没有发飞书。语音、画面文件不变（语音 1,575 个 staged 对象与上一版逐字节相同）。
 
