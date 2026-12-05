@@ -909,6 +909,92 @@
       "related": "h-plank-alternating-arm-reach",
       "status": "sandbox-passing",
       "brief": "健身动作库 r14 第三批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 04:34 派单）：哑铃俯撑划船、单臂哑铃抓举；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handR:head,forearmR:head,handL:thighL,handR:thighR,forearmR:thighR",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs"
+      ],
+      "id": "h-db-single-arm-snatch",
+      "nameZh": "单臂哑铃抓举",
+      "nameEn": "Single-Arm Dumbbell Snatch",
+      "item": "单臂哑铃抓举（一只哑铃，单手；r14 第三批）",
+      "plans": "双脚与髋同宽，右手握一只哑铃垂在大腿前（掌心朝内）；屈髋屈膝、背平，把哑铃放到两脚之间小腿中段；伸髋发力站起，哑铃贴着身体前侧往上拉（肘高、往外），翻腕到肘在下、掌心朝前，接着上推到头顶锁肘（肘 ≥172°），停 0.5 s；放回肩前再放回大腿前；左手自然下垂，发力时向侧打开保持平衡；一次 4.0 s（站 0.3、下放 0.8、底 0.2、发力上拉翻腕推起 0.8、顶 0.5、放肩前 0.45、放回 0.65、站 0.3），2 次 8 s，首尾帧相同；哑铃沿用 h-db-squat-press 单手握铃做法",
+      "spec": "drill-anim/specs/h-db-single-arm-snatch.js",
+      "camera": {
+        "dir": [
+          -0.6,
+          0.12,
+          0.8
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.35
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        36,
+        49,
+        55,
+        70
+      ],
+      "sheetLabels": [
+        "bottom: hinged, dumbbell between the feet",
+        "high pull: elbow high",
+        "turnover: elbow under, palm forward",
+        "overhead lockout"
+      ],
+      "sheetViews": "cam:-0.6,0.12,0.8;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.2",
+      "related": "h-kb-swing",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第三批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 04:34 派单）：哑铃俯撑划船、单臂哑铃抓举；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
     }
   ]
 }

@@ -24,6 +24,7 @@
 | `h-butt-kicks` | 后踢腿跑 | 5 s（5 对 × 1.0 s，150 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-butt-kicks.js) · [recipe](recipes/h-butt-kicks.json) · [text](../v3-text/h-butt-kicks.json) · [ai-tags](../../ai-tags/actions/h-butt-kicks.json) · [sheet](previews/h-butt-kicks-sheet.png) |
 | `h-high-knees` | 原地高抬腿跑 | 5 s（5 对 × 1.0 s，150 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-high-knees.js) · [recipe](recipes/h-high-knees.json) · [text](../v3-text/h-high-knees.json) · [ai-tags](../../ai-tags/actions/h-high-knees.json) · [sheet](previews/h-high-knees-sheet.png) |
 | `h-db-renegade-row` | 哑铃俯撑划船 | 6 s（左右各一次 × 3 s，180 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-renegade-row.js) · [recipe](recipes/h-db-renegade-row.json) · [text](../v3-text/h-db-renegade-row.json) · [ai-tags](../../ai-tags/actions/h-db-renegade-row.json) · [sheet](previews/h-db-renegade-row-sheet.png) |
+| `h-db-single-arm-snatch` | 单臂哑铃抓举 | 8 s（右手 2 次 × 4.0 s，240 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-single-arm-snatch.js) · [recipe](recipes/h-db-single-arm-snatch.json) · [text](../v3-text/h-db-single-arm-snatch.json) · [ai-tags](../../ai-tags/actions/h-db-single-arm-snatch.json) |
 
 ## 自检（`check.mjs` V5 蒙皮网格 stride 6；数值见 `previews/<id>.metrics.json`）
 
@@ -52,6 +53,9 @@
 - **h-db-renegade-row**：新 spec，闭式不跑求解器。平板坐标同 h-plank-alternating-arm-reach（头朝 −X、面朝 −Y、+Z 身体左侧）：骨盆 (x, y)、俯仰角、踝 x 四元牛顿一次解出，使支撑臂肘 175.5° 够到撑地手腕、膝 175°、肩在手腕正上方、肩–髋–踝一直线（俯仰 −20.5°，手撑在哑铃上所以身体比徒手平板高）；躯干和骨盆全程不动（髋不转、不塌腰）。哑铃：沿用 h-db-squat-press 双手握铃（v5.grip 右 + grip2 左，片 55 mm），握把沿身体方向、掌心相对，绕握把转 30° 让六角片平面着垫；撑地手腕按「握把中心 = 片内切半径高」反解，手轴保持竖直（与前臂差 ≤2.5°）让握把水平。划船臂（世界坐标）：上臂 slerp(撑地方向 → 后上方 [0.93, 0.30, 外 0.12])、前臂 slerp(撑地方向 → 竖直向下)，W = S + UA·a + FA·F，整个上拉前臂基本竖直、顶端肘 72°、哑铃到肋旁；hub elbowTwist 补偿 −侧号·1.2·f·(1−0.0025f)（f = 180 − 肘角，深蹲推举同式）。每侧 3 s（静 0.3、拉 1.0、顶 0.4、放 1.0、静 0.3），右先左后 6 s。
   轮次：第 1 轮按 footH(66) 估踝高 0.162 → 膝只有 151°（引擎 floor 脚实际踝高 0.240）；V5 肘夹 0.719（顶端扭转 −96°）；哑铃顶端穿躯干 12.9 mm、撑地哑铃片角插垫 6.3 mm（前臂斜 2.3° 带着握把斜）→ 第 2 轮踝高用实测 0.240、加 ETW 1.2、顶端上臂往外 0.12 往下、手轴竖直，即过。
   自检：求解告警 0、位置误差 0；双脚钉点与撑地手（右 0–0.3 / 2.7–6 s，左 0–3.3 / 5.7–6 s）V5/hub 漂移 0/0 mm；撑地哑铃六角片着垫 +0.5 mm（不穿地）、握把倾斜 0°、轴晃 0°；膝 175.2°、支撑臂肘 175.6°（伸直相位 ≥172°）；**V5 肘夹 0.817（mp4 每 3 帧全程最低，左臂上拉初段肘约 125°；右 0.824）、hub 0.95**；肘扭转 ≤5°；哑铃–身体最近 20.3 mm（顶端哑铃片–大腿）、握把入手 0.1–0.2 mm、片–手 9.5 mm；手 / 前臂–躯干穿插 0；循环：spec 27 条轨道首尾/末帧差 0；mp4 60 张配方机位不出框（边缘 0 像素）。
+- **h-db-single-arm-snatch**：新 spec，闭式不跑求解器（单手道具翻腕管线可用：哑铃挂在右手 grip 通道上随手骨走，翻腕只是手骨朝向变化）。身体同 h-db-squat-press 写法：踝固定（踝距 32 cm、脚尖外开 15°），骨盆与躯干前倾按屈髋进度 q 在站立（膝 175.4°）与底部（骨盆后移 24 cm、前倾 58°、膝 99°）之间插值。手臂（世界坐标）按关键帧给上臂方向 a、前臂方向 F、掌心 n，各自 slerp：站立垂在大腿外前（掌心朝内）→ 膝前（拳眼朝前，绕开大腿）→ 小腿前正中 → 底部两脚之间小腿中段（掌心朝内）→ 伸髋时贴身上提 → 高拉（肘高往外、前臂下垂、拳眼朝前）→ 前臂前翻 → 接铃（肘在下、前臂竖直、掌心朝前偏内）→ 头顶锁肘（177°）停 0.5 s → 放回肩前 → 放回大腿；左手自然下垂，发力时向侧打开。一次 4.0 s × 2。
+  轮次：第 1 轮 V5 肘夹 0.748（翻腕前后 V5 肘扭转 +52° / −93°），站立时哑铃片顶进大腿 17.5 mm → 第 2 轮 hub elbowTwist = 负的第 1 轮实测扭转表（每 2 帧一点），扭转 ≈0，但肘 115–140° 处仍 0.804；站立手外移 → 第 3 轮 hub upperArmTwist 凸包 −30°（肘屈 15–120° 段）、高拉起步前臂预弯、下放路线改从膝前绕（第 2 轮直线下放手–大腿 47 mm、哑铃–小腿 −30 mm）、踝距 24→32 cm 脚尖外开 8→15°（底部前臂–大腿 35.7 mm），即过。
+  自检：求解告警 0、位置误差 0；双脚钉点 V5/hub 0/0 mm；站立膝 175.4°、头顶肘 177.4°（伸直相位 ≥172°），底部膝 99°；**V5 肘夹 0.818（mp4 每 3 帧全程最低，接铃→放回段肘约 128°）、左 0.848、hub 0.951**；肘扭转残差 ≤27°（扭转表按第 1 轮路径，第 3 轮路径改后未重标）；哑铃握持正常（握把入手 0.1–0.2 mm、片–手 9.5 mm），哑铃–身体最近 24 mm；手–头 / 前臂–头 / 手–大腿 / 前臂–大腿网格穿插 0；循环：spec 31 条轨道首尾/末帧差 0；mp4 80 张配方机位不出框（边缘 0 像素）。
 
 ## 元数据（`tools/fitness-r14-qua/meta.json`；语音产物在沙箱 `/workspace/work/r14q-voice`，不进 Git）
 
@@ -64,6 +68,7 @@
 | `h-butt-kicks` | {"mode": "reps", "sets": 3, "reps": 15, "restSeconds": 30} | rep_alternate / alternate | 21 / 150（0.7 s） | home, gym, hotel, outdoor | 10+4=14，technical-passed，auditFailed [] |
 | `h-high-knees` | {"mode": "reps", "sets": 3, "reps": 15, "restSeconds": 30} | rep_alternate / alternate | 20 / 150（0.65 s） | home, gym, outdoor | 10+4=14，technical-passed，auditFailed [] |
 | `h-db-renegade-row` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 60} | rep_alternate / alternate | 45 / 180（1.5 s） | gym | 10+4=14，technical-passed，auditFailed [] |
+| `h-db-single-arm-snatch` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 60} | rep_updown / each-side-separately | 71 / 240（2.35 s） | home, gym | 10+4=14，technical-passed，auditFailed [] |
 
 语音：Edge zh-CN-XiaoxiaoNeural +6% / en-US-JennyNeural +4%，`tools/fitness-meta-r1/voice_fill.py`；人工试听 pending。doseRange 按 r1 规则（次数 [d//2, d+d//2]、秒数 [d//2, 2d]，组数与休息为默认值单点）。family `fitness-r14-qua` 已加进 `tools/ai-tags/validate.py` 的 CANDIDATE_FAMILIES；`catalog/ai-tags/library-index.md` 用 `tools/ai-tags/index.py` 重新生成（基线上已 stale，一并带上其余候选）。
 

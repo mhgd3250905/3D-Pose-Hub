@@ -223,6 +223,37 @@ T['h-db-renegade-row'] = dict(
     flags=['与 h-db-plank-drag（俯撑拖哑铃：哑铃在地上从身下拖到另一侧，不离地）区分：本条把哑铃垂直拉离地面到肋旁再放回原位',
            '与 h-plank-shoulder-tap（直臂平板交替摸肩：徒手、手摸另一侧肩膀）区分：本条持哑铃、手肘向后划船，练背为主'])
 
+T['h-db-single-arm-snatch'] = dict(
+    name=zhen('单臂哑铃抓举', 'Single-Arm Dumbbell Snatch'),
+    purpose=zhen('一只手把哑铃从两脚中间一口气送到头顶，靠屁股和腿发力，练全身爆发力，心跳也跟着上来', 'Drive one dumbbell from between your feet to overhead in one move, powered by your hips and legs, to build full-body power and get your heart rate up.'),
+    cues=[c(1, '屁股往前一顶，哑铃贴着身体拉上去', 'Snap your hips forward and pull the dumbbell up close to your body', True),
+          c(2, '双脚与胯同宽，屁股往后坐、背挺平，让哑铃垂到两脚中间。', 'Feet hip-width. Sit your hips back with a flat back and let the dumbbell hang between your feet.'),
+          c(3, '哑铃过胸口时手腕翻过来，顺势推到头顶、手臂伸直；先放回肩前再放下。一侧做完再换另一侧。', 'As it passes your chest, flip your wrist under and punch it overhead to a straight arm; lower it to your shoulder first, then down. Finish one side before switching.')],
+    errors=[zhen('光靠胳膊往上抡，屁股和腿没出力', 'Muscling it up with your arm instead of driving with your hips and legs.'),
+            zhen('哑铃往前甩出一个大弧，离身体太远', 'Swinging the dumbbell out in a big arc away from your body.')],
+    cautions=[zhen('先用轻哑铃把动作练顺，再慢慢加重', 'Start with a light dumbbell until the move feels smooth, then go heavier.'),
+              zhen('举过头顶时肩膀发紧，就先练单臂哑铃推举', 'If your shoulder feels tight overhead, practise single-arm dumbbell presses first.')],
+    tags={'category': 'strength', 'activeMuscles': ['glutes', 'hamstrings', 'deltoids'], 'synergistMuscles': ['quadriceps', 'upper-back', 'abs'], 'equipment': ['dumbbell'], 'position': 'standing', 'difficulty': 3},
+    unilateral=True, startingSide='right',
+    dose={'mode': 'reps', 'sets': 3, 'reps': 8, 'restSeconds': 60},
+    phases={'start': zhen('屁股后坐', 'Sit back'), 'peak': zhen('推到头顶', 'Punch overhead'), 'end': zhen('放回肩前', 'Back to shoulder')},
+    training={'kind': 'rep_updown', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 0.8}, {'id': 'hold', 'seconds': 0.5}, {'id': 'back', 'seconds': 1.5}, {'id': 'rest', 'seconds': 0.4}],
+              'perSide': 'each-side-separately', 'source': 'real-tempo r3'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 3.2, 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 2, 'role': 'form', 'zh': '靠屁股往前顶', 'en': 'Drive with your hips', 'from': ['cue1', 'commonErrors[0]']},
+                         {'afterRep': 5, 'role': 'halfway', 'zh': '哑铃贴身，手臂伸直', 'en': 'Keep it close, arm straight', 'from': ['cue3', 'commonErrors[1]']},
+                         {'afterRep': 7, 'key': 'p.last_rep'}],
+           'before': ['p.right_first'],
+           'afterSet': {'moreSets': ['p.rest', 'sec.60'], 'allDone': ['p.nice'], 'sideDone': ['p.switch_left']},
+           'sides': {'order': ['right', 'left'], 'perSide': 'each-side-separately', 'note': '一侧全部组做完再换边'}},
+    changes=['fitness-r14 第三批（qua，2026-12-06）新动作，mhgd 04:34 派单：屈髋屈膝把哑铃放到两脚间，伸髋发力沿身体前侧拉起，翻腕推到头顶锁肘，放回起点',
+             '单侧先做完一侧再换（each-side-separately），每侧 8 次 × 3 组，休 60 秒；一下 3.2 s（爆发上 0.8 / 顶端 0.5 / 放回 1.5 / 0.4）；难度 3；站着原地换手，不写 sideSwitchSeconds',
+             '演示右手（startingSide right），一次 4.0 s × 2；握法：下放时掌心朝内、上拉时拳眼朝前、头顶掌心朝前偏内'],
+    flags=['与 h-kb-swing（壶铃摆荡）区分：摆荡是双手握壶铃、靠伸髋把壶铃荡到胸口高度就落回；本条单手、一直拉过头顶并锁肘',
+           ])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:

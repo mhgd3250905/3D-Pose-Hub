@@ -123,6 +123,24 @@ T['h-db-renegade-row'] = dict(
     diffReason='俯撑单手支撑加划船、髋不能转，需要平板基础和手腕承重，入门者多做不满（退阶跪姿版），定 3',
     notes=[{'field': 'scenes', 'existing': None, 'chosen': ['gym'], 'reason': '要撑在两只六角哑铃上，家用替代物（水瓶、背包）撑不住体重，没有可写的 substitutes；validate 规则下只留 gym（家里有六角哑铃也能做）'}])
 
+T['h-db-single-arm-snatch'] = dict(
+    scenes=['home', 'gym'], space='in-place', floorRequired=False, impact='low', sweat='high',
+    requiredEquipment=['dumbbell'], optionalEquipment=[], substitutes=[{'for': 'dumbbell', 'use': ['water-bottle'], 'loadNote': 'lighter'}],
+    trainingType=['strength', 'cardio'], movementPattern=['hinge', 'push-vertical'],
+    contraction=['dynamic'], plane=['sagittal'], bodyRegion=['full'],
+    primaryMuscles=['glute-max', 'hamstrings', 'deltoids'], secondaryMuscles=['quadriceps', 'upper-traps', 'triceps'], stabilizers=['abs', 'erectors', 'obliques', 'forearms'],
+    joints=[{'joint': 'hip', 'actions': ['flexion', 'extension']}, {'joint': 'knee', 'actions': ['flexion', 'extension']},
+            {'joint': 'shoulder', 'actions': ['abduction', 'flexion']}, {'joint': 'elbow', 'actions': ['flexion', 'extension']},
+            {'joint': 'scapulothoracic', 'actions': ['elevation', 'upward-rotation']}, {'joint': 'forearm', 'actions': ['pronation', 'supination']}],
+    intensity='high', prerequisites=['hip-hinge', 'overhead-range'], laterality='unilateral',
+    jointStress=js(shoulder='moderate', lumbar='low', knee='low', wrist='low', hip='low'),
+    populationNotes=[], sessionRole=['main'], goals=['performance', 'fat-loss', 'strength'],
+    alternatives=['h-kb-swing'], regressions=['h-kb-swing'], progressions=[],
+    aiSummary={'zh': '单手哑铃从两脚间屈髋下放，伸髋爆发把哑铃贴身拉起、翻腕推到头顶锁肘，一侧做完换边，练全身爆发力。',
+               'en': 'One dumbbell from between the feet, hips drive it up close to the body, flip and punch it overhead to a locked arm; one side then the other.'},
+    confidence='high',
+    diffReason='髋铰链加爆发上拉、翻腕过头锁肘，动作链长、要求协调和肩部活动度，入门者需先练轻重量，定 3')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

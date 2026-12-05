@@ -24,6 +24,7 @@ COVER_AT = {'h-triangle-stretch': (5.0, 'spec stillAt：保持段中点（3.0–
             'h-butt-kicks': (0.7, 'spec stillAt：右腿摆动最高点（每对 1.0 s 中的 0.70 s），左脚着地、右脚跟踢向屁股、手臂一前一后'),
             'h-high-knees': (0.65, 'spec stillAt：右膝抬到最高（每对 1.0 s 中的 0.65 s），大腿约水平、左脚着地、手臂一前一后'),
             'h-db-renegade-row': (1.5, 'spec stillAt：右侧划船顶端停留中点（1.3–1.7 s），哑铃拉到肋旁、肘贴身向后、另一手撑在哑铃上伸直'),
+            'h-db-single-arm-snatch': (2.35, 'spec stillAt：第 1 次头顶锁肘停留中点（2.1–2.6 s），手臂伸直、哑铃在肩正上方，最能说明「抓举」'),
             'h-db-squat-press': (4.6, 'spec stillAt：推到头顶伸直、膝伸直（4.5–4.8 s 顶点停留中点）')}
 
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
