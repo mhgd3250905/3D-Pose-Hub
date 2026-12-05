@@ -1,0 +1,206 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-side-plank-leg-lift",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-side-plank-leg-lift.js",
+  "catalog/production/fitness-b11-anti/README.md"
+ ],
+ "name": {
+  "zh": "侧平板抬腿",
+  "en": "Side Plank Leg Lift"
+ },
+ "purpose": {
+  "zh": "练侧腰和屁股侧面，侧撑里再加一条腿的力量",
+  "en": "Builds the sides of your waist and outer butt, a side plank with a leg lift on top."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "侧撑成一条线，上面的腿伸直往上抬",
+    "en": "Side plank in one line, lift your straight top leg"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "手肘在肩膀正下方，小臂往下推地，屁股顶高。",
+    "en": "Elbow under your shoulder, push the floor away with your forearm, hips high."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "抬腿时脚尖朝前，用屁股侧面发力，别往上翻。",
+    "en": "Toes point forward as you lift; the side of your butt does the work, don't roll the foot up."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "一抬腿下面的屁股就往地上掉",
+   "en": "Bottom hip dropping toward the floor as the leg lifts."
+  },
+  {
+   "zh": "上面的腿弯膝盖，或者脚尖翻向天花板",
+   "en": "Bending the top knee or turning the toes up to the ceiling."
+  },
+  {
+   "zh": "身子往后仰，胸口朝天",
+   "en": "Rolling back so your chest faces the ceiling."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "撑地那侧肩膀前面夹着疼就停，别硬撑",
+   "en": "If the front of your support shoulder pinches, stop. Don't push through it."
+  },
+  {
+   "zh": "做不满就把下面的腿弯曲、膝盖着地做",
+   "en": "If you can't finish the set, bend your bottom leg and rest on that knee."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "obliques",
+   "abductors"
+  ],
+  "synergistMuscles": [
+   "glutes",
+   "deltoids",
+   "core"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "side-lying",
+  "difficulty": 3
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "抬腿",
+   "en": "Lift leg"
+  },
+  "peak": {
+   "zh": "顶住",
+   "en": "Hold"
+  },
+  "end": {
+   "zh": "并腿",
+   "en": "Legs together"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 2.0
+   }
+  ],
+  "perSide": "each-side-separately",
+  "sideSwitchSeconds": 10,
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1：按 STYLE r3/§9 重写 b11-anti 草稿（原稿有外展、腹斜肌、骨盆等书面词）",
+    "真实做法是侧撑保持中反复抬腿 → 计次 rep_updown，1.5+0.5+2.0=4.0 s；每侧 3×8，休息 45 s",
+    "startingSide right 指抬腿那侧（动画左小臂撑地、右腿抬），与 w-clamshell 一致；换边要翻身，sideSwitchSeconds 10",
+    "中文名「侧平板上腿外展」去术语改「侧平板抬腿」"
+   ],
+   "flags": [
+    "两组之间仍处于同侧侧撑，休息 45 s 是否要躺下由 App 处理",
+    "catalog/ai-tags/actions/h-side-plank-leg-lift.json 未建，difficulty 3 待同步"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "下面的屁股顶高，别往地上掉",
+    "en": "Bottom hip stays high off the floor",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "脚尖朝前，腿别弯",
+    "en": "Toes forward, top leg straight",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边；换边要翻身，准备 10 秒（training.sideSwitchSeconds，App 未接入）"
+  }
+ }
+}
