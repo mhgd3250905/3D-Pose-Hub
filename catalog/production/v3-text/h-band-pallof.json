@@ -172,6 +172,16 @@
    ],
    "flags": [],
    "by": "Hark 2026-12-05 全库审核 r2（全库口径）"
+  },
+  "fix-r1": {
+   "changes": [
+    "比对 obliques-B：obliques-B-r2.js 直接复用 h-band-pallof-r2.js 整套动作（只换 id 和机位），lfx1/lfx2 两边修改逐字相同；名称、口令、剂量 3×10 休 45、推直停 2 秒都一样，判定为同一个动作",
+    "两条都在 r2-v44 已发布，不删；本条后加（2026-10-18，obliques-B 是 2026-10-09），出包时 availableForApp/availableForTraining=false（build_rc.py HIDE_FROM_APP）"
+   ],
+   "flags": [
+    "待开哥最终确认：同一动作两条 id，现保留 obliques-B 给 App、h-band-pallof 不给 App；文字未改"
+   ],
+   "by": "qua fix-r1 2026-12-05（mhgd 派单第 4 项）"
   }
  },
  "voiceGuide": {

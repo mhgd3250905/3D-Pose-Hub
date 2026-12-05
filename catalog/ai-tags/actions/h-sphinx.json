@@ -1,0 +1,164 @@
+{
+  "format": "pose-hub-ai-tags@1",
+  "id": "h-sphinx",
+  "vocabularyVersion": "0.2.0",
+  "status": "ai-draft",
+  "source": {
+    "text": "catalog/production/v3-text/h-sphinx.json",
+    "textSha256Lf": "1096982579d6156407ae2c6871d5fd696140697483088d847f54756154d9d637",
+    "spec": "drill-anim/specs/h-sphinx.js",
+    "catalogV1": null
+  },
+  "scenes": [
+    "home",
+    "gym",
+    "hotel"
+  ],
+  "space": "mat",
+  "floorRequired": true,
+  "impact": "none",
+  "sweat": "none",
+  "requiredEquipment": [
+    "mat"
+  ],
+  "optionalEquipment": [],
+  "substitutes": [
+    {
+      "for": "mat",
+      "use": [
+        "towel"
+      ],
+      "loadNote": "similar"
+    }
+  ],
+  "trainingType": [
+    "static-stretch",
+    "mobility"
+  ],
+  "movementPattern": [],
+  "contraction": [
+    "isometric"
+  ],
+  "plane": [
+    "sagittal"
+  ],
+  "bodyRegion": [
+    "core"
+  ],
+  "primaryMuscles": [],
+  "secondaryMuscles": [
+    "erectors",
+    "deltoids"
+  ],
+  "stabilizers": [
+    "scapular"
+  ],
+  "stretchedMuscles": [
+    "abs"
+  ],
+  "joints": [
+    {
+      "joint": "lumbar-spine",
+      "actions": [
+        "extension"
+      ]
+    },
+    {
+      "joint": "thoracic-spine",
+      "actions": [
+        "extension"
+      ]
+    }
+  ],
+  "difficulty": 1,
+  "intensity": "low",
+  "prerequisites": [
+    "floor-transfer"
+  ],
+  "laterality": "bilateral",
+  "jointStress": {
+    "knee": "none",
+    "lumbar": "low",
+    "shoulder": "low",
+    "wrist": "none",
+    "neck": "none",
+    "ankle": "none",
+    "hip": "none"
+  },
+  "populationNotes": [
+    {
+      "population": "beginner",
+      "flag": "suitable",
+      "reasons": [
+        "low-demand"
+      ]
+    },
+    {
+      "population": "older-adult",
+      "flag": "modify",
+      "reasons": [
+        "floor-transfer"
+      ]
+    },
+    {
+      "population": "pregnancy",
+      "flag": "caution",
+      "reasons": [
+        "prone-position"
+      ]
+    }
+  ],
+  "sessionRole": [
+    "cooldown",
+    "warmup"
+  ],
+  "goals": [
+    "mobility",
+    "posture",
+    "desk-relief"
+  ],
+  "alternatives": [],
+  "regressions": [],
+  "progressions": [
+    "h-cobra"
+  ],
+  "aiSummary": {
+    "zh": "小臂撑地趴着抬胸、静止保持，轻轻后弯腰背、拉开肚子前面，久坐后或收操时选。",
+    "en": "Forearm-propped prone hold that gently bends the back and stretches the front of the belly; good after sitting or as a cool-down."
+  },
+  "confidence": "high",
+  "notes": [
+    {
+      "field": "difficulty",
+      "existing": null,
+      "chosen": 1,
+      "reason": "fix-r1（2026-12-05）新动作，与 v3 tags.difficulty 同值：小臂撑地静止后弯，入门 1"
+    },
+    {
+      "field": "primaryMuscles/stretchedMuscles",
+      "existing": null,
+      "chosen": {
+        "primaryMuscles": [],
+        "secondaryMuscles": [
+          "erectors",
+          "deltoids"
+        ],
+        "stretchedMuscles": [
+          "abs"
+        ]
+      },
+      "reason": "以动画为准（spec highlight erectors+abs，pulseTrack arch）：静止拉伸，被拉开的是肚子前面（abs → stretchedMuscles），腰背轻轻发力撑住后弯（erectors → secondary），肩膀撑地（deltoids，同 v3 synergist）；v3 activeMuscles 仍写 erectors/abs 与 highlight 一致"
+    },
+    {
+      "field": "progressions",
+      "existing": null,
+      "chosen": [
+        "h-cobra"
+      ],
+      "reason": "眼镜蛇式手掌撑、后弯更大，作进阶"
+    }
+  ],
+  "reviewNotes": [
+    "fix-r1（2026-12-05）Anti 新动作，已登记 production family fitness-b8-anti；未登记 candidates/index，待发布分支处理。"
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "format": "pose-hub-ai-tags@1",
+  "id": "h-frog-rock",
+  "vocabularyVersion": "0.2.0",
+  "status": "ai-draft",
+  "source": {
+    "text": "catalog/production/v3-text/h-frog-rock.json",
+    "textSha256Lf": "ad1640606fe9188dca33cb27b1834fd8f27be5cdd03031db467440eb1da023c2",
+    "spec": "drill-anim/specs/h-frog-rock.js",
+    "catalogV1": null
+  },
+  "scenes": [
+    "home",
+    "gym",
+    "hotel"
+  ],
+  "space": "mat",
+  "floorRequired": true,
+  "impact": "none",
+  "sweat": "none",
+  "requiredEquipment": [
+    "mat"
+  ],
+  "optionalEquipment": [
+    "towel"
+  ],
+  "substitutes": [
+    {
+      "for": "mat",
+      "use": [
+        "towel"
+      ],
+      "loadNote": "similar"
+    }
+  ],
+  "trainingType": [
+    "dynamic-stretch",
+    "mobility"
+  ],
+  "movementPattern": [],
+  "contraction": [
+    "dynamic"
+  ],
+  "plane": [
+    "sagittal"
+  ],
+  "bodyRegion": [
+    "lower"
+  ],
+  "primaryMuscles": [],
+  "secondaryMuscles": [
+    "glute-max"
+  ],
+  "stabilizers": [
+    "abs",
+    "erectors"
+  ],
+  "stretchedMuscles": [
+    "adductors"
+  ],
+  "joints": [
+    {
+      "joint": "hip",
+      "actions": [
+        "abduction",
+        "flexion",
+        "external-rotation"
+      ]
+    },
+    {
+      "joint": "knee",
+      "actions": [
+        "flexion"
+      ]
+    }
+  ],
+  "difficulty": 1,
+  "intensity": "low",
+  "prerequisites": [
+    "floor-transfer",
+    "kneeling-tolerance"
+  ],
+  "laterality": "bilateral",
+  "jointStress": {
+    "knee": "low",
+    "lumbar": "low",
+    "shoulder": "low",
+    "wrist": "none",
+    "neck": "none",
+    "ankle": "none",
+    "hip": "low"
+  },
+  "populationNotes": [
+    {
+      "population": "beginner",
+      "flag": "suitable",
+      "reasons": [
+        "low-demand"
+      ]
+    },
+    {
+      "population": "older-adult",
+      "flag": "modify",
+      "reasons": [
+        "floor-transfer"
+      ]
+    }
+  ],
+  "sessionRole": [
+    "warmup",
+    "cooldown"
+  ],
+  "goals": [
+    "mobility",
+    "performance"
+  ],
+  "alternatives": [
+    "h-adductor-rock"
+  ],
+  "regressions": [],
+  "progressions": [
+    "s-frog"
+  ],
+  "aiSummary": {
+    "zh": "双膝大开、小臂撑地前后摇，动态拉开大腿内侧和大腿根，练腿或开胯前热身选。",
+    "en": "Wide-knee forearm frog rock; dynamic inner-thigh and groin stretch for warm-ups before leg or hip-opening work."
+  },
+  "confidence": "high",
+  "notes": [
+    {
+      "field": "difficulty",
+      "existing": null,
+      "chosen": 1,
+      "reason": "fix-r1（2026-12-05）新动作，与 v3 tags.difficulty 同值：小幅前后摇、不到末端，入门 1（静止深幅的 s-frog 为 3）"
+    },
+    {
+      "field": "primaryMuscles/stretchedMuscles",
+      "existing": null,
+      "chosen": {
+        "primaryMuscles": [],
+        "secondaryMuscles": [
+          "glute-max"
+        ],
+        "stretchedMuscles": [
+          "adductors"
+        ]
+      },
+      "reason": "以动画为准（spec highlight adductors+glutes，pulseTrack rock）：主目标是被拉开的大腿内侧（adductors → stretchedMuscles），屁股往后坐时参与（glute-max → secondary，对应 v3 synergist glutes）"
+    },
+    {
+      "field": "alternatives/progressions",
+      "existing": null,
+      "chosen": {
+        "alternatives": [
+          "h-adductor-rock"
+        ],
+        "progressions": [
+          "s-frog"
+        ]
+      },
+      "reason": "h-adductor-rock 同为四足后摇拉大腿内侧；s-frog 静止深幅青蛙式作进阶"
+    }
+  ],
+  "reviewNotes": [
+    "fix-r1（2026-12-05）Anti 新动作，已登记 production family fitness-b8-anti；未登记 candidates/index，待发布分支处理。"
+  ]
+}

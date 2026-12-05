@@ -1,0 +1,188 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-frog-rock",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-frog-rock.js"
+  ],
+  "name": {
+    "zh": "青蛙式前后摇",
+    "en": "Frog Rock"
+  },
+  "purpose": {
+    "zh": "前后摇着拉开大腿内侧和大腿根，比一直趴着不动的青蛙式更容易上手",
+    "en": "A rocking stretch for your inner thighs and groin; easier to settle into than holding the frog still."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "小臂撑稳，屁股平平地往后坐",
+        "en": "Forearms planted, glide your hips straight back"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "两膝分得比肩宽很多，小腿往后平行，脚尖朝外，脚内侧贴垫。",
+        "en": "Knees much wider than your shoulders, shins parallel behind you, toes out, inner edges of your feet on the mat."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "坐到大腿内侧绷住就停片刻，再往前移回开始的位置。",
+        "en": "Sit back until your inner thighs feel the stretch, pause, then glide forward to where you started."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "往后坐时腰往下塌，肚子往垫子掉",
+      "en": "Letting your lower back sag and your belly drop toward the mat as you sit back."
+    },
+    {
+      "zh": "两只脚往中间收，膝盖跟着并拢，大腿内侧就拉不到了",
+      "en": "Feet drifting in and knees closing up, so your inner thighs lose the stretch."
+    },
+    {
+      "zh": "肩膀耸起来，小臂没压实垫子",
+      "en": "Shoulders hiking up instead of pressing through your forearms."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "膝盖压着地面疼时，两膝下各垫一条折好的毛巾",
+      "en": "If your knees ache on the floor, put a folded towel under each one."
+    },
+    {
+      "zh": "大腿根有刺痛就少坐一点，膝盖收窄一些",
+      "en": "If you feel a sharp pull in your groin, sit back less and bring your knees a little closer."
+    }
+  ],
+  "tags": {
+    "category": "stretch",
+    "activeMuscles": [
+      "adductors"
+    ],
+    "synergistMuscles": [
+      "glutes"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "quadruped",
+    "difficulty": 1
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 8,
+    "restSeconds": 30
+  },
+  "phases": {
+    "start": {
+      "zh": "屁股后坐",
+      "en": "Hips back"
+    },
+    "peak": {
+      "zh": "拉开停住",
+      "en": "Feel the stretch"
+    },
+    "end": {
+      "zh": "往前移回",
+      "en": "Glide forward"
+    }
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.8
+      },
+      {
+        "id": "hold",
+        "seconds": 1.4
+      },
+      {
+        "id": "back",
+        "seconds": 2.2
+      },
+      {
+        "id": "rest",
+        "seconds": 0.6
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "fix-r1（qua，2026-12-05）：Anti 新动作草稿按 STYLE r3 + §8 + §9 及 audit-r1 口径重写；去掉「防硌」「偷减难度」等不自然说法，cue/commonErrors/cautions 中英逐句对齐",
+        "改英文名 Frog Pose Rock-Back → Frog Rock（更短、和中文对应）；中文名不变",
+        "节奏对齐动画：spec rockAt 后坐 1.75 s / 停 1.4 s / 前移 2.25 s / 两端静止 0.3+0.3 s，training 改为 go 1.8 / hold 1.4 / back 2.2 / rest 0.6 = 6.0 s（原 2.0/1.5/2.5 无静止段，总长同为 6.0）；6 s 一下属大幅度拉伸 4–6 s 区间，剂量 2 组 × 8 次，休 30 s 不变",
+        "按动画写要领：小臂撑地、两膝大开、小腿往后平行、脚尖朝外脚内侧贴垫，屁股往后约一拳（9.5 cm）不坐到脚跟，背平",
+        "voiceGuide 两句改到第 2、5 下后，分别取自 commonErrors[0]、cue2+commonErrors[1]；ai-tags 已建（catalog/ai-tags/actions/h-frog-rock.json）"
+      ],
+      "flags": [
+        "查重：与 s-frog 青蛙式（静止 30 s、难度 3）和 h-adductor-rock 四足单腿侧伸后摇（单腿侧伸）姿势相近；本条双膝大开、前后摇的次数动作，判为不同动作；若要只留一条请定"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "背平平的，肚子别往垫子掉",
+        "en": "Keep your back flat, belly off the mat",
+        "from": [
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "两只脚别往里收，膝盖一直大开",
+        "en": "Feet stay out, knees stay wide",
+        "from": [
+          "cue2",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}
