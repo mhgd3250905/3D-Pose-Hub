@@ -26,24 +26,24 @@
    "id": "cue2",
    "primary": false,
    "text": {
-    "zh": "前腿和侧腿都弯成直角，胸口对着前腿。",
-    "en": "Both knees bent at right angles, chest facing your front shin."
+    "zh": "前腿和侧腿都弯成直角，两边屁股坐稳在地上。",
+    "en": "Both knees bent at right angles, both sides of your butt settled on the floor."
    }
   },
   {
    "id": "cue3",
    "primary": false,
    "text": {
-    "zh": "胸口对着前腿小腿往前倾，两边屁股都坐在地上。",
-    "en": "Lean your chest over your front shin, both sides of your butt on the floor."
+    "zh": "胸口对着前腿小腿往前倾，倾到前腿屁股后面有拉的感觉。",
+    "en": "Lean your chest over your front shin until you feel it behind the front hip."
    }
   },
   {
    "id": "cue4",
    "primary": false,
    "text": {
-    "zh": "前腿屁股后面拉得最明显，膝盖别疼就行。",
-    "en": "You should feel it most behind the front hip. The knees should not hurt."
+    "zh": "膝盖不该疼，疼了就是倾太多。",
+    "en": "Your knees shouldn't hurt; if they do, you're leaning too far."
    }
   }
  ],
@@ -51,10 +51,6 @@
   {
    "zh": "弓背往下压",
    "en": "Rounding your back to go deeper."
-  },
-  {
-   "zh": "屁股离地歪向一边",
-   "en": "Hips tipping off the floor."
   },
   {
    "zh": "后腿那边屁股翘起来离地",
@@ -65,6 +61,10 @@
   {
    "zh": "膝盖疼就少倾点或屁股下面垫高，还疼就停",
    "en": "If your knees hurt, lean less or sit on a cushion. Stop if it still hurts."
+  },
+  {
+   "zh": "侧腿那边膝盖别着疼，就把侧腿往后挪一点、角度开大",
+   "en": "If the side knee feels twisted, move that leg back to open the angle."
   }
  ],
  "tags": {
@@ -131,7 +131,8 @@
     "名称「90/90坐姿髋部拉伸」→「90/90 坐姿拉胯」；「臀部和髋外侧」→「屁股和胯外侧」",
     "难度 v3 1 / ai-tags 2 → 统一 2",
     "「别来回颠」→「别一下一下往下压」",
-    "r3 第二遍（去套话，2026-11-14）：8 句跨动作重复的套话按本动作的真实做法重写（见核对记录「r3 第二遍」）"
+    "r3 第二遍（去套话，2026-11-14）：8 句跨动作重复的套话按本动作的真实做法重写（见核对记录「r3 第二遍」）",
+    "audit-r1 D（2026-12-05）：cue2/cue3 都写「胸口对着前腿」、commonErrors[1]/[2] 都写屁股离地，改成各说一件事（口径 4）"
    ],
    "flags": [],
    "audit": {
@@ -162,15 +163,21 @@
    "flags": [],
    "by": "开哥 2026-11-14 23:45（SF 测试反馈）"
   },
-  "audit-r1-rollback": {
+  "audit-r1": {
    "changes": [
-    "r2-v45 候选（全库审核 r1）这条退回 r2-v44：v3-text/ai-tags 恢复 r2-v44 源提交 9f22b132 的版本，包内 s-9090 文本与语音沿用 r2-v44 已发布（legacy-fix-r1「90/90 坐姿换髋」，成片 s-9090-wu1）",
-    "新稿（audit-r1「90/90 坐姿拉胯」静态计时）与 s-9090-r4.js 重渲留下批；新稿原样存 tools/audit-r1/next-batch/s-9090.v3-text.json（ai-tags 同目录 s-9090.ai-tags.json）"
+    "r2 全库口径：r3 稿统一错误/注意各 2 条（原 3 错 1 注意）；错误删/并到 2 条；注意事项按动作实情补写/拆分到 2 条；voiceGuide 出处随序号更新（句子不变，不重录）"
    ],
-   "flags": [
-    "next-batch: 新稿 + s-9090-r4.js 重渲"
+   "flags": [],
+   "by": "qua H 组 2026-12-05 r2 全库口径"
+  },
+  "fix-r1": {
+   "changes": [
+    "启用 audit-r1 新稿（90/90 坐姿拉胯，静态计时），替换 r2-v44 时的换髋稿；文字与 next-batch 存稿逐字相同",
+    "画面改用 s-9090-r4 这条动作（静态前倾拉伸）；渲染配方 catalog/production/fix-r1/recipes/s-9090.json 指向 s-9090-r7.js（= r4 动作 + 已有的手穿大腿、前臂扭转、ROM、抖动修复，时序/机位与 r4 相同）",
+    "待渲染机重渲；回执到之前包内仍沿用 r2-v44 记录（build_rc.py ROLLBACK_V44 未动）"
    ],
-   "by": "mhgd 2026-12-05 口径"
+   "flags": [],
+   "by": "qua fix-r1 2026-12-05（mhgd 派单第 1 项）"
   }
  },
  "voiceGuide": {
@@ -212,8 +219,8 @@
     "zh": "两边屁股坐稳",
     "en": "Both sit bones down",
     "from": [
-     "cue3",
-     "commonErrors[2]"
+     "cue2",
+     "commonErrors[1]"
     ]
    },
    {
