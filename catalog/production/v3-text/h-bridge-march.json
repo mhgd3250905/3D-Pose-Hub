@@ -53,8 +53,8 @@
    "en": "Hips dropping to one side as the foot lifts."
   },
   {
-   "zh": "一抬脚胯就往下掉、往一边歪",
-   "en": "Hips dropping or tipping each time a foot lifts."
+   "zh": "脚抬得太高，腰跟着拱起来",
+   "en": "Lifting the foot so high that your lower back arches."
   }
  ],
  "cautions": [
@@ -106,15 +106,15 @@
   "phases": [
    {
     "id": "go",
-    "seconds": 0.6
+    "seconds": 1.0
    },
    {
     "id": "hold",
-    "seconds": 0.6
+    "seconds": 0.8
    },
    {
     "id": "back",
-    "seconds": 0.6
+    "seconds": 1.0
    },
    {
     "id": "rest",
@@ -171,6 +171,14 @@
    ],
    "flags": [],
    "by": "开哥 2026-11-14 23:45（SF 测试反馈）"
+  },
+  "audit-r1": {
+   "changes": [
+    "commonErrors[1] 与 [0] 同义（胯往一边掉），改成「脚抬太高、腰拱起来」；引导句出处同步改指 commonErrors[0]（句子不变）",
+    "左右交替每侧 2.0 s → 3.0 s（1.0/0.8/1.0/0.2，repSeconds 6.0），按每侧约 3 秒口径"
+   ],
+   "flags": [],
+   "by": "Hark 2026-12-05 全库审核 A"
   }
  },
  "voiceGuide": {
@@ -182,7 +190,7 @@
    "enWordsPerSecond": 2.5
   },
   "sharedVocabulary": "catalog/voice-v2/script.json#common",
-  "repSeconds": 4.0,
+  "repSeconds": 6.0,
   "repUnit": "left+right",
   "phaseCues": "none",
   "count": {
@@ -197,7 +205,7 @@
     "en": "Hips stay high the whole time",
     "from": [
      "cue1",
-     "commonErrors[1]"
+     "commonErrors[0]"
     ]
    },
    {

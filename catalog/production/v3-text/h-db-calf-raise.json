@@ -45,8 +45,8 @@
    "en": "Tipping forward as you rise with the weights."
   },
   {
-   "zh": "身子前后晃",
-   "en": "Swaying forward and back."
+   "zh": "只踮一半就落下，没踮到最高",
+   "en": "Only rising halfway instead of all the way up."
   }
  ],
  "cautions": [
@@ -160,6 +160,15 @@
    ],
    "flags": [],
    "by": "开哥 2026-11-14 23:45（SF 测试反馈）"
+  },
+  "audit-r1": {
+   "changes": [
+    "commonErrors[0]/[1] 都是「身子晃」，[1] 改成「只踮一半」；引导句出处同步（句子不变）"
+   ],
+   "flags": [
+    "两句引导「哑铃垂直，人别晃」「人站直，别晃」意思重复，可换一句（需重录，见 findings）"
+   ],
+   "by": "Hark 2026-12-05 全库审核 A"
   }
  },
  "voiceGuide": {
@@ -195,7 +204,7 @@
     "en": "Stand tall, no swaying",
     "from": [
      "cue2",
-     "commonErrors[1]"
+     "commonErrors[0]"
     ]
    },
    {
