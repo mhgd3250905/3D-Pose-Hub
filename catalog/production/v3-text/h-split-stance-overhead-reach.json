@@ -34,8 +34,8 @@
    "id": "cue3",
    "primary": false,
    "text": {
-    "zh": "一只脚在前做完这一侧的次数，再把另一只脚换到前面。",
-    "en": "Do all your reps with one foot in front, then switch feet."
+    "zh": "每举一次就换前脚：后脚往前迈，原来的前脚往后退；两边各举一次算 1 次。",
+    "en": "Switch feet after every reach: back foot steps through, front foot steps back. One reach on each side counts as one."
    }
   }
  ],
@@ -53,6 +53,10 @@
   {
    "zh": "肩膀卡着举不直时，举到能举的高度就停",
    "en": "If your shoulders feel blocked, stop where your arms go comfortably."
+  },
+  {
+   "zh": "换脚时站不稳，两脚左右再分开一点",
+   "en": "If you wobble when you switch feet, set your feet wider apart side to side."
   }
  ],
  "tags": {
@@ -92,7 +96,7 @@
   }
  },
  "training": {
-  "kind": "rep_hold",
+  "kind": "rep_alternate",
   "leadSeconds": 1,
   "phases": [
    {
@@ -106,9 +110,14 @@
    {
     "id": "back",
     "seconds": 1.3
+   },
+   {
+    "id": "rest",
+    "seconds": 1.2
    }
   ],
-  "perSide": "each-side-separately",
+  "perSide": "alternate",
+  "repUnit": "left+right",
   "source": "real-tempo r3"
  },
  "review": {
@@ -122,9 +131,16 @@
     "单侧/轮流 cue 不写死左右（STYLE §4）；ai-tags 已建，difficulty 1 与 v3-text 同值，textSha 钉当前文本；未登记 candidates/index",
     "mhgd 审改（qua，2026-12-05）：补 voiceGuide.sides（order left→right，与 startingSide 一致）；共享词表 catalog/voice-v2/script.json#common 没有 p.left_first（只有 p.right_first），开场不加 before，与库内其它 startingSide left 动作一致"
    ],
-   "flags": [
-    "动画每举一次就踏步换一次前脚；真实带练按一侧做完再换（each-side-separately），换脚步骤只当演示。若要照动画每下换脚，需改 rep_alternate"
-   ]
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：cautions 1→2 条；新写 「换脚时站不稳，两脚左右再分开一点」",
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：ai-tags laterality unilateral→alternating",
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：单条决定：照动画每举一次换前脚 → rep_alternate（perSide alternate，repUnit left+right，一侧一下 4.7 s = 举 1.2/停 1.0/放 1.3/换脚 1.2，一左一右 9.4 s）；剂量仍 2 组×每侧 8 次；cue3 改写；voiceGuide repSeconds 9.4、去 sideDone/sides；startingSide left（先左脚在前）"
+   ],
+   "flags": [],
+   "r2By": "qua audit-r1 第二轮 G 组 2026-12-05"
   }
  },
  "voiceGuide": {
@@ -136,7 +152,8 @@
    "enWordsPerSecond": 2.5
   },
   "sharedVocabulary": "catalog/voice-v2/script.json#common",
-  "repSeconds": 3.5,
+  "repSeconds": 9.4,
+  "repUnit": "left+right",
   "phaseCues": "none",
   "count": {
    "key": "n.{rep}",
@@ -173,19 +190,9 @@
     "p.rest",
     "sec.30"
    ],
-   "sideDone": [
-    "p.switch_right"
-   ],
    "allDone": [
     "p.nice"
    ]
-  },
-  "sides": {
-   "order": [
-    "left",
-    "right"
-   ],
-   "perSide": "each-side-separately"
   }
  }
 }
