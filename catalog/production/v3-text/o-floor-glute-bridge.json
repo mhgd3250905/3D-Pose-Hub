@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "o-floor-glute-bridge",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/o-floor-glute-bridge.js",
     "https://contentcdn.eacefitness.com/continuingeducation/courses/support_items/OLC-RESISTANCE-PHASE1-10/Content.pdf"
@@ -11,49 +11,53 @@
     "en": "Floor Glute Bridge"
   },
   "purpose": {
-    "zh": "双脚踩地抬髋，练臀部伸髋的力量。",
-    "en": "Strengthen the glutes by lifting the hips with both feet planted."
+    "zh": "仰躺踩地把屁股顶起来，练屁股和大腿后面",
+    "en": "Lying down, drive your hips up to build your butt and the backs of your thighs."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "双脚与髋同宽，踩稳垫子，收紧臀部抬髋。",
-        "en": "Plant both feet hip-width apart and squeeze your glutes to lift your hips."
+        "zh": "脚后跟踩实，夹紧屁股把胯顶起来",
+        "en": "Heels down, squeeze your butt and drive your hips up"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "仰卧屈膝。抬到顶端时，从侧面看肩、髋、膝接近一条直线，两边髋一样高。",
-        "en": "Lie on your back with your knees bent. At the top, keep your hips level and line up your shoulders, hips, and knees when seen from the side."
+        "zh": "顶上时肩膀、胯、膝盖连成一条斜线。",
+        "en": "At the top, shoulders, hips and knees form one slanted line."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "肩背和双脚留在垫上，顶端停一下，再慢慢落下臀部。抬起再落下算 1 次。",
-        "en": "Keep your upper back and feet on the mat, pause at the top, and lower your hips slowly. One lift and return is one rep."
+        "zh": "两脚跟胯一样宽，膝盖对着脚尖。",
+        "en": "Feet hip-width, knees in line with your toes."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "为了抬得更高而挺腰、翻起肋骨。",
-      "en": "Lifting the ribs and arching the lower back to gain height."
+      "zh": "顶太高，靠拱腰把肚子挺上去",
+      "en": "Arching your lower back to push higher."
     },
     {
-      "zh": "膝盖倒向内侧，或一边髋先抬起。",
-      "en": "Letting the knees fall inward or leading with one hip."
+      "zh": "膝盖往里倒，一边胯先抬",
+      "en": "Knees caving in or one hip rising first."
     }
   ],
   "cautions": [
     {
-      "zh": "把重量放在上背和双脚，颈部保持放松。",
-      "en": "Rest your weight on your upper back and feet and keep your neck relaxed."
+      "zh": "腰酸就顶低一点，到膝盖那么高就够",
+      "en": "If your lower back aches, don't go as high. Level with your knees is enough."
+    },
+    {
+      "zh": "脖子别往下顶地，重量放在上背和脚上",
+      "en": "Don't press your neck into the floor. Your weight sits on your upper back and feet."
     }
   ],
   "tags": {
@@ -74,46 +78,42 @@
   "unilateral": false,
   "phases": {
     "start": {
-      "zh": "双脚踩稳抬髋",
-      "en": "Lift your hips"
+      "zh": "顶胯",
+      "en": "Hips up"
     },
     "peak": {
-      "zh": "顶端停稳",
-      "en": "Hold the bridge"
+      "zh": "夹紧",
+      "en": "Squeeze"
     },
     "end": {
-      "zh": "慢慢落下",
-      "en": "Lower your hips"
+      "zh": "落下",
+      "en": "Down"
     }
   },
   "defaultDose": {
     "mode": "reps",
-    "sets": 2,
-    "reps": 10,
-    "restSeconds": 30
+    "sets": 3,
+    "reps": 12,
+    "restSeconds": 45
   },
   "training": {
-    "kind": "rep_updown",
+    "kind": "rep_hold",
     "leadSeconds": 1,
     "phases": [
       {
         "id": "go",
-        "seconds": 1.2
+        "seconds": 1.0
       },
       {
         "id": "hold",
-        "seconds": 1
+        "seconds": 1.0
       },
       {
         "id": "back",
-        "seconds": 1.3
-      },
-      {
-        "id": "rest",
-        "seconds": 0.5
+        "seconds": 1.5
       }
     ],
-    "source": "full-body-gaps-r1 authored cycle"
+    "source": "real-tempo r3"
   },
   "voiceGuide": {
     "format": "pose-hub-voice-guide@1",
@@ -124,7 +124,7 @@
       "enWordsPerSecond": 2.5
     },
     "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 4,
+    "repSeconds": 3.5,
     "phaseCues": "none",
     "count": {
       "key": "n.{rep}",
@@ -134,25 +134,46 @@
       {
         "afterRep": 2,
         "role": "form",
-        "zh": "两边髋一起抬",
-        "en": "Lift both hips together",
+        "zh": "夹紧屁股往上顶，腰别拱",
+        "en": "Squeeze your butt, don't arch",
         "from": [
-          "cue2"
+          "cue1",
+          "commonErrors[0]"
         ]
       },
       {
-        "afterRep": 9,
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "两膝朝前，跟胯同宽",
+        "en": "Knees ahead, hip-width apart",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 11,
         "key": "p.last_rep"
       }
     ],
+    "before": [],
     "afterSet": {
       "moreSets": [
         "p.rest",
-        "sec.30"
+        "sec.45"
       ],
       "allDone": [
         "p.nice"
       ]
+    }
+  },
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "draft 旧稿按 STYLE r3 整条重写（原主提示带句号、书面腔「抬髋/伸髋」）；剂量 2×10 休 30→3×12 休 45；节奏 1.0/1.0/1.5=3.5 s，顶点停 1 s → rep_hold"
+      ],
+      "flags": [],
+      "by": "qua C 组 2026-12-05"
     }
   }
 }
