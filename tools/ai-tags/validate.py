@@ -24,6 +24,8 @@ CANDIDATE_FAMILIES = (
     'fitness-b8-hark', 'fitness-b9-anti', 'fitness-b9-hark', 'fitness-b10', 'fitness-b10-anti',
     'fitness-b10-hark', 'fitness-b11-anti', 'fitness-b11-hark', 'fitness-b12', 'fitness-b13',
     'fitness-b14', 'fitness-b15', 'fitness-b16', 'fitness-b17', 'fitness-b18',
+    # fitness-r14
+    'fitness-r14-anti',
 )
 CAUTION_WORDS = {'knee': ['膝'], 'lumbar': ['腰', '下背'], 'shoulder': ['肩'], 'wrist': ['手腕', '腕'], 'neck': ['脖子', '颈'], 'ankle': ['脚踝', '踝'], 'hip': ['髋']}
 ORDER = {'none': 0, 'low': 1, 'moderate': 2}

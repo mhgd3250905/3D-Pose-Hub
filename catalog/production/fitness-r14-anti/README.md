@@ -1,0 +1,38 @@
+# 健身动作库 r14 第一批（Anti 分支 `antigravity/fitness-r14-anti`）
+
+基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
+
+## 动作清单（1 项，12-04 b7 跳过项重试通过）
+
+| # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
+|---|---|---|---|---|---|
+| 1 | `h-toe-squat` | 跪坐勾趾足底拉伸（Toe Squat） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮内过线） | [spec](../../../drill-anim/specs/h-toe-squat.js) · [recipe](recipes/h-toe-squat.json) · [text](../v3-text/h-toe-squat.json) · [ai-tags](../../ai-tags/actions/h-toe-squat.json) · [sheet](previews/h-toe-squat-sheet.png) |
+
+## 修复说明与沙箱 V5 校验（Round 3 定版）
+
+- **12-04 遗留问题根治**：
+  1. 原版 `shinR/L +7.1/+7.3 mm` 离地：按 V5 `pitch=68°` 实测脚踝高度（`ANK_Y=0.2403`）精确反解 3D 股骨/胫骨三角并锁定 `KNEE_Y=0.0265`，使小腿全周期稳贴垫面（`f0/f179: +0.1/0.0 mm`，`f45/f90: +4.4/+4.1 mm`，均在 `[0.0, +4.4] mm` 内）。
+  2. 原版 `hipY=0.276` 压得过低导致 `knee 7.0°` 与 `selfClipWorst shinR|torso -31.8 mm`：调整坐高为 `hipY = 0.420 -> 0.350`（`knee 43.1° -> 21.4°`），臀部自然坐实于竖起的脚跟上方，`selfClipWorst` 转为正净空 `+27.4 mm`（`forearmL|torso`）。
+  3. 手腕/掌面贴合修正：按大腿前侧实时切向与法向计算掌心与手指朝向，手掌顺大腿前外侧自然下垂贴合，消除手腕反折与悬空。
+- **V5 数值结果（`stride 9` 21 帧 + `stride 3` 60 帧，完整明细见 [h-toe-squat.metrics.json](previews/h-toe-squat.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.0 mm`
+  - `elbow = 134.1..139.2°`（L=R）、`knee = 21.4..43.1°`（L=R）、`kneeToeRange = [0.0, 0.0] mm`
+  - `elbowPinchMin = 0.902`（>= 0.85 PASS）、`v5PinchMin = 0.789`（4x4 视觉复核确认肘部轮廓自然无收窄/扭曲）
+  - 双脚钉地漂移 `0.0 mm`、`floorMinMm`：`footL/R = 0.0/0.0 mm`、`shinL/R = 0.1/0.0 mm`（`f90: 4.4/4.1 mm`）、`thighL/R = 7.0/8.5 mm`、`selfClipWorst = +27.4 mm`
+- **预览验证**：
+  - 4×4 拼图：[h-toe-squat-sheet.png](previews/h-toe-squat-sheet.png)（`cam / side / top / q34` × `f0 / f45 / f90 / f179`，视觉复核 **PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-toe-squat-preview.mp4`，按 `.gitignore` 不入 Git）：60 帧 @ 10 fps = 6.0 s（360×360，52 KB），首尾帧平均像素差 `0.0050`（平滑闭环）。
+
+## 文案、AI 标签与语音审计（12-05 标准）
+
+- **v3-text**（[h-toe-squat.json](../v3-text/h-toe-squat.json)）：STYLE r3 + §8 + §9，静态拉伸 `2 组 × 30 秒，休 15 秒`，含 `doseRange`（`sets 1–3 / seconds 15–45 / restSeconds 10–30`）、`coverFrame: 90`、`training`、`voiceGuide`；`python tools/action-package-v3/text.py --ids h-toe-squat --tempo --weak --dupes` 返回 `checked: 1, failed: 0, warnings: 0, weakWords: 0, tempoHits: 0, dupeSentences: 0`。
+- **ai-tags & 索引**（[h-toe-squat.json](../../ai-tags/actions/h-toe-squat.json)、[library-index.md](../../ai-tags/library-index.md)）：`scenes: ["home", "gym", "hotel"]`、`requiredEquipment: ["mat"]`（vocabulary 正式 id）、`difficulty: 2`（双端一致）；`python tools/ai-tags/validate.py --strict` 返回 `library actions: 500  tagged: 500  missing: 0  OK`，`python tools/ai-tags/index.py --check` 通过。
+- **语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-toe-squat/`，不入 Git）**：10/10 全部 `passed`，所有 `voiceGuide` 句均完整落入时间窗：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.72 s / -16.2 | 0.81 s / -16.1 | — | pass / pass |
+| `primaryCue` | 4.11 s / -16.1 | 2.88 s / -16.2 | — | pass / pass |
+| `g.set.1`（`at: 4`） | 3.16 s / -16.1 | 2.51 s / -16.1 | 8.7 s | pass / pass |
+| `g.set.2`（`at: 13`） | 3.41 s / -16.0 | 2.60 s / -16.2 | 7.7 s | pass / pass |
+| `g.set.3`（`at: 21`） | 4.06 s / -16.0 | 3.27 s / -16.1 | 5.7 s | pass / pass |
