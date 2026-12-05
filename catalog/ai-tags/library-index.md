@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 515 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 175 个设计候选。
+本表按稳定 ID 收录 517 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 177 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -468,13 +468,14 @@
 | [面墙画弧摆腿](actions/t-wall-leg-arc-swing.json)<br>Wall Crescent Leg Arc | [双语说明](../production/v3-text/t-wall-leg-arc-swing.json) | r2-v44 已收录 | 下肢 | 墙 | 居家、办公室、健身房 | 面对墙双手扶墙，一条腿伸直从身体左前上方画一个大弧扫到右侧高处，唤醒大腿内侧和屁股外侧。 |
 | [宽距侧蹲（一腿伸直）左右移](actions/t-wide-side-squat-shift.json)<br>Straight-Leg Side Squat Shift | [双语说明](../production/v3-text/t-wide-side-squat-shift.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房 | 打开大腿内侧和髋，左右移重心，为腿部动作热身 |
 
-## 静态拉伸（63）
+## 静态拉伸（65）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [仰卧香蕉式侧弯](actions/h-banana.json)<br>Lying Banana Side Stretch | [双语说明](../production/v3-text/h-banana.json) | r2-v44 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 躺着拉伸身体两侧的放松动作，久坐腰侧紧时用。 |
 | [仰卧弹力带单腿向外落](actions/h-band-leg-out.json)<br>Lying Band Leg Drop-Out | [双语说明](../production/v3-text/h-band-leg-out.json) | r2-v44 已收录 | 下肢 | 长弹力带、瑜伽垫 | 居家、健身房、酒店 | 躺着用弹力带托腿拉伸大腿内侧和后侧，适合训练后放松。 |
 | [双臂环抱上背拉伸](actions/h-bilateral-upper-back-hug.json)<br>Upper Back Hug Stretch | [双语说明](../production/v3-text/h-bilateral-upper-back-hug.json) | r2-v44 已收录 | 上肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 站着就能做的上背和肩胛间拉伸，久坐肩背紧时随时用。 |
+| [弓式](actions/h-bow-pose.json)<br>Bow Pose | [双语说明](../production/v3-text/h-bow-pose.json) | 设计候选 | 全身 | 徒手 | 居家、健身房、酒店、户外 | 俯卧，双手向后扶住两侧脚踝，脚往后蹬手，把胸口和大腿同时抬离垫面保持，练背部力量并拉开身体前侧。 |
 | [跪姿骆驼式](actions/h-camel-pose.json)<br>Kneeling Camel Pose | [双语说明](../production/v3-text/h-camel-pose.json) | 设计候选 | 全身 | 瑜伽垫 | 居家、健身房、酒店 | 跪立把胯往前推、抬胸后仰，双手扶住脚跟停住 30 秒，打开胸口和大腿前侧。 |
 | [扶椅屈肘手臂后侧拉伸](actions/h-chair-elbow-triceps-stretch.json)<br>Chair Bent-Elbow Triceps Stretch | [双语说明](../production/v3-text/h-chair-elbow-triceps-stretch.json) | r2-v44 已收录 | 上肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅背拉伸三头肌和腋下，工位旁做的上肢放松。 |
 | [扶椅侧背拉伸](actions/h-chair-lat.json)<br>Chair-Supported Lat Stretch | [双语说明](../production/v3-text/h-chair-lat.json) | r2-v44 已收录 | 上肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅背俯身拉伸背阔肌，久坐后打开肩背。 |
@@ -485,6 +486,7 @@
 | [下犬式压肩](actions/h-dd-shoulder.json)<br>Downward Dog Shoulder Press | [双语说明](../production/v3-text/h-dd-shoulder.json) | r2-v44 已收录 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 下犬式压肩打开腋下和胸，需要手腕能撑地。 |
 | [门框双前臂胸部拉伸](actions/h-doorframe-forearms-pec-native-r3.json)<br>Doorframe Forearm Chest Stretch | [双语说明](../production/v3-text/h-doorframe-forearms-pec-native-r3.json) | r2-v44 已收录 | 上肢 | 门框 | 居家、办公室、酒店 | 有门框就能做的双侧胸前拉伸，适合久坐圆肩、工间或训练后放松。 |
 | [坐姿双鸽式](actions/h-double-pigeon.json)<br>Double Pigeon | [双语说明](../production/v3-text/h-double-pigeon.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店 | 坐姿双腿叠放前倾，拉臀部与胯外侧，久坐后开胯的放松选择。 |
+| [鱼式（肘撑版）](actions/h-fish-pose.json)<br>Fish Pose (Forearm-Supported) | [双语说明](../production/v3-text/h-fish-pose.json) | 设计候选 | 上肢 | 徒手 | 居家、健身房、酒店、户外 | 仰卧，双手压在臀下、双肘撑地，把胸口向上抬、头轻轻后仰（头不着地）保持，打开胸口和肩膀前侧。 |
 | [跪姿门闩式侧伸](actions/h-gate-pose.json)<br>Kneeling Gate Pose Side Stretch | [双语说明](../production/v3-text/h-gate-pose.json) | 设计候选 | 核心 | 瑜伽垫 | 居家、健身房 | 单膝跪、另一腿侧伸，上面的手贴耳往伸腿那边侧弯，每侧保持 30 秒，拉开体侧和大腿内侧。 |
 | [半跪手拉脚大腿前侧拉伸](actions/h-half-kneeling-quad-stretch.json)<br>Half-Kneeling Quad Stretch | [双语说明](../production/v3-text/h-half-kneeling-quad-stretch.json) | r2-v44 已收录 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 久坐后大腿前侧和髋前侧都紧时的训练后放松拉伸，需要能跪在垫子上。 |
 | [仰卧扶踝快乐婴儿式](actions/h-happy-baby.json)<br>Happy Baby Pose with Ankle Hold | [双语说明](../production/v3-text/h-happy-baby.json) | 设计候选 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧双手扶住外踝上方的小腿，两膝向腋旁分开并同时保持，拉伸双侧臀部和大腿内侧。 |
