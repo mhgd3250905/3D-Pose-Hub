@@ -347,6 +347,39 @@ T['h-db-side-lying-lateral-raise'] = dict(
            '与 h-side-er（侧卧肩外旋：屈肘 90° 夹在体侧，只转前臂）区分：本条手臂伸直、整条手臂从大腿前举到朝天',
            '与 h-chair-seated-db-lateral-raise（坐椅双手侧平举）区分：本条侧卧单手、举到手臂垂直地面'])
 
+T['h-db-half-kneeling-press'] = dict(
+    name=zhen('单膝跪姿单臂哑铃推举', 'Half-Kneeling Single-Arm Dumbbell Press'),
+    purpose=zhen('一条腿跪着、一只手把哑铃推过头顶，练肩膀和手臂后侧；跪着腿借不上力，腰腹和屁股得把身子稳住', 'Kneel on one knee and press one dumbbell overhead to work your shoulder and the back of your arm. Kneeling takes your legs out of it, so your stomach and glutes have to keep you steady.'),
+    cues=[c(1, '上身直立不歪，把哑铃竖直推过头顶', 'Stay tall without leaning and press the dumbbell straight overhead', True),
+          c(2, '单膝跪在垫上，前脚踩地、前膝约成直角；跪地那条腿同一侧的手握哑铃放在肩前，掌心朝内。', 'Kneel on one knee on the mat, front foot flat with the front knee at about a right angle. Hold the dumbbell at your shoulder on the same side as the kneeling leg, palm facing in.'),
+          c(3, '推到手臂伸直、哑铃在肩膀正上方，再慢慢放回肩前；夹紧屁股，别让身体往一边歪。一侧做完再换另一侧。', 'Press until your arm is straight with the dumbbell over your shoulder, then lower it slowly to your shoulder. Squeeze your glutes and don\'t tip to one side. Finish one side before switching.')],
+    errors=[zhen('推的时候上身往另一侧歪，或者往后仰', 'Leaning to the other side or arching back as you press.'),
+            zhen('哑铃往前推出去，没在肩膀正上方', 'Pushing the dumbbell forward instead of straight up over your shoulder.')],
+    cautions=[zhen('跪着的膝盖下面多垫一层，膝盖硌得疼就换成站姿推举', 'Put extra padding under the kneeling knee, and switch to a standing press if it still hurts.'),
+              zhen('举过头顶时肩膀发紧，就换轻一点的哑铃，推到手臂快伸直为止', 'If your shoulder feels tight overhead, use a lighter dumbbell and stop just short of a straight arm.')],
+    tags={'category': 'strength', 'activeMuscles': ['deltoids', 'triceps'], 'synergistMuscles': ['abs', 'glutes'], 'equipment': ['dumbbell', 'mat'], 'position': 'half-kneeling', 'difficulty': 2},
+    unilateral=True, startingSide='right',
+    dose={'mode': 'reps', 'sets': 3, 'reps': 8, 'restSeconds': 60},
+    phases={'start': zhen('跪稳架肩', 'Kneel tall, rack'), 'peak': zhen('推过头顶', 'Press overhead'), 'end': zhen('哑铃回到肩前', 'Dumbbell at the shoulder')},
+    training={'kind': 'rep_updown', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 1.2}, {'id': 'hold', 'seconds': 0.4}, {'id': 'back', 'seconds': 1.3}, {'id': 'rest', 'seconds': 0.6}],
+              'perSide': 'each-side-separately', 'source': 'real-tempo r3', 'sideSwitchSeconds': 10},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 3.5, 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 2, 'role': 'form', 'zh': '上身直立不歪', 'en': 'Stay tall, no leaning', 'from': ['cue1', 'commonErrors[0]']},
+                         {'afterRep': 5, 'role': 'halfway', 'zh': '哑铃在肩膀正上方', 'en': 'Dumbbell right over your shoulder', 'from': ['cue3', 'commonErrors[1]']},
+                         {'afterRep': 7, 'key': 'p.last_rep'}],
+           'before': ['p.right_first'],
+           'afterSet': {'moreSets': ['p.rest', 'sec.60'], 'allDone': ['p.nice'], 'sideDone': ['p.switch_left']},
+           'sides': {'order': ['right', 'left'], 'perSide': 'each-side-separately', 'note': '一侧全部组做完再换边；换边准备 10 秒（training.sideSwitchSeconds，App 未接入）'}},
+    changes=['fitness-r14 第五批（qua，2026-12-06）新动作，mhgd 06:14 派单：半跪（前腿屈膝约 90° 脚踩地、后膝着垫），与后膝同一侧的手握哑铃在肩前，竖直推到头顶锁肘再放回，躯干不侧倾',
+             '单侧先做完一侧再换（each-side-separately），每侧 3 组 × 8 次，休 60 秒；一下 3.5 s（推起 1.2 / 顶端 0.4 / 放回 1.3 / 0.6），在 3–4 s 常规内；难度 2；换边要换跪的腿，sideSwitchSeconds 10',
+             '演示右手、右膝着地（startingSide right），2 次 × 3.5 s；推举臂路径与前臂补偿沿用 h-db-z-press，另一只手臂体侧自然下垂；文字用「同一侧」，不写死左右'],
+    flags=['与 deltoids-C（地雷杆半跪推举：杆一头固定，斜向前上推）区分：本条用哑铃、竖直向上推到肩正上方',
+           '与 h-db-press（站姿双手哑铃推举）区分：本条半跪、单手，腿借不上力，要稳住躯干不侧倾',
+           '与 h-db-z-press（坐地双腿伸直双手推举）区分：本条半跪单手、前后脚分开支撑',
+           '架肩位手臂路径同 h-db-z-press / h-db-squat-press（哑铃在侧视里略在下巴前），如需更贴肩请审核定'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:

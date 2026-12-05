@@ -190,6 +190,23 @@ T['h-db-side-lying-lateral-raise'] = dict(
     confidence='medium',
     diffReason='单关节肩外展、躺着不能借力，动作简单但阻力在下半程更大，需用轻哑铃控制，定 2')
 
+T['h-db-half-kneeling-press'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='mat', floorRequired=True, impact='none', sweat='light',
+    requiredEquipment=['dumbbell', 'mat'], optionalEquipment=[], substitutes=[{'for': 'dumbbell', 'use': ['water-bottle'], 'loadNote': 'lighter'}],
+    trainingType=['strength'], movementPattern=['push-vertical', 'anti-lateral-flexion'],
+    contraction=['dynamic'], plane=['sagittal'], bodyRegion=['upper', 'core'],
+    primaryMuscles=['deltoids', 'triceps'], secondaryMuscles=['upper-traps', 'serratus'], stabilizers=['abs', 'obliques', 'glute-max'],
+    joints=[{'joint': 'shoulder', 'actions': ['flexion', 'abduction']}, {'joint': 'elbow', 'actions': ['extension', 'flexion']},
+            {'joint': 'scapulothoracic', 'actions': ['upward-rotation']}],
+    intensity='moderate', prerequisites=['overhead-range', 'kneeling-tolerance'], laterality='unilateral',
+    jointStress=js(shoulder='low', knee='low'),
+    populationNotes=[], sessionRole=['main'], goals=['strength', 'hypertrophy'],
+    alternatives=['h-db-press', 'deltoids-C'], regressions=['h-db-press'], progressions=['h-db-z-press'],
+    aiSummary={'zh': '半跪（前腿屈膝约 90°、后膝着垫），与后膝同一侧的手把哑铃从肩前竖直推到头顶锁肘再放回，躯干不侧倾，一侧做完换边。',
+               'en': 'Half-kneeling; press one dumbbell on the kneeling-leg side from the shoulder straight up to a locked arm and back, trunk upright, then switch sides.'},
+    confidence='medium',
+    diffReason='单手过头推举加半跪窄支撑，需要稳住躯干不侧倾，但动作路径简单、重量可轻，定 2')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

@@ -1263,6 +1263,103 @@
       "related": "h-db-lateral",
       "status": "sandbox-passing",
       "brief": "健身动作库 r14 第五批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 06:14 派单）：侧卧哑铃侧平举、单膝跪姿单臂哑铃推举；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handR:head,forearmR:head,handL:thighL,forearmL:thighL,handL:torso,forearmL:torso",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/neck-relief-floor-r1.mjs"
+      ],
+      "id": "h-db-half-kneeling-press",
+      "nameZh": "单膝跪姿单臂哑铃推举",
+      "nameEn": "Half-Kneeling Single-Arm Dumbbell Press",
+      "item": "单膝跪姿单臂哑铃推举（半跪垫上，与后膝同一侧的手一只哑铃；r14 第五批）",
+      "plans": "半跪在垫上：前（左）脚踩地屈膝约 90°，后（右）膝、小腿、脚背着垫；与后膝同一侧的（右）手握一只哑铃在肩前、掌心朝内；竖直向上推到头顶锁肘（肘 ≥172°）、哑铃在肩正上方，再放回肩前；躯干直立不侧倾，另一只手臂在体侧自然下垂；单侧，示范右手右膝着地，另一侧为镜像；一次 3.5 s（架肩 0.3、推起 1.2、顶 0.4、放回 1.3、架肩 0.3），2 次 7 s，首尾帧相同；半跪身体沿用 h-half-kneeling-overhead-reach，推举臂与 hub elbowTwist 补偿沿用 h-db-z-press，单手握铃同 h-db-z-press",
+      "spec": "drill-anim/specs/h-db-half-kneeling-press.js",
+      "camera": {
+        "dir": [
+          0.7,
+          0.12,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 1.6
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "foot-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "foot-L"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "hand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        27,
+        48,
+        80
+      ],
+      "sheetLabels": [
+        "rack: half kneeling, dumbbell at the shoulder",
+        "pressing straight up",
+        "top: elbow locked over the shoulder",
+        "lowering to the shoulder"
+      ],
+      "sheetViews": "cam:0.7,0.12,1;front:1,0.1,0.02;side:0.02,0.12,1;back:-1,0.15,0.02",
+      "related": "h-db-press",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第五批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 06:14 派单）：侧卧哑铃侧平举、单膝跪姿单臂哑铃推举；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
     }
   ]
 }

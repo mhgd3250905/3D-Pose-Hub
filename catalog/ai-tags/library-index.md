@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 510 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 170 个设计候选。
+本表按稳定 ID 收录 511 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 171 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（292）
+## 力量（293）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -85,6 +85,7 @@
 | [仰卧哑铃臂屈伸](actions/h-db-floor-skull-crusher.json)<br>Dumbbell Floor Skull Crusher | [双语说明](../production/v3-text/h-db-floor-skull-crusher.json) | 设计候选 | 上肢 | 哑铃、瑜伽垫 | 居家、健身房、酒店 | 仰卧在地，大臂竖着只弯伸手肘，双哑铃练大臂后面。 |
 | [站姿双哑铃前平举](actions/h-db-front-raise.json)<br>Standing Dumbbell Front Raise | [双语说明](../production/v3-text/h-db-front-raise.json) | r2-v44 已收录 | 上肢 | 哑铃 | 居家、健身房、酒店 | 练三角肌前束的单关节动作，用轻重量。 |
 | [哑铃臀桥](actions/h-db-glute-bridge.json)<br>Dumbbell Glute Bridge | [双语说明](../production/v3-text/h-db-glute-bridge.json) | 设计候选 | 下肢、核心 | 哑铃、瑜伽垫 | 居家、健身房 | 躺着屈膝，哑铃横放胯前，脚后跟踩实把屁股顶到一条线，给臀桥加点重量。 |
+| [单膝跪姿单臂哑铃推举](actions/h-db-half-kneeling-press.json)<br>Half-Kneeling Single-Arm Dumbbell Press | [双语说明](../production/v3-text/h-db-half-kneeling-press.json) | 设计候选 | 上肢、核心 | 哑铃、瑜伽垫 | 居家、健身房、酒店 | 半跪（前腿屈膝约 90°、后膝着垫），与后膝同一侧的手把哑铃从肩前竖直推到头顶锁肘再放回，躯干不侧倾，一侧做完换边。 |
 | [站姿双哑铃锤式弯举](actions/h-db-hammer-curl.json)<br>Standing Dumbbell Hammer Curl | [双语说明](../production/v3-text/h-db-hammer-curl.json) | r2-v44 已收录 | 上肢 | 哑铃 | 居家、健身房、酒店 | 锤式握法同时练二头和前臂，对手腕友好。 |
 | [马步双哑铃侧平举](actions/h-db-horse-stance-lateral-raise.json)<br>Horse Stance Dumbbell Lateral Raise | [双语说明](../production/v3-text/h-db-horse-stance-lateral-raise.json) | 设计候选 | 上肢、下肢 | 哑铃 | 居家、健身房 | 蹲住宽马步不动，双哑铃向两侧平举到肩高，练肩中束，同时练大腿。 |
 | [俯身哑铃后伸臂](actions/h-db-kickback.json)<br>Bent-Over Dumbbell Kickback | [双语说明](../production/v3-text/h-db-kickback.json) | r2-v44 已收录 | 上肢 | 哑铃 | 居家、健身房、酒店 | 俯身保持平背做哑铃后伸臂，孤立练三头。 |
