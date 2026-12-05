@@ -50,10 +50,6 @@
  ],
  "commonErrors": [
   {
-   "zh": "手撑地借力",
-   "en": "Pushing off the floor with your hands."
-  },
-  {
    "zh": "膝盖重重砸在地上",
    "en": "Dropping your knees hard onto the floor."
   },
@@ -66,6 +62,10 @@
   {
    "zh": "跪着膝盖硌得疼就加厚垫子或垫条毛巾",
    "en": "If kneeling hurts your knees, add a thicker mat or a folded towel."
+  },
+  {
+   "zh": "起不来就一只手扶椅子借点力",
+   "en": "If you can't get up, hold a chair with one hand for help."
   }
  ],
  "tags": {
@@ -77,7 +77,7 @@
   "synergistMuscles": [
    "hip-flexors",
    "calves",
-   "core"
+   "abs"
   ],
   "equipment": [
    "mat"
@@ -136,7 +136,14 @@
     "动画每次都是右脚先迈；真实练法常每次换脚领先，文案未写死方向，App 是否需要换脚提示请开哥定"
    ]
   },
-  "-1": "release/fitness-meta-r1（Hark）：按开哥默认口径「跪立到深蹲每次提醒换脚」，加 cue4（两脚轮流先迈），第 2、5 次的两句提醒都写上换脚（STYLE 限每组 2 句自写提醒，未逐次加）"
+  "-1": "release/fitness-meta-r1（Hark）：按开哥默认口径「跪立到深蹲每次提醒换脚」，加 cue4（两脚轮流先迈），第 2、5 次的两句提醒都写上换脚（STYLE 限每组 2 句自写提醒，未逐次加）",
+  "audit-r1": {
+   "changes": [
+    "r2 口径：tags.synergistMuscles: core→abs（全库口径，去重）；常见错 3→2（手撑地借力改成注意事项里的扶椅退阶）；注意事项 1→2（未改念的句子）"
+   ],
+   "flags": [],
+   "by": "Hark audit-r1-f r2 2026-12-05"
+  }
  },
  "voiceGuide": {
   "format": "pose-hub-voice-guide@1",
@@ -162,7 +169,7 @@
     "from": [
      "cue4",
      "cue3",
-     "commonErrors[1]"
+     "commonErrors[0]"
     ]
    },
    {
@@ -173,7 +180,7 @@
     "from": [
      "cue4",
      "cue2",
-     "commonErrors[2]"
+     "commonErrors[1]"
     ]
    },
    {
