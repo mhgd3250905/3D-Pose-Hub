@@ -1,190 +1,195 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "t-standing-scalene-stretch",
-  "reviewStatus": "ai-reviewed-r3-needs-user-review",
-  "sources": [
-    "drill-anim/specs/t-standing-scalene-stretch.js",
-    "tools/extra-neck-roller-r1/standards/t-standing-scalene-stretch.json"
-  ],
-  "name": {
-    "zh": "站姿歪头拉侧颈",
-    "en": "Standing Side Neck Stretch"
+ "format": "pose-hub-action-text@1",
+ "id": "t-standing-scalene-stretch",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/t-standing-scalene-stretch.js",
+  "tools/extra-neck-roller-r1/standards/t-standing-scalene-stretch.json"
+ ],
+ "name": {
+  "zh": "站姿歪头拉侧颈",
+  "en": "Standing Side Neck Stretch"
+ },
+ "purpose": {
+  "zh": "拉开脖子侧前方那一条",
+  "en": "Stretches the front and side of your neck."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手按住锁骨下面，头往另一边歪，下巴微抬",
+    "en": "Hand below your collarbone, tilt your head away, chin up a little"
+   }
   },
-  "purpose": {
-    "zh": "拉开脖子侧前方那一条",
-    "en": "Stretches the front and side of your neck."
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "一只手搭在另一边锁骨下面的上胸，肩膀放低。",
+    "en": "Rest one hand on your upper chest just below the opposite collarbone, shoulder down."
+   }
   },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "手按住锁骨下面，头往另一边歪，下巴微抬",
-        "en": "Hand below your collarbone, tilt your head away, chin up a little"
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "一只手搭在另一边锁骨下面的上胸，肩膀放低。",
-        "en": "Rest one hand on your upper chest just below the opposite collarbone, shoulder down."
-      }
-    },
-    {
-      "id": "cue3",
-      "primary": false,
-      "text": {
-        "zh": "耳朵往另一边肩膀靠，下巴只抬一点点，别仰头。",
-        "en": "Ease your ear toward the other shoulder and lift your chin only a touch. Don't tip your head back."
-      }
-    }
-  ],
-  "commonErrors": [
-    {
-      "zh": "仰头太多",
-      "en": "Tipping your head back too far."
-    },
-    {
-      "zh": "手使劲压胸口",
-      "en": "Pressing hard on your chest."
-    }
-  ],
-  "cautions": [
-    {
-      "zh": "手臂发麻就把头摆正歇会儿",
-      "en": "If your arm tingles, bring your head back to the middle and rest."
-    },
-    {
-      "zh": "头晕或脖子刺疼就停",
-      "en": "Stop if you feel dizzy or a sharp pain in your neck."
-    }
-  ],
-  "tags": {
-    "category": "stretch",
-    "activeMuscles": [
-      "neck"
-    ],
-    "position": "standing",
-    "difficulty": 1,
-    "synergistMuscles": [],
-    "equipment": []
-  },
-  "unilateral": true,
-  "startingSide": "right",
-  "defaultDose": {
-    "mode": "time",
-    "sets": 2,
-    "seconds": 30,
-    "restSeconds": 10
-  },
-  "phases": {
-    "start": {
-      "zh": "手按锁骨下",
-      "en": "Hand on chest"
-    },
-    "peak": {
-      "zh": "头歪向一边",
-      "en": "Tilt away"
-    },
-    "end": {
-      "zh": "头摆正",
-      "en": "Head centered"
-    }
-  },
-  "training": {
-    "kind": "hold",
-    "leadSeconds": 1,
-    "perSide": "each-side-separately"
-  },
-  "review": {
-    "r3": {
-      "changes": [
-        "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
-        "audit-r1 D（2026-12-05）：改名：「站姿斜角肌拉伸」→「站姿歪头拉侧颈」（肌肉学名听不懂）",
-        "audit-r1 D（2026-12-05）：剂量每侧 1×30 → 2×30 s；站着原地换边，去掉 sideSwitchSeconds",
-        "audit-r1 D（2026-12-05）：cue 去掉写死的「左/右」"
-      ],
-      "flags": [
-        "改名「站姿歪头拉侧颈」/ Standing Side Neck Stretch，请开哥确认"
-      ]
-    }
-  },
-  "voiceGuide": {
-    "format": "pose-hub-voice-guide@1",
-    "status": "script-only",
-    "mode": "hold",
-    "speechRate": {
-      "zhCharsPerSecond": 4,
-      "enWordsPerSecond": 2.5
-    },
-    "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "set": [
-      {
-        "at": 0,
-        "key": "p.go"
-      },
-      {
-        "at": 4,
-        "role": "posture",
-        "zh": "手按住锁骨下面，肩膀放低",
-        "en": "Hand under the collarbone, shoulder low",
-        "from": [
-          "cue2"
-        ]
-      },
-      {
-        "at": 12,
-        "role": "halfway",
-        "zh": "下巴只抬一点，不往后仰",
-        "en": "Chin up a touch, no tipping back",
-        "from": [
-          "cue3",
-          "commonErrors[0]"
-        ]
-      },
-      {
-        "at": 20,
-        "role": "posture",
-        "zh": "手只轻轻按着，不使劲",
-        "en": "Light pressure from your hand",
-        "from": [
-          "commonErrors[1]"
-        ]
-      },
-      {
-        "at": 27,
-        "key": "n.3"
-      },
-      {
-        "at": 28,
-        "key": "n.2"
-      },
-      {
-        "at": 29,
-        "key": "n.1"
-      }
-    ],
-    "afterSet": {
-      "moreSetsSameSide": [
-        "p.rest",
-        "sec.10"
-      ],
-      "sideDone": [
-        "p.release",
-        "p.switch_left"
-      ],
-      "allDone": [
-        "p.release",
-        "p.nice"
-      ]
-    },
-    "sides": {
-      "order": [
-        "right",
-        "left"
-      ],
-      "perSide": "each-side-separately"
-    }
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "耳朵往另一边肩膀靠，下巴只抬一点点，别仰头。",
+    "en": "Ease your ear toward the other shoulder and lift your chin only a touch. Don't tip your head back."
+   }
   }
+ ],
+ "commonErrors": [
+  {
+   "zh": "仰头太多",
+   "en": "Tipping your head back too far."
+  },
+  {
+   "zh": "手使劲压胸口",
+   "en": "Pressing hard on your chest."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "手臂发麻就把头摆正歇会儿",
+   "en": "If your arm tingles, bring your head back to the middle and rest."
+  },
+  {
+   "zh": "头晕或脖子刺疼就停",
+   "en": "Stop if you feel dizzy or a sharp pain in your neck."
+  }
+ ],
+ "tags": {
+  "category": "stretch",
+  "activeMuscles": [
+   "neck"
+  ],
+  "position": "standing",
+  "difficulty": 1,
+  "synergistMuscles": [],
+  "equipment": []
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "time",
+  "sets": 2,
+  "seconds": 30,
+  "restSeconds": 10
+ },
+ "phases": {
+  "start": {
+   "zh": "手按锁骨下",
+   "en": "Hand on chest"
+  },
+  "peak": {
+   "zh": "头歪向一边",
+   "en": "Tilt away"
+  },
+  "end": {
+   "zh": "头摆正",
+   "en": "Head centered"
+  }
+ },
+ "training": {
+  "kind": "hold",
+  "leadSeconds": 1,
+  "perSide": "each-side-separately"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+    "audit-r1 D（2026-12-05）：改名：「站姿斜角肌拉伸」→「站姿歪头拉侧颈」（肌肉学名听不懂）",
+    "audit-r1 D（2026-12-05）：剂量每侧 1×30 → 2×30 s；站着原地换边，去掉 sideSwitchSeconds",
+    "audit-r1 D（2026-12-05）：cue 去掉写死的「左/右」"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 全库口径：颈部新名开哥接受（2026-12-05 全库审核 r2），去掉待确认 flag"
+   ],
+   "flags": [],
+   "by": "qua H 组 2026-12-05 r2 全库口径"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "hold",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "set": [
+   {
+    "at": 0,
+    "key": "p.go"
+   },
+   {
+    "at": 4,
+    "role": "posture",
+    "zh": "手按住锁骨下面，肩膀放低",
+    "en": "Hand under the collarbone, shoulder low",
+    "from": [
+     "cue2"
+    ]
+   },
+   {
+    "at": 12,
+    "role": "halfway",
+    "zh": "下巴只抬一点，不往后仰",
+    "en": "Chin up a touch, no tipping back",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "at": 20,
+    "role": "posture",
+    "zh": "手只轻轻按着，不使劲",
+    "en": "Light pressure from your hand",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "at": 27,
+    "key": "n.3"
+   },
+   {
+    "at": 28,
+    "key": "n.2"
+   },
+   {
+    "at": 29,
+    "key": "n.1"
+   }
+  ],
+  "afterSet": {
+   "moreSetsSameSide": [
+    "p.rest",
+    "sec.10"
+   ],
+   "sideDone": [
+    "p.release",
+    "p.switch_left"
+   ],
+   "allDone": [
+    "p.release",
+    "p.nice"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately"
+  }
+ }
 }
