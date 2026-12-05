@@ -49,6 +49,10 @@ NEW_COMMON = ("p.di", "p.set", "u.sets", "p.last_set")
 KEEP_V44 = {("t-seated-straddle-lifts", "en", "g.rem.1")}
 # mhgd 2026-12-05: keep the r2-v44 record (text + voice + media) unchanged for this release.
 ROLLBACK_V44 = {"s-9090": "新稿（audit-r1 90/90 坐姿拉胯）与 s-9090-r4.js 重渲留下批；本次文本与语音退回 r2-v44"}
+# fix-r1 (mhgd 2026-12-05): released duplicate pairs keep both records; the later-added one is hidden from the App
+# (availableForApp/availableForTraining false), pending 开哥's final call. See catalog/production/fix-r1/README.md.
+HIDE_FROM_APP = {"h-band-pallof": "与 obliques-B 同一个动作（obliques-B-r2.js 直接复用 h-band-pallof-r2.js，文字/剂量相同）；"
+                                  "h-band-pallof 后加（2026-10-18 vs 2026-10-09），先不给 App，待开哥定"}
 META_MEDIA = Path("/workspace/work/meta-media-r1")
 MEDIA_SET = "fitness-20261205"
 HARK50 = Path("/workspace/work/audit-r1-voice/plan-hark50.json")
@@ -458,9 +462,12 @@ def build(out, source_commit, stamp):
         tax[section][code] = entry
         tax_added.append(f"{section}/{code}")
 
-    rolled_back = []
+    rolled_back, hidden = [], []
     for a in catalog["actions"]:
         aid = a["id"]
+        if aid in HIDE_FROM_APP:
+            a["availableForApp"] = a["availableForTraining"] = False
+            hidden.append(aid)
         if aid in ROLLBACK_V44:
             rolled_back.append(aid)  # r2-v44 record kept byte-for-byte (text, voiceGuide, voice, media, drill)
             continue
@@ -735,6 +742,7 @@ def build(out, source_commit, stamp):
         "stagedVoiceInCatalog": sum(1 for s in staged if s["inCatalog"]),
         "voiceFiles": n, "voiceBytes": b, "commonAdded": manifest["commonAdded"],
         "rolledBackToR2v44": {i: ROLLBACK_V44[i] for i in rolled_back},
+        "hiddenFromApp": {i: HIDE_FROM_APP[i] for i in hidden},
         "mediaAttached": attached_ids, "mediaAttachedCount": len(attached_ids),
         "mediaNot200": not_200, "pendingNoMedia": sorted(p["id"] for p in pending),
         "mediaFiles": md["mediaFiles"], "mediaBytes": md["mediaBytes"],

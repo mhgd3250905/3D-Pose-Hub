@@ -22,7 +22,15 @@
     "dumbbell"
   ],
   "optionalEquipment": [],
-  "substitutes": [],
+  "substitutes": [
+    {
+      "for": "dumbbell",
+      "use": [
+        "water-bottle"
+      ],
+      "loadNote": "lighter"
+    }
+  ],
   "trainingType": [
     "strength"
   ],
@@ -82,7 +90,22 @@
     "en": "Strengthen the wrist as it moves toward the little-finger side."
   },
   "confidence": "medium",
-  "notes": [],
+  "notes": [
+    {
+      "field": "substitutes",
+      "existing": [],
+      "chosen": [
+        {
+          "for": "dumbbell",
+          "use": [
+            "water-bottle"
+          ],
+          "loadNote": "lighter"
+        }
+      ],
+      "reason": "fix-r1（2026-12-05）：audit-r1 已定加水瓶替代（文本注意事项已写「换轻的哑铃或握水瓶」）；握住瓶底一端、瓶身朝前，同样是偏心负重做手腕下摆，比哑铃轻。场景仍只标 home，消掉 validate --strict 的「非健身房场景要健身房器械无替代」WARN。中文名「手腕哑铃下摆」不改，英文名保留"
+    }
+  ],
   "reviewNotes": [
     "R3 居家新增候选，动作画面与文案一起送审。"
   ]

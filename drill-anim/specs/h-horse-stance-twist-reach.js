@@ -1,4 +1,4 @@
-// h-horse-stance-twist-reach 马步前平举转体 (horse stance twist reach) · fitness-b11 (Hark, 2026-12-04, branch qua/fitness-b11-hark).
+// h-horse-stance-twist-reach 马步平举转体 (Horse Stance Trunk Rotation; renamed from 马步前平举转体 / Horse Stance Twist Reach in fix-r1, 2026-12-05, motion unchanged) · fitness-b11 (Hark, 2026-12-04, branch qua/fitness-b11-hark).
 // Hold a wide horse stance, both arms straight out in front at shoulder height, palms facing each other. Turn the chest about 35 deg
 // to the right (pelvis, knees and feet still), the arms and head going with the chest, hold, come back to centre; then to the left.
 // 10.667 s loop (320 frames) = right then left, 5.333 s each: still 0-0.4 s, turn 0.4-1.9 s, hold 1.9-2.9 s, back 2.9-4.4 s,
@@ -32,7 +32,7 @@ const P = build(DUR, {
 }, { turn: tOf });
 export const probe = { tOf, angOf, armR };
 export default {
-  id: 'h-horse-stance-twist-reach', name: '马步前平举转体', nameEn: 'Horse Stance Twist Reach',
+  id: 'h-horse-stance-twist-reach', name: '马步平举转体', nameEn: 'Horse Stance Trunk Rotation',
   sourceBatch: 'fitness-b11',
   modelProfile: 'training-human-v2plus', fps: 30, size: 1080, alignClavicles: false,
   v2plus: { outfit: 'compression', torso: 'base', limbs: 'base', hands: 'base', skin: 'realistic' },

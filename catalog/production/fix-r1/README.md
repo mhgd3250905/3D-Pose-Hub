@@ -16,3 +16,14 @@
 - 依据：fitness-meta-r1 文本审核记录（v3-text review r3「不照动画 5 s 里椅面停 1 s；轻点 <0.8 s 用 rep_updown」「hip-abductors 由主动肌移到协同」）。
 - 新 spec `h-pistol-box-squat-r3.js`（r2 不动），配方 `recipes/h-pistol-box-squat.json`：一下 5 s（下 3 / 坐停 1 / 起 1）→ 4.5 s（下 2.5 / 轻点 0.5 / 起 1.5），与文本「轻点椅面就起、别坐实」和 voiceGuide repSeconds 4.5 一致；每个深度的姿势不变。高亮去掉髋外展肌，留股四头 + 臀大肌（右侧）。机位 at、stillAt 移到新最低点 2.75 s。
 - v3-text sources、ai-tags source.spec 指向 r3（文字未改）。V5 预览 5 帧：最低点大腿离椅面 0.3 mm（轻点到位），自穿模最大 4.7 mm（shinR|thighL，与 r2 同姿势），无穿地。2 号机 12-04 交的 150 帧 r2 成片作废，需按 r3 重渲。
+
+## 两对疑似重复（第 4 项）
+**obliques-B vs h-band-pallof：同一个动作。**
+- 画面：`obliques-B-r2.js` 直接 `import` `h-band-pallof-r2.js` 整套设置（双拳叠握同一个 D 把手、推出终点、时序、弹力带立柱），只换 id 和机位方向；之后 lfx1（V5 握拳）、lfx2（腕偏 ≤18°，逐帧手指偏移表）两边逐字相同。逐关键帧一致。
+- 文字：同名「弹力带抗旋转推」，口令（推直、别被拽转、停 2 秒收回）、剂量 3×10 休 45、肌群 obliques+abs 都一样；只有英文名不同（Banded Pallof Press / Band Anti-Rotation Press）。
+- 处理：两条都在 r2-v44 已发布，不删。h-band-pallof 后加（spec 2026-10-18；obliques-B 2026-10-09），`tools/audit-r1/build_rc.py` 新增 `HIDE_FROM_APP`，下次出包时 h-band-pallof `availableForApp/availableForTraining=false`，report.json 记 `hiddenFromApp`。文字未改。**待开哥最终确认**（也可反过来留 h-band-pallof；注意 HipLab 目前不按 availableForApp 过滤）。
+
+**h-standing-trunk-rotation vs h-horse-stance-twist-reach：不同动作，两条都留，后者改名。**
+- 画面（逐帧 spec）：站姿条两脚踝间距 0.33 m、膝 168°（微屈）、转 45°、一侧 5 s（转 1.75 / 停 1 / 回 2）；马步条踝距 0.66 m、膝 118°（蹲住）、脚尖外展 14°、转 35°、一侧 5.33 s（静 0.4 / 转 1.5 / 停 1 / 回 1.5）。都是双臂前平举、胯不动转胸口。
+- 文字：站姿条是灵活性（松上背，难度 1，2×每侧 8）；马步条是力量（腰侧 + 大腿，难度 2，3×每侧 8，协同含内收肌、臀）。
+- 处理：马步条改名「马步前平举转体 / Horse Stance Twist Reach」→「**马步平举转体 / Horse Stance Trunk Rotation**」（动作里没有往前够，中英对齐；与「站姿平举转体 / Standing Trunk Rotation」同一套叫法）。v3-text、配方、family、spec 名同步；站姿条原 flag 清掉并写结论。名称语音 zh/en 两句已按新名重录（voice_fill，technical-passed），包目录 `/workspace/work/meta-r1-out/packages/h-horse-stance-twist-reach/` 已换，旧的移到 `meta-r1-out/removed/h-horse-stance-twist-reach.pre-fix-r1/`。id 不变。
