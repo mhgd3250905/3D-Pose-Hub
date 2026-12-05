@@ -10,7 +10,12 @@ and the catalog pointer validator) and the immutable-path rules of the app-pack 
   resolves to a file of that action / voiceCommon in both languages;
 * every voice path is either an r2-v44 published object (same bytes/sha) or staged in the candidate
   with matching bytes/sha; no staged object reuses an r2-v44 path; no duplicate paths;
-* media of every action unchanged from r2-v44; mediaDistribution totals match.
+* media of every r2-v44 action unchanged; actions added here (fitness-meta-r1 loops already on R2) carry
+  video/cover/thumbnail whose video matches its R2 HEAD/GET receipt and whose stills are staged with matching
+  bytes/sha; rolled-back actions (report rolledBackToR2v44) equal their r2-v44 record byte-for-byte;
+* SDK pose_hub_app_test_pack.dart structure rules: counts, completeness summary ids, review/availability flags,
+  videoLoopIsTrainingDose false, media path/basename/downloadUrl rules, semantic drill agreement;
+  mediaDistribution totals match.
 Exit 1 on any error.
 """
 
@@ -92,12 +97,86 @@ def main():
         seen.add(f["path"])
 
     old_actions = {x["id"]: x for x in v44["actions"]}
+    mrec = json.loads((out / "media-receipts.json").read_bytes())
+    r2 = {r["id"]: r for r in mrec["r2"]}
+    mobj = {m["path"]: m for m in mrec["objects"]}
+    old_media = {x["files"][k]["path"] for x in v44["actions"] for k in ("video", "cover", "thumbnail")}
+    base_url = cat["mediaDistribution"]["baseUrl"]
+    semantic = json.loads((out / "catalog/catalog.json").read_bytes())
+    drills = {d["id"]: d for d in semantic["drills"]}
+    DEF = ("purpose", "category", "muscles", "muscleGroups", "equipment", "position", "unilateral", "level", "scenes",
+           "defaultDose", "doseRange", "cues", "primaryCue", "cautions", "contraindications", "alternative")
+    for aid in report.get("rolledBackToR2v44", {}):
+        x = next((y for y in cat["actions"] if y["id"] == aid), None)
+        if x != old_actions.get(aid):
+            errors.append(f"{aid}: rolled back but differs from the r2-v44 record")
+    ids = [x["id"] for x in cat["actions"]]
+    if len(ids) != len(set(ids)):
+        errors.append("duplicate action ids")
+    if not (cat["totalCount"] == len(ids) == cat["readyCount"] + cat["pendingCount"]):
+        errors.append("totalCount/readyCount/pendingCount")
+    ts = cat["trainingSemantics"]
+    comp = {x["id"] for x in cat["actions"] if x["trainingDefinitionComplete"]}
+    if set(ts["definitionCompleteIds"]) != comp or ts["definitionCompleteCount"] != len(comp) \
+            or len(ts["definitionCompleteIds"]) != len(comp) or set(ts["incompleteActionIds"]) != set(ids) - comp:
+        errors.append("trainingSemantics completeness summary disagrees with actions")
+    allpaths = set()
+    for x in cat["actions"]:
+        aid = x["id"]
+        sem = x["trainingSemantics"]
+        if (x.get("releaseEligible") and not x.get("reviewed")) or (sem.get("releaseEligible") and not sem.get("reviewed")):
+            errors.append(f"{aid}: releaseEligible without reviewed")
+        if x["availableForTraining"] and not x["availableForApp"]:
+            errors.append(f"{aid}: availableForTraining without availableForApp")
+        if sem.get("definitionComplete") != x["trainingDefinitionComplete"]:
+            errors.append(f"{aid}: definitionComplete flag")
+        if sem.get("videoLoopIsTrainingDose") is not False or x["rhythm"].get("videoLoopIsTrainingDose") is not False:
+            errors.append(f"{aid}: videoLoopIsTrainingDose")
+        fs = x.get("files") or {}
+        if set(fs) != {"video", "cover", "thumbnail"}:
+            errors.append(f"{aid}: media kinds {sorted(fs)}")
+            continue
+        for k, f in fs.items():
+            if not f["path"].startswith(f"media/{aid}/") or not f["path"].endswith(".mp4" if k == "video" else ".webp"):
+                errors.append(f"{aid}: {k} path {f['path']}")
+            if f.get("assetName") != f["path"].split("/")[-1] or f.get("downloadUrl") != base_url + f["path"]:
+                errors.append(f"{aid}: {k} assetName/downloadUrl")
+            if f["path"] in allpaths:
+                errors.append(f"{aid}: repeated media path {f['path']}")
+            allpaths.add(f["path"])
+        if aid in comp:
+            d = drills.get(aid)
+            if d is None:
+                if aid not in old_actions:
+                    errors.append(f"{aid}: no semantic drill")
+            else:
+                if d["name"]["zh"] != x["nameZh"]:
+                    errors.append(f"{aid}: semantic name differs")
+                for k in DEF:
+                    if k in x and x[k] != d.get(k):
+                        errors.append(f"{aid}: semantic {k} differs")
     guides = 0
     clips = 0
     for x in cat["actions"]:
         aid = x["id"]
-        if x.get("files") != old_actions[aid].get("files"):
-            errors.append(f"{aid}: media changed")
+        if aid in old_actions:
+            if x.get("files") != old_actions[aid].get("files"):
+                errors.append(f"{aid}: media changed")
+        else:
+            r = r2.get(aid)
+            v = x["files"]["video"]
+            if r is None or r["head"] != 200 or not r.get("verified") or (v["path"], v["bytes"], v["sha256"]) != (r["path"], r["bytes"], r["sha256"]) \
+                    or v["downloadUrl"] != r["url"]:
+                errors.append(f"{aid}: video does not match its R2 receipt")
+            for k in ("cover", "thumbnail"):
+                f = x["files"][k]
+                m = mobj.get(f["path"])
+                if m is None or m["alreadyOnR2"] or rc(out / f["path"]) != {"bytes": f["bytes"], "sha256": f["sha256"]}:
+                    errors.append(f"{aid}: {k} not staged with matching bytes")
+            if x["files"]["cover"]["path"] in old_media or x["files"]["thumbnail"]["path"] in old_media:
+                errors.append(f"{aid}: staged still reuses an r2-v44 path")
+            if x.get("releaseEligible") is not False or x.get("reviewed") is not False:
+                errors.append(f"{aid}: new action must stay reviewed/releaseEligible false")
         files = (x.get("voice") or {}).get("files", [])
         by = {}
         for f in files:
