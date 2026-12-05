@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-kneeling-ab-wheel-rollout",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-kneeling-ab-wheel-rollout-r2.js"
   ],
@@ -10,37 +10,53 @@
     "en": "Kneeling Ab-Wheel Rollout"
   },
   "purpose": {
-    "zh": "双膝固定，胸和髋一起前移，练习把轮滚出去时腰不下塌。",
-    "en": "Roll forward with your knees planted and your chest and hips moving together to keep your back from sagging."
+    "zh": "练肚子的力量，轮子滚出去时靠肚子撑住腰，不让它往下塌",
+    "en": "Builds ab strength: as the wheel rolls out, your abs stop your lower back from sagging."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "肋骨别往前翻，腰别往下掉。",
-        "en": "Keep your lower ribs from flaring and your waist from dropping."
+        "zh": "肋骨往里收，腰别往下掉，轮子走直线",
+        "en": "Ribs down, waist up, roll the wheel in a straight line"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "双手握轮把，双膝贴垫，轮子顺着前方直线滚动。",
-        "en": "Grip both handles, keep your knees on the pad and roll along a straight line."
+        "zh": "跪在垫子上双手握把，轮子放在膝盖前面一点。",
+        "en": "Kneel on the mat, grip both handles, wheel just in front of your knees."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "滚到快撑不住的地方就停，用肚子把轮子拉回膝盖前。",
+        "en": "Roll out until you're near your limit, then use your abs to pull the wheel back to your knees."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "为了滚得更远，先塌腰再把肚子抬起来。",
-      "en": "Reaching farther by sagging through your lower back."
+      "zh": "为了滚得远先把腰塌下去",
+      "en": "Letting your lower back sag to reach farther."
+    },
+    {
+      "zh": "拉回时屁股先往后坐，全靠手臂拽",
+      "en": "Sitting your hips back first and pulling with your arms on the way in."
     }
   ],
   "cautions": [
     {
-      "zh": "腰背不舒服时缩短前滚距离。",
-      "en": "Shorten the rollout if your lower back feels uncomfortable."
+      "zh": "滚不远就面朝墙跪，让轮子碰墙停下",
+      "en": "Not strong enough yet? Kneel facing a wall so the wheel stops when it hits it."
+    },
+    {
+      "zh": "腰后面发紧就滚近一点",
+      "en": "If your lower back tightens, don't roll as far."
     }
   ],
   "tags": {
@@ -63,55 +79,42 @@
   "unilateral": false,
   "phases": {
     "start": {
-      "zh": "双膝贴垫",
-      "en": "Plant both knees"
+      "zh": "轮子滚出去",
+      "en": "Roll out"
     },
     "peak": {
-      "zh": "轮到最远点",
-      "en": "Reach your farthest point"
+      "zh": "滚到最远",
+      "en": "Farthest point"
     },
     "end": {
-      "zh": "沿直线拉回",
-      "en": "Roll straight back"
+      "zh": "拉回膝前",
+      "en": "Pull it back"
     }
   },
   "defaultDose": {
     "mode": "reps",
     "sets": 2,
     "reps": 5,
-    "restSeconds": 75
+    "restSeconds": 60
   },
   "training": {
     "kind": "rep_updown",
+    "leadSeconds": 1,
     "phases": [
       {
         "id": "go",
-        "seconds": 2.5
+        "seconds": 2.0
       },
       {
         "id": "hold",
-        "seconds": 0.7
+        "seconds": 0.5
       },
       {
         "id": "back",
-        "seconds": 2.7
-      },
-      {
-        "id": "rest",
-        "seconds": 0.7
+        "seconds": 1.5
       }
     ],
-    "source": "third-batch draft movement standard"
-  },
-  "review": {
-    "r2": {
-      "changes": [
-        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 cautions[0]、commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
-      ],
-      "flags": [
-        "休息 75 秒没有共用词 sec.75（未合成），voiceGuide 休息只念 p.rest 不报秒数；要报数需补 sec.75 音频"
-      ]
-    }
+    "source": "real-tempo r3"
   },
   "voiceGuide": {
     "format": "pose-hub-voice-guide@1",
@@ -122,7 +125,7 @@
       "enWordsPerSecond": 2.5
     },
     "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 6.6,
+    "repSeconds": 4.0,
     "phaseCues": "none",
     "count": {
       "key": "n.{rep}",
@@ -132,20 +135,20 @@
       {
         "afterRep": 1,
         "role": "form",
-        "zh": "腰别往下塌，肋骨别往前翻",
-        "en": "Don't let your waist sag or your ribs flare",
+        "zh": "腰别往下塌，肋骨往里收",
+        "en": "Waist up, ribs pulled in",
         "from": [
-          "cue1"
+          "cue1",
+          "commonErrors[0]"
         ]
       },
       {
         "afterRep": 3,
         "role": "safety",
-        "zh": "腰不舒服就滚近一点，别硬够",
-        "en": "If your back complains, roll a shorter distance",
+        "zh": "腰发紧就滚近一点",
+        "en": "Tight back? Roll a little shorter",
         "from": [
-          "cautions[0]",
-          "commonErrors[0]"
+          "cautions[1]"
         ]
       },
       {
@@ -155,11 +158,32 @@
     ],
     "afterSet": {
       "moreSets": [
-        "p.rest"
+        "p.rest",
+        "sec.60"
       ],
       "allDone": [
         "p.nice"
       ]
+    }
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 cautions[0]、commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": [
+        "休息 75 秒没有共用词 sec.75（未合成），voiceGuide 休息只念 p.rest 不报秒数；要报数需补 sec.75 音频"
+      ]
+    },
+    "audit-r1": {
+      "changes": [
+        "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
+        "节奏 6.6 → 4.0 s（滚出 2.0 / 0.5 / 拉回 1.5）",
+        "休息 75 → 60 秒，用现成共用词 sec.60（原无 sec.75 语音）；解决 r2 flag",
+        "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）"
+      ],
+      "flags": [],
+      "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）"
     }
   }
 }

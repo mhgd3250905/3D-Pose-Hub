@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-hands-free-active-9090-transfer",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-hands-free-active-9090-transfer.js"
   ],
@@ -10,37 +10,53 @@
     "en": "Hands-Free Active 90/90 Hip Transfer"
   },
   "purpose": {
-    "zh": "不靠手支撑，练双髋主动把膝盖从一侧转向另一侧。",
-    "en": "Use your hips to turn both knees from side to side with both hands off the floor."
+    "zh": "不用手撑，靠胯自己发力把两个膝盖从一边转到另一边，练胯的转动",
+    "en": "Turn both knees from one side to the other without using your hands, training your hips to rotate on their own."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "脚跟留在原处，坐直，让两膝一起转。",
-        "en": "Sit tall with both heels in place as your knees turn together."
+        "zh": "脚跟钉在原地，坐直，两个膝盖一起转过去",
+        "en": "Heels stay put, sit tall, both knees turn together"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "双手抱胸或向前伸。两端的前后腿都弯成约直角，中间别后仰。",
-        "en": "Hold your hands across the chest or out front. Bend both knees about 90 degrees at each end without leaning back in between."
+        "zh": "双手抱胸或往前伸，两边转到位时前后腿都弯成直角。",
+        "en": "Arms crossed or reaching forward. At each side, both legs end up bent at about a right angle."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "转到另一边再转回来算 1 次，中间上身别往后倒。",
+        "en": "Over to the other side and back is 1 rep. Don't lean back in the middle."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "用手撑地，拖动脚跟，或用腰转方向。",
-      "en": "Bracing on the hands, dragging a heel or twisting through the lower back."
+      "zh": "手撑地帮忙，或者脚跟在地上拖",
+      "en": "Pushing off the floor with your hands or dragging a heel."
+    },
+    {
+      "zh": "用腰扭过去，胯根本没转",
+      "en": "Twisting from your waist while your hips barely turn."
     }
   ],
   "cautions": [
     {
-      "zh": "膝盖不舒服时先减少转动范围。",
-      "en": "Reduce the range if your knees feel uncomfortable."
+      "zh": "转不过去就手在身后撑一点，先练撑手版",
+      "en": "Can't make it over? Put your hands down behind you and practise the supported version first."
+    },
+    {
+      "zh": "膝盖别扭时转小一点，膝盖不用贴地",
+      "en": "If your knees feel twisted, turn less; they don't have to touch the floor."
     }
   ],
   "tags": {
@@ -59,16 +75,16 @@
   "unilateral": false,
   "phases": {
     "start": {
-      "zh": "脚跟定在地面",
-      "en": "Fix both heels"
+      "zh": "脚跟定住",
+      "en": "Heels stay put"
     },
     "peak": {
-      "zh": "两膝同时转向",
-      "en": "Turn both knees together"
+      "zh": "两膝转过去",
+      "en": "Turn the knees"
     },
     "end": {
-      "zh": "另一侧坐直",
-      "en": "Sit tall after turning"
+      "zh": "另一边坐直",
+      "en": "Sit tall"
     }
   },
   "defaultDose": {
@@ -78,34 +94,27 @@
     "restSeconds": 45
   },
   "training": {
-    "kind": "rep_alternate",
+    "kind": "rep_cycle",
+    "leadSeconds": 1,
     "phases": [
       {
         "id": "go",
-        "seconds": 3.33
+        "seconds": 3.5
       },
       {
         "id": "hold",
-        "seconds": 1
+        "seconds": 0.5
       },
       {
         "id": "back",
-        "seconds": 3.33
+        "seconds": 3.5
       },
       {
         "id": "rest",
-        "seconds": 1.4
+        "seconds": 0.5
       }
     ],
-    "source": "third-batch draft movement standard"
-  },
-  "review": {
-    "r2": {
-      "changes": [
-        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：1 句自写讲解，取自 commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
-      ],
-      "flags": []
-    }
+    "source": "real-tempo r3"
   },
   "voiceGuide": {
     "format": "pose-hub-voice-guide@1",
@@ -116,7 +125,7 @@
       "enWordsPerSecond": 2.5
     },
     "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 9.06,
+    "repSeconds": 8.0,
     "phaseCues": "none",
     "count": {
       "key": "n.{rep}",
@@ -126,8 +135,8 @@
       {
         "afterRep": 1,
         "role": "form",
-        "zh": "两只脚跟留在原地，手别撑地",
-        "en": "Both heels stay put and your hands stay off the floor",
+        "zh": "脚跟留在原地，手别撑地",
+        "en": "Heels stay put, hands off the floor",
         "from": [
           "cue1",
           "commonErrors[0]"
@@ -146,6 +155,23 @@
       "allDone": [
         "p.nice"
       ]
+    }
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：1 句自写讲解，取自 commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": []
+    },
+    "audit-r1": {
+      "changes": [
+        "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
+        "计数类型 rep_alternate→rep_cycle（一去一回算 1 次，原来没有 perSide/repUnit，类型标错）；节奏 9.06 → 8.0 s（转过去 3.5 / 0.5 / 转回 3.5 / 0.5），cue3 写明 1 次是什么",
+        "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）"
+      ],
+      "flags": [],
+      "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-prone-lat-pulldown",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-prone-lat-pulldown.js"
   ],
@@ -10,51 +10,64 @@
     "en": "Prone Bent-Elbow Pulldown"
   },
   "purpose": {
-    "zh": "趴着把手肘拉向肋骨，练背部两侧和上背。",
-    "en": "Pull your elbows toward your ribs while lying face down to train your lats and upper back."
+    "zh": "趴着把手肘往肋骨拉，练后背两侧和上背，不用器械",
+    "en": "Lying face down, pull your elbows to your ribs to work the sides of your back and upper back, no equipment needed."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "胸口贴近地面，弯肘拉向肋骨旁。",
-        "en": "Keep your chest down and bend your elbows toward your ribs."
+        "zh": "胸口贴地，手肘往肋骨两边拉",
+        "en": "Chest down, pull your elbows to your ribs"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "趴好朝下看，双手掌心朝下，伸向头顶前方。",
-        "en": "Look down and reach both hands past your head with palms down."
+        "zh": "趴好看着地面，两手掌心朝下，往头顶前方伸远。",
+        "en": "Lie face down looking at the floor, palms down, arms reaching past your head."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "双手稍离地，肘到肋骨旁后沿原路伸回。",
-        "en": "Hover your hands just above the floor and reach back along the same path."
+        "zh": "两手一直稍稍离地，拉到肋旁再顺着原路伸回去。",
+        "en": "Keep your hands just off the floor, pull to your ribs, then reach back out the same way."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "拉手肘时抬头、抬胸，或把手腕翘起来。",
-      "en": "Lifting your head or chest, or bending your wrists back during the pull."
+      "zh": "拉的时候抬头、挺胸",
+      "en": "Lifting your head or chest as you pull."
+    },
+    {
+      "zh": "手腕翘起来，手先往后跑",
+      "en": "Bending your wrists back so your hands lead the pull."
     }
   ],
   "cautions": [
     {
-      "zh": "肩膀不舒服时手肘少往后拉，疼痛就停。",
-      "en": "Pull your elbows less far back if the shoulder feels uncomfortable. Stop if it hurts."
+      "zh": "手抬不离地就先贴着地滑着拉",
+      "en": "Can't lift your hands? Slide them along the floor at first."
+    },
+    {
+      "zh": "肩膀前面夹着时手肘少往后拉一点",
+      "en": "If the front of your shoulder pinches, don't pull your elbows back as far."
     }
   ],
   "tags": {
     "category": "strength",
-    "activeMuscles": ["lats", "upper-back"],
-    "synergistMuscles": ["deltoids"],
+    "activeMuscles": [
+      "lats",
+      "upper-back"
+    ],
+    "synergistMuscles": [
+      "deltoids"
+    ],
     "equipment": [],
     "position": "prone",
     "difficulty": 1
@@ -62,16 +75,16 @@
   "unilateral": false,
   "phases": {
     "start": {
-      "zh": "抬手屈肘",
-      "en": "Lift hands and pull"
+      "zh": "手肘往下拉",
+      "en": "Pull your elbows"
     },
     "peak": {
-      "zh": "肘到肋骨旁",
-      "en": "Elbows beside ribs"
+      "zh": "肘到肋旁",
+      "en": "Elbows at ribs"
     },
     "end": {
-      "zh": "慢慢伸回",
-      "en": "Reach forward slowly"
+      "zh": "伸回前方",
+      "en": "Reach forward"
     }
   },
   "defaultDose": {
@@ -84,20 +97,24 @@
     "kind": "rep_updown",
     "leadSeconds": 1,
     "phases": [
-      { "id": "go", "seconds": 1.65 },
-      { "id": "hold", "seconds": 0.27 },
-      { "id": "back", "seconds": 1.65 },
-      { "id": "rest", "seconds": 0.43 }
+      {
+        "id": "go",
+        "seconds": 1.5
+      },
+      {
+        "id": "hold",
+        "seconds": 0.5
+      },
+      {
+        "id": "back",
+        "seconds": 1.5
+      },
+      {
+        "id": "rest",
+        "seconds": 0.5
+      }
     ],
     "source": "real-tempo r3"
-  },
-  "review": {
-    "r2": {
-      "changes": [
-        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、cue1、cue3，其余为共用词（报数/最后一次/休息/换边）"
-      ],
-      "flags": []
-    }
   },
   "voiceGuide": {
     "format": "pose-hub-voice-guide@1",
@@ -118,8 +135,8 @@
       {
         "afterRep": 2,
         "role": "form",
-        "zh": "胸口贴地，头别抬",
-        "en": "Chest down, don't lift your head",
+        "zh": "胸口贴地，头别往上抬",
+        "en": "Chest down, head stays low",
         "from": [
           "cue1",
           "commonErrors[0]"
@@ -131,7 +148,7 @@
         "zh": "手腕放平，手稍微离地",
         "en": "Flat wrists, hands just off the floor",
         "from": [
-          "commonErrors[0]",
+          "commonErrors[1]",
           "cue3"
         ]
       },
@@ -148,6 +165,23 @@
       "allDone": [
         "p.nice"
       ]
+    }
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、cue1、cue3，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": []
+    },
+    "audit-r1": {
+      "changes": [
+        "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
+        "节奏 4.0 s 重新切分到 0.1 s（1.5/0.5/1.5/0.5）",
+        "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）"
+      ],
+      "flags": [],
+      "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）"
     }
   }
 }

@@ -1,216 +1,225 @@
 {
- "format": "pose-hub-action-text@1",
- "id": "h-db-calf-raise",
- "reviewStatus": "ai-reviewed-r3-needs-user-review",
- "sources": [
-  "drill-anim/specs/h-db-calf-raise.js"
- ],
- "name": {
-  "zh": "双哑铃站姿提踵",
-  "en": "Standing Dumbbell Calf Raise"
- },
- "purpose": {
-  "zh": "拿着哑铃练小腿，脚踝更有劲",
-  "en": "Builds your calves and stronger ankles with a bit of weight."
- },
- "cues": [
-  {
-   "id": "cue1",
-   "primary": true,
-   "text": {
-    "zh": "脚后跟直直往上抬，踮到最高",
-    "en": "Heels straight up, all the way onto your toes"
-   }
-  },
-  {
-   "id": "cue2",
-   "primary": false,
-   "text": {
-    "zh": "两手拿哑铃垂在身体两边，人站直。",
-    "en": "Dumbbells hanging at your sides, stand tall."
-   }
-  },
-  {
-   "id": "cue3",
-   "primary": false,
-   "text": {
-    "zh": "脚踝别往外翻，慢慢放下来。",
-    "en": "Don't let your ankles roll out. Lower slowly."
-   }
-  }
- ],
- "commonErrors": [
-  {
-   "zh": "哑铃一拿，踮起来身子就往前晃",
-   "en": "Tipping forward as you rise with the weights."
-  },
-  {
-   "zh": "身子前后晃",
-   "en": "Swaying forward and back."
-  }
- ],
- "cautions": [
-  {
-   "zh": "先拿轻哑铃，小腿或跟腱疼就停",
-   "en": "Start light. Stop if your calves or Achilles hurt."
-  },
-  {
-   "zh": "站不稳就一手扶墙，另一手拿一只哑铃",
-   "en": "Wobbly? Hold a wall with one hand and the dumbbell in the other."
-  }
- ],
- "tags": {
-  "category": "strength",
-  "activeMuscles": [
-   "calves"
+  "format": "pose-hub-action-text@1",
+  "id": "h-db-calf-raise",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-db-calf-raise.js"
   ],
-  "synergistMuscles": [
-   "forearms",
-   "core"
-  ],
-  "equipment": [
-   "dumbbell"
-  ],
-  "position": "standing",
-  "difficulty": 1
- },
- "unilateral": false,
- "defaultDose": {
-  "mode": "reps",
-  "sets": 3,
-  "reps": 12,
-  "restSeconds": 45
- },
- "phases": {
-  "start": {
-   "zh": "踮起来",
-   "en": "Heels up"
+  "name": {
+    "zh": "双哑铃站姿提踵",
+    "en": "Standing Dumbbell Calf Raise"
   },
-  "peak": {
-   "zh": "停一下",
-   "en": "Pause"
+  "purpose": {
+    "zh": "拿着哑铃练小腿，脚踝更有劲",
+    "en": "Builds your calves and stronger ankles with a bit of weight."
   },
-  "end": {
-   "zh": "慢慢放",
-   "en": "Lower slowly"
-  }
- },
- "training": {
-  "kind": "rep_updown",
-  "leadSeconds": 1,
-  "phases": [
-   {
-    "id": "go",
-    "seconds": 1.0
-   },
-   {
-    "id": "hold",
-    "seconds": 0.5
-   },
-   {
-    "id": "back",
-    "seconds": 1.5
-   }
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "脚后跟直直往上抬，踮到最高",
+        "en": "Heels straight up, all the way onto your toes"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "两手拿哑铃垂在身体两边，人站直。",
+        "en": "Dumbbells hanging at your sides, stand tall."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "脚踝别往外翻，慢慢放下来。",
+        "en": "Don't let your ankles roll out. Lower slowly."
+      }
+    }
   ],
-  "source": "real-tempo r3"
- },
- "review": {
-  "r2": {
-   "changes": [
-    "英文名 Bilateral 改 Standing",
-    "主口令只说踮起一件事，拿哑铃放 cue2",
-    "加 training rep_hold",
-    "节奏核对：动画顶点真正静止约 0.37 秒（<0.8），rep_hold 改为 rep_updown"
-   ],
-   "flags": []
-  },
-  "r3": {
-   "changes": [
-    "节奏按真实带练：一下 4.0 s → 3.0 s（踮 1.0 / 停 0.5 / 放 1.5），慢放",
-    "难度 v3 1 / ai-tags 2 → 统一 1",
-    "文字改教练口吻；补「站不稳就一手扶墙」",
-    "r3 第二遍（去套话，2026-11-14）：3 句跨动作重复的套话按本动作的真实做法重写（见核对记录「r3 第二遍」）"
-   ],
-   "flags": [],
-   "audit": {
-    "dose": [
-     "3 组×12 次，休息 45 秒",
-     "3 组×12 次，休息 45 秒"
+  "commonErrors": [
+    {
+      "zh": "哑铃一拿，踮起来身子就往前晃",
+      "en": "Tipping forward as you rise with the weights."
+    },
+    {
+      "zh": "只踮一半就落下，没踮到最高",
+      "en": "Only rising halfway instead of all the way up."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "先拿轻哑铃，小腿或跟腱疼就停",
+      "en": "Start light. Stop if your calves or Achilles hurt."
+    },
+    {
+      "zh": "站不稳就一手扶墙，另一手拿一只哑铃",
+      "en": "Wobbly? Hold a wall with one hand and the dumbbell in the other."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "calves"
     ],
-    "rep": [
-     "4.0 s",
-     "3.0 s"
+    "synergistMuscles": [
+      "forearms",
+      "core"
     ],
-    "difficulty": [
-     {
-      "v3": 1,
-      "ai": 2
-     },
-     1
+    "equipment": [
+      "dumbbell"
     ],
-    "voice": "口吻改写",
-    "frame": "一致：站姿双手提哑铃踮脚、小腿高亮（b7 第 7 行）",
-    "extreme": null
-   }
+    "position": "standing",
+    "difficulty": 1
   },
-  "voice-no-tempo-r1": {
-   "changes": [
-    "去掉相位口令绑定（training.phases 的 phase.* 标记），voiceGuide.phaseCues 改为 none：前 2 下不再念「踮起来/停一下/慢慢放」",
-    "引导句 3 → 2 句：去掉节拍/速度指令和短口令，只留怎么做对的要领"
-   ],
-   "flags": [],
-   "by": "开哥 2026-11-14 23:45（SF 测试反馈）"
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 12,
+    "restSeconds": 45
+  },
+  "phases": {
+    "start": {
+      "zh": "踮起来",
+      "en": "Heels up"
+    },
+    "peak": {
+      "zh": "停一下",
+      "en": "Pause"
+    },
+    "end": {
+      "zh": "慢慢放",
+      "en": "Lower slowly"
+    }
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.0
+      },
+      {
+        "id": "hold",
+        "seconds": 0.5
+      },
+      {
+        "id": "back",
+        "seconds": 1.5
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "英文名 Bilateral 改 Standing",
+        "主口令只说踮起一件事，拿哑铃放 cue2",
+        "加 training rep_hold",
+        "节奏核对：动画顶点真正静止约 0.37 秒（<0.8），rep_hold 改为 rep_updown"
+      ],
+      "flags": []
+    },
+    "r3": {
+      "changes": [
+        "节奏按真实带练：一下 4.0 s → 3.0 s（踮 1.0 / 停 0.5 / 放 1.5），慢放",
+        "难度 v3 1 / ai-tags 2 → 统一 1",
+        "文字改教练口吻；补「站不稳就一手扶墙」",
+        "r3 第二遍（去套话，2026-11-14）：3 句跨动作重复的套话按本动作的真实做法重写（见核对记录「r3 第二遍」）"
+      ],
+      "flags": [],
+      "audit": {
+        "dose": [
+          "3 组×12 次，休息 45 秒",
+          "3 组×12 次，休息 45 秒"
+        ],
+        "rep": [
+          "4.0 s",
+          "3.0 s"
+        ],
+        "difficulty": [
+          {
+            "v3": 1,
+            "ai": 2
+          },
+          1
+        ],
+        "voice": "口吻改写",
+        "frame": "一致：站姿双手提哑铃踮脚、小腿高亮（b7 第 7 行）",
+        "extreme": null
+      }
+    },
+    "voice-no-tempo-r1": {
+      "changes": [
+        "去掉相位口令绑定（training.phases 的 phase.* 标记），voiceGuide.phaseCues 改为 none：前 2 下不再念「踮起来/停一下/慢慢放」",
+        "引导句 3 → 2 句：去掉节拍/速度指令和短口令，只留怎么做对的要领"
+      ],
+      "flags": [],
+      "by": "开哥 2026-11-14 23:45（SF 测试反馈）"
+    },
+    "audit-r1": {
+      "changes": [
+        "commonErrors[0]/[1] 都是「身子晃」，[1] 改成「只踮一半」；引导句出处同步（句子不变）",
+        "voiceGuide afterRep5「人站直，别晃」（与 afterRep2 同义）→「踮到脚尖最高处 / Rise onto your toes fully」（出自 commonErrors[1]）；需重录这一句"
+      ],
+      "flags": [
+        "两句引导「哑铃垂直，人别晃」「人站直，别晃」意思重复，可换一句（需重录，见 findings）"
+      ],
+      "by": "Hark 2026-12-05 全库审核 A；Hark 2026-12-05 全库审核 r2（合并 A/B）"
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 3.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "哑铃垂直，人别晃",
+        "en": "Weights still, body still",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "踮到脚尖最高处",
+        "en": "Rise onto your toes fully",
+        "from": [
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 11,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
   }
- },
- "voiceGuide": {
-  "format": "pose-hub-voice-guide@1",
-  "status": "script-only",
-  "mode": "reps",
-  "speechRate": {
-   "zhCharsPerSecond": 4,
-   "enWordsPerSecond": 2.5
-  },
-  "sharedVocabulary": "catalog/voice-v2/script.json#common",
-  "repSeconds": 3.0,
-  "phaseCues": "none",
-  "count": {
-   "key": "n.{rep}",
-   "at": "rep-end"
-  },
-  "reminders": [
-   {
-    "afterRep": 2,
-    "role": "form",
-    "zh": "哑铃垂直，人别晃",
-    "en": "Weights still, body still",
-    "from": [
-     "cue3",
-     "commonErrors[0]"
-    ]
-   },
-   {
-    "afterRep": 5,
-    "role": "halfway",
-    "zh": "人站直，别晃",
-    "en": "Stand tall, no swaying",
-    "from": [
-     "cue2",
-     "commonErrors[1]"
-    ]
-   },
-   {
-    "afterRep": 11,
-    "key": "p.last_rep"
-   }
-  ],
-  "afterSet": {
-   "moreSets": [
-    "p.rest",
-    "sec.45"
-   ],
-   "allDone": [
-    "p.nice"
-   ]
-  }
- }
 }

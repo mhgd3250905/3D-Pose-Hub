@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-march-in-place",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-march-in-place.js",
     "https://www.nhs.uk/live-well/exercise/how-to-warm-up-before-exercising/"
@@ -11,45 +11,53 @@
     "en": "March in Place with Arm Swing"
   },
   "purpose": {
-    "zh": "双脚轮流踩地，练习抬膝时摆动另一侧手臂。",
-    "en": "Coordinate alternating knee lifts with a natural opposing arm swing."
+    "zh": "原地抬膝踏步，手脚交叉着摆，热身、让心跳起来",
+    "en": "March on the spot with opposite arm and knee to warm up and raise your heart rate."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "右膝抬起时左手向前摆，换脚也换手。",
-        "en": "Bring your left hand forward as your right knee lifts, then alternate."
+        "zh": "抬起哪边膝盖，就把另一边的手往前摆",
+        "en": "Whichever knee comes up, swing the opposite hand forward"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "身体立直，手肘微弯，脚落回原来的位置。",
-        "en": "Stand tall, keep your elbows bent, and return each foot to its starting spot."
+        "zh": "身体站直，手肘微弯，脚落回原来的位置。",
+        "en": "Stand tall, elbows slightly bent, each foot lands back where it started."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "一只脚落稳再抬另一只，两步合起来算一次。",
-        "en": "Plant one foot before lifting the other. Two steps make one pair."
+        "zh": "一只脚落稳再抬另一只，左右各踏一步算 1 次。",
+        "en": "Plant one foot before lifting the other. One step on each side is 1 rep."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "同一侧的手脚一起向前，或者越踏越往前走。",
-      "en": "Swinging the arm on the same side as the lifting knee or traveling forward."
+      "zh": "同一边的手和脚一起往前",
+      "en": "Swinging the arm on the same side as the lifted knee."
+    },
+    {
+      "zh": "越踏越往前走",
+      "en": "Drifting forward as you march."
     }
   ],
   "cautions": [
     {
-      "zh": "抬膝高度以能平稳交替踏步为准。",
-      "en": "Choose a knee height that lets you step evenly."
+      "zh": "膝盖抬到能稳稳交替的高度就够，不用硬抬",
+      "en": "Lift your knees only as high as you can while staying steady."
+    },
+    {
+      "zh": "站不稳就一只手扶着墙踏",
+      "en": "If you feel wobbly, rest one hand on a wall."
     }
   ],
   "tags": {
@@ -71,16 +79,16 @@
   "alternative": "o-supported-march",
   "phases": {
     "start": {
-      "zh": "抬右膝摆左臂",
-      "en": "Right knee, left arm"
+      "zh": "抬膝摆手",
+      "en": "Knee up, arm swings"
     },
     "peak": {
       "zh": "落脚换重心",
       "en": "Plant and shift"
     },
     "end": {
-      "zh": "抬左膝摆右臂",
-      "en": "Left knee, right arm"
+      "zh": "另一边抬膝",
+      "en": "Other knee up"
     }
   },
   "defaultDose": {
@@ -92,17 +100,82 @@
   "training": {
     "kind": "rep_alternate",
     "leadSeconds": 1,
-    "perSide": "alternate",
-    "repUnit": "left+right",
     "phases": [
       {
         "id": "go",
-        "seconds": 0.333
+        "seconds": 0.7
       },
       {
         "id": "back",
-        "seconds": 0.334
+        "seconds": 0.8
       }
-    ]
+    ],
+    "perSide": "alternate",
+    "repUnit": "left+right",
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 3.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "手和膝盖交叉着摆",
+        "en": "Opposite arm, opposite knee",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 8,
+        "role": "form",
+        "zh": "踏在原地别往前走",
+        "en": "Stay on the same spot",
+        "from": [
+          "cue2",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 14,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
+        "cue1/phases 去掉写死的「右膝/左手」（STYLE §4）",
+        "节奏每侧 0.67 s（动画）→ 1.5 s（0.7/0.8），左右算 1 次 3.0 s",
+        "新增 voiceGuide（2 句讲解）",
+        "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）"
+      ],
+      "flags": [],
+      "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）"
+    }
   }
 }
