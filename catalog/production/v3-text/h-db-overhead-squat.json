@@ -1,0 +1,204 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-overhead-squat",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-overhead-squat.js"
+ ],
+ "name": {
+  "zh": "哑铃过头深蹲",
+  "en": "Dumbbell Overhead Squat"
+ },
+ "purpose": {
+  "zh": "两只哑铃一直举在头顶，胸口挺着蹲下再站起，练腿和屁股，肩膀和上背也得把重量稳稳托住",
+  "en": "Hold two dumbbells locked overhead while you squat down and stand up with your chest tall. It works your legs and glutes, while your shoulders and upper back keep the weight steady."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手臂锁在头顶，胸口挺着往下蹲",
+    "en": "Keep your arms locked overhead and your chest up as you squat"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双脚与肩同宽、脚尖略朝外，两手把哑铃推到头顶、手臂伸直，掌心朝前。",
+    "en": "Feet shoulder-width, toes turned out a little. Press the dumbbells overhead to straight arms, palms facing forward."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "屁股往后往下坐到大腿差不多水平，膝盖对着脚尖、脚后跟踩实；哑铃一直在头顶别往前掉，再站起来把膝盖伸直。",
+    "en": "Sit your hips back and down until your thighs are about level, knees over your toes and heels down. Keep the dumbbells overhead without letting them drift forward, then stand up until your knees are straight."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "蹲下时手臂往前倒，哑铃跑到头前面",
+   "en": "Letting your arms tip forward so the dumbbells drift in front of your head."
+  },
+  {
+   "zh": "手肘弯下来，或者蹲的时候脚后跟抬起来",
+   "en": "Bending your elbows, or lifting your heels as you squat."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "举着两只哑铃蹲不稳时，先只举一只哑铃，或者空手双臂上举来蹲",
+   "en": "If two dumbbells overhead feel unsteady, hold just one, or squat with empty arms raised overhead."
+  },
+  {
+   "zh": "手臂举过头顶时肩膀发紧，就换更轻的哑铃，只蹲到半蹲",
+   "en": "If your shoulders feel tight overhead, use lighter dumbbells and squat only halfway."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps",
+   "glute-max",
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "upper-back",
+   "abs"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 3
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 60
+ },
+ "doseRange": {
+  "sets": [
+   3,
+   3
+  ],
+  "restSeconds": [
+   60,
+   60
+  ],
+  "reps": [
+   4,
+   12
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "举过头顶",
+   "en": "Arms overhead"
+  },
+  "peak": {
+   "zh": "大腿蹲到水平",
+   "en": "Thighs level"
+  },
+  "end": {
+   "zh": "站直",
+   "en": "Stand tall"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.6
+   },
+   {
+    "id": "hold",
+    "seconds": 0.3
+   },
+   {
+    "id": "back",
+    "seconds": 1.3
+   },
+   {
+    "id": "rest",
+    "seconds": 0.3
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第六批（qua，2026-12-06）新动作，mhgd 06:48 派单：双手哑铃推到头顶锁肘，手臂一直在头顶、胸口尽量直立，下蹲到大腿约水平再站起",
+    "查重：全库 v3-text / release-text 与全部远端分支 specs 无过头深蹲（哑铃或徒手）同动作；最近的 h-horse-stance-overhead-reach（马步双臂上举）是蹲住马步不动、双臂反复上举，轨迹不同，照做",
+    "双侧同时，3 组 × 8 次，休 60 秒；一下 3.5 s（下蹲 1.6 / 底部 0.3 / 站起 1.3 / 0.3），在 3–4 s 常规内；难度 3，cautions 退阶「只举一只哑铃或徒手双臂上举深蹲」",
+    "演示 2 次 × 4.0 s；身体沿用 h-db-squat-press 深蹲写法（底部前倾由 36° 减到 28°，膝 67°、大腿约水平），手臂取其头顶锁肘位（肘 177–178°）并随前倾往后补，底部手臂离竖直约 10°、哑铃在脚掌中段上方附近"
+   ],
+   "flags": [
+    "与 h-db-squat-press（哑铃深蹲推举：哑铃架在肩前蹲下，站起时才推过头顶）区分：本条哑铃从头到尾锁在头顶，蹲起时手臂不动",
+    "与 h-goblet-squat（高脚杯深蹲：双手捧一只哑铃在胸前）区分：本条两只哑铃举过头顶，对肩膀活动度和上背要求更高",
+    "与 h-horse-stance-overhead-reach（马步双臂上举：马步蹲住不动、双臂反复上举）区分：本条手臂不动、腿做完整蹲起；库内无徒手过头深蹲"
+   ],
+   "by": "qua 2026-12-06"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "哑铃一直在头顶",
+    "en": "Dumbbells stay overhead",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "脚后跟踩实，手肘伸直",
+    "en": "Heels down, elbows straight",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

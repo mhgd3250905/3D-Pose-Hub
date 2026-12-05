@@ -36,6 +36,7 @@
 | `h-db-side-lying-lateral-raise` | 侧卧哑铃侧平举 | 7 s（右手 2 次 × 3.5 s，210 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-side-lying-lateral-raise.js) · [recipe](recipes/h-db-side-lying-lateral-raise.json) · [text](../v3-text/h-db-side-lying-lateral-raise.json) · [ai-tags](../../ai-tags/actions/h-db-side-lying-lateral-raise.json) · [sheet](previews/h-db-side-lying-lateral-raise-sheet.png) |
 | `h-db-half-kneeling-press` | 单膝跪姿单臂哑铃推举 | 7 s（右手 2 次 × 3.5 s，210 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-half-kneeling-press.js) · [recipe](recipes/h-db-half-kneeling-press.json) · [text](../v3-text/h-db-half-kneeling-press.json) · [ai-tags](../../ai-tags/actions/h-db-half-kneeling-press.json) · [sheet](previews/h-db-half-kneeling-press-sheet.png) |
 | `h-db-hang-clean` | 双哑铃悬垂翻 | 8 s（2 次 × 4.0 s，240 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-hang-clean.js) · [recipe](recipes/h-db-hang-clean.json) · [text](../v3-text/h-db-hang-clean.json) · [ai-tags](../../ai-tags/actions/h-db-hang-clean.json) · [sheet](previews/h-db-hang-clean-sheet.png) |
+| `h-db-overhead-squat` | 哑铃过头深蹲 | 8 s（2 次 × 4.0 s，240 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-overhead-squat.js) · [recipe](recipes/h-db-overhead-squat.json) · [text](../v3-text/h-db-overhead-squat.json) · [ai-tags](../../ai-tags/actions/h-db-overhead-squat.json) · [sheet](previews/h-db-overhead-squat-sheet.png) |
 
 ## 自检（`check.mjs` V5 蒙皮网格 stride 6；数值见 `previews/<id>.metrics.json`）
 
@@ -82,6 +83,8 @@
 - **h-db-hang-clean**：**收（mhgd 2026-12-06 07:23 定：V5 肘夹 0.808 按 12-04 h-db-upright-row 0.800 先例接受，全程最低只在高拉起步 1 帧）**；原为 3 轮未过、0.80 档交审核。查重：全库 v3-text / release-text 与全部远端分支 specs 无悬垂翻 / clean 同动作。新 spec，闭式不跑求解器。身体同 h-db-single-arm-snatch 写法：踝固定（踝距 26 cm、脚尖外开 12°），骨盆与躯干前倾 = 站立 + q·(悬垂 − 站立) + c·(接铃缓冲 − 站立)，q 为屈髋进度（悬垂位骨盆后移 15 cm、前倾 38°、膝 146°），c 为接铃屈膝（膝约 150°、前倾 5°）。双臂世界坐标关键帧（a/F/n 各自 slerp，左右镜像）：大腿前（掌心朝大腿、握把左右横）→ 膝上方悬垂 → 伸髋时贴身 → 高拉（肘高往外、前臂下垂）→ 翻肘 → 架铃（腕在肩前 20 cm、肩高，肘朝前下，肘 48°，掌心相对）→ 放回（前臂水平、掌心转向下）→ 大腿前；双手握铃同 h-db-squat-press（片 40 mm、长 0.28 m）；hub elbowTwist = 负的实测扭转表（每 2 帧）。一次 4.0 s × 2。
   轮次：第 1 轮站立手插进大腿 59 mm、哑铃片入大腿 20 mm，架铃位 V5 肘扭转 140°、V5 肘夹 0.694 → 第 2 轮手前移（腕 z +0.14）、按实测扭转表补偿：扭转 0、架铃 0.88–0.90，但前臂竖直、腕在鼻子高度，哑铃挡在脸前 → 第 3 轮架铃改由腕目标（肩前 20 cm、肩高）反解、接铃缓冲改浅（膝 150°）、扭转残差再补：拼图全对，但 mp4 每 3 帧在高拉起步（f45，肘 133°、肘窝朝侧）读到 0.808；同轮试上臂滚转凸包 ±30°（单臂抓举第 3 轮做法）：0.806 / 0.795，无效，撤回。
   自检（第 3 轮）：求解告警 0、位置误差 0；双脚钉点 V5/hub 0/0 mm；站直膝 174.4°（≥172°），悬垂伸臂肘 177°；**V5 肘夹 0.808（mp4 每 3 帧全程最低，f45 / f165 高拉起步肘 133°）**，stride 6 拼图 0.840、hub 0.947；肘扭转 ≤3°；哑铃握持正常（握把入手 0.1–0.2 mm、片–手 4.1 mm），哑铃–身体 ≥6.6 mm（站立时片在大腿前）、架铃位 ≥60 mm（不压肩、不进头）；手 / 前臂–大腿、手–头、手–躯干网格穿插 0；循环：spec 31 条轨道首尾/末帧差 0；mp4 80 张配方机位不出框（边缘 0 像素）。接受后从 recipes-skipped/ 移回 recipes/，生成 v3-text（review.flags 写明按直立划船先例接受；不写耸肩，mhgd 同意）、ai-tags、语音、meta，登记 family。
+- **h-db-overhead-squat**：新 spec，闭式不跑求解器。查重：全库 v3-text / release-text 与全部远端分支 specs 无过头深蹲（哑铃或徒手）；最近的 h-horse-stance-overhead-reach（马步双臂上举）是马步不动、双臂反复上举，轨迹不同，照做。身体沿用 h-db-squat-press 深蹲写法（踝固定、脚尖外开 20°、骨盆与前倾按下蹲进度在站 / 蹲之间插值），底部前倾由 36° 减到 28°（胸口更直立），底部膝 67°、大腿约水平。手臂取 h-db-squat-press 头顶锁肘位（胸坐标，肘 176°，掌心由相对转向前 60°），绕胸 X 轴按 0.7 × 前倾往后转，让锁住的手臂在下蹲时仍接近竖直（底部离竖直约 10°、腕在脚掌中段上方附近）；hub elbowTwist 取深蹲推举顶端值（常数）；双手握铃同深蹲推举。一次 4.0 s（静 0.4、下蹲 1.6、底 0.3、站起 1.3、静 0.4）× 2。
+  第 1 轮即过。自检：求解告警 0、位置误差 0；双脚钉点 V5/hub 0/0 mm，脚 0 mm 贴地；站直膝 174.4°（≥172°）、底部膝 67°；**两肘全程 177–178°（≥172°）**；**V5 肘夹 0.842（mp4 每 3 帧全程最低）、hub 0.991**，肘扭转 ≤0.4°；膝对脚尖偏差 −10.4…29.8 mm（同深蹲推举）；哑铃握持正常（握把入手 0.1–0.2 mm、片–手 9.5 mm），哑铃–身体 ≥93.7 mm（不进头）；手 / 前臂–头网格穿插 0；循环：spec 31 条轨道首尾/末帧差 0；mp4 80 张配方机位不出框（边缘 0 像素）。
 
 ## 元数据（`tools/fitness-r14-qua/meta.json`；语音产物在沙箱 `/workspace/work/r14q-voice`，不进 Git）
 
@@ -100,6 +103,7 @@
 | `h-db-side-lying-lateral-raise` | {"mode": "reps", "sets": 3, "reps": 10, "restSeconds": 45} | rep_updown / each-side-separately | 48 / 210（1.6 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 | `h-db-half-kneeling-press` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 60} | rep_updown / each-side-separately | 48 / 210（1.6 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 | `h-db-hang-clean` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 60} | rep_updown | 72 / 240（2.4 s） | home, gym | 10+4=14，technical-passed，auditFailed [] |
+| `h-db-overhead-squat` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 60} | rep_updown | 65 / 240（2.15 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 
 语音：Edge zh-CN-XiaoxiaoNeural +6% / en-US-JennyNeural +4%，`tools/fitness-meta-r1/voice_fill.py`；人工试听 pending。doseRange 按 r1 规则（次数 [d//2, d+d//2]、秒数 [d//2, 2d]，组数与休息为默认值单点）。family `fitness-r14-qua` 已加进 `tools/ai-tags/validate.py` 的 CANDIDATE_FAMILIES；`catalog/ai-tags/library-index.md` 用 `tools/ai-tags/index.py` 重新生成（基线上已 stale，一并带上其余候选）。
 

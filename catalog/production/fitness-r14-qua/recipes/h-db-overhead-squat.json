@@ -1,0 +1,81 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-overhead-squat",
+  "nameZh": "哑铃过头深蹲",
+  "nameEn": "Dumbbell Overhead Squat",
+  "spec": "drill-anim/specs/h-db-overhead-squat.js",
+  "specSha256Lf": "319fdd8429eed25967fba932e7b413a414432c0f8a68709bdc7eb9ee7b9efacb",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.6,
+      0.12,
+      0.8
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 2.15
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14 第六批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 06:48 派单）：双哑铃悬垂翻、哑铃过头深蹲；沙箱预览（拼图 + 低清 mp4），成片交渲染机：哑铃过头深蹲（两只轻哑铃，双手举过头；r14 第六批）",
+    "plans": "双脚约与肩同宽、脚尖略外开，双手各握一只哑铃推到头顶锁肘（肘 ≥172°），掌心朝前偏内；保持手臂锁在头顶、胸口尽量直立，下蹲到大腿约水平，脚后跟踩实、膝对脚尖，再站起到膝伸直（≥172°）；手臂全程在脚掌中段上方附近；一次 4.0 s（静 0.4、下蹲 1.6、底 0.3、站起 1.3、静 0.4），2 次 8 s，首尾帧相同；身体沿用 h-db-squat-press 深蹲写法（底部前倾 36° → 28°），手臂取 h-db-squat-press 头顶锁肘位并按前倾往后补 70%，双手握铃同 h-db-squat-press",
+    "selectedSpec": "drill-anim/specs/h-db-overhead-squat.js",
+    "relatedPublishedAction": "h-db-squat-press"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
