@@ -1,179 +1,186 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "t-plyo-pushup",
-  "reviewStatus": "ai-reviewed-r3-needs-user-review",
-  "sources": [
-    "drill-anim/specs/t-plyo-pushup.js"
-  ],
-  "name": {
-    "zh": "双手离地俯卧撑",
-    "en": "Plyometric Push-Up"
+ "format": "pose-hub-action-text@1",
+ "id": "t-plyo-pushup",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/t-plyo-pushup.js"
+ ],
+ "name": {
+  "zh": "双手离地俯卧撑",
+  "en": "Plyometric Push-Up"
+ },
+ "purpose": {
+  "zh": "练把地面一下推开的爆发力，手离地再稳稳接住",
+  "en": "Builds the power to shove the floor away so your hands leave it, then catch yourself softly."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "下到底使劲一推，两手离地，落地手肘弯着接住",
+    "en": "Push hard from the bottom so your hands leave the floor, land on soft elbows"
+   }
   },
-  "purpose": {
-    "zh": "练把地面一下推开的爆发力，手离地再稳稳接住",
-    "en": "Builds the power to shove the floor away so your hands leave it, then catch yourself softly."
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "俯卧撑起始姿势，手在肩膀正下方，从头到脚一条直线。",
+    "en": "Push-up position, hands under your shoulders, one straight line from head to heels."
+   }
   },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "下到底使劲一推，两手离地，落地手肘弯着接住",
-        "en": "Push hard from the bottom so your hands leave the floor, land on soft elbows"
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "俯卧撑起始姿势，手在肩膀正下方，从头到脚一条直线。",
-        "en": "Push-up position, hands under your shoulders, one straight line from head to heels."
-      }
-    },
-    {
-      "id": "cue3",
-      "primary": false,
-      "text": {
-        "zh": "两手落回原来的位置，撑稳了再做下一个。",
-        "en": "Land your hands on the same spots and get steady before the next one."
-      }
-    }
-  ],
-  "commonErrors": [
-    {
-      "zh": "落地时手肘锁直硬接",
-      "en": "Landing on locked elbows."
-    },
-    {
-      "zh": "推的时候屁股先撅起来或腰塌下去",
-      "en": "Hips piking up or sagging as you push."
-    }
-  ],
-  "cautions": [
-    {
-      "zh": "先能做 15 个标准俯卧撑再练这个",
-      "en": "Be able to do 15 clean regular push-ups before trying these."
-    },
-    {
-      "zh": "推不离地就先跪着做，手腕疼就停",
-      "en": "Can't get off the floor? Do them from your knees. Stop if your wrists hurt."
-    }
-  ],
-  "tags": {
-    "category": "strength",
-    "activeMuscles": [
-      "chest",
-      "triceps"
-    ],
-    "position": "plank",
-    "difficulty": 3,
-    "synergistMuscles": [
-      "deltoids",
-      "core"
-    ],
-    "equipment": [
-      "mat"
-    ]
-  },
-  "unilateral": false,
-  "defaultDose": {
-    "mode": "reps",
-    "sets": 3,
-    "reps": 6,
-    "restSeconds": 60
-  },
-  "phases": {
-    "start": {
-      "zh": "下到底",
-      "en": "Lower down"
-    },
-    "peak": {
-      "zh": "两手离地",
-      "en": "Hands leave floor"
-    },
-    "end": {
-      "zh": "弯肘接住",
-      "en": "Catch softly"
-    }
-  },
-  "training": {
-    "kind": "rep_updown",
-    "leadSeconds": 1,
-    "phases": [
-      {
-        "id": "go",
-        "seconds": 1.2
-      },
-      {
-        "id": "back",
-        "seconds": 0.8
-      },
-      {
-        "id": "rest",
-        "seconds": 1.0
-      }
-    ],
-    "source": "real-tempo r3"
-  },
-  "alternative": "h-standard-pushup",
-  "review": {
-    "r3": {
-      "changes": [
-        "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
-        "audit-r1 D（2026-12-05）：节奏 3.0 s/次（下 1.2 / 推起腾空 0.8 / 接住撑稳 1.0），原 phases 无 id 口径",
-        "audit-r1 D（2026-12-05）：补 2 句引导"
-      ],
-      "flags": []
-    }
-  },
-  "voiceGuide": {
-    "format": "pose-hub-voice-guide@1",
-    "status": "script-only",
-    "mode": "reps",
-    "speechRate": {
-      "zhCharsPerSecond": 4,
-      "enWordsPerSecond": 2.5
-    },
-    "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 3.0,
-    "phaseCues": "none",
-    "count": {
-      "key": "n.{rep}",
-      "at": "rep-end"
-    },
-    "reminders": [
-      {
-        "afterRep": 1,
-        "role": "form",
-        "zh": "落地手肘弯着接住",
-        "en": "Land with soft elbows",
-        "from": [
-          "cue1",
-          "commonErrors[0]"
-        ]
-      },
-      {
-        "afterRep": 3,
-        "role": "halfway",
-        "zh": "屁股不撅腰不塌",
-        "en": "No piking, no sagging",
-        "from": [
-          "commonErrors[1]"
-        ]
-      },
-      {
-        "afterRep": 5,
-        "key": "p.last_rep"
-      }
-    ],
-    "afterSet": {
-      "moreSets": [
-        "p.rest",
-        "sec.60"
-      ],
-      "allDone": [
-        "p.nice"
-      ]
-    }
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "两手落回原来的位置，撑稳了再做下一个。",
+    "en": "Land your hands on the same spots and get steady before the next one."
+   }
   }
+ ],
+ "commonErrors": [
+  {
+   "zh": "落地时手肘锁直硬接",
+   "en": "Landing on locked elbows."
+  },
+  {
+   "zh": "推的时候屁股先撅起来或腰塌下去",
+   "en": "Hips piking up or sagging as you push."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "先能做 15 个标准俯卧撑再练这个",
+   "en": "Be able to do 15 clean regular push-ups before trying these."
+  },
+  {
+   "zh": "推不离地就先跪着做，手腕疼就停",
+   "en": "Can't get off the floor? Do them from your knees. Stop if your wrists hurt."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "chest",
+   "triceps"
+  ],
+  "position": "plank",
+  "difficulty": 3,
+  "synergistMuscles": [
+   "deltoids",
+   "abs"
+  ],
+  "equipment": [
+   "mat"
+  ]
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 6,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "下到底",
+   "en": "Lower down"
+  },
+  "peak": {
+   "zh": "两手离地",
+   "en": "Hands leave floor"
+  },
+  "end": {
+   "zh": "弯肘接住",
+   "en": "Catch softly"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "back",
+    "seconds": 0.8
+   },
+   {
+    "id": "rest",
+    "seconds": 1.0
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "alternative": "h-standard-pushup",
+ "review": {
+  "r3": {
+   "changes": [
+    "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+    "audit-r1 D（2026-12-05）：节奏 3.0 s/次（下 1.2 / 推起腾空 0.8 / 接住撑稳 1.0），原 phases 无 id 口径",
+    "audit-r1 D（2026-12-05）：补 2 句引导"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 全库口径：肌群 core→abs（去重）"
+   ],
+   "flags": [],
+   "by": "qua H 组 2026-12-05 r2 全库口径"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 1,
+    "role": "form",
+    "zh": "落地手肘弯着接住",
+    "en": "Land with soft elbows",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 3,
+    "role": "halfway",
+    "zh": "屁股不撅腰不塌",
+    "en": "No piking, no sagging",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
 }

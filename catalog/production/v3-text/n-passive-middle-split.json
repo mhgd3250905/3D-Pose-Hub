@@ -1,182 +1,173 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "n-passive-middle-split",
-  "reviewStatus": "ai-reviewed-r3-needs-user-review",
-  "sources": [
-    "EP.02 5A 制作说明（飞书原话题，2026-12-01）",
-    "drill-anim/specs/n-passive-middle-split.js"
-  ],
-  "name": {
-    "zh": "手撑被动横叉",
-    "en": "Hand-Supported Passive Middle Split"
+ "format": "pose-hub-action-text@1",
+ "id": "n-passive-middle-split",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "EP.02 5A 制作说明（飞书原话题，2026-12-01）",
+  "drill-anim/specs/n-passive-middle-split.js"
+ ],
+ "name": {
+  "zh": "手撑被动横叉",
+  "en": "Hand-Supported Passive Middle Split"
+ },
+ "purpose": {
+  "zh": "两手撑地让腿往两边滑开，拉开大腿内侧",
+  "en": "Hands on the floor, let your legs slide apart to stretch your inner thighs."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "两手撑稳，脚后跟往两边滑，胯慢慢往下沉",
+    "en": "Hands planted, slide your heels apart and let your hips sink"
+   }
   },
-  "purpose": {
-    "zh": "两手撑地让腿往两边滑开，拉开大腿内侧",
-    "en": "Hands on the floor, let your legs slide apart to stretch your inner thighs."
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "两手撑在身前地上，体重一半放在手上。",
+    "en": "Hands on the floor in front, about half your weight on them."
+   }
   },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "两手撑稳，脚后跟往两边滑，胯慢慢往下沉",
-        "en": "Hands planted, slide your heels apart and let your hips sink"
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "两手撑在身前地上，体重一半放在手上。",
-        "en": "Hands on the floor in front, about half your weight on them."
-      }
-    },
-    {
-      "id": "cue3",
-      "primary": false,
-      "text": {
-        "zh": "膝盖和脚尖朝上，两条腿一样宽地往外滑。",
-        "en": "Kneecaps and toes up, both legs slide out evenly."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "大腿内侧有拉就停住，再用手撑着把腿收回来。",
-        "en": "Pause where your inner thighs pull, then press through your hands to bring your legs back in."
-      }
-    }
-  ],
-  "commonErrors": [
-    {
-      "zh": "手一松，人一下掉下去",
-      "en": "Letting go with your hands and dropping."
-    },
-    {
-      "zh": "一条腿滑得多，膝盖先弯了",
-      "en": "One leg sliding further and its knee bending first."
-    }
-  ],
-  "cautions": [
-    {
-      "zh": "大腿内侧扯着疼就少滑一点，别一下一下往下压",
-      "en": "If your inner thighs pull sharply, slide less. Don't bounce."
-    },
-    {
-      "zh": "脚后跟滑不动就垫块毛巾或穿上袜子",
-      "en": "If your heels won't slide, put a towel under them or wear socks."
-    }
-  ],
-  "tags": {
-    "category": "stretch",
-    "activeMuscles": [
-      "adductors"
-    ],
-    "synergistMuscles": [],
-    "equipment": [],
-    "position": "seated",
-    "difficulty": 2
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "膝盖和脚尖朝上，两条腿一样宽地往外滑。",
+    "en": "Kneecaps and toes up, both legs slide out evenly."
+   }
   },
-  "unilateral": false,
-  "defaultDose": {
-    "mode": "reps",
-    "sets": 2,
-    "reps": 6,
-    "restSeconds": 20
-  },
-  "phases": {
-    "start": {
-      "zh": "脚跟滑开",
-      "en": "Slide apart"
-    },
-    "peak": {
-      "zh": "停住",
-      "en": "Pause"
-    },
-    "end": {
-      "zh": "撑着收回",
-      "en": "Press back in"
-    }
-  },
-  "training": {
-    "kind": "rep_hold",
-    "leadSeconds": 1,
-    "phases": [
-      {
-        "id": "go",
-        "seconds": 2.0
-      },
-      {
-        "id": "hold",
-        "seconds": 2.0
-      },
-      {
-        "id": "back",
-        "seconds": 2.0
-      }
-    ],
-    "source": "real-tempo r3"
-  },
-  "voiceGuide": {
-    "format": "pose-hub-voice-guide@1",
-    "status": "script-only",
-    "mode": "reps",
-    "speechRate": {
-      "zhCharsPerSecond": 4,
-      "enWordsPerSecond": 2.5
-    },
-    "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 6.0,
-    "phaseCues": "none",
-    "count": {
-      "key": "n.{rep}",
-      "at": "rep-end"
-    },
-    "reminders": [
-      {
-        "afterRep": 2,
-        "role": "form",
-        "zh": "体重一半在手上，人别往下掉",
-        "en": "Half your weight in your hands, no dropping",
-        "from": [
-          "cue2",
-          "commonErrors[0]"
-        ]
-      },
-      {
-        "afterRep": 4,
-        "role": "halfway",
-        "zh": "两条腿一样宽地往外滑",
-        "en": "Both legs slide out evenly",
-        "from": [
-          "cue3",
-          "commonErrors[1]"
-        ]
-      },
-      {
-        "afterRep": 5,
-        "key": "p.last_rep"
-      }
-    ],
-    "before": [],
-    "afterSet": {
-      "moreSets": [
-        "p.rest",
-        "sec.20"
-      ],
-      "allDone": [
-        "p.nice"
-      ]
-    }
-  },
-  "review": {
-    "audit-r1": {
-      "changes": [
-        "draft 旧稿按 STYLE r3 整条重写，补 voiceGuide；剂量 1×4（holdSeconds 非标准字段）→2×6 休 20（STYLE §5 活动类 2 组 6–10 次）；一下 6 s（滑开 2 + 停 2 + 收回 2，大幅开合含停顿，口径 3 允许 4.5–6 s）"
-      ],
-      "flags": [],
-      "by": "qua C 组 2026-12-05"
-    }
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "大腿内侧有拉就停住，再用手撑着把腿收回来。",
+    "en": "Pause where your inner thighs pull, then press through your hands to bring your legs back in."
+   }
   }
+ ],
+ "commonErrors": [
+  {
+   "zh": "手一松，人一下掉下去",
+   "en": "Letting go with your hands and dropping."
+  },
+  {
+   "zh": "一条腿滑得多，膝盖先弯了",
+   "en": "One leg sliding further and its knee bending first."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "大腿内侧扯着疼就少滑一点，别一下一下往下压",
+   "en": "If your inner thighs pull sharply, slide less. Don't bounce."
+  },
+  {
+   "zh": "脚后跟滑不动就垫块毛巾或穿上袜子",
+   "en": "If your heels won't slide, put a towel under them or wear socks."
+  }
+ ],
+ "tags": {
+  "category": "stretch",
+  "activeMuscles": [
+   "adductors"
+  ],
+  "synergistMuscles": [],
+  "equipment": [],
+  "position": "seated",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 1,
+  "reps": 4,
+  "restSeconds": 20
+ },
+ "phases": {
+  "start": {
+   "zh": "脚跟滑开",
+   "en": "Slide apart"
+  },
+  "peak": {
+   "zh": "停住",
+   "en": "Pause"
+  },
+  "end": {
+   "zh": "撑着收回",
+   "en": "Press back in"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "hold",
+    "seconds": 2.0
+   },
+   {
+    "id": "back",
+    "seconds": 2.0
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 1,
+    "role": "form",
+    "zh": "体重一半在手上，人别往下掉",
+    "en": "Half your weight in your hands, no dropping",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 3,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.20"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ },
+ "review": {
+  "audit-r1": {
+   "changes": [
+    "draft 旧稿按 STYLE r3 整条重写，补 voiceGuide；剂量 1×4（holdSeconds 非标准字段）→2×6 休 20（STYLE §5 活动类 2 组 6–10 次）；一下 6 s（滑开 2 + 停 2 + 收回 2，大幅开合含停顿，口径 3 允许 4.5–6 s）",
+    "r2 全库口径：剂量回退原 1×4 休 20（EP.02 课程在用，开哥 2026-12-05 定）；原非标准字段 holdSeconds 2 已由 training hold 相位 2 s 表达，不再写；voiceGuide 按 4 下重排：第 1 下后一句要领、第 3 下后「最后一次」，去掉第二句（句子未改，未发布稿首次合成照旧）"
+   ],
+   "flags": [],
+   "by": "qua C 组 2026-12-05；qua H 组 2026-12-05 r2 全库口径"
+  }
+ }
 }

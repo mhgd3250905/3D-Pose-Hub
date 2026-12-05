@@ -1,154 +1,161 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "t-standing-neck-isometric",
-  "reviewStatus": "ai-reviewed-r3-needs-user-review",
-  "sources": [
-    "drill-anim/specs/t-standing-neck-isometric.js",
-    "tools/extra-neck-roller-r1/standards/t-standing-neck-isometric.json",
-    "drill-anim/specs/t-standing-neck-isometric-r2.js"
-  ],
-  "name": {
-    "zh": "颈部静止抗阻",
-    "en": "Standing Neck Isometrics"
+ "format": "pose-hub-action-text@1",
+ "id": "t-standing-neck-isometric",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/t-standing-neck-isometric.js",
+  "tools/extra-neck-roller-r1/standards/t-standing-neck-isometric.json",
+  "drill-anim/specs/t-standing-neck-isometric-r2.js"
+ ],
+ "name": {
+  "zh": "颈部静止抗阻",
+  "en": "Standing Neck Isometrics"
+ },
+ "purpose": {
+  "zh": "手顶住头、头推手不动，练脖子前后左右四个方向的劲",
+  "en": "Push your head into your hand without letting it move to build neck strength in four directions."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手抵住头，头轻轻推手但不动",
+    "en": "Hand against the head, push into it, head stays still"
+   }
   },
-  "purpose": {
-    "zh": "手顶住头、头推手不动，练脖子前后左右四个方向的劲",
-    "en": "Push your head into your hand without letting it move to build neck strength in four directions."
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "站直，手掌抵住额头，头往前推，手挡住不让它动。",
+    "en": "Stand tall, palm on your forehead. Push your head forward while your hand stops it moving."
+   }
   },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "手抵住头，头轻轻推手但不动",
-        "en": "Hand against the head, push into it, head stays still"
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "站直，手掌抵住额头，头往前推，手挡住不让它动。",
-        "en": "Stand tall, palm on your forehead. Push your head forward while your hand stops it moving."
-      }
-    },
-    {
-      "id": "cue3",
-      "primary": false,
-      "text": {
-        "zh": "再换头的右边、左边、后脑，每个方向做一组。",
-        "en": "Then the right side, the left side and the back of your head, one set each."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "从很轻的劲开始，正常喘气。",
-        "en": "Start light and keep breathing."
-      }
-    }
-  ],
-  "commonErrors": [
-    {
-      "zh": "头被推得动来动去",
-      "en": "Letting the head move."
-    },
-    {
-      "zh": "一下用全力",
-      "en": "Going all out at once."
-    },
-    {
-      "zh": "憋气、耸肩",
-      "en": "Holding the breath or shrugging."
-    }
-  ],
-  "cautions": [
-    {
-      "zh": "手臂发麻、头晕或脖子疼就停",
-      "en": "Stop if your arm goes numb, you feel dizzy or your neck hurts."
-    }
-  ],
-  "tags": {
-    "category": "strength",
-    "position": "standing",
-    "difficulty": 2,
-    "activeMuscles": [
-      "neck"
-    ],
-    "synergistMuscles": [],
-    "equipment": []
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "再换头的右边、左边、后脑，每个方向做一组。",
+    "en": "Then the right side, the left side and the back of your head, one set each."
+   }
   },
-  "unilateral": false,
-  "defaultDose": {
-    "mode": "time",
-    "sets": 4,
-    "seconds": 8,
-    "restSeconds": 5
-  },
-  "phases": {
-    "start": {
-      "zh": "手抵住头",
-      "en": "Hand on the head"
-    },
-    "peak": {
-      "zh": "推住不动",
-      "en": "Push, head still"
-    },
-    "end": {
-      "zh": "放松换方向",
-      "en": "Relax, next direction"
-    }
-  },
-  "training": {
-    "kind": "hold",
-    "leadSeconds": 1
-  },
-  "voiceGuide": {
-    "format": "pose-hub-voice-guide@1",
-    "status": "script-only",
-    "mode": "hold",
-    "speechRate": {
-      "zhCharsPerSecond": 4,
-      "enWordsPerSecond": 2.5
-    },
-    "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "set": [
-      {
-        "at": 0,
-        "key": "p.go"
-      },
-      {
-        "at": 5,
-        "key": "n.3"
-      },
-      {
-        "at": 6,
-        "key": "n.2"
-      },
-      {
-        "at": 7,
-        "key": "n.1"
-      }
-    ],
-    "afterSet": {
-      "moreSets": [
-        "p.rest",
-        "sec.5"
-      ],
-      "allDone": [
-        "p.nice"
-      ]
-    }
-  },
-  "review": {
-    "r3": {
-      "changes": [
-        "姿势要点与画面待用户统一审样，训练以实际剂量和节奏执行。",
-        "静止发力用计时。每方向一组 8 秒，5 秒用于换方向。",
-        "audit-r1 D（2026-12-05）：purpose/cue2–4/cautions 书面腔与通用套话按教练口吻重写（不念的文字，不用重录）"
-      ],
-      "flags": []
-    }
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "从很轻的劲开始，正常喘气。",
+    "en": "Start light and keep breathing."
+   }
   }
+ ],
+ "commonErrors": [
+  {
+   "zh": "头被推得动来动去",
+   "en": "Letting the head move."
+  },
+  {
+   "zh": "一下用全力，还憋着气耸肩",
+   "en": "Going all out at once, holding your breath or shrugging."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "手臂发麻、头晕或脖子疼就停",
+   "en": "Stop if your arm goes numb, you feel dizzy or your neck hurts."
+  },
+  {
+   "zh": "脖子刚扭到或一动就疼，先别做",
+   "en": "If your neck is freshly tweaked or hurts to move, skip this."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "position": "standing",
+  "difficulty": 2,
+  "activeMuscles": [
+   "neck"
+  ],
+  "synergistMuscles": [],
+  "equipment": []
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "time",
+  "sets": 4,
+  "seconds": 8,
+  "restSeconds": 5
+ },
+ "phases": {
+  "start": {
+   "zh": "手抵住头",
+   "en": "Hand on the head"
+  },
+  "peak": {
+   "zh": "推住不动",
+   "en": "Push, head still"
+  },
+  "end": {
+   "zh": "放松换方向",
+   "en": "Relax, next direction"
+  }
+ },
+ "training": {
+  "kind": "hold",
+  "leadSeconds": 1
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "hold",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "set": [
+   {
+    "at": 0,
+    "key": "p.go"
+   },
+   {
+    "at": 5,
+    "key": "n.3"
+   },
+   {
+    "at": 6,
+    "key": "n.2"
+   },
+   {
+    "at": 7,
+    "key": "n.1"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.5"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "姿势要点与画面待用户统一审样，训练以实际剂量和节奏执行。",
+    "静止发力用计时。每方向一组 8 秒，5 秒用于换方向。",
+    "audit-r1 D（2026-12-05）：purpose/cue2–4/cautions 书面腔与通用套话按教练口吻重写（不念的文字，不用重录）"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 全库口径：r3 稿统一错误/注意各 2 条（原 3 错 1 注意）；错误删/并到 2 条；注意事项按动作实情补写/拆分到 2 条"
+   ],
+   "flags": [],
+   "by": "qua H 组 2026-12-05 r2 全库口径"
+  }
+ }
 }
