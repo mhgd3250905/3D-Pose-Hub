@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-single-leg-towel-slider-curl",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-single-leg-towel-slider-curl-r2.js",
     "drill-anim/specs/hamstrings-B-r2.js"
@@ -11,45 +11,53 @@
     "en": "Single-Leg Towel Slider Curl"
   },
   "purpose": {
-    "zh": "用一只脚跟滑动毛巾，练大腿后侧在臀桥里的力量。",
-    "en": "Use one heel to slide a towel and build strength in the back of your thigh while bridging."
+    "zh": "臀桥姿势下单脚把毛巾滑出去再拉回，练大腿后面和屁股",
+    "en": "From a bridge, slide a towel out and back with one heel to work your hamstrings and butt."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "胯抬着，一只脚跟压毛巾滑出去再拉回。",
-        "en": "Keep your hips up while one heel slides the towel out and pulls it back."
+        "zh": "屁股一直抬着，脚后跟把毛巾拉回来",
+        "en": "Hips stay up as your heel drags the towel back"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "肩背和双掌贴地，空腿弯着悬在上方。用踩毛巾的那只脚跟发力。",
-        "en": "Keep your upper back and palms on the floor and hold the free leg bent in the air. Press through the heel on the towel."
+        "zh": "肩膀和两只手贴地，另一条腿弯着悬在空中，用踩毛巾的脚后跟出力。",
+        "en": "Shoulders and hands on the floor, the free leg bent in the air; push through the heel on the towel."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "滑远时胯可以低一点，整个动作都要离地。脚跟拉回时，肩、胯和支撑膝差不多成一条线。",
-        "en": "Your hips can lower a little as the heel slides out, but stay off the ground. As the heel comes in, line up your shoulder, hip and supporting knee."
+        "zh": "脚滑出去时屁股可以低一点但别碰地；拉回来时肩、胯、膝盖差不多一条线。",
+        "en": "Your hips can dip as the heel slides out but never touch down; as it comes in, shoulder, hip and knee line up."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "胯往下掉或歪向一侧，空脚踩地帮忙，或脚跟滑出毛巾。",
-      "en": "Letting the hips sag or tilt, putting the free foot down, or letting the working heel slip off the towel."
+      "zh": "屁股掉到地上，或者往一边歪",
+      "en": "Hips dropping to the floor or tipping to one side."
+    },
+    {
+      "zh": "空着的那只脚踩下来帮忙",
+      "en": "Putting the free foot down to help."
     }
   ],
   "cautions": [
     {
-      "zh": "找平整光滑的地面，让折起来的小毛巾能顺畅滑动。先试短一点的距离。",
-      "en": "Use an even, smooth floor so a small folded towel can glide. Start with a shorter slide."
+      "zh": "地面要平滑，折好的小毛巾才滑得动，先滑短一点",
+      "en": "Use a smooth floor so a small folded towel glides, and start with a short slide."
+    },
+    {
+      "zh": "大腿后面抽筋就放下屁股歇一会儿，改成两只脚一起做",
+      "en": "If your hamstring cramps, lower your hips and rest, then do it with both feet."
     }
   ],
   "tags": {
@@ -78,27 +86,25 @@
   },
   "phases": {
     "start": {
-      "zh": "脚跟往外滑",
-      "en": "Slide your heel out"
+      "zh": "脚跟滑出",
+      "en": "Slide out"
     },
     "peak": {
-      "zh": "胯保持平",
-      "en": "Keep your hips level"
+      "zh": "屁股抬着",
+      "en": "Hips up"
     },
     "end": {
-      "zh": "用脚跟拉回",
-      "en": "Pull back with your heel"
+      "zh": "脚跟拉回",
+      "en": "Drag back"
     }
   },
   "training": {
     "kind": "rep_updown",
     "leadSeconds": 1,
-    "perSide": "each-side-separately",
-    "sideSwitchSeconds": 10,
     "phases": [
       {
         "id": "go",
-        "seconds": 2.35
+        "seconds": 2.0
       },
       {
         "id": "hold",
@@ -106,19 +112,24 @@
       },
       {
         "id": "back",
-        "seconds": 2.75
-      },
-      {
-        "id": "rest",
-        "seconds": 2.4
+        "seconds": 2.0
       }
     ],
-    "source": "spec-timeline manual r2"
+    "perSide": "each-side-separately",
+    "source": "real-tempo r3"
   },
   "review": {
     "r2": {
       "changes": [
         "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、cue2、cue3，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": []
+    },
+    "r3": {
+      "changes": [
+        "audit-r1（qua A 组 2026-12-05）：draft 旧稿按 STYLE r3（§8 讲解不是指挥、§9 教练口吻）整条重写：主提示 ≤24 字无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide；单侧不写死左右",
+        "节奏按真实带练：rep_updown [('go', 2.35), ('hold', 0.5), ('back', 2.75), ('rest', 2.4)] → rep_updown [('go', 2.0), ('hold', 0.5), ('back', 2.0)]；单腿、大幅度，按 STYLE §6 难/大幅取 4.5 s（动画 8 s 含 2.4 s 停顿，不照搬）",
+        "仰卧原地换一条腿做，不用翻身，去掉 sideSwitchSeconds 10（STYLE §6）"
       ],
       "flags": []
     }
@@ -132,7 +143,7 @@
       "enWordsPerSecond": 2.5
     },
     "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 8.0,
+    "repSeconds": 4.5,
     "phaseCues": "none",
     "count": {
       "key": "n.{rep}",
@@ -140,32 +151,29 @@
     },
     "reminders": [
       {
-        "afterRep": 1,
+        "afterRep": 2,
         "role": "form",
-        "zh": "胯一直离地，脚跟别滑出毛巾",
-        "en": "Hips stay off the floor, heel stays on the towel",
+        "zh": "屁股一直抬着，别碰地",
+        "en": "Hips stay up off the floor",
         "from": [
-          "cue3",
+          "cue1",
           "commonErrors[0]"
         ]
       },
       {
-        "afterRep": 3,
+        "afterRep": 4,
         "role": "halfway",
-        "zh": "空着的脚悬在上面，别踩地帮忙",
-        "en": "Keep the free foot up, don't let it help",
+        "zh": "空着的脚别踩下来",
+        "en": "Free foot stays in the air",
         "from": [
           "cue2",
-          "commonErrors[0]"
+          "commonErrors[1]"
         ]
       },
       {
         "afterRep": 5,
         "key": "p.last_rep"
       }
-    ],
-    "before": [
-      "p.right_first"
     ],
     "afterSet": {
       "moreSets": [
@@ -179,13 +187,15 @@
         "p.switch_left"
       ]
     },
+    "before": [
+      "p.right_first"
+    ],
     "sides": {
       "order": [
         "right",
         "left"
       ],
-      "perSide": "each-side-separately",
-      "note": "一侧全部组做完再换边；换边准备 10 秒（training.sideSwitchSeconds，App 未接入）"
+      "perSide": "each-side-separately"
     }
   }
 }

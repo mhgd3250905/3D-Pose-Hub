@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-skater-bound",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-skater-bound.js"
   ],
@@ -10,49 +10,53 @@
     "en": "Skater Bound"
   },
   "purpose": {
-    "zh": "左右换脚跳，练习单脚向侧面蹬地和落地站稳。",
-    "en": "Practice pushing sideways from one foot and catching your weight on the other."
+    "zh": "左右单脚侧跳，练腿的爆发力和落地站稳",
+    "en": "Side-to-side single-leg jumps that build leg power and a steady landing."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "右脚踩稳，膝盖微弯，左脚收在身后。",
-        "en": "Balance on your right foot with the knee bent and your left foot tucked behind."
+        "zh": "一只脚往旁边蹬出去，用另一只脚轻轻落稳",
+        "en": "Push off sideways from one foot and land softly on the other"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "右脚向侧面蹬地，跳向左边，用左脚落地。双臂前后交替摆动。",
-        "en": "Push off the right foot to jump left. Land on the left foot as your arms swing in opposition."
+        "zh": "落地的膝盖弯着接住身体，后脚收在身后别着地。",
+        "en": "Bend the landing knee to soak it up and keep the back foot tucked behind you off the floor."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "落地时弯曲膝盖，另一只脚留在空中。站稳，再跳回去。",
-        "en": "Bend the landing knee and keep the trailing foot off the floor. Regain balance before jumping back."
+        "zh": "两手跟着前后摆；往两边各跳一次算 1 次。",
+        "en": "Arms swing with you; a jump to each side counts as one."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "落地腿的膝盖往里倒。",
-      "en": "Letting the landing knee collapse inward."
+      "zh": "落地时膝盖往里倒",
+      "en": "Landing knee caving in."
     },
     {
-      "zh": "后脚跟着踩地，变成横向迈步。",
-      "en": "Putting the trailing foot down and turning the bound into a side step."
+      "zh": "后脚跟着踩地，跳变成了横着迈步",
+      "en": "The back foot touches down and the jump turns into a side step."
     }
   ],
   "cautions": [
     {
-      "zh": "先用较短的距离，确认两侧地面都平整防滑。",
-      "en": "Start with a short bound on a clear, nonslip surface."
+      "zh": "先跳近一点，地面要防滑、两边留够空间",
+      "en": "Start with short jumps on a non-slip floor with room on both sides."
+    },
+    {
+      "zh": "膝盖或脚踝落地发疼，就改成不跳、往旁边迈步",
+      "en": "If your knee or ankle hurts on landing, step sideways instead of jumping."
     }
   ],
   "tags": {
@@ -64,7 +68,7 @@
     ],
     "synergistMuscles": [
       "calves",
-      "core"
+      "abs"
     ],
     "equipment": [],
     "position": "standing",
@@ -75,22 +79,22 @@
   "alternative": "h-step-jack",
   "phases": {
     "start": {
-      "zh": "单脚站稳",
-      "en": "Set on one foot"
+      "zh": "侧着蹬出",
+      "en": "Push off"
     },
     "peak": {
-      "zh": "向侧面跳",
-      "en": "Bound sideways"
+      "zh": "单脚落稳",
+      "en": "Stick it"
     },
     "end": {
-      "zh": "换脚落稳",
-      "en": "Stick the landing"
+      "zh": "准备回跳",
+      "en": "Get set"
     }
   },
   "defaultDose": {
     "mode": "reps",
     "sets": 2,
-    "reps": 4,
+    "reps": 6,
     "restSeconds": 60
   },
   "training": {
@@ -99,18 +103,82 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 1.2
+        "seconds": 1.0
       },
       {
-        "id": "back",
-        "seconds": 0.27
-      },
-      {
-        "id": "rest",
-        "seconds": 0.53
+        "id": "hold",
+        "seconds": 0.8
       }
     ],
     "perSide": "alternate",
-    "repUnit": "left+right"
+    "repUnit": "left+right",
+    "source": "real-tempo r3"
+  },
+  "repUnit": "left+right",
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 3.6,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "落地的膝盖对着脚尖",
+        "en": "Landing knee over your toes",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 4,
+        "role": "halfway",
+        "zh": "后脚收在身后别着地",
+        "en": "Back foot stays off the floor",
+        "from": [
+          "cue2",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    },
+    "before": [
+      "p.right_first"
+    ]
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "audit-r1（qua A 组 2026-12-05）：draft 旧稿按 STYLE r3（§8 讲解不是指挥、§9 教练口吻）整条重写：主提示 ≤24 字无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide；单侧不写死左右",
+        "剂量 {'mode': 'reps', 'sets': 2, 'reps': 4, 'restSeconds': 60} → {'mode': 'reps', 'sets': 2, 'reps': 6, 'restSeconds': 60}",
+        "节奏按真实带练：rep_alternate [('go', 1.2), ('back', 0.27), ('rest', 0.53)] → rep_alternate [('go', 1.0), ('hold', 0.8)]；一侧一跳 1.8 s（跳 1.0 + 落地站稳 0.8），一左一右算 1 次 = 3.6 s",
+        "每侧 4 次偏少，改每侧 6 次",
+        "phases 原有 0.27 s back + 0.53 s rest 为动画切分，改为跳 + 落稳两段"
+      ],
+      "flags": []
+    }
   }
 }

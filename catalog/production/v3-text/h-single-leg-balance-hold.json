@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-single-leg-balance-hold",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-single-leg-balance-hold.js",
     "https://www.nhs.uk/live-well/exercise/balance-exercises/"
@@ -11,49 +11,53 @@
     "en": "Single-Leg Balance Hold"
   },
   "purpose": {
-    "zh": "练习把重量移到一只脚上，站住时两边髋保持一样高。",
-    "en": "Practise shifting onto one foot and keeping the hips level in single-leg stance."
+    "zh": "练单脚站稳，屁股侧面出力把胯托平",
+    "en": "Trains you to stand steady on one foot, with the side of your butt keeping your hips level."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "重心移到右脚，站稳再抬左脚。",
-        "en": "Shift onto your right foot before lifting your left foot."
+        "zh": "重心先移到站的那只脚，再把另一只脚抬起",
+        "en": "Shift onto your standing foot first, then lift the other"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "右膝微弯，左右髋一样高，眼睛看前面一个固定的点。",
-        "en": "Keep a soft bend in your right knee, level your hips, and look at one fixed point ahead."
+        "zh": "站着的膝盖微微弯，抬脚那边的胯别往下掉。",
+        "en": "Soft bend in the standing knee; don't let the lifted side's hip drop."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "双臂自然张开，左脚离地后安静站住。左脚放稳再换另一侧。",
-        "en": "Let your arms open comfortably and keep the raised foot still. Set it down before practising on the other side."
+        "zh": "眼睛盯住前面一个点，两手自然张开帮你找平衡。",
+        "en": "Fix your eyes on one spot ahead and let your arms float out for balance."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "身体倒向一侧，或把站立腿的膝盖绷得笔直。",
-      "en": "Leaning the torso sideways or locking the standing knee."
+      "zh": "身子往站的那边歪",
+      "en": "Leaning your body over the standing leg."
     },
     {
-      "zh": "悬空脚反复点地，或用手臂大幅摆动。",
-      "en": "Repeatedly tapping the raised foot down or swinging the arms widely."
+      "zh": "抬起的脚老往下点地，手臂乱甩",
+      "en": "The lifted foot keeps tapping down and your arms flail."
     }
   ],
   "cautions": [
     {
-      "zh": "在稳固椅子或墙边练习，觉得要失去平衡时扶一下或把脚放下。",
-      "en": "Practise beside a sturdy chair or wall. Use it or lower your foot if you feel unsteady."
+      "zh": "站在椅子或墙边做，晃得厉害就扶一把",
+      "en": "Stand next to a chair or wall and grab it if you wobble a lot."
+    },
+    {
+      "zh": "站不满时间就先站 10 秒，再慢慢加",
+      "en": "If you can't last, start with 10 seconds and build up."
     }
   ],
   "tags": {
@@ -64,7 +68,7 @@
     ],
     "synergistMuscles": [
       "calves",
-      "core"
+      "abs"
     ],
     "equipment": [],
     "position": "standing",
@@ -72,16 +76,16 @@
   },
   "phases": {
     "start": {
-      "zh": "右脚接住重心",
-      "en": "Shift onto the right foot"
+      "zh": "重心移过去",
+      "en": "Shift over"
     },
     "peak": {
-      "zh": "单脚站稳",
-      "en": "Balance on one foot"
+      "zh": "单脚站住",
+      "en": "Balance"
     },
     "end": {
-      "zh": "左脚落地",
-      "en": "Set your foot down"
+      "zh": "脚放下",
+      "en": "Foot down"
     }
   },
   "unilateral": true,
@@ -90,14 +94,13 @@
   "defaultDose": {
     "mode": "time",
     "sets": 2,
-    "seconds": 10,
-    "restSeconds": 30
+    "seconds": 20,
+    "restSeconds": 20
   },
   "training": {
     "kind": "hold",
     "leadSeconds": 1,
-    "perSide": "each-side-separately",
-    "source": "home-essentials-r2 hold"
+    "perSide": "each-side-separately"
   },
   "voiceGuide": {
     "format": "pose-hub-voice-guide@1",
@@ -114,31 +117,40 @@
         "key": "p.go"
       },
       {
-        "at": 3,
+        "at": 4,
         "role": "posture",
-        "zh": "两边髋一样高",
-        "en": "Keep your hips level",
+        "zh": "眼睛盯住前面一个点",
+        "en": "Eyes on one spot ahead",
+        "from": [
+          "cue3"
+        ]
+      },
+      {
+        "at": 11,
+        "role": "halfway",
+        "zh": "抬脚那边的胯别往下掉",
+        "en": "Don't let the lifted hip drop",
         "from": [
           "cue2"
         ]
       },
       {
-        "at": 7,
+        "at": 17,
         "key": "n.3"
       },
       {
-        "at": 8,
+        "at": 18,
         "key": "n.2"
       },
       {
-        "at": 9,
+        "at": 19,
         "key": "n.1"
       }
     ],
     "afterSet": {
       "moreSetsSameSide": [
         "p.rest",
-        "sec.30"
+        "sec.20"
       ],
       "sideDone": [
         "p.release",
@@ -149,13 +161,25 @@
         "p.nice"
       ]
     },
+    "before": [
+      "p.right_first"
+    ],
     "sides": {
       "order": [
         "right",
         "left"
       ],
-      "perSide": "each-side-separately",
-      "note": "先练右侧，再换左侧。"
+      "perSide": "each-side-separately"
+    }
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "audit-r1（qua A 组 2026-12-05）：draft 旧稿按 STYLE r3（§8 讲解不是指挥、§9 教练口吻）整条重写：主提示 ≤24 字无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide；单侧不写死左右",
+        "剂量 {'mode': 'time', 'sets': 2, 'seconds': 10, 'restSeconds': 30} → {'mode': 'time', 'sets': 2, 'seconds': 20, 'restSeconds': 20}",
+        "静站 10 s 偏短：按 STYLE §5 保持 15–30 s，改每侧 2×20 s、休息 20 s（新手可从 10 秒起，写进 cautions）"
+      ],
+      "flags": []
     }
   }
 }

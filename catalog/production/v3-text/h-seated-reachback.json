@@ -49,8 +49,8 @@
  ],
  "commonErrors": [
   {
-   "zh": "耸肩",
-   "en": "Shrugging your shoulders."
+   "zh": "手肘弯了，胸口跟着塌下去",
+   "en": "Bending the elbows so your chest caves in."
   },
   {
    "zh": "憋气",
@@ -157,6 +157,14 @@
    ],
    "flags": [],
    "by": "开哥 2026-11-14 23:45（SF 测试反馈）"
+  },
+  "audit-r1": {
+   "changes": [
+    "commonErrors[0] 与 [2] 都是耸肩，[0] 改为「手肘弯了，胸口跟着塌下去」",
+    "voiceGuide 第 3 句与第 2 句都说胸口往上挺，改为 cue3 的「挪到有拉感就够」（需重录 g.set.3）"
+   ],
+   "flags": [],
+   "by": "qua audit-r1 A 组 2026-12-05"
   }
  },
  "voiceGuide": {
@@ -195,10 +203,11 @@
    {
     "at": 20,
     "role": "form",
-    "zh": "胸口挺起，肩往后开",
-    "en": "Chest up, shoulders open",
+    "zh": "屁股挪到肩膀前面有拉感就够，别硬挪",
+    "en": "Scoot only until the shoulders stretch, don't force it",
     "from": [
-     "cue4"
+     "cue3",
+     "cautions[0]"
     ]
    },
    {

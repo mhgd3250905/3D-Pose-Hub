@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-spiderman-pushup",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-spiderman-pushup-r2.js"
   ],
@@ -10,31 +10,43 @@
     "en": "Spiderman Push-Up"
   },
   "purpose": {
-    "zh": "下放时把一侧膝盖带向同侧手肘，结合推力与髋部活动。",
-    "en": "Bring a knee toward the same-side elbow as you lower."
+    "zh": "往下时把膝盖带到同一边的手肘，练胸口、手臂和腰两侧",
+    "en": "As you lower, bring your knee up to the elbow on the same side; works your chest, arms and the sides of your waist."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "弯肘时把一边膝盖带向这一边的手肘。",
-        "en": "Bring the knee toward the elbow on that side as you lower."
+        "zh": "往下的同时，膝盖从身侧往同一边手肘靠",
+        "en": "As you lower, bring your knee up the side toward the same elbow"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "推起时把腿伸回，再在另一侧重复。",
-        "en": "Extend the leg back as you press up, then repeat on the other side."
+        "zh": "撑起来时腿伸回去，下一次换另一条腿，左右各来一次算 1 次。",
+        "en": "Straighten the leg back as you push up, then use the other leg; one each side counts as one."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "膝盖从身体外侧走，脚不擦地，屁股别翘高。",
+        "en": "The knee travels outside your body with the foot off the floor; don't hike your butt."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "扭腰把膝盖甩向手肘。",
-      "en": "Twisting the trunk to swing the knee forward."
+      "zh": "扭腰把膝盖甩上来",
+      "en": "Twisting your waist to swing the knee up."
+    },
+    {
+      "zh": "只顾提膝，胸口没往下走",
+      "en": "Focusing on the knee and forgetting to lower your chest."
     }
   ],
   "tags": {
@@ -57,22 +69,22 @@
   "alternative": "h-standard-pushup",
   "phases": {
     "start": {
-      "zh": "控制下放",
-      "en": "Lower with control"
+      "zh": "下去提膝",
+      "en": "Lower, knee up"
     },
     "peak": {
-      "zh": "到达低位",
-      "en": "Reach the bottom"
+      "zh": "膝靠手肘",
+      "en": "Knee to elbow"
     },
     "end": {
-      "zh": "推回起点",
-      "en": "Press back up"
+      "zh": "推起伸腿",
+      "en": "Press, leg back"
     }
   },
   "defaultDose": {
     "mode": "reps",
     "sets": 2,
-    "reps": 8,
+    "reps": 5,
     "restSeconds": 60
   },
   "training": {
@@ -81,22 +93,93 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 1.4
+        "seconds": 1.8
       },
       {
         "id": "hold",
-        "seconds": 0.45
+        "seconds": 0.4
       },
       {
         "id": "back",
-        "seconds": 1.35
-      },
-      {
-        "id": "rest",
-        "seconds": 0.8
+        "seconds": 1.6
       }
     ],
-    "perSide": "alternate"
+    "perSide": "alternate",
+    "repUnit": "left+right",
+    "source": "real-tempo r3"
   },
-  "startingSide": "left"
+  "startingSide": "left",
+  "cautions": [
+    {
+      "zh": "做不满就先做普通俯卧撑，提膝留到撑得稳了再加",
+      "en": "If you can't finish, do regular push-ups and add the knee once they feel solid."
+    },
+    {
+      "zh": "胯前面卡着疼，膝盖就少往前带一点",
+      "en": "If the front of your hip pinches, bring the knee forward less."
+    }
+  ],
+  "repUnit": "left+right",
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 7.6,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 1,
+        "role": "form",
+        "zh": "膝盖从身体外侧往手肘走",
+        "en": "Knee travels outside toward the elbow",
+        "from": [
+          "cue3",
+          "cue1"
+        ]
+      },
+      {
+        "afterRep": 3,
+        "role": "halfway",
+        "zh": "腰别扭，胸口照样往下",
+        "en": "No twisting, chest still lowers",
+        "from": [
+          "commonErrors[0]",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 4,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "audit-r1（qua A 组 2026-12-05）：draft 旧稿按 STYLE r3（§8 讲解不是指挥、§9 教练口吻）整条重写：主提示 ≤24 字无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide；单侧不写死左右",
+        "剂量 {'mode': 'reps', 'sets': 2, 'reps': 8, 'restSeconds': 60} → {'mode': 'reps', 'sets': 2, 'reps': 5, 'restSeconds': 60}",
+        "节奏按真实带练：rep_alternate [('go', 1.4), ('hold', 0.45), ('back', 1.35), ('rest', 0.8)] → rep_alternate [('go', 1.8), ('hold', 0.4), ('back', 1.6)]；一侧一个 3.8 s（下去带膝动作多一步），一左一右算 1 次 = 7.6 s",
+        "剂量每侧 8 次（合计 16 个）对难度 3 偏多，改每侧 5 次"
+      ],
+      "flags": []
+    }
+  }
 }
