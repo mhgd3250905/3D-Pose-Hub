@@ -39,13 +39,25 @@ A = [
   pen='handL:head,handR:head', T=12, frames=[0, 60, 105, 138],
   labels=['start: dumbbells racked, palms facing', 'bottom: thighs about parallel', 'standing, knees straight', 'pressed overhead'],
   cam='-0.55,0.12,0.83', views='cam:-0.55,0.12,0.83;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.17', related='h-squat'),
+ dict(id='h-tuck-jump', nameZh='抱膝跳', nameEn='Tuck Jump',
+  item='抱膝跳（徒手，原地连续跳；r14 第二批）',
+  plans='双脚与髋同宽站立；快速半蹲（膝约 120°、屈髋、手臂后摆），前脚掌蹬地起跳、手臂前摆；腾空后双膝快速提向胸口（大腿过水平），双手前伸到膝盖上方；落地前腿打开，前脚掌先着地、脚跟落下、屈膝缓冲，再站直；一次 2.0 s（站 0.3、下蹲 0.4、蹬起 0.18、腾空 0.52、缓冲 0.28、站起 0.24、静止 0.08），3 次 6 s，首尾帧相同',
+  camera={'dir': [0.75, 0.12, 1], 'fit': ['head', 'leftPalm', 'rightPalm', 'leftKnee', 'rightKnee', 'leftToe', 'rightToe', 'pelvis'], 'pad': 0.14, 'k': 1.0, 'at': 1.14},
+  pen='handL:thighL,handR:thighR,handL:shinL,handR:shinR', T=6, frames=[0, 21, 34, 50],
+  labels=['start: standing, arms down', 'dip: knees ~120, arms back', 'air: knees to chest (tuck)', 'landing: soft knees'],
+  cam='0.75,0.12,1', views='cam:0.75,0.12,1;front:0,0.1,1;side:-1,0.12,0.02;top:0.2,1,0.6', related='h-jumping-jack',
+  pins=[{'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[0, 0.7], [1.55, 2.0], [2.0, 2.7], [3.55, 4.0], [4.0, 4.7], [5.55, 6.0]], 'label': 'flat-R'},
+        {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[0, 0.7], [1.55, 2.0], [2.0, 2.7], [3.55, 4.0], [4.0, 4.7], [5.55, 6.0]], 'label': 'flat-L'}],
+  air=[[0.9, 1.38], [2.9, 3.38], [4.9, 5.38]], ground=[[0, 0.88], [1.4, 2.88], [3.4, 4.88], [5.4, 6.0]],
+  deps=['drill-anim/specs/_fr14q.mjs', 'drill-anim/specs/_fr14q2.mjs'], cs=1.15, b2=True),
 ]
+B2 = '健身动作库 r14 第二批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 03:37 派单）：抱膝跳、后踢腿跑、原地高抬腿跑；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 out = []
 for a in A:
     out.append({'hands': {'left': a.get('handsMode', 'native'), 'right': a.get('handsMode', 'native')}, 'exerciseMat': a.get('mat', False), 'cameraScale': a.get('cs', 1.2), 'gap': a.get('gap', ''), 'pen': a['pen'], 'deps': D + a.get('deps', []),
       'id': a['id'], 'nameZh': a['nameZh'], 'nameEn': a['nameEn'], 'item': a['item'], 'plans': a['plans'], 'spec': a.get('spec', 'drill-anim/specs/%s.js' % a['id']),
       'camera': a['camera'], 'checks': {'pins': a.get('pins') or stand(a['T']), 'allowContact': a.get('allow', [])}, 'sheetFrames': a['frames'], 'sheetLabels': a['labels'],
-      'sheetViews': a.get('views') or V(a['cam']), 'related': a['related'], 'status': 'draft', **({'meshClip': a['meshClip']} if a.get('meshClip') else {})})
+      'sheetViews': a.get('views') or V(a['cam']), 'related': a['related'], 'status': 'draft', **({'meshClip': a['meshClip']} if a.get('meshClip') else {}), **({'air': a['air'], 'ground': a['ground']} if a.get('air') else {}), **({'brief': B2} if a.get('b2') else {})})
 p = os.path.join(ROOT, 'tools/fitness-r14-qua/actions.json')
 old = {x['id']: x for x in json.load(open(p))['actions']} if os.path.exists(p) else {}
 for x in out:

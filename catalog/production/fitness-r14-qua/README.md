@@ -1,6 +1,8 @@
-# 健身动作库 r14 第一批 · qua 线（分支 `qua/fitness-r14`）
+# 健身动作库 r14 第一、二批 · qua 线（分支 `qua/fitness-r14`）
 
 基线 `origin/qua/user-fix-r1` `f6e6ace6`（audit-r1 rc v6 冻结）。mhgd 2026-12-06 派单（开哥 02:07 交办），qua 4 条，按顺序一条做全：站姿三角式拉伸、靠墙倒立屈臂下放、双哑铃俯身划船（重试）、哑铃深蹲推举（重试，各 3 轮不过即跳）。
+
+第二批（mhgd 03:37 派单，同分支）：抱膝跳、后踢腿跑、原地高抬腿跑（各 3 轮不过即跳）。 跳跃/跑动动作的脚钉按腾空相位处理：`tools/fitness-r14-qua/jumpcheck.py` 只在着地窗口查脚贴地与前脚掌滑移、腾空窗口查脚离地（腾空帧不算钉地失败），站平窗口仍走 check.mjs 脚钉；数值存 `previews/<id>.jumpcheck.json`。
 
 只出沙箱预览（V5 低清拼图 + 低清 mp4；mp4 按 `.gitignore` 不进 Git，在沙箱 `output/fitness-r14-qua/<id>-preview.mp4`，已随回报发到飞书话题），**未渲染成片、未上传 R2、未切指针、未合 main、未开 PR**；配方 `reviewed:false`、`releaseEligible:false`。
 
@@ -16,6 +18,7 @@
 | `h-wall-hspu-negative` | 靠墙倒立屈臂下放 | 10 s（一次，300 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-wall-hspu-negative.js) · [recipe](recipes/h-wall-hspu-negative.json) · [text](../v3-text/h-wall-hspu-negative.json) · [ai-tags](../../ai-tags/actions/h-wall-hspu-negative.json) · [sheet](previews/h-wall-hspu-negative-sheet.png) |
 | `h-db-bent-over-row` | 双哑铃俯身划船 | 10 s（2 次 × 5 s，300 帧） | **不收**：与 h-band-bent-over-row 同动作换器械，按去重规则不收（mhgd 定） · [spec](../../../drill-anim/specs/h-db-bent-over-row-r2.js) · [recipe](recipes-skipped/h-db-bent-over-row.json) · [sheet](previews/h-db-bent-over-row-sheet.png) |
 | `h-db-squat-press` | 哑铃深蹲推举 | 12 s（2 次 × 6 s，360 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-squat-press.js) · [recipe](recipes/h-db-squat-press.json) · [text](../v3-text/h-db-squat-press.json) · [ai-tags](../../ai-tags/actions/h-db-squat-press.json) · [sheet](previews/h-db-squat-press-sheet.png) |
+| `h-tuck-jump` | 抱膝跳 | 6 s（3 跳 × 2.0 s，180 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-tuck-jump.js) · [recipe](recipes/h-tuck-jump.json) · [text](../v3-text/h-tuck-jump.json) · [ai-tags](../../ai-tags/actions/h-tuck-jump.json) · [sheet](previews/h-tuck-jump-sheet.png) |
 
 ## 自检（`check.mjs` V5 蒙皮网格 stride 6；数值见 `previews/<id>.metrics.json`）
 
@@ -32,6 +35,9 @@
   第 1 轮：补偿公式 −侧号·1.1·f·(1−0.0025f)（f = 180 − 肘角，俯身划船同式）：架肩位扭转 96° → 1.4°、肘夹 0.754 → **0.894**；但推起段过补偿（扭转 −29°），肘 126° 处 0.811。
   第 2 轮：按推举进度 p 加回第 1 轮读到的残差（表 PRES）：全程扭转 −5…+1°，**V5 肘夹 0.813（肘 126° 推起段，正好在线），hub 0.955**；架肩 0.89、头顶 0.85。
   自检：求解告警 0；双脚钉点 V5/hub 0/0 mm，脚 0 mm 贴地（脚跟不离地）；站直膝 174.4°、头顶肘 176.6°（伸直相位 ≥172°）；蹲底膝 68°、大腿约水平；哑铃握持正常（握把入手 0.1–0.2 mm、片–手 9.5 mm、离身体 ≥ 86 mm）；手–头穿插 0；胶囊最近 thighR|upperArmR +33.4 mm（未碰）；循环：spec 31 条轨道首尾/末帧差 0。架肩位哑铃在侧视图里偏下巴前（b7 已注，flag）。
+- **h-tuck-jump**：新 spec，闭式不跑求解器（共用 `drill-anim/specs/_fr14q2.mjs`：floor 模式脚 + 前脚掌接地模型，脚跟抬起时前脚掌不滑）。每跳 2.0 s：站 0–0.30、半蹲 0.30–0.70（膝 121°、躯干前倾 24°、手臂后摆）、蹬起 0.70–0.88（脚跟抬 32°、手臂前摆到 92°）、腾空 0.88–1.40（骨盆抛物线最高 +30 cm，1.14 s 收腿最高：大腿过水平、膝 64°，双手前伸到膝盖上方）、前脚掌着地 1.40、屈膝缓冲到 1.68（膝 127°，脚跟 1.55 落平）、站起到 1.92、静止到 2.0；3 跳 6 s。
+  轮次：第 1 轮收腿大腿约水平（82°/104°）、后摆 −38° 偏大；同轮微调为收腿 92°/112°、后摆 −26°、膝极点外移（下蹲时膝对脚尖 +12 mm），即过。
+  自检：求解告警 0、位置误差 0；站平窗口双脚钉点 V5/hub 0/0 mm；jumpcheck（mp4 每 3 帧）着地窗口脚最低 −0.1…0 mm、前脚掌滑移 3.9 mm，腾空窗口脚离地 ≥ 50.8 mm、最高 727 mm；站直膝 174.9°（伸直相位 ≥172°），肘全程 164°；**V5 肘夹 0.844、hub 0.977**；手–大腿 / 手–小腿穿插 0，胶囊最近 forearmL|thighL +44.5 mm；循环：spec 44 条轨道首尾/末帧差 0；mp4 60 张配方机位不出框（边缘 0 像素）。
 
 ## 元数据（`tools/fitness-r14-qua/meta.json`；语音产物在沙箱 `/workspace/work/r14q-voice`，不进 Git）
 
@@ -40,6 +46,7 @@
 | `h-triangle-stretch` | {"mode": "time", "sets": 2, "seconds": 30, "restSeconds": 15} | hold / each-side-separately | 150 / 300（5.0 s） | home, gym, hotel, outdoor | 10+6=16，technical-passed，auditFailed [] |
 | `h-wall-hspu-negative` | {"mode": "reps", "sets": 3, "reps": 4, "restSeconds": 90} | rep_updown | 159 / 300（5.3 s） | home, gym | 10+2=12，technical-passed，auditFailed [] |
 | `h-db-squat-press` | {"mode": "reps", "sets": 3, "reps": 10, "restSeconds": 60} | rep_updown | 138 / 360（4.6 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
+| `h-tuck-jump` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 60} | rep_updown | 34 / 180（1.14 s） | home, gym, outdoor | 10+4=14，technical-passed，auditFailed [] |
 
 语音：Edge zh-CN-XiaoxiaoNeural +6% / en-US-JennyNeural +4%，`tools/fitness-meta-r1/voice_fill.py`；人工试听 pending。doseRange 按 r1 规则（次数 [d//2, d+d//2]、秒数 [d//2, 2d]，组数与休息为默认值单点）。family `fitness-r14-qua` 已加进 `tools/ai-tags/validate.py` 的 CANDIDATE_FAMILIES；`catalog/ai-tags/library-index.md` 用 `tools/ai-tags/index.py` 重新生成（基线上已 stale，一并带上其余候选）。
 

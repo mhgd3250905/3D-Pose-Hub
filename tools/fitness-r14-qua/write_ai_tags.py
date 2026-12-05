@@ -58,6 +58,21 @@ T['h-db-squat-press'] = dict(
     confidence='high',
     diffReason='轻哑铃复合动作，要会深蹲和过头推，入门者用轻重量能做，定 2')
 
+T['h-tuck-jump'] = dict(
+    scenes=['home', 'gym', 'outdoor'], space='in-place', floorRequired=False, impact='high', sweat='high',
+    requiredEquipment=[], optionalEquipment=[], substitutes=[], trainingType=['cardio', 'strength'], movementPattern=['squat'],
+    contraction=['dynamic'], plane=['sagittal'], bodyRegion=['lower', 'full'],
+    primaryMuscles=['quadriceps', 'glute-max', 'calves'], secondaryMuscles=['hip-flexors', 'hamstrings'], stabilizers=['abs'],
+    joints=[{'joint': 'hip', 'actions': ['flexion', 'extension']}, {'joint': 'knee', 'actions': ['flexion', 'extension']},
+            {'joint': 'ankle', 'actions': ['plantarflexion', 'dorsiflexion']}, {'joint': 'shoulder', 'actions': ['flexion', 'extension']}],
+    intensity='high', prerequisites=[], laterality='bilateral', jointStress=js(knee='moderate', ankle='moderate', hip='low'),
+    populationNotes=[], sessionRole=['main'], goals=['performance', 'fat-loss'],
+    alternatives=['h-jumping-jack', 'o-squat-jump-stick'], regressions=['h-march-in-place'], progressions=[],
+    aiSummary={'zh': '原地半蹲起跳，空中双膝快速提向胸口，落地前脚掌着地屈膝缓冲，练腿部爆发力和心肺。',
+               'en': 'Dip and jump on the spot, snap both knees toward the chest in the air, then land softly on the balls of the feet.'},
+    confidence='high',
+    diffReason='高冲击连续跳、空中收腿要协调和腿部力量，入门者可能做不满，定 3（封顶）；退阶原地高提膝')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

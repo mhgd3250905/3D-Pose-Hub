@@ -26,7 +26,7 @@ for a in PLAN['actions']:
         'output': {'groundShadow': False, 'cameraMotion': False, 'wholeCycleContentRect': True, 'fps': 30, 'exerciseMat': a.get('exerciseMat', False)},
         'jointCorrections': [{'profile': 'upper-arm-contour-r3', 'version': '0.1.0-r3'}, {'profile': 'ankle-join-r5', 'version': '0.1.0-r5'}],
         'adaptation': {'status': 'source-designed', 'method': 'New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine.'},
-        'source': {'brief': PLAN['brief'] + '：' + a['item'], 'plans': a['plans'], 'selectedSpec': spec, **({'relatedPublishedAction': a['related']} if a.get('related') else {})},
+        'source': {'brief': a.get('brief', PLAN['brief']) + '：' + a['item'], 'plans': a['plans'], 'selectedSpec': spec, **({'relatedPublishedAction': a['related']} if a.get('related') else {})},
         'sampledOnly': True, 'fullCycleValidated': False, 'reviewed': False, 'userAccepted': False, 'releaseEligible': False,
     }
     text = json.dumps(r, ensure_ascii=False, indent=2) + '\n'

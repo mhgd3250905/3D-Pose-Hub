@@ -103,6 +103,34 @@ T['h-db-squat-press'] = dict(
     flags=['与 h-db-press（哑铃推举）、h-goblet-squat（高脚杯深蹲）近似，但为蹲 + 推复合动作，按 mhgd 2026-12-06 定保留',
            '架肩位哑铃在侧视图里偏下巴前（b7 已注），肘 54°；如需更贴肩请审核定'])
 
+T['h-tuck-jump'] = dict(
+    name=zhen('抱膝跳', 'Tuck Jump'),
+    purpose=zhen('原地连跳，在空中把膝盖提向胸口，练腿的爆发力，心跳也跟着上来', 'Jump on the spot and snap your knees up toward your chest in the air to build leg power and get your heart pumping.'),
+    cues=[c(1, '跳到最高处，两个膝盖一起往胸口提', 'At the top of the jump, pull both knees up toward your chest', True),
+          c(2, '双脚与髋同宽，先屈膝半蹲、手臂往后摆，再用前脚掌蹬地、手臂往前甩着跳起来。', 'Feet hip-width. Dip into a half squat with your arms swinging back, then drive through the balls of your feet and swing your arms forward as you jump.'),
+          c(3, '落地前把腿放下来，前脚掌先着地，膝盖顺势弯曲卸掉冲劲，站稳了再跳下一个。', 'Let your legs drop before touch-down: balls of the feet first, knees bending to soak up the landing. Get steady before the next jump.')],
+    errors=[zhen('落地时腿绷得笔直，砰的一声砸在地上', 'Landing stiff-legged with a loud thud.'),
+            zhen('弯腰低头去够膝盖，膝盖其实没提上来', 'Hunching over to meet your knees instead of lifting them.')],
+    cautions=[zhen('跳不动就改成原地高提膝，不离地，一条腿一条腿往胸口提', 'Too much? Do standing high knee lifts instead: no jumping, one knee up toward your chest at a time.'),
+              zhen('穿好运动鞋，找块不滑的地方跳，膝盖或脚踝疼就停下', 'Wear trainers on a non-slip floor, and stop if your knees or ankles hurt.')],
+    tags={'category': 'cardio', 'activeMuscles': ['quadriceps', 'glute-max', 'calves'], 'synergistMuscles': ['hip-flexors', 'abs'], 'equipment': [], 'position': 'standing', 'difficulty': 3},
+    unilateral=False,
+    dose={'mode': 'reps', 'sets': 3, 'reps': 8, 'restSeconds': 60},
+    phases={'start': zhen('半蹲蓄力', 'Dip and load'), 'peak': zhen('提膝到胸', 'Knees to chest'), 'end': zhen('屈膝落地', 'Land soft')},
+    training={'kind': 'rep_updown', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 1.2}, {'id': 'back', 'seconds': 1.3}],
+              'source': 'real-tempo r3'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 2.5, 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 2, 'role': 'form', 'zh': '前脚掌先着地', 'en': 'Toes land first', 'from': ['cue3', 'commonErrors[0]']},
+                         {'afterRep': 5, 'role': 'halfway', 'zh': '膝盖往胸口提', 'en': 'Knees to chest', 'from': ['cue1', 'commonErrors[1]']},
+                         {'afterRep': 7, 'key': 'p.last_rep'}],
+           'afterSet': {'moreSets': ['p.rest', 'sec.60'], 'allDone': ['p.nice']}},
+    changes=['fitness-r14 第二批（qua，2026-12-06）新动作，mhgd 03:37 派单：原地起跳、空中双膝提向胸口、落地屈膝缓冲',
+             '节奏：一下 2.5 s（蹲起跳 1.2 / 落地站稳 1.3），每跳落地站稳再接下一个；剂量 3 组 × 8 次，休 60 秒，难度 3（封顶），退阶「原地高提膝不跳」写进注意事项',
+             '演示 3 跳 6 s：腾空 0.52 s、骨盆最高升约 30 cm，空中大腿过水平、双手前伸到膝盖上方'],
+    flags=['名称「抱膝跳」按常见叫法：演示里双手前伸到膝盖上方、不真正抱住膝盖（空中抱膝难度大、易失衡）；如要画成手拍膝或抱膝请审核定'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:

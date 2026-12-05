@@ -27,9 +27,11 @@ for a in done:
         a['id'], json.dumps(m['dose'], ensure_ascii=False), m['trainingKind'] + (' / ' + m['perSide'] if m.get('perSide') else ''),
         m['coverFrame'], m['frames'], m['coverSeconds'], ', '.join(m['scenes']), v['baseClips'], v['guideClips'], v['clips'],
         '/'.join(sorted(set(v['status']))), v['auditFailed'] or '[]'))
-readme = """# 健身动作库 r14 第一批 · qua 线（分支 `qua/fitness-r14`）
+readme = """# 健身动作库 r14 第一、二批 · qua 线（分支 `qua/fitness-r14`）
 
 基线 `origin/qua/user-fix-r1` `f6e6ace6`（audit-r1 rc v6 冻结）。mhgd 2026-12-06 派单（开哥 02:07 交办），qua 4 条，按顺序一条做全：%s
+
+第二批（mhgd 03:37 派单，同分支）：%s 跳跃/跑动动作的脚钉按腾空相位处理：`tools/fitness-r14-qua/jumpcheck.py` 只在着地窗口查脚贴地与前脚掌滑移、腾空窗口查脚离地（腾空帧不算钉地失败），站平窗口仍走 check.mjs 脚钉；数值存 `previews/<id>.jumpcheck.json`。
 
 只出沙箱预览（V5 低清拼图 + 低清 mp4；mp4 按 `.gitignore` 不进 Git，在沙箱 `output/fitness-r14-qua/<id>-preview.mp4`，已随回报发到飞书话题），**未渲染成片、未上传 R2、未切指针、未合 main、未开 PR**；配方 `reviewed:false`、`releaseEligible:false`。
 
@@ -57,10 +59,10 @@ readme = """# 健身动作库 r14 第一批 · qua 线（分支 `qua/fitness-r14
 
 ## 未改动 / 不做
 pinnedSources、共享模型与默认值、`drill-anim/page/`、candidates / 发布清单均未动；未推 main、未上传、未渲染成片、未切指针。
-""" % (N['summary'], '\n'.join(rows), '\n'.join('- **%s**：%s' % (k, v) for k, v in N['how'].items()), '\n'.join(meta_rows))
+""" % (N['summary'], N.get('summary2', ''), '\n'.join(rows), '\n'.join('- **%s**：%s' % (k, v) for k, v in N['how'].items()), '\n'.join(meta_rows))
 open(os.path.join(ROOT, 'catalog/production/fitness-r14-qua/README.md'), 'w', encoding='utf-8', newline='\n').write(readme)
 fam = {'format': 'pose-hub-motion-family@1', 'id': 'fitness-r14-qua',
-  'name': {'zh': '健身动作库 r14 第一批（qua 线，qua/fitness-r14）', 'en': 'Fitness Library r14 Batch 1 (qua line, qua/fitness-r14)'},
+  'name': {'zh': '健身动作库 r14 第一、二批（qua 线，qua/fitness-r14）', 'en': 'Fitness Library r14 Batches 1-2 (qua line, qua/fitness-r14)'},
   'baselinePack': 'r2-v44', 'scenes': ['home'], 'reviewed': False, 'releaseEligible': False, 'release': 'fitness-r14',
   'groups': [{'nameZh': a['nameZh'], 'newIds': [a['id']]} for a in done]}
 open(os.path.join(ROOT, 'catalog/production/fitness-r14-qua/family.json'), 'w', encoding='utf-8', newline='\n').write(json.dumps(fam, ensure_ascii=False, indent=2) + '\n')

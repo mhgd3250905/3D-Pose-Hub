@@ -20,6 +20,7 @@ SCENES = {'home', 'office', 'gym', 'outdoor', 'hotel'}   # catalog/ai-tags/vocab
 # cover = representative peak frame (seconds into the loop); judged per action from the spec timeline, see README
 COVER_AT = {'h-triangle-stretch': (5.0, 'spec stillAt：保持段中点（3.0–7.0 s），前手搭小腿、上臂指天、两腿伸直'),
             'h-wall-hspu-negative': (5.3, 'spec stillAt：底部停留中点（5.0–5.6 s），肘 88°、头离垫约 6 mm，最能说明「屈臂下放」'),
+            'h-tuck-jump': (1.14, 'spec stillAt：第 1 跳腾空最高点（0.88–1.40 s 中点），大腿过水平、双手前伸到膝盖上方，最能说明「抱膝跳」'),
             'h-db-squat-press': (4.6, 'spec stillAt：推到头顶伸直、膝伸直（4.5–4.8 s 顶点停留中点）')}
 
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
