@@ -30,12 +30,13 @@ A = [
   camera={'dir': [-0.85, 0.15, 0.5], 'fit': ['head', 'leftPalm', 'rightPalm', 'leftElbow', 'rightElbow', 'leftToe', 'rightToe', 'pelvis'], 'pad': 0.14, 'k': 1.0, 'at': 2.0},
   pen='handL:head,handR:head', T=10, frames=[0, 39, 60, 99],
   labels=['start: hinged 45 deg, arms straight', 'pulling: elbows back along the body', 'top hold: dumbbells by the lower ribs', 'lowering'],
-  cam='-0.85,0.15,0.5', views='cam:-0.85,0.15,0.5;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.17', related='h-db-row'),
+  cam='-0.85,0.15,0.5', views='cam:-0.85,0.15,0.5;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.17', related='h-db-row',
+  spec='drill-anim/specs/h-db-bent-over-row-r2.js', deps=['drill-anim/specs/h-db-bent-over-row.js']),
 ]
 out = []
 for a in A:
     out.append({'hands': {'left': a.get('handsMode', 'native'), 'right': a.get('handsMode', 'native')}, 'exerciseMat': a.get('mat', False), 'cameraScale': a.get('cs', 1.2), 'gap': a.get('gap', ''), 'pen': a['pen'], 'deps': D + a.get('deps', []),
-      'id': a['id'], 'nameZh': a['nameZh'], 'nameEn': a['nameEn'], 'item': a['item'], 'plans': a['plans'], 'spec': 'drill-anim/specs/%s.js' % a['id'],
+      'id': a['id'], 'nameZh': a['nameZh'], 'nameEn': a['nameEn'], 'item': a['item'], 'plans': a['plans'], 'spec': a.get('spec', 'drill-anim/specs/%s.js' % a['id']),
       'camera': a['camera'], 'checks': {'pins': a.get('pins') or stand(a['T']), 'allowContact': a.get('allow', [])}, 'sheetFrames': a['frames'], 'sheetLabels': a['labels'],
       'sheetViews': a.get('views') or V(a['cam']), 'related': a['related'], 'status': 'draft', **({'meshClip': a['meshClip']} if a.get('meshClip') else {})})
 p = os.path.join(ROOT, 'tools/fitness-r14-qua/actions.json')
