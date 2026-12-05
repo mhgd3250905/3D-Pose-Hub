@@ -102,7 +102,17 @@ A = [
   labels=['rack: long sit, dumbbells at the shoulders', 'pressing up', 'top: elbows locked over the shoulders', 'lowering to the shoulders'],
   cam='-0.75,0.15,0.65', views='cam:-0.75,0.15,0.65;front:0,0.1,1;side:-1,0.12,0.02;top:0.2,1,0.6', related='h-db-press',
   deps=[], b4=True),
+ dict(id='h-db-side-lying-lateral-raise', nameZh='侧卧哑铃侧平举', nameEn='Side-Lying Dumbbell Lateral Raise',
+  item='侧卧哑铃侧平举（侧卧垫上，上侧手一只哑铃；r14 第五批）',
+  plans='左侧卧在垫上，下侧（左）手臂伸过头顶贴垫当枕头、头枕在上面，髋膝微屈、双腿叠放；上侧（右）手握一只哑铃放在大腿前方；手臂伸直（肘 ≥172°，可微屈）向体侧上举到约垂直地面，再慢慢放回大腿前方；躯干不后翻；单侧，示范右手，另一侧为镜像；一次 3.5 s（静 0.3、上举 1.2、顶 0.4、下放 1.3、静 0.3），2 次 7 s，首尾帧相同；侧卧身体沿用 h-side-lying-neck-lift，哑铃沿用 h-db-z-press 单手握铃做法',
+  camera={'dir': [0, 0.35, 1], 'fit': ['head', 'leftPalm', 'rightPalm', 'leftToe', 'rightToe', 'pelvis', 'leftElbow', 'rightElbow', 'leftKnee', 'rightKnee'], 'pad': 0.14, 'k': 1.0, 'at': 1.6},
+  pen='head:upperArmL,handR:thighR,forearmR:thighR,handR:torso,forearmR:torso', T=7, frames=[0, 27, 48, 80], mat=True, cs=1.15, gap='head:upperArmL',
+  labels=['start: side-lying, dumbbell in front of the thigh', 'raising out to the side, arm straight', 'top: arm about vertical', 'lowering slowly'],
+  cam='0,0.35,1', views='cam:0,0.35,1;top:0.02,1,0.3;head:1,0.2,0.05;feet:-1,0.25,0.35', related='h-db-lateral',
+  pins=[{'bone': 'leftHand', 'hub': 'leftPalm', 'when': [[0, 7]], 'label': 'hand-L'}, {'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[0, 7]], 'label': 'foot-R'}, {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[0, 7]], 'label': 'foot-L'}],
+  deps=['drill-anim/lib/flare2-r2.mjs', 'drill-anim/lib/neck-relief-floor-r1.mjs'], b5=True),
 ]
+B5 = '健身动作库 r14 第五批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 06:14 派单）：侧卧哑铃侧平举、单膝跪姿单臂哑铃推举；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B4 = '健身动作库 r14 第四批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 05:39 派单）：哑铃泰特推举、坐地哑铃推举；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B3 = '健身动作库 r14 第三批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 04:34 派单）：哑铃俯撑划船、单臂哑铃抓举；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B2 = '健身动作库 r14 第二批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 03:37 派单）：抱膝跳、后踢腿跑、原地高抬腿跑；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
@@ -111,7 +121,7 @@ for a in A:
     out.append({'hands': {'left': a.get('handsMode', 'native'), 'right': a.get('handsMode', 'native')}, 'exerciseMat': a.get('mat', False), 'cameraScale': a.get('cs', 1.2), 'gap': a.get('gap', ''), 'pen': a['pen'], 'deps': D + a.get('deps', []),
       'id': a['id'], 'nameZh': a['nameZh'], 'nameEn': a['nameEn'], 'item': a['item'], 'plans': a['plans'], 'spec': a.get('spec', 'drill-anim/specs/%s.js' % a['id']),
       'camera': a['camera'], 'checks': {'pins': a['pins'] if 'pins' in a else stand(a['T']), 'allowContact': a.get('allow', [])}, 'sheetFrames': a['frames'], 'sheetLabels': a['labels'],
-      'sheetViews': a.get('views') or V(a['cam']), 'related': a['related'], 'status': 'draft', **({'meshClip': a['meshClip']} if a.get('meshClip') else {}), **({'air': a['air'], 'ground': a['ground']} if a.get('ground') else {}), **({'air': a['air'], 'groundL': a['groundL'], 'groundR': a['groundR']} if a.get('groundL') else {}), **({'brief': B2} if a.get('b2') else {}), **({'brief': B3} if a.get('b3') else {}), **({'brief': B4} if a.get('b4') else {})})
+      'sheetViews': a.get('views') or V(a['cam']), 'related': a['related'], 'status': 'draft', **({'meshClip': a['meshClip']} if a.get('meshClip') else {}), **({'air': a['air'], 'ground': a['ground']} if a.get('ground') else {}), **({'air': a['air'], 'groundL': a['groundL'], 'groundR': a['groundR']} if a.get('groundL') else {}), **({'brief': B2} if a.get('b2') else {}), **({'brief': B3} if a.get('b3') else {}), **({'brief': B4} if a.get('b4') else {}), **({'brief': B5} if a.get('b5') else {})})
 p = os.path.join(ROOT, 'tools/fitness-r14-qua/actions.json')
 old = {x['id']: x for x in json.load(open(p))['actions']} if os.path.exists(p) else {}
 for x in out:

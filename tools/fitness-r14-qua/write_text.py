@@ -315,6 +315,38 @@ T['h-db-z-press'] = dict(
            '与 h-chair-seated-db-shoulder-press（坐椅推举，有椅面和靠背）区分：本条坐在地上、腿伸直并拢、上身自己撑直',
            '架肩位手臂路径同 h-db-squat-press（肘约 54°，哑铃在侧视里略在下巴前），如需更贴肩请审核定'])
 
+T['h-db-side-lying-lateral-raise'] = dict(
+    name=zhen('侧卧哑铃侧平举', 'Side-Lying Dumbbell Lateral Raise'),
+    purpose=zhen('侧躺着把哑铃从大腿前举到朝向天花板，练肩膀外侧；身子躺稳了，想借力甩也甩不起来', 'Lie on your side and raise a dumbbell from the front of your thigh until it points at the ceiling. It works the outside of your shoulder, and lying still means you can\'t swing the weight up.'),
+    cues=[c(1, '手臂伸直，把哑铃举到正对天花板', 'Keep your arm straight and raise the dumbbell until it points at the ceiling', True),
+          c(2, '侧躺在垫上，下面的手臂伸过头顶当枕头，两膝微弯叠在一起；上面的手握哑铃放在大腿前。', 'Lie on your side on the mat, bottom arm stretched past your head as a pillow, knees slightly bent and stacked. Hold the dumbbell in front of your thigh with your top hand.'),
+          c(3, '手肘可以微微弯，但别越弯越多；手臂垂直地面后，慢慢放回大腿前。一侧做完再换另一侧。', 'A soft elbow is fine, but don\'t let it bend more. Once your arm is vertical, lower it slowly to the front of your thigh. Finish one side before switching.')],
+    errors=[zhen('上身往后翻，借身体的劲把哑铃甩上去', 'Rolling your body back to swing the dumbbell up.'),
+            zhen('手肘越弯越多，变成大臂贴身转前臂', 'Bending your elbow more and more until you\'re just turning your forearm with the upper arm at your side.')],
+    cautions=[zhen('用比站着侧平举更轻的哑铃，侧卧举起来更吃力', 'Use a lighter dumbbell than for a standing lateral raise, as lying on your side makes it harder.'),
+              zhen('举高时肩膀前面夹着疼，就只举到一半，或者先空手做', 'If the front of your shoulder pinches as you raise it, go only halfway or try it with no weight first.')],
+    tags={'category': 'strength', 'activeMuscles': ['deltoids'], 'synergistMuscles': ['upper-back'], 'equipment': ['dumbbell', 'mat'], 'position': 'side-lying', 'difficulty': 2},
+    unilateral=True, startingSide='right',
+    dose={'mode': 'reps', 'sets': 3, 'reps': 10, 'restSeconds': 45},
+    phases={'start': zhen('哑铃在大腿前', 'Dumbbell by the thigh'), 'peak': zhen('手臂朝天', 'Arm to the ceiling'), 'end': zhen('手臂贴近大腿', 'Arm by the thigh')},
+    training={'kind': 'rep_updown', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 1.2}, {'id': 'hold', 'seconds': 0.4}, {'id': 'back', 'seconds': 1.3}, {'id': 'rest', 'seconds': 0.6}],
+              'perSide': 'each-side-separately', 'source': 'real-tempo r3', 'sideSwitchSeconds': 10},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 3.5, 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 2, 'role': 'form', 'zh': '手臂伸直举向天花板', 'en': 'Straight arm to the ceiling', 'from': ['cue1', 'commonErrors[1]']},
+                         {'afterRep': 6, 'role': 'halfway', 'zh': '上身躺稳，别往后翻', 'en': 'Body still, no rolling back', 'from': ['cue2', 'commonErrors[0]']},
+                         {'afterRep': 9, 'key': 'p.last_rep'}],
+           'before': ['p.right_first'],
+           'afterSet': {'moreSets': ['p.rest', 'sec.45'], 'allDone': ['p.nice'], 'sideDone': ['p.switch_left']},
+           'sides': {'order': ['right', 'left'], 'perSide': 'each-side-separately', 'note': '一侧全部组做完再换边；换边准备 10 秒（training.sideSwitchSeconds，App 未接入）'}},
+    changes=['fitness-r14 第五批（qua，2026-12-06）新动作，mhgd 06:14 派单：侧卧垫上、下侧手臂当枕头、双膝微屈叠放，上侧手握哑铃从大腿前方直臂举到约垂直地面再放回',
+             '单侧先做完一侧再换（each-side-separately），每侧 3 组 × 10 次，休 45 秒；一下 3.5 s（上举 1.2 / 顶端 0.4 / 下放 1.3 / 0.6），在 3–4 s 常规内；难度 2；侧卧换边要翻身，sideSwitchSeconds 10',
+             '演示右手（左侧卧，startingSide right），2 次 × 3.5 s；手臂全程肘 174–175°（微屈），顶端手臂约垂直地面'],
+    flags=['与 h-db-lateral（站姿哑铃侧平举）及同类站姿侧平举区分：本条侧卧、单手，阻力在下半程更大，上身贴垫不能借力',
+           '与 h-side-er（侧卧肩外旋：屈肘 90° 夹在体侧，只转前臂）区分：本条手臂伸直、整条手臂从大腿前举到朝天',
+           '与 h-chair-seated-db-lateral-raise（坐椅双手侧平举）区分：本条侧卧单手、举到手臂垂直地面'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:

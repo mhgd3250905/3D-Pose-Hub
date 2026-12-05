@@ -174,6 +174,22 @@ T['h-db-z-press'] = dict(
     confidence='medium',
     diffReason='坐地直腿无靠背，躯干要自己撑直、大腿后侧要有柔韧，下肢无法借力，比站姿/坐椅推举难，定 3')
 
+T['h-db-side-lying-lateral-raise'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='mat', floorRequired=True, impact='none', sweat='light',
+    requiredEquipment=['dumbbell', 'mat'], optionalEquipment=[], substitutes=[{'for': 'dumbbell', 'use': ['water-bottle'], 'loadNote': 'lighter'}],
+    trainingType=['strength'], movementPattern=['isolation'],
+    contraction=['dynamic'], plane=['frontal'], bodyRegion=['upper'],
+    primaryMuscles=['deltoids'], secondaryMuscles=['rotator-cuff'], stabilizers=['scapular', 'upper-traps', 'obliques'],
+    joints=[{'joint': 'shoulder', 'actions': ['abduction', 'adduction']}],
+    intensity='low', prerequisites=['floor-transfer'], laterality='unilateral',
+    jointStress=js(shoulder='low'),
+    populationNotes=[], sessionRole=['main'], goals=['hypertrophy', 'strength'],
+    alternatives=['h-db-lateral', 'h-chair-seated-db-lateral-raise'], regressions=['h-side-er'], progressions=['h-db-lateral'],
+    aiSummary={'zh': '左侧卧、下侧手臂当枕头，上侧手握哑铃从大腿前直臂举到约垂直地面再放回，练肩膀外侧，一侧做完换边。',
+               'en': 'Side-lying with the bottom arm as a pillow; raise a dumbbell with a straight top arm from the thigh to vertical and lower it, then switch sides.'},
+    confidence='medium',
+    diffReason='单关节肩外展、躺着不能借力，动作简单但阻力在下半程更大，需用轻哑铃控制，定 2')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)
