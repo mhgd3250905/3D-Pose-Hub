@@ -50,14 +50,23 @@ A = [
         {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[0, 0.7], [1.55, 2.0], [2.0, 2.7], [3.55, 4.0], [4.0, 4.7], [5.55, 6.0]], 'label': 'flat-L'}],
   air=[[0.9, 1.38], [2.9, 3.38], [4.9, 5.38]], ground=[[0, 0.88], [1.4, 2.88], [3.4, 4.88], [5.4, 6.0]],
   deps=['drill-anim/specs/_fr14q.mjs', 'drill-anim/specs/_fr14q2.mjs'], cs=1.15, b2=True),
+ dict(id='h-butt-kicks', nameZh='后踢腿跑', nameEn='Butt Kicks',
+  item='后踢腿跑（徒手，原地小跑；r14 第二批）',
+  plans='原地小跑：前脚掌轻落地，摆动腿大腿基本朝下、小腿往后折，脚跟踢向屁股（膝约 52°）；上身直立略前倾 3°，手臂屈肘约 95° 前后自然摆、与脚交替；右脚先踢，一左一右 1.0 s，5 对 5 s，周期首尾相接',
+  camera={'dir': [-0.9, 0.12, 0.6], 'fit': ['head', 'leftPalm', 'rightPalm', 'leftKnee', 'rightKnee', 'leftToe', 'rightToe', 'pelvis'], 'pad': 0.14, 'k': 1.0, 'at': 0.7},
+  pen='footR:torso,footL:torso,handL:torso,handR:torso', T=5, frames=[6, 14, 21, 27],
+  labels=['right foot down, left heel up', 'float: changing feet', 'left foot down, right heel up', 'right heel coming down'],
+  cam='-0.9,0.12,0.6', views='cam:-0.9,0.12,0.6;front:0,0.1,1;side:-1,0.12,0.02;top:0.2,1,0.6', related='h-march-in-place',
+  pins=[], groundL=[[0.5, 0.9], [1.5, 1.9], [2.5, 2.9], [3.5, 3.9], [4.5, 4.9]], groundR=[[0, 0.4], [1, 1.4], [2, 2.4], [3, 3.4], [4, 4.4]], air=[[0.41, 0.49], [0.91, 0.99], [1.41, 1.49], [1.91, 1.99], [2.41, 2.49], [2.91, 2.99], [3.41, 3.49], [3.91, 3.99], [4.41, 4.49], [4.91, 4.99]],
+  deps=['drill-anim/specs/_fr14q.mjs', 'drill-anim/specs/_fr14q2.mjs', 'drill-anim/specs/_fr14q2-run.mjs'], cs=1.15, b2=True),
 ]
 B2 = '健身动作库 r14 第二批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 03:37 派单）：抱膝跳、后踢腿跑、原地高抬腿跑；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 out = []
 for a in A:
     out.append({'hands': {'left': a.get('handsMode', 'native'), 'right': a.get('handsMode', 'native')}, 'exerciseMat': a.get('mat', False), 'cameraScale': a.get('cs', 1.2), 'gap': a.get('gap', ''), 'pen': a['pen'], 'deps': D + a.get('deps', []),
       'id': a['id'], 'nameZh': a['nameZh'], 'nameEn': a['nameEn'], 'item': a['item'], 'plans': a['plans'], 'spec': a.get('spec', 'drill-anim/specs/%s.js' % a['id']),
-      'camera': a['camera'], 'checks': {'pins': a.get('pins') or stand(a['T']), 'allowContact': a.get('allow', [])}, 'sheetFrames': a['frames'], 'sheetLabels': a['labels'],
-      'sheetViews': a.get('views') or V(a['cam']), 'related': a['related'], 'status': 'draft', **({'meshClip': a['meshClip']} if a.get('meshClip') else {}), **({'air': a['air'], 'ground': a['ground']} if a.get('air') else {}), **({'brief': B2} if a.get('b2') else {})})
+      'camera': a['camera'], 'checks': {'pins': a['pins'] if 'pins' in a else stand(a['T']), 'allowContact': a.get('allow', [])}, 'sheetFrames': a['frames'], 'sheetLabels': a['labels'],
+      'sheetViews': a.get('views') or V(a['cam']), 'related': a['related'], 'status': 'draft', **({'meshClip': a['meshClip']} if a.get('meshClip') else {}), **({'air': a['air'], 'ground': a['ground']} if a.get('ground') else {}), **({'air': a['air'], 'groundL': a['groundL'], 'groundR': a['groundR']} if a.get('groundL') else {}), **({'brief': B2} if a.get('b2') else {})})
 p = os.path.join(ROOT, 'tools/fitness-r14-qua/actions.json')
 old = {x['id']: x for x in json.load(open(p))['actions']} if os.path.exists(p) else {}
 for x in out:

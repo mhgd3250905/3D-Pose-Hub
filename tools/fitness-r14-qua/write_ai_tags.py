@@ -73,6 +73,22 @@ T['h-tuck-jump'] = dict(
     confidence='high',
     diffReason='高冲击连续跳、空中收腿要协调和腿部力量，入门者可能做不满，定 3（封顶）；退阶原地高提膝')
 
+T['h-butt-kicks'] = dict(
+    scenes=['home', 'gym', 'hotel', 'outdoor'], space='in-place', floorRequired=False, impact='low', sweat='moderate',
+    requiredEquipment=[], optionalEquipment=[], substitutes=[], trainingType=['cardio'], movementPattern=['gait'],
+    contraction=['dynamic'], plane=['sagittal'], bodyRegion=['lower'],
+    primaryMuscles=['hamstrings', 'calves'], secondaryMuscles=['quadriceps', 'glute-max'], stabilizers=['abs'],
+    stretchedMuscles=['quadriceps'],
+    joints=[{'joint': 'knee', 'actions': ['flexion', 'extension']}, {'joint': 'ankle', 'actions': ['plantarflexion', 'dorsiflexion']},
+            {'joint': 'hip', 'actions': ['extension']}, {'joint': 'shoulder', 'actions': ['flexion', 'extension']}],
+    intensity='moderate', prerequisites=[], laterality='alternating', jointStress=js(knee='low', ankle='low'),
+    populationNotes=[], sessionRole=['warmup'], goals=['fat-loss', 'performance'],
+    alternatives=['h-march-in-place'], regressions=['h-march-in-place'], progressions=[],
+    aiSummary={'zh': '原地小跑，前脚掌轻落地，摆动腿大腿朝下、脚跟交替往后踢向屁股，手臂自然摆，热身提心率。',
+               'en': 'Jog on the spot landing lightly on the balls of the feet, kicking each heel back toward the butt with the thigh pointing down.'},
+    confidence='high',
+    diffReason='原地小跑踢腿、低冲击，谁都能做，定 1')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

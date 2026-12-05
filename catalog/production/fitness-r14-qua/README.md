@@ -19,6 +19,7 @@
 | `h-db-bent-over-row` | 双哑铃俯身划船 | 10 s（2 次 × 5 s，300 帧） | **不收**：与 h-band-bent-over-row 同动作换器械，按去重规则不收（mhgd 定） · [spec](../../../drill-anim/specs/h-db-bent-over-row-r2.js) · [recipe](recipes-skipped/h-db-bent-over-row.json) · [sheet](previews/h-db-bent-over-row-sheet.png) |
 | `h-db-squat-press` | 哑铃深蹲推举 | 12 s（2 次 × 6 s，360 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-squat-press.js) · [recipe](recipes/h-db-squat-press.json) · [text](../v3-text/h-db-squat-press.json) · [ai-tags](../../ai-tags/actions/h-db-squat-press.json) · [sheet](previews/h-db-squat-press-sheet.png) |
 | `h-tuck-jump` | 抱膝跳 | 6 s（3 跳 × 2.0 s，180 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-tuck-jump.js) · [recipe](recipes/h-tuck-jump.json) · [text](../v3-text/h-tuck-jump.json) · [ai-tags](../../ai-tags/actions/h-tuck-jump.json) · [sheet](previews/h-tuck-jump-sheet.png) |
+| `h-butt-kicks` | 后踢腿跑 | 5 s（5 对 × 1.0 s，150 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-butt-kicks.js) · [recipe](recipes/h-butt-kicks.json) · [text](../v3-text/h-butt-kicks.json) · [ai-tags](../../ai-tags/actions/h-butt-kicks.json) · [sheet](previews/h-butt-kicks-sheet.png) |
 
 ## 自检（`check.mjs` V5 蒙皮网格 stride 6；数值见 `previews/<id>.metrics.json`）
 
@@ -38,6 +39,10 @@
 - **h-tuck-jump**：新 spec，闭式不跑求解器（共用 `drill-anim/specs/_fr14q2.mjs`：floor 模式脚 + 前脚掌接地模型，脚跟抬起时前脚掌不滑）。每跳 2.0 s：站 0–0.30、半蹲 0.30–0.70（膝 121°、躯干前倾 24°、手臂后摆）、蹬起 0.70–0.88（脚跟抬 32°、手臂前摆到 92°）、腾空 0.88–1.40（骨盆抛物线最高 +30 cm，1.14 s 收腿最高：大腿过水平、膝 64°，双手前伸到膝盖上方）、前脚掌着地 1.40、屈膝缓冲到 1.68（膝 127°，脚跟 1.55 落平）、站起到 1.92、静止到 2.0；3 跳 6 s。
   轮次：第 1 轮收腿大腿约水平（82°/104°）、后摆 −38° 偏大；同轮微调为收腿 92°/112°、后摆 −26°、膝极点外移（下蹲时膝对脚尖 +12 mm），即过。
   自检：求解告警 0、位置误差 0；站平窗口双脚钉点 V5/hub 0/0 mm；jumpcheck（mp4 每 3 帧）着地窗口脚最低 −0.1…0 mm、前脚掌滑移 3.9 mm，腾空窗口脚离地 ≥ 50.8 mm、最高 727 mm；站直膝 174.9°（伸直相位 ≥172°），肘全程 164°；**V5 肘夹 0.844、hub 0.977**；手–大腿 / 手–小腿穿插 0，胶囊最近 forearmL|thighL +44.5 mm；循环：spec 44 条轨道首尾/末帧差 0；mp4 60 张配方机位不出框（边缘 0 像素）。
+  mhgd 04:02 审过：保留双手前伸不真抱膝；主提示改为「膝盖提向胸口，双手往前迎向膝盖」（「前伸」在念句里被 text.py 拦，改「往前」），flags 清空，语音重合 14 句。
+- **h-butt-kicks**：新 spec，闭式（新共用 `drill-anim/specs/_fr14q2-run.mjs` runCycle，原地跑步周期，高抬腿也用它）：一左一右 1.0 s，每条腿 0–0.40 前脚掌着地（落地 16° → 中段 7° → 蹬离 26°，前脚掌不滑），0.40–1.0 摆动：在关节角空间（大腿屈角、膝屈角）从蹬离插到最高点 0.70（大腿朝下 −4°、膝屈 140°，脚跟踢到屁股高度后方）再到落地；换脚时双脚短暂离地；骨盆每步上下 1.2 cm、向支撑脚移 1.2 cm；上身前倾 3°；手臂屈肘 95°、上臂 6°±24° 前后摆，与同侧脚同相（脚着地时同侧手在前）。5 对 5 s，右脚先踢。
+  轮次：第 1 轮 V5 肘扭转 82°、肘夹 0.716 → 第 2 轮加 hub elbowTwist 常数补偿 −侧号·82°：扭转 ≤3°、肘夹 0.852；但摆动按位移直线插值，中段大腿往前摆（像高抬腿），且脚尖朝下时 floor 模式按脚尖最低点抬脚、脚踝高了 9 cm → 第 3 轮改关节角插值 + 摆动脚 footDrop（脚尖点）模型，峰值改 −4°/140°，即过。
+  自检：求解告警 0、位置误差 0；jumpcheck（mp4 每 3 帧）着地窗口脚最低 −0.1…0 mm、前脚掌滑移 2.7 mm；换脚瞬间（拼图 f14）离地脚 14.6 mm、另一脚 0.1 mm（低冲击小跑，腾空很短）；摆动最高膝 40°（V5），支撑膝 135–150°（跑步不要求伸直）；**V5 肘夹 0.852、hub 0.992**，肘扭转 ≤3°；脚–躯干 / 手–躯干穿插 0，胶囊最近 forearm|torso +56 mm；循环：周期函数，seamcheck 末帧→首帧步长 = 片内最大步长（ratio 1.0，无跳变）；mp4 50 张不出框。
 
 ## 元数据（`tools/fitness-r14-qua/meta.json`；语音产物在沙箱 `/workspace/work/r14q-voice`，不进 Git）
 
@@ -47,6 +52,7 @@
 | `h-wall-hspu-negative` | {"mode": "reps", "sets": 3, "reps": 4, "restSeconds": 90} | rep_updown | 159 / 300（5.3 s） | home, gym | 10+2=12，technical-passed，auditFailed [] |
 | `h-db-squat-press` | {"mode": "reps", "sets": 3, "reps": 10, "restSeconds": 60} | rep_updown | 138 / 360（4.6 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 | `h-tuck-jump` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 60} | rep_updown | 34 / 180（1.14 s） | home, gym, outdoor | 10+4=14，technical-passed，auditFailed [] |
+| `h-butt-kicks` | {"mode": "reps", "sets": 3, "reps": 15, "restSeconds": 30} | rep_alternate / alternate | 21 / 150（0.7 s） | home, gym, hotel, outdoor | 10+4=14，technical-passed，auditFailed [] |
 
 语音：Edge zh-CN-XiaoxiaoNeural +6% / en-US-JennyNeural +4%，`tools/fitness-meta-r1/voice_fill.py`；人工试听 pending。doseRange 按 r1 规则（次数 [d//2, d+d//2]、秒数 [d//2, 2d]，组数与休息为默认值单点）。family `fitness-r14-qua` 已加进 `tools/ai-tags/validate.py` 的 CANDIDATE_FAMILIES；`catalog/ai-tags/library-index.md` 用 `tools/ai-tags/index.py` 重新生成（基线上已 stale，一并带上其余候选）。
 

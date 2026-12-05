@@ -106,7 +106,7 @@ T['h-db-squat-press'] = dict(
 T['h-tuck-jump'] = dict(
     name=zhen('抱膝跳', 'Tuck Jump'),
     purpose=zhen('原地连跳，在空中把膝盖提向胸口，练腿的爆发力，心跳也跟着上来', 'Jump on the spot and snap your knees up toward your chest in the air to build leg power and get your heart pumping.'),
-    cues=[c(1, '跳到最高处，两个膝盖一起往胸口提', 'At the top of the jump, pull both knees up toward your chest', True),
+    cues=[c(1, '膝盖提向胸口，双手往前迎向膝盖', 'Knees up to your chest, hands reaching forward to meet them', True),
           c(2, '双脚与髋同宽，先屈膝半蹲、手臂往后摆，再用前脚掌蹬地、手臂往前甩着跳起来。', 'Feet hip-width. Dip into a half squat with your arms swinging back, then drive through the balls of your feet and swing your arms forward as you jump.'),
           c(3, '落地前把腿放下来，前脚掌先着地，膝盖顺势弯曲卸掉冲劲，站稳了再跳下一个。', 'Let your legs drop before touch-down: balls of the feet first, knees bending to soak up the landing. Get steady before the next jump.')],
     errors=[zhen('落地时腿绷得笔直，砰的一声砸在地上', 'Landing stiff-legged with a loud thud.'),
@@ -128,8 +128,38 @@ T['h-tuck-jump'] = dict(
            'afterSet': {'moreSets': ['p.rest', 'sec.60'], 'allDone': ['p.nice']}},
     changes=['fitness-r14 第二批（qua，2026-12-06）新动作，mhgd 03:37 派单：原地起跳、空中双膝提向胸口、落地屈膝缓冲',
              '节奏：一下 2.5 s（蹲起跳 1.2 / 落地站稳 1.3），每跳落地站稳再接下一个；剂量 3 组 × 8 次，休 60 秒，难度 3（封顶），退阶「原地高提膝不跳」写进注意事项',
-             '演示 3 跳 6 s：腾空 0.52 s、骨盆最高升约 30 cm，空中大腿过水平、双手前伸到膝盖上方'],
-    flags=['名称「抱膝跳」按常见叫法：演示里双手前伸到膝盖上方、不真正抱住膝盖（空中抱膝难度大、易失衡）；如要画成手拍膝或抱膝请审核定'])
+             '演示 3 跳 6 s：腾空 0.52 s、骨盆最高升约 30 cm，空中大腿过水平、双手前伸到膝盖上方',
+             'mhgd 04:02 审过：保留双手前伸不真抱膝；主提示统一为「膝盖提向胸口、双手往前迎向膝盖」（「前伸」念句不可用，text.py 拦），语音重合'],
+    flags=[])
+
+T['h-butt-kicks'] = dict(
+    name=zhen('后踢腿跑', 'Butt Kicks'),
+    purpose=zhen('原地小跑，把脚跟往屁股踢，用来热身、让心跳起来，顺带活动大腿前面', 'Jog on the spot kicking your heels toward your butt to warm up, raise your heart rate and loosen the front of your thighs.'),
+    cues=[c(1, '脚跟往屁股踢，大腿保持朝下', 'Kick your heels toward your butt, thighs pointing down', True),
+          c(2, '原地小跑，前脚掌轻轻落地，上身直立，手肘弯着前后自然摆。', 'Jog on the spot landing lightly on the balls of your feet, chest up, elbows bent and arms swinging naturally.'),
+          c(3, '两条腿轮流踢，左右各踢一次算 1 次。', 'Kick with each leg in turn; one kick on each side counts as 1.')],
+    errors=[zhen('踢的时候大腿往前抬，变成了高抬腿', 'Lifting the thigh forward so it turns into high knees.'),
+            zhen('上身往前弯，脚后跟砰砰地砸地', 'Leaning forward and landing heavily on your heels.')],
+    cautions=[zhen('跑不动就改成原地走：一只脚踩地，另一只脚跟往后勾', 'Too much? Walk it instead: one foot on the floor while the other heel curls back.'),
+              zhen('大腿前面或膝盖发紧，就踢低一点，不用碰到屁股', 'If the front of your thigh or your knee feels tight, kick lower; you don\'t need to touch your butt.')],
+    tags={'category': 'cardio', 'activeMuscles': ['hamstrings', 'calves'], 'synergistMuscles': ['quadriceps', 'glute-max'], 'equipment': [], 'position': 'standing', 'difficulty': 1},
+    unilateral=True, startingSide='right',
+    dose={'mode': 'reps', 'sets': 3, 'reps': 15, 'restSeconds': 30},
+    phases={'start': zhen('脚跟后踢', 'Heel kicks back'), 'peak': zhen('踢向屁股', 'Toward the butt'), 'end': zhen('落地换脚', 'Land, other foot')},
+    training={'kind': 'rep_alternate', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 0.7}, {'id': 'back', 'seconds': 0.8}],
+              'perSide': 'alternate', 'repUnit': 'left+right', 'source': 'real-tempo r3'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 3.0, 'repUnit': 'left+right', 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 3, 'role': 'form', 'zh': '大腿别往前抬', 'en': 'Thighs stay pointing down', 'from': ['cue1', 'commonErrors[0]']},
+                         {'afterRep': 8, 'role': 'halfway', 'zh': '前脚掌轻轻落地', 'en': 'Land lightly, toes first', 'from': ['cue2', 'commonErrors[1]']},
+                         {'afterRep': 14, 'key': 'p.last_rep'}],
+           'before': ['p.right_first'],
+           'afterSet': {'moreSets': ['p.rest', 'sec.30'], 'allDone': ['p.nice']}},
+    changes=['fitness-r14 第二批（qua，2026-12-06）新动作，mhgd 03:37 派单：原地小跑、脚跟交替后踢向臀部、上身直立、手臂自然摆，低冲击有氧',
+             '轮流计次按库里 h-march-in-place 写法：一左一右算 1 次，每侧 15 次 × 3 组，休 30 秒；一侧一下 1.5 s（0.7 / 0.8），一左一右 3.0 s；难度 1',
+             '演示右脚先踢（startingSide right），一左一右 1.0 s × 5 对；文字不写死左右'],
+    flags=['真实带练常是 20–30 秒计时、步频更快（一侧约 0.5 s）；按派单写交替计次，节奏取原地踏步同口径 1.5 s/侧，App 报数会比快跑慢，是否改计时请定'])
 
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
