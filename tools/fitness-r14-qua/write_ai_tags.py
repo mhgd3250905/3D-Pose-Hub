@@ -90,7 +90,7 @@ T['h-butt-kicks'] = dict(
     diffReason='原地小跑踢腿、低冲击，谁都能做，定 1')
 
 T['h-high-knees'] = dict(
-    scenes=['home', 'gym', 'hotel', 'outdoor'], space='in-place', floorRequired=False, impact='high', sweat='high',
+    scenes=['home', 'gym', 'outdoor'], space='in-place', floorRequired=False, impact='high', sweat='high',
     requiredEquipment=[], optionalEquipment=[], substitutes=[], trainingType=['cardio'], movementPattern=['gait'],
     contraction=['dynamic'], plane=['sagittal'], bodyRegion=['lower', 'core'],
     primaryMuscles=['hip-flexors', 'quadriceps'], secondaryMuscles=['calves', 'glute-max'], stabilizers=['abs'],

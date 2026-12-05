@@ -56,7 +56,7 @@
 | `h-db-squat-press` | {"mode": "reps", "sets": 3, "reps": 10, "restSeconds": 60} | rep_updown | 138 / 360（4.6 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 | `h-tuck-jump` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 60} | rep_updown | 34 / 180（1.14 s） | home, gym, outdoor | 10+4=14，technical-passed，auditFailed [] |
 | `h-butt-kicks` | {"mode": "reps", "sets": 3, "reps": 15, "restSeconds": 30} | rep_alternate / alternate | 21 / 150（0.7 s） | home, gym, hotel, outdoor | 10+4=14，technical-passed，auditFailed [] |
-| `h-high-knees` | {"mode": "reps", "sets": 3, "reps": 15, "restSeconds": 30} | rep_alternate / alternate | 20 / 150（0.65 s） | home, gym, hotel, outdoor | 10+4=14，technical-passed，auditFailed [] |
+| `h-high-knees` | {"mode": "reps", "sets": 3, "reps": 15, "restSeconds": 30} | rep_alternate / alternate | 20 / 150（0.65 s） | home, gym, outdoor | 10+4=14，technical-passed，auditFailed [] |
 
 语音：Edge zh-CN-XiaoxiaoNeural +6% / en-US-JennyNeural +4%，`tools/fitness-meta-r1/voice_fill.py`；人工试听 pending。doseRange 按 r1 规则（次数 [d//2, d+d//2]、秒数 [d//2, 2d]，组数与休息为默认值单点）。family `fitness-r14-qua` 已加进 `tools/ai-tags/validate.py` 的 CANDIDATE_FAMILIES；`catalog/ai-tags/library-index.md` 用 `tools/ai-tags/index.py` 重新生成（基线上已 stale，一并带上其余候选）。
 
