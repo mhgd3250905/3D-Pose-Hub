@@ -14,3 +14,13 @@
 - h-pistol-box-squat：Codex 动作，命名待开哥定（暂「单腿坐椅站起」），spec 用 recipe 指向的 h-pistol-box-squat-r2.js。
 - 共享脚本未改；本批写入脚本 write_text-B.py / write_ai_tags-B.py / meta_check-B.py（meta_check.py 的复制，COVER_AT 换成本批，输出 meta-B.json）。
 - voice_fill.py 每次运行都会覆盖共享产出根的 voice-run.json（脚本行为，各批次共用）；本批另存 voice-run-B.json。
+
+## 10:50 追加检查项自查
+- 单侧/轮流 cue 与 voiceGuide 不写死左右（cue3 全改成「一侧/另一侧/轮流」）；voiceGuide 只讲要领，无写死次数或「现在做什么」。
+- --dupes：本批句子没有在 ≥4 个动作出现（只有豁免的英文短口令 Stand up / Stand tall / Knee up）；没用清单里已到线的句子。
+- 本批没有 mobility 静止停留（毛巾侧屈、上举类都是动态计次）。
+- flags 只留需拍板的；说明性内容移到 r3.changes。计数单位都用「次」；腹部肌群码用 abs（不用 core）。
+- 重复条 h-reverse-tabletop-hip-lift 的 spec 和 _fb12h.mjs 已从分支删除。
+
+## 语音
+产出根 /workspace/work/meta-r1-out，10 条每条 10+4=14 段，两份 manifest 都是 technical-passed、auditFailed 为空；摘要见 meta-B.json 和 /workspace/work/meta-r1-out/voice-run-B.json。改文字后重新生成过（产物不可覆盖，所以先删掉本批旧的 packages/<id>）。人工试听还没做。
