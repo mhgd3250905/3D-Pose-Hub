@@ -1,0 +1,112 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-tuck-front-lever",
+  "nameZh": "单杠团身前水平",
+  "spec": "drill-anim/specs/h-tuck-front-lever.js",
+  "specSha256Lf": "015dc62cb01a10080ad16782dabbbb0e9ae96d5adc4d54b1ff742b465bbbd147",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "bar-grasp",
+    "right": "bar-grasp"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1.05,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      1,
+      0.12,
+      -0.3
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm",
+      "pelvis"
+    ],
+    "at": 4
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "fixedBarGrip": {
+    "profile": "fixed-bar-grip-r1",
+    "note": "fitness-r14 第十二批 (Hark 2026-12-06): same explicit bars as legacy-fix-r2 t-hanging-leg-raise (pull-up bar y 2.15, z 0.02, axis X; fists x +-0.19 shoulder-width; palm from the recovered source grip). The spec writes the same gripPoseFixed hands out as static world-pinned hands (bar-grasp needs static hands), so sandbox preview and render adapt agree.",
+    "bars": {
+      "left": {
+        "bar": [
+          0.19,
+          2.15,
+          0.02
+        ],
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "palm": [
+          0.0,
+          0.33513,
+          -0.94217
+        ]
+      },
+      "right": {
+        "bar": [
+          -0.19,
+          2.15,
+          0.02
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "palm": [
+          0.0,
+          0.33513,
+          -0.94217
+        ]
+      }
+    }
+  },
+  "adaptation": {
+    "status": "fitness-r14-draft",
+    "method": "Sandbox draft (CPU solve + V5 low-res preview), Hark 2026-12-06."
+  },
+  "source": {
+    "brief": "开哥 2026-12-06 Pose-Hub 健身动作 r14 第十二批（Hark 第 25 批）Hark 份",
+    "thomasAngle": "9 后侧支撑 / 12 第一侧换腿"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

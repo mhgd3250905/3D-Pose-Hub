@@ -1,4 +1,4 @@
-# fitness-r14 · Pose-Hub 健身动作 r14（Hark 份，第一批～第十一批，沙盒草稿，2026-12-06）
+# fitness-r14 · Pose-Hub 健身动作 r14（Hark 份，第一批～第十二批，沙盒草稿，2026-12-06）
 
 Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支，未上传 R2、未切指针、未合 main。人体 `training-human-v3-armfix/0.1.0-r2`，V5 外观。
 未改 `drill-anim/models/current-approved-look.json` pinnedSources、`drill-anim/page/props.js` 与检查工具。配方 `reviewed/releaseEligible=false`。候选来源 `candidates-r14.md`。
@@ -32,6 +32,8 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 | h-dolphin-pose | 海豚式 | 第十一批，预览通过（第 3 轮） | 60（2.0 s，静止保持） |
 | h-prone-frog-heel-lift | 俯卧蛙腿抬膝 | 第十一批，预览通过（第 1 轮；**偏离派单：额头枕手背而非前臂**，见检测记录与 flags） | 45（1.5 s，顶端停） |
 | h-standing-split | 站立劈叉（扶砖） | 第十一批，预览通过（第 1 轮） | 60（2.0 s，静止保持） |
+| h-supine-pelvic-tilt | 仰卧下背贴垫 | 第十二批，预览通过（第 2 轮；**偏离派单：中文名不用「骨盆后倾」；动作幅度很小、臀部最下缘微离约 1.3 cm**，见检测记录与 flags） | 90（3.0 s，后倾停留） |
+| h-tuck-front-lever | 单杠团身前水平 | 第十二批，预览通过（第 2 轮；第 1 轮姿态已过，推荐机位 pad 0.4→0.12 放大后重出） | 120（4.0 s，前水平保持） |
 
 ## 检测记录（check-b3，30 fps 采样）
 - h-sit-up：8 s 两下；上身先卷后屈髋坐到约 80°；躯体最低点 −0.3～+12 mm（坐起中段屁股最多离垫约 12 mm）；交叉抱胸的前臂/上臂与大腿网格不穿模（最近 −6 mm 间隙）；首尾帧一致；无求解警告。
@@ -70,6 +72,8 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 - h-prone-frog-heel-lift（第十一批）：7 s 两下（一下 3.5 s：底部 0.3 s、抬起 1.0 s、停 1.0 s、放下 1.2 s；逐帧 210 帧，stride 1）。俯卧，胯骨贴垫（躯干最低 −2 mm）；双膝屈 83.9–90.7°，两条大腿各向外分开 32°（两膝相距约 59 cm）；两脚跟在中线相贴、脚底相对、脚尖朝上：脚–脚网格 +1.9～+2.0 mm（323 个接触格，全程贴实）；夹臀抬膝：膝关节升高约 6 cm，大腿最低点离垫 7.4→26.7 mm；双手交叠垫在额头下（t-prone-straight-leg-raise 手臂构造：左手平放、右手叠上，腕在额头下 x 0.205 m），额头–右手背 −3.9 mm（贴实），两手 +2.9 mm，头后仰 21°（spec v5.headFlexDeg −21）；前臂最低 −3.9 mm、手 −3.8 mm（垫子基准差）；自检最近 +74 mm（shinL|shinR）；首尾帧一致（f209≈f0，差 0.1 mm）；无求解警告。allowContact 登记 footL|footR、head|handR、handL|handR，均为上面网格读数证实的真实贴合。无伸直相位（屈膝动作，同 h-squat-pulse 先例）。
   **偏离派单**：派单写「额头搭在交叠的前臂上」。单帧试做手腕在额头下交叉、前臂叠放（2 次单帧试姿，未出全周期）：两条前臂叠起来顶面离垫约 11–12 cm，额头最低处约 6 cm，头与上方前臂穿模 −32～−48 mm，头后仰加到 −22° 仍压不掉（本模型头只能整体后仰，上限 30°）。故按已发布 t-prone-straight-leg-raise 改为额头枕交叠的手背，文案写「双手交叠垫在额头下」，review.flags 已写，留开哥确认。
 - h-standing-split（第十一批）：8 s 单一静止姿势（首尾帧一致，逐帧 240 帧，stride 1）。左腿支撑、竖直，膝 177.0°，左脚全掌着地 0 mm 滑移（左髋在左踝正上方、髋–踝距离＝reach(TH, SH, 177) 闭式解）；骨盆绕身体左右轴前折 132°（胸口朝向支撑腿，头离地约 0.32 m），胯朝下未外翻；右腿伸直（膝 177.0°）沿躯干延长线再向上，抬到水平以上 56°，右脚离地约 1.56 m，脚尖朝后微绷；双手各扶一块瑜伽砖（props `wall` 方盒，同 h-half-moon-pose；砖 10×15 cm、高 9.9 cm，掌心皮肤最低点与砖顶相差 −0.3/+0.5 mm），双肘 176.0°；两大腿最近 +4.3 mm；自检最近 +146 mm；无出框；无求解警告。allowContact 为空。
+- h-supine-pelvic-tilt（第十二批）：6 s 一下（中立 0.5 s、后倾 1.0 s、停 3.0 s、放松 1.0 s、中立 0.5 s；逐帧 180 帧，stride 1；首尾帧一致）。仰卧，双膝屈约 67°（无伸直相位，屈膝动作，同 h-squat-pulse 先例），两脚与胯同宽全掌踩垫（足部 0 mm 位置误差），双手手心朝下放在身体两侧；骨盆绕左右轴后倾 10°，腰段反向弯 10.8°，骨盆中心抬高 17.5 mm：躯干最低 −3.6→−3.7 mm（上背，垫子 6 mm 测量基准差），头离垫 4.2→8.3 mm，前臂最低 −3.4～−5.9 mm、手掌 +7.7 mm；臀部最低点约离垫 1.3 cm（按骨盆抬高减去纯转动下沉的标定估算，检测工具只给躯干整体最低点）；自检最近 +95.6 mm（forearmL|thighL）；无出框；无求解警告。第 1 轮（腰段补偿 1.05、手掌 clear 15.5 mm）前臂最低 −7.5 mm 偏深，第 2 轮腰段补偿 1.08、手掌 clear +3 mm 后通过。预览侧面看动作几乎看不出来（臀部被手臂挡住），见 flags。allowContact 为空。
+- h-tuck-front-lever（第十二批）：8 s 一圈（悬垂 0.8 s、团身后倒 1.8 s、保持 3.0 s、回悬垂 1.8 s、悬垂 0.6 s；逐帧 240 帧，stride 1，分两段各 120 帧检测；首尾帧一致）。双手肩宽握杠（与 legacy-fix-r2 t-hanging-leg-raise 同一 fixedBarGrip，拳静止），双肘全程 177.2–177.3°；保持段胯部后倒 84°（骨盆 y 1.62 m、头 y 1.68 m，躯干约与地面平行，背朝地），直臂绕手腕转 27°；屈髋 118°、膝内角 40.1°（团身）；手 0 mm 位置误差；腕偏 26.6°（悬垂）→29.9°（前水平），握杠近景未见穿模；离杠/柱最近：前臂 73 mm、头 163 mm、大腿 118 mm；双脚离地最低 149.5 mm；自检最近 +28.1 mm（forearmR|thighR）；无出框；无求解警告。第 1 轮姿态与检测已过，推荐机位人物偏小，第 2 轮仅把相机 pad 0.4→0.12 重出。allowContact 为空。
 
 ## 跳过表（第二批）
 
@@ -179,5 +183,14 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 - h-standing-split：库内与各分支无同动作（Anti 分支上无 h-warrior-three 文件，仍按「在做」区分）。近似 h-warrior-three、h-half-moon-pose、h-db-single-leg-rdl，均不同，做；flags 写明。
 
 ## 跳过表（第十一批）
+
+无。
+
+## 查重（第十二批，开工前复核，含远端分支）
+
+- h-supine-pelvic-tilt：库内与各分支（HEAD 正文 grep pelvic tilt / 骨盆后倾 / imprint，本地与 origin 全部分支 specs/production 文件名 grep pelvic/lever）无同动作，只有 abs-B/abs-C、h-half-kneeling-overhead-reach 文案里删掉「骨盆后倾」字样的记录。近似 o-floor-glute-bridge（臀离地）、h-crunch、h-reverse-crunch、w-dead-bug，均不同，做；flags 写明。
+- h-tuck-front-lever：库内与各分支无 front lever / 前水平 / tuck lever（只有 h-long-lever-copenhagen-hold，名字含 lever，不同动作）。近似 t-hanging-leg-raise、h-straight-arm-hang-native、scapular-B、t-floor-tuck-hold、t-tuck-planche，均不同，做；flags 写明。
+
+## 跳过表（第十二批）
 
 无。

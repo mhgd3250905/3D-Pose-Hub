@@ -1,0 +1,98 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-supine-pelvic-tilt",
+  "nameZh": "仰卧下背贴垫",
+  "spec": "drill-anim/specs/h-supine-pelvic-tilt.js",
+  "specSha256Lf": "4a5b2dcbafec2afd9be4a886af45b50ae55f7aa49cc91ae49b84a77786dfc3eb",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.15,
+      0.25,
+      1
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 3,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.1,
+        0,
+        0
+      ],
+      "size": [
+        1.83,
+        0.61,
+        0.006
+      ]
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "fitness-r14-draft",
+    "method": "Sandbox draft (CPU solve + V5 low-res preview), Hark 2026-12-06."
+  },
+  "source": {
+    "brief": "开哥 2026-12-06 Pose-Hub 健身动作 r14 第十二批（Hark 第 25 批）Hark 份"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "reviewed": false
+}
