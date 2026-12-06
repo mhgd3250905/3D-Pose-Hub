@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 527 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 187 个设计候选。
+本表按稳定 ID 收录 528 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 188 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（305）
+## 力量（306）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -142,6 +142,7 @@
 | [马步静蹲](actions/h-horse-stance.json)<br>Horse Stance Hold | [双语说明](../production/v3-text/h-horse-stance.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店、户外 | 徒手宽站静蹲，任何地方都能做，练大腿和臀部耐力。 |
 | [马步双臂开合](actions/h-horse-stance-arm-opener.json)<br>Horse Stance Arm Opener | [双语说明](../production/v3-text/h-horse-stance-arm-opener.json) | 设计候选 | 下肢、上肢 | 徒手 | 居家、办公室、健身房、酒店、户外 | 马步静蹲里做双臂开合，腿和上背一起练，徒手原地，适合热身或久坐后活动。 |
 | [马步平举转体](actions/h-horse-stance-twist-reach.json)<br>Horse Stance Trunk Rotation | [双语说明](../production/v3-text/h-horse-stance-twist-reach.json) | 设计候选 | 核心、下肢 | 徒手 | 居家、健身房、酒店、户外 | 蹲住宽马步、双臂前平举，胸口带手臂左右轮流转，练腰侧和大腿。 |
+| [毛毛虫手走](actions/h-inchworm-walkout.json)<br>Inchworm Walkout | [双语说明](../production/v3-text/h-inchworm-walkout.json) | 设计候选 | 全身 | 徒手 | 居家、健身房、酒店、户外 | 徒手站立前屈双掌撑地，双脚不动、双手交替前走到高平板略停再走回起身，全身热身与核心训练，难度 2。 |
 | [扶凳上斜俯卧撑](actions/h-incline-pushup.json)<br>Incline Push-Up on a Stool | [双语说明](../production/v3-text/h-incline-pushup.json) | r2-v44 已收录 | 上肢 | 椅子/凳子 | 居家、办公室、健身房、户外、酒店 | 手扶稳固椅子或桌沿的入门俯卧撑，不着地，办公室也能做。 |
 | [侧卧大腿内侧抬腿](actions/h-inner-thigh.json)<br>Side-Lying Inner-Thigh Lift | [双语说明](../production/v3-text/h-inner-thigh.json) | r2-v44 已收录 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 侧躺在垫子上练大腿内侧的入门孤立动作。 |
 | [单臂壶铃摆荡](actions/h-kb-swing.json)<br>One-Arm Kettlebell Swing | [双语说明](../production/v3-text/h-kb-swing.json) | r2-v44 已收录 | 下肢 | 壶铃 | 健身房、居家 | 有壶铃且空间够时的单臂爆发髋铰链，提心率练臀和大腿后侧，需先会髋铰链。 |

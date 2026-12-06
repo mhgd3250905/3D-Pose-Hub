@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（28 项通过，1 项 3 轮未过已跳过）
+## 动作清单（29 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -34,6 +34,7 @@
 | 26 | `h-towel-isometric-row` | 坐姿毛巾套脚静力划船（Seated Foot-Anchored Towel Row Hold） | 6.0 s（180 帧，静力闭环）/ `coverFrame: 90` | **通过**（3 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-towel-isometric-row.js) · [recipe](recipes/h-towel-isometric-row.json) · [text](../v3-text/h-towel-isometric-row.json) · [ai-tags](../../ai-tags/actions/h-towel-isometric-row.json) · [sheet](previews/h-towel-isometric-row-sheet.png) |
 | 27 | `h-sumo-squat-overhead-reach` | 宽距深蹲起身举臂（Sumo Squat to Overhead Reach） | 8.0 s（240 帧，2 下）/ `coverFrame: 87` | **通过**（首轮一次定版，`bilateral`） | [spec](../../../drill-anim/specs/h-sumo-squat-overhead-reach.js) · [recipe](recipes/h-sumo-squat-overhead-reach.json) · [text](../v3-text/h-sumo-squat-overhead-reach.json) · [ai-tags](../../ai-tags/actions/h-sumo-squat-overhead-reach.json) · [sheet](previews/h-sumo-squat-overhead-reach-sheet.png) |
 | 28 | `h-curtsy-lunge` | 交叉后撤弓步（Curtsy Lunge） | 8.0 s（240 帧，左右各 1 下）/ `coverFrame: 63` | **通过**（2 轮定版，`alternating`） | [spec](../../../drill-anim/specs/h-curtsy-lunge.js) · [recipe](recipes/h-curtsy-lunge.json) · [text](../v3-text/h-curtsy-lunge.json) · [ai-tags](../../ai-tags/actions/h-curtsy-lunge.json) · [sheet](previews/h-curtsy-lunge-sheet.png) |
+| 29 | `h-inchworm-walkout` | 毛毛虫手走（Inchworm Walkout） | 8.0 s（240 帧，1 趟往返）/ `coverFrame: 84` | **通过**（3 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-inchworm-walkout.js) · [recipe](recipes/h-inchworm-walkout.json) · [text](../v3-text/h-inchworm-walkout.json) · [ai-tags](../../ai-tags/actions/h-inchworm-walkout.json) · [sheet](previews/h-inchworm-walkout-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -831,3 +832,36 @@
 | `primaryCue` | 4.06 s / -16.2 | 3.90 s / -16.1 | — | pass / pass |
 | `r.3`（`afterRep: 3`） | 2.30 s / -16.1 | 2.07 s / -16.2 | <= 6.0 s | pass / pass |
 | `r.5`（`afterRep: 5`） | 2.53 s / -16.4 | 2.11 s / -16.2 | <= 6.0 s | pass / pass |
+
+---
+
+## `h-inchworm-walkout`（毛毛虫手走 · 第二十九批 1/1，Round 3 定版，`bilateral`）
+
+- **查重记录与平板/下犬类动作区分**：开工前已按 ID 与动作内容全面复查 `origin/main`、全部 10 个远端 `r14` 分支及本地全库，确认 0 撞车；已于本节及 [h-inchworm-walkout.json](../v3-text/h-inchworm-walkout.json) `review.r3.flags` 明确区分：
+  - `h-plank-to-down-dog`（平板到下犬往返）：全程保持四点撑地往返推髋，不起身、不手走；
+  - `h-step-back-squat-thrust`（逐脚后撤立卧撑）：双手撑地不动，由双脚逐一后撤至平板再收回站起；
+  - `h-lateral-plank-walk`（平板横向走）：始终在高平板位左右横移，不从站姿前屈手走；
+  - `h-dd-shoulder`（下犬式压肩）：下犬位压肩热身；
+  - 本动作 `h-inchworm-walkout`（毛毛虫手走）：站立前屈平掌撑地，**双脚定在原地不动**（由平踩顺滑滚至前脚掌），**双手 6 步交替向前手走**至肩下直臂高平板并停稳 0.9 s，再原路 6 步手走回脚前站直形成闭环。
+- **3 轮迭代记录**：
+  - Round 1：零告警初版，因 `poleLow` 随髋坐标系翻转致前屈膝反向微折、走步中段膝屈偏深（`66°`）且高平板伸展偏短。
+  - Round 2：改用世界坐标前向膝 `pole` 与闭式直腿圆弧 + 解析肩高俯仰（`Z_PLANK = 1.35 m`、`leftToe` 锁于 `0.180 m`），`f000 / f084 / f120` 视觉 10/10，仅 `f054` 前屈折叠略紧（`shinL|torso = -31 mm`）。
+  - Round 3 定版：略微打开 `f054` 前屈并前移落手至 `Z_FOLD = 0.39 m`（脚前清晰约 21 cm），`selfClipWorst` 由 `-31 mm` 跃升至 **`+33.5 mm`**，四视角 16 格终审 **CLEAN PASS**。
+- **V5 数值结果（`stride 3` 80 帧全周期复验，完整明细见 [h-inchworm-walkout.metrics.json](previews/h-inchworm-walkout.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.00 mm`、预览 MP4（80 帧）`firstLastDiff = 0.0000`
+  - **关键姿态与手走轨迹**：站立直膝 `169.2°` → 前屈手撑（`Z_FOLD = 0.39 m`，胸膝清晰分离）→ 6 步清晰交替倒 V 手走 → 高平板（`Z_PLANK = 1.35 m`，直臂 `170.4°` 稳撑肩下、身体斜直线、前脚掌撑地）→ 原路 6 步走回站直；全周期 `knee = 126.9–169.2°`、`elbow = 106.3–170.8°`
+  - **钉地与净空**：站立/前屈期双脚（35 帧）与高平板停留期双手（9 帧）4 处钉点漂移全部 **`0.0 mm`**（`hubPins` 全 `0.0 mm`）；`floorWorst = footR -0.1 mm`（`handL/R = +2.4/+3.2 mm`、`shinL/R = +122.5/+122.1 mm`）；`selfClipWorst = +33.5 mm`（`forearmR|thighR`，零穿模）；`allowContact` 仅登记 `['footL|floor', 'footR|floor', 'handL|floor', 'handR|floor']`。
+- **预览验证**：
+  - 4×4 拼图：[h-inchworm-walkout-sheet.png](previews/h-inchworm-walkout-sheet.png)（`cam / side / front / top` × `f000 / f054 / f084 / f120`，Round 3 视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-inchworm-walkout-preview.mp4`，按 `.gitignore` 不入 Git）：80 帧 @ 10 fps = 8.0 s（320×320，88 KB，1 趟闭环），首尾帧平均像素差 **`0.0000`**。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-inchworm-walkout.json](../v3-text/h-inchworm-walkout.json)）：STYLE r3 + §8 + §9，`bilateral`，徒手（`equipment: []`），`rep_hold` `3 组 × 8 次，休 45 s`（`doseRange: 2–4 × 5–12 次 / 30–60 s`，`repSeconds: 8.0 s`：`go 3.5 / hold 1.0 / back 3.5`），仅写 `tags.difficulty: 2`，`coverFrame: 84`、`review.r3.flags`；全文件零禁词，`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-inchworm-walkout.json](../../ai-tags/actions/h-inchworm-walkout.json)）：`scenes: ["home", "gym", "hotel", "outdoor"]`、`requiredEquipment: []`、`bodyRegion: ["full"]`、`laterality: "bilateral"`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `528/528 OK`（0 警告），`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-inchworm-walkout/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.18 s / -16.2 | 1.04 s / -16.1 | — | pass / pass |
+| `primaryCue` | 4.44 s / -16.0 | 3.92 s / -16.2 | — | pass / pass |
+| `r.2`（`afterRep: 2`） | 2.44 s / -16.2 | 1.97 s / -16.1 | <= 7.0 s | pass / pass |
+| `r.5`（`afterRep: 5`） | 2.74 s / -16.0 | 1.86 s / -16.1 | <= 7.0 s | pass / pass |
