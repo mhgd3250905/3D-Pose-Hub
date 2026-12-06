@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 510 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 170 个设计候选。
+本表按稳定 ID 收录 511 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 171 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（290）
+## 力量（291）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -49,6 +49,7 @@
 | [扶椅弹力带向里并腿](actions/h-band-standing-adduction.json)<br>Standing Band Leg Pull-In | [双语说明](../production/v3-text/h-band-standing-adduction.json) | r2-v44 已收录 | 下肢 | 长弹力带、门锚 | 居家、健身房、酒店 | 居家用弹力带站姿练大腿内侧，绳索内收的平替。 |
 | [扶椅弹力带直腿前抬](actions/h-band-straight-leg-raise.json)<br>Standing Band Straight-Leg Raise | [双语说明](../production/v3-text/h-band-straight-leg-raise.json) | r2-v44 已收录 | 下肢 | 长弹力带、门锚 | 居家、健身房、酒店 | 居家用弹力带站姿直腿前抬，练髋屈肌和股四头肌。 |
 | [站姿单臂弹力带下压](actions/h-band-triceps-pressdown.json)<br>Standing One-Arm Band Pressdown | [双语说明](../production/v3-text/h-band-triceps-pressdown.json) | r2-v44 已收录 | 上肢 | 长弹力带、门锚 | 居家、办公室、健身房、酒店 | 弹力带挂高处练三头肌，酒店和工位门框都能固定。 |
+| [熊式俯卧撑](actions/h-bear-pushup.json)<br>Bear Push-Up | [双语说明](../production/v3-text/h-bear-pushup.json) | 设计候选 | 上肢、全身 | 瑜伽垫 | 居家、健身房、酒店、户外 | 四点熊式双膝悬空约 3 cm，弯肘控制头向两手前方下落并推回直臂的动态推举训练，难度 2。 |
 | [熊式到折刀往返](actions/h-bear-to-pike.json)<br>Bear to Pike | [双语说明](../production/v3-text/h-bear-to-pike.json) | 设计候选 | 上肢、核心、下肢 | 瑜伽垫 | 居家、健身房、酒店 | 熊式推到倒 V 往返，练肩和腹并拉开腿后侧，适合居家垫上热身或主练。 |
 | [屈膝踮脚](actions/h-bent-knee-calf-raise.json)<br>Bent-Knee Calf Raise | [双语说明](../production/v3-text/h-bent-knee-calf-raise.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 屈膝提踵重点练比目鱼肌，徒手站着随处能做。 |
 | [双手对抗弯举](actions/h-biceps-self.json)<br>Self-Resisted Biceps Curl | [双语说明](../production/v3-text/h-biceps-self.json) | r2-v44 已收录 | 上肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 没有任何器械时练二头肌，工位、酒店都能做。 |

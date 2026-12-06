@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（11 项通过，1 项 3 轮未过已跳过）
+## 动作清单（12 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -17,6 +17,7 @@
 | 9 | `h-chair-pose` | 幻椅式（Chair Pose） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（首轮一次定版，`bilateral`） | [spec](../../../drill-anim/specs/h-chair-pose.js) · [recipe](recipes/h-chair-pose.json) · [text](../v3-text/h-chair-pose.json) · [ai-tags](../../ai-tags/actions/h-chair-pose.json) · [sheet](previews/h-chair-pose-sheet.png) |
 | 10 | `h-reverse-warrior` | 反战士式（Reverse Warrior） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-reverse-warrior.js) · [recipe](recipes/h-reverse-warrior.json) · [text](../v3-text/h-reverse-warrior.json) · [ai-tags](../../ai-tags/actions/h-reverse-warrior.json) · [sheet](previews/h-reverse-warrior-sheet.png) |
 | 11 | `h-warrior-three` | 战士三式（Warrior III） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（2 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-warrior-three.js) · [recipe](recipes/h-warrior-three.json) · [text](../v3-text/h-warrior-three.json) · [ai-tags](../../ai-tags/actions/h-warrior-three.json) · [sheet](previews/h-warrior-three-sheet.png) |
+| 12 | `h-bear-pushup` | 熊式俯卧撑（Bear Push-Up） | 6.0 s（180 帧，2 下）/ `coverFrame: 48` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-bear-pushup.js) · [recipe](recipes/h-bear-pushup.json) · [text](../v3-text/h-bear-pushup.json) · [ai-tags](../../ai-tags/actions/h-bear-pushup.json) · [sheet](previews/h-bear-pushup-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -317,3 +318,30 @@
 | `primaryCue` | 4.97 s / -16.1 | 4.09 s / -16.2 | — | pass / pass |
 | `g.set.1`（`at: 4`） | 3.90 s / -16.2 | 2.97 s / -16.2 | 6.7 s | pass / pass |
 | `g.set.2`（`at: 11`） | 3.72 s / -16.2 | 2.93 s / -16.2 | 5.7 s | pass / pass |
+
+---
+
+## `h-bear-pushup`（熊式俯卧撑 · 第十三批 1/2，Round 2 定版，`bilateral`）
+
+- **查重与 `h-bear-plank` / `h-bear-to-pike` / `h-pike-pushup` 区分**：已查重无撞车并登记于 [h-bear-pushup.json](../v3-text/h-bear-pushup.json) `review.r3.flags`——本条全程保持熊式屈膝悬空（膝离垫约 3.6–4.1 cm），主动屈肘（底部 `94.3°`）让头向两手前方控制下落（底部头离垫 `178.2 mm >= 30 mm`）再推回直臂（`172.8 / 173.2°`）；与静态不弯肘的 `h-bear-plank`、肘全程伸直推成倒 V 的 `h-bear-to-pike` 及直腿倒 V 推举的 `h-pike-pushup` 明确区分。
+- **2 轮迭代记录**：
+  - Round 1：四点钉地 `0.0 mm` 与弯肘路径一次成型，但顶部直臂 `reach 176°` 触发 5 帧手掌微过伸告警、膝悬空偏高（`49.7 mm`）、底帧俯视头顶靠近垫前缘。
+  - Round 2 定版：顶部 `reach` 调至 `173.5°`（`solverWarnFrames: 5 -> 0`）、膝骨高降至 `KY = 0.079`（双膝悬空精准落至 `36.3–41.1 mm`）、垫子前移 `+14 cm`，四视角视觉复核 **FINAL PASS**。
+- **V5 数值结果（`stride 9` 22 帧 + `stride 3` 60 帧，完整明细见 [h-bear-pushup.metrics.json](previews/h-bear-pushup.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.0 mm`、`loopMm = 0.000 mm`
+  - **关键姿态达标**：顶部直臂窗 `elbow = 172.8 / 173.2°`（`>= 172°` PASS），底部 `f48` `elbow = 94.3 / 94.3°`（手肘沿斜后外侧自然弯曲、无外撇）；双膝全周期悬空 `shinL/R = 36.3 / 36.3 mm`（顶部）至 `40.7 / 41.1 mm`（底部，稳落约 3–4 cm）；底部头部清晰位于两手前方（`headX = +0.34 m` vs `handX = 0.0 m`），`minY.head = 178.2 mm`（`>= 30 mm` PASS）
+  - **钉地与净空**：双手双脚四点 60 帧钉地漂移全 `0.0 mm`、`handL/R = 1.9 / 2.7 mm`、`footL/R = 2.0 / 2.0 mm`、`selfClipWorst = +62.1 mm`（`shinL|thighR`，全程零穿模）
+- **预览验证**：
+  - 4×4 拼图：[h-bear-pushup-sheet.png](previews/h-bear-pushup-sheet.png)（`cam / side / front / top` × `f0 / f27 / f48 / f179`，图注全部为实测肘/膝/头高/膝悬空/手脚贴垫读数，Round 2 视觉复核 **FINAL PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-bear-pushup-preview.mp4`，按 `.gitignore` 不入 Git）：60 帧 @ 10 fps = 6.0 s（360×360，66 KB，2 下闭环），首尾帧平均像素差 `0.0000`。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-bear-pushup.json](../v3-text/h-bear-pushup.json)）：STYLE r3 + §8 + §9，`bilateral`，动态 `3 组 × 8 次，休 60 s`（`doseRange: 2–4 × 5–12 次 / 45–90 s`，`repSeconds: 3.0 s`），难度 `2`，`coverFrame: 48`、`review.r3.flags`；`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-bear-pushup.json](../../ai-tags/actions/h-bear-pushup.json)）：`scenes: ["home", "gym", "hotel", "outdoor"]`、`requiredEquipment: ["mat"]`、`movementPattern: ["push-horizontal"]`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `511/511 OK`，`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-bear-pushup/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.16 s / -16.1 | 0.84 s / -16.0 | — | pass / pass |
+| `primaryCue` | 4.32 s / -16.2 | 3.65 s / -16.1 | — | pass / pass |
+| `r.2`（`afterRep: 2`） | 1.16 s / -16.2 | 1.02 s / -16.2 | <= 2.0 s | pass / pass |
+| `r.5`（`afterRep: 5`） | 1.16 s / -16.2 | 1.14 s / -16.2 | <= 2.0 s | pass / pass |
