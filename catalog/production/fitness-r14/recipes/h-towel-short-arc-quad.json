@@ -1,0 +1,101 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-towel-short-arc-quad",
+  "nameZh": "仰卧垫毛巾短弧伸膝",
+  "spec": "drill-anim/specs/h-towel-short-arc-quad.js",
+  "specSha256Lf": "f78db37ab6ddbfca09a363358dfa548320543cc19a5e647af1223a2c1495c671",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      0.17,
+      0.38,
+      -1
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftToe",
+      "rightToe",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.14,
+    "k": 1,
+    "at": 3,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.02,
+        0,
+        0
+      ],
+      "size": [
+        1.85,
+        0.72,
+        0.006
+      ]
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "fitness-r14-draft",
+    "method": "Sandbox draft (closed form, no solver; CPU check stride 1 + V5 low-res preview), Hark 2026-12-06."
+  },
+  "source": {
+    "brief": "开哥 2026-12-06 Pose-Hub 健身动作库 r14 Hark 第一路：仰卧垫毛巾短弧伸膝（candidates-r14i.md #2）",
+    "plans": "仰卧在垫上，左膝屈、左脚平踩垫，双臂放身体两侧；右膝下横垫一卷毛巾（直径 12 cm），右大腿压在毛巾卷上不动、脚跟着垫、膝微屈；一次 6 s：静 0.5、抬小腿把膝伸直 1.0、停 3.0、慢放到脚跟着垫 1.2、静 0.3；首尾帧相同；身体底座取 h-supine-active-hamstring-stretch，手取 h-supine-active-straight-leg-raise，毛巾卷用 foamRoller 道具（同 h-side-lying-neck-lift）",
+    "selectedSpec": "drill-anim/specs/h-towel-short-arc-quad.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "reviewed": false,
+  "nameEn": "Towel Short-Arc Quad"
+}

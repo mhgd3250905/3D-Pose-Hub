@@ -1,0 +1,219 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-towel-short-arc-quad",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-towel-short-arc-quad.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "仰卧垫毛巾短弧伸膝",
+  "en": "Towel Short-Arc Quad"
+ },
+ "purpose": {
+  "zh": "仰卧，一侧膝盖下面垫一卷毛巾，大腿压住毛巾卷不动，只把小腿抬起来让膝盖完全伸直，停 3 秒再慢慢放下；专练大腿前侧在膝盖快伸直那一段的力量，动作小、强度低，适合入门",
+  "en": "Lie on your back with a rolled towel under one knee. Keep the thigh resting on the towel and lift only the lower leg until the knee is fully straight, hold for 3 seconds, then lower it slowly. It works the front of your thigh in the last part of straightening the knee; small, gentle and beginner-friendly."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "大腿压住毛巾卷，把膝盖伸直",
+    "en": "Thigh stays on the towel, straighten your knee"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "仰卧在垫子上，把一条毛巾卷紧，粗细约 12 厘米，横放在一侧膝盖下面；这条腿搭在毛巾卷上，膝盖微微弯曲，脚跟放在垫子上。另一侧膝盖弯曲，脚平踩在垫子上。双臂放在身体两侧，掌心朝下。",
+    "en": "Lie on your back on the mat. Roll a towel up tightly, about 12 cm thick, and lay it across the mat under one knee. Rest that leg on the towel with the knee slightly bent and the heel on the mat. Bend the other knee and put that foot flat on the mat. Rest your arms by your sides, palms down."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "大腿一直压在毛巾卷上，把小腿抬起来，直到膝盖完全伸直，停 3 秒；再慢慢放下，让脚跟回到垫子上。同一侧做完全部组数再换另一侧。",
+    "en": "Keep your thigh pressed on the towel and lift your lower leg until your knee is fully straight. Hold for 3 seconds, then lower slowly until your heel is back on the mat. Finish all sets on one side before switching to the other side."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "抬小腿时大腿离开毛巾卷，变成整条腿往上抬",
+   "en": "Lifting the thigh off the towel so the whole leg rises."
+  },
+  {
+   "zh": "甩腿，或者膝盖没伸直、不停就放下",
+   "en": "Kicking the leg up, or lowering before the knee is fully straight and held."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "膝盖前面觉得不舒服，就换一卷细一点的毛巾，抬得低一点",
+   "en": "If the front of your knee feels uncomfortable, use a thinner towel roll and lift a little less."
+  },
+  {
+   "zh": "腰别拱起来，另一侧的脚一直平踩在垫子上",
+   "en": "Keep your lower back relaxed on the mat and the other foot flat on the floor."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps"
+  ],
+  "synergistMuscles": [],
+  "equipment": [
+   "towel",
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 12,
+  "restSeconds": 30
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   10,
+   15
+  ],
+  "restSeconds": [
+   20,
+   45
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "脚跟着地",
+   "en": "Heel on the mat"
+  },
+  "peak": {
+   "zh": "膝盖伸直",
+   "en": "Knee straight"
+  },
+  "end": {
+   "zh": "慢慢放下",
+   "en": "Lower slowly"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 3.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   },
+   {
+    "id": "rest",
+    "seconds": 0.8
+   }
+  ],
+  "perSide": "each-side-separately",
+  "sideSwitchSeconds": 10,
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 Hark 第一路新写（2026-12-06）：闭式摆位、无求解；仰卧底座取 h-supine-active-hamstring-stretch（头朝 +X、面朝上，骨盆高 0.117 m 含 6 mm 垫），左膝屈约 67°、左脚平踩垫；双臂放身体两侧掌心朝下（手取 h-supine-active-straight-leg-raise，抬高 6 mm 到垫面）；右膝下横放毛巾卷（无毛巾卷道具，同 h-side-lying-neck-lift 用 foamRoller 道具：半径 6 cm、长 0.24 m、毛巾色，躺在垫上，轴心在膝关节靠胯一侧 2 cm）；右大腿固定上倾 9.6°（全程不动），小腿由屈 28.8°（膝 151.2°，脚跟着垫 0 mm）伸到屈 3.5°（膝 176.5°）；一次 6 s：静 0.5、抬 1.0、停 3.0、慢放 1.2、静 0.3",
+    "rep_hold（真实节奏 go 1.0 + hold 3.0 + back 1.2 + rest 0.8 = 6.0 s 一下）；每侧 3 组 × 12 下，休 30 s，同一侧做完再换另一侧（先右）；难度 1",
+    "coverFrame 90（3.0 s，膝伸直停住）"
+   ],
+   "flags": [
+    "与 quadriceps-B（弹力带锁直膝盖，站姿、弹力带拉膝窝）区分：本条仰卧、大腿压在毛巾卷上不动，只有小腿抬起，徒手；与 o-chair-knee-extension（坐椅悬空伸膝，膝约 90°→伸直的大角度）区分：本条只做最后约 25° 的短弧、仰卧有支撑；与 h-supine-active-straight-leg-raise（膝锁直整条腿抬起，练胯前侧）区分：本条大腿不离开毛巾卷。研究表已注明「可能被判为 quadriceps-B 换体位」，Hark 判定体位、支撑、器械与发力段均不同，做，请开哥终审",
+    "查重关键词（短弧伸膝 / 膝下垫毛巾 / 仰卧伸膝 / 终末伸膝 / 毛巾卷伸膝 / 锁直膝盖；short arc quad / SAQ / terminal knee extension / towel roll knee extension / supine knee extension）：lib499.tsv、all-ids.tsv、candidates*.md，以及远端 hark/fitness-r14 @25cd34d0、hark/fitness-r14-l2 @d5dbf494、qua/fitness-r14 @2bc5f373、qua/fitness-r14-l2 @2bc5f373、antigravity/fitness-r14-anti @368b01e9、qua/user-fix-r1 @f6e6ace6、main @9f22b132 的 v3-text / ai-tags / specs 均无同动作",
+    "逐帧 181 帧无求解警告、首尾帧关节差 0 mm；右膝：静止/脚跟着垫 151.2°，伸直停住相位（1.5–4.5 s）176.5°（≥172°）；右大腿关节漂移 0 mm（大腿全程压在毛巾卷上不动），骨盆、左脚、双手 0 mm 漂移；右脚跟着垫最低 −0.1 mm（站垫面），左脚 0 mm",
+    "毛巾卷（按 foamRoller 道具几何取胶囊，V5 网格顶点逐帧量）与身体：右大腿 +1.3～+1.6 mm（贴着、不穿模）、右小腿 +8.3 mm、左脚 +41.3 mm、左小腿 +66.2 mm；量法为 check-b3 的沙盒副本只多传一个毛巾卷胶囊，仓库检查工具未改",
+    "网格间隙：两大腿 +3.4 mm（胯部根处，不接触）、左脚–右小腿 +115 mm、手–大腿 ≥ +120 mm；胶囊自检最近 +83.5 mm；地面：躯干 +0.8 mm、手 +2.2/+3.0 mm，无入地；推荐机位不出框（最小边距 12 px / 480）",
+    "allowContact 为空：背、臀、手、脚着垫由地面检查管；大腿压毛巾卷是身体–道具接触，按 h-side-lying-neck-lift 先例不登身体对"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "大腿一直贴着毛巾卷",
+    "en": "Your thigh stays on the towel roll",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "膝盖要完全伸直，小腿别甩",
+    "en": "Knee fully straight, no kicking",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 11,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "before": [
+   "p.right_first"
+  ],
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "同一侧全部组做完再换另一侧；换边准备 10 秒（training.sideSwitchSeconds，App 未接入）"
+  }
+ }
+}

@@ -1,0 +1,212 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-band-squat-to-row",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-band-squat-to-row.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "弹力带深蹲接划船",
+  "en": "Band Squat to Row"
+ },
+ "purpose": {
+  "zh": "面朝门，弹力带锚在门上约胸口高，双手各握一端、手臂向前伸直；先深蹲到大腿接近水平，起身的同时把带划到肋旁，再慢慢伸回；一个动作同时练大腿、臀部和后背",
+  "en": "Face a door with a band anchored at about chest height, one end in each hand and your arms straight out in front. Squat until your thighs are about level, row the band to your ribs as you stand up, then let your arms straighten slowly. Works your thighs, glutes and upper back in one move."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "蹲下伸臂，起身拉到肋旁",
+    "en": "Squat with long arms, row as you stand"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "面朝门站，双脚与肩同宽、脚尖微微朝外，双手各握带子一端，手臂向前伸直，掌心相对。",
+    "en": "Stand facing the door, feet shoulder-width apart and toes turned slightly out, one band end in each hand, arms straight out in front, palms facing each other."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "屁股往后坐，蹲到大腿接近水平，手臂一直向前伸直；站起来的同时屈肘把带拉到肋旁，手肘贴着身体、肩胛往中间夹，再慢慢把手臂伸回前方。",
+    "en": "Sit your hips back and squat until your thighs are about level, keeping your arms straight out in front. As you stand up, bend your elbows and pull the band to your ribs, elbows close to your body and shoulder blades squeezed together, then let your arms straighten slowly back out in front."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "下蹲时就开始拉，手臂没有保持伸直",
+   "en": "Pulling while you squat down instead of keeping your arms straight."
+  },
+  {
+   "zh": "拉的时候手肘往外张、耸肩",
+   "en": "Flaring your elbows out and shrugging as you row."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "膝盖不舒服就蹲浅一点",
+   "en": "If your knees feel uncomfortable, squat less deep."
+  },
+  {
+   "zh": "开始前检查带子在门缝里卡牢、门关紧",
+   "en": "Before you start, check that the band is fixed firmly in the door and the door is shut."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps",
+   "glutes",
+   "lats",
+   "upper-back"
+  ],
+  "synergistMuscles": [
+   "hamstrings",
+   "biceps",
+   "abs"
+  ],
+  "equipment": [
+   "band",
+   "door-anchor"
+  ],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "startingSide": null,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 12,
+  "restSeconds": 45
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   10,
+   15
+  ],
+  "restSeconds": [
+   30,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "伸臂蹲下",
+   "en": "Squat, arms long"
+  },
+  "peak": {
+   "zh": "起身拉到肋旁",
+   "en": "Stand and row"
+  },
+  "end": {
+   "zh": "慢慢伸回",
+   "en": "Arms back out"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.45
+   },
+   {
+    "id": "hold",
+    "seconds": 0.8
+   },
+   {
+    "id": "back",
+    "seconds": 1.25
+   },
+   {
+    "id": "rest",
+    "seconds": 0.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 Hark r38 新写（2026-12-06）：闭式摆位、无求解：身体与双脚取 h-db-squat-curl（脚踝固定、脚尖外开 20°、膝朝向点在脚尖正前方远处），底部骨盆降到 0.52 m、后移 18 cm、躯干前倾 34°，膝 70.6°（大腿约水平）、站立膝 174.4°；弹力带锚在门铰链侧门缝、离地 1.15 m（下胸高，同 h-split-stance-single-arm-band-row）、身体正中线、门面在脚前约 1.16 m，带子一分为二到双手；每一刻把锚点按骨盆前倾换进胸口坐标，上臂从指向锚点（偏 4°，肘 174.5–176°）沿球面插值到拉到底（从竖直向后摆 25°、外展 12°，肘 62.8°），中途略向外鼓出（0.15），前臂始终从肘指向锚点（带子沿前臂方向），掌心相对（中立握）；双手 v5 原生握带（fitness-b8 写法），带子穿拳取 h-side-plank-band-row；一次 5 s：静 0.25、蹲 1.2、底停 0.15、起身 1.1（1.7–2.7 s 同时划船）、肋旁停 0.8、慢放 1.25、静 0.25；10 s 两下",
+    "rep_hold（真实节奏 2.45 + 0.8 + 1.25 + 0.5 = 5.0 s 一下：伸臂蹲下、起身划船算 go）；3 组 × 12 下，休 45 s；难度 1",
+    "coverFrame 90（3.0 s，站直拉到肋旁）"
+   ],
+   "flags": [
+    "组合式：伸臂深蹲＋起身弹力带划船串联，先例同 h-db-squat-curl（深蹲接弯举）、h-db-squat-press（qua 分支，深蹲接推举）、h-squat-side-leg-raise",
+    "与 h-band-row 弹力带坐姿划船区分（最接近的在库 id）：那条坐在地上、带子绕脚、只做划船；本条站立面向门锚，每次先伸臂深蹲，起身的同时双臂划船，腿和背一起练",
+    "与 h-split-stance-single-arm-band-row 分腿站姿单臂弹力带划船区分：那条分腿静站、单臂划、腿不动；本条双脚平行深蹲、双臂同时划",
+    "与 h-squat 徒手深蹲、h-goblet-squat、h-db-squat-curl 区分：那些不拉带；本条蹲时手臂向前伸直、起身接双臂划船；与 h-band-bent-over-row（踩带俯身划船）区分：那条全程俯身不蹲起、带子踩在脚下",
+    "基线 id 前缀（quadriceps-/glute-/lats-/scapular-）与中英近义名（深蹲划船 / 蹲起划船 / 深蹲接划船 / 蹲拉 / 蹲起拉带；squat to row / squat row / band squat row）查重：lib499.tsv、all-ids.tsv、candidates*.md、v3-text、远端 hark/qua/antigravity fitness-r14 分支与 qua/user-fix-r1 均无同动作",
+    "逐帧 301 帧无求解警告；双脚 0 mm 入地、全程不动；首尾帧关节差 0 mm；站直膝 174.4°、蹲底膝 70.6°；伸直相位（每下 0–1.7 s、4.75–5 s）肘 174.5–176°、拉到底肘 62.8°（肘在肩后 106 mm、比肩线外移 53 mm）；网格最近：前臂–躯干 +50.8 mm、拳–躯干 +60.9 mm、两拳 +121 mm、拳–头 +219 mm、前臂–大腿 +152 mm、两大腿 +2.6 mm（站立，不接触）；带子–身体最近 +154 mm（躯干）、带–大腿 +222 mm；第 1 轮通过",
+    "上臂–躯干网格读数为负（−69.7 / −51 mm）是肩关节连接处相邻区域，同 h-side-plank-band-row 先例不计穿插；胶囊自检最近 +66.9 mm（躯干–前臂）",
+    "allowContact 为空（站姿，无真实身体接触；脚–地由 pins 管；带子在手中不登，门锚为道具固定点）"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 5.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "往下时手臂保持伸直",
+    "en": "Keep your arms long on the way down",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "手肘贴身，肩胛往中间夹",
+    "en": "Elbows close, squeeze your shoulder blades",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 11,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}
