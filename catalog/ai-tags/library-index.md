@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 398 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 58 个设计候选。
+本表按稳定 ID 收录 399 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 59 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -272,11 +272,12 @@
 | [鸟狗式](actions/w-bird-dog.json)<br>Bird Dog | [双语说明](../production/v3-text/w-bird-dog.json) | r2-v44 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 跪撑练腰腹稳定和异侧手脚配合，腰不舒服的人做核心首选之一。 |
 | [死虫式](actions/w-dead-bug.json)<br>Dead Bug | [双语说明](../production/v3-text/w-dead-bug.json) | r2-v44 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧交替伸出相对的手和腿，练习四肢移动时保持腰贴垫。 |
 
-## 平衡（5）
+## 平衡（6）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [徒手单脚静站](actions/h-single-leg-balance-hold.json)<br>Single-Leg Balance Hold | [双语说明](../production/v3-text/h-single-leg-balance-hold.json) | 设计候选 | 下肢、核心 | 徒手 | 居家、办公室、健身房、酒店、户外 | 先用右脚站稳，抬起左脚并保持两边髋同高，一侧做完再换脚。 |
+| [脚跟贴脚尖站姿转头](actions/h-tandem-stance-head-turn.json)<br>Tandem Stance Head Turns | [双语说明](../production/v3-text/h-tandem-stance-head-turn.json) | 设计候选 | 下肢、核心、上肢 | 徒手 | 居家、办公室、健身房、酒店、户外 | 两脚前后排成一条线，双脚踩实，左右转头时肩和胯都朝前。 |
 | [单腿站三方向点地](actions/h-unsupported-star-reach-native.json)<br>Single-Leg Three-Way Toe Tap | [双语说明](../production/v3-text/h-unsupported-star-reach-native.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 不扶的单腿三向点地，练单腿平衡和臀部控制，扶椅版做稳后的进阶。 |
 | [扶椅单腿髋飞机](actions/o-supported-hip-airplane.json)<br>Chair-Supported Hip Airplane | [双语说明](../production/v3-text/o-supported-hip-airplane.json) | r2-v44 已收录 | 下肢、核心 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶着椅子练单腿站时髋部转动控制，适合办公室或热身，给跑步、舞步前的单腿稳定做准备。 |
 | [扶椅站姿交替抬膝](actions/o-supported-march.json)<br>Chair-Supported Alternating March | [双语说明](../production/v3-text/o-supported-march.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅交替抬膝练平衡，年长者、入门或工间活动首选。 |
