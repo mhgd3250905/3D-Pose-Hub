@@ -1,4 +1,4 @@
-# fitness-r14 · Pose-Hub 健身动作 r14（Hark 份，第一批～第九批，沙盒草稿，2026-12-06）
+# fitness-r14 · Pose-Hub 健身动作 r14（Hark 份，第一批～第十批，沙盒草稿，2026-12-06）
 
 Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支，未上传 R2、未切指针、未合 main。人体 `training-human-v3-armfix/0.1.0-r2`，V5 外观。
 未改 `drill-anim/models/current-approved-look.json` pinnedSources、`drill-anim/page/props.js` 与检查工具。配方 `reviewed/releaseEligible=false`。候选来源 `candidates-r14.md`。
@@ -26,6 +26,9 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 | h-fish-pose | 鱼式（肘撑版） | 第八批，预览通过（第 2 轮；**偏离派单：头不着地**，见检测记录与 flags） | 60（2.0 s，静止保持） |
 | h-jump-rope-sim | 模拟跳绳（无绳） | 第九批，预览通过（第 3 轮；**偏离派单：一下=两跳、3×15**，见检测记录与 flags） | 12（0.4 s，腾空最高） |
 | h-squat-pulse | 深蹲脉冲 | 第九批，预览通过（第 2 轮；无伸直相位） | 0（0.0 s，底部大腿约平行） |
+| h-standing-back-extension | 站姿双手扶腰后仰 | 第十批，预览通过（第 2 轮；前臂登记 allowContact，见检测记录与 flags） | 60（2.0 s，后仰停留） |
+| h-tree-pose | 树式 | 第十批，预览通过（第 1 轮；双手上举、掌心相对） | 60（2.0 s，静止保持） |
+| h-revolved-triangle | 扭转三角式（扶砖） | 第十批，预览通过（第 1 轮；扶砖手臂外偏 21°，见检测记录） | 60（2.0 s，静止保持） |
 
 ## 检测记录（check-b3，30 fps 采样）
 - h-sit-up：8 s 两下；上身先卷后屈髋坐到约 80°；躯体最低点 −0.3～+12 mm（坐起中段屁股最多离垫约 12 mm）；交叉抱胸的前臂/上臂与大腿网格不穿模（最近 −6 mm 间隙）；首尾帧一致；无求解警告。
@@ -55,6 +58,10 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
   **偏离派单**：派单「3×30 下、一跳一计」。text.py 要求一下 1.5–8 s（不改检查工具），一跳 0.75 s 达不到，故一下＝两跳（同 h-jumping-jack 一开一合两跳算 1 下），剂量改 3×15 下（每组仍 30 跳），文案写「跳两下算 1 次」。每跳 0.75 s 比真实跳绳（约 0.5 s）慢，按初学者节奏示范。review.flags 已写，留开哥确认。
 - h-squat-pulse（第九批）：8 s 五下（一下＝一次起伏 1.6 s：上起 0.65 s、顶点 0.15 s、下沉 0.65 s，底部 0.15 s；逐帧 240 帧，stride 1）。h-squat 站距（双脚中心相距 30 cm、脚尖外开 10°），脚跟全程踩实、双脚 0 mm 滑移；底部大腿约平行（髋关节比膝高 7.6 cm）、膝 66.3°、上身前倾 38°；骨盆在底部区间上起 10 cm 再沉回（顶点膝 80.5°、前倾 33°）；双臂伸直前举约平肩（肘 173.0–173.5°，≥172）；自检最近一对 +173 mm（forearmL|torso）；allowContact 为空；首尾帧一致（周期函数，f240≡f0）；无出框；无求解警告。第 1 轮肘 169.5°（手腕内收参数使手臂未伸直），第 2 轮去掉内收后通过。
   **无伸直相位**：循环全程在底部区间（派单「循环在底部区间」），膝 ≥172° 一项不适用，同 w-wall-sit、h-horse-stance 与第八批鱼式肘撑先例；做完最后一下站起只写在文案 cue3，不在动画里。
+
+- h-standing-back-extension（第十批）：10 s 两下（一下 5.0 s：后仰 1.5 s、停 2.0 s、回正 1.5 s；逐帧 300 帧，stride 1）。双脚与胯同宽（两踝相距 17 cm、脚尖外开 4°），全掌着地 0 mm 滑移；双膝全程 176.0°（≥172，骨盆高度按「髋–踝距离＝reach(TH, SH, 176)」闭式求解）；胯向前送 5 cm（胯不后倾），腰段后伸 26°，肩–胯–膝夹角由 179° 到 161°（整体后仰约 18°）；头随胸口（刚性，未单独后仰）；双手掌根贴在后腰两侧、手指朝下偏内、手肘向后（肘 54–66°，屈肘相位）；手–后腰网格间隙：后仰停留段 −2～−1 mm（贴实），起落中段 −6～+23 mm（手掌随皮肤移动的补偿为近似，过渡中最多离开约 2 cm）；前臂–躯干网格间隙 +22～+55 mm（不接触），选区自检最差对 forearmR|torso −14.4 mm 为躯干胶囊（半径 115 mm）读数；allowContact 登记 handL|torso、handR|torso（手扶后腰真实接触）与 forearmL|torso、forearmR|torso（按 h-pyramid-pose 叉腰手先例，留开哥确认）；无出框；首尾帧一致（周期函数，f300≡f0）；最大位置误差 0.08 mm；无求解警告。第 1 轮手指朝内、两手指尖在脊柱处相碰，停留段手–后腰 −28 mm、起落中 −53 mm（入肉）；第 2 轮手外移到脊柱两侧 9.5 cm、手指改朝下偏内、手掌深度重定后通过。（第 1 轮前另做过若干单帧调参探测，未出全周期预览，不计轮。）
+- h-tree-pose（第十批）：8 s 单一静止姿势（首尾帧一致，逐帧 240 帧，stride 1）。左腿支撑膝 177.0°，左脚全掌着地 0 mm 滑移，骨盆水平（按「左髋在左踝正上方、髋–踝距离＝reach(TH, SH, 177)」闭式求解）；右膝屈 79.2° 向外打开，右脚掌贴左小腿内侧（贴合处离地约 0.37 m、膝下约 13 cm，脚尖朝下），右脚–左小腿网格间隙 0.0 mm、右脚–左大腿 +69 mm（不压膝）；双臂伸直上举过头、掌心相对、比肩略宽，肘 176.2°；两小腿选区自检最近 +44.3 mm；allowContact 只登记脚贴小腿的真实接触 footR|shinL；无出框；无求解警告。按派单写法「双手上举、掌心相对」，未做胸前合掌。
+- h-revolved-triangle（第十批）：8 s 单一静止姿势（首尾帧一致，逐帧 240 帧，stride 1）。左脚在前朝正前、右脚在后外转 30°，两踝前后相距 84 cm、左右 10 cm，双脚全掌着地 0 mm 滑移；双膝 177.0°（≥172，骨盆按「两侧髋–踝距离＝reach(TH, SH, 177)」闭式求解，骨盆中心向前腿一侧偏 4 cm）；骨盆前折 75° 并向前腿方向转 20°，腰段再转 50°，胸口转向侧面；右手扶在左脚外侧的瑜伽砖上（砖 10×15 cm、高 25.5 cm，用 props `wall` 方盒，同 h-half-moon-pose；右掌皮肤最低点与砖顶相差 0.7 mm，贴实），右肘 175.1°；左臂伸直指天，肘 178.7°；右前臂与左小腿最近 +121.6 mm（选区自检最差对，无穿模）；allowContact 为空；无出框；无求解警告。扶砖手臂由肩向外偏 21°（不是垂直向下）：本模型躯干转约 70° 时下方肩仍在身体中线附近，垂直向下手会落在前脚内侧；派单要求「前脚外侧」，故手臂外偏、骨盆略向前腿偏。指尖略伸出砖沿（同半月式）。
 
 ## 跳过表（第二批）
 
@@ -144,3 +151,14 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 | id | 中文名 | 原因 | 尝试过的办法 |
 |---|---|---|---|
 | h-plank-shoulder-tap | 高位平板触肩 | 与库内已发布的 rotator-cuff-A「俯撑交替触肩 / Plank Shoulder Taps」是同一个动作（r2-v40/main 已有，直臂俯撑、左右手交替摸另一侧肩膀）。2026-12-05 fitness-meta-r1 已因「h-plank-shoulder-tap≈rotator-cuff-A」按开哥规则「重复动作只留一条」去掉（保留库内旧条）；Anti fitness-b10-anti 做过同 id，未入库。不新建。 | 开工前查 all-ids.tsv、existing.tsv、2026-12-05 去重记录与远端分支（fitness-b10-anti 有 h-plank-shoulder-tap 配方/预览，未入库）后跳过；未出 spec/预览。h-bear-shoulder-tap（熊爬位膝悬空）是另一条，不受影响。 |
+
+## 查重（第十批，开工前复核）
+
+在 lib499.tsv、all-ids.tsv、existing.tsv、candidates*.md（含 candidates-r14b.md 研究结论）、v3-text 与远端全部分支（`git fetch --all` 后 specs/v3-text 文件名），用中英多词查（后仰/背伸/后弯/back extension/backbend/McKenzie/扶腰；树式/tree/vrksasana/单脚站/single-leg balance/脚贴腿；扭转三角/revolved/parivrtta/triangle/三角/扭转/twist）：
+- h-standing-back-extension：库内与各分支无站姿后仰。近似 h-cobra（俯卧）、h-camel-pose（跪姿深后弯）、erectors-B/C（器械背伸）、h-prone-y-back-extension-hold（俯卧），均不同，做；flags 写明。
+- h-tree-pose：库内与各分支无同动作。近似 h-single-leg-balance-hold、o-stand-quad、h-dancer-pose，均不同，做；flags 写明。
+- h-revolved-triangle：库内与各分支无同动作。近似 h-triangle-stretch（qua/fitness-r14）、h-pyramid-pose、h-half-moon-pose、h-world-greatest-stretch，均不同，做；flags 写明。
+
+## 跳过表（第十批）
+
+无。

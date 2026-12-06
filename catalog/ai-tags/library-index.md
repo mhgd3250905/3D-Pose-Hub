@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 519 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 179 个设计候选。
+本表按稳定 ID 收录 522 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 182 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -351,13 +351,14 @@
 | [鸟狗式](actions/w-bird-dog.json)<br>Bird Dog | [双语说明](../production/v3-text/w-bird-dog.json) | r2-v44 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 跪撑练腰腹稳定和异侧手脚配合，腰不舒服的人做核心首选之一。 |
 | [死虫式](actions/w-dead-bug.json)<br>Dead Bug | [双语说明](../production/v3-text/w-dead-bug.json) | r2-v44 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧交替伸出相对的手和腿，练习四肢移动时保持腰贴垫。 |
 
-## 平衡（7）
+## 平衡（8）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [舞王式](actions/h-dancer-pose.json)<br>Dancer's Pose | [双语说明](../production/v3-text/h-dancer-pose.json) | 设计候选 | 全身 | 徒手 | 居家、办公室、健身房、酒店、户外 | 单腿站，同一侧手从内侧扶住后抬的脚踝、脚往后上方蹬手，另一臂前上举，练单腿平衡、拉大腿前侧；一侧做完再换。 |
 | [半月式](actions/h-half-moon-pose.json)<br>Half Moon Pose | [双语说明](../production/v3-text/h-half-moon-pose.json) | 设计候选 | 全身 | 瑜伽砖 | 居家、健身房、酒店、户外 | 单腿站、身体侧倒接近水平，下手扶瑜伽砖、上手指天、后腿抬平保持，练单腿平衡并开胯；一侧做完再换。 |
 | [徒手单脚静站](actions/h-single-leg-balance-hold.json)<br>Single-Leg Balance Hold | [双语说明](../production/v3-text/h-single-leg-balance-hold.json) | 设计候选 | 下肢、核心 | 徒手 | 居家、办公室、健身房、酒店、户外 | 重心移到一只脚上站稳，另一只脚抬起，胯保持水平；每侧计时，一侧做完换脚。 |
+| [树式](actions/h-tree-pose.json)<br>Tree Pose | [双语说明](../production/v3-text/h-tree-pose.json) | 设计候选 | 下肢 | 徒手 | 居家、办公室、健身房、酒店、户外 | 单腿站、另一只脚掌贴支撑腿小腿内侧、膝向外开、双手上举保持，练单腿平衡并开胯；一侧做完再换。 |
 | [单腿站三方向点地](actions/h-unsupported-star-reach-native.json)<br>Single-Leg Three-Way Toe Tap | [双语说明](../production/v3-text/h-unsupported-star-reach-native.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 不扶的单腿三向点地，练单腿平衡和臀部控制，扶椅版做稳后的进阶。 |
 | [扶椅单腿髋飞机](actions/o-supported-hip-airplane.json)<br>Chair-Supported Hip Airplane | [双语说明](../production/v3-text/o-supported-hip-airplane.json) | r2-v44 已收录 | 下肢、核心 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶着椅子练单腿站时髋部转动控制，适合办公室或热身，给跑步、舞步前的单腿稳定做准备。 |
 | [扶椅站姿交替抬膝](actions/o-supported-march.json)<br>Chair-Supported Alternating March | [双语说明](../production/v3-text/o-supported-march.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅交替抬膝练平衡，年长者、入门或工间活动首选。 |
@@ -378,7 +379,7 @@
 | [低冲击开合跳](actions/h-step-jack.json)<br>Low-Impact Step Jack | [双语说明](../production/v3-text/h-step-jack.json) | r2-v44 已收录 | 全身 | 徒手 | 居家、健身房、户外、酒店 | 不跳的开合跳，楼下听不到，适合酒店或居家热身提心率。 |
 | [低冲击开合踏步+大绕环](actions/t-step-jack-arm-circles.json)<br>Step Jack with Arm Circles | [双语说明](../production/v3-text/t-step-jack-arm-circles.json) | r2-v44 已收录 | 全身 | 徒手 | 居家、健身房 | 双脚轮流侧踏，双臂先上举再绕环，全程留一只脚着地。 |
 
-## 活动度（87）
+## 活动度（88）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -416,6 +417,7 @@
 | [分腿站双臂上举](actions/h-split-stance-overhead-reach.json)<br>Split Stance Overhead Reach | [双语说明](../production/v3-text/h-split-stance-overhead-reach.json) | 设计候选 | 上肢、核心 | 徒手 | 居家、办公室、健身房、酒店、户外 | 前后分腿站，双臂伸直举过头并停一下，肋骨收住不挺肚子，一侧做完换脚。 |
 | [抓脚尖深蹲到体前屈](actions/h-squat-to-stand.json)<br>Toe-Grab Squat to Stand | [双语说明](../production/v3-text/h-squat-to-stand.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店、户外 | 弯腰勾住鞋尖，手不松开蹲到底再抬臀伸腿回到体前屈，往返做，活动胯和大腿后侧。 |
 | [站姿直臂绕环](actions/h-standing-arm-circles.json)<br>Standing Arm Circles | [双语说明](../production/v3-text/h-standing-arm-circles.json) | 设计候选 | 上肢 | 徒手 | 居家、办公室、健身房、酒店、户外 | 站姿直臂前后绕环，练前肩部热身，徒手原地，谁都能做。 |
+| [站姿双手扶腰后仰](actions/h-standing-back-extension.json)<br>Standing Back Extension | [双语说明](../production/v3-text/h-standing-back-extension.json) | 设计候选 | 核心 | 徒手 | 居家、办公室、健身房、酒店、户外 | 站着双手扶后腰、胯前送、上背小幅后仰停 2 秒再回正，久坐后活动腰背，工位旁可做。 |
 | [站姿屈肘前臂旋转](actions/h-standing-forearm-rotation.json)<br>Standing Forearm Rotation | [双语说明](../production/v3-text/h-standing-forearm-rotation.json) | r2-v44 已收录 | 上肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 屈肘前臂翻转，适合打字久了或撑地训练前活动前臂。 |
 | [站姿平举转体](actions/h-standing-trunk-rotation.json)<br>Standing Trunk Rotation | [双语说明](../production/v3-text/h-standing-trunk-rotation.json) | 设计候选 | 核心 | 徒手 | 居家、健身房、酒店、办公室、户外 | 站姿双手前平举，胯和膝朝前不动，胸口带手左右轮流转，活动上背。 |
 | [站姿手腕侧摆](actions/h-standing-wrist-deviation.json)<br>Standing Wrist Side Tilt | [双语说明](../production/v3-text/h-standing-wrist-deviation.json) | r2-v44 已收录 | 上肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 站着做手腕左右侧摆，工间或撑地训练前活动手腕。 |
@@ -470,7 +472,7 @@
 | [面墙画弧摆腿](actions/t-wall-leg-arc-swing.json)<br>Wall Crescent Leg Arc | [双语说明](../production/v3-text/t-wall-leg-arc-swing.json) | r2-v44 已收录 | 下肢 | 墙 | 居家、办公室、健身房 | 面对墙双手扶墙，一条腿伸直从身体左前上方画一个大弧扫到右侧高处，唤醒大腿内侧和屁股外侧。 |
 | [宽距侧蹲（一腿伸直）左右移](actions/t-wide-side-squat-shift.json)<br>Straight-Leg Side Squat Shift | [双语说明](../production/v3-text/t-wide-side-squat-shift.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房 | 打开大腿内侧和髋，左右移重心，为腿部动作热身 |
 
-## 静态拉伸（65）
+## 静态拉伸（66）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -497,6 +499,7 @@
 | [站姿过头手臂后侧拉伸](actions/h-overhead-triceps-stretch.json)<br>Standing Overhead Triceps Stretch | [双语说明](../production/v3-text/h-overhead-triceps-stretch.json) | r2-v44 已收录 | 上肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 站着就能做的上臂后侧和腋下拉伸，适合推类训练后或工间。 |
 | [俯卧单臂开胸拉伸](actions/h-prone-pec-stretch.json)<br>Prone Single-Arm Chest Stretch | [双语说明](../production/v3-text/h-prone-pec-stretch.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 俯卧伸开右臂并保持贴地，左手轻推带身体转开，拉伸右胸和肩前，随后换边。 |
 | [加强侧伸展式（金字塔式）](actions/h-pyramid-pose.json)<br>Pyramid Pose | [双语说明](../production/v3-text/h-pyramid-pose.json) | 设计候选 | 下肢 | 徒手 | 居家、办公室、健身房、酒店、户外 | 前后分腿站、双腿伸直、双手叉腰，从髋折叠上身压向前腿保持，拉前腿后侧；一侧做完再换。 |
+| [扭转三角式（扶砖）](actions/h-revolved-triangle.json)<br>Revolved Triangle (Block) | [双语说明](../production/v3-text/h-revolved-triangle.json) | 设计候选 | 全身 | 瑜伽砖 | 居家、健身房、酒店 | 分腿两腿伸直，上身前折转向前腿，另一侧手扶前脚外侧的瑜伽砖、上方手臂指天，拉伸腿后侧、练上背转动。 |
 | [坐姿后撑滑臀](actions/h-seated-reachback.json)<br>Seated Reach-Back Shoulder Stretch | [双语说明](../production/v3-text/h-seated-reachback.json) | r2-v44 已收录 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 坐地后撑往前滑臀，拉伸胸口和肩前侧，适合训练后放松。 |
 | [坐姿毛巾直膝小腿拉伸](actions/h-seated-towel-calf-stretch.json)<br>Seated Straight-Knee Calf Stretch with Towel | [双语说明](../production/v3-text/h-seated-towel-calf-stretch.json) | 设计候选 | 下肢 | 瑜伽垫、毛巾 | 居家、健身房、酒店 | 坐姿腿伸直、脚跟着地，毛巾绕前脚掌往回拉，拉伸小腿后侧；每侧分别计时。 |
 | [侧卧拉带大腿前侧拉伸](actions/h-side-lying-quad-stretch.json)<br>Side-Lying Quad Stretch with Strap | [双语说明](../production/v3-text/h-side-lying-quad-stretch.json) | 设计候选 | 下肢 | 瑜伽垫、长弹力带 | 居家、健身房、酒店 | 侧躺，拉带套住上面那只脚，把脚跟拉向屁股，拉伸大腿前侧；每侧计时后翻身换边。 |
