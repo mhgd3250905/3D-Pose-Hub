@@ -27,6 +27,7 @@ for a in PLAN['actions']:
         'jointCorrections': [{'profile': 'upper-arm-contour-r3', 'version': '0.1.0-r3'}, {'profile': 'ankle-join-r5', 'version': '0.1.0-r5'}],
         'adaptation': {'status': 'source-designed', 'method': 'New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine.'},
         'source': {'brief': a.get('brief', PLAN['brief']) + '：' + a['item'], 'plans': a['plans'], 'selectedSpec': spec, **({'relatedPublishedAction': a['related']} if a.get('related') else {})},
+        **a.get('recipeExtra', {}),
         'sampledOnly': True, 'fullCycleValidated': False, 'reviewed': False, 'userAccepted': False, 'releaseEligible': False,
     }
     text = json.dumps(r, ensure_ascii=False, indent=2) + '\n'

@@ -570,7 +570,37 @@ T['h-side-plank-crunch'] = dict(
     flags=['与 h-side-plank-leg-lift（侧桥抬腿：上侧腿伸直往上抬）区分：本条上侧腿屈膝往前提，配合手肘往下收',
            '与 hip-abductors-A（侧卧抬腿：躺在地上抬上侧腿）区分：本条是前臂侧桥撑起身体，肘膝往中间收',
            '与 h-side-plank-hip-dip（侧桥落髋：髋上下起落）区分：本条髋始终抬住不动，动的是上侧手臂和腿',
-           '与 h-standing-side-crunch（站姿侧卷腹：站着同侧肘膝侧收）区分：本条在前臂侧桥里做，下侧前臂与脚撑地'])
+           '与 h-standing-side-crunch（站姿侧卷腹：站着同一侧肘膝侧收）区分：本条在前臂侧桥里做，下侧前臂与脚撑地'])
+
+T['h-db-curl-to-press'] = dict(
+    name=zhen('哑铃弯举接推举', 'Dumbbell Curl to Press'),
+    purpose=zhen('一下里先弯举练手臂前侧，再推过头顶练肩膀和手臂后侧', 'One rep curls the dumbbells for the front of your arms, then presses them overhead for your shoulders and the back of your arms.'),
+    cues=[c(1, '哑铃弯到肩前，转腕接着推过头顶', 'Curl to your shoulders, turn your wrists and press overhead', True),
+          c(2, '站直，双脚与髋同宽，两手各握一只哑铃垂在身体两侧，掌心朝里，手臂伸直。', 'Stand tall, feet hip-width, a dumbbell in each hand hanging at your sides, palms facing in, arms straight.'),
+          c(3, '大臂贴着身体把哑铃弯到肩前，掌心相对；再往上推到手臂伸直；原路放回肩前，再慢慢放回身体两侧。', 'Keep your upper arms by your sides and curl the dumbbells to your shoulders, palms facing. Press up until your arms are straight, lower back to your shoulders the same way, then slowly lower to your sides.')],
+    errors=[zhen('弯举时身体往后仰，靠甩劲把哑铃抡上来', 'Leaning back and swinging the dumbbells up.'),
+            zhen('推过头顶时腰往后折，肚子往前挺', 'Arching your lower back and pushing your belly forward as you press.')],
+    cautions=[zhen('肩膀举过头顶发紧时，换更轻的哑铃，推到耳朵高就行', 'If your shoulders feel tight overhead, use lighter dumbbells and press only to ear height.'),
+              zhen('手肘或手腕转的时候不舒服，就停下来换更轻的哑铃', 'If your elbows or wrists feel uncomfortable as they turn, stop and use lighter dumbbells.')],
+    tags={'category': 'strength', 'activeMuscles': ['biceps', 'deltoids'], 'synergistMuscles': ['triceps', 'forearms', 'abs'], 'equipment': ['dumbbell'], 'position': 'standing', 'difficulty': 2},
+    unilateral=False,
+    dose={'mode': 'reps', 'sets': 3, 'reps': 10, 'restSeconds': 45},
+    phases={'start': zhen('弯到肩前', 'Curl up'), 'peak': zhen('推过头顶', 'Press overhead'), 'end': zhen('放回两侧', 'Back to your sides')},
+    training={'kind': 'rep_updown', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 2.2}, {'id': 'hold', 'seconds': 0.3}, {'id': 'back', 'seconds': 2.1}, {'id': 'rest', 'seconds': 0.4}],
+              'source': 'real-tempo r3'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 5.0, 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 2, 'role': 'form', 'zh': '身体别往后仰', 'en': 'Don\'t lean back', 'from': ['cue3', 'commonErrors[0]']},
+                         {'afterRep': 6, 'role': 'halfway', 'zh': '推的时候肚子绷住', 'en': 'Brace your belly as you press', 'from': ['commonErrors[1]']},
+                         {'afterRep': 9, 'key': 'p.last_rep'}],
+           'afterSet': {'moreSets': ['p.rest', 'sec.45'], 'allDone': ['p.nice']}},
+    changes=['fitness-r14 第九批（qua，2026-12-06）新动作，mhgd 09:44 派单（已查重）：站姿双哑铃，锤式弯举到肩前（掌心相对），转腕推过头顶锁肘，原路放回肩前，再放回体侧到手臂伸直',
+             '双侧同时，3 组 × 10 次，休 45 秒；难度 2。节奏：复合一下 5.0 s（弯举 + 推起 2.2 / 顶端 0.3 / 放回肩前 + 放回体侧 2.1 / 0.4），一下里有弯举和推举两段动作，超过 3–4 s 常规，按复合 4.5–6 s 写',
+             '演示 2 次 × 5.0 s；体侧肘 173.9°、头顶肘 176.6°；推举段手臂路径与前臂扭转补偿沿用 h-db-squat-press，弯举段补测扭转表；转腕 = 推起时掌心由相对转向前约 60°'],
+    flags=['与 h-db-curl（哑铃弯举：掌心朝上弯举，不推举）、h-db-hammer-curl（锤式弯举：掌心相对弯举，不推举）区分：本条弯到肩前后接着推过头顶',
+           '与 h-db-arnold-press（阿诺德推举：从肩前掌心朝自己起，边旋转边推）区分：本条从体侧弯举起，推举段只转约 60°',
+           '与 h-db-squat-press（哑铃深蹲推举：架肩深蹲、站起时推）区分：本条腿不动，弯举接推举'])
 
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']

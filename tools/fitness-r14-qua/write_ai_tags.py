@@ -309,6 +309,22 @@ T['h-side-plank-crunch'] = dict(
     confidence='high',
     diffReason='要先撑稳直腿前臂侧桥，再在单侧支撑下动上侧手臂和腿，入门者撑不满（退阶下腿屈膝跪），定 3（封顶）')
 
+T['h-db-curl-to-press'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='in-place', floorRequired=False, impact='none', sweat='moderate',
+    requiredEquipment=['dumbbell'], optionalEquipment=[], substitutes=[{'for': 'dumbbell', 'use': ['water-bottle', 'backpack'], 'loadNote': 'lighter'}],
+    trainingType=['strength'], movementPattern=['isolation', 'push-vertical'],
+    contraction=['dynamic'], plane=['sagittal', 'frontal'], bodyRegion=['upper'],
+    primaryMuscles=['biceps', 'deltoids'], secondaryMuscles=['triceps', 'forearms', 'upper-traps'], stabilizers=['abs', 'erectors', 'serratus'],
+    joints=[{'joint': 'elbow', 'actions': ['flexion', 'extension']}, {'joint': 'shoulder', 'actions': ['flexion', 'abduction']}, {'joint': 'scapulothoracic', 'actions': ['upward-rotation']}],
+    intensity='moderate', prerequisites=['overhead-range'], laterality='bilateral',
+    jointStress=js(shoulder='low', elbow='low', lumbar='low'),
+    populationNotes=[], sessionRole=['main'], goals=['strength'],
+    alternatives=['h-db-hammer-curl', 'h-db-press'], regressions=['h-db-hammer-curl'], progressions=['h-db-arnold-press'],
+    aiSummary={'zh': '站姿双哑铃，锤式弯举到肩前，转腕推过头顶，再原路放回体侧，一下练手臂前侧和肩膀。',
+               'en': 'Standing with two dumbbells, hammer-curl to the shoulders, turn the wrists and press overhead, then lower the same way back to your sides.'},
+    confidence='high',
+    diffReason='轻哑铃双侧动作，会弯举和过头推就能做，比单做一个多一段，定 2')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)
