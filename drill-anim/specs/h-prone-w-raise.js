@@ -46,9 +46,11 @@ const P = build(DUR, {
   chest: { waist: [[[0, 0, 1], t => 6 + CHEST * lift(t)]] },
   shoulders: { shift: t => r4(shiftAt(t)) },
   hands: { left: hand('left'), right: hand('right') },
+  // r14fix: ankles 4 mm closer to the hips (hip-ankle 829.5 -> 825.6 mm < thigh + shin 826.5 mm), so the straight legs are reachable
+  // (was clamped every frame: "脚踝按真实腿长限制"); feet stay on the mat, dorsum down.
   feet: {
-    left: { mode: 'free', frame: 'hips', ankle: [0.083, 0.093, 0.108], rot: [[[0, 0, 1], -80]], poleLow: [0.09, 0.5, -0.6] },
-    right: { mode: 'free', frame: 'hips', ankle: [-0.083, 0.093, 0.108], rot: [[[0, 0, 1], -80]], poleLow: [-0.09, 0.5, -0.6] },
+    left: { mode: 'free', frame: 'hips', ankle: [0.083, 0.097, 0.108], rot: [[[0, 0, 1], -80]], poleLow: [0.09, 0.5, -0.6] },
+    right: { mode: 'free', frame: 'hips', ankle: [-0.083, 0.097, 0.108], rot: [[[0, 0, 1], -80]], poleLow: [-0.09, 0.5, -0.6] },
   },
   constraints: [],
   solve: { vars: [], reg: {} },

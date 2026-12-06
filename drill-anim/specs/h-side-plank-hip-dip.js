@@ -18,8 +18,12 @@ const waistFn = w => [[[0, 0, 1], w]];
 const X0 = bodyX(P0, hipsFn(TH0), waistFn(W0));
 const S0 = X0.shoulder('left');
 const ank = s => X0.low(B0.feet[s].ankle), pl = s => X0.low(B0.feet[s].poleLow);
-const A = { left: ank('left'), right: ank('right') };
-const K = { left: midJoint(X0.hip('left'), A.left, TH, SH, pl('left')), right: midJoint(X0.hip('right'), A.right, TH, SH, pl('right')) };
+// r14fix: both legs (bottom knee/shin on the mat, top leg stacked on it) raised LIFT m from the lfx1 points, so the bottom shin rests
+// on the mat instead of sinking ~4 mm below the floor (knee and ankle stay fixed world points: 0 drift).
+const LIFT = 0.006, UP = [0, LIFT, 0];
+const A0 = { left: ank('left'), right: ank('right') };
+const K = { left: add(midJoint(X0.hip('left'), A0.left, TH, SH, pl('left')), UP), right: add(midJoint(X0.hip('right'), A0.right, TH, SH, pl('right')), UP) };
+const A = { left: add(A0.left, UP), right: add(A0.right, UP) };
 const pelFor = (th, w) => sub(S0, sub(bodyX([0, 0, 0], hipsFn(th), waistFn(w)).shoulder('left'), [0, 0, 0]));
 const rep = s => [[s, 0], [s + 0.4, 0], [s + 1.8, 1], [s + 2.1, 1], [s + 3.5, 0]];
 const KEYS = [...rep(0), ...rep(4)];

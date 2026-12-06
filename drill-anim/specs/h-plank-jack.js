@@ -2,13 +2,15 @@
 // Straight-arm high plank (frame and hands of h-plank-side-step: head -X, face down, palms fixed under the shoulders, arms 174 deg).
 // Both feet hop out together to about shoulder-and-a-half width and hop back in, toes landing on the same line; legs stay straight,
 // the hops are small (3 cm) and the pelvis holds its height and stays square to the floor (solver regularised on px/py).
-// Low-impact pace. Loop 4 s, four jacks: 0.15 in / 0.35 hop out / 0.15 out / 0.35 hop in.
+// Low-impact pace. Loop 4 s, four jacks: 0.1 in / 0.35 hop out / 0.15 out / 0.35 hop in / 0.05 in.
 import { build, keys } from '../lib/home-anim.mjs';
 const DUR = 4;
-const jack = s => [[s, 0], [s + 0.15, 0], [s + 0.5, 1], [s + 0.65, 1], [s + 1.0, 0]];
+// r14fix: same phases shifted 0.05 s earlier (0.1 in / 0.35 out / 0.15 out / 0.35 in / 0.05 in), so the last frame of the loop is in the
+// feet-in hold like frame 0 (was mid-landing, 14 mm off the floor: loop seam).
+const jack = s => [[s, 0], [s + 0.1, 0], [s + 0.45, 1], [s + 0.6, 1], [s + 0.95, 0], [s + 1.0, 0]];
 const w = keys([...jack(0), ...jack(1), ...jack(2), ...jack(3)], DUR);
 const loc = t => ((t % 1) + 1) % 1;
-const hop = t => { const x = loc(t); const a = x >= 0.15 && x < 0.5 ? (x - 0.15) / 0.35 : x >= 0.65 ? (x - 0.65) / 0.35 : -1; return a < 0 ? 0 : 0.03 * Math.sin(Math.PI * a) ** 0.6; };
+const hop = t => { const x = loc(t); const a = x >= 0.1 && x < 0.45 ? (x - 0.1) / 0.35 : x >= 0.6 && x < 0.95 ? (x - 0.6) / 0.35 : -1; return a < 0 ? 0 : 0.03 * Math.sin(Math.PI * a) ** 0.6; };
 const H = z => ({ mode: 'floor', at: [0, z], clear: 0.0063, finger: [-1, 0], poleUp: [0, 0.9, 0.05] });
 const F = s => ({ mode: 'floor', at: t => [1.21 - 0.02 * w(t), s * (0.09 + 0.17 * w(t))], heading: t => -90 + s * 6 * w(t), pitch: 42, lift: hop, floor: 0, pole: [-0.3, 0.05, s * 0.1] });
 const P = build(DUR, {

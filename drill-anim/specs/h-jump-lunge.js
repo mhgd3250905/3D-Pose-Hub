@@ -21,14 +21,16 @@ const u = t => ((t % J) + J) % J;
 const jumpIx = t => Math.floor((((t % duration) + duration) % duration) / J);
 // side in front at the START of each jump: right on jumps 1 and 3 (they land left-front), left on jumps 2 and 4
 const frontAtStart = t => (jumpIx(t) % 2 === 0 ? 'right' : 'left');
+// r14fix: pitchA / pitchB hold their last value to the end of the jump (keys() wraps to the first key at J, which flipped both feet
+// across the bottom hold and left a 175 mm jump at every jump boundary, loop seam included).
 const K = pts => { const f = keys(pts, J); return t => f(u(t)); };
 const sw = K([[0, 0], [0.55, 0], [0.85, 1], [J - 1e-3, 1]]);                       // 0 = start stance, 1 = switched
 const py = K([[0, PB], [0.2, PB], [0.55, PT], [0.70, PT + 0.09], [0.85, 0.965], [1.25, PB]]);
 const lean = K([[0, 11], [0.2, 11], [0.55, 5], [0.85, 5], [1.25, 11]]);
 // foot that is in front at the start of the jump: flat -> onto the ball at the drive -> pointed in the air -> lands as the back foot
-const pitchA = K([[0, 0], [0.2, 0], [0.55, 32], [0.70, 45], [0.85, 52], [1.25, 60]]);
+const pitchA = K([[0, 0], [0.2, 0], [0.55, 32], [0.70, 45], [0.85, 52], [1.25, 60], [J - 1e-3, 60]]);
 // foot that is behind at the start: on the ball (60) -> pointed -> lands on the ball in front -> heel down
-const pitchB = K([[0, 60], [0.25, 60], [0.55, 55], [0.70, 35], [0.85, 18], [1.05, 0]]);
+const pitchB = K([[0, 60], [0.25, 60], [0.55, 55], [0.70, 35], [0.85, 18], [1.05, 0], [J - 1e-3, 0]]);
 const kneeTuck = K([[0, 175], [0.55, 175], [0.70, 128], [0.85, 166], [1.0, 175]]);
 const hipsAt = t => ({ up: [0, 1, 0], front: [0, 0, 1], rot: [[[1, 0, 0], lean(t)]] });
 const hips = { up: [0, 1, 0], front: [0, 0, 1], rot: [[[1, 0, 0], lean]] };

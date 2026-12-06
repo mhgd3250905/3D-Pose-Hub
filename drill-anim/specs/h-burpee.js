@@ -9,7 +9,9 @@ import { build, keys, REST, restPtW, sg, armDir, r4 } from './_home-armfix-r1.mj
 
 const duration = 5;
 const curve = points => keys(points, duration);
-const crouch = curve([[0, 0], [0.2, 0], [1.0, 1], [2.45, 1], [3.0, 0], [4.5, 0]]);
+// r14fix: squat reaches the bottom at 0.88 s (was 1.0) so the shoulders are low enough when the palms land at 0.95 (f25-28 wrists were
+// clamped to the arm's reach).
+const crouch = curve([[0, 0], [0.2, 0], [0.88, 1], [2.45, 1], [3.0, 0], [4.5, 0]]);
 const B = curve([[0, 0], [1.1, 0], [1.45, 1], [1.9, 1], [2.25, 0]]);          // both feet together: 0 = under the hips, 1 = plank
 const back = { right: B, left: B };
 const TOES = 0.097, AIR = 0.12;
