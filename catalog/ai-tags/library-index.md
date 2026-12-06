@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 515 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 175 个设计候选。
+本表按稳定 ID 收录 516 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 176 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（295）
+## 力量（296）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -122,6 +122,7 @@
 | [深蹲鸭子步](actions/h-duck-walk.json)<br>Duck Walk | [双语说明](../production/v3-text/h-duck-walk.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、户外 | 蹲到底不起身，往前走四小步再退四步，练大腿、屁股和全蹲平衡。 |
 | [脚垫高派克俯卧撑](actions/h-feet-elevated-pike-pushup.json)<br>Feet-Elevated Pike Push-Up | [双语说明](../production/v3-text/h-feet-elevated-pike-pushup.json) | r2-v44 已收录 | 上肢 | 椅子/凳子 | 居家、健身房 | 双脚前掌踩稳椅面，在倒 V 姿势弯肘，让头接近地面再推回。 |
 | [单杠半程引体向上](actions/h-fixed-bar-vertical-pull.json)<br>Fixed-Bar Partial Pull-Up | [双语说明](../production/v3-text/h-fixed-bar-vertical-pull.json) | r2-v44 已收录 | 上肢 | 单杠 | 健身房、户外 | 有单杠时为完整引体打基础的半程引体，适合能悬垂但还拉不起一个的人。 |
+| [单杠屈臂悬垂抬膝](actions/h-flexed-arm-hang-knee-raise.json)<br>Flexed-Arm Hang Knee Raise | [双语说明](../production/v3-text/h-flexed-arm-hang-knee-raise.json) | 设计候选 | 上肢、核心 | 单杠 | 居家、健身房、户外 | 反手屈臂挂单杠稳住下巴过杠，双膝抬到大腿水平停 1 s 后慢放回，3×5 休 90 s，难度 3。 |
 | [跪姿北欧挺（手撑推回）](actions/h-floor-nordic-hand-reset.json)<br>Kneeling Nordic Curl with Hand Push-Back | [双语说明](../production/v3-text/h-floor-nordic-hand-reset.json) | r2-v44 已收录 | 下肢 | 瑜伽垫、椅子/凳子 | 居家、健身房 | 跪在垫上固定脚后跟，身体保持一条直线慢慢前倾，用大腿后侧刹住；双手撑地帮助回到跪姿。 |
 | [前臂平板左右转髋](actions/h-forearm-plank-hip-twist.json)<br>Forearm Plank Hip Twist | [双语说明](../production/v3-text/h-forearm-plank-hip-twist.json) | 设计候选 | 核心 | 徒手 | 居家、健身房 | 前臂平板肩膀不动，胯左右轮流转向垫子再回正，按次数，练腰两侧。 |
 | [前臂平板交替点膝](actions/h-forearm-plank-knee-tap.json)<br>Forearm Plank Knee Taps | [双语说明](../production/v3-text/h-forearm-plank-knee-tap.json) | 设计候选 | 核心 | 徒手 | 居家、健身房 | 前臂平板中左右轮流弯一边膝盖轻点垫子再蹬直，练腹部撑住不晃。 |

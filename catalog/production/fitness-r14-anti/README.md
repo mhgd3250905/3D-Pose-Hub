@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（16 项通过，1 项 3 轮未过已跳过）
+## 动作清单（17 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -22,6 +22,7 @@
 | 14 | `h-kneeling-slider-chest-fly` | 跪姿滑盘夹胸（Kneeling Slider Chest Fly） | 6.0 s（180 帧，2 下）/ `coverFrame: 51` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-kneeling-slider-chest-fly.js) · [recipe](recipes/h-kneeling-slider-chest-fly.json) · [text](../v3-text/h-kneeling-slider-chest-fly.json) · [ai-tags](../../ai-tags/actions/h-kneeling-slider-chest-fly.json) · [sheet](previews/h-kneeling-slider-chest-fly-sheet.png) |
 | 15 | `h-push-up-shoulder-tap` | 俯卧撑接交替触肩（Push-Up to Shoulder Tap） | 8.0 s（240 帧，2 下交替）/ `coverFrame: 93` | **通过**（3 轮定版，`bilateral` 交替） | [spec](../../../drill-anim/specs/h-push-up-shoulder-tap.js) · [recipe](recipes/h-push-up-shoulder-tap.json) · [text](../v3-text/h-push-up-shoulder-tap.json) · [ai-tags](../../ai-tags/actions/h-push-up-shoulder-tap.json) · [sheet](previews/h-push-up-shoulder-tap-sheet.png) |
 | 16 | `h-supine-db-serratus-punch` | 仰卧哑铃单臂肩胛上推（Supine Dumbbell Single-Arm Serratus Punch） | 8.0 s（240 帧，2 下）/ `coverFrame: 54` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-supine-db-serratus-punch.js) · [recipe](recipes/h-supine-db-serratus-punch.json) · [text](../v3-text/h-supine-db-serratus-punch.json) · [ai-tags](../../ai-tags/actions/h-supine-db-serratus-punch.json) · [sheet](previews/h-supine-db-serratus-punch-sheet.png) |
+| 17 | `h-flexed-arm-hang-knee-raise` | 单杠屈臂悬垂抬膝（Flexed-Arm Hang Knee Raise） | 8.0 s（240 帧，2 下）/ `coverFrame: 54` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-flexed-arm-hang-knee-raise.js) · [recipe](recipes/h-flexed-arm-hang-knee-raise.json) · [text](../v3-text/h-flexed-arm-hang-knee-raise.json) · [ai-tags](../../ai-tags/actions/h-flexed-arm-hang-knee-raise.json) · [sheet](previews/h-flexed-arm-hang-knee-raise-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -467,3 +468,32 @@
 | `primaryCue` | 4.23 s / -16.0 | 3.76 s / -16.1 | — | pass / pass |
 | `r.2`（`afterRep: 2`） | 2.39 s / -16.2 | 1.95 s / -16.2 | <= 2.8 s | pass / pass |
 | `r.6`（`afterRep: 6`） | 2.44 s / -16.0 | 2.02 s / -16.0 | <= 2.8 s | pass / pass |
+
+---
+
+## `h-flexed-arm-hang-knee-raise`（单杠屈臂悬垂抬膝 · 第十七批 1/1，Round 2 定版，`bilateral`）
+
+- **查重记录与近似动作区分**：开工前已全库复查 `*hang*`、`*knee-raise*`、`*leg-raise*`、`*chin-up*` 及中文关键词（屈臂悬垂/悬垂抬膝/悬垂举腿），确认 0 命中无撞车；已于 [h-flexed-arm-hang-knee-raise.json](../v3-text/h-flexed-arm-hang-knee-raise.json) `review.r3.flags` 明确区分 `h-flexed-arm-hang`（正手屈臂静止悬垂不抬腿）、`t-hanging-leg-raise`（直臂悬垂直腿抬至水平）与 `h-doorway-bar-full-chin-up`（反手上下拉起引体向上）。
+- **底座复用与真实接触说明**：
+  - 复用 `origin/qua/fitness-r14` `h-flexed-arm-hang` 的单杠门框（`raiseDoorLintel` 抬高门楣）与反手固定握杠（`fixedBarGrip` + `hands: bar-grasp` + `v5.hubGraspHands`），双肘贴肋屈臂静止挂住，手臂与上身全程零位移；8.0 s（240 帧）完成 2 次完整循环（单次 4.0 s：下垂 0.30 s -> 抬膝至大腿水平 1.05 s -> **顶点停顿 1.00 s** -> 慢放回垂 1.35 s -> 下垂 0.30 s）。
+  - 真实接触仅登记 `qa.allowContact: ['handL|bar', 'handR|bar']`（双手反手握实单杠，其余身体部位均远离门框与杠体，零穿模）。
+- **2 轮迭代记录**：
+  - Round 1：反手握杠、大腿严格水平（`-0.0°`）、膝胸大净空与零前后晃动一次成形；但 `elbowTwist = 0` 引起 `±112.9°` V5 肘扭收窄（`armMinRadius = 0.528`），且下巴高过杠 `30.8 mm` 裕量略紧。
+  - Round 2 定版：加入 `elbowTwist: -sign * 113.0` 将 V5 肘扭压至 `±1.6°`（`armMinRadius` 升至 `0.677`，肘部体积自然流畅），`HOLD_Y` 上调 `+12 mm` 使下巴全程稳居杠顶上方 **`+42.8 mm`**（`>= 30 mm`），侧视机位避开门框立柱，四视角视觉复核 **CLEAN PASS**。
+- **V5 数值结果（`stride 3` 80 帧全周期复验，完整明细见 [h-flexed-arm-hang-knee-raise.metrics.json](previews/h-flexed-arm-hang-knee-raise.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.0 mm`、`loopMm = 0.000 mm`
+  - **关键姿态达标**：下巴到杠顶（`1876 mm`）全程 **`+42.8 mm`**（`4.3 cm >= 3.0 cm` PASS，`head` 至杠管最小净空 `164.6 mm`）；屈臂双肘全程锁稳 `69.8 / 69.8°`（`elbowTwist = ±1.6°`）；抬膝峰值 `f54` 大腿严格水平 **`-0.0°`**、`knee = 90.2 / 90.2°`（小腿竖直下垂）、膝/小腿距胸壁净空 **`+324.9 / +326.0 mm`**（完全不贴胸）；躯干零前后晃动（`pelvisZSpanMm = 0.0 mm`）、双手 80 帧握杠漂移 `0.0 / 0.0 mm`、`selfClipWorst = +63.9 mm`（`shinL|thighR`，零穿模）。
+- **预览验证**：
+  - 4×4 拼图：[h-flexed-arm-hang-knee-raise-sheet.png](previews/h-flexed-arm-hang-knee-raise-sheet.png)（`cam / front / side / top` × `f0 / f24 / f54 / f237`，图注全部为实测下巴高过杠 mm/大腿倾角/肘膝角/骨盆 Z，Round 2 视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-flexed-arm-hang-knee-raise-preview.mp4`，按 `.gitignore` 不入 Git）：80 帧 @ 10 fps = 8.0 s（360×360，42 KB，2 下闭环），首尾帧平均像素差 `0.0010`。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-flexed-arm-hang-knee-raise.json](../v3-text/h-flexed-arm-hang-knee-raise.json)）：STYLE r3 + §8 + §9，`bilateral`，`rep_hold` `3 组 × 5 次，休 90 s`（`doseRange: 2–4 × 3–8 次 / 60–120 s`，`repSeconds: 4.0 s`：`go 1.2 / hold 1.0 / back 1.8`），`tags.difficulty: 3`，器械 `pull-up-bar`，`coverFrame: 54`、`review.r3.flags`；`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-flexed-arm-hang-knee-raise.json](../../ai-tags/actions/h-flexed-arm-hang-knee-raise.json)）：`scenes: ["home", "gym", "outdoor"]`、`requiredEquipment: ["pullup-bar"]`、`laterality: "bilateral"`、`difficulty: 3`；`tools/ai-tags/validate.py --strict` 返回 `516/516 OK`（0 警告），`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-flexed-arm-hang-knee-raise/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.88 s / -16.2 | 1.46 s / -16.2 | — | pass / pass |
+| `primaryCue` | 4.41 s / -16.2 | 3.51 s / -16.2 | — | pass / pass |
+| `r.1`（`afterRep: 1`） | 2.18 s / -16.2 | 1.35 s / -16.2 | <= 3.0 s | pass / pass |
+| `r.3`（`afterRep: 3`） | 2.32 s / -16.1 | 1.70 s / -16.1 | <= 3.0 s | pass / pass |
