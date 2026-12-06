@@ -19,6 +19,7 @@ import text as T  # noqa: E402
 SCENES = {'home', 'office', 'gym', 'outdoor', 'hotel'}   # catalog/ai-tags/vocabulary.json dimensions.scenes
 # cover = representative peak frame (seconds into the loop); judged per action from the spec timeline, see README
 COVER_AT = {'h-pigeon-back-leg-lift': (2.3, 'spec stillAt：第 1 次抬起停留中点（1.3–3.3 s），鸽子式双手扶砖、后脚背贴垫、伸直的后腿膝盖和大腿离垫约 4 cm，最能说明「后腿主动抬起」；后膝贴垫的起始位见 keyFrames 0.15'),
+            'h-kang-squat': (2.6, 'spec stillAt：第 1 次深蹲底部停留段（2.5–2.8 s），屁股沉到底、大腿约水平、上身前倾约 45°、双臂前伸，最能说明「康式深蹲」的落点；铰链位见 keyFrames 1.4，下沉中段（上身角度保持）见拼图 f60'),
             'h-db-floor-fly-to-press': (2.0, 'spec stillAt：第 1 次飞鸟底部触垫停留段（1.9–2.2 s），双臂微屈向两侧张开、大臂轻触垫子、掌心朝上，最能说明「飞鸟」那一半；胸口两侧推举底部见 keyFrames 3.2，推起段见 4.8'),
             'h-lunge-to-half-split-flow': (3.5, 'spec stillAt：半劈叉位停留中点（2.5–4.5 s），胯坐在后膝正上方、前腿伸直勾脚尖、双手扶砖，最能说明「往返到半劈叉」；低弓步位见 keyFrames 0.5'),
             'h-db-reverse-lunge-press': (4.75, 'spec stillAt：第 1 次推顶停留中点（4.25–5.25 s），两脚并拢站直、右臂伸直把哑铃推过头顶，最能说明「接单臂推举」；后撤弓步底部见 keyFrames 1.85'),

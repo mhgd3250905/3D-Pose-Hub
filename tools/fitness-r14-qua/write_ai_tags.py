@@ -591,6 +591,23 @@ T['h-db-floor-fly-to-press'] = dict(
     confidence='high',
     diffReason='仰卧轻哑铃双侧动作，飞鸟和地板卧推都是 1 级，连起来要多控一段转手和换路线，定 2')
 
+T['h-kang-squat'] = dict(
+    scenes=['home', 'gym', 'hotel', 'outdoor'], space='in-place', floorRequired=False, impact='none', sweat='moderate',
+    requiredEquipment=[], optionalEquipment=[], substitutes=[],
+    trainingType=['strength'], movementPattern=['hinge', 'squat'],
+    contraction=['dynamic'], plane=['sagittal'], bodyRegion=['lower', 'core'],
+    primaryMuscles=['glute-max', 'hamstrings', 'quadriceps'], secondaryMuscles=['erectors', 'adductors'], stabilizers=['abs', 'deltoids'],
+    joints=[{'joint': 'hip', 'actions': ['flexion', 'extension']}, {'joint': 'knee', 'actions': ['flexion', 'extension']},
+            {'joint': 'ankle', 'actions': ['dorsiflexion']}, {'joint': 'shoulder', 'actions': ['isometric-hold']}],
+    intensity='moderate', prerequisites=['deep-squat-range'], laterality='bilateral',
+    jointStress=js(knee='low', lumbar='low', hip='low'),
+    populationNotes=[], sessionRole=['main'], goals=['strength'],
+    alternatives=['h-squat', 'h-good-morning'], regressions=['h-good-morning', 'h-squat'], progressions=[],
+    aiSummary={'zh': '双臂前平举，背平俯身到上身近水平，保持上身角度沉到深蹲底、胸口抬到约 45 度，再回到俯身后站直，练屁股和大腿。',
+               'en': 'Arms out in front, hinge with a flat back until the chest is near level, sink the hips into a squat as the chest rises to about 45 degrees, return to the hinge and stand, for glutes and the fronts and backs of the thighs.'},
+    confidence='medium',
+    diffReason='徒手双侧，早安式和徒手深蹲都是 1 级；连起来要在铰链位控制背平再下沉，比单做多一段控制，定 2')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

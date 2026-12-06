@@ -336,8 +336,16 @@ A = [
   cam='0.9,0.3,0.3', views='cam:0.9,0.3,0.3;side:1,0.12,0.02;front:0.02,0.15,1;back:-0.4,0.25,-1;top:0.05,1,0.3', related='s-pigeon',
   pins=[{'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[0, 9]], 'label': 'foot-L-instep'}, {'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[0, 9]], 'label': 'foot-R'}, {'bone': 'leftHand', 'hub': 'leftPalm', 'when': [[0, 9]], 'label': 'hand-L-block'}, {'bone': 'rightHand', 'hub': 'rightPalm', 'when': [[0, 9]], 'label': 'hand-R-block'}],
   handsMode='support', deps=['drill-anim/specs/_fr14q.mjs', 'drill-anim/specs/_fb4a-body.mjs'], b16=True),
+ dict(id='h-kang-squat', nameZh='康式深蹲', nameEn='Kang Squat',
+  item='康式深蹲（徒手，双侧复合；r14 第十六批）',
+  plans='双脚与胯同宽、脚尖略外开，双臂伸直前平举；(1) 膝微屈、屈胯推臀、背平，俯身到上身接近水平（铰链位，同早安式）(2) 先保持上身角度，屁股往下沉，髋膝同时屈，落到深蹲底部，上身抬到约 45°、手臂约水平前伸 (3) 从深蹲底部按原路抬回铰链位 (4) 屈胯伸直站起（膝 ≥172°）；脚全程踩实不动；一次 5.0 s（站 0.3、俯身 1.0、停 0.2、下沉 1.0、底 0.3、抬回铰链 1.0、站直 1.0、静 0.2），2 次 10 s，首尾帧相同；区别于 h-good-morning（只铰链不下蹲）、h-squat（直接下蹲，没有铰链位）、h-db-rdl（哑铃硬拉，不下蹲）；新轨迹是「铰链底位↔深蹲底位」一段；闭式：踝固定、每相位给（膝角、骨盆前后位置、躯干前倾），骨盆高度由 _fr14q pelvisTwoLegs 按膝角反解；下沉前 45% 躯干角度保持 76°，之后才抬到 45°',
+  camera={'dir': [-0.85, 0.15, 0.55], 'fit': ['head', 'leftPalm', 'rightPalm', 'leftToe', 'rightToe', 'pelvis', 'leftKnee', 'rightKnee', 'leftWrist', 'rightWrist'], 'pad': 0.14, 'k': 1.0, 'at': 2.6},
+  pen='torso:thighR,torso:thighL,thighR@0.3:torso,thighR@0.5:torso,thighL@0.5:torso,handL:thighL,handR:thighR,forearmL:thighL,forearmR:thighR', T=10, frames=[0, 42, 60, 80], cs=1.15,
+  labels=['start: standing tall, arms raised in front', 'hinge: flat back near level, knees soft', 'sinking: trunk angle held, hips drop', 'squat bottom: chest up about 45 deg'],
+  cam='-0.85,0.15,0.55', views='cam:-0.85,0.15,0.55;front:0,0.1,1;side:-1,0.12,0.02;top:0.2,1,0.6', related='h-good-morning',
+  allow=['footL|floor', 'footR|floor'], deps=['drill-anim/specs/_fr14q.mjs', 'drill-anim/lib/home-anim.mjs'], b16=True),
 ]
-B16 = '健身动作库 r14 第十六批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 18:05 派单）：鸽子式后腿主动抬起（第一路）、h-kang-squat（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
+B16 = '健身动作库 r14 第十六批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 18:05 派单）：鸽子式后腿主动抬起（第一路）、康式深蹲（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B15 = '健身动作库 r14 第十五批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 16:58 派单）：低弓步↔半劈叉往返（第一路）、哑铃地板飞鸟接推（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B14 = '健身动作库 r14 第十四批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 15:50 派单）：哑铃后撤弓步接单臂推举（第一路）、仰卧哑铃上拉接卷腹（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B13 = '健身动作库 r14 第十三批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 14:51 / 15:01 派单）：弹力带单臂斜上拉（第一路）、扭转半月式（扶砖）（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机'

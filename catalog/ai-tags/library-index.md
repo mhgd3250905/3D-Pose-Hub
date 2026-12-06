@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 533 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 193 个设计候选。
+本表按稳定 ID 收录 534 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 194 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（310）
+## 力量（311）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -152,6 +152,7 @@
 | [马步平举转体](actions/h-horse-stance-twist-reach.json)<br>Horse Stance Trunk Rotation | [双语说明](../production/v3-text/h-horse-stance-twist-reach.json) | 设计候选 | 核心、下肢 | 徒手 | 居家、健身房、酒店、户外 | 蹲住宽马步、双臂前平举，胸口带手臂左右轮流转，练腰侧和大腿。 |
 | [扶凳上斜俯卧撑](actions/h-incline-pushup.json)<br>Incline Push-Up on a Stool | [双语说明](../production/v3-text/h-incline-pushup.json) | r2-v44 已收录 | 上肢 | 椅子/凳子 | 居家、办公室、健身房、户外、酒店 | 手扶稳固椅子或桌沿的入门俯卧撑，不着地，办公室也能做。 |
 | [侧卧大腿内侧抬腿](actions/h-inner-thigh.json)<br>Side-Lying Inner-Thigh Lift | [双语说明](../production/v3-text/h-inner-thigh.json) | r2-v44 已收录 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 侧躺在垫子上练大腿内侧的入门孤立动作。 |
+| [康式深蹲](actions/h-kang-squat.json)<br>Kang Squat | [双语说明](../production/v3-text/h-kang-squat.json) | 设计候选 | 下肢、核心 | 徒手 | 居家、健身房、酒店、户外 | 双臂前平举，背平俯身到上身近水平，保持上身角度沉到深蹲底、胸口抬到约 45 度，再回到俯身后站直，练屁股和大腿。 |
 | [单臂壶铃摆荡](actions/h-kb-swing.json)<br>One-Arm Kettlebell Swing | [双语说明](../production/v3-text/h-kb-swing.json) | r2-v44 已收录 | 下肢 | 壶铃 | 健身房、居家 | 有壶铃且空间够时的单臂爆发髋铰链，提心率练臀和大腿后侧，需先会髋铰链。 |
 | [跪立到深蹲往返](actions/h-kneel-to-squat.json)<br>Kneel to Squat | [双语说明](../production/v3-text/h-kneel-to-squat.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店 | 跪立与深蹲间逐脚往返，练腿力与深蹲活动度，需膝盖能跪。 |
 | [跪姿健腹轮前滚](actions/h-kneeling-ab-wheel-rollout.json)<br>Kneeling Ab-Wheel Rollout | [双语说明](../production/v3-text/h-kneeling-ab-wheel-rollout.json) | r2-v44 已收录 | 核心、上肢 | 瑜伽垫、健腹轮 | 居家 | 双膝固定，胸和髋一起前移，练习把轮滚出去时腰不下塌。 |

@@ -1133,6 +1133,40 @@ T['h-db-floor-fly-to-press'] = dict(
            '手臂张开到两侧时手和哑铃超出常规 0.84–0.9 m 宽的垫子，演示把垫子加宽到 1.3 m（h-quadruped-rainbow 加宽先例），请审核',
            '推举底部前臂竖直、手腕在肘正上方，大臂落在垫上比肩关节低约 21°，所以肘约 69°（比 h-db-floor-press 约 90° 深）；哑铃在胸口两侧，离躯干 ≥176 mm、离头 ≥318 mm'])
 
+T['h-kang-squat'] = dict(
+    name=zhen('康式深蹲', 'Kang Squat'),
+    purpose=zhen('先像早安式一样俯身，再保持背平沉到深蹲底，一下里练屁股、大腿前后侧，学会俯身和下蹲连起来做', 'Hinge forward like a good morning, then keep your back flat as you sink into the bottom of a squat. One rep works your butt and the fronts and backs of your thighs, and teaches you to link a hinge and a squat.'),
+    cues=[c(1, '先俯身到背平，再沉屁股蹲下', 'Lean forward with a flat back, then sink into a squat', True),
+          c(2, '双脚与胯同宽，脚尖稍微朝外；双臂伸直，在胸前平举。', 'Stand with your feet hip-width apart, toes turned out a little. Raise both arms straight out in front at shoulder height.'),
+          c(3, '膝盖微弯，屁股往后推，背平着俯身到上身接近水平；先别抬上身，屁股往下沉到深蹲底，胸口再抬到斜 45 度；按原路回到俯身，再站直。', 'Soften your knees, push your hips back and tip forward with a flat back until your chest is close to level. Without lifting your chest yet, sink your hips down into the bottom of a squat, then let your chest rise to about 45 degrees. Retrace the path back to the hinge, then stand tall.')],
+    errors=[zhen('俯身时弓背，或者一俯身就蹲下去了', 'Rounding your back as you hinge, or squatting before you have hinged.'),
+            zhen('从深蹲底起来时直接站起，跳过了俯身那一步', 'Standing straight up out of the squat and skipping the hinge on the way back.')],
+    cautions=[zhen('大腿后面太紧时，俯身到一半就往下蹲，背平比俯得低更要紧', 'If the backs of your thighs are tight, only hinge halfway before you sink. A flat back matters more than going low.'),
+              zhen('膝盖不舒服就蹲浅一点，脚后跟一直踩实', 'If your knees complain, squat less deep, and keep your heels down the whole time.')],
+    tags={'category': 'strength', 'activeMuscles': ['glutes', 'hamstrings', 'quadriceps'], 'synergistMuscles': ['lower-back', 'adductors'], 'equipment': [], 'position': 'standing', 'difficulty': 2},
+    unilateral=False,
+    dose={'mode': 'reps', 'sets': 3, 'reps': 8, 'restSeconds': 60},
+    phases={'start': zhen('俯身背平', 'Lean forward, back flat'), 'peak': zhen('沉到深蹲底', 'Sink into the squat'), 'end': zhen('俯身后站直', 'Lean, then stand tall')},
+    training={'kind': 'rep_updown', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 2.2}, {'id': 'hold', 'seconds': 0.3}, {'id': 'back', 'seconds': 2.0}, {'id': 'rest', 'seconds': 0.5}],
+              'source': 'real-tempo r3'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 5.0, 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 2, 'role': 'form', 'zh': '俯身时背是平的，屁股往后推', 'en': 'Keep your back flat as you lean, hips pushed back', 'from': ['cue3', 'commonErrors[0]']},
+                         {'afterRep': 4, 'role': 'halfway', 'zh': '刚下沉时上身角度不变', 'en': 'Chest angle stays as you start to sink', 'from': ['cue3', 'cautions[1]']},
+                         {'afterRep': 7, 'key': 'p.last_rep'}],
+           'afterSet': {'moreSets': ['p.rest', 'sec.60'], 'allDone': ['p.nice']}},
+    changes=['fitness-r14 第十六批（qua 第二路 qua/fitness-r14-l2，2026-12-06）新动作，mhgd 18:05 派单（开工前中英多关键词查重三个分支无冲突；查重判断：铰链底位保持躯干角度下沉到深蹲底是库内没有的独立轨迹，不是 h-good-morning 与 h-squat 两段拼接，做 A 不改做 B）：双脚与胯同宽、双臂前平举；屈胯推臀、背平俯身到上身接近水平，保持上身角度屁股下沉到深蹲底、上身抬到约 45°，再抬回铰链位，最后站直',
+             '双侧同时，3 组 × 8 次，休 60 秒；doseRange 次数 [4, 12]；难度 2（只写 tags.difficulty）；无器械',
+             '节奏：复合一下 5.0 s（俯身 + 下沉 2.2 / 底 0.3 / 抬回铰链 + 站直 2.0 / 0.5）：一下里有俯身、下沉、抬回、站直四段，超过 3–4 s 常规，按复合 4.5–6 s 写，单次 ≤8 s',
+             '演示 2 次 × 5.0 s；站直相位膝 ≥172°（173.9°），铰链位躯干前倾 76°、膝 156°，深蹲底膝 72°、躯干前倾 45°；下沉前 35% 保持躯干角度不抬'],
+    flags=['与 h-good-morning（徒手早安式：只做铰链，膝微屈俯身再站起，不下蹲；本分支库内）区分：本条俯身后再沉到深蹲底',
+           '与 h-squat（徒手深蹲：直接屈膝下蹲，没有铰链位；本分支库内）区分：本条下蹲从铰链位开始、起身也先回到铰链位',
+           '与 h-db-rdl（哑铃罗马尼亚硬拉：拿哑铃铰链，不下蹲；本分支库内）区分：本条徒手，铰链之后接深蹲',
+           '与 h-squat-to-stand（抓脚尖深蹲到体前屈：双手勾住脚尖、直腿体前屈↔深蹲，灵活性动作；本分支库内）区分：本条双手离地前平举、背平铰链（不折叠到底），按力量动作计次',
+           '深蹲底膝 72°（大腿约水平）、脚尖外开 18°、双脚与胯同宽略宽（踝距 26 cm）：踝距 21 cm、外开 8°、膝 62° 时肚子压大腿（大腿 50% 以外 60 mm 封顶），放宽后 50% 以外 ≤16 mm；大腿根（30% 以外）胯部屈曲的蒙皮挤压封顶 60 mm 只记录，与已收 h-lunge-to-half-split-flow 同档',
+           'allowContact 按派单只登真实接触：footL|floor、footR|floor'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:
