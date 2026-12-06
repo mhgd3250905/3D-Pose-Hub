@@ -17,6 +17,7 @@ CANDIDATE_FAMILIES = (
     'full-body-gaps-r2-batch4', 'flare-drills-r1', 'flare-drills-r2',
     'extra-neck-roller-r1', 'extra-straddle-r1', 'extra-bboy-r1', 'full-body-gaps-r3',
     'full-body-gaps-r3-anti',
+    'fitness-r14-wallsplit',
 )
 CAUTION_WORDS = {'knee': ['膝'], 'lumbar': ['腰', '下背'], 'shoulder': ['肩'], 'wrist': ['手腕', '腕'], 'neck': ['脖子', '颈'], 'ankle': ['脚踝', '踝'], 'hip': ['髋']}
 ORDER = {'none': 0, 'low': 1, 'moderate': 2}
