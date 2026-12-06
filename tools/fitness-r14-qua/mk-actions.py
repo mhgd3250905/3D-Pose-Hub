@@ -283,8 +283,17 @@ A = [
   labels=['start: right fist in front of the left hip, band under the left foot', 'pulling across the chest', 'top: arm up and out about 45 deg, elbow straight', 'lowering along the same line'],
   cam='-0.4,0.15,1', views='cam:-0.4,0.15,1;front:0,0.1,1;side:-1,0.12,0.02;top:0.05,1,0.3;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.2', related='h-band-overhead-pull-apart',
   deps=['drill-anim/specs/_fr14q.mjs'], b13=True),
+ dict(id='h-revolved-half-moon', nameZh='扭转半月式（扶砖）', nameEn='Revolved Half Moon (Block)',
+  item='扭转半月式（扶砖；瑜伽砖 + 瑜伽垫，单侧计时；r14 第十三批）',
+  plans='单腿站（右），支撑腿伸直（膝 ≥172°）、脚踩平朝前；上身前折到约水平，后腿（左）向后抬到胯高伸直（不求更高）、胯基本朝下、脚尖朝下；另一侧手（左）手臂伸直扶在支撑脚前方外侧竖放的瑜伽砖上（10 × 15 × 23 cm），胸口转向支撑腿一侧（朝右），上方手（右）直臂指天；8 s 单一静止姿势循环，首尾帧相同（同 h-revolved-side-angle / h-revolved-triangle 静止保持做法）；演示右腿支撑，另一侧为镜像；闭式：右髋在右踝正上方（腿长 膝 177°），骨盆绕世界 X 前折 HINGE（由扶砖手直臂够到砖顶解出）再绕躯干轴 −8°、胸再转 −80°，扶砖手从左肩向支撑脚一侧外偏 21°（h-revolved-triangle 先例）、向后 8°，左踝 = 左髋 + 腿长水平向后（与髋同高）',
+  camera={'dir': [-0.9, 0.2, 0.45], 'fit': ['head', 'leftPalm', 'rightPalm', 'leftToe', 'rightToe', 'pelvis', 'leftAnkle', 'rightKnee'], 'pad': 0.12, 'k': 1.0, 'at': 2.0},
+  pen='handL:shinR,handL:footR,forearmL:shinR,forearmL:thighR,upperArmL:thighR,upperArmL:torso,upperArmL@0.3:torso,torso:thighR,thighR@0.3:torso,thighR@0.5:torso,handR:head,forearmR:head,thighL:thighR,thighL@0.3:thighR,shinL:thighR', T=8, frames=[0, 60, 120, 239], mat=True, cs=1.1, gap='handL:footR,upperArmL:thighR',
+  labels=['hold: standing on the right leg, left leg at hip height, left hand on the block', 'still holding', 'still holding', 'last frame = first frame'],
+  cam='-0.9,0.2,0.45', views='cam:-0.9,0.2,0.45;front:0.02,0.15,1;side:-1,0.12,0.02;top:0.05,1,0.3;hand:-1,0.3,0.6:0,1,0:leftHand,0.3', related='h-revolved-side-angle',
+  pins=[{'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[0, 8]], 'label': 'foot-R'}, {'bone': 'leftHand', 'hub': 'leftPalm', 'when': [[0, 8]], 'label': 'hand-L-block'}],
+  handsMode='support', deps=['drill-anim/specs/_fr14q.mjs', 'drill-anim/specs/_fb4a-body.mjs'], b13=True),
 ]
-B13 = '健身动作库 r14 第十三批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 14:51 派单）：弹力带单臂斜上拉；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
+B13 = '健身动作库 r14 第十三批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 14:51 / 15:01 派单）：弹力带单臂斜上拉（第一路）、扭转半月式（扶砖）（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B12 = '健身动作库 r14 第十二批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 14:05 派单）：扭转侧角式（扶砖）、四足直腿画彩虹；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B11 = '健身动作库 r14 第十一批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 12:26 派单）：仰卧弹力带蹬腿、普拉提双腿伸展、翻转犬式；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B10 = '健身动作库 r14 第十批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 11:21 派单）：宽距前屈扭转（扶砖）、扭转椅子式；沙箱预览（拼图 + 低清 mp4），成片交渲染机'

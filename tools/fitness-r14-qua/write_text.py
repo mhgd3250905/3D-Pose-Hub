@@ -923,6 +923,41 @@ T['h-band-d2-raise'] = dict(
            '与 deltoids-A / deltoids-B / deltoids-C（直臂侧平板沉髋 / 哑铃半程土耳其起立 / 地雷杆半跪单臂推举）均非同一动作；与 h-standing-y-raise（站姿双臂 Y 字上举，徒手）区分：本条单手、对抗弹力带、从身前斜线起拉',
            '演示起始胸口转向踩带脚一侧约 30°、起始肘约 166°（接近伸直，让大臂不压进胸口），随上拉转正、肘伸到 ≥172°；起始位大臂贴胸为蒙皮挤压（只记录）'])
 
+T['h-revolved-half-moon'] = dict(
+    name=zhen('扭转半月式（扶砖）', 'Revolved Half Moon (Block)'),
+    purpose=zhen('单腿站稳，上身前折、后腿抬到胯高，另一侧手扶砖，胸口转向支撑腿，练单腿站的平衡和臀腿力量，同时活动上背的转动', 'Balance on one leg with your chest folded forward and the back leg at hip height, the other hand on a block, and turn your chest toward the standing leg. It trains one-leg balance, glute and leg strength, and upper-back rotation.'),
+    cues=[c(1, '单腿站稳，另一侧手扶砖，胸口转向支撑腿', 'Balance on one leg, other hand on the block, chest turns to the standing leg', True),
+          c(2, '砖竖放在支撑脚前方稍外侧。支撑腿伸直站稳，上身往前折，后腿向后抬起，伸直抬到和胯一样高，脚尖朝下。', 'Stand a block on its tall side just in front of and outside the standing foot. Keep the standing leg straight, fold your chest forward, and lift the back leg straight behind you to hip height, toes pointing down.'),
+          c(3, '另一侧手伸直扶在砖上，胸口慢慢转向支撑腿一侧，上方手臂伸直指向天花板，胯保持朝下。同一侧做完再换另一侧。', 'Rest the other hand on the block with a straight arm, slowly turn your chest toward the standing leg, and reach the top arm to the ceiling while your hips keep facing the floor. Finish one side before switching to the other.')],
+    errors=[zhen('后腿那一侧的胯往上翻，整个身体跟着打开', 'Letting the lifted-leg hip roll up so your whole body opens to the side.'),
+            zhen('支撑腿弯下去，或者后腿垂到胯以下', 'Bending the standing leg, or letting the back leg drop below hip height.')],
+    cautions=[zhen('站不稳就先让后脚尖点地，或者在墙边练', 'If you wobble, tap the back toes down first or practise next to a wall.'),
+              zhen('转不过去就少转一点，下方手轻扶砖，不用力压', 'If the turn feels tight, turn less and keep the lower hand light on the block instead of pushing into it.')],
+    tags={'category': 'balance', 'activeMuscles': ['glutes', 'hamstrings'], 'synergistMuscles': ['obliques', 'quadriceps', 'upper-back'], 'equipment': ['block', 'mat'], 'position': 'standing', 'difficulty': 3},
+    unilateral=True, startingSide='right',
+    dose={'mode': 'time', 'sets': 2, 'seconds': 20, 'restSeconds': 20},
+    phases={'start': zhen('单腿站，上身前折', 'One-leg fold'), 'peak': zhen('转身扶砖', 'Turn, hand on the block'), 'end': zhen('稳住保持', 'Hold steady')},
+    training={'kind': 'hold', 'leadSeconds': 1, 'perSide': 'each-side-separately', 'source': 'timer'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'hold',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'set': [{'at': 0, 'key': 'p.go'},
+                   {'at': 3, 'role': 'posture', 'zh': '支撑腿伸直，后腿抬到胯高', 'en': 'Standing leg straight, back leg at hip height', 'from': ['cue2', 'commonErrors[1]']},
+                   {'at': 8, 'role': 'halfway', 'zh': '胯朝下，胸口转向支撑腿', 'en': 'Hips face the floor, chest turns to the standing leg', 'from': ['cue3', 'commonErrors[0]']},
+                   {'at': 13, 'role': 'safety', 'zh': '站不稳，后脚尖可以点地', 'en': 'Wobbly? Tap the back toes down', 'from': ['cautions[0]']},
+                   {'at': 17, 'key': 'n.3'}, {'at': 18, 'key': 'n.2'}, {'at': 19, 'key': 'n.1'}],
+           'afterSet': {'moreSetsSameSide': ['p.rest', 'sec.20'], 'sideDone': ['p.release', 'p.switch_left'], 'allDone': ['p.release', 'p.nice']},
+           'sides': {'order': ['right', 'left'], 'perSide': 'each-side-separately', 'note': '一侧全部组做完再换边；站着原地换腿，不写 sideSwitchSeconds'}},
+    changes=['fitness-r14 第十三批（qua 第二路 qua/fitness-r14-l2，2026-12-06）新动作，mhgd 15:01 派单（开工前中英多关键词查重无冲突）：单腿站、支撑腿伸直，上身前折、后腿抬到胯高伸直，另一侧手扶在支撑脚前方竖放的砖上，胸口转向支撑腿一侧，上方手臂直臂指天，静止保持',
+             '计时保持，每侧 2 组 × 20 秒，休 20 秒；doseRange 秒数 [10, 40]；站着原地换腿，不写 sideSwitchSeconds；难度 3；口播用「同一侧 / 另一侧」',
+             '演示右腿支撑、左手扶砖（startingSide right），文字不写死左右；8 s 单一静止姿势循环（同 h-revolved-side-angle / h-revolved-triangle 静止保持做法）；支撑膝与后膝 177°、后腿与髋同高、胯基本朝下；扶砖手从肩向支撑脚一侧外偏 21°（h-revolved-triangle 先例）；瑜伽砖竖放（23 cm 高）；器械用 vocabulary 正式 id block、mat'],
+    flags=['与 h-half-moon-pose（半月式：胯和胸口侧向打开、同一侧手扶砖，不扭转；在 hark/fitness-r14，本分支库内没有）区分：本条胯朝下、胸口转向支撑腿，另一侧手扶砖',
+           '与 h-revolved-triangle（扭转三角式扶砖：双脚着地、两腿伸直；在 hark/fitness-r14，本分支库内没有）区分：本条单腿站、后腿抬到胯高',
+           '与 h-warrior-three（战士三式：单腿站、双手向前伸、不扭转；在 antigravity/fitness-r14-anti，本分支库内没有）区分：本条一只手扶砖、上方手臂指天、胸口转向支撑腿',
+           '与 h-standing-split（站立劈叉：后腿尽量高举、双手扶砖、胯朝下不转；在 hark/fitness-r14，本分支库内没有）区分：本条后腿只到胯高、一只手扶砖并转身',
+           '与 h-revolved-side-angle（扭转侧角式扶砖：前后分腿、前膝约 90°、后脚尖着地；本分支库内）区分：本条单腿站、支撑腿伸直；本分支库内相近的还有 h-revolved-chair',
+           '演示为静止保持（无进入/退出过程），同 h-revolved-side-angle / h-revolved-triangle 先例；扶砖手–砖为与道具接触',
+           '演示用砖竖放（23 cm）放在支撑脚前方稍外侧，扶砖手向支撑脚一侧外偏 21°（h-revolved-triangle 先例）；后腿只到胯高，不求更高'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:

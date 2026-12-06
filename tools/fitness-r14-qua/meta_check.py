@@ -19,6 +19,7 @@ import text as T  # noqa: E402
 SCENES = {'home', 'office', 'gym', 'outdoor', 'hotel'}   # catalog/ai-tags/vocabulary.json dimensions.scenes
 # cover = representative peak frame (seconds into the loop); judged per action from the spec timeline, see README
 COVER_AT = {'h-band-d2-raise': (1.7, 'spec stillAt：第 1 次顶端停留中点（1.5–1.9 s），右臂伸直拉到右肩外上方约 45°、弹力带从左脚下斜拉过身前，最能说明「斜上拉」；起始胯前握带见 keyFrames 0.2'),
+            'h-revolved-half-moon': (2.0, 'spec stillAt：8 s 静止保持（每帧同一姿势），右腿支撑伸直、上身前折、左腿抬到胯高伸直、胸口转向右、左手伸直扶在支撑脚前方竖放的砖上、右臂指天'),
             'h-quadruped-rainbow': (1.05, 'spec stillAt：第 1 次画出段弧顶（1.05 s），右腿伸直在髋高、已向外画到一半，最能说明「画彩虹」；身后正中点地见 keyFrames 0.1，外侧点地见 2.0'),
             'h-revolved-side-angle': (2.0, 'spec stillAt：8 s 静止保持（每帧同一姿势），右腿在前屈膝、左腿伸直后脚跟抬起、躯干转向右、左手伸直扶在右脚外侧的砖上、右臂指天'),
             'h-wild-thing': (4.5, 'spec stillAt：翻转停留中点（3.0–6.0 s），左手撑地直臂、右脚落在左脚后外侧、胸口朝上髋上推、右臂经头顶前伸的单手撑弓形，最能说明「翻转犬式」；下犬 / 三腿下犬见 keyFrames 0.2 / 1.5'),

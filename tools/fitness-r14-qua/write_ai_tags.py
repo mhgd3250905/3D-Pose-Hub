@@ -486,6 +486,23 @@ T['h-band-d2-raise'] = dict(
     confidence='high',
     diffReason='站姿、轻弹力带、单臂沿一条斜线上举，动作学一遍就会，定 1')
 
+T['h-revolved-half-moon'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='mat', floorRequired=True, impact='none', sweat='light',
+    requiredEquipment=['block', 'mat'], optionalEquipment=[], substitutes=[{'for': 'block', 'use': ['book'], 'loadNote': 'similar'}],
+    trainingType=['balance', 'stability-control', 'mobility'], movementPattern=['hinge', 'rotation'],
+    contraction=['isometric'], plane=['sagittal', 'transverse'], bodyRegion=['lower', 'core'],
+    primaryMuscles=['glute-max', 'hamstrings'], secondaryMuscles=['obliques', 'quadriceps', 'erectors'], stabilizers=['abs', 'calves', 'hip-abductors'],
+    stretchedMuscles=['hamstrings', 'obliques'],
+    joints=[{'joint': 'hip', 'actions': ['flexion', 'extension', 'isometric-hold']}, {'joint': 'knee', 'actions': ['isometric-hold']},
+            {'joint': 'thoracic-spine', 'actions': ['rotation']}, {'joint': 'ankle', 'actions': ['isometric-hold']}],
+    intensity='moderate', prerequisites=[], laterality='unilateral', jointStress=js(knee='low', lumbar='low'),
+    populationNotes=[], sessionRole=['main', 'cooldown'], goals=['strength', 'mobility'],
+    alternatives=['h-revolved-side-angle'], regressions=['h-revolved-side-angle'], progressions=[],
+    aiSummary={'zh': '单腿站、上身前折、后腿抬到胯高，另一侧手扶前方竖放的砖，胸口转向支撑腿、上方手臂指天，每侧保持 20 秒。',
+               'en': 'Balance on one leg with your chest folded forward and the back leg at hip height, the other hand on a tall block in front of the standing foot; turn your chest to the standing leg with the top arm up and hold 20 s each side.'},
+    confidence='high',
+    diffReason='单腿站平衡加转体，比两脚着地的扭转侧角式更难稳住，有瑜伽砖垫高，定 3')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)
