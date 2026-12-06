@@ -1,0 +1,90 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-prone-cross-ankle-isometric-leg-curl",
+  "nameZh": "俯卧交脚腿弯举",
+  "spec": "drill-anim/specs/h-prone-cross-ankle-isometric-leg-curl.js",
+  "specSha256Lf": "f4fe48cf726edc7e0c387e22699bff4ea50409ede6d6c2ca28727891917120f1",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "tools/neck-relief-r1/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b",
+    "drill-anim/lib/foot-orient.mjs": "eb7b0452b75ef7701a2baf359908272bd3139a04ef56eacfffc4084b732ce431"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.68,
+      0.41,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.16,
+    "fitTimeline": true,
+    "at": 4,
+    "k": 1,
+    "drift": 0,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.0,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "Lie face down with the hips and thighs on the mat. Bend both knees. Rest the left foot against the back of the right lower shin and hold for five seconds while the right heel tries to draw toward the hips.",
+    "renderer": "tools/neck-relief-r1/v5/render-masters-v5r2.mjs"
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-prone-cross-ankle-isometric-leg-curl.js",
+    "relatedSpecs": [
+      "drill-anim/specs/t-prone-t-w.js",
+      "drill-anim/specs/t-prone-straight-leg-raise.js"
+    ],
+    "referenceCommits": [
+      "19d8a1ad",
+      "5455d6fc",
+      "9ac0a57a"
+    ]
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

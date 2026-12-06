@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 399 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 59 个设计候选。
+本表按稳定 ID 收录 400 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 60 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（226）
+## 力量（227）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -107,6 +107,7 @@
 | [底部停顿俯卧撑](actions/h-pause-pushup.json)<br>Paused Push-Up | [双语说明](../production/v3-text/h-pause-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 胸口在垫面上方停住，再从静止位置推起，练最低点的发力。 |
 | [派克俯卧撑](actions/h-pike-pushup.json)<br>Pike Push-Up | [双语说明](../production/v3-text/h-pike-pushup.json) | r2-v44 已收录 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 零器械练肩推的倒 V 俯卧撑，为倒立做准备，需已能做标准俯卧撑。 |
 | [派克位直臂耸肩](actions/h-pike-scapular-elevation.json)<br>Pike Straight-Arm Shrug | [双语说明](../production/v3-text/h-pike-scapular-elevation.json) | r2-v44 已收录 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 倒 V 支撑下直臂耸肩，练倒立所需的肩胛上推控制，派克俯卧撑的前置。 |
+| [俯卧交脚腿弯举](actions/h-prone-cross-ankle-isometric-leg-curl.json)<br>Prone Self-Resisted Leg Curl | [双语说明](../production/v3-text/h-prone-cross-ankle-isometric-leg-curl.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店 | 俯卧弯膝，另一只脚在小腿末端提供阻力，胯和大腿贴地。 |
 | [俯卧屈肘下拉](actions/h-prone-lat-pulldown.json)<br>Prone Bent-Elbow Pulldown | [双语说明](../production/v3-text/h-prone-lat-pulldown.json) | r2-v44 已收录 | 上肢 | 徒手 | 居家、酒店 | 趴着保持胸口贴近地面，双手略悬空，屈肘把手肘拉向肋骨旁。 |
 | [俯卧 Y 字背伸停顿](actions/h-prone-y-back-extension-hold.json)<br>Prone Y Back Extension Hold | [双语说明](../production/v3-text/h-prone-y-back-extension-hold.json) | r2-v44 已收录 | 核心、上肢 | 徒手 | 居家 | 趴着同时抬胸和伸成 Y 字的双臂，练背部和肩胛。 |
 | [反向卷腹](actions/h-reverse-crunch.json)<br>Reverse Crunch | [双语说明](../production/v3-text/h-reverse-crunch.json) | r2-v44 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 仰躺卷起骨盆练下腹，卷腹做顺后的下一步。 |

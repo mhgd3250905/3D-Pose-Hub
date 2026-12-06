@@ -1,0 +1,173 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-prone-cross-ankle-isometric-leg-curl",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-prone-cross-ankle-isometric-leg-curl.js",
+    "https://www.acefitness.org/resources/everyone/exercise-library/131/prone-lying-hamstrings-curl/"
+  ],
+  "name": {
+    "zh": "俯卧交脚腿弯举",
+    "en": "Prone Self-Resisted Leg Curl"
+  },
+  "purpose": {
+    "zh": "两脚互抵，用大腿后面发力。",
+    "en": "Use the opposite foot for resistance as you work the back of your thigh."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "脚跟往屁股收，另一只脚轻轻抵住。",
+        "en": "Draw one heel toward your butt while the other foot gently blocks it."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "趴好，胯和两条大腿贴地，两膝微微分开。先弯右膝，让左脚抵在右小腿靠脚踝的后侧。",
+        "en": "Lie face down with your hips and thighs on the floor and knees slightly apart. Bend the right knee and rest your left foot behind the right lower shin, close to the ankle."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "右脚跟往屁股方向收，左脚轻轻顶回去。保持右膝弯着，照常呼吸。",
+        "en": "Try to draw the right heel toward your butt. Let the left foot resist so the right knee stays bent at the same angle. Breathe normally."
+      }
+    },
+    {
+      "id": "cue4",
+      "primary": false,
+      "text": {
+        "zh": "松开左脚的力，两只脚分开。同一侧做完再换另一侧。",
+        "en": "Ease the pressure from your left foot and separate your feet. Finish your sets on one side before switching."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "用力时胯抬起来，腰也跟着往下塌。",
+      "en": "Lifting your hips and letting the lower back sag as you push."
+    },
+    {
+      "zh": "抵脚时扭脚尖，或把膝盖往外掰。",
+      "en": "Twisting the toes or forcing the knee outward as you press."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "膝盖或脚踝觉得不舒服时，减小脚上的力。还是不舒服就松开。",
+      "en": "Press more lightly if your knee or ankle feels uncomfortable. Release if it still bothers you."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "hamstrings"
+    ],
+    "synergistMuscles": [
+      "glutes",
+      "core"
+    ],
+    "equipment": [],
+    "position": "prone",
+    "difficulty": 2
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "phases": {
+    "start": {
+      "zh": "另一只脚轻抵",
+      "en": "Set the other foot"
+    },
+    "peak": {
+      "zh": "两脚互抵",
+      "en": "Press the feet together"
+    },
+    "end": {
+      "zh": "放松分开",
+      "en": "Release and separate"
+    }
+  },
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 2,
+    "reps": 5,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.5
+      },
+      {
+        "id": "hold",
+        "seconds": 5
+      },
+      {
+        "id": "back",
+        "seconds": 1.5
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 8,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "胯和两条大腿都贴着地",
+        "en": "Your hips and thighs stay down",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 4,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "sideDone": [
+        "p.switch_left"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    },
+    "sides": {
+      "order": [
+        "right",
+        "left"
+      ],
+      "perSide": "each-side-separately"
+    }
+  }
+}
