@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（29 项通过，1 项 3 轮未过已跳过）
+## 动作清单（30 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -35,6 +35,7 @@
 | 27 | `h-sumo-squat-overhead-reach` | 宽距深蹲起身举臂（Sumo Squat to Overhead Reach） | 8.0 s（240 帧，2 下）/ `coverFrame: 87` | **通过**（首轮一次定版，`bilateral`） | [spec](../../../drill-anim/specs/h-sumo-squat-overhead-reach.js) · [recipe](recipes/h-sumo-squat-overhead-reach.json) · [text](../v3-text/h-sumo-squat-overhead-reach.json) · [ai-tags](../../ai-tags/actions/h-sumo-squat-overhead-reach.json) · [sheet](previews/h-sumo-squat-overhead-reach-sheet.png) |
 | 28 | `h-curtsy-lunge` | 交叉后撤弓步（Curtsy Lunge） | 8.0 s（240 帧，左右各 1 下）/ `coverFrame: 63` | **通过**（2 轮定版，`alternating`） | [spec](../../../drill-anim/specs/h-curtsy-lunge.js) · [recipe](recipes/h-curtsy-lunge.json) · [text](../v3-text/h-curtsy-lunge.json) · [ai-tags](../../ai-tags/actions/h-curtsy-lunge.json) · [sheet](previews/h-curtsy-lunge-sheet.png) |
 | 29 | `h-inchworm-walkout` | 毛毛虫手走（Inchworm Walkout） | 8.0 s（240 帧，1 趟往返）/ `coverFrame: 84` | **通过**（3 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-inchworm-walkout.js) · [recipe](recipes/h-inchworm-walkout.json) · [text](../v3-text/h-inchworm-walkout.json) · [ai-tags](../../ai-tags/actions/h-inchworm-walkout.json) · [sheet](previews/h-inchworm-walkout-sheet.png) |
+| 30 | `h-side-lying-triceps-press` | 侧卧单臂三头撑起（Side-Lying Single-Arm Triceps Press） | 8.0 s（240 帧，2 下）/ `coverFrame: 63` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-side-lying-triceps-press.js) · [recipe](recipes/h-side-lying-triceps-press.json) · [text](../v3-text/h-side-lying-triceps-press.json) · [ai-tags](../../ai-tags/actions/h-side-lying-triceps-press.json) · [sheet](previews/h-side-lying-triceps-press-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -865,3 +866,35 @@
 | `primaryCue` | 4.44 s / -16.0 | 3.92 s / -16.2 | — | pass / pass |
 | `r.2`（`afterRep: 2`） | 2.44 s / -16.2 | 1.97 s / -16.1 | <= 7.0 s | pass / pass |
 | `r.5`（`afterRep: 5`） | 2.74 s / -16.0 | 1.86 s / -16.1 | <= 7.0 s | pass / pass |
+
+---
+
+## `h-side-lying-triceps-press`（侧卧单臂三头撑起 · 第三十批 1/1，Round 3 定版，`unilateral`）
+
+- **查重记录与相近三头/侧卧动作区分**：开工前已按 ID 与动作内容全面复查 `origin/main`、全部远端 `r14` 分支、全库索引及 Codex 在做的 `h-prone-cross-ankle-isometric-leg-curl`，确认 0 撞车；已于本节及 [h-side-lying-triceps-press.json](../v3-text/h-side-lying-triceps-press.json) `review.r3.flags` 明确区分：
+  - `h-wall-triceps-extension`（扶墙徒手臂屈伸）：站姿面墙双臂屈伸；
+  - `h-chair-dip`（椅子反撑）：双臂后撑椅面屈伸；
+  - `triceps-A`（窄距俯卧撑）：俯卧双臂同步推地；
+  - 本动作 `h-side-lying-triceps-press`（侧卧单臂三头撑起）：左侧卧垫上、双膝微弯 132° 叠放稳住身体、下臂低抱腰肋，仅靠上方右手掌平按胸前伸肘（`89.0° -> 168.8°`）将上身推起至约 `40.5°` 侧倾，纯徒手单侧孤立练肱三头肌。
+- **3 轮迭代记录**：
+  - Round 1：零告警初版，因右肘 pole 偏身后致 `forearmR|torso = -86.7 mm`、上下双臂在胸前区交叉且上身撑起偏保守（约 20°）。
+  - Round 2：将右掌移至胸前偏头侧（`[0.30, 0.029, 0.25]`）、右肘 pole 指向前上方，左下臂移低环抱右腰肋并加大撑起侧倾至 `40.5°`（左肩离垫 +15 cm），`forearmR|torso` 与双臂交叉彻底消除、`floorWorst = +0.7 mm`，仅剩 `forearmL|torso = -38.9 mm` 微蹭前肋与垫面脚端微露。
+  - Round 3 定版：外调左臂前向净空并将 `PL_CHEST` 偏身体右侧防塌地、叠放踝距微增至 `97 mm`、瑜伽垫居中至 `x = -0.08 m`，实现全身体部位零穿地（`floorWorst = handR +0.7 mm`、`upperArmL/forearmL = +30.4/+28.1 mm`）、非接触对全正净空（仅 `forearmL|torso = -1.8 mm` 轻贴环抱），四视角 16 格终审 **CLEAN PASS**。
+- **V5 数值结果（`stride 3` 80 帧全周期复验，完整明细见 [h-side-lying-triceps-press.metrics.json](previews/h-side-lying-triceps-press.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.00 mm`、预览 MP4（80 帧）`firstLastDiff = 0.0000`
+  - **关键姿态与角度**：右推地肘 `89.0–168.8°`、左抱腰肘 `157.7°`、叠放双膝 `129.2–135.9°`
+  - **钉地与净空**：右掌与双踝 3 处全周期（80 帧）钉点漂移全 **`0.0 mm`**（`hubPins` 全 `0.0 mm`）；`floorWorst = handR +0.7 mm`（`footL +5.5 mm`、`thighL +10.2 mm`、`upperArmL +30.4 mm`、`forearmL +28.1 mm`）；`selfClipWorst = -1.8 mm`（`forearmL|torso` 合法抱肋轻贴，其余全部正净空）。
+- **预览验证**：
+  - 4×4 拼图：[h-side-lying-triceps-press-sheet.png](previews/h-side-lying-triceps-press-sheet.png)（`cam / side / front / top` × `f000 / f033 / f063 / f093`，Round 3 视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-side-lying-triceps-press-preview.mp4`，按 `.gitignore` 不入 Git）：80 帧 @ 10 fps = 8.0 s（360×360，56 KB，2 次闭环），首尾帧平均像素差 **`0.0000`**。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-side-lying-triceps-press.json](../v3-text/h-side-lying-triceps-press.json)）：STYLE r3 + §8 + §9，`unilateral`（`startingSide: right`），`mat`，`rep_hold` `3 组 × 10 次，休 30 s`（`doseRange: 2–4 × 6–15 次 / 20–45 s`，`repSeconds: 4.0 s`：`go 1.4 / hold 0.6 / back 2.0`），仅写 `tags.difficulty: 2`，`coverFrame: 63`、`review.r3.flags`；全文件零禁词，`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-side-lying-triceps-press.json](../../ai-tags/actions/h-side-lying-triceps-press.json)）：`scenes: ["home", "gym", "hotel"]`、`requiredEquipment: ["mat"]`、`bodyRegion: ["upper"]`、`primaryMuscles: ["triceps"]`、`laterality: "unilateral"`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `529/529 OK`（0 警告），`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-side-lying-triceps-press/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.88 s / -16.0 | 2.18 s / -16.2 | — | pass / pass |
+| `primaryCue` | 4.30 s / -16.2 | 3.04 s / -16.1 | — | pass / pass |
+| `r.1`（`afterRep: 3`） | 2.67 s / -16.2 | 2.18 s / -16.2 | <= 3.0 s | pass / pass |
+| `r.2`（`afterRep: 6`） | 2.76 s / -16.0 | 2.21 s / -16.2 | <= 3.0 s | pass / pass |
