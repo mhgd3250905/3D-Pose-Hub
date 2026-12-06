@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（19 项通过，1 项 3 轮未过已跳过）
+## 动作清单（20 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -25,6 +25,7 @@
 | 17 | `h-flexed-arm-hang-knee-raise` | 单杠屈臂悬垂抬膝（Flexed-Arm Hang Knee Raise） | 8.0 s（240 帧，2 下）/ `coverFrame: 54` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-flexed-arm-hang-knee-raise.js) · [recipe](recipes/h-flexed-arm-hang-knee-raise.json) · [text](../v3-text/h-flexed-arm-hang-knee-raise.json) · [ai-tags](../../ai-tags/actions/h-flexed-arm-hang-knee-raise.json) · [sheet](previews/h-flexed-arm-hang-knee-raise-sheet.png) |
 | 18 | `h-rock-to-stand` | 滚背起立（Rock to Stand） | 6.0 s（180 帧，1 下）/ `coverFrame: 90` | **通过**（3 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-rock-to-stand.js) · [recipe](recipes/h-rock-to-stand.json) · [text](../v3-text/h-rock-to-stand.json) · [ai-tags](../../ai-tags/actions/h-rock-to-stand.json) · [sheet](previews/h-rock-to-stand-sheet.png) |
 | 19 | `h-table-inverted-curl` | 桌沿反握徒手弯举（Table Inverted Bodyweight Curl） | 8.0 s（240 帧，2 下）/ `coverFrame: 54` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-table-inverted-curl.js) · [recipe](recipes/h-table-inverted-curl.json) · [text](../v3-text/h-table-inverted-curl.json) · [ai-tags](../../ai-tags/actions/h-table-inverted-curl.json) · [sheet](previews/h-table-inverted-curl-sheet.png) |
+| 20 | `h-towel-isometric-deadlift` | 踩毛巾静力硬拉（Foot-Anchored Towel Deadlift Hold） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-towel-isometric-deadlift.js) · [recipe](recipes/h-towel-isometric-deadlift.json) · [text](../v3-text/h-towel-isometric-deadlift.json) · [ai-tags](../../ai-tags/actions/h-towel-isometric-deadlift.json) · [sheet](previews/h-towel-isometric-deadlift-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -558,3 +559,33 @@
 | `primaryCue` | 3.97 s / -16.2 | 4.76 s / -16.1 | — | pass / pass |
 | `r.2`（`afterRep: 2`） | 2.48 s / -16.0 | 2.39 s / -16.1 | <= 3.0 s | pass / pass |
 | `r.5`（`afterRep: 5`） | 2.07 s / -16.1 | 1.95 s / -16.0 | <= 3.0 s | pass / pass |
+
+---
+
+## `h-towel-isometric-deadlift`（踩毛巾静力硬拉 · 第二十批 1/1，Round 2 定版，`bilateral`）
+
+- **查重记录与近似动作区分**：开工前已全库多关键词复查 `*towel*`、`*deadlift*`、`*isometric*` 及中文关键词（踩毛巾/等长硬拉/毛巾硬拉），确认 0 撞车；已于 [h-towel-isometric-deadlift.json](../v3-text/h-towel-isometric-deadlift.json) `review.r3.flags` 明确区分 `h-towel-isometric-curl`（站直屈肘静力弯举，练大臂前侧）与 `h-db-rdl`（手持哑铃动态罗马尼亚硬拉）。
+- **动作设计与真实接触说明**：
+  - 双脚与胯同宽（`FX = 0.120 m`）全掌踩实长毛巾中段（双脚 61 帧钉地漂移 `0.0 / 0.0 mm`），屈膝约 `106°`、屈胯平背约 `65°`、颈中立（`v5r2.head = [-18, 0, 0]`），双臂全程伸直（`elbow = 174.6–175.0° >= 172°`），掌心朝后正握闭拳（`v5r2.hands` 19-DOF 紧握拳）于小腿中段高度（`handL/R = 261.2 mm`）外前方拉住毛巾两端。
+  - **可见变化（6.0 s / 180 帧闭环）**：首段 `1.0 s`（`0.15..1.15 s`）分段直线毛巾由前弓松弧（`f0: 45.5 / 41.7 mm` → `f18: 29.8 / 30.0 mm`）平滑拉直成绷紧直线（`f90: 0.6 / 0.9 mm`）；用力段脚蹬地顶胯、轻微抬胸 **`+16.2 mm`（`f0→f90`）/ `+11.7 mm`（`f36→f90`）**（均严格 `<= 20 mm`）；随后松劲还原至精确 `f0`（`loopMm = 0.000 mm`）。
+  - 毛巾采用原版 `props.js` `band` 分段直线道具（`r = 0.018 m`、`#d0b789`，未改任何检查工具或 `props.js`），锚点位于鞋外侧 `±0.208 m` 避开鞋面，全程不穿膝/小腿（毛巾距膝盖最小净空 **`+117.3 mm`**）；`qa.allowContact` 仅登记 `['footL|floor', 'footR|floor']`（手握毛巾不登）。
+- **2 轮迭代记录**：
+  - Round 1：平背屈膝硬拉姿态、`elbow = 174.6–175.1°`、`pins = 0.0 mm` 与零膝穿模一次过线；但视觉复核指出双手未闭拳（开掌）、占位中点在 `f0`/`f90` 有折角缝隙、底部锚点 `±0.185 m` 略蹭鞋面外侧，且 `f0→f90` 抬胸 `20.3 mm` 略超 `20 mm`。
+  - Round 2 定版：切用 `v5r2.hands` 紧握闭拳 + `v5r2.head`，锚点外移至 `±0.208 m` 避开鞋面，按 `f90` 精确共线偏移与 5 mm 节点重叠消除折角与缝隙，抬胸收紧至 `+16.2 mm / +11.7 mm`（`<= 20 mm`），四视角视觉复核 **CLEAN PASS**。
+- **V5 数值结果（`stride 3` 61 帧全周期复验，完整明细见 [h-towel-isometric-deadlift.metrics.json](previews/h-towel-isometric-deadlift.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.18 mm`、`loopMm = 0.000 mm`
+  - **关键姿态达标**：伸直臂肘角 **`174.6–175.0°`**（`L=R`，全程 `>= 172°` PASS），屈膝 `106.3–106.9°`（`L=R`）；抬胸幅度 `f0→f90 = +16.2 mm`、`f36→f90 = +11.7 mm`（`<= 20 mm` PASS）；毛巾松弧→直线偏移 `f0 45.5/41.7 mm → f18 29.8/30.0 mm → f90 0.6/0.9 mm`，毛巾距膝最小净空 `+117.3 mm`；双脚钉地漂移 `0.0 / 0.0 mm`、`footL/R = 0.0 / 0.0 mm`、`armMinRadius = 0.858`、`selfClipWorst = +15.0 mm`（`forearmL|thighL`，零穿模）。
+- **预览验证**：
+  - 4×4 拼图：[h-towel-isometric-deadlift-sheet.png](previews/h-towel-isometric-deadlift-sheet.png)（`cam / side / front / top` × `f0 / f18 / f90 / f179`，Round 2 视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-towel-isometric-deadlift-preview.mp4`，按 `.gitignore` 不入 Git）：60 帧 @ 10 fps = 6.0 s（360×360，40 KB，闭环），首尾帧平均像素差 `0.0000`。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-towel-isometric-deadlift.json](../v3-text/h-towel-isometric-deadlift.json)）：STYLE r3 + §8 + §9（名称按 §9 去术语用「踩毛巾静力硬拉 / Foot-Anchored Towel Deadlift Hold」），`bilateral`，`rep_hold` `3 组 × 5 次（每次 6–8 s），休 60 s`（`doseRange: 2–4 × 3–6 次 / 45–90 s`，`repSeconds: 8.0 s`：`go 1.0 / hold 6.0 / back 1.0`），仅写 `tags.difficulty: 2`，器械正式 id `towel`，`coverFrame: 90`、`review.r3.flags`；零医疗禁词与「髋部」，`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-towel-isometric-deadlift.json](../../ai-tags/actions/h-towel-isometric-deadlift.json)）：`scenes: ["home", "gym", "hotel", "outdoor"]`、`requiredEquipment: ["towel"]`、`laterality: "bilateral"`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `519/519 OK`（0 警告），`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-towel-isometric-deadlift/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.63 s / -16.2 | 1.65 s / -16.2 | — | pass / pass |
+| `primaryCue` | 4.34 s / -16.0 | 4.09 s / -16.7 | — | pass / pass |
+| `r.1`（`afterRep: 1`） | 2.53 s / -16.0 | 2.28 s / -16.1 | <= 7.0 s | pass / pass |
+| `r.3`（`afterRep: 3`） | 2.74 s / -16.1 | 1.88 s / -16.0 | <= 7.0 s | pass / pass |
