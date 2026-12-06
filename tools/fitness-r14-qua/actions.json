@@ -3290,6 +3290,100 @@
       "related": "h-revolved-side-angle",
       "status": "sandbox-passing",
       "brief": "健身动作库 r14 第十三批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 14:51 / 15:01 派单）：弹力带单臂斜上拉（第一路）、扭转半月式（扶砖）（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handR:head,forearmR:head,handL:thighL,forearmL:thighL,handL:torso,forearmL:torso,thighR@0.3:thighL,shinR:thighL",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs"
+      ],
+      "id": "h-db-reverse-lunge-press",
+      "nameZh": "哑铃后撤弓步接单臂推举",
+      "nameEn": "Dumbbell Reverse Lunge to Single-Arm Press",
+      "item": "哑铃后撤弓步接单臂推举（一只哑铃，站姿单侧复合；r14 第十四批）",
+      "plans": "站直，一只手（右）把哑铃托在同一侧肩前、掌心朝内（握把前后向）；同一侧的脚（右）后撤一大步，两腿屈膝下蹲到后膝离地约 2 cm 以上（不碰地），前脚蹬回、并脚站直（膝 ≥172°），再把哑铃推过头顶到手臂伸直（肘 ≥172°）停 1 s，收回肩前；另一只手臂在体侧自然下垂；单侧先做完一侧，演示右手右脚，另一侧为镜像；一次 6 s（静 0.13、后撤下蹲站回 3.24、站直 0.08、推起 0.8、顶端停 1.0、放回 0.7、静 0.05），2 次 12 s，首尾帧相同；组合做法沿用 h-db-squat-press：腿与骨盆取 h-db-reverse-lunge 后撤弓步（时间 ×0.85、只撤右脚），推举臂与 hub elbowTwist 补偿取 h-db-squat-press 第 2 轮（只右臂），单手握铃同 h-db-half-kneeling-press",
+      "spec": "drill-anim/specs/h-db-reverse-lunge-press.js",
+      "camera": {
+        "dir": [
+          -0.75,
+          0.12,
+          0.7
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 4.75
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                12
+              ]
+            ],
+            "label": "foot-L"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                0.13
+              ],
+              [
+                3.4,
+                6.1
+              ],
+              [
+                9.4,
+                12
+              ]
+            ],
+            "label": "foot-R-stand"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        56,
+        103,
+        143
+      ],
+      "sheetLabels": [
+        "rack: dumbbell at the right shoulder, palm in",
+        "bottom: right foot back, back knee just above the floor",
+        "stepped in, standing tall",
+        "top: elbow locked overhead, 1 s hold"
+      ],
+      "sheetViews": "cam:-0.75,0.12,0.7;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.2",
+      "related": "h-db-reverse-lunge",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十四批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 15:50 派单）：哑铃后撤弓步接单臂推举（第一路）；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
     }
   ]
 }

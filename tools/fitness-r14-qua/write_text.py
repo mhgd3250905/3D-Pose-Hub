@@ -958,6 +958,42 @@ T['h-revolved-half-moon'] = dict(
            '演示为静止保持（无进入/退出过程），同 h-revolved-side-angle / h-revolved-triangle 先例；扶砖手–砖为与道具接触',
            '演示用砖竖放（23 cm）放在支撑脚前方稍外侧，扶砖手向支撑脚一侧外偏 21°（h-revolved-triangle 先例）；后腿只到胯高，不求更高'])
 
+T['h-db-reverse-lunge-press'] = dict(
+    name=zhen('哑铃后撤弓步接单臂推举', 'Dumbbell Reverse Lunge to Single-Arm Press'),
+    purpose=zhen('一只手托着哑铃，先往后撤一步蹲下再站回来，接着把哑铃推过头顶，一下练到大腿、屁股和肩膀', 'Hold one dumbbell at your shoulder, step back into a lunge and stand back up, then press the dumbbell overhead to work your thighs, glutes and shoulder in one move.'),
+    cues=[c(1, '前脚蹬地站回并脚，再把哑铃推过头顶', 'Drive through your front foot to stand, then press overhead', True),
+          c(2, '站直，一只手把哑铃托在同一侧肩前，掌心朝内；同一侧的脚往后撤一大步，两腿弯下去，后膝停在离地一点的地方。', 'Stand tall with one dumbbell at the shoulder on the same side, palm facing in. Step that same foot a long way back and bend both knees until the back knee stops just above the floor.'),
+          c(3, '两脚并拢站直后再推，推到手臂伸直停一秒，慢慢放回肩前；上身挺直，别往前趴。同一侧做完再换另一侧。', 'Only press once your feet are together and you are standing tall. Straighten your arm, hold for a second, then lower slowly to your shoulder. Keep your chest up and do not fold forward. Finish one side before switching to the other.')],
+    errors=[zhen('还没站直就急着推，用腿把哑铃顶上去', 'Pressing before you are fully standing and using your legs to throw the dumbbell up.'),
+            zhen('后膝砸到地上，或者前膝往里倒', 'Letting the back knee bang the floor or the front knee cave in.')],
+    cautions=[zhen('站不稳就先不拿哑铃练后撤步，或在旁边扶着椅背', 'If you feel wobbly, practise the step back without the dumbbell or keep a chair back beside you.'),
+              zhen('举过头顶时肩膀发紧，就换轻一点的哑铃，推到手臂快伸直为止', 'If your shoulder feels tight overhead, use a lighter dumbbell and stop just short of a straight arm.')],
+    tags={'category': 'strength', 'activeMuscles': ['quadriceps', 'glutes', 'deltoids'], 'synergistMuscles': ['triceps', 'hamstrings', 'abs'], 'equipment': ['dumbbell'], 'position': 'standing', 'difficulty': 2},
+    unilateral=True, startingSide='right',
+    dose={'mode': 'reps', 'sets': 3, 'reps': 8, 'restSeconds': 60},
+    phases={'start': zhen('托铃站直', 'Stand tall, rack'), 'peak': zhen('推过头顶', 'Press overhead'), 'end': zhen('哑铃回到肩前', 'Dumbbell at the shoulder')},
+    training={'kind': 'rep_updown', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 3.0}, {'id': 'hold', 'seconds': 1.0}, {'id': 'back', 'seconds': 1.0}, {'id': 'rest', 'seconds': 0.5}],
+              'perSide': 'each-side-separately', 'source': 'real-tempo r3'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 5.5, 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 2, 'role': 'form', 'zh': '推举时两脚并拢，身体站直', 'en': 'Feet together and standing tall for the press', 'from': ['cue1', 'cue3', 'commonErrors[0]']},
+                         {'afterRep': 5, 'role': 'halfway', 'zh': '后膝停在离地一点的地方', 'en': 'Back knee stops just above the floor', 'from': ['cue2', 'commonErrors[1]']},
+                         {'afterRep': 7, 'key': 'p.last_rep'}],
+           'before': ['p.right_first'],
+           'afterSet': {'moreSets': ['p.rest', 'sec.60'], 'allDone': ['p.nice'], 'sideDone': ['p.switch_left']},
+           'sides': {'order': ['right', 'left'], 'perSide': 'each-side-separately', 'note': '一侧全部组做完再换边；哑铃换到另一只手，站着换手，不写 sideSwitchSeconds'}},
+    changes=['fitness-r14 第十四批（qua，2026-12-06）新动作，mhgd 15:50 派单（开工前中英多关键词查重三个分支无冲突）：一手把哑铃托在同一侧肩前、掌心朝内，同一侧的脚后撤一大步下蹲到后膝离地约 2 cm 以上，前脚蹬回并脚站直，再把哑铃推过头顶到手臂伸直停 1 s，收回肩前',
+             '单侧先做完一侧再换（each-side-separately），每侧 3 组 × 8 次，休 60 秒；doseRange 次数 [4, 12]；难度 2；器械 dumbbell（vocabulary 正式 id）',
+             '节奏：复合一下 5.5 s（后撤下蹲站回 + 推起 3.0 / 顶端停 1.0 / 放回肩前 1.0 / 0.5），弓步和推举连在一起、顶端按派单停 1 s，超过 3–4 s 常规，落在复合 4.5–6 s 档（≤8 s）；演示一次 6 s',
+             '演示右手右脚（startingSide right），文字不写死左右，口播与 flags 用「同一侧 / 另一侧」；组合做法沿用 h-db-squat-press：腿与骨盆取 h-db-reverse-lunge 后撤弓步，推举臂与前臂补偿取 h-db-squat-press，单手握铃同 h-db-half-kneeling-press'],
+    flags=['与 h-db-reverse-lunge（双手拎哑铃垂在体侧后撤步弓步蹲，左右脚交替）区分：本条一只哑铃托在肩前、只撤同一侧的脚，站回后接单臂推举',
+           '与 h-db-half-kneeling-press（单膝跪姿单臂推举）区分：本条站姿，先做后撤弓步再站直推举，腿要出力',
+           '与 h-db-squat-press（双手哑铃深蹲推举）区分：本条单腿后撤弓步、单手推举，左右分开做',
+           '与 h-db-press（站姿双手哑铃推举）、h-db-curl-to-press（双手弯举接推举）区分：本条有后撤弓步，且单手',
+           '托铃位哑铃离头 ≥181.8 mm、离躯干（锁骨 / 肩前）≥98.6 mm，推顶位离头侧 ≥203.8 mm（全程最低 95.0 mm 在推起段）；侧视里哑铃投影与下巴重叠，实际在头右侧约 26 cm、前方约 24 cm（推举臂同 h-db-squat-press / h-db-half-kneeling-press）',
+           '底部前膝约 67°、后膝离地约 22 mm（后撤弓步身体路径同 h-db-reverse-lunge），前膝比直角弯得深，如需改浅请审核定'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:

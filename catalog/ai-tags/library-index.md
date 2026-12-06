@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 528 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 188 个设计候选。
+本表按稳定 ID 收录 529 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 189 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（307）
+## 力量（308）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -102,6 +102,7 @@
 | [站姿哑铃反握弯举](actions/h-db-reverse-curl.json)<br>Standing Dumbbell Reverse Curl | [双语说明](../production/v3-text/h-db-reverse-curl.json) | r2-v44 已收录 | 上肢 | 哑铃 | 居家、健身房、酒店 | 反握弯举练前臂伸肌和握力，平衡前臂。 |
 | [哑铃俯身飞鸟](actions/h-db-reverse-fly.json)<br>Bent-Over Dumbbell Reverse Fly | [双语说明](../production/v3-text/h-db-reverse-fly.json) | r2-v44 已收录 | 上肢 | 哑铃 | 居家、健身房 | 双手握轻哑铃，俯身把两臂向两边打开，练肩后面和上背。 |
 | [哑铃后撤步弓步蹲](actions/h-db-reverse-lunge.json)<br>Dumbbell Reverse Lunge | [双语说明](../production/v3-text/h-db-reverse-lunge.json) | 设计候选 | 下肢 | 哑铃 | 居家、健身房 | 双手拎哑铃左右轮流后撤步弓步蹲，练大腿和屁股。 |
+| [哑铃后撤弓步接单臂推举](actions/h-db-reverse-lunge-press.json)<br>Dumbbell Reverse Lunge to Single-Arm Press | [双语说明](../production/v3-text/h-db-reverse-lunge-press.json) | 设计候选 | 下肢、上肢 | 哑铃 | 居家、健身房、酒店 | 一手把哑铃托在同一侧肩前，同一侧的脚后撤一大步下蹲到后膝快碰地，前脚蹬回站直后把哑铃推过头顶停一秒再放回，一侧做完换边。 |
 | [扶椅单臂哑铃划船](actions/h-db-row.json)<br>Chair-Supported One-Arm Dumbbell Row | [双语说明](../production/v3-text/h-db-row.json) | r2-v44 已收录 | 上肢 | 哑铃、椅子/凳子 | 居家、健身房、酒店 | 扶椅单臂哑铃划船，居家练背的主力动作，可用背包代替。 |
 | [双哑铃站姿耸肩](actions/h-db-shrug.json)<br>Standing Dumbbell Shrug | [双语说明](../production/v3-text/h-db-shrug.json) | r2-v44 已收录 | 上肢 | 哑铃 | 居家、健身房、酒店 | 双哑铃耸肩练斜方肌上部，用轻重量、脖子不动。 |
 | [单手哑铃站姿侧屈](actions/h-db-side-bend.json)<br>Standing One-Dumbbell Side Bend | [双语说明](../production/v3-text/h-db-side-bend.json) | 设计候选 | 核心 | 哑铃 | 居家、健身房 | 站姿单手拎哑铃，胯不动往哑铃侧弯再拉回，一侧做完换手，练腰两侧。 |

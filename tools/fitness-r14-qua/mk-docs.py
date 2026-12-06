@@ -28,7 +28,7 @@ for a in done:
         a['id'], json.dumps(m['dose'], ensure_ascii=False), m['trainingKind'] + (' / ' + m['perSide'] if m.get('perSide') else ''),
         m['coverFrame'], m['frames'], m['coverSeconds'], ', '.join(m['scenes']), v['baseClips'], v['guideClips'], v['clips'],
         '/'.join(sorted(set(v['status']))), v['auditFailed'] or '[]'))
-readme = """# 健身动作库 r14 第一至十三批 · qua 线（分支 `qua/fitness-r14`）
+readme = """# 健身动作库 r14 第一至十四批 · qua 线（分支 `qua/fitness-r14`）
 
 基线 `origin/qua/user-fix-r1` `f6e6ace6`（audit-r1 rc v6 冻结）。mhgd 2026-12-06 派单（开哥 02:07 交办），qua 4 条，按顺序一条做全：%s
 
@@ -56,6 +56,8 @@ readme = """# 健身动作库 r14 第一至十三批 · qua 线（分支 `qua/fi
 
 第十三批（mhgd 14:51 派单，同分支）：%s
 
+第十四批（mhgd 15:50 派单，同分支）：%s
+
 只出沙箱预览（V5 低清拼图 + 低清 mp4；mp4 按 `.gitignore` 不进 Git，在沙箱 `output/fitness-r14-qua/<id>-preview.mp4`，已随回报发到飞书话题），**未渲染成片、未上传 R2、未切指针、未合 main、未开 PR**；配方 `reviewed:false`、`releaseEligible:false`。
 
 工具 `tools/fitness-r14-qua/`：check.mjs / sheet.py / preview.sh / gen-recipes.py / v5 扩展从 `qua/fitness-b12-hark` 复制（只改目录与端口）；新增 `mk-actions.py`（计划）、`preview-mp4.sh` + `flatten.py` + `edge.py`（配方机位每 3 帧一张、10 fps 实时 mp4，出框检查）、`loopcheck.mjs`（spec 轨道首尾/末帧比对）、`write_text.py`（v3-text）、`write_ai_tags.py`、`meta_check.py`（coverFrame / scenes / definitionComplete，从 fitness-meta-r1 复制）、`mk-docs.py`（本文件）。共用闭式作图 `drill-anim/specs/_fr14q.mjs`。
@@ -82,10 +84,10 @@ readme = """# 健身动作库 r14 第一至十三批 · qua 线（分支 `qua/fi
 
 ## 未改动 / 不做
 pinnedSources、共享模型与默认值、`drill-anim/page/`、candidates / 发布清单均未动；未推 main、未上传、未渲染成片、未切指针。
-""" % (N['summary'], N.get('summary2', ''), N.get('summary3', ''), N.get('summary4', ''), N.get('summary5', ''), N.get('summary6', ''), N.get('summary7', ''), N.get('summary8', ''), N.get('summary9', ''), N.get('summary10', ''), N.get('summary11', ''), N.get('summary12', ''), N.get('summary13', ''), '\n'.join(rows), '\n'.join('- **%s**：%s' % (k, v) for k, v in N['how'].items()), '\n'.join(meta_rows))
+""" % (N['summary'], N.get('summary2', ''), N.get('summary3', ''), N.get('summary4', ''), N.get('summary5', ''), N.get('summary6', ''), N.get('summary7', ''), N.get('summary8', ''), N.get('summary9', ''), N.get('summary10', ''), N.get('summary11', ''), N.get('summary12', ''), N.get('summary13', ''), N.get('summary14', ''), '\n'.join(rows), '\n'.join('- **%s**：%s' % (k, v) for k, v in N['how'].items()), '\n'.join(meta_rows))
 open(os.path.join(ROOT, 'catalog/production/fitness-r14-qua/README.md'), 'w', encoding='utf-8', newline='\n').write(readme)
 fam = {'format': 'pose-hub-motion-family@1', 'id': 'fitness-r14-qua',
-  'name': {'zh': '健身动作库 r14 第一至十三批（qua 线，qua/fitness-r14）', 'en': 'Fitness Library r14 Batches 1-13 (qua line, qua/fitness-r14)'},
+  'name': {'zh': '健身动作库 r14 第一至十四批（qua 线，qua/fitness-r14）', 'en': 'Fitness Library r14 Batches 1-14 (qua line, qua/fitness-r14)'},
   'baselinePack': 'r2-v44', 'scenes': ['home'], 'reviewed': False, 'releaseEligible': False, 'release': 'fitness-r14',
   'groups': [{'nameZh': a['nameZh'], 'newIds': [a['id']]} for a in done]}
 open(os.path.join(ROOT, 'catalog/production/fitness-r14-qua/family.json'), 'w', encoding='utf-8', newline='\n').write(json.dumps(fam, ensure_ascii=False, indent=2) + '\n')

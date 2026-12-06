@@ -503,6 +503,23 @@ T['h-revolved-half-moon'] = dict(
     confidence='high',
     diffReason='单腿站平衡加转体，比两脚着地的扭转侧角式更难稳住，有瑜伽砖垫高，定 3')
 
+T['h-db-reverse-lunge-press'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='in-place', floorRequired=False, impact='none', sweat='moderate',
+    requiredEquipment=['dumbbell'], optionalEquipment=[], substitutes=[{'for': 'dumbbell', 'use': ['water-bottle'], 'loadNote': 'lighter'}],
+    trainingType=['strength'], movementPattern=['lunge', 'push-vertical'],
+    contraction=['dynamic'], plane=['sagittal'], bodyRegion=['lower', 'upper'],
+    primaryMuscles=['quadriceps', 'glute-max', 'deltoids'], secondaryMuscles=['triceps', 'hamstrings', 'adductors'], stabilizers=['abs', 'obliques', 'calves'],
+    joints=[{'joint': 'hip', 'actions': ['flexion', 'extension']}, {'joint': 'knee', 'actions': ['flexion', 'extension']}, {'joint': 'ankle', 'actions': ['dorsiflexion']},
+            {'joint': 'shoulder', 'actions': ['flexion', 'abduction']}, {'joint': 'elbow', 'actions': ['extension', 'flexion']}],
+    intensity='moderate', prerequisites=['split-stance', 'overhead-range'], laterality='unilateral',
+    jointStress=js(knee='low', shoulder='low'),
+    populationNotes=[], sessionRole=['main'], goals=['strength', 'hypertrophy'],
+    alternatives=['h-db-squat-press'], regressions=['h-db-reverse-lunge', 'h-db-half-kneeling-press'], progressions=[],
+    aiSummary={'zh': '一手把哑铃托在同一侧肩前，同一侧的脚后撤一大步下蹲到后膝快碰地，前脚蹬回站直后把哑铃推过头顶停一秒再放回，一侧做完换边。',
+               'en': 'With one dumbbell at the shoulder, step the same-side foot back into a lunge until the back knee nearly touches, drive back to standing, then press the dumbbell overhead, hold a second and lower; finish one side, then switch.'},
+    confidence='medium',
+    diffReason='后撤弓步加单手过头推举，要分腿稳住再推，但重量轻、两段动作都是基础动作，定 2')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

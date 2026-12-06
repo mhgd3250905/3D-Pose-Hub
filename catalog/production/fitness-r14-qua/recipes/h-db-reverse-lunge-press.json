@@ -1,0 +1,82 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-reverse-lunge-press",
+  "nameZh": "哑铃后撤弓步接单臂推举",
+  "nameEn": "Dumbbell Reverse Lunge to Single-Arm Press",
+  "spec": "drill-anim/specs/h-db-reverse-lunge-press.js",
+  "specSha256Lf": "64cc30ff5801c27120caa91d7d698d4a045b239f7846ed3ea782e395467db41b",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fr14q.mjs": "8d053f4a94ff812d41a8157cc9dd11e964707d917763ad6e26e9de059712f131"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.75,
+      0.12,
+      0.7
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 4.75
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14 第十四批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 15:50 派单）：哑铃后撤弓步接单臂推举（第一路）；沙箱预览（拼图 + 低清 mp4），成片交渲染机：哑铃后撤弓步接单臂推举（一只哑铃，站姿单侧复合；r14 第十四批）",
+    "plans": "站直，一只手（右）把哑铃托在同一侧肩前、掌心朝内（握把前后向）；同一侧的脚（右）后撤一大步，两腿屈膝下蹲到后膝离地约 2 cm 以上（不碰地），前脚蹬回、并脚站直（膝 ≥172°），再把哑铃推过头顶到手臂伸直（肘 ≥172°）停 1 s，收回肩前；另一只手臂在体侧自然下垂；单侧先做完一侧，演示右手右脚，另一侧为镜像；一次 6 s（静 0.13、后撤下蹲站回 3.24、站直 0.08、推起 0.8、顶端停 1.0、放回 0.7、静 0.05），2 次 12 s，首尾帧相同；组合做法沿用 h-db-squat-press：腿与骨盆取 h-db-reverse-lunge 后撤弓步（时间 ×0.85、只撤右脚），推举臂与 hub elbowTwist 补偿取 h-db-squat-press 第 2 轮（只右臂），单手握铃同 h-db-half-kneeling-press",
+    "selectedSpec": "drill-anim/specs/h-db-reverse-lunge-press.js",
+    "relatedPublishedAction": "h-db-reverse-lunge"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
