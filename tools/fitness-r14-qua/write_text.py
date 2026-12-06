@@ -445,6 +445,39 @@ T['h-db-overhead-squat'] = dict(
            '与 h-goblet-squat（高脚杯深蹲：双手捧一只哑铃在胸前）区分：本条两只哑铃举过头顶，对肩膀活动度和上背要求更高',
            '与 h-horse-stance-overhead-reach（马步双臂上举：马步蹲住不动、双臂反复上举）区分：本条手臂不动、腿做完整蹲起；库内无徒手过头深蹲'])
 
+T['h-db-halo'] = dict(
+    name=zhen('哑铃绕头', 'Dumbbell Halo'),
+    purpose=zhen('双手握一只哑铃贴着头绕圈，练肩膀和上臂后侧，也让胳膊举过头顶更灵活', 'Circle one dumbbell close around your head with both hands. It works your shoulders and the backs of your arms and loosens up your overhead reach.'),
+    cues=[c(1, '哑铃贴着头绕一圈，上身和胯不动', 'Circle the dumbbell close around your head, trunk and hips still', True),
+          c(2, '双脚与髋同宽站稳，双手上下叠握一只哑铃的握把，竖在胸前、铃头朝上。', 'Stand with your feet hip-width. Stack both hands on the handle of one dumbbell and hold it upright in front of your chest, top end up.'),
+          c(3, '弯起手肘，把哑铃从一侧头顶旁边绕到脑后，再从另一侧绕回胸前；下一圈换个方向，肩膀别往上耸。', 'Bend your elbows and carry it past one side of your head, behind your head, past the other side and back to your chest. Switch direction on the next circle and keep your shoulders down.')],
+    errors=[zhen('上身跟着转或往后仰，靠身体带着哑铃走', 'Twisting or leaning back so your body carries the dumbbell around.'),
+            zhen('哑铃离头太远绕大圈，或者耸着肩膀绕', 'Swinging the dumbbell in a wide circle far from your head, or shrugging as you go.')],
+    cautions=[zhen('先用轻哑铃慢慢绕，绕到脑后别让哑铃碰到头', 'Start with a light dumbbell and go slowly; don’t let it touch your head behind you.'),
+              zhen('绕到脑后肩膀发紧时，圈绕小一点，或者空手握拳先练路线', 'If your shoulders feel tight behind your head, make the circle smaller or practise the path with empty hands first.')],
+    tags={'category': 'strength', 'activeMuscles': ['deltoids', 'triceps'], 'synergistMuscles': ['scapular', 'abs'], 'equipment': ['dumbbell'], 'position': 'standing', 'difficulty': 2},
+    unilateral=False,
+    dose={'mode': 'reps', 'sets': 3, 'reps': 8, 'restSeconds': 45},
+    phases={'start': zhen('哑铃在胸前', 'Dumbbell at the chest'), 'peak': zhen('绕到脑后', 'Behind the head'), 'end': zhen('绕回胸前', 'Back to the chest')},
+    training={'kind': 'rep_updown', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 1.7}, {'id': 'back', 'seconds': 1.7}, {'id': 'rest', 'seconds': 0.6}],
+              'source': 'real-tempo r3'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 4.0, 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 2, 'role': 'form', 'zh': '身体和胯都别动', 'en': 'Keep your body and hips still', 'from': ['cue1', 'commonErrors[0]']},
+                         {'afterRep': 5, 'role': 'halfway', 'zh': '哑铃贴着头，肩膀放松', 'en': 'Dumbbell close, shoulders relaxed', 'from': ['cue3', 'commonErrors[1]']},
+                         {'afterRep': 7, 'key': 'p.last_rep'}],
+           'afterSet': {'moreSets': ['p.rest', 'sec.45'], 'allDone': ['p.nice']}},
+    changes=['fitness-r14 第七批（qua，2026-12-06）新动作，mhgd 07:29 派单：双手竖握一只哑铃在胸前（铃头朝上），屈肘让哑铃贴近头部绕一圈（一侧→脑后→另一侧→胸前），躯干与胯不动，方向交替',
+             '查重：全库 v3-text / release-text 与全部远端分支 specs 无 halo / 绕头同动作（mhgd 已查重）',
+             '方向交替，每绕一圈算 1 次，3 组 × 8 次（每个方向 4 次），休 45 秒；一下 4.0 s（绕到脑后 1.7 / 绕回胸前 1.7 / 0.6），在 3–4 s 常规内；难度 2',
+             '演示 2 次 × 4.0 s：第 1 次先往右、第 2 次先往左；双手上下叠握在同一根握把上（右手在上），躯干、胯、双脚全程不动'],
+    flags=['与 h-db-floor-pullover（仰卧屈膝哑铃上拉：仰卧，双手捧一只哑铃从胸口上方往头后放再拉回，前后一条弧线）区分：本条站姿，哑铃绕头水平一整圈',
+           '与 h-standing-arm-circles 类绕环（徒手、双臂侧平举伸直画圈）区分：本条双手持一只哑铃、屈肘绕头，圈在头周围',
+           '与 h-db-windmill（哑铃风车：单手把哑铃举在头顶不动，上身侧着往下折）区分：本条双手持铃、上身不动，哑铃在头周围移动',
+           '模型前臂相对头偏短：后面那只手要越过头顶才能跟上，哑铃在两侧是从头顶两侧上方绕过（不是贴耳高度），脑后段双手在后脑勺上方；哑铃–头最近 83 mm（≥40）',
+           '双手叠握一根握把：哑铃长 0.46 m（两只手各握一段，片–手 ≥7 mm），比单手哑铃长，请审核看观感'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:

@@ -136,7 +136,16 @@ A = [
   labels=['start: dumbbells locked overhead', 'squatting down, arms stay up', 'bottom: thighs about parallel', 'standing back up'],
   cam='-0.6,0.12,0.8', views='cam:-0.6,0.12,0.8;front:0,0.1,1;side:-1,0.12,0.02;top:0.2,1,0.6', related='h-db-squat-press',
   deps=[], b6=True),
+ dict(id='h-db-halo', nameZh='哑铃绕头', nameEn='Dumbbell Halo',
+  item='哑铃绕头（一只哑铃，双手同握；r14 第七批）',
+  plans='站姿，双脚约与髋同宽；双手上下叠握一只哑铃的握把（右手在上），哑铃竖在胸前、铃头朝上；屈肘把哑铃贴近头部绕一圈：从一侧头旁上方经过→脑后→另一侧头旁→回到胸前；躯干与胯全程不动，肩不耸；第 1 次先往右、第 2 次先往左（交替方向），一次 4.0 s（静 0.3、绕一圈 3.4、静 0.3），2 次 8 s，首尾帧相同；双手握铃沿用 h-db-overhead-squat 的握铃设置（右手 v5.grip + 哑铃，左手 v5.grip2 握在同一根握把上）',
+  camera={'dir': [-0.6, 0.15, 0.8], 'fit': ['head', 'leftPalm', 'rightPalm', 'leftElbow', 'rightElbow', 'leftToe', 'rightToe', 'pelvis', 'leftKnee', 'rightKnee'], 'pad': 0.14, 'k': 1.0, 'at': 2.0},
+  pen='handL:head,handR:head,forearmL:head,forearmR:head,handR:handL,forearmL:handR,forearmR:handL', T=8, frames=[0, 45, 60, 75], cs=1.15,
+  labels=['start: dumbbell upright at the chest', 'round the right side of the head', 'behind the head', 'round the left side'],
+  cam='-0.6,0.15,0.8', views='cam:-0.6,0.15,0.8;front:0,0.1,1;side:-1,0.12,0.02;top:0.05,1,0.25', related='h-db-overhead-squat',
+  deps=[], b7=True),
 ]
+B7 = '健身动作库 r14 第七批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 07:29 派单）：哑铃绕头、原地青蛙跳；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B6 = '健身动作库 r14 第六批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 06:48 派单）：双哑铃悬垂翻、哑铃过头深蹲；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B5 = '健身动作库 r14 第五批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 06:14 派单）：侧卧哑铃侧平举、单膝跪姿单臂哑铃推举；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B4 = '健身动作库 r14 第四批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 05:39 派单）：哑铃泰特推举、坐地哑铃推举；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
@@ -147,7 +156,7 @@ for a in A:
     out.append({'hands': {'left': a.get('handsMode', 'native'), 'right': a.get('handsMode', 'native')}, 'exerciseMat': a.get('mat', False), 'cameraScale': a.get('cs', 1.2), 'gap': a.get('gap', ''), 'pen': a['pen'], 'deps': D + a.get('deps', []),
       'id': a['id'], 'nameZh': a['nameZh'], 'nameEn': a['nameEn'], 'item': a['item'], 'plans': a['plans'], 'spec': a.get('spec', 'drill-anim/specs/%s.js' % a['id']),
       'camera': a['camera'], 'checks': {'pins': a['pins'] if 'pins' in a else stand(a['T']), 'allowContact': a.get('allow', [])}, 'sheetFrames': a['frames'], 'sheetLabels': a['labels'],
-      'sheetViews': a.get('views') or V(a['cam']), 'related': a['related'], 'status': 'draft', **({'meshClip': a['meshClip']} if a.get('meshClip') else {}), **({'air': a['air'], 'ground': a['ground']} if a.get('ground') else {}), **({'air': a['air'], 'groundL': a['groundL'], 'groundR': a['groundR']} if a.get('groundL') else {}), **({'brief': B2} if a.get('b2') else {}), **({'brief': B3} if a.get('b3') else {}), **({'brief': B4} if a.get('b4') else {}), **({'brief': B5} if a.get('b5') else {}), **({'brief': B6} if a.get('b6') else {})})
+      'sheetViews': a.get('views') or V(a['cam']), 'related': a['related'], 'status': 'draft', **({'meshClip': a['meshClip']} if a.get('meshClip') else {}), **({'air': a['air'], 'ground': a['ground']} if a.get('ground') else {}), **({'air': a['air'], 'groundL': a['groundL'], 'groundR': a['groundR']} if a.get('groundL') else {}), **({'brief': B2} if a.get('b2') else {}), **({'brief': B3} if a.get('b3') else {}), **({'brief': B4} if a.get('b4') else {}), **({'brief': B5} if a.get('b5') else {}), **({'brief': B6} if a.get('b6') else {}), **({'brief': B7} if a.get('b7') else {})})
 p = os.path.join(ROOT, 'tools/fitness-r14-qua/actions.json')
 old = {x['id']: x for x in json.load(open(p))['actions']} if os.path.exists(p) else {}
 for x in out:

@@ -215,11 +215,14 @@ try{
       const sp=o.userData.spec,Ld=sp.length||0.30,pr=sp.plate||0.055,ri=pr*Math.cos(Math.PI/6),inv=o.matrixWorld.clone().invert(),hand=sp.attach==='leftHand'?'handL':'handR';
       const hx=0.275*Ld,px0=0.27*Ld,px1=0.47*Ld,lv=new T.Vector3();
       let plateHand=1e9,handlePen=-1e9,contact=0,bodyClear=1e9,bodyAt=null;
+      // fitness-r14 qua batch 7 (2026-12-06): + per-region clearance (clearBy, mm) and the other hand on the same handle (other: two hands on one dumbbell, h-db-halo)
+      const other=hand==='handR'?'handL':'handR',clr={};let oPlate=1e9,oPen=-1e9,oContact=0;
       const cyl=(rad,x,r0,x0,x1)=>{const dr=rad-r0,dx=Math.max(x0-x,x-x1);return dr>0&&dx>0?Math.hypot(dr,dx):Math.max(dr,dx);};
       for(const {o:m,reg,n} of per)for(let i=0;i<n;i++){m.getVertexPosition(i,_v);_v.applyMatrix4(m.matrixWorld);lv.copy(_v).applyMatrix4(inv);
         const rad=Math.hypot(lv.y,lv.z),ax=Math.abs(lv.x),dP=cyl(rad,ax,ri,px0,px1),dH=cyl(rad,ax,0.016,0,hx);
         if(reg[i]===hand){if(dP<plateHand)plateHand=dP;if(ax<hx){if(0.016-rad>handlePen)handlePen=0.016-rad;if(rad-0.016<0.003)contact++;}}
-        else{const d=Math.min(dP,dH);if(d<bodyClear){bodyClear=d;bodyAt=reg[i];}}}
+        else{const d=Math.min(dP,dH);if(d<bodyClear){bodyClear=d;bodyAt=reg[i];}if(!(reg[i] in clr)||d<clr[reg[i]])clr[reg[i]]=d;
+          if(reg[i]===other){if(dP<oPlate)oPlate=dP;if(ax<hx){if(0.016-rad>oPen)oPen=0.016-rad;if(rad-0.016<0.003)oContact++;}}}}
       const hb=V.bones[sp.attach],Mi=hb.matrixWorld.clone().invert();
       const a0=new T.Vector3(-1,0,0).applyMatrix4(o.matrixWorld),a1=new T.Vector3(1,0,0).applyMatrix4(o.matrixWorld);
       const axisW=a1.clone().sub(a0).normalize(),b0=a0.clone().applyMatrix4(Mi),b1=a1.clone().applyMatrix4(Mi),al=b1.clone().sub(b0).normalize();
@@ -228,6 +231,7 @@ try{
       const c=new T.Vector3(cx,cy,mid.z),dv=c.clone().sub(b0);const centreMm=dv.sub(al.clone().multiplyScalar(dv.dot(al))).length()*1000;
       let floorY=1e9;for(const e of [-1,1])for(const h of [-1,1])for(let k=0;k<6;k++){const th=k*Math.PI/3,q=new T.Vector3(e*0.37*Ld+h*0.1*Ld,pr*Math.sin(th),pr*Math.cos(th)).applyMatrix4(o.matrixWorld);if(q.y<floorY)floorY=q.y;}
       return {floorMm:+(floorY*1000).toFixed(1),plateHandMm:+(plateHand*1000).toFixed(1),handlePenMm:+(handlePen*1000).toFixed(1),contact,bodyClearMm:+(bodyClear*1000).toFixed(1),bodyAt,
+        clearBy:Object.fromEntries(Object.entries(clr).map(([k,v])=>[k,+(v*1000).toFixed(1)])),other:{plateHandMm:+(oPlate*1000).toFixed(1),handlePenMm:+(oPen*1000).toFixed(1),contact:oContact},
         axisDeg:+axisDeg.toFixed(2),centreMm:+centreMm.toFixed(1),axisW:axisW.toArray().map(x=>+x.toFixed(4)),centreW:o.getWorldPosition(new T.Vector3()).toArray().map(x=>+x.toFixed(4))};};
     // fitness-b4-hark (2026-12-04): surface penetration of region A into region B by skinned normals: for each A vertex (past the
     // optional A@cut fraction along A's bone), the nearest B vertex q and its skinned normal n_q (linear blend of the bone rotations on
@@ -440,7 +444,9 @@ for(const [dk,sk] of [['db','dumbbell'],['db2','dumbbell2']]){const D=S.filter(s
   sum[sk]={plateHandMinMm:Math.min(...D.map(d=>d.plateHandMm)),handlePenMaxMm:Math.max(...D.map(d=>d.handlePenMm)),contactMin:Math.min(...D.map(d=>d.contact)),
     bodyClearMinMm:Math.min(...D.map(d=>d.bodyClearMm)),axisDegMax:Math.max(...D.map(d=>d.axisDeg)),centreMmMax:Math.max(...D.map(d=>d.centreMm)),
     axisWobbleDeg:+Math.max(...D.map(d=>Math.acos(Math.min(1,Math.abs(d.axisW[0]*m[0]+d.axisW[1]*m[1]+d.axisW[2]*m[2])/ml))*180/Math.PI)).toFixed(2),
-    axisTiltFromLevelDegMax:+Math.max(...D.map(d=>Math.asin(Math.min(1,Math.abs(d.axisW[1])))*180/Math.PI)).toFixed(2)};}}
+    axisTiltFromLevelDegMax:+Math.max(...D.map(d=>Math.asin(Math.min(1,Math.abs(d.axisW[1])))*180/Math.PI)).toFixed(2)};
+  {const cb={};for(const d of D)for(const [k,v] of Object.entries(d.clearBy??{}))cb[k]=Math.min(cb[k]??1e9,v);sum[sk].clearByMinMm=cb;
+   const O=D.filter(d=>d.other&&d.other.plateHandMm<1e8);if(O.length)sum[sk].other={plateHandMinMm:Math.min(...O.map(d=>d.other.plateHandMm)),handlePenMaxMm:Math.max(...O.map(d=>d.other.handlePenMm)),contactMin:Math.min(...O.map(d=>d.other.contact))};}}}
 {const P=S.filter(s=>s.pen);if(P.length){const w={};for(const s of P)for(const [k,v] of Object.entries(s.pen))if(!w[k]||v.mm>w[k].mm)w[k]={mm:v.mm,deep5:v.deep5,f:s.f};sum.penWorst=w;}}
 sum.maxPosErrMm=+(Math.max(...S.map(s=>s.posErr))*1000).toFixed(2);
 sum.solverWarnFrames=S.filter(s=>s.warn>0).length;

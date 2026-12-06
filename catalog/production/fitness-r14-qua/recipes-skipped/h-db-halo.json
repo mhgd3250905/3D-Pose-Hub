@@ -1,0 +1,81 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-halo",
+  "nameZh": "哑铃绕头",
+  "nameEn": "Dumbbell Halo",
+  "spec": "drill-anim/specs/h-db-halo.js",
+  "specSha256Lf": "ad67358b22be413b1855b1bc4597404cdc0849f9eaa4fbd7192230d2bb2bf9df",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.6,
+      0.15,
+      0.8
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 2.0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14 第七批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 07:29 派单）：哑铃绕头、原地青蛙跳；沙箱预览（拼图 + 低清 mp4），成片交渲染机：哑铃绕头（一只哑铃，双手同握；r14 第七批）",
+    "plans": "站姿，双脚约与髋同宽；双手上下叠握一只哑铃的握把（右手在上），哑铃竖在胸前、铃头朝上；屈肘把哑铃贴近头部绕一圈：从一侧头旁上方经过→脑后→另一侧头旁→回到胸前；躯干与胯全程不动，肩不耸；第 1 次先往右、第 2 次先往左（交替方向），一次 4.0 s（静 0.3、绕一圈 3.4、静 0.3），2 次 8 s，首尾帧相同；双手握铃沿用 h-db-overhead-squat 的握铃设置（右手 v5.grip + 哑铃，左手 v5.grip2 握在同一根握把上）",
+    "selectedSpec": "drill-anim/specs/h-db-halo.js",
+    "relatedPublishedAction": "h-db-overhead-squat"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

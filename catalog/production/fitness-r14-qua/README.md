@@ -1,4 +1,4 @@
-# 健身动作库 r14 第一至六批 · qua 线（分支 `qua/fitness-r14`）
+# 健身动作库 r14 第一至七批 · qua 线（分支 `qua/fitness-r14`）
 
 基线 `origin/qua/user-fix-r1` `f6e6ace6`（audit-r1 rc v6 冻结）。mhgd 2026-12-06 派单（开哥 02:07 交办），qua 4 条，按顺序一条做全：站姿三角式拉伸、靠墙倒立屈臂下放、双哑铃俯身划船（重试）、哑铃深蹲推举（重试，各 3 轮不过即跳）。
 
@@ -11,6 +11,8 @@
 第五批（mhgd 06:14 派单，同分支）：侧卧哑铃侧平举、单膝跪姿单臂哑铃推举（各 3 轮不过即跳）。
 
 第六批（mhgd 06:48 派单，同分支）：双哑铃悬垂翻、哑铃过头深蹲（各 3 轮不过即跳；两条都先查重：库里无悬垂翻 / clean，无哑铃或徒手过头深蹲）。
+
+第七批（mhgd 07:29 派单，同分支）：哑铃绕头、原地青蛙跳（各 3 轮不过即跳；mhgd 已查重：库内无 halo / 绕头、无青蛙跳）。哑铃绕头是一只哑铃双手叠握：`check.mjs` 的哑铃检查加了 `clearBy`（哑铃到各身体区域的最近距离，查哑铃–头）和 `other`（另一只手在同一根握把上的入握把 / 片–手 / 接触数）。
 
 只出沙箱预览（V5 低清拼图 + 低清 mp4；mp4 按 `.gitignore` 不进 Git，在沙箱 `output/fitness-r14-qua/<id>-preview.mp4`，已随回报发到飞书话题），**未渲染成片、未上传 R2、未切指针、未合 main、未开 PR**；配方 `reviewed:false`、`releaseEligible:false`。
 
@@ -37,6 +39,7 @@
 | `h-db-half-kneeling-press` | 单膝跪姿单臂哑铃推举 | 7 s（右手 2 次 × 3.5 s，210 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-half-kneeling-press.js) · [recipe](recipes/h-db-half-kneeling-press.json) · [text](../v3-text/h-db-half-kneeling-press.json) · [ai-tags](../../ai-tags/actions/h-db-half-kneeling-press.json) · [sheet](previews/h-db-half-kneeling-press-sheet.png) |
 | `h-db-hang-clean` | 双哑铃悬垂翻 | 8 s（2 次 × 4.0 s，240 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-hang-clean.js) · [recipe](recipes/h-db-hang-clean.json) · [text](../v3-text/h-db-hang-clean.json) · [ai-tags](../../ai-tags/actions/h-db-hang-clean.json) · [sheet](previews/h-db-hang-clean-sheet.png) |
 | `h-db-overhead-squat` | 哑铃过头深蹲 | 8 s（2 次 × 4.0 s，240 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-overhead-squat.js) · [recipe](recipes/h-db-overhead-squat.json) · [text](../v3-text/h-db-overhead-squat.json) · [ai-tags](../../ai-tags/actions/h-db-overhead-squat.json) · [sheet](previews/h-db-overhead-squat-sheet.png) |
+| `h-db-halo` | 哑铃绕头 | 8 s（2 圈 × 4.0 s，先右后左，240 帧） | **3 轮未过，跳过**（V5 肘夹未到 0.813，交审核） · [spec](../../../drill-anim/specs/h-db-halo.js) · [recipe](recipes-skipped/h-db-halo.json) |
 
 ## 自检（`check.mjs` V5 蒙皮网格 stride 6；数值见 `previews/<id>.metrics.json`）
 
@@ -85,6 +88,9 @@
   自检（第 3 轮）：求解告警 0、位置误差 0；双脚钉点 V5/hub 0/0 mm；站直膝 174.4°（≥172°），悬垂伸臂肘 177°；**V5 肘夹 0.808（mp4 每 3 帧全程最低，f45 / f165 高拉起步肘 133°）**，stride 6 拼图 0.840、hub 0.947；肘扭转 ≤3°；哑铃握持正常（握把入手 0.1–0.2 mm、片–手 4.1 mm），哑铃–身体 ≥6.6 mm（站立时片在大腿前）、架铃位 ≥60 mm（不压肩、不进头）；手 / 前臂–大腿、手–头、手–躯干网格穿插 0；循环：spec 31 条轨道首尾/末帧差 0；mp4 80 张配方机位不出框（边缘 0 像素）。接受后从 recipes-skipped/ 移回 recipes/，生成 v3-text（review.flags 写明按直立划船先例接受；不写耸肩，mhgd 同意）、ai-tags、语音、meta，登记 family。
 - **h-db-overhead-squat**：新 spec，闭式不跑求解器。查重：全库 v3-text / release-text 与全部远端分支 specs 无过头深蹲（哑铃或徒手）；最近的 h-horse-stance-overhead-reach（马步双臂上举）是马步不动、双臂反复上举，轨迹不同，照做。身体沿用 h-db-squat-press 深蹲写法（踝固定、脚尖外开 20°、骨盆与前倾按下蹲进度在站 / 蹲之间插值），底部前倾由 36° 减到 28°（胸口更直立），底部膝 67°、大腿约水平。手臂取 h-db-squat-press 头顶锁肘位（胸坐标，肘 176°，掌心由相对转向前 60°），绕胸 X 轴按 0.7 × 前倾往后转，让锁住的手臂在下蹲时仍接近竖直（底部离竖直约 10°、腕在脚掌中段上方附近）；hub elbowTwist 取深蹲推举顶端值（常数）；双手握铃同深蹲推举。一次 4.0 s（静 0.4、下蹲 1.6、底 0.3、站起 1.3、静 0.4）× 2。
   第 1 轮即过。自检：求解告警 0、位置误差 0；双脚钉点 V5/hub 0/0 mm，脚 0 mm 贴地；站直膝 174.4°（≥172°）、底部膝 67°；**两肘全程 177–178°（≥172°）**；**V5 肘夹 0.842（mp4 每 3 帧全程最低）、hub 0.991**，肘扭转 ≤0.4°；膝对脚尖偏差 −10.4…29.8 mm（同深蹲推举）；哑铃握持正常（握把入手 0.1–0.2 mm、片–手 9.5 mm），哑铃–身体 ≥93.7 mm（不进头）；手 / 前臂–头网格穿插 0；循环：spec 31 条轨道首尾/末帧差 0；mp4 80 张配方机位不出框（边缘 0 像素）。
+- **h-db-halo**：新 spec，闭式不跑求解器。站姿身体取 h-db-hang-clean 站立（骨盆、躯干、双脚全程不动）。一只哑铃双手上下叠握在同一根握把上（右手在上）：握把中心 Q 沿闭合路径绕头（θ 0 胸前、90 右侧、180 脑后、270 左侧；胸前 y 1.27 / z 0.30，两侧 x ±0.06、y 1.84，脑后 y 1.81 / z −0.19），右手握槽在 Q 上方 DL、左手在下方 DL，都在握把轴 u 上；握持取 h-db-overhead-squat 实测的「哑铃中心 / 轴在手腕目标坐标系里的位置」（左手镜像），所以两只手的 v5.grip / grip2 握槽落在同一根握把上。每只手臂两骨链 IK 朝肘极点（离哑铃远的那只手抬肘、从头顶上方越过），手掌转到腕中立（手指沿前臂在握把垂面上的投影），握把轴 u = 左前臂 × 右前臂（符号逐帧连续）；整圈按 60 Hz 预算成表。哑铃只挂右手（长 0.46 m、片 40 mm，中心沿轴挪到两手中间）。第 1 圈先往右、第 2 圈先往左（第 2 圈 = 第 1 圈倒放）；hub elbowTwist 每只手按实测扭转表补偿。
+  轮次：第 1 轮（哑铃 0.34 m、中心在右手）：哑铃–头 33.3 mm（胸前起步哑铃上端贴近下巴）、左手插进下片 19.5 mm、两手互插 3.5 mm、V5 肘扭转 −103…+68°、V5 肘夹 0.766 → 第 2 轮胸前点前移下移、哑铃中心挪到两手中间、长 0.44 m、DL 0.052、按第 1 轮补测（每 2 帧）的扭转表补偿：哑铃–头 88.8 mm、片–手 8.0 / 8.1 mm、扭转 ≤1.5°，但 V5 肘夹 0.783（脑后段肘 116–126°），两手互插 3.3 mm → 第 3 轮脑后点抬高后移（y 1.77→1.81、z −0.15→−0.19，肘张开到 118–138°）、DL 0.058、长 0.46 m、扭转表加残差：两手互插 0、扭转 ≤1.8°，V5 肘夹仍 0.78（mp4 每 3 帧，f51–72 脑后段约 0.7 s 低于 0.813，最低 f51 0.780），3 轮未过，跳过。
+  第 3 轮自检：求解告警 0、位置误差 0；双脚钉点 V5/hub 0/0 mm；站立膝 174.4°；肘 75.6–154.2°（屈肘动作，无伸直相位）；V5 肘夹 0.780（mp4 全程最低）、hub 0.925；肘扭转 ≤1.8°；哑铃–头最近 86.1 mm（≥40）、哑铃–身体其余 ≥82 mm；握持：右手入握把 0.2 mm、片–手 7.4 mm，左手入握把 1.6 mm、片–手 7.5 mm；手 / 前臂–头网格穿插 0、两手互插 0、前臂–另一手 0；循环：spec 30 条轨道首尾/末帧差 0；mp4 80 张配方机位不出框（边缘 0 像素）。模型前臂相对头偏短，后面那只手要越过头顶才跟得上，所以哑铃在两侧是从头顶两侧上方绕过（不是贴耳高度）；文本与 ai-tags 条目已写进 write_text.py / write_ai_tags.py，未出文件、不登记 family。
 
 ## 元数据（`tools/fitness-r14-qua/meta.json`；语音产物在沙箱 `/workspace/work/r14q-voice`，不进 Git）
 

@@ -243,6 +243,23 @@ T['h-db-overhead-squat'] = dict(
     confidence='medium',
     diffReason='过头锁肘加全蹲，需要肩膀活动度和上背力量把哑铃稳在头顶，入门者常手臂前倒，定 3')
 
+T['h-db-halo'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='in-place', floorRequired=False, impact='none', sweat='light',
+    requiredEquipment=['dumbbell'], optionalEquipment=[], substitutes=[{'for': 'dumbbell', 'use': ['water-bottle'], 'loadNote': 'lighter'}],
+    trainingType=['strength', 'mobility'], movementPattern=['isolation'],
+    contraction=['dynamic'], plane=['transverse', 'frontal'], bodyRegion=['upper', 'core'],
+    primaryMuscles=['deltoids', 'triceps'], secondaryMuscles=['upper-traps', 'serratus'], stabilizers=['abs', 'obliques', 'erectors'],
+    joints=[{'joint': 'shoulder', 'actions': ['flexion', 'abduction', 'circumduction']}, {'joint': 'elbow', 'actions': ['flexion', 'extension']},
+            {'joint': 'scapulothoracic', 'actions': ['upward-rotation']}],
+    intensity='low', prerequisites=['overhead-range'], laterality='bilateral',
+    jointStress=js(shoulder='moderate', knee='low', lumbar='low', hip='low', wrist='low'),
+    populationNotes=[], sessionRole=['warmup', 'main'], goals=['mobility', 'strength'],
+    alternatives=['h-standing-arm-circles', 'h-db-floor-pullover'], regressions=['h-standing-arm-circles'], progressions=['h-db-overhead-squat'],
+    aiSummary={'zh': '双手竖握一只哑铃，屈肘让哑铃贴着头绕一整圈、方向交替，躯干和胯不动，练肩膀和上臂后侧，也活动举手过头的范围。',
+               'en': 'Both hands on one upright dumbbell; circle it close around the head, alternating direction, trunk and hips still, for shoulders, triceps and overhead range.'},
+    confidence='medium',
+    diffReason='轻哑铃绕头，主要考验肩膀活动范围和控制，躯干不动，入门可做，定 2')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)
