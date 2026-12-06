@@ -534,9 +534,10 @@ T['h-sphinx-pushup'] = dict(
            'afterSet': {'moreSets': ['p.rest', 'sec.45'], 'allDone': ['p.nice']}},
     changes=['fitness-r14 第八批（qua，2026-12-06）新动作，mhgd 08:15 派单（已查重）：前臂平板，双手掌平放在肘前方，掌根压地伸直双肘把前臂抬离垫面（肘 ≥172° 到顶），再屈肘放回前臂；手掌全程不挪位，身体一线（膝 ≥172°）',
              '双侧同时，3 组 × 8 次，休 45 秒；一下 3.5 s（撑起 1.2 / 顶 0.4 / 放回 1.2 / 底 0.7），在 3–4 s 常规内；难度 3（封顶），cautions 退阶「双膝着地」',
-             '演示 2 次 × 3.5 s：坐标与前臂平板同 h-forearm-plank，底部手肘钉垫，撑起后交给手臂伸直角度轨道，双腿伸直绕脚尖转、脚尖不滑'],
+             '演示 2 次 × 3.5 s：坐标与前臂平板同 h-forearm-plank，手臂角度 98°→176° 与肩高随撑起轨道走（底部前臂落垫），双腿伸直绕脚尖转、脚尖不滑'],
     flags=['与 h-plank-up-down（平板上下：两只手逐只换位，从前臂撑到直臂撑）区分：本条双手掌一开始就平放在肘前、全程不挪位，两只手同时伸肘',
-           '与 h-sphinx（狮身人面式：俯卧、骨盆贴垫，前臂撑起胸口静态保持）区分：本条是脚尖撑地的平板，反复伸肘屈肘'])
+           '与 h-sphinx（狮身人面式：俯卧、骨盆贴垫，前臂撑起胸口静态保持）区分：本条是脚尖撑地的平板，反复伸肘屈肘',
+           '底部前臂离垫 6.0 / 15.8 mm，右前臂滚转后略侧立，审核接受（mhgd 2026-12-06 09:37）'])
 
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
