@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 400 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 60 个设计候选。
+本表按稳定 ID 收录 401 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 61 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -294,7 +294,7 @@
 | [低冲击开合跳](actions/h-step-jack.json)<br>Low-Impact Step Jack | [双语说明](../production/v3-text/h-step-jack.json) | r2-v44 已收录 | 全身 | 徒手 | 居家、健身房、户外、酒店 | 不跳的开合跳，楼下听不到，适合酒店或居家热身提心率。 |
 | [低冲击开合踏步+大绕环](actions/t-step-jack-arm-circles.json)<br>Step Jack with Arm Circles | [双语说明](release-text/t-step-jack-arm-circles.json) | r2-v44 已收录 | 全身 | 徒手 | 居家、健身房 | 双脚轮流侧踏，双臂先上举再绕环，全程留一只脚着地。 |
 
-## 活动度（64）
+## 活动度（65）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -325,6 +325,7 @@
 | [靠墙天使](actions/h-wall-angel.json)<br>Wall Angel | [双语说明](../production/v3-text/h-wall-angel.json) | r2-v44 已收录 | 上肢 | 墙 | 居家、办公室、健身房、户外、酒店 | 背靠墙，两前臂贴墙从 W 形滑向 Y 形，练习手臂上举时肩胛的配合。 |
 | [面墙前臂滑举顶端离墙](actions/h-wall-forearm-slide-lift-off.json)<br>Wall Forearm Slide with Lift-Off | [双语说明](../production/v3-text/h-wall-forearm-slide-lift-off.json) | r2-v44 已收录 | 上肢 | 墙 | 居家 | 练手臂举过头时，肩胛带着前臂主动离墙。 |
 | [半跪靠墙上背画弧转体](actions/h-wall-half-kneeling-thoracic-sweep.json)<br>Wall Half-Kneeling Upper-Back Sweep | [双语说明](../production/v3-text/h-wall-half-kneeling-thoracic-sweep.json) | r2-v44 已收录 | 上肢、核心 | 瑜伽垫、墙 | 居家、健身房 | 靠墙半跪稳住骨盆，靠墙侧直臂贴墙划半圆带动上背转开，目光跟手。 |
+| [单手贴墙毛巾画圈](actions/h-wall-towel-shoulder-circle.json)<br>Wall Towel Shoulder Circles | [双语说明](../production/v3-text/h-wall-towel-shoulder-circle.json) | 设计候选 | 上肢 | 墙、毛巾 | 居家、健身房、酒店 | 面对墙，用单掌按住毛巾在肩高附近正反画小圈，胸口和胯一直朝墙。 |
 | [坐椅雨刷（膝内倒）](actions/n-chair-wiper.json)<br>Seated Knee Drop-In | [双语说明](../production/v3-text/n-chair-wiper.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 久坐后在椅子上放松髋部、改善髋内旋，工位可做。 |
 | [仰卧直腿画圈](actions/n-leg-circles.json)<br>Supine Straight-Leg Circles | [双语说明](../production/v3-text/n-leg-circles.json) | r2-v44 已收录 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 躺着做的髋关节全方向控制热身，适合练腿前或劈叉前。 |
 | [站姿转胯画圈](actions/n-pelvis-circle.json)<br>Standing Hip Circles | [双语说明](../production/v3-text/n-pelvis-circle.json) | r2-v44 已收录 | 核心、下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 久坐后站起来快速活动腰和髋，任何场地都能做，不出汗。 |
