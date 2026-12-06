@@ -1,0 +1,204 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-towel-isometric-press",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-towel-isometric-press.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "坐椅压毛巾静力推举",
+  "en": "Seated Towel Isometric Press"
+ },
+ "purpose": {
+  "zh": "坐在结实的椅子上，一条长毛巾横穿椅面压在两条大腿下面，双手各握一端提到肩前，用力往上推毛巾、手却不动，每次撑 6 到 8 秒；只用一条毛巾就能练肩膀和手臂后侧",
+  "en": "Sit tall on a sturdy chair with a long towel across the seat under both thighs. Hold one end in each hand at the front of your shoulders and push up hard against the towel without letting your hands move, 6 to 8 seconds each time. Works your shoulders and the backs of your arms with nothing but a towel."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手不动，往上使劲推",
+    "en": "Hands stay put, push up hard"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "坐在结实的椅子上，背挺直，双脚踩平、与胯同宽；一条长毛巾横铺在椅面上、压在两条大腿下面，双手各握住一端。",
+    "en": "Sit tall on a sturdy chair, feet flat and about hip-width apart, with a long towel laid across the seat under both thighs and one end in each hand."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "把双手提到肩前，掌心朝前，手肘在手的正下方；先把毛巾拉直，再用力往上推，手和手肘都不动，撑 6 到 8 秒；松劲，手放回大腿上歇 2 秒，再做下一次。",
+    "en": "Bring your hands up to the front of your shoulders, palms facing forward, elbows right under your hands. Take the slack out of the towel first, then push up as hard as you can without letting your hands or elbows move, for 6 to 8 seconds. Ease off, rest your hands on your thighs for 2 seconds, and start the next one."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "憋着气使劲，脸憋得通红",
+   "en": "Holding your breath and straining until your face goes red."
+  },
+  {
+   "zh": "推的时候耸肩、上身往后仰，或者屁股离开椅面",
+   "en": "Shrugging, leaning back, or letting your hips lift off the seat as you push."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "全程照常喘气；血压偏高的人用中等力气推就够了",
+   "en": "Keep breathing normally the whole time; if your blood pressure runs high, push with moderate effort only."
+  },
+  {
+   "zh": "推的时候肩膀疼就停下，把手放低一点或者少用点力",
+   "en": "If your shoulders hurt while you push, stop, then lower your hands a little or push with less effort."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "deltoids",
+   "triceps"
+  ],
+  "synergistMuscles": [
+   "upper-back",
+   "abs"
+  ],
+  "equipment": [
+   "chair",
+   "towel"
+  ],
+  "position": "seated",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 5,
+  "restSeconds": 60
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   3,
+   8
+  ],
+  "restSeconds": [
+   45,
+   90
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "提到肩前",
+   "en": "Hands to shoulders"
+  },
+  "peak": {
+   "zh": "往上推住",
+   "en": "Push up hard"
+  },
+  "end": {
+   "zh": "放回大腿",
+   "en": "Hands to thighs"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 6.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第二路（Hark hark-r40，2026-12-06）新写：闭式摆位、无求解：坐姿、椅子与双脚沿用 h-chair-seated-db-shoulder-press（座高 0.45 m，双脚踩平；骨盆抬高 8 mm 给大腿下的毛巾留厚度，椅子前移 8 cm、加深到 0.50 m，让毛巾横穿处仍在椅面上），骨盆、胯、上身全程不动；双臂只由上提进度驱动：大臂方向球面插值（休息：贴身侧、手握拳掌心朝下放在大腿外上方；保持：肘内角 52°、大臂在侧前 40°），小臂由前下转到竖直（反握弯举式路径，掌心随小臂从朝下转到朝前，拇指一直朝内）；手型同 h-towel-overhead-side-bend（v5.grip 右 + grip2 左，r 16 mm，不带哑铃）；保持期肘 52.0°、小臂竖直（手肘在手正下方），手与手肘位置 6 s 内不变（腕点漂移 0 mm）；休息期肘 117.9°；毛巾为拉直的分段直线：两端固定在两手握持通道中心，沿大腿外侧（静态点）到椅面，横穿两条大腿下面压进坐垫；毛巾—身体胶囊最近 11.2 mm（L:hand-forearmL，f60）；一次 10 s：休息 1.0、上提 1.0、推住 6.0、放下 1.0、休息 1.0（首尾都是手放在大腿上）",
+    "rep_hold（真实节奏 1.0 + 6.0 + 1.0 = 8.0 s 一下：提到肩前并拉直毛巾 1.0 s、往上推住 6.0 s、放回大腿 1.0 s）；两次之间手放大腿上歇 2 s 写在 cue3 与动画里，不进节奏表（text.py 一下上限 8 s）；3 组 × 5 次，休 60 s；难度 1",
+    "coverFrame 150（5.0 s，推住、毛巾拉直）"
+   ],
+   "flags": [
+    "最接近：h-towel-isometric-curl 脚踩毛巾静力弯举——同样是对毛巾做静力，但站着、毛巾踩在脚下，往上弯举练手臂前侧；本条坐在椅子上、毛巾压在大腿下，双手在肩前往上推，练肩膀和手臂后侧",
+    "与 h-chair-seated-db-shoulder-press 椅坐双哑铃推举区分：坐姿与推举起始手位相同，但那条拿哑铃把手臂真推直再放下（动态）；本条不用哑铃，手和手肘始终停在肩前，只对毛巾使劲（静力）",
+    "与 h-db-press 站姿哑铃推举区分：站着拿哑铃动态推过头顶；本条坐椅、毛巾、静力不推起",
+    "偏离派单：保持期未加「肩略下沉、躯干绷紧」的身体小动作（加了会带动手位），只用肌肉高亮脉冲（track push）表示发力；手位全程不动、首尾一致",
+    "偏离派单：training 一下 8.0 s 不含两次之间的 2 s 休息（text.py 对一下超过 8 s 报警告，加进 LONG_REP_OK 需开哥同意）；休息写在 cue3，动画里有 2 s 手放大腿",
+    "毛巾画法：拉直的分段直线，两端在手里（握持通道中心），中段沿大腿外侧到椅面、横压在两条大腿下；休息时也按直线画，不画松垂的毛巾",
+    "派单 allowContact 写 hip|chair、footL|floor、footR|floor：自检只查身体胶囊对，库里坐椅动作（h-chair-seated-db-shoulder-press 等）都写 []，按现成写法留空；毛巾不登接触",
+    "双脚全组钉住（脚钉点漂移 0 mm）；自检最近 +61.7 mm；逐帧 301 帧无求解警告；首尾帧关节差 0 mm",
+    "预览说明：沙盒预览用 r14v/check-b3g.mjs（check-b3 的预览副本，只多把 spec v5.grip2 传给 installV5，与 tools/v5/render-masters-v5.mjs 一致），让左手也显示握拳；数值检测仍用仓库 check-b3.mjs"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 8.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 1,
+    "role": "form",
+    "zh": "手和手肘都不动，力往上使",
+    "en": "Hands and elbows stay still, the effort goes up",
+    "from": [
+     "cue3"
+    ]
+   },
+   {
+    "afterRep": 3,
+    "role": "halfway",
+    "zh": "肩膀往下沉，照常喘气不憋着",
+    "en": "Shoulders down, keep breathing normally",
+    "from": [
+     "commonErrors[0]",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}
