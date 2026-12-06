@@ -26,6 +26,8 @@ CANDIDATE_FAMILIES = (
     'fitness-b14', 'fitness-b15', 'fitness-b16', 'fitness-b17', 'fitness-b18',
     # fitness-r14 (Hark batch 1, 2026-12-06)
     'fitness-r14',
+    # fitness-yao-sk (Hark hark-sk, 刀刻特Yao 投稿第 213–424 条, 2026-12-07)
+    'fitness-yao-sk',
 )
 CAUTION_WORDS = {'knee': ['膝'], 'lumbar': ['腰', '下背'], 'shoulder': ['肩'], 'wrist': ['手腕', '腕'], 'neck': ['脖子', '颈'], 'ankle': ['脚踝', '踝'], 'hip': ['髋']}
 ORDER = {'none': 0, 'low': 1, 'moderate': 2}

@@ -1,0 +1,206 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-prone-bench-head-lift",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-prone-bench-head-lift.js",
+  "catalog/production/fitness-yao-sk/README.md"
+ ],
+ "name": {
+  "zh": "俯卧凳沿悬头抬头",
+  "en": "Prone Bench Head Lift"
+ },
+ "purpose": {
+  "zh": "趴在长凳上，头和脖子伸出凳头，让头往下沉、再用脖子后面的力气把头抬回到和后背一条线；专练脖子后面，常低头看手机、伏案的人可以多练",
+  "en": "Lie face down on a bench with your head and neck past the end. Let your head sink, then use the back of your neck to lift it back level with your back. It strengthens the back of your neck, handy if you spend hours looking down at a phone or desk."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "低头时下巴找胸口，抬头抬到和背一条线",
+    "en": "Chin toward your chest, then lift level with your back"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "找一张平凳或结实的沙发边，趴上去，胸口上沿刚好卡在凳子头上，脖子和头伸出凳外。两腿伸直放在凳上，两只手在凳子两边自然垂下，指尖快碰到地面。",
+    "en": "Lie face down on a flat bench or the edge of a sturdy sofa, with the top of your chest right at the end so your neck and head are off the edge. Legs long on the bench, arms hanging down on either side, fingertips just above the floor."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "让头一点点往下沉，下巴靠向胸口，沉到底稍停；再用脖子后面的力气把头抬起来，抬到后脑勺和后背在一条线上就停，别再往上仰。",
+    "en": "Let your head sink little by little, chin toward your chest, and pause at the bottom. Then use the back of your neck to lift your head until the back of your head is in line with your back. Stop there; don't tip it further up."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "抬过头，仰着脖子、眼睛去看前面",
+   "en": "Lifting too far, craning the neck to look ahead."
+  },
+  {
+   "zh": "头一下掉下去，再借着往回弹的劲甩上来",
+   "en": "Letting the head drop and bouncing it back up."
+  },
+  {
+   "zh": "肩膀跟着耸到耳朵边，用肩膀帮着抬",
+   "en": "Shrugging the shoulders up to help lift the head."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "脖子疼或发麻时，头只沉一半、抬一半，还不舒服就停",
+   "en": "If your neck hurts or tingles, lift through half the range; stop if it still bothers you."
+  },
+  {
+   "zh": "头晕时先停，双手扶地、慢慢从凳子上下来",
+   "en": "If you feel dizzy, stop, put your hands on the floor and get off the bench carefully."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "neck"
+  ],
+  "synergistMuscles": [
+   "upper-back"
+  ],
+  "equipment": [
+   "bench"
+  ],
+  "position": "prone",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   8,
+   15
+  ],
+  "restSeconds": [
+   30,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "让头往下沉",
+   "en": "Let it sink"
+  },
+  "peak": {
+   "zh": "下巴靠胸口",
+   "en": "Chin to chest"
+  },
+  "end": {
+   "zh": "抬到一条线",
+   "en": "Lift level"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   },
+   {
+    "id": "rest",
+    "seconds": 0.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-yao-sk": {
+   "changes": [
+    "fitness-yao-sk（hark-sk，2026-12-07）新写，来源刀刻特Yao BV1s1ZLY6EoL（俯卧沙发边悬头：慢慢低头拉长、再抬到头背一线）。沙发换成平凳（bench 道具，长 1.2 m、高 0.44 m，凳头齐胸口上沿 x=0），身体取 proneBody（t-prone-t-w 骨盆/胯/腰/脚）整体抬到凳面；双手在凳头两侧自然垂下（自由手，肘约 129°，指尖离地约 37 mm）",
+    "头动作只在 V5（spec v5r2.head [flex,lat,rot]，neck-relief r1 扩展，颈 45 %/头 55 %）：0°（与背一线）→ 45°（下巴靠胸口）；动画 8 s 两下：顶停 0.4、沉 2.0、底停 0.4、抬 1.0、顶停 0.2",
+    "rep_updown（真实节奏 go 2.0 + hold 0.5 + back 1.0 + rest 0.5 = 4.0 s 一下）；3 组 × 10 下，休 45 s；难度 2",
+    "coverFrame 72（2.4 s，头沉到底）"
+   ],
+   "flags": [
+    "与 t-supine-chin-tuck-head-lift（仰卧收下巴抬头，练脖子前面）、t-quadruped-neck-control（四点跪颈部控制，头有地心引力但幅度小、无凳）、h-side-lying-neck-lift（侧卧侧抬头）、t-standing-neck-isometric（站姿手抵头静力）区分：本条俯卧、头悬空在凳外，整颗头的重量由脖子后面上下抬放；UP 视频的仰卧沙发边版≈t-supine-chin-tuck-head-lift，未做",
+    "查重关键词（悬头 / 俯卧抬头 / 凳沿 / 颈后侧 / 颈伸；prone neck extension / head hang / bench neck）：ids.tsv（origin/main + 13 个 fitness-r14* 远端分支 1593 个 id）与 mhgd 已占 12 个 id 均无同动作",
+    "原视频是沙发扶手/沙发边，这里用平凳；居家可用结实的沙发边或床边代替（ai-tags substitutes 未列，因词表无 sofa/bed，写 requiredEquipment bench）——请开哥定是否改成床边",
+    "检测（neck-relief r1 check.mjs，stride 1，240 帧）：肘 129.4° 全程不变、膝 179.9°；躯干最低 442 mm（凳面 440 mm，+2 mm 贴凳）、腿 446–460 mm、脚 441.7 mm，手指尖最低 37 mm（不碰地）；头最低 408 mm（沉到底）；求解提示「脚踝按真实腿长限制」、胶囊自检 shinR|thighL 约 48.5 mm 与已发布 t-prone-t-w 同一俯卧腿型（同 fitness-r14 h-prone-w-raise 记录，测量伪影）；把脚踝抬 12 mm 去提示会让膝弯到 163°、腿离开凳面，故保留原腿型",
+    "bench 道具没有 QA 盒，身体–凳面距离按凳面高度 440 mm 与各部位最低点相减得出"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "抬到和背一条线，别仰头",
+    "en": "Level with your back, no higher",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "肩膀放松，别往上耸",
+    "en": "Shoulders loose, don't shrug",
+    "from": [
+     "commonErrors[2]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}
