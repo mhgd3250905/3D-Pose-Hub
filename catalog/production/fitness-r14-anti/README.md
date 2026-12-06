@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（14 项通过，1 项 3 轮未过已跳过）
+## 动作清单（15 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -20,6 +20,7 @@
 | 12 | `h-bear-pushup` | 熊式俯卧撑（Bear Push-Up） | 6.0 s（180 帧，2 下）/ `coverFrame: 48` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-bear-pushup.js) · [recipe](recipes/h-bear-pushup.json) · [text](../v3-text/h-bear-pushup.json) · [ai-tags](../../ai-tags/actions/h-bear-pushup.json) · [sheet](previews/h-bear-pushup-sheet.png) |
 | 13 | `h-wall-hip-press-hold` | 侧墙单腿顶膝静撑（Wall Hip Press Hold） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-wall-hip-press-hold.js) · [recipe](recipes/h-wall-hip-press-hold.json) · [text](../v3-text/h-wall-hip-press-hold.json) · [ai-tags](../../ai-tags/actions/h-wall-hip-press-hold.json) · [sheet](previews/h-wall-hip-press-hold-sheet.png) |
 | 14 | `h-kneeling-slider-chest-fly` | 跪姿滑盘夹胸（Kneeling Slider Chest Fly） | 6.0 s（180 帧，2 下）/ `coverFrame: 51` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-kneeling-slider-chest-fly.js) · [recipe](recipes/h-kneeling-slider-chest-fly.json) · [text](../v3-text/h-kneeling-slider-chest-fly.json) · [ai-tags](../../ai-tags/actions/h-kneeling-slider-chest-fly.json) · [sheet](previews/h-kneeling-slider-chest-fly-sheet.png) |
+| 15 | `h-push-up-shoulder-tap` | 俯卧撑接交替触肩（Push-Up to Shoulder Tap） | 8.0 s（240 帧，2 下交替）/ `coverFrame: 93` | **通过**（3 轮定版，`bilateral` 交替） | [spec](../../../drill-anim/specs/h-push-up-shoulder-tap.js) · [recipe](recipes/h-push-up-shoulder-tap.json) · [text](../v3-text/h-push-up-shoulder-tap.json) · [ai-tags](../../ai-tags/actions/h-push-up-shoulder-tap.json) · [sheet](previews/h-push-up-shoulder-tap-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -404,3 +405,33 @@
 | `primaryCue` | 4.32 s / -16.2 | 4.16 s / -16.1 | — | pass / pass |
 | `r.2`（`afterRep: 2`） | 1.56 s / -16.0 | 1.81 s / -16.2 | <= 2.0 s | pass / pass |
 | `r.5`（`afterRep: 5`） | 1.53 s / -16.2 | 1.49 s / -16.2 | <= 2.0 s | pass / pass |
+
+---
+
+## `h-push-up-shoulder-tap`（俯卧撑接交替触肩 · 第十五批 1/1，Round 3 定版，`bilateral` 交替）
+
+- **查重记录与近似动作区分**：开工前已全库复查 `*shoulder-tap*`、`*push-up*`、`*pushup*`（仅独立俯卧撑 `h-standard-pushup`、平板交替触肩 `rotator-cuff-A`、熊式触肩 `h-bear-shoulder-tap`），确认无撞车；已于 [h-push-up-shoulder-tap.json](../v3-text/h-push-up-shoulder-tap.json) `review.r3.flags` 明确区分 `h-standard-pushup`（仅推无触肩）、`rotator-cuff-A`（仅平板触肩无俯卧撑）与 `h-bear-shoulder-tap`（屈膝悬膝触肩），沿用 `h-db-curl-to-press` 组合动作命名与分段先例。
+- **动作编排与真实接触说明**：
+  - 8.0 s（240 帧）完整双下交替闭环：宽脚直臂平板（双脚略宽于肩，44 cm 跨距）-> 第 1 下俯卧撑下放（`f38: elbow 86.0/86.0°`、`torso 162.8 mm`）并推回直臂顶 -> 左手抬起轻拍右肩前侧（`f93`）回落 -> 第 2 下俯卧撑推回直臂顶 -> 右手抬起轻拍左肩前侧（`f213`）回落；全程抗旋转，骨盆侧移仅 `±1.2 mm`、双肩高度零侧倾（`LS.y = RS.y = 0.510 m`）。
+  - 真实接触仅登记 `qa.allowContact: ['handL|torso', 'handR|torso']`（手掌、脚尖垫面接触由 `pins`/`floor` 检验，仅额外登记触肩手与对侧肩前/胸壁轻触，不混列 `forearmL|torso`、`forearmR|torso`、`handL|upperArmR`、`handR|upperArmL` 等非接触对），零穿模。
+- **3 轮迭代记录**：
+  - Round 1：俯卧撑与交替触肩骨架成形，但触肩手略高且靠外，出现 `forearmR|torso = -8.5 mm` 穿模及垫子头端偏短。
+  - Round 2：收拢触肩手落点至前束正中并拉长/前移瑜伽垫，`selfClipWorst` 升至 `+9.7 mm`，四视角视觉复核 PASS；但 `stride 3` 暴露单臂抬落过渡期 6 帧告警（`h1` 侧倾抬高抬手侧肩 `+27 mm` 与 `arcDir: [0.98, -0.20, 0]` 向下前推致 `knee` 瞬降至 `162.8°`）及触肩期 `hand>torso = -13.7/-12.9 mm`。
+  - Round 3 定版：移除 `solve.vars` 中的 `h1` 消除单臂侧倾、改为向上弧线 `arc: 0.06, arcDir: [0.15, 0.98, 0]` + `blendPole: true`，并将 `touch.clear` 提至 `0.019`；全周期 80 帧 `solverWarnFrames = 0`、`kneeMin = 174.3°`、`selfClipWorst = +13.4 mm`、触肩点 `handL/R>torso = +8.9 / +10.6 mm`，四视角视觉复核 **CLEAN PASS**。
+- **V5 数值结果（`stride 3` 80 帧全周期复验，完整明细见 [h-push-up-shoulder-tap.metrics.json](previews/h-push-up-shoulder-tap.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.0 mm`、`loopMm = 0.000 mm`
+  - **关键姿态达标**：顶部直臂窗口 `elbowMin = 174.9 / 174.9°`（`>= 172°` PASS，`elbowMax = 175.3 / 175.3°`）；全周期直膝 `kneeMin = 174.3 / 174.3°`（`>= 172°` PASS，`kneeMax = 175.6 / 175.6°`）；俯卧撑谷底 `f38` `elbow = 86.0 / 86.0°`、`torso = 162.8 mm`、`head = 216.2 mm`；单臂支撑手与双脚钉地漂移均 `0.0 mm`（`handL/R = 1.9 / 2.7 mm`，`footL/R = 0.0 / 0.0 mm`，`floorWorst = ["footR", 0]`）；`selfClipWorst = +13.4 mm`（`forearmR|torso`，若不计 `allowContact` 胶囊最小仍为 `+9.7 mm`）；触肩保持期 `f93/f213`：`handL>torso = +8.9 mm`、`handR>torso = +10.6 mm`、`handL>upperArmR = +52.3 mm`、`handR>upperArmL = +51.2 mm`。
+- **预览验证**：
+  - 4×4 拼图：[h-push-up-shoulder-tap-sheet.png](previews/h-push-up-shoulder-tap-sheet.png)（`cam / front / side / top` × `f0 / f38 / f93 / f213`，图注全部为实测肘角/膝角/胸高/掌高/脚高读数，Round 3 视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-push-up-shoulder-tap-preview.mp4`，按 `.gitignore` 不入 Git）：80 帧 @ 10 fps = 8.0 s（360×360，86 KB，两下交替闭环），首尾帧平均像素差 `0.0000`。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-push-up-shoulder-tap.json](../v3-text/h-push-up-shoulder-tap.json)）：STYLE r3 + §8 + §9，`bilateral` 交替（`unilateral: false`，非 `each-side-separately`，口令用「同一侧 / 另一侧」），动态 `3 组 × 8 次（每拍一下算 1 次），休 60 s`（`doseRange: 2–4 × 6–12 次 / 45–90 s`，`repSeconds: 4.0 s`），`tags.difficulty: 2`，器械 `mat`，`coverFrame: 93`、`review.r3.flags`；`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-push-up-shoulder-tap.json](../../ai-tags/actions/h-push-up-shoulder-tap.json)）：`scenes: ["home", "gym", "hotel", "outdoor"]`、`requiredEquipment: ["mat"]`、`laterality: "alternating"`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `514/514 OK`，`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-push-up-shoulder-tap/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.72 s / -16.1 | 1.25 s / -16.2 | — | pass / pass |
+| `primaryCue` | 4.20 s / -16.0 | 4.27 s / -16.1 | — | pass / pass |
+| `r.2`（`afterRep: 2`） | 2.07 s / -16.2 | 2.00 s / -16.1 | <= 3.0 s | pass / pass |
+| `r.5`（`afterRep: 5`） | 2.37 s / -16.1 | 2.18 s / -16.2 | <= 3.0 s | pass / pass |
