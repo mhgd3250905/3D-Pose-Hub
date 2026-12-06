@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 517 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 177 个设计候选。
+本表按稳定 ID 收录 519 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 179 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（294）
+## 力量（295）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -182,6 +182,7 @@
 | [蜘蛛侠俯卧撑](actions/h-spiderman-pushup.json)<br>Spiderman Push-Up | [双语说明](../production/v3-text/h-spiderman-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 俯卧撑往下时把一侧膝盖从身体外侧带向同侧手肘，推起伸腿，下一个换另一侧。 |
 | [分腿站姿单臂弹力带划船](actions/h-split-stance-single-arm-band-row.json)<br>Split-Stance Single-Arm Band Row | [双语说明](../production/v3-text/h-split-stance-single-arm-band-row.json) | r2-v44 已收录 | 上肢 | 长弹力带、门锚 | 居家 | 分腿站、面对门锚，单手把弹力带拉到肋骨旁再慢慢送回；一组做完换手换前脚。 |
 | [徒手深蹲](actions/h-squat.json)<br>Bodyweight Squat | [双语说明](../production/v3-text/h-squat.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 不限场地、零器械的下肢力量首选，适合新手和工间站起来动一动时练大腿和臀部。 |
+| [深蹲脉冲](actions/h-squat-pulse.json)<br>Squat Pulse | [双语说明](../production/v3-text/h-squat-pulse.json) | 设计候选 | 下肢 | 徒手 | 居家、办公室、健身房、酒店、户外 | 蹲到大腿约平行后不站起，在低位小幅上下起伏计次，徒手持续练大腿前侧和臀部。 |
 | [前后错位俯卧撑](actions/h-staggered-pushup.json)<br>Staggered Push-Up | [双语说明](../production/v3-text/h-staggered-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 两手一前一后做俯卧撑，身体朝地不扭；一侧做完交换前后手。 |
 | [扶栏台阶单腿全幅提踵](actions/h-stair-single-leg-full-range-calf-raise.json)<br>Handrail-Assisted Full-Range Single-Leg Calf Raise | [双语说明](../production/v3-text/h-stair-single-leg-full-range-calf-raise.json) | r2-v44 已收录 | 下肢 | 台阶 | 居家 | 在台阶上练单腿小腿力量，脚跟能在台阶上下完整移动。 |
 | [标准俯卧撑](actions/h-standard-pushup.json)<br>Standard Push-Up | [双语说明](../production/v3-text/h-standard-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 标准俯卧撑：两手略宽于肩，身体一条线，胸口与胯一起下去再推起；做不满可跪地或撑高。 |
@@ -362,12 +363,13 @@
 | [扶椅站姿交替抬膝](actions/o-supported-march.json)<br>Chair-Supported Alternating March | [双语说明](../production/v3-text/o-supported-march.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅交替抬膝练平衡，年长者、入门或工间活动首选。 |
 | [扶椅单腿三向点地](actions/o-supported-star-reach.json)<br>Chair-Supported Three-Direction Reach | [双语说明](../production/v3-text/o-supported-star-reach.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅单腿微蹲三向点地，练膝和髋的单腿稳定，跑跳前准备。 |
 
-## 有氧（9）
+## 有氧（10）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [波比跳](actions/h-burpee.json)<br>Burpee | [双语说明](../production/v3-text/h-burpee.json) | 设计候选 | 全身 | 徒手 | 居家、健身房、户外 | 蹲下撑地、双脚跳成高平板（不做俯卧撑）、跳回再向上跳起双手过头；比逐脚后撤立卧撑多了跳跃，强度更高。 |
 | [交叉开合跳](actions/h-cross-jack.json)<br>Cross Jack | [双语说明](../production/v3-text/h-cross-jack.json) | 设计候选 | 全身 | 徒手 | 居家、健身房、户外 | 开合跳的节奏，合拢时双臂胸前交叉、双脚前后交叉落地并左右换前脚，张开时手脚同时打开；标准开合跳的交叉版。 |
+| [模拟跳绳（无绳）](actions/h-jump-rope-sim.json)<br>Imaginary Jump Rope | [双语说明](../production/v3-text/h-jump-rope-sim.json) | 设计候选 | 全身 | 徒手 | 居家、健身房、户外 | 不用绳子，并脚前脚掌连续小跳、手腕在胯旁画圈模拟甩绳；居家或户外热身、有氧都合适。 |
 | [标准开合跳](actions/h-jumping-jack.json)<br>Jumping Jack | [双语说明](../production/v3-text/h-jumping-jack.json) | 设计候选 | 全身 | 徒手 | 居家、健身房、户外 | 双脚同时跳开又并回，同时双臂从身侧举过头再放下，连续开合练心肺。 |
 | [侧向滑步](actions/h-lateral-shuffle.json)<br>Lateral Shuffle | [双语说明](../production/v3-text/h-lateral-shuffle.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、户外 | 半蹲运动姿势，向右滑两步再向左滑两步回原位，双脚不交叉不并拢，左右往返计次，带心率、练侧向移动。 |
 | [原地踏步摆臂](actions/h-march-in-place.json)<br>March in Place with Arm Swing | [双语说明](../production/v3-text/h-march-in-place.json) | 设计候选 | 全身 | 徒手 | 居家、办公室、健身房、酒店、户外 | 先抬右膝、摆左臂，再换脚。双脚轮流回到原处，适合低冲击热身。 |
