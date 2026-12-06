@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（24 项通过，1 项 3 轮未过已跳过）
+## 动作清单（25 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -30,6 +30,7 @@
 | 22 | `h-b-stance-bridge` | 错步臀桥（B-Stance Glute Bridge） | 8.0 s（240 帧，2 下）/ `coverFrame: 60` | **通过**（首轮一次定版，`unilateral`） | [spec](../../../drill-anim/specs/h-b-stance-bridge.js) · [recipe](recipes/h-b-stance-bridge.json) · [text](../v3-text/h-b-stance-bridge.json) · [ai-tags](../../ai-tags/actions/h-b-stance-bridge.json) · [sheet](previews/h-b-stance-bridge-sheet.png) |
 | 23 | `h-wall-backhand-wrist-stretch` | 手背撑墙腕伸拉伸（Wall Backhand Wrist Stretch） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-wall-backhand-wrist-stretch.js) · [recipe](recipes/h-wall-backhand-wrist-stretch.json) · [text](../v3-text/h-wall-backhand-wrist-stretch.json) · [ai-tags](../../ai-tags/actions/h-wall-backhand-wrist-stretch.json) · [sheet](previews/h-wall-backhand-wrist-stretch-sheet.png) |
 | 24 | `h-prone-straight-leg-abduction` | 俯卧直腿外展（Prone Straight-Leg Abduction） | 8.0 s（240 帧，2 下）/ `coverFrame: 57` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-prone-straight-leg-abduction.js) · [recipe](recipes/h-prone-straight-leg-abduction.json) · [text](../v3-text/h-prone-straight-leg-abduction.json) · [ai-tags](../../ai-tags/actions/h-prone-straight-leg-abduction.json) · [sheet](previews/h-prone-straight-leg-abduction-sheet.png) |
+| 25 | `h-chair-seated-thoracic-extension-reach` | 坐椅持物胸椎后仰（Seated Chair Thoracic Extension Reach） | 6.0 s（180 帧，1 下 3-1-2）/ `coverFrame: 105` | **通过**（首轮一次定版，`bilateral`） | [spec](../../../drill-anim/specs/h-chair-seated-thoracic-extension-reach.js) · [recipe](recipes/h-chair-seated-thoracic-extension-reach.json) · [text](../v3-text/h-chair-seated-thoracic-extension-reach.json) · [ai-tags](../../ai-tags/actions/h-chair-seated-thoracic-extension-reach.json) · [sheet](previews/h-chair-seated-thoracic-extension-reach-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -711,3 +712,29 @@
 | `primaryCue` | 4.06 s / -16.1 | 3.81 s / -16.0 | — | pass / pass |
 | `r.3`（`afterRep: 3`） | 2.51 s / -16.1 | 2.11 s / -16.1 | <= 3.0 s | pass / pass |
 | `r.6`（`afterRep: 6`） | 2.58 s / -16.0 | 1.67 s / -16.1 | <= 3.0 s | pass / pass |
+
+---
+
+## `h-chair-seated-thoracic-extension-reach`（坐椅持物胸椎后仰 · 第二十五批 1/1，首轮一次定版，`bilateral`）
+
+- **查重记录与 `h-chair-tspine` 区分**：开工前已中英多关键词复查 `origin/main`、全部远端 `r14` 分支及本地全库，确认 0 撞车；已于本节及 [h-chair-seated-thoracic-extension-reach.json](../v3-text/h-chair-seated-thoracic-extension-reach.json) `review.r3.flags` 明确区分：
+  - `h-chair-tspine`（跪姿扶椅开上背）：跪姿在垫上、双肘搭在椅面上通过下沉肩胸静态/动态打开上背；
+  - 本动作 `h-chair-seated-thoracic-extension-reach`：坐姿坐于椅面前半（`chair` + 一只 `dumbbell`，文案兼写「或一本厚书」），双脚踩地、膝约 90°，双手合握哑铃两端、双臂伸直举至前上方约 45°，胯与下肢保持完全不动、臀部全程贴实椅面，由上背主导后仰打开胸口 3 s（腰不过度塌）、双臂随上身一起后移、停 1 s、再 2 s 回到坐直。
+- **V5 数值结果（`stride 3` 60 帧全周期复验，完整明细见 [h-chair-seated-thoracic-extension-reach.metrics.json](previews/h-chair-seated-thoracic-extension-reach.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.00 mm`、`loopMm = 0.000 mm`
+  - **关键姿态与上背后仰达标**：双臂全程伸直肘角 **`175.1–176.0°`**（`L=R ≥ 172°` PASS，起始前上举 `47.4°` → 顶峰随胸口后移打开至 `85.4°`）；双膝全程锁稳 **`95.4 / 95.4°`**；脊柱分段后仰（`v5.segmentedSpine: true`）以上背胸椎为主（`THOR = 26°`、`LUM = 5°`，腰不过度塌、顶峰上背清晰避开椅背不穿模）
+  - **接触、钉地与椅面贴合**：臀部与双脚 3 处固定点（`pelvis / leftFoot / rightFoot`）60 帧漂移全部 **`0.0 mm`**（`hubPins` 全 `0.0 mm`）；双脚平贴地面 `floorMinMm.footL/R = 0.0 / 0.0 mm`；坐于椅面前半贴实不离位且不穿椅面（椅面 `boxMinMm.thighL/R = -0.9 / -0.1 mm`，`≤ 2 mm` PASS）；单哑铃居中横置于双掌之间（`wristSpan = 302.8 mm`、`palmSpan = 249.1 mm`）；`armMinRadius = 0.849`、`max|elbowTwist| = 2.6°`、`selfClipWorst = +90.1 mm`（零穿模）；`allowContact` 仅登记真实接触 `['pelvis|chair', 'thighL|chair', 'thighR|chair', 'footL|floor', 'footR|floor', 'handL|dumbbell', 'handR|dumbbell']`。
+- **预览验证**：
+  - 4×4 拼图：[h-chair-seated-thoracic-extension-reach-sheet.png](previews/h-chair-seated-thoracic-extension-reach-sheet.png)（`cam / side / front / top` × `f000 / f045 / f105 / f177`，Round 1 视觉复核 **ONE-SHOT 10/10 CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-chair-seated-thoracic-extension-reach-preview.mp4`，按 `.gitignore` 不入 Git）：60 帧 @ 10 fps = 6.0 s（320×320，51 KB，3-1-2 节拍闭环），首尾帧平均像素差 **`0.0000`**。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-chair-seated-thoracic-extension-reach.json](../v3-text/h-chair-seated-thoracic-extension-reach.json)）：STYLE r3 + §8 + §9，`bilateral`，`rep_hold` `3 组 × 10 次，休 45 s`（`doseRange: 2–4 × 8–15 次 / 30–60 s`，`repSeconds: 6 s`：`go 3.0 / hold 1.0 / back 2.0`），仅写 `tags.difficulty: 2`，器械正式 id `["chair", "dumbbell"]`（文案含厚书替代），`coverFrame: 105`、`review.r3.flags`；全文件零禁词，`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-chair-seated-thoracic-extension-reach.json](../../ai-tags/actions/h-chair-seated-thoracic-extension-reach.json)）：`scenes: ["home", "gym", "hotel"]`、`requiredEquipment: ["chair", "dumbbell"]`、`laterality: "bilateral"`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `524/524 OK`（0 警告），`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-chair-seated-thoracic-extension-reach/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.81 s / -16.1 | 2.14 s / -16.2 | — | pass / pass |
+| `primaryCue` | 3.99 s / -16.1 | 3.74 s / -16.1 | — | pass / pass |
+| `r.3`（`afterRep: 3`） | 2.23 s / -16.0 | 1.95 s / -16.1 | <= 5.0 s | pass / pass |
+| `r.6`（`afterRep: 6`） | 2.58 s / -16.1 | 1.81 s / -16.1 | <= 5.0 s | pass / pass |
