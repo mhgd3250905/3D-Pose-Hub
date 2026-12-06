@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 521 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 181 个设计候选。
+本表按稳定 ID 收录 522 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 182 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -472,7 +472,7 @@
 | [面墙画弧摆腿](actions/t-wall-leg-arc-swing.json)<br>Wall Crescent Leg Arc | [双语说明](../production/v3-text/t-wall-leg-arc-swing.json) | r2-v44 已收录 | 下肢 | 墙 | 居家、办公室、健身房 | 面对墙双手扶墙，一条腿伸直从身体左前上方画一个大弧扫到右侧高处，唤醒大腿内侧和屁股外侧。 |
 | [宽距侧蹲（一腿伸直）左右移](actions/t-wide-side-squat-shift.json)<br>Straight-Leg Side Squat Shift | [双语说明](../production/v3-text/t-wide-side-squat-shift.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房 | 打开大腿内侧和髋，左右移重心，为腿部动作热身 |
 
-## 静态拉伸（65）
+## 静态拉伸（66）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -506,6 +506,7 @@
 | [仰卧屈膝扭转](actions/h-supine-twist.json)<br>Lying Knee-Drop Twist | [双语说明](../production/v3-text/h-supine-twist.json) | r2-v44 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 仰躺双膝倒向一侧放松腰和身体两侧，适合训练后或睡前。 |
 | [跪坐勾趾足底拉伸](actions/h-toe-squat.json)<br>Toe Squat | [双语说明](../production/v3-text/h-toe-squat.json) | 设计候选 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 双膝跪垫、十趾回勾踩实并坐到竖起的脚跟上，深度拉伸脚底、脚趾后侧和小腿，适合跑步或久站后放松。 |
 | [上犬式](actions/h-upward-dog.json)<br>Upward-Facing Dog | [双语说明](../production/v3-text/h-upward-dog.json) | 设计候选 | 全身 | 瑜伽垫 | 居家、健身房、酒店 | 俯卧双手撑直推起胸口、大腿与膝盖离地，仅手掌和脚背着地保持，深度打开胸前与肚子前面，进阶于眼镜蛇式。 |
+| [手背撑墙腕伸拉伸](actions/h-wall-backhand-wrist-stretch.json)<br>Wall Backhand Wrist Stretch | [双语说明](../production/v3-text/h-wall-backhand-wrist-stretch.json) | 设计候选 | 上肢 | 墙 | 居家、健身房、酒店、办公室 | 面墙分腿站立，双臂肩高伸直、双手背平贴墙面手指朝下前压拉伸腕背与小臂上侧，难度 1。 |
 | [靠墙小腿拉伸](actions/h-wall-calf.json)<br>Wall Calf Stretch | [双语说明](../production/v3-text/h-wall-calf.json) | r2-v44 已收录 | 下肢 | 墙 | 居家、办公室、健身房、户外、酒店 | 扶墙直腿拉小腿后侧，跑步走路后或工间都可做。 |
 | [扶墙屈膝小腿拉伸](actions/h-wall-calf-bent-knee.json)<br>Bent-Knee Wall Calf Stretch | [双语说明](../production/v3-text/h-wall-calf-bent-knee.json) | r2-v44 已收录 | 下肢 | 墙 | 居家、办公室、健身房、户外、酒店 | 扶墙屈膝拉小腿深层，直腿小腿拉伸的补充，改善脚踝前弯。 |
 | [靠墙单臂胸肌拉伸](actions/h-wall-pec.json)<br>Single-Arm Wall Pec Stretch | [双语说明](../production/v3-text/h-wall-pec.json) | r2-v44 已收录 | 上肢 | 墙 | 居家、办公室、健身房、户外、酒店 | 一只手贴墙，脚带着身体慢慢转开，拉伸同侧胸口和肩膀前面。 |

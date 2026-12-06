@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（22 项通过，1 项 3 轮未过已跳过）
+## 动作清单（23 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -28,6 +28,7 @@
 | 20 | `h-towel-isometric-deadlift` | 踩毛巾静力硬拉（Foot-Anchored Towel Deadlift Hold） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-towel-isometric-deadlift.js) · [recipe](recipes/h-towel-isometric-deadlift.json) · [text](../v3-text/h-towel-isometric-deadlift.json) · [ai-tags](../../ai-tags/actions/h-towel-isometric-deadlift.json) · [sheet](previews/h-towel-isometric-deadlift-sheet.png) |
 | 21 | `h-db-rotational-row` | 哑铃分腿单臂转体划船（Split-Stance Single-Arm Rotational Dumbbell Row） | 8.0 s（240 帧，2 下）/ `coverFrame: 54` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-db-rotational-row.js) · [recipe](recipes/h-db-rotational-row.json) · [text](../v3-text/h-db-rotational-row.json) · [ai-tags](../../ai-tags/actions/h-db-rotational-row.json) · [sheet](previews/h-db-rotational-row-sheet.png) |
 | 22 | `h-b-stance-bridge` | 错步臀桥（B-Stance Glute Bridge） | 8.0 s（240 帧，2 下）/ `coverFrame: 60` | **通过**（首轮一次定版，`unilateral`） | [spec](../../../drill-anim/specs/h-b-stance-bridge.js) · [recipe](recipes/h-b-stance-bridge.json) · [text](../v3-text/h-b-stance-bridge.json) · [ai-tags](../../ai-tags/actions/h-b-stance-bridge.json) · [sheet](previews/h-b-stance-bridge-sheet.png) |
+| 23 | `h-wall-backhand-wrist-stretch` | 手背撑墙腕伸拉伸（Wall Backhand Wrist Stretch） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-wall-backhand-wrist-stretch.js) · [recipe](recipes/h-wall-backhand-wrist-stretch.json) · [text](../v3-text/h-wall-backhand-wrist-stretch.json) · [ai-tags](../../ai-tags/actions/h-wall-backhand-wrist-stretch.json) · [sheet](previews/h-wall-backhand-wrist-stretch-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -648,3 +649,33 @@
 | `primaryCue` | 4.02 s / -16.1 | 3.58 s / -16.2 | — | pass / pass |
 | `r.3`（`afterRep: 3`） | 2.25 s / -16.2 | 1.86 s / -16.2 | <= 2.5 s | pass / pass |
 | `r.6`（`afterRep: 6`） | 1.97 s / -16.0 | 1.74 s / -16.2 | <= 2.5 s | pass / pass |
+
+---
+
+## `h-wall-backhand-wrist-stretch`（手背撑墙腕伸拉伸 · 第二十三批 1/1，Round 2 定版，`bilateral`）
+
+- **查重记录与近似动作区分**：开工前已中英多关键词复查 `origin/main`、全部远端 `r14` 分支（`antigravity/fitness-r14-anti`、`codex/fitness-r14-chairhf`、`codex/fitness-r14-walldb`、`hark/fitness-r14*`、`qua/fitness-r14*`）及全库，确认 0 撞车；已于本节及 [h-wall-backhand-wrist-stretch.json](../v3-text/h-wall-backhand-wrist-stretch.json) `review.r3.flags` 明确区分：
+  - `h-standing-wrist-extensor-stretch`：不靠墙，站姿单侧垂腕（或另一只手轻拉）拉伸；
+  - `t-quadruped-backhand-press`：跪姿四点撑地、双手背撑在地面垫上做轻微挤压热身；
+  - `h-wall-wrist-flexor-stretch`：站姿单侧**掌心**贴墙、手指朝上拉伸前臂掌侧；
+  - 本动作 `h-wall-backhand-wrist-stretch`：站姿面墙约一臂远、前后分腿微屈膝，双臂肩高伸直（肘 `174.8° ≥ 170°`），**双手背平贴墙面、手指朝下**，身体向墙前压加深屈腕拉伸（`90° → 104°`），双侧同步拉伸且双手背全程钉墙不滑。
+- **2 轮迭代记录**：
+  - Round 1：双手背贴墙（`-0.2 / +0.5 mm`）、`elbow = 174.8°`、`armMinRadius = 0.859` 与四视角视觉效果一次过线；仅起始/末尾 7 帧因后脚 `FR.z = -0.20` 略达腿长极限触发 `solverWarnFrames = 7`（右脚漂移 `2.2 mm`）。
+  - Round 2 定版：将后脚略前收至 `FR.z = -0.17`、`WY = 1.335`，起始双膝柔和微屈 `158.9° / 159.2°`，`solverWarnFrames` 清零为 **`0`**、双手背与双脚 4 处钉点漂移全部 **`0.0 mm`**，视觉复核 **CLEAN PASS**。
+- **V5 数值结果（`stride 3` 60 帧全周期复验，完整明细见 [h-wall-backhand-wrist-stretch.metrics.json](previews/h-wall-backhand-wrist-stretch.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.0 mm`、`loopMm = 0.000 mm`
+  - **关键姿态与接触达标**：双臂伸直肘角 **`174.8 / 174.8°`**（`≥ 170°` PASS），前后分腿屈膝 `158.9°/159.2° → 115.5°/115.4°`，屈腕角 `90° → 104°`（肩部前移 `+14.4 mm`、柔和下压 `-117.2 mm`）；双手背贴墙 `wallMinMm.handL/R = -0.2 / +0.5 mm`（接触面不穿 `≤ 2 mm` PASS），双手背与双脚 60 帧钉点漂移全部 **`0.0 mm`**（`floorMinMm.footL/R = 0.0 / 0.0 mm`）；`armMinRadius = 0.859 / 0.859`（肘扭 `±3.6–6.1°`、腕扭 `±2.3–11.1°`）、`selfClipWorst = +146.5 mm`（`shinL|thighR`，零穿模）；`allowContact` 仅登记 `['handL|wall', 'handR|wall', 'footL|floor', 'footR|floor']`。
+- **预览验证**：
+  - 4×4 拼图：[h-wall-backhand-wrist-stretch-sheet.png](previews/h-wall-backhand-wrist-stretch-sheet.png)（`cam / side / back34 / top` × `f0 / f27 / f90 / f177`，Round 2 视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-wall-backhand-wrist-stretch-preview.mp4`，按 `.gitignore` 不入 Git）：60 帧 @ 10 fps = 6.0 s（360×360，26 KB，闭环），首尾帧平均像素差 `0.0000`。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-wall-backhand-wrist-stretch.json](../v3-text/h-wall-backhand-wrist-stretch.json)）：STYLE r3 + §8 + §9，`bilateral`，静态拉伸 `3 组 × 15 s，休 30 s`（`doseRange: 2–4 × 10–30 s / 15–45 s`），仅写 `tags.difficulty: 1`，器械正式 id `wall`，`coverFrame: 90`、`review.r3.flags`；全文件零禁词，`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-wall-backhand-wrist-stretch.json](../../ai-tags/actions/h-wall-backhand-wrist-stretch.json)）：`scenes: ["home", "gym", "hotel", "office"]`、`requiredEquipment: ["wall"]`、`laterality: "bilateral"`、`difficulty: 1`；`tools/ai-tags/validate.py --strict` 返回 `522/522 OK`（0 警告），`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-wall-backhand-wrist-stretch/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.83 s / -16.2 | 1.60 s / -16.2 | — | pass / pass |
+| `primaryCue` | 3.92 s / -16.2 | 4.34 s / -16.1 | — | pass / pass |
+| `g.set.1`（`at: 4`） | 2.55 s / -16.1 | 2.09 s / -16.2 | 3.7 s | pass / pass |
+| `g.set.2`（`at: 8`） | 2.48 s / -16.1 | 2.14 s / -16.2 | 3.7 s | pass / pass |
