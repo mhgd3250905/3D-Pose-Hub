@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（20 项通过，1 项 3 轮未过已跳过）
+## 动作清单（21 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -26,6 +26,7 @@
 | 18 | `h-rock-to-stand` | 滚背起立（Rock to Stand） | 6.0 s（180 帧，1 下）/ `coverFrame: 90` | **通过**（3 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-rock-to-stand.js) · [recipe](recipes/h-rock-to-stand.json) · [text](../v3-text/h-rock-to-stand.json) · [ai-tags](../../ai-tags/actions/h-rock-to-stand.json) · [sheet](previews/h-rock-to-stand-sheet.png) |
 | 19 | `h-table-inverted-curl` | 桌沿反握徒手弯举（Table Inverted Bodyweight Curl） | 8.0 s（240 帧，2 下）/ `coverFrame: 54` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-table-inverted-curl.js) · [recipe](recipes/h-table-inverted-curl.json) · [text](../v3-text/h-table-inverted-curl.json) · [ai-tags](../../ai-tags/actions/h-table-inverted-curl.json) · [sheet](previews/h-table-inverted-curl-sheet.png) |
 | 20 | `h-towel-isometric-deadlift` | 踩毛巾静力硬拉（Foot-Anchored Towel Deadlift Hold） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-towel-isometric-deadlift.js) · [recipe](recipes/h-towel-isometric-deadlift.json) · [text](../v3-text/h-towel-isometric-deadlift.json) · [ai-tags](../../ai-tags/actions/h-towel-isometric-deadlift.json) · [sheet](previews/h-towel-isometric-deadlift-sheet.png) |
+| 21 | `h-db-rotational-row` | 哑铃分腿单臂转体划船（Split-Stance Single-Arm Rotational Dumbbell Row） | 8.0 s（240 帧，2 下）/ `coverFrame: 54` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-db-rotational-row.js) · [recipe](recipes/h-db-rotational-row.json) · [text](../v3-text/h-db-rotational-row.json) · [ai-tags](../../ai-tags/actions/h-db-rotational-row.json) · [sheet](previews/h-db-rotational-row-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -589,3 +590,34 @@
 | `primaryCue` | 4.34 s / -16.0 | 4.09 s / -16.7 | — | pass / pass |
 | `r.1`（`afterRep: 1`） | 2.53 s / -16.0 | 2.28 s / -16.1 | <= 7.0 s | pass / pass |
 | `r.3`（`afterRep: 3`） | 2.74 s / -16.1 | 1.88 s / -16.0 | <= 7.0 s | pass / pass |
+
+---
+
+## `h-db-rotational-row`（哑铃分腿单臂转体划船 · 第二十一批 1/1，Round 3 定版，`unilateral`）
+
+- **查重记录与近似动作区分**：开工前已中英多关键词复查本地全库及全部 267 个远端分支（含 `origin/hark/fitness-r14*`、`origin/qua/fitness-r14*`），确认 0 撞车；已于 [h-db-rotational-row.json](../v3-text/h-db-rotational-row.json) `review.r3.flags` 明确区分 `h-db-row`（扶椅划船、不转体）、`h-split-stance-single-arm-band-row`（直立拉带、不转体）与 `h-quadruped-open`（跪撑徒手开胸、不负重）。
+- **动作设计与真实接触说明**：
+  - 左腿在前（前膝微屈 `136.4°`）、右腿在后（`173.4°`）分腿全掌踩地（双脚 80 帧钉地漂移 `0.0 / 0.0 mm`），骨盆方正完全静止（`pelvisDrift = 0.000 mm`、`pelvisRotQDiff = 0.00000`），屈胯平背俯身 `45°`；左手经 `v5r2.hands` 展平稳放并钉在前腿左大腿上表面（`leftHand` 漂移 `0.2 mm`、`hubPins.leftWrist = 0.0 mm`、`handL>thighL = +6.1..+6.6 mm` 贴合不滑不穿）。
+  - 右手持哑铃（`v5r2.hands` 紧握拳，`startingSide: right`），底部伸直相位肘角 **`174.8°`**（`>= 172°` PASS）；划向右侧胯旁同时仅胸椎绕 45° 脊柱轴向右侧转开 **`45°`**、右肘朝上（`f54` 右肘 `79.0°`、高于右肩 `+7.1 mm`）、停 `1.0 s` 后转回放直（8.0 s / 240 帧 2 下闭环，`loopMm = 0.000 mm`）。
+  - 全周期持铃右肘距躯干表面最小净空 **`+102.5 mm`**、右腕距躯干表面最小净空 **`+141.6 mm`**（均远超 `>= 30 mm` 门禁）；`qa.allowContact` 仅登记真实接触 `['footL|floor', 'footR|floor', 'handL|thighL']`。
+- **3 轮迭代记录**：
+  - Round 1：分腿 45° 平背、骨盆零转动、`elbowR底 = 174.8°` 与哑铃闭拳一次成形；但左手因估算膝位偏后致 `handL>thighL = -91.0 mm`（指尖穿左大腿），且 `frame:'world'` 误写 `poleUp` 致顶峰右肘偏外、肘扭 `+120.6°`。
+  - Round 2：改用 `pole` 令 `f54` 右肘朝上高于右肩 `+7.1 mm` 且肘扭降至 `-39.3°`；按 V5 实测左大腿抬高左手消除指尖穿模，但手腕/掌根仍略陷大腿轮廓（`handL>thighL = -59.8 mm`、`forearmL|thighL = -11.6 mm`）。
+  - Round 3 定版：将左手掌沿左大腿法向精确抬至 `t = 0.64, +130 mm TH_UP` 并配左右肘扭微调，实现 `handL>thighL = +6.1..+6.6 mm`、`selfClipWorst = +27.7 mm`（`forearmL|thighL` 全正净空）、`f54` 右肘扭 `-17.3°`，四视角视觉复核 **CLEAN PASS**。
+- **V5 数值结果（`stride 3` 80 帧全周期复验，完整明细见 [h-db-rotational-row.metrics.json](previews/h-db-rotational-row.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.16 mm`、`loopMm = 0.000 mm`
+  - **关键姿态达标**：底部直臂右肘 **`174.8°`**（`>= 172°` PASS），顶峰 `f54` 右肘 `79.0°`（高于右肩 `+7.1 mm`、`elbTw = -17.3°`、`handTw = +19.5°`）；骨盆漂移 `0.000 mm`、骨盆旋转差 `0.00000`、仅胸椎转开 `45°`；右肘/右腕距躯干表面最小净空 `+102.5 / +141.6 mm`（`>= 30 mm` PASS）；左手平放左大腿 `handL>thighL = +6.1..+6.6 mm`、`selfClipWorst = +27.7 mm`（零穿模）；双脚 `0.0 / 0.0 mm`、左手 `0.2 mm`（`leftWrist 0.0 mm`）。
+- **预览验证**：
+  - 4×4 拼图：[h-db-rotational-row-sheet.png](previews/h-db-rotational-row-sheet.png)（`cam / side / front / top` × `f0 / f27 / f54 / f237`，Round 3 视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-db-rotational-row-preview.mp4`，按 `.gitignore` 不入 Git）：80 帧 @ 10 fps = 8.0 s（360×360，65 KB，2 下闭环），首尾帧平均像素差 `0.0000`。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-db-rotational-row.json](../v3-text/h-db-rotational-row.json)）：STYLE r3 + §8 + §9，`unilateral`（`startingSide: right`、`perSide: each-side-separately`），`rep_hold` 每侧 `3 组 × 8 次，休 60 s`（`doseRange: 2–4 × 6–12 次 / 45–90 s`，`repSeconds: 4.0 s`：`go 1.2 / hold 1.0 / back 1.8`），仅写 `tags.difficulty: 2`，器械正式 id `dumbbell`，`coverFrame: 54`、`review.r3.flags`；口播用「同一侧/另一侧」、零「髋部」与医疗禁词，`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-db-rotational-row.json](../../ai-tags/actions/h-db-rotational-row.json)）：`scenes: ["home", "gym"]`、`requiredEquipment: ["dumbbell"]`、`laterality: "unilateral"`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `520/520 OK`（0 警告），`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-db-rotational-row/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 2.18 s / -16.2 | 2.46 s / -16.1 | — | pass / pass |
+| `primaryCue` | 4.64 s / -16.2 | 4.09 s / -16.1 | — | pass / pass |
+| `r.2`（`afterRep: 2`） | 2.30 s / -16.0 | 2.23 s / -16.1 | <= 3.0 s | pass / pass |
+| `r.5`（`afterRep: 5`） | 2.41 s / -16.1 | 2.14 s / -16.1 | <= 3.0 s | pass / pass |

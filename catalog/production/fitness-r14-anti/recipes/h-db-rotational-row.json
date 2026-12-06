@@ -1,0 +1,81 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-rotational-row",
+  "nameZh": "哑铃分腿单臂转体划船",
+  "nameEn": "Split-Stance Single-Arm Rotational Dumbbell Row",
+  "spec": "drill-anim/specs/h-db-rotational-row.js",
+  "specSha256Lf": "0439b227a18f1dd196a2da94d58e8f6e1df869c789078cb98ae3d7155d843866",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.16,
+    "k": 0.96,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.88,
+      0.26,
+      0.68
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "pelvis"
+    ],
+    "at": 1.8
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets + preview mp4); V5 production render left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14（antigravity/fitness-r14-anti）：前后分腿站、前膝微屈，屈胯俯身约 45°背平，空手平放并钉住在前腿大腿上不滑，另一手持哑铃垂于肩下（底部肘 ≥172°）；把哑铃划向胯侧同时只转胸口向持铃侧转开约 45°、肘朝上（手/肘距躯干 ≥3 cm，骨盆不转），停 1 s 后转回放直（8s 2 下闭环，unilateral，每侧 3×8 休 60 s，难度 2）",
+    "plans": "左腿在前右腿在后分腿站立、骨盆与双脚全程固定（0.0 mm 漂移），仅胸椎绕 45° 俯身脊柱轴向右侧转开 45°；左手平掌经 v5r2.hands 贴合钉住左大腿上表面（0.0 mm 漂移），右手握拳持哑铃由底部直臂（≥172°）划向右侧胯旁且肘朝上并保持 ≥3 cm 躯干净空。",
+    "selectedSpec": "drill-anim/specs/h-db-rotational-row.js",
+    "relatedPublishedAction": "h-db-row"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
