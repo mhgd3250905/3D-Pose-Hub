@@ -66,7 +66,7 @@
 | [椅子保加利亚分腿蹲](actions/h-bulgarian.json)<br>Bulgarian Split Squat | [双语说明](../production/v3-text/h-bulgarian.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、健身房、酒店 | 只需一把椅子的单腿力量主力动作，居家练腿首选进阶。 |
 | [扶墙提踵](actions/h-calf-raise.json)<br>Wall-Supported Calf Raise | [双语说明](../production/v3-text/h-calf-raise.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 扶墙提踵是练小腿的入门动作，工位旁随时能做。 |
 | [椅子反撑](actions/h-chair-dip.json)<br>Chair Dip | [双语说明](../production/v3-text/h-chair-dip.json) | r2-v44 已收录 | 上肢 | 椅子/凳子 | 居家、健身房、酒店 | 只要一把稳固椅子就能练三头肌，肩前侧敏感者慎用。 |
-| [双脚搭椅侧桥上顶](actions/h-chair-feet-side-plank-hip-dip.json)<br>Feet-on-Chair Side Plank Hip Dip | [双语说明](../production/v3-text/h-chair-feet-side-plank-hip-dip.json) | 设计候选 | 核心 | 椅子/凳子、瑜伽垫 | 居家、酒店 | 前臂侧桥、双脚搭在椅面上，胯慢慢下沉再顶回一条直线；练腰侧和撑地肩膀，是脚在地上的侧桥上顶的进阶。 |
+| [双脚搭椅侧桥上顶](actions/h-chair-feet-side-plank-hip-dip.json)<br>Feet-on-Chair Side Plank Hip Dip | [双语说明](../production/v3-text/h-chair-feet-side-plank-hip-dip.json) | 设计候选 | 核心 | 椅子/凳子、瑜伽垫 | 居家、酒店 | 直臂侧桥、双脚搭在椅面上，胯慢慢下沉再顶回一条直线；练腰侧和撑地肩膀，是脚在地上的侧桥上顶的进阶。 |
 | [脚跟搭椅反向平板](actions/h-chair-heels-reverse-plank.json)<br>Heels-on-Chair Reverse Plank | [双语说明](../production/v3-text/h-chair-heels-reverse-plank.json) | 设计候选 | 下肢、上肢 | 椅子/凳子 | 居家、酒店 | 坐地脚跟搭椅，双手身后撑地把胯顶起成一条线停住；练臀部、大腿后侧和肩臂后侧，是反向平板的加强版。 |
 | [扶椅站姿后踢腿](actions/h-chair-kickback.json)<br>Chair-Supported Standing Kickback | [双语说明](../production/v3-text/h-chair-kickback.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅站姿后踢腿，工位旁就能激活臀部。 |
 | [幻椅式](actions/h-chair-pose.json)<br>Chair Pose | [双语说明](../production/v3-text/h-chair-pose.json) | 设计候选 | 下肢、全身 | 瑜伽垫 | 居家、健身房、酒店、户外 | 双脚与髋同宽、屈髋屈膝下坐至膝约 105°、脊柱直背前倾约 34°、双臂经耳侧斜上伸直的幻椅式等长停留，难度 2。 |
@@ -494,12 +494,12 @@
 | [杰斐逊卷体](actions/h-jefferson-curl.json)<br>Jefferson Curl | [双语说明](../production/v3-text/h-jefferson-curl.json) | 设计候选 | 核心、下肢 | 哑铃 | 居家、健身房 | 轻负重逐节卷背前屈，给有基础的人拉开后背与大腿后侧。 |
 | [膝盖碰墙脚踝活动](actions/h-knee-wall-dorsiflexion-native.json)<br>Knee-to-Wall Ankle Mobility | [双语说明](../production/v3-text/h-knee-wall-dorsiflexion-native.json) | r2-v44 已收录 | 下肢 | 墙 | 居家、办公室、健身房、户外、酒店 | 对着墙练脚踝前弯幅度，适合深蹲或跑步前热身、任何场地。 |
 | [跪姿分脚后坐](actions/h-kneeling-feet-out-sit-back.json)<br>Kneeling Feet-Out Sit-Back | [双语说明](../production/v3-text/h-kneeling-feet-out-sit-back.json) | 设计候选 | 下肢 | 瑜伽垫、瑜伽砖 | 居家、酒店 | 跪姿两膝分得比胯宽，脚背和小腿下段搭在瑜伽砖上，臀部向后坐再顶起，练胯向内转的活动范围和大腿前侧。 |
+| [跪撑前臂左右摆](actions/h-kneeling-forearm-wiper.json)<br>Kneeling Forearm Wiper | [双语说明](../production/v3-text/h-kneeling-forearm-wiper.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、酒店 | 跪姿前臂撑，上臂竖直、肘在肩下不动，两条前臂贴地像雨刷一样一起左右摆，肩膀向内转、向外转；适合热身或久坐后活动肩膀。 |
 | [跪姿穿针](actions/h-kneeling-thread-needle.json)<br>Kneeling Thread the Needle | [双语说明](../production/v3-text/h-kneeling-thread-needle.json) | r2-v44 已收录 | 上肢、核心 | 瑜伽垫 | 居家、健身房、酒店 | 跪撑转上背、放松肩胛，适合久坐驼背后在垫子上活动胸椎。 |
 | [低弓步↔半劈叉往返](actions/h-lunge-to-half-split-flow.json)<br>Low Lunge to Half Split Flow | [双语说明](../production/v3-text/h-lunge-to-half-split-flow.json) | 设计候选 | 下肢 | 瑜伽垫、瑜伽砖 | 居家、健身房、酒店 | 后膝跪垫、双手扶砖，胯前送成低弓步停 2 秒，再后坐到后膝上方、前腿伸直勾脚尖停 2 秒，来回慢做。 |
 | [侧卧开书式](actions/h-open-book.json)<br>Side-Lying Open Book | [双语说明](../production/v3-text/h-open-book.json) | r2-v44 已收录 | 上肢、核心 | 瑜伽垫 | 居家、健身房、酒店 | 侧躺开书活动胸椎、打开胸口，适合久坐后热身或放松，膝不承重。 |
 | [鸽子式后腿主动抬起](actions/h-pigeon-back-leg-lift.json)<br>Pigeon Back-Leg Lift | [双语说明](../production/v3-text/h-pigeon-back-leg-lift.json) | 设计候选 | 下肢 | 瑜伽垫、瑜伽砖 | 居家、健身房、酒店 | 鸽子式双手扶砖坐高，后脚背贴垫不动，夹紧后腿一侧屁股把后膝和大腿抬离垫 3–5 厘米，停 2 秒轻放，一侧做完换边。 |
 | [平板到下犬往返](actions/h-plank-to-down-dog.json)<br>Plank to Down Dog | [双语说明](../production/v3-text/h-plank-to-down-dog.json) | 设计候选 | 全身 | 徒手 | 居家、健身房、酒店 | 平板与下犬往返的热身，活动肩膀、拉开大腿后侧与小腿。 |
-| [俯卧屈肘前臂左右摆](actions/h-prone-forearm-wiper.json)<br>Prone Forearm Wiper | [双语说明](../production/v3-text/h-prone-forearm-wiper.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、酒店 | 俯卧，双肘放在肩旁屈成直角，肘不动、两条前臂贴垫像雨刷一样左右摆；活动肩膀向内转、向外转的范围，适合热身或久坐后放松。 |
 | [俯卧手背离腰](actions/h-prone-hand-behind-back-lift-off.json)<br>Prone Hand-Behind-Back Lift-Off | [双语说明](../production/v3-text/h-prone-hand-behind-back-lift-off.json) | r2-v44 已收录 | 上肢 | 瑜伽垫 | 居家 | 手背从腰后轻抬，练肩膀在这个位置自己发力。 |
 | [俯卧蝎子摆腿](actions/h-prone-scorpion.json)<br>Prone Scorpion | [双语说明](../production/v3-text/h-prone-scorpion.json) | 设计候选 | 核心、下肢 | 瑜伽垫 | 居家、健身房、酒店 | 俯卧手成 T 字，屈膝把一条腿翻到身体另一侧脚尖点垫，肩膀压着不动，左右轮流，活动胯和腰。 |
 | [跪撑抬膝画圈](actions/h-quad-cars.json)<br>Hands-and-Knees Hip Circles | [双语说明](../production/v3-text/h-quad-cars.json) | r2-v44 已收录 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 跪撑做最大范围髋部画圈，适合有基础的人热身或练髋关节控制。 |

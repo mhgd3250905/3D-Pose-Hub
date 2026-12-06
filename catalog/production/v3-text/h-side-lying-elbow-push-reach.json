@@ -35,8 +35,8 @@
    "id": "cue3",
    "primary": false,
    "text": {
-    "zh": "下面的前臂压地，把胸口往上推高；上面的手臂先往前下方伸远，再向天花板、往身后画一个大弧打开，胸口跟着转开，眼睛看着手；在后面停一下，再沿原路慢慢放回。一侧做完全部组再换另一侧。",
-    "en": "Press the bottom forearm into the floor and lift your chest. Reach the top arm long forward and down, then sweep it up toward the ceiling and behind you in a big arc, letting your chest turn open and your eyes follow the hand. Pause behind, then slowly bring it back the same way. Finish all sets on one side before switching."
+    "zh": "下面的前臂压地，把胸口往上推高；上面的手臂伸直，先往前下方伸远，再向天花板、往身后画一个大弧打开，胸口跟着转开，眼睛看着手；在后面停一下，再沿原路慢慢放回。一侧做完全部组再换另一侧。",
+    "en": "Press the bottom forearm into the floor and lift your chest. With the top arm straight, reach long forward and down, then sweep it up toward the ceiling and behind you in a big arc, letting your chest turn open and your eyes follow the hand. Pause behind, then slowly bring it back the same way. Finish all sets on one side before switching."
    }
   }
  ],
@@ -136,16 +136,18 @@
  "review": {
   "fitness-yao": {
    "changes": [
-    "fitness-yao（Hark wt-a，2026-12-07，来源 B站「刀刻特Yao」）新写：左侧在下，左肘屈约 90° 钉在垫上肩下一点，左前臂朝前平放；双膝屈曲叠放（胯屈 50°、膝屈 95°），左胯贴垫；胸口抬高分两段：chest.body 绕前后轴 18°（以骨盆为轴）+ 腰侧弯（c0 求解，让左肘始终落在垫上那一点）；推起 = 左肩在胸口坐标里向垫子方向移 35 mm（v5.scapulaShift 显示），c0 跟着把胸口抬高 16 mm；左臂 IK 的 pole 前后位置随推起量向脚一侧移 0.05 m，抵消肩移带来的肘滑动；上手：手腕在胸口坐标前后—左右平面里画弧，角度 前下方 28°→38°（手腕离肩 0.472 m、右肘约 154° 接近伸直；伸远时右肩向前移 15 mm）→ 向上 −90° → 身后 −150°，回程同路；打开段胸口绕身体长轴转开 30°；左肘 106.2–115.7°，右肘 153.5–153.6°；左肘漂移 1.0 mm、左手漂移 0 mm；右手离垫最近 268.2 mm；一圈 10 s：静 0.4、推起+前伸 1.4、停 0.4、向上向后打开 2.4、停 1.0、回程 2.6、放松 1.2、静 0.6",
-    "rep_hold（每侧 2 组 × 8 次，休 30 s；一侧做完全部组再换边）；startingSide=left（动画左侧在下）；难度 2；器械 mat",
+    "r2 修复（Hark wt-f1，2026-12-07，hark-sk 第 1 轮互审不过后重做）：上手伸直：原版手腕离肩固定 0.472 m（右肘 154°），改为按骨长在肘 175° 时的伸直臂长 AR 计算，并去掉前伸时右肩前移 15 mm（它让手腕超出可达范围）；推起加大：左肩在胸口坐标里向垫子方向移 50 mm、向脚一侧移 50 mm（原 35 / 0 mm），胸口抬高明显；下面那只手保持前臂撑",
+    "左侧在下，左肘屈约 90° 钉在垫上肩下一点，左前臂朝前平放；双膝屈曲叠放（胯屈 50°、膝屈 95°），左胯贴垫；chest.body 18° + 腰侧弯（c0 求解，让左肘始终落在垫上）；上手腕在胸口坐标前后—左右平面里画弧 28°→38°（前下方）→ −90°（朝天）→ −150°（身后），回程同路；打开段胸口绕身体长轴转开 30°；一圈 10 s：静 0.4、推起+前伸 1.4、停 0.4、向上向后打开 2.4、停 1.0、回程 2.6、放松 1.2、静 0.6",
+    "检测（check-b3 测量副本，30 fps 每 3 帧取 1 帧，100 帧）：右肘 174.7–175.3°（全程，前伸 175.0°、朝天 175.2°、身后 175.2°）；胸口（颈根）抬高 推起前伸 +44 mm（原 +16 mm），朝天 +43 mm，打开到身后停住时 +2 mm（胸口转开回落）；左肘 105.8–115.3°；左肘漂移 7.9 mm、左手漂移 0 mm；左前臂离垫最近 −0.3 mm，躯干离垫最近 1.7 mm（下侧胯贴垫）；右手离垫 ≥ 288 mm；手腕限位告警 0 帧、求解警告 0 帧；胶囊自检最近 +25.1 mm（shinR|thighL，无穿插）；首尾帧关节差 0 mm",
+    "rep_hold（每侧 2 组 × 8 次，休 30 s；一侧做完全部组再换边）；startingSide=left（动画左侧在下）；器械 mat",
     "coverFrame 150（手臂打开到身后）"
    ],
    "flags": [
-    "最接近：h-open-book 侧卧开书式——那条完全侧躺、头枕垫、下侧手臂前伸放地；本条下侧前臂撑地把胸口推高，上手先向前下伸远再打开",
+    "跟谁区分：h-open-book 侧卧开书式——那条完全侧躺、头枕垫、下侧手臂前伸放地；本条下侧前臂撑地把胸口推高，上手伸直先向前下伸远再打开",
     "与 h-side-plank-reach-through-straight 区分：那条胯离地成侧桥、上手从身下穿过；本条胯贴地，只推胸口",
     "与 t-forearm-side-plank 区分：那条胯离地静止保持；本条胯贴地",
-    "偏离：眼随手只靠胸口转开带动头，头不单独转；推起靠左肩在胸口坐标里移动显示（scapulaShift），真人肩胛还会有更多向前滑的动作",
-    "自检最近 +25.1 mm（shinR|thighL，f0）；逐帧 151 帧求解警告 0 帧；首尾帧关节差 0 mm"
+    "偏离：眼随手只靠胸口转开带动头，头不单独转；推起靠左肩在胸口坐标里移动显示（scapulaShift）",
+    "打开到身后（胸口转开 30°）那段胸口抬高回落到 +2 ~ +13 mm：试过打开段左肩再向脚一侧多移 30 mm，可升到 +13 mm 但出现左手腕限位告警 22 帧，已撤回"
    ]
   }
  },

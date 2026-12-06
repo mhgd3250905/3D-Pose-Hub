@@ -1,12 +1,12 @@
 {
   "format": "pose-hub-ai-tags@1",
-  "id": "h-prone-forearm-wiper",
+  "id": "h-kneeling-forearm-wiper",
   "vocabularyVersion": "0.2.0",
   "status": "ai-draft",
   "source": {
-    "text": "catalog/production/v3-text/h-prone-forearm-wiper.json",
-    "textSha256Lf": "df08435244f1d1deb778a8911ec5d334104fcee82dbf455acaeabc7afa5ecc5a",
-    "spec": "drill-anim/specs/h-prone-forearm-wiper.js",
+    "text": "catalog/production/v3-text/h-kneeling-forearm-wiper.json",
+    "textSha256Lf": "4ff4ab9c7da995000c88c05e5c38186e7f5128b479c426a79f72d7a1a784c1d8",
+    "spec": "drill-anim/specs/h-kneeling-forearm-wiper.js",
     "catalogV1": "catalog/catalog.json"
   },
   "scenes": [
@@ -71,7 +71,7 @@
   ],
   "laterality": "alternating",
   "jointStress": {
-    "knee": "none",
+    "knee": "low",
     "lumbar": "none",
     "shoulder": "low",
     "wrist": "none",
@@ -86,13 +86,6 @@
       "reasons": [
         "low-demand"
       ]
-    },
-    {
-      "population": "pregnancy",
-      "flag": "caution",
-      "reasons": [
-        "prone-position"
-      ]
     }
   ],
   "sessionRole": [
@@ -106,12 +99,10 @@
   ],
   "alternatives": [],
   "regressions": [],
-  "progressions": [
-    "t-prone-t-w"
-  ],
+  "progressions": [],
   "aiSummary": {
-    "zh": "俯卧，双肘放在肩旁屈成直角，肘不动、两条前臂贴垫像雨刷一样左右摆；活动肩膀向内转、向外转的范围，适合热身或久坐后放松。",
-    "en": "Lying face down with elbows bent beside the shoulders, both forearms sweep side to side on the mat like wipers; shoulder turning range for warm-ups or after long sitting."
+    "zh": "跪姿前臂撑，上臂竖直、肘在肩下不动，两条前臂贴地像雨刷一样一起左右摆，肩膀向内转、向外转；适合热身或久坐后活动肩膀。",
+    "en": "Kneeling forearm prop with upper arms vertical: both forearms sweep side to side on the floor like wipers while the elbows stay put, turning the shoulders in and out; for warm-ups or after long sitting."
   },
   "confidence": "medium",
   "notes": [
@@ -119,7 +110,7 @@
       "field": "difficulty",
       "existing": null,
       "chosen": 1,
-      "reason": "fitness-yao（Hark wt-a）新建，与 v3 tags.difficulty 同值。"
+      "reason": "fitness-yao（Hark wt-a 新建，wt-f1 r2 改跪撑并改 id），与 v3 tags.difficulty 同值。"
     }
   ],
   "reviewNotes": []

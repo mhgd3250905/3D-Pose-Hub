@@ -1,9 +1,9 @@
 {
   "format": "pose-hub-action-recipe@1",
-  "id": "h-prone-forearm-wiper",
-  "nameZh": "俯卧屈肘前臂左右摆",
-  "spec": "drill-anim/specs/h-prone-forearm-wiper.js",
-  "specSha256Lf": "7fbe9b51eafbd8e1acd4378f710faf3e64e16abd77327f75f97f2891947eed2c",
+  "id": "h-kneeling-forearm-wiper",
+  "nameZh": "跪撑前臂左右摆",
+  "spec": "drill-anim/specs/h-kneeling-forearm-wiper.js",
+  "specSha256Lf": "a6439334fb53a3b8c0407933cb7d96dfd5b25577cfcd73e5d53803bdec5606ce",
   "model": {
     "profile": "training-human-v3-armfix",
     "version": "0.1.0-r2"
@@ -14,27 +14,29 @@
   },
   "camera": {
     "dir": [
-      0.55,
+      -0.8,
       0.75,
-      0.6
+      -0.55
     ],
     "fit": [
       "head",
-      "leftPalm",
-      "rightPalm",
-      "leftToe",
-      "rightToe",
       "pelvis",
       "leftElbow",
-      "rightElbow"
+      "rightElbow",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
     ],
-    "pad": 0.12,
+    "pad": 0.14,
     "k": 1,
+    "drift": 0,
     "at": 2.2,
     "fitTimeline": true,
     "orbitDegrees": 0,
-    "frontSweepDegrees": 0,
-    "drift": 0
+    "frontSweepDegrees": 0
   },
   "cameraScale": 1.15,
   "output": {
@@ -59,14 +61,14 @@
     "method": "New spec authored in the sandbox (closed form, no solver; CPU check stride 1 + low-res stride-3 preview); V5 mp4 left to the render machine."
   },
   "source": {
-    "brief": "开哥 2026-12-07 Pose-Hub 健身动作 fitness-yao（B站「刀刻特Yao」，Hark wt-a）",
-    "plans": "俯卧，双肘放在肩两侧、屈 90°，前臂平放垫上；肘固定不动，双前臂像雨刷一样一起摆向一侧，再摆向另一侧；慢速，前臂轻压垫面（candidates-yao-w1 #4，云上雨刷）",
-    "selectedSpec": "drill-anim/specs/h-prone-forearm-wiper.js"
+    "brief": "开哥 2026-12-07 Pose-Hub 健身动作 fitness-yao（B站「刀刻特Yao」，Hark wt-a；r2 修复 Hark wt-f1）",
+    "plans": "双膝跪地、前臂撑地，上臂竖直、肘在肩正下方，前臂贴地朝前；肘不动，两条前臂以肘为轴像雨刷一样一起摆向一侧，再摆向另一侧（肩膀向内转、向外转）（candidates-yao-w1 #4，云上雨刷；r2 由趴平改为跪撑）",
+    "selectedSpec": "drill-anim/specs/h-kneeling-forearm-wiper.js"
   },
   "sampledOnly": true,
   "reviewed": false,
   "fullCycleValidated": false,
   "userAccepted": false,
   "releaseEligible": false,
-  "nameEn": "Prone Forearm Wiper"
+  "nameEn": "Kneeling Forearm Wiper"
 }
