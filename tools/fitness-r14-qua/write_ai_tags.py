@@ -421,6 +421,24 @@ T['h-pilates-double-leg-stretch'] = dict(
     confidence='high',
     diffReason='头肩全程卷起、手脚同时伸缩还要腰贴垫，需要一定腹部耐力与协调，定 3')
 
+T['h-wild-thing'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='mat', floorRequired=True, impact='none', sweat='light',
+    requiredEquipment=['mat'], optionalEquipment=[], substitutes=[],
+    trainingType=['strength', 'mobility'], movementPattern=['rotation'],
+    contraction=['dynamic', 'isometric'], plane=['sagittal', 'transverse'], bodyRegion=['full'],
+    primaryMuscles=['deltoids', 'glute-max'], secondaryMuscles=['triceps', 'obliques', 'hamstrings'], stabilizers=['abs', 'serratus', 'calves'],
+    stretchedMuscles=['hip-flexors', 'chest'],
+    joints=[{'joint': 'shoulder', 'actions': ['flexion', 'abduction', 'isometric-hold']}, {'joint': 'hip', 'actions': ['extension', 'abduction', 'external-rotation']},
+            {'joint': 'thoracic-spine', 'actions': ['extension', 'rotation']}, {'joint': 'wrist', 'actions': ['isometric-hold']}],
+    intensity='moderate', prerequisites=['wrist-loading', 'overhead-range'], laterality='unilateral',
+    jointStress=js(wrist='moderate', shoulder='moderate', lumbar='low'),
+    populationNotes=[], sessionRole=['main'], goals=['strength', 'mobility'],
+    alternatives=['h-three-legged-dog'], regressions=['h-three-legged-dog'], progressions=['h-full-bridge-controlled-hold'],
+    aiSummary={'zh': '三腿下犬里抬起的腿屈膝翻髋、翻身落脚到身后，同一侧手过头伸，胸口朝上髋上推成单手撑弓形，停 3 秒翻回。',
+               'en': 'From three-legged dog, bend the lifted knee, flip over your supporting hand and land the foot behind you; reach the free arm overhead with chest up and hips high, hold 3 s and flip back.'},
+    confidence='medium',
+    diffReason='单手撑地翻身加后弯，要先撑得稳三腿下犬并有肩、胸活动度，入门者不容易，定 3')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

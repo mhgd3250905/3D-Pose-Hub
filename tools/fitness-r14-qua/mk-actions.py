@@ -248,6 +248,15 @@ A = [
   cam='0.3,0.6,1', views='cam:0.3,0.6,1;side:0.02,0.15,1;feet:1,0.35,0.02;top:0.15,1,0.02', related='w-dead-bug',
   pins=[], allow=['handL|shinL', 'handR|shinR', 'thighL|thighR', 'shinL|shinR', 'footL|footR'],
   deps=['drill-anim/specs/_fr14q.mjs'], b11=True),
+ dict(id='h-wild-thing', nameZh='翻转犬式', nameEn='Wild Thing (Flip Dog)',
+  item='翻转犬式（瑜伽垫，单侧；r14 第十一批）',
+  plans='三腿下犬起（h-three-legged-dog 的下犬与抬腿）；抬起的腿（右）屈膝翻髋，身体以撑地手（左）为轴翻过来，右脚落到左脚后外侧踩稳；同一侧手（右）离地经头顶向前伸，胸口转向上、髋上推，成单手撑的弓形；停 3 s 原路翻回三腿下犬、放腿回下犬；左手全程不动、左臂伸直；演示右侧，另一侧镜像；9 s 一轮（下犬 0.5、抬腿 1.0、翻转 1.5、停 3.0、翻回 1.5、放腿 1.0、下犬 0.5），首尾帧相同；闭式不跑求解器：髋与胸的转动在下犬（A）和翻转姿势（B）之间四元数插值，骨盆由左肩在撑地手上方的直臂位置反解，左脚保持在原地附近（左髋超出直腿可达时把左肩绕手往脚的方向倾）',
+  camera={'dir': [-0.3, 0.3, 1], 'fit': ['head', 'leftPalm', 'rightPalm', 'leftToe', 'rightToe', 'pelvis', 'leftShoulder', 'rightShoulder'], 'pad': 0.12, 'k': 1.0, 'at': 4.5},
+  pen='handR:head,forearmR:head,footR:shinL,shinR:shinL,thighR:thighL,footR:thighL,upperArmL:torso,upperArmL@0.3:torso,thighR@0.3:thighL', T=9, frames=[6, 54, 66, 135], mat=True, cs=1.15, handsMode='support',
+  labels=['down dog', 'flipping: right knee bent, hip opening', 'right foot coming down behind, right hand lifting', 'hold: one-arm arch, chest up, right arm over the head'],
+  cam='-0.3,0.3,1', views='cam:-0.3,0.3,1;side:0.02,0.15,1;back:1,0.3,0.05;top:0.05,1,0.3', related='h-three-legged-dog',
+  pins=[{'bone': 'leftHand', 'hub': 'leftPalm', 'when': [[0, 9]], 'label': 'hand-L'}, {'bone': 'rightHand', 'hub': 'rightPalm', 'when': [[0, 1.5], [7.5, 9]], 'label': 'hand-R-planted'}, {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[0, 1.5], [7.5, 9]], 'label': 'foot-L-dog'}, {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[3.0, 6.0]], 'label': 'foot-L-hold'}, {'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[0, 0.5], [8.5, 9]], 'label': 'foot-R-dog'}, {'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[3.0, 6.0]], 'label': 'foot-R-hold'}],
+  deps=['drill-anim/specs/_fr14q.mjs', 'drill-anim/specs/h-three-legged-dog.js'], b11=True),
 ]
 B11 = '健身动作库 r14 第十一批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 12:26 派单）：仰卧弹力带蹬腿、普拉提双腿伸展、翻转犬式；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B10 = '健身动作库 r14 第十批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 11:21 派单）：宽距前屈扭转（扶砖）、扭转椅子式；沙箱预览（拼图 + 低清 mp4），成片交渲染机'

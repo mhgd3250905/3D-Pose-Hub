@@ -18,7 +18,8 @@ sys.path.insert(0, str(REPO / 'tools/action-package-v3'))
 import text as T  # noqa: E402
 SCENES = {'home', 'office', 'gym', 'outdoor', 'hotel'}   # catalog/ai-tags/vocabulary.json dimensions.scenes
 # cover = representative peak frame (seconds into the loop); judged per action from the spec timeline, see README
-COVER_AT = {'h-pilates-double-leg-stretch': (1.6, 'spec stillAt：第 1 次伸展停留中点（1.4–1.8 s），头肩卷起、双臂伸向头后斜上方、双腿向前斜上约 45° 伸直，最能说明「双腿伸展」；团身扶小腿见 keyFrames 0.2'),
+COVER_AT = {'h-wild-thing': (4.5, 'spec stillAt：翻转停留中点（3.0–6.0 s），左手撑地直臂、右脚落在左脚后外侧、胸口朝上髋上推、右臂经头顶前伸的单手撑弓形，最能说明「翻转犬式」；下犬 / 三腿下犬见 keyFrames 0.2 / 1.5'),
+            'h-pilates-double-leg-stretch': (1.6, 'spec stillAt：第 1 次伸展停留中点（1.4–1.8 s），头肩卷起、双臂伸向头后斜上方、双腿向前斜上约 45° 伸直，最能说明「双腿伸展」；团身扶小腿见 keyFrames 0.2'),
             'h-supine-band-leg-press': (1.75, 'spec stillAt：第 1 次蹬直停留中点（1.6–1.9 s），工作腿伸直在斜上方约 45°、弹力带拉紧、双手在胸前不动，最能说明「蹬腿」；起始 90/90 见 keyFrames 0.2'),
             'h-revolved-chair': (2.0, 'spec stillAt：8 s 静止保持（每帧同一姿势），双膝并拢坐低、躯干转向右、左手扶右大腿外侧、右臂指天'),
             'h-wide-leg-fold-twist': (2.0, 'spec stillAt：8 s 静止保持（每帧同一姿势），宽距直腿前屈、右手扶砖、左臂指天、胸口转向上方手'),

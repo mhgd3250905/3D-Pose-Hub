@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 523 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 183 个设计候选。
+本表按稳定 ID 收录 524 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 184 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（303）
+## 力量（304）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -224,6 +224,7 @@
 | [扶墙屈膝单腿提踵](actions/h-wall-supported-bent-knee-single-leg-calf-raise.json)<br>Wall-Supported Bent-Knee Single-Leg Calf Raise | [双语说明](../production/v3-text/h-wall-supported-bent-knee-single-leg-calf-raise.json) | r2-v44 已收录 | 下肢 | 墙 | 居家、健身房、酒店 | 双手轻扶墙，单腿微弯膝，抬起脚跟再慢慢落地。另一只脚始终离地，两侧分开练。 |
 | [扶墙徒手臂屈伸](actions/h-wall-triceps-extension.json)<br>Wall Triceps Extension | [双语说明](../production/v3-text/h-wall-triceps-extension.json) | 设计候选 | 上肢 | 墙 | 居家、办公室、酒店、健身房 | 双手扶墙，手肘弯曲让前臂靠近墙，再伸肘推直身体，重点练上臂后侧。 |
 | [宽距俯卧撑](actions/h-wide-pushup.json)<br>Wide Push-Up | [双语说明](../production/v3-text/h-wide-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 双掌宽于肩，胸口降到两手之间再推起，练习宽手位的水平推。 |
+| [翻转犬式](actions/h-wild-thing.json)<br>Wild Thing (Flip Dog) | [双语说明](../production/v3-text/h-wild-thing.json) | 设计候选 | 全身 | 瑜伽垫 | 居家、健身房、酒店 | 三腿下犬里抬起的腿屈膝翻髋、翻身落脚到身后，同一侧手过头伸，胸口朝上髋上推成单手撑弓形，停 3 秒翻回。 |
 | [徒手单腿罗马尼亚硬拉](actions/hamstrings-A.json)<br>Bodyweight Single-Leg Romanian Deadlift | [双语说明](../production/v3-text/hamstrings-A.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 不扶的单腿罗马尼亚硬拉，练大腿后侧和单腿稳定，扶椅版做稳后再选。 |
 | [滑盘腿弯举](actions/hamstrings-B.json)<br>Slider Leg Curl | [双语说明](../production/v3-text/hamstrings-B.json) | r2-v44 已收录 | 下肢 | 滑盘 | 居家、健身房 | 仰卧抬臀脚踩滑盘或毛巾做腿弯举，居家练大腿后侧的主力动作。 |
 | [GHD 北欧腿弯举](actions/hamstrings-C.json)<br>GHD Nordic Hamstring Curl | [双语说明](../production/v3-text/hamstrings-C.json) | r2-v44 已收录 | 下肢 | GHD 臀腿训练器 | 健身房 | 双膝跪在 GHD 器械垫上固定脚后跟，控制身体前倾，再用大腿后侧拉回直立。 |

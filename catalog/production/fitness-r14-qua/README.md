@@ -59,6 +59,7 @@
 | `h-revolved-chair` | 扭转椅子式 | 8 s（静止保持，240 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-revolved-chair.js) · [recipe](recipes/h-revolved-chair.json) · [text](../v3-text/h-revolved-chair.json) · [ai-tags](../../ai-tags/actions/h-revolved-chair.json) · [sheet](previews/h-revolved-chair-sheet.png) |
 | `h-supine-band-leg-press` | 仰卧弹力带蹬腿 | 8 s（右腿 2 次 × 4.0 s，240 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-supine-band-leg-press.js) · [recipe](recipes/h-supine-band-leg-press.json) · [text](../v3-text/h-supine-band-leg-press.json) · [ai-tags](../../ai-tags/actions/h-supine-band-leg-press.json) · [sheet](previews/h-supine-band-leg-press-sheet.png) |
 | `h-pilates-double-leg-stretch` | 普拉提双腿伸展 | 8 s（2 次 × 4.0 s，240 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-pilates-double-leg-stretch.js) · [recipe](recipes/h-pilates-double-leg-stretch.json) · [text](../v3-text/h-pilates-double-leg-stretch.json) · [ai-tags](../../ai-tags/actions/h-pilates-double-leg-stretch.json) · [sheet](previews/h-pilates-double-leg-stretch-sheet.png) |
+| `h-wild-thing` | 翻转犬式 | 9 s（右腿翻转 1 次 × 9.0 s，270 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-wild-thing.js) · [recipe](recipes/h-wild-thing.json) · [text](../v3-text/h-wild-thing.json) · [ai-tags](../../ai-tags/actions/h-wild-thing.json) · [sheet](previews/h-wild-thing-sheet.png) |
 
 ## 自检（`check.mjs` V5 蒙皮网格 stride 6；数值见 `previews/<id>.metrics.json`）
 
@@ -145,6 +146,10 @@
   探测（只读，不出图、不算轮次）：卷起 30°、屈髋 118° 时手够不到小腿（肩–腕 0.50 m > 直臂 0.484）且腰段入垫 15 mm；屈髋 124° 时大腿插进腹部 60 mm → 屈髋降到 96°、加团身外展 16°、卷起 40°、骨盆抬 20 mm：大腿–躯干 30 % 以外 1 mm、腰段 0.3 mm。
   轮次：第 1 轮手扶小腿上段（膝下 20 %）、肘 134°：其余全过，但 V5 肘夹 0.809（mp4 f15 离腿起手段，肘约 139°，0.80 档）→ 第 2 轮手移到小腿中段外侧（32 %、偏外 0.85）让团身肘伸到约 144–154°、elbowTwist 幅度 37 → 17°：0.824，即过。
   自检（第 2 轮）：求解告警 0、位置误差 0；**伸展停留段双肘 173.5°、双膝 174.5°（≥172°）**；团身肘 144°、膝 55°；**V5 肘夹 0.824（mp4 每 3 帧全程最低，收回到小腿的 f99）、hub 0.964**，肘扭转 ≤8.9°；手–小腿面距 −1.1 / −0.8 mm（扶住，网格穿插 0，allowContact handL|shinL、handR|shinR）；网格穿插 手 / 前臂–头、手 / 前臂–大腿 全 0；thighL / thighR→躯干 28.9 / 34.7 mm 只在大腿根（30 % 以外 1.0 / 1.3 mm），为卷腹团身的腹股沟蒙皮挤压，与已收 h-db-overhead-squat 33.5 mm 同档（右侧略高 1.2 mm，交审核）；离垫：腰段 0.3 mm、大腿 29 mm，头肩全程离垫 ≥262 mm（上臂最低）——无入垫；循环：spec 41 条轨道首尾/末帧差 0；mp4 80 张配方机位不出框（边缘 0 像素）。
+- **h-wild-thing**：新 spec，闭式不跑求解器。查重：中英多关键词（翻转犬 / wild thing / flip dog / 单手撑 / 后弯）grep 本分支 + hark/fitness-r14 + antigravity/fitness-r14-anti 的 catalog / specs，无同动作（相近 h-three-legged-dog、chest-A、h-side-plank-reach-through-straight、h-full-bridge-controlled-hold；派单写的 h-side-plank-reach-through、h-wheel-bridge 本分支库内没有，分别对应 h-side-plank-reach-through-straight、h-full-bridge-controlled-hold）。坐标同 h-three-legged-dog（头 −X、脸朝下）：姿势 A = h-three-legged-dog 求解冻结的下犬（髋绕 Z 51.55°）＋抬起的右腿；姿势 B = 髋绕身体长轴翻 140°、绕 Z −25°，胸再后弯 40°；A↔B 用四元数 slerp（flip q），骨盆由伸直左臂（肘 176°）在撑地左手上方反解，左肩方向在两姿势之间 slerp；左腿每帧放在地面高度、髋–踝距离 = 腿长（下犬长度 → 膝 176° 长度）的点，脚绕外侧缘滚 60°、脚尖转向胸口一侧，滚动中按 FLY 0.014 + FLM 0.032·sin(πq) 抬踝防入垫；右脚由三腿下犬抬起位沿抬高 0.22 m 的弧落到左脚后外侧（膝约 118°）；右手 q>0 即离垫，经体侧转到头顶前上方。9 s 一轮：下犬 0.5 / 抬腿 1.0 / 翻转 1.5 / 停 3.0 / 翻回 1.5 / 放腿 1.0 / 下犬 0.5，首尾同帧。
+  探测（只读，不出全周期、不算轮次）：起草版左脚滚外侧缘入垫 −27.9 mm、钉点窗口混在一个标签里读出假漂移 → 抬踝补偿、钉点按下犬 / 停留分开登记。
+  轮次：第 1 轮左脚入垫修好（−0.5 mm），但抬踝后左髋–踝距离小于腿长，撑地左膝弯到 152.8°（翻转中）/ 164°（停留）→ 第 2 轮左踝改为始终放在腿长处（膝 ≥173.2°），即过。
+  自检（第 2 轮）：求解告警 0、位置误差 0；左手钉点、双脚下犬位与停留位钉点 V5/hub 0/0 mm；**撑地左臂肘 ≥175.6°、撑地左腿膝 ≥173.2°（全程，停留 176°）**；右膝落地停留 118°（屈膝踩地）；**V5 肘夹 0.840（mp4 每 3 帧全程最低，翻转起手 f54）、hub 0.988**，肘扭转 ≤8.2°；落地：左脚 −0.5 mm（滚外侧缘时，容差内）、右脚 0、左手 1.2 mm；网格穿插 手 / 前臂–头、右脚 / 小腿–左腿 全 0；左大臂–躯干 43.8 mm（f66 翻转中，大臂根 30 % 以外 0，肩顶 / 腋下蒙皮挤压，高于 h-db-overhead-squat 33.5 mm 先例，只记录交审核）、右大腿–左大腿 13 mm（f69，30 % 以外 0，腹股沟挤压）；mp4 90 张不出框；循环首尾差 0。
 
 ## 元数据（`tools/fitness-r14-qua/meta.json`；语音产物在沙箱 `/workspace/work/r14q-voice`，不进 Git）
 
@@ -174,6 +179,7 @@
 | `h-revolved-chair` | {"mode": "time", "sets": 2, "seconds": 20, "restSeconds": 15} | hold / each-side-separately | 60 / 240（2.0 s） | home, office, gym, hotel, outdoor | 10+6=16，technical-passed，auditFailed [] |
 | `h-supine-band-leg-press` | {"mode": "reps", "sets": 3, "reps": 12, "restSeconds": 30} | rep_updown / each-side-separately | 53 / 240（1.75 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 | `h-pilates-double-leg-stretch` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 30} | rep_updown | 48 / 240（1.6 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
+| `h-wild-thing` | {"mode": "reps", "sets": 3, "reps": 3, "restSeconds": 30} | rep_hold / each-side-separately | 135 / 270（4.5 s） | home, gym, hotel | 10+2=12，technical-passed，auditFailed [] |
 
 语音：Edge zh-CN-XiaoxiaoNeural +6% / en-US-JennyNeural +4%，`tools/fitness-meta-r1/voice_fill.py`；人工试听 pending。doseRange 按 r1 规则（次数 [d//2, d+d//2]、秒数 [d//2, 2d]，组数与休息为默认值单点）。family `fitness-r14-qua` 已加进 `tools/ai-tags/validate.py` 的 CANDIDATE_FAMILIES；`catalog/ai-tags/library-index.md` 用 `tools/ai-tags/index.py` 重新生成（基线上已 stale，一并带上其余候选）。
 
