@@ -325,6 +325,22 @@ T['h-db-curl-to-press'] = dict(
     confidence='high',
     diffReason='轻哑铃双侧动作，会弯举和过头推就能做，比单做一个多一段，定 2')
 
+T['h-flexed-arm-hang'] = dict(
+    scenes=['home', 'gym', 'outdoor'], space='in-place', floorRequired=False, impact='none', sweat='moderate',
+    requiredEquipment=['pullup-bar'], optionalEquipment=[], substitutes=[],
+    trainingType=['strength'], movementPattern=['pull-vertical'],
+    contraction=['isometric', 'dynamic'], plane=['frontal'], bodyRegion=['upper'],
+    primaryMuscles=['lats', 'biceps'], secondaryMuscles=['scapular', 'forearms'], stabilizers=['abs', 'deltoids', 'rotator-cuff'],
+    joints=[{'joint': 'shoulder', 'actions': ['adduction', 'isometric-hold']}, {'joint': 'elbow', 'actions': ['flexion', 'isometric-hold', 'extension']}, {'joint': 'scapulothoracic', 'actions': ['depression']}],
+    intensity='high', prerequisites=['hang-30s', 'pullup-1'], laterality='bilateral',
+    jointStress=js(shoulder='moderate', wrist='moderate'),
+    populationNotes=[], sessionRole=['main'], goals=['strength'],
+    alternatives=['h-doorway-bar-full-chin-up'], regressions=['h-straight-arm-hang-native', 'h-doorway-bar-negative-pull-up'], progressions=['h-doorway-bar-full-chin-up'],
+    aiSummary={'zh': '正手握单杠，下巴停在杠上方屈臂挂住不动，计时保持后慢慢放到手臂伸直，练背、手臂前侧和握力。',
+               'en': 'Overhand on a pull-up bar, hold your chin over the bar with bent arms for time, then lower slowly to straight arms.'},
+    confidence='high',
+    diffReason='要拉得到下巴过杠并屈臂挂住，入门者多数挂不住（退阶踩凳子或只做慢放），定 3（封顶）')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

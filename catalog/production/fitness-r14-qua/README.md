@@ -49,6 +49,7 @@
 | `h-sphinx-pushup` | 前臂撑起臂屈伸 | 7 s（2 次 × 3.5 s，210 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-sphinx-pushup.js) · [recipe](recipes/h-sphinx-pushup.json) · [text](../v3-text/h-sphinx-pushup.json) · [ai-tags](../../ai-tags/actions/h-sphinx-pushup.json) · [sheet](previews/h-sphinx-pushup-sheet.png) |
 | `h-side-plank-crunch` | 前臂侧桥肘膝收 | 6 s（右侧在上 2 次 × 3.0 s，180 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-side-plank-crunch.js) · [recipe](recipes/h-side-plank-crunch.json) · [text](../v3-text/h-side-plank-crunch.json) · [ai-tags](../../ai-tags/actions/h-side-plank-crunch.json) · [sheet](previews/h-side-plank-crunch-sheet.png) |
 | `h-db-curl-to-press` | 哑铃弯举接推举 | 10 s（2 次 × 5.0 s，300 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-curl-to-press.js) · [recipe](recipes/h-db-curl-to-press.json) · [text](../v3-text/h-db-curl-to-press.json) · [ai-tags](../../ai-tags/actions/h-db-curl-to-press.json) · [sheet](previews/h-db-curl-to-press-sheet.png) |
+| `h-flexed-arm-hang` | 单杠屈臂悬垂 | 8 s（保持—慢放—直臂—拉起一轮，240 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-flexed-arm-hang.js) · [recipe](recipes/h-flexed-arm-hang.json) · [text](../v3-text/h-flexed-arm-hang.json) · [ai-tags](../../ai-tags/actions/h-flexed-arm-hang.json) · [sheet](previews/h-flexed-arm-hang-sheet.png) |
 
 ## 自检（`check.mjs` V5 蒙皮网格 stride 6；数值见 `previews/<id>.metrics.json`）
 
@@ -115,6 +116,9 @@
   自检（第 2 轮）：求解告警 0、位置误差 0；左手（前臂）与左脚钉点 V5/hub 0/0 mm，前臂离垫 2.6 mm、手 1.9 mm、脚 2.1 mm；下侧膝全程 173.2°、起始上侧膝 173.2°、起始上侧肘 174.6°（伸直相位 ≥172°）；**V5 肘夹 0.824（mp4 每 3 帧全程最低，f15 屈肘起步）、hub 0.962**，肘扭转残差 ≤18.8°；网格穿插 前臂/上臂–大腿、手/前臂–头 全 0；肘膝关节中心 0.31 m（收）–1.13 m（伸）；循环：spec 14 条轨道首尾/末帧差 0；mp4 60 张配方机位不出框（边缘 0 像素）。
 - **h-db-curl-to-press**：新 spec，闭式不跑求解器。mhgd 已查重（开工前又 grep 全部远端分支 specs / v3-text / release-text 的 id 与中英名，无冲突）。身体取 h-db-squat-press 站立（踝固定、膝 174.4°，全程不动，脚尖外开 12°）。手臂胸坐标：弯举进度 c 把上臂从 A_HANG（朝下、略外略前）slerp 到架铃位 A_RACK、肘角 175° → 54°，前臂在上臂与竖直向上的平面内，掌心始终朝内（锤式），所以到肩前时掌心相对；推举进度 p 接着走 h-db-squat-press 第 2 轮推举路径（A_RACK → A_MID → A_TOP 球面 Bezier、肘 EK/EX 曲线、掌心由相对转向前 60° = 转腕）与它的 hub elbowTwist 公式 + 残差表 PRES；弯举段另加扭转残差表 CRES（按 c，取只读探测里裸公式的 V5 肘扭转实测，探测不出图、不算轮次）。双手握铃同 h-db-squat-press（片 40 mm、长 0.30 m）。一次 5.0 s（静 0.25、弯举 0.95、架铃 0.15、推起 0.95、顶 0.3、放回 0.95、架铃 0.15、放下 1.05、静 0.25），2 次 10 s。
   第 1 轮即过。自检：求解告警 0、位置误差 0；双脚钉点 V5/hub 0/0 mm；站立膝 174.4°；**体侧伸直肘 173.9°、头顶锁肘 176.6°（两处伸直相位 ≥172°）**，架铃肘 54°；**V5 肘夹 0.817（mp4 每 3 帧全程最低，f129 放下段肘约 128°；拼图 stride 6 为 0.824）、hub 0.954**，肘扭转 ≤3°（弯举段补表后 ≤1.4°）；哑铃握持正常（握把入手 0.1–0.2 mm、片–手 9.5 mm），哑铃–身体最近 25.2 mm（垂在体侧时片在大腿外侧），推举段 ≥93 mm；手–大腿、前臂–躯干、手–头网格穿插 0；胶囊最近 forearmR|thighR +50.4 mm；循环：spec 31 条轨道首尾/末帧差 0；mp4 100 张配方机位不出框（边缘 0 像素）。
+- **h-flexed-arm-hang**：新 spec，闭式不跑求解器（_r3-doorway-pull-up.mjs doorwayPull 的副本，assisted false）。mhgd 已查重。杠（门框单杠 y 1.86）、身体与腿（屈膝挂着、脚不着地）、门楣抬高（-r2）同 h-doorway-bar-full-chin-up；握法取 h-doorway-bar-foot-assisted-full-pull-up 正手（手距 ±0.235、前后位置 −0.246 ↔ −0.175、躯干倾角 −2° ↔ 1°）。用力时间线改为 8 s 一轮：保持 0–3.0、慢放 3.0–5.6、直臂 5.6–6.0、拉起 6.0–7.3、保持 7.3–8.0；保持位骨盆 1.434（颈部关节高过杠顶约 2 cm），底部骨盆目标 0.936 贴着够杠下限（手臂伸直到肘 175.4°，余弦缓动，避免最后几厘米肘角猛跳）。fixed bar grip 只允许静态手设置（不能有手部 deltas），所以前臂扭转不能随时间补偿：改用固定肘极点 POLE [±1.06, 1.77, 0.10]（肘朝两侧上方），只读探测比较：反手版扭转随动作变化约 120°（保持位 −117°）、正手 [0.58, 1.2, −0.17] 保持位 −90°、[0.9, 1.5, 0.05] −47°、[1.2, 2.0, 0.15] +41°，取中间值后全程 ≤12°。
+  轮次：第 1 轮（机位同引体，从背后看）：V5 肘夹 0.820、hub 0.955、告警 0，但从背后看不到下巴、保持位颈部关节与杠顶齐平（下巴是否过杠看不清）→ 第 2 轮机位改从正前偏上 [0.55, 0.2, 1]、保持位骨盆升 3 cm（1.404 → 1.434）：即过。
+  自检（第 2 轮）：求解告警 0、位置误差 0.1 mm；双手钉点 V5 0.1 / hub 0 mm；**直臂肘 175.4°（≥172°）**，保持位肘 56–59°；**V5 肘夹 0.822（mp4 每 3 帧全程最低，慢放段肘约 134°；拼图 stride 6 为 0.829）、hub 0.957**，肘扭转 ≤12.2°；头 / 手 / 前臂–门框与杠最近：头 97.9 mm、前臂 47 mm（不碰杠和门框）；手–头、头–前臂网格穿插 0；膝全程 94°（门框杠矮，伸直腿直臂时会碰地，同引体，交审核）；循环：spec 17 条轨道首尾/末帧差 0；mp4 80 张配方机位不出框（边缘 0 像素）。
 
 ## 元数据（`tools/fitness-r14-qua/meta.json`；语音产物在沙箱 `/workspace/work/r14q-voice`，不进 Git）
 
@@ -138,6 +142,7 @@
 | `h-sphinx-pushup` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 45} | rep_updown | 54 / 210（1.8 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 | `h-side-plank-crunch` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 30} | rep_updown / each-side-separately | 44 / 180（1.45 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 | `h-db-curl-to-press` | {"mode": "reps", "sets": 3, "reps": 10, "restSeconds": 45} | rep_updown | 74 / 300（2.45 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
+| `h-flexed-arm-hang` | {"mode": "time", "sets": 4, "seconds": 15, "restSeconds": 60} | hold | 45 / 240（1.5 s） | home, gym, outdoor | 10+4=14，technical-passed，auditFailed [] |
 
 语音：Edge zh-CN-XiaoxiaoNeural +6% / en-US-JennyNeural +4%，`tools/fitness-meta-r1/voice_fill.py`；人工试听 pending。doseRange 按 r1 规则（次数 [d//2, d+d//2]、秒数 [d//2, 2d]，组数与休息为默认值单点）。family `fitness-r14-qua` 已加进 `tools/ai-tags/validate.py` 的 CANDIDATE_FAMILIES；`catalog/ai-tags/library-index.md` 用 `tools/ai-tags/index.py` 重新生成（基线上已 stale，一并带上其余候选）。
 

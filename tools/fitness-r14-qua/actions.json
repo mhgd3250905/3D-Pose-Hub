@@ -2158,14 +2158,14 @@
       "id": "h-flexed-arm-hang",
       "nameZh": "单杠屈臂悬垂",
       "nameEn": "Flexed-Arm Hang",
-      "item": "单杠屈臂悬垂（单杠，反手握；r14 第九批）",
-      "plans": "反手握杠与肩同宽，下巴高过杠、屈臂静止悬垂，双腿自然下垂、膝微屈；保持后慢慢放到手臂伸直（肘 ≥172°）短暂直臂悬垂，再拉回下巴过杠继续保持；8 s 一轮（保持 3.0、慢放 2.6、直臂 0.4、拉起 1.3、保持 0.7），首尾都在保持位；杠、握法、身体与腿、机位同 h-doorway-bar-full-chin-up（-r2 抬高门楣），只改用力时间线",
+      "item": "单杠屈臂悬垂（单杠，正手握；r14 第九批）",
+      "plans": "正手握杠略宽于肩（手距约 47 cm），下巴高过杠，肘向两侧打开、屈臂静止悬垂，双腿自然下垂、膝微屈；保持后慢慢放到手臂伸直（肘 ≥172°）短暂直臂悬垂，再拉回下巴过杠继续保持；8 s 一轮（保持 3.0、慢放 2.6、直臂 0.4、拉起 1.3、保持 0.7），首尾都在保持位；杠、身体与腿、机位同 h-doorway-bar-full-chin-up（-r2 抬高门楣），握法、手距、身体前后位置取 h-doorway-bar-foot-assisted-full-pull-up 正手；肘极点固定朝两侧上方（fixed bar grip 只允许静态手设置），时间线改为保持—慢放—直臂—拉起",
       "spec": "drill-anim/specs/h-flexed-arm-hang.js",
       "camera": {
         "dir": [
-          0.82,
-          0.16,
-          -1
+          0.55,
+          0.2,
+          1
         ],
         "fit": [
           "head",
@@ -2220,35 +2220,22 @@
         "lowering slowly",
         "straight-arm hang, then pull back up"
       ],
-      "sheetViews": "cam:0.82,0.16,-1;front:0.02,0.1,-1;side:1,0.1,0.02;top:0.05,1,-0.3",
+      "sheetViews": "cam:0.55,0.2,1;front:0.02,0.25,1;back:0.82,0.16,-1;side:1,0.15,0.35",
       "related": "h-doorway-bar-full-chin-up",
-      "status": "draft",
+      "status": "sandbox-passing",
       "brief": "健身动作库 r14 第九批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 09:44 派单）：哑铃弯举接推举、单杠屈臂悬垂、三腿下犬式；沙箱预览（拼图 + 低清 mp4），成片交渲染机",
       "recipeExtra": {
+        "fixedCorrectionStack": {
+          "profile": "fixed-wrist-corrections-r1",
+          "version": "0.1.0-r1"
+        },
         "fixedBarGrip": {
           "profile": "fixed-bar-grip-r1",
-          "note": "Supinated grip on the doorway pull-up bar (as h-doorway-bar-full-chin-up), stationary bent knees, no foot support.",
+          "note": "Pronated grip on the doorway pull-up bar (as h-doorway-bar-foot-assisted-full-pull-up), stationary bent knees, no foot support.",
           "bars": {
             "left": {
               "bar": [
-                0.213,
-                1.86,
-                0.02
-              ],
-              "axis": [
-                1,
-                0,
-                0
-              ],
-              "palm": [
-                0,
-                -0.13917310096006544,
-                0.9902680687415704
-              ]
-            },
-            "right": {
-              "bar": [
-                -0.213,
+                0.235,
                 1.86,
                 0.02
               ],
@@ -2259,8 +2246,25 @@
               ],
               "palm": [
                 0,
-                -0.13917310096006544,
-                0.9902680687415704
+                0.33513,
+                -0.94217
+              ]
+            },
+            "right": {
+              "bar": [
+                -0.235,
+                1.86,
+                0.02
+              ],
+              "axis": [
+                1,
+                0,
+                0
+              ],
+              "palm": [
+                0,
+                0.33513,
+                -0.94217
               ]
             }
           }

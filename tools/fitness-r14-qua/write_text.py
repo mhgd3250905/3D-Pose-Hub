@@ -602,6 +602,37 @@ T['h-db-curl-to-press'] = dict(
            '与 h-db-arnold-press（阿诺德推举：从肩前掌心朝自己起，边旋转边推）区分：本条从体侧弯举起，推举段只转约 60°',
            '与 h-db-squat-press（哑铃深蹲推举：架肩深蹲、站起时推）区分：本条腿不动，弯举接推举'])
 
+T['h-flexed-arm-hang'] = dict(
+    name=zhen('单杠屈臂悬垂', 'Flexed-Arm Hang'),
+    purpose=zhen('下巴停在杠上方，屈着手臂挂住不动，练背部、手臂前侧和握力', 'Hold your chin over the bar with your arms bent. It works your back, the front of your arms and your grip.'),
+    cues=[c(1, '下巴停在杠上方，手臂弯着挂住不动', 'Keep your chin over the bar and hold still with bent arms', True),
+          c(2, '双手正握单杠，比肩稍宽；可以踩凳子或跳一下，直接到下巴过杠的位置。', 'Grip the bar overhand, a little wider than your shoulders. Step up on a stool or jump so you start with your chin over the bar.'),
+          c(3, '肩膀往下沉、胸口靠近杠，双腿自然垂着不晃；时间到了慢慢放到手臂伸直再下杠。', 'Pull your shoulders down and keep your chest near the bar, legs hanging still. When time is up, lower slowly until your arms are straight, then step down.')],
+    errors=[zhen('下巴慢慢掉到杠下面还在硬撑', 'Letting your chin sink below the bar and hanging on anyway.'),
+            zhen('耸着肩、腿乱蹬着借力', 'Shrugging your shoulders and kicking your legs.')],
+    cautions=[zhen('挂不住就踩凳子帮一点，或者先只做慢放', 'If you can\'t hold it, let a stool take some weight, or just practise the slow lower.'),
+              zhen('下杠时先把手臂放直、脚踩稳再松手，别直接跳下来', 'Straighten your arms and get your feet down before letting go. Don\'t drop off the bar.')],
+    tags={'category': 'strength', 'activeMuscles': ['lats', 'biceps'], 'synergistMuscles': ['scapular', 'forearms'], 'equipment': ['pullup-bar'], 'position': 'hanging', 'difficulty': 3},
+    unilateral=False,
+    dose={'mode': 'time', 'sets': 4, 'seconds': 15, 'restSeconds': 60},
+    phases={'start': zhen('下巴过杠', 'Chin over the bar'), 'peak': zhen('挂住不动', 'Hold still'), 'end': zhen('慢慢放直', 'Lower slowly')},
+    training={'kind': 'hold', 'leadSeconds': 1, 'source': 'timer'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'hold',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'set': [{'at': 0, 'key': 'p.go'},
+                   {'at': 3, 'role': 'posture', 'zh': '下巴留在杠上面', 'en': 'Chin stays over the bar', 'from': ['cue1', 'commonErrors[0]']},
+                   {'at': 7, 'role': 'halfway', 'zh': '肩膀往下沉，腿别晃', 'en': 'Shoulders down, legs still', 'from': ['cue3', 'commonErrors[1]']},
+                   {'at': 12, 'key': 'n.3'}, {'at': 13, 'key': 'n.2'}, {'at': 14, 'key': 'n.1'}],
+           'afterSet': {'moreSets': ['p.release', 'p.rest', 'sec.60'], 'allDone': ['p.release', 'p.nice']}},
+    changes=['fitness-r14 第九批（qua，2026-12-06）新动作，mhgd 09:44 派单（已查重）：下巴高过杠、屈臂静止悬垂，双腿自然下垂膝微屈；保持后慢放到直臂，演示循环再拉回保持',
+             '计时保持，4 组 × 15 秒，休 60 秒；难度 3；doseRange 秒数 [7, 30]',
+             '演示 8 s 一轮（保持 3.0 / 慢放 2.6 / 直臂 0.4 / 拉起 1.3 / 保持 0.7），首尾都在保持位；保持位肘约 56–59°、颈部关节高过杠顶约 2 cm，直臂肘 175.4°；杠、身体与腿同 h-doorway-bar-full-chin-up，握法取 h-doorway-bar-foot-assisted-full-pull-up 正手（握杠要求静态手设置，前臂扭转靠固定肘极点压住，所以选正手、肘向两侧）'],
+    flags=['与 h-doorway-bar-full-chin-up（门框单杠完整反手引体：反手从直臂拉到下巴过杠再放下，反复做次数）区分：本条正手、在下巴过杠的位置计时挂住不动',
+           '与 h-straight-arm-hang-native（单杠直臂悬垂：手臂伸直挂住）区分：本条手臂弯着、下巴在杠上方',
+           '与 h-tuck-front-lever（团身前水平：身体水平团身，另一方在做，可能不在库内）区分：本条身体竖直挂在杠下',
+           '门框杠高 1.86 m，双腿屈膝约 94° 挂着（直臂时伸直腿会碰地，同 h-doorway-bar-full-chin-up），比「微屈」弯得多，请审核定',
+           '派单未定握法，演示用正手（反手版 V5 前臂扭转随动作变化约 120°，固定握杠无法按时间补偿）；如要反手请审核定'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:
