@@ -1,0 +1,90 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-kneeling-band-crunch",
+  "nameZh": "跪姿弹力带卷腹",
+  "nameEn": "Kneeling Band Crunch",
+  "spec": "drill-anim/specs/h-kneeling-band-crunch.js",
+  "specSha256Lf": "95d20082c7c7007cf38ef6b1e86424762334c2ec8a9ac3b14154bd3604bd814b",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.16,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.42,
+      0.16,
+      -1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftElbow",
+      "rightElbow",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "at": 2
+  },
+  "cameraScale": 1.1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (closed form, no solver; CPU check stride 1 + low-res stride-3 preview); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "开哥 2026-12-06 Pose-Hub 健身动作 r14 第十六批（Hark 第 29 批）Hark 份：跪姿弹力带卷腹",
+    "plans": "高处门锚挂长弹力带，面向门跪在垫上（膝与胯同宽、脚背贴垫），双手握带两端放在头两侧（拳离头 ≥2 cm）；起始躯干直立微前倾（约 10°），胯在膝上方；卷腹：脊柱卷曲（腰部屈曲 0→100°）、骨盆只多前倾 14°、大腿后倾 8→12°（髋角变化约 18°），胸口朝向大腿、肘下到大腿中段附近不碰；停 0.5 s 后控制还原；一次 4 s，2 次 8 s，首尾帧相同；跪姿写法取 h-tall-kneeling-hip-hinge，双手 v5 原生握带与带子穿拳取 h-band-face-pull-lfx1",
+    "selectedSpec": "drill-anim/specs/h-kneeling-band-crunch.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
