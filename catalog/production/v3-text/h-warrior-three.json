@@ -1,0 +1,205 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-warrior-three",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-warrior-three.js"
+  ],
+  "name": {
+    "zh": "战士三式",
+    "en": "Warrior III"
+  },
+  "purpose": {
+    "zh": "单腿站立前倾，让上身、双臂与后抬腿拉成水平直线，重点练屁股、大腿后侧和单腿平衡",
+    "en": "Balance on one leg with your torso, straight arms, and lifted back leg in one level line to build glute, hamstring, and balance strength."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "单腿微屈站定，上身和后腿拉成水平，双臂向前拉直",
+        "en": "Balance on one soft knee, tip level with your back leg, reach straight ahead"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "支撑脚全掌抓实垫子，膝盖保持微微弯曲不锁死，上身向前平倾的同时把后腿笔直向后抬起。",
+        "en": "Root your standing foot flat with a soft unlocked knee as you tip forward and lift your straight back leg behind you."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "两边胯骨保持水平朝向地面不外翻、后脚尖朝下，双臂经耳侧向前拉直，目光柔看下方垫面。",
+        "en": "Keep both hip bones level toward the floor with your back toes pointing down, reach both arms straight past your ears, and gaze down."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "抬起那侧的胯往上外翻，脚尖转朝侧面",
+      "en": "Rolling your lifted hip open to the side so your back toes turn outward."
+    },
+    {
+      "zh": "支撑腿膝盖死锁顶直，或者上身拱背塌腰、手臂垂低",
+      "en": "Locking out your standing knee, rounding your back, or letting your arms droop below your ears."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "单腿站不稳时，先用双手轻扶椅背降低平衡难度，找好水平再慢慢松手",
+      "en": "If balancing on one leg feels wobbly, rest your hands lightly on the back of a chair first until you feel steady."
+    },
+    {
+      "zh": "大腿后侧发紧或下背吃力时，把前倾角度改浅一点、后腿抬低一些",
+      "en": "If your hamstrings pull tightly or your lower back feels strained, lean less deeply and keep your back leg lower."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "glutes",
+      "hamstrings",
+      "erectors"
+    ],
+    "synergistMuscles": [
+      "quadriceps",
+      "deltoids"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "standing",
+    "difficulty": 3
+  },
+  "unilateral": true,
+  "startingSide": "left",
+  "defaultDose": {
+    "mode": "time",
+    "sets": 2,
+    "seconds": 20,
+    "restSeconds": 15
+  },
+  "doseRange": {
+    "sets": [
+      1,
+      3
+    ],
+    "seconds": [
+      10,
+      30
+    ],
+    "restSeconds": [
+      15,
+      30
+    ]
+  },
+  "coverFrame": 90,
+  "phases": {
+    "start": {
+      "zh": "平行站直",
+      "en": "Stand tall"
+    },
+    "peak": {
+      "zh": "单腿平倾拉直",
+      "en": "Level T-balance"
+    },
+    "end": {
+      "zh": "慢收落脚",
+      "en": "Lower back to stand"
+    }
+  },
+  "training": {
+    "kind": "hold",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "source": "static-hold r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "fitness-r14-anti（2026-12-06）：按 STYLE r3 + §8 + §9 + 12-05 标准编写新动作完整包",
+        "单侧静态保持每侧 2 组 × 20 秒、休 15 秒（doseRange 10–30 s），难度 3，startingSide left（左腿支撑），coverFrame 90，cautions 含「手扶椅背」退阶",
+        "已建 ai-tags 并跑 Xiaoxiao +6% / Jenny +4% 语音审计"
+      ],
+      "flags": [
+        "查重与区分：已查重无此条；与 h-db-single-leg-rdl（哑铃单腿罗马尼亚硬拉，手持哑铃自然垂落、动态反复俯身拉起）、o-supported-single-leg-rdl（扶椅单腿前倾，手扶椅背支撑、动态小幅前倾回站）及 o-supported-hip-airplane（扶椅单腿髋飞机，手扶椅背、动态做髋部内外旋转开合）明确区分——本条为无器械单腿等长停留，支撑膝微屈不锁死（≥165°），躯干前倾与后抬腿成水平直线、双臂经耳侧向前伸直（肘 ≥172°）、骨盆全程水平不外翻。"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 4,
+        "role": "posture",
+        "zh": "支撑膝微微弯曲，两边胯骨水平朝向地面",
+        "en": "Keep your standing knee soft and both hips level to the floor",
+        "from": [
+          "cue2",
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 11,
+        "role": "halfway",
+        "zh": "后脚尖朝下蹬直，双臂贴耳侧向前拉长",
+        "en": "Point your back toes down and reach straight past your ears",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "at": 17,
+        "key": "n.3"
+      },
+      {
+        "at": 18,
+        "key": "n.2"
+      },
+      {
+        "at": 19,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSetsSameSide": [
+        "p.rest",
+        "sec.15"
+      ],
+      "sideDone": [
+        "p.release",
+        "p.switch_right"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    },
+    "sides": {
+      "order": [
+        "left",
+        "right"
+      ],
+      "perSide": "each-side-separately",
+      "note": "先做左侧（左腿支撑）全部组，再换右侧（右腿支撑）；站着换边，不设准备时间"
+    }
+  }
+}

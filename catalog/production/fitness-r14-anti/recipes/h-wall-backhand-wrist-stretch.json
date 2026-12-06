@@ -1,0 +1,81 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-wall-backhand-wrist-stretch",
+  "nameZh": "手背撑墙腕伸拉伸",
+  "nameEn": "Wall Backhand Wrist Stretch",
+  "spec": "drill-anim/specs/h-wall-backhand-wrist-stretch.js",
+  "specSha256Lf": "d0ec15e27627708972e76e4b769e41a2a0157ee624392bcd4b491c0d97bce75f",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.20,
+    "k": 0.96,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.9,
+      0.16,
+      -0.42
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "pelvis"
+    ],
+    "at": 3
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets + preview mp4); V5 production render left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14（antigravity/fitness-r14-anti）：面墙站离墙约一臂远、双脚前后分开微屈膝，双臂肩高前伸直臂（肘 ≥170°），手腕向下弯、双手背平贴墙面且手指朝下钉墙不滑；身体缓慢向墙前压加深屈腕、保持后再退回（6s 180 帧闭环，bilateral，wall，难度 1）",
+    "plans": "面墙分腿站立，双手背通过 v5r2.hands 展平钉在 z = WALL_Z 墙面（手指朝下、手背平贴、漂移 0.0 mm），肩关节沿以钉墙手腕为圆心的直臂圆弧向墙前移下压使屈腕角由约 90° 加深至约 104° 同时双肘全程保持 ≥174° 伸直。",
+    "selectedSpec": "drill-anim/specs/h-wall-backhand-wrist-stretch.js",
+    "relatedPublishedAction": "h-wall-wrist-flexor-stretch"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

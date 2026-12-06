@@ -1,0 +1,219 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-supine-db-serratus-punch",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-supine-db-serratus-punch.js"
+  ],
+  "name": {
+    "zh": "仰卧哑铃单臂肩胛上推",
+    "en": "Supine Dumbbell Single-Arm Serratus Punch"
+  },
+  "purpose": {
+    "zh": "仰卧开链练前锯肌：手肘锁直不弯，只靠单侧肩胛把哑铃往上送三到四厘米，稳住肩胛贴肋发力",
+    "en": "Supine open-chain serratus drill: keep your elbow locked straight and push the dumbbell up three to four centimeters using only one shoulder blade."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "仰卧直臂举哑铃，肘不弯，只推这一侧肩胛离垫",
+        "en": "Lie back with one straight arm up, push only that shoulder blade off the mat"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "屈膝双脚平踩垫子，一手握轻哑铃直臂举在肩正上方，另一侧手臂放松平放体侧，后脑勺和上背自然贴垫。",
+        "en": "Bend your knees with both feet flat on the mat, hold a light dumbbell straight above one shoulder, rest the other arm flat beside you, and keep your head and upper back on the mat."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "本动作是仰卧开链、肘锁直、只动肩胛：推起时手肘全程伸直，把哑铃竖直向上送出三到四厘米，顶点停稳后再把肩胛放回垫面。",
+        "en": "This is a supine open-chain drill with a locked elbow moving only the scapula: press the dumbbell straight up three to four centimeters, pause briefly, and lower the shoulder blade back to the mat."
+      }
+    },
+    {
+      "id": "cue4",
+      "primary": false,
+      "text": {
+        "zh": "肋骨和另一侧肩胛稳贴垫子，先做完一侧规定次数，再换到另一只手继续。",
+        "en": "Keep your ribs and opposite shoulder blade grounded on the mat; finish all reps on one side before switching hands."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "上推时屈肘或靠弯手腕凑高度，变成了卧推而不是肩胛移动",
+      "en": "Bending the elbow or flexing the wrist to fake height instead of moving the shoulder blade."
+    },
+    {
+      "zh": "为了举更高顺势耸肩靠近耳朵，或者转胸借腰把另一侧背带离垫子",
+      "en": "Shrugging the shoulder toward your ear or rolling your chest off the mat to reach higher."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "选轻重量哑铃即可，重了容易耸肩或压弯手肘；肩前侧发紧时推低一点",
+      "en": "Use a light dumbbell so you do not shrug or bend the elbow; reduce range if the front of your shoulder feels tight."
+    },
+    {
+      "zh": "哑铃全程稳稳悬在肩正上方，握紧手柄，不要偏到脸上方",
+      "en": "Keep a firm grip with the dumbbell stacked directly over your shoulder, not over your face."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "serratus"
+    ],
+    "synergistMuscles": [
+      "chest",
+      "deltoids"
+    ],
+    "equipment": [
+      "dumbbell",
+      "mat"
+    ],
+    "position": "supine",
+    "difficulty": 1
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 12,
+    "restSeconds": 30
+  },
+  "doseRange": {
+    "sets": [
+      2,
+      4
+    ],
+    "reps": [
+      8,
+      15
+    ],
+    "restSeconds": [
+      20,
+      45
+    ]
+  },
+  "coverFrame": 54,
+  "phases": {
+    "start": {
+      "zh": "肩胛贴垫",
+      "en": "Scapula flat"
+    },
+    "peak": {
+      "zh": "肩胛上推",
+      "en": "Punch scapula up"
+    },
+    "end": {
+      "zh": "控回贴垫",
+      "en": "Lower to mat"
+    }
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.0
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 1.8
+      }
+    ],
+    "perSide": "each-side-separately",
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "antigravity/fitness-r14-anti 第十六批 1/1（candidates-r14g）：按 STYLE r3 + §8 + §9 与 12-05 标准编写仰卧哑铃单臂肩胛上推",
+        "复用 h-db-floor-press 仰卧屈膝底座，单侧先做完再换边（unilateral: true，perSide: each-side-separately，startingSide: right），每侧 3×12 休 30 s，难度 1，器械 dumbbell + mat",
+        "节奏按真实带练定为 rep_hold：单次 3.5 s（上推 1.0 s / 顶点停 1.0 s / 控回 1.5 s），配 voiceGuide.sides（order right->left）与不写死左右的组内提醒"
+      ],
+      "flags": [
+        "已与现有前锯肌及仰卧推类动作明确区分：serratus-A（高位平板双臂闭链推地拱背）、t-pushup-plus（俯卧撑顶位双臂闭链加推）、t-kneeling-scap-pushup（跪姿双臂闭链肩胛俯卧撑）、h-db-floor-press（仰卧屈膝双臂屈肘卧推）；本动作为仰卧开链、肘全程锁直、只动单侧肩胛上推 3–4 cm。"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 3.8,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "手肘锁直别弯，只送肩胛",
+        "en": "Elbow straight, move only the blade",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "别耸肩，另一侧背稳贴垫子",
+        "en": "No shrugging, keep your back grounded",
+        "from": [
+          "cue4",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 11,
+        "key": "p.last_rep"
+      }
+    ],
+    "before": [
+      "p.right_first"
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "sideDone": [
+        "p.switch_left"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    },
+    "sides": {
+      "order": [
+        "right",
+        "left"
+      ],
+      "perSide": "each-side-separately"
+    }
+  }
+}

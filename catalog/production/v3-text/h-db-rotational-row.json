@@ -1,0 +1,207 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-db-rotational-row",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-db-rotational-row.js"
+  ],
+  "name": {
+    "zh": "哑铃分腿单臂转体划船",
+    "en": "Split-Stance Single-Arm Rotational Dumbbell Row"
+  },
+  "purpose": {
+    "zh": "前后分腿俯身单臂划船并配合胸口转动，练单侧上背和背阔肌，同时锻炼腰腹转体发力",
+    "en": "Combines a split-stance single-arm row with upper-body rotation to build your lats, upper back, and oblique strength."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "空手稳放前腿大腿上，持铃划向胯侧并把胸口转开",
+        "en": "Brace your free hand on your front thigh, row the weight to your hip and open your chest"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "前后分腿站稳、前膝微屈，屈胯俯身背部挺平，前腿同一侧空手平放在大腿上稳住不滑，另一侧手持哑铃伸直垂在肩下。",
+        "en": "Take a split stance with a soft front knee and flat hinged back, plant the same-side free hand flat on your front thigh, and let the other arm hang straight down with the dumbbell."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "把哑铃往持铃这一侧的胯旁拉起，同时胸口向持铃一侧转开、手肘朝上并与身子留出空隙，胯部朝前不动，停稳后再转回把手臂放直。",
+        "en": "Row the dumbbell toward your hip while rotating your chest open toward the dumbbell side with your elbow pointing up and clear of your body, keeping your hips square; pause, then unwind to a straight arm."
+      }
+    },
+    {
+      "id": "cue4",
+      "primary": false,
+      "text": {
+        "zh": "一侧做满次数后换另一侧前后脚和持铃手重复。",
+        "en": "Finish all reps on one side, then switch your stance and dumbbell hand for the other side."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "拉起时连着胯部和后脚一起扭转，变成整个人歪身借力",
+      "en": "Twisting your hips and back foot along with your chest instead of keeping your pelvis square."
+    },
+    {
+      "zh": "手肘贴着身子往后挤或腰背弓起，或者下放时手臂没伸直就急着拉下一下",
+      "en": "Jamming your elbow against your ribs, rounding your back, or failing to straighten your arm at the bottom."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "先用轻哑铃体会只转胸口、不拧腰胯的感觉，动作稳了再加重",
+      "en": "Start with a light dumbbell to feel your upper back rotate while your hips stay square before adding weight."
+    },
+    {
+      "zh": "下背发紧时少转一点胸口，收紧腹部并双脚全掌踩实地面",
+      "en": "Turn your chest a little less if your lower back tightens, keeping your abs braced and both feet planted flat."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "lats",
+      "upper-back"
+    ],
+    "synergistMuscles": [
+      "obliques",
+      "biceps",
+      "forearms"
+    ],
+    "equipment": [
+      "dumbbell"
+    ],
+    "position": "standing",
+    "difficulty": 2
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 8,
+    "restSeconds": 60
+  },
+  "doseRange": {
+    "sets": [
+      2,
+      4
+    ],
+    "reps": [
+      6,
+      12
+    ],
+    "restSeconds": [
+      45,
+      90
+    ]
+  },
+  "coverFrame": 54,
+  "phases": {
+    "start": {
+      "zh": "划向胯侧",
+      "en": "Row and open"
+    },
+    "peak": {
+      "zh": "胸口转开",
+      "en": "Hold open"
+    },
+    "end": {
+      "zh": "转回放直",
+      "en": "Unwind straight"
+    }
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.2
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 1.8
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "antigravity/fitness-r14-anti 第二十一批 1/1（candidates-r14i #5）：按 STYLE r3 + §8 + §9 与 12-05 标准编写哑铃分腿单臂转体划船",
+        "单侧动作 startingSide right（左腿在前、左手平放左大腿钉住，右手持哑铃转体划船），每侧 3×8 休 60 s，仅写 tags.difficulty: 2，器械正式 id dumbbell，coverFrame 54",
+        "节奏定为 rep_hold：单次 4.0 s（划起转体 1.2 s / 顶峰停 1.0 s / 转回放直 1.8 s），口播用「同一侧/另一侧」、全文件零禁词"
+      ],
+      "flags": [
+        "已与近似划船及开胸动作明确区分：h-db-row（扶椅支撑单臂划船，躯干全程静止不转体）、h-split-stance-single-arm-band-row（直立分腿拉弹力带划船，无俯身无胸椎转体）、h-quadruped-open（跪撑徒手开胸，不负重不划船）；本动作为分腿俯身 45°、空手钉在前腿大腿上、持哑铃划向胯侧同时仅胸口向持铃侧转开约 45°（骨盆不转、肘朝上且手肘距躯干 ≥3 cm、底部伸直肘 ≥172°），allowContact 仅登记 ['footL|floor', 'footR|floor', 'handL|thighL']。"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "只转胸口，胯部朝前别扭",
+        "en": "Rotate your chest, hips stay square",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "肘朝上留空隙，下放伸直",
+        "en": "Elbow up clear, extend fully down",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

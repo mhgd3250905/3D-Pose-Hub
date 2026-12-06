@@ -1,0 +1,197 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-elbow-lever-prep",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-elbow-lever-prep.js"
+  ],
+  "name": {
+    "zh": "肘杠杆预备",
+    "en": "Elbow Lever Prep"
+  },
+  "purpose": {
+    "zh": "双手撑地、双肘顶紧下腹两侧，身体前倾把双脚轻轻带离地面，练出支撑平衡与腰腹、肩膀力量",
+    "en": "Plant your hands, brace both elbows under your lower belly, and lean forward to float your feet off the floor, building balance and strength in your abs and shoulders."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双肘顶紧下腹两侧，身体往前探，让脚尖轻轻离地",
+        "en": "Tuck both elbows into your lower belly and lean forward to float your toes"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双手撑在垫子上，指尖朝外分开，五指压实地面。",
+        "en": "Plant your hands on the mat with fingers turned outward and spread wide into the floor."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "肚子绷紧、背放平，眼睛看双手前面一点的垫子，别低头。",
+        "en": "Brace your belly tight, keep your back flat, and look just ahead of your hands instead of dropping your head."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "手肘往外张开没顶住下腹，重量全悬在胳膊上",
+      "en": "Letting your elbows flare out instead of bracing them under your belly, leaving your arms unsupported."
+    },
+    {
+      "zh": "猛往前冲或往后蹬脚起跳，不是靠前倾把脚带起来",
+      "en": "Jumping your feet off the floor instead of shifting your weight forward until they float."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "手腕压着不舒服时，指尖再多朝外转一点，或者只留脚尖点地练前倾",
+      "en": "If your wrists feel sore, turn your fingers further outward or keep your toes lightly on the mat while leaning."
+    },
+    {
+      "zh": "肩膀发紧撑不住时，先把脚落回垫子歇一下，别硬顶",
+      "en": "If your shoulders tighten up or fatigue, set your feet back down to rest instead of forcing the balance."
+    }
+  ],
+  "tags": {
+    "category": "balance",
+    "activeMuscles": [
+      "abs",
+      "deltoids"
+    ],
+    "synergistMuscles": [
+      "triceps",
+      "forearms"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "prone",
+    "difficulty": 2
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 6,
+    "restSeconds": 45
+  },
+  "doseRange": {
+    "sets": [
+      2,
+      4
+    ],
+    "reps": [
+      4,
+      8
+    ],
+    "restSeconds": [
+      30,
+      60
+    ]
+  },
+  "coverFrame": 90,
+  "phases": {
+    "start": {
+      "zh": "蹲撑顶肘",
+      "en": "Brace your elbows"
+    },
+    "peak": {
+      "zh": "前倾悬停",
+      "en": "Lean and float"
+    },
+    "end": {
+      "zh": "轻落回垫",
+      "en": "Touch toes down"
+    }
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.3
+      },
+      {
+        "id": "hold",
+        "seconds": 2.7
+      },
+      {
+        "id": "back",
+        "seconds": 1.3
+      },
+      {
+        "id": "rest",
+        "seconds": 0.7
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "fitness-r14-anti（2026-12-06）：按 STYLE r3 + §8 + §9 + 12-05 标准编写新动作完整包（r14 第二批）",
+        "真实练法为前倾离地停 2–3 秒再落回：rep_hold 3 组 × 6 次、休 45 秒，单次 6.0 s（go 1.3 / hold 2.7 / back 1.3 / rest 0.7）对齐动画，附 doseRange 与 coverFrame 90（悬停中点）",
+        "中英要领、常见错误、注意事项与 voiceGuide 逐句对齐，无医疗词、无节拍口令、无弱词；已建 ai-tags 并跑 Xiaoxiao +6% / Jenny +4% 语音审计"
+      ],
+      "flags": []
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "reminders": [
+      {
+        "afterRep": 1,
+        "role": "form",
+        "zh": "双肘顶实下腹两侧，别往外张开",
+        "en": "Keep both elbows tucked tight under your belly",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 3,
+        "role": "halfway",
+        "zh": "肚子绷紧、背放平，眼睛看双手前面",
+        "en": "Brace your belly, back flat, eyes ahead of hands",
+        "from": [
+          "cue3"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

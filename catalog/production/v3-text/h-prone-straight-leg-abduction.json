@@ -1,0 +1,205 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-prone-straight-leg-abduction",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-prone-straight-leg-abduction.js"
+  ],
+  "name": {
+    "zh": "俯卧直腿外展",
+    "en": "Prone Straight-Leg Abduction"
+  },
+  "purpose": {
+    "zh": "俯卧位保持双胯平贴垫面，一条腿微离垫后直腿往外平划并停稳，练到臀外侧和护住胯部不晃的肌群，动作轻缓易上手",
+    "en": "Lying face down with both hips flat on the mat, lifting one straight leg just off the mat to sweep out to the side and pause, targeting the outer glutes while keeping your hips steady at a beginner level."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "额头垫手背，一条腿微离垫直腿外划，胯贴稳",
+        "en": "Forehead on hands, hover one straight leg and sweep out with hips flat"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "俯卧在垫上，额头轻靠在叠放的手背上、双肘自然落垫，双腿伸直并拢、脚尖向后绷直朝下。",
+        "en": "Lie face down with your forehead resting on stacked hands, elbows relaxed on the mat, and both legs straight together with toes pointed back."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "两边胯骨全程平贴垫面不翻起，工作腿保持膝盖伸直先轻轻抬离垫面约三厘米，贴着垫面上方往外平划开约三十度且不蹭垫，停稳一秒后悬空收回并拢，再轻落回垫面；另一条腿全程伸直平贴垫面。",
+        "en": "Keep both hips flat on the mat without rolling; lift your working leg straight about three centimeters off the mat, sweep it out about thirty degrees while hovering cleanly, hold one second, sweep back together above the mat, then lower while the resting leg stays straight on the mat."
+      }
+    },
+    {
+      "id": "cue4",
+      "primary": false,
+      "text": {
+        "zh": "一侧做满次数后，换另一条腿重复。",
+        "en": "Finish all reps on one side, then repeat with the other leg."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "往外划腿时把同一侧的胯跟着翻离垫面，或腰部反弓借力",
+      "en": "Rolling your working-side hip off the mat or arching your lower back as you sweep out."
+    },
+    {
+      "zh": "小腿或脚背拖着垫面摩擦滑动，或者弯膝盖、把腿抬得过高",
+      "en": "Dragging the foot or shin along the mat, bending the knee, or lifting the leg too high."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "只需轻离垫约三厘米、往外划开约三十度，下背发紧时少往外划一点，别把胯拧离垫面",
+      "en": "Keep the hover low around three centimeters and the sweep near thirty degrees; sweep a little less if your lower back tightens instead of twisting your hips off the mat."
+    },
+    {
+      "zh": "额头轻靠手背，颈肩保持放松，不要耸肩或抬头往前看",
+      "en": "Rest your forehead lightly on your hands with neck and shoulders relaxed instead of shrugging or looking up."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "glutes"
+    ],
+    "synergistMuscles": [
+      "hamstrings",
+      "abs"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "prone",
+    "difficulty": 1
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 10,
+    "restSeconds": 30
+  },
+  "doseRange": {
+    "sets": [
+      2,
+      4
+    ],
+    "reps": [
+      8,
+      15
+    ],
+    "restSeconds": [
+      20,
+      45
+    ]
+  },
+  "coverFrame": 57,
+  "phases": {
+    "start": {
+      "zh": "微抬外划",
+      "en": "Lift and sweep"
+    },
+    "peak": {
+      "zh": "停稳一秒",
+      "en": "Hold out"
+    },
+    "end": {
+      "zh": "悬空收回",
+      "en": "Return and lower"
+    }
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.4
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 1.6
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "antigravity/fitness-r14-anti 第二十四批 1/1：按 STYLE r3 + §8 + §9 与 12-05 标准编写俯卧直腿外展",
+        "单侧动作 startingSide right（右腿直腿先离垫约 3 cm、水平外划 30° 悬停 1 s 后悬空收回落垫，左腿全程伸直贴垫、骨盆零翻动），每侧 3×10 休 30 s，仅写 tags.difficulty: 1，器械正式 id mat，coverFrame 57",
+        "节奏定为 rep_hold：单次 4.0 s（抬起外划 1.4 s / 外展悬停 1.0 s / 悬空收回落垫 1.6 s），口播用「同一侧/另一侧」与「胯」、全文件零禁词"
+      ],
+      "flags": [
+        "已与两项相近动作明确区分：t-side-lying-straight-leg-abduction 为侧卧位直腿朝正上方抬起外展；h-prone-alternating-leg-lift 为俯卧位双臂贴身侧、左右腿交替直腿朝正上方后抬，不做侧向水平外展；本动作 h-prone-straight-leg-abduction 为俯卧额头垫叠放手背（底座同 h-prone-frog-heel-lift），工作腿保持伸直先离垫约 3 cm、再贴着垫面上方水平往外划开约 30° 悬停 1 s 后悬空收回落垫，非工作腿伸直贴垫且骨盆全程零翻动；allowContact 仅登记真实接触 ['head|handR', 'handL|handR', 'thighL|thighR'] 及真实垫面着地。"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "腿微离垫，贴面外划不蹭垫",
+        "en": "Hover low, sweep without dragging",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "两边胯贴稳，膝盖保持伸直",
+        "en": "Keep hips flat and knee straight",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}
