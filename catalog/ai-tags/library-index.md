@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 531 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 191 个设计候选。
+本表按稳定 ID 收录 532 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 192 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（309）
+## 力量（310）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -82,6 +82,7 @@
 | [哑铃弯举接推举](actions/h-db-curl-to-press.json)<br>Dumbbell Curl to Press | [双语说明](../production/v3-text/h-db-curl-to-press.json) | 设计候选 | 上肢 | 哑铃 | 居家、健身房、酒店 | 站姿双哑铃，锤式弯举到肩前，转腕推过头顶，再原路放回体侧，一下练手臂前侧和肩膀。 |
 | [双哑铃原地农夫走](actions/h-db-farmer-walk.json)<br>Dumbbell Farmer Walk (in Place) | [双语说明](../production/v3-text/h-db-farmer-walk.json) | 设计候选 | 全身 | 哑铃 | 居家、健身房 | 双手各拎一只哑铃垂在体侧原地小步走，计时，练握力、上背和站直。 |
 | [哑铃地板飞鸟](actions/h-db-floor-fly.json)<br>Dumbbell Floor Fly | [双语说明](../production/v3-text/h-db-floor-fly.json) | r2-v44 已收录 | 上肢 | 哑铃、瑜伽垫 | 居家、健身房、酒店 | 地板限制幅度的哑铃飞鸟，没有卧凳时练胸。 |
+| [哑铃地板飞鸟接推](actions/h-db-floor-fly-to-press.json)<br>Dumbbell Floor Fly to Press | [双语说明](../production/v3-text/h-db-floor-fly-to-press.json) | 设计候选 | 上肢 | 哑铃、瑜伽垫 | 居家、健身房、酒店 | 仰卧屈膝双手各拿一只哑铃，掌心相对微屈肘向两侧打开到大臂碰垫，再屈肘把哑铃收到胸口两侧、掌心转向脚，推回胸口上方。 |
 | [哑铃地板卧推](actions/h-db-floor-press.json)<br>Dumbbell Floor Press | [双语说明](../production/v3-text/h-db-floor-press.json) | r2-v44 已收录 | 上肢 | 哑铃、瑜伽垫 | 居家、健身房、酒店 | 没有卧凳时用哑铃练胸和三头，地面限幅对肩友好。 |
 | [仰卧屈膝哑铃上拉](actions/h-db-floor-pullover.json)<br>Dumbbell Floor Pullover | [双语说明](../production/v3-text/h-db-floor-pullover.json) | 设计候选 | 上肢 | 哑铃 | 居家、健身房 | 屈膝仰卧双手捧一只哑铃，手肘微弯从胸口上方往头后放再拉回，练背阔和胸。 |
 | [仰卧哑铃臂屈伸](actions/h-db-floor-skull-crusher.json)<br>Dumbbell Floor Skull Crusher | [双语说明](../production/v3-text/h-db-floor-skull-crusher.json) | 设计候选 | 上肢 | 哑铃、瑜伽垫 | 居家、健身房、酒店 | 仰卧在地，大臂竖着只弯伸手肘，双哑铃练大臂后面。 |

@@ -555,6 +555,24 @@ T['h-lunge-to-half-split-flow'] = dict(
     confidence='high',
     diffReason='跪姿、双手扶砖、两个低强度拉伸位慢慢往返，不需要力量和平衡，定 1')
 
+T['h-db-floor-fly-to-press'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='mat', floorRequired=True, impact='none', sweat='moderate',
+    requiredEquipment=['dumbbell', 'mat'], optionalEquipment=[], substitutes=[{'for': 'dumbbell', 'use': ['water-bottle'], 'loadNote': 'lighter'}],
+    trainingType=['strength'], movementPattern=['isolation', 'push-horizontal'],
+    contraction=['dynamic'], plane=['transverse', 'sagittal'], bodyRegion=['upper'],
+    primaryMuscles=['chest'], secondaryMuscles=['deltoids', 'triceps'], stabilizers=['biceps', 'rotator-cuff'],
+    joints=[{'joint': 'shoulder', 'actions': ['horizontal-abduction', 'horizontal-adduction']}, {'joint': 'elbow', 'actions': ['flexion', 'extension']},
+            {'joint': 'forearm', 'actions': ['pronation', 'supination']}],
+    intensity='moderate', prerequisites=['floor-transfer'], laterality='bilateral',
+    jointStress=js(shoulder='low'),
+    populationNotes=[{'population': 'older-adult', 'flag': 'modify', 'reasons': ['floor-transfer']}, {'population': 'pregnancy', 'flag': 'modify', 'reasons': ['supine-position']}],
+    sessionRole=['main'], goals=['strength', 'hypertrophy'],
+    alternatives=['h-db-floor-press'], regressions=['h-db-floor-fly', 'h-db-floor-press'], progressions=[],
+    aiSummary={'zh': '仰卧屈膝双手各拿一只哑铃，掌心相对微屈肘向两侧打开到大臂碰垫，再屈肘把哑铃收到胸口两侧、掌心转向脚，推回胸口上方。',
+               'en': 'Lying with knees bent, open two dumbbells out to the sides with soft elbows until the upper arms touch the mat, bend the elbows to bring them to the sides of the chest, palms toward the feet, then press back up.'},
+    confidence='high',
+    diffReason='仰卧轻哑铃双侧动作，飞鸟和地板卧推都是 1 级，连起来要多控一段转手和换路线，定 2')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

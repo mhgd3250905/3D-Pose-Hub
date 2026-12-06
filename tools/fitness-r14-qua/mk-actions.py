@@ -319,8 +319,16 @@ A = [
   cam='-1,0.3,0.5', views='cam:-1,0.3,0.5;front:0.02,0.15,1;side:-1,0.12,0.02;other:1,0.2,0.02;top:0.05,1,0.3', related='n-half-split',
   pins=[{'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[0, 7]], 'label': 'foot-L-instep'}, {'bone': 'leftShin', 'hub': 'leftKnee', 'when': [[0, 7]], 'label': 'knee-L'}, {'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[0, 1.0], [6.0, 7]], 'label': 'foot-R-flat'}, {'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[2.5, 4.5]], 'label': 'foot-R-heel'}, {'bone': 'leftHand', 'hub': 'leftPalm', 'when': [[0, 7]], 'label': 'hand-L-block'}, {'bone': 'rightHand', 'hub': 'rightPalm', 'when': [[0, 7]], 'label': 'hand-R-block'}],
   handsMode='support', deps=['drill-anim/specs/_fr14q.mjs', 'drill-anim/specs/_fb4a-body.mjs'], b15=True),
+ dict(id='h-db-floor-fly-to-press', nameZh='哑铃地板飞鸟接推', nameEn='Dumbbell Floor Fly to Press',
+  item='哑铃地板飞鸟接推（两只哑铃 + 瑜伽垫，仰卧屈膝，双侧复合；r14 第十五批）',
+  plans='仰卧屈膝、双脚踩垫；双手各握一只哑铃举在胸口上方，掌心相对（握把顺着身体）、手臂接近伸直（肘 ≥172°）；(1) 飞鸟：手肘微屈（约 160°）向两侧张开，到大臂轻触垫子停 0.3 s（掌心转为朝上偏内）(2) 大臂留在垫上并稍收向身体（约 65°），屈肘把哑铃收到胸口两侧、前臂竖直，前臂转到掌心朝脚（地板卧推底部）(3) 从胸口两侧推回起始位，掌心转回相对、肘伸直；一次 5.0 s（顶 0.3、张开 1.6、触垫 0.3、收到胸侧 0.9、底部 0.2、推起 1.3、顶 0.4），2 次 10 s，首尾帧相同；区别于 h-db-floor-fly（只张合不推）、h-db-floor-press（只推不飞鸟）；身体沿用 h-db-tate-press 仰卧屈膝，哑铃握持沿用 h-db-tate-press 双手握铃；手臂在胸坐标三关键位（顶 / 飞鸟底 / 推举底）之间 slerp 上臂、前臂与掌心方向',
+  camera={'dir': [0.6, 0.8, 0.6], 'fit': ['head', 'leftToe', 'rightToe', 'pelvis', 'leftPalm', 'rightPalm', 'leftElbow', 'rightElbow', 'leftKnee', 'rightKnee'], 'pad': 0.16, 'k': 0.88, 'at': 2.0},
+  pen='handL:torso,handR:torso,forearmL:torso,forearmR:torso,handL:head,handR:head,forearmL:head,forearmR:head', T=10, frames=[0, 57, 93, 118], mat=True, cs=1.15,
+  labels=['top: dumbbells over the chest, palms facing', 'fly bottom: upper arms touch the mat', 'press bottom: dumbbells at the chest sides, palms to the feet', 'pressing back up, palms turning in'],
+  cam='0.6,0.8,0.6', views='cam:0.6,0.8,0.6;feet:1,0.35,0.02;side:0.02,0.15,-1;top:0.15,1,0.02;hand:0.5,0.6,-0.6:0,1,0:leftHand,0.22', related='h-db-floor-fly',
+  allow=['back|mat', 'footL|mat', 'footR|mat', 'upperArmL|mat', 'upperArmR|mat'], deps=[], b15=True),
 ]
-B15 = '健身动作库 r14 第十五批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 16:58 派单）：低弓步↔半劈叉往返（第一路）；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
+B15 = '健身动作库 r14 第十五批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 16:58 派单）：低弓步↔半劈叉往返（第一路）、哑铃地板飞鸟接推（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B14 = '健身动作库 r14 第十四批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 15:50 派单）：哑铃后撤弓步接单臂推举（第一路）、仰卧哑铃上拉接卷腹（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B13 = '健身动作库 r14 第十三批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 14:51 / 15:01 派单）：弹力带单臂斜上拉（第一路）、扭转半月式（扶砖）（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B12 = '健身动作库 r14 第十二批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 14:05 派单）：扭转侧角式（扶砖）、四足直腿画彩虹；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
