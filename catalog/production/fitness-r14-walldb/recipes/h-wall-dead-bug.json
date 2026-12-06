@@ -1,0 +1,76 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-wall-dead-bug",
+  "nameZh": "推墙死虫",
+  "spec": "drill-anim/specs/h-wall-dead-bug.js",
+  "specSha256Lf": "22bbc15962333d5123055a4fbd748b9c54834a13648f1f102f4d1730470b196e",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.31,
+      0.37,
+      1
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.16,
+    "fitTimeline": true,
+    "at": 2,
+    "k": 1,
+    "drift": 0,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "Lie face up with your head toward the wall and both palms pressing it. Start with hips and knees bent about 90 degrees. Reach one leg forward, hold its heel above the mat for one second, and return before switching legs."
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-wall-dead-bug.js",
+    "relatedPublishedAction": "w-dead-bug"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

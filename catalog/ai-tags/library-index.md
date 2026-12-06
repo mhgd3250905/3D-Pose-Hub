@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 394 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 54 个设计候选。
+本表按稳定 ID 收录 395 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 55 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -235,7 +235,7 @@
 | [俯卧游泳式](actions/w-prone-swimmer.json)<br>Prone Swimmers | [双语说明](../production/v3-text/w-prone-swimmer.json) | r2-v44 已收录 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 趴着划臂练上背和肩活动，圆肩、肩活动差时选。 |
 | [靠墙静蹲](actions/w-wall-sit.json)<br>Wall Sit | [双语说明](../production/v3-text/w-wall-sit.json) | r2-v44 已收录 | 下肢 | 墙 | 居家、办公室、健身房、户外、酒店 | 靠墙静蹲练大腿耐力，任何有墙的地方都能做，不出声。 |
 
-## 核心与稳定（29）
+## 核心与稳定（30）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -257,6 +257,7 @@
 | [单手提哑铃踏步](actions/h-suitcase-march.json)<br>Single-Arm Suitcase March | [双语说明](../production/v3-text/h-suitcase-march.json) | r2-v44 已收录 | 核心、下肢 | 哑铃 | 居家、健身房、户外、酒店 | 单手提重物原地踏步，练侧腹和臀中肌稳骨盆，单手提哑铃站稳后的进阶。 |
 | [仰卧交叉手膝对推](actions/h-supine-cross-knee-press.json)<br>Supine Cross-Knee Press | [双语说明](../production/v3-text/h-supine-cross-knee-press.json) | 设计候选 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧用左掌与抬起的右膝对推，保持腰和骨盆不转动；一侧计时后交换。 |
 | [仰卧分腿上背慢移重](actions/h-supine-straddle-upper-back-shift.json)<br>Supine Straddle Upper-Back Shift | [双语说明](../production/v3-text/h-supine-straddle-upper-back-shift.json) | r2-v44 已收录 | 核心、下肢 | 徒手 | 居家、健身房、酒店 | 仰卧大幅分腿，双肘收在肋旁。上背两侧轮流靠近地面，头和后颈一直离地。 |
+| [推墙死虫](actions/h-wall-dead-bug.json)<br>Wall Press Dead Bug | [双语说明](../production/v3-text/h-wall-dead-bug.json) | 设计候选 | 核心 | 墙、瑜伽垫 | 居家、健身房、酒店 | 仰卧双掌推墙，腰贴垫，左右腿逐个伸收。 |
 | [扶椅单腿提胯](actions/o-supported-hip-hitch.json)<br>Chair-Supported Hip Hitch | [双语说明](../production/v3-text/o-supported-hip-hitch.json) | r2-v44 已收录 | 下肢、核心 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅练单腿站时骨盆不歪，跑步、走路骨盆晃的人入门选。 |
 | [弹力带抗旋转推](actions/obliques-B.json)<br>Banded Pallof Press | [双语说明](../production/v3-text/obliques-B.json) | r2-v44 已收录 | 核心 | 长弹力带 | 居家、健身房、酒店 | 用弹力带练腰腹抗旋转，护腰、改善核心稳定的入门首选。 |
 | [俯撑交替触肩](actions/rotator-cuff-A.json)<br>Plank Shoulder Taps | [双语说明](../production/v3-text/rotator-cuff-A.json) | r2-v44 已收录 | 核心、上肢 | 徒手 | 居家、健身房、酒店 | 高位平板交替触肩，练肩稳定和抗旋转，需要手腕能承重。 |
