@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 530 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 190 个设计候选。
+本表按稳定 ID 收录 532 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 192 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（299）
+## 力量（300）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -186,6 +186,7 @@
 | [分腿站姿单臂弹力带划船](actions/h-split-stance-single-arm-band-row.json)<br>Split-Stance Single-Arm Band Row | [双语说明](../production/v3-text/h-split-stance-single-arm-band-row.json) | r2-v44 已收录 | 上肢 | 长弹力带、门锚 | 居家 | 分腿站、面对门锚，单手把弹力带拉到肋骨旁再慢慢送回；一组做完换手换前脚。 |
 | [徒手深蹲](actions/h-squat.json)<br>Bodyweight Squat | [双语说明](../production/v3-text/h-squat.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 不限场地、零器械的下肢力量首选，适合新手和工间站起来动一动时练大腿和臀部。 |
 | [深蹲脉冲](actions/h-squat-pulse.json)<br>Squat Pulse | [双语说明](../production/v3-text/h-squat-pulse.json) | 设计候选 | 下肢 | 徒手 | 居家、办公室、健身房、酒店、户外 | 蹲到大腿约平行后不站起，在低位小幅上下起伏计次，徒手持续练大腿前侧和臀部。 |
+| [深蹲接侧抬腿](actions/h-squat-side-leg-raise.json)<br>Squat to Side Leg Raise | [双语说明](../production/v3-text/h-squat-side-leg-raise.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店、户外 | 双臂前平举深蹲到大腿接近水平，站起时一条腿伸直向侧抬约 35°，落回再蹲、左右交替；一个动作同时练大腿、臀部和胯外侧。 |
 | [前后错位俯卧撑](actions/h-staggered-pushup.json)<br>Staggered Push-Up | [双语说明](../production/v3-text/h-staggered-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 两手一前一后做俯卧撑，身体朝地不扭；一侧做完交换前后手。 |
 | [扶栏台阶单腿全幅提踵](actions/h-stair-single-leg-full-range-calf-raise.json)<br>Handrail-Assisted Full-Range Single-Leg Calf Raise | [双语说明](../production/v3-text/h-stair-single-leg-full-range-calf-raise.json) | r2-v44 已收录 | 下肢 | 台阶 | 居家 | 在台阶上练单腿小腿力量，脚跟能在台阶上下完整移动。 |
 | [标准俯卧撑](actions/h-standard-pushup.json)<br>Standard Push-Up | [双语说明](../production/v3-text/h-standard-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 标准俯卧撑：两手略宽于肩，身体一条线，胸口与胯一起下去再推起；做不满可跪地或撑高。 |
@@ -551,13 +552,14 @@
 | [站姿分腿俯身撑地](actions/t-standing-straddle-hands-floor.json)<br>Wide Straddle Fold, Hands Down | [双语说明](../production/v3-text/t-standing-straddle-hands-floor.json) | r2-v44 已收录 | 下肢 | 瑜伽垫 | 居家、健身房 | 双脚大幅分开站，俯身双手撑地，靠上身的重量被动打开胯和大腿内侧 |
 | [站姿屈腕拉伸](actions/t-standing-wrist-flexor-stretch.json)<br>Standing Wrist Flexor Stretch | [双语说明](../production/v3-text/t-standing-wrist-flexor-stretch.json) | r2-v44 已收录 | 上肢 | 徒手 | 居家、办公室、健身房 | 拉开前臂内侧和手腕，撑地训练后放松 |
 
-## 动态拉伸（13）
+## 动态拉伸（14）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [四足单腿侧伸后摇](actions/h-adductor-rock.json)<br>Quadruped Adductor Rock-Back | [双语说明](../production/v3-text/h-adductor-rock.json) | r2-v44 已收录 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 四足位动态拉开大腿内侧，适合下肢训练前热身。 |
 | [扶椅左右摆腿](actions/h-chair-lateral-leg-swing.json)<br>Chair-Supported Lateral Leg Swing | [双语说明](../production/v3-text/h-chair-lateral-leg-swing.json) | 设计候选 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅单腿站，另一条直腿左右钟摆，练腿前热身活动胯两侧和大腿内侧。 |
 | [眼镜蛇式](actions/h-cobra.json)<br>Cobra Stretch | [双语说明](../production/v3-text/h-cobra.json) | r2-v44 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 趴着抬胸做脊柱后伸，久坐弯腰后放松腹部前侧。 |
+| [下犬交替踩脚跟](actions/h-downdog-calf-pedal.json)<br>Downward Dog Calf Pedal | [双语说明](../production/v3-text/h-downdog-calf-pedal.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店 | 下犬式里手脚不动，两腿轮流屈膝、另一侧伸直压脚跟，每次换腿 1.5 秒；动态拉伸小腿和大腿后侧，适合热身。 |
 | [青蛙式前后摇](actions/h-frog-rock.json)<br>Frog Rock | [双语说明](../production/v3-text/h-frog-rock.json) | 设计候选 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 双膝大开、小臂撑地前后摇，动态拉开大腿内侧和大腿根，练腿或开胯前热身选。 |
 | [半跪前后摇胯](actions/h-half-kneeling-hip-rock.json)<br>Half-Kneeling Hip Rock | [双语说明](../production/v3-text/h-half-kneeling-hip-rock.json) | 设计候选 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 半跪夹紧后侧屁股、胯前后摇，动态拉开胯前和大腿前面，久坐后或练腿前做。 |
 | [分腿坐锯式转体](actions/h-pilates-saw.json)<br>Seated Pilates Saw | [双语说明](../production/v3-text/h-pilates-saw.json) | 设计候选 | 核心 | 瑜伽垫 | 居家、健身房 | 分腿坐直，左右轮流转身用手够另一边小脚趾外侧，活动上背、拉大腿后面。 |
