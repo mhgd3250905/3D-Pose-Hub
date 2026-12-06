@@ -3,7 +3,7 @@
 固定分支：Hark 推工程，本机渲染机拉取出片。不合 main，只追加提交。
 
 ## 目录
-每期 `epNN-<slug>/`：`src/`（中文）、`src-en/`（英文）、`media/`（素材）、`audio/zh.m4a`、`audio/en.m4a`（定稿混音，直接用，不重做音频）。EP.05 目前只有中文。
+每期 `epNN-<slug>/`：`src/`（中文）、`src-en/`（英文）、`media/`（素材）、`audio/zh.m4a`、`audio/en.m4a`（定稿混音，直接用，不重做音频）。EP.05 中英都有（en 2026-12-06 加入）。
 
 ## 本轮任务（2026-12-03）：取景框四角居中重渲 8 条
 改动只有 `index.html` header() 取景框：x0 70→115、x1 920→965（左右各留 115px）。
@@ -20,7 +20,7 @@
 | EP.04 | en | ep04-wgs/src-en | 1999 | breaking-sci-ep04-wgs-en-1080x1920-v1.1.mp4 |
 
 ## 本轮任务（2026-12-06）：EP.05 zh v2.1 首次出片
-工程 `ep05-wrist/src`（只有中文，无 src-en）；音频 `ep05-wrist/audio/zh.m4a`（定稿混音 −14.3 LUFS，79.700 s，直接用）。素材说明见 `ep05-wrist/media/README.md`（mp4 不在本分支，渲染不需要）。
+工程 `ep05-wrist/src`（中文）；音频 `ep05-wrist/audio/zh.m4a`（定稿混音 −14.3 LUFS，79.700 s，直接用）。素材说明见 `ep05-wrist/media/README.md`（mp4 不在本分支，渲染不需要）。
 
 | 期 | 语言 | 工程 | 帧数 | 输出文件名 |
 |---|---|---|---|---|
@@ -31,6 +31,19 @@
 2. 编码同 make.sh video 步骤（1080×1920 30 fps libx264 medium crf 18 yuv420p bt709 tv high 4.1 bf 0）。
 3. 封装：视频 copy + `../audio/zh.m4a` copy，`-movflags +faststart`，title「BREAKING 科普 EP.05 · 三个手腕训练动作」。
 4. 自检：2391 帧、79.70 s、音频等长；抽 40.9 s（内旋箭头向左）、47.2 s（外旋向右）、55.5 s（前压右下）、79.0 s（片尾 tag）看一眼。
+
+## 本轮任务（2026-12-06）：EP.05 en v1 首次出片
+工程 `ep05-wrist/src-en`（中文 src 未动）；音频 `ep05-wrist/audio/en.m4a`（定稿混音 −14.0 LUFS，74.533 s，直接用）。素材同中文（已抽帧在 assets/pose，mp4 不在本分支）。
+
+| 期 | 语言 | 工程 | 帧数 | 输出文件名 |
+|---|---|---|---|---|
+| EP.05 | en v1 | ep05-wrist/src-en | 2236 | breaking-sci-ep05-wrist-en-1080x1920-v1.mp4 |
+
+命令（在 ep05-wrist/src-en 运行，方法同下方「渲染方法」）：
+1. `node render.mjs en <帧目录> range:0:2236` → f0000.jpg … f2235.jpg。控制台 5 条 404（kp-frog/handstand/sidehold/thomas.json、slots.json）是正常的。
+2. 编码同 make.sh video 步骤：1080×1920 30 fps libx264 preset medium crf 18 bf 0 yuv420p bt709 tv high 4.1（例：`ffmpeg -framerate 30 -i <帧目录>/f%04d.jpg -vf "scale=in_range=pc:out_range=tv,format=yuv420p" -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -preset medium -crf 18 -bf 0 -pix_fmt yuv420p -profile:v high -level 4.1 v.h264`）。
+3. 封装：视频 copy + `../audio/en.m4a` copy，`-movflags +faststart`，title「BREAKING SCIENCE EP.05 · 3 Wrist Exercises」（例：`ffmpeg -framerate 30 -i v.h264 -i ../audio/en.m4a -map 0:v -map 1:a -c copy -movflags +faststart -metadata title="..." breaking-sci-ep05-wrist-en-1080x1920-v1.mp4`）。
+4. 自检：2236 帧、74.53 s、音频等长；抽 37.5 s（内旋 ← Tip left 箭头向左）、43.4 s（外旋 Tip right → 向右）、51.3 s（前压 Press ↘ 右下）、73.0 s（片尾 Wrist Trainer tag）看一眼。
 
 ## 渲染方法
 1. 逐帧：`node render.mjs <zh|en> <帧目录> range:0:<帧数>`（在对应 src 或 src-en 目录运行）。render.mjs 顶部写死了沙盒路径（createRequire('/workspace/work/pw148/')、chromium executablePath、--disable-gpu），本机改成你自己的 Playwright/Chromium 即可，可开 GPU、可多进程分段并行。帧为 f%04d.jpg（0 起）。时间轴 assets/tl-<lang>.json 已生成，不要重跑 timeline/voice/audio。
