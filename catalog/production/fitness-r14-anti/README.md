@@ -457,7 +457,7 @@
   - 4×4 拼图：[h-supine-db-serratus-punch-sheet.png](previews/h-supine-db-serratus-punch-sheet.png)（`cam / side / front / top` × `f0 / f27 / f54 / f237`，含正侧面 `side` 机位，图注全部为实测右肘角/右肩抬升 mm/右掌抬升 mm/背头手脚高度，Round 3 视觉复核 **CLEAN PASS**）
   - 低分辨率预览视频（本地 `output/r14/h-supine-db-serratus-punch-preview.mp4`，按 `.gitignore` 不入 Git）：80 帧 @ 10 fps = 8.0 s（360×360，24 KB，2 下闭环），首尾帧平均像素差 `0.0000`。
 - **文案、AI 标签与语音审计**：
-  - `v3-text`（[h-supine-db-serratus-punch.json](../v3-text/h-supine-db-serratus-punch.json)）：STYLE r3 + §8 + §9，`unilateral: true`（`startingSide: right`、`perSide: each-side-separately`、`voiceGuide.sides: right->left`），`rep_hold` 每侧 `3 组 × 12 次，休 30 s`（`doseRange: 2–4 × 8–15 次 / 20–45 s`，`repSeconds: 3.5 s`：`go 1.0 / hold 1.0 / back 1.5`），`tags.difficulty: 1`，器械 `dumbbell`、`mat`，`coverFrame: 54`、`review.r3.flags`；`text.py --tempo --weak --dupes` 全 0。
+  - `v3-text`（[h-supine-db-serratus-punch.json](../v3-text/h-supine-db-serratus-punch.json)）：STYLE r3 + §8 + §9，`unilateral: true`（`startingSide: right`、`perSide: each-side-separately`、`voiceGuide.sides: right->left`），`rep_hold` 每侧 `3 组 × 12 次，休 30 s`（`doseRange: 2–4 × 8–15 次 / 20–45 s`，`repSeconds: 3.8 s`：`go 1.0 / hold 1.0 / back 1.8`），`tags.difficulty: 1`，器械 `dumbbell`、`mat`，`coverFrame: 54`、`review.r3.flags`；`text.py --tempo --weak --dupes` 全 0。
   - `ai-tags`（[h-supine-db-serratus-punch.json](../../ai-tags/actions/h-supine-db-serratus-punch.json)）：`scenes: ["home", "gym"]`、`requiredEquipment: ["dumbbell", "mat"]`（`substitutes: water-bottle`）、`laterality: "unilateral"`、`difficulty: 1`；`tools/ai-tags/validate.py --strict` 返回 `515/515 OK`（0 警告），`tools/ai-tags/index.py --check` 通过。
   - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-supine-db-serratus-punch/`，不入 Git）：8/8 全部 `passed`：
 
@@ -465,5 +465,5 @@
 |---|---|---|---|---|
 | `name` | 2.21 s / -16.2 | 2.32 s / -16.0 | — | pass / pass |
 | `primaryCue` | 4.23 s / -16.0 | 3.76 s / -16.1 | — | pass / pass |
-| `r.2`（`afterRep: 2`） | 2.39 s / -16.2 | 1.95 s / -16.2 | <= 2.5 s | pass / pass |
-| `r.6`（`afterRep: 6`） | 2.28 s / -16.2 | 2.02 s / -16.0 | <= 2.5 s | pass / pass |
+| `r.2`（`afterRep: 2`） | 2.39 s / -16.2 | 1.95 s / -16.2 | <= 2.8 s | pass / pass |
+| `r.6`（`afterRep: 6`） | 2.44 s / -16.0 | 2.02 s / -16.0 | <= 2.8 s | pass / pass |
