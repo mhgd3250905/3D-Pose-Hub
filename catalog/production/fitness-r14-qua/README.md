@@ -1,4 +1,4 @@
-# 健身动作库 r14 第一至十一批 · qua 线（分支 `qua/fitness-r14`）
+# 健身动作库 r14 第一至十二批 · qua 线（分支 `qua/fitness-r14`）
 
 基线 `origin/qua/user-fix-r1` `f6e6ace6`（audit-r1 rc v6 冻结）。mhgd 2026-12-06 派单（开哥 02:07 交办），qua 4 条，按顺序一条做全：站姿三角式拉伸、靠墙倒立屈臂下放、双哑铃俯身划船（重试）、哑铃深蹲推举（重试，各 3 轮不过即跳）。
 
@@ -21,6 +21,8 @@
 第十批（mhgd 11:21 派单，同分支）：宽距前屈扭转（扶砖）、扭转椅子式（各 3 轮不过即跳，严格每出一次全周期预览算一轮；开工前中英多关键词 grep 本分支与 hark/fitness-r14、antigravity/fitness-r14-anti 的 catalog / specs，无同动作：相近 t-standing-straddle-hands-floor、n-wide-fold、h-revolved-triangle（hark）、h-chair-pose（anti））。瑜伽砖器械 id 用 ai-tags vocabulary 正式 id `block`（词表无 yoga-block）；砖用 mat 道具 `block: true`（同 t-tuck-lsit-hold），check.mjs 按方盒量手–砖距离。
 
 第十一批（mhgd 12:26 派单，同分支）：仰卧弹力带蹬腿、普拉提双腿伸展、翻转犬式（各 3 轮不过即跳，严格每出一次全周期预览算一轮；翻转犬式可做性偏低，3 轮内做不到直接跳过，不退成三腿下犬开胯；研究表 candidates-r14d 不在本机，按 mhgd 派单摘要做；开工前中英多关键词 grep 本分支与 hark/fitness-r14、antigravity/fitness-r14-anti 的 catalog / specs）。弹力带蹬腿的带子用 `tools/band-fix-r1/scan-band.mjs`（hub 网格 vs 带子管线）查不穿身体。
+
+第十二批（mhgd 14:05 派单，同分支）：扭转侧角式（扶砖）、四足直腿画彩虹、弹力带直臂下压（各 3 轮不过即跳，严格每出一次全周期预览算一轮；研究表 candidates-r14e 在全部远端分支 fetch 不到，按 mhgd 派单摘要做；开工前中英多关键词 grep 本分支与 hark/fitness-r14、antigravity/fitness-r14-anti 的 catalog / specs）。弹力带直臂下压与基线 lats-B「弹力带直臂下拉」同动作、替补的单杠肩胛引体与基线 scapular-B 同动作，均按查重不做（mhgd 14:10 / 14:13 确认）；四足直腿画彩虹 mhgd 14:24 改由第二路在 qua/fitness-r14-l2 做，本分支只收扭转侧角式。
 
 只出沙箱预览（V5 低清拼图 + 低清 mp4；mp4 按 `.gitignore` 不进 Git，在沙箱 `output/fitness-r14-qua/<id>-preview.mp4`，已随回报发到飞书话题），**未渲染成片、未上传 R2、未切指针、未合 main、未开 PR**；配方 `reviewed:false`、`releaseEligible:false`。
 
@@ -60,6 +62,7 @@
 | `h-supine-band-leg-press` | 仰卧弹力带蹬腿 | 8 s（右腿 2 次 × 4.0 s，240 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-supine-band-leg-press.js) · [recipe](recipes/h-supine-band-leg-press.json) · [text](../v3-text/h-supine-band-leg-press.json) · [ai-tags](../../ai-tags/actions/h-supine-band-leg-press.json) · [sheet](previews/h-supine-band-leg-press-sheet.png) |
 | `h-pilates-double-leg-stretch` | 普拉提双腿伸展 | 8 s（2 次 × 4.0 s，240 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-pilates-double-leg-stretch.js) · [recipe](recipes/h-pilates-double-leg-stretch.json) · [text](../v3-text/h-pilates-double-leg-stretch.json) · [ai-tags](../../ai-tags/actions/h-pilates-double-leg-stretch.json) · [sheet](previews/h-pilates-double-leg-stretch-sheet.png) |
 | `h-wild-thing` | 翻转犬式 | 9 s（右腿翻转 1 次 × 9.0 s，270 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-wild-thing.js) · [recipe](recipes/h-wild-thing.json) · [text](../v3-text/h-wild-thing.json) · [ai-tags](../../ai-tags/actions/h-wild-thing.json) · [sheet](previews/h-wild-thing-sheet.png) |
+| `h-revolved-side-angle` | 扭转侧角式（扶砖） | 8 s（静止保持，240 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-revolved-side-angle.js) · [recipe](recipes/h-revolved-side-angle.json) · [text](../v3-text/h-revolved-side-angle.json) · [ai-tags](../../ai-tags/actions/h-revolved-side-angle.json) · [sheet](previews/h-revolved-side-angle-sheet.png) |
 
 ## 自检（`check.mjs` V5 蒙皮网格 stride 6；数值见 `previews/<id>.metrics.json`）
 
@@ -150,6 +153,7 @@
   探测（只读，不出全周期、不算轮次）：起草版左脚滚外侧缘入垫 −27.9 mm、钉点窗口混在一个标签里读出假漂移 → 抬踝补偿、钉点按下犬 / 停留分开登记。
   轮次：第 1 轮左脚入垫修好（−0.5 mm），但抬踝后左髋–踝距离小于腿长，撑地左膝弯到 152.8°（翻转中）/ 164°（停留）→ 第 2 轮左踝改为始终放在腿长处（膝 ≥173.2°），即过。
   自检（第 2 轮）：求解告警 0、位置误差 0；左手钉点、双脚下犬位与停留位钉点 V5/hub 0/0 mm；**撑地左臂肘 ≥175.6°、撑地左腿膝 ≥173.2°（全程，停留 176°）**；右膝落地停留 118°（屈膝踩地）；**V5 肘夹 0.840（mp4 每 3 帧全程最低，翻转起手 f54）、hub 0.988**，肘扭转 ≤8.2°；落地：左脚 −0.5 mm（滚外侧缘时，容差内）、右脚 0、左手 1.2 mm；网格穿插 手 / 前臂–头、右脚 / 小腿–左腿 全 0；左大臂–躯干 43.8 mm（f66 翻转中，大臂根 30 % 以外 0，肩顶 / 腋下蒙皮挤压，高于 h-db-overhead-squat 33.5 mm 先例，只记录交审核）、右大腿–左大腿 13 mm（f69，30 % 以外 0，腹股沟挤压）；mp4 90 张不出框；循环首尾差 0。
+- **h-revolved-side-angle**：新 spec，闭式不跑求解器（h-revolved-triangle / h-wide-leg-fold-twist 写法）。查重：中英多关键词（扭转侧角 / 侧角式 / revolved side angle / parivrtta / 弓步转体 / 新月）grep 本分支 + hark/fitness-r14 + antigravity/fitness-r14-anti 的 catalog / specs，无同动作（相近 h-extended-side-angle（anti）、h-revolved-triangle（hark）、h-reverse-lunge-twist、h-revolved-chair；派单的 h-world-greatest-stretch 库内无 v3 动作，只有科普视频 spec vid-c-worlds-greatest-stretch）。前后分腿：右脚在前踩平（踝 x −0.16），右膝在踝正上方、髋在膝后方且略高（HY 0.10、HX 0.08 让大腿略外展），由右髋反推骨盆；左腿伸直（膝 177.6°），左脚 floor 模式用脚尖着地（pitch 45°，踝高按 h-frog-jump 第 2 轮脚尖接地模型 footT，TOE 0.224），踝 z 二分使髋–踝距离 = 直腿长度。骨盆前倾 LEAN−CH、随转 PT −20°、绕竖直轴转 YAW −20°（让躯干落到前大腿上方偏外），腰段再前屈 CH 45° 并绕躯干轴转 TW −90°（胸口朝右）；总前倾 LEAN 由二分解出，使左臂伸直（肘 176°）正好够到右脚外侧砖面上的腕点（x −0.33、z +0.12）。瑜伽砖竖放（15 × 10 × 23 cm，mat 道具 block: true）在左掌下；右臂从右肩竖直向上（肘 174° 目标）。8 s 单一静止姿势循环，头随胸口转（刚性）。探测（只读，不出全周期、不算轮次）：起草版（骨盆承担全部前倾、砖平放 10 cm）躯干–右大腿 60 mm（中段 50 % 处仍 58 mm）、左大臂插右大腿 14.6 mm、后膝 171°、右腕被限位 → 前膝抬到约 100°、砖改竖放、骨盆绕竖直轴 −20° 让躯干落到大腿外上方（左大臂离开大腿）、前倾分一部分给腰段（CH 20→45°）、胸转 −70→−90°、后脚踝高按实测、右肘 174°：大腿 30 % 以外 10.5 mm、50 % 以外 0。轮次：第 1 轮即过。自检（第 1 轮）：求解告警 0、位置误差 0；双脚与左手钉点 V5/hub 0/0 mm，双脚 0 mm 贴地；**后膝 177.6°、左肘 174.3°、右肘 174.9°（≥172°）**，前膝 100.3°（屈膝约 90° 档，膝在脚尖后 33 mm）；**V5 肘夹 0.844（mp4 每 3 帧全程最低）、hub 0.989**，肘扭转 ≤0.8°；左掌–砖 0.2 mm（扶实不穿），前臂–砖 46.5 mm；左大臂–右大腿面距 101 mm（下方手臂从膝前外侧越过前腿，未贴住，不登记 upperArm|thigh）；网格穿插 手 / 前臂–右小腿 / 右大腿 / 右脚、大臂–右大腿、右手 / 前臂–头 全 0；躯干–右大腿 41.4 mm（右大腿 30 % 以外 10.5 mm、50 % 以外 0，前大腿根贴腹部的蒙皮挤压，交审核）、左–右大腿根 29.9 mm（30 % 以外 1.8 mm）、左大臂–躯干 9.6 mm（只在肩顶，30 % 以外 0）——对照已收 h-db-overhead-squat 33.5 mm；循环：静止，spec 轨道首尾/末帧差 0；mp4 80 张配方机位不出框（边缘 0 像素）。
 
 ## 元数据（`tools/fitness-r14-qua/meta.json`；语音产物在沙箱 `/workspace/work/r14q-voice`，不进 Git）
 
@@ -180,6 +184,7 @@
 | `h-supine-band-leg-press` | {"mode": "reps", "sets": 3, "reps": 12, "restSeconds": 30} | rep_updown / each-side-separately | 53 / 240（1.75 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 | `h-pilates-double-leg-stretch` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 30} | rep_updown | 48 / 240（1.6 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 | `h-wild-thing` | {"mode": "reps", "sets": 3, "reps": 3, "restSeconds": 30} | rep_hold / each-side-separately | 135 / 270（4.5 s） | home, gym, hotel | 10+2=12，technical-passed，auditFailed [] |
+| `h-revolved-side-angle` | {"mode": "time", "sets": 2, "seconds": 20, "restSeconds": 20} | hold / each-side-separately | 60 / 240（2.0 s） | home, gym, hotel | 10+6=16，technical-passed，auditFailed [] |
 
 语音：Edge zh-CN-XiaoxiaoNeural +6% / en-US-JennyNeural +4%，`tools/fitness-meta-r1/voice_fill.py`；人工试听 pending。doseRange 按 r1 规则（次数 [d//2, d+d//2]、秒数 [d//2, 2d]，组数与休息为默认值单点）。family `fitness-r14-qua` 已加进 `tools/ai-tags/validate.py` 的 CANDIDATE_FAMILIES；`catalog/ai-tags/library-index.md` 用 `tools/ai-tags/index.py` 重新生成（基线上已 stale，一并带上其余候选）。
 

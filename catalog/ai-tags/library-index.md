@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 524 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 184 个设计候选。
+本表按稳定 ID 收录 525 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 185 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（304）
+## 力量（305）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -170,6 +170,7 @@
 | [后撤弓步接提膝](actions/h-reverse-lunge-knee-drive.json)<br>Reverse Lunge to Knee Drive | [双语说明](../production/v3-text/h-reverse-lunge-knee-drive.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店、户外 | 后撤弓步蹲到底，前脚蹬起站直并把后膝提到胯高，左右轮流，练腿臀和单腿站稳。 |
 | [后撤弓步转体](actions/h-reverse-lunge-twist.json)<br>Reverse Lunge with Twist | [双语说明](../production/v3-text/h-reverse-lunge-twist.json) | 设计候选 | 下肢、核心 | 徒手 | 居家、健身房、酒店、户外 | 后撤弓步加转体，徒手练腿臀并活动上背，适合热身或主训练。 |
 | [扭转椅子式](actions/h-revolved-chair.json)<br>Revolved Chair Pose | [双语说明](../production/v3-text/h-revolved-chair.json) | 设计候选 | 下肢、核心 | 徒手 | 居家、办公室、健身房、酒店、户外 | 双膝并拢坐成椅子式，上身转向一侧，一手扶另一侧大腿外侧、一臂向上伸直，每侧保持 20 秒，练大腿和臀。 |
+| [扭转侧角式（扶砖）](actions/h-revolved-side-angle.json)<br>Revolved Side Angle (Block) | [双语说明](../production/v3-text/h-revolved-side-angle.json) | 设计候选 | 下肢、核心 | 瑜伽砖、瑜伽垫 | 居家、健身房、酒店 | 前后分腿弓步、后脚跟抬起，上身转向前腿，另一侧手扶前脚外侧的砖、上方手臂指天，每侧保持 20 秒，练大腿和臀并转开上背。 |
 | [俄罗斯转体](actions/h-russian-twist.json)<br>Russian Twist with Feet Down | [双语说明](../production/v3-text/h-russian-twist.json) | r2-v44 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 坐在垫子上脚踩地的转体，练侧腹旋转控制。 |
 | [坐椅弹力带脚底外翻](actions/h-seated-band-ankle-eversion.json)<br>Seated Band Sole Turn-Out | [双语说明](../production/v3-text/h-seated-band-ankle-eversion.json) | r2-v44 已收录 | 下肢 | 椅子/凳子、长弹力带、门锚 | 居家 | 练脚踝外侧，脚底向外翻时更有力。 |
 | [坐椅弹力带小腿向里摆](actions/h-seated-band-hip-external-rotation.json)<br>Seated Band Shin Swing-In | [双语说明](../production/v3-text/h-seated-band-hip-external-rotation.json) | r2-v44 已收录 | 下肢 | 椅子/凳子、长弹力带、门锚、脚踝绑带 | 居家 | 用弹力带练大腿从胯往外转的力量。 |

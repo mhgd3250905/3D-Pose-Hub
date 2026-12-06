@@ -823,6 +823,40 @@ T['h-wild-thing'] = dict(
            '与 h-side-plank-reach-through-straight（直臂侧桥穿手：直臂侧撑，上方手往胸下穿再打开）区分：本条双脚前后错开踩地、胸口朝上后弯，不穿手；派单写的 h-side-plank-reach-through 本分支库内没有，对应 h-side-plank-reach-through-straight',
            '与 h-full-bridge-controlled-hold（全桥：双手双脚撑地的完整后弯）区分：本条只有一只手撑地、另一臂过头伸；派单写的 h-wheel-bridge 本分支库内没有，对应 h-full-bridge-controlled-hold'])
 
+T['h-revolved-side-angle'] = dict(
+    name=zhen('扭转侧角式（扶砖）', 'Revolved Side Angle (Block)'),
+    purpose=zhen('在前后分腿的弓步里，上身转向前腿，另一侧手扶前脚外侧的砖，练大腿和屁股撑住的力量，同时活动上背的转动', 'In a long lunge, turn your chest toward the front leg with the other hand on a block outside the front foot. It builds strength in your thighs and glutes and works upper-back rotation.'),
+    cues=[c(1, '另一侧手扶前脚外侧的砖，胸口转向前腿', 'Other hand on the block outside the front foot, chest turns to the front leg', True),
+          c(2, '前后分腿，前膝弯到约 90 度、膝盖在脚踝上方；后腿伸直，后脚跟抬起，用脚尖撑地。', 'Step into a long lunge: front knee bent to about 90 degrees over the ankle, back leg straight, back heel up and toes on the floor.'),
+          c(3, '上身往前倾到前大腿上方，另一侧手越过前腿，手臂伸直扶在砖上，上方手臂伸直指向天花板。同一侧做完再换另一侧。', 'Lean your chest over the front thigh, bring the other hand across the front leg onto the block with a straight arm, and reach the top arm to the ceiling. Finish one side before switching to the other.')],
+    errors=[zhen('前膝往里倒，或者冲过脚尖', 'Letting the front knee fall inward or drift past the toes.'),
+            zhen('后腿弯了、膝盖落地，身子往下塌', 'Bending the back leg or dropping that knee so your body sinks.')],
+    cautions=[zhen('够不到砖就把砖竖起来，或者把手扶在前大腿外侧', 'If you cannot reach the block, stand it up taller or rest your hand on the outside of the front thigh.'),
+              zhen('站不稳时把后膝放到垫子上再转身', 'If you wobble, lower the back knee to the mat before you turn.')],
+    tags={'category': 'strength', 'activeMuscles': ['quadriceps', 'glute-max'], 'synergistMuscles': ['obliques', 'upper-back', 'adductors'], 'equipment': ['block', 'mat'], 'position': 'standing', 'difficulty': 2},
+    unilateral=True, startingSide='right',
+    dose={'mode': 'time', 'sets': 2, 'seconds': 20, 'restSeconds': 20},
+    phases={'start': zhen('前后分腿', 'Long lunge'), 'peak': zhen('转身扶砖', 'Turn, hand on the block'), 'end': zhen('稳住保持', 'Hold steady')},
+    training={'kind': 'hold', 'leadSeconds': 1, 'perSide': 'each-side-separately', 'source': 'timer'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'hold',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'set': [{'at': 0, 'key': 'p.go'},
+                   {'at': 3, 'role': 'posture', 'zh': '前膝对着脚尖，后腿伸直', 'en': 'Front knee over the toes, back leg straight', 'from': ['cue2', 'commonErrors[0]', 'commonErrors[1]']},
+                   {'at': 8, 'role': 'halfway', 'zh': '胸口转向前腿，上面的手往上够', 'en': 'Chest turns to the front leg, top hand reaches up', 'from': ['cue1', 'cue3']},
+                   {'at': 13, 'role': 'safety', 'zh': '站不稳，后膝可以跪在垫上', 'en': 'Wobbly? Rest the back knee on the mat', 'from': ['cautions[1]']},
+                   {'at': 17, 'key': 'n.3'}, {'at': 18, 'key': 'n.2'}, {'at': 19, 'key': 'n.1'}],
+           'afterSet': {'moreSetsSameSide': ['p.rest', 'sec.20'], 'sideDone': ['p.release', 'p.switch_left'], 'allDone': ['p.release', 'p.nice']},
+           'sides': {'order': ['right', 'left'], 'perSide': 'each-side-separately', 'note': '一侧全部组做完再换边；站着原地换腿，不写 sideSwitchSeconds'}},
+    changes=['fitness-r14 第十二批（qua，2026-12-06）新动作，mhgd 14:05 派单（开工前中英多关键词查重无冲突）：前后分腿，前膝约 90°、后腿伸直后脚跟抬起，躯干前倾并转向前腿一侧，另一侧手越过前腿扶在前脚外侧的砖上，上方手臂直臂指天，静止保持',
+             '计时保持，每侧 2 组 × 20 秒，休 20 秒；doseRange 秒数 [10, 40]；站着原地换腿，不写 sideSwitchSeconds；难度 2；口播用「同一侧 / 另一侧」',
+             '演示右腿在前、左手扶砖（startingSide right），文字不写死左右；8 s 单一静止姿势循环（同 h-revolved-triangle / h-wide-leg-fold-twist 静止保持做法）；前膝约 100°、后膝 177.6°、后脚尖着地；瑜伽砖竖放（23 cm 高）以便下方手臂伸直扶到；器械用 vocabulary 正式 id block、mat'],
+    flags=['与 h-extended-side-angle（侧角伸展式：前臂搭在前大腿上、同一侧手臂经耳侧斜伸，不转体，antigravity/fitness-r14-anti）区分：本条胸口转向前腿，另一侧手越过前腿扶砖',
+           '与 h-revolved-triangle（扭转三角式扶砖：两腿都伸直，hark/fitness-r14）区分：本条前膝弯到约 90°、后脚跟抬起成弓步',
+           '与 h-reverse-lunge-twist（后撤弓步转体：后撤蹲下再站起的动态动作）、h-revolved-chair（扭转椅子式：双脚并拢的椅子式转身）区分：本条前后分腿静止保持、手扶前脚外侧的砖',
+           '派单写的 h-world-greatest-stretch（动态、手在前脚内侧）库内没有 v3 动作（只有科普视频素材 spec vid-c-worlds-greatest-stretch），改指相近的 h-reverse-lunge-twist 已在上一条区分',
+           '演示为静止保持（无进入/退出过程），同 h-revolved-triangle 先例；扶砖手–砖为与道具接触，下方大臂离前大腿外侧留有间隙（不登记 upperArm|thigh）',
+           '演示用砖竖放（23 cm）：模型手臂伸直时扶不到平放的砖（10 cm）还不穿腿；文案注意事项写了「够不到砖就把砖竖起来」'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:
