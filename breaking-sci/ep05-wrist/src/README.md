@@ -1,3 +1,8 @@
+> **EP.05 zh v2.2 — ex3 措辞 + 动作段节奏（2026-12-07 00:00 CST，开哥「你来安排优化」）**。口播 ../script-v12.txt：ex3 改为「第三个，单头哑铃前压抬起。手腕慢慢往前压下去，再抬回来。」（删「重的一头朝前」——与起始姿势重的一头朝上矛盾）；ex3 现在和 ex1/ex2 一样 4 拍（`|`），timeline.py MINAFTER ex3 (4→3, 2.25)。只重配 ex3（YunjianNeural +6% / −2Hz，tighten 0.26），其他 11 句 wav/words md5 不变；旧版 voice/zh-v11、voice/zh-raw-v11、lines/zh-v11.json、assets/tl-zh-v11.json、../out/{mix,music}-zh-v2.1.wav；v2.1 画面留档 index-v2.2pre.html / episode-v2.2pre.json / README-v2.2pre.md。
+> 画面：A 段「重的一头朝前」chip + 横箭头删除，方向提示只保留 B 近景弧线上的「往前压 ↘」。sceneEx 节奏：A 全景只停 ~1.7 s（切点 tc = max(s0+1.5, 名字拍+0.8)，不晚于下压拍−0.15），B 从同一静止姿势 f15 切入，0.2 s 后开始下压、在「再回来/再抬回来」到底（原来 A 静止+推镜约 2.3 s / ex3 4.1 s）；名字大字跨切点再停 0.3 s 后淡出。ex1/ex2 同样处理。
+> 时间线 **78.600 s（2358 帧）**，mix −14.3 LUFS（zh.m4a −14.4）。ex1 37.75–43.92（B 切 39.50）· ex2 43.92–50.08（B 切 45.62）· **ex3 50.08–57.05（A 50.08–51.85，B 51.85 起，51.85+0.2 开始压，54.70 到底，54.80「再抬回来」）**· dose 57.05–61.83 · broom 61.83–68.82 · app 68.82–72.92 · outro 72.92–76.01 · tag 76.01–78.61。
+> 检查：`../out/check/contact-sheet-ep05-zh-v2.2.jpg`（24 帧，时间在 keyframes-ep05-zh-v2.2.txt）。沙盒不出整片；make.sh NAME → …-zh-1080x1920-v2.2。
+
 > **EP.05 v2.1 + 真素材（2026-12-06 22:40 CST）**。渲染机 17 段素材已接入（3D-Pose-Hub `codex/vid-ep05-wrist` @ `fd841453` `deliver/ep05-wrist/`，sha256/720×1440/30 fps/帧数全部对上 index.json），所有「待渲染」占位已消失。口播 v11、配音、时间线 79.700 s（2391 帧）、mix 都没动。
 > 素材 → `../../media/ep05-wrist/`：`*.kp.json` 改名 `*.keypoints.json`；片头 `intro-handstand-A / intro-sanjiaocheng-A / intro-thomas-A` 改名 `hook-handstand / hook-freeze / hook-flare`（index.json 的 file 已改，原名在 deliveredFile；未改动的原件 index-delivered.json）。prep_assets.py 照旧（每 2 帧取 1）。
 > index.html v2.2 改动（v2.1 留档 index-v2.1pre.html / episode-v2.1pre.json / README-v2.1pre.md）：

@@ -6,7 +6,7 @@ LANG_=$1; STEP=$2
 cd "$(dirname "$0")"
 FR=${FRAMES_DIR:-/tmp/ep5en-frames}/$LANG_; OUT=${OUT_DIR:-../out}
 export LD_LIBRARY_PATH=${LD_LIBRARY_PATH:-/workspace/work/pw148/libs}
-NAME=${NAME:-breaking-sci-ep05-wrist-$LANG_-1080x1920-v1}; PY=${PY:-/workspace/work/tts-venv/bin/python}
+NAME=${NAME:-breaking-sci-ep05-wrist-$LANG_-1080x1920-v1.1}; PY=${PY:-/workspace/work/tts-venv/bin/python}
 mkdir -p "$FR" "$OUT"
 case $STEP in
   timeline) $PY timeline.py "$LANG_" ;;

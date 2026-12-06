@@ -18,7 +18,7 @@ FPS = 30
 LEAD = {'hook': 0.4, 'ex1': 0.35, 'ex2': 0.3, 'ex3': 0.3}   # EP.05
 TAIL = {'load': 0.2, 'setup': 0.25, 'outro': 0.35}
 # EP.05: picture needs time after a beat (the wrist exercise has to finish its way back up on screen): scene end >= beat[i] + sec
-MINAFTER = {'ex1': (3, 2.25), 'ex2': (3, 2.25), 'ex3': (4, 2.25), 'dose': (0, 4.75)}
+MINAFTER = {'ex1': (3, 2.25), 'ex2': (3, 2.25), 'ex3': (3, 2.25), 'dose': (0, 4.75)}   # v2.2: ex3 has 4 beats like ex1/ex2 (重的一头朝前 removed)
 DLEAD, DTAIL = 0.08, 0.15
 
 

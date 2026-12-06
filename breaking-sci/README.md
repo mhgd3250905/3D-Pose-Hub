@@ -45,6 +45,19 @@
 3. 封装：视频 copy + `../audio/en.m4a` copy，`-movflags +faststart`，title「BREAKING SCIENCE EP.05 · 3 Wrist Exercises」（例：`ffmpeg -framerate 30 -i v.h264 -i ../audio/en.m4a -map 0:v -map 1:a -c copy -movflags +faststart -metadata title="..." breaking-sci-ep05-wrist-en-1080x1920-v1.mp4`）。
 4. 自检：2236 帧、74.53 s、音频等长；抽 37.5 s（内旋 ← Tip left 箭头向左）、43.4 s（外旋 Tip right → 向右）、51.3 s（前压 Press ↘ 右下）、73.0 s（片尾 Wrist Trainer tag）看一眼。
 
+## 本轮任务（2026-12-07）：EP.05 zh v2.2 + en v1.1 重渲（取代 zh v2.1 / en v1，旧两条不用再出）
+改动：ex3 口播删「重的一头朝前 / Heavy end pointing forward」（与起始姿势矛盾），改为「手腕慢慢往前压下去 / Slowly press your wrist forward and down」，只重配这一句；A 段同名 chip 删除，方向提示保留「往前压 ↘ / Press ↘」；三个动作 A 全景静止段缩到约 1.7–2.0 s，B 近景从同一静止帧切入后立刻开始动作。音频 `audio/zh.m4a`、`audio/en.m4a` 已更新（直接用）。
+
+| 期 | 语言 | 工程 | 帧数 | 时长 | 音频 | 输出文件名 |
+|---|---|---|---|---|---|---|
+| EP.05 | zh v2.2 | ep05-wrist/src | 2358 | 78.60 s | audio/zh.m4a（−14.4 LUFS） | breaking-sci-ep05-wrist-zh-1080x1920-v2.2.mp4 |
+| EP.05 | en v1.1 | ep05-wrist/src-en | 2207 | 73.57 s | audio/en.m4a（−14.0 LUFS） | breaking-sci-ep05-wrist-en-1080x1920-v1.1.mp4 |
+
+命令同上两节（`node render.mjs zh <帧目录> range:0:2358`、`node render.mjs en <帧目录> range:0:2207`；编码/封装参数不变，title 不变）。
+自检抽帧：
+- zh：41.4 s（内旋「往左倒 ←」弧箭头向左）、51.9 s（ex3 A→B 切点：近景同一静止姿势，名字大字淡出中）、54.5 s（前压「往前压 ↘」弧箭头右下）、78.0 s（片尾 tag）。
+- en：37.8 s（"← Tip left" 向左）、48.1 s（ex3 A→B 切点）、50.3 s（"Press ↘" 右下）、72.8 s（Wrist Trainer tag）。
+
 ## 渲染方法
 1. 逐帧：`node render.mjs <zh|en> <帧目录> range:0:<帧数>`（在对应 src 或 src-en 目录运行）。render.mjs 顶部写死了沙盒路径（createRequire('/workspace/work/pw148/')、chromium executablePath、--disable-gpu），本机改成你自己的 Playwright/Chromium 即可，可开 GPU、可多进程分段并行。帧为 f%04d.jpg（0 起）。时间轴 assets/tl-<lang>.json 已生成，不要重跑 timeline/voice/audio。
 2. 编码：1080×1920、30fps、libx264 preset medium、crf 18、yuv420p、bt709、tv range、profile high level 4.1、bf 0（参考 make.sh 的 video 步骤）。也可整段一次编码。

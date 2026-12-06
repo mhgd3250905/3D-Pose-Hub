@@ -598,7 +598,9 @@ function sceneSetup(t) {
 
 // EXERCISES: A (3/4 full body) plays at real speed on the intro words, cut to B close-up when the move starts; B is frame-driven to the voice:
 // down from 慢慢 / 手腕往前压下去 to 再回来 / 再抬回来, short hold, back up (timeline MINAFTER keeps the scene open until it is back).
-// ex1/ex2 beats: 0 第N个 1 单头哑铃内旋/外旋 2 慢慢往左/右倒下去 3 再回来 ; ex3 beats: 0 第三个 1 单头哑铃前压抬起 2 重的一头朝前 3 手腕往前压下去 4 再抬回来
+// beats (v2.2, all three): 0 第N个 1 standard name 2 慢慢往左/右倒下去 | 手腕慢慢往前压下去 3 再回来 | 再抬回来
+// v2.2 pacing: A holds only ~1.5–1.8 s (cut tc = max(s0 + 1.5, name beat + 0.8), never later than the down beat); B cuts in on the same rest pose
+// and starts moving 0.2 s after the cut, reaching the bottom on 再回来 / 再抬回来 (a slower, continuous ~2.2 s down instead of a 4 s static A).
 // v2.1 (开哥): titles use the standard exercise name; 往左倒 ← / 往右倒 → / 往前压 ↘ are only direction hints drawn on the clip.
 // B cameras: pronation = behind the right shoulder, weighted end falls to screen LEFT; supination = same camera, falls screen RIGHT;
 // wrist-lever = right-side level profile, NOT flipped: forearm points screen RIGHT, weighted end presses forward to screen LOWER-RIGHT (开哥 21:14).
@@ -617,22 +619,21 @@ function dirArrow(dir, id, pl, w, a, k) {   // v2.2: arc around the wrist throug
 function sceneEx(t, key) {
   if (!inS(t, key)) return;
   const [s0, s1] = S[key], bs = B[key], i = lastBeat(t, key), ex = EP.clips[key], n = +key.slice(2), dir = ex.dir;
-  const bDown = key === 'ex3' ? bs[3] : bs[2], bBack = key === 'ex3' ? bs[4] : bs[3];
-  const useB = t >= bDown - .15, pl = { ...EP.exPlace[useB ? 'B' : 'A'] }; pl.s *= 1 + impact(t) * .02;
+  const bDown = bs[2], bBack = bs[3], tc = Math.min(bDown - .15, Math.max(s0 + 1.5, bs[1] + .8));
+  const useB = t >= tc, pl = { ...EP.exPlace[useB ? 'B' : 'A'] }; pl.s *= 1 + impact(t) * .02;
   sectionChip(`STEP ${n}/3 · ${ex.name}`, s0, t, [C.coralR, C.tealR, C.yellowR][n - 1]);
   if (!useB) {
-    const f = 8; pl.s *= 1 + .06 * prog(t, s0, bDown - .15); slot(ex.A, f, pl);   // v2.2: rest pose, push-in; B starts from the same rest pose
+    const f = 8; pl.s *= 1 + .06 * prog(t, s0, tc); slot(ex.A, f, pl);   // v2.2: rest pose, push-in; B starts from the same rest pose
     if (i <= 1) slam(ex.name, CX, 580, bs[1], t, { size: 100, color: C.coral, glow: 24 });
-    if (key === 'ex3' && i === 2) { topChip('重的一头朝前', bs[2], t, C.coralR, 56); const hd = anchor(ex.A, f, pl, 'head');
-      if (hd) arrowLine([hd[0] - 60, hd[1]], [hd[0] + 120, hd[1]], C.coralR, eOut(prog(t, bs[2], bs[2] + .25)), 9); }
     sideLabel('斜前 · 全身', 960, 1250, 1);
     return;
   }
-  const f = drive(t, [[bDown - .1, 15], [bBack - .1, 75], [bBack + .25, 90], [Math.min(s1 - .1, bBack + 2.0), 150]]);
+  const f = drive(t, [[tc + .2, 15], [bBack - .1, 75], [bBack + .25, 90], [Math.min(s1 - .1, bBack + 2.0), 150]]);
   slot(ex.B, f, pl);
+  if (i <= 1 && t < tc + .6) slam(ex.name, CX, 580, bs[1], t, { size: 100, color: C.coral, glow: 24, alpha: 1 - prog(t, tc + .3, tc + .6) });   // v2.2: name carries over the early cut, then clears the close-up
   const w = anchor(ex.B, f, pl, 'wrist', { pend: true }), tb = bBack - .1, a = eOut(prog(t, tb - .7, tb - .35)) * (1 - prog(t, bBack + .5, bBack + .8));
   dirArrow(dir, ex.B, pl, w, a, eOut(prog(t, tb - .7, tb)));
-  if (has(ex.B)) wristRing(w, eOut(prog(t, bDown, bDown + .3)), t, 34);
+  if (has(ex.B)) wristRing(w, eOut(prog(t, tc + .2, tc + .5)), t, 34);
   if (t >= bBack - .05) topChip(key === 'ex3' ? '再抬回来' : '再回来', bBack, t, C.tealR, 56);
   sideLabel(dir === 'front' ? '右侧 · 正侧面' : '右肩后方 · 近景', 960, 1250, 1);
 }
