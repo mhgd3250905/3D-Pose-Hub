@@ -8,6 +8,8 @@
 // Not n-half-split (static half split only), not s-lizard (static lizard / low lunge with hips sinking), not
 // h-half-kneeling-hip-rock (upright trunk, hands on the waist, front knee stays bent): two static positions flowing back and forth,
 // as h-plank-to-down-dog.
+// r14 overlap fix (Hark, 2026-12-06): low lunge less deep (back thigh 28 deg, pelvis tilt 8 deg, front knee ~121 deg), blocks 10 cm
+// further back (BZ -0.32), farther arm 175 deg, back-thigh angle on s^AP (AP 0.7) so the hips travel back first: belly off the front thigh.
 // Closed form, no solver. Phase s(t): 0 = low lunge, 1 = half split. The back thigh pivots about the fixed back knee K (angle A from
 // vertical, + = hips forward), so the left hip = K + TH * (0, cos A, sin A); the pelvis tilts forward TILT about world X; the chest
 // adds WAIST at the waist, solved per frame (bisect) so the farther shoulder sits ARM(ELB) from its block-top wrist. The front foot pivots
@@ -19,16 +21,18 @@ import { bodyX, add, sub, mul, nrm, len, TH, SH, UA, FA, D2R, legLen } from './_
 
 const DUR = 7;
 const r4 = a => a.map(v => +v.toFixed(5));
-export const CAL = { KX: 0.0815, KY: 0.054, KY_S: 0.054, AY: 0.036, FOOT: 161.8, A_L: 38, A_S: 0, TILT_L: 15, TILT_S: 50, KNEE_S: 173,
-  FPS: 62, HB: 0.048, HD: 0.084, FX: -0.12, ELB: 166, BH: 0.23, PALM: 0.03, BL: 0.10, BW: 0.15, BXI: 0.065, BXO: 0.17, BZ: -0.22 };
+export const CAL = { KX: 0.0815, KY: 0.054, KY_S: 0.054, AY: 0.036, FOOT: 161.8, A_L: 28, A_S: 0, TILT_L: 8, TILT_S: 50, KNEE_S: 173,
+  FPS: 62, HB: 0.048, HD: 0.084, FX: -0.12, ELB: 175, BH: 0.23, PALM: 0.03, BL: 0.10, BW: 0.15, BXI: 0.065, BXO: 0.17, BZ: -0.32, AP: 0.7, TP: 1 };
+// transition shaping (r14 overlap fix): back-thigh angle follows s^AP, pelvis tilt follows s^TP (1 = linear)
+const aS = s => Math.pow(s, CAL.AP), tS = s => Math.pow(s, CAL.TP);
 // phase: lunge hold 6.0-7.0 / 0-1.0 (2 s), to split 1.0-2.5, split hold 2.5-4.5 (2 s), back 4.5-6.0
 export const sOf = t => t < 1.0 ? 0 : t < 2.5 ? ez((t - 1.0) / 1.5) : t < 4.5 ? 1 : t < 6.0 ? 1 - ez((t - 4.5) / 1.5) : 0;
 const K = [CAL.KX, CAL.KY, 0];
 const kneeAt = s => [CAL.KX, lerp(CAL.KY, CAL.KY_S, s), 0];
 const AL = [CAL.KX, CAL.AY, -Math.sqrt(SH * SH - (CAL.KY - CAL.AY) ** 2)];
-const hipsOf = s => ({ up: [0, 1, 0], front: [0, 0, 1], rot: [[[1, 0, 0], +lerp(CAL.TILT_L, CAL.TILT_S, s).toFixed(4)]] });
+const hipsOf = s => ({ up: [0, 1, 0], front: [0, 0, 1], rot: [[[1, 0, 0], +lerp(CAL.TILT_L, CAL.TILT_S, tS(s)).toFixed(4)]] });
 function pelvisOf(s) {
-  const a = lerp(CAL.A_L, CAL.A_S, s) * D2R, k = kneeAt(s);
+  const a = lerp(CAL.A_L, CAL.A_S, aS(s)) * D2R, k = kneeAt(s);
   const HL = add(k, [0, TH * Math.cos(a), TH * Math.sin(a)]);
   const h = hipsOf(s);
   return { P: sub(HL, bodyX([0, 0, 0], h).hip('left')), h, HL };
@@ -59,7 +63,7 @@ const N = 211, WT = Array.from({ length: N }, (_, i) => waistOf(i / (N - 1)));
 const wOf = s => { const x = s * (N - 1), i = Math.min(N - 2, Math.floor(x)); return WT[i] + (WT[i + 1] - WT[i]) * (x - i); };
 const P = build(DUR, {
   pelvis: t => r4(pelvisOf(sOf(t)).P),
-  hips: { up: [0, 1, 0], front: [0, 0, 1], rot: [[[1, 0, 0], t => +lerp(CAL.TILT_L, CAL.TILT_S, sOf(t)).toFixed(4)]] },
+  hips: { up: [0, 1, 0], front: [0, 0, 1], rot: [[[1, 0, 0], t => +lerp(CAL.TILT_L, CAL.TILT_S, tS(sOf(t))).toFixed(4)]] },
   chest: { waist: [[[1, 0, 0], t => +wOf(sOf(t)).toFixed(4)]] },
   hands: {
     left: { mode: 'free', frame: 'world', relax: 0, wrist: r4(WR.left), finger: [0.05, 0, 1], normal: [0, -1, 0], pole: t => r4(add(pelvisOf(sOf(t)).HL, [0.45, 0.3, 0.1])) },

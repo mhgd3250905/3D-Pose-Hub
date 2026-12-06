@@ -1,7 +1,8 @@
 // h-kang-squat 康式深蹲 (Kang squat, bodyweight) · fitness-r14 batch 16, lane 2 (qua, 2026-12-06, branch qua/fitness-r14-l2).
 // Feet about hip-width, toes turned out a little, arms raised straight in front at shoulder height. (1) Hinge: soften the knees, push
 // the hips back and tip the flat back forward until the chest is close to level (good-morning position). (2) Keeping that trunk angle
-// at first, sink the hips straight down into the bottom of a squat while the chest rises to about 45 deg (the new path: hips and knees
+// at first, sink the hips straight down into the bottom of a squat while the chest rises to about 40 deg (r14 overlap fix 2026-12-06: was 45 deg / arm flexion 133; 40 / 128 keeps the
+// belly off the thighs at the bottom, thigh beyond 50 % <= 4 mm) (the new path: hips and knees
 // bend together, the trunk angle changes under control). (3) Rise back up into the hinge position. (4) Stand tall (knees >= 172 deg).
 // One rep 5.0 s (still 0.3, hinge 1.0, pause 0.2, sink 1.0, bottom 0.3, back to the hinge 1.0, stand 1.0, still 0.2); 2 reps = 10 s;
 // first frame = last frame.
@@ -21,7 +22,7 @@ const DUR = 10, REP = 5;
 export const CAL = { ANK: [0.13, 0.084, 0.06], HD: 18, E: 176,
   STAND: { k: 174, z: 0.004, lean: 0, phi: 90 },
   HINGE: { k: 156, z: -0.20, lean: 76, phi: 140 },
-  SQUAT: { k: 72, z: -0.20, lean: 45, phi: 133 },
+  SQUAT: { k: 72, z: -0.20, lean: 40, phi: 128 },
   HOLD: 0.35 };
 const seg = (t, a, b) => ez((t - a) / (b - a));
 const loc = t => ((t % REP) + REP) % REP;
