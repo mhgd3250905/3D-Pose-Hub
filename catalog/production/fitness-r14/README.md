@@ -1,4 +1,4 @@
-# fitness-r14 · Pose-Hub 健身动作 r14（Hark 份，第一批～第十批，沙盒草稿，2026-12-06）
+# fitness-r14 · Pose-Hub 健身动作 r14（Hark 份，第一批～第十一批，沙盒草稿，2026-12-06）
 
 Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支，未上传 R2、未切指针、未合 main。人体 `training-human-v3-armfix/0.1.0-r2`，V5 外观。
 未改 `drill-anim/models/current-approved-look.json` pinnedSources、`drill-anim/page/props.js` 与检查工具。配方 `reviewed/releaseEligible=false`。候选来源 `candidates-r14.md`。
@@ -29,6 +29,9 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 | h-standing-back-extension | 站姿双手扶腰后仰 | 第十批，预览通过（第 2 轮；前臂登记 allowContact，见检测记录与 flags） | 60（2.0 s，后仰停留） |
 | h-tree-pose | 树式 | 第十批，预览通过（第 1 轮；双手上举、掌心相对） | 60（2.0 s，静止保持） |
 | h-revolved-triangle | 扭转三角式（扶砖） | 第十批，预览通过（第 1 轮；扶砖手臂外偏 21°，见检测记录） | 60（2.0 s，静止保持） |
+| h-dolphin-pose | 海豚式 | 第十一批，预览通过（第 3 轮） | 60（2.0 s，静止保持） |
+| h-prone-frog-heel-lift | 俯卧蛙腿抬膝 | 第十一批，预览通过（第 1 轮；**偏离派单：额头枕手背而非前臂**，见检测记录与 flags） | 45（1.5 s，顶端停） |
+| h-standing-split | 站立劈叉（扶砖） | 第十一批，预览通过（第 1 轮） | 60（2.0 s，静止保持） |
 
 ## 检测记录（check-b3，30 fps 采样）
 - h-sit-up：8 s 两下；上身先卷后屈髋坐到约 80°；躯体最低点 −0.3～+12 mm（坐起中段屁股最多离垫约 12 mm）；交叉抱胸的前臂/上臂与大腿网格不穿模（最近 −6 mm 间隙）；首尾帧一致；无求解警告。
@@ -62,6 +65,11 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 - h-standing-back-extension（第十批）：10 s 两下（一下 5.0 s：后仰 1.5 s、停 2.0 s、回正 1.5 s；逐帧 300 帧，stride 1）。双脚与胯同宽（两踝相距 17 cm、脚尖外开 4°），全掌着地 0 mm 滑移；双膝全程 176.0°（≥172，骨盆高度按「髋–踝距离＝reach(TH, SH, 176)」闭式求解）；胯向前送 5 cm（胯不后倾），腰段后伸 26°，肩–胯–膝夹角由 179° 到 161°（整体后仰约 18°）；头随胸口（刚性，未单独后仰）；双手掌根贴在后腰两侧、手指朝下偏内、手肘向后（肘 54–66°，屈肘相位）；手–后腰网格间隙：后仰停留段 −2～−1 mm（贴实），起落中段 −6～+23 mm（手掌随皮肤移动的补偿为近似，过渡中最多离开约 2 cm）；前臂–躯干网格间隙 +22～+55 mm（不接触），选区自检最差对 forearmR|torso −14.4 mm 为躯干胶囊（半径 115 mm）读数；allowContact 登记 handL|torso、handR|torso（手扶后腰真实接触）与 forearmL|torso、forearmR|torso（按 h-pyramid-pose 叉腰手先例，留开哥确认）；无出框；首尾帧一致（周期函数，f300≡f0）；最大位置误差 0.08 mm；无求解警告。第 1 轮手指朝内、两手指尖在脊柱处相碰，停留段手–后腰 −28 mm、起落中 −53 mm（入肉）；第 2 轮手外移到脊柱两侧 9.5 cm、手指改朝下偏内、手掌深度重定后通过。（第 1 轮前另做过若干单帧调参探测，未出全周期预览，不计轮。）
 - h-tree-pose（第十批）：8 s 单一静止姿势（首尾帧一致，逐帧 240 帧，stride 1）。左腿支撑膝 177.0°，左脚全掌着地 0 mm 滑移，骨盆水平（按「左髋在左踝正上方、髋–踝距离＝reach(TH, SH, 177)」闭式求解）；右膝屈 79.2° 向外打开，右脚掌贴左小腿内侧（贴合处离地约 0.37 m、膝下约 13 cm，脚尖朝下），右脚–左小腿网格间隙 0.0 mm、右脚–左大腿 +69 mm（不压膝）；双臂伸直上举过头、掌心相对、比肩略宽，肘 176.2°；两小腿选区自检最近 +44.3 mm；allowContact 只登记脚贴小腿的真实接触 footR|shinL；无出框；无求解警告。按派单写法「双手上举、掌心相对」，未做胸前合掌。
 - h-revolved-triangle（第十批）：8 s 单一静止姿势（首尾帧一致，逐帧 240 帧，stride 1）。左脚在前朝正前、右脚在后外转 30°，两踝前后相距 84 cm、左右 10 cm，双脚全掌着地 0 mm 滑移；双膝 177.0°（≥172，骨盆按「两侧髋–踝距离＝reach(TH, SH, 177)」闭式求解，骨盆中心向前腿一侧偏 4 cm）；骨盆前折 75° 并向前腿方向转 20°，腰段再转 50°，胸口转向侧面；右手扶在左脚外侧的瑜伽砖上（砖 10×15 cm、高 25.5 cm，用 props `wall` 方盒，同 h-half-moon-pose；右掌皮肤最低点与砖顶相差 0.7 mm，贴实），右肘 175.1°；左臂伸直指天，肘 178.7°；右前臂与左小腿最近 +121.6 mm（选区自检最差对，无穿模）；allowContact 为空；无出框；无求解警告。扶砖手臂由肩向外偏 21°（不是垂直向下）：本模型躯干转约 70° 时下方肩仍在身体中线附近，垂直向下手会落在前脚内侧；派单要求「前脚外侧」，故手臂外偏、骨盆略向前腿偏。指尖略伸出砖沿（同半月式）。
+
+- h-dolphin-pose（第十一批）：8 s 单一静止姿势（首尾帧一致，逐帧 240 帧，stride 1）。两条前臂平行撑垫，肩在肘正上方（两肘相距 39 cm，肘 95.1°），手掌朝下平放、手指朝前；脚前掌踩地、脚跟抬起，双膝 177.2°（≥172）；肩–胯连线与地面约 42°，腰段后伸 20°（胸口往大腿方向送），胯部中心离地约 0.59 m；头随胸口（刚性）离垫 27 mm；前臂网格最低 −3.5 mm、手掌 +3～+4 mm、脚 −2.1 mm（垫子 6 mm 基准差）；无穿模（自检最近 +55.6 mm shinL|thighR）、无出框（fitTimeline）；无求解警告。第 1 轮前臂呈内八（肘被 IK 推到肩外 4 cm、腕在内），第 2 轮改肘在肩正下方、前臂平行，前臂最低 −6.3 mm 偏深，第 3 轮把肘/腕抬 3 mm 后通过。allowContact 为空。
+- h-prone-frog-heel-lift（第十一批）：7 s 两下（一下 3.5 s：底部 0.3 s、抬起 1.0 s、停 1.0 s、放下 1.2 s；逐帧 210 帧，stride 1）。俯卧，胯骨贴垫（躯干最低 −2 mm）；双膝屈 83.9–90.7°，两条大腿各向外分开 32°（两膝相距约 59 cm）；两脚跟在中线相贴、脚底相对、脚尖朝上：脚–脚网格 +1.9～+2.0 mm（323 个接触格，全程贴实）；夹臀抬膝：膝关节升高约 6 cm，大腿最低点离垫 7.4→26.7 mm；双手交叠垫在额头下（t-prone-straight-leg-raise 手臂构造：左手平放、右手叠上，腕在额头下 x 0.205 m），额头–右手背 −3.9 mm（贴实），两手 +2.9 mm，头后仰 21°（spec v5.headFlexDeg −21）；前臂最低 −3.9 mm、手 −3.8 mm（垫子基准差）；自检最近 +74 mm（shinL|shinR）；首尾帧一致（f209≈f0，差 0.1 mm）；无求解警告。allowContact 登记 footL|footR、head|handR、handL|handR，均为上面网格读数证实的真实贴合。无伸直相位（屈膝动作，同 h-squat-pulse 先例）。
+  **偏离派单**：派单写「额头搭在交叠的前臂上」。单帧试做手腕在额头下交叉、前臂叠放（2 次单帧试姿，未出全周期）：两条前臂叠起来顶面离垫约 11–12 cm，额头最低处约 6 cm，头与上方前臂穿模 −32～−48 mm，头后仰加到 −22° 仍压不掉（本模型头只能整体后仰，上限 30°）。故按已发布 t-prone-straight-leg-raise 改为额头枕交叠的手背，文案写「双手交叠垫在额头下」，review.flags 已写，留开哥确认。
+- h-standing-split（第十一批）：8 s 单一静止姿势（首尾帧一致，逐帧 240 帧，stride 1）。左腿支撑、竖直，膝 177.0°，左脚全掌着地 0 mm 滑移（左髋在左踝正上方、髋–踝距离＝reach(TH, SH, 177) 闭式解）；骨盆绕身体左右轴前折 132°（胸口朝向支撑腿，头离地约 0.32 m），胯朝下未外翻；右腿伸直（膝 177.0°）沿躯干延长线再向上，抬到水平以上 56°，右脚离地约 1.56 m，脚尖朝后微绷；双手各扶一块瑜伽砖（props `wall` 方盒，同 h-half-moon-pose；砖 10×15 cm、高 9.9 cm，掌心皮肤最低点与砖顶相差 −0.3/+0.5 mm），双肘 176.0°；两大腿最近 +4.3 mm；自检最近 +146 mm；无出框；无求解警告。allowContact 为空。
 
 ## 跳过表（第二批）
 
@@ -160,5 +168,16 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 - h-revolved-triangle：库内与各分支无同动作。近似 h-triangle-stretch（qua/fitness-r14）、h-pyramid-pose、h-half-moon-pose、h-world-greatest-stretch，均不同，做；flags 写明。
 
 ## 跳过表（第十批）
+
+无。
+
+## 查重（第十一批，开工前复核）
+
+在 lib499.tsv、all-ids.tsv、candidates*.md（含 candidates-r14b.md 研究结论）、v3-text 与远端全部分支（`git fetch --all` 后 266 个远端分支，含 origin/antigravity/fitness-r14-anti 的 specs/v3-text 文件名），用中英多词查（海豚/dolphin/forearm down dog/前臂下犬；蛙/frog/heel squeeze/俯卧抬膝/脚跟相贴；站立劈叉/standing split/urdhva prasarita/arabesque）：
+- h-dolphin-pose：库内与各分支无同动作。近似 h-dd-shoulder（手掌撑直臂）、h-forearm-plank（身体一条直线）、h-pike-pushup（动态屈肘），均不同，做；flags 写明。
+- h-prone-frog-heel-lift：库内与各分支无同动作。近似 n-prone-hip-ext（单腿）、h-superman（手脚伸直）、h-donkey-kick（四点跪）、h-frog-pump（仰卧蛙式臀桥），均不同，做；flags 写明。
+- h-standing-split：库内与各分支无同动作（Anti 分支上无 h-warrior-three 文件，仍按「在做」区分）。近似 h-warrior-three、h-half-moon-pose、h-db-single-leg-rdl，均不同，做；flags 写明。
+
+## 跳过表（第十一批）
 
 无。
