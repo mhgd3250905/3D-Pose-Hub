@@ -1,0 +1,214 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-wide-leg-fold-twist",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-wide-leg-fold-twist.js"
+ ],
+ "name": {
+  "zh": "宽距前屈扭转（扶砖）",
+  "en": "Wide-Leg Forward Fold Twist (Block)"
+ },
+ "purpose": {
+  "zh": "两脚大大分开往前折，一只手扶砖、另一只手指天，胸口转向上方的手，拉开腿后侧和大腿内侧，同时活动上背的转动",
+  "en": "Fold forward from a very wide stance, one hand on a block and the other arm reaching up as your chest turns toward the top hand. Stretches the backs and insides of your legs and works upper-back rotation."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "一手扶砖，另一臂指天，胸口转向上方手",
+    "en": "One hand on the block, other arm up, chest turns to the top hand"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "两脚分开很宽，脚尖朝前略往里扣；两膝伸直，屁股往后推，上身往前折，背尽量平。",
+    "en": "Step your feet very wide, toes forward and turned in a little. Keep both knees straight, push your hips back and fold forward with a long back."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "扶砖的手放在两脚中间、肩膀下方，手臂伸直；转胸口时髋尽量朝着地面。同一侧做完再换另一侧。",
+    "en": "Set the block between your feet under your shoulder and keep that arm straight. As your chest turns, keep your hips facing the floor as much as you can. Finish one side before switching to the other."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "为了够到砖把膝盖弯了",
+   "en": "Bending your knees to reach the block."
+  },
+  {
+   "zh": "只转头和手臂，胸口没转过去",
+   "en": "Turning only your head and arm while your chest stays facing down."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "腿后面拉得太紧时，把砖竖起来放高一点",
+   "en": "If the backs of your legs pull too hard, stand the block up on end to make it taller."
+  },
+  {
+   "zh": "起身时先把双手扶在大腿上，慢慢站直，别猛地抬头",
+   "en": "To come up, put both hands on your thighs and rise slowly. Don't lift your head suddenly."
+  }
+ ],
+ "tags": {
+  "category": "stretch",
+  "activeMuscles": [
+   "hamstrings",
+   "adductors"
+  ],
+  "synergistMuscles": [
+   "obliques",
+   "upper-back"
+  ],
+  "equipment": [
+   "block"
+  ],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "time",
+  "sets": 2,
+  "seconds": 20,
+  "restSeconds": 15
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   2
+  ],
+  "restSeconds": [
+   15,
+   15
+  ],
+  "seconds": [
+   10,
+   40
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "宽站前屈",
+   "en": "Wide fold"
+  },
+  "peak": {
+   "zh": "转胸指天",
+   "en": "Turn and reach up"
+  },
+  "end": {
+   "zh": "扶砖保持",
+   "en": "Hold on the block"
+  }
+ },
+ "training": {
+  "kind": "hold",
+  "leadSeconds": 1,
+  "perSide": "each-side-separately",
+  "source": "timer"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第十批（qua，2026-12-06）新动作，mhgd 11:21 派单（开工前查重无冲突）：宽距站两膝伸直、折髋前屈，一手扶两脚中间的瑜伽砖，另一臂伸直指天，胸口转向上方手",
+    "静态拉伸按派单每侧 2 组 × 20 秒，休 15 秒；doseRange 秒数 [10, 40]；站着原地换边，不写 sideSwitchSeconds；难度 2",
+    "演示右手扶砖（startingSide right），文字不写死左右；8 s 单一静止姿势循环（同 h-revolved-triangle 静止保持做法）；两踝相距 1.2 m、膝 177°，骨盆前折 80° 并随转 15°、腰段再转 55°；瑜伽砖平放（15 × 23 × 10 cm），器械用 vocabulary 正式 id block"
+   ],
+   "flags": [
+    "与 t-standing-straddle-hands-floor（站姿分腿俯身双手撑地：双手撑地、不转体，被动开胯）区分：本条一手扶砖、另一臂指天，胸口转向侧面",
+    "与 h-revolved-triangle（扭转三角式扶砖：前后分腿，另一侧手扶前脚外侧的砖）区分：本条左右宽距站，扶砖手在两脚中间",
+    "演示为静止保持（无进入/退出过程），同 h-revolved-triangle 先例；扶砖手–砖为与道具接触，身体部位不互碰，allowContact 为空",
+    "器械 id 用 ai-tags vocabulary 的正式 id block（瑜伽砖），派单写的 yoga-block 不在词表里"
+   ],
+   "by": "qua 2026-12-06"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "hold",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "set": [
+   {
+    "at": 0,
+    "key": "p.go"
+   },
+   {
+    "at": 3,
+    "role": "posture",
+    "zh": "两个膝盖伸直，手扶稳砖",
+    "en": "Both knees straight, hand steady on the block",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "at": 8,
+    "role": "halfway",
+    "zh": "胸口转向上面的手",
+    "en": "Turn your chest toward the top hand",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "at": 13,
+    "role": "safety",
+    "zh": "腿后面太紧，就把砖竖起来",
+    "en": "Too tight? Stand the block up on end",
+    "from": [
+     "cautions[0]"
+    ]
+   },
+   {
+    "at": 17,
+    "key": "n.3"
+   },
+   {
+    "at": 18,
+    "key": "n.2"
+   },
+   {
+    "at": 19,
+    "key": "n.1"
+   }
+  ],
+  "afterSet": {
+   "moreSetsSameSide": [
+    "p.rest",
+    "sec.15"
+   ],
+   "sideDone": [
+    "p.release",
+    "p.switch_left"
+   ],
+   "allDone": [
+    "p.release",
+    "p.nice"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately"
+  }
+ }
+}

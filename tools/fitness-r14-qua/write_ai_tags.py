@@ -357,6 +357,23 @@ T['h-three-legged-dog'] = dict(
     confidence='high',
     diffReason='要先撑得住下犬式，再单腿支撑抬腿，入门者能做，定 2')
 
+T['h-wide-leg-fold-twist'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='in-place', floorRequired=False, impact='none', sweat='none',
+    requiredEquipment=['block'], optionalEquipment=['mat'], substitutes=[{'for': 'block', 'use': ['book'], 'loadNote': 'similar'}],
+    trainingType=['static-stretch', 'mobility'], movementPattern=['rotation'],
+    contraction=['isometric'], plane=['sagittal', 'transverse'], bodyRegion=['lower', 'core'],
+    primaryMuscles=['hamstrings', 'adductors'], secondaryMuscles=['obliques'], stabilizers=['quadriceps', 'erectors'],
+    stretchedMuscles=['hamstrings', 'adductors', 'obliques'],
+    joints=[{'joint': 'hip', 'actions': ['flexion', 'abduction']}, {'joint': 'thoracic-spine', 'actions': ['rotation']},
+            {'joint': 'shoulder', 'actions': ['flexion', 'abduction']}, {'joint': 'knee', 'actions': ['isometric-hold']}],
+    intensity='low', prerequisites=[], laterality='unilateral', jointStress=js(lumbar='low', hip='low'),
+    populationNotes=[], sessionRole=['warmup', 'cooldown'], goals=['mobility'],
+    alternatives=['t-standing-straddle-hands-floor'], regressions=['t-standing-straddle-hands-floor'], progressions=[],
+    aiSummary={'zh': '宽距站直腿前屈，一手扶两脚中间的瑜伽砖，另一臂指天、胸口转向上方手，每侧保持 20 秒，拉腿后侧和大腿内侧。',
+               'en': 'Wide stance, legs straight, fold forward with one hand on a block between your feet and the other arm up as your chest turns; hold 20 s each side.'},
+    confidence='high',
+    diffReason='宽距直腿前屈加转体，有瑜伽砖垫高，入门者能做，定 2')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

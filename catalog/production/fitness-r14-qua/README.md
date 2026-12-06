@@ -1,4 +1,4 @@
-# 健身动作库 r14 第一至九批 · qua 线（分支 `qua/fitness-r14`）
+# 健身动作库 r14 第一至十批 · qua 线（分支 `qua/fitness-r14`）
 
 基线 `origin/qua/user-fix-r1` `f6e6ace6`（audit-r1 rc v6 冻结）。mhgd 2026-12-06 派单（开哥 02:07 交办），qua 4 条，按顺序一条做全：站姿三角式拉伸、靠墙倒立屈臂下放、双哑铃俯身划船（重试）、哑铃深蹲推举（重试，各 3 轮不过即跳）。
 
@@ -16,7 +16,9 @@
 
 第八批（mhgd 08:15 派单，同分支）：脚跟搭椅直腿臀桥、前臂撑起臂屈伸、前臂侧桥肘膝收（各 3 轮不过即跳，严格每出一次预览算一轮；mhgd 已查重，无冲突）。
 
-第九批（mhgd 09:44 派单，同分支）：哑铃弯举接推举、单杠屈臂悬垂、三腿下犬式（各 3 轮不过即跳，严格每出一次全周期预览算一轮；mhgd 已查重，开工前再 grep 全部远端分支无冲突）。
+第九批（mhgd 09:44 派单，同分支）：哑铃弯举接推举、单杠屈臂悬垂、三腿下犬式（各 3 轮不过即跳，严格每出一次全周期预览算一轮；mhgd 已查重，开工前再 grep 全部远端分支无冲突）。三条均已审过（h-three-legged-dog 第 2 轮 mhgd 11:21 审过）。
+
+第十批（mhgd 11:21 派单，同分支）：宽距前屈扭转（扶砖）、扭转椅子式（各 3 轮不过即跳，严格每出一次全周期预览算一轮；开工前中英多关键词 grep 本分支与 hark/fitness-r14、antigravity/fitness-r14-anti 的 catalog / specs，无同动作：相近 t-standing-straddle-hands-floor、n-wide-fold、h-revolved-triangle（hark）、h-chair-pose（anti））。瑜伽砖器械 id 用 ai-tags vocabulary 正式 id `block`（词表无 yoga-block）；砖用 mat 道具 `block: true`（同 t-tuck-lsit-hold），check.mjs 按方盒量手–砖距离。
 
 只出沙箱预览（V5 低清拼图 + 低清 mp4；mp4 按 `.gitignore` 不进 Git，在沙箱 `output/fitness-r14-qua/<id>-preview.mp4`，已随回报发到飞书话题），**未渲染成片、未上传 R2、未切指针、未合 main、未开 PR**；配方 `reviewed:false`、`releaseEligible:false`。
 
@@ -51,6 +53,7 @@
 | `h-db-curl-to-press` | 哑铃弯举接推举 | 10 s（2 次 × 5.0 s，300 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-curl-to-press.js) · [recipe](recipes/h-db-curl-to-press.json) · [text](../v3-text/h-db-curl-to-press.json) · [ai-tags](../../ai-tags/actions/h-db-curl-to-press.json) · [sheet](previews/h-db-curl-to-press-sheet.png) |
 | `h-flexed-arm-hang` | 单杠屈臂悬垂 | 8 s（保持—慢放—直臂—拉起一轮，240 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-flexed-arm-hang.js) · [recipe](recipes/h-flexed-arm-hang.json) · [text](../v3-text/h-flexed-arm-hang.json) · [ai-tags](../../ai-tags/actions/h-flexed-arm-hang.json) · [sheet](previews/h-flexed-arm-hang-sheet.png) |
 | `h-three-legged-dog` | 三腿下犬式 | 10 s（右腿 2 次 × 5.0 s，300 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-three-legged-dog.js) · [recipe](recipes/h-three-legged-dog.json) · [text](../v3-text/h-three-legged-dog.json) · [ai-tags](../../ai-tags/actions/h-three-legged-dog.json) · [sheet](previews/h-three-legged-dog-sheet.png) |
+| `h-wide-leg-fold-twist` | 宽距前屈扭转（扶砖） | 8 s（静止保持，240 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-wide-leg-fold-twist.js) · [recipe](recipes/h-wide-leg-fold-twist.json) · [text](../v3-text/h-wide-leg-fold-twist.json) · [ai-tags](../../ai-tags/actions/h-wide-leg-fold-twist.json) · [sheet](previews/h-wide-leg-fold-twist-sheet.png) |
 
 ## 自检（`check.mjs` V5 蒙皮网格 stride 6；数值见 `previews/<id>.metrics.json`）
 
@@ -122,7 +125,10 @@
   自检（第 2 轮）：求解告警 0、位置误差 0.1 mm；双手钉点 V5 0.1 / hub 0 mm；**直臂肘 175.4°（≥172°）**，保持位肘 56–59°；**V5 肘夹 0.822（mp4 每 3 帧全程最低，慢放段肘约 134°；拼图 stride 6 为 0.829）、hub 0.957**，肘扭转 ≤12.2°；头 / 手 / 前臂–门框与杠最近：头 97.9 mm、前臂 47 mm（不碰杠和门框）；手–头、头–前臂网格穿插 0；膝全程 94°（门框杠矮，伸直腿直臂时会碰地；mhgd 10:44 按 h-doorway-bar-full-chin-up 先例接受）；循环：spec 17 条轨道首尾/末帧差 0；mp4 80 张配方机位不出框（边缘 0 像素）。
   mhgd 2026-12-06 10:44 审过：正手是握杠管线限制（反手需改管线）、屈膝约 94° 按引体先例接受，写进 review.flags；h-tuck-front-lever 已在 hark/fitness-r14 @f24d0b93。
 - **h-three-legged-dog**：新 spec，闭式不跑求解器。mhgd 已查重。下犬身体取 h-plank-to-down-dog 的 V 位（dog = 1、press = 1 时的求解结果：骨盆 [0.6266, 0.7102, 0]、髋绕 Z 转 51.55°，只读探测读出后冻结，不再求解——抬起的腿退出求解时骨盆会漂 2–3 mm 把手臂锁死）；双手掌 floor 模式钉在垫上（与肩同宽 ±0.215），左脚 floor 模式脚跟往垫沉（同下犬）。抬起的右脚为世界坐标自由脚：lift 0 时踝与朝向等于着地脚（探测读出），随 lift 绕右髋关节在矢状面（世界 Z 轴）转 84°（第 1 轮 95°），腿长不变、保持伸直；右腿 reach / legAlign 权重随 lift 退出。一次 5.0 s（下犬 0.5、抬腿 1.0、停 2.0、放回 1.0、下犬 0.5），2 次 10 s；文本节奏一下 4.5 s（派单要求停 2 s，按含停顿的复合节奏写理由）。
-  第 1 轮即过。自检：求解告警 0、位置误差 0；双手与左脚钉点 V5/hub 0/0 mm，右脚着地窗口（0–0.5 / 4.5–5.5 / 9.5–10 s）钉点 0 mm；手离垫 1.2 / 2.1 mm、双脚 0 mm 贴垫；**两膝全程 173.2°（含抬起的右腿，≥172°）、双肘全程 178.3°（≥172°）**；**V5 肘夹 0.847（mp4 每 3 帧全程最低）/ hub 0.989**，肘扭转 ±8°；抬起的右脚离垫最低出现在起落那一帧（0 → 25 mm 平滑离开），空中不入垫，停留段脚离垫 1.38 m；双脚 / 两小腿互插、手–头穿插 0；胶囊最近 shinL|thighR +42.4 mm（下犬两腿并行的胶囊重叠，网格不穿）；循环：spec 10 条轨道首尾/末帧差 0；mp4 100 张配方机位不出框（边缘 0 像素）。第 1 轮 95° 停留位腿比后背延长线高（mhgd 11:07 审未过：接近竖直、与「与背一线」不符）→ 第 2 轮转角减到 84°：停留位（f45–f105）脚踝–右髋连线与水平 45.4°，右肩–右髋背线 50.6°，腿比背线延长线低 5.1°（≤10°），踝 z 始终 −0.100、髋 z −0.082 不变（不外翻）；其余指标不变；cue3 加「能力够再抬高一点」。
+  第 1 轮即过。自检：求解告警 0、位置误差 0；双手与左脚钉点 V5/hub 0/0 mm，右脚着地窗口（0–0.5 / 4.5–5.5 / 9.5–10 s）钉点 0 mm；手离垫 1.2 / 2.1 mm、双脚 0 mm 贴垫；**两膝全程 173.2°（含抬起的右腿，≥172°）、双肘全程 178.3°（≥172°）**；**V5 肘夹 0.847（mp4 每 3 帧全程最低）/ hub 0.989**，肘扭转 ±8°；抬起的右脚离垫最低出现在起落那一帧（0 → 25 mm 平滑离开），空中不入垫，停留段脚离垫 1.38 m；双脚 / 两小腿互插、手–头穿插 0；胶囊最近 shinL|thighR +42.4 mm（下犬两腿并行的胶囊重叠，网格不穿）；循环：spec 10 条轨道首尾/末帧差 0；mp4 100 张配方机位不出框（边缘 0 像素）。第 1 轮 95° 停留位腿比后背延长线高（mhgd 11:07 审未过：接近竖直、与「与背一线」不符）→ 第 2 轮转角减到 84°：停留位（f45–f105）脚踝–右髋连线与水平 45.4°，右肩–右髋背线 50.6°，腿比背线延长线低 5.1°（≤10°），踝 z 始终 −0.100、髋 z −0.082 不变（不外翻）；其余指标不变；cue3 加「能力够再抬高一点」。（mhgd 2026-12-06 11:21 审过第 2 轮 @427796d3，第九批全过。）
+- **h-wide-leg-fold-twist**：新 spec，闭式不跑求解器（h-revolved-triangle 写法）。宽距站：两踝 x ±0.60（相距 1.2 m）、脚尖朝前内扣 8°，两膝 177°；骨盆绕世界 X 前折 80°，再绕躯干轴随转 20°，腰段再转 50°（胸口转向左侧 = 上方手）；骨盆 z 固定、(x, y) 由 _fr14q pelvisTwoLegs 解出两腿髋–踝距离 = reach(TH, SH, 177)。右手（扶砖手）为世界坐标自由手：肩到腕伸直（肘 176°），腕点 x +0.12、比右肩前移 −0.11 m（向腿侧），高度由臂长定；骨盆 z 二分使腕高 = 砖高 0.10 + 掌皮 0.030（掌心朝下、手指朝前）。左臂从左肩竖直向上伸直、掌心朝胸口方向。瑜伽砖 15 × 23 × 10 cm 平放（mat 道具 block: true），放在右掌下（x 0.12、z 0.179）。8 s 单一静止姿势循环（同 h-revolved-triangle），头随胸口转（刚性）。
+  轮次：第 1 轮扶砖腕点在右肩正下方偏中线（x 0、z 同肩）：拼图姿势对，但网格 upperArmR→torso 17.5 mm（腋下 / 肩胛皮肤，大臂约 26 % 处）→ 只读探测（不出图，不算轮次）比较腕点前后左右 5 组：往身体前侧（+X）、往腿侧（−Z）移最好，往背侧 / 头侧都更差；骨盆随转 15° → 20°、腰段 55° → 50°；第 2 轮即过。
+  自检（第 2 轮）：求解告警 0、位置误差 0；双脚与右手钉点 V5/hub 0/0 mm，双脚 0 mm 贴地；**两膝全程 177.0°、右肘 175.1°、左肘 178.8°（≥172°）**；**V5 肘夹 0.846（mp4 每 3 帧全程最低）、hub 0.993**；手–砖 1 mm（掌心贴砖，不穿），前臂–砖 34.8 mm，其余身体离砖 ≥233 mm；网格穿插 前臂–大腿 / 手–大腿 / 手–头 / 前臂–头 / 前臂–躯干 全 0；upperArmR→torso 6.3 mm（deep5 2，只在肩关节最顶端 0 % 处，权重 0.008 的肩胛皮肤，属肩部蒙皮折痕；大臂 30 % 以下 3.2 mm、50 % 以下 0）——对照已收的 h-triangle-stretch 同一量法 12.8 / 14.6 mm，本条更小；胶囊 forearmR|torso 245 mm 是躯干胶囊包络（网格前臂–躯干 0）；循环：静止，spec 轨道首尾/末帧差 0；mp4 80 张配方机位不出框（边缘 0 像素）。
 
 ## 元数据（`tools/fitness-r14-qua/meta.json`；语音产物在沙箱 `/workspace/work/r14q-voice`，不进 Git）
 
@@ -148,6 +154,7 @@
 | `h-db-curl-to-press` | {"mode": "reps", "sets": 3, "reps": 10, "restSeconds": 45} | rep_updown | 74 / 300（2.45 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 | `h-flexed-arm-hang` | {"mode": "time", "sets": 4, "seconds": 15, "restSeconds": 60} | hold | 45 / 240（1.5 s） | home, gym, outdoor | 10+4=14，technical-passed，auditFailed [] |
 | `h-three-legged-dog` | {"mode": "reps", "sets": 3, "reps": 5, "restSeconds": 20} | rep_hold / each-side-separately | 75 / 300（2.5 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
+| `h-wide-leg-fold-twist` | {"mode": "time", "sets": 2, "seconds": 20, "restSeconds": 15} | hold / each-side-separately | 60 / 240（2.0 s） | home, gym, hotel | 10+6=16，technical-passed，auditFailed [] |
 
 语音：Edge zh-CN-XiaoxiaoNeural +6% / en-US-JennyNeural +4%，`tools/fitness-meta-r1/voice_fill.py`；人工试听 pending。doseRange 按 r1 规则（次数 [d//2, d+d//2]、秒数 [d//2, 2d]，组数与休息为默认值单点）。family `fitness-r14-qua` 已加进 `tools/ai-tags/validate.py` 的 CANDIDATE_FAMILIES；`catalog/ai-tags/library-index.md` 用 `tools/ai-tags/index.py` 重新生成（基线上已 stale，一并带上其余候选）。
 

@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 519 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 179 个设计候选。
+本表按稳定 ID 收录 520 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 180 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -472,7 +472,7 @@
 | [面墙画弧摆腿](actions/t-wall-leg-arc-swing.json)<br>Wall Crescent Leg Arc | [双语说明](../production/v3-text/t-wall-leg-arc-swing.json) | r2-v44 已收录 | 下肢 | 墙 | 居家、办公室、健身房 | 面对墙双手扶墙，一条腿伸直从身体左前上方画一个大弧扫到右侧高处，唤醒大腿内侧和屁股外侧。 |
 | [宽距侧蹲（一腿伸直）左右移](actions/t-wide-side-squat-shift.json)<br>Straight-Leg Side Squat Shift | [双语说明](../production/v3-text/t-wide-side-squat-shift.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房 | 打开大腿内侧和髋，左右移重心，为腿部动作热身 |
 
-## 静态拉伸（63）
+## 静态拉伸（64）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -509,6 +509,7 @@
 | [靠墙单臂胸肌拉伸](actions/h-wall-pec.json)<br>Single-Arm Wall Pec Stretch | [双语说明](../production/v3-text/h-wall-pec.json) | r2-v44 已收录 | 上肢 | 墙 | 居家、办公室、健身房、户外、酒店 | 一只手贴墙，脚带着身体慢慢转开，拉伸同侧胸口和肩膀前面。 |
 | [靠墙仰卧V字分腿](actions/h-wall-straddle.json)<br>Legs-Up-the-Wall Straddle | [双语说明](../production/v3-text/h-wall-straddle.json) | r2-v44 已收录 | 下肢 | 墙、瑜伽垫 | 居家、健身房、酒店 | 仰躺腿搭墙靠重力分腿，最省力的大腿内侧拉伸，适合睡前放松。 |
 | [站姿扶墙前臂拉伸](actions/h-wall-wrist-flexor-stretch.json)<br>Standing Wall Forearm Stretch | [双语说明](../production/v3-text/h-wall-wrist-flexor-stretch.json) | r2-v44 已收录 | 上肢 | 墙 | 居家、办公室、健身房、户外、酒店 | 手掌贴墙轻拉前臂内侧，适合打字久了或撑地训练后。 |
+| [宽距前屈扭转（扶砖）](actions/h-wide-leg-fold-twist.json)<br>Wide-Leg Forward Fold Twist (Block) | [双语说明](../production/v3-text/h-wide-leg-fold-twist.json) | 设计候选 | 下肢、核心 | 瑜伽砖 | 居家、健身房、酒店 | 宽距站直腿前屈，一手扶两脚中间的瑜伽砖，另一臂指天、胸口转向上方手，每侧保持 20 秒，拉腿后侧和大腿内侧。 |
 | [半跪半劈叉（扶砖）](actions/n-half-split.json)<br>Half-Kneeling Half Split (Blocks) | [双语说明](../production/v3-text/n-half-split.json) | r2-v44 已收录 | 下肢 | 瑜伽垫、瑜伽砖 | 居家、健身房、酒店 | 想练前后劈叉或放松大腿后侧时选，半跪扶砖，需要跪在垫子上。 |
 | [坐姿分腿体前屈](actions/n-straddle-fold.json)<br>Seated Straddle Forward Fold | [双语说明](../production/v3-text/n-straddle-fold.json) | r2-v44 已收录 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 坐地分腿前屈，拉大腿内侧和后侧，练横叉、压腿时选。 |
 | [站姿宽距体前屈（扶椅）](actions/n-wide-fold.json)<br>Standing Wide-Leg Fold (Chair) | [双语说明](../production/v3-text/n-wide-fold.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 办公室站着扶椅拉大腿内侧和后侧，不用坐地。 |
