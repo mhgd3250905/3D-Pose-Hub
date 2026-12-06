@@ -2674,6 +2674,73 @@
       "related": "h-supine-band-march",
       "status": "sandbox-passing",
       "brief": "健身动作库 r14 第十一批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 12:26 派单）：仰卧弹力带蹬腿、普拉提双腿伸展、翻转犬式；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "handL:shinL,handR:shinR",
+      "pen": "handL:head,handR:head,forearmL:head,forearmR:head,thighL:torso,thighR:torso,thighL@0.3:torso,thighR@0.3:torso,handL:thighL,handR:thighR,forearmL:thighL,forearmR:thighR,handL:shinL,handR:shinR",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs"
+      ],
+      "id": "h-pilates-double-leg-stretch",
+      "nameZh": "普拉提双腿伸展",
+      "nameEn": "Pilates Double Leg Stretch",
+      "item": "普拉提双腿伸展（瑜伽垫；r14 第十一批）",
+      "plans": "仰卧，头和肩卷离垫面，屈膝团身、双手扶在小腿上；双臂伸直往头后斜上方伸、双腿同时向前斜上方约 45° 伸直（膝、肘 ≥172°），停一下，双臂从身体两侧画弧回到小腿、同时收膝回团身；腰背贴垫，头肩全程卷起；一次 4.0 s（团身 0.4、伸展 1.0、停 0.4、画弧收回 1.6、团身 0.6），2 次 8 s，首尾帧相同；仰卧坐标与腿的写法同 o-bicycle-crunch（chest waist 卷起固定），手臂世界坐标：方向按关键帧 slerp（扶小腿 → 头后斜上 → 体侧 → 扶小腿），团身时掌心点贴在小腿外前侧",
+      "spec": "drill-anim/specs/h-pilates-double-leg-stretch.js",
+      "camera": {
+        "dir": [
+          0.3,
+          0.6,
+          1
+        ],
+        "fit": [
+          "head",
+          "pelvis",
+          "leftPalm",
+          "rightPalm",
+          "leftKnee",
+          "rightKnee",
+          "leftToe",
+          "rightToe"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 1.6
+      },
+      "checks": {
+        "pins": [],
+        "allowContact": [
+          "handL|shinL",
+          "handR|shinR",
+          "thighL|thighR",
+          "shinL|shinR",
+          "footL|footR"
+        ]
+      },
+      "sheetFrames": [
+        6,
+        30,
+        48,
+        78
+      ],
+      "sheetLabels": [
+        "tuck: head and shoulders up, hands on the shins",
+        "reaching out: arms back, legs forward",
+        "long: arms overhead, legs at about 45 deg",
+        "arms circling round the sides, knees coming in"
+      ],
+      "sheetViews": "cam:0.3,0.6,1;side:0.02,0.15,1;feet:1,0.35,0.02;top:0.15,1,0.02",
+      "related": "w-dead-bug",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十一批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 12:26 派单）：仰卧弹力带蹬腿、普拉提双腿伸展、翻转犬式；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
     }
   ]
 }

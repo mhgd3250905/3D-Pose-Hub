@@ -405,6 +405,22 @@ T['h-supine-band-leg-press'] = dict(
     confidence='high',
     diffReason='仰卧不负重，单腿对抗弹力带屈伸，动作简单，定 1')
 
+T['h-pilates-double-leg-stretch'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='mat', floorRequired=True, impact='none', sweat='moderate',
+    requiredEquipment=['mat'], optionalEquipment=[], substitutes=[],
+    trainingType=['strength', 'stability-control'], movementPattern=['anti-extension'],
+    contraction=['dynamic', 'isometric'], plane=['sagittal'], bodyRegion=['core'],
+    primaryMuscles=['abs'], secondaryMuscles=['hip-flexors', 'obliques'], stabilizers=['deltoids', 'quadriceps'],
+    joints=[{'joint': 'hip', 'actions': ['flexion', 'extension']}, {'joint': 'knee', 'actions': ['flexion', 'extension']},
+            {'joint': 'shoulder', 'actions': ['flexion', 'abduction', 'extension']}, {'joint': 'thoracic-spine', 'actions': ['flexion']}],
+    intensity='moderate', prerequisites=['floor-transfer'], laterality='bilateral', jointStress=js(neck='low', lumbar='low'),
+    populationNotes=[], sessionRole=['main'], goals=['strength', 'posture'],
+    alternatives=['w-dead-bug'], regressions=['w-dead-bug'], progressions=[],
+    aiSummary={'zh': '仰卧头肩卷起、团身扶小腿，手往头后、腿往前斜上同时伸直，双臂画圈收回，腰贴垫，练腹部。',
+               'en': 'Curled up on your back in a tuck, reach arms overhead and legs out on a diagonal together, then circle the arms back as the knees return.'},
+    confidence='high',
+    diffReason='头肩全程卷起、手脚同时伸缩还要腰贴垫，需要一定腹部耐力与协调，定 3')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)
