@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 540 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 200 个设计候选。
+本表按稳定 ID 收录 541 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 201 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（307）
+## 力量（308）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -223,6 +223,7 @@
 | [毛巾滑行直腿折体](actions/h-towel-slider-pike.json)<br>Towel Slider Pike | [双语说明](../production/v3-text/h-towel-slider-pike.json) | 设计候选 | 核心 | 毛巾 | 居家、健身房、酒店 | 脚踩毛巾直腿滑成倒 V，在家练腹部与肩，需光滑地面。 |
 | [单杠团身前水平](actions/h-tuck-front-lever.json)<br>Tuck Front Lever Hold | [双语说明](../production/v3-text/h-tuck-front-lever.json) | 设计候选 | 全身 | 单杠 | 健身房、户外 | 单杠直臂悬垂，下压肩膀把身体后倒到接近水平、背朝地，膝盖团向胸口保持；前水平的入门阶段，练背部两侧和腹部的直臂力量。 |
 | [打字机俯卧撑](actions/h-typewriter-pushup.json)<br>Typewriter Push-Up | [双语说明](../production/v3-text/h-typewriter-pushup.json) | 设计候选 | 上肢 | 徒手 | 居家、健身房、酒店 | 宽距俯卧撑在底部左右平移，轮流压一只手，徒手进阶练胸和手臂后面。 |
+| [扶墙俯身屈膝侧抬腿](actions/h-wall-lean-side-leg-abduction.json)<br>Wall-Supported Bent-Knee Side Leg Lift | [双语说明](../production/v3-text/h-wall-lean-side-leg-abduction.json) | 设计候选 | 下肢 | 墙 | 居家、办公室、健身房、酒店 | 侧对墙扶墙、上身前倾，屈膝 90° 把大腿往外侧打开再收回；入门的屁股外侧力量动作。 |
 | [靠墙俯卧撑](actions/h-wall-pushup.json)<br>Wall Push-Up | [双语说明](../production/v3-text/h-wall-pushup.json) | 设计候选 | 上肢 | 墙 | 居家、办公室、健身房、酒店 | 双手撑墙，身体从脚到肩一起前倾，再弯伸手肘推回，适合练习推的起步动作。 |
 | [靠墙单腿勾脚尖停留](actions/h-wall-single-leg-tibialis-long-hold.json)<br>Wall Single-Leg Tibialis Hold | [双语说明](../production/v3-text/h-wall-single-leg-tibialis-long-hold.json) | r2-v44 已收录 | 下肢 | 墙 | 居家 | 用一只脚抬脚尖并停留，练小腿前侧。 |
 | [扶墙屈膝单腿提踵](actions/h-wall-supported-bent-knee-single-leg-calf-raise.json)<br>Wall-Supported Bent-Knee Single-Leg Calf Raise | [双语说明](../production/v3-text/h-wall-supported-bent-knee-single-leg-calf-raise.json) | r2-v44 已收录 | 下肢 | 墙 | 居家、健身房、酒店 | 双手轻扶墙，单腿微弯膝，抬起脚跟再慢慢落地。另一只脚始终离地，两侧分开练。 |

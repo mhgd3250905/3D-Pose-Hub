@@ -1,0 +1,89 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-wall-lean-side-leg-abduction",
+  "nameZh": "扶墙俯身屈膝侧抬腿",
+  "spec": "drill-anim/specs/h-wall-lean-side-leg-abduction.js",
+  "specSha256Lf": "58fb5f6ecceb88e4a58a3d13ac65d19aa351337ed6eae37b768cc02f74fb28f5",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      -0.55,
+      0.2,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.14,
+    "k": 1,
+    "drift": 0,
+    "at": 1.7,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "fitness-yao-sk-draft",
+    "method": "Sandbox draft (closed form, no solver; CPU check stride 1 + V5 low-res preview), hark-sk 2026-12-07."
+  },
+  "source": {
+    "brief": "开哥 2026-12-07 刀刻特Yao 动作补库（hark-sk 第 213–424 条，第二批 #1，来源 BV1PJbjz1Eop；mhgd 放行备选）",
+    "plans": "侧对墙站，左手掌平贴墙，上身前倾约 30°，左腿站、膝微弯，右手叉腰；右膝弯 90°、大腿约垂直，把膝盖往外侧抬到约 45° 再慢慢放回；8 s 两下（抬 1.0、停 0.6、放 1.8、停 0.6）；徒手版（原片在大腿外侧压两本书）",
+    "selectedSpec": "drill-anim/specs/h-wall-lean-side-leg-abduction.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "reviewed": false,
+  "nameEn": "Wall-Supported Bent-Knee Side Leg Lift"
+}
