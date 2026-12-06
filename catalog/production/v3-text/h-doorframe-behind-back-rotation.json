@@ -1,0 +1,177 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-doorframe-behind-back-rotation",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-doorframe-behind-back-rotation.js"
+  ],
+  "name": {
+    "zh": "门框背手转体",
+    "en": "Doorframe Back-Hand Turn"
+  },
+  "purpose": {
+    "zh": "拉开靠门框那一侧肩膀前面。",
+    "en": "Stretch the front of the shoulder nearest the doorframe."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "手背贴门框，胸口转向另一侧。",
+        "en": "Keep the back of your hand on the frame and turn your chest away."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "侧对门框站稳，把靠门框的手放在腰后，手背轻贴内侧。",
+        "en": "Stand side-on to the doorway and rest the back of your near hand against the inside of the frame, behind your waist."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "双脚踩实，胸口慢慢转开。肩膀前面有轻轻拉开的感觉就停住，照常呼吸。",
+        "en": "Keep both feet planted. Turn your chest away until you feel a gentle pull at the front of the shoulder. Breathe as usual."
+      }
+    },
+    {
+      "id": "cue4",
+      "primary": false,
+      "text": {
+        "zh": "慢慢转回，做完同一侧再换另一侧。",
+        "en": "Turn back gently. Finish your sets on one side before you switch."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "手背顺着门框滑动，或肩膀往耳朵抬。",
+      "en": "Sliding the back of the hand along the frame or shrugging the shoulder."
+    },
+    {
+      "zh": "脚在地上拧动，胯跟着胸口一起转。",
+      "en": "Pivoting the feet and turning the hips along with the chest."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "肩膀前面或手腕疼时，转小一点。还是不舒服就停。",
+      "en": "Turn less if the front of your shoulder or your wrist hurts. Stop if it still feels uncomfortable."
+    }
+  ],
+  "tags": {
+    "category": "stretch",
+    "activeMuscles": [
+      "deltoids"
+    ],
+    "synergistMuscles": [
+      "chest"
+    ],
+    "equipment": [
+      "doorframe"
+    ],
+    "position": "standing",
+    "difficulty": 1
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "phases": {
+    "start": {
+      "zh": "胸口慢慢转开",
+      "en": "Gently turn away"
+    },
+    "peak": {
+      "zh": "停住，照常呼吸",
+      "en": "Stay here and breathe"
+    },
+    "end": {
+      "zh": "慢慢转回来",
+      "en": "Gently turn back"
+    }
+  },
+  "defaultDose": {
+    "mode": "time",
+    "sets": 2,
+    "seconds": 20,
+    "restSeconds": 30
+  },
+  "training": {
+    "kind": "hold",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "source": "fitness-r14 static hold"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 4,
+        "role": "form",
+        "zh": "手背轻贴门框，肩膀放低",
+        "en": "Light touch on the frame, shoulder down",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 11,
+        "role": "posture",
+        "zh": "两只脚都踩实，照常呼吸",
+        "en": "Both feet planted, breathe as usual",
+        "from": [
+          "cue3"
+        ]
+      },
+      {
+        "at": 17,
+        "key": "n.3"
+      },
+      {
+        "at": 18,
+        "key": "n.2"
+      },
+      {
+        "at": 19,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.release",
+        "p.rest",
+        "sec.30"
+      ],
+      "sideDone": [
+        "p.release",
+        "p.switch_left"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    },
+    "sides": {
+      "order": [
+        "right",
+        "left"
+      ],
+      "perSide": "each-side-separately"
+    }
+  }
+}

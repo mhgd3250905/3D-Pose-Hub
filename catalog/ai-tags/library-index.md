@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 397 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 57 个设计候选。
+本表按稳定 ID 收录 398 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 58 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -361,7 +361,7 @@
 | [面墙画弧摆腿](actions/t-wall-leg-arc-swing.json)<br>Wall Crescent Leg Arc | [双语说明](release-text/t-wall-leg-arc-swing.json) | r2-v44 已收录 | 下肢 | 墙 | 居家、办公室、健身房 | 面对墙双手扶墙，一条腿伸直从身体左前上方画一个大弧扫到右侧高处，唤醒大腿内侧和屁股外侧。 |
 | [宽距侧蹲左右移重心](actions/t-wide-side-squat-shift.json)<br>Wide Side Squat Shift | [双语说明](release-text/t-wide-side-squat-shift.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房 | 打开大腿内侧和髋，左右移重心，为腿部动作热身 |
 
-## 静态拉伸（58）
+## 静态拉伸（59）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -375,6 +375,7 @@
 | [后脚搭凳沙发拉伸](actions/h-couch-stretch.json)<br>Couch Stretch on a Stool | [双语说明](../production/v3-text/h-couch-stretch.json) | r2-v44 已收录 | 下肢 | 椅子/凳子、瑜伽垫 | 居家、健身房、酒店 | 后脚搭凳的强度较高的髋前侧和大腿前侧拉伸，适合久坐族进阶。 |
 | [交叉臂肩后侧拉伸](actions/h-crossbody.json)<br>Cross-Body Shoulder Stretch | [双语说明](../production/v3-text/h-crossbody.json) | r2-v44 已收录 | 上肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 随时随地能做的肩后侧拉伸，工间放松常用。 |
 | [下犬式压肩](actions/h-dd-shoulder.json)<br>Downward Dog Shoulder Press | [双语说明](../production/v3-text/h-dd-shoulder.json) | r2-v44 已收录 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 下犬式压肩打开腋下和胸，需要手腕能撑地。 |
+| [门框背手转体](actions/h-doorframe-behind-back-rotation.json)<br>Doorframe Back-Hand Turn | [双语说明](../production/v3-text/h-doorframe-behind-back-rotation.json) | 设计候选 | 上肢 | 门框 | 居家、办公室、酒店 | 一只手背在腰后贴门框，胸口转向另一侧，拉开靠门框那一侧肩膀前面。 |
 | [门框双前臂胸部拉伸](actions/h-doorframe-forearms-pec-native-r3.json)<br>Doorframe Forearm Chest Stretch | [双语说明](../production/v3-text/h-doorframe-forearms-pec-native-r3.json) | r2-v44 已收录 | 上肢 | 门框 | 居家、办公室、酒店 | 有门框就能做的双侧胸前拉伸，适合久坐圆肩、工间或训练后放松。 |
 | [半跪手拉脚大腿前侧拉伸](actions/h-half-kneeling-quad-stretch.json)<br>Half-Kneeling Quad Stretch | [双语说明](../production/v3-text/h-half-kneeling-quad-stretch.json) | r2-v44 已收录 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 久坐后大腿前侧和髋前侧都紧时的训练后放松拉伸，需要能跪在垫子上。 |
 | [仰卧扶踝快乐婴儿式](actions/h-happy-baby.json)<br>Happy Baby Pose with Ankle Hold | [双语说明](../production/v3-text/h-happy-baby.json) | 设计候选 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧双手扶住外踝上方的小腿，两膝向腋旁分开并同时保持，拉伸双侧臀部和大腿内侧。 |
