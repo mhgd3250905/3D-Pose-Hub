@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 394 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 54 个设计候选。
+本表按稳定 ID 收录 395 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 55 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -358,7 +358,7 @@
 | [面墙画弧摆腿](actions/t-wall-leg-arc-swing.json)<br>Wall Crescent Leg Arc | [双语说明](release-text/t-wall-leg-arc-swing.json) | r2-v44 已收录 | 下肢 | 墙 | 居家、办公室、健身房 | 面对墙双手扶墙，一条腿伸直从身体左前上方画一个大弧扫到右侧高处，唤醒大腿内侧和屁股外侧。 |
 | [宽距侧蹲左右移重心](actions/t-wide-side-squat-shift.json)<br>Wide Side Squat Shift | [双语说明](release-text/t-wide-side-squat-shift.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房 | 打开大腿内侧和髋，左右移重心，为腿部动作热身 |
 
-## 静态拉伸（58）
+## 静态拉伸（59）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -368,6 +368,7 @@
 | [扶椅屈肘手臂后侧拉伸](actions/h-chair-elbow-triceps-stretch.json)<br>Chair Bent-Elbow Triceps Stretch | [双语说明](../production/v3-text/h-chair-elbow-triceps-stretch.json) | r2-v44 已收录 | 上肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅背拉伸三头肌和腋下，工位旁做的上肢放松。 |
 | [扶椅侧背拉伸](actions/h-chair-lat.json)<br>Chair-Supported Lat Stretch | [双语说明](../production/v3-text/h-chair-lat.json) | r2-v44 已收录 | 上肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅背俯身拉伸背阔肌，久坐后打开肩背。 |
 | [扶椅渐进前后劈叉](actions/h-chair-progressive-front-split-native.json)<br>Chair-Supported Progressive Front Split | [双语说明](../production/v3-text/h-chair-progressive-front-split-native.json) | r2-v44 已收录 | 下肢 | 椅子/凳子、瑜伽垫 | 居家、健身房、酒店 | 练前后劈叉的深度柔韧拉伸，只给已有基础柔韧的人。 |
+| [侧坐椅边胯前拉伸](actions/h-chair-side-sit-hip-flexor-stretch.json)<br>Side-Seated Hip Flexor Stretch | [双语说明](../production/v3-text/h-chair-side-sit-hip-flexor-stretch.json) | 设计候选 | 下肢 | 椅子/凳子 | 居家、健身房、酒店 | 一侧大腿坐在椅边，另一条腿向后伸，拉开胯前侧。 |
 | [并脚站立体前屈](actions/h-close-stance-forward-fold-native.json)<br>Close-Stance Forward Fold | [双语说明](../production/v3-text/h-close-stance-forward-fold-native.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 站着拉伸大腿后侧和背，不需要垫子。 |
 | [后脚搭凳沙发拉伸](actions/h-couch-stretch.json)<br>Couch Stretch on a Stool | [双语说明](../production/v3-text/h-couch-stretch.json) | r2-v44 已收录 | 下肢 | 椅子/凳子、瑜伽垫 | 居家、健身房、酒店 | 后脚搭凳的强度较高的髋前侧和大腿前侧拉伸，适合久坐族进阶。 |
 | [交叉臂肩后侧拉伸](actions/h-crossbody.json)<br>Cross-Body Shoulder Stretch | [双语说明](../production/v3-text/h-crossbody.json) | r2-v44 已收录 | 上肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 随时随地能做的肩后侧拉伸，工间放松常用。 |
