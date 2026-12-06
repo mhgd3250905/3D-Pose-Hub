@@ -1,0 +1,209 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-squat-curl",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-squat-curl.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "哑铃深蹲接弯举",
+  "en": "Dumbbell Squat to Curl"
+ },
+ "purpose": {
+  "zh": "双手各握一只哑铃垂在身体两侧，先深蹲到大腿接近水平，站直后接一次双臂弯举，再放回两侧进入下一次；一个动作同时练大腿、臀部和手臂前侧",
+  "en": "With a dumbbell hanging at each side, squat until your thighs are about level, stand up tall, then curl both dumbbells once and lower them back to your sides before the next squat. Works your thighs, glutes and the front of your arms in one move."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "蹲下站直，再弯举一次",
+    "en": "Squat, stand tall, then curl once"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双脚与肩同宽、脚尖微微朝外，两手各握一只哑铃垂在身体两侧，掌心朝里，手臂伸直。",
+    "en": "Stand with your feet shoulder-width apart and toes turned slightly out, a dumbbell in each hand hanging at your sides, palms facing in, arms straight."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "屁股往后坐，蹲到大腿接近水平，哑铃垂在膝盖外侧；站直后大臂贴住身体，转掌心朝前把哑铃弯到肩前，再慢慢放回身体两侧。",
+    "en": "Sit your hips back and squat until your thighs are about level, the dumbbells hanging outside your knees. Once you are standing tall, keep your upper arms by your sides, turn your palms forward and curl the dumbbells up to your shoulders, then lower them slowly back to your sides."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "还没站直就开始弯举，腿和手臂混在一起甩",
+   "en": "Starting the curl before you are fully standing, so the legs and arms swing together."
+  },
+  {
+   "zh": "弯举时身体往后仰，手肘往前跑",
+   "en": "Leaning back and letting your elbows drift forward as you curl."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "膝盖不舒服就蹲浅一点",
+   "en": "If your knees feel uncomfortable, squat less deep."
+  },
+  {
+   "zh": "弯举时手肘或手腕不舒服，就停下来换更轻的哑铃",
+   "en": "If your elbows or wrists feel uncomfortable as you curl, stop and use lighter dumbbells."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps",
+   "glutes",
+   "biceps"
+  ],
+  "synergistMuscles": [
+   "hamstrings",
+   "forearms",
+   "abs"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "startingSide": null,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   8,
+   12
+  ],
+  "restSeconds": [
+   30,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "蹲到大腿平",
+   "en": "Squat down"
+  },
+  "peak": {
+   "zh": "站直弯举",
+   "en": "Stand and curl"
+  },
+  "end": {
+   "zh": "放回两侧",
+   "en": "Back to your sides"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 3.1
+   },
+   {
+    "id": "hold",
+    "seconds": 0.2
+   },
+   {
+    "id": "back",
+    "seconds": 1.05
+   },
+   {
+    "id": "rest",
+    "seconds": 0.65
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第十五批新写（Hark 2026-12-06）：闭式摆位、无求解：身体与双脚取 h-db-squat-press（qua/fitness-r14）的写法（脚踝固定、脚尖外开 20°、膝朝向点在脚尖正前方远处），底部骨盆降到 0.52 m、后移 18 cm、躯干前倾 34°，膝 70.6°（大腿约水平）、站立膝 174.4°；下蹲时手臂方向在世界坐标里竖直向下并随下蹲外展（ABQ 0.22），再按骨盆前倾换回胸口坐标，所以上身前倾时手臂仍竖直、哑铃从膝盖外侧经过；站直后弯举：大臂从垂放到略前（肘 175°→52°），前 40% 弯举里掌心由朝里转到朝前（旋后），手部框架、双手握铃与 hub elbowTwist 公式沿用 h-db-curl-to-press，另按本条读数加弯举残差表 CRES（肘扭 ≤4.5°）；一次 5 s：静 0.25、蹲 1.1、底停 0.15、起 0.95、静 0.1、弯举 0.8、顶 0.2、放 1.05、静 0.4；10 s 两下",
+    "rep_updown（真实节奏 3.1 + 0.2 + 1.05 + 0.65 = 5.0 s 一下：深蹲起身连弯举算一下）；3 组 × 10 下，休 45 s；难度 2",
+    "coverFrame 101（3.37 s，站直弯举到顶）"
+   ],
+   "flags": [
+    "组合式：深蹲＋弯举串联，先例同 h-db-curl-to-press（qua 分支，弯举接推举）、h-squat-side-leg-raise（深蹲接侧抬腿）、h-sumo-squat-calf-raise",
+    "与 h-squat 徒手深蹲、h-goblet-squat 壶铃高脚杯深蹲、h-db-sumo-squat 哑铃相扑深蹲区分：那些只蹲；本条每次站直后接一次双臂弯举",
+    "与 h-db-curl 哑铃交替弯举、h-db-hammer-curl 锤式弯举、h-db-reverse-curl、h-db-zottman-curl、h-chair-seated-db-concentration-curl 区分：那些只弯举；本条每次弯举前先深蹲，双臂同时、掌心朝上",
+    "与 h-db-squat-press 哑铃深蹲推举（qua 分支）区分：那条哑铃架在肩前、站起接过头推举；本条哑铃垂在体侧、站直后接弯举",
+    "基线 id 前缀（quadriceps-/glute-/biceps-/deltoids-/lats-/scapular-/adductors- 等）与中英近义名查重均无同动作",
+    "逐帧 301 帧无求解警告；双脚 0 mm 入地、全程不动；首尾帧关节差 0 mm；站直膝 174.4°、底部膝 70.6°；垂手肘 173.8–174.5°、弯举顶端肘 52°；肘扭 ≤4.5°（V5 弯举顶端肘窝收窄 0.644，同 h-db-curl-to-press 弯举段 0.639）；自检最近 +11.5 mm（forearmL|thighL，蹲到底）；allowContact 为空",
+    "下蹲时哑铃垂在膝盖外侧（底部手离中线 32 cm、膝 21 cm），哑铃最低离地 27 cm"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 5.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "站直了再弯举",
+    "en": "Stand tall before you curl",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "大臂贴住身体",
+    "en": "Upper arms stay by your sides",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

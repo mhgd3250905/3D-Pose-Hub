@@ -1,4 +1,4 @@
-# fitness-r14 · Pose-Hub 健身动作 r14（Hark 份，第一批～第十四批，沙盒草稿，2026-12-06）
+# fitness-r14 · Pose-Hub 健身动作 r14（Hark 份，第一批～第十五批，沙盒草稿，2026-12-06）
 
 Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支，未上传 R2、未切指针、未合 main。人体 `training-human-v3-armfix/0.1.0-r2`，V5 外观。
 未改 `drill-anim/models/current-approved-look.json` pinnedSources、`drill-anim/page/props.js` 与检查工具。配方 `reviewed/releaseEligible=false`。候选来源 `candidates-r14.md`。
@@ -39,6 +39,7 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 | h-lateral-line-hop | 双脚左右跳线 | 第十三批，预览通过（第 1 轮） | 11（0.37 s，向左腾空） |
 | h-downdog-calf-pedal | 下犬交替踩脚跟 | 第十四批，预览通过（第 1 轮；**偏离派单：每次 1.5 s（非约 1 s）、压脚跟侧脚跟不落地**，见检测记录与 flags） | 45（1.5 s，右膝弯、左脚跟下压） |
 | h-squat-side-leg-raise | 深蹲接侧抬腿 | 第十四批，预览通过（第 1 轮） | 70（2.33 s，右腿侧抬到顶） |
+| h-db-squat-curl | 哑铃深蹲接弯举 | 第十五批，预览通过（第 1 轮） | 101（3.37 s，站直弯举到顶） |
 
 ## 检测记录（check-b3，30 fps 采样）
 - h-sit-up：8 s 两下；上身先卷后屈髋坐到约 80°；躯体最低点 −0.3～+12 mm（坐起中段屁股最多离垫约 12 mm）；交叉抱胸的前臂/上臂与大腿网格不穿模（最近 −6 mm 间隙）；首尾帧一致；无求解警告。
@@ -86,6 +87,7 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 - h-downdog-calf-pedal（第十四批）：6 s 四次（右屈、左屈、右屈、左屈；每次换腿 1.0 s、停 0.5 s；逐帧 181 帧，stride 1，30 帧一段检测；首尾帧一致，f0 与 f180 关节差 0 mm）。下犬位取 h-plank-to-down-dog 顶点（手、脚尖 floor 模式全程固定，求解只微调骨盆），脚尖由 1.198 m 收到 1.14 m（站距缩短约 6 cm）、骨盆高度目标 0.735 m；屈膝侧脚绕脚尖立到 92°、膝 138.1°，伸直侧脚 65°、膝 177.1°（伸直相位 ≥172° 满足）；双肘 173.3–175.2°；手 −4.8/−3.9 mm、脚 −6.1 mm（垫 6 mm 基准差）；自检最近 +52.8 mm（shinL|thighR）；无出框；无求解警告。allowContact 为空。
   **偏离派单**：派单写「约 1 s 一次」，按 text.py 单次 1.5–8 s 规则改为每次 1.5 s（同 h-jump-rope-sim / h-lateral-line-hop）；压脚跟那侧脚跟不落地（脚掌约 65°）：试过脚尖收到 1.08 m、压到 50–56°，引擎报「躯干位置已限制」「脚踝已按真实腿长限制」、肘降到 170°，退回本版。
 - h-squat-side-leg-raise（第十四批）：6 s 两下（右腿、左腿；每半 3 s：蹲 0.10–0.95 s、底停到 1.15 s、起到 1.80 s（1.45–1.85 s 重心移向支撑脚）、抬到 2.25 s、停到 2.45 s、落到 2.85 s；逐帧 181 帧，stride 1，30 帧一段检测；首尾帧一致）。闭式摆位、无求解：骨盆高度取所有着地脚都在膝 176° 长度以内的最高点再减下蹲深度；脚距 ±13.5 cm、脚尖外开 15°，膝朝向点固定在脚尖正前方远处；底部骨盆降 30 cm、后移 13 cm、躯干前倾 36°，膝 80.9°（大腿约水平）；站起重心移 10 cm 后抬腿到 35°（脚踝离地约 15 cm），抬腿膝 176.5–176.9°、支撑膝 176.9°（伸直相位 ≥172° 满足）；双臂前平举、肘 174.2–174.7°；着地脚 0 mm；自检最近 +105.7 mm；无出框；无求解警告。手型 native（relaxed 手型前平举时手腕下垂，第 1 轮关键帧看出后换掉）。allowContact 为空。
+- h-db-squat-curl（第十五批）：10 s 两下（每下 5 s：静 0.25、蹲 0.25–1.35 s、底停到 1.5 s、起到 2.45 s、弯举 2.55–3.35 s、顶停到 3.55 s、放回到 4.6 s、静到 5 s；逐帧 301 帧，stride 1，30 帧一段检测；首尾帧一致，f0 与 f300 关节差 0 mm）。闭式摆位、无求解：身体与双脚取 h-db-squat-press（qua/fitness-r14）的写法，脚踝固定、脚尖外开 20°、膝朝向点在脚尖正前方远处；底部骨盆 0.52 m、后移 18 cm、躯干前倾 34°，膝 70.6°（大腿约水平），站直膝 174.4°（伸直相位 ≥172° 满足）；下蹲时手臂在世界坐标里竖直下垂并随下蹲外展（底部手离中线 32 cm、膝 21 cm），垂手肘 173.8–174.5°；弯举顶端肘 52°，前 40% 弯举掌心由朝里转到朝前；双手握铃与 hub elbowTwist 公式沿用 h-db-curl-to-press（qua），按本条读数补弯举残差表，肘扭 ≤4.5°（未补时顶端 28°）；V5 肘窝收窄最低 0.644（弯举顶端，与 h-db-curl-to-press 弯举段 0.639 同级）；双脚 0 mm；哑铃最低离地 27 cm；自检最近 +11.5 mm（forearmL|thighL，蹲到底）；无出框；无求解警告。allowContact 为空。
 
 ## 跳过表（第二批）
 
@@ -230,3 +232,16 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 | id | 中文名 | 跳过原因 |
 |---|---|---|
 | h-side-lying-pushup | 侧卧单臂撑起 | 关键帧阶段判定（未出全周期预览）：下侧手臂「收在胸前抱住上侧腰」与上侧手臂「手掌撑在胸前地面」在身体前方必然交叉——下侧手臂从贴地的肩膀横过胸前到上侧腰，上侧手臂从上面的肩膀经胸前落到地面。试了 4 种摆法（掌位 [-0.11,0.115]～[-0.08,0.19] m、下臂肘朝前/贴身/朝上、躯干侧屈 11–34°），网格检测始终穿模：右前臂进左上臂 +17～+59 mm、左掌进躯干 −6～−15 mm；把撑地掌挪到下臂外侧（离胸 ≥27 cm）则底部手肘已伸直、没有撑起幅度（侧躺时上肩离地约 43 cm，手臂只有约 48 cm）。另外顶端伸直对躯干侧屈角极敏感（31.8° 肘 172.7°、32.15° 即被引擎限制躯干）。可做的改法需开哥定：① 下侧手不抱腰、改为前伸平放地面（手固定、随上身抬起屈肘）；② 下侧手臂伸直放头顶上方。草稿在 posehub-fitness/tmp/skipped/h-side-lying-pushup/（spec、recipe）。 |
+
+## 查重（第十五批，开工前复核，含基线 id 与远端分支）
+
+研究表 candidates-r14e.md 漏查过基线 id（lats-B、scapular-B 都撞过），本批开工前另按基线 id 前缀（quadriceps-/glute-max-/biceps-/deltoids-/lats-/scapular-/adductors-/hamstrings-/hip-abductors-/hip-flexors- 等）和中英近义名（squat curl / squat to curl / curl squat / 深蹲弯举 / 深蹲接弯举 / 弯举深蹲；lateral lunge knee / side lunge knee / 侧弓步提膝 / 侧弓步接提膝 / skater lunge）复查 lib499.tsv、all-ids.tsv、candidates*.md，以及 HEAD 与远端 qua/fitness-r14 @9d66ecc7、antigravity/fitness-r14-anti @a7ee6ece、qua/user-fix-r1 @f6e6ace6、hark/fitness-r14 @6eb48cc4 的 catalog 与 drill-anim/specs（文件名 + git grep 正文）：
+- h-db-squat-curl：无同动作，只命中近似 h-squat、h-goblet-squat、h-db-sumo-squat（只蹲），h-db-curl、h-db-hammer-curl、h-db-reverse-curl、h-db-zottman-curl、h-chair-seated-db-concentration-curl（只弯举），h-db-squat-press、h-db-curl-to-press（qua 分支，组合式先例）；基线无 biceps- 前缀条目；做，flags 写明。
+- h-lateral-lunge-knee-drive：同样复查无同动作（近似 h-lateral-step-lunge、h-skandasana-hold、h-reverse-lunge-knee-drive、h-march-in-place、hip-flexors-B）；按开哥 14:23 两路并行安排改由第二路（hark/fitness-r14-l2）做，本分支不做。
+- h-db-half-get-up：= deltoids-B「哑铃半程土耳其起立」，研究表漏查，不做（见跳过表）。
+
+## 跳过表（第十五批）
+
+| id | 中文名 | 跳过原因 |
+|---|---|---|
+| h-db-half-get-up | 哑铃半程土耳其起立 | = deltoids-B，研究表漏查（基线 deltoids-B「哑铃半程土耳其起立 / Dumbbell Half Turkish Get-Up」已收），同一动作只留一条，不做。 |
