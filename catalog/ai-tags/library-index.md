@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 621 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 281 个设计候选。
+本表按稳定 ID 收录 623 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 283 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（368）
+## 力量（369）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -175,6 +175,7 @@
 | [跪立到深蹲往返](actions/h-kneel-to-squat.json)<br>Kneel to Squat | [双语说明](../production/v3-text/h-kneel-to-squat.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店 | 跪立与深蹲间逐脚往返，练腿力与深蹲活动度，需膝盖能跪。 |
 | [跪姿健腹轮前滚](actions/h-kneeling-ab-wheel-rollout.json)<br>Kneeling Ab-Wheel Rollout | [双语说明](../production/v3-text/h-kneeling-ab-wheel-rollout.json) | r2-v44 已收录 | 核心、上肢 | 瑜伽垫、健腹轮 | 居家 | 双膝固定，胸和髋一起前移，练习把轮滚出去时腰不下塌。 |
 | [跪姿弹力带卷腹](actions/h-kneeling-band-crunch.json)<br>Kneeling Band Crunch | [双语说明](../production/v3-text/h-kneeling-band-crunch.json) | 设计候选 | 核心 | 长弹力带、门锚、瑜伽垫 | 居家、健身房 | 面向门跪在垫上，双手握门锚弹力带两端放在头两侧，胯不动、上身卷到胸口朝大腿再卷回；弹力带给腹肌加阻力，不同于仰卧卷腹。 |
+| [跪姿前臂撑滑巾前伸](actions/h-kneeling-forearm-plank-towel-reach.json)<br>Kneeling Forearm Plank Towel Reach | [双语说明](../production/v3-text/h-kneeling-forearm-plank-towel-reach.json) | 设计候选 | 核心、上肢 | 毛巾 | 居家、健身房、酒店 | 双膝和一侧前臂撑地，另一只手压毛巾前滑，胸口和胯始终朝下。 |
 | [跪姿俯卧撑](actions/h-kneeling-pushup.json)<br>Knee-Supported Push-Up | [双语说明](../production/v3-text/h-kneeling-pushup.json) | r2-v44 已收录 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 上斜俯卧撑轻松后的下一步，跪在垫子上练胸和手臂。 |
 | [跪姿滑盘夹胸](actions/h-kneeling-slider-chest-fly.json)<br>Kneeling Slider Chest Fly | [双语说明](../production/v3-text/h-kneeling-slider-chest-fly.json) | 设计候选 | 上肢、核心 | 滑盘、瑜伽垫 | 居家、健身房 | 跪姿俯撑压滑盘，肘微屈约 160° 同步侧滑降胸至离地 ≥5 cm 再夹胸收回的闭链练胸，难度 2。 |
 | [侧弓步接提膝](actions/h-lateral-lunge-knee-drive.json)<br>Lateral Lunge to Knee Drive | [双语说明](../production/v3-text/h-lateral-lunge-knee-drive.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店、户外 | 侧跨一大步坐成侧弓步，蹬回中间这条腿不落地直接提膝到胯高、单脚站稳；练大腿、臀部和大腿内侧，开胯、练平衡。 |
@@ -286,7 +287,7 @@
 | [扶墙徒手臂屈伸](actions/h-wall-triceps-extension.json)<br>Wall Triceps Extension | [双语说明](../production/v3-text/h-wall-triceps-extension.json) | 设计候选 | 上肢 | 墙 | 居家、办公室、酒店、健身房 | 双手扶墙，手肘弯曲让前臂靠近墙，再伸肘推直身体，重点练上臂后侧。 |
 | [战士一式](actions/h-warrior-one.json)<br>Warrior I | [双语说明](../production/v3-text/h-warrior-one.json) | 设计候选 | 下肢、全身 | 瑜伽垫 | 居家、健身房、酒店、户外 | 髋与胸口朝正前方、后脚外转约 45° 全掌踩实、前膝约 90°、双臂经耳侧举直的战士一式等长停留，难度 2。 |
 | [战士三式](actions/h-warrior-three.json)<br>Warrior III | [双语说明](../production/v3-text/h-warrior-three.json) | 设计候选 | 下肢、全身 | 瑜伽垫 | 居家、健身房、酒店、户外 | 单腿支撑微屈不锁死、躯干前倾与后抬腿成水平直线、双臂经耳侧向前伸直、骨盆全程水平不外翻的战士三式等长停留，难度 3。 |
-| [战士二式](actions/h-warrior-two.json)<br>Warrior II | [双语说明](../production/v3-text/h-warrior-two.json) | 设计候选 | 下肢、全身 | 瑜伽垫 | 居家、健身房、酒店、户外 | 宽距弓步配合髋朝侧方、上身直立、双臂侧平举的等长停留，练股四头肌与臀腿耐力，同时打开髋部。 |
+| [战士二式](actions/h-warrior-two.json)<br>Warrior II | [双语说明](../production/v3-text/h-warrior-two.json) | 设计候选 | 下肢、全身 | 瑜伽垫 | 居家、健身房、酒店、户外 | 宽距弓步配合髋朝侧方、上身直立、双臂侧平举的等长停留，练股四头肌与臀腿耐力，同时打开胯。 |
 | [宽距俯卧撑](actions/h-wide-pushup.json)<br>Wide Push-Up | [双语说明](../production/v3-text/h-wide-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 双掌宽于肩，胸口降到两手之间再推起，练习宽手位的水平推。 |
 | [翻转犬式](actions/h-wild-thing.json)<br>Wild Thing (Flip Dog) | [双语说明](../production/v3-text/h-wild-thing.json) | 设计候选 | 全身 | 瑜伽垫 | 居家、健身房、酒店 | 三腿下犬里抬起的腿屈膝翻髋、翻身落脚到身后，同一侧手过头伸，胸口朝上髋上推成单手撑弓形，停 3 秒翻回。 |
 | [徒手单腿罗马尼亚硬拉](actions/hamstrings-A.json)<br>Bodyweight Single-Leg Romanian Deadlift | [双语说明](../production/v3-text/hamstrings-A.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 不扶的单腿罗马尼亚硬拉，练大腿后侧和单腿稳定，扶椅版做稳后再选。 |
@@ -562,7 +563,7 @@
 | [面墙画弧摆腿](actions/t-wall-leg-arc-swing.json)<br>Wall Crescent Leg Arc | [双语说明](../production/v3-text/t-wall-leg-arc-swing.json) | r2-v44 已收录 | 下肢 | 墙 | 居家、办公室、健身房 | 面对墙双手扶墙，一条腿伸直从身体左前上方画一个大弧扫到右侧高处，唤醒大腿内侧和屁股外侧。 |
 | [宽距侧蹲（一腿伸直）左右移](actions/t-wide-side-squat-shift.json)<br>Straight-Leg Side Squat Shift | [双语说明](../production/v3-text/t-wide-side-squat-shift.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房 | 打开大腿内侧和髋，左右移重心，为腿部动作热身 |
 
-## 静态拉伸（74）
+## 静态拉伸（75）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -574,6 +575,7 @@
 | [扶椅屈肘手臂后侧拉伸](actions/h-chair-elbow-triceps-stretch.json)<br>Chair Bent-Elbow Triceps Stretch | [双语说明](../production/v3-text/h-chair-elbow-triceps-stretch.json) | r2-v44 已收录 | 上肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅背拉伸三头肌和腋下，工位旁做的上肢放松。 |
 | [扶椅侧背拉伸](actions/h-chair-lat.json)<br>Chair-Supported Lat Stretch | [双语说明](../production/v3-text/h-chair-lat.json) | r2-v44 已收录 | 上肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅背俯身拉伸背阔肌，久坐后打开肩背。 |
 | [扶椅渐进前后劈叉](actions/h-chair-progressive-front-split-native.json)<br>Chair-Supported Progressive Front Split | [双语说明](../production/v3-text/h-chair-progressive-front-split-native.json) | r2-v44 已收录 | 下肢 | 椅子/凳子、瑜伽垫 | 居家、健身房、酒店 | 练前后劈叉的深度柔韧拉伸，只给已有基础柔韧的人。 |
+| [侧坐椅边胯前拉伸](actions/h-chair-side-sit-hip-flexor-stretch.json)<br>Side-Seated Hip Flexor Stretch | [双语说明](../production/v3-text/h-chair-side-sit-hip-flexor-stretch.json) | 设计候选 | 下肢 | 椅子/凳子 | 居家、健身房、酒店 | 一侧大腿坐在椅边，另一条腿向后伸，拉开胯前侧。 |
 | [并脚站立体前屈](actions/h-close-stance-forward-fold-native.json)<br>Close-Stance Forward Fold | [双语说明](../production/v3-text/h-close-stance-forward-fold-native.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 站着拉伸大腿后侧和背，不需要垫子。 |
 | [后脚搭凳沙发拉伸](actions/h-couch-stretch.json)<br>Couch Stretch on a Stool | [双语说明](../production/v3-text/h-couch-stretch.json) | r2-v44 已收录 | 下肢 | 椅子/凳子、瑜伽垫 | 居家、健身房、酒店 | 后脚搭凳的强度较高的髋前侧和大腿前侧拉伸，适合久坐族进阶。 |
 | [交叉臂肩后侧拉伸](actions/h-crossbody.json)<br>Cross-Body Shoulder Stretch | [双语说明](../production/v3-text/h-crossbody.json) | r2-v44 已收录 | 上肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 随时随地能做的肩后侧拉伸，工间放松常用。 |
