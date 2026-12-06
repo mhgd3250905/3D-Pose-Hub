@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（9 项通过，1 项 3 轮未过已跳过）
+## 动作清单（10 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -15,6 +15,7 @@
 | 7 | `h-extended-side-angle` | 侧角伸展式（Extended Side Angle） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-extended-side-angle.js) · [recipe](recipes/h-extended-side-angle.json) · [text](../v3-text/h-extended-side-angle.json) · [ai-tags](../../ai-tags/actions/h-extended-side-angle.json) · [sheet](previews/h-extended-side-angle-sheet.png) |
 | 8 | `h-warrior-one` | 战士一式（Warrior I） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（首轮一次定版，`unilateral`） | [spec](../../../drill-anim/specs/h-warrior-one.js) · [recipe](recipes/h-warrior-one.json) · [text](../v3-text/h-warrior-one.json) · [ai-tags](../../ai-tags/actions/h-warrior-one.json) · [sheet](previews/h-warrior-one-sheet.png) |
 | 9 | `h-chair-pose` | 幻椅式（Chair Pose） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（首轮一次定版，`bilateral`） | [spec](../../../drill-anim/specs/h-chair-pose.js) · [recipe](recipes/h-chair-pose.json) · [text](../v3-text/h-chair-pose.json) · [ai-tags](../../ai-tags/actions/h-chair-pose.json) · [sheet](previews/h-chair-pose-sheet.png) |
+| 10 | `h-reverse-warrior` | 反战士式（Reverse Warrior） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-reverse-warrior.js) · [recipe](recipes/h-reverse-warrior.json) · [text](../v3-text/h-reverse-warrior.json) · [ai-tags](../../ai-tags/actions/h-reverse-warrior.json) · [sheet](previews/h-reverse-warrior-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -259,3 +260,32 @@
 | `g.set.1`（`at: 4`） | 3.32 s / -16.0 | 2.79 s / -16.1 | 8.7 s | pass / pass |
 | `g.set.2`（`at: 13`） | 2.88 s / -16.2 | 2.65 s / -16.1 | 7.7 s | pass / pass |
 | `g.set.3`（`at: 21`） | 2.79 s / -16.2 | 2.93 s / -16.2 | 5.7 s | pass / pass |
+
+---
+
+## `h-reverse-warrior`（反战士式 · r14 第八批，Round 3 定版，`unilateral`，`startingSide: "left"`）
+
+- **查重与 `h-warrior-two` / `h-extended-side-angle` 区分**：已登记于 [h-reverse-warrior.json](../v3-text/h-reverse-warrior.json) `review.r3.flags`——本条由战士二式起（前膝约 90°、后腿伸直 `>= 172°`），上身向后脚方向侧弯且胸口 `100%` 朝侧方打开（`+Z`），前侧（左）手臂经耳侧向上向后伸直（`>= 172°`），后侧（右）手轻搭后腿大腿外侧中下段（不压膝）；与上身直立双臂平举的 `h-warrior-two` 及向前腿方向侧倾的 `h-extended-side-angle` 明确区分。
+- **3 轮迭代记录**：
+  - Round 1：核心姿态、钉地与直腿一次过线，但后侧右手贴右大腿外侧过紧（`handR>thighR = -12.8 mm`、`forearmR|thighR = -10.2 mm`、`rightElbow = 90.3°`、`wrist.swing.right = 90.2°`）。
+  - Round 2：后手沿大腿外法向外移并加过渡外弧，`selfClipWorst` 转为 `+13.6 mm`，`handR>thighR` 收敛至 `-2.5 mm`，但后肘仍略显外架（`94°`、`sw 67.9°`）。
+  - Round 3 定版：后手顺外大腿自然下移至中下段（距膝上方充裕余量、不压膝），后肘舒展至 `106.6°`、腕折角降至 `47.5°`、`selfClipWorst` 升至 `+17.9 mm`，视觉复核 **CLEAN PASS**。
+- **V5 数值结果（`stride 9` 22 帧 + `stride 3` 60 帧，完整明细见 [h-reverse-warrior.metrics.json](previews/h-reverse-warrior.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.2 mm`、`loopMm = 0.000 mm`
+  - **关键姿态达标**：前膝（左）`173.5° -> 91.0°`（正对左脚踝上方与第二三脚趾、零内扣）、后腿（右）全程 `173.5°`（`>= 172°` PASS）、前侧（左）上举臂全程 `173.3..175.3°`（`>= 172°` PASS，保持段沿 `122.0°` 经耳侧向后上方伸直）、上身向后脚方向侧弯 `22.9°` 且胸口 `100%` 朝侧方打开（`torsoFwd = [0, 0, 1]`）、视线自然抬头看向左上方手掌（`headFwd = [0.174, 0.471, 0.865]`）
+  - **真实轻触搭腿与净空说明**：后侧右手轻搭右大腿外侧（非压膝），已在 spec 登记 `qa.allowContact: ['handR|thighR']`（不改检查项）；60 帧胶囊自碰撞净空 `selfClipWorst = +17.9 mm`（`forearmR|thighR`，全程零穿模），网格沿 `+Y` 投影 `handR>thighR` 最小 `-11.3 mm`（`contactCells: 6`，为指尖顺大腿斜弧轻贴产生的垂直投影余量，4×4 四视角视觉复核确认零可见穿模、位置明确高于膝盖）；双脚 60 帧钉地漂移 `0.0 / 0.0 mm`、贴垫 `footL/R = 0.0 / 0.0 mm`。
+- **预览验证**：
+  - 4×4 拼图：[h-reverse-warrior-sheet.png](previews/h-reverse-warrior-sheet.png)（`cam / front / side / top` × `f0 / f48 / f90 / f179`，图注全部为实测肘/膝/足底/腕扭/腕折读数，Round 3 视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-reverse-warrior-preview.mp4`，按 `.gitignore` 不入 Git）：60 帧 @ 10 fps = 6.0 s（360×360，60 KB），首尾帧平均像素差 `0.0000`（无跳变闭环）。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-reverse-warrior.json](../v3-text/h-reverse-warrior.json)）：STYLE r3 + §8 + §9，`unilateral: true`，`startingSide: "left"`，每侧静态保持 `2 组 × 30 s，休 15 s`，难度 `2`，含 `doseRange`（`sets 1–3 / seconds 15–45 / restSeconds 15–30`）、`coverFrame: 90`、`review.r3.flags`；`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-reverse-warrior.json](../../ai-tags/actions/h-reverse-warrior.json)）：`scenes: ["home", "gym", "hotel", "outdoor"]`、`requiredEquipment: ["mat"]`、`laterality: "unilateral"`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `509/509 OK`，`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-reverse-warrior/`，不入 Git）：10/10 全部 `passed`，所有 `voiceGuide` 句均完整落入时间窗：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.00 s / -16.2 | 1.02 s / -16.0 | — | pass / pass |
+| `primaryCue` | 4.46 s / -16.2 | 3.18 s / -16.2 | — | pass / pass |
+| `g.set.1`（`at: 4`） | 3.39 s / -16.1 | 2.90 s / -16.2 | 8.7 s | pass / pass |
+| `g.set.2`（`at: 13`） | 3.83 s / -16.2 | 3.30 s / -16.2 | 7.7 s | pass / pass |
+| `g.set.3`（`at: 21`） | 3.67 s / -16.2 | 2.88 s / -16.1 | 5.7 s | pass / pass |
