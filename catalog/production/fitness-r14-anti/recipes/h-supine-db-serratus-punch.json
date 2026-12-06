@@ -1,0 +1,81 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-supine-db-serratus-punch",
+  "nameZh": "仰卧哑铃单臂肩胛上推",
+  "nameEn": "Supine Dumbbell Single-Arm Serratus Punch",
+  "spec": "drill-anim/specs/h-supine-db-serratus-punch.js",
+  "specSha256Lf": "7687fc4518f12a43a367acfee0afcd9ea560f98f1851c67d0b694fa51bb3126a",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.15,
+    "k": 0.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.42,
+      0.34,
+      1.0
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftKnee",
+      "rightKnee",
+      "rightShoulder"
+    ],
+    "at": 1.8
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets + preview mp4); V5 production render left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14（antigravity/fitness-r14-anti）：仰卧屈膝双脚踩垫，右手持哑铃直臂举于右肩正上方（肘全程 ≥172°），左手放松置于体侧；肘不弯，仅将该侧肩胛推离垫面使哑铃竖直上送 3–4 cm、停 1 s 后慢放回垫（8s 2 下闭环，unilateral，每侧 3×12 休 30 s，难度 1）",
+    "plans": "复用 h-db-floor-press 仰卧屈膝底座，以 solveShoulders + v5.scapulaShift 实现单侧肩胛纯前伸 +38 mm（3.8 cm）与直臂刚性同步上送，配合 v5.grip 右手握哑铃，左手平贴体侧垫面；首尾肩胛贴垫、峰值肩胛离垫清晰可辨。",
+    "selectedSpec": "drill-anim/specs/h-supine-db-serratus-punch.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

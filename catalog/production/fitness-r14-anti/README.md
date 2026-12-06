@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（15 项通过，1 项 3 轮未过已跳过）
+## 动作清单（16 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -21,6 +21,7 @@
 | 13 | `h-wall-hip-press-hold` | 侧墙单腿顶膝静撑（Wall Hip Press Hold） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-wall-hip-press-hold.js) · [recipe](recipes/h-wall-hip-press-hold.json) · [text](../v3-text/h-wall-hip-press-hold.json) · [ai-tags](../../ai-tags/actions/h-wall-hip-press-hold.json) · [sheet](previews/h-wall-hip-press-hold-sheet.png) |
 | 14 | `h-kneeling-slider-chest-fly` | 跪姿滑盘夹胸（Kneeling Slider Chest Fly） | 6.0 s（180 帧，2 下）/ `coverFrame: 51` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-kneeling-slider-chest-fly.js) · [recipe](recipes/h-kneeling-slider-chest-fly.json) · [text](../v3-text/h-kneeling-slider-chest-fly.json) · [ai-tags](../../ai-tags/actions/h-kneeling-slider-chest-fly.json) · [sheet](previews/h-kneeling-slider-chest-fly-sheet.png) |
 | 15 | `h-push-up-shoulder-tap` | 俯卧撑接交替触肩（Push-Up to Shoulder Tap） | 8.0 s（240 帧，2 下交替）/ `coverFrame: 93` | **通过**（3 轮定版，`bilateral` 交替） | [spec](../../../drill-anim/specs/h-push-up-shoulder-tap.js) · [recipe](recipes/h-push-up-shoulder-tap.json) · [text](../v3-text/h-push-up-shoulder-tap.json) · [ai-tags](../../ai-tags/actions/h-push-up-shoulder-tap.json) · [sheet](previews/h-push-up-shoulder-tap-sheet.png) |
+| 16 | `h-supine-db-serratus-punch` | 仰卧哑铃单臂肩胛上推（Supine Dumbbell Single-Arm Serratus Punch） | 8.0 s（240 帧，2 下）/ `coverFrame: 54` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-supine-db-serratus-punch.js) · [recipe](recipes/h-supine-db-serratus-punch.json) · [text](../v3-text/h-supine-db-serratus-punch.json) · [ai-tags](../../ai-tags/actions/h-supine-db-serratus-punch.json) · [sheet](previews/h-supine-db-serratus-punch-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -435,3 +436,34 @@
 | `primaryCue` | 4.20 s / -16.0 | 4.27 s / -16.1 | — | pass / pass |
 | `r.2`（`afterRep: 2`） | 2.07 s / -16.2 | 2.00 s / -16.1 | <= 3.0 s | pass / pass |
 | `r.5`（`afterRep: 5`） | 2.37 s / -16.1 | 2.18 s / -16.2 | <= 3.0 s | pass / pass |
+
+---
+
+## `h-supine-db-serratus-punch`（仰卧哑铃单臂肩胛上推 · 第十六批 1/1，Round 3 定版，`unilateral`）
+
+- **查重记录与近似动作区分**：开工前已全库复查 `*serratus*`、`*punch*`、`*scap*`、`*floor-press*`、`*protract*` 及中文关键词（前锯肌/肩胛上推/肩胛前伸/冲拳），确认 0 命中无撞车；已于 [h-supine-db-serratus-punch.json](../v3-text/h-supine-db-serratus-punch.json) `review.r3.flags` 明确区分 `serratus-A`（高位平板双臂闭链推地拱背）、`t-pushup-plus`（俯卧撑顶位双臂闭链加推）、`t-kneeling-scap-pushup`（跪姿双臂闭链肩胛俯卧撑）与 `h-db-floor-press`（仰卧屈膝双臂屈肘卧推），正文写明本动作为**仰卧开链、肘锁直、只动肩胛**。
+- **底座复用、肩胛离垫机制与真实接触说明**：
+  - 复用 `h-db-floor-press` 仰卧屈膝双脚踩垫底座，采用 `solveShoulders: true` + `v5.scapulaShift: true` + `v5.grip`（右手握哑铃，对握中立位，左手放松平放体侧垫面）；8.0 s（240 帧）完成 2 次完整循环（单次 4.0 s：平贴 0.25 s -> 上推 1.05 s -> **顶点停顿 1.00 s** -> 慢放回垫 1.40 s -> 平贴 0.30 s）。
+  - **峰值肩胛离垫实测**：`f0 / f237` 右肩胛平贴垫面（`dScR = 0.0 mm`、`dShR = 0.0 mm`、`dPR = 0.0 mm`、`upperArmR minY = 71.0 mm`）；`f27` 上推途中（`+25.9 mm`）；**`f54` 峰值停顿期右肩胛/肩关节与哑铃同步竖直上移 `+38.0 mm`（3.8 cm，落在 3–4 cm 要求区间内，`upperArmR minY` 由 `71.0 mm` 升至 `105.9 mm`，后束/肩胛外缘实测抬离 `+34.9 mm`）**，同时对侧左肩零位移（`dShL = +0.0 mm`）。
+  - 真实接触说明：背、后脑、双脚及体侧左手与垫面的真实接触均由 `floorMinMm` 与 `pins` 直接校验（`torso 2.4 mm / head 2.7 mm / footL,R 0.0 mm / handL 1.2 mm / forearmL -0.2 mm`），无身体-身体接触对，因此 `qa.allowContact: []`，零穿模（`selfClipWorst = +73.9 mm`）。
+- **3 轮迭代记录**：
+  - Round 1：哑铃握持、175.0° 锁直右肘与 `+38.0 mm` 肩胛上推一次成形；但沿用 `-3°/-2°` 仰卧躯干倾角导致 `head = 68.8 mm` 明显悬空，且体侧左手偏近致 `leftElbow = 117.4°` 支肘折腕。
+  - Round 2：躯干改 0° 水平平贴并加 `headFlexDeg: -14`、左手外伸至 `[0.06, -0.25]`，视觉形态与腕折（`12.2°`）显著改善，但低肘 pole 使 `forearmL = -17.7 mm` / `head = -1.9 mm` 轻度入垫。
+  - Round 3 定版：调整 `headFlexDeg: -11` 与 `left.poleUp: [0.52, 1.22, -0.20]`；全周期 80 帧 `head = +2.7 mm`、`torso = +2.4 mm`、`upperArmL = +7.3 mm`、`forearmL = -0.2 mm`（远优于 `-2 mm` 容差）、`handL = +1.2 mm`、`footL/R = 0.0 / 0.0 mm`、`armMinRadius = 0.842`，四视角（含正侧面 `side`）视觉复核 **CLEAN PASS**。
+- **V5 数值结果（`stride 3` 80 帧全周期复验，完整明细见 [h-supine-db-serratus-punch.metrics.json](previews/h-supine-db-serratus-punch.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.0 mm`、`loopMm = 0.000 mm`
+  - **关键姿态达标**：持铃右肘全程 **`175.2°`**（`elbowMin = elbowMax = 175.2° >= 172°` PASS，右腕偏角仅 `4.9°`）；峰值肩胛/肩关节/掌心竖直上推 **`+38.0 mm`**（左肩 `+0.0 mm`）；双膝屈膝 `73.4°`、双脚与体侧左手 80 帧钉地漂移均为 `0.0 mm`；`floorWorst = ["forearmL", -0.2]`、`selfClipWorst = +73.9 mm`（`shinR|thighL`）、`armMinRadius = 0.842`。
+- **预览验证**：
+  - 4×4 拼图：[h-supine-db-serratus-punch-sheet.png](previews/h-supine-db-serratus-punch-sheet.png)（`cam / side / front / top` × `f0 / f27 / f54 / f237`，含正侧面 `side` 机位，图注全部为实测右肘角/右肩抬升 mm/右掌抬升 mm/背头手脚高度，Round 3 视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-supine-db-serratus-punch-preview.mp4`，按 `.gitignore` 不入 Git）：80 帧 @ 10 fps = 8.0 s（360×360，24 KB，2 下闭环），首尾帧平均像素差 `0.0000`。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-supine-db-serratus-punch.json](../v3-text/h-supine-db-serratus-punch.json)）：STYLE r3 + §8 + §9，`unilateral: true`（`startingSide: right`、`perSide: each-side-separately`、`voiceGuide.sides: right->left`），`rep_hold` 每侧 `3 组 × 12 次，休 30 s`（`doseRange: 2–4 × 8–15 次 / 20–45 s`，`repSeconds: 3.5 s`：`go 1.0 / hold 1.0 / back 1.5`），`tags.difficulty: 1`，器械 `dumbbell`、`mat`，`coverFrame: 54`、`review.r3.flags`；`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-supine-db-serratus-punch.json](../../ai-tags/actions/h-supine-db-serratus-punch.json)）：`scenes: ["home", "gym"]`、`requiredEquipment: ["dumbbell", "mat"]`（`substitutes: water-bottle`）、`laterality: "unilateral"`、`difficulty: 1`；`tools/ai-tags/validate.py --strict` 返回 `515/515 OK`（0 警告），`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-supine-db-serratus-punch/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 2.21 s / -16.2 | 2.32 s / -16.0 | — | pass / pass |
+| `primaryCue` | 4.23 s / -16.0 | 3.76 s / -16.1 | — | pass / pass |
+| `r.2`（`afterRep: 2`） | 2.39 s / -16.2 | 1.95 s / -16.2 | <= 2.5 s | pass / pass |
+| `r.6`（`afterRep: 6`） | 2.28 s / -16.2 | 2.02 s / -16.0 | <= 2.5 s | pass / pass |
