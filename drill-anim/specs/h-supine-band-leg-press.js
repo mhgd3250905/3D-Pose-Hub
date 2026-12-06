@@ -11,6 +11,11 @@
 // grip2 fist channel of h-band-bent-over-row (no dumbbell). Band (h-band-row / h-band-leg-out way): one `band` strand from each fist to
 // its side of the ball of the right foot and one across the sole; the fists sit wider on the working-leg side so the strands pass
 // beside, not through, the shin and thigh.
+// Batch 17 fix (2026-12-06, render-1 review: near-side fingers open, band end on the finger edge): hands only. Tighter V5 grip channel
+// (r 9 mm round the 8 mm band, wrap from xs -0.065 with a 6 mm ramp so the fingers fold at the knuckles, channel centre cy -0.024 up
+// against the palm, thumb wrap -0.055 / lift 0.014), same on both fists; each fist strand is split as h-band-biceps-curl-lfx2 --exit
+// -0.058: fist centre -> along the channel to its little-finger end (z -0.058) -> ball of the foot, so the band leaves the fist at the
+// little finger instead of between the fingers. Wrists, elbows, arms, legs, elbowTwist and timeline unchanged.
 import { build, REST, UA, FA, sg, r4, leg, DEG } from './_home-armfix-r1.mjs';
 import { add, sub, mul, nrm, dot, cross, len, ez } from './_fb3h-body.mjs';
 
@@ -18,7 +23,7 @@ const DUR = 8, REP = 4, D2R = Math.PI / 180;
 export const CAL = { F0: 90, K0: 90, F1: 50, K1: 5, PLANTAR0: 0, PLANTAR1: 0,
   // arms (left-side coords, mirrored per side; rest frame)
   A: { right: [0.30, -0.93, -0.33], left: [0.30, -0.93, -0.33] }, F: { right: [0.0, -0.02, 1], left: [-0.45, -0.02, 1] },
-  CX: -0.09564, CY: -0.02992, ETW: { left: 101, right: 85 }, SOLE: [0.066, -0.045, 0.10] };
+  CX: -0.09564, CY: -0.024, GR: 0.009, GXS: -0.065, GRAMP: 0.006, GTX: -0.055, GTL: 0.014, ETW: { left: 101, right: 85 }, SOLE: [0.066, -0.045, 0.10] };
 const seg = (t, a, b) => ez((t - a) / (b - a));
 const loc = t => ((t % REP) + REP) % REP;
 // p = 0 at 90/90, 1 leg straight on the diagonal
@@ -57,8 +62,9 @@ const P = build(DUR, {
   constraints: [], solve: { vars: [], reg: {} },
 }, { press: pOf });
 export const probe = { pOf, arm, LEG, FLEX, KNEE };
-const GRIP = { cx: CAL.CX, cy: CAL.CY, r: 0.016, thumbXs: -0.06, thumbLift: 0.006, dumbbell: false };
-const FIST = s => ({ bone: s + 'Hand', offset: [s === 'left' ? -CAL.CX : CAL.CX, CAL.CY, 0] });
+const GRIP = { cx: CAL.CX, cy: CAL.CY, r: CAL.GR, xs: CAL.GXS, ramp: CAL.GRAMP, thumbXs: CAL.GTX, thumbLift: CAL.GTL, dumbbell: false };
+const FIST = (s, z = 0) => ({ bone: s + 'Hand', offset: [s === 'left' ? -CAL.CX : CAL.CX, CAL.CY, z] });
+const EXIT = -0.058;   // band leaves the fist along the grip channel at its little-finger end (h-band-biceps-curl-lfx2 --exit -0.058)
 const SOLE = k => ({ bone: 'rightFoot', offset: [k * CAL.SOLE[0], CAL.SOLE[1], CAL.SOLE[2]] });
 const BAND = { r: 0.008, sag: 0, colour: '#b5523f', required: true };
 export default {
@@ -76,7 +82,8 @@ export default {
   stillAt: 1.75,
   shadow: { joints: [], blobs: [], bands: [] },
   props: [{ type: 'mat', at: [0.1, 0, 0], size: [1.85, 0.84, 0.006] },
-    { type: 'band', from: FIST('left'), to: SOLE(1), ...BAND }, { type: 'band', from: FIST('right'), to: SOLE(-1), ...BAND },
+    { type: 'band', from: FIST('left'), to: FIST('left', EXIT), ...BAND }, { type: 'band', from: FIST('left', EXIT), to: SOLE(1), ...BAND },
+    { type: 'band', from: FIST('right'), to: FIST('right', EXIT), ...BAND }, { type: 'band', from: FIST('right', EXIT), to: SOLE(-1), ...BAND },
     { type: 'band', from: SOLE(1), to: SOLE(-1), ...BAND }],
   keyFrames: [0.2, 1.0, 1.75, 2.8],
   qa: { pins: [{ c: 'footL', when: 'always' }, { c: 'handL', when: 'always' }, { c: 'handR', when: 'always' }],
