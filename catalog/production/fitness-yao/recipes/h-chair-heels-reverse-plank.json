@@ -1,0 +1,75 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-chair-heels-reverse-plank",
+  "nameZh": "脚跟搭椅反向平板",
+  "spec": "drill-anim/specs/h-chair-heels-reverse-plank.js",
+  "specSha256Lf": "a3f2ac454e571e93303dd0be47f32ab3612e00a38bd515548f79e96df7b69f33",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.25,
+      0.25
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 3.0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "drift": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (closed form, no solver unless noted in the spec header; CPU check + low-res 4-phase x 4-view preview); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "开哥 2026-12-07 Pose-Hub 健身动作 fitness-yao（B站「刀刻特Yao」，Hark）",
+    "plans": "坐地面对椅子，双手撑在臀部两侧稍后、指尖朝脚，双腿伸直、双脚跟搭在椅面前部；推地把胯顶起到肩、胯、脚跟成一条直线（身体接近水平、手臂竖直在肩下），停 2 s，再放低到臀部快碰地（candidates-yao-w1 #10，云中L撑 / 云上螃蟹②）",
+    "selectedSpec": "drill-anim/specs/h-chair-heels-reverse-plank.js"
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedDumbbellsHidden": [
+    "left"
+  ],
+  "nameEn": "Heels-on-Chair Reverse Plank"
+}

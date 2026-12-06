@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 629 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 289 个设计候选。
+本表按稳定 ID 收录 632 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 292 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（372）
+## 力量（373）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -67,6 +67,7 @@
 | [扶墙提踵](actions/h-calf-raise.json)<br>Wall-Supported Calf Raise | [双语说明](../production/v3-text/h-calf-raise.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 扶墙提踵是练小腿的入门动作，工位旁随时能做。 |
 | [椅子反撑](actions/h-chair-dip.json)<br>Chair Dip | [双语说明](../production/v3-text/h-chair-dip.json) | r2-v44 已收录 | 上肢 | 椅子/凳子 | 居家、健身房、酒店 | 只要一把稳固椅子就能练三头肌，肩前侧敏感者慎用。 |
 | [双脚搭椅侧桥上顶](actions/h-chair-feet-side-plank-hip-dip.json)<br>Feet-on-Chair Side Plank Hip Dip | [双语说明](../production/v3-text/h-chair-feet-side-plank-hip-dip.json) | 设计候选 | 核心 | 椅子/凳子、瑜伽垫 | 居家、酒店 | 前臂侧桥、双脚搭在椅面上，胯慢慢下沉再顶回一条直线；练腰侧和撑地肩膀，是脚在地上的侧桥上顶的进阶。 |
+| [脚跟搭椅反向平板](actions/h-chair-heels-reverse-plank.json)<br>Heels-on-Chair Reverse Plank | [双语说明](../production/v3-text/h-chair-heels-reverse-plank.json) | 设计候选 | 下肢、上肢 | 椅子/凳子 | 居家、酒店 | 坐地脚跟搭椅，双手身后撑地把胯顶起成一条线停住；练臀部、大腿后侧和肩臂后侧，是反向平板的加强版。 |
 | [扶椅站姿后踢腿](actions/h-chair-kickback.json)<br>Chair-Supported Standing Kickback | [双语说明](../production/v3-text/h-chair-kickback.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅站姿后踢腿，工位旁就能激活臀部。 |
 | [幻椅式](actions/h-chair-pose.json)<br>Chair Pose | [双语说明](../production/v3-text/h-chair-pose.json) | 设计候选 | 下肢、全身 | 瑜伽垫 | 居家、健身房、酒店、户外 | 双脚与髋同宽、屈髋屈膝下坐至膝约 105°、脊柱直背前倾约 34°、双臂经耳侧斜上伸直的幻椅式等长停留，难度 2。 |
 | [坐椅哑铃集中弯举](actions/h-chair-seated-db-concentration-curl.json)<br>Chair-Seated Dumbbell Concentration Curl | [双语说明](../production/v3-text/h-chair-seated-db-concentration-curl.json) | 设计候选 | 上肢 | 哑铃、椅子/凳子 | 居家、健身房、酒店 | 坐椅前倾、大臂靠大腿内侧单臂弯举，借不了力，专练大臂前面。 |
@@ -467,7 +468,7 @@
 | [抱膝跳](actions/h-tuck-jump.json)<br>Tuck Jump | [双语说明](../production/v3-text/h-tuck-jump.json) | 设计候选 | 下肢、全身 | 徒手 | 居家、健身房、户外 | 原地半蹲起跳，空中双膝快速提向胸口，落地前脚掌着地屈膝缓冲，练腿部爆发力和心肺。 |
 | [低冲击开合踏步+大绕环](actions/t-step-jack-arm-circles.json)<br>Step Jack with Arm Circles | [双语说明](../production/v3-text/t-step-jack-arm-circles.json) | r2-v44 已收录 | 全身 | 徒手 | 居家、健身房 | 双脚轮流侧踏，双臂先上举再绕环，全程留一只脚着地。 |
 
-## 活动度（97）
+## 活动度（99）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -524,12 +525,14 @@
 | [仰卧屈膝单腿外倒](actions/h-supine-bent-knee-fallout.json)<br>Supine Bent-Knee Fallout | [双语说明](../production/v3-text/h-supine-bent-knee-fallout.json) | 设计候选 | 下肢、核心 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧屈膝左右轮流外倒开胯，练腹部稳住骨盆，入门热身或放松用。 |
 | [仰卧脚跟滑](actions/h-supine-heel-slide.json)<br>Lying Heel Slide | [双语说明](../production/v3-text/h-supine-heel-slide.json) | r2-v44 已收录 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧滑脚跟温和活动髋膝、练骨盆稳住，适合恢复期或新手热身。 |
 | [仰卧直臂上举过头](actions/h-supine-overhead-arm-raise.json)<br>Supine Overhead Arm Raise | [双语说明](../production/v3-text/h-supine-overhead-arm-raise.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧屈膝把直臂举过头再放回，活动肩膀上举，热身用。 |
+| [扶桌压掌踮脚前倾](actions/h-table-palm-lean-heel-raise.json)<br>Table Palm Press with Heel Raise | [双语说明](../production/v3-text/h-table-palm-lean-heel-raise.json) | 设计候选 | 上肢、下肢 | 桌子/台面 | 居家、办公室、酒店 | 双掌按桌沿，踮脚同时把体重往前压到手掌上；让手腕适应往后弯着承重，顺带练小腿，办公室也能做。 |
 | [跪立双臂上举](actions/h-tall-kneeling-overhead-reach.json)<br>Tall-Kneeling Overhead Reach | [双语说明](../production/v3-text/h-tall-kneeling-overhead-reach.json) | 设计候选 | 上肢、核心 | 徒手 | 居家、健身房、酒店 | 跪直夹紧屁股，双臂先平举再举过头顶停一下，练举手时腰不往前顶。 |
 | [毛巾过头侧屈](actions/h-towel-overhead-side-bend.json)<br>Towel Overhead Side Bend | [双语说明](../production/v3-text/h-towel-overhead-side-bend.json) | 设计候选 | 核心、上肢 | 毛巾 | 居家、办公室、健身房、酒店、户外 | 双手拉直毛巾举过头，左右轮流侧弯并停一下，拉开身体两侧。 |
 | [毛巾过头转肩](actions/h-towel-pass.json)<br>Towel Shoulder Pass-Through | [双语说明](../production/v3-text/h-towel-pass.json) | r2-v44 已收录 | 上肢 | 毛巾 | 居家、健身房、酒店、户外 | 毛巾宽握直臂过头转肩，热身打开肩前侧，需手臂能无痛举过头。 |
 | [靠墙天使](actions/h-wall-angel.json)<br>Wall Angel | [双语说明](../production/v3-text/h-wall-angel.json) | r2-v44 已收录 | 上肢 | 墙 | 居家、办公室、健身房、户外、酒店 | 背靠墙，两前臂贴墙从 W 形滑向 Y 形，练习手臂上举时肩胛的配合。 |
 | [面墙前臂滑举顶端离墙](actions/h-wall-forearm-slide-lift-off.json)<br>Wall Forearm Slide with Lift-Off | [双语说明](../production/v3-text/h-wall-forearm-slide-lift-off.json) | r2-v44 已收录 | 上肢 | 墙 | 居家 | 练手臂举过头时，肩胛带着前臂主动离墙。 |
 | [半跪靠墙上背画弧转体](actions/h-wall-half-kneeling-thoracic-sweep.json)<br>Wall Half-Kneeling Upper-Back Sweep | [双语说明](../production/v3-text/h-wall-half-kneeling-thoracic-sweep.json) | r2-v44 已收录 | 上肢、核心 | 瑜伽垫、墙 | 居家、健身房 | 靠墙半跪稳住骨盆，靠墙侧直臂贴墙划半圆带动上背转开，目光跟手。 |
+| [贴墙一臂上滑一臂下压](actions/h-wall-split-arm-slide.json)<br>Wall Split Arm Slide | [双语说明](../production/v3-text/h-wall-split-arm-slide.json) | 设计候选 | 上肢 | 墙 | 居家、办公室、酒店 | 背靠墙，一只手掌沿墙往上滑、另一只手掌往下往后压；打开肩膀前侧，改善含胸、圆肩，办公室也能做。 |
 | [单手贴墙毛巾画圈](actions/h-wall-towel-shoulder-circle.json)<br>Wall Towel Shoulder Circles | [双语说明](../production/v3-text/h-wall-towel-shoulder-circle.json) | 设计候选 | 上肢 | 墙、毛巾 | 居家、健身房、酒店 | 面对墙，用单掌按住毛巾在肩高附近正反画小圈，胸口和胯一直朝墙。 |
 | [坐椅雨刷（膝内倒）](actions/n-chair-wiper.json)<br>Seated Knee Drop-In | [双语说明](../production/v3-text/n-chair-wiper.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 久坐后在椅子上放松髋部、改善髋内旋，工位可做。 |
 | [仰卧直腿画圈](actions/n-leg-circles.json)<br>Supine Straight-Leg Circles | [双语说明](../production/v3-text/n-leg-circles.json) | r2-v44 已收录 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 躺着做的髋关节全方向控制热身，适合练腿前或劈叉前。 |

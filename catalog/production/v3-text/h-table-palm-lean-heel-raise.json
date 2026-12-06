@@ -1,0 +1,198 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-table-palm-lean-heel-raise",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-table-palm-lean-heel-raise.js",
+  "catalog/production/fitness-yao/README.md"
+ ],
+ "name": {
+  "zh": "扶桌压掌踮脚前倾",
+  "en": "Table Palm Press with Heel Raise"
+ },
+ "purpose": {
+  "zh": "双掌平按在桌沿，踮起脚尖的同时把体重往前压到手掌上，再落回；让手腕慢慢适应往后弯着承重，同时练小腿，适合常打字、打游戏、手腕发紧的人",
+  "en": "With both palms flat on the edge of a desk, rise onto your toes and lean your weight forward onto your palms, then come back. Gets your wrists used to bearing weight while bent back and works your calves, good for people who type or game a lot."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "踮脚往前压，手掌整个贴住桌面",
+    "en": "Rise up and lean forward, whole palms flat on the desk"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "站在桌前约一步远，身体前倾，双臂伸直，双掌平按在桌沿、指尖朝前，与肩同宽。",
+    "en": "Stand about a step back from a desk, lean forward with straight arms, palms flat on the edge of the desk, fingers forward, shoulder-width apart."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "用 1.5 秒踮起脚尖，同时把体重往前压到手掌上；停 1 秒，再用 2 秒落下脚跟、把重心收回。手臂一直伸直。",
+    "en": "Over 1.5 seconds rise onto your toes and lean your weight onto your palms. Pause 1 second, then take 2 seconds to lower your heels and bring the weight back. Keep your arms straight."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "手掌根抬起，只用手指撑在桌上",
+   "en": "Letting the heels of your hands lift so only your fingers hold the desk."
+  },
+  {
+   "zh": "弯肘、塌腰，用身体往下沉代替往前压",
+   "en": "Bending your elbows and sagging in the middle instead of leaning forward."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "先确认桌子稳、不会滑动",
+   "en": "Make sure the desk is steady and will not slide."
+  },
+  {
+   "zh": "手腕有刺痛时，往前压少一点，或者先只踮脚不前压",
+   "en": "If your wrists feel sharp, lean forward less, or just rise onto your toes without leaning."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "forearms",
+   "calves"
+  ],
+  "synergistMuscles": [
+   "deltoids",
+   "triceps"
+  ],
+  "equipment": [
+   "table"
+  ],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 30
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   8,
+   15
+  ],
+  "restSeconds": [
+   20,
+   45
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "双掌按桌",
+   "en": "Palms on desk"
+  },
+  "peak": {
+   "zh": "踮脚前压",
+   "en": "Toes up, lean"
+  },
+  "end": {
+   "zh": "落脚收回",
+   "en": "Heels down"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 2.0
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-yao": {
+   "changes": [
+    "fitness-yao（Hark，2026-12-07，来源 B站「刀刻特Yao」云上压 BV1wTpg6ZEdm）新写：面对桌子站立（桌面高 0.76 m，用无靠背椅道具当桌），双掌平按桌沿、指尖朝前，双手腕全程固定；双脚踮起 = 脚绕前脚掌转 26°（脚跟抬高约 89 mm，脚踝前移让前脚掌不动）；上身前倾由 34° 到 38°，骨盆高度与前后由求解得到（双臂伸直、双腿接近伸直）；肘 172.2–172.5°，膝 172.8–175.3°；手掌—桌面 2.2–2.2 mm，前脚掌—地面 -0.1 mm；肩相对手腕前移 141 mm（往前压到手掌上）；一圈 6 s：静 0.5、踮起前压 1.5、停 1.0、落回 2.0、静 1.0",
+    "rep_hold（双侧同时；3 组 × 10 次，休 30 s）；器械 table（动画用无靠背椅道具当桌）",
+    "coverFrame 60（踮到最高、前压最深）"
+   ],
+   "flags": [
+    "与 h-countertop-wrist-weight-shift 扶稳台直臂左右移重区分：那条双脚平踩、体重左右移；本条踮脚、体重往前压到双掌上",
+    "与 t-quadruped-wrist-shift 区分：那条跪姿四点支撑前后移重；本条站姿扶桌",
+    "求解：vars py、pz，约束双臂伸直 172°、双腿 173→176°；求解警告 0 帧",
+    "自检最近 +103.0 mm（forearmR|torso）；采样 60 帧；首尾帧关节差 0.0 mm；不出框（推荐机位）"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "手掌根压住桌面",
+    "en": "Heels of hands down",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "手臂伸直，身体往前压",
+    "en": "Arms straight, lean forward",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}
