@@ -260,6 +260,21 @@ T['h-db-halo'] = dict(
     confidence='medium',
     diffReason='轻哑铃绕头，主要考验肩膀活动范围和控制，躯干不动，入门可做，定 2')
 
+T['h-frog-jump'] = dict(
+    scenes=['home', 'gym', 'outdoor'], space='in-place', floorRequired=False, impact='high', sweat='high',
+    requiredEquipment=[], optionalEquipment=[], substitutes=[], trainingType=['cardio', 'strength'], movementPattern=['squat'],
+    contraction=['dynamic'], plane=['sagittal'], bodyRegion=['lower', 'full'],
+    primaryMuscles=['quadriceps', 'glute-max', 'calves'], secondaryMuscles=['adductors', 'hamstrings'], stabilizers=['abs', 'erectors'],
+    joints=[{'joint': 'hip', 'actions': ['flexion', 'extension']}, {'joint': 'knee', 'actions': ['flexion', 'extension']},
+            {'joint': 'ankle', 'actions': ['plantarflexion', 'dorsiflexion']}, {'joint': 'shoulder', 'actions': ['flexion', 'extension']}],
+    intensity='high', prerequisites=['deep-squat-range'], laterality='bilateral', jointStress=js(knee='moderate', ankle='moderate', hip='low'),
+    populationNotes=[], sessionRole=['main'], goals=['performance', 'fat-loss'],
+    alternatives=['o-squat-jump-stick', 'h-tuck-jump'], regressions=['h-squat'], progressions=['h-tuck-jump'],
+    aiSummary={'zh': '宽站脚尖外开深蹲到底、指尖点地，向上跳起双臂过头、空中伸直，落地屈膝蹲回到底，原地连续跳，练腿部爆发力和心肺。',
+               'en': 'Wide stance, toes out: squat to touch the floor, jump up with arms overhead and body straight, land softly back into the deep squat.'},
+    confidence='high',
+    diffReason='高冲击连续跳，每次都要蹲到底再起跳，需要腿部力量和下蹲活动度，定 3（封顶）；退阶深蹲手点地后起身踮脚')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

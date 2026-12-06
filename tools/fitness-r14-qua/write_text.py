@@ -478,6 +478,37 @@ T['h-db-halo'] = dict(
            '模型前臂相对头偏短：后面那只手要越过头顶才能跟上，哑铃在两侧是从头顶两侧上方绕过（不是贴耳高度），脑后段双手在后脑勺上方；哑铃–头最近 83 mm（≥40）',
            '双手叠握一根握把：哑铃长 0.46 m（两只手各握一段，片–手 ≥7 mm），比单手哑铃长，请审核看观感'])
 
+T['h-frog-jump'] = dict(
+    name=zhen('原地青蛙跳', 'Frog Jump'),
+    purpose=zhen('蹲到底手点地再往上跳，练大腿、屁股和小腿的爆发力，也让心跳快起来', 'Squat all the way down to touch the floor, then jump up. It builds power in your thighs, glutes and calves and gets your heart rate up.'),
+    cues=[c(1, '蹲到底手指点地，再往上跳直身体', 'Squat to touch the floor, then jump up tall', True),
+          c(2, '双脚比肩稍宽、脚尖朝外，屁股往下坐到底，双手在两脚之间用指尖点地，背尽量平。', 'Feet a little wider than your shoulders, toes turned out. Sit your hips all the way down and touch the floor between your feet with your fingertips, back as flat as you can.'),
+          c(3, '前脚掌蹬地跳起，双臂往上甩，空中把身体伸直；落地时前脚掌先着地，屈膝蹲回到底，在原地接着跳。', 'Push off the balls of your feet and swing your arms up, stretching your body straight in the air. Land on the balls of your feet, bend your knees back down to the bottom and jump again on the same spot.')],
+    errors=[zhen('落地时膝盖往里扣', 'Knees caving in as you land.'),
+            zhen('落地腿是直的，砰地砸下去', 'Landing stiff-legged with a thud.')],
+    cautions=[zhen('不想跳就先练退阶：深蹲手点地后站起来，踮一下脚', 'To skip the jump, squat down to touch the floor, then stand up and rise onto your toes.'),
+              zhen('在结实、不滑的地上跳；膝盖或脚踝疼就停下', 'Jump on firm, non-slip ground, and stop if your knees or ankles hurt.')],
+    tags={'category': 'cardio', 'activeMuscles': ['quadriceps', 'glute-max', 'calves'], 'synergistMuscles': ['adductors', 'hamstrings'], 'equipment': [], 'position': 'standing', 'difficulty': 3},
+    unilateral=False,
+    dose={'mode': 'reps', 'sets': 3, 'reps': 8, 'restSeconds': 45},
+    phases={'start': zhen('蹲到底点地', 'Squat and touch'), 'peak': zhen('跳起伸直', 'Jump up tall'), 'end': zhen('落地蹲回', 'Land and sink')},
+    training={'kind': 'rep_updown', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 1.4}, {'id': 'back', 'seconds': 0.9}, {'id': 'rest', 'seconds': 0.7}],
+              'source': 'real-tempo r3'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 3.0, 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 2, 'role': 'form', 'zh': '膝盖对着脚尖', 'en': 'Knees over toes', 'from': ['commonErrors[0]']},
+                         {'afterRep': 5, 'role': 'halfway', 'zh': '前脚掌先轻轻落地', 'en': 'Land softly on your toes', 'from': ['cue3', 'commonErrors[1]']},
+                         {'afterRep': 7, 'key': 'p.last_rep'}],
+           'afterSet': {'moreSets': ['p.rest', 'sec.45'], 'allDone': ['p.nice']}},
+    changes=['fitness-r14 第七批（qua，2026-12-06）新动作，mhgd 07:29 派单：双脚略宽于肩、脚尖外开，深蹲到底双手指尖点地（手在两脚之间），向上跳起、双臂上摆，空中身体伸直，落地屈膝缓冲回到深蹲手点地，原地不前移',
+             '查重：mhgd 已查无青蛙跳；库内 grep「深蹲跳 / jump squat」只有 o-squat-jump-stick（深蹲跳后站稳）。判断不同动作：那条是双脚与胯同宽、半蹲（膝约 120°）手臂后摆起跳、落地站稳停住；本条宽站脚尖外开、蹲到底（膝约 50°）手指点地、每次落地都蹲回到底再接着跳——下蹲深度、起跳姿势和落地方式都不同，不只是多了手点地，照做',
+             '双侧同时，3 组 × 8 次，休 45 秒；一下 3.0 s（蹲底起跳腾空 1.4 / 落地蹲回 0.9 / 底部 0.7），在 3–4 s 常规内；难度 3（封顶），cautions 退阶「不跳，深蹲手点地后起身踮脚」',
+             '演示 2 次 × 3.0 s：底部膝约 50°、上身前倾约 50°、指尖点在两脚之间；腾空 0.55 s、骨盆最高升约 24 cm、空中双腿伸直、双臂过头；前脚掌着地模型同 h-tuck-jump'],
+    flags=['与 o-squat-jump-stick（深蹲跳后站稳：与胯同宽半蹲起跳，落地站稳停住）区分：本条宽站蹲到底、手指点地，落地蹲回到底连续跳',
+           '与 h-pop-squat（开合深蹲跳：并脚与宽距深蹲之间跳开跳合，手不点地；hark/fitness-r14 线）区分：本条双脚位置不变，原地向上跳，底部手点地',
+           '与 h-tuck-jump（抱膝跳：空中双膝提向胸口）区分：本条空中身体伸直、双臂过头，不收腿'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:

@@ -144,6 +144,19 @@ A = [
   labels=['start: dumbbell upright at the chest', 'round the right side of the head', 'behind the head', 'round the left side'],
   cam='-0.6,0.15,0.8', views='cam:-0.6,0.15,0.8;front:0,0.1,1;side:-1,0.12,0.02;top:0.05,1,0.25', related='h-db-overhead-squat',
   deps=[], b7=True),
+ dict(id='h-frog-jump', nameZh='原地青蛙跳', nameEn='Frog Jump',
+  item='原地青蛙跳（徒手，原地连续跳；r14 第七批）',
+  plans='双脚略宽于肩（踝距约 42 cm）、脚尖外开 25°；深蹲到底（膝约 50°、上身前倾 50°），双手指尖点地（手在两脚之间）；前脚掌蹬地向上跳起，双臂上摆过头，空中身体伸直（膝 ≥172°）；前脚掌先着地、脚跟落下、屈膝缓冲，回到深蹲手点地；原地不前移；一次 3.0 s（底 0.45、蹬起 0.4、腾空 0.55、缓冲回到底 0.9、底 0.7），2 次 6 s，首尾帧相同；脚着地模型同 h-tuck-jump（_fr14q2.mjs 前脚掌接地，脚尖外开时沿脚方向放前脚掌）',
+  camera={'dir': [0.7, 0.12, 1], 'fit': ['head', 'leftPalm', 'rightPalm', 'leftKnee', 'rightKnee', 'leftToe', 'rightToe', 'pelvis'], 'pad': 0.14, 'k': 1.0, 'at': 1.12},
+  pen='handL:shinL,handR:shinR,forearmL:thighL,forearmR:thighR,upperArmL:thighL,upperArmR:thighR,forearmL:shinL,forearmR:shinR', T=6, frames=[0, 22, 34, 57], cs=1.15,
+  labels=['bottom: deep squat, fingertips on the floor', 'drive: arms swing up, heels rise', 'air: body straight, arms overhead', 'landing: soft knees, sinking back down'],
+  cam='0.7,0.12,1', views='cam:0.7,0.12,1;front:0,0.1,1;side:-1,0.12,0.02;top:0.2,1,0.6', related='h-tuck-jump',
+  pins=[{'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[0, 0.5], [1.62, 3.5], [4.62, 6.0]], 'label': 'flat-R'},
+        {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[0, 0.5], [1.62, 3.5], [4.62, 6.0]], 'label': 'flat-L'},
+        {'bone': 'rightHand', 'hub': 'rightPalm', 'when': [[0, 0.45], [2.3, 3.45], [5.3, 6.0]], 'label': 'touch-R'},
+        {'bone': 'leftHand', 'hub': 'leftPalm', 'when': [[0, 0.45], [2.3, 3.45], [5.3, 6.0]], 'label': 'touch-L'}],
+  air=[[0.86, 1.39], [3.86, 4.39]], ground=[[0, 0.85], [1.4, 3.85], [4.4, 6.0]],
+  deps=['drill-anim/specs/_fr14q.mjs', 'drill-anim/specs/_fr14q2.mjs'], b7=True),
 ]
 B7 = '健身动作库 r14 第七批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 07:29 派单）：哑铃绕头、原地青蛙跳；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B6 = '健身动作库 r14 第六批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 06:48 派单）：双哑铃悬垂翻、哑铃过头深蹲；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
