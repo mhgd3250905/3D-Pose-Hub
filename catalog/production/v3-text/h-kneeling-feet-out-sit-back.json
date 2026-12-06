@@ -1,0 +1,190 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-kneeling-feet-out-sit-back",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-kneeling-feet-out-sit-back.js",
+  "catalog/production/fitness-yao/README.md"
+ ],
+ "name": {
+  "zh": "跪姿分脚后坐",
+  "en": "Kneeling Feet-Out Sit-Back"
+ },
+ "purpose": {
+  "zh": "跪着把两只脚分到胯两侧外面，臀部向后坐到两脚之间的书上再起来，让大腿在向内转的位置上反复受力，练胯向内转的活动范围，也练臀部和大腿前侧",
+  "en": "Kneeling with your feet set outside your hips, sit back between your heels onto a stack of books and rise again. It loads your thighs while they are turned inward, building how far your hips turn in and working your glutes and the fronts of your thighs."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "上身一直立直，臀部坐到两脚之间的书上",
+    "en": "Keep your upper body tall and sit between your heels onto the books"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "在垫子上跪立，两膝与胯同宽，两条小腿向外分开、脚背贴地，两脚放在胯两侧外面；两本厚书叠好放在两脚之间，双手抱在胸前。",
+    "en": "Kneel tall on a mat with your knees hip-width, shins angled out and the tops of your feet flat, feet just outside your hips. Stack two thick books between your feet and cross your arms over your chest."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "上身保持立直，臀部慢慢向后、向下坐到书上，停 1 到 2 秒，再夹紧臀部把胯向前顶起，回到跪立。做得轻松以后，少垫一本书。",
+    "en": "Keeping your upper body tall, sit your hips back and down onto the books and rest there 1 to 2 seconds, then squeeze your glutes and drive your hips forward to tall kneeling. Once it feels easy, use one book fewer."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "坐下时上身往前趴，或者一屁股砸到书上",
+   "en": "Folding your chest forward as you sit, or dropping onto the books."
+  },
+  {
+   "zh": "两只脚往里收、压到屁股下面，膝盖被扭着",
+   "en": "Letting your feet tuck in under your seat so your knees get twisted."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "膝盖内侧或前侧不舒服时，多垫一本书、坐得浅一点",
+   "en": "If the inside or front of your knees feels uncomfortable, add a book and sit less deep."
+  },
+  {
+   "zh": "脚背压着疼时，在脚背下面垫一条折叠毛巾",
+   "en": "If the tops of your feet hurt, slip a folded towel under them."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "glutes",
+   "quadriceps"
+  ],
+  "synergistMuscles": [
+   "adductors",
+   "abs"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "kneeling",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 4,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   6,
+   12
+  ],
+  "restSeconds": [
+   30,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "跪立",
+   "en": "Tall kneeling"
+  },
+  "peak": {
+   "zh": "坐到书上",
+   "en": "Seated on the books"
+  },
+  "end": {
+   "zh": "顶回跪立",
+   "en": "Back to tall kneeling"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-yao": {
+   "changes": [],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 5.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "上身立直，臀部轻轻落到书上",
+    "en": "Upper body tall, hips settling softly onto the books",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "两脚留在胯两侧外面，膝盖舒服",
+    "en": "Feet stay outside your hips, knees comfortable",
+    "from": [
+     "commonErrors[1]",
+     "cautions[0]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}
