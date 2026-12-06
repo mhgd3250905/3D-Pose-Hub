@@ -99,7 +99,7 @@ export default {
   camera: {
     dir: [-0.90, 0.16, -0.42],
     fit: ['head', 'leftPalm', 'rightPalm', 'leftElbow', 'rightElbow', 'leftKnee', 'rightKnee', 'leftToe', 'rightToe', 'pelvis'],
-    pad: 0.16,
+    pad: 0.20,
     k: 0.96,
     drift: 0,
     at: 3.0,

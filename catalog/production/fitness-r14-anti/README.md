@@ -665,6 +665,7 @@
 - **2 轮迭代记录**：
   - Round 1：双手背贴墙（`-0.2 / +0.5 mm`）、`elbow = 174.8°`、`armMinRadius = 0.859` 与四视角视觉效果一次过线；仅起始/末尾 7 帧因后脚 `FR.z = -0.20` 略达腿长极限触发 `solverWarnFrames = 7`（右脚漂移 `2.2 mm`）。
   - Round 2 定版：将后脚略前收至 `FR.z = -0.17`、`WY = 1.335`，起始双膝柔和微屈 `158.9° / 159.2°`，`solverWarnFrames` 清零为 **`0`**、双手背与双脚 4 处钉点漂移全部 **`0.0 mm`**，视觉复核 **CLEAN PASS**。
+- **Hark 机位小修（hark/fitness-r14-wristfix，2026-12-06）**：R2 inc3 补渲第 0 帧地面阴影越出 1080 母版下沿 10.4 px；只把推荐机位 `camera.pad` `0.16 → 0.20`（spec 与 recipe 同步，动作/钉点/轨道未改）。V5 母版 stride 1 全 180 帧：阴影离下沿最小 24.7 px（f0）、身体框四边最小 62.3 px、求解告警 0、maxPosErr 0、f0/f179 逐像素一致；check-b3 stride 1：手/脚 4 钉点漂移 0.0 mm、首尾差 0.0 mm、selfClipWorst +146.5 mm（无穿模）。墙体道具上沿本就越出画布上边（不透明道具，非阴影）。
 - **V5 数值结果（`stride 3` 60 帧全周期复验，完整明细见 [h-wall-backhand-wrist-stretch.metrics.json](previews/h-wall-backhand-wrist-stretch.metrics.json)）**：
   - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.0 mm`、`loopMm = 0.000 mm`
   - **关键姿态与接触达标**：双臂伸直肘角 **`174.8 / 174.8°`**（`≥ 170°` PASS），前后分腿屈膝 `158.9°/159.2° → 115.5°/115.4°`，屈腕角 `90° → 104°`（肩部前移 `+14.4 mm`、柔和下压 `-117.2 mm`）；双手背贴墙 `wallMinMm.handL/R = -0.2 / +0.5 mm`（接触面不穿 `≤ 2 mm` PASS），双手背与双脚 60 帧钉点漂移全部 **`0.0 mm`**（`floorMinMm.footL/R = 0.0 / 0.0 mm`）；`armMinRadius = 0.859 / 0.859`（肘扭 `±3.6–6.1°`、腕扭 `±2.3–11.1°`）、`selfClipWorst = +146.5 mm`（`shinL|thighR`，零穿模）；`allowContact` 仅登记 `['handL|wall', 'handR|wall', 'footL|floor', 'footR|floor']`。
