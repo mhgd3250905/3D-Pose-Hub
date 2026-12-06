@@ -638,7 +638,7 @@ T['h-three-legged-dog'] = dict(
     purpose=zhen('在下犬式里把一条腿伸直往后上方抬，练肩膀和屁股的力量，同时拉开支撑腿的腿后侧', 'From downward dog, lift one straight leg up and back. It strengthens your shoulders and glutes and stretches the back of your standing leg.'),
     cues=[c(1, '一条腿伸直往后上方抬，停两秒再放下', 'Lift one straight leg up and back, hold for two seconds, then lower it', True),
           c(2, '下犬式：双手与肩同宽撑垫，手臂伸直，屁股往上推，两腿伸直，脚跟往垫子沉。', 'Downward dog: hands shoulder-width on the mat, arms straight, hips pushed up, legs straight, heels sinking toward the mat.'),
-          c(3, '抬起的腿大致和后背连成一条线，两边髋保持一样高、朝着垫子；双手和撑地的脚不动。同一侧做完再换另一侧。', 'Let the lifted leg line up roughly with your back. Keep both hips level and facing the mat, hands and standing foot still. Finish one side before switching to the other.')],
+          c(3, '抬起的腿大致和后背连成一条线，能力够再抬高一点；两边髋保持一样高、朝着垫子，双手和撑地的脚不动。同一侧做完再换另一侧。', 'Let the lifted leg line up roughly with your back, and go a little higher if you can. Keep both hips level and facing the mat, hands and standing foot still. Finish one side before switching to the other.')],
     errors=[zhen('抬腿时髋往一边翻开，身体歪了', 'Twisting your hip open to the side as the leg goes up.'),
             zhen('抬起的腿膝盖弯着，或者手臂弯下去', 'Bending the lifted knee or letting your arms bend.')],
     cautions=[zhen('腿后面太紧时，撑地那条腿的膝盖可以微微弯', 'If the back of your leg is too tight, soften the knee of your standing leg a little.'),
@@ -660,7 +660,7 @@ T['h-three-legged-dog'] = dict(
            'sides': {'order': ['right', 'left'], 'perSide': 'each-side-separately', 'note': '一侧全部组做完再换边；四点支撑原地换腿，不写 sideSwitchSeconds'}},
     changes=['fitness-r14 第九批（qua，2026-12-06）新动作，mhgd 09:44 派单（已查重）：下犬式起，一条腿伸直向后上方抬起（大致与后背一线），停 2 秒放回垫上；双手与支撑脚不动、髋正对垫子',
              '单侧先做完一侧再换（each-side-separately），每侧 3 组 × 5 次，休 20 秒；难度 2。节奏：一下 4.5 s（抬 1.0 / 停 2.0 / 放 1.0 / 0.5），派单要求停 2 秒，超过 3–4 s 常规，按含停顿的复合节奏写',
-             '演示右腿（startingSide right），2 次 × 5.0 s；下犬身体同 h-plank-to-down-dog 的 V 位（骨盆与髋转角冻结在求解结果），抬起的脚绕右髋关节在矢状面转 95°；口播用「同一侧 / 另一侧」'],
+             '演示右腿（startingSide right），2 次 × 5.0 s；下犬身体同 h-plank-to-down-dog 的 V 位（骨盆与髋转角冻结在求解结果），抬起的脚绕右髋关节在矢状面转 84°（mhgd 11:07 审：95° 时停留位腿高过后背延长线，第 2 轮减到 84°，停留位脚–髋连线与水平 45.4°、肩–髋背线 50.6°，偏差 5.1°，髋不外翻）；cue3 加「能力够再抬高一点」；口播用「同一侧 / 另一侧」'],
     flags=['与 h-dd-shoulder（下犬式压肩：双脚着地，胸口往大腿方向压）区分：本条一条腿离地向后上方抬起并停住',
            '与 h-dolphin-pose（海豚式：前臂撑地的下犬）区分：本条手掌撑地、手臂伸直，并单腿抬起',
            '与 h-plank-to-down-dog（平板到下犬往返）区分：本条停在下犬位不回平板，只做单腿上抬'])

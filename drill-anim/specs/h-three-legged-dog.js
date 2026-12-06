@@ -9,7 +9,7 @@
 // world Z axis through the right hip joint by THETA * l(t) (sagittal plane), so the leg keeps its length and stays straight.
 import { build } from '../lib/home-anim.mjs';
 const DUR = 10, REP = 5, HW = 0.215, HX = 0.05;
-export const CAL = { PLANT: false, THETA: 95, HIP: [0.652663, 0.750322, -0.081543], ANK: [1.2976, 0.2361, -0.1], SHORT: 0,
+export const CAL = { PLANT: false, THETA: 84, HIP: [0.652663, 0.750322, -0.081543], ANK: [1.2976, 0.2361, -0.1], SHORT: 0,
   FIX: true, PEL: [0.6266, 0.7102, 0], HROT: 51.55 };
 // FIX: pelvis and hip rotation frozen at the solved planted down dog (metrics-only probe: pelvis [0.6266, 0.7102, 0], hips up
 // rot 51.55 deg about Z, the hub waist matching the solved one), no solver: with the lifted leg out of the solve the pelvis drifted 2-3 mm and locked the arms.
