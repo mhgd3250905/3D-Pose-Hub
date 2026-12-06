@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 394 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 54 个设计候选。
+本表按稳定 ID 收录 395 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 55 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（223）
+## 力量（224）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -140,6 +140,7 @@
 | [慢速俯卧撑](actions/h-tempo-pushup.json)<br>Slow Tempo Push-Up | [双语说明](../production/v3-text/h-tempo-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 用约四秒下降、三秒推起，胸口和髋一起移动，练习慢速承重。 |
 | [靠墙勾脚尖](actions/h-tib-raise.json)<br>Wall Toe Raise | [双语说明](../production/v3-text/h-tib-raise.json) | r2-v44 已收录 | 下肢 | 墙 | 居家、办公室、健身房、户外、酒店 | 靠墙勾脚尖练小腿前侧，适合跑步爱好者或工间活动脚踝。 |
 | [脚踩毛巾静力弯举](actions/h-towel-isometric-curl.json)<br>Foot-Anchored Towel Curl Hold | [双语说明](../production/v3-text/h-towel-isometric-curl.json) | r2-v44 已收录 | 上肢 | 毛巾 | 居家、健身房、酒店、户外 | 脚踩毛巾静力弯举，没有器械时练手臂前侧，酒店也能做。 |
+| [坐椅压毛巾静力侧平举](actions/h-towel-isometric-lateral-raise.json)<br>Seated Towel Isometric Lateral Raise | [双语说明](../production/v3-text/h-towel-isometric-lateral-raise.json) | 设计候选 | 上肢 | 椅子/凳子、毛巾 | 居家、健身房、酒店 | 坐着用毛巾往两边用力，练肩膀外侧。 |
 | [站姿毛巾下拉](actions/h-towel-pulldown.json)<br>Standing Towel Pulldown | [双语说明](../production/v3-text/h-towel-pulldown.json) | r2-v44 已收录 | 上肢 | 毛巾 | 居家、健身房、酒店、户外 | 站姿拉紧毛巾下拉，没有器械时练背和肩胛下沉，适合久坐圆肩。 |
 | [靠墙俯卧撑](actions/h-wall-pushup.json)<br>Wall Push-Up | [双语说明](../production/v3-text/h-wall-pushup.json) | 设计候选 | 上肢 | 墙 | 居家、办公室、健身房、酒店 | 双手撑墙，身体从脚到肩一起前倾，再弯伸手肘推回，适合练习推的起步动作。 |
 | [靠墙单腿抬脚尖长停](actions/h-wall-single-leg-tibialis-long-hold.json)<br>Wall Single-Leg Tibialis Hold | [双语说明](../production/v3-text/h-wall-single-leg-tibialis-long-hold.json) | r2-v44 已收录 | 下肢 | 墙 | 居家 | 用一只脚抬脚尖并停留，练小腿前侧。 |
