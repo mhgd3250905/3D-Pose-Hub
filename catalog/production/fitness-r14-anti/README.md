@@ -487,7 +487,7 @@
   - 4×4 拼图：[h-flexed-arm-hang-knee-raise-sheet.png](previews/h-flexed-arm-hang-knee-raise-sheet.png)（`cam / front / side / top` × `f0 / f24 / f54 / f237`，图注全部为实测下巴高过杠 mm/大腿倾角/肘膝角/骨盆 Z，Round 2 视觉复核 **CLEAN PASS**）
   - 低分辨率预览视频（本地 `output/r14/h-flexed-arm-hang-knee-raise-preview.mp4`，按 `.gitignore` 不入 Git）：80 帧 @ 10 fps = 8.0 s（360×360，42 KB，2 下闭环），首尾帧平均像素差 `0.0010`。
 - **文案、AI 标签与语音审计**：
-  - `v3-text`（[h-flexed-arm-hang-knee-raise.json](../v3-text/h-flexed-arm-hang-knee-raise.json)）：STYLE r3 + §8 + §9，`bilateral`，`rep_hold` `3 组 × 5 次，休 90 s`（`doseRange: 2–4 × 3–8 次 / 60–120 s`，`repSeconds: 4.0 s`：`go 1.2 / hold 1.0 / back 1.8`），`tags.difficulty: 3`，器械 `pull-up-bar`，`coverFrame: 54`、`review.r3.flags`；`text.py --tempo --weak --dupes` 全 0。
+  - `v3-text`（[h-flexed-arm-hang-knee-raise.json](../v3-text/h-flexed-arm-hang-knee-raise.json)）：STYLE r3 + §8 + §9，`bilateral`，`rep_hold` `3 组 × 5 次，休 90 s`（`doseRange: 2–4 × 3–8 次 / 60–120 s`，`repSeconds: 4.0 s`：`go 1.2 / hold 1.0 / back 1.8`），`tags.difficulty: 3`，器械 `pullup-bar`，`coverFrame: 54`、`review.r3.flags`；`text.py --tempo --weak --dupes` 全 0。
   - `ai-tags`（[h-flexed-arm-hang-knee-raise.json](../../ai-tags/actions/h-flexed-arm-hang-knee-raise.json)）：`scenes: ["home", "gym", "outdoor"]`、`requiredEquipment: ["pullup-bar"]`、`laterality: "bilateral"`、`difficulty: 3`；`tools/ai-tags/validate.py --strict` 返回 `516/516 OK`（0 警告），`tools/ai-tags/index.py --check` 通过。
   - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-flexed-arm-hang-knee-raise/`，不入 Git）：8/8 全部 `passed`：
 
