@@ -1,0 +1,195 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-inchworm-walkout",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-inchworm-walkout.js"
+  ],
+  "name": {
+    "zh": "毛毛虫手走",
+    "en": "Inchworm Walkout"
+  },
+  "purpose": {
+    "zh": "从站立前屈双掌撑地出发，双脚定在原地、双手交替前走到高平板再走回起身，一次活动大腿后侧、肩膀并练到腹部与全身支撑",
+    "en": "Fold forward from standing to plant both hands on the floor, walk your hands out step-by-step into a high plank, and walk back to standing to stretch the hamstrings while working your abs and shoulders."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "站立前屈手撑地，脚不动手走到平板再走回起身",
+        "en": "Fold to the floor, walk hands out to a high plank, walk back and stand"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双脚与胯同宽站直，屈胯前屈、膝盖自然微弯让双手平掌落在脚前地面，双脚前脚掌定在原地不滑动。",
+        "en": "Stand tall hip-width apart, fold forward with soft knees to plant both palms flat ahead of your feet, and keep the balls of your feet anchored in place."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "双手左右交替一步步向前走，脚跟顺势抬起直到双手落到肩膀正下方、头肩胯脚跟连成一条斜线的高平板，停稳一秒后双手再交替走回脚前，顺势站直完成一次。",
+        "en": "Walk your hands forward step-by-step as your heels lift until your palms stack under your shoulders in a straight-line high plank, hold one second, then walk your hands back toward your feet and stand tall."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "走到高平板时腰往下塌或屁股翘太高，双手停在肩膀太前方",
+      "en": "Letting your hips sag or pike up in the high plank, or walking your hands far past your shoulders."
+    },
+    {
+      "zh": "前屈手走时把膝盖屈得太深变成趴地爬行，或者走回时急着甩背起身",
+      "en": "Bending your knees deeply into a bear crawl instead of keeping legs long, or jerking your back upright on the return."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "大腿后侧偏紧时前屈让膝盖多微弯一点，手掌稳贴地面后再交替向前走",
+      "en": "Bend your knees slightly more on the forward fold if your hamstrings feel tight, planting both palms firmly before walking out."
+    },
+    {
+      "zh": "手腕发紧或下背发酸时缩短高平板停留时间，保持腹部收紧不塌腰",
+      "en": "Keep your abs braced without sagging in the plank and shorten the pause if your wrists or lower back feel strained."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "abs",
+      "shoulders"
+    ],
+    "synergistMuscles": [
+      "hamstrings",
+      "chest",
+      "triceps"
+    ],
+    "equipment": [],
+    "position": "standing",
+    "difficulty": 2
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 8,
+    "restSeconds": 45
+  },
+  "doseRange": {
+    "sets": [
+      2,
+      4
+    ],
+    "reps": [
+      5,
+      12
+    ],
+    "restSeconds": [
+      30,
+      60
+    ]
+  },
+  "coverFrame": 84,
+  "phases": {
+    "start": {
+      "zh": "前屈手走",
+      "en": "Fold and walk out"
+    },
+    "peak": {
+      "zh": "平板停稳",
+      "en": "Hold high plank"
+    },
+    "end": {
+      "zh": "走回站直",
+      "en": "Walk back and stand"
+    }
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 3.5
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 3.5
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "antigravity/fitness-r14-anti 第二十九批 1/1：按 STYLE r3 + §8 + §9 与 12-05 标准编写毛毛虫手走",
+        "徒手双侧全身动作（equipment: []），站立前屈平掌撑地、双脚定地、双手 6 步交替前走到肩下高平板停 1 s 再走回起身，3 组 × 8 次、休 45 s，仅写 tags.difficulty: 2，coverFrame 84",
+        "节奏定为 rep_hold：单次 8.0 s（前屈手走 3.5 s / 高平板停稳 1.0 s / 走回站直 3.5 s），口播自然、全文件零禁词"
+      ],
+      "flags": [
+        "已与库内平板及下犬类动作明确区分：h-plank-to-down-dog（全程四点撑地往返，不起身、不手走）、h-step-back-squat-thrust（双手撑地不动、双脚逐一后撤收回）、h-lateral-plank-walk（平板位左右横向手脚挪动）、h-dd-shoulder（下犬式压肩）；本动作 h-inchworm-walkout 为站立前屈手撑地、双脚原地不动由双手交替向前走到肩下高平板再走回起身站直的全身闭环，allowContact 仅登记 ['footL|floor', 'footR|floor', 'handL|floor', 'handR|floor']。"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 8.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "走到平板收紧腹部，别塌腰",
+        "en": "Brace your abs in plank, no sag",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "手走时腿尽量拉长，别蹲爬",
+        "en": "Keep legs long as hands walk out",
+        "from": [
+          "cue2",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

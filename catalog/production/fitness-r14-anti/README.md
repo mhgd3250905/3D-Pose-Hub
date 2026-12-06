@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（26 项通过，1 项 3 轮未过已跳过）
+## 动作清单（30 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -32,6 +32,10 @@
 | 24 | `h-prone-straight-leg-abduction` | 俯卧直腿外展（Prone Straight-Leg Abduction） | 8.0 s（240 帧，2 下）/ `coverFrame: 57` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-prone-straight-leg-abduction.js) · [recipe](recipes/h-prone-straight-leg-abduction.json) · [text](../v3-text/h-prone-straight-leg-abduction.json) · [ai-tags](../../ai-tags/actions/h-prone-straight-leg-abduction.json) · [sheet](previews/h-prone-straight-leg-abduction-sheet.png) |
 | 25 | `h-chair-seated-thoracic-extension-reach` | 坐椅持物胸椎后仰（Seated Chair Thoracic Extension Reach） | 6.0 s（180 帧，1 下 3-1-2）/ `coverFrame: 105` | **通过**（首轮一次定版，`bilateral`） | [spec](../../../drill-anim/specs/h-chair-seated-thoracic-extension-reach.js) · [recipe](recipes/h-chair-seated-thoracic-extension-reach.json) · [text](../v3-text/h-chair-seated-thoracic-extension-reach.json) · [ai-tags](../../ai-tags/actions/h-chair-seated-thoracic-extension-reach.json) · [sheet](previews/h-chair-seated-thoracic-extension-reach-sheet.png) |
 | 26 | `h-towel-isometric-row` | 坐姿毛巾套脚静力划船（Seated Foot-Anchored Towel Row Hold） | 6.0 s（180 帧，静力闭环）/ `coverFrame: 90` | **通过**（3 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-towel-isometric-row.js) · [recipe](recipes/h-towel-isometric-row.json) · [text](../v3-text/h-towel-isometric-row.json) · [ai-tags](../../ai-tags/actions/h-towel-isometric-row.json) · [sheet](previews/h-towel-isometric-row-sheet.png) |
+| 27 | `h-sumo-squat-overhead-reach` | 宽距深蹲起身举臂（Sumo Squat to Overhead Reach） | 8.0 s（240 帧，2 下）/ `coverFrame: 87` | **通过**（首轮一次定版，`bilateral`） | [spec](../../../drill-anim/specs/h-sumo-squat-overhead-reach.js) · [recipe](recipes/h-sumo-squat-overhead-reach.json) · [text](../v3-text/h-sumo-squat-overhead-reach.json) · [ai-tags](../../ai-tags/actions/h-sumo-squat-overhead-reach.json) · [sheet](previews/h-sumo-squat-overhead-reach-sheet.png) |
+| 28 | `h-curtsy-lunge` | 交叉后撤弓步（Curtsy Lunge） | 8.0 s（240 帧，左右各 1 下）/ `coverFrame: 63` | **通过**（2 轮定版，`alternating`） | [spec](../../../drill-anim/specs/h-curtsy-lunge.js) · [recipe](recipes/h-curtsy-lunge.json) · [text](../v3-text/h-curtsy-lunge.json) · [ai-tags](../../ai-tags/actions/h-curtsy-lunge.json) · [sheet](previews/h-curtsy-lunge-sheet.png) |
+| 29 | `h-inchworm-walkout` | 毛毛虫手走（Inchworm Walkout） | 8.0 s（240 帧，1 趟往返）/ `coverFrame: 84` | **通过**（3 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-inchworm-walkout.js) · [recipe](recipes/h-inchworm-walkout.json) · [text](../v3-text/h-inchworm-walkout.json) · [ai-tags](../../ai-tags/actions/h-inchworm-walkout.json) · [sheet](previews/h-inchworm-walkout-sheet.png) |
+| 30 | `h-side-lying-triceps-press` | 侧卧单臂三头撑起（Side-Lying Single-Arm Triceps Press） | 8.0 s（240 帧，2 下）/ `coverFrame: 63` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-side-lying-triceps-press.js) · [recipe](recipes/h-side-lying-triceps-press.json) · [text](../v3-text/h-side-lying-triceps-press.json) · [ai-tags](../../ai-tags/actions/h-side-lying-triceps-press.json) · [sheet](previews/h-side-lying-triceps-press-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -772,3 +776,126 @@
 | `primaryCue` | 4.44 s / -16.1 | 3.85 s / -16.2 | — | pass / pass |
 | `r.1`（`afterRep: 1`） | 2.51 s / -16.1 | 2.09 s / -16.1 | <= 7.0 s | pass / pass |
 | `r.3`（`afterRep: 3`） | 2.60 s / -16.2 | 1.88 s / -16.1 | <= 7.0 s | pass / pass |
+
+---
+
+## `h-sumo-squat-overhead-reach`（宽距深蹲起身举臂 · 第二十七批 1/1，首轮一次定版，`bilateral`）
+
+- **查重记录与 `h-sumo-squat` 区分**：开工前已中英多关键词复查 `origin/main`、全部 10 个远端 `r14` 分支（含 `hark/fitness-r14-wallabd`）及本地全库，确认 0 撞车；已于本节及 [h-sumo-squat-overhead-reach.json](../v3-text/h-sumo-squat-overhead-reach.json) `review.r3.flags` 明确区分：
+  - `h-sumo-squat`（徒手宽距深蹲）：纯下肢宽距深蹲，不举臂；
+  - `h-db-sumo-squat`（双手持铃相扑深蹲）：双手垂握哑铃下蹲起身，不举臂；
+  - `h-sumo-pry`（相扑深蹲肘推膝停留）：底位静态停留用肘推膝开胯；
+  - 本动作 `h-sumo-squat-overhead-reach`：徒手宽站距（双脚 `±0.34 m`、外八 `25°`）深蹲下蹲至 `90°`，起身时双直臂（`elbow 173.9–176.4°`）经体侧冠状面划大弧举过头顶，再随下次下蹲经体侧放下形成完整闭环。
+- **V5 数值结果（`stride 3` 80 帧全周期复验，完整明细见 [h-sumo-squat-overhead-reach.metrics.json](previews/h-sumo-squat-overhead-reach.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.00 mm`、`loopMm = 0.228 mm`（`f0` vs `f237`，`f0 == f240`）
+  - **宽距深蹲与体侧举臂全周期达标**：双膝由站直 `174.6°` 顺脚尖下蹲至 **`90.0°`**（`L=R`，零膝内扣）；双臂全程伸直 **`173.9–176.4°`**（`L=R ≥ 172°` PASS）沿体侧由大腿外侧 `24°` 经水平侧展平滑划弧举至过头 `172°`，`armMinRadius = 0.843`、`max|elbowTwist| = 11.0°`（零肩肘扭挤）
+  - **钉地与净空**：双脚 80 帧钉地漂移全 **`0.0 mm`**（`hubPins` 全 `0.0 mm`），平踩地面 `floorMinMm.footL/R = 0.0 / 0.0 mm`；`selfClipWorst = +137.4 mm`（`forearmL|thighL`，零穿模）；`allowContact` 仅登记 `['footL|floor', 'footR|floor']`。
+- **预览验证**：
+  - 4×4 拼图：[h-sumo-squat-overhead-reach-sheet.png](previews/h-sumo-squat-overhead-reach-sheet.png)（`cam / side / front / top` × `f000 / f057 / f087 / f237`，Round 1 视觉复核 **ONE-SHOT 10/10 CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-sumo-squat-overhead-reach-preview.mp4`，按 `.gitignore` 不入 Git）：80 帧 @ 10 fps = 8.0 s（320×320，90 KB，2 下闭环），首尾帧平均像素差 **`0.0000`**。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-sumo-squat-overhead-reach.json](../v3-text/h-sumo-squat-overhead-reach.json)）：STYLE r3 + §8 + §9，`bilateral`，徒手（`equipment: []`），`rep_hold` `3 组 × 12 次，休 45 s`（`doseRange: 2–4 × 8–15 次 / 30–60 s`，`repSeconds: 4.0 s`：`go 1.5 / hold 0.5 / back 2.0`），仅写 `tags.difficulty: 1`，`coverFrame: 87`、`review.r3.flags`；全文件零禁词，`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-sumo-squat-overhead-reach.json](../../ai-tags/actions/h-sumo-squat-overhead-reach.json)）：`scenes: ["home", "office", "gym", "hotel", "outdoor"]`、`requiredEquipment: []`、`bodyRegion: ["full"]`、`laterality: "bilateral"`、`difficulty: 1`；`tools/ai-tags/validate.py --strict` 返回 `526/526 OK`（0 警告），`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-sumo-squat-overhead-reach/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.86 s / -16.0 | 1.70 s / -16.0 | — | pass / pass |
+| `primaryCue` | 4.18 s / -16.2 | 3.53 s / -16.2 | — | pass / pass |
+| `r.4`（`afterRep: 4`） | 2.51 s / -16.2 | 2.04 s / -16.2 | <= 3.0 s | pass / pass |
+| `r.8`（`afterRep: 8`） | 2.76 s / -16.2 | 2.04 s / -16.0 | <= 3.0 s | pass / pass |
+
+---
+
+## `h-curtsy-lunge`（交叉后撤弓步 · 第二十八批 1/1 换题，Round 2 定版，`alternating`）
+
+- **查重换题与近似弓步区分**：原题 `h-wall-bent-knee-calf-raise` / `h-wall-tibialis-raise` 查重均命中 `r2-v44` 已有动作（`h-bent-knee-calf-raise`、`h-wall-supported-bent-knee-single-leg-calf-raise`、`h-tib-raise`），已停报换题；本条 `h-curtsy-lunge` 已按 ID 与动作内容全面复查 `origin/main`、全部 10 个远端 `r14` 分支及本地全库，确认 0 撞车。已于本节及 [h-curtsy-lunge.json](../v3-text/h-curtsy-lunge.json) `review.r3.flags` 明确区分：
+  - `h-reverse-lunge`（后撤步弓步蹲）：纯矢状面直线正后方撤步下蹲；
+  - `h-lateral-step-lunge`（侧跨步弓步蹲）：横向大步侧跨、屈单膝而另一腿伸直，侧重内侧；
+  - 本动作 `h-curtsy-lunge`（交叉后撤弓步）：一只脚斜向后交叉到另一只脚后外侧（跨过支撑脚 `+17 cm`）前脚掌着地下蹲，前膝对准前脚脚尖不内扣、胸口朝正前，相比普通后撤弓步更练臀部外侧，起身回正后换另一侧交替各一下闭环。
+- **2 轮迭代记录**：
+  - Round 1：底位交叉后撤弓步（`f063`/`f183`）视觉 10/10，无大腿/小腿穿模（`selfClipWorst = +73.1 mm`），仅起始站立 `f000`/`f237` 膝略微屈（`PEL_Y0 = 0.905`）及撤步中途 2 帧（`f21/f141`）触发腿长限制提示。
+  - Round 2 定版：上抬站立位 `PEL_Y0 = 0.953` 并等量补足 `DROP_STEP = 0.093`（完整保留 `0.605 m` 底位 10/10 姿态）、平滑撤步轨迹并加宽 `camera.pad = 0.17`，达成 `solverWarnFrames = 0`、站立位直膝 `167.9°`，四视角 16 格终审 **CLEAN PASS**。
+- **V5 数值结果（`stride 3` 80 帧全周期复验，完整明细见 [h-curtsy-lunge.metrics.json](previews/h-curtsy-lunge.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.00 mm`、预览 MP4（80 帧）`firstLastDiff = 0.0000`
+  - **关键姿态与交替对称性**：左右完全对称，站立直膝 `167.9°` → 交叉后撤弓步底位 `78.7°`（后脚斜撤跨过支撑脚 `+17 cm` 至 `x = ±0.275 m`、前膝对准脚尖无内扣、后小腿清晰悬离地面 `shin minY = 120.6/120.7 mm`）；双臂胸前平衡位 `elbow = 79.6°`
+  - **钉地与净空**：第一下左脚（41 帧）与第二下右脚（40 帧）支撑期钉地漂移全部 **`0.0 mm`**（`hubPins` 全 `0.0 mm`）；贴地 `floorMinMm.footL/R = 0.0 / 0.0 mm`；交叉全周期 `selfClipWorst = +57.2 mm`（`shinR|thighL`，零穿模）；`allowContact` 仅登记 `['footL|floor', 'footR|floor']`。
+- **预览验证**：
+  - 4×4 拼图：[h-curtsy-lunge-sheet.png](previews/h-curtsy-lunge-sheet.png)（`cam / side / front / top` × `f000 / f063 / f183 / f237`，Round 2 视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-curtsy-lunge-preview.mp4`，按 `.gitignore` 不入 Git）：80 帧 @ 10 fps = 8.0 s（320×320，72 KB，左右各 1 下闭环），首尾帧平均像素差 **`0.0000`**。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-curtsy-lunge.json](../v3-text/h-curtsy-lunge.json)）：STYLE r3 + §8 + §9，`unilateral: true` / `startingSide: right` / `perSide: alternate` / `repUnit: left+right`，徒手（`equipment: []`），`rep_alternate` 每侧 `3 组 × 8 次，休 60 s`（`doseRange: 2–4 × 6–12 次 / 45–90 s`，`repSeconds: 7.0 s`），仅写 `tags.difficulty: 2`，`coverFrame: 63`、`review.r3.flags`；全文件零禁词，`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-curtsy-lunge.json](../../ai-tags/actions/h-curtsy-lunge.json)）：`scenes: ["home", "office", "gym", "outdoor", "hotel"]`、`requiredEquipment: []`、`laterality: "alternating"`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `527/527 OK`（0 警告），`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-curtsy-lunge/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.30 s / -16.2 | 1.02 s / -16.2 | — | pass / pass |
+| `primaryCue` | 4.06 s / -16.2 | 3.90 s / -16.1 | — | pass / pass |
+| `r.3`（`afterRep: 3`） | 2.30 s / -16.1 | 2.07 s / -16.2 | <= 6.0 s | pass / pass |
+| `r.5`（`afterRep: 5`） | 2.53 s / -16.4 | 2.11 s / -16.2 | <= 6.0 s | pass / pass |
+
+---
+
+## `h-inchworm-walkout`（毛毛虫手走 · 第二十九批 1/1，Round 3 定版，`bilateral`）
+
+- **查重记录与平板/下犬类动作区分**：开工前已按 ID 与动作内容全面复查 `origin/main`、全部 10 个远端 `r14` 分支及本地全库，确认 0 撞车；已于本节及 [h-inchworm-walkout.json](../v3-text/h-inchworm-walkout.json) `review.r3.flags` 明确区分：
+  - `h-plank-to-down-dog`（平板到下犬往返）：全程保持四点撑地往返推髋，不起身、不手走；
+  - `h-step-back-squat-thrust`（逐脚后撤立卧撑）：双手撑地不动，由双脚逐一后撤至平板再收回站起；
+  - `h-lateral-plank-walk`（平板横向走）：始终在高平板位左右横移，不从站姿前屈手走；
+  - `h-dd-shoulder`（下犬式压肩）：下犬位压肩热身；
+  - 本动作 `h-inchworm-walkout`（毛毛虫手走）：站立前屈平掌撑地，**双脚定在原地不动**（由平踩顺滑滚至前脚掌），**双手 6 步交替向前手走**至肩下直臂高平板并停稳 0.9 s，再原路 6 步手走回脚前站直形成闭环。
+- **3 轮迭代记录**：
+  - Round 1：零告警初版，因 `poleLow` 随髋坐标系翻转致前屈膝反向微折、走步中段膝屈偏深（`66°`）且高平板伸展偏短。
+  - Round 2：改用世界坐标前向膝 `pole` 与闭式直腿圆弧 + 解析肩高俯仰（`Z_PLANK = 1.35 m`、`leftToe` 锁于 `0.180 m`），`f000 / f084 / f120` 视觉 10/10，仅 `f054` 前屈折叠略紧（`shinL|torso = -31 mm`）。
+  - Round 3 定版：略微打开 `f054` 前屈并前移落手至 `Z_FOLD = 0.39 m`（脚前清晰约 21 cm），`selfClipWorst` 由 `-31 mm` 跃升至 **`+33.5 mm`**，四视角 16 格终审 **CLEAN PASS**。
+- **V5 数值结果（`stride 3` 80 帧全周期复验，完整明细见 [h-inchworm-walkout.metrics.json](previews/h-inchworm-walkout.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.00 mm`、预览 MP4（80 帧）`firstLastDiff = 0.0000`
+  - **关键姿态与手走轨迹**：站立直膝 `169.2°` → 前屈手撑（`Z_FOLD = 0.39 m`，胸膝清晰分离）→ 6 步清晰交替倒 V 手走 → 高平板（`Z_PLANK = 1.35 m`，直臂 `170.4°` 稳撑肩下、身体斜直线、前脚掌撑地）→ 原路 6 步走回站直；全周期 `knee = 126.9–169.2°`、`elbow = 106.3–170.8°`
+  - **钉地与净空**：站立/前屈期双脚（35 帧）与高平板停留期双手（9 帧）4 处钉点漂移全部 **`0.0 mm`**（`hubPins` 全 `0.0 mm`）；`floorWorst = footR -0.1 mm`（`handL/R = +2.4/+3.2 mm`、`shinL/R = +122.5/+122.1 mm`）；`selfClipWorst = +33.5 mm`（`forearmR|thighR`，零穿模）；`allowContact` 仅登记 `['footL|floor', 'footR|floor', 'handL|floor', 'handR|floor']`。
+- **预览验证**：
+  - 4×4 拼图：[h-inchworm-walkout-sheet.png](previews/h-inchworm-walkout-sheet.png)（`cam / side / front / top` × `f000 / f054 / f084 / f120`，Round 3 视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-inchworm-walkout-preview.mp4`，按 `.gitignore` 不入 Git）：80 帧 @ 10 fps = 8.0 s（320×320，88 KB，1 趟闭环），首尾帧平均像素差 **`0.0000`**。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-inchworm-walkout.json](../v3-text/h-inchworm-walkout.json)）：STYLE r3 + §8 + §9，`bilateral`，徒手（`equipment: []`），`rep_hold` `3 组 × 8 次，休 45 s`（`doseRange: 2–4 × 5–12 次 / 30–60 s`，`repSeconds: 8.0 s`：`go 3.5 / hold 1.0 / back 3.5`），仅写 `tags.difficulty: 2`，`coverFrame: 84`、`review.r3.flags`；全文件零禁词，`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-inchworm-walkout.json](../../ai-tags/actions/h-inchworm-walkout.json)）：`scenes: ["home", "gym", "hotel", "outdoor"]`、`requiredEquipment: []`、`bodyRegion: ["full"]`、`laterality: "bilateral"`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `528/528 OK`（0 警告），`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-inchworm-walkout/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.18 s / -16.2 | 1.04 s / -16.1 | — | pass / pass |
+| `primaryCue` | 4.44 s / -16.0 | 3.92 s / -16.2 | — | pass / pass |
+| `r.2`（`afterRep: 2`） | 2.44 s / -16.2 | 1.97 s / -16.1 | <= 7.0 s | pass / pass |
+| `r.5`（`afterRep: 5`） | 2.74 s / -16.0 | 1.86 s / -16.1 | <= 7.0 s | pass / pass |
+
+---
+
+## `h-side-lying-triceps-press`（侧卧单臂三头撑起 · 第三十批 1/1，Round 3 定版，`unilateral`）
+
+- **查重记录与相近三头/侧卧动作区分**：开工前已按 ID 与动作内容全面复查 `origin/main`、全部远端 `r14` 分支、全库索引及 Codex 在做的 `h-prone-cross-ankle-isometric-leg-curl`，确认 0 撞车；已于本节及 [h-side-lying-triceps-press.json](../v3-text/h-side-lying-triceps-press.json) `review.r3.flags` 明确区分：
+  - `h-wall-triceps-extension`（扶墙徒手臂屈伸）：站姿面墙双臂屈伸；
+  - `h-chair-dip`（椅子反撑）：双臂后撑椅面屈伸；
+  - `triceps-A`（窄距俯卧撑）：俯卧双臂同步推地；
+  - 本动作 `h-side-lying-triceps-press`（侧卧单臂三头撑起）：左侧卧垫上、双膝微弯 132° 叠放稳住身体、下臂低抱腰肋，仅靠上方右手掌平按胸前伸肘（`89.0° -> 168.8°`）将上身推起至约 `40.5°` 侧倾，纯徒手单侧孤立练肱三头肌。
+- **3 轮迭代记录**：
+  - Round 1：零告警初版，因右肘 pole 偏身后致 `forearmR|torso = -86.7 mm`、上下双臂在胸前区交叉且上身撑起偏保守（约 20°）。
+  - Round 2：将右掌移至胸前偏头侧（`[0.30, 0.029, 0.25]`）、右肘 pole 指向前上方，左下臂移低环抱右腰肋并加大撑起侧倾至 `40.5°`（左肩离垫 +15 cm），`forearmR|torso` 与双臂交叉彻底消除、`floorWorst = +0.7 mm`，仅剩 `forearmL|torso = -38.9 mm` 微蹭前肋与垫面脚端微露。
+  - Round 3 定版：外调左臂前向净空并将 `PL_CHEST` 偏身体右侧防塌地、叠放踝距微增至 `97 mm`、瑜伽垫居中至 `x = -0.08 m`，实现全身体部位零穿地（`floorWorst = handR +0.7 mm`、`upperArmL/forearmL = +30.4/+28.1 mm`）、非接触对全正净空（仅 `forearmL|torso = -1.8 mm` 轻贴环抱），四视角 16 格终审 **CLEAN PASS**。
+- **V5 数值结果（`stride 3` 80 帧全周期复验，完整明细见 [h-side-lying-triceps-press.metrics.json](previews/h-side-lying-triceps-press.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.00 mm`、预览 MP4（80 帧）`firstLastDiff = 0.0000`
+  - **关键姿态与角度**：右推地肘 `89.0–168.8°`、左抱腰肘 `157.7°`、叠放双膝 `129.2–135.9°`
+  - **钉地与净空**：右掌与双踝 3 处全周期（80 帧）钉点漂移全 **`0.0 mm`**（`hubPins` 全 `0.0 mm`）；`floorWorst = handR +0.7 mm`（`footL +5.5 mm`、`thighL +10.2 mm`、`upperArmL +30.4 mm`、`forearmL +28.1 mm`）；`selfClipWorst = -1.8 mm`（`forearmL|torso` 合法抱肋轻贴，其余全部正净空）。
+- **预览验证**：
+  - 4×4 拼图：[h-side-lying-triceps-press-sheet.png](previews/h-side-lying-triceps-press-sheet.png)（`cam / side / front / top` × `f000 / f033 / f063 / f093`，Round 3 视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-side-lying-triceps-press-preview.mp4`，按 `.gitignore` 不入 Git）：80 帧 @ 10 fps = 8.0 s（360×360，56 KB，2 次闭环），首尾帧平均像素差 **`0.0000`**。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-side-lying-triceps-press.json](../v3-text/h-side-lying-triceps-press.json)）：STYLE r3 + §8 + §9，`unilateral`（`startingSide: right`），`mat`，`rep_hold` `3 组 × 10 次，休 30 s`（`doseRange: 2–4 × 6–15 次 / 20–45 s`，`repSeconds: 4.0 s`：`go 1.4 / hold 0.6 / back 2.0`），仅写 `tags.difficulty: 2`，`coverFrame: 63`、`review.r3.flags`；全文件零禁词，`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-side-lying-triceps-press.json](../../ai-tags/actions/h-side-lying-triceps-press.json)）：`scenes: ["home", "gym", "hotel"]`、`requiredEquipment: ["mat"]`、`bodyRegion: ["upper"]`、`primaryMuscles: ["triceps"]`、`laterality: "unilateral"`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `529/529 OK`（0 警告），`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-side-lying-triceps-press/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.88 s / -16.0 | 2.18 s / -16.2 | — | pass / pass |
+| `primaryCue` | 4.30 s / -16.2 | 3.04 s / -16.1 | — | pass / pass |
+| `r.1`（`afterRep: 3`） | 2.67 s / -16.2 | 2.18 s / -16.2 | <= 3.0 s | pass / pass |
+| `r.2`（`afterRep: 6`） | 2.76 s / -16.0 | 2.21 s / -16.2 | <= 3.0 s | pass / pass |
