@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（23 项通过，1 项 3 轮未过已跳过）
+## 动作清单（24 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -29,6 +29,7 @@
 | 21 | `h-db-rotational-row` | 哑铃分腿单臂转体划船（Split-Stance Single-Arm Rotational Dumbbell Row） | 8.0 s（240 帧，2 下）/ `coverFrame: 54` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-db-rotational-row.js) · [recipe](recipes/h-db-rotational-row.json) · [text](../v3-text/h-db-rotational-row.json) · [ai-tags](../../ai-tags/actions/h-db-rotational-row.json) · [sheet](previews/h-db-rotational-row-sheet.png) |
 | 22 | `h-b-stance-bridge` | 错步臀桥（B-Stance Glute Bridge） | 8.0 s（240 帧，2 下）/ `coverFrame: 60` | **通过**（首轮一次定版，`unilateral`） | [spec](../../../drill-anim/specs/h-b-stance-bridge.js) · [recipe](recipes/h-b-stance-bridge.json) · [text](../v3-text/h-b-stance-bridge.json) · [ai-tags](../../ai-tags/actions/h-b-stance-bridge.json) · [sheet](previews/h-b-stance-bridge-sheet.png) |
 | 23 | `h-wall-backhand-wrist-stretch` | 手背撑墙腕伸拉伸（Wall Backhand Wrist Stretch） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-wall-backhand-wrist-stretch.js) · [recipe](recipes/h-wall-backhand-wrist-stretch.json) · [text](../v3-text/h-wall-backhand-wrist-stretch.json) · [ai-tags](../../ai-tags/actions/h-wall-backhand-wrist-stretch.json) · [sheet](previews/h-wall-backhand-wrist-stretch-sheet.png) |
+| 24 | `h-prone-straight-leg-abduction` | 俯卧直腿外展（Prone Straight-Leg Abduction） | 8.0 s（240 帧，2 下）/ `coverFrame: 57` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-prone-straight-leg-abduction.js) · [recipe](recipes/h-prone-straight-leg-abduction.json) · [text](../v3-text/h-prone-straight-leg-abduction.json) · [ai-tags](../../ai-tags/actions/h-prone-straight-leg-abduction.json) · [sheet](previews/h-prone-straight-leg-abduction-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -679,3 +680,34 @@
 | `primaryCue` | 3.92 s / -16.2 | 4.34 s / -16.1 | — | pass / pass |
 | `g.set.1`（`at: 4`） | 2.55 s / -16.1 | 2.09 s / -16.2 | 3.7 s | pass / pass |
 | `g.set.2`（`at: 8`） | 2.48 s / -16.1 | 2.14 s / -16.2 | 3.7 s | pass / pass |
+
+---
+
+## `h-prone-straight-leg-abduction`（俯卧直腿外展 · 第二十四批 1/1，Round 3 定版，`unilateral`，`startingSide: "right"`）
+
+- **查重记录与近似动作区分**：开工前已中英多关键词复查 `origin/main`、全部 9 个远端 `r14` 分支（`antigravity/fitness-r14-anti`、`codex/fitness-r14-{chairhf,walldb,wallslide,wallsplit}`、`hark/fitness-r14{,-l2}`、`qua/fitness-r14{,-l2}`）及本地全库，确认 0 撞车；已于本节及 [h-prone-straight-leg-abduction.json](../v3-text/h-prone-straight-leg-abduction.json) `review.r3.flags` 明确区分：
+  - `t-side-lying-straight-leg-abduction`（侧卧直腿外展）：侧卧位直腿朝正上方抬起外展；
+  - `h-prone-alternating-leg-lift`（俯卧交替直腿后抬）：俯卧位双臂平贴身侧，左右腿交替直腿朝正上方后抬，不做侧向水平外展；
+  - 本动作 `h-prone-straight-leg-abduction`：俯卧在垫上、额头轻垫在叠放的手背上（底座同 `h-prone-frog-heel-lift`），双腿伸直并拢、脚尖朝下；右工作腿保持伸直先离垫约 3 cm、再贴着垫面上方水平往外划开约 30°（全程悬空不蹭垫）、停稳 1 s、悬空收回并拢并落回垫面，左非工作腿伸直平贴垫面且骨盆全程平贴零翻动。
+- **3 轮迭代记录**：
+  - Round 1：沿用 `h-prone-frog-heel-lift` 俯卧底座初版，零求解告警且 30.1° 外划稳定悬空；视觉复核指出 2 处待修（`HEADX = -21` 致额头距手背留 `20.6 mm` 空隙、`poleLow z_rest = -0.6` 致 `f057` 膝盖略向天花板微拱）并修正拼图脚本短横线文件名。
+  - Round 2：收拢手背叠放高度与额头俯仰（`HX = 0.175, HYL = 0.030, HYR = 0.068, HEADX = -12`）、将 `poleLow z_rest` 翻回解剖朝下方向 `+0.6` 并调 `EXT = 2.2°`；四视角 16 格视觉复核 **10/10 CLEAN PASS**（额头贴实手背、右腿全程笔直、悬空清晰），仅 `LEGL = 0.8270` 超出真实腿长上限 `TH+SH = 0.82651` 触发 80 帧腿长限制提示。
+  - Round 3 定版：将 `LEGL` 回调至 `0.8258`（低于 `TH+SH` 留 `0.7 mm` 余量）并精简 `allowContact` 仅留真实接触项，达成 `solverWarnFrames = 0`、双膝 `174.9–175.3°`，四视角 16 格最终复核 **CLEAN PASS**。
+- **V5 数值结果（`stride 3` 80 帧全周期复验，完整明细见 [h-prone-straight-leg-abduction.metrics.json](previews/h-prone-straight-leg-abduction.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.00 mm`、`pelvisPosDriftMm = 0.000`、`pelvisQMaxDiff = 0.000000`（骨盆全程零位移、零翻动）
+  - **直腿与 30° 悬空扫动达标**：双膝全程伸直 **`left 175.1° / right 174.9–175.3°`**（`≥ 172°` PASS）；外展峰值 **`30.1°`**（顶峰停 `1.0 s`）；扫动与停顿全程右腿稳定悬空约 3 cm 不蹭垫（`footR = 32.9–32.9 mm`、`shinR = 32.7–34.2 mm`、`thighR = 20.2–20.6 mm`），静息着地阶段平贴垫面（`footL/R = +1.2/+1.3 mm`、`shinL/R = +4.6/+5.2 mm`）
+  - **接触与自穿模**：额头与叠放手背贴合（`head>handR = 4.9 mm`、`handR>handL = 0.8 mm`，`minContactCells = 9`）；四处固定点（`leftHand / rightHand / leftFoot / pelvis`）80 帧漂移全部 **`0.0 mm`**；垫面最深 `floorWorst = forearmL -1.1 mm`（`≤ 2 mm` PASS，`handL = +0.9 mm`、`torso = +4.0 mm`）；`selfClipWorst = +49.0 mm`（`shinR|thighL`，零穿模）；`allowContact` 仅登记真实接触 `['head|handR', 'handL|handR', 'thighL|thighR']`。
+- **预览验证**：
+  - 4×4 拼图：[h-prone-straight-leg-abduction-sheet.png](previews/h-prone-straight-leg-abduction-sheet.png)（`cam / side / rear / top` × `f000 / f018 / f057 / f237`，Round 3 视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-prone-straight-leg-abduction-preview.mp4`，按 `.gitignore` 不入 Git）：80 帧 @ 10 fps = 8.0 s（320×320，23 KB，2 下闭环），首尾帧平均像素差 **`0.0000`**。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-prone-straight-leg-abduction.json](../v3-text/h-prone-straight-leg-abduction.json)）：STYLE r3 + §8 + §9，`unilateral`（`startingSide: right`、`perSide: each-side-separately`），`rep_hold` 每侧 `3 组 × 10 次，休 30 s`（`doseRange: 2–4 × 8–15 次 / 20–45 s`，`repSeconds: 4.0 s`：`go 1.4 / hold 1.0 / back 1.6`），仅写 `tags.difficulty: 1`，器械正式 id `mat`，`coverFrame: 57`、`review.r3.flags`；口播用「同一侧/另一侧」与「胯」、全文件零禁词，`text.py --tempo --weak --dupes` 返回 `0/0/0/0/0/0`。
+  - `ai-tags`（[h-prone-straight-leg-abduction.json](../../ai-tags/actions/h-prone-straight-leg-abduction.json)）：`scenes: ["home", "gym", "hotel"]`、`requiredEquipment: ["mat"]`、`laterality: "unilateral"`、`difficulty: 1`；`tools/ai-tags/validate.py --strict` 返回 `523/523 OK`（0 警告），`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-prone-straight-leg-abduction/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.37 s / -16.2 | 1.42 s / -16.2 | — | pass / pass |
+| `primaryCue` | 4.06 s / -16.1 | 3.81 s / -16.0 | — | pass / pass |
+| `r.3`（`afterRep: 3`） | 2.51 s / -16.1 | 2.11 s / -16.1 | <= 3.0 s | pass / pass |
+| `r.6`（`afterRep: 6`） | 2.58 s / -16.0 | 1.67 s / -16.1 | <= 3.0 s | pass / pass |
