@@ -923,6 +923,38 @@ T['h-band-d2-raise'] = dict(
            '与 deltoids-A / deltoids-B / deltoids-C（直臂侧平板沉髋 / 哑铃半程土耳其起立 / 地雷杆半跪单臂推举）均非同一动作；与 h-standing-y-raise（站姿双臂 Y 字上举，徒手）区分：本条单手、对抗弹力带、从身前斜线起拉',
            '演示起始胸口转向踩带脚一侧约 30°、起始肘约 166°（接近伸直，让大臂不压进胸口），随上拉转正、肘伸到 ≥172°；起始位大臂贴胸为蒙皮挤压（只记录）'])
 
+T['h-db-pullover-crunch'] = dict(
+    name=zhen('仰卧哑铃上拉接卷腹', 'Dumbbell Pullover to Crunch'),
+    purpose=zhen('仰卧双手托一只哑铃，先直臂把哑铃从头顶上方画弧拉到胸口上方，再卷起上背把哑铃往膝盖方向送，一下里练背阔肌和腹部', 'Lying on your back with one dumbbell, pull it with straight arms in an arc from overhead to above your chest, then curl your upper back and reach it toward your knees. One rep works your lats and your abs.'),
+    cues=[c(1, '手臂伸直画弧拉到胸口上方，再卷起上背', 'Straight arms arc to above your chest, then curl up', True),
+          c(2, '仰卧屈膝，双脚踩地；双手托住同一只哑铃的一端，手臂伸直举过头顶，哑铃停在头顶后上方，不碰地面。', 'Lie on your back, knees bent and feet flat. Cup one end of a single dumbbell in both hands, arms straight past your head, and hold it above the floor behind your head.'),
+          c(3, '手臂保持伸直，把哑铃画弧拉到胸口正上方；接着卷起上背，肩胛离垫，把哑铃往膝盖方向送，停 1 秒；再卷回，哑铃按原路放回头顶上方。', 'Keep your arms straight and pull the dumbbell in an arc to straight above your chest. Then curl your upper back until your shoulder blades leave the mat and reach the dumbbell toward your knees. Pause 1 second, roll back down, and take the dumbbell back overhead the same way.')],
+    errors=[zhen('卷起时用脖子把头往前拽，下巴压到胸口', 'Yanking your head forward with your neck and pressing your chin into your chest as you curl.'),
+            zhen('哑铃放回头顶时腰拱起来离开垫子，手肘也跟着弯', 'Arching your lower back off the mat and bending your elbows as the dumbbell goes back overhead.')],
+    cautions=[zhen('先用轻哑铃，双手托牢，哑铃始终在脸的上方走，不从脸前掉下', 'Start with a light dumbbell, hold it securely, and keep it travelling above your face, never dropping toward it.'),
+              zhen('肩膀过头发紧就少放一点，哑铃停在头顶上方高一些的位置', 'If your shoulders feel tight overhead, go back less and stop the dumbbell higher above your head.')],
+    tags={'category': 'strength', 'activeMuscles': ['abs', 'lats'], 'synergistMuscles': ['chest', 'triceps', 'serratus'], 'equipment': ['dumbbell', 'mat'], 'position': 'supine', 'difficulty': 2},
+    unilateral=False,
+    dose={'mode': 'reps', 'sets': 3, 'reps': 10, 'restSeconds': 45},
+    phases={'start': zhen('头顶上方', 'Overhead'), 'peak': zhen('卷起送向膝盖', 'Curl toward your knees'), 'end': zhen('放回头顶上方', 'Back overhead')},
+    training={'kind': 'rep_updown', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 2.0}, {'id': 'hold', 'seconds': 1.0}, {'id': 'back', 'seconds': 2.0}, {'id': 'rest', 'seconds': 0.5}],
+              'source': 'real-tempo r3'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 5.5, 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 2, 'role': 'form', 'zh': '手臂一直伸直', 'en': 'Keep your arms straight', 'from': ['cue1', 'cue3']},
+                         {'afterRep': 5, 'role': 'halfway', 'zh': '头跟着上背起，下巴别压胸', 'en': 'Head follows your upper back, chin off your chest', 'from': ['commonErrors[0]']},
+                         {'afterRep': 9, 'key': 'p.last_rep'}],
+           'afterSet': {'moreSets': ['p.rest', 'sec.45'], 'allDone': ['p.nice']}},
+    changes=['fitness-r14 第十四批（qua 第二路 qua/fitness-r14-l2，2026-12-06）新动作，mhgd 15:50 派单（开工前中英多关键词查重三个分支无冲突）：仰卧屈膝、双脚踩地，双手托住同一只哑铃的一端，直臂从头顶上方画弧拉到胸口正上方，接着卷起上背把哑铃往膝盖方向送，停 1 秒，再卷回、哑铃按原路放回头顶上方',
+             '双侧同时，3 组 × 10 次，休 45 秒；doseRange 次数 [5, 15]；难度 2；器械 dumbbell、mat（vocabulary 正式 id）。节奏：复合一下 5.5 s（画弧上拉 + 卷起 2.0 / 停 1.0 / 卷回 + 放回 2.0 / 0.5），一下里有直臂上拉和卷腹两段动作并含 1 秒停顿，超过 3–4 s 常规，按复合 4.5–6 s 写，单次 ≤8 s',
+             '演示 2 次 × 5.5 s；全程肘 ≥172°；胸段卷起 2°→30°，头随躯干动、不另外低头；手型沿用 h-db-floor-pullover 的托铃手（同一套手指 / 掌心朝向与半握手指），双手腕间距放宽到约 17 cm（两前臂才不碰头），哑铃（长 0.22 m）沿手臂方向、上端铃片夹托在两掌之间、另一端在两前臂之间'],
+    flags=['与 h-db-floor-pullover（仰卧屈膝哑铃上拉：微屈肘、只做上拉，不卷腹；本分支库内）区分：本条全程直臂，上拉到胸口上方后接着卷起上背',
+           '与 h-crunch（卷腹：徒手，手沿大腿往膝盖伸）区分：本条双手托一只哑铃，卷腹前先直臂从头顶上方画弧上拉',
+           '与 h-supine-toe-reach-crunch（仰卧直腿触脚尖卷腹：双腿竖直、手够脚尖；本分支库内）区分：本条屈膝踩地、托哑铃，先上拉再卷起把哑铃送向膝盖',
+           '头顶位深度受直臂限制：双手并在一只哑铃上、手臂伸直（≥172°）时，手臂再往下前臂就会从头顶擦过（探测：172° 起前臂碰头），演示停在 164°：哑铃在头顶后上方、最低处离地约 21 cm、离头约 3 mm（不碰头），没有放到贴近地面；若要更深需允许微屈肘（如 h-db-floor-pullover 的 156°）',
+           '卷起时下背皮肤会随脊柱压进垫子约 2 cm，演示里骨盆随卷起抬高约 2 cm 抵消（臀部看起来稍离垫）；allowContact 为空（背、双脚与垫子的接触不是身体部位互碰，不登记）'])
+
 T['h-revolved-half-moon'] = dict(
     name=zhen('扭转半月式（扶砖）', 'Revolved Half Moon (Block)'),
     purpose=zhen('单腿站稳，上身前折、后腿抬到胯高，另一侧手扶砖，胸口转向支撑腿，练单腿站的平衡和臀腿力量，同时活动上背的转动', 'Balance on one leg with your chest folded forward and the back leg at hip height, the other hand on a block, and turn your chest toward the standing leg. It trains one-leg balance, glute and leg strength, and upper-back rotation.'),

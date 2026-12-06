@@ -1,0 +1,85 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-pullover-crunch",
+  "nameZh": "仰卧哑铃上拉接卷腹",
+  "nameEn": "Dumbbell Pullover to Crunch",
+  "spec": "drill-anim/specs/h-db-pullover-crunch.js",
+  "specSha256Lf": "a97d002b9d3f87e2a21d791d12c4aea916859bbbcf79c4cd1ca13a5b879a3b8f",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "tools/fitness-r14-qua/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.15,
+      0.35,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 2.7
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14 第十四批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 15:50 派单）：哑铃后撤弓步接单臂推举（第一路）、仰卧哑铃上拉接卷腹（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机：仰卧哑铃上拉接卷腹（哑铃 + 瑜伽垫，双侧复合；r14 第十四批）",
+    "plans": "仰卧屈膝、双脚踩地，双手托住同一只哑铃的一端（手型与哑铃挂点同 h-db-floor-pullover），手臂伸直举过头顶、哑铃停在地面上方；手臂保持伸直，把哑铃画弧拉到胸口正上方，接着卷起上背（肩胛离垫、下背贴垫），把哑铃往膝盖方向送，停 1 s，再卷回，把哑铃按原路放回头顶上方；头只随躯干动、不收下巴；一次 5.5 s（头顶上方静 0.25、画弧上拉 1.2、卷起 0.8、停 1.0、卷回 0.8、放回 1.2、静 0.25），2 次 11 s，首尾帧相同；闭式：手臂在胸坐标系里从肩到手腕伸直（肘 176°），双手腕并到 x ±0.036 托住哑铃，胸段绕 Z 卷起 2°→30°",
+    "selectedSpec": "drill-anim/specs/h-db-pullover-crunch.js",
+    "relatedPublishedAction": "h-db-floor-pullover"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

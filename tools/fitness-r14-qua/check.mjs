@@ -372,7 +372,9 @@ const matTop=floorMats.length?Math.max(...floorMats.map(p=>(p.at?.[1]??0))):0;
   res.floorY=matTop;res.propCapsules=caps.length;
   const penPairs=(plan.pen||'').split(',').filter(Boolean);
   const dbOf=g=>g&&(source.props??[]).some(p=>p.type==='dumbbell'&&p.attach===g.side+'Hand')?[(g.cx??-0.085)*(g.side==='left'?-1:1),g.cy??-0.0265,g.side+'Hand']:null;
-  const dbOpt=source.v5?.grip&&(source.props??[]).some(p=>p.type==='dumbbell')?(dbOf(source.v5.grip)??[source.v5.grip.cx??-0.085,source.v5.grip.cy??-0.0265,null]):null,db2Opt=dbOf(source.v5?.grip2);
+  // fitness-r14 qua batch 14 (2026-12-06): actions.json "dbProbe" = 'rightHand' measures an attached spec dumbbell held WITHOUT v5.grip (open cupped hands,
+  // h-db-floor-pullover style): same __fbDumbbell numbers (floorMm, clearBy, plateHand / other hand); centreMm is meaningless there (no grip channel).
+  const dbOpt=source.v5?.grip&&(source.props??[]).some(p=>p.type==='dumbbell')?(dbOf(source.v5.grip)??[source.v5.grip.cx??-0.085,source.v5.grip.cy??-0.0265,null]):(plan.dbProbe?[0,0,plan.dbProbe]:null),db2Opt=dbOf(source.v5?.grip2);
   const want=new Set(renderFrames);let warm=null;
   const only=opt('--frames');const frames=[];if(only)frames.push(...only.split(',').map(Number));else for(let f=0;f<N;f+=stride)frames.push(f);for(const f of renderFrames)if(!frames.includes(f))frames.push(f);frames.sort((a,b)=>a-b);
   if(pngDir)fs.mkdirSync(pngDir,{recursive:true});

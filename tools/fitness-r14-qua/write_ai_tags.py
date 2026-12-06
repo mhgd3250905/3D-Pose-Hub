@@ -486,6 +486,23 @@ T['h-band-d2-raise'] = dict(
     confidence='high',
     diffReason='站姿、轻弹力带、单臂沿一条斜线上举，动作学一遍就会，定 1')
 
+T['h-db-pullover-crunch'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='mat', floorRequired=True, impact='none', sweat='moderate',
+    requiredEquipment=['dumbbell', 'mat'], optionalEquipment=[], substitutes=[{'for': 'dumbbell', 'use': ['water-bottle'], 'loadNote': 'lighter'}],
+    trainingType=['strength'], movementPattern=['pull-vertical', 'isolation'],
+    contraction=['dynamic'], plane=['sagittal'], bodyRegion=['core', 'upper'],
+    primaryMuscles=['abs', 'lats'], secondaryMuscles=['chest', 'triceps', 'serratus'], stabilizers=['rotator-cuff', 'hip-flexors'],
+    joints=[{'joint': 'shoulder', 'actions': ['extension', 'flexion']}, {'joint': 'thoracic-spine', 'actions': ['flexion']},
+            {'joint': 'lumbar-spine', 'actions': ['flexion']}, {'joint': 'elbow', 'actions': ['isometric-hold']}],
+    intensity='moderate', prerequisites=['overhead-range', 'floor-transfer'], laterality='bilateral',
+    jointStress=js(shoulder='moderate', lumbar='low', neck='low'),
+    populationNotes=[], sessionRole=['main'], goals=['strength'],
+    alternatives=['h-db-floor-pullover'], regressions=['h-crunch', 'h-db-floor-pullover'], progressions=[],
+    aiSummary={'zh': '仰卧屈膝双手托一只哑铃，直臂从头顶上方画弧拉到胸口上方，再卷起上背送向膝盖，停 1 秒原路放回，练背阔肌和腹部。',
+               'en': 'Lying with knees bent, arc one dumbbell with straight arms from overhead to above the chest, curl up and reach it toward the knees, pause, then return overhead.'},
+    confidence='high',
+    diffReason='仰卧轻哑铃双侧动作，会做卷腹、肩膀能直臂举过头就能做，比单做上拉或卷腹多一段，定 2')
+
 T['h-revolved-half-moon'] = dict(
     scenes=['home', 'gym', 'hotel'], space='mat', floorRequired=True, impact='none', sweat='light',
     requiredEquipment=['block', 'mat'], optionalEquipment=[], substitutes=[{'for': 'block', 'use': ['book'], 'loadNote': 'similar'}],
