@@ -40,6 +40,7 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 | h-downdog-calf-pedal | 下犬交替踩脚跟 | 第十四批，预览通过（第 1 轮；**偏离派单：每次 1.5 s（非约 1 s）、压脚跟侧脚跟不落地**，见检测记录与 flags） | 45（1.5 s，右膝弯、左脚跟下压） |
 | h-squat-side-leg-raise | 深蹲接侧抬腿 | 第十四批，预览通过（第 1 轮） | 70（2.33 s，右腿侧抬到顶） |
 | h-db-squat-curl | 哑铃深蹲接弯举 | 第十五批，预览通过（第 1 轮） | 101（3.37 s，站直弯举到顶） |
+| h-lateral-lunge-knee-drive | 侧弓步接提膝 | 第二路（hark-r29），预览通过（第 1 轮） | 114（3.8 s，右膝抬到胯高、左脚单脚站） |
 
 ## 检测记录（check-b3，30 fps 采样）
 - h-sit-up：8 s 两下；上身先卷后屈髋坐到约 80°；躯体最低点 −0.3～+12 mm（坐起中段屁股最多离垫约 12 mm）；交叉抱胸的前臂/上臂与大腿网格不穿模（最近 −6 mm 间隙）；首尾帧一致；无求解警告。
@@ -88,6 +89,7 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
   **偏离派单**：派单写「约 1 s 一次」，按 text.py 单次 1.5–8 s 规则改为每次 1.5 s（同 h-jump-rope-sim / h-lateral-line-hop）；压脚跟那侧脚跟不落地（脚掌约 65°）：试过脚尖收到 1.08 m、压到 50–56°，引擎报「躯干位置已限制」「脚踝已按真实腿长限制」、肘降到 170°，退回本版。
 - h-squat-side-leg-raise（第十四批）：6 s 两下（右腿、左腿；每半 3 s：蹲 0.10–0.95 s、底停到 1.15 s、起到 1.80 s（1.45–1.85 s 重心移向支撑脚）、抬到 2.25 s、停到 2.45 s、落到 2.85 s；逐帧 181 帧，stride 1，30 帧一段检测；首尾帧一致）。闭式摆位、无求解：骨盆高度取所有着地脚都在膝 176° 长度以内的最高点再减下蹲深度；脚距 ±13.5 cm、脚尖外开 15°，膝朝向点固定在脚尖正前方远处；底部骨盆降 30 cm、后移 13 cm、躯干前倾 36°，膝 80.9°（大腿约水平）；站起重心移 10 cm 后抬腿到 35°（脚踝离地约 15 cm），抬腿膝 176.5–176.9°、支撑膝 176.9°（伸直相位 ≥172° 满足）；双臂前平举、肘 174.2–174.7°；着地脚 0 mm；自检最近 +105.7 mm；无出框；无求解警告。手型 native（relaxed 手型前平举时手腕下垂，第 1 轮关键帧看出后换掉）。allowContact 为空。
 - h-db-squat-curl（第十五批）：10 s 两下（每下 5 s：静 0.25、蹲 0.25–1.35 s、底停到 1.5 s、起到 2.45 s、弯举 2.55–3.35 s、顶停到 3.55 s、放回到 4.6 s、静到 5 s；逐帧 301 帧，stride 1，30 帧一段检测；首尾帧一致，f0 与 f300 关节差 0 mm）。闭式摆位、无求解：身体与双脚取 h-db-squat-press（qua/fitness-r14）的写法，脚踝固定、脚尖外开 20°、膝朝向点在脚尖正前方远处；底部骨盆 0.52 m、后移 18 cm、躯干前倾 34°，膝 70.6°（大腿约水平），站直膝 174.4°（伸直相位 ≥172° 满足）；下蹲时手臂在世界坐标里竖直下垂并随下蹲外展（底部手离中线 32 cm、膝 21 cm），垂手肘 173.8–174.5°；弯举顶端肘 52°，前 40% 弯举掌心由朝里转到朝前；双手握铃与 hub elbowTwist 公式沿用 h-db-curl-to-press（qua），按本条读数补弯举残差表，肘扭 ≤4.5°（未补时顶端 28°）；V5 肘窝收窄最低 0.644（弯举顶端，与 h-db-curl-to-press 弯举段 0.639 同级）；双脚 0 mm；哑铃最低离地 27 cm；自检最近 +11.5 mm（forearmL|thighL，蹲到底）；无出框；无求解警告。allowContact 为空。
+- h-lateral-lunge-knee-drive（第二路 hark-r29）：10 s 两下（右侧、左侧；每侧 5 s：侧跨 0.20–0.80 s、坐到 1.80 s、底停到 2.15 s、蹬回两脚中间到 2.60 s、提膝到 3.35 s、单脚停到 4.35 s、放下到 4.90 s；逐帧 301 帧，stride 1，10 帧一段检测；首尾帧一致，f0 与 f300 关节差 0 mm）。闭式摆位、无求解：骨盆高度取「站立脚与动作脚（含离地时）都在膝 176° 伸直长度以内」的最高点，伸直腿永不超长、弓步腿自己弯；并脚站两脚踝中心相距 20 cm、脚尖外开 10°；动作脚侧跨到 ±86 cm（两脚踝相距 96 cm），落地时骨盆在两脚中间，再往动作脚移到 58 cm、后移 9 cm、躯干前倾 30°，骨盆降 28 cm；弓步膝 93.7–95.0°、伸直腿膝 176.3–176.5°（伸直相位 ≥172° 满足）；蹬回中间（两腿都直）后动作脚离地沿弧线到「大腿水平、小腿下垂」，提膝膝 83.3°、支撑膝 177.0°，重心向支撑脚移 5 cm、单脚停 1.0 s；膝朝向点在脚尖正前方远处（提膝时抬高）；躯干-大腿夹角：并脚站 170.5°、侧弓步底弓步腿 95.9°、提膝 84.4°（大腿与水平差 0.7°）；站直相位膝 176.8°（≥172°）；双臂前平举、肘 174.2–174.6°；着地脚 0 mm；自检最近 +69.4 mm（shinL|thighR，f6 并脚站）；无出框（推荐机位 480 px 全周期 100 帧，内容框 [73,80]–[410,400]，不贴边）；无求解警告。手型 native。allowContact 为空。剂量：每侧 3×10、休 45 s、从右侧开始、一侧全部组做完再换边，难度 2，徒手（mat、chair 可选）。语音包 technical-passed（zh-CN-XiaoxiaoNeural +6% / en-US-JennyNeural +4%，14 条），在沙盒 r14/voice-out/packages/h-lateral-lunge-knee-drive/，不入 Git。
 
 ## 跳过表（第二批）
 
@@ -245,3 +247,10 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 | id | 中文名 | 跳过原因 |
 |---|---|---|
 | h-db-half-get-up | 哑铃半程土耳其起立 | = deltoids-B，研究表漏查（基线 deltoids-B「哑铃半程土耳其起立 / Dumbbell Half Turkish Get-Up」已收），同一动作只留一条，不做。 |
+
+## 查重（第二路 hark-r29，开工前复核，含远端分支）
+
+开工前先确认 /workspace/work/ph-r14（第一路 hark-r28）没有 h-lateral-lunge-knee-drive 的 spec/recipe。查重范围：posehub-fitness 的 lib499.tsv、all-ids.tsv、candidates*.md，HEAD 的 catalog 与 drill-anim/specs，以及远端 qua/fitness-r14 @9d66ecc7、hark/fitness-r14 @1e12d60b、antigravity/fitness-r14-anti @9bcd3e21、qua/user-fix-r1 @f6e6ace6 的 catalog/production、v3-text、ai-tags（文件名 + git grep 正文）；中英多词：侧弓步、侧跨步、提膝、哥萨克、lateral lunge、side lunge、lateral step、knee drive、knee raise、cossack。
+
+- h-lateral-lunge-knee-drive：库里无「侧弓步 + 不落地提膝」组合，做。近似：h-lateral-step-lunge（侧弓步后并脚，不提膝）、h-reverse-lunge-knee-drive（后撤弓步接提膝，矢状面）、h-skandasana-hold / adductors-A（深位侧蹲停留/换重心，不提膝）、h-standing-knee-to-elbow（原地提膝碰肘）；区别写进 review.flags。
+- 全库 git grep「弓步.{0,3}提膝 / lunge…knee drive|raise|up」只命中 h-reverse-lunge-knee-drive（fitness-b5-anti）一条「弓步接提膝」类，已写 flag；h-lateral-lunge 已在先前查重判定 = h-lateral-step-lunge 跳过，库内无此 id，flag 写明；h-squat-side-leg-raise（深蹲接侧抬腿）为同批组合式近似，flag 写明。
