@@ -456,6 +456,20 @@ T['h-revolved-side-angle'] = dict(
     confidence='high',
     diffReason='弓步保持加转体，有瑜伽砖垫高，入门者能做，定 2')
 
+T['h-quadruped-rainbow'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='mat', floorRequired=True, impact='none', sweat='light',
+    requiredEquipment=['mat'], optionalEquipment=[], substitutes=[],
+    trainingType=['strength', 'stability-control'], movementPattern=['isolation'],
+    contraction=['dynamic'], plane=['frontal', 'transverse'], bodyRegion=['lower'],
+    primaryMuscles=['hip-abductors', 'glute-max'], secondaryMuscles=[], stabilizers=['abs', 'obliques', 'serratus'],
+    joints=[{'joint': 'hip', 'actions': ['abduction', 'adduction', 'extension']}],
+    intensity='low', prerequisites=['floor-transfer', 'kneeling-tolerance', 'wrist-loading'], laterality='unilateral', jointStress=js(knee='low', wrist='low', hip='low'),
+    populationNotes=[], sessionRole=['warmup', 'main'], goals=['strength', 'posture'],
+    alternatives=['w-fire-hydrant'], regressions=['t-quadruped-straight-leg-raise'], progressions=['hip-abductors-A'],
+    aiSummary={'zh': '跪撑，一条腿伸直从身后正中往同一侧外侧画弧（最高到胯）、脚尖点地再画回，胯放平，练臀侧和臀后。',
+               'en': 'On hands and knees, sweep one straight leg in an arc from behind the middle out to the same side (no higher than the hips), tap and trace it back with level hips; 3 x 8 each side.'},
+    confidence='high',
+    diffReason='跪撑徒手，单腿伸直画弧要控制骨盆不翻，比四足直腿后上抬多一个方向，定 2')
 T['h-band-d2-raise'] = dict(
     scenes=['home', 'gym', 'hotel', 'office'], space='in-place', floorRequired=False, impact='none', sweat='light',
     requiredEquipment=['band'], optionalEquipment=[], substitutes=[],
