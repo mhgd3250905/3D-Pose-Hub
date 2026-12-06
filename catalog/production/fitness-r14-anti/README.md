@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（30 项通过，1 项 3 轮未过已跳过）
+## 动作清单（31 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -36,6 +36,7 @@
 | 28 | `h-curtsy-lunge` | 交叉后撤弓步（Curtsy Lunge） | 8.0 s（240 帧，左右各 1 下）/ `coverFrame: 63` | **通过**（2 轮定版，`alternating`） | [spec](../../../drill-anim/specs/h-curtsy-lunge.js) · [recipe](recipes/h-curtsy-lunge.json) · [text](../v3-text/h-curtsy-lunge.json) · [ai-tags](../../ai-tags/actions/h-curtsy-lunge.json) · [sheet](previews/h-curtsy-lunge-sheet.png) |
 | 29 | `h-inchworm-walkout` | 毛毛虫手走（Inchworm Walkout） | 8.0 s（240 帧，1 趟往返）/ `coverFrame: 84` | **通过**（3 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-inchworm-walkout.js) · [recipe](recipes/h-inchworm-walkout.json) · [text](../v3-text/h-inchworm-walkout.json) · [ai-tags](../../ai-tags/actions/h-inchworm-walkout.json) · [sheet](previews/h-inchworm-walkout-sheet.png) |
 | 30 | `h-side-lying-triceps-press` | 侧卧单臂三头撑起（Side-Lying Single-Arm Triceps Press） | 8.0 s（240 帧，2 下）/ `coverFrame: 63` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-side-lying-triceps-press.js) · [recipe](recipes/h-side-lying-triceps-press.json) · [text](../v3-text/h-side-lying-triceps-press.json) · [ai-tags](../../ai-tags/actions/h-side-lying-triceps-press.json) · [sheet](previews/h-side-lying-triceps-press-sheet.png) |
+| 31 | `h-chair-seated-knee-tuck` | 坐椅屈膝收腹（Chair-Seated Knee Tuck） | 8.0 s（240 帧，2 下）/ `coverFrame: 57` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-chair-seated-knee-tuck.js) · [recipe](recipes/h-chair-seated-knee-tuck.json) · [text](../v3-text/h-chair-seated-knee-tuck.json) · [ai-tags](../../ai-tags/actions/h-chair-seated-knee-tuck.json) · [sheet](previews/h-chair-seated-knee-tuck-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -898,3 +899,34 @@
 | `primaryCue` | 4.30 s / -16.2 | 3.04 s / -16.1 | — | pass / pass |
 | `r.1`（`afterRep: 3`） | 2.67 s / -16.2 | 2.18 s / -16.2 | <= 3.0 s | pass / pass |
 | `r.2`（`afterRep: 6`） | 2.76 s / -16.0 | 2.21 s / -16.2 | <= 3.0 s | pass / pass |
+
+---
+
+## `h-chair-seated-knee-tuck`（坐椅屈膝收腹 · 第三十一批 1/1，Round 2 定版，`bilateral`）
+
+- **查重记录与相近核心/坐椅动作区分**：开工前已按 ID 与动作内容全面复查 `origin/main`、全部远端 `r14` 分支、全库索引及 Codex 在做的 `h-prone-cross-ankle-isometric-leg-curl`，确认 0 撞车；已于本节及 [h-chair-seated-knee-tuck.json](../v3-text/h-chair-seated-knee-tuck.json) `review.r3.flags` 明确区分：
+  - `h-boat-pose`（屈膝船式）：垫上静态 V 字平衡保持；
+  - `t-seated-straddle-ext`（分腿坐收腿伸腿）：地面大分腿双手撑地收伸；
+  - `h-flexed-arm-hang-knee-raise`（单杠屈臂悬垂抬膝）：单杠悬垂动作；
+  - 本动作 `h-chair-seated-knee-tuck`（坐椅屈膝收腹）：坐在稳固椅子前沿、双手抓稳椅面左右边缘、上身后倾约 `33°` 不贴椅背，双腿并拢悬空完成 `155.3° -> 53.2°` 动态屈膝收向胸前并前伸，专练腹部卷收耐力。
+- **2 轮迭代记录**：
+  - Round 1：零告警初版视觉已通，仅 `handL/R` 椅边微蹭 `-2.8 / -2.6 mm` 且 `f0000` 肘后与椅背间距偏紧。
+  - Round 2 定版：整体前移 `+2.5 cm`（`PEL.z = 0.135`）拉开 `f0000` 椅背净空，并将抓椅双手外移 `+4 mm` / 上抬 `+2 mm`，实现全身体部位对椅子与地面 **100% 正净空零穿模**，四视角 16 格终审 **CLEAN PASS**。
+- **V5 数值结果（`stride 3` 80 帧全周期复验，完整明细见 [h-chair-seated-knee-tuck.metrics.json](previews/h-chair-seated-knee-tuck.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.00 mm`、预览 MP4（80 帧）`firstLastDiff = 0.0000`
+  - **关键姿态与角度**：双膝 `53.2–155.3°`（L=R，幅度 `102.1°`）、双肘 `132.7–152.2°`（L=R）
+  - **钉点与净空**：双手抓椅与骨盆 3 处全周期（80 帧）钉点漂移全 **`0.0 mm`**（`hubPins` 全 `0.0 mm`）；`floorWorst = footR +212.2 mm`；`selfClipWorst = +69.5 mm`（`shinR|thighL`，零自穿模）；椅子 `boxMinMm` 全正：`handL/R = +1.2/+1.4 mm`、`thighL/R = +2.2/+2.1 mm`、`torso = +8.3 mm`、`forearmL/R = +31.5/+30.7 mm`、`shinL/R = +296.1/+296.2 mm`、`footL/R = +267.4/+267.4 mm`。
+- **预览验证**：
+  - 4×4 拼图：[h-chair-seated-knee-tuck-sheet.png](previews/h-chair-seated-knee-tuck-sheet.png)（`cam / side / front / top` × `f000 / f030 / f057 / f090`，Round 2 视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-chair-seated-knee-tuck-preview.mp4`，按 `.gitignore` 不入 Git）：80 帧 @ 10 fps = 8.0 s（360×360，82 KB，2 次闭环），首尾帧平均像素差 **`0.0000`**。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-chair-seated-knee-tuck.json](../v3-text/h-chair-seated-knee-tuck.json)）：STYLE r3 + §8 + §9，`bilateral`，`chair`，`rep_hold` `3 组 × 12 次，休 30 s`（`doseRange: 2–4 × 8–20 次 / 20–45 s`，`repSeconds: 4.0 s`：`go 1.2 / hold 0.7 / back 2.1`），仅写 `tags.difficulty: 2`，`coverFrame: 57`、`review.r3.flags`；全文件零禁词，`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-chair-seated-knee-tuck.json](../../ai-tags/actions/h-chair-seated-knee-tuck.json)）：`scenes: ["home", "office", "gym", "hotel"]`、`requiredEquipment: ["chair"]`、`bodyRegion: ["core"]`、`primaryMuscles: ["abs", "hip-flexors"]`、`laterality: "bilateral"`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `530/530 OK`（0 警告），`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-chair-seated-knee-tuck/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.32 s / -16.2 | 1.18 s / -16.1 | — | pass / pass |
+| `primaryCue` | 4.55 s / -16.2 | 3.83 s / -16.1 | — | pass / pass |
+| `r.1`（`afterRep: 4`） | 2.81 s / -16.1 | 2.09 s / -16.2 | <= 3.0 s | pass / pass |
+| `r.2`（`afterRep: 8`） | 2.37 s / -16.1 | 2.16 s / -16.2 | <= 3.0 s | pass / pass |

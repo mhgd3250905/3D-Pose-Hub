@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 529 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 189 个设计候选。
+本表按稳定 ID 收录 530 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 190 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（307）
+## 力量（308）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -69,6 +69,7 @@
 | [坐椅哑铃推举](actions/h-chair-seated-db-shoulder-press.json)<br>Chair-Seated Dumbbell Shoulder Press | [双语说明](../production/v3-text/h-chair-seated-db-shoulder-press.json) | 设计候选 | 上肢 | 哑铃、椅子/凳子 | 居家、健身房、酒店 | 坐椅双手哑铃往头顶推，练肩膀和大臂后面，坐着腰不借力。 |
 | [坐椅交替伸腿脚跟点地](actions/h-chair-seated-heel-dig.json)<br>Chair-Seated Alternating Heel Dig | [双语说明](../production/v3-text/h-chair-seated-heel-dig.json) | 设计候选 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 坐椅轮流伸直腿、勾脚尖用脚跟点地，久坐时活动大腿前面和小腿前面。 |
 | [坐椅前倾直臂后展](actions/h-chair-seated-hinge-reverse-fly.json)<br>Seated Chair Bent-Over Reverse Fly | [双语说明](../production/v3-text/h-chair-seated-hinge-reverse-fly.json) | 设计候选 | 上肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 坐椅前倾徒手直臂后展，练上背和肩后侧改善圆肩，办公室也能做。 |
+| [坐椅屈膝收腹](actions/h-chair-seated-knee-tuck.json)<br>Chair-Seated Knee Tuck | [双语说明](../production/v3-text/h-chair-seated-knee-tuck.json) | 设计候选 | 核心 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 坐椅前沿双手抓稳椅边，双腿并拢悬空屈膝收向胸前再伸直，练腹部卷收与屈胯耐力，难度 2。 |
 | [坐椅勾脚尖](actions/h-chair-seated-toe-raise.json)<br>Seated Chair Toe Raise | [双语说明](../production/v3-text/h-chair-seated-toe-raise.json) | 设计候选 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 坐在椅子上勾脚尖练小腿前侧，办公室和年长者都适合，跑步走路前热身也行。 |
 | [肩靠椅单腿臀推](actions/h-chair-single-leg-hip-thrust.json)<br>Chair-Supported Single-Leg Hip Thrust | [双语说明](../production/v3-text/h-chair-single-leg-hip-thrust.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、健身房、酒店 | 肩靠椅子的单腿臀推，居家练臀的高阶选项。 |
 | [扶椅西西深蹲](actions/h-chair-sissy-squat.json)<br>Chair-Supported Sissy Squat | [双语说明](../production/v3-text/h-chair-sissy-squat.json) | 设计候选 | 下肢 | 椅子/凳子 | 居家、健身房、酒店 | 扶椅踮脚、膝盖前顶身子后倒，徒手重练大腿前面，膝盖无不适的人用。 |

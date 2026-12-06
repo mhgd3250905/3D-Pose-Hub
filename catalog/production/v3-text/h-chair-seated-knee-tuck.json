@@ -1,0 +1,195 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-chair-seated-knee-tuck",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-chair-seated-knee-tuck.js"
+  ],
+  "name": {
+    "zh": "坐椅屈膝收腹",
+    "en": "Chair-Seated Knee Tuck"
+  },
+  "purpose": {
+    "zh": "坐在椅子前沿、双手抓稳椅面两侧，双腿并拢悬空屈膝收向胸前再前伸，重点练腹部卷收力量与屈胯耐力，居家有椅子就能练",
+    "en": "Seated near the front edge of a chair gripping the seat sides, drawing both parallel knees toward the chest and extending back out off the floor to build abs and hip-flexor endurance at home."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "坐椅沿双手抓稳，双腿悬空屈膝收向胸前再伸直",
+        "en": "Grip the seat sides, tuck both hovering knees to your chest and extend"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "坐在稳固的椅子前半部，上身微微向后倾靠但不贴椅背，双手稳稳抓住椅面左右边缘，双腿并拢向前伸出、双脚全程离开地面。",
+        "en": "Sit on the front half of a sturdy chair, lean your torso back slightly clear of the backrest, grip the left and right edges of the seat, and extend both legs together off the floor."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "腹部主动发力，把并拢的双膝顺着胸前方向拉高，上身微向内卷并短暂停稳，再把双腿顺滑向前伸直回到悬空起始位，整个过程双脚不落回地面。",
+        "en": "Use your abs to draw both knees high toward your chest with a subtle trunk crunch, pause briefly at the top, then extend your legs back out without letting your feet touch the floor."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "靠整个人前后大幅晃动甩腿，而不是用腹部带动双膝收拢",
+      "en": "Swinging your whole torso back and forth to kick the knees up instead of driving with your abs."
+    },
+    {
+      "zh": "下放伸腿时腰背突然塌陷前挺，或把双脚放回地面卸掉腹部张力",
+      "en": "Arching your lower back sharply as the legs extend or resting your feet on the floor between reps."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "选用无滑轮、不打滑的稳固椅子，双手抓牢椅沿避免椅子滑动或前倾",
+      "en": "Use a sturdy chair without wheels on a non-slip floor and grip the seat sides firmly so the chair stays put."
+    },
+    {
+      "zh": "下背发紧时略微减小前伸距离、保持膝盖微弯，让腹部始终主导发力",
+      "en": "Shorten the leg extension slightly with softer knees if your lower back feels tight so your abs stay in charge."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "abs"
+    ],
+    "synergistMuscles": [
+      "hip-flexors",
+      "quads"
+    ],
+    "equipment": [
+      "chair"
+    ],
+    "position": "seated",
+    "difficulty": 2
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 12,
+    "restSeconds": 30
+  },
+  "doseRange": {
+    "sets": [
+      2,
+      4
+    ],
+    "reps": [
+      8,
+      20
+    ],
+    "restSeconds": [
+      20,
+      45
+    ]
+  },
+  "coverFrame": 57,
+  "phases": {
+    "start": {
+      "zh": "双膝收拢",
+      "en": "Tuck knees in"
+    },
+    "peak": {
+      "zh": "顶端停稳",
+      "en": "Hold at top"
+    },
+    "end": {
+      "zh": "悬空伸直",
+      "en": "Extend out"
+    }
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.2
+      },
+      {
+        "id": "hold",
+        "seconds": 0.7
+      },
+      {
+        "id": "back",
+        "seconds": 2.1
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "antigravity/fitness-r14-anti 第三十一批 1/1：按 STYLE r3 + §8 + §9 与 12-05 标准编写坐椅屈膝收腹",
+        "双侧动作 bilateral（坐椅前沿双手抓稳椅面左右边缘、上身后倾约 33° 不贴椅背，双腿并拢悬空由膝 155° 动态屈膝收向胸前至 53°、停 0.7 s 再前伸不落地），3×12 休 30 s，仅写 tags.difficulty: 2，器械正式 id chair，coverFrame 57",
+        "节奏定为 rep_hold：单次 4.0 s（屈膝收拢 1.2 s / 顶端停稳 0.7 s / 悬空前伸 2.1 s），全文件零禁词、零英文弱词"
+      ],
+      "flags": [
+        "已与相近核心动作明确区分：h-boat-pose 为垫上静态 V 字平衡保持，t-seated-straddle-ext 为地面大分腿撑地收伸，h-flexed-arm-hang-knee-raise 为单杠悬垂抬膝；本动作 h-chair-seated-knee-tuck 坐稳居家椅子前沿、双手抓稳椅面左右边，双腿并拢悬空动态屈膝收向胸前再前伸，专练腹部卷收耐力。"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 4,
+        "role": "form",
+        "zh": "双手抓稳椅沿，双脚全程悬空",
+        "en": "Firm grip on seat, feet off floor",
+        "from": [
+          "cue2",
+          "cue3"
+        ]
+      },
+      {
+        "afterRep": 8,
+        "role": "halfway",
+        "zh": "上身少晃动，靠腹部带膝",
+        "en": "Keep torso quiet, lift with abs",
+        "from": [
+          "commonErrors[0]",
+          "cue3"
+        ]
+      },
+      {
+        "afterRep": 11,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

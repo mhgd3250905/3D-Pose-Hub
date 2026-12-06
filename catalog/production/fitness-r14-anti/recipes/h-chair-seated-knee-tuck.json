@@ -1,0 +1,82 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-chair-seated-knee-tuck",
+  "nameZh": "坐椅屈膝收腹",
+  "nameEn": "Chair-Seated Knee Tuck",
+  "spec": "drill-anim/specs/h-chair-seated-knee-tuck.js",
+  "specSha256Lf": "ee2b73672e6fd1df0b80487b11d954f1b3c3146e5cbe62b6fb1515a1540bd932",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.15,
+    "k": 0.92,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.82,
+      0.22,
+      0.56
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftAnkle",
+      "rightAnkle",
+      "leftToe",
+      "rightToe"
+    ],
+    "at": 1.9
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets + preview mp4); V5 production render left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14（antigravity/fitness-r14-anti）：坐在稳固椅子前沿、上身微后仰约 33°，双手抓稳椅面左右边缘支撑；双腿并拢悬空前伸（膝约 155°），顺滑屈膝把双膝拉向胸前（膝约 53°）同时微收上腹、顶端停顿 0.7 s，再有控制前伸回悬空位不落地（8s 240 帧 2 次完整重复，bilateral，chair，难度 2）",
+    "plans": "沿用 Batch 25 椅子尺寸（座高 0.45 m、座深 0.44 m、靠背在 z=-0.28 m），骨盆稳坐椅前沿 z=0.11 m、双手固定抓握椅侧边零漂移，双腿在椅前安全净空区完成 155°->53° 动态屈膝收腹。",
+    "selectedSpec": "drill-anim/specs/h-chair-seated-knee-tuck.js",
+    "relatedPublishedAction": "h-boat-pose"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
