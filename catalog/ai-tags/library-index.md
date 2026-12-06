@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 616 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 276 个设计候选。
+本表按稳定 ID 收录 621 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 281 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（363）
+## 力量（368）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,6 +47,7 @@
 | [弹力带水平拉开](actions/h-band-pull-apart.json)<br>Band Pull-Apart | [双语说明](../production/v3-text/h-band-pull-apart.json) | r2-v44 已收录 | 上肢 | 长弹力带 | 居家、办公室、健身房、户外、酒店 | 双手在身前握弹力带，伸直手臂把带子拉开成 T 字，练上背和肩后部。 |
 | [弹力带坐姿划船](actions/h-band-row.json)<br>Seated Band Row | [双语说明](../production/v3-text/h-band-row.json) | r2-v44 已收录 | 上肢 | 长弹力带、瑜伽垫 | 居家、健身房、酒店 | 坐在垫上，把弹力带套住双脚，再让手肘贴身向后拉，练背部。 |
 | [弹力带站姿手臂内转](actions/h-band-shoulder-ir.json)<br>Standing Band Shoulder Turn-In | [双语说明](../production/v3-text/h-band-shoulder-ir.json) | r2-v44 已收录 | 上肢 | 长弹力带、门锚 | 居家、办公室、健身房、酒店 | 弹力带练肩袖内旋，配合外旋做肩稳定或热身。 |
+| [弹力带深蹲接划船](actions/h-band-squat-to-row.json)<br>Band Squat to Row | [双语说明](../production/v3-text/h-band-squat-to-row.json) | 设计候选 | 全身 | 长弹力带、门锚 | 居家、健身房、酒店 | 面朝门、双手握胸口高锚定的弹力带伸臂深蹲，起身同时把带划到肋旁再慢慢伸回；一个动作练腿、臀和后背。 |
 | [扶椅弹力带侧抬腿](actions/h-band-standing-abduction.json)<br>Standing Band Side Leg Raise | [双语说明](../production/v3-text/h-band-standing-abduction.json) | r2-v44 已收录 | 下肢 | 长弹力带、门锚 | 居家、健身房、酒店 | 居家用弹力带站姿练臀部外侧，提升髋稳定。 |
 | [扶椅弹力带向里并腿](actions/h-band-standing-adduction.json)<br>Standing Band Leg Pull-In | [双语说明](../production/v3-text/h-band-standing-adduction.json) | r2-v44 已收录 | 下肢 | 长弹力带、门锚 | 居家、健身房、酒店 | 居家用弹力带站姿练大腿内侧，绳索内收的平替。 |
 | [扶椅弹力带直腿前抬](actions/h-band-straight-leg-raise.json)<br>Standing Band Straight-Leg Raise | [双语说明](../production/v3-text/h-band-straight-leg-raise.json) | r2-v44 已收录 | 下肢 | 长弹力带、门锚 | 居家、健身房、酒店 | 居家用弹力带站姿直腿前抬，练髋屈肌和股四头肌。 |
@@ -108,6 +109,7 @@
 | [站姿哑铃推举](actions/h-db-press.json)<br>Standing Dumbbell Shoulder Press | [双语说明](../production/v3-text/h-db-press.json) | r2-v44 已收录 | 上肢 | 哑铃 | 居家、健身房 | 站姿哑铃推举，练肩和上推力量的主力动作。 |
 | [仰卧哑铃上拉接卷腹](actions/h-db-pullover-crunch.json)<br>Dumbbell Pullover to Crunch | [双语说明](../production/v3-text/h-db-pullover-crunch.json) | 设计候选 | 核心、上肢 | 哑铃、瑜伽垫 | 居家、健身房、酒店 | 仰卧屈膝双手托一只哑铃，直臂从头顶上方画弧拉到胸口上方，再卷起上背送向膝盖，停 1 秒原路放回，练背阔肌和腹部。 |
 | [哑铃罗马尼亚硬拉](actions/h-db-rdl.json)<br>Dumbbell Romanian Deadlift | [双语说明](../production/v3-text/h-db-rdl.json) | r2-v44 已收录 | 下肢 | 哑铃 | 居家、健身房 | 哑铃罗马尼亚硬拉，练大腿后侧和学会髋铰链的主力动作。 |
+| [哑铃硬拉接俯身划船](actions/h-db-rdl-to-row.json)<br>Dumbbell RDL to Row | [双语说明](../production/v3-text/h-db-rdl-to-row.json) | 设计候选 | 全身 | 哑铃 | 居家、健身房 | 双手握哑铃做罗马尼亚硬拉俯身到膝下，停在俯身位把哑铃划到肋旁，放回后再起身；一个动作练大腿后侧、臀和后背。 |
 | [哑铃俯撑划船](actions/h-db-renegade-row.json)<br>Dumbbell Renegade Row | [双语说明](../production/v3-text/h-db-renegade-row.json) | 设计候选 | 上肢、核心 | 哑铃、瑜伽垫 | 健身房 | 双手撑哑铃做高位平板，左右轮流把哑铃划到肋旁再放回，髋不转，同时练背和核心抗旋。 |
 | [站姿哑铃反握弯举](actions/h-db-reverse-curl.json)<br>Standing Dumbbell Reverse Curl | [双语说明](../production/v3-text/h-db-reverse-curl.json) | r2-v44 已收录 | 上肢 | 哑铃 | 居家、健身房、酒店 | 反握弯举练前臂伸肌和握力，平衡前臂。 |
 | [哑铃俯身飞鸟](actions/h-db-reverse-fly.json)<br>Bent-Over Dumbbell Reverse Fly | [双语说明](../production/v3-text/h-db-reverse-fly.json) | r2-v44 已收录 | 上肢 | 哑铃 | 居家、健身房 | 双手握轻哑铃，俯身把两臂向两边打开，练肩后面和上背。 |
@@ -172,6 +174,7 @@
 | [单臂壶铃摆荡](actions/h-kb-swing.json)<br>One-Arm Kettlebell Swing | [双语说明](../production/v3-text/h-kb-swing.json) | r2-v44 已收录 | 下肢 | 壶铃 | 健身房、居家 | 有壶铃且空间够时的单臂爆发髋铰链，提心率练臀和大腿后侧，需先会髋铰链。 |
 | [跪立到深蹲往返](actions/h-kneel-to-squat.json)<br>Kneel to Squat | [双语说明](../production/v3-text/h-kneel-to-squat.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店 | 跪立与深蹲间逐脚往返，练腿力与深蹲活动度，需膝盖能跪。 |
 | [跪姿健腹轮前滚](actions/h-kneeling-ab-wheel-rollout.json)<br>Kneeling Ab-Wheel Rollout | [双语说明](../production/v3-text/h-kneeling-ab-wheel-rollout.json) | r2-v44 已收录 | 核心、上肢 | 瑜伽垫、健腹轮 | 居家 | 双膝固定，胸和髋一起前移，练习把轮滚出去时腰不下塌。 |
+| [跪姿弹力带卷腹](actions/h-kneeling-band-crunch.json)<br>Kneeling Band Crunch | [双语说明](../production/v3-text/h-kneeling-band-crunch.json) | 设计候选 | 核心 | 长弹力带、门锚、瑜伽垫 | 居家、健身房 | 面向门跪在垫上，双手握门锚弹力带两端放在头两侧，胯不动、上身卷到胸口朝大腿再卷回；弹力带给腹肌加阻力，不同于仰卧卷腹。 |
 | [跪姿俯卧撑](actions/h-kneeling-pushup.json)<br>Knee-Supported Push-Up | [双语说明](../production/v3-text/h-kneeling-pushup.json) | r2-v44 已收录 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 上斜俯卧撑轻松后的下一步，跪在垫子上练胸和手臂。 |
 | [跪姿滑盘夹胸](actions/h-kneeling-slider-chest-fly.json)<br>Kneeling Slider Chest Fly | [双语说明](../production/v3-text/h-kneeling-slider-chest-fly.json) | 设计候选 | 上肢、核心 | 滑盘、瑜伽垫 | 居家、健身房 | 跪姿俯撑压滑盘，肘微屈约 160° 同步侧滑降胸至离地 ≥5 cm 再夹胸收回的闭链练胸，难度 2。 |
 | [侧弓步接提膝](actions/h-lateral-lunge-knee-drive.json)<br>Lateral Lunge to Knee Drive | [双语说明](../production/v3-text/h-lateral-lunge-knee-drive.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店、户外 | 侧跨一大步坐成侧弓步，蹬回中间这条腿不落地直接提膝到胯高、单脚站稳；练大腿、臀部和大腿内侧，开胯、练平衡。 |
@@ -214,6 +217,7 @@
 | [侧卧侧抬头](actions/h-side-lying-neck-lift.json)<br>Side-Lying Neck Lift | [双语说明](../production/v3-text/h-side-lying-neck-lift.json) | 设计候选 | 上肢 | 瑜伽垫、毛巾 | 居家、健身房、酒店 | 侧躺头枕毛巾卷，把头往上侧抬到与身体一条线再慢慢放回，一侧做完翻身换边，练脖子侧面。 |
 | [侧卧 V 字起](actions/h-side-lying-oblique-v-up.json)<br>Side-Lying Oblique V-Up | [双语说明](../production/v3-text/h-side-lying-oblique-v-up.json) | 设计候选 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 侧躺把上身和并拢的双腿同时抬起成 V 字再放下，一侧做完翻身换边，练腰两侧。 |
 | [侧卧单臂三头撑起](actions/h-side-lying-triceps-press.json)<br>Side-Lying Single-Arm Triceps Press | [双语说明](../production/v3-text/h-side-lying-triceps-press.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 侧卧垫上下臂抱腰，上手掌按胸前伸肘推起上身，纯徒手单侧孤立练肱三头肌，难度 2。 |
+| [屈膝侧桥弹力带单臂划船](actions/h-side-plank-band-row.json)<br>Short Side Plank Band Row | [双语说明](../production/v3-text/h-side-plank-band-row.json) | 设计候选 | 上肢、核心 | 长弹力带、门锚、瑜伽垫 | 居家、健身房 | 面朝门做屈膝侧桥，上方手握门下方锚定的弹力带，从前方把带拉到肋旁再慢慢伸直；侧桥静撑加单臂划船，同时练背和侧腰。 |
 | [前臂侧桥肘膝收](actions/h-side-plank-crunch.json)<br>Forearm Side Plank Crunch | [双语说明](../production/v3-text/h-side-plank-crunch.json) | 设计候选 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 直腿前臂侧桥里，上侧手臂伸直过头，同一侧膝盖往前提、手肘往下收，肘膝靠近后再伸展，髋一直抬住，练腰两侧。 |
 | [屈膝侧平板臀部下沉上抬](actions/h-side-plank-hip-dip.json)<br>Bent-Knee Side Plank Hip Dip | [双语说明](../production/v3-text/h-side-plank-hip-dip.json) | 设计候选 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 屈膝侧撑里屁股慢慢下沉再抬回一条线，比静态屈膝侧平板多了侧腰的动态发力。 |
 | [侧桥穿手转体（直臂）](actions/h-side-plank-reach-through-straight.json)<br>Straight-Arm Side Plank Reach-Through | [双语说明](../production/v3-text/h-side-plank-reach-through-straight.json) | 设计候选 | 核心、上肢 | 瑜伽垫 | 居家、健身房、酒店 | 直臂侧桥，上面的手从指天转到穿过胸口下方再打开，屁股一直抬着，一侧做完换边，练腰两侧和肩膀。 |
@@ -266,6 +270,7 @@
 | [坐椅压毛巾静力推举](actions/h-towel-isometric-press.json)<br>Seated Towel Isometric Press | [双语说明](../production/v3-text/h-towel-isometric-press.json) | 设计候选 | 上肢 | 椅子/凳子、毛巾 | 居家、办公室、酒店 | 坐在椅子上把毛巾压在大腿下，双手握两端在肩前往上推、手不动，每次撑 6 到 8 秒；不用哑铃练肩膀和手臂后侧。 |
 | [坐姿毛巾套脚静力划船](actions/h-towel-isometric-row.json)<br>Seated Foot-Anchored Towel Row Hold | [双语说明](../production/v3-text/h-towel-isometric-row.json) | 设计候选 | 上肢 | 毛巾、瑜伽垫 | 居家、健身房、酒店 | 坐垫双腿并拢微屈膝、长毛巾中段套双脚前脚掌，双手握两端拉至下胸旁静力后划撑 6–8 秒，3×6 休 45 秒，难度 1。 |
 | [站姿毛巾下拉](actions/h-towel-pulldown.json)<br>Standing Towel Pulldown | [双语说明](../production/v3-text/h-towel-pulldown.json) | r2-v44 已收录 | 上肢 | 毛巾 | 居家、健身房、酒店、户外 | 站姿拉紧毛巾下拉，没有器械时练背和肩胛下沉，适合久坐圆肩。 |
+| [仰卧垫毛巾短弧伸膝](actions/h-towel-short-arc-quad.json)<br>Towel Short-Arc Quad | [双语说明](../production/v3-text/h-towel-short-arc-quad.json) | 设计候选 | 下肢 | 毛巾、瑜伽垫 | 居家、健身房、酒店 | 仰卧膝下垫毛巾卷，大腿压住不动，只抬小腿把膝盖伸直停 3 秒；低强度练大腿前侧伸直最后一段。 |
 | [毛巾滑行直腿折体](actions/h-towel-slider-pike.json)<br>Towel Slider Pike | [双语说明](../production/v3-text/h-towel-slider-pike.json) | 设计候选 | 核心 | 毛巾 | 居家、健身房、酒店 | 脚踩毛巾直腿滑成倒 V，在家练腹部与肩，需光滑地面。 |
 | [单杠团身前水平](actions/h-tuck-front-lever.json)<br>Tuck Front Lever Hold | [双语说明](../production/v3-text/h-tuck-front-lever.json) | 设计候选 | 全身 | 单杠 | 健身房、户外 | 单杠直臂悬垂，下压肩膀把身体后倒到接近水平、背朝地，膝盖团向胸口保持；前水平的入门阶段，练背部两侧和腹部的直臂力量。 |
 | [双椅仰卧挺身单腿上抬](actions/h-two-chair-bridge-leg-lift.json)<br>Two-Chair Bridge with Single-Leg Lift | [双语说明](../production/v3-text/h-two-chair-bridge-leg-lift.json) | 设计候选 | 下肢、核心 | 椅子/凳子 | 居家、酒店 | 肩背躺一把椅、脚跟搭另一把椅，身体悬空成一条直线，再左右轮流抬腿；练臀部、大腿后侧和核心，是脚踩椅面臀桥的进阶。 |
