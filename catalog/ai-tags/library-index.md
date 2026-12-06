@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 534 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 194 个设计候选。
+本表按稳定 ID 收录 535 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 195 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（302）
+## 力量（303）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -180,6 +180,7 @@
 | [屈膝侧平板臀部下沉上抬](actions/h-side-plank-hip-dip.json)<br>Bent-Knee Side Plank Hip Dip | [双语说明](../production/v3-text/h-side-plank-hip-dip.json) | 设计候选 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 屈膝侧撑里屁股慢慢下沉再抬回一条线，比静态屈膝侧平板多了侧腰的动态发力。 |
 | [侧桥穿手转体（直臂）](actions/h-side-plank-reach-through-straight.json)<br>Straight-Arm Side Plank Reach-Through | [双语说明](../production/v3-text/h-side-plank-reach-through-straight.json) | 设计候选 | 核心、上肢 | 瑜伽垫 | 居家、健身房、酒店 | 直臂侧桥，上面的手从指天转到穿过胸口下方再打开，屁股一直抬着，一侧做完换边，练腰两侧和肩膀。 |
 | [单腿俯卧撑](actions/h-single-leg-pushup.json)<br>Single-Leg Push-Up | [双语说明](../production/v3-text/h-single-leg-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 单腿俯卧撑：一只脚离地一拳高、胯朝地，每做一个换一只脚；难度高，做不满可跪地。 |
+| [单腿前倾接提膝](actions/h-single-leg-rdl-knee-drive.json)<br>Single-Leg RDL to Knee Drive | [双语说明](../production/v3-text/h-single-leg-rdl-knee-drive.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店、户外 | 单脚站，后腿伸直上抬、上身前倾，起身时这条腿不落地直接提膝、单脚站稳；练大腿后侧、臀部和单腿平衡。 |
 | [单腿毛巾滑行腿弯举](actions/h-single-leg-towel-slider-curl.json)<br>Single-Leg Towel Slider Curl | [双语说明](../production/v3-text/h-single-leg-towel-slider-curl.json) | r2-v44 已收录 | 下肢 | 毛巾 | 居家、健身房、酒店 | 仰卧抬起屁股成臀桥，单脚跟踩毛巾滑出再拉回，另一条腿悬空；一侧做完换腿。 |
 | [仰卧起坐（屈膝）](actions/h-sit-up.json)<br>Bent-Knee Sit-Up | [双语说明](../production/v3-text/h-sit-up.json) | 设计候选 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 屈膝仰卧，双手抱胸从躺平一路坐到上身直立再慢放，比卷腹多了坐起的全程。 |
 | [滑冰侧跳](actions/h-skater-bound.json)<br>Skater Bound | [双语说明](../production/v3-text/h-skater-bound.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、户外 | 一只脚侧向蹬地跳到另一边，单脚屈膝落稳再跳回，练侧向爆发和落地缓冲；冲击较大。 |

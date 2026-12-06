@@ -1,0 +1,217 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-single-leg-rdl-knee-drive",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-single-leg-rdl-knee-drive.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "单腿前倾接提膝",
+  "en": "Single-Leg RDL to Knee Drive"
+ },
+ "purpose": {
+  "zh": "单脚站，另一条腿伸直向后抬、上身前倾到接近水平，再起身把后面那条腿直接向前提膝到大腿水平、单脚站稳；练大腿后侧和臀部，同时练单腿平衡和提膝的力量",
+  "en": "Stand on one foot, reach the other leg straight back as your upper body tips forward to nearly level, then stand up and drive that same knee straight up in front until your thigh is level, balancing on one foot. Works the backs of your thighs and your glutes while training single-leg balance and a strong knee drive."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "前倾时后腿伸直，起身直接提膝单脚站",
+    "en": "Reach the leg back, stand up and drive the knee"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双脚并拢站直，双臂自然垂在身体两侧，重心移到一只脚上，这条腿膝盖微微放松。",
+    "en": "Stand tall with your feet together and arms relaxed at your sides, then shift your weight onto one foot with that knee slightly soft."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "屁股往后推、上身前倾到接近水平，另一条腿伸直向后抬，和上身连成一条线，双臂自然垂向地面；然后起身，后面那条腿不落地，直接向前把膝盖提到大腿水平，单脚站稳约 1 秒，再前倾做下一次。一侧做完所有组再换另一侧。",
+    "en": "Push your hips back and tip your upper body forward to nearly level while the other leg stays straight and rises behind you in one line with your body, arms hanging toward the floor. Then stand up and, without touching down, drive that knee up in front until your thigh is level; balance on one foot for about a second, then tip forward into the next rep. Finish all sets on one side before switching."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "前倾时弓背、低头，后腿弯着往上甩",
+   "en": "Rounding your back and dropping your head, or swinging the back leg up with a bent knee."
+  },
+  {
+   "zh": "前倾时胯往外翻、身体转开，提膝时上身往后仰",
+   "en": "Letting your hips twist open as you tip forward, or leaning back as you drive the knee up."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "站不稳就扶着椅背或墙做，前倾浅一点",
+   "en": "If you feel unsteady, hold a chair back or a wall and tip forward less."
+  },
+  {
+   "zh": "大腿后侧或腰不舒服就前倾浅一点、慢一点做",
+   "en": "If the backs of your thighs or your lower back feel uncomfortable, tip forward less and move more slowly."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "hamstrings",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "hip-flexors",
+   "abs",
+   "calves"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 45
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   6,
+   10
+  ],
+  "restSeconds": [
+   30,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "单脚站好",
+   "en": "Stand on one foot"
+  },
+  "peak": {
+   "zh": "前倾、后腿伸直",
+   "en": "Tip forward, leg back"
+  },
+  "end": {
+   "zh": "提膝单脚站",
+   "en": "Knee up, one foot"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.4
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 0.6
+   }
+  ],
+  "perSide": "each-side-separately",
+  "sideSwitchSeconds": 10,
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第二路（Hark hark-r31，2026-12-06）新写：闭式摆位、无求解：上身只绕左右轴前倾（骨盆摆平、不外翻不转开），支撑脚钉在地上，骨盆高度取「支撑腿胯到脚踝 = 膝 KS(t) 长度」，双脚着地时再受动作腿 176° 伸直长度限制（两条直腿都不超长）；动作腿由「大腿与竖直夹角 + 屈膝量」在胯处闭式算出，长度精确；膝朝向点在自身摆动平面内、膝盖正前方远处；并脚站两脚踝中心相距 20 cm、脚尖外开 8°；重心向支撑脚移 2 cm；前倾到 74°（骨盆后移 10 cm），支撑膝 176°→160°（微屈只在前倾相位），后腿与上身连成一线（大腿后摆 70°、屈膝 4°），后腿膝 175.6–176.5°、支撑膝 160.2°；起身时后腿直接向前摆（先屈膝收小腿、外展最多 +3.5°），到「大腿水平、小腿下垂」，提膝膝 88.0°、支撑膝 176.9°，单脚停 1.0 s 后放回并脚；双臂自然下垂（随前倾保持竖直向下，外展 12°），肘 173.3–174.0°；动作脚离地时鞋尖按 V5 鞋底最低点表定高度（不入地）；每侧 5 s：移重心 0.05–0.40 s、离地前倾 0.40–1.70 s、底停到 2.10 s、起身摆腿提膝到 3.10 s、单脚停到 4.10 s、放下到 4.75 s；10 s 两下（右腿、左腿）",
+    "rep_hold（真实节奏 2.4 + 1.0 + 0.6 = 4.0 s 一下：前倾并起身提膝 2.4 s、单脚停 1.0 s、提膝腿放回身下不落地 0.6 s）；每侧 3 组 × 8 次，休 45 s，一侧全部组做完再换边（换边准备 10 s）；难度 2",
+    "coverFrame 57（1.9 s，右腿后伸、上身接近水平）"
+   ],
+   "flags": [
+    "与 hamstrings-A 徒手单腿罗马尼亚硬拉区分：那条前倾后起身、后腿落回或悬在身后，不提膝；本条起身时后腿直接向前提膝到大腿水平并单脚站 1 s",
+    "与 o-supported-single-leg-rdl 扶椅单腿前倾区分：那条扶椅背做、不提膝；本条徒手不扶，起身接提膝",
+    "与 h-db-single-leg-rdl 单手哑铃单腿罗马尼亚硬拉区分：那条单手持哑铃、不提膝；本条徒手、双臂自然下垂，起身接提膝",
+    "与 h-reverse-lunge-knee-drive 后撤弓步接提膝区分：那条后腿向后撤步落地成弓步再提膝；本条后腿伸直悬空向后抬、上身前倾，全程不落地",
+    "与 h-lateral-lunge-knee-drive 侧弓步接提膝区分：那条向侧面跨步成侧弓步（额状面）；本条单腿前倾（矢状面），动作脚全组悬空",
+    "与 h-single-leg-balance-hold 单腿站立平衡区分：那条单脚静止站住；本条在单脚站上做前倾和提膝",
+    "组合式先例：h-reverse-lunge-knee-drive",
+    "动画每侧做一下后放回并脚以便换边循环；实际训练中一侧连续做，下次之间动作脚不落地（cue3 与 training 已写明）",
+    "支撑脚全组钉住（位置误差 0 mm），着地脚 0 mm 入地；自检最近 +67.1 mm；allowContact 为空；逐帧 301 帧无求解警告",
+    "真实节奏 4.0 s 一下（动画每侧 5 s，演示放慢便于看清前倾和提膝）"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "后背放平，后腿伸直",
+    "en": "Flat back, back leg straight",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "胯摆平，提膝站稳",
+    "en": "Hips level, stand tall",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边；换边准备 10 秒（training.sideSwitchSeconds，App 未接入）"
+  }
+ }
+}
