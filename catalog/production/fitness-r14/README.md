@@ -1,4 +1,4 @@
-# fitness-r14 · Pose-Hub 健身动作 r14（Hark 份，第一批～第十二批，沙盒草稿，2026-12-06）
+# fitness-r14 · Pose-Hub 健身动作 r14（Hark 份，第一批～第十三批，沙盒草稿，2026-12-06）
 
 Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支，未上传 R2、未切指针、未合 main。人体 `training-human-v3-armfix/0.1.0-r2`，V5 外观。
 未改 `drill-anim/models/current-approved-look.json` pinnedSources、`drill-anim/page/props.js` 与检查工具。配方 `reviewed/releaseEligible=false`。候选来源 `candidates-r14.md`。
@@ -34,6 +34,9 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 | h-standing-split | 站立劈叉（扶砖） | 第十一批，预览通过（第 1 轮） | 60（2.0 s，静止保持） |
 | h-supine-pelvic-tilt | 仰卧下背贴垫 | 第十二批，预览通过（第 2 轮；**偏离派单：中文名不用「骨盆后倾」；动作幅度很小、臀部最下缘微离约 1.3 cm**，见检测记录与 flags） | 90（3.0 s，后倾停留） |
 | h-tuck-front-lever | 单杠团身前水平 | 第十二批，预览通过（第 2 轮；第 1 轮姿态已过，推荐机位 pad 0.4→0.12 放大后重出） | 120（4.0 s，前水平保持） |
+| h-side-lying-double-leg-lift | 侧卧双腿并拢侧抬 | 第十三批，预览通过（第 2 轮；第 1 轮配方漏了垫子/手型，补上后重出；**偏离派单：用前臂撑，未做伸直下臂垫头**，见检测记录与 flags） | 57（1.9 s，顶端停） |
+| h-star-jump | 星形跳 | 第十三批，预览通过（第 1 轮） | 25（0.84 s，空中 X 形） |
+| h-lateral-line-hop | 双脚左右跳线 | 第十三批，预览通过（第 1 轮） | 11（0.37 s，向左腾空） |
 
 ## 检测记录（check-b3，30 fps 采样）
 - h-sit-up：8 s 两下；上身先卷后屈髋坐到约 80°；躯体最低点 −0.3～+12 mm（坐起中段屁股最多离垫约 12 mm）；交叉抱胸的前臂/上臂与大腿网格不穿模（最近 −6 mm 间隙）；首尾帧一致；无求解警告。
@@ -74,6 +77,10 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 - h-standing-split（第十一批）：8 s 单一静止姿势（首尾帧一致，逐帧 240 帧，stride 1）。左腿支撑、竖直，膝 177.0°，左脚全掌着地 0 mm 滑移（左髋在左踝正上方、髋–踝距离＝reach(TH, SH, 177) 闭式解）；骨盆绕身体左右轴前折 132°（胸口朝向支撑腿，头离地约 0.32 m），胯朝下未外翻；右腿伸直（膝 177.0°）沿躯干延长线再向上，抬到水平以上 56°，右脚离地约 1.56 m，脚尖朝后微绷；双手各扶一块瑜伽砖（props `wall` 方盒，同 h-half-moon-pose；砖 10×15 cm、高 9.9 cm，掌心皮肤最低点与砖顶相差 −0.3/+0.5 mm），双肘 176.0°；两大腿最近 +4.3 mm；自检最近 +146 mm；无出框；无求解警告。allowContact 为空。
 - h-supine-pelvic-tilt（第十二批）：6 s 一下（中立 0.5 s、后倾 1.0 s、停 3.0 s、放松 1.0 s、中立 0.5 s；逐帧 180 帧，stride 1；首尾帧一致）。仰卧，双膝屈约 67°（无伸直相位，屈膝动作，同 h-squat-pulse 先例），两脚与胯同宽全掌踩垫（足部 0 mm 位置误差），双手手心朝下放在身体两侧；骨盆绕左右轴后倾 10°，腰段反向弯 10.8°，骨盆中心抬高 17.5 mm：躯干最低 −3.6→−3.7 mm（上背，垫子 6 mm 测量基准差），头离垫 4.2→8.3 mm，前臂最低 −3.4～−5.9 mm、手掌 +7.7 mm；臀部最低点约离垫 1.3 cm（按骨盆抬高减去纯转动下沉的标定估算，检测工具只给躯干整体最低点）；自检最近 +95.6 mm（forearmL|thighL）；无出框；无求解警告。第 1 轮（腰段补偿 1.05、手掌 clear 15.5 mm）前臂最低 −7.5 mm 偏深，第 2 轮腰段补偿 1.08、手掌 clear +3 mm 后通过。预览侧面看动作几乎看不出来（臀部被手臂挡住），见 flags。allowContact 为空。
 - h-tuck-front-lever（第十二批）：8 s 一圈（悬垂 0.8 s、团身后倒 1.8 s、保持 3.0 s、回悬垂 1.8 s、悬垂 0.6 s；逐帧 240 帧，stride 1，分两段各 120 帧检测；首尾帧一致）。双手肩宽握杠（与 legacy-fix-r2 t-hanging-leg-raise 同一 fixedBarGrip，拳静止），双肘全程 177.2–177.3°；保持段胯部后倒 84°（骨盆 y 1.62 m、头 y 1.68 m，躯干约与地面平行，背朝地），直臂绕手腕转 27°；屈髋 118°、膝内角 40.1°（团身）；手 0 mm 位置误差；腕偏 26.6°（悬垂）→29.9°（前水平），握杠近景未见穿模；离杠/柱最近：前臂 73 mm、头 163 mm、大腿 118 mm；双脚离地最低 149.5 mm；自检最近 +28.1 mm（forearmR|thighR）；无出框；无求解警告。第 1 轮姿态与检测已过，推荐机位人物偏小，第 2 轮仅把相机 pad 0.4→0.12 重出。allowContact 为空。
+- h-side-lying-double-leg-lift（第十三批）：8 s 两下（一下 4 s：垫上 0.4 s、抬 1.0 s、停 1.0 s、放 1.2 s、垫上 0.4 s；逐帧 241 帧，stride 1，分三段检测；首尾帧一致，差 0.0 mm）。t-side-lying-straight-leg-abduction 底子：左侧在下、左前臂撑垫（肘 99°）、右手扶胯（掌心离胯约 4 mm），骨盆固定不后翻，比原底子抬高 5 mm（开 6 mm 瑜伽垫）；两腿各绕自己胯关节同步上转 12°，脚踝中心高 7.2→24.3 cm（抬高约 17 cm），双膝 175.5–175.9°（伸直相位 ≥172° 满足）；躯干最低 −1.8～−0.1 mm、下脚 −2.2 mm、下手 −4.8 mm、下侧前臂 +0.7 mm（垫子 6 mm 测量基准差）；下侧大腿最低 1.9–2.9 mm（以胯根为支点）。双腿网格（--gap）：两脚 +2.2 → −1.7 mm（5–17 个接触格，并拢贴实）；两大腿靠胯根 −1.4 → −9.4 mm（顶端最深，在两腿之间、各机位看不到）；小腿间 32–34 mm 空隙。粗胶囊自检最近 −6.0 mm（forearmR|torso，扶胯手前臂；网格竖直间距 54 mm，属胶囊偏差，非穿模）；无出框；无求解警告。allowContact 只登记 thighL|thighR、footL|footR（上面网格读数证实）。第 1 轮全周期预览配方漏了 PATCH（无垫、双手 relaxed、cameraScale 1.05），第 2 轮补回 exerciseMat、左手 support/右手 native、cameraScale 1.15，并把骨盆抬 5 mm 后重出、重测。
+  **偏离派单**：派单写「下侧前臂或手臂枕头」，候选表写「下臂伸直垫头、上手掌撑胸前地面」。按派单的前臂撑法做（已发布底子），上手扶胯；伸直下臂垫头需重写头/手臂构造（头只能整体侧倾），上手撑地够不到（前臂撑起后上肩离地约 50 cm），均未做。
+- h-star-jump（第十三批）：4 s 两下（一下 2 s：半蹲 0–0.40 s、蹬起 0.40–0.65 s、腾空 0.65–1.00 s、落地缓冲 1.00–1.35 s、半蹲到 2.0 s；逐帧 121 帧，stride 1，分两段检测；首尾帧一致）。半蹲膝 100°、上身前倾 28°，双臂伸直垂在腿两边；空中 X（0.82–0.86 s）：两脚相距约 68 cm、双腿伸直（膝 177.0°），双臂外展 140°（斜上约 50°），肘 173.4–174.9°（伸直相位膝/肘 ≥172° 满足）；脚离地最高约 15 cm（另加踮脚）；脚最低 −0.1 mm；自检最近 +77.7 mm（shinR|thighL）；无出框；无求解警告。推荐机位 dir 0.20→0.45（正面看不出半蹲，斜一点同时看到下蹲和 X）。allowContact 为空。
+- h-lateral-line-hop（第十三批）：3 s 两下（一下 = 向左一跳 + 向右一跳 = 1.5 s；每跳着地 0.25 s、腾空 0.25 s、着地 0.25 s；逐帧 91 帧，stride 1，分两段检测；首尾帧一致）。双脚并拢（中心距 14 cm），腾空中全身侧移 28 cm（−14 → +14 cm），离地最高约 7.7 cm；空中膝 176°、落地膝 158–160°（微屈）；双肘屈 97.5°、手在腰前不动；脚最低 −0.1 mm；自检最近 +36.7 mm（shinL|thighR）；无出框；无求解警告。地面不画线（文案写想象一条线）。allowContact 为空。
 
 ## 跳过表（第二批）
 
@@ -192,5 +199,16 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 - h-tuck-front-lever：库内与各分支无 front lever / 前水平 / tuck lever（只有 h-long-lever-copenhagen-hold，名字含 lever，不同动作）。近似 t-hanging-leg-raise、h-straight-arm-hang-native、scapular-B、t-floor-tuck-hold、t-tuck-planche，均不同，做；flags 写明。
 
 ## 跳过表（第十二批）
+
+无。
+
+## 查重（第十三批，开工前复核，含远端分支）
+
+在 lib499.tsv、all-ids.tsv、candidates*.md、HEAD 的 catalog 与 drill-anim/specs，以及远端 fitness/r14/hark/qua/anti 全部分支的 catalog/production 与 specs（git grep 正文），用中英多词查（double-leg-lift / 双腿并拢侧抬 / 双腿侧抬 / Double Leg Lift；star-jump / 星形跳 / Star Jump；line-hop / 跳线 / Line Hop / ski hop / lateral hop / 左右跳），只命中候选表本身，库内与各分支无同动作：
+- h-side-lying-double-leg-lift：近似 t-side-lying-straight-leg-abduction（只抬上腿）、h-side-lying-oblique-v-up（上身和双腿一起抬成 V）、h-inner-thigh（只抬下腿），均不同，做；flags 写明。
+- h-star-jump：近似 h-jumping-jack、h-squat-jump / o-squat-jump-stick / t-squat-jump、h-pop-squat、h-frog-jump，均不同，做；flags 写明。
+- h-lateral-line-hop：近似 h-pogo-hop、h-skater-bound、h-lateral-shuffle、h-jump-rope-sim，均不同，做；flags 写明。
+
+## 跳过表（第十三批）
 
 无。

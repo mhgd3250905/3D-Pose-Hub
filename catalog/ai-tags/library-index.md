@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 527 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 187 个设计候选。
+本表按稳定 ID 收录 530 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 190 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（298）
+## 力量（299）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -172,6 +172,7 @@
 | [肩高 90/90 弹力带外旋](actions/h-shoulder-height-band-external-rotation.json)<br>Shoulder-Height 90/90 Band External Rotation | [双语说明](../production/v3-text/h-shoulder-height-band-external-rotation.json) | r2-v44 已收录 | 上肢 | 长弹力带、门锚 | 居家、健身房、酒店 | 面对门锚，大臂抬到肩高、手肘弯成直角，小臂从水平往上转到竖直；一侧做完换边。 |
 | [侧卧手臂向外转](actions/h-side-er.json)<br>Side-Lying Arm Turn-Out | [双语说明](../production/v3-text/h-side-er.json) | r2-v44 已收录 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 侧躺练肩袖外旋，适合肩不稳或推拉训练前热身。 |
 | [站姿侧抬腿](actions/h-side-leg-raise.json)<br>Standing Side Leg Raise | [双语说明](../production/v3-text/h-side-leg-raise.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 站姿侧抬腿练臀部外侧，可扶椅墙，工间也能做。 |
+| [侧卧双腿并拢侧抬](actions/h-side-lying-double-leg-lift.json)<br>Side-Lying Double Leg Lift | [双语说明](../production/v3-text/h-side-lying-double-leg-lift.json) | 设计候选 | 核心、下肢 | 徒手 | 居家、健身房、酒店 | 侧躺用前臂撑住，双腿伸直并拢一起抬离垫子约 15 厘米、停 1 秒再慢放；练侧腰和大腿两侧，不同于只抬上腿的侧卧外展。 |
 | [侧卧侧抬头](actions/h-side-lying-neck-lift.json)<br>Side-Lying Neck Lift | [双语说明](../production/v3-text/h-side-lying-neck-lift.json) | 设计候选 | 上肢 | 瑜伽垫、毛巾 | 居家、健身房、酒店 | 侧躺头枕毛巾卷，把头往上侧抬到与身体一条线再慢慢放回，一侧做完翻身换边，练脖子侧面。 |
 | [侧卧 V 字起](actions/h-side-lying-oblique-v-up.json)<br>Side-Lying Oblique V-Up | [双语说明](../production/v3-text/h-side-lying-oblique-v-up.json) | 设计候选 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 侧躺把上身和并拢的双腿同时抬起成 V 字再放下，一侧做完翻身换边，练腰两侧。 |
 | [屈膝侧平板臀部下沉上抬](actions/h-side-plank-hip-dip.json)<br>Bent-Knee Side Plank Hip Dip | [双语说明](../production/v3-text/h-side-plank-hip-dip.json) | 设计候选 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 屈膝侧撑里屁股慢慢下沉再抬回一条线，比静态屈膝侧平板多了侧腰的动态发力。 |
@@ -368,7 +369,7 @@
 | [扶椅站姿交替抬膝](actions/o-supported-march.json)<br>Chair-Supported Alternating March | [双语说明](../production/v3-text/o-supported-march.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅交替抬膝练平衡，年长者、入门或工间活动首选。 |
 | [扶椅单腿三向点地](actions/o-supported-star-reach.json)<br>Chair-Supported Three-Direction Reach | [双语说明](../production/v3-text/o-supported-star-reach.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅单腿微蹲三向点地，练膝和髋的单腿稳定，跑跳前准备。 |
 
-## 有氧（10）
+## 有氧（12）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -376,9 +377,11 @@
 | [交叉开合跳](actions/h-cross-jack.json)<br>Cross Jack | [双语说明](../production/v3-text/h-cross-jack.json) | 设计候选 | 全身 | 徒手 | 居家、健身房、户外 | 开合跳的节奏，合拢时双臂胸前交叉、双脚前后交叉落地并左右换前脚，张开时手脚同时打开；标准开合跳的交叉版。 |
 | [模拟跳绳（无绳）](actions/h-jump-rope-sim.json)<br>Imaginary Jump Rope | [双语说明](../production/v3-text/h-jump-rope-sim.json) | 设计候选 | 全身 | 徒手 | 居家、健身房、户外 | 不用绳子，并脚前脚掌连续小跳、手腕在胯旁画圈模拟甩绳；居家或户外热身、有氧都合适。 |
 | [标准开合跳](actions/h-jumping-jack.json)<br>Jumping Jack | [双语说明](../production/v3-text/h-jumping-jack.json) | 设计候选 | 全身 | 徒手 | 居家、健身房、户外 | 双脚同时跳开又并回，同时双臂从身侧举过头再放下，连续开合练心肺。 |
+| [双脚左右跳线](actions/h-lateral-line-hop.json)<br>Lateral Line Hop | [双语说明](../production/v3-text/h-lateral-line-hop.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、户外 | 双脚并拢，前脚掌左右小跳过想象中的一条线，落地轻、膝微弯，左右各一下算 1 次；让脚踝更稳、左右移动更快。 |
 | [侧向滑步](actions/h-lateral-shuffle.json)<br>Lateral Shuffle | [双语说明](../production/v3-text/h-lateral-shuffle.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、户外 | 半蹲运动姿势，向右滑两步再向左滑两步回原位，双脚不交叉不并拢，左右往返计次，带心率、练侧向移动。 |
 | [原地踏步摆臂](actions/h-march-in-place.json)<br>March in Place with Arm Swing | [双语说明](../production/v3-text/h-march-in-place.json) | 设计候选 | 全身 | 徒手 | 居家、办公室、健身房、酒店、户外 | 先抬右膝、摆左臂，再换脚。双脚轮流回到原处，适合低冲击热身。 |
 | [平板开合跳](actions/h-plank-jack.json)<br>Plank Jack | [双语说明](../production/v3-text/h-plank-jack.json) | 设计候选 | 全身 | 瑜伽垫 | 居家、健身房、酒店 | 直臂平板撑住不动，双脚同时小跳开合，髋不颠，低冲击练心肺和肚子。 |
+| [星形跳](actions/h-star-jump.json)<br>Star Jump | [双语说明](../production/v3-text/h-star-jump.json) | 设计候选 | 全身 | 徒手 | 居家、健身房、户外 | 从半蹲爆发起跳，空中双臂双腿同时张开成 X，落地前收回、屈膝落回半蹲；练下肢爆发力并提高心率，比开合跳幅度和强度更大。 |
 | [逐脚后撤立卧撑](actions/h-step-back-squat-thrust.json)<br>Step-Back Squat Thrust | [双语说明](../production/v3-text/h-step-back-squat-thrust.json) | 设计候选 | 全身 | 徒手 | 居家、健身房、酒店 | 从站姿蹲下撑地，两脚依次后退成高平板，再依次收回站起；站到站算一次，不跳。 |
 | [低冲击开合跳](actions/h-step-jack.json)<br>Low-Impact Step Jack | [双语说明](../production/v3-text/h-step-jack.json) | r2-v44 已收录 | 全身 | 徒手 | 居家、健身房、户外、酒店 | 不跳的开合跳，楼下听不到，适合酒店或居家热身提心率。 |
 | [低冲击开合踏步+大绕环](actions/t-step-jack-arm-circles.json)<br>Step Jack with Arm Circles | [双语说明](../production/v3-text/t-step-jack-arm-circles.json) | r2-v44 已收录 | 全身 | 徒手 | 居家、健身房 | 双脚轮流侧踏，双臂先上举再绕环，全程留一只脚着地。 |

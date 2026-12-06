@@ -1,0 +1,175 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-lateral-line-hop",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-lateral-line-hop.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "双脚左右跳线",
+  "en": "Lateral Line Hop"
+ },
+ "purpose": {
+  "zh": "想象地上有一条线，双脚并拢，用前脚掌左右小跳越过这条线，落地轻、膝盖微弯；让脚踝更稳，左右移动更灵活",
+  "en": "Picture a line on the floor and, with your feet together, make small quick hops side to side over it on the balls of your feet, landing lightly with soft knees. Makes your ankles steadier and your side-to-side moves quicker."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "双脚并拢，左右小跳过线",
+    "en": "Feet together, hop side to side over the line"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "想象脚边地上有一条线，双脚并拢站在线的右边，膝盖微弯，双手放在腰前。",
+    "en": "Picture a line on the floor beside you; stand with your feet together on its right side, knees soft, hands in front of your waist."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "用前脚掌向左跳过线约 25～30 厘米，轻轻落地，再跳回右边；上身一直朝前，左右各跳一下算 1 次。",
+    "en": "Hop on the balls of your feet about 25 to 30 cm to the left over the line, land lightly, then hop back to the right. Keep your chest facing forward; one hop left and one hop right count as 1 rep."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "落地太重，脚跟砸地",
+   "en": "Landing heavily on your heels."
+  },
+  {
+   "zh": "上身跟着左右歪，或者两只脚分开了",
+   "en": "Letting your upper body tip side to side, or letting your feet come apart."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "先跳小一点、慢一点，稳了再加快",
+   "en": "Start with smaller, slower hops and speed up once you feel steady."
+  },
+  {
+   "zh": "脚踝不舒服就先停下；在防滑的地面上练",
+   "en": "If your ankles feel uncomfortable, stop for now; train on a non-slip floor."
+  }
+ ],
+ "tags": {
+  "category": "cardio",
+  "activeMuscles": [
+   "calves"
+  ],
+  "synergistMuscles": [
+   "quadriceps",
+   "hip-abductors"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "startingSide": null,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 20,
+  "restSeconds": 30
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   10,
+   30
+  ],
+  "restSeconds": [
+   20,
+   45
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "并脚站在线右边",
+   "en": "Feet together, right side"
+  },
+  "peak": {
+   "zh": "跳到左边",
+   "en": "Hop left"
+  },
+  "end": {
+   "zh": "跳回右边",
+   "en": "Hop back right"
+  }
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 0.75
+   },
+   {
+    "id": "back",
+    "seconds": 0.75
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第十三批新写（Hark 2026-12-06）：h-jump-rope-sim 的小跳构造（地面脚 + 抛物线离地 + 膝 reach 约束，求解骨盆高度）；双脚并拢（两脚中心距 14 cm），每跳 0.75 s：着地 0–0.25 s、腾空 0.25–0.50 s（离地最高约 7.7 cm）、着地 0.50–0.75 s；腾空中整个身体侧移 28 cm（中心 x −14 → +14 cm，再跳回）；空中膝 176°、落地膝 158–160°（微屈）；双肘屈约 98°、手放腰前不动；一下（左 + 右）1.5 s，3 s 两下",
+    "rep_cycle（真实节奏 0.75 + 0.75 = 1.5 s 一下：go 跳到左边、back 跳回右边，左右各跳一下算 1 次，同 h-jump-rope-sim 两跳一下的计次口径；未用 repUnit left+right，否则 text.py 按 3.0 s 一下计）；3 组 × 20 下，休 30 s；难度 2",
+    "coverFrame 11（0.37 s，向左腾空中段）"
+   ],
+   "flags": [
+    "地面不画线，文案写「想象一条线」（props 无画线道具，未改 props.js）",
+    "与 h-pogo-hop 原地弹跳区分：那条原地上下跳；本条双脚左右侧移跳",
+    "与 h-skater-bound 滑冰跳区分：那条单脚大幅侧跳；本条双脚并拢小幅侧跳",
+    "与 h-lateral-shuffle 侧向滑步区分：那条两脚交替贴地滑步；本条双脚同时离地跳",
+    "与 h-jump-rope-sim 模拟跳绳区分：那条原地小跳、手腕摇绳；本条左右跳越过线、手不动",
+    "难度取派单 1–2 中的 2（侧向落地控制比原地小跳难一些）；脚最低 −0.1 mm；自检最近 +36.7 mm；allowContact 为空（两脚并拢未贴实，脚–脚无接触登记）"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 1.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 19,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}
