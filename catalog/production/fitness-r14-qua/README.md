@@ -1,4 +1,4 @@
-# 健身动作库 r14 第一至七批 · qua 线（分支 `qua/fitness-r14`）
+# 健身动作库 r14 第一至八批 · qua 线（分支 `qua/fitness-r14`）
 
 基线 `origin/qua/user-fix-r1` `f6e6ace6`（audit-r1 rc v6 冻结）。mhgd 2026-12-06 派单（开哥 02:07 交办），qua 4 条，按顺序一条做全：站姿三角式拉伸、靠墙倒立屈臂下放、双哑铃俯身划船（重试）、哑铃深蹲推举（重试，各 3 轮不过即跳）。
 
@@ -13,6 +13,8 @@
 第六批（mhgd 06:48 派单，同分支）：双哑铃悬垂翻、哑铃过头深蹲（各 3 轮不过即跳；两条都先查重：库里无悬垂翻 / clean，无哑铃或徒手过头深蹲）。
 
 第七批（mhgd 07:29 派单，同分支）：哑铃绕头、原地青蛙跳（各 3 轮不过即跳；mhgd 已查重：库内无 halo / 绕头、无青蛙跳）。哑铃绕头是一只哑铃双手叠握：`check.mjs` 的哑铃检查加了 `clearBy`（哑铃到各身体区域的最近距离，查哑铃–头）和 `other`（另一只手在同一根握把上的入握把 / 片–手 / 接触数）。
+
+第八批（mhgd 08:15 派单，同分支）：脚跟搭椅直腿臀桥、前臂撑起臂屈伸、前臂侧桥肘膝收（各 3 轮不过即跳，严格每出一次预览算一轮；mhgd 已查重，无冲突）。
 
 只出沙箱预览（V5 低清拼图 + 低清 mp4；mp4 按 `.gitignore` 不进 Git，在沙箱 `output/fitness-r14-qua/<id>-preview.mp4`，已随回报发到飞书话题），**未渲染成片、未上传 R2、未切指针、未合 main、未开 PR**；配方 `reviewed:false`、`releaseEligible:false`。
 
@@ -41,6 +43,7 @@
 | `h-db-overhead-squat` | 哑铃过头深蹲 | 8 s（2 次 × 4.0 s，240 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-overhead-squat.js) · [recipe](recipes/h-db-overhead-squat.json) · [text](../v3-text/h-db-overhead-squat.json) · [ai-tags](../../ai-tags/actions/h-db-overhead-squat.json) · [sheet](previews/h-db-overhead-squat-sheet.png) |
 | `h-db-halo` | 哑铃绕头 | 8 s（2 圈 × 4.0 s，先右后左，240 帧） | **不收，跳过**（mhgd 08:05 定）：① V5 肘夹 0.780 低于已收最低先例（h-db-upright-row 0.800），且脑后段约 0.7 s 持续偏低、非单帧；② 哑铃从头顶上方绕，偏离真实贴耳绕头；③ 双手叠握、握把加长到 0.46 m 观感不真 · [spec](../../../drill-anim/specs/h-db-halo.js) · [recipe](recipes-skipped/h-db-halo.json) · [sheet](previews/h-db-halo-sheet.png) |
 | `h-frog-jump` | 原地青蛙跳 | 6 s（2 跳 × 3.0 s，180 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-frog-jump.js) · [recipe](recipes/h-frog-jump.json) · [text](../v3-text/h-frog-jump.json) · [ai-tags](../../ai-tags/actions/h-frog-jump.json) · [sheet](previews/h-frog-jump-sheet.png) |
+| `h-chair-straight-leg-bridge` | 脚跟搭椅直腿臀桥 | 8 s（2 次 × 4.0 s，240 帧） | **3 轮未过，跳过**（起落中段头入垫 −7.3 mm、放下段臀 −2.6 mm；交 mhgd 定） · [spec](../../../drill-anim/specs/h-chair-straight-leg-bridge.js) · [recipe](recipes-skipped/h-chair-straight-leg-bridge.json) · [sheet](previews/h-chair-straight-leg-bridge-sheet.png) |
 
 ## 自检（`check.mjs` V5 蒙皮网格 stride 6；数值见 `previews/<id>.metrics.json`）
 
@@ -95,6 +98,10 @@
 - **h-frog-jump**：新 spec，闭式不跑求解器（h-tuck-jump 写法，_fr14q2.mjs 前脚掌接地）。查重：mhgd 已查无青蛙跳；库内「深蹲跳 / jump squat」只有 o-squat-jump-stick（与胯同宽半蹲、膝约 120° 手臂后摆起跳、落地站稳停住），本条宽站脚尖外开、蹲到底（膝 48°）手指点地、每次落地蹲回到底连续跳，下蹲深度、起跳与落地方式都不同，不只是多手点地，判为不同动作照做。双踝 x ±0.24、脚尖外开 30°（前脚掌点沿脚方向固定，脚跟抬起时前脚掌不滑）；地面段骨盆按「髋在踝上方、膝取关键帧角」放置，底部膝 48°、前倾 52°；腾空 0.85–1.40 s 骨盆抛物线（最高 +24 cm），双腿取起跳/落地腿向量并保持腿长（+3.5 mm）伸直；手臂世界坐标：底部指尖钉在两脚之间的地面点（x ±0.06、z 0.14），其余按摆臂角（向下 → 向前 → 过头）固定臂长，hub elbowTwist 按实测扭转表补偿。一次 3.0 s（底 0.45、蹬起 0.4、腾空 0.55、缓冲回到底 0.9、底 0.7），2 次 6 s。
   轮次：第 1 轮（踝 ±0.21、外开 25°、手点 x ±0.10）：上臂/前臂插进大腿 39/36 mm、指尖离地 31 mm、空中膝只有 143–145°（引擎 floor 脚踩脚尖，踝比 footH 高约 4 cm）、过渡段 2 帧够不着告警 → 第 2 轮踝距加宽到 ±0.24、外开 30°、手点收到 x ±0.06 并下移、踝高按脚尖接地模型 footT、臂长封顶 0.478：穿插 0、指尖 −0.6 mm、告警 0，但空中膝 168°、底部 V5 肘夹 0.789（肘扭转 +42°）→ 第 3 轮 elbowTwist 实测表 + 空中腿长 +3.5 mm（中途试 +7 mm 膝锁 180° 告警、+3 mm 峰值 173.8° 两端 169°，取 +3.5 mm 前 13% 腾空即到位），即过。
   自检：求解告警 0、位置误差 0；站平/点地窗口双脚与双手钉点 V5/hub 0/0 mm；jumpcheck（mp4 每 3 帧）着地窗口脚最低 −0.1…0 mm、前脚掌滑移 0.1 mm，腾空窗口脚离地 ≥76.4 mm、最高 234 mm；底部指尖 −0.5/−0.6 mm（点地不穿）；**空中膝 172.3–175.5°（腾空离地段 ≥172°）**、底部膝 48°；肘 150.6–160.9°；**V5 肘夹 0.829（mp4 全程最低，蹬起段）、hub 0.962**；肘扭转 ≤22°；手/前臂/上臂–大腿、手/前臂–小腿网格穿插 0；骨盆 x 不漂（原地不前移）；循环：spec 45 条轨道首尾/末帧差 0；mp4 60 张配方机位不出框（边缘 0 像素）。
+- **h-chair-straight-leg-bridge**：新 spec，跑求解器（w-feet-on-chair-bridge 写法：同一坐标系、垫、椅 H 0.45 m、求解器 px/py 配肩 / 头 / 骨盆高度约束）。仰卧，双脚跟搭在椅面前沿（踝 x 0.73、z ±0.10）、脚尖朝上，两腿 reach 约束膝 175°；lift 轨道把骨盆转到 ALPHA 18°、胸反向 −5.4°，臀部沿伸直腿允许的弧线抬到肩–胯–踝一线；双手掌心钉在垫上。一次 4.0 s（静 0.2、上 1.0、停 1.0、放 1.5、触垫 0.3），2 次 8 s。
+  轮次：第 1 轮手臂 reach 约束卡住身体：求解告警 23 帧、膝最低 159°、前臂入垫 9.8 mm、V5 0.808 → 第 2 轮去掉手臂 reach，双手侧平放在垫上（HX −0.45 / HZ 0.655），前臂扭转补偿：膝 175°、告警 0、V5 0.835、穿插 0、脚跟贴椅 0 mm、顶端肩–胯–踝弯折 7.7°，但底部整个身体悬空约 19 mm（臀部没有轻触垫面），mp4 机位 k 0.75 头碰左边 → 第 3 轮骨盆高度目标 0.110（权重 3）、底部肩 / 头目标降到 0.086 / 0.118 并由 lift 交还 0.095 / 0.134、骨盆后倾 −0.5° 让臀先着垫、机位 k 1.0 + rightPalm：底部臀 0.2–0.8 mm 轻触、mp4 80 张不出框、告警 0，**但起落中段头入垫 −7.3 mm（f21 / f90 一带）、放下段躯干（臀）−2.6 mm**——头目标随 lift 线性插值与身体抬起不同步。3 轮未过，跳过。
+  第 3 轮自检：求解告警 0、位置误差 0.1 mm；脚跟 / 双手钉点 V5/hub 0/0 mm；膝 174.9–175.1°（全程 ≥172°）；肘 152.8–174.7°（手臂平放，不是伸直相位动作）；V5 肘夹 0.837（拼图）/ mp4 全程同档、hub 0.97；手–大腿穿插 0；小腿离椅面前沿 ≥45 mm；**离垫：头最低 −7.3 mm、躯干 −2.6 mm（不过）**、前臂 9.3 mm、手 1.1 mm；循环首尾一致；mp4 80 张不出框。
+  过后补探（不算轮次，只为给审核参考）：头目标改为全程 0.134 不降：头最低 −2.3 mm、底部臀离垫 5 mm，仍不过；要彻底改需让头 / 肩目标跟骨盆抬起同步（按 lift 非线性或直接按实测头高反解），工作量约 1–2 轮。文本与 ai-tags 未出文件、不登记 family；配方留 recipes-skipped/。
 
 ## 元数据（`tools/fitness-r14-qua/meta.json`；语音产物在沙箱 `/workspace/work/r14q-voice`，不进 Git）
 

@@ -157,7 +157,18 @@ A = [
         {'bone': 'leftHand', 'hub': 'leftPalm', 'when': [[0, 0.45], [2.3, 3.45], [5.3, 6.0]], 'label': 'touch-L'}],
   air=[[0.86, 1.39], [3.86, 4.39]], ground=[[0, 0.85], [1.4, 3.85], [4.4, 6.0]],
   deps=['drill-anim/specs/_fr14q.mjs', 'drill-anim/specs/_fr14q2.mjs'], b7=True),
+ dict(id='h-chair-straight-leg-bridge', nameZh='脚跟搭椅直腿臀桥', nameEn='Straight-Leg Bridge with Heels on a Chair',
+  item='脚跟搭椅直腿臀桥（瑜伽垫 + 椅子；r14 第八批）',
+  plans='仰卧在垫上，双脚跟搭在椅面前沿、脚尖朝上，两腿伸直（膝 ≥172°），双臂贴垫、掌心钉地；脚跟往下压把臀部抬到肩–胯–踝一线，顶端停 1 s，再慢慢放到臀部轻触垫面，接着起；一次 4.0 s（静 0.2、上 1.0、停 1.0、放 1.5、触垫 0.3），2 次 8 s，首尾帧相同；坐标、垫、椅、手臂与求解写法同 w-feet-on-chair-bridge（-r2 手臂滚转），脚跟沿椅面外移、双腿 reach 约束伸直',
+  camera={'dir': [0.1, 0.2, 1], 'fit': ['head', 'leftToe', 'rightToe', 'pelvis', 'leftKnee', 'rightKnee', 'leftPalm', 'rightPalm'], 'pad': 0.16, 'k': 1.0, 'at': 1.7},
+  pen='handL:thighL,handR:thighR', T=8, frames=[3, 21, 51, 95], mat=True, cs=1.15,
+  labels=['bottom: heels on the seat, legs straight', 'rising: heels press down', 'top hold: shoulders-hips-ankles in one line', 'lowering slowly'],
+  cam='0.1,0.2,1', views='cam:0.1,0.2,1;feet:1,0.3,0.05;top:0.05,1,0.3;side:0.02,0.15,-1', related='w-feet-on-chair-bridge',
+  pins=[{'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[0, 8]], 'label': 'heel-R'}, {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[0, 8]], 'label': 'heel-L'},
+        {'bone': 'rightHand', 'hub': 'rightPalm', 'when': [[0, 8]], 'label': 'hand-R'}, {'bone': 'leftHand', 'hub': 'leftPalm', 'when': [[0, 8]], 'label': 'hand-L'}],
+  deps=[], b8=True),
 ]
+B8 = '健身动作库 r14 第八批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 08:15 派单）：脚跟搭椅直腿臀桥、前臂撑起臂屈伸、前臂侧桥肘膝收；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B7 = '健身动作库 r14 第七批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 07:29 派单）：哑铃绕头、原地青蛙跳；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B6 = '健身动作库 r14 第六批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 06:48 派单）：双哑铃悬垂翻、哑铃过头深蹲；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B5 = '健身动作库 r14 第五批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 06:14 派单）：侧卧哑铃侧平举、单膝跪姿单臂哑铃推举；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
@@ -169,7 +180,7 @@ for a in A:
     out.append({'hands': {'left': a.get('handsMode', 'native'), 'right': a.get('handsMode', 'native')}, 'exerciseMat': a.get('mat', False), 'cameraScale': a.get('cs', 1.2), 'gap': a.get('gap', ''), 'pen': a['pen'], 'deps': D + a.get('deps', []),
       'id': a['id'], 'nameZh': a['nameZh'], 'nameEn': a['nameEn'], 'item': a['item'], 'plans': a['plans'], 'spec': a.get('spec', 'drill-anim/specs/%s.js' % a['id']),
       'camera': a['camera'], 'checks': {'pins': a['pins'] if 'pins' in a else stand(a['T']), 'allowContact': a.get('allow', [])}, 'sheetFrames': a['frames'], 'sheetLabels': a['labels'],
-      'sheetViews': a.get('views') or V(a['cam']), 'related': a['related'], 'status': 'draft', **({'meshClip': a['meshClip']} if a.get('meshClip') else {}), **({'air': a['air'], 'ground': a['ground']} if a.get('ground') else {}), **({'air': a['air'], 'groundL': a['groundL'], 'groundR': a['groundR']} if a.get('groundL') else {}), **({'brief': B2} if a.get('b2') else {}), **({'brief': B3} if a.get('b3') else {}), **({'brief': B4} if a.get('b4') else {}), **({'brief': B5} if a.get('b5') else {}), **({'brief': B6} if a.get('b6') else {}), **({'brief': B7} if a.get('b7') else {})})
+      'sheetViews': a.get('views') or V(a['cam']), 'related': a['related'], 'status': 'draft', **({'meshClip': a['meshClip']} if a.get('meshClip') else {}), **({'air': a['air'], 'ground': a['ground']} if a.get('ground') else {}), **({'air': a['air'], 'groundL': a['groundL'], 'groundR': a['groundR']} if a.get('groundL') else {}), **({'brief': B2} if a.get('b2') else {}), **({'brief': B3} if a.get('b3') else {}), **({'brief': B4} if a.get('b4') else {}), **({'brief': B5} if a.get('b5') else {}), **({'brief': B6} if a.get('b6') else {}), **({'brief': B7} if a.get('b7') else {}), **({'brief': B8} if a.get('b8') else {})})
 p = os.path.join(ROOT, 'tools/fitness-r14-qua/actions.json')
 old = {x['id']: x for x in json.load(open(p))['actions']} if os.path.exists(p) else {}
 for x in out:
