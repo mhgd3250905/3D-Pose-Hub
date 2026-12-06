@@ -33,6 +33,7 @@ CANDIDATE_FAMILIES = (
     'fitness-r14-r14j',
     'fitness-r14-walldb',
     'fitness-r14-wallslide',
+    'fitness-r14-wallsplit',
 )
 CAUTION_WORDS = {'knee': ['膝'], 'lumbar': ['腰', '下背'], 'shoulder': ['肩'], 'wrist': ['手腕', '腕'], 'neck': ['脖子', '颈'], 'ankle': ['脚踝', '踝'], 'hip': ['髋']}
 ORDER = {'none': 0, 'low': 1, 'moderate': 2}
