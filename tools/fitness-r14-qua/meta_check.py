@@ -18,7 +18,8 @@ sys.path.insert(0, str(REPO / 'tools/action-package-v3'))
 import text as T  # noqa: E402
 SCENES = {'home', 'office', 'gym', 'outdoor', 'hotel'}   # catalog/ai-tags/vocabulary.json dimensions.scenes
 # cover = representative peak frame (seconds into the loop); judged per action from the spec timeline, see README
-COVER_AT = {'h-wide-leg-fold-twist': (2.0, 'spec stillAt：8 s 静止保持（每帧同一姿势），宽距直腿前屈、右手扶砖、左臂指天、胸口转向上方手'),
+COVER_AT = {'h-revolved-chair': (2.0, 'spec stillAt：8 s 静止保持（每帧同一姿势），双膝并拢坐低、躯干转向右、左手扶右大腿外侧、右臂指天'),
+            'h-wide-leg-fold-twist': (2.0, 'spec stillAt：8 s 静止保持（每帧同一姿势），宽距直腿前屈、右手扶砖、左臂指天、胸口转向上方手'),
             'h-three-legged-dog': (2.5, 'spec stillAt：第 1 次抬腿停留中点（1.5–3.5 s），下犬式里右腿伸直抬到后上方、双手和左脚撑垫，最能说明「三腿下犬」；双脚着地的下犬见 keyFrames 0.2'),
             'h-flexed-arm-hang': (1.5, 'spec stillAt：保持段中点（0–3.0 s），下巴过杠、屈臂挂住不动，最能说明「屈臂悬垂」；慢放与直臂悬垂见 keyFrames 4.3 / 5.8'),
             'h-db-curl-to-press': (2.45, 'spec stillAt：第 1 次头顶锁肘停留中点（2.3–2.6 s），双臂伸直哑铃在肩正上方，最能说明「推过头顶」；弯举到肩前见 keyFrames 1.27'),

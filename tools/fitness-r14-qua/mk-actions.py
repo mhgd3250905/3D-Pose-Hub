@@ -221,6 +221,15 @@ A = [
   cam='0.75,0.2,0.8', views='cam:0.75,0.2,0.8;front:0.02,0.15,1;side:1,0.12,0.02;top:0.05,1,0.3', related='t-standing-straddle-hands-floor',
   pins=[{'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[0, 8]], 'label': 'stand-R'}, {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[0, 8]], 'label': 'stand-L'}, {'bone': 'rightHand', 'hub': 'rightPalm', 'when': [[0, 8]], 'label': 'hand-R-block'}],
   handsMode='support', deps=['drill-anim/specs/_fr14q.mjs', 'drill-anim/specs/_fb4a-body.mjs'], b10=True),
+ dict(id='h-revolved-chair', nameZh='扭转椅子式', nameEn='Revolved Chair Pose',
+  item='扭转椅子式（徒手，单侧计时；r14 第十批）',
+  plans='椅子式：双脚并拢、双膝并拢不前后错开，屈膝约 100°、屁股往后坐低，上身前倾约 55°；躯干转向右侧（胸口朝右），左手（下方手）手掌扶在右大腿外侧，右臂（上方手）向上伸直（肘 ≥172°），不做合掌顶肘版；8 s 单一静止姿势循环，首尾帧相同（同 h-revolved-triangle 静止保持做法）；演示向右转，另一侧为镜像',
+  camera={'dir': [-0.75, 0.2, 0.8], 'fit': ['head', 'leftPalm', 'rightPalm', 'leftToe', 'rightToe', 'pelvis', 'leftKnee', 'rightKnee'], 'pad': 0.12, 'k': 1.0, 'at': 2.0},
+  pen='handL:thighR,forearmL:thighR,forearmL:thighL,upperArmL:thighL,forearmL:torso,upperArmL:torso,upperArmL@0.3:torso,thighL:thighR,thighL@0.3:thighR,shinL:shinR,upperArmR@0.3:torso', T=8, frames=[0, 60, 120, 239], cs=1.1, gap='handL:thighR',
+  labels=['hold: chair, trunk turned right, left hand on the right outer thigh', 'still holding', 'still holding', 'last frame = first frame'],
+  cam='-0.75,0.2,0.8', views='cam:-0.75,0.2,0.8;front:0.02,0.15,1;side:-1,0.12,0.02;top:0.05,1,0.3', related='h-chair-pose',
+  pins=[{'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[0, 8]], 'label': 'stand-R'}, {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[0, 8]], 'label': 'stand-L'}, {'bone': 'leftHand', 'hub': 'leftPalm', 'when': [[0, 8]], 'label': 'hand-L-thigh'}],
+  allow=['handL|thighR', 'kneeL|kneeR'], handsMode='support', deps=['drill-anim/specs/_fr14q.mjs', 'drill-anim/specs/_fb4a-body.mjs'], b10=True),
 ]
 B10 = '健身动作库 r14 第十批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 11:21 派单）：宽距前屈扭转（扶砖）、扭转椅子式；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B9 = '健身动作库 r14 第九批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 09:44 派单）：哑铃弯举接推举、单杠屈臂悬垂、三腿下犬式；沙箱预览（拼图 + 低清 mp4），成片交渲染机'

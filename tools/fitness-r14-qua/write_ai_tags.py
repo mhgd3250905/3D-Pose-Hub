@@ -374,6 +374,22 @@ T['h-wide-leg-fold-twist'] = dict(
     confidence='high',
     diffReason='宽距直腿前屈加转体，有瑜伽砖垫高，入门者能做，定 2')
 
+T['h-revolved-chair'] = dict(
+    scenes=['home', 'office', 'gym', 'hotel', 'outdoor'], space='in-place', floorRequired=False, impact='none', sweat='light',
+    requiredEquipment=[], optionalEquipment=[], substitutes=[],
+    trainingType=['strength', 'mobility'], movementPattern=['squat', 'rotation'],
+    contraction=['isometric'], plane=['sagittal', 'transverse'], bodyRegion=['lower', 'core'],
+    primaryMuscles=['quadriceps', 'glute-max'], secondaryMuscles=['obliques', 'adductors'], stabilizers=['abs', 'erectors', 'calves'],
+    joints=[{'joint': 'knee', 'actions': ['isometric-hold']}, {'joint': 'hip', 'actions': ['flexion', 'adduction']},
+            {'joint': 'thoracic-spine', 'actions': ['rotation']}, {'joint': 'shoulder', 'actions': ['flexion']}],
+    intensity='moderate', prerequisites=[], laterality='unilateral', jointStress=js(knee='low', lumbar='low'),
+    populationNotes=[], sessionRole=['main', 'warmup'], goals=['strength', 'mobility'],
+    alternatives=['w-wall-sit'], regressions=['w-wall-sit'], progressions=[],
+    aiSummary={'zh': '双膝并拢坐成椅子式，上身转向一侧，一手扶另一侧大腿外侧、一臂向上伸直，每侧保持 20 秒，练大腿和臀。',
+               'en': 'Chair pose with knees together, turn your chest to one side with a hand on the other outer thigh and the top arm up; hold 20 s each side.'},
+    confidence='high',
+    diffReason='屈膝坐低保持加转体，徒手站着做，入门者能做，定 2')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

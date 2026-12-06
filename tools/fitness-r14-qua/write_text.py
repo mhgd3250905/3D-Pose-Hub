@@ -697,6 +697,37 @@ T['h-wide-leg-fold-twist'] = dict(
            '演示为静止保持（无进入/退出过程），同 h-revolved-triangle 先例；扶砖手–砖为与道具接触，身体部位不互碰，allowContact 为空',
            '器械 id 用 ai-tags vocabulary 的正式 id block（瑜伽砖），派单写的 yoga-block 不在词表里'])
 
+T['h-revolved-chair'] = dict(
+    name=zhen('扭转椅子式', 'Revolved Chair Pose'),
+    purpose=zhen('双膝并拢坐低成椅子式，上身转向一侧，练大腿前侧和屁股的力量，同时活动上背的转动', 'Sit low in chair pose with your knees together and turn your chest to one side. It strengthens your thighs and glutes and works upper-back rotation.'),
+    cues=[c(1, '坐低转身，下方手扶另一侧大腿外侧', 'Sit low, turn, and rest the lower hand on the outside of the other thigh', True),
+          c(2, '双脚并拢、膝盖并在一起，屈膝往后坐，像坐在椅子上；上身往前倾，背保持长。', 'Feet and knees together, bend your knees and sit back as if onto a chair. Lean your chest forward and keep your back long.'),
+          c(3, '胸口转向一侧，上方手臂向上伸直；两个膝盖对齐，不要一前一后。同一侧做完再换另一侧。', 'Turn your chest to one side and reach the top arm straight up. Keep your knees level, not one ahead of the other. Finish one side before switching to the other.')],
+    errors=[zhen('转身时两个膝盖一前一后错开', 'Letting one knee slide ahead of the other as you turn.'),
+            zhen('为了转得多弓着背、耸着肩', 'Rounding your back and shrugging to turn further.')],
+    cautions=[zhen('膝盖不舒服时站高一点，不用坐那么低', 'If your knees feel uncomfortable, sit a little higher.'),
+              zhen('站不稳时双脚稍微分开一点再转', 'If you wobble, set your feet a little apart before you turn.')],
+    tags={'category': 'strength', 'activeMuscles': ['quadriceps', 'glute-max'], 'synergistMuscles': ['obliques', 'upper-back', 'abs'], 'equipment': [], 'position': 'standing', 'difficulty': 2},
+    unilateral=True, startingSide='right',
+    dose={'mode': 'time', 'sets': 2, 'seconds': 20, 'restSeconds': 15},
+    phases={'start': zhen('坐成椅子', 'Sit into chair'), 'peak': zhen('转身伸臂', 'Turn and reach up'), 'end': zhen('稳住保持', 'Hold steady')},
+    training={'kind': 'hold', 'leadSeconds': 1, 'perSide': 'each-side-separately', 'source': 'timer'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'hold',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'set': [{'at': 0, 'key': 'p.go'},
+                   {'at': 3, 'role': 'posture', 'zh': '两个膝盖并拢对齐', 'en': 'Knees together and level', 'from': ['cue3', 'commonErrors[0]']},
+                   {'at': 8, 'role': 'halfway', 'zh': '背保持长，上面的手往上够', 'en': 'Long back, top hand reaches up', 'from': ['cue2', 'commonErrors[1]']},
+                   {'at': 13, 'role': 'safety', 'zh': '膝盖不舒服，就站高一点', 'en': 'Knees uncomfortable? Sit a little higher', 'from': ['cautions[0]']},
+                   {'at': 17, 'key': 'n.3'}, {'at': 18, 'key': 'n.2'}, {'at': 19, 'key': 'n.1'}],
+           'afterSet': {'moreSetsSameSide': ['p.rest', 'sec.15'], 'sideDone': ['p.release', 'p.switch_left'], 'allDone': ['p.release', 'p.nice']},
+           'sides': {'order': ['right', 'left'], 'perSide': 'each-side-separately'}},
+    changes=['fitness-r14 第十批（qua，2026-12-06）新动作，mhgd 11:21 派单（开工前查重无冲突）：椅子式屈膝屈髋坐低、双膝并拢不错开，躯干转向一侧，下方手掌扶另一侧大腿外侧，上方手臂向上伸直（不做合掌顶肘版）',
+             '计时保持，每侧 2 组 × 20 秒，休 15 秒；doseRange 秒数 [10, 40]；站着原地换边，不写 sideSwitchSeconds；难度 2；口播用「同一侧 / 另一侧」',
+             '演示向右转（startingSide right），文字不写死左右；8 s 单一静止姿势循环（同 h-revolved-triangle / h-wide-leg-fold-twist 静止保持做法）；屈膝 100°、上身前倾 65°、腰段转 85°（骨盆不转，双膝平齐）'],
+    flags=['与 h-chair-pose（幻椅式：双臂举过头、不转体，antigravity/fitness-r14-anti）区分：本条躯干转向一侧，一手扶另一侧大腿外侧、一臂向上',
+           '演示为静止保持（无进入/退出过程），同 h-revolved-triangle 先例',
+           '手–大腿外侧、双膝并拢为身体部位真实接触，已登记 allowContact（handL|thighR、kneeL|kneeR）'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:
