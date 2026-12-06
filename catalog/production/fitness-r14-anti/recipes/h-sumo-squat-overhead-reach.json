@@ -1,0 +1,82 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-sumo-squat-overhead-reach",
+  "nameZh": "宽距深蹲起身举臂",
+  "nameEn": "Sumo Squat to Overhead Reach",
+  "spec": "drill-anim/specs/h-sumo-squat-overhead-reach.js",
+  "specSha256Lf": "87e8d0fcaadc99d91ce666b522fb29d0dbc472d879204fb55d5ed784efcecdec",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 0.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.45,
+      0.16,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "at": 2.9
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets + preview mp4); V5 production render left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14（antigravity/fitness-r14-anti）：徒手宽距深蹲下蹲（双脚宽站距外八稳踩、膝顺脚尖），起身时双臂伸直经体侧划弧举过头顶，再随下蹲经体侧放下形成闭环（8s 240 帧 2 下闭环，bilateral，徒手，难度 1）",
+    "plans": "宽距站立（双脚 ±0.34 m 外八 25° 钉地漂移 0.0 mm），闭式 bisect 求解膝角 174.5° ↔ 90° 宽距深蹲，同步驱动双直臂（elbow >= 174°）沿体侧冠状面平滑划弧由大腿外侧（24°）经水平侧展举至过头（172°）并原路随下蹲放下。",
+    "selectedSpec": "drill-anim/specs/h-sumo-squat-overhead-reach.js",
+    "relatedPublishedAction": "h-sumo-pry"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

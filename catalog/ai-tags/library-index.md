@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 525 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 185 个设计候选。
+本表按稳定 ID 收录 526 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 186 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（303）
+## 力量（304）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -195,6 +195,7 @@
 | [低台阶单腿下蹲点跟](actions/h-step-down-heel-tap.json)<br>Lateral Step-Down with Heel Tap | [双语说明](../production/v3-text/h-step-down-heel-tap.json) | 设计候选 | 下肢 | 台阶 | 居家、健身房、户外 | 一只脚踩在低台阶上屈膝下蹲，另一只脚跟轻点地面再用台上腿站起；一侧做完换边。 |
 | [桌沿直腿反向划船](actions/h-straight-leg-table-inverted-row.json)<br>Straight-Leg Table Inverted Row | [双语说明](../production/v3-text/h-straight-leg-table-inverted-row.json) | r2-v44 已收录 | 上肢、核心 | 桌子/台面 | 居家 | 仰躺在结实桌子下，双手正握桌沿，腿伸直脚跟着地，把胸口拉向桌沿再放低。 |
 | [马步提踵](actions/h-sumo-squat-calf-raise.json)<br>Horse Stance Calf Raise | [双语说明](../production/v3-text/h-sumo-squat-calf-raise.json) | 设计候选 | 下肢 | 徒手 | 居家、办公室、健身房、酒店、户外 | 马步里提踵，同时练大腿和小腿，徒手、原地、办公室也能做。 |
+| [宽距深蹲起身举臂](actions/h-sumo-squat-overhead-reach.json)<br>Sumo Squat to Overhead Reach | [双语说明](../production/v3-text/h-sumo-squat-overhead-reach.json) | 设计候选 | 全身 | 徒手 | 居家、办公室、健身房、酒店、户外 | 徒手宽站距脚尖外开下蹲，起身时双臂伸直经体侧划弧举过头顶、再随下蹲放下，全身热身与下肢动作，难度 1。 |
 | [俯卧超人式](actions/h-superman.json)<br>Superman | [双语说明](../production/v3-text/h-superman.json) | r2-v44 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 俯卧同时抬起手脚，练背部和臀部，改善久坐驼背。 |
 | [仰卧交替直腿下放](actions/h-supine-alternating-leg-lower.json)<br>Supine Alternating Leg Lower | [双语说明](../production/v3-text/h-supine-alternating-leg-lower.json) | 设计候选 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧双腿竖起，轮流放一条直腿到离地一拳，练肚子把腰按在垫上。 |
 | [仰卧套脚弹力带交替提膝](actions/h-supine-band-march.json)<br>Supine Mini-Band March | [双语说明](../production/v3-text/h-supine-band-march.json) | 设计候选 | 核心、下肢 | 迷你弹力带 | 居家、健身房、酒店 | 仰卧屈膝、迷你带套脚，腰贴地左右轮流提膝，练腹部和髋前侧。 |

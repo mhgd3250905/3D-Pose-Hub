@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（26 项通过，1 项 3 轮未过已跳过）
+## 动作清单（27 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -32,6 +32,7 @@
 | 24 | `h-prone-straight-leg-abduction` | 俯卧直腿外展（Prone Straight-Leg Abduction） | 8.0 s（240 帧，2 下）/ `coverFrame: 57` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-prone-straight-leg-abduction.js) · [recipe](recipes/h-prone-straight-leg-abduction.json) · [text](../v3-text/h-prone-straight-leg-abduction.json) · [ai-tags](../../ai-tags/actions/h-prone-straight-leg-abduction.json) · [sheet](previews/h-prone-straight-leg-abduction-sheet.png) |
 | 25 | `h-chair-seated-thoracic-extension-reach` | 坐椅持物胸椎后仰（Seated Chair Thoracic Extension Reach） | 6.0 s（180 帧，1 下 3-1-2）/ `coverFrame: 105` | **通过**（首轮一次定版，`bilateral`） | [spec](../../../drill-anim/specs/h-chair-seated-thoracic-extension-reach.js) · [recipe](recipes/h-chair-seated-thoracic-extension-reach.json) · [text](../v3-text/h-chair-seated-thoracic-extension-reach.json) · [ai-tags](../../ai-tags/actions/h-chair-seated-thoracic-extension-reach.json) · [sheet](previews/h-chair-seated-thoracic-extension-reach-sheet.png) |
 | 26 | `h-towel-isometric-row` | 坐姿毛巾套脚静力划船（Seated Foot-Anchored Towel Row Hold） | 6.0 s（180 帧，静力闭环）/ `coverFrame: 90` | **通过**（3 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-towel-isometric-row.js) · [recipe](recipes/h-towel-isometric-row.json) · [text](../v3-text/h-towel-isometric-row.json) · [ai-tags](../../ai-tags/actions/h-towel-isometric-row.json) · [sheet](previews/h-towel-isometric-row-sheet.png) |
+| 27 | `h-sumo-squat-overhead-reach` | 宽距深蹲起身举臂（Sumo Squat to Overhead Reach） | 8.0 s（240 帧，2 下）/ `coverFrame: 87` | **通过**（首轮一次定版，`bilateral`） | [spec](../../../drill-anim/specs/h-sumo-squat-overhead-reach.js) · [recipe](recipes/h-sumo-squat-overhead-reach.json) · [text](../v3-text/h-sumo-squat-overhead-reach.json) · [ai-tags](../../ai-tags/actions/h-sumo-squat-overhead-reach.json) · [sheet](previews/h-sumo-squat-overhead-reach-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -771,3 +772,31 @@
 | `primaryCue` | 4.44 s / -16.1 | 3.85 s / -16.2 | — | pass / pass |
 | `r.1`（`afterRep: 1`） | 2.51 s / -16.1 | 2.09 s / -16.1 | <= 7.0 s | pass / pass |
 | `r.3`（`afterRep: 3`） | 2.60 s / -16.2 | 1.88 s / -16.1 | <= 7.0 s | pass / pass |
+
+---
+
+## `h-sumo-squat-overhead-reach`（宽距深蹲起身举臂 · 第二十七批 1/1，首轮一次定版，`bilateral`）
+
+- **查重记录与 `h-sumo-squat` 区分**：开工前已中英多关键词复查 `origin/main`、全部 10 个远端 `r14` 分支（含 `hark/fitness-r14-wallabd`）及本地全库，确认 0 撞车；已于本节及 [h-sumo-squat-overhead-reach.json](../v3-text/h-sumo-squat-overhead-reach.json) `review.r3.flags` 明确区分：
+  - `h-sumo-squat`（徒手宽距深蹲）：纯下肢宽距深蹲，不举臂；
+  - `h-db-sumo-squat`（双手持铃相扑深蹲）：双手垂握哑铃下蹲起身，不举臂；
+  - `h-sumo-pry`（相扑深蹲肘推膝停留）：底位静态停留用肘推膝开胯；
+  - 本动作 `h-sumo-squat-overhead-reach`：徒手宽站距（双脚 `±0.34 m`、外八 `25°`）深蹲下蹲至 `90°`，起身时双直臂（`elbow 173.9–176.4°`）经体侧冠状面划大弧举过头顶，再随下次下蹲经体侧放下形成完整闭环。
+- **V5 数值结果（`stride 3` 80 帧全周期复验，完整明细见 [h-sumo-squat-overhead-reach.metrics.json](previews/h-sumo-squat-overhead-reach.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.00 mm`、`loopMm = 0.228 mm`（`f0` vs `f237`，`f0 == f240`）
+  - **宽距深蹲与体侧举臂全周期达标**：双膝由站直 `174.6°` 顺脚尖下蹲至 **`90.0°`**（`L=R`，零膝内扣）；双臂全程伸直 **`173.9–176.4°`**（`L=R ≥ 172°` PASS）沿体侧由大腿外侧 `24°` 经水平侧展平滑划弧举至过头 `172°`，`armMinRadius = 0.843`、`max|elbowTwist| = 11.0°`（零肩肘扭挤）
+  - **钉地与净空**：双脚 80 帧钉地漂移全 **`0.0 mm`**（`hubPins` 全 `0.0 mm`），平踩地面 `floorMinMm.footL/R = 0.0 / 0.0 mm`；`selfClipWorst = +137.4 mm`（`forearmL|thighL`，零穿模）；`allowContact` 仅登记 `['footL|floor', 'footR|floor']`。
+- **预览验证**：
+  - 4×4 拼图：[h-sumo-squat-overhead-reach-sheet.png](previews/h-sumo-squat-overhead-reach-sheet.png)（`cam / side / front / top` × `f000 / f057 / f087 / f237`，Round 1 视觉复核 **ONE-SHOT 10/10 CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-sumo-squat-overhead-reach-preview.mp4`，按 `.gitignore` 不入 Git）：80 帧 @ 10 fps = 8.0 s（320×320，90 KB，2 下闭环），首尾帧平均像素差 **`0.0000`**。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-sumo-squat-overhead-reach.json](../v3-text/h-sumo-squat-overhead-reach.json)）：STYLE r3 + §8 + §9，`bilateral`，徒手（`equipment: []`），`rep_hold` `3 组 × 12 次，休 45 s`（`doseRange: 2–4 × 8–15 次 / 30–60 s`，`repSeconds: 4.0 s`：`go 1.5 / hold 0.5 / back 2.0`），仅写 `tags.difficulty: 1`，`coverFrame: 87`、`review.r3.flags`；全文件零禁词，`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-sumo-squat-overhead-reach.json](../../ai-tags/actions/h-sumo-squat-overhead-reach.json)）：`scenes: ["home", "office", "gym", "hotel", "outdoor"]`、`requiredEquipment: []`、`bodyRegion: ["full"]`、`laterality: "bilateral"`、`difficulty: 1`；`tools/ai-tags/validate.py --strict` 返回 `526/526 OK`（0 警告），`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-sumo-squat-overhead-reach/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.86 s / -16.0 | 1.70 s / -16.0 | — | pass / pass |
+| `primaryCue` | 4.18 s / -16.2 | 3.53 s / -16.2 | — | pass / pass |
+| `r.4`（`afterRep: 4`） | 2.51 s / -16.2 | 2.04 s / -16.2 | <= 3.0 s | pass / pass |
+| `r.8`（`afterRep: 8`） | 2.76 s / -16.2 | 2.04 s / -16.0 | <= 3.0 s | pass / pass |
