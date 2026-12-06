@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（17 项通过，1 项 3 轮未过已跳过）
+## 动作清单（18 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -23,6 +23,7 @@
 | 15 | `h-push-up-shoulder-tap` | 俯卧撑接交替触肩（Push-Up to Shoulder Tap） | 8.0 s（240 帧，2 下交替）/ `coverFrame: 93` | **通过**（3 轮定版，`bilateral` 交替） | [spec](../../../drill-anim/specs/h-push-up-shoulder-tap.js) · [recipe](recipes/h-push-up-shoulder-tap.json) · [text](../v3-text/h-push-up-shoulder-tap.json) · [ai-tags](../../ai-tags/actions/h-push-up-shoulder-tap.json) · [sheet](previews/h-push-up-shoulder-tap-sheet.png) |
 | 16 | `h-supine-db-serratus-punch` | 仰卧哑铃单臂肩胛上推（Supine Dumbbell Single-Arm Serratus Punch） | 8.0 s（240 帧，2 下）/ `coverFrame: 54` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-supine-db-serratus-punch.js) · [recipe](recipes/h-supine-db-serratus-punch.json) · [text](../v3-text/h-supine-db-serratus-punch.json) · [ai-tags](../../ai-tags/actions/h-supine-db-serratus-punch.json) · [sheet](previews/h-supine-db-serratus-punch-sheet.png) |
 | 17 | `h-flexed-arm-hang-knee-raise` | 单杠屈臂悬垂抬膝（Flexed-Arm Hang Knee Raise） | 8.0 s（240 帧，2 下）/ `coverFrame: 54` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-flexed-arm-hang-knee-raise.js) · [recipe](recipes/h-flexed-arm-hang-knee-raise.json) · [text](../v3-text/h-flexed-arm-hang-knee-raise.json) · [ai-tags](../../ai-tags/actions/h-flexed-arm-hang-knee-raise.json) · [sheet](previews/h-flexed-arm-hang-knee-raise-sheet.png) |
+| 18 | `h-rock-to-stand` | 滚背起立（Rock to Stand） | 6.0 s（180 帧，1 下）/ `coverFrame: 90` | **通过**（3 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-rock-to-stand.js) · [recipe](recipes/h-rock-to-stand.json) · [text](../v3-text/h-rock-to-stand.json) · [ai-tags](../../ai-tags/actions/h-rock-to-stand.json) · [sheet](previews/h-rock-to-stand-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -497,3 +498,33 @@
 | `primaryCue` | 4.41 s / -16.2 | 3.51 s / -16.2 | — | pass / pass |
 | `r.1`（`afterRep: 1`） | 2.18 s / -16.2 | 1.35 s / -16.2 | <= 3.0 s | pass / pass |
 | `r.3`（`afterRep: 3`） | 2.32 s / -16.1 | 1.70 s / -16.1 | <= 3.0 s | pass / pass |
+
+---
+
+## `h-rock-to-stand`（滚背起立 · 第十八批 1/1，Round 3 定版，`bilateral`）
+
+- **查重记录与近似动作区分**：开工前已全库复查 `*rock*`、`*roll*`、`*sit-to-stand*` 及中文关键词（滚背/起立/滚动），确认 0 命中无撞车；已于 [h-rock-to-stand.json](../v3-text/h-rock-to-stand.json) `review.r3.flags` 明确区分 `h-rolling-like-a-ball`（抱胫全程坐姿团身滚背不起立）、`h-cross-legged-sit-to-stand`（盘腿坐起不滚背）、`h-chair-sit-to-stand`（椅面坐起）与 `h-squat`（标准深蹲不坐地滚背）。
+- **动作编排、滚动接触说明与先例**：
+  - 6.0 s（180 帧）完整闭环：垫中直立（`knee = 174.6° >= 172°`）-> 深蹲坐垫 -> 团身圆背向后滚至肩胛着垫（膝靠近胸、双臂前伸不抱腿、动态收下巴 `+30°` 头不着垫）-> 借势前滚踩回原脚位 -> 不扶地直接蹬直站起（双脚落回起点，`loopMm = 0.000 mm`）。
+  - 真实接触说明：`qa.allowContact` 仅登记 `['footL|mat', 'footR|mat']`（双脚与垫子接触）；臀部与背部在滚背过程中与垫子属滚动接触，沿用 `h-rolling-like-a-ball` 先例不写入 `allowContact`，由全周期 `floorMinMm.torso` 逐帧检验零穿模。
+- **3 轮迭代记录**：
+  - Round 1：无滑移凸背滚动骨架与不扶地起立一次成形，但站立膝偏软（`165.7°`）、`chest.body + chest.waist` 叠弯致 `maxPosErrMm = 15.4 mm`、滚背悬浮 `21–27 mm`，且 `SIT <-> SQUAT` 出现 `thighR|upperArmR = -24.4 mm` 穿模。
+  - Round 2：抬高站姿骨盆（`standKnee = 174.6°`）、改为单 `chest.waist` 消除 `torso` 误差（`0.18 mm`）、抬高外展前伸双臂（`selfClipWorst` 升至 `+48.7 mm`），但去掉 `chest.body` 后 `PR = -134°` 最深处 `torso` 探至 `-51.8 mm`、`head -30.0 mm`。
+  - Round 3 定版：按 V5 逐帧实测反解校准 `HC_T` 并将最深滚角定为 `PR = -124°`（`thor = 42°`、`headPitch = +30°`）；滚背全程脊柱贴垫（`f66=+3.0 / f72=+2.4 / f78=-0.2 / f105=+0.8 mm`，最深穿入仅 `0.2 mm` 远优于 `-2 mm` 容差），最深滚背时头部离垫 **`+82.5 mm`**，四视角视觉复核 **CLEAN PASS**。
+- **V5 数值结果（`stride 3` 60 帧全周期复验，完整明细见 [h-rock-to-stand.metrics.json](previews/h-rock-to-stand.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.18 mm`、`loopMm = 0.000 mm`
+  - **关键姿态达标**：站立膝角 **`174.6 / 174.6°`**（`>= 172°` PASS）；滚背最深（`f90`）肩胛着垫、**头离垫 `+82.5 mm`**（`8.25 cm`，全程头不着垫）；滚背全程背与垫**最深穿入 `0.2 mm`**（`floorMinMm.torso = -0.2 mm`，零穿模）；双手全程不撑地不抱腿（`minHandY = 395.3 mm`）；站立与深蹲窗口双脚钉地漂移 `0.0 / 0.0 mm`、`footL/R = 0.0 / 0.0 mm`、站起双脚落回起点；`armMinRadius = 0.854`、`selfClipWorst = +48.7 mm`（`thighR|upperArmR`，零穿模）。
+- **预览验证**：
+  - 4×4 拼图：[h-rock-to-stand-sheet.png](previews/h-rock-to-stand-sheet.png)（`cam / side / front / top` × `f0 / f42 / f90 / f135`，图注全部为实测膝角/肘角/背高/头高/手高/脚高，Round 3 视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-rock-to-stand-preview.mp4`，按 `.gitignore` 不入 Git）：60 帧 @ 10 fps = 6.0 s（360×360，88 KB，1 下闭环），首尾帧平均像素差 `0.0000`。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-rock-to-stand.json](../v3-text/h-rock-to-stand.json)）：STYLE r3 + §8 + §9，`bilateral`，`rep_updown` `3 组 × 6 次，休 45 s`（`doseRange: 2–4 × 4–10 次 / 30–60 s`，`repSeconds: 4.5 s`：`go 2.0 / hold 0.3 / back 2.2`），`tags.difficulty: 2`，器械 `mat`，`coverFrame: 90`、`review.r3.flags`；`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-rock-to-stand.json](../../ai-tags/actions/h-rock-to-stand.json)）：`scenes: ["home", "gym", "hotel"]`、`requiredEquipment: ["mat"]`、`laterality: "bilateral"`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `517/517 OK`（0 警告），`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-rock-to-stand/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 0.93 s / -16.1 | 0.98 s / -16.2 | — | pass / pass |
+| `primaryCue` | 4.06 s / -16.2 | 4.41 s / -16.1 | — | pass / pass |
+| `r.1`（`afterRep: 1`） | 2.21 s / -16.1 | 1.83 s / -16.2 | <= 3.5 s | pass / pass |
+| `r.3`（`afterRep: 3`） | 2.60 s / -16.2 | 2.16 s / -16.0 | <= 3.5 s | pass / pass |
