@@ -1,0 +1,214 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-side-lying-elbow-push-reach",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-side-lying-elbow-push-reach.js",
+  "catalog/production/fitness-yao/README.md"
+ ],
+ "name": {
+  "zh": "侧卧肘撑推起开臂",
+  "en": "Side-Lying Elbow Push and Reach"
+ },
+ "purpose": {
+  "zh": "侧躺用下面的前臂撑地，压地把胸口顶起来，同时上面的手臂先往前下方伸，再向天花板、向后画一个大弧打开；练撑地一侧肩胛的推力，也打开上背和胸口",
+  "en": "Lie on your side propped on your bottom forearm. Press into the floor to lift your chest away from it while your top arm reaches forward and down, then sweeps up toward the ceiling and back in a big arc. Builds pushing strength around the bottom shoulder blade and opens your upper back and chest."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "前臂压地，把胸口从地上推高",
+    "en": "Press the forearm down and lift your chest"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "侧躺，下面的手肘弯成直角撑在肩膀正下方，前臂朝前平放；双膝弯曲叠在一起，下面的胯贴着垫子；上面的手臂伸直放在胸前。",
+    "en": "Lie on your side with the bottom elbow bent to a right angle right under the shoulder and the forearm flat, pointing forward. Bend your knees and stack them, bottom hip on the mat, and hold your top arm straight out in front of your chest."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "下面的前臂压地，把胸口往上推高；上面的手臂先往前下方伸远，再向天花板、往身后画一个大弧打开，胸口跟着转开，眼睛看着手；在后面停一下，再沿原路慢慢放回。一侧做完全部组再换另一侧。",
+    "en": "Press the bottom forearm into the floor and lift your chest. Reach the top arm long forward and down, then sweep it up toward the ceiling and behind you in a big arc, letting your chest turn open and your eyes follow the hand. Pause behind, then slowly bring it back the same way. Finish all sets on one side before switching."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "撑地的肩膀塌下去，胸口贴回地面",
+   "en": "Letting the supporting shoulder sag so your chest sinks back toward the floor."
+  },
+  {
+   "zh": "手往后打开时膝盖分开、上面的胯跟着往后倒",
+   "en": "Letting the knees come apart and the top hip roll back as the arm opens."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "撑地的肩膀不舒服就把胸口推得低一点，或者先躺平只做手臂画弧",
+   "en": "If the supporting shoulder is uncomfortable, push up less, or lie flat and do just the arm sweep."
+  },
+  {
+   "zh": "手往后打开到肩前侧有拉伸感就停，不要硬压",
+   "en": "Stop opening once you feel a stretch across the front of the shoulder instead of forcing it."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "scapular",
+   "serratus"
+  ],
+  "synergistMuscles": [
+   "obliques",
+   "chest"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "side-lying",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 8,
+  "restSeconds": 30
+ },
+ "doseRange": {
+  "sets": [
+   1,
+   3
+  ],
+  "reps": [
+   6,
+   10
+  ],
+  "restSeconds": [
+   20,
+   45
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "侧躺肘撑",
+   "en": "Propped on side"
+  },
+  "peak": {
+   "zh": "胸口转开",
+   "en": "Chest open"
+  },
+  "end": {
+   "zh": "手放回前面",
+   "en": "Hand in front"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 3.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 3.0
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3",
+  "sideSwitchSeconds": 10
+ },
+ "review": {
+  "fitness-yao": {
+   "changes": [
+    "fitness-yao（Hark wt-a，2026-12-07，来源 B站「刀刻特Yao」）新写：左侧在下，左肘屈约 90° 钉在垫上肩下一点，左前臂朝前平放；双膝屈曲叠放（胯屈 50°、膝屈 95°），左胯贴垫；胸口抬高分两段：chest.body 绕前后轴 18°（以骨盆为轴）+ 腰侧弯（c0 求解，让左肘始终落在垫上那一点）；推起 = 左肩在胸口坐标里向垫子方向移 35 mm（v5.scapulaShift 显示），c0 跟着把胸口抬高 16 mm；左臂 IK 的 pole 前后位置随推起量向脚一侧移 0.05 m，抵消肩移带来的肘滑动；上手：手腕在胸口坐标前后—左右平面里画弧，角度 前下方 28°→38°（手腕离肩 0.472 m、右肘约 154° 接近伸直；伸远时右肩向前移 15 mm）→ 向上 −90° → 身后 −150°，回程同路；打开段胸口绕身体长轴转开 30°；左肘 106.2–115.7°，右肘 153.5–153.6°；左肘漂移 1.0 mm、左手漂移 0 mm；右手离垫最近 268.2 mm；一圈 10 s：静 0.4、推起+前伸 1.4、停 0.4、向上向后打开 2.4、停 1.0、回程 2.6、放松 1.2、静 0.6",
+    "rep_hold（每侧 2 组 × 8 次，休 30 s；一侧做完全部组再换边）；startingSide=left（动画左侧在下）；难度 2；器械 mat",
+    "coverFrame 150（手臂打开到身后）"
+   ],
+   "flags": [
+    "最接近：h-open-book 侧卧开书式——那条完全侧躺、头枕垫、下侧手臂前伸放地；本条下侧前臂撑地把胸口推高，上手先向前下伸远再打开",
+    "与 h-side-plank-reach-through-straight 区分：那条胯离地成侧桥、上手从身下穿过；本条胯贴地，只推胸口",
+    "与 t-forearm-side-plank 区分：那条胯离地静止保持；本条胯贴地",
+    "偏离：眼随手只靠胸口转开带动头，头不单独转；推起靠左肩在胸口坐标里移动显示（scapulaShift），真人肩胛还会有更多向前滑的动作",
+    "自检最近 +25.1 mm（shinR|thighL，f0）；逐帧 151 帧求解警告 0 帧；首尾帧关节差 0 mm"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 7.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "前臂一直压着地，胸口不往下塌",
+    "en": "Forearm pressing down, chest stays lifted",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "两个膝盖叠在一起，眼睛看着手",
+    "en": "Knees stacked, eyes following your hand",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_right"
+   ]
+  },
+  "sides": {
+   "order": [
+    "left",
+    "right"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边"
+  }
+ }
+}
