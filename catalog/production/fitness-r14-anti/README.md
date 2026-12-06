@@ -351,14 +351,14 @@
 
 ## `h-wall-hip-press-hold`（侧墙单腿顶膝静撑 · 第十三批 2/2，Round 3 定版，`unilateral`，`startingSide: "left"`）
 
-- **查重与 `h-single-leg-balance-hold` / `h-side-leg-raise` 区分**：已查重无撞车并登记于 [h-wall-hip-press-hold.json](../v3-text/h-wall-hip-press-hold.json) `review.r3.flags`——本条侧身贴墙站，靠墙（左）腿屈膝 `90°` 抬平并以外侧膝盖持续向墙面等长顶推（首段 `1.0 s` 由离墙 `+10.4 mm` 平滑移至贴墙 `+0.3 mm`），外侧支撑（右）腿全程伸直（`173.5° >= 172°`），膝–墙接触为真实接触并登记 `qa.allowContact: ['thighL|wall', 'shinL|wall']`；与无墙自由平衡的 `h-single-leg-balance-hold` 及直腿动态侧抬落的 `h-side-leg-raise` 明确区分。
+- **查重与 `h-single-leg-balance-hold` / `h-side-leg-raise` 区分**：已查重无撞车并登记于 [h-wall-hip-press-hold.json](../v3-text/h-wall-hip-press-hold.json) `review.r3.flags`——本条侧身贴墙站，靠墙（左）腿屈膝 `90°` 抬平并以外侧膝下小腿外侧贴墙持续等长顶推（首段 `1.0 s` 由离墙 `+10.4 mm` 平滑移至小腿外侧贴墙 `+0.3 mm`），外侧支撑（右）腿全程伸直（`173.5° >= 172°`），小腿外侧贴墙为真实接触并仅登记 `qa.allowContact: ['shinL|wall']`（`thighL` 最近离墙 `+10.1 mm` 未贴上，不登记）；与无墙自由平衡的 `h-single-leg-balance-hold` 及直腿动态侧抬落的 `h-side-leg-raise` 明确区分。
 - **3 轮迭代记录**：
   - Round 1：支撑腿与 90° 屈膝一次成型，但左肘外架穿墙 `-47.6 mm` 且左膝外侧离墙偏远（`+54.0 mm`）。
   - Round 2：改用精确 2-bone IK 锁定抬起的左膝外侧 `K(u)` 沿 `+X` 平移 `+10 mm` 并将双肘微向后内收，左臂/躯干/左脚均距墙 `+31.8..+100.3 mm` 彻底零穿墙，左膝外侧 `f0 -> f90` 由 `+16.9 mm -> +6.8 mm`；视觉复核指出叉腰手位偏低且 `forearmR|torso = -1.7 mm`、主视角头顶偏紧。
   - Round 3 定版：`WALL_X` 内移 `-6.5 mm` 至 `0.2855`（左膝外侧精准落至 `+10.4 mm -> +0.3 mm` 真实贴墙零穿墙），双手提至髋嵴前外侧自然叉腰（`selfClipWorst = +8.3 mm`），主相机调至 `pad: 0.20, k: 0.85` 留足头顶余白，四视角视觉复核 **CLEAN PASS**。
 - **V5 数值结果（`stride 9` 21 帧 + `stride 3` 60 帧，完整明细见 [h-wall-hip-press-hold.metrics.json](previews/h-wall-hip-press-hold.metrics.json)）**：
   - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.0 mm`、`loopMm = 0.000 mm`
-  - **关键姿态与真实膝–墙接触**：靠墙（左）膝全程 `89.3..89.5°`（约 `90°`），支撑（右）腿全程 `173.5°`（`>= 172°` PASS），右脚 60 帧钉地漂移 `0.0 mm`、`floorWorst = ["footR", 0.0]`；墙面有符号距离 `fm.wall`：左膝外侧 `shinL` 从 `f0 = +10.4 mm`（首段 1 s 离墙约 1 cm）平滑贴至 `f90 = +0.3 mm`（真实贴墙等长顶推，零穿墙），`thighL = +10.1 mm`、`footL = +25.3 mm`、`upperArmL = +46.4 mm`、`forearmL = +73.5 mm`、`torso = +59.9 mm`、`head = +189.3 mm`，全身零穿墙；`selfClipWorst = +8.3 mm`（`forearmR|torso`，全程零自碰撞）
+  - **关键姿态与真实小腿外侧贴墙**：靠墙（左）膝全程 `89.3..89.5°`（约 `90°`），支撑（右）腿全程 `173.5°`（`>= 172°` PASS），右脚 60 帧钉地漂移 `0.0 mm`、`floorWorst = ["footR", 0.0]`；墙面有符号距离 `fm.wall`：小腿外侧（`shinL`）从 `f0 = +10.4 mm`（首段 1 s 离墙约 1 cm）平滑贴至 `f90 = +0.3 mm`（真实小腿外侧贴墙顶推，仅登记 `allowContact: ['shinL|wall']`，零穿墙），`thighL = +10.1 mm`（未贴墙，已从 `allowContact` 移除）、`footL = +25.3 mm`、`upperArmL = +46.4 mm`、`forearmL = +73.5 mm`、`torso = +59.9 mm`、`head = +189.3 mm`，全身零穿墙；`selfClipWorst = +8.3 mm`（`forearmR|torso`，全程零自碰撞）
 - **预览验证**：
   - 4×4 拼图：[h-wall-hip-press-hold-sheet.png](previews/h-wall-hip-press-hold-sheet.png)（`cam / front / side / top` × `f0 / f18 / f90 / f179`，图注全部为实测膝角/右脚贴垫/左膝及左臂躯干距墙毫米数，Round 3 视觉复核 **CLEAN PASS**）
   - 低分辨率预览视频（本地 `output/r14/h-wall-hip-press-hold-preview.mp4`，按 `.gitignore` 不入 Git）：60 帧 @ 10 fps = 6.0 s（360×360，12 KB），首尾帧平均像素差 `0.0000`（无跳变闭环）。

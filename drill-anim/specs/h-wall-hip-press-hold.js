@@ -120,6 +120,6 @@ export default {
   qa: {
     pins: [{ c: 'footR', when: 'always' }],
     straight: [{ j: 'knee.right', min: 172 }],
-    allowContact: ['thighL|wall', 'shinL|wall'],
+    allowContact: ['shinL|wall'],
   },
 };
