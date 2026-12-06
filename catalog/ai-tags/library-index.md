@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 524 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 184 个设计候选。
+本表按稳定 ID 收录 525 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 185 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（302）
+## 力量（303）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -211,6 +211,7 @@
 | [靠墙勾脚尖](actions/h-tib-raise.json)<br>Wall Toe Raise | [双语说明](../production/v3-text/h-tib-raise.json) | r2-v44 已收录 | 下肢 | 墙 | 居家、办公室、健身房、户外、酒店 | 靠墙勾脚尖练小腿前侧，适合跑步爱好者或工间活动脚踝。 |
 | [脚踩毛巾静力弯举](actions/h-towel-isometric-curl.json)<br>Foot-Anchored Towel Curl Hold | [双语说明](../production/v3-text/h-towel-isometric-curl.json) | r2-v44 已收录 | 上肢 | 毛巾 | 居家、健身房、酒店、户外 | 脚踩毛巾静力弯举，没有器械时练手臂前侧，酒店也能做。 |
 | [踩毛巾静力硬拉](actions/h-towel-isometric-deadlift.json)<br>Foot-Anchored Towel Deadlift Hold | [双语说明](../production/v3-text/h-towel-isometric-deadlift.json) | 设计候选 | 下肢 | 毛巾 | 居家、健身房、酒店、户外 | 双脚踩住长毛巾中段，屈膝屈胯平背直臂握毛巾两端拉直后蹬地等长硬拉，3×5 每次 6–8 s 休 60 s，难度 2。 |
+| [坐姿毛巾套脚静力划船](actions/h-towel-isometric-row.json)<br>Seated Foot-Anchored Towel Row Hold | [双语说明](../production/v3-text/h-towel-isometric-row.json) | 设计候选 | 上肢 | 毛巾、瑜伽垫 | 居家、健身房、酒店 | 坐垫双腿并拢微屈膝、长毛巾中段套双脚前脚掌，双手握两端拉至下胸旁静力后划撑 6–8 秒，3×6 休 45 秒，难度 1。 |
 | [站姿毛巾下拉](actions/h-towel-pulldown.json)<br>Standing Towel Pulldown | [双语说明](../production/v3-text/h-towel-pulldown.json) | r2-v44 已收录 | 上肢 | 毛巾 | 居家、健身房、酒店、户外 | 站姿拉紧毛巾下拉，没有器械时练背和肩胛下沉，适合久坐圆肩。 |
 | [毛巾滑行直腿折体](actions/h-towel-slider-pike.json)<br>Towel Slider Pike | [双语说明](../production/v3-text/h-towel-slider-pike.json) | 设计候选 | 核心 | 毛巾 | 居家、健身房、酒店 | 脚踩毛巾直腿滑成倒 V，在家练腹部与肩，需光滑地面。 |
 | [打字机俯卧撑](actions/h-typewriter-pushup.json)<br>Typewriter Push-Up | [双语说明](../production/v3-text/h-typewriter-pushup.json) | 设计候选 | 上肢 | 徒手 | 居家、健身房、酒店 | 宽距俯卧撑在底部左右平移，轮流压一只手，徒手进阶练胸和手臂后面。 |
