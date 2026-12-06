@@ -12,6 +12,7 @@
 | 发布现状与真实来源 | [版本台账](../../docs/version-ledger.md)和对应的固定 App pack |
 
 现行动作库总表收录 401 个稳定 ID。线上 [r2-v44](published-r2-v44.json) 有 340 项，包含 339 项训练和 1 项空中托马斯展示，本地制作候选 61 项。350 份本地文案与 51 份公开文案摘录为标签提供来源。[居家全身补全 r3](../production/full-body-gaps-r3/semantic-candidates.json) 包含 8 个新 ID 与 2 个复用 ID。另有 [Antigravity 两项](../production/full-body-gaps-r3-anti/README.md)，合计 12 项已过成片审核并上线。本次增补与此前版本的范围见版本台账，历史规格及诊断样片可按原记录追溯。
+现行动作库总表收录 395 个稳定 ID。线上 [r2-v44](published-r2-v44.json) 有 340 项，包含 339 项训练和 1 项空中托马斯展示，本地制作候选 55 项。344 份本地文案与 51 份公开文案摘录为标签提供来源。[居家全身补全 r3](../production/full-body-gaps-r3/semantic-candidates.json) 包含 8 个新 ID 与 2 个复用 ID。另有 [Antigravity 两项](../production/full-body-gaps-r3-anti/README.md)，合计 12 项已过成片审核并上线。本次增补与此前版本的范围见版本台账，历史规格及诊断样片可按原记录追溯。
 
 同一动作有本地制作版本和线上定稿时，标签里的 `source.text` 指向本表所用的本地文案，线上版本按发布包查证。例如本地 `s-9090` 是坐姿拉伸，已发布 r2-v40 的同 ID 是 90/90 坐姿换髋。按稳定 ID 关联时同时带上版本，严禁将本地剂量或动作语义移到不同的已发布修订。
 
