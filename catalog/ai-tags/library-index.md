@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 535 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 195 个设计候选。
+本表按稳定 ID 收录 536 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 196 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（303）
+## 力量（304）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -45,6 +45,7 @@
 | [弹力带水平拉开](actions/h-band-pull-apart.json)<br>Band Pull-Apart | [双语说明](../production/v3-text/h-band-pull-apart.json) | r2-v44 已收录 | 上肢 | 长弹力带 | 居家、办公室、健身房、户外、酒店 | 双手在身前握弹力带，伸直手臂把带子拉开成 T 字，练上背和肩后部。 |
 | [弹力带坐姿划船](actions/h-band-row.json)<br>Seated Band Row | [双语说明](../production/v3-text/h-band-row.json) | r2-v44 已收录 | 上肢 | 长弹力带、瑜伽垫 | 居家、健身房、酒店 | 坐在垫上，把弹力带套住双脚，再让手肘贴身向后拉，练背部。 |
 | [弹力带站姿手臂内转](actions/h-band-shoulder-ir.json)<br>Standing Band Shoulder Turn-In | [双语说明](../production/v3-text/h-band-shoulder-ir.json) | r2-v44 已收录 | 上肢 | 长弹力带、门锚 | 居家、办公室、健身房、酒店 | 弹力带练肩袖内旋，配合外旋做肩稳定或热身。 |
+| [弹力带深蹲接划船](actions/h-band-squat-to-row.json)<br>Band Squat to Row | [双语说明](../production/v3-text/h-band-squat-to-row.json) | 设计候选 | 全身 | 长弹力带、门锚 | 居家、健身房、酒店 | 面朝门、双手握胸口高锚定的弹力带伸臂深蹲，起身同时把带划到肋旁再慢慢伸回；一个动作练腿、臀和后背。 |
 | [扶椅弹力带侧抬腿](actions/h-band-standing-abduction.json)<br>Standing Band Side Leg Raise | [双语说明](../production/v3-text/h-band-standing-abduction.json) | r2-v44 已收录 | 下肢 | 长弹力带、门锚 | 居家、健身房、酒店 | 居家用弹力带站姿练臀部外侧，提升髋稳定。 |
 | [扶椅弹力带向里并腿](actions/h-band-standing-adduction.json)<br>Standing Band Leg Pull-In | [双语说明](../production/v3-text/h-band-standing-adduction.json) | r2-v44 已收录 | 下肢 | 长弹力带、门锚 | 居家、健身房、酒店 | 居家用弹力带站姿练大腿内侧，绳索内收的平替。 |
 | [扶椅弹力带直腿前抬](actions/h-band-straight-leg-raise.json)<br>Standing Band Straight-Leg Raise | [双语说明](../production/v3-text/h-band-straight-leg-raise.json) | r2-v44 已收录 | 下肢 | 长弹力带、门锚 | 居家、健身房、酒店 | 居家用弹力带站姿直腿前抬，练髋屈肌和股四头肌。 |
