@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 512 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 172 个设计候选。
+本表按稳定 ID 收录 513 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 173 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（292）
+## 力量（293）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -144,6 +144,7 @@
 | [跪立到深蹲往返](actions/h-kneel-to-squat.json)<br>Kneel to Squat | [双语说明](../production/v3-text/h-kneel-to-squat.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店 | 跪立与深蹲间逐脚往返，练腿力与深蹲活动度，需膝盖能跪。 |
 | [跪姿健腹轮前滚](actions/h-kneeling-ab-wheel-rollout.json)<br>Kneeling Ab-Wheel Rollout | [双语说明](../production/v3-text/h-kneeling-ab-wheel-rollout.json) | r2-v44 已收录 | 核心、上肢 | 瑜伽垫、健腹轮 | 居家 | 双膝固定，胸和髋一起前移，练习把轮滚出去时腰不下塌。 |
 | [跪姿俯卧撑](actions/h-kneeling-pushup.json)<br>Knee-Supported Push-Up | [双语说明](../production/v3-text/h-kneeling-pushup.json) | r2-v44 已收录 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 上斜俯卧撑轻松后的下一步，跪在垫子上练胸和手臂。 |
+| [跪姿滑盘夹胸](actions/h-kneeling-slider-chest-fly.json)<br>Kneeling Slider Chest Fly | [双语说明](../production/v3-text/h-kneeling-slider-chest-fly.json) | 设计候选 | 上肢、核心 | 滑盘、瑜伽垫 | 居家、健身房 | 跪姿俯撑压滑盘，肘微屈约 160° 同步侧滑降胸至离地 ≥5 cm 再夹胸收回的闭链练胸，难度 2。 |
 | [半蹲侧向走](actions/h-lateral-squat-walk.json)<br>Lateral Squat Walk | [双语说明](../production/v3-text/h-lateral-squat-walk.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店、户外 | 保持半蹲，右脚领步向右走两步，再向左走回。双腿交替承重，往返算一次。 |
 | [侧跨步弓步蹲](actions/h-lateral-step-lunge.json)<br>Lateral Step Lunge | [双语说明](../production/v3-text/h-lateral-step-lunge.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、健身房、户外、酒店 | 左右跨步的侧弓步，练腿臀和大腿内侧，适合需要侧向移动能力的人。 |
 | [长力臂哥本哈根侧撑](actions/h-long-lever-copenhagen-hold.json)<br>Long-Lever Copenhagen Plank | [双语说明](../production/v3-text/h-long-lever-copenhagen-hold.json) | r2-v44 已收录 | 下肢、核心 | 椅子/凳子 | 居家、健身房、酒店 | 前臂撑地，上侧脚踝搭稳矮凳，抬起胯保持，下方腿全程悬空。左右分别做。 |

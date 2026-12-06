@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（13 项通过，1 项 3 轮未过已跳过）
+## 动作清单（14 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -19,6 +19,7 @@
 | 11 | `h-warrior-three` | 战士三式（Warrior III） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（2 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-warrior-three.js) · [recipe](recipes/h-warrior-three.json) · [text](../v3-text/h-warrior-three.json) · [ai-tags](../../ai-tags/actions/h-warrior-three.json) · [sheet](previews/h-warrior-three-sheet.png) |
 | 12 | `h-bear-pushup` | 熊式俯卧撑（Bear Push-Up） | 6.0 s（180 帧，2 下）/ `coverFrame: 48` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-bear-pushup.js) · [recipe](recipes/h-bear-pushup.json) · [text](../v3-text/h-bear-pushup.json) · [ai-tags](../../ai-tags/actions/h-bear-pushup.json) · [sheet](previews/h-bear-pushup-sheet.png) |
 | 13 | `h-wall-hip-press-hold` | 侧墙单腿顶膝静撑（Wall Hip Press Hold） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-wall-hip-press-hold.js) · [recipe](recipes/h-wall-hip-press-hold.json) · [text](../v3-text/h-wall-hip-press-hold.json) · [ai-tags](../../ai-tags/actions/h-wall-hip-press-hold.json) · [sheet](previews/h-wall-hip-press-hold-sheet.png) |
+| 14 | `h-kneeling-slider-chest-fly` | 跪姿滑盘夹胸（Kneeling Slider Chest Fly） | 6.0 s（180 帧，2 下）/ `coverFrame: 51` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-kneeling-slider-chest-fly.js) · [recipe](recipes/h-kneeling-slider-chest-fly.json) · [text](../v3-text/h-kneeling-slider-chest-fly.json) · [ai-tags](../../ai-tags/actions/h-kneeling-slider-chest-fly.json) · [sheet](previews/h-kneeling-slider-chest-fly-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -373,3 +374,33 @@
 | `primaryCue` | 4.48 s / -16.1 | 4.81 s / -16.1 | — | pass / pass |
 | `g.set.1`（`at: 4`） | 4.25 s / -16.2 | 3.09 s / -16.1 | 8.7 s | pass / pass |
 | `g.set.2`（`at: 13`） | 3.60 s / -16.0 | 2.37 s / -16.1 | 8.7 s | pass / pass |
+
+---
+
+## `h-kneeling-slider-chest-fly`（跪姿滑盘夹胸 · 第十四批 1/1，Round 2 定版，`bilateral`）
+
+- **查重记录与近似动作区分**：开工前已全库复查 `*slider*`（仅 `h-single-leg-towel-slider-curl`、`h-slider-body-saw`、`h-towel-slider-pike`、`n-slider-lateral`）、`*fly*`（仅 `h-band-chest-fly`、`h-db-floor-fly` 等）、中英文关键词（滑盘夹胸/滑盘飞鸟/毛巾夹胸/slider fly/sliding fly）及 `chest-A/B/C` 基线，确认无撞车；已于 [h-kneeling-slider-chest-fly.json](../v3-text/h-kneeling-slider-chest-fly.json) `review.r3.flags` 明确区分 `h-db-floor-fly`、`h-band-chest-fly`（开链夹胸）、`h-archer-pushup`（非对称推）与 `h-kneeling-pushup`（固定手屈肘推）。
+- **微屈肘阈值与滑距说明**：
+  - 按任务要求，本动作顶相位及全程肘按「**微屈约 160°**」控制（实测 60 帧全周期 `155.3–158.2°`，L=R 零误差，仅 `2.9°` 波动），**不套伸直相位 `172°` 门槛**；
+  - 几何说明：在双肘保持约 `158°` 微屈不弯的前提下，为使胸口由顶部 `174 mm` 平顺下降至底部 `59.8 mm`（约一拳、`>= 5 cm`），双手间距由肩下 `39.0 cm` 滑展至 `117.0 cm`（严格满足恒定臂长勾股关系）。
+  - 真实接触仅登记 `qa.allowContact: ['handL|sliders', 'handR|sliders']`（双掌全程平压 8 mm 滑盘顶面跟随移动），其余不登记。
+- **2 轮迭代记录**：
+  - Round 1：滑盘居中贴掌、零告警与底胸 `64.2 mm` 一次成型，但 `pelvis.z = -0.0041` 造成左右肘微差（`153.7 / 162.3°`）、双膝略悬垫（`thigh ~8 mm / shin 14–20 mm`）且顶部胯部轻度微塌。
+  - Round 2 定版：`pelvis.z` 归 `0.0`（左右肘 `155.3–158.2°` 完全镜像）、`KY` 降至 `0.036`（双膝压实垫面 `thighL/R = 1.0 / 1.3 mm`）、加骨盆直体线约束消除顶部微塌，四视角视觉复核 **CLEAN PASS**。
+- **V5 数值结果（`stride 9` 22 帧 + `stride 3` 60 帧，完整明细见 [h-kneeling-slider-chest-fly.metrics.json](previews/h-kneeling-slider-chest-fly.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.0 mm`、`loopMm = 0.000 mm`
+  - **关键姿态达标**：全周期微屈肘 `155.3..158.2°`（L=R 镜像一致，`f0: 158.2°`，`f51: 157.5°`，`armMinRadius = 0.832`）；胸口离地 `f0 = 174.0 mm` -> 底部 `f51 = 59.8 mm`（`>= 50 mm` PASS）；双膝着垫 `thighL/R = 1.0 / 1.3 mm`（`floorWorst = ["thighL", 1.0]`）；双手贴滑盘 `handL/R = 1.9 / 2.7 mm`（滑盘 `fixY: 0`、厚度 8 mm 居中贴掌跟手走）；双脚 60 帧钉地 `0.0 / 0.0 mm`、`footL/R = 2.0 / 2.0 mm`、`selfClipWorst = +83.0 mm`（零穿模）
+- **预览验证**：
+  - 4×4 拼图：[h-kneeling-slider-chest-fly-sheet.png](previews/h-kneeling-slider-chest-fly-sheet.png)（`cam / front / side / top` × `f0 / f27 / f51 / f179`，图注全部为实测肘角/手距/胸高/掌高/膝高读数，Round 2 视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-kneeling-slider-chest-fly-preview.mp4`，按 `.gitignore` 不入 Git）：60 帧 @ 10 fps = 6.0 s（360×360，62 KB，2 下闭环），首尾帧平均像素差 `0.0000`。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-kneeling-slider-chest-fly.json](../v3-text/h-kneeling-slider-chest-fly.json)）：STYLE r3 + §8 + §9，`bilateral`，动态 `3 组 × 8 次，休 60 s`（`doseRange: 2–4 × 5–12 次 / 45–90 s`，`repSeconds: 3.0 s`），难度 `2`（跪姿降杠杆属中级，直腿版方定 3），器械 `slider`、`mat`，`coverFrame: 51`、`review.r3.flags`；`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-kneeling-slider-chest-fly.json](../../ai-tags/actions/h-kneeling-slider-chest-fly.json)）：`scenes: ["home", "gym"]`、`requiredEquipment: ["slider", "mat"]`（`substitutes: towel`）、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `513/513 OK`，`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-kneeling-slider-chest-fly/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.32 s / -16.0 | 1.58 s / -16.0 | — | pass / pass |
+| `primaryCue` | 4.32 s / -16.2 | 4.16 s / -16.1 | — | pass / pass |
+| `r.2`（`afterRep: 2`） | 1.56 s / -16.0 | 1.81 s / -16.2 | <= 2.0 s | pass / pass |
+| `r.5`（`afterRep: 5`） | 1.53 s / -16.2 | 1.49 s / -16.2 | <= 2.0 s | pass / pass |
