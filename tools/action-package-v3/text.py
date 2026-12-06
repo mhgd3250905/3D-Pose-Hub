@@ -157,6 +157,10 @@ VG_MIN_ZH, VG_MIN_EN = 5, 3   # shorter self-written lines sound like barked com
 VG_REPS_MAX_LINES, VG_REPS_MIN_SPACING = 2, 2   # reps: at most 2 self-written lines per set, >= 2 reps apart (counts already fill the set)
 LONG_REP_OK = {'deltoids-B'}   # 半程土耳其起立：一下约 14 s 是真实节奏（开哥 2026-11-14 同意）
 LONG_REP_OK |= {'h-breaking-six-step-slow'}   # Breaking 六步慢练：一下 10 s（约 1.67 s 一步，对齐演示循环），mhgd 2026-12-05 用户视角审阅定，rc v6 由 12 s 改 10 s
+LONG_REP_OK = {
+    'deltoids-B',  # 半程土耳其起立：一下约 14 s 是真实节奏（开哥 2026-11-14 同意）
+    'h-towel-isometric-lateral-raise',  # 此动作每次保持 6–8 秒，再松劲 2 秒。
+}
 
 
 def tempo_hits(zh: str, en: str) -> list[str]:

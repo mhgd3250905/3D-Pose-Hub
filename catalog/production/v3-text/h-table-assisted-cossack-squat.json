@@ -1,0 +1,138 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-table-assisted-cossack-squat",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-table-assisted-cossack-squat.js"
+  ],
+  "name": {
+    "zh": "扶桌哥萨克蹲",
+    "en": "Table-Assisted Cossack Squat"
+  },
+  "purpose": {
+    "zh": "扶桌向两边蹲，练大腿内侧和臀部的力量。",
+    "en": "Build strength in your inner thighs and glutes as you squat side to side with table support."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双掌撑桌，往一边蹲，另一条腿伸直、脚尖朝上。",
+        "en": "Press into the table, squat to one side, and straighten the other leg with toes up."
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双脚分开站，脚尖略向外。两手平撑稳桌，借一点力保持平衡。",
+        "en": "Take a wide stance with toes angled out. Rest both palms flat on a sturdy table to help you balance."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "胯移向弯腿那一边，屈膝腿整脚踩地，膝盖跟脚尖朝一个方向。伸直腿的脚跟留在地上。",
+        "en": "Move your hips toward the bending leg. Keep that foot flat and its knee pointing with its toes. Keep the straight leg’s heel down."
+      }
+    },
+    {
+      "id": "cue4",
+      "primary": false,
+      "text": {
+        "zh": "回到中间再蹲另一边。左右各蹲一次算一轮。",
+        "en": "Return to the middle before squatting to the other side. One squat on each side makes one rep."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "屈膝那条腿抬起脚跟，或膝盖往里倒。",
+      "en": "Lifting the heel of the bending leg or letting its knee fall inward."
+    },
+    {
+      "zh": "在底部直接换边，或用手把身体拉过去。",
+      "en": "Switching sides at the bottom or pulling yourself across with your arms."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "桌子放稳。脚跟快抬起来时就蹲浅一点。",
+      "en": "Use a stable table. Go less deep if the heel of the bending leg starts to lift."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "adductors",
+      "quadriceps",
+      "glutes"
+    ],
+    "synergistMuscles": [
+      "hamstrings",
+      "core"
+    ],
+    "equipment": [
+      "table"
+    ],
+    "position": "standing",
+    "difficulty": 2
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 6,
+    "restSeconds": 45
+  },
+  "phases": {
+    "start": {
+      "zh": "向一边蹲",
+      "en": "Squat to one side"
+    },
+    "peak": {
+      "zh": "一腿伸直",
+      "en": "Keep one leg straight"
+    },
+    "end": {
+      "zh": "回到中间",
+      "en": "Return to centre"
+    }
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.5
+      },
+      {
+        "id": "hold",
+        "seconds": 0.8
+      },
+      {
+        "id": "back",
+        "seconds": 1.5
+      },
+      {
+        "id": "rest",
+        "seconds": 0.2
+      }
+    ],
+    "perSide": "alternate",
+    "repUnit": "left+right",
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "沿用哥萨克蹲的左右配对计次。每组 6 轮，每轮左右各 1 次，做 3 组，组间休 45 秒。"
+      ],
+      "flags": []
+    }
+  }
+}
