@@ -1,0 +1,204 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-wall-hip-press-hold",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-wall-hip-press-hold.js"
+  ],
+  "name": {
+    "zh": "侧墙单腿顶膝静撑",
+    "en": "Wall Hip Press Hold"
+  },
+  "purpose": {
+    "zh": "单腿站直、靠墙一侧屈膝抬起用膝盖外侧持续顶向墙面，精准唤醒并强化站立侧屁股外侧肌力",
+    "en": "Stand tall on one straight leg while pressing your raised wall-side knee outward into the wall to strengthen your standing outer glute."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "支撑腿站直，靠墙腿屈膝抬平，膝外侧稳顶墙面",
+        "en": "Stand tall on one straight leg, lift your wall knee to ninety degrees, press into the wall"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "侧身离墙一小步站正，外侧支撑脚全掌踩实且膝盖伸直，靠墙腿屈膝九十度抬至与胯平齐。",
+        "en": "Stand sideways next to a wall on your outer straight leg, and lift your wall-side knee bent ninety degrees to hip height."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "用抬起膝盖的外侧贴墙往外持续顶住，双手叉腰、肩膀放平、两边胯骨保持水平别歪向墙。",
+        "en": "Press the outside of your raised knee steadily into the wall with hands on hips, shoulders relaxed, and both hips level."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "上身往墙那边靠，或者把肩膀压在墙上借力",
+      "en": "Leaning your upper body or resting your shoulder against the wall."
+    },
+    {
+      "zh": "站立侧的胯往外顶塌下来，或者抬起的那只膝盖掉低",
+      "en": "Letting your standing hip sag outward or your raised knee drop below hip height."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "墙面硬或膝盖外侧硌得不舒服时，在膝盖和墙之间垫一块叠好的毛巾",
+      "en": "Place a folded towel between your outer knee and the wall if the wall feels hard."
+    },
+    {
+      "zh": "刚开始单腿站不稳时，靠墙侧手指轻轻点墙辅助平衡，别把体重压上去",
+      "en": "If balancing feels wobbly at first, touch the wall lightly with your fingertips without leaning your weight into it."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "glutes",
+      "abductors"
+    ],
+    "synergistMuscles": [
+      "quadriceps",
+      "abs"
+    ],
+    "equipment": [
+      "wall"
+    ],
+    "position": "standing",
+    "difficulty": 1
+  },
+  "unilateral": true,
+  "startingSide": "left",
+  "defaultDose": {
+    "mode": "time",
+    "sets": 3,
+    "seconds": 25,
+    "restSeconds": 30
+  },
+  "doseRange": {
+    "sets": [
+      2,
+      4
+    ],
+    "seconds": [
+      15,
+      35
+    ],
+    "restSeconds": [
+      20,
+      45
+    ]
+  },
+  "coverFrame": 90,
+  "phases": {
+    "start": {
+      "zh": "侧身抬膝",
+      "en": "Lift wall knee"
+    },
+    "peak": {
+      "zh": "外侧顶墙",
+      "en": "Press knee into wall"
+    },
+    "end": {
+      "zh": "放松回正",
+      "en": "Release off wall"
+    }
+  },
+  "training": {
+    "kind": "hold",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "source": "static-hold r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "fitness-r14-anti（2026-12-06）：按 STYLE r3 + §8 + §9 + 12-05 标准编写新动作完整包",
+        "单侧静态保持每侧 3 组 × 25 秒、休 30 秒（doseRange 15–35 s），难度 1，startingSide left（左侧靠墙顶膝、右腿站直支撑），coverFrame 90",
+        "已建 ai-tags 并跑 Xiaoxiao +6% / Jenny +4% 语音审计"
+      ],
+      "flags": [
+        "查重与区分：已查重无此条；与 h-single-leg-balance-hold（徒手单脚静站，无墙无横向顶推、靠自由平衡站立）及 h-side-leg-raise（站姿侧抬腿，直腿反复向侧面动态抬落）明确区分——本条侧身贴墙站、靠墙腿屈膝 90° 抬平以外侧膝盖持续向墙面等长顶推（首段 1 s 由离墙约 1 cm 移至贴墙）、支撑腿全程伸直（≥172°），膝–墙接触为真实接触并已登记 allowContact。"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 4,
+        "role": "posture",
+        "zh": "站立腿伸直踩实，抬起膝盖外侧持续顶向墙面",
+        "en": "Stand tall on your straight leg and press your outer knee into the wall",
+        "from": [
+          "cue2",
+          "cue3"
+        ]
+      },
+      {
+        "at": 13,
+        "role": "halfway",
+        "zh": "肩膀离墙放平，两边胯骨保持水平别塌",
+        "en": "Keep your shoulder off the wall and both hips level",
+        "from": [
+          "cue3",
+          "commonErrors[0]",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "at": 22,
+        "key": "n.3"
+      },
+      {
+        "at": 23,
+        "key": "n.2"
+      },
+      {
+        "at": 24,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSetsSameSide": [
+        "p.rest",
+        "sec.30"
+      ],
+      "sideDone": [
+        "p.release",
+        "p.switch_right"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    },
+    "sides": {
+      "order": [
+        "left",
+        "right"
+      ],
+      "perSide": "each-side-separately",
+      "note": "先做左侧靠墙（左膝屈 90° 顶墙、右腿站直支撑）全部组，再转身换右侧靠墙；站着换边，不设准备时间"
+    }
+  }
+}

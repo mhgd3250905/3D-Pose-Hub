@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（12 项通过，1 项 3 轮未过已跳过）
+## 动作清单（13 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -18,6 +18,7 @@
 | 10 | `h-reverse-warrior` | 反战士式（Reverse Warrior） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-reverse-warrior.js) · [recipe](recipes/h-reverse-warrior.json) · [text](../v3-text/h-reverse-warrior.json) · [ai-tags](../../ai-tags/actions/h-reverse-warrior.json) · [sheet](previews/h-reverse-warrior-sheet.png) |
 | 11 | `h-warrior-three` | 战士三式（Warrior III） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（2 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-warrior-three.js) · [recipe](recipes/h-warrior-three.json) · [text](../v3-text/h-warrior-three.json) · [ai-tags](../../ai-tags/actions/h-warrior-three.json) · [sheet](previews/h-warrior-three-sheet.png) |
 | 12 | `h-bear-pushup` | 熊式俯卧撑（Bear Push-Up） | 6.0 s（180 帧，2 下）/ `coverFrame: 48` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-bear-pushup.js) · [recipe](recipes/h-bear-pushup.json) · [text](../v3-text/h-bear-pushup.json) · [ai-tags](../../ai-tags/actions/h-bear-pushup.json) · [sheet](previews/h-bear-pushup-sheet.png) |
+| 13 | `h-wall-hip-press-hold` | 侧墙单腿顶膝静撑（Wall Hip Press Hold） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-wall-hip-press-hold.js) · [recipe](recipes/h-wall-hip-press-hold.json) · [text](../v3-text/h-wall-hip-press-hold.json) · [ai-tags](../../ai-tags/actions/h-wall-hip-press-hold.json) · [sheet](previews/h-wall-hip-press-hold-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -345,3 +346,30 @@
 | `primaryCue` | 4.32 s / -16.2 | 3.65 s / -16.1 | — | pass / pass |
 | `r.2`（`afterRep: 2`） | 1.16 s / -16.2 | 1.02 s / -16.2 | <= 2.0 s | pass / pass |
 | `r.5`（`afterRep: 5`） | 1.16 s / -16.2 | 1.14 s / -16.2 | <= 2.0 s | pass / pass |
+
+---
+
+## `h-wall-hip-press-hold`（侧墙单腿顶膝静撑 · 第十三批 2/2，Round 3 定版，`unilateral`，`startingSide: "left"`）
+
+- **查重与 `h-single-leg-balance-hold` / `h-side-leg-raise` 区分**：已查重无撞车并登记于 [h-wall-hip-press-hold.json](../v3-text/h-wall-hip-press-hold.json) `review.r3.flags`——本条侧身贴墙站，靠墙（左）腿屈膝 `90°` 抬平并以外侧膝盖持续向墙面等长顶推（首段 `1.0 s` 由离墙 `+10.4 mm` 平滑移至贴墙 `+0.3 mm`），外侧支撑（右）腿全程伸直（`173.5° >= 172°`），膝–墙接触为真实接触并登记 `qa.allowContact: ['thighL|wall', 'shinL|wall']`；与无墙自由平衡的 `h-single-leg-balance-hold` 及直腿动态侧抬落的 `h-side-leg-raise` 明确区分。
+- **3 轮迭代记录**：
+  - Round 1：支撑腿与 90° 屈膝一次成型，但左肘外架穿墙 `-47.6 mm` 且左膝外侧离墙偏远（`+54.0 mm`）。
+  - Round 2：改用精确 2-bone IK 锁定抬起的左膝外侧 `K(u)` 沿 `+X` 平移 `+10 mm` 并将双肘微向后内收，左臂/躯干/左脚均距墙 `+31.8..+100.3 mm` 彻底零穿墙，左膝外侧 `f0 -> f90` 由 `+16.9 mm -> +6.8 mm`；视觉复核指出叉腰手位偏低且 `forearmR|torso = -1.7 mm`、主视角头顶偏紧。
+  - Round 3 定版：`WALL_X` 内移 `-6.5 mm` 至 `0.2855`（左膝外侧精准落至 `+10.4 mm -> +0.3 mm` 真实贴墙零穿墙），双手提至髋嵴前外侧自然叉腰（`selfClipWorst = +8.3 mm`），主相机调至 `pad: 0.20, k: 0.85` 留足头顶余白，四视角视觉复核 **CLEAN PASS**。
+- **V5 数值结果（`stride 9` 21 帧 + `stride 3` 60 帧，完整明细见 [h-wall-hip-press-hold.metrics.json](previews/h-wall-hip-press-hold.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.0 mm`、`loopMm = 0.000 mm`
+  - **关键姿态与真实膝–墙接触**：靠墙（左）膝全程 `89.3..89.5°`（约 `90°`），支撑（右）腿全程 `173.5°`（`>= 172°` PASS），右脚 60 帧钉地漂移 `0.0 mm`、`floorWorst = ["footR", 0.0]`；墙面有符号距离 `fm.wall`：左膝外侧 `shinL` 从 `f0 = +10.4 mm`（首段 1 s 离墙约 1 cm）平滑贴至 `f90 = +0.3 mm`（真实贴墙等长顶推，零穿墙），`thighL = +10.1 mm`、`footL = +25.3 mm`、`upperArmL = +46.4 mm`、`forearmL = +73.5 mm`、`torso = +59.9 mm`、`head = +189.3 mm`，全身零穿墙；`selfClipWorst = +8.3 mm`（`forearmR|torso`，全程零自碰撞）
+- **预览验证**：
+  - 4×4 拼图：[h-wall-hip-press-hold-sheet.png](previews/h-wall-hip-press-hold-sheet.png)（`cam / front / side / top` × `f0 / f18 / f90 / f179`，图注全部为实测膝角/右脚贴垫/左膝及左臂躯干距墙毫米数，Round 3 视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-wall-hip-press-hold-preview.mp4`，按 `.gitignore` 不入 Git）：60 帧 @ 10 fps = 6.0 s（360×360，12 KB），首尾帧平均像素差 `0.0000`（无跳变闭环）。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-wall-hip-press-hold.json](../v3-text/h-wall-hip-press-hold.json)）：STYLE r3 + §8 + §9，`unilateral: true`，`startingSide: "left"`，每侧静态保持 `3 组 × 25 s，休 30 s`（`doseRange: 2–4 × 15–35 s / 20–45 s`），难度 `1`，器械 `wall`，`coverFrame: 90`、`review.r3.flags`；`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-wall-hip-press-hold.json](../../ai-tags/actions/h-wall-hip-press-hold.json)）：`scenes: ["home", "gym", "hotel", "office"]`、`requiredEquipment: ["wall"]`、`laterality: "unilateral"`、`difficulty: 1`；`tools/ai-tags/validate.py --strict` 返回 `512/512 OK`，`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-wall-hip-press-hold/`，不入 Git）：8/8 全部 `passed`，所有 `voiceGuide` 句均完整落入时间窗：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.86 s / -16.0 | 1.16 s / -16.2 | — | pass / pass |
+| `primaryCue` | 4.48 s / -16.1 | 4.81 s / -16.1 | — | pass / pass |
+| `g.set.1`（`at: 4`） | 4.25 s / -16.2 | 3.09 s / -16.1 | 8.7 s | pass / pass |
+| `g.set.2`（`at: 13`） | 3.60 s / -16.0 | 2.37 s / -16.1 | 8.7 s | pass / pass |
