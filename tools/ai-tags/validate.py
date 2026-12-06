@@ -26,6 +26,8 @@ CANDIDATE_FAMILIES = (
     'fitness-b14', 'fitness-b15', 'fitness-b16', 'fitness-b17', 'fitness-b18',
     # fitness-r14 (qua line, branch qua/fitness-r14)
     'fitness-r14-qua',
+    # fitness-r14 (Hark batch 1, 2026-12-06)
+    'fitness-r14',
 )
 CAUTION_WORDS = {'knee': ['膝'], 'lumbar': ['腰', '下背'], 'shoulder': ['肩'], 'wrist': ['手腕', '腕'], 'neck': ['脖子', '颈'], 'ankle': ['脚踝', '踝'], 'hip': ['髋']}
 ORDER = {'none': 0, 'low': 1, 'moderate': 2}

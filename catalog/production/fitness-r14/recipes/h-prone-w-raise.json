@@ -1,0 +1,69 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-prone-w-raise",
+  "nameZh": "俯卧 W 字上提",
+  "spec": "drill-anim/specs/h-prone-w-raise.js",
+  "specSha256Lf": "6f47c3b75c052cf2700062de438026c8602e4cfb3d150ec8cf8913532685c6bf",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.35,
+      0.85,
+      0.55
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "at": 2.0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "fitness-r14-draft",
+    "method": "Sandbox draft (CPU solve + V5 low-res preview), Hark 2026-12-06."
+  },
+  "source": {
+    "brief": "开哥 2026-12-06 Pose-Hub 健身动作 r14 第三批 Hark 份"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

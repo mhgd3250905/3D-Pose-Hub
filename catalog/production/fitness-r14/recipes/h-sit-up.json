@@ -1,0 +1,82 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-sit-up",
+  "nameZh": "仰卧起坐（屈膝）",
+  "spec": "drill-anim/specs/h-sit-up.js",
+  "specSha256Lf": "1c312fdfdf75677f4fd6183583e32565d2fa81f1301335615734daf63a0d8b8c",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.15,
+      0.3,
+      1
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.13,
+    "k": 1,
+    "drift": 0,
+    "at": 2.1,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.1,
+        0,
+        0
+      ],
+      "size": [
+        1.83,
+        0.61,
+        0.006
+      ]
+    }
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "fitness-r14-draft",
+    "method": "Sandbox draft (CPU solve + V5 low-res preview), Hark 2026-12-06."
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "source": {
+    "brief": "开哥 2026-12-06 Pose-Hub 健身动作 r14 第一批 Hark 份"
+  },
+  "sampledOnly": true
+}

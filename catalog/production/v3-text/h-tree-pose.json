@@ -1,0 +1,213 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-tree-pose",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-tree-pose.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "树式",
+  "en": "Tree Pose"
+ },
+ "purpose": {
+  "zh": "单腿站稳，另一只脚掌贴在支撑腿小腿内侧、膝盖向外打开，双手上举保持，练单腿平衡和脚踝力量，同时开胯",
+  "en": "Balance on one leg with the other sole resting on the inside of your standing calf and that knee opening out to the side, arms reaching overhead. Builds one-leg balance and ankle strength while opening your hips."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "支撑腿伸直，脚掌贴小腿，膝盖向外打开",
+    "en": "Standing leg straight, sole on your calf, knee opens out"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "一只脚踩稳站直；另一只脚掌贴在支撑腿小腿内侧，脚尖朝下，避开膝盖；两边胯保持一样高。",
+    "en": "Stand tall on one foot; rest the other sole on the inside of your standing calf, toes pointing down, staying clear of the knee; keep both sides of your hips level."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "双手向上举过头顶、手臂伸直、掌心相对；眼睛盯住前方一个点。一侧做完再换另一侧。",
+    "en": "Reach both arms straight up overhead, palms facing each other; fix your eyes on one spot ahead. Finish one side before switching."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "脚掌压在支撑腿的膝盖上",
+   "en": "Pressing your foot into the side of your standing knee."
+  },
+  {
+   "zh": "抬腿那边的胯往上提，或者身体歪向一边",
+   "en": "Hitching the lifted-leg side of your hips up or leaning to one side."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "站不稳时，脚尖点地、脚跟贴住支撑腿脚踝，或者一手扶墙",
+   "en": "If you wobble, keep your toes on the floor with the heel against your standing ankle, or rest one hand on a wall."
+  },
+  {
+   "zh": "支撑腿膝盖别锁死，微微放松一点",
+   "en": "Don't lock your standing knee; keep it just a little soft."
+  }
+ ],
+ "tags": {
+  "category": "balance",
+  "activeMuscles": [
+   "abductors",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "calves",
+   "abs",
+   "adductors"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "defaultDose": {
+  "mode": "time",
+  "sets": 2,
+  "seconds": 30,
+  "restSeconds": 10
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   3
+  ],
+  "restSeconds": [
+   10,
+   20
+  ],
+  "seconds": [
+   20,
+   45
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "单腿站稳",
+   "en": "Balance on one leg"
+  },
+  "peak": {
+   "zh": "脚贴小腿开膝",
+   "en": "Sole to calf, knee out"
+  },
+  "end": {
+   "zh": "保持平衡",
+   "en": "Hold steady"
+  }
+ },
+ "training": {
+  "kind": "hold",
+  "leadSeconds": 1,
+  "perSide": "each-side-separately",
+  "source": "timer"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第十批新写（Hark 2026-12-06）：左腿支撑（膝 177°，左脚全掌着地 0 mm 滑移），骨盆水平；右膝屈 79° 向外打开，右脚掌贴在左小腿内侧（贴合处离地约 0.37 m，在膝盖下方约 13 cm，脚尖朝下），脚–小腿网格间隙 0.0 mm；双臂伸直上举过头（肘 176°）、掌心相对、比肩略宽；8 s 单一静止姿势循环",
+    "平衡类静态保持：每侧 2 组 × 30 秒，休 10 秒；站着换边，不写 sideSwitchSeconds；示范左腿支撑（startingSide left），文字不写死左右；难度 1",
+    "coverFrame 60（2.0 s，静止保持）"
+   ],
+   "flags": [
+    "与 h-single-leg-balance-hold 徒手单脚静站区分：那条抬起的腿只是离地、不贴腿；本条抬腿屈膝外开、脚掌贴支撑腿小腿，兼练开胯，双手上举",
+    "与 o-stand-quad 站姿股四头肌拉伸、h-dancer-pose 舞王式区分：那两条手抓/扶脚踝、小腿向后折；本条脚在身前贴小腿、膝向外，手不碰脚",
+    "手为「双手上举、掌心相对」，未做胸前合掌（派单允许）",
+    "脚贴小腿为真实接触：allowContact 登记 footR|shinL；示范穿鞋，脚底贴小腿以鞋底侧面呈现"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "hold",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "set": [
+   {
+    "at": 0,
+    "key": "p.go"
+   },
+   {
+    "at": 3,
+    "role": "posture",
+    "zh": "支撑腿伸直，脚掌贴小腿",
+    "en": "Standing leg straight, sole on your calf",
+    "from": [
+     "cue1",
+     "cue2"
+    ]
+   },
+   {
+    "at": 10,
+    "role": "halfway",
+    "zh": "膝盖向外打开，两边胯一样高",
+    "en": "Knee opens out, hips level",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "at": 18,
+    "role": "safety",
+    "zh": "站不稳就脚尖点地",
+    "en": "Wobbly? Keep your toes on the floor",
+    "from": [
+     "cautions[0]"
+    ]
+   },
+   {
+    "at": 27,
+    "key": "n.3"
+   },
+   {
+    "at": 28,
+    "key": "n.2"
+   },
+   {
+    "at": 29,
+    "key": "n.1"
+   }
+  ],
+  "afterSet": {
+   "moreSetsSameSide": [
+    "p.rest",
+    "sec.10"
+   ],
+   "sideDone": [
+    "p.release",
+    "p.switch_right"
+   ],
+   "allDone": [
+    "p.release",
+    "p.nice"
+   ]
+  },
+  "sides": {
+   "order": [
+    "left",
+    "right"
+   ],
+   "perSide": "each-side-separately"
+  }
+ }
+}

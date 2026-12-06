@@ -1,0 +1,180 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-downdog-calf-pedal",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-downdog-calf-pedal.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "下犬交替踩脚跟",
+  "en": "Downward Dog Calf Pedal"
+ },
+ "purpose": {
+  "zh": "在下犬式里双手双脚撑住不动，两条腿轮流一边屈膝、一边伸直把脚跟往地面压；动态拉伸小腿和大腿后侧，常用来热身",
+  "en": "Hold a downward dog with your hands and feet planted, and take turns bending one knee while straightening the other leg and pressing that heel toward the floor. A moving stretch for your calves and the backs of your thighs, great as a warm-up."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "一腿弯一腿直，脚跟往下压",
+    "en": "One knee bends, the other heel presses down"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "从下犬式开始：双手撑地与肩同宽，双脚与胯同宽，屁股推到最高，背和手臂成一条直线。",
+    "en": "Start in a downward dog: hands shoulder-width apart, feet hip-width apart, hips pushed up high, back and arms in one long line."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "一侧膝盖弯曲、脚跟抬起，另一条腿伸直、脚跟往地面压，感觉小腿后面被拉开；两边轮流换，手脚始终不挪位置。",
+    "en": "Bend one knee and lift that heel while you straighten the other leg and press its heel toward the floor, feeling the back of your calf open up. Keep switching sides without moving your hands or feet."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "屁股跟着往下掉，背弯成弓形",
+   "en": "Letting your hips drop and your back round."
+  },
+  {
+   "zh": "手或脚跟着动，换腿时整个身体晃",
+   "en": "Shifting your hands or feet, so your whole body rocks as you switch."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "腿后面太紧就两边都多弯一点膝盖，脚跟不用碰到地面",
+   "en": "If the backs of your legs are tight, keep both knees a little more bent; your heels don't need to reach the floor."
+  },
+  {
+   "zh": "手腕撑着不舒服就把手指张开，或者先停下休息",
+   "en": "If your wrists feel uncomfortable, spread your fingers wide or take a break."
+  }
+ ],
+ "tags": {
+  "category": "stretch",
+  "activeMuscles": [
+   "calves",
+   "hamstrings"
+  ],
+  "synergistMuscles": [
+   "deltoids",
+   "abs"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "other",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "startingSide": null,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 20,
+  "restSeconds": 30
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   12,
+   30
+  ],
+  "restSeconds": [
+   20,
+   45
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "下犬撑稳",
+   "en": "Downward dog"
+  },
+  "peak": {
+   "zh": "一腿屈一腿压",
+   "en": "One bends, one presses"
+  },
+  "end": {
+   "zh": "换另一侧",
+   "en": "Switch sides"
+  }
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第十四批新写（Hark 2026-12-06）：h-plank-to-down-dog 的下犬位（手不动、脚尖不动、单脚绕脚尖滚动；求解只微调骨盆 px/py/骨盆前后倾），定在下犬顶点不往返；脚尖从 1.198 m 收到 1.14 m（站距缩短约 6 cm，否则压脚跟那条腿要被拉过真实腿长、躯干被引擎限制），骨盆高度目标 0.735 m；屈膝那侧脚绕脚尖立到 92°（脚跟抬起），压脚跟那侧 65°；屈膝侧膝 138°、伸直侧膝 177.1°，双肘 173.3–175.2°；每次换腿 1.5 s：换 1.0 s、停 0.5 s；6 s 四次（左屈、右屈、左屈、右屈）",
+    "rep_cycle（真实节奏 1.0 + 0.5 = 1.5 s 一次）；3 组 × 20 次（左右各算 1），休 30 s；难度 1",
+    "coverFrame 45（1.5 s，右膝弯、左脚跟下压）"
+   ],
+   "flags": [
+    "偏离派单：派单写「约 1 s 一次」，本条每次 1.5 s（text.py 单次 1.5–8 s 规则，1 s 会报 warning；同 h-jump-rope-sim / h-lateral-line-hop 1.5 s 一下）",
+    "压脚跟那侧脚跟没有落地（脚掌与地面约 65°，离地约 12 cm）：站距收短后再压低会超出真实腿长、引擎限制躯干；文案写「往地面压」、cautions 写脚跟不用碰地",
+    "与 h-dd-shoulder 下犬式压肩区分：那条动的是胸口往腿方向压；本条胸口不动，两腿轮流屈伸",
+    "与 h-three-legged-dog 三腿下犬（qua 分支）区分：那条一条腿抬离地面停住；本条双脚不离地，只交替屈膝、压脚跟",
+    "与 h-plank-to-down-dog 平板到下犬往返区分：那条在平板和下犬之间往返；本条一直停在下犬",
+    "与 h-wall-calf 扶墙拉小腿区分：那条站姿扶墙静止拉；本条在下犬里两腿交替动态拉",
+    "手脚四点 floor 模式全程固定；垫上读数：手 −4.8/−3.9 mm、脚 −6.1 mm（垫子 6 mm 测量基准差）；自检最近 +52.8 mm（shinL|thighR）；allowContact 为空",
+    "近景标签「近景（双脚）」：近景框拍双脚"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 1.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 19,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

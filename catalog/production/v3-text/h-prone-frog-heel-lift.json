@@ -1,0 +1,201 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-prone-frog-heel-lift",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-prone-frog-heel-lift.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "俯卧蛙腿抬膝",
+  "en": "Prone Frog Heel Squeeze Lift"
+ },
+ "purpose": {
+  "zh": "趴着屈膝、双膝向外分开、两只脚跟贴在一起，夹紧臀部把双膝微微抬离垫子，练臀部的力量，同时开胯",
+  "en": "Lying face down with your knees bent and opened wide and your heels pressed together, squeeze your glutes to lift both knees slightly off the mat. Strengthens your glutes while opening your hips."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "脚跟相贴，夹紧臀部，双膝抬离垫子",
+    "en": "Heels together, squeeze your glutes, knees lift off the mat"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "趴在垫子上，双手交叠垫在额头下；屈膝约 90 度，膝盖向外分开，两只脚跟贴在一起、脚尖朝上。",
+    "en": "Lie face down with your hands stacked under your forehead; bend your knees to about 90 degrees, open them wide and press your heels together, toes pointing up."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "脚跟互相压紧，用臀部的力把双膝微微抬离垫子，停 1 秒，再慢慢放下；胯骨一直贴着垫子。",
+    "en": "Press your heels into each other and use your glutes to lift both knees slightly off the mat, pause for 1 second, then lower slowly; keep your hip bones on the mat."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "腰往上拱，靠腰的力把腿抬起来",
+   "en": "Arching your lower back to lift your legs."
+  },
+  {
+   "zh": "两只脚跟分开了",
+   "en": "Letting your heels come apart."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "腰有挤压感就抬低一点，或者在肚子下面垫个薄枕头",
+   "en": "If your lower back feels pinched, lift less or put a thin pillow under your belly."
+  },
+  {
+   "zh": "膝盖压在地上不舒服，就在膝盖下面垫条毛巾",
+   "en": "If your knees are uncomfortable on the floor, put a towel under them."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "hamstrings",
+   "abductors"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "prone",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "startingSide": null,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 12,
+  "restSeconds": 30
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   3
+  ],
+  "reps": [
+   10,
+   15
+  ],
+  "restSeconds": [
+   20,
+   45
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "趴好脚跟相贴",
+   "en": "Heels together"
+  },
+  "peak": {
+   "zh": "双膝抬离垫子",
+   "en": "Knees lift"
+  },
+  "end": {
+   "zh": "慢慢放下",
+   "en": "Lower slowly"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第十一批新写（Hark 2026-12-06）：俯卧，双手交叠垫在额头下（左手平放、右手叠在上面，额头枕在右手手背上），头后仰 21°（spec v5.headFlexDeg −21）；双膝屈 84–91°，两条大腿各向外分开 32°（两膝相距约 59 cm），两只脚跟在身体中线相贴、脚底相对、脚尖朝上；夹紧臀部把双膝抬离垫子（膝关节升高约 6 cm，大腿最低点离垫 7→27 mm），胯骨贴垫；抬起 1.0 s、停 1.0 s、放下 1.2 s、底部 0.3 s",
+    "rep_hold，一下 3.5 s；3 组 × 12 下，休 30 s；难度 1",
+    "coverFrame 45（1.5 s，顶端停）"
+   ],
+   "flags": [
+    "偏离派单：派单写「额头搭在交叠的前臂上」，改为「额头枕在交叠的双手手背上」（同已发布 t-prone-straight-leg-raise 的摆法）。原因：模型头部只能整体后仰（v5.headFlexDeg，上限 30°），两条前臂叠起来顶面离垫约 11–12 cm，而额头最低处离垫约 6 cm；试过手腕在额头下交叉、前臂叠放，头与上方前臂穿模 −32～−48 mm，头后仰加到 −22° 也压不掉，故改手背。文案统一写「双手交叠垫在额头下」，留开哥确认",
+    "与 n-prone-hip-ext 俯卧屈膝抬腿区分：那条一条腿屈膝向后抬；本条双腿蛙姿外开、脚跟相贴，双膝同时抬，以臀部外旋发力为主",
+    "与 h-superman 超人式区分：超人式手脚伸直同时抬起、背部发力；本条手垫额头不动、只抬双膝",
+    "与 h-donkey-kick 驴踢区分：驴踢四点跪姿单腿向上踢；本条俯卧、双腿同时",
+    "真实接触登记 allowContact：footL|footR（脚底相对、脚跟相贴，网格间隙 +1.9～+2.0 mm）、head|handR（额头枕手背，−3.9 mm）、handL|handR（双手交叠，+2.9 mm）；均为真实贴合，非检查工具粗算读数",
+    "无伸直相位：膝全程屈 84–91°（动作本身屈膝），膝 ≥172° 一项不适用，同 h-squat-pulse 先例"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "脚跟压紧，用臀部的力",
+    "en": "Heels pressed, lift with your glutes",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "胯骨贴垫，腰别拱",
+    "en": "Hips down, no back arch",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 11,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

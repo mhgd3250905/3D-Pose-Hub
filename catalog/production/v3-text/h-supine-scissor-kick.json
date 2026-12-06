@@ -1,0 +1,202 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-supine-scissor-kick",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-supine-scissor-kick.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "仰卧剪刀腿",
+  "en": "Supine Scissor Kick"
+ },
+ "purpose": {
+  "zh": "仰卧下背贴垫，双腿伸直抬离地面，在空中左右开合交叉，练下腹和抬腿的力量，大腿内外侧也一起出力",
+  "en": "Lie on your back with your lower back on the mat, lift your straight legs and open and cross them side to side. Builds lower-abs and leg-lifting strength, with your inner and outer thighs working too."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "下背贴住垫子，两腿伸直左右打开再交叉",
+    "en": "Lower back on the mat, straight legs open wide and cross"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双腿抬离地面约 20 到 30 厘米，膝盖伸直，脚尖绷住。",
+    "en": "Keep your legs about 20 to 30 cm off the mat, knees straight, toes pointed."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "每次交叉换一条腿在上面，左腿在上一次、右腿在上一次算 1 下；双手平放在身体两侧。",
+    "en": "Switch the top leg each time they cross; left on top then right on top counts as one. Palms flat by your sides."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "腰拱起来，下背离开垫子",
+   "en": "Lower back arching off the mat."
+  },
+  {
+   "zh": "腿越放越低快碰到地，或者膝盖弯了",
+   "en": "Legs sinking toward the floor, or knees bending."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "下背贴不住时，把腿抬高些，或者把双手垫在屁股下面",
+   "en": "If your lower back lifts, raise your legs higher or slide your hands under your hips."
+  },
+  {
+   "zh": "腰不舒服就先停，休息一下再做",
+   "en": "If your lower back feels uncomfortable, stop and rest before the next set."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "abs",
+   "hip-flexors"
+  ],
+  "synergistMuscles": [
+   "adductors",
+   "hip-abductors",
+   "quadriceps"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 30
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   8,
+   16
+  ],
+  "restSeconds": [
+   20,
+   45
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "两腿打开",
+   "en": "Legs open"
+  },
+  "peak": {
+   "zh": "左右交叉",
+   "en": "Cross"
+  },
+  "end": {
+   "zh": "换腿在上",
+   "en": "Switch top leg"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 0.8
+   },
+   {
+    "id": "hold",
+    "seconds": 0.2
+   },
+   {
+    "id": "back",
+    "seconds": 0.8
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-r14 第四批新写（Hark 2026-12-06）：仰卧，骨盆微后倾让下背贴垫，头肩放在垫上，双手平放体侧；双腿伸直（膝 175.8–176.6°）抬离地面，脚踝高约 20–39 cm（打开时约 30 cm），左右打开约 14.5° 后合拢交叉（双脚越过中线约 2 cm），交叉时一条腿在上、一条在下，每次交叉换腿在上（左上、右上交替）",
+    "真实节奏一侧 0.8+0.2+0.8=1.8 s，左右各一次算 1 下（3.6 s）；动画一下 2.5 s（演示偏快）；rep_alternate；3×10，休息 30 s；doseRange 2–4 组 × 8–16 次；难度 2",
+    "coverFrame 75（2.5 s，左腿在上交叉）"
+   ],
+   "flags": [
+    "与 t-hollow-flutter-kick 空心体剪刀腿（肩离垫的空心体、双腿上下交替打腿）区分：本条头肩放在垫上，双腿水平左右开合交叉，上下只有让两腿错开的小高差，保留为独立动作；两条中文名都含「剪刀腿」，需开哥确认命名是否要再区分",
+    "与 t-supine-straddle-open-close 仰卧直腿大分腿慢开合（腿竖直朝上慢开合、不交叉）不同",
+    "Anti 12-05 在 fitness-b10-anti 做过同 id 的上下+左右交叉版本，因渲染接缝超线跳过未入库；本条为 Hark 重做的水平开合版，5 s 两下、周期函数首尾一致，渲染机出图时需确认接缝"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.6,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "下背贴着垫子",
+    "en": "Back on the mat",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "膝盖保持伸直",
+    "en": "Keep knees straight",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

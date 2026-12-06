@@ -1,0 +1,219 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-plank-drag",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-plank-drag.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "哑铃平板拖拽",
+  "en": "Dumbbell Plank Drag"
+ },
+ "purpose": {
+  "zh": "直臂平板撑稳，一只手把地上的哑铃从身下拖到另一侧再拖回，练肚子和侧腰抗转，肩膀也要撑得住",
+  "en": "Hold a high plank and use one hand to drag a dumbbell under your body to the other side and back, training your abs and obliques to resist twisting while your shoulders hold you up."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "屁股不转不塌，同一只手把哑铃拖过去再拖回",
+    "en": "Hips stay square and level as one hand drags the weight across and back"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "撑地的手在肩膀正下方，手臂伸直，两脚比平时稍宽。",
+    "en": "Keep your support hand under your shoulder with the arm straight, feet a little wider than usual."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "哑铃贴着垫子从胸口下面滑过去，拖过去再拖回算 1 下；一侧做完所有组，再换另一只手。",
+    "en": "Slide the dumbbell along the mat under your chest; across and back counts as one. Finish all sets with one hand, then switch."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "拖的时候屁股跟着转，一边高一边低",
+   "en": "Hips turning with the drag so one side rises."
+  },
+  {
+   "zh": "屁股塌下去或撅得太高",
+   "en": "Hips sagging or piking up."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "手腕不舒服就先停，撑地的手可以垫条毛巾",
+   "en": "If your wrist bothers you, stop; you can put a towel under your support hand."
+  },
+  {
+   "zh": "想轻一点就两膝跪地做，或者换更轻的哑铃",
+   "en": "For an easier version, do it from your knees or use a lighter dumbbell."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "obliques",
+   "abs"
+  ],
+  "synergistMuscles": [
+   "deltoids",
+   "serratus",
+   "chest"
+  ],
+  "equipment": [
+   "dumbbell",
+   "mat"
+  ],
+  "position": "plank",
+  "difficulty": 3
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 45
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   6,
+   12
+  ],
+  "restSeconds": [
+   30,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "拖过去",
+   "en": "Drag across"
+  },
+  "peak": {
+   "zh": "到另一侧",
+   "en": "Other side"
+  },
+  "end": {
+   "zh": "拖回来",
+   "en": "Drag back"
+  }
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.3
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   },
+   {
+    "id": "rest",
+    "seconds": 0.3
+   }
+  ],
+  "perSide": "each-side-separately",
+  "sideSwitchSeconds": 10,
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-r14 第三批新写（Hark 2026-12-06）：单手往返变体——直臂高位平板，右手全程握着放在右侧地上的哑铃，从胸口下方拖到左侧再拖回，一侧做完再换手；左手撑地手臂伸直，两脚稍宽，躯干全程不转",
+    "单侧示范右手拖 → unilateral，startingSide right，一侧做完再换；地面换手 sideSwitchSeconds 10",
+    "真实节奏 1.2+0.3+1.2+0.3=3.0 s（动画一下 3.0 s，拖 1.1 s、停 0.3 s），rep_cycle；每侧 3×8，休息 45 s；doseRange 2–4 组 × 6–12 次",
+    "coverFrame 45（1.5 s，拖到左侧）"
+   ],
+   "flags": [
+    "单手往返变体（开哥 2026-12-06 批准）：同一只手全程握着哑铃拖过去再拖回，一侧做完换手；标准版两手交替从身下互拖，管线没有中途换手的道具机制，不做",
+    "Hub 固定握铃手的哑铃与烘焙握轴有偏差，已把握轴预倾斜校平（两端铃片离垫 2.5/3.3 mm，视觉贴地）；握法为勾握（手腕在把手内侧），否则拳头会低过铃片入垫",
+    "拖动手（右臂）肘角 107–143°（经过肩膀正下方时最弯，属正常屈肘）；撑地左臂 175°、双膝 175°，骨盆与躯干全程不动"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "屁股别跟着转",
+    "en": "Keep your hips from turning",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "撑地的手臂伸直",
+    "en": "Support arm stays straight",
+    "from": [
+     "cue2"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "before": [],
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边"
+  }
+ }
+}
