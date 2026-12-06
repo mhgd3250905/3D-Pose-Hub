@@ -1,0 +1,81 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-pigeon-back-leg-lift",
+  "nameZh": "鸽子式后腿主动抬起",
+  "nameEn": "Pigeon Back-Leg Lift",
+  "spec": "drill-anim/specs/h-pigeon-back-leg-lift.js",
+  "specSha256Lf": "378be73dc95993e20c8b98a53d57fc26c015b3cd35f874bd5b97e8603093c9b2",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fr14q.mjs": "8d053f4a94ff812d41a8157cc9dd11e964707d917763ad6e26e9de059712f131",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.9,
+      0.3,
+      0.3
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 2.3
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14 第十六批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 18:05 派单）：鸽子式后腿主动抬起（第一路）、h-kang-squat（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机：鸽子式后腿主动抬起（瑜伽垫 + 两块瑜伽砖，单侧；r14 第十六批）",
+    "plans": "鸽子式：前腿（右）小腿横在身前，小腿、膝和大腿外侧贴垫；后腿（左）向后伸直（膝 ≥172°），膝前侧和脚背贴垫；双手平掌撑在前腿两旁的瑜伽砖上（10 × 23 × 15 cm，15 cm 一面朝上），上身坐高；夹紧后腿一侧臀部，把后膝和大腿抬离垫 3–5 cm（后脚背贴垫不动，伸直的后腿绕脚背转），停 2 s，再轻轻放下；一次 4.5 s（静 0.3、抬 1.0、停 2.0、放 1.1、静 0.1），2 次 9 s，首尾帧相同；演示右腿在前，另一侧镜像；闭式：骨盆随抬起进度绕世界 Z 侧倾（后腿一侧抬高）并上升，骨盆前后位置逐帧二分让左胯到固定左踝 = 膝 173° 腿长，骨盆左右位置让腰点保持在中线；胸段反向侧倾 0.85 倍，前屈随抬起线性加（较远一侧肩到砖面手腕距离从肘 150° 臂长到肘 170° 臂长）",
+    "selectedSpec": "drill-anim/specs/h-pigeon-back-leg-lift.js",
+    "relatedPublishedAction": "s-pigeon"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

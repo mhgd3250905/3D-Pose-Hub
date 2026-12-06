@@ -3698,6 +3698,113 @@
       "related": "h-db-floor-fly",
       "status": "sandbox-passing",
       "brief": "健身动作库 r14 第十五批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 16:58 派单）：低弓步↔半劈叉往返（第一路）、哑铃地板飞鸟接推（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "support",
+        "right": "support"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "torso:thighR,thighR@0.3:torso,forearmR:thighR,handR:thighR,handR:shinR,handL:footR,forearmL:footR,footR:thighL,shinR:thighL",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs",
+        "drill-anim/specs/_fb4a-body.mjs"
+      ],
+      "id": "h-pigeon-back-leg-lift",
+      "nameZh": "鸽子式后腿主动抬起",
+      "nameEn": "Pigeon Back-Leg Lift",
+      "item": "鸽子式后腿主动抬起（瑜伽垫 + 两块瑜伽砖，单侧；r14 第十六批）",
+      "plans": "鸽子式：前腿（右）小腿横在身前，小腿、膝和大腿外侧贴垫；后腿（左）向后伸直（膝 ≥172°），膝前侧和脚背贴垫；双手平掌撑在前腿两旁的瑜伽砖上（10 × 23 × 15 cm，15 cm 一面朝上），上身坐高；夹紧后腿一侧臀部，把后膝和大腿抬离垫 3–5 cm（后脚背贴垫不动，伸直的后腿绕脚背转），停 2 s，再轻轻放下；一次 4.5 s（静 0.3、抬 1.0、停 2.0、放 1.1、静 0.1），2 次 9 s，首尾帧相同；演示右腿在前，另一侧镜像；闭式：骨盆随抬起进度绕世界 Z 侧倾（后腿一侧抬高）并上升，骨盆前后位置逐帧二分让左胯到固定左踝 = 膝 173° 腿长，骨盆左右位置让腰点保持在中线；胸段反向侧倾 0.85 倍，前屈随抬起线性加（较远一侧肩到砖面手腕距离从肘 150° 臂长到肘 170° 臂长）",
+      "spec": "drill-anim/specs/h-pigeon-back-leg-lift.js",
+      "camera": {
+        "dir": [
+          0.9,
+          0.3,
+          0.3
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.12,
+        "k": 1.0,
+        "at": 2.3
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                9
+              ]
+            ],
+            "label": "foot-L-instep"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                9
+              ]
+            ],
+            "label": "foot-R"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                9
+              ]
+            ],
+            "label": "hand-L-block"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                9
+              ]
+            ],
+            "label": "hand-R-block"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        24,
+        69,
+        115
+      ],
+      "sheetLabels": [
+        "down: back knee and instep on the mat, palms on the blocks",
+        "lifting: glute squeezes, back knee rising",
+        "hold: back knee and thigh 3-5 cm off the mat, instep down",
+        "lowering softly"
+      ],
+      "sheetViews": "cam:0.9,0.3,0.3;side:1,0.12,0.02;front:0.02,0.15,1;back:-0.4,0.25,-1;top:0.05,1,0.3",
+      "related": "s-pigeon",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十六批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 18:05 派单）：鸽子式后腿主动抬起（第一路）、h-kang-squat（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
     }
   ]
 }

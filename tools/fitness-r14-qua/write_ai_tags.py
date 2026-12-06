@@ -555,6 +555,24 @@ T['h-lunge-to-half-split-flow'] = dict(
     confidence='high',
     diffReason='跪姿、双手扶砖、两个低强度拉伸位慢慢往返，不需要力量和平衡，定 1')
 
+T['h-pigeon-back-leg-lift'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='mat', floorRequired=True, impact='none', sweat='none',
+    requiredEquipment=['mat', 'block'], optionalEquipment=[], substitutes=[{'for': 'block', 'use': ['book'], 'loadNote': 'similar'}],
+    trainingType=['mobility', 'stability-control'], movementPattern=['isolation'],
+    contraction=['dynamic', 'isometric'], plane=['sagittal'], bodyRegion=['lower'],
+    primaryMuscles=['glute-max'], secondaryMuscles=['hamstrings'], stabilizers=['abs'],
+    stretchedMuscles=['hip-flexors'],
+    joints=[{'joint': 'hip', 'actions': ['extension', 'external-rotation']}],
+    intensity='low', prerequisites=['floor-transfer', 'kneeling-tolerance'], laterality='unilateral',
+    jointStress=js(knee='low', lumbar='low', hip='low'),
+    populationNotes=[{'population': 'older-adult', 'flag': 'modify', 'reasons': ['floor-transfer']}],
+    sessionRole=['warmup', 'main'], goals=['mobility', 'performance'],
+    alternatives=['h-9090-liftoff'], regressions=['s-pigeon'], progressions=[],
+    aiSummary={'zh': '鸽子式双手扶砖坐高，后脚背贴垫不动，夹紧后腿一侧屁股把后膝和大腿抬离垫 3–5 厘米，停 2 秒轻放，一侧做完换边。',
+               'en': 'In pigeon with your hands on blocks, keep the top of the back foot down and squeeze the back-leg glute to lift the back knee and thigh 3 to 5 cm off the mat, hold 2 s and lower softly; finish one side, then switch.'},
+    confidence='medium',
+    diffReason='鸽子式本身要一定开胯（s-pigeon 定 2），再加后腿主动抬起的臀部发力，但幅度只有几厘米、双手扶砖，定 2')
+
 T['h-db-floor-fly-to-press'] = dict(
     scenes=['home', 'gym', 'hotel'], space='mat', floorRequired=True, impact='none', sweat='moderate',
     requiredEquipment=['dumbbell', 'mat'], optionalEquipment=[], substitutes=[{'for': 'dumbbell', 'use': ['water-bottle'], 'loadNote': 'lighter'}],
