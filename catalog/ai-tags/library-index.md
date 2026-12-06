@@ -493,7 +493,7 @@
 | [马步单臂过头侧屈](actions/h-horse-stance-side-bend.json)<br>Horse Stance Overhead Side Bend | [双语说明](../production/v3-text/h-horse-stance-side-bend.json) | 设计候选 | 核心、下肢、上肢 | 徒手 | 居家、办公室、健身房、酒店、户外 | 马步里左右轮流举臂侧弯，拉开侧腰同时练腿，徒手原地，适合热身或久坐后。 |
 | [杰斐逊卷体](actions/h-jefferson-curl.json)<br>Jefferson Curl | [双语说明](../production/v3-text/h-jefferson-curl.json) | 设计候选 | 核心、下肢 | 哑铃 | 居家、健身房 | 轻负重逐节卷背前屈，给有基础的人拉开后背与大腿后侧。 |
 | [膝盖碰墙脚踝活动](actions/h-knee-wall-dorsiflexion-native.json)<br>Knee-to-Wall Ankle Mobility | [双语说明](../production/v3-text/h-knee-wall-dorsiflexion-native.json) | r2-v44 已收录 | 下肢 | 墙 | 居家、办公室、健身房、户外、酒店 | 对着墙练脚踝前弯幅度，适合深蹲或跑步前热身、任何场地。 |
-| [跪姿分脚后坐](actions/h-kneeling-feet-out-sit-back.json)<br>Kneeling Feet-Out Sit-Back | [双语说明](../production/v3-text/h-kneeling-feet-out-sit-back.json) | 设计候选 | 下肢 | 瑜伽垫、厚书 | 居家、酒店 | 跪姿两脚分到胯外，臀部向后坐到两脚之间的书上再顶起，练胯向内转的活动范围和大腿前侧。 |
+| [跪姿分脚后坐](actions/h-kneeling-feet-out-sit-back.json)<br>Kneeling Feet-Out Sit-Back | [双语说明](../production/v3-text/h-kneeling-feet-out-sit-back.json) | 设计候选 | 下肢 | 瑜伽垫、瑜伽砖 | 居家、酒店 | 跪姿两膝分得比胯宽，脚背和小腿下段搭在瑜伽砖上，臀部向后坐再顶起，练胯向内转的活动范围和大腿前侧。 |
 | [跪姿穿针](actions/h-kneeling-thread-needle.json)<br>Kneeling Thread the Needle | [双语说明](../production/v3-text/h-kneeling-thread-needle.json) | r2-v44 已收录 | 上肢、核心 | 瑜伽垫 | 居家、健身房、酒店 | 跪撑转上背、放松肩胛，适合久坐驼背后在垫子上活动胸椎。 |
 | [低弓步↔半劈叉往返](actions/h-lunge-to-half-split-flow.json)<br>Low Lunge to Half Split Flow | [双语说明](../production/v3-text/h-lunge-to-half-split-flow.json) | 设计候选 | 下肢 | 瑜伽垫、瑜伽砖 | 居家、健身房、酒店 | 后膝跪垫、双手扶砖，胯前送成低弓步停 2 秒，再后坐到后膝上方、前腿伸直勾脚尖停 2 秒，来回慢做。 |
 | [侧卧开书式](actions/h-open-book.json)<br>Side-Lying Open Book | [双语说明](../production/v3-text/h-open-book.json) | r2-v44 已收录 | 上肢、核心 | 瑜伽垫 | 居家、健身房、酒店 | 侧躺开书活动胸椎、打开胸口，适合久坐后热身或放松，膝不承重。 |
@@ -533,7 +533,7 @@
 | [靠墙天使](actions/h-wall-angel.json)<br>Wall Angel | [双语说明](../production/v3-text/h-wall-angel.json) | r2-v44 已收录 | 上肢 | 墙 | 居家、办公室、健身房、户外、酒店 | 背靠墙，两前臂贴墙从 W 形滑向 Y 形，练习手臂上举时肩胛的配合。 |
 | [面墙前臂滑举顶端离墙](actions/h-wall-forearm-slide-lift-off.json)<br>Wall Forearm Slide with Lift-Off | [双语说明](../production/v3-text/h-wall-forearm-slide-lift-off.json) | r2-v44 已收录 | 上肢 | 墙 | 居家 | 练手臂举过头时，肩胛带着前臂主动离墙。 |
 | [半跪靠墙上背画弧转体](actions/h-wall-half-kneeling-thoracic-sweep.json)<br>Wall Half-Kneeling Upper-Back Sweep | [双语说明](../production/v3-text/h-wall-half-kneeling-thoracic-sweep.json) | r2-v44 已收录 | 上肢、核心 | 瑜伽垫、墙 | 居家、健身房 | 靠墙半跪稳住骨盆，靠墙侧直臂贴墙划半圆带动上背转开，目光跟手。 |
-| [贴墙一臂上滑一臂下压](actions/h-wall-split-arm-slide.json)<br>Wall Split Arm Slide | [双语说明](../production/v3-text/h-wall-split-arm-slide.json) | 设计候选 | 上肢 | 墙 | 居家、办公室、酒店 | 背靠墙，一只手掌沿墙往上滑、另一只手掌往下往后压；打开肩膀前侧，改善含胸、圆肩，办公室也能做。 |
+| [贴墙一臂上滑一臂下压](actions/h-wall-split-arm-slide.json)<br>Wall Split Arm Slide | [双语说明](../production/v3-text/h-wall-split-arm-slide.json) | 设计候选 | 上肢 | 墙 | 居家、办公室、酒店 | 面对墙前靠，一只手掌沿墙往上滑到手臂伸直，另一只往侧下方滑开压住墙；练手臂举过头和往侧面伸时肩膀的活动范围。 |
 | [单手贴墙毛巾画圈](actions/h-wall-towel-shoulder-circle.json)<br>Wall Towel Shoulder Circles | [双语说明](../production/v3-text/h-wall-towel-shoulder-circle.json) | 设计候选 | 上肢 | 墙、毛巾 | 居家、健身房、酒店 | 面对墙，用单掌按住毛巾在肩高附近正反画小圈，胸口和胯一直朝墙。 |
 | [坐椅雨刷（膝内倒）](actions/n-chair-wiper.json)<br>Seated Knee Drop-In | [双语说明](../production/v3-text/n-chair-wiper.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 久坐后在椅子上放松髋部、改善髋内旋，工位可做。 |
 | [仰卧直腿画圈](actions/n-leg-circles.json)<br>Supine Straight-Leg Circles | [双语说明](../production/v3-text/n-leg-circles.json) | r2-v44 已收录 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 躺着做的髋关节全方向控制热身，适合练腿前或劈叉前。 |

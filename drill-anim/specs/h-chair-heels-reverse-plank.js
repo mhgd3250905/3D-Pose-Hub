@@ -8,13 +8,13 @@
 // WY; the straight legs (knee KNEE deg) run from the hips to ankles at seat height + ANKH. Hands and ankles are then fixed world
 // points. For a lift d the hips travel on the circle around the ankle (legs keep their straight-knee length) from the bottom angle to
 // the top angle, and the trunk tilt (0 = upright, 90 = level) is solved so the shoulder-to-wrist distance stays the straight-arm reach.
-// The foot turns with the shin (toes up, PF deg relaxed), rocking on the heel.
+// The foot turns with the shin (toes up, PF deg relaxed), rocking on the heel. Head: V5 head flexion HEAD deg (chin slightly tucked).
 // Loop 6 s = 1 rep: low 0-0.5, up 0.5-2.0, hold 2.0-4.0, down 4.0-5.5, low 5.5-6.0 (1 s of exact neutral straddles the loop point).
 import { build, sg, r4 } from './_home-armfix-r1.mjs';
 import { REST, TH, SH, UA, FA, add, sub, mul, nrm, dot, cross, len, bisect, bodyX, midJoint, reach, win } from './_fb3h-body.mjs';
 
 const DUR = 6, D2R = Math.PI / 180;
-export const CAL = { ARM: 176, KNEE: 176, WY: 0.028, SEAT: 0.45, ANKH: 0.078, ANKB: 0.094, PB: 0.15, PF: 25, FX: 0.0 };
+export const CAL = { ARM: 176, KNEE: 176, WY: 0.028, SEAT: 0.45, ANKH: 0.078, ANKB: 0.094, PB: 0.15, PF: 25, FX: 0.0, HEAD: 28 };
 export const dOf = t => { const x = ((t % DUR) + DUR) % DUR; return x < 3 ? win(x, 0.5, 2.0) : 1 - win(x, 4.0, 5.5); };
 const L = reach(UA, FA, CAL.ARM), LG = reach(TH, SH, CAL.KNEE);
 export const hipsAt = th => ({ up: [0, Math.cos(th * D2R), -Math.sin(th * D2R)], front: [0, Math.sin(th * D2R), Math.cos(th * D2R)] });
@@ -84,6 +84,9 @@ export default {
   shadow: { joints: [], blobs: [], bands: [] },
   props: [{ type: 'chair', at: [0, 0, SEAT_Z], yaw: 180, height: CAL.SEAT, width: 0.44, depth: 0.42 }],
   keyFrames: [0.25, 1.25, 3.0, 4.75],
+  // r2 (hark-sk review): the hub head is rigid with the chest, which read as the head thrown back at the low position; V5 head
+  // flexion HEAD deg keeps the head in line with the trunk, chin slightly tucked, through the whole rep
+  v5: { headFlexDeg: CAL.HEAD },
   qa: { pins: [{ c: 'footR', when: 'always' }, { c: 'footL', when: 'always' }],
     straight: [{ j: 'knee.left', min: 170 }, { j: 'knee.right', min: 170 }], allowContact: [] },
   status: { reviewed: false, releaseEligible: false, qaStatus: 'sandbox-preview-awaiting-render-and-user-review' },

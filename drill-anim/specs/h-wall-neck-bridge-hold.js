@@ -13,8 +13,9 @@ import { REST } from './_home-armfix-r1.mjs';
 
 const DUR = 10;
 // LEAN deg from vertical; AY ankle joint height (floor mode, pitch 0); PD pelvis drop from the rest standing height (soft knees);
-// WZ wall face z; TW towel thickness on the wall
-export const CAL = { LEAN: 13, AY: 0.0894, PD: 0.006, AZ: 0.0, WZ: -0.457, TW: 0.025 };
+// WZ wall face z; TW towel thickness on the wall (towel face at WZ + TW); TY towel top edge, TH towel height (folded towel hung on the wall
+// face at back-of-head height; required: true keeps it when the recipe drops exercise mats)
+export const CAL = { LEAN: 13, AY: 0.0894, PD: 0.006, AZ: 0.0, WZ: -0.457, TW: 0.025, TY: 1.72, TH: 0.26 };
 export const lean = keys([[0, 0], [0.5, 0], [2.1, 1], [7.5, 1], [9.1, 0]], DUR);
 const A = [0, CAL.AY, CAL.AZ];
 const P0 = [REST.pelvis[0], REST.pelvis[1] - CAL.PD, REST.pelvis[2] - REST.hip('left')[2] + CAL.AZ];
@@ -45,7 +46,7 @@ export default {
   shadow: { joints: ['pelvis', 'leftToe', 'rightToe'], blobs: [], bands: [] },
   props: [
     { type: 'wall', at: [0, 0, CAL.WZ], yaw: 0, size: [1.4, 2.2, 0.12] },
-    { type: 'mat', block: true, role: 'towel', at: [0, 1.75, CAL.WZ + CAL.TW / 2], size: [0.32, CAL.TW, 0.30], colour: '#d9d2c3', edgeColour: '#c8bfae' },
+    { type: 'mat', block: true, required: true, role: 'towel', at: [0, CAL.TY, CAL.WZ + CAL.TW / 2], size: [0.30, CAL.TW, CAL.TH], colour: '#d9d2c3', edgeColour: '#c8bfae' },
   ],
   keyFrames: [0.3, 1.3, 4.0, 8.3],
   qa: { pins: [{ c: 'footL', when: 'always' }, { c: 'footR', when: 'always' }], straight: [{ j: 'knee.left', min: 170 }, { j: 'knee.right', min: 170 }],
