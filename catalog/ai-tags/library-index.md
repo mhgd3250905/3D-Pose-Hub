@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 526 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 186 个设计候选。
+本表按稳定 ID 收录 527 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 187 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（304）
+## 力量（305）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -78,6 +78,7 @@
 | [蟹式抬腿手摸脚](actions/h-crab-toe-touch.json)<br>Crab Toe Touch | [双语说明](../production/v3-text/h-crab-toe-touch.json) | 设计候选 | 全身 | 徒手 | 居家、健身房、酒店 | 后撑桌面踢腿交叉摸脚，全身性的腹臀与手臂练习。 |
 | [盘腿坐到站起（不扶手）](actions/h-cross-legged-sit-to-stand.json)<br>Cross-Legged Sit to Stand (No Hands) | [双语说明](../production/v3-text/h-cross-legged-sit-to-stand.json) | 设计候选 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 盘腿坐在垫上、双臂前举，前倾收脚不用手直接站起，再原路蹲低坐回，练腿臀力量和协调。 |
 | [卷腹](actions/h-crunch.json)<br>Crunch | [双语说明](../production/v3-text/h-crunch.json) | r2-v44 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 最基础的腹直肌练习，新手居家练腹首选。 |
+| [交叉后撤弓步](actions/h-curtsy-lunge.json)<br>Curtsy Lunge | [双语说明](../production/v3-text/h-curtsy-lunge.json) | 设计候选 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 徒手左右交替斜向后交叉撤步下蹲，前膝对准脚尖不内扣、上身朝前，比普通后撤弓步更练臀外侧，难度 2。 |
 | [站姿双哑铃阿诺德推举](actions/h-db-arnold-press.json)<br>Standing Dumbbell Arnold Press | [双语说明](../production/v3-text/h-db-arnold-press.json) | 设计候选 | 上肢 | 哑铃 | 居家、健身房 | 站姿双哑铃从下巴前掌心朝内起，边推边转腕到头顶掌心朝前，练肩前侧和中束。 |
 | [双哑铃站姿提踵](actions/h-db-calf-raise.json)<br>Standing Dumbbell Calf Raise | [双语说明](../production/v3-text/h-db-calf-raise.json) | r2-v44 已收录 | 下肢 | 哑铃 | 居家、健身房 | 双手持哑铃不扶墙提踵，负重练小腿。 |
 | [哑铃古巴推举](actions/h-db-cuban-press.json)<br>Dumbbell Cuban Press | [双语说明](../production/v3-text/h-db-cuban-press.json) | 设计候选 | 上肢 | 哑铃 | 居家、健身房 | 轻哑铃提肘到肩高、小臂往上转到竖直，再推过头顶，原路放回，练肩膀后侧和外转。 |
