@@ -1,4 +1,4 @@
-# fitness-r14 · Pose-Hub 健身动作 r14（Hark 份，第一批～第十六批，沙盒草稿，2026-12-06）
+# fitness-r14 · Pose-Hub 健身动作 r14（Hark 份，第一批～第十七批，沙盒草稿，2026-12-06）
 
 Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支，未上传 R2、未切指针、未合 main。人体 `training-human-v3-armfix/0.1.0-r2`，V5 外观。
 未改 `drill-anim/models/current-approved-look.json` pinnedSources、`drill-anim/page/props.js` 与检查工具。配方 `reviewed/releaseEligible=false`。候选来源 `candidates-r14.md`。
@@ -41,6 +41,7 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 | h-squat-side-leg-raise | 深蹲接侧抬腿 | 第十四批，预览通过（第 1 轮） | 70（2.33 s，右腿侧抬到顶） |
 | h-db-squat-curl | 哑铃深蹲接弯举 | 第十五批，预览通过（第 1 轮） | 101（3.37 s，站直弯举到顶） |
 | h-kneeling-band-crunch | 跪姿弹力带卷腹 | 第十六批，预览通过（第 1 轮） | 60（2.0 s，卷到底） |
+| h-side-plank-band-row | 屈膝侧桥弹力带单臂划船 | 第十七批（hark-r32），预览通过（第 2 轮） | 39（1.3 s，拉到底） |
 
 ## 检测记录（check-b3，30 fps 采样）
 - h-sit-up：8 s 两下；上身先卷后屈髋坐到约 80°；躯体最低点 −0.3～+12 mm（坐起中段屁股最多离垫约 12 mm）；交叉抱胸的前臂/上臂与大腿网格不穿模（最近 −6 mm 间隙）；首尾帧一致；无求解警告。
@@ -90,6 +91,7 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 - h-squat-side-leg-raise（第十四批）：6 s 两下（右腿、左腿；每半 3 s：蹲 0.10–0.95 s、底停到 1.15 s、起到 1.80 s（1.45–1.85 s 重心移向支撑脚）、抬到 2.25 s、停到 2.45 s、落到 2.85 s；逐帧 181 帧，stride 1，30 帧一段检测；首尾帧一致）。闭式摆位、无求解：骨盆高度取所有着地脚都在膝 176° 长度以内的最高点再减下蹲深度；脚距 ±13.5 cm、脚尖外开 15°，膝朝向点固定在脚尖正前方远处；底部骨盆降 30 cm、后移 13 cm、躯干前倾 36°，膝 80.9°（大腿约水平）；站起重心移 10 cm 后抬腿到 35°（脚踝离地约 15 cm），抬腿膝 176.5–176.9°、支撑膝 176.9°（伸直相位 ≥172° 满足）；双臂前平举、肘 174.2–174.7°；着地脚 0 mm；自检最近 +105.7 mm；无出框；无求解警告。手型 native（relaxed 手型前平举时手腕下垂，第 1 轮关键帧看出后换掉）。allowContact 为空。
 - h-db-squat-curl（第十五批）：10 s 两下（每下 5 s：静 0.25、蹲 0.25–1.35 s、底停到 1.5 s、起到 2.45 s、弯举 2.55–3.35 s、顶停到 3.55 s、放回到 4.6 s、静到 5 s；逐帧 301 帧，stride 1，30 帧一段检测；首尾帧一致，f0 与 f300 关节差 0 mm）。闭式摆位、无求解：身体与双脚取 h-db-squat-press（qua/fitness-r14）的写法，脚踝固定、脚尖外开 20°、膝朝向点在脚尖正前方远处；底部骨盆 0.52 m、后移 18 cm、躯干前倾 34°，膝 70.6°（大腿约水平），站直膝 174.4°（伸直相位 ≥172° 满足）；下蹲时手臂在世界坐标里竖直下垂并随下蹲外展（底部手离中线 32 cm、膝 21 cm），垂手肘 173.8–174.5°；弯举顶端肘 52°，前 40% 弯举掌心由朝里转到朝前；双手握铃与 hub elbowTwist 公式沿用 h-db-curl-to-press（qua），按本条读数补弯举残差表，肘扭 ≤4.5°（未补时顶端 28°）；V5 肘窝收窄最低 0.644（弯举顶端，与 h-db-curl-to-press 弯举段 0.639 同级）；双脚 0 mm；哑铃最低离地 27 cm；自检最近 +11.5 mm（forearmL|thighL，蹲到底）；无出框；无求解警告。allowContact 为空。
 - h-kneeling-band-crunch（第十六批）：8 s 两下（每下 4 s：静 0.25、卷下 0.25–1.75 s、底停到 2.25 s、卷回到 3.85 s、静到 4 s；逐帧 241 帧，stride 1，8 帧一段检测；首尾帧一致，f0 与 f240 关节差 0 mm）。闭式摆位、无求解：跪姿写法取 h-tall-kneeling-hip-hinge（双膝固定、脚背贴垫），起始大腿后倾 8°、骨盆前倾 12°（颈–骨盆连线前倾 10.6°）；卷腹时腰部屈曲 0→108°（颈–骨盆连线到 112.7°，胸口朝向大腿），骨盆只多前倾 16°、大腿后倾 8→12°（胯角只变约 20°，不后坐）；膝 80.5–84.5°；双手固定在胸口坐标随上身卷动，拳在耳旁，肘全程 45.2°；双手 v5 原生握带（grip 左 + grip2 右，通道参数同 h-band-face-pull-lfx1），带子从门顶门锚（门面在膝前 0.77 m、锚点高 1.93 m）分两股穿过两拳。网格间隙：拳–头最近 +25.0 mm（handL>head，f151；预览器只装 grip 一侧，右手开掌 +46.6 mm），前臂–头 +56.8 mm，上臂–大腿 +29.0 mm、前臂–大腿 +57.5 mm（卷到底，肘到大腿中段附近不碰），头–大腿 +164 mm；自检最近 +27.0 mm（upperArmL|thighL，f54）；带子与身体最近 +31.8 mm（带–头，起始；按头球 r100 mm、带 r8 mm 估算），不穿身体；双脚 0.4 mm、小腿 3.8 mm（离垫面）、头最低离垫 98.6 mm；双脚、膝零滑移；人体无出框（门、门锚带超出画面属预期）；无求解警告。allowContact 为空。
+- h-side-plank-band-row（第十七批 / hark-r32）：8 s 两下（每下 4 s：静 0.3、拉 0.3–1.3 s、肋旁停到 2.3 s、慢放到 3.8 s、静到 4 s；逐帧 241 帧，stride 1，8 / 12 帧一段检测；首尾帧一致，f0 与 f240 关节差 0.24 mm）。底座 h-short-side-plank-lfx1（已发布 h-short-side-plank）全程静止，只把骨盆整体抬 5 mm（原底座下侧小腿压进垫面 10.4 mm、前臂 5.9 mm；抬后小腿 −5.4 mm、前臂 −2.3 mm、大腿 +2.4 mm、撑地手掌 +6.2 mm，均相对 6 mm 垫面顶，小腿压进垫子泡棉 5.4 mm、离地板面 0.6 mm）；左侧在下、右手划船。闭式摆位、无求解：上臂从指向门下锚点（离地 30 cm、与右肩同一纵线，门面在身体前方 0.95 m）沿球面插值到拉到底（沿身体线往脚的方向后摆 20°、外展 11°），中途向身体外侧鼓出（BUL 0.35，第 1 轮无鼓出时前臂中途压进肋部 −27.5 mm）；前臂始终从肘指向锚点（带子沿前臂），掌心朝身体中线。右肘：伸直相位（每下 0–0.3 s、3.8–4 s）174.5–175.3°，拉到底 62.5°（肘在身体后方 9.9 cm、离躯干中轴 257 mm，比肩关节线只外移 69 mm）；左肘 83.2°、双膝 86.2° / 87.0° 全程不变。网格间隙：前臂–躯干最近 +23.4 mm（拉到底附近）、拳–躯干 +28.8 mm、上臂–头 +66.8 mm、前臂–头 +180 mm；带子（锚点到拳）与身体最近：躯干 +129 mm、大腿 +220 mm、胸 +254 mm、右肩 +318 mm、头 +488 mm、下侧手 +489 mm、下侧前臂 +505 mm（按头球 r100 mm、带 r8 mm、肢体胶囊估算），不穿身体；叠放双腿真实接触：大腿 −3.7 mm（双膝叠压）、小腿 +1.1 mm，已登记 allowContact；上侧大腿–下侧小腿网格 +32 mm（胶囊估算 −1.3 mm 为胶囊误差）；撑地手、前臂（肘）、双膝小腿、双脚、骨盆、颈 0 mm 滑移（身体不沉不转）；人体无出框（门、锚点带超出画面属预期）；无求解警告。
 
 ## 跳过表（第二批）
 
@@ -256,3 +258,12 @@ Hark 沙盒草稿：只出低分辨率预览（480px / 10 fps），只推分支�
 ## 跳过表（第十六批）
 
 无跳过（本批只 1 条，第 1 轮通过）。
+
+## 查重（第十七批 / hark-r32，开工前复核，含基线 id 与远端分支）
+
+派单方已初查；开工前按中英多关键词（侧桥划船 / 侧平板划船 / 侧撑拉带 / 侧桥弹力带 / 侧平板拉带；side plank row / side plank band row / plank band row / side-plank-row；文件名 side-plank*row / plank-band / side-plank-band / band-row）和基线 id 前缀（lats- / scapular- / obliques-）复查 lib499.tsv、all-ids.tsv、existing.tsv、candidates*.md、v3-text 全部名称（含「侧桥 / 侧平板 / side plank」的只有 chest-A、deltoids-A、h-short-side-plank、h-side-plank-hip-dip、h-side-plank-reach-through(-straight)、hip-abductors-A、t-forearm-side-plank、t-straight-arm-side-plank-switch；含「划船 / row」的只有 h-band-bent-over-row、h-band-row、h-db-row、h-db-upright-row、h-self-resisted-row、h-split-stance-single-arm-band-row、h-straight-leg-table-inverted-row），以及 HEAD 与远端 qua/fitness-r14 @72a3aa6c、qua/fitness-r14-l2 @72a3aa6c、hark/fitness-r14 @24596c36、hark/fitness-r14-l2 @05382d8a、antigravity/fitness-r14-anti @4425bece、qua/user-fix-r1 @f6e6ace6 的 catalog 与 drill-anim/specs（文件名 + git grep 正文；唯一正文命中 qua 的 h-band-d2-raise 是 flags 里提到 deltoids-A「直臂侧平板」，非同动作）：
+- h-side-plank-band-row：无同动作；candidates-r14g.md #5 即本条出处；近似 h-short-side-plank（底座，静撑）、h-split-stance-single-arm-band-row（站姿单臂弹力带划船）、h-band-row（坐姿双臂）、qua/fitness-r14 的 h-db-renegade-row（高位平板哑铃交替划船）；组合式先例 h-db-horse-stance-lateral-raise；基线 lats-A/B/C、scapular-A/B、obliques-A/B/C 均为不同动作；做，flags 写明。
+
+## 跳过表（第十七批 / hark-r32）
+
+无跳过（本批只 1 条，第 2 轮通过；第 1 轮前臂中途压进肋部 −27.5 mm，见检测记录）。
