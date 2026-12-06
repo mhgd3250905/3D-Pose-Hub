@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（18 项通过，1 项 3 轮未过已跳过）
+## 动作清单（19 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -24,6 +24,7 @@
 | 16 | `h-supine-db-serratus-punch` | 仰卧哑铃单臂肩胛上推（Supine Dumbbell Single-Arm Serratus Punch） | 8.0 s（240 帧，2 下）/ `coverFrame: 54` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-supine-db-serratus-punch.js) · [recipe](recipes/h-supine-db-serratus-punch.json) · [text](../v3-text/h-supine-db-serratus-punch.json) · [ai-tags](../../ai-tags/actions/h-supine-db-serratus-punch.json) · [sheet](previews/h-supine-db-serratus-punch-sheet.png) |
 | 17 | `h-flexed-arm-hang-knee-raise` | 单杠屈臂悬垂抬膝（Flexed-Arm Hang Knee Raise） | 8.0 s（240 帧，2 下）/ `coverFrame: 54` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-flexed-arm-hang-knee-raise.js) · [recipe](recipes/h-flexed-arm-hang-knee-raise.json) · [text](../v3-text/h-flexed-arm-hang-knee-raise.json) · [ai-tags](../../ai-tags/actions/h-flexed-arm-hang-knee-raise.json) · [sheet](previews/h-flexed-arm-hang-knee-raise-sheet.png) |
 | 18 | `h-rock-to-stand` | 滚背起立（Rock to Stand） | 6.0 s（180 帧，1 下）/ `coverFrame: 90` | **通过**（3 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-rock-to-stand.js) · [recipe](recipes/h-rock-to-stand.json) · [text](../v3-text/h-rock-to-stand.json) · [ai-tags](../../ai-tags/actions/h-rock-to-stand.json) · [sheet](previews/h-rock-to-stand-sheet.png) |
+| 19 | `h-table-inverted-curl` | 桌沿反握徒手弯举（Table Inverted Bodyweight Curl） | 8.0 s（240 帧，2 下）/ `coverFrame: 54` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-table-inverted-curl.js) · [recipe](recipes/h-table-inverted-curl.json) · [text](../v3-text/h-table-inverted-curl.json) · [ai-tags](../../ai-tags/actions/h-table-inverted-curl.json) · [sheet](previews/h-table-inverted-curl-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -528,3 +529,32 @@
 | `primaryCue` | 4.06 s / -16.2 | 4.41 s / -16.1 | — | pass / pass |
 | `r.1`（`afterRep: 1`） | 2.21 s / -16.1 | 1.83 s / -16.2 | <= 3.5 s | pass / pass |
 | `r.3`（`afterRep: 3`） | 2.60 s / -16.2 | 2.16 s / -16.0 | <= 3.5 s | pass / pass |
+
+---
+
+## `h-table-inverted-curl`（桌沿反握徒手弯举 · 第十九批 1/1，Round 2 定版，`bilateral`）
+
+- **查重记录与近似动作区分**：开工前已全库多关键词复查 `*table*`、`*curl*`、`*inverted*` 及中文关键词（桌沿/徒手弯举/反握弯举），确认 0 撞车；已于 [h-table-inverted-curl.json](../v3-text/h-table-inverted-curl.json) `review.r3.flags` 明确区分 `h-straight-leg-table-inverted-row`（正握直腿、肘往身后拉胸向桌沿）、`h-db-curl`（站姿哑铃弯举）、`h-towel-isometric-curl`（毛巾静力弯举）与 `h-band-biceps-curl`（弹力带弯举）。
+- **底座复用与真实接触说明**：
+  - 复用 `h-straight-leg-table-inverted-row` 桌子道具（`bar y=0.77, z=-0.02, handX=0.221`，桌面下底 `y=0.758`），改为反握固定握柄（`fixedBarGrip` + `hands: bar-grasp` + `v5.hubGraspHands`，掌心朝自己、四指在桌下、拇指在上）；屈膝双脚踩地，按双圆交点精确求解肩-髋-膝刚性直线，上臂全程指向桌沿不动、仅屈肘把额头拉向双手停 1.0 s 后慢放回（8.0 s / 240 帧 2 下闭环）。
+  - 真实接触仅登记 `qa.allowContact: ['handL|bar', 'handR|bar', 'footL|floor', 'footR|floor']`（双手握桌沿、双脚踩地），零穿模。
+- **2 轮迭代记录**：
+  - Round 1：反握桌沿手型、上臂指向桌沿的纯屈肘弯举轨迹、额头离桌 `99.4 mm` 与肩-膝直线 `177.6–178.1°` 一次成形；但底部 `S_BOT` 偏低 `43 mm` 致底部双手微脱杠（`warn = 28`），且顶部 `f54` 出现 `±119.4°` 肘扭。
+  - Round 2 定版：精确抬高 `S_BOT` 至 `[0.2871, 0.052]` 使底部直臂锁至 **`174.3 / 174.3°`**（`warn = 0`、双手双脚 80 帧漂移全 `0.0 mm`），并设 `elbowTwist: -sign * 75.0` 将顶部肘扭压至 `±44.4°`（`armMinRadius: 0.546 -> 0.609`），四视角视觉复核 **CLEAN PASS**。
+- **V5 数值结果（`stride 3` 80 帧全周期复验，完整明细见 [h-table-inverted-curl.metrics.json](previews/h-table-inverted-curl.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.0 mm`、`loopMm = 0.000 mm`
+  - **关键姿态达标**：伸直相位肘角 **`174.3 / 174.3°`**（`>= 172°` PASS），顶部弯举 `f54` 肘角 `65.5 / 65.5°`；肩-髋-膝直线**胯角全程 `177.6°–178.1°`**（全程臀不下沉，屈膝 `78.5–81.0°`）；拉到顶时**头/额头距桌沿 `+99.4 mm`（`propMinMm.head`）、距桌面下底约 `+118 mm`**（均远大于 `>= 50 mm` 要求）；双手与双脚 80 帧钉地/握杠漂移全部 **`0.0 mm`**、`footL/R = 0.0 / 0.0 mm`；`selfClipWorst = +135.8 mm`（`forearmL|torso`，零穿模）。
+- **预览验证**：
+  - 4×4 拼图：[h-table-inverted-curl-sheet.png](previews/h-table-inverted-curl-sheet.png)（`cam / side / front / top` × `f0 / f27 / f54 / f237`，图注全部为实测肘角/胯角/头距桌沿 mm/背高/脚高，Round 2 视觉复核 **CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-table-inverted-curl-preview.mp4`，按 `.gitignore` 不入 Git）：80 帧 @ 10 fps = 8.0 s（360×360，82 KB，2 下闭环），首尾帧平均像素差 `0.0000`。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-table-inverted-curl.json](../v3-text/h-table-inverted-curl.json)）：STYLE r3 + §8 + §9，`bilateral`，`rep_hold` `3 组 × 8 次，休 60 s`（`doseRange: 2–4 × 5–12 次 / 45–90 s`，`repSeconds: 4.0 s`：`go 1.2 / hold 1.0 / back 1.8`），`tags.difficulty: 2`，器械 `table`，`coverFrame: 54`、`review.r3.flags`；口播不含同侧/对侧与医疗词，`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-table-inverted-curl.json](../../ai-tags/actions/h-table-inverted-curl.json)）：`scenes: ["home"]`、`requiredEquipment: ["table"]`、`laterality: "bilateral"`、`difficulty: 2`；`tools/ai-tags/validate.py --strict` 返回 `518/518 OK`（0 警告），`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-table-inverted-curl/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 1.86 s / -16.1 | 1.67 s / -16.2 | — | pass / pass |
+| `primaryCue` | 3.97 s / -16.2 | 4.76 s / -16.1 | — | pass / pass |
+| `r.2`（`afterRep: 2`） | 2.48 s / -16.0 | 2.39 s / -16.1 | <= 3.0 s | pass / pass |
+| `r.5`（`afterRep: 5`） | 2.07 s / -16.1 | 1.95 s / -16.0 | <= 3.0 s | pass / pass |
