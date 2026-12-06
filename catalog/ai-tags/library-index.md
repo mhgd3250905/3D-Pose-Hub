@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 530 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 190 个设计候选。
+本表按稳定 ID 收录 531 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 191 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -390,7 +390,7 @@
 | [抱膝跳](actions/h-tuck-jump.json)<br>Tuck Jump | [双语说明](../production/v3-text/h-tuck-jump.json) | 设计候选 | 下肢、全身 | 徒手 | 居家、健身房、户外 | 原地半蹲起跳，空中双膝快速提向胸口，落地前脚掌着地屈膝缓冲，练腿部爆发力和心肺。 |
 | [低冲击开合踏步+大绕环](actions/t-step-jack-arm-circles.json)<br>Step Jack with Arm Circles | [双语说明](../production/v3-text/t-step-jack-arm-circles.json) | r2-v44 已收录 | 全身 | 徒手 | 居家、健身房 | 双脚轮流侧踏，双臂先上举再绕环，全程留一只脚着地。 |
 
-## 活动度（87）
+## 活动度（88）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -413,6 +413,7 @@
 | [杰斐逊卷体](actions/h-jefferson-curl.json)<br>Jefferson Curl | [双语说明](../production/v3-text/h-jefferson-curl.json) | 设计候选 | 核心、下肢 | 哑铃 | 居家、健身房 | 轻负重逐节卷背前屈，给有基础的人拉开后背与大腿后侧。 |
 | [膝盖碰墙脚踝活动](actions/h-knee-wall-dorsiflexion-native.json)<br>Knee-to-Wall Ankle Mobility | [双语说明](../production/v3-text/h-knee-wall-dorsiflexion-native.json) | r2-v44 已收录 | 下肢 | 墙 | 居家、办公室、健身房、户外、酒店 | 对着墙练脚踝前弯幅度，适合深蹲或跑步前热身、任何场地。 |
 | [跪姿穿针](actions/h-kneeling-thread-needle.json)<br>Kneeling Thread the Needle | [双语说明](../production/v3-text/h-kneeling-thread-needle.json) | r2-v44 已收录 | 上肢、核心 | 瑜伽垫 | 居家、健身房、酒店 | 跪撑转上背、放松肩胛，适合久坐驼背后在垫子上活动胸椎。 |
+| [低弓步↔半劈叉往返](actions/h-lunge-to-half-split-flow.json)<br>Low Lunge to Half Split Flow | [双语说明](../production/v3-text/h-lunge-to-half-split-flow.json) | 设计候选 | 下肢 | 瑜伽垫、瑜伽砖 | 居家、健身房、酒店 | 后膝跪垫、双手扶砖，胯前送成低弓步停 2 秒，再后坐到后膝上方、前腿伸直勾脚尖停 2 秒，来回慢做。 |
 | [侧卧开书式](actions/h-open-book.json)<br>Side-Lying Open Book | [双语说明](../production/v3-text/h-open-book.json) | r2-v44 已收录 | 上肢、核心 | 瑜伽垫 | 居家、健身房、酒店 | 侧躺开书活动胸椎、打开胸口，适合久坐后热身或放松，膝不承重。 |
 | [平板到下犬往返](actions/h-plank-to-down-dog.json)<br>Plank to Down Dog | [双语说明](../production/v3-text/h-plank-to-down-dog.json) | 设计候选 | 全身 | 徒手 | 居家、健身房、酒店 | 平板与下犬往返的热身，活动肩膀、拉开大腿后侧与小腿。 |
 | [俯卧手背离腰](actions/h-prone-hand-behind-back-lift-off.json)<br>Prone Hand-Behind-Back Lift-Off | [双语说明](../production/v3-text/h-prone-hand-behind-back-lift-off.json) | r2-v44 已收录 | 上肢 | 瑜伽垫 | 居家 | 手背从腰后轻抬，练肩膀在这个位置自己发力。 |

@@ -1,4 +1,4 @@
-# 健身动作库 r14 第一至十四批 · qua 线（分支 `qua/fitness-r14`）
+# 健身动作库 r14 第一至十五批 · qua 线（分支 `qua/fitness-r14`）
 
 基线 `origin/qua/user-fix-r1` `f6e6ace6`（audit-r1 rc v6 冻结）。mhgd 2026-12-06 派单（开哥 02:07 交办），qua 4 条，按顺序一条做全：站姿三角式拉伸、靠墙倒立屈臂下放、双哑铃俯身划船（重试）、哑铃深蹲推举（重试，各 3 轮不过即跳）。
 
@@ -27,6 +27,8 @@
 第十三批（mhgd 14:51 派单，同分支）：弹力带单臂斜上拉（3 轮不过即跳，严格每出一次全周期预览算一轮；开工前中英多关键词（斜上拉 / 斜拉 / 对角 / D2 / diagonal / PNF / 伐木 / chop / 单臂弹力带）+ 基线 id 前缀 deltoids- / rotator-cuff- / obliques- / shoulder- grep 本分支与 hark/fitness-r14、antigravity/fitness-r14-anti 的 v3-text / release-text / specs / ai-tags，无同动作；相近 obliques-C 绳索高位伐木、h-band-overhead-pull-apart、rotator-cuff-B、deltoids-A/B/C、h-standing-y-raise，区分写进 review.flags）。带子穿身体用 `tools/band-fix-r1/scan-band.mjs` 查。 扭转半月式（扶砖）（mhgd 15:01 派单，第二路在 qua/fitness-r14-l2 做后 rebase 合入本分支；3 轮不过即跳，严格每出一次全周期预览算一轮；开工前中英多关键词 grep 本分支与 hark/fitness-r14、antigravity/fitness-r14-anti 的 catalog / specs，无同动作：相近 h-half-moon-pose / h-revolved-triangle / h-standing-split（hark）、h-warrior-three（anti）、h-revolved-side-angle（本分支））。
 
 第十四批（mhgd 15:50 派单，同分支）：哑铃后撤弓步接单臂推举（第一路；第二路 h-db-pullover-crunch 在 qua/fitness-r14-l2 做后 rebase 合入本分支；3 轮不过即跳，严格每出一次全周期预览算一轮；开工前中英多关键词（后撤弓步推举 / 弓步推举 / lunge press / lunge to press / lunge overhead / 弓步过头）grep 本分支与 hark/fitness-r14、antigravity/fitness-r14-anti 的 v3-text / release-text / specs / ai-tags 的 id 与中英名，无同动作；相近 h-db-reverse-lunge、h-reverse-lunge-twist、h-db-squat-press、h-db-half-kneeling-press、h-db-press、h-db-curl-to-press，区分写进 review.flags）。组合做法沿用 h-db-squat-press：腿与骨盆取 h-db-reverse-lunge，推举臂取 h-db-squat-press 第 2 轮；托铃 / 推顶时哑铃–头、哑铃–躯干距离用 check.mjs 哑铃 clearBy 分相位量出。 仰卧哑铃上拉接卷腹（mhgd 15:50 派单，第二路在 qua/fitness-r14-l2 做后合入本分支；3 轮不过即跳，严格每出一次全周期预览算一轮；开工前中英多关键词（上拉卷腹 / 哑铃卷腹 / 直臂卷腹 / pullover crunch / pull-over / straight-arm crunch / 负重卷腹 / 仰卧起坐）grep 本分支与 hark/fitness-r14、antigravity/fitness-r14-anti 的 catalog / specs（含基线），无同动作：相近 h-db-floor-pullover、h-crunch、h-supine-toe-reach-crunch，区分写进 review.flags）。托铃双手不用 v5.grip，`check.mjs` 加了 actions.json `dbProbe`（不握拳的挂手哑铃也量 floorMm / clearBy / 两手–铃片）。
+
+第十五批（mhgd 16:58 派单，同分支）：低弓步↔半劈叉往返（第一路；第二路 h-db-floor-fly-to-press 在 qua/fitness-r14-l2 做后 rebase 合入本分支；3 轮不过即跳，严格每出一次全周期预览算一轮；开工前中英多关键词（半劈叉 / 低弓步往返 / 弓步劈叉 / half split / runner's lunge / lunge to split）+ id 前缀 hip-flexors- / n-half / s-lizard / s-kneel grep 本分支与 hark/fitness-r14、antigravity/fitness-r14-anti 的 v3-text / release-text / specs / ai-tags，无同动作；相近 n-half-split、s-lizard、h-half-kneeling-hip-rock，区分写进 review.flags）。第十五批新要求：难度只写 tags.difficulty；「髋部」写「胯」；检查工具与 props.js 不改；allowContact 只登真实接触（knee|mat、foot|mat（低弓步全脚掌 → 半劈叉脚跟）、handL|block、handR|block）；预览出 contact.jpg（previews/<id>-contact.jpg，mp4 每 6 张取 1 拼 6×2）与 mp4。
 
 只出沙箱预览（V5 低清拼图 + 低清 mp4；mp4 按 `.gitignore` 不进 Git，在沙箱 `output/fitness-r14-qua/<id>-preview.mp4`，已随回报发到飞书话题），**未渲染成片、未上传 R2、未切指针、未合 main、未开 PR**；配方 `reviewed:false`、`releaseEligible:false`。
 
@@ -72,6 +74,7 @@
 | `h-revolved-half-moon` | 扭转半月式（扶砖） | 8 s（静止保持，240 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-revolved-half-moon.js) · [recipe](recipes/h-revolved-half-moon.json) · [text](../v3-text/h-revolved-half-moon.json) · [ai-tags](../../ai-tags/actions/h-revolved-half-moon.json) · [sheet](previews/h-revolved-half-moon-sheet.png) |
 | `h-db-reverse-lunge-press` | 哑铃后撤弓步接单臂推举 | 12 s（右手右脚 2 次 × 6.0 s，360 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-reverse-lunge-press.js) · [recipe](recipes/h-db-reverse-lunge-press.json) · [text](../v3-text/h-db-reverse-lunge-press.json) · [ai-tags](../../ai-tags/actions/h-db-reverse-lunge-press.json) · [sheet](previews/h-db-reverse-lunge-press-sheet.png) |
 | `h-db-pullover-crunch` | 仰卧哑铃上拉接卷腹 | 11 s（2 次 × 5.5 s，330 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-pullover-crunch.js) · [recipe](recipes/h-db-pullover-crunch.json) · [text](../v3-text/h-db-pullover-crunch.json) · [ai-tags](../../ai-tags/actions/h-db-pullover-crunch.json) · [sheet](previews/h-db-pullover-crunch-sheet.png) |
+| `h-lunge-to-half-split-flow` | 低弓步↔半劈叉往返 | 7 s（右脚在前往返 1 次，210 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-lunge-to-half-split-flow.js) · [recipe](recipes/h-lunge-to-half-split-flow.json) · [text](../v3-text/h-lunge-to-half-split-flow.json) · [ai-tags](../../ai-tags/actions/h-lunge-to-half-split-flow.json) · [sheet](previews/h-lunge-to-half-split-flow-sheet.png) |
 
 ## 自检（`check.mjs` V5 蒙皮网格 stride 6；数值见 `previews/<id>.metrics.json`）
 
@@ -176,6 +179,9 @@
   探测（只读，不算轮次）：腕 ±0.036（托铃手原距）时，头顶位 phi 196→150° 前臂–头 6–35 mm、150° 前不脱开 → 腕放宽到 ±0.085：180° 3.6 mm、168° 起 0；h-db-floor-pullover 原挂点在直臂下铃片穿手 25 mm、下端铃片穿前臂 28 mm → 读 hub 手骨姿态反算挂点；铃片–头在 170° 时 −26 mm → 哑铃缩短到 0.22 m、头顶位定 164°；卷起时躯干入垫 20.8 mm → 骨盆随卷起抬 0.022 m。
   轮次：第 1 轮即过。
   自检（第 1 轮）：求解告警 0、位置误差 0；双脚钉点 V5/hub 0/0 mm（110 帧）；**双肘全程 175.5–177.6°（≥172°）**；**V5 肘夹 0.842（mp4 每 3 帧最低）/ hub 0.989**；网格穿插 手 / 前臂 / 大臂–头、两手之间 全 0；哑铃：最低处离地 206 mm（头顶位，≥20 mm）、离头最近 2.9 mm（不碰头）、离前臂 5.3 mm、两手–铃片 1.9 / 2.0 mm（夹托）；躯干离垫最低 0.9 mm（卷起时不入垫），臀 / 大腿离垫最高 30.5 mm（平躺 22 mm，抬骨盆所致）；胶囊最近 shinL|thighR 余 54 mm（无重叠）；循环：spec 30 条轨道首尾 / 末帧差 0；低清 mp4 110 张配方机位全部不出框（边缘 0 像素）。
+- **h-lunge-to-half-split-flow**：新 spec，闭式不跑求解器（两静止位往返同 h-plank-to-down-dog 先例；先读 n-half-split / s-lizard / h-plank-to-down-dog / h-half-kneeling-hip-rock 的 spec）。左膝跪垫（膝点 x 0.0815、y 0.054，左踝 y 0.036 在膝后小腿长处，脚背 161.8° 平贴，同 h-db-half-kneeling-press 跪姿标定），全程不动；相位 s：0 低弓步、1 半劈叉。左大腿绕固定左膝转（前倾 38° → 竖直），左胯 = 膝 + 大腿长 ×(0, cos, sin) 反推骨盆；骨盆前倾 15° → 50°；腰段前屈逐帧二分（211 点查表）让较远一侧肩到砖顶手腕距离 = 肘 166° 臂长。右脚 floor 模式绕固定脚跟转：脚跟位置由半劈叉位右胯到脚踝 = 膝 173° 腿长解出（脚跟模型 HB 0.048 / HD 0.084 按第 2 轮实测踝高 0.082 标定），勾脚 0 → 62°，at 随勾脚角从脚跟反推、脚跟不滑。两块瑜伽砖（mat block:true，10 × 15 × 23 cm 竖放）在前脚两旁：内侧砖心 x −0.005、外侧 x −0.34，砖心 z 0.61（前脚跟后方约 17 cm；臂长所限，同 n-half-split 砖在前踝后 23 cm 的做法），双手平掌（世界坐标自由手、掌心朝下、手指朝前）。一次往返 7 s：低弓步停 6.0–7.0 / 0–1.0（2 s）、后坐 1.0–2.5、半劈叉停 2.5–4.5（2 s）、前送 4.5–6.0。
+  轮次：第 1 轮（骨盆前倾 25° → 60°、两肩到砖取平均、膝 176°、砖心在前脚踝前 −8 cm）：全帧左手腕够不着告警（左肘 179.9°）、半劈叉右踝按腿长限位告警，躯干–右大腿 60 mm（封顶）、大腿 50% 以外 58 mm（前大腿抬到 0.46 m、肚子压在大腿上）→ 第 2 轮（大腿前倾 42→38°、骨盆前倾 15° → 50°、腰段按较远一侧臂长解、砖后移到前脚跟后、膝 174°）：手腕告警消失、50% 以外 31.6–39.3 mm，但半劈叉仍有右踝限位告警 13 帧（脚跟模型踝高 0.093 偏高，实测 0.082）→ 第 3 轮（脚跟模型按实测标定、膝 173°、外侧砖外移 4 cm 让右肘少弯）：告警 0，即过。只读探测（不出图、不算轮次）：前倾 / 腰段 / 砖位扫表，弓步位肚子–前大腿重叠由砖高 23 cm 与臂长决定，改骨盆 / 腰段分配只差几毫米。
+  自检（第 3 轮）：求解告警 0、位置误差 0；左脚背、左膝、双手扶砖钉点 V5/hub 0/0 mm（70 帧），右脚全脚掌窗口（21 帧）与脚跟窗口（21 帧）0/0 mm，右脚 0 mm 贴地；**半劈叉停留前膝 175.5°（hub，拼图 176°，≥172°）**、低弓步前膝 103.4°、左膝 92.5–130.5°（跪地膝）；左肘 166°、右肘 148°（扶砖两臂较远一侧伸直、另一侧微屈）；**V5 肘夹 0.842（mp4 每 3 帧全程最低）/ hub 0.978**；手–砖 1.8 / 2.1 mm（扶实不穿）；左大腿 / 小腿离地最低 5.4 / 2.9 mm（跪地膝与胫骨前贴垫），半劈叉位左大腿 20.6 mm（大腿竖直、胫骨前着垫）；网格穿插 手 / 前臂–右小腿 / 右脚 / 右大腿、大臂–右大腿 全 0；躯干–右大腿：低弓步位 60 mm（检测封顶，30% 以外也 60 mm）、大腿 50% 以外 33 mm（停留位）/ 41.8 mm（后坐起步 f51），半劈叉位 58 mm（30% 以外 48、50% 以外 0）——前大腿抬高、上身前倾扶砖时肚子落在前大腿上的蒙皮挤压，交审核（50% 以外与 41.4 mm 先例持平，30% 以外高于先例）；胶囊最近 forearmL|shinR 24.8 mm（不重叠）；循环：spec 18 条轨道首尾 / 末帧差 0（mp4 f0 / f207 关节差 0.01 mm）；mp4 70 张配方机位不出框（边缘 0 像素）。
 
 ## 元数据（`tools/fitness-r14-qua/meta.json`；语音产物在沙箱 `/workspace/work/r14q-voice`，不进 Git）
 
@@ -212,6 +218,7 @@
 | `h-revolved-half-moon` | {"mode": "time", "sets": 2, "seconds": 20, "restSeconds": 20} | hold / each-side-separately | 60 / 240（2.0 s） | home, gym, hotel | 10+6=16，technical-passed，auditFailed [] |
 | `h-db-reverse-lunge-press` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 60} | rep_updown / each-side-separately | 143 / 360（4.75 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 | `h-db-pullover-crunch` | {"mode": "reps", "sets": 3, "reps": 10, "restSeconds": 45} | rep_updown | 81 / 330（2.7 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
+| `h-lunge-to-half-split-flow` | {"mode": "reps", "sets": 2, "reps": 6, "restSeconds": 30} | rep_hold / each-side-separately | 105 / 210（3.5 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 
 语音：Edge zh-CN-XiaoxiaoNeural +6% / en-US-JennyNeural +4%，`tools/fitness-meta-r1/voice_fill.py`；人工试听 pending。doseRange 按 r1 规则（次数 [d//2, d+d//2]、秒数 [d//2, 2d]，组数与休息为默认值单点）。family `fitness-r14-qua` 已加进 `tools/ai-tags/validate.py` 的 CANDIDATE_FAMILIES；`catalog/ai-tags/library-index.md` 用 `tools/ai-tags/index.py` 重新生成（基线上已 stale，一并带上其余候选）。
 

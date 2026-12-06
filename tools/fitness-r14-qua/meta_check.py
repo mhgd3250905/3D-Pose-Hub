@@ -18,7 +18,8 @@ sys.path.insert(0, str(REPO / 'tools/action-package-v3'))
 import text as T  # noqa: E402
 SCENES = {'home', 'office', 'gym', 'outdoor', 'hotel'}   # catalog/ai-tags/vocabulary.json dimensions.scenes
 # cover = representative peak frame (seconds into the loop); judged per action from the spec timeline, see README
-COVER_AT = {'h-db-reverse-lunge-press': (4.75, 'spec stillAt：第 1 次推顶停留中点（4.25–5.25 s），两脚并拢站直、右臂伸直把哑铃推过头顶，最能说明「接单臂推举」；后撤弓步底部见 keyFrames 1.85'),
+COVER_AT = {'h-lunge-to-half-split-flow': (3.5, 'spec stillAt：半劈叉位停留中点（2.5–4.5 s），胯坐在后膝正上方、前腿伸直勾脚尖、双手扶砖，最能说明「往返到半劈叉」；低弓步位见 keyFrames 0.5'),
+            'h-db-reverse-lunge-press': (4.75, 'spec stillAt：第 1 次推顶停留中点（4.25–5.25 s），两脚并拢站直、右臂伸直把哑铃推过头顶，最能说明「接单臂推举」；后撤弓步底部见 keyFrames 1.85'),
             'h-db-pullover-crunch': (2.7, 'spec stillAt：第 1 次卷起停留中点（2.25–3.25 s），上背卷起、肩胛离垫，双臂伸直托着哑铃送向膝盖方向，最能说明「上拉接卷腹」；头顶上方起始位见 keyFrames 0，哑铃在胸口正上方见 1.45'),
             'h-band-d2-raise': (1.7, 'spec stillAt：第 1 次顶端停留中点（1.5–1.9 s），右臂伸直拉到右肩外上方约 45°、弹力带从左脚下斜拉过身前，最能说明「斜上拉」；起始胯前握带见 keyFrames 0.2'),
             'h-revolved-half-moon': (2.0, 'spec stillAt：8 s 静止保持（每帧同一姿势），右腿支撑伸直、上身前折、左腿抬到胯高伸直、胸口转向右、左手伸直扶在支撑脚前方竖放的砖上、右臂指天'),

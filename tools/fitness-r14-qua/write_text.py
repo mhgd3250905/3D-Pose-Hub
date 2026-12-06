@@ -1026,6 +1026,43 @@ T['h-db-reverse-lunge-press'] = dict(
            '托铃位哑铃离头 ≥181.8 mm、离躯干（锁骨 / 肩前）≥98.6 mm，推顶位离头侧 ≥203.8 mm（全程最低 95.0 mm 在推起段）；侧视里哑铃投影与下巴重叠，实际在头右侧约 26 cm、前方约 24 cm（推举臂同 h-db-squat-press / h-db-half-kneeling-press）',
            '底部前膝约 67°、后膝离地约 22 mm（后撤弓步身体路径同 h-db-reverse-lunge），前膝比直角弯得深，如需改浅请审核定'])
 
+T['h-lunge-to-half-split-flow'] = dict(
+    name=zhen('低弓步↔半劈叉往返', 'Low Lunge to Half Split Flow'),
+    purpose=zhen('后膝跪垫、双手扶砖，在低弓步和半劈叉两个位置之间慢慢来回，交替拉开后腿的胯前侧和前腿的大腿后侧', 'With the back knee on the mat and your hands on blocks, move slowly between a low lunge and a half split to stretch the front of the back hip and the back of the front thigh in turn.'),
+    cues=[c(1, '胯往前送，再后坐伸直前腿，来回慢做', 'Send your hips forward, then sit back and straighten the front leg', True),
+          c(2, '后膝跪在垫上，小腿和脚背贴垫；前脚踩在前面，两块瑜伽砖竖放在前脚两旁，双手平掌放在砖上。', 'Kneel on the back knee with the shin and top of the foot on the mat, front foot planted ahead. Stand two yoga blocks on end either side of the front foot and rest your palms flat on them.'),
+          c(3, '胯往前下送到前膝弯曲、后腿胯前侧有拉伸感，停 2 秒；再往后坐到胯在后膝正上方，前腿伸直、勾脚尖、脚跟着垫，上身顺势前倾，停 2 秒。同一侧做完再换另一侧。', 'Ease your hips forward and down until the front knee bends and you feel the front of the back hip stretch, and stay for 2 seconds. Then sit back until your hips are right over the back knee, straighten the front leg with the toes pulled up and the heel on the mat, let your chest tip forward, and stay for 2 seconds. Finish one side before switching to the other.')],
+    errors=[zhen('后坐时前膝还弯着，或者胯没坐到后膝正上方', 'Sitting back with the front knee still bent, or stopping before the hips are over the back knee.'),
+            zhen('往前送时塌腰、耸肩，用手撑着把身体往前推', 'Sagging the lower back and shrugging as you go forward, pushing yourself along with your hands.')],
+    cautions=[zhen('后膝硌得疼，就在膝盖下面多垫一层垫子或毛巾', 'If the back knee feels sore, put an extra mat or a folded towel under it.'),
+              zhen('大腿后面拉得太紧时，前膝可以微弯，或者把砖放高一点', 'If the back of the thigh pulls too hard, keep a slight bend in the front knee or set the blocks higher.')],
+    tags={'category': 'mobility', 'activeMuscles': ['hamstrings', 'hip-flexors'], 'synergistMuscles': ['quadriceps', 'calves'], 'equipment': ['block', 'mat'], 'position': 'half-kneeling', 'difficulty': 1},
+    unilateral=True, startingSide='right',
+    dose={'mode': 'reps', 'sets': 2, 'reps': 6, 'restSeconds': 30},
+    phases={'start': zhen('低弓步', 'Low lunge'), 'peak': zhen('后坐半劈叉', 'Sit back to half split'), 'end': zhen('回到低弓步', 'Back to the low lunge')},
+    training={'kind': 'rep_hold', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 1.5}, {'id': 'hold', 'seconds': 2.0}, {'id': 'back', 'seconds': 1.5}, {'id': 'rest', 'seconds': 2.0}],
+              'perSide': 'each-side-separately', 'source': 'real-tempo r3'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 7.0, 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 2, 'role': 'form', 'zh': '半劈叉时胯在后膝正上方，前腿伸直', 'en': 'In the half split, hips over the back knee and the front leg straight', 'from': ['cue3', 'commonErrors[0]']},
+                         {'afterRep': 4, 'role': 'halfway', 'zh': '往前送时腰背拉长，手只是扶着砖', 'en': 'Going forward, keep your back long and your hands light on the blocks', 'from': ['cue2', 'commonErrors[1]']},
+                         {'afterRep': 5, 'key': 'p.last_rep'}],
+           'before': ['p.right_first'],
+           'afterSet': {'moreSets': ['p.rest', 'sec.30'], 'allDone': ['p.nice'], 'sideDone': ['p.switch_left']},
+           'sides': {'order': ['right', 'left'], 'perSide': 'each-side-separately', 'note': '一侧全部组做完再换边；跪着换腿，不写 sideSwitchSeconds'}},
+    changes=['fitness-r14 第十五批（qua 第一路，2026-12-06）新动作，mhgd 16:58 派单（开工前中英多关键词查重三个分支无冲突）：后膝跪垫，双手平掌放在前脚两旁竖放的瑜伽砖上；胯前送低弓步停 2 s，再后坐到胯在后膝正上方、前腿伸直勾脚尖停 2 s，来回慢做',
+             '单侧先做完一侧再换（each-side-separately），每侧 2 组 × 6 次往返，休 30 秒；doseRange 次数 [3, 9]；难度 1（只写 tags.difficulty）；器械 block、mat（vocabulary 正式 id）',
+             '节奏：一次往返 7 s = 后坐 1.5 + 半劈叉停 2.0 + 前送 1.5 + 低弓步停 2.0（training 用 rest 段表示低弓步位停留）；两段停留是派单要求，按停留拆算：移动 3 s（每段 1.5 s）+ 两段停留各 2 s，单次 7 s ≤ 8 s，超出复合 4.5–6 s 档只因两段 2 s 停留',
+             '演示右脚在前、左膝跪地（startingSide right），文字不写死左右，口播与 flags 用「同一侧 / 另一侧」；两静止位往返做法同 h-plank-to-down-dog 先例'],
+    flags=['与 n-half-split（半跪半劈叉扶砖：只在半劈叉位静止保持计时）区分：本条在低弓步和半劈叉两个静止位之间往返，按次数计',
+           '与 s-lizard（蜥蜴式低弓步：双手放在前脚内侧的砖上、胯下沉的静止拉伸）区分：本条砖在前脚两旁，并且往返到半劈叉位伸直前腿',
+           '与 h-half-kneeling-hip-rock（半跪前后摇胯：上身直立、双手叉腰、前膝始终弯着）区分：本条双手扶砖、上身前倾，后坐时前腿伸直勾脚尖',
+           '两静止位往返的做法同 h-plank-to-down-dog（平板到下犬往返）先例',
+           '前脚接触切换：低弓步位全脚掌着垫，后坐过程中脚绕脚跟转、脚尖勾起，半劈叉位只有脚跟着垫；后膝、小腿、脚背全程贴垫，双手全程扶砖',
+           '交审核：低弓步位前大腿抬高、上身前倾扶砖时肚子落在前大腿上（蒙皮挤压，大腿 50% 以外 33–41.8 mm，与 41.4 mm 先例持平）；砖心在前脚跟后方约 17 cm（臂长所限，同 n-half-split 砖位靠后）；扶砖两臂较远一侧伸直、另一侧肘约 148° 微屈'],
+)
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:

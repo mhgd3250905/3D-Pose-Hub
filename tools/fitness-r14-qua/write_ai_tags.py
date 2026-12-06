@@ -537,6 +537,24 @@ T['h-db-reverse-lunge-press'] = dict(
     confidence='medium',
     diffReason='后撤弓步加单手过头推举，要分腿稳住再推，但重量轻、两段动作都是基础动作，定 2')
 
+T['h-lunge-to-half-split-flow'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='mat', floorRequired=True, impact='none', sweat='none',
+    requiredEquipment=['mat', 'block'], optionalEquipment=[], substitutes=[{'for': 'block', 'use': ['book'], 'loadNote': 'similar'}],
+    trainingType=['mobility', 'dynamic-stretch'], movementPattern=['lunge'],
+    contraction=['dynamic', 'isometric'], plane=['sagittal'], bodyRegion=['lower'],
+    primaryMuscles=[], secondaryMuscles=[], stabilizers=['abs'],
+    stretchedMuscles=['hamstrings', 'hip-flexors', 'calves'],
+    joints=[{'joint': 'hip', 'actions': ['flexion', 'extension']}, {'joint': 'knee', 'actions': ['flexion', 'extension']}, {'joint': 'ankle', 'actions': ['dorsiflexion']}],
+    intensity='low', prerequisites=['floor-transfer', 'kneeling-tolerance', 'split-stance'], laterality='unilateral',
+    jointStress=js(knee='low', lumbar='low', hip='low'),
+    populationNotes=[{'population': 'beginner', 'flag': 'suitable', 'reasons': ['low-demand']}, {'population': 'older-adult', 'flag': 'modify', 'reasons': ['floor-transfer']}],
+    sessionRole=['warmup', 'cooldown'], goals=['mobility', 'performance'],
+    alternatives=['n-half-split', 's-lizard'], regressions=['s-kneel-hipflex'], progressions=['h-chair-progressive-front-split-native'],
+    aiSummary={'zh': '后膝跪垫、双手扶砖，胯前送成低弓步停 2 秒，再后坐到后膝上方、前腿伸直勾脚尖停 2 秒，来回慢做。',
+               'en': 'Kneel on the back knee with your hands on blocks beside the front foot; ease into a low lunge for 2 s, then sit back over the back knee with the front leg straight and toes up for 2 s, moving slowly back and forth; finish one side, then switch.'},
+    confidence='high',
+    diffReason='跪姿、双手扶砖、两个低强度拉伸位慢慢往返，不需要力量和平衡，定 1')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

@@ -3474,6 +3474,139 @@
       "status": "sandbox-passing",
       "brief": "健身动作库 r14 第十四批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 15:50 派单）：哑铃后撤弓步接单臂推举（第一路）、仰卧哑铃上拉接卷腹（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机",
       "dbProbe": "rightHand"
+    },
+    {
+      "hands": {
+        "left": "support",
+        "right": "support"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "handL:footR,handR:footR",
+      "pen": "torso:thighR,thighR@0.3:torso,thighR@0.5:torso,forearmL:thighR,forearmL:shinR,handL:shinR,handL:footR,upperArmL:thighR,forearmR:shinR,handR:footR,upperArmR:thighR",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs",
+        "drill-anim/specs/_fb4a-body.mjs"
+      ],
+      "id": "h-lunge-to-half-split-flow",
+      "nameZh": "低弓步↔半劈叉往返",
+      "nameEn": "Low Lunge to Half Split Flow",
+      "item": "低弓步↔半劈叉往返（瑜伽垫 + 两块瑜伽砖，单侧往返；r14 第十五批）",
+      "plans": "后膝（左）跪垫、小腿和脚背贴垫，前脚（右）在前；双手平掌放在前脚两旁竖放的瑜伽砖上（10 × 15 × 23 cm，内侧砖在前脚内侧、外侧砖在前脚外侧，砖心在前脚跟后方约 17 cm、同 n-half-split 砖位靠后的做法）；低弓步位：胯向前下送、前脚全脚掌踩垫、前膝约 103°，停 2 s；再后坐到胯在后膝正上方，前腿伸直（膝 ≥172°）、勾脚尖（脚跟着垫、脚尖朝上），上身顺势前倾到前腿上方，停 2 s；来回慢做；一次往返 7 s（低弓步停 1.0、后坐 1.5、半劈叉停 2.0、前送 1.5、低弓步停 1.0），首尾帧相同；演示右脚在前，另一侧镜像；闭式：后大腿绕固定后膝转（前倾 38° → 竖直），骨盆前倾 15° → 50°，腰段前屈逐帧二分求解让较远一侧肩到砖面手腕距离 = 肘 166° 臂长，前脚绕固定脚跟转（勾脚 0 → 62°），脚跟位置由半劈叉位右胯到脚踝 = 膝 173° 腿长解出",
+      "spec": "drill-anim/specs/h-lunge-to-half-split-flow.js",
+      "camera": {
+        "dir": [
+          -1,
+          0.3,
+          0.5
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.12,
+        "k": 1.0,
+        "at": 3.5
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "foot-L-instep"
+          },
+          {
+            "bone": "leftShin",
+            "hub": "leftKnee",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "knee-L"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                1.0
+              ],
+              [
+                6.0,
+                7
+              ]
+            ],
+            "label": "foot-R-flat"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                2.5,
+                4.5
+              ]
+            ],
+            "label": "foot-R-heel"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "hand-L-block"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "hand-R-block"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        52,
+        105,
+        157
+      ],
+      "sheetLabels": [
+        "low lunge hold: hips forward, front foot flat, palms on the blocks",
+        "sitting back",
+        "half split hold: hips over the back knee, front knee straight, toes up",
+        "gliding forward again"
+      ],
+      "sheetViews": "cam:-1,0.3,0.5;front:0.02,0.15,1;side:-1,0.12,0.02;other:1,0.2,0.02;top:0.05,1,0.3",
+      "related": "n-half-split",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十五批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 16:58 派单）：低弓步↔半劈叉往返（第一路）；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
     }
   ]
 }
