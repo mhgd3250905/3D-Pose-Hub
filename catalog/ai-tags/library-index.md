@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 394 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 54 个设计候选。
+本表按稳定 ID 收录 398 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 58 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（223）
+## 力量（227）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -219,6 +219,10 @@
 | [颈部静止抗阻](actions/t-standing-neck-isometric.json)<br>Standing Neck Isometrics | [双语说明](../production/v3-text/t-standing-neck-isometric.json) | r2-v44 已收录 | 上肢 | 徒手 | 居家 | 头保持在中间，用手提供轻阻力，练习前、后和两侧的静止发力。 |
 | [分腿支撑](actions/t-straddle-hold.json)<br>Straddle Support Hold | [双语说明](../production/v3-text/t-straddle-hold.json) | r2-v44 已收录 | 全身 | 瑜伽垫 | 居家、健身房、酒店 | 托马斯全旋前置：分腿支撑把臀和腿撑离地，需要手腕和肩能承重。 |
 | [分腿俄挺](actions/t-straddle-planche.json)<br>Straddle Planche | [双语说明](release-text/t-straddle-planche.json) | r2-v44 已收录 | 全身 | 瑜伽垫 | 居家、健身房 | 团身俄挺之后的下一级，练肩和腹部撑起整个身体 |
+| [单头哑铃向内转](actions/t-supported-db-pronation.json)<br>Single-Head Dumbbell Inward Turn | [双语说明](../production/v3-text/t-supported-db-pronation.json) | 设计候选 | 上肢 | 训练凳、哑铃 | 居家、健身房 | 小臂搭在矮凳上，握单头哑铃光杆端，拇指朝上，小臂往里转让铃头倒向身体中间到接近水平再转回。 |
+| [单头哑铃向外转](actions/t-supported-db-supination.json)<br>Single-Head Dumbbell Outward Turn | [双语说明](../production/v3-text/t-supported-db-supination.json) | 设计候选 | 上肢 | 训练凳、哑铃 | 居家、健身房 | 小臂搭在矮凳上，握单头哑铃光杆端，拇指朝上，小臂往外转让铃头倒向外侧到接近水平再转回。 |
+| [单头哑铃前压抬起](actions/t-supported-db-wrist-lever.json)<br>Single-Head Dumbbell Wrist Lever | [双语说明](../production/v3-text/t-supported-db-wrist-lever.json) | 设计候选 | 上肢 | 训练凳、哑铃 | 居家、健身房 | 小臂搭在矮凳上，握单头哑铃光杆端，拇指朝上铃头在前，手腕把铃头往前下压再抬到接近竖直，小臂不转。 |
+| [单头哑铃前压下半段](actions/t-supported-db-wrist-lever-low.json)<br>Single-Head Dumbbell Low-Range Wrist Lever | [双语说明](../production/v3-text/t-supported-db-wrist-lever-low.json) | 设计候选 | 上肢 | 训练凳、哑铃 | 居家、健身房 | 小臂顺着前低约 35 度的斜凳放好，握单头哑铃光杆端，铃头从水平往前下压到略低于水平再抬回水平。 |
 | [团身 L 撑](actions/t-tuck-lsit-hold.json)<br>Tuck L-Sit Hold | [双语说明](release-text/t-tuck-lsit-hold.json) | r2-v44 已收录 | 上肢、核心 | 瑜伽垫、瑜伽砖 | 居家、健身房 | 练直臂把身体撑离地面和收腹抬腿，L 撑的入门 |
 | [团身俄挺](actions/t-tuck-planche.json)<br>Tuck Planche | [双语说明](../production/v3-text/t-tuck-planche.json) | r2-v44 已收录 | 上肢、核心 | 瑜伽垫 | 居家、健身房、酒店 | 霹雳舞/体操技巧：团身俄挺，练肩前顶和手撑平衡，需要腕肩基础。 |
 | [V撑](actions/t-vsit.json)<br>V-Sit | [双语说明](../production/v3-text/t-vsit.json) | r2-v44 已收录 | 核心、下肢 | 瑜伽垫 | 居家、健身房、酒店 | 霹雳舞技巧级：V 撑保持，需要很强的压缩力量和腘绳肌柔韧。 |

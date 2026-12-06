@@ -1,0 +1,207 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "t-supported-db-wrist-lever-low",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/t-supported-db-wrist-lever-low.js",
+  "catalog/production/wrist-db-r1/README.md"
+ ],
+ "name": {
+  "zh": "单头哑铃前压下半段",
+  "en": "Single-Head Dumbbell Low-Range Wrist Lever"
+ },
+ "purpose": {
+  "zh": "专练手腕往前压的最后一段，铃头压到比水平还低时手腕也有劲",
+  "en": "Trains the last part of the forward tip, so your wrist stays strong as the head goes below level."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "小臂顺着斜凳放稳，铃头从水平往下压",
+    "en": "Rest your forearm on the sloped stool and press the head below level"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "矮凳前低后高，斜度大约 35 度；坐在长凳上，练的那只小臂平放在身旁的矮凳上，手腕伸出凳沿；握住单头哑铃没有铃片的那一端（可拆卸哑铃只装一头铃片），小臂顺着斜面放好，拇指朝上，哑铃朝前放平。",
+    "en": "Set the low stool so it slopes down toward the front, about 35 degrees. Sit on a bench with your working forearm flat on a low stool beside you, wrist just past the edge. Hold the bare end of a single-head dumbbell (an adjustable dumbbell with plates on one end only), forearm along the slope, thumb up, dumbbell pointing straight ahead and level."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "手腕往小指那边弯，铃头从水平往前下方压到比水平略低，再抬到水平，一压一抬算一次；只走下面这一段，小臂别转。",
+    "en": "Bend your wrist toward the little finger to press the head from level to just below it, then lift it back to level. Down and up is one rep. Work only this lower part and keep the forearm from turning."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "抬过水平，变成整段前压抬起。",
+   "en": "Lifting past level, which turns it into the full wrist lever."
+  },
+  {
+   "zh": "小臂从斜面上往下滑，或手肘抬起来。",
+   "en": "Letting the forearm slide down the slope or the elbow lift."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "压到比水平略低就够，手腕发紧时少压一点。",
+   "en": "Go just below level; if your wrist feels tight, press a little less."
+  },
+  {
+   "zh": "斜凳要放稳，晃的话先垫好再练。",
+   "en": "Make sure the sloped stool is steady; wedge it before you start if it wobbles."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "forearms"
+  ],
+  "synergistMuscles": [],
+  "equipment": [
+   "bench",
+   "dumbbell"
+  ],
+  "position": "seated",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   8,
+   12
+  ],
+  "restSeconds": [
+   30,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "往下压",
+   "en": "Press down"
+  },
+  "peak": {
+   "zh": "停在低处",
+   "en": "Pause below level"
+  },
+  "end": {
+   "zh": "抬到水平",
+   "en": "Lift to level"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 2.0
+   }
+  ],
+  "perSide": "each-side-separately",
+  "sideSwitchSeconds": 10,
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "wrist-db-r2": {
+   "changes": [
+    "wrist-db-r2（Hark，2026-12-06）新写文案、语音脚本与标签；rep_updown 真实节奏 2.0 + 0.5 + 2.0 = 4.5 s 一下（与动画同：降 2 s、停 0.5 s、回 2 s）；每侧 3×10、休 45 s，从右侧开始，一侧做完再换，换边要挪凳子换手 sideSwitchSeconds 10；难度 2",
+    "镜头侧面全身，coverFrame 67（2.23 s，铃头压到比水平略低停住）"
+   ],
+   "flags": [
+    "与 t-supported-db-wrist-lever 区分：凳面与小臂前低 35°，只走水平→略低于水平的下半段（手腕小指侧 25°→35°），参考开哥本人训练视频",
+    "中文名去掉原名括号（「单头哑铃前压（下半段）」→「单头哑铃前压下半段」）：名字会被念出来，括号读不出",
+    "动作为开哥 2026-12-03 定稿 r4（hark/wrist-db-r1 bf4dcf1c），wrist-db-r2 只补文案/语音/标签/登记，动作数据未改；动画只演示一侧，另一侧由 App 镜像"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "小臂顺着斜面贴稳",
+    "en": "Forearm rests along the slope",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "铃头抬到水平就够",
+    "en": "Lift the head only to level",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately"
+  }
+ }
+}

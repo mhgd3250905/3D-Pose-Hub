@@ -1,0 +1,206 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "t-supported-db-pronation",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/t-supported-db-pronation.js",
+  "catalog/production/wrist-db-r1/README.md"
+ ],
+ "name": {
+  "zh": "单头哑铃向内转",
+  "en": "Single-Head Dumbbell Inward Turn"
+ },
+ "purpose": {
+  "zh": "练小臂往里转的力量，拿着一头重的东西往里翻时手更有劲",
+  "en": "Builds the strength to turn your forearm inward, so your hand stays strong when it turns an end-heavy object in."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "小臂贴住凳面，只把铃头往里转倒",
+    "en": "Keep your forearm on the stool and turn the dumbbell head inward"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "坐在长凳上，练的那只小臂平放在身旁的矮凳上，手腕伸出凳沿；握住单头哑铃没有铃片的那一端（可拆卸哑铃只装一头铃片），拇指朝上，哑铃竖直立着。",
+    "en": "Sit on a bench with your working forearm flat on a low stool beside you, wrist just past the edge. Hold the bare end of a single-head dumbbell (an adjustable dumbbell with plates on one end only), thumb up, dumbbell standing straight up."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "小臂像拧门把手一样往里转，铃头朝身体中间倒到接近水平，再转回竖直，一去一回算一次；手腕别往前后勾。",
+    "en": "Turn your forearm in like a doorknob until the head tips toward your middle and nearly level, then turn it back upright. Down and back is one rep. Keep the wrist from bending forward or back."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "整条胳膊跟着往里歪，手肘从凳面抬起来。",
+   "en": "Leaning the whole arm in and lifting the elbow off the stool."
+  },
+  {
+   "zh": "铃头一倒就砸下去，手接不住。",
+   "en": "Letting the head drop the moment it tips, so your hand cannot catch it."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "手腕发紧时把铃片换轻，或握得离铃片近一点。",
+   "en": "If your wrist feels tight, use a lighter plate or grip closer to it."
+  },
+  {
+   "zh": "铃头转到接近水平就够，别再往下压。",
+   "en": "Stop once the head is nearly level; do not push it lower."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "forearms"
+  ],
+  "synergistMuscles": [],
+  "equipment": [
+   "bench",
+   "dumbbell"
+  ],
+  "position": "seated",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   8,
+   12
+  ],
+  "restSeconds": [
+   30,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "往里转",
+   "en": "Turn inward"
+  },
+  "peak": {
+   "zh": "停在接近平",
+   "en": "Pause near level"
+  },
+  "end": {
+   "zh": "转回竖直",
+   "en": "Turn upright"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 2.0
+   }
+  ],
+  "perSide": "each-side-separately",
+  "sideSwitchSeconds": 10,
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "wrist-db-r2": {
+   "changes": [
+    "wrist-db-r2（Hark，2026-12-06）新写文案、语音脚本与标签；rep_updown 真实节奏 2.0 + 0.5 + 2.0 = 4.5 s 一下（与动画同：降 2 s、停 0.5 s、回 2 s）；每侧 3×10、休 45 s，从右侧开始，一侧做完再换，换边要挪凳子换手 sideSwitchSeconds 10；难度 2",
+    "镜头特写，coverFrame 67（2.23 s，铃头转到接近水平停住）"
+   ],
+   "flags": [
+    "最接近：t-seated-forearm-rotation 坐姿哑铃翻手腕（居中握小哑铃、掌心朝上↔朝下 180° 来回）；本条单头哑铃握光杆端、拇指朝上起、只往里转约 78°，铃头偏心加阻",
+    "与 t-supported-db-supination 成对：同摆位，转向相反",
+    "动作为开哥 2026-12-03 定稿 r4（hark/wrist-db-r1 bf4dcf1c），wrist-db-r2 只补文案/语音/标签/登记，动作数据未改；动画只演示一侧，另一侧由 App 镜像"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "手肘贴住凳面别抬",
+    "en": "Keep your elbow on the stool",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "像拧门把手那样转小臂",
+    "en": "Turn your forearm like a doorknob",
+    "from": [
+     "cue3"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately"
+  }
+ }
+}
