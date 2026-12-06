@@ -728,6 +728,38 @@ T['h-revolved-chair'] = dict(
            '演示为静止保持（无进入/退出过程），同 h-revolved-triangle 先例',
            '手–大腿外侧、双膝并拢为身体部位真实接触，已登记 allowContact（handL|thighR、kneeL|kneeR）'])
 
+T['h-supine-band-leg-press'] = dict(
+    name=zhen('仰卧弹力带蹬腿', 'Supine Band Leg Press'),
+    purpose=zhen('躺着用一条腿把弹力带往斜上方蹬直，练大腿前侧和屁股的力量', 'Lying on your back, press one leg straight out on a diagonal against a resistance band to build strength in the front of your thigh and your glutes.'),
+    cues=[c(1, '脚掌顶着弹力带，往斜上方把腿蹬直', 'Press the band with the ball of your foot until the leg is straight on a diagonal', True),
+          c(2, '仰卧，弹力带中间套在一只脚的前脚掌，双手各握一头放在胸前，大臂和手肘贴着垫子；另一条腿屈膝踩垫。', 'Lie on your back with the middle of the band round the ball of one foot. Hold one end in each hand in front of your chest, upper arms and elbows resting on the mat. Bend the other knee and set that foot flat.'),
+          c(3, '从屈髋屈膝约 90 度开始，蹬到膝盖伸直，再慢慢收回来；手不动，腰贴着垫子。同一侧做完再换另一侧。', 'Start with hip and knee bent to about 90 degrees, press until the knee is straight, then bend back in slowly. Keep your hands still and your lower back on the mat. Finish one side before switching to the other.')],
+    errors=[zhen('收腿时让带子把腿一下弹回来', 'Letting the band snap your leg back in.'),
+            zhen('蹬腿时腰离开垫子，屁股往上翘', 'Lifting your lower back and hips off the mat as you press.')],
+    cautions=[zhen('先检查弹力带有没有裂口，套稳在前脚掌再开始', 'Check the band for nicks or tears and seat it firmly on the ball of your foot before you start.'),
+              zhen('太吃力就换轻一点的带子，或者蹬得低一点', 'If it is too hard, use a lighter band or press out a little lower.')],
+    tags={'category': 'strength', 'activeMuscles': ['quadriceps', 'glute-max'], 'synergistMuscles': ['hamstrings', 'abs'], 'equipment': ['band', 'mat'], 'position': 'supine', 'difficulty': 1},
+    unilateral=True, startingSide='right',
+    dose={'mode': 'reps', 'sets': 3, 'reps': 12, 'restSeconds': 30},
+    phases={'start': zhen('屈膝收腿', 'Knee bent in'), 'peak': zhen('蹬到伸直', 'Leg straight'), 'end': zhen('慢慢收回', 'Bend back slowly')},
+    training={'kind': 'rep_updown', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 1.3}, {'id': 'hold', 'seconds': 0.3}, {'id': 'back', 'seconds': 1.6}, {'id': 'rest', 'seconds': 0.8}],
+              'perSide': 'each-side-separately', 'source': 'real-tempo r3'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 4.0, 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 2, 'role': 'form', 'zh': '蹬到膝盖伸直', 'en': 'Press until the knee is straight', 'from': ['cue1', 'cue3']},
+                         {'afterRep': 6, 'role': 'halfway', 'zh': '腰一直贴着垫子', 'en': 'Keep your lower back on the mat', 'from': ['cue3', 'commonErrors[1]']},
+                         {'afterRep': 11, 'key': 'p.last_rep'}],
+           'before': ['p.right_first'],
+           'afterSet': {'moreSets': ['p.rest', 'sec.30'], 'allDone': ['p.nice'], 'sideDone': ['p.switch_left']},
+           'sides': {'order': ['right', 'left'], 'perSide': 'each-side-separately', 'note': '一侧全部组做完再换边；躺着把带子换到另一只脚，不写 sideSwitchSeconds'}},
+    changes=['fitness-r14 第十一批（qua，2026-12-06）新动作，mhgd 12:26 派单（开工前中英多关键词查重无冲突）：仰卧，弹力带中段套一只脚前脚掌，双手握两端放胸前、大臂与肘贴垫（手不动），另一腿屈膝踩垫；工作腿从屈髋屈膝约 90° 向斜上约 45° 蹬直（膝 ≥172°），再慢慢收回',
+             '单侧先做完一侧再换（each-side-separately），每侧 3 组 × 12 次，休 30 秒；doseRange 次数 [6, 18]；一下 4.0 s（蹬 1.3 / 停 0.3 / 收 1.6 / 0.8），在 3–4 s 常规内；难度 1；器械 band、mat（vocabulary 正式 id）',
+             '演示右腿（startingSide right），2 次 × 4.0 s；身体沿用 h-db-tate-press 仰卧屈膝，工作腿为髋坐标自由脚；带子按 h-band-row / h-band-leg-out 画法（两拳各一股到前脚掌两侧、脚底一股），拳头偏工作腿一侧让带子从小腿、大腿旁边过；口播用「同一侧 / 另一侧」'],
+    flags=['与 h-supine-heel-slide（仰卧脚跟滑：脚跟贴地滑出滑回，无弹力带）区分：本条腿离地向斜上方蹬直，对抗弹力带',
+           '与 h-supine-band-march（仰卧套脚弹力带交替提膝：小环带套双脚，交替提膝）区分：本条长弹力带套一只脚、双手拉住，单腿蹬直',
+           '与 h-band-leg-out（仰卧弹力带单腿向外落：直腿朝天向外侧落，拉大腿内侧）区分：本条腿在身体正前方屈伸蹬出，练大腿前侧和屁股'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:

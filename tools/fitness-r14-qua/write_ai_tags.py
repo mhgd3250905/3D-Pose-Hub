@@ -390,6 +390,21 @@ T['h-revolved-chair'] = dict(
     confidence='high',
     diffReason='屈膝坐低保持加转体，徒手站着做，入门者能做，定 2')
 
+T['h-supine-band-leg-press'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='mat', floorRequired=True, impact='none', sweat='light',
+    requiredEquipment=['band', 'mat'], optionalEquipment=[], substitutes=[],
+    trainingType=['strength'], movementPattern=['squat'],
+    contraction=['dynamic'], plane=['sagittal'], bodyRegion=['lower'],
+    primaryMuscles=['quadriceps', 'glute-max'], secondaryMuscles=['hamstrings'], stabilizers=['abs', 'hip-flexors'],
+    joints=[{'joint': 'knee', 'actions': ['flexion', 'extension']}, {'joint': 'hip', 'actions': ['flexion', 'extension']}],
+    intensity='low', prerequisites=['floor-transfer'], laterality='unilateral', jointStress=js(knee='low', hip='low'),
+    populationNotes=[], sessionRole=['main', 'warmup'], goals=['strength'],
+    alternatives=['h-supine-heel-slide'], regressions=['h-supine-heel-slide'], progressions=[],
+    aiSummary={'zh': '仰卧，弹力带套一只脚前脚掌、双手握两端放胸前，这条腿从 90/90 向斜上蹬直再慢收回，练大腿前侧和臀。',
+               'en': 'Lying on your back with a band round one forefoot and the ends at your chest, press that leg straight out on a 45-degree diagonal and bend back slowly; 3 x 12 each side.'},
+    confidence='high',
+    diffReason='仰卧不负重，单腿对抗弹力带屈伸，动作简单，定 1')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

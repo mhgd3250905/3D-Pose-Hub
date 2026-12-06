@@ -2578,6 +2578,102 @@
       "related": "h-chair-pose",
       "status": "sandbox-passing",
       "brief": "健身动作库 r14 第十批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 11:21 派单）：宽距前屈扭转（扶砖）、扭转椅子式；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handL:torso,handR:torso,forearmL:torso,forearmR:torso,thighR:shinL,shinR:shinL,thighR:thighL,thighR@0.3:thighL,thighL@0.3:thighR,footR:shinL",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-supine-band-leg-press",
+      "nameZh": "仰卧弹力带蹬腿",
+      "nameEn": "Supine Band Leg Press",
+      "item": "仰卧弹力带蹬腿（弹力带 + 瑜伽垫，单侧；r14 第十一批）",
+      "plans": "仰卧，弹力带中段套在一只脚（右）前脚掌，双手各握一端放在胸前、大臂与肘贴垫（手全程不动）；另一腿（左）屈膝踩垫；工作腿屈髋屈膝约 90° 起（小腿约水平），向斜上方约 45° 把腿蹬直（膝 ≥172°），再慢慢收回到 90/90；演示右腿，另一侧镜像；一次 4.0 s（静 0.3、蹬出 1.3、伸直 0.3、收回 1.6、静 0.5），2 次 8 s，首尾帧相同；身体沿用 h-db-tate-press 仰卧屈膝，工作腿为髋坐标自由脚；拳头沿用 h-band-bent-over-row 的 v5.grip / grip2（无哑铃）；带子按 h-band-row / h-band-leg-out 画法：两拳各一股到前脚掌两侧、脚底一股横过，拳头偏工作腿一侧让带子从小腿、大腿旁边过",
+      "spec": "drill-anim/specs/h-supine-band-leg-press.js",
+      "camera": {
+        "dir": [
+          0.35,
+          0.55,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 1.75
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "foot-L"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "fist-R"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "fist-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        30,
+        52,
+        84
+      ],
+      "sheetLabels": [
+        "start: right hip and knee at 90, band on the forefoot",
+        "pressing out on the diagonal",
+        "leg straight, about 45 deg up",
+        "bending back to 90/90"
+      ],
+      "sheetViews": "cam:0.35,0.55,1;side:0.02,0.15,1;feet:1,0.35,0.02;top:0.15,1,0.02",
+      "related": "h-supine-band-march",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十一批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 12:26 派单）：仰卧弹力带蹬腿、普拉提双腿伸展、翻转犬式；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
     }
   ]
 }

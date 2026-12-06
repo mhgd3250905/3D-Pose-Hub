@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 521 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 181 个设计候选。
+本表按稳定 ID 收录 522 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 182 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（301）
+## 力量（302）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -201,6 +201,7 @@
 | [马步提踵](actions/h-sumo-squat-calf-raise.json)<br>Horse Stance Calf Raise | [双语说明](../production/v3-text/h-sumo-squat-calf-raise.json) | 设计候选 | 下肢 | 徒手 | 居家、办公室、健身房、酒店、户外 | 马步里提踵，同时练大腿和小腿，徒手、原地、办公室也能做。 |
 | [俯卧超人式](actions/h-superman.json)<br>Superman | [双语说明](../production/v3-text/h-superman.json) | r2-v44 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 俯卧同时抬起手脚，练背部和臀部，改善久坐驼背。 |
 | [仰卧交替直腿下放](actions/h-supine-alternating-leg-lower.json)<br>Supine Alternating Leg Lower | [双语说明](../production/v3-text/h-supine-alternating-leg-lower.json) | 设计候选 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧双腿竖起，轮流放一条直腿到离地一拳，练肚子把腰按在垫上。 |
+| [仰卧弹力带蹬腿](actions/h-supine-band-leg-press.json)<br>Supine Band Leg Press | [双语说明](../production/v3-text/h-supine-band-leg-press.json) | 设计候选 | 下肢 | 长弹力带、瑜伽垫 | 居家、健身房、酒店 | 仰卧，弹力带套一只脚前脚掌、双手握两端放胸前，这条腿从 90/90 向斜上蹬直再慢收回，练大腿前侧和臀。 |
 | [仰卧套脚弹力带交替提膝](actions/h-supine-band-march.json)<br>Supine Mini-Band March | [双语说明](../production/v3-text/h-supine-band-march.json) | 设计候选 | 核心、下肢 | 迷你弹力带 | 居家、健身房、酒店 | 仰卧屈膝、迷你带套脚，腰贴地左右轮流提膝，练腹部和髋前侧。 |
 | [仰卧双直腿举腿](actions/h-supine-bilateral-leg-raise.json)<br>Lying Double Leg Raise | [双语说明](../production/v3-text/h-supine-bilateral-leg-raise.json) | r2-v44 已收录 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧双直腿举腿，给已能控制腰不拱的人练腹部和髋屈肌。 |
 | [仰卧直腿触脚尖卷腹](actions/h-supine-toe-reach-crunch.json)<br>Supine Toe Reach Crunch | [双语说明](../production/v3-text/h-supine-toe-reach-crunch.json) | 设计候选 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧双腿竖直，卷腹时手够脚尖，练肚子上半段，居家垫上做。 |
