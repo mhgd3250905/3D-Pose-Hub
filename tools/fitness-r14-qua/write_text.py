@@ -509,6 +509,35 @@ T['h-frog-jump'] = dict(
            '与 h-pop-squat（开合深蹲跳：并脚与宽距深蹲之间跳开跳合，手不点地；hark/fitness-r14 线）区分：本条双脚位置不变，原地向上跳，底部手点地',
            '与 h-tuck-jump（抱膝跳：空中双膝提向胸口）区分：本条空中身体伸直、双臂过头，不收腿'])
 
+T['h-sphinx-pushup'] = dict(
+    name=zhen('前臂撑起臂屈伸', 'Sphinx Push-Up'),
+    purpose=zhen('从前臂平板用手掌把自己撑起来，主要练手臂后侧，同时让腹部一直绷住', 'Press up from a forearm plank with your palms. It mainly works the backs of your arms while your belly stays braced the whole time.'),
+    cues=[c(1, '手掌压地，把手肘推直，前臂离开垫子', 'Press your palms down and straighten your elbows, forearms off the mat', True),
+          c(2, '先做前臂平板：手肘在肩膀下面，双手手掌平放在手肘前方，脚尖撑地，从头到脚一条直线。', 'Start in a forearm plank: elbows under your shoulders, palms flat on the mat in front of your elbows, toes tucked, body straight from head to heels.'),
+          c(3, '手掌不挪位置，用掌根把地面往下压，手肘慢慢推直；到顶后再弯手肘，把前臂轻轻放回垫子。', 'Keep your hands where they are and push down through the heels of your hands until your elbows are straight, then bend your elbows and lower your forearms softly back to the mat.')],
+    errors=[zhen('屁股翘高或塌腰', 'Hips piking up or sagging.'),
+            zhen('撑起时手掌往前挪', 'Sliding your hands forward as you press.')],
+    cautions=[zhen('撑不起来就先双膝着地做', 'If you can\'t press up yet, do it with your knees on the mat.'),
+              zhen('手腕或手肘疼就停下', 'Stop if your wrists or elbows hurt.')],
+    tags={'category': 'strength', 'activeMuscles': ['triceps'], 'synergistMuscles': ['chest', 'deltoids', 'abs'], 'equipment': ['mat'], 'position': 'plank', 'difficulty': 3},
+    unilateral=False,
+    dose={'mode': 'reps', 'sets': 3, 'reps': 8, 'restSeconds': 45},
+    phases={'start': zhen('掌根压地', 'Press down'), 'peak': zhen('手臂伸直', 'Arms straight'), 'end': zhen('前臂放回', 'Forearms down')},
+    training={'kind': 'rep_updown', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 1.2}, {'id': 'hold', 'seconds': 0.4}, {'id': 'back', 'seconds': 1.2}, {'id': 'rest', 'seconds': 0.7}],
+              'source': 'real-tempo r3'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 3.5, 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 2, 'role': 'form', 'zh': '身体保持一条直线', 'en': 'Keep your body in one line', 'from': ['cue2', 'commonErrors[0]']},
+                         {'afterRep': 5, 'role': 'halfway', 'zh': '手掌留在原位', 'en': 'Keep your hands in place', 'from': ['cue3', 'commonErrors[1]']},
+                         {'afterRep': 7, 'key': 'p.last_rep'}],
+           'afterSet': {'moreSets': ['p.rest', 'sec.45'], 'allDone': ['p.nice']}},
+    changes=['fitness-r14 第八批（qua，2026-12-06）新动作，mhgd 08:15 派单（已查重）：前臂平板，双手掌平放在肘前方，掌根压地伸直双肘把前臂抬离垫面（肘 ≥172° 到顶），再屈肘放回前臂；手掌全程不挪位，身体一线（膝 ≥172°）',
+             '双侧同时，3 组 × 8 次，休 45 秒；一下 3.5 s（撑起 1.2 / 顶 0.4 / 放回 1.2 / 底 0.7），在 3–4 s 常规内；难度 3（封顶），cautions 退阶「双膝着地」',
+             '演示 2 次 × 3.5 s：坐标与前臂平板同 h-forearm-plank，底部手肘钉垫，撑起后交给手臂伸直角度轨道，双腿伸直绕脚尖转、脚尖不滑'],
+    flags=['与 h-plank-up-down（平板上下：两只手逐只换位，从前臂撑到直臂撑）区分：本条双手掌一开始就平放在肘前、全程不挪位，两只手同时伸肘',
+           '与 h-sphinx（狮身人面式：俯卧、骨盆贴垫，前臂撑起胸口静态保持）区分：本条是脚尖撑地的平板，反复伸肘屈肘'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:

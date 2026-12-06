@@ -275,6 +275,23 @@ T['h-frog-jump'] = dict(
     confidence='high',
     diffReason='高冲击连续跳，每次都要蹲到底再起跳，需要腿部力量和下蹲活动度，定 3（封顶）；退阶深蹲手点地后起身踮脚')
 
+T['h-sphinx-pushup'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='mat', floorRequired=True, impact='low', sweat='moderate',
+    requiredEquipment=['mat'], optionalEquipment=[], substitutes=[],
+    trainingType=['strength', 'stability-control'], movementPattern=['push-horizontal', 'anti-extension'],
+    contraction=['dynamic', 'isometric'], plane=['sagittal'], bodyRegion=['upper', 'core'],
+    primaryMuscles=['triceps'], secondaryMuscles=['chest', 'deltoids'], stabilizers=['abs', 'serratus', 'glute-max'],
+    joints=[{'joint': 'elbow', 'actions': ['flexion', 'extension']}, {'joint': 'shoulder', 'actions': ['flexion', 'extension']},
+            {'joint': 'wrist', 'actions': ['extension', 'flexion']}, {'joint': 'lumbar-spine', 'actions': ['isometric-hold']}],
+    intensity='moderate', prerequisites=['plank-30s', 'wrist-loading'], laterality='bilateral',
+    jointStress=js(elbow='moderate', wrist='moderate', shoulder='low', lumbar='low'),
+    populationNotes=[], sessionRole=['main'], goals=['strength', 'hypertrophy'],
+    alternatives=[], regressions=['h-forearm-plank'], progressions=[],
+    aiSummary={'zh': '从前臂平板开始，手掌平放在肘前不挪，掌根压地把手肘推直、前臂离垫，再慢慢放回，主要练手臂后侧，身体保持一线。',
+               'en': 'From a forearm plank with palms flat ahead of the elbows, press the elbows straight to lift the forearms, then lower back; triceps with a braced plank.'},
+    confidence='high',
+    diffReason='整个身体撑在手上反复伸肘，手臂后侧负荷大、还要保持平板一线，入门者多做不满（退阶双膝着地），定 3')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

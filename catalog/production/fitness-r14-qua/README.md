@@ -43,7 +43,8 @@
 | `h-db-overhead-squat` | 哑铃过头深蹲 | 8 s（2 次 × 4.0 s，240 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-overhead-squat.js) · [recipe](recipes/h-db-overhead-squat.json) · [text](../v3-text/h-db-overhead-squat.json) · [ai-tags](../../ai-tags/actions/h-db-overhead-squat.json) · [sheet](previews/h-db-overhead-squat-sheet.png) |
 | `h-db-halo` | 哑铃绕头 | 8 s（2 圈 × 4.0 s，先右后左，240 帧） | **不收，跳过**（mhgd 08:05 定）：① V5 肘夹 0.780 低于已收最低先例（h-db-upright-row 0.800），且脑后段约 0.7 s 持续偏低、非单帧；② 哑铃从头顶上方绕，偏离真实贴耳绕头；③ 双手叠握、握把加长到 0.46 m 观感不真 · [spec](../../../drill-anim/specs/h-db-halo.js) · [recipe](recipes-skipped/h-db-halo.json) · [sheet](previews/h-db-halo-sheet.png) |
 | `h-frog-jump` | 原地青蛙跳 | 6 s（2 跳 × 3.0 s，180 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-frog-jump.js) · [recipe](recipes/h-frog-jump.json) · [text](../v3-text/h-frog-jump.json) · [ai-tags](../../ai-tags/actions/h-frog-jump.json) · [sheet](previews/h-frog-jump-sheet.png) |
-| `h-chair-straight-leg-bridge` | 脚跟搭椅直腿臀桥 | 8 s（2 次 × 4.0 s，240 帧） | **3 轮未过，跳过**（起落中段头入垫 −7.3 mm、放下段臀 −2.6 mm；交 mhgd 定） · [spec](../../../drill-anim/specs/h-chair-straight-leg-bridge.js) · [recipe](recipes-skipped/h-chair-straight-leg-bridge.json) · [sheet](previews/h-chair-straight-leg-bridge-sheet.png) |
+| `h-chair-straight-leg-bridge` | 脚跟搭椅直腿臀桥 | 8 s（2 次 × 4.0 s，240 帧） | **3 轮未过，跳过，不给第 4 轮**（mhgd 09:08 定）：R3 起落中段头入垫 −7.3 mm、臀 −2.6 mm，原因是头 / 肩高度目标与抬臀不同步（随 lift 线性插值）；后续若改管线（头 / 肩目标跟骨盆抬起同步）可重开 · [spec](../../../drill-anim/specs/h-chair-straight-leg-bridge.js) · [recipe](recipes-skipped/h-chair-straight-leg-bridge.json) · [sheet](previews/h-chair-straight-leg-bridge-sheet.png) |
+| `h-sphinx-pushup` | 前臂撑起臂屈伸 | 7 s（2 次 × 3.5 s，210 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-sphinx-pushup.js) · [recipe](recipes/h-sphinx-pushup.json) · [text](../v3-text/h-sphinx-pushup.json) · [ai-tags](../../ai-tags/actions/h-sphinx-pushup.json) · [sheet](previews/h-sphinx-pushup-sheet.png) |
 
 ## 自检（`check.mjs` V5 蒙皮网格 stride 6；数值见 `previews/<id>.metrics.json`）
 
@@ -102,6 +103,9 @@
   轮次：第 1 轮手臂 reach 约束卡住身体：求解告警 23 帧、膝最低 159°、前臂入垫 9.8 mm、V5 0.808 → 第 2 轮去掉手臂 reach，双手侧平放在垫上（HX −0.45 / HZ 0.655），前臂扭转补偿：膝 175°、告警 0、V5 0.835、穿插 0、脚跟贴椅 0 mm、顶端肩–胯–踝弯折 7.7°，但底部整个身体悬空约 19 mm（臀部没有轻触垫面），mp4 机位 k 0.75 头碰左边 → 第 3 轮骨盆高度目标 0.110（权重 3）、底部肩 / 头目标降到 0.086 / 0.118 并由 lift 交还 0.095 / 0.134、骨盆后倾 −0.5° 让臀先着垫、机位 k 1.0 + rightPalm：底部臀 0.2–0.8 mm 轻触、mp4 80 张不出框、告警 0，**但起落中段头入垫 −7.3 mm（f21 / f90 一带）、放下段躯干（臀）−2.6 mm**——头目标随 lift 线性插值与身体抬起不同步。3 轮未过，跳过。
   第 3 轮自检：求解告警 0、位置误差 0.1 mm；脚跟 / 双手钉点 V5/hub 0/0 mm；膝 174.9–175.1°（全程 ≥172°）；肘 152.8–174.7°（手臂平放，不是伸直相位动作）；V5 肘夹 0.837（拼图）/ mp4 全程同档、hub 0.97；手–大腿穿插 0；小腿离椅面前沿 ≥45 mm；**离垫：头最低 −7.3 mm、躯干 −2.6 mm（不过）**、前臂 9.3 mm、手 1.1 mm；循环首尾一致；mp4 80 张不出框。
   过后补探（不算轮次，只为给审核参考）：头目标改为全程 0.134 不降：头最低 −2.3 mm、底部臀离垫 5 mm，仍不过；要彻底改需让头 / 肩目标跟骨盆抬起同步（按 lift 非线性或直接按实测头高反解），工作量约 1–2 轮。文本与 ai-tags 未出文件、不登记 family；配方留 recipes-skipped/。
+- **h-sphinx-pushup**：新 spec，跑求解器。mhgd 已查重。坐标与前臂平板同 h-forearm-plank（头 −X、面朝下、身体左 +Z，脚尖着点 x 1.197）；双手掌 floor 模式平放钉在肘前方（x −0.215、z ±0.135，手指朝前），全程不挪。求解器 px/py/h0，只用这几条：手臂 reach 角按 ext 轨道从 98°（前臂落垫）到 176°、肩高 0.314 → 0.467、肩 x 0.03 → −0.01，双腿伸直（权重 6），身体绕脚尖转（踝角 64° → 74° 绕固定脚尖着点）。前臂扭转：hub elbowTwist = 负的实测扭转（随 ext），右臂 upperArmTwist −30°。一次 3.5 s（底 0.4、撑起 1.2、顶 0.4、放回 1.2、底 0.3），2 次 7 s。
+  轮次：第 1 轮底部用 mid 约束把肘钉在垫上、撑起时由 free 轨道交给手臂角度：交接那几帧右肘 V5 肘夹 0.78（f14 / f93，mp4 每 3 帧），不过 → 第 2 轮去掉 mid 与 free，底部由肘角 98° + 肩高定，右上臂滚转 −30° 并把对应的肘扭转从 elbowTwist 里扣掉：即过。
+  自检（第 2 轮）：求解告警 0、位置误差 0；双手钉点 V5/hub 0/0 mm，手贴垫 1.2 / 2.1 mm；脚尖滑移 2.2 mm（hub 脚尖关节，绕着点转踝）；膝 173.3–178.1°（全程 ≥172°），**顶端双肘 176.2°（≥172°）**、底部 97.5°；**V5 肘夹 0.817（mp4 每 3 帧全程最低，f30 撑起段肘 134°）、hub 0.952**；离垫：底部前臂 6.0（左）/ 15.8 mm（右，上臂滚转后前臂略侧立），躯干 / 大腿 ≥125 mm（身体一线不塌），不入垫；网格：前臂–躯干不穿（−107 mm），胶囊 forearmR|torso 27.2 mm 是胶囊重叠；手–大腿穿插 0；循环：spec 首尾/末帧差 0；mp4 70 张配方机位不出框（边缘 0 像素）。
 
 ## 元数据（`tools/fitness-r14-qua/meta.json`；语音产物在沙箱 `/workspace/work/r14q-voice`，不进 Git）
 
@@ -122,6 +126,7 @@
 | `h-db-hang-clean` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 60} | rep_updown | 72 / 240（2.4 s） | home, gym | 10+4=14，technical-passed，auditFailed [] |
 | `h-db-overhead-squat` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 60} | rep_updown | 65 / 240（2.15 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 | `h-frog-jump` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 45} | rep_updown | 34 / 180（1.12 s） | home, gym, outdoor | 10+4=14，technical-passed，auditFailed [] |
+| `h-sphinx-pushup` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 45} | rep_updown | 54 / 210（1.8 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 
 语音：Edge zh-CN-XiaoxiaoNeural +6% / en-US-JennyNeural +4%，`tools/fitness-meta-r1/voice_fill.py`；人工试听 pending。doseRange 按 r1 规则（次数 [d//2, d+d//2]、秒数 [d//2, 2d]，组数与休息为默认值单点）。family `fitness-r14-qua` 已加进 `tools/ai-tags/validate.py` 的 CANDIDATE_FAMILIES；`catalog/ai-tags/library-index.md` 用 `tools/ai-tags/index.py` 重新生成（基线上已 stale，一并带上其余候选）。
 

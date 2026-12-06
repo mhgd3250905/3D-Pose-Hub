@@ -9,7 +9,7 @@ P = J('tools/fitness-r14-qua/actions.json')['actions']
 N = J('tools/fitness-r14-qua/notes.json')
 META = {m['id']: m for m in J('tools/fitness-r14-qua/meta.json')['actions']} if os.path.exists(os.path.join(ROOT, 'tools/fitness-r14-qua/meta.json')) else {}
 done = [a for a in P if a['status'] == 'sandbox-passing' and os.path.exists(os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % a['id']))]
-ST = {'skipped-chair-floor': '**3 轮未过，跳过**（起落中段头入垫 −7.3 mm、放下段臀 −2.6 mm；交 mhgd 定）', 'sandbox-passing': '**自检过，元数据全套**', 'skipped-three-rounds': '**3 轮未过，跳过**（0.80 档交审核）', 'skipped-dedupe': '**不收**：与 h-band-bent-over-row 同动作换器械，按去重规则不收（mhgd 定）', 'draft': '进行中', 'skipped-pipeline': '**跳过**：单手道具翻腕管线做不到（见下）', 'skipped-three-rounds-pinch': '**3 轮未过，跳过**（V5 肘夹未到 0.813，交审核）', 'skipped-halo': '**不收，跳过**（mhgd 08:05 定）：① V5 肘夹 0.780 低于已收最低先例（h-db-upright-row 0.800），且脑后段约 0.7 s 持续偏低、非单帧；② 哑铃从头顶上方绕，偏离真实贴耳绕头；③ 双手叠握、握把加长到 0.46 m 观感不真'}
+ST = {'skipped-chair-floor': '**3 轮未过，跳过，不给第 4 轮**（mhgd 09:08 定）：R3 起落中段头入垫 −7.3 mm、臀 −2.6 mm，原因是头 / 肩高度目标与抬臀不同步（随 lift 线性插值）；后续若改管线（头 / 肩目标跟骨盆抬起同步）可重开', 'sandbox-passing': '**自检过，元数据全套**', 'skipped-three-rounds': '**3 轮未过，跳过**（0.80 档交审核）', 'skipped-dedupe': '**不收**：与 h-band-bent-over-row 同动作换器械，按去重规则不收（mhgd 定）', 'draft': '进行中', 'skipped-pipeline': '**跳过**：单手道具翻腕管线做不到（见下）', 'skipped-three-rounds-pinch': '**3 轮未过，跳过**（V5 肘夹未到 0.813，交审核）', 'skipped-halo': '**不收，跳过**（mhgd 08:05 定）：① V5 肘夹 0.780 低于已收最低先例（h-db-upright-row 0.800），且脑后段约 0.7 s 持续偏低、非单帧；② 哑铃从头顶上方绕，偏离真实贴耳绕头；③ 双手叠握、握把加长到 0.46 m 观感不真'}
 rows = []
 for a in P:
     if a['status'] == 'draft': continue   # batch 4: work in progress is not listed until it is committed
