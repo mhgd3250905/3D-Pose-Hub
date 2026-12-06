@@ -18,7 +18,8 @@ sys.path.insert(0, str(REPO / 'tools/action-package-v3'))
 import text as T  # noqa: E402
 SCENES = {'home', 'office', 'gym', 'outdoor', 'hotel'}   # catalog/ai-tags/vocabulary.json dimensions.scenes
 # cover = representative peak frame (seconds into the loop); judged per action from the spec timeline, see README
-COVER_AT = {'h-revolved-side-angle': (2.0, 'spec stillAt：8 s 静止保持（每帧同一姿势），右腿在前屈膝、左腿伸直后脚跟抬起、躯干转向右、左手伸直扶在右脚外侧的砖上、右臂指天'),
+COVER_AT = {'h-band-d2-raise': (1.7, 'spec stillAt：第 1 次顶端停留中点（1.5–1.9 s），右臂伸直拉到右肩外上方约 45°、弹力带从左脚下斜拉过身前，最能说明「斜上拉」；起始胯前握带见 keyFrames 0.2'),
+            'h-revolved-side-angle': (2.0, 'spec stillAt：8 s 静止保持（每帧同一姿势），右腿在前屈膝、左腿伸直后脚跟抬起、躯干转向右、左手伸直扶在右脚外侧的砖上、右臂指天'),
             'h-wild-thing': (4.5, 'spec stillAt：翻转停留中点（3.0–6.0 s），左手撑地直臂、右脚落在左脚后外侧、胸口朝上髋上推、右臂经头顶前伸的单手撑弓形，最能说明「翻转犬式」；下犬 / 三腿下犬见 keyFrames 0.2 / 1.5'),
             'h-pilates-double-leg-stretch': (1.6, 'spec stillAt：第 1 次伸展停留中点（1.4–1.8 s），头肩卷起、双臂伸向头后斜上方、双腿向前斜上约 45° 伸直，最能说明「双腿伸展」；团身扶小腿见 keyFrames 0.2'),
             'h-supine-band-leg-press': (1.75, 'spec stillAt：第 1 次蹬直停留中点（1.6–1.9 s），工作腿伸直在斜上方约 45°、弹力带拉紧、双手在胸前不动，最能说明「蹬腿」；起始 90/90 见 keyFrames 0.2'),

@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 525 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 185 个设计候选。
+本表按稳定 ID 收录 526 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 186 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（305）
+## 力量（306）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,6 +38,7 @@
 | [踩带俯身双臂划船](actions/h-band-bent-over-row.json)<br>Bent-Over Band Row (Band Under Feet) | [双语说明](../production/v3-text/h-band-bent-over-row.json) | 设计候选 | 上肢 | 长弹力带 | 居家、健身房、酒店 | 双脚踩住弹力带中段、平背俯身约 45 度，手肘贴身把两端拉到肋骨旁，练背阔和上背。 |
 | [站姿踩带弹力带弯举](actions/h-band-biceps-curl.json)<br>Standing Band Biceps Curl | [双语说明](../production/v3-text/h-band-biceps-curl.json) | r2-v44 已收录 | 上肢 | 长弹力带 | 居家、办公室、健身房、户外、酒店 | 只带一根弹力带就能练二头肌，适合居家、酒店和工间。 |
 | [站姿单臂弹力带夹胸](actions/h-band-chest-fly.json)<br>Standing One-Arm Band Chest Fly | [双语说明](../production/v3-text/h-band-chest-fly.json) | r2-v44 已收录 | 上肢 | 长弹力带、门锚 | 居家、健身房、酒店 | 居家或酒店用弹力带站姿单臂练胸，需要门或柱子做固定点。 |
+| [弹力带单臂斜上拉](actions/h-band-d2-raise.json)<br>Band D2 Diagonal Raise | [双语说明](../production/v3-text/h-band-d2-raise.json) | 设计候选 | 上肢 | 长弹力带 | 居家、健身房、酒店、办公室 | 站姿把弹力带踩在一只脚下，另一侧手从踩带脚这边的胯前沿斜线拉到同一侧肩膀外上方再慢放，每侧 3 × 10，练肩膀。 |
 | [站姿弹力带面拉](actions/h-band-face-pull.json)<br>Standing Band Face Pull | [双语说明](../production/v3-text/h-band-face-pull.json) | r2-v44 已收录 | 上肢 | 长弹力带、门锚 | 居家、健身房、酒店 | 把弹力带固定在脸高处，双手拉向脸、手肘向两边打开，练肩后面和上背。 |
 | [扶椅弹力带后抬腿](actions/h-band-hip-extension.json)<br>Standing Band Leg Kickback | [双语说明](../production/v3-text/h-band-hip-extension.json) | r2-v44 已收录 | 下肢 | 长弹力带、门锚 | 居家、健身房、酒店 | 居家用弹力带站姿练臀后伸，带子固定在低处、椅子只扶稳。 |
 | [坐姿弹力带脚向外摆](actions/h-band-hip-ir.json)<br>Seated Band Foot Swing-Out | [双语说明](../production/v3-text/h-band-hip-ir.json) | r2-v44 已收录 | 下肢 | 长弹力带、椅子/凳子 | 居家、办公室、健身房、酒店 | 坐椅子加弹力带练髋内旋力量，工位也能做，需固定点。 |

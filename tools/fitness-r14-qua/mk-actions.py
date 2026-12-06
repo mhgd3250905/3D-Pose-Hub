@@ -266,7 +266,16 @@ A = [
   cam='-0.9,0.2,0.55', views='cam:-0.9,0.2,0.55;front:0.02,0.15,1;side:-1,0.12,0.02;top:0.05,1,0.3;hand:-1,0.3,0.6:0,1,0:leftHand,0.3', related='h-reverse-lunge-twist',
   pins=[{'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[0, 8]], 'label': 'foot-R'}, {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[0, 8]], 'label': 'foot-L-toes'}, {'bone': 'leftHand', 'hub': 'leftPalm', 'when': [[0, 8]], 'label': 'hand-L-block'}],
   handsMode='support', deps=['drill-anim/specs/_fr14q.mjs', 'drill-anim/specs/_fb4a-body.mjs'], b12=True),
+ dict(id='h-band-d2-raise', nameZh='弹力带单臂斜上拉', nameEn='Band D2 Diagonal Raise',
+  item='弹力带单臂斜上拉（弹力带，站姿单侧；r14 第十三批）',
+  plans='站姿两脚约与肩同宽，弹力带一端踩在左脚下，右手握另一端；起始右拳在左胯前方、手臂接近伸直、掌心朝身体（胸口略转向左）；沿斜线经胸前向右上方拉到右肩外上方约 45°（肘 ≥172°、拇指朝后上、掌心朝前外），再控制原路回到起点；左臂在体侧自然下垂，双脚、骨盆、腿全程不动；演示右手，另一侧镜像；一次 3.5 s（静 0.3、上拉 1.2、顶 0.4、下放 1.3、静 0.3），2 次 7 s，首尾帧相同；站姿取 h-db-single-arm-snatch 站立，右臂世界坐标三关键方向 slerp（左胯前 → 胸前平举 → 外上 45°），拳头用 v5.grip 拳槽（无哑铃），带子从右拳到左前脚掌内侧地面点、再从脚底横到外侧（h-standing-single-arm-band-curl 画法）',
+  camera={'dir': [-0.4, 0.15, 1], 'fit': ['head', 'leftPalm', 'rightPalm', 'leftElbow', 'rightElbow', 'leftToe', 'rightToe', 'pelvis', 'leftKnee', 'rightKnee'], 'pad': 0.14, 'k': 1.0, 'at': 1.7},
+  pen='handR:thighL,forearmR:thighL,handR:torso,forearmR:torso,upperArmR:torso,upperArmR@0.3:torso,upperArmR@0.5:torso,handR:head,forearmR:head,handL:thighL', T=7, frames=[0, 27, 51, 78], cs=1.15,
+  labels=['start: right fist in front of the left hip, band under the left foot', 'pulling across the chest', 'top: arm up and out about 45 deg, elbow straight', 'lowering along the same line'],
+  cam='-0.4,0.15,1', views='cam:-0.4,0.15,1;front:0,0.1,1;side:-1,0.12,0.02;top:0.05,1,0.3;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.2', related='h-band-overhead-pull-apart',
+  deps=['drill-anim/specs/_fr14q.mjs'], b13=True),
 ]
+B13 = '健身动作库 r14 第十三批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 14:51 派单）：弹力带单臂斜上拉；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B12 = '健身动作库 r14 第十二批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 14:05 派单）：扭转侧角式（扶砖）、四足直腿画彩虹；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B11 = '健身动作库 r14 第十一批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 12:26 派单）：仰卧弹力带蹬腿、普拉提双腿伸展、翻转犬式；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B10 = '健身动作库 r14 第十批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 11:21 派单）：宽距前屈扭转（扶砖）、扭转椅子式；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
@@ -283,7 +292,7 @@ for a in A:
     out.append({'hands': {'left': a.get('handsMode', 'native'), 'right': a.get('handsMode', 'native')}, 'exerciseMat': a.get('mat', False), 'cameraScale': a.get('cs', 1.2), 'gap': a.get('gap', ''), 'pen': a['pen'], 'deps': D + a.get('deps', []),
       'id': a['id'], 'nameZh': a['nameZh'], 'nameEn': a['nameEn'], 'item': a['item'], 'plans': a['plans'], 'spec': a.get('spec', 'drill-anim/specs/%s.js' % a['id']),
       'camera': a['camera'], 'checks': {'pins': a['pins'] if 'pins' in a else stand(a['T']), 'allowContact': a.get('allow', [])}, 'sheetFrames': a['frames'], 'sheetLabels': a['labels'],
-      'sheetViews': a.get('views') or V(a['cam']), 'related': a['related'], 'status': 'draft', **({'meshClip': a['meshClip']} if a.get('meshClip') else {}), **({'air': a['air'], 'ground': a['ground']} if a.get('ground') else {}), **({'air': a['air'], 'groundL': a['groundL'], 'groundR': a['groundR']} if a.get('groundL') else {}), **({'brief': B2} if a.get('b2') else {}), **({'brief': B3} if a.get('b3') else {}), **({'brief': B4} if a.get('b4') else {}), **({'brief': B5} if a.get('b5') else {}), **({'brief': B6} if a.get('b6') else {}), **({'brief': B7} if a.get('b7') else {}), **({'brief': B8} if a.get('b8') else {}), **({'brief': B9} if a.get('b9') else {}), **({'brief': B10} if a.get('b10') else {}), **({'brief': B11} if a.get('b11') else {}), **({'brief': B12} if a.get('b12') else {}), **({'recipeExtra': a['recipeExtra']} if a.get('recipeExtra') else {})})
+      'sheetViews': a.get('views') or V(a['cam']), 'related': a['related'], 'status': 'draft', **({'meshClip': a['meshClip']} if a.get('meshClip') else {}), **({'air': a['air'], 'ground': a['ground']} if a.get('ground') else {}), **({'air': a['air'], 'groundL': a['groundL'], 'groundR': a['groundR']} if a.get('groundL') else {}), **({'brief': B2} if a.get('b2') else {}), **({'brief': B3} if a.get('b3') else {}), **({'brief': B4} if a.get('b4') else {}), **({'brief': B5} if a.get('b5') else {}), **({'brief': B6} if a.get('b6') else {}), **({'brief': B7} if a.get('b7') else {}), **({'brief': B8} if a.get('b8') else {}), **({'brief': B9} if a.get('b9') else {}), **({'brief': B10} if a.get('b10') else {}), **({'brief': B11} if a.get('b11') else {}), **({'brief': B12} if a.get('b12') else {}), **({'brief': B13} if a.get('b13') else {}), **({'recipeExtra': a['recipeExtra']} if a.get('recipeExtra') else {})})
 p = os.path.join(ROOT, 'tools/fitness-r14-qua/actions.json')
 old = {x['id']: x for x in json.load(open(p))['actions']} if os.path.exists(p) else {}
 for x in out:

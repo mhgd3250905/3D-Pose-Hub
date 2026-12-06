@@ -456,6 +456,22 @@ T['h-revolved-side-angle'] = dict(
     confidence='high',
     diffReason='弓步保持加转体，有瑜伽砖垫高，入门者能做，定 2')
 
+T['h-band-d2-raise'] = dict(
+    scenes=['home', 'gym', 'hotel', 'office'], space='in-place', floorRequired=False, impact='none', sweat='light',
+    requiredEquipment=['band'], optionalEquipment=[], substitutes=[],
+    trainingType=['strength'], movementPattern=['isolation'],
+    contraction=['dynamic'], plane=['sagittal', 'frontal', 'transverse'], bodyRegion=['upper'],
+    primaryMuscles=['deltoids', 'rotator-cuff'], secondaryMuscles=['upper-traps', 'serratus'], stabilizers=['scapular', 'abs'],
+    joints=[{'joint': 'shoulder', 'actions': ['flexion', 'abduction', 'external-rotation']}, {'joint': 'scapulothoracic', 'actions': ['upward-rotation']},
+            {'joint': 'forearm', 'actions': ['supination']}],
+    intensity='low', prerequisites=['overhead-range'], laterality='unilateral', jointStress=js(shoulder='low'),
+    populationNotes=[], sessionRole=['warmup', 'main'], goals=['strength', 'posture'],
+    alternatives=['h-band-overhead-pull-apart'], regressions=['rotator-cuff-B'], progressions=[],
+    aiSummary={'zh': '站姿把弹力带踩在一只脚下，另一侧手从踩带脚这边的胯前沿斜线拉到同一侧肩膀外上方再慢放，每侧 3 × 10，练肩膀。',
+               'en': 'Standing on one end of a band, pull the other end with the opposite hand from in front of the hip on the band side up and out past the same shoulder, then lower slowly; 3 x 10 each side.'},
+    confidence='high',
+    diffReason='站姿、轻弹力带、单臂沿一条斜线上举，动作学一遍就会，定 1')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

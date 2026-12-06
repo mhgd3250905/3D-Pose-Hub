@@ -2978,6 +2978,92 @@
       "related": "h-reverse-lunge-twist",
       "status": "sandbox-passing",
       "brief": "健身动作库 r14 第十二批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 14:05 派单）：扭转侧角式（扶砖）、四足直腿画彩虹；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handR:thighL,forearmR:thighL,handR:torso,forearmR:torso,upperArmR:torso,upperArmR@0.3:torso,upperArmR@0.5:torso,handR:head,forearmR:head,handL:thighL",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs"
+      ],
+      "id": "h-band-d2-raise",
+      "nameZh": "弹力带单臂斜上拉",
+      "nameEn": "Band D2 Diagonal Raise",
+      "item": "弹力带单臂斜上拉（弹力带，站姿单侧；r14 第十三批）",
+      "plans": "站姿两脚约与肩同宽，弹力带一端踩在左脚下，右手握另一端；起始右拳在左胯前方、手臂接近伸直、掌心朝身体（胸口略转向左）；沿斜线经胸前向右上方拉到右肩外上方约 45°（肘 ≥172°、拇指朝后上、掌心朝前外），再控制原路回到起点；左臂在体侧自然下垂，双脚、骨盆、腿全程不动；演示右手，另一侧镜像；一次 3.5 s（静 0.3、上拉 1.2、顶 0.4、下放 1.3、静 0.3），2 次 7 s，首尾帧相同；站姿取 h-db-single-arm-snatch 站立，右臂世界坐标三关键方向 slerp（左胯前 → 胸前平举 → 外上 45°），拳头用 v5.grip 拳槽（无哑铃），带子从右拳到左前脚掌内侧地面点、再从脚底横到外侧（h-standing-single-arm-band-curl 画法）",
+      "spec": "drill-anim/specs/h-band-d2-raise.js",
+      "camera": {
+        "dir": [
+          -0.4,
+          0.15,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 1.7
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        27,
+        51,
+        78
+      ],
+      "sheetLabels": [
+        "start: right fist in front of the left hip, band under the left foot",
+        "pulling across the chest",
+        "top: arm up and out about 45 deg, elbow straight",
+        "lowering along the same line"
+      ],
+      "sheetViews": "cam:-0.4,0.15,1;front:0,0.1,1;side:-1,0.12,0.02;top:0.05,1,0.3;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.2",
+      "related": "h-band-overhead-pull-apart",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十三批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 14:51 派单）：弹力带单臂斜上拉；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
     }
   ]
 }

@@ -1,4 +1,4 @@
-# 健身动作库 r14 第一至十二批 · qua 线（分支 `qua/fitness-r14`）
+# 健身动作库 r14 第一至十三批 · qua 线（分支 `qua/fitness-r14`）
 
 基线 `origin/qua/user-fix-r1` `f6e6ace6`（audit-r1 rc v6 冻结）。mhgd 2026-12-06 派单（开哥 02:07 交办），qua 4 条，按顺序一条做全：站姿三角式拉伸、靠墙倒立屈臂下放、双哑铃俯身划船（重试）、哑铃深蹲推举（重试，各 3 轮不过即跳）。
 
@@ -23,6 +23,8 @@
 第十一批（mhgd 12:26 派单，同分支）：仰卧弹力带蹬腿、普拉提双腿伸展、翻转犬式（各 3 轮不过即跳，严格每出一次全周期预览算一轮；翻转犬式可做性偏低，3 轮内做不到直接跳过，不退成三腿下犬开胯；研究表 candidates-r14d 不在本机，按 mhgd 派单摘要做；开工前中英多关键词 grep 本分支与 hark/fitness-r14、antigravity/fitness-r14-anti 的 catalog / specs）。弹力带蹬腿的带子用 `tools/band-fix-r1/scan-band.mjs`（hub 网格 vs 带子管线）查不穿身体。
 
 第十二批（mhgd 14:05 派单，同分支）：扭转侧角式（扶砖）、四足直腿画彩虹、弹力带直臂下压（各 3 轮不过即跳，严格每出一次全周期预览算一轮；研究表 candidates-r14e 在全部远端分支 fetch 不到，按 mhgd 派单摘要做；开工前中英多关键词 grep 本分支与 hark/fitness-r14、antigravity/fitness-r14-anti 的 catalog / specs）。弹力带直臂下压与基线 lats-B「弹力带直臂下拉」同动作、替补的单杠肩胛引体与基线 scapular-B 同动作，均按查重不做（mhgd 14:10 / 14:13 确认）；四足直腿画彩虹 mhgd 14:24 改由第二路在 qua/fitness-r14-l2 做，本分支只收扭转侧角式。
+
+第十三批（mhgd 14:51 派单，同分支）：弹力带单臂斜上拉（3 轮不过即跳，严格每出一次全周期预览算一轮；开工前中英多关键词（斜上拉 / 斜拉 / 对角 / D2 / diagonal / PNF / 伐木 / chop / 单臂弹力带）+ 基线 id 前缀 deltoids- / rotator-cuff- / obliques- / shoulder- grep 本分支与 hark/fitness-r14、antigravity/fitness-r14-anti 的 v3-text / release-text / specs / ai-tags，无同动作；相近 obliques-C 绳索高位伐木、h-band-overhead-pull-apart、rotator-cuff-B、deltoids-A/B/C、h-standing-y-raise，区分写进 review.flags）。带子穿身体用 `tools/band-fix-r1/scan-band.mjs` 查。
 
 只出沙箱预览（V5 低清拼图 + 低清 mp4；mp4 按 `.gitignore` 不进 Git，在沙箱 `output/fitness-r14-qua/<id>-preview.mp4`，已随回报发到飞书话题），**未渲染成片、未上传 R2、未切指针、未合 main、未开 PR**；配方 `reviewed:false`、`releaseEligible:false`。
 
@@ -63,6 +65,7 @@
 | `h-pilates-double-leg-stretch` | 普拉提双腿伸展 | 8 s（2 次 × 4.0 s，240 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-pilates-double-leg-stretch.js) · [recipe](recipes/h-pilates-double-leg-stretch.json) · [text](../v3-text/h-pilates-double-leg-stretch.json) · [ai-tags](../../ai-tags/actions/h-pilates-double-leg-stretch.json) · [sheet](previews/h-pilates-double-leg-stretch-sheet.png) |
 | `h-wild-thing` | 翻转犬式 | 9 s（右腿翻转 1 次 × 9.0 s，270 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-wild-thing.js) · [recipe](recipes/h-wild-thing.json) · [text](../v3-text/h-wild-thing.json) · [ai-tags](../../ai-tags/actions/h-wild-thing.json) · [sheet](previews/h-wild-thing-sheet.png) |
 | `h-revolved-side-angle` | 扭转侧角式（扶砖） | 8 s（静止保持，240 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-revolved-side-angle.js) · [recipe](recipes/h-revolved-side-angle.json) · [text](../v3-text/h-revolved-side-angle.json) · [ai-tags](../../ai-tags/actions/h-revolved-side-angle.json) · [sheet](previews/h-revolved-side-angle-sheet.png) |
+| `h-band-d2-raise` | 弹力带单臂斜上拉 | 7 s（右手 2 次 × 3.5 s，210 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-band-d2-raise.js) · [recipe](recipes/h-band-d2-raise.json) · [text](../v3-text/h-band-d2-raise.json) · [ai-tags](../../ai-tags/actions/h-band-d2-raise.json) · [sheet](previews/h-band-d2-raise-sheet.png) |
 
 ## 自检（`check.mjs` V5 蒙皮网格 stride 6；数值见 `previews/<id>.metrics.json`）
 
@@ -154,6 +157,10 @@
   轮次：第 1 轮左脚入垫修好（−0.5 mm），但抬踝后左髋–踝距离小于腿长，撑地左膝弯到 152.8°（翻转中）/ 164°（停留）→ 第 2 轮左踝改为始终放在腿长处（膝 ≥173.2°），即过。
   自检（第 2 轮）：求解告警 0、位置误差 0；左手钉点、双脚下犬位与停留位钉点 V5/hub 0/0 mm；**撑地左臂肘 ≥175.6°、撑地左腿膝 ≥173.2°（全程，停留 176°）**；右膝落地停留 118°（屈膝踩地）；**V5 肘夹 0.840（mp4 每 3 帧全程最低，翻转起手 f54）、hub 0.988**，肘扭转 ≤8.2°；落地：左脚 −0.5 mm（滚外侧缘时，容差内）、右脚 0、左手 1.2 mm；网格穿插 手 / 前臂–头、右脚 / 小腿–左腿 全 0；左大臂–躯干 43.8 mm（f66 翻转中，大臂根 30 % 以外 0，肩顶 / 腋下蒙皮挤压，高于 h-db-overhead-squat 33.5 mm 先例，只记录交审核）、右大腿–左大腿 13 mm（f69，30 % 以外 0，腹股沟挤压）；mp4 90 张不出框；循环首尾差 0。
 - **h-revolved-side-angle**：新 spec，闭式不跑求解器（h-revolved-triangle / h-wide-leg-fold-twist 写法）。查重：中英多关键词（扭转侧角 / 侧角式 / revolved side angle / parivrtta / 弓步转体 / 新月）grep 本分支 + hark/fitness-r14 + antigravity/fitness-r14-anti 的 catalog / specs，无同动作（相近 h-extended-side-angle（anti）、h-revolved-triangle（hark）、h-reverse-lunge-twist、h-revolved-chair；派单的 h-world-greatest-stretch 库内无 v3 动作，只有科普视频 spec vid-c-worlds-greatest-stretch）。前后分腿：右脚在前踩平（踝 x −0.16），右膝在踝正上方、髋在膝后方且略高（HY 0.10、HX 0.08 让大腿略外展），由右髋反推骨盆；左腿伸直（膝 177.6°），左脚 floor 模式用脚尖着地（pitch 45°，踝高按 h-frog-jump 第 2 轮脚尖接地模型 footT，TOE 0.224），踝 z 二分使髋–踝距离 = 直腿长度。骨盆前倾 LEAN−CH、随转 PT −20°、绕竖直轴转 YAW −20°（让躯干落到前大腿上方偏外），腰段再前屈 CH 45° 并绕躯干轴转 TW −90°（胸口朝右）；总前倾 LEAN 由二分解出，使左臂伸直（肘 176°）正好够到右脚外侧砖面上的腕点（x −0.33、z +0.12）。瑜伽砖竖放（15 × 10 × 23 cm，mat 道具 block: true）在左掌下；右臂从右肩竖直向上（肘 174° 目标）。8 s 单一静止姿势循环，头随胸口转（刚性）。探测（只读，不出全周期、不算轮次）：起草版（骨盆承担全部前倾、砖平放 10 cm）躯干–右大腿 60 mm（中段 50 % 处仍 58 mm）、左大臂插右大腿 14.6 mm、后膝 171°、右腕被限位 → 前膝抬到约 100°、砖改竖放、骨盆绕竖直轴 −20° 让躯干落到大腿外上方（左大臂离开大腿）、前倾分一部分给腰段（CH 20→45°）、胸转 −70→−90°、后脚踝高按实测、右肘 174°：大腿 30 % 以外 10.5 mm、50 % 以外 0。轮次：第 1 轮即过。自检（第 1 轮）：求解告警 0、位置误差 0；双脚与左手钉点 V5/hub 0/0 mm，双脚 0 mm 贴地；**后膝 177.6°、左肘 174.3°、右肘 174.9°（≥172°）**，前膝 100.3°（屈膝约 90° 档，膝在脚尖后 33 mm）；**V5 肘夹 0.844（mp4 每 3 帧全程最低）、hub 0.989**，肘扭转 ≤0.8°；左掌–砖 0.2 mm（扶实不穿），前臂–砖 46.5 mm；左大臂–右大腿面距 101 mm（下方手臂从膝前外侧越过前腿，未贴住，不登记 upperArm|thigh）；网格穿插 手 / 前臂–右小腿 / 右大腿 / 右脚、大臂–右大腿、右手 / 前臂–头 全 0；躯干–右大腿 41.4 mm（右大腿 30 % 以外 10.5 mm、50 % 以外 0，前大腿根贴腹部的蒙皮挤压，交审核）、左–右大腿根 29.9 mm（30 % 以外 1.8 mm）、左大臂–躯干 9.6 mm（只在肩顶，30 % 以外 0）——对照已收 h-db-overhead-squat 33.5 mm；循环：静止，spec 轨道首尾/末帧差 0；mp4 80 张配方机位不出框（边缘 0 像素）。
+- **h-band-d2-raise**：新 spec，闭式不跑求解器。站姿取 h-db-single-arm-snatch 站立（踝固定 x ±0.165、脚尖外开 10°、骨盆 y 0.952，两膝 175.4°，全程不动）；腰段绕竖直轴转 30°·(1−p)（p = 上拉进度），起始胸口转向左、让右肩往前。右臂世界坐标：大臂方向 a 按 p 在三个关键方向间 slerp（起始 = 肘外前方极点 [−1, 0, 0.6] 的两骨 IK 解，腕在左胯前方 W0 [0.06, 1.07, 0.44] 方向、肘 166°；中段 = 胸前平举 [−0.12, 0.02, 1]、肘 174°；顶端 = 右肩外上 45°（肩胛面）[−0.66, 0.66, 0.30]、肘 176°），前臂 F 同样三关键 slerp（中段 / 顶端由大臂向掌心侧弯 180−肘角），掌心 n 朝身体 → 朝下 → 朝前外（拇指朝后上）；左臂体侧自然下垂。拳头用 v5.grip 拳槽（无哑铃，同 h-supine-band-leg-press）；带子：右拳到左前脚掌内侧地面点 [0.112, 0.006, 0.105] 一股（required），再从脚底横到外侧一股（h-standing-single-arm-band-curl 画法）。一次 3.5 s（静 0.3、拉 1.2、顶 0.4、放 1.3、静 0.3），2 次 7 s。
+  探测（只读，不出图、不算轮次）：首测骨盆 y 0.9535 两腿锁直 179.9° 告警 → 0.952（膝 175.4°、告警 0）；起始腕在左胯前 [0.05, 1.02, 0.25]、胸口转 12° 时前臂–躯干 29.9 mm、大臂 50% 以外–胸口 43 mm → 转 20–32°、腕前移到 z 0.44：50% 以外 8.5 mm。
+  轮次：第 1 轮（起始肘 174°、腰转 30°）：告警 0、钉点 0、顶端肘 175.9°、V5 肘夹 0.852，带子不穿身体，但起始位大臂 30% 以外–胸口 30.6 mm、50% 以外 8.5 mm（直臂横过胸前压进胸口）→ 第 2 轮起始改两骨 IK：肘朝外前（极点 [−1, 0, 0.6]）、肘 166°（接近伸直），中段起回到 174°、顶端 176°：大臂 50% 以外 0，即过。
+  自检（第 2 轮）：求解告警 0、位置误差 0.1 mm；双脚钉点 V5/hub 0/0 mm，脚 0 mm 贴地；两膝 175.4°（站直）；**顶端右肘 175.9°（≥172°）**，中段 174°、起始 166°；左肘 175.7°；**V5 肘夹 0.852（mp4 每 3 帧全程最低）/ hub 0.990**，肘扭转 ≤5.7°；网格穿插 手 / 前臂–左大腿、手 / 前臂–躯干、手 / 前臂–头 全 0；大臂–躯干：起始位 24 mm（30% 以外 21.2 mm、50% 以外 0，大臂内收贴胸的蒙皮挤压）、顶端 38 mm 只在肩顶根部（30% 以外 0，上举 135° 腋下折痕，高于 33.5 mm 先例、低于 h-wild-thing 43.8 mm）——只记录、交审核；胶囊 forearmL|thighL 41.9 mm 为下垂左臂的胶囊包络（网格 handL:thighL 0）；带子（scan-band 24 帧）：右拳–左脚一股全程不穿身体，只有脚底横带 0.7 mm（在鞋底下，按设计）；循环：spec 26 条轨道首尾/末帧差 0；mp4 70 张配方机位不出框（边缘 0 像素）。
 
 ## 元数据（`tools/fitness-r14-qua/meta.json`；语音产物在沙箱 `/workspace/work/r14q-voice`，不进 Git）
 
@@ -185,6 +192,7 @@
 | `h-pilates-double-leg-stretch` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 30} | rep_updown | 48 / 240（1.6 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 | `h-wild-thing` | {"mode": "reps", "sets": 3, "reps": 3, "restSeconds": 30} | rep_hold / each-side-separately | 135 / 270（4.5 s） | home, gym, hotel | 10+2=12，technical-passed，auditFailed [] |
 | `h-revolved-side-angle` | {"mode": "time", "sets": 2, "seconds": 20, "restSeconds": 20} | hold / each-side-separately | 60 / 240（2.0 s） | home, gym, hotel | 10+6=16，technical-passed，auditFailed [] |
+| `h-band-d2-raise` | {"mode": "reps", "sets": 3, "reps": 10, "restSeconds": 45} | rep_updown / each-side-separately | 51 / 210（1.7 s） | home, gym, hotel, office | 10+4=14，technical-passed，auditFailed [] |
 
 语音：Edge zh-CN-XiaoxiaoNeural +6% / en-US-JennyNeural +4%，`tools/fitness-meta-r1/voice_fill.py`；人工试听 pending。doseRange 按 r1 规则（次数 [d//2, d+d//2]、秒数 [d//2, 2d]，组数与休息为默认值单点）。family `fitness-r14-qua` 已加进 `tools/ai-tags/validate.py` 的 CANDIDATE_FAMILIES；`catalog/ai-tags/library-index.md` 用 `tools/ai-tags/index.py` 重新生成（基线上已 stale，一并带上其余候选）。
 
