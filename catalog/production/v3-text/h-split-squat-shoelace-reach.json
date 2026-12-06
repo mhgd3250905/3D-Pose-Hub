@@ -1,0 +1,226 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-split-squat-shoelace-reach",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-split-squat-shoelace-reach.js",
+  "catalog/production/fitness-yao/README.md"
+ ],
+ "name": {
+  "zh": "分腿蹲俯身够鞋带",
+  "en": "Split Squat with Shoelace Reach"
+ },
+ "purpose": {
+  "zh": "前后分腿下蹲，同时上身前俯、双手够到前脚鞋带，像系鞋带一样；练前腿的臀部和大腿，找出两条腿力量哪边弱，把两边练平衡",
+  "en": "Lower into a split squat while folding forward to reach the laces of your front shoe, as if tying it. Builds the glutes and thigh of your front leg and shows which leg is weaker so you can even them out."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "前脚全脚掌踩实，后膝沉到接近地面，双手够前脚鞋带",
+    "en": "Front foot flat, back knee near the floor, hands to your laces"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "前后分腿站，一只脚在前全脚掌着地，另一只脚在后、前脚掌着地、脚跟抬起，双手自然垂下。",
+    "en": "Stand in a split stance, front foot flat and back foot on the ball with the heel up, arms hanging."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "双膝弯曲，后膝沉到接近地面，同时上身前俯，胸口从前腿大腿内侧落下，双手够到前脚鞋带，像系鞋带一样；停一会儿，前脚蹬地起身回到分腿站。一侧做完全部次数再换另一侧。",
+    "en": "Bend both knees until the back knee is near the floor while your chest folds forward along the inside of your front thigh and both hands reach your front laces, as if tying them. Pause, then press through the front foot to rise back to the split stance. Finish all reps on one side before switching."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "前脚脚跟离地，重心压到脚尖",
+   "en": "Letting the front heel lift so your weight tips onto your toes."
+  },
+  {
+   "zh": "前膝往里扣",
+   "en": "Letting the front knee cave inward."
+  },
+  {
+   "zh": "后膝砸到地面",
+   "en": "Dropping the back knee onto the floor."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "够不到鞋带时，手够到小腿或脚踝就行",
+   "en": "If you can't reach your laces, reach to your shin or ankle."
+  },
+  {
+   "zh": "站不稳时，在身边放一把椅子随时扶一下",
+   "en": "If you feel unsteady, keep a chair beside you to touch for balance."
+  },
+  {
+   "zh": "前膝不舒服时，后膝少沉一点，只蹲到不疼的位置",
+   "en": "If your front knee bothers you, sink the back knee less and stay in a range that feels fine."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "glutes",
+   "quadriceps"
+  ],
+  "synergistMuscles": [
+   "hamstrings",
+   "adductors",
+   "lower-back"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 45
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   6,
+   12
+  ],
+  "restSeconds": [
+   30,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "分腿站",
+   "en": "Split stance"
+  },
+  "peak": {
+   "zh": "手够鞋带",
+   "en": "Hands to laces"
+  },
+  "end": {
+   "zh": "前脚蹬起",
+   "en": "Press up"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.7
+   },
+   {
+    "id": "hold",
+    "seconds": 0.8
+   },
+   {
+    "id": "back",
+    "seconds": 1.8
+   },
+   {
+    "id": "rest",
+    "seconds": 0.7
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-yao": {
+   "changes": [
+    "fitness-yao（Hark，2026-12-07，来源 B站「刀刻特Yao」系鞋带蹲 BV1iZYK6YEyb「2.臀腿平衡」）新写：右脚在前（踝 x −0.16、z 0.40，全脚掌），左脚在后（x 0.10、z −0.42，前脚掌着地、脚背俯 46°）；闭式摆位、无求解：骨盆由站姿 y 0.833 降到 0.495（后膝轻触地面 ≤1 mm）、前倾 4°→50°，腰前屈 55°、向后腿那侧侧弯 15°（胸口从前腿大腿内侧落下）；双手为世界坐标手臂，从下垂移到前脚鞋带两侧（右手外侧、左手内侧，鞋带目标高 0.16 m），全程限制在伸直手臂长度内（手腕限位告警 0）",
+    "rep_updown、perSide each-side-separately（每侧 3 组 × 8 次，休 45 s）；动画一次 5 s：站 0.3、下 1.7、够鞋带停 0.8、起 1.8、站 0.4，2 次 10 s；startingSide=right；难度 2（只写 tags.difficulty）；器械无",
+    "coverFrame 72（双手到鞋带）"
+   ],
+   "flags": [
+    "最接近：h-db-split-squat 哑铃分腿蹲、h-reverse-lunge 后撤步弓步蹲（上身直立）；h-world-greatest-stretch 类为低位停留加转体；本条下蹲同时前俯够前脚",
+    "动画只演示右脚在前；左脚在前时镜像",
+    "胸口贴近前腿大腿内侧，大腿根处的蒙皮挤压按先例只记录（见 README 检测记录）"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 5.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "前脚脚跟踩实，前膝对着脚尖",
+    "en": "Front heel down, knee over your toes",
+    "from": [
+     "cue1",
+     "commonErrors[0]",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "后膝离地一点，别碰到地面",
+    "en": "Back knee hovers just off the floor",
+    "from": [
+     "cue1",
+     "commonErrors[2]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边：右脚在前做完，换左脚在前；不写 sideSwitchSeconds"
+  }
+ }
+}

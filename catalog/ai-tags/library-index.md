@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 632 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 292 个设计候选。
+本表按稳定 ID 收录 633 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 293 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（373）
+## 力量（374）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -233,6 +233,7 @@
 | [滑冰者单腿蹲](actions/h-skater-squat.json)<br>Skater Squat | [双语说明](../production/v3-text/h-skater-squat.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店、户外 | 单脚站、后腿悬空往下蹲，徒手练大腿和屁股的单腿力量与平衡。 |
 | [前臂撑起臂屈伸](actions/h-sphinx-pushup.json)<br>Sphinx Push-Up | [双语说明](../production/v3-text/h-sphinx-pushup.json) | 设计候选 | 上肢、核心 | 瑜伽垫 | 居家、健身房、酒店 | 从前臂平板开始，手掌平放在肘前不挪，掌根压地把手肘推直、前臂离垫，再慢慢放回，主要练手臂后侧，身体保持一线。 |
 | [蜘蛛侠俯卧撑](actions/h-spiderman-pushup.json)<br>Spiderman Push-Up | [双语说明](../production/v3-text/h-spiderman-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 俯卧撑往下时把一侧膝盖从身体外侧带向同侧手肘，推起伸腿，下一个换另一侧。 |
+| [分腿蹲俯身够鞋带](actions/h-split-squat-shoelace-reach.json)<br>Split Squat with Shoelace Reach | [双语说明](../production/v3-text/h-split-squat-shoelace-reach.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、酒店、户外、办公室 | 前后分腿下蹲到后膝接近地面，同时上身前俯、双手够前脚鞋带，一侧做完换边；练前腿臀部和大腿，并把两条腿的力量练平衡。 |
 | [分腿站姿单臂弹力带划船](actions/h-split-stance-single-arm-band-row.json)<br>Split-Stance Single-Arm Band Row | [双语说明](../production/v3-text/h-split-stance-single-arm-band-row.json) | r2-v44 已收录 | 上肢 | 长弹力带、门锚 | 居家 | 分腿站、面对门锚，单手把弹力带拉到肋骨旁再慢慢送回；一组做完换手换前脚。 |
 | [徒手深蹲](actions/h-squat.json)<br>Bodyweight Squat | [双语说明](../production/v3-text/h-squat.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 不限场地、零器械的下肢力量首选，适合新手和工间站起来动一动时练大腿和臀部。 |
 | [深蹲脉冲](actions/h-squat-pulse.json)<br>Squat Pulse | [双语说明](../production/v3-text/h-squat-pulse.json) | 设计候选 | 下肢 | 徒手 | 居家、办公室、健身房、酒店、户外 | 蹲到大腿约平行后不站起，在低位小幅上下起伏计次，徒手持续练大腿前侧和臀部。 |
