@@ -45,6 +45,7 @@
 | `h-frog-jump` | 原地青蛙跳 | 6 s（2 跳 × 3.0 s，180 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-frog-jump.js) · [recipe](recipes/h-frog-jump.json) · [text](../v3-text/h-frog-jump.json) · [ai-tags](../../ai-tags/actions/h-frog-jump.json) · [sheet](previews/h-frog-jump-sheet.png) |
 | `h-chair-straight-leg-bridge` | 脚跟搭椅直腿臀桥 | 8 s（2 次 × 4.0 s，240 帧） | **3 轮未过，跳过，不给第 4 轮**（mhgd 09:08 定）：R3 起落中段头入垫 −7.3 mm、臀 −2.6 mm，原因是头 / 肩高度目标与抬臀不同步（随 lift 线性插值）；后续若改管线（头 / 肩目标跟骨盆抬起同步）可重开 · [spec](../../../drill-anim/specs/h-chair-straight-leg-bridge.js) · [recipe](recipes-skipped/h-chair-straight-leg-bridge.json) · [sheet](previews/h-chair-straight-leg-bridge-sheet.png) |
 | `h-sphinx-pushup` | 前臂撑起臂屈伸 | 7 s（2 次 × 3.5 s，210 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-sphinx-pushup.js) · [recipe](recipes/h-sphinx-pushup.json) · [text](../v3-text/h-sphinx-pushup.json) · [ai-tags](../../ai-tags/actions/h-sphinx-pushup.json) · [sheet](previews/h-sphinx-pushup-sheet.png) |
+| `h-side-plank-crunch` | 前臂侧桥肘膝收 | 6 s（右侧在上 2 次 × 3.0 s，180 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-side-plank-crunch.js) · [recipe](recipes/h-side-plank-crunch.json) · [text](../v3-text/h-side-plank-crunch.json) · [ai-tags](../../ai-tags/actions/h-side-plank-crunch.json) · [sheet](previews/h-side-plank-crunch-sheet.png) |
 
 ## 自检（`check.mjs` V5 蒙皮网格 stride 6；数值见 `previews/<id>.metrics.json`）
 
@@ -106,6 +107,9 @@
 - **h-sphinx-pushup**：新 spec，跑求解器。mhgd 已查重。坐标与前臂平板同 h-forearm-plank（头 −X、面朝下、身体左 +Z，脚尖着点 x 1.197）；双手掌 floor 模式平放钉在肘前方（x −0.215、z ±0.135，手指朝前），全程不挪。求解器 px/py/h0，只用这几条：手臂 reach 角按 ext 轨道从 98°（前臂落垫）到 176°、肩高 0.314 → 0.467、肩 x 0.03 → −0.01，双腿伸直（权重 6），身体绕脚尖转（踝角 64° → 74° 绕固定脚尖着点）。前臂扭转：hub elbowTwist = 负的实测扭转（随 ext），右臂 upperArmTwist −30°。一次 3.5 s（底 0.4、撑起 1.2、顶 0.4、放回 1.2、底 0.3），2 次 7 s。
   轮次：第 1 轮底部用 mid 约束把肘钉在垫上、撑起时由 free 轨道交给手臂角度：交接那几帧右肘 V5 肘夹 0.78（f14 / f93，mp4 每 3 帧），不过 → 第 2 轮去掉 mid 与 free，底部由肘角 98° + 肩高定，右上臂滚转 −30° 并把对应的肘扭转从 elbowTwist 里扣掉：即过。
   自检（第 2 轮）：求解告警 0、位置误差 0；双手钉点 V5/hub 0/0 mm，手贴垫 1.2 / 2.1 mm；脚尖滑移 2.2 mm（hub 脚尖关节，绕着点转踝）；膝 173.3–178.1°（全程 ≥172°），**顶端双肘 176.2°（≥172°）**、底部 97.5°；**V5 肘夹 0.817（mp4 每 3 帧全程最低，f30 撑起段肘 134°）、hub 0.952**；离垫：底部前臂 6.0（左）/ 15.8 mm（右，上臂滚转后前臂略侧立），躯干 / 大腿 ≥125 mm（身体一线不塌），不入垫；网格：前臂–躯干不穿（−107 mm），胶囊 forearmR|torso 27.2 mm 是胶囊重叠；手–大腿穿插 0；循环：spec 首尾/末帧差 0；mp4 70 张配方机位不出框（边缘 0 像素）。
+- **h-side-plank-crunch**：新 spec，跑求解器（build()）。mhgd 已查重。身体与求解器原样取 t-forearm-side-plank（左前臂撑、肘在肩下、两腿伸直叠放、髋抬起；px/py/h0 让左肘落垫点、下侧踝在垫上高度），只把两踝在髋静止坐标里抬高 2.3 mm（膝约 173°、腿不被拉到极限）。上侧右臂：胸坐标腕点从「肩 + 沿身体 0.4837 m 伸直过头」（肘 174.6°）插值到头前方，肘极点从身后上方移到身前朝髋；上侧右腿：髋坐标踝点从叠放直腿插值到提膝（髋约 110°、膝约 73°），膝极点朝前上。c(t) 余弦缓动；右臂 hub elbowTwist = 负的实测扭转表（随 c，+60…−143°）。一次 3.0 s（起 0.3、收 1.0、停 0.3、伸回 1.1、起 0.3），2 次 6 s。
+  轮次：第 1 轮手到耳旁、提膝髋约 85°：告警 0、V5 0.824，但肘膝关节中心最近 0.62 m，看不出「靠近」→ 第 2 轮提膝到髋约 110°、手肘朝髋往下、手收到头前方，扭转表重测：肘膝最近 0.31 m，即过。
+  自检（第 2 轮）：求解告警 0、位置误差 0；左手（前臂）与左脚钉点 V5/hub 0/0 mm，前臂离垫 2.6 mm、手 1.9 mm、脚 2.1 mm；下侧膝全程 173.2°、起始上侧膝 173.2°、起始上侧肘 174.6°（伸直相位 ≥172°）；**V5 肘夹 0.824（mp4 每 3 帧全程最低，f15 屈肘起步）、hub 0.962**，肘扭转残差 ≤18.8°；网格穿插 前臂/上臂–大腿、手/前臂–头 全 0；肘膝关节中心 0.31 m（收）–1.13 m（伸）；循环：spec 14 条轨道首尾/末帧差 0；mp4 60 张配方机位不出框（边缘 0 像素）。
 
 ## 元数据（`tools/fitness-r14-qua/meta.json`；语音产物在沙箱 `/workspace/work/r14q-voice`，不进 Git）
 
@@ -127,6 +131,7 @@
 | `h-db-overhead-squat` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 60} | rep_updown | 65 / 240（2.15 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 | `h-frog-jump` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 45} | rep_updown | 34 / 180（1.12 s） | home, gym, outdoor | 10+4=14，technical-passed，auditFailed [] |
 | `h-sphinx-pushup` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 45} | rep_updown | 54 / 210（1.8 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
+| `h-side-plank-crunch` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 30} | rep_updown / each-side-separately | 44 / 180（1.45 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 
 语音：Edge zh-CN-XiaoxiaoNeural +6% / en-US-JennyNeural +4%，`tools/fitness-meta-r1/voice_fill.py`；人工试听 pending。doseRange 按 r1 规则（次数 [d//2, d+d//2]、秒数 [d//2, 2d]，组数与休息为默认值单点）。family `fitness-r14-qua` 已加进 `tools/ai-tags/validate.py` 的 CANDIDATE_FAMILIES；`catalog/ai-tags/library-index.md` 用 `tools/ai-tags/index.py` 重新生成（基线上已 stale，一并带上其余候选）。
 

@@ -18,7 +18,8 @@ sys.path.insert(0, str(REPO / 'tools/action-package-v3'))
 import text as T  # noqa: E402
 SCENES = {'home', 'office', 'gym', 'outdoor', 'hotel'}   # catalog/ai-tags/vocabulary.json dimensions.scenes
 # cover = representative peak frame (seconds into the loop); judged per action from the spec timeline, see README
-COVER_AT = {'h-sphinx-pushup': (1.8, 'spec stillAt：第 1 次顶端停留中点（1.6–2.0 s），双肘伸直、前臂离垫、手掌原位，最能说明「撑起」；底部前臂平板见 keyFrames 0.2'),
+COVER_AT = {'h-side-plank-crunch': (1.45, 'spec stillAt：第 1 次肘膝靠近停留中点（1.3–1.6 s），上侧膝前提、手肘往下收，最能说明「肘膝收」；起始伸展见 keyFrames 0.15'),
+            'h-sphinx-pushup': (1.8, 'spec stillAt：第 1 次顶端停留中点（1.6–2.0 s），双肘伸直、前臂离垫、手掌原位，最能说明「撑起」；底部前臂平板见 keyFrames 0.2'),
             'h-frog-jump': (1.12, 'spec stillAt：第 1 次腾空最高点附近（0.85–1.40 s），空中身体伸直、双臂过头，最能说明「向上跳起」；底部手点地见 keyFrames 0.2'),
             'h-triangle-stretch': (5.0, 'spec stillAt：保持段中点（3.0–7.0 s），前手搭小腿、上臂指天、两腿伸直'),
             'h-wall-hspu-negative': (5.3, 'spec stillAt：底部停留中点（5.0–5.6 s），肘 88°、头离垫约 6 mm，最能说明「屈臂下放」'),

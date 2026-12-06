@@ -292,6 +292,23 @@ T['h-sphinx-pushup'] = dict(
     confidence='high',
     diffReason='整个身体撑在手上反复伸肘，手臂后侧负荷大、还要保持平板一线，入门者多做不满（退阶双膝着地），定 3')
 
+T['h-side-plank-crunch'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='mat', floorRequired=True, impact='none', sweat='moderate',
+    requiredEquipment=['mat'], optionalEquipment=[], substitutes=[],
+    trainingType=['strength', 'stability-control'], movementPattern=['anti-lateral-flexion', 'isolation'],
+    contraction=['dynamic', 'isometric'], plane=['frontal', 'sagittal'], bodyRegion=['core'],
+    primaryMuscles=['obliques'], secondaryMuscles=['abs', 'hip-flexors'], stabilizers=['deltoids', 'hip-abductors', 'serratus'],
+    joints=[{'joint': 'hip', 'actions': ['flexion', 'extension']}, {'joint': 'knee', 'actions': ['flexion', 'extension']},
+            {'joint': 'shoulder', 'actions': ['flexion', 'extension', 'isometric-hold']}, {'joint': 'elbow', 'actions': ['flexion', 'extension']}],
+    intensity='moderate', prerequisites=['floor-transfer', 'plank-30s'], laterality='unilateral',
+    jointStress=js(shoulder='moderate', lumbar='low'),
+    populationNotes=[], sessionRole=['main'], goals=['strength'],
+    alternatives=[], regressions=['t-forearm-side-plank'], progressions=[],
+    aiSummary={'zh': '直腿前臂侧桥里，上侧手臂伸直过头，同一侧膝盖往前提、手肘往下收，肘膝靠近后再伸展，髋一直抬住，练腰两侧。',
+               'en': 'In a straight-leg forearm side plank, draw the top knee forward and the top elbow down toward it, then reach long again with the hips held up.'},
+    confidence='high',
+    diffReason='要先撑稳直腿前臂侧桥，再在单侧支撑下动上侧手臂和腿，入门者撑不满（退阶下腿屈膝跪），定 3（封顶）')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

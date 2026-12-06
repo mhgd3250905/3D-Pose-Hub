@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 515 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 175 个设计候选。
+本表按稳定 ID 收录 516 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 176 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（296）
+## 力量（297）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -176,6 +176,7 @@
 | [站姿侧抬腿](actions/h-side-leg-raise.json)<br>Standing Side Leg Raise | [双语说明](../production/v3-text/h-side-leg-raise.json) | r2-v44 已收录 | 下肢 | 徒手 | 居家、办公室、健身房、户外、酒店 | 站姿侧抬腿练臀部外侧，可扶椅墙，工间也能做。 |
 | [侧卧侧抬头](actions/h-side-lying-neck-lift.json)<br>Side-Lying Neck Lift | [双语说明](../production/v3-text/h-side-lying-neck-lift.json) | 设计候选 | 上肢 | 瑜伽垫、毛巾 | 居家、健身房、酒店 | 侧躺头枕毛巾卷，把头往上侧抬到与身体一条线再慢慢放回，一侧做完翻身换边，练脖子侧面。 |
 | [侧卧 V 字起](actions/h-side-lying-oblique-v-up.json)<br>Side-Lying Oblique V-Up | [双语说明](../production/v3-text/h-side-lying-oblique-v-up.json) | 设计候选 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 侧躺把上身和并拢的双腿同时抬起成 V 字再放下，一侧做完翻身换边，练腰两侧。 |
+| [前臂侧桥肘膝收](actions/h-side-plank-crunch.json)<br>Forearm Side Plank Crunch | [双语说明](../production/v3-text/h-side-plank-crunch.json) | 设计候选 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 直腿前臂侧桥里，上侧手臂伸直过头，同一侧膝盖往前提、手肘往下收，肘膝靠近后再伸展，髋一直抬住，练腰两侧。 |
 | [侧桥穿手转体（直臂）](actions/h-side-plank-reach-through-straight.json)<br>Straight-Arm Side Plank Reach-Through | [双语说明](../production/v3-text/h-side-plank-reach-through-straight.json) | 设计候选 | 核心、上肢 | 瑜伽垫 | 居家、健身房、酒店 | 直臂侧桥，上面的手从指天转到穿过胸口下方再打开，屁股一直抬着，一侧做完换边，练腰两侧和肩膀。 |
 | [单腿俯卧撑](actions/h-single-leg-pushup.json)<br>Single-Leg Push-Up | [双语说明](../production/v3-text/h-single-leg-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 单腿俯卧撑：一只脚离地一拳高、胯朝地，每做一个换一只脚；难度高，做不满可跪地。 |
 | [单腿毛巾滑行腿弯举](actions/h-single-leg-towel-slider-curl.json)<br>Single-Leg Towel Slider Curl | [双语说明](../production/v3-text/h-single-leg-towel-slider-curl.json) | r2-v44 已收录 | 下肢 | 毛巾 | 居家、健身房、酒店 | 仰卧抬起屁股成臀桥，单脚跟踩毛巾滑出再拉回，另一条腿悬空；一侧做完换腿。 |

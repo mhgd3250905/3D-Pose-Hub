@@ -539,6 +539,39 @@ T['h-sphinx-pushup'] = dict(
            '与 h-sphinx（狮身人面式：俯卧、骨盆贴垫，前臂撑起胸口静态保持）区分：本条是脚尖撑地的平板，反复伸肘屈肘',
            '底部前臂离垫 6.0 / 15.8 mm，右前臂滚转后略侧立，审核接受（mhgd 2026-12-06 09:37）'])
 
+T['h-side-plank-crunch'] = dict(
+    name=zhen('前臂侧桥肘膝收', 'Forearm Side Plank Crunch'),
+    purpose=zhen('在侧桥里把同一侧的手肘和膝盖往一起收，练腰两侧，也练撑地那侧肩膀的支撑', 'Bring the top elbow and knee toward each other while holding a side plank. It works the sides of your waist and the shoulder you are leaning on.'),
+    cues=[c(1, '上面的手肘和膝盖往中间靠近', 'Bring your top elbow and knee toward each other', True),
+          c(2, '前臂侧桥：手肘在肩膀正下方，两腿伸直叠在一起，屁股抬起，从头到脚一条线；上面的手臂伸直举过头。', 'Forearm side plank: elbow right under your shoulder, legs straight and stacked, hips lifted so your body is one line from head to feet. Reach your top arm straight past your head.'),
+          c(3, '同一侧的膝盖弯起来往前提，手肘同时往下收，两者靠近后再伸展回原位；屁股一直抬着。一侧做完再换另一侧。', 'Bend the knee on the same side and draw it forward as the elbow comes down to meet it, then reach both back out. Keep your hips up the whole time. Finish one side before switching.')],
+    errors=[zhen('收的时候屁股往下掉', 'Letting your hips drop as you crunch.'),
+            zhen('只动手和腿，腰两侧没用上劲', 'Moving only your arm and leg without squeezing the side of your waist.')],
+    cautions=[zhen('太难就先把下面那条腿屈膝跪在垫上做', 'If it\'s too hard, bend your bottom knee and rest it on the mat.'),
+              zhen('撑地的肩膀疼就停下', 'Stop if the shoulder you are leaning on hurts.')],
+    tags={'category': 'strength', 'activeMuscles': ['obliques'], 'synergistMuscles': ['abs', 'hip-flexors', 'deltoids'], 'equipment': ['mat'], 'position': 'side-lying', 'difficulty': 3},
+    unilateral=True, startingSide='right',
+    dose={'mode': 'reps', 'sets': 3, 'reps': 8, 'restSeconds': 30},
+    phases={'start': zhen('伸展开', 'Reach long'), 'peak': zhen('肘膝靠近', 'Elbow to knee'), 'end': zhen('伸回原位', 'Reach back out')},
+    training={'kind': 'rep_updown', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 1.0}, {'id': 'hold', 'seconds': 0.3}, {'id': 'back', 'seconds': 1.1}, {'id': 'rest', 'seconds': 0.6}],
+              'perSide': 'each-side-separately', 'source': 'real-tempo r3', 'sideSwitchSeconds': 10},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 3.0, 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 2, 'role': 'form', 'zh': '屁股一直抬着', 'en': 'Keep your hips up', 'from': ['cue3', 'commonErrors[0]']},
+                         {'afterRep': 5, 'role': 'halfway', 'zh': '腰侧用力收', 'en': 'Squeeze your side', 'from': ['cue1', 'commonErrors[1]']},
+                         {'afterRep': 7, 'key': 'p.last_rep'}],
+           'before': ['p.right_first'],
+           'afterSet': {'moreSets': ['p.rest', 'sec.30'], 'allDone': ['p.nice'], 'sideDone': ['p.switch_left']},
+           'sides': {'order': ['right', 'left'], 'perSide': 'each-side-separately', 'note': '一侧全部组做完再换边；换边准备 10 秒（training.sideSwitchSeconds，App 未接入）'}},
+    changes=['fitness-r14 第八批（qua，2026-12-06）新动作，mhgd 08:15 派单（已查重）：直腿前臂侧桥，上侧手臂伸直过头；上侧腿屈膝前提，同时上侧手臂屈肘向下，肘膝靠近（文案写「靠近」不写「碰到」），再伸展回原位',
+             '单侧先做完一侧再换（each-side-separately），每侧 3 组 × 8 次，休 30 秒；一下 3.0 s（收 1.0 / 停 0.3 / 伸回 1.1 / 0.6），在 3–4 s 常规内；难度 3（封顶），cautions 退阶「下面那条腿屈膝跪垫」；侧卧换边要翻身，sideSwitchSeconds 10',
+             '演示右侧在上（左前臂撑，startingSide right），2 次 × 3.0 s；身体与求解器原样取 t-forearm-side-plank，只动上侧手臂与上侧腿；口播用「同一侧」'],
+    flags=['与 h-side-plank-leg-lift（侧桥抬腿：上侧腿伸直往上抬）区分：本条上侧腿屈膝往前提，配合手肘往下收',
+           '与 hip-abductors-A（侧卧抬腿：躺在地上抬上侧腿）区分：本条是前臂侧桥撑起身体，肘膝往中间收',
+           '与 h-side-plank-hip-dip（侧桥落髋：髋上下起落）区分：本条髋始终抬住不动，动的是上侧手臂和腿',
+           '与 h-standing-side-crunch（站姿侧卷腹：站着同侧肘膝侧收）区分：本条在前臂侧桥里做，下侧前臂与脚撑地'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:
