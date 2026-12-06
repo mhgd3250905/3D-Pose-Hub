@@ -1167,6 +1167,40 @@ T['h-kang-squat'] = dict(
            '深蹲底膝 72°（大腿约水平）、脚尖外开 18°、双脚与胯同宽略宽（踝距 26 cm）：踝距 21 cm、外开 8°、膝 62° 时肚子压大腿（大腿 50% 以外 60 mm 封顶），放宽后 50% 以外 ≤16 mm；大腿根（30% 以外）胯部屈曲的蒙皮挤压封顶 60 mm 只记录，与已收 h-lunge-to-half-split-flow 同档',
            'allowContact 按派单只登真实接触：footL|floor、footR|floor'])
 
+T['h-bear-to-squat'] = dict(
+    name=zhen('熊式↔深蹲往返', 'Bear to Squat'),
+    purpose=zhen('从熊式往后坐到深蹲底，再前倾按手回到熊式，一下里练大腿、屁股和腹部，也练脚踝和胯的活动', 'Sit back from a bear hold into the bottom of a squat, then lean forward and plant your hands to return to the bear. One rep works your thighs, butt and abs, and moves your ankles and hips through a big range.'),
+    cues=[c(1, '往后坐到深蹲，再前倾按回熊式', 'Sit back into a squat, then lean forward into the bear', True),
+          c(2, '四点跪撑，手在肩膀正下方，膝盖在胯正下方，勾起脚尖；膝盖离地约 3 厘米，手臂伸直。', 'Get on all fours with your hands under your shoulders and knees under your hips, toes tucked. Lift your knees about 3 cm off the mat with your arms straight.'),
+          c(3, '屁股往后往下坐，脚跟慢慢落下踩实，双手离开垫子、上身抬起，蹲到底、双臂向前伸，停 1 秒；再前倾，双手按回原来的位置，回到熊式。', 'Sit your hips back and down as your heels lower to the mat. Let your hands leave the mat and lift your chest, landing at the bottom of a squat with both arms reaching forward. Hold for 1 second. Lean forward, put your hands back where they were, and return to the bear.')],
+    errors=[zhen('往后坐时膝盖先落到垫子上，熊式没撑住', 'Letting your knees drop to the mat as you sit back, so the bear hold is lost.'),
+            zhen('回熊式时手按得比原来远或近，或者脚往前挪了', 'Planting your hands nearer or farther than before, or shuffling your feet, on the way back to the bear.')],
+    cautions=[zhen('脚跟落不下去就蹲浅一点，背保持平直，不要硬压', 'If your heels will not come down, squat less deep and keep your back flat. Do not force it.'),
+              zhen('手腕或膝盖不舒服就停下，先单独练熊式悬膝前后摇', 'If your wrists or knees complain, stop and practice the bear hold rock back on its own first.')],
+    tags={'category': 'strength', 'activeMuscles': ['quadriceps', 'glutes', 'abs'], 'synergistMuscles': ['deltoids', 'hip-flexors', 'calves'], 'equipment': ['mat'], 'position': 'quadruped', 'difficulty': 2},
+    unilateral=False,
+    dose={'mode': 'reps', 'sets': 3, 'reps': 6, 'restSeconds': 45},
+    phases={'start': zhen('熊式膝离地', 'Bear hold, knees up'), 'peak': zhen('蹲到底，双臂向前', 'Squat bottom, arms forward'), 'end': zhen('按手回熊式', 'Hands down, back to bear')},
+    training={'kind': 'rep_hold', 'leadSeconds': 1, 'phases': [{'id': 'go', 'seconds': 2.1}, {'id': 'hold', 'seconds': 1.0}, {'id': 'back', 'seconds': 2.1}, {'id': 'rest', 'seconds': 0.8}],
+              'source': 'real-tempo r3'},
+    voice={'format': 'pose-hub-voice-guide@1', 'status': 'script-only', 'mode': 'reps',
+           'speechRate': {'zhCharsPerSecond': 4, 'enWordsPerSecond': 2.5}, 'sharedVocabulary': 'catalog/voice-v2/script.json#common',
+           'repSeconds': 6.0, 'phaseCues': 'none', 'count': {'key': 'n.{rep}', 'at': 'rep-end'},
+           'reminders': [{'afterRep': 2, 'role': 'form', 'zh': '往后坐时膝盖别碰垫子', 'en': 'Knees stay off the mat as you sit back', 'from': ['cue2', 'commonErrors[0]']},
+                         {'afterRep': 4, 'role': 'halfway', 'zh': '手按回原来的位置', 'en': 'Plant your hands on the same spots', 'from': ['cue3', 'commonErrors[1]']},
+                         {'afterRep': 5, 'key': 'p.last_rep'}],
+           'afterSet': {'moreSets': ['p.rest', 'sec.45'], 'allDone': ['p.nice']}},
+    changes=['fitness-r14 第十七批（qua 第二路 qua/fitness-r14-l2，2026-12-06）新动作，mhgd 18:56 派单（开工前中英多关键词查重三个分支含基线无冲突）：熊式（手在肩下、膝在胯下、勾脚尖、膝离地约 3 cm、手臂伸直）→ 屁股往后下坐（手仍按垫、手臂伸直，脚跟开始落）→ 双手离垫、上身抬起、脚跟落成全脚掌，到深蹲底双臂前伸，停 1 s → 前倾双手按回原位 → 回熊式',
+             '双侧同时，3 组 × 6 次，休 45 秒；doseRange 次数 [3, 9]；难度 2（只写 tags.difficulty）；器械 mat',
+             '节奏：复合一下 6.0 s（往后坐 + 落蹲 2.1 / 深蹲底停 1.0 / 前倾按手 + 回熊式 2.1 / 熊式 0.8）：一下里有后坐、起身落蹲、停 1 s、前倾按手、回熊式五段，含停 1 s，超过 3–4 s 常规，按复合写，6.0 s ≤ 8 s',
+             '演示 2 次 × 6.0 s；熊式与后坐按手阶段手臂伸直（肘 ≥175°）；脚尖全程钉住，脚从脚尖踩到全脚掌是绕脚尖滚动'],
+    flags=['与 h-bear-rock-back（熊式悬膝前后摇：手脚始终不离垫，只是肩在手上方前后移；本分支库内）区分：本条往后一直坐到深蹲底，双手离垫、脚跟落地，再按手回熊式',
+           '与 h-kneel-to-squat（跪立到深蹲往返：上身直立跪立，两脚逐只踩起到深蹲，手不撑地；本分支库内）区分：本条从熊式（四点撑、膝悬空）往后坐，双脚不动、不跪地',
+           '与 h-squat-to-stand（抓脚尖深蹲到体前屈：深蹲底双手勾脚尖、伸直腿折叠；本分支库内）区分：本条深蹲底双臂前伸，另一头是熊式而不是体前屈',
+           '与 h-kang-squat（康式深蹲：站姿俯身铰链↔深蹲底；本分支库内）区分：本条起止是四点撑的熊式，不站起来',
+           '深蹲底与后坐位肚子落在大腿上（躯干–大腿根封顶 60 mm，大腿 50% 以外 ≤10 mm）：屈胯很深时腹股沟的关节蒙皮挤压，按先例只记录',
+           'allowContact 按派单只登真实接触：handL|mat、handR|mat（熊式与后坐按垫 ↔ 起身离垫）、footL|mat、footR|mat（脚尖 ↔ 全脚掌）'])
+
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
 for i in sys.argv[1:]:

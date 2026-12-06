@@ -32,7 +32,7 @@
 
 第十六批（mhgd 18:05 派单，同分支）：鸽子式后腿主动抬起（第一路；3 轮不过即跳，严格每出一次全周期预览算一轮；开工前中英多关键词（鸽子式 / 鸽式 / pigeon / 后腿抬 / back leg lift / back knee lift）grep 本分支与 hark/fitness-r14、antigravity/fitness-r14-anti 的 v3-text / release-text / specs / ai-tags（含基线），无同动作；相近 s-pigeon、h-double-pigeon、h-9090-liftoff、t-9090-back-knee-lift（4 个 id 三分支都在库内），区分写进 review.flags）。本条 allowContact 只登真实接触（shin|mat、thigh|mat（前腿小腿与大腿外侧）、foot|mat（后脚背）、knee|mat（后膝：下放贴垫、抬起离垫）、handL|block、handR|block）；预览出 contact.jpg（mp4 每 6 张取 1 拼 6×2，`previews/<id>-contact.jpg`）与 mp4。 康式深蹲（第二路，mhgd 18:05 派单；第二路在 qua/fitness-r14-l2 做后 rebase 合入本分支；3 轮不过即跳，严格每出一次全周期预览算一轮；开工前中英多关键词（康式深蹲 / kang squat / 早安深蹲 / good morning squat / 铰链深蹲 / hinge squat / 熊爬深蹲 / bear to squat）grep 本分支与 hark/fitness-r14、antigravity/fitness-r14-anti 的 catalog / specs（含基线），无同动作：相近 h-good-morning、h-squat、h-db-rdl、h-squat-to-stand，区分写进 review.flags）。派单要求先查重判断：若只是两段拼接、没有新轨迹就跳过改做 h-bear-to-squat；判断「铰链底位保持躯干角度下沉到深蹲底」是独立轨迹，做 A，B（h-bear-to-squat）未做。本条 allowContact（footL|floor、footR|floor）；预览出 contact.jpg（mp4 每 4 张取 1 拼 5×5，`previews/<id>-contact.jpg`）与 mp4。
 
-第十七批（mhgd 18:56 派单，同分支）：修 h-supine-band-leg-press 握拳（第一路；已有动作修复，不是新做；3 轮不过即停；只改手部：v5.grip / grip2 拳槽参数收紧 + 带子从拳槽小指端出拳，文案 / 语音 / 剂量不变；预览出 contact.jpg 与 mp4，另出近镜侧拳特写随回报发）。
+第十七批（mhgd 18:56 派单，同分支）：修 h-supine-band-leg-press 握拳（第一路；已有动作修复，不是新做；3 轮不过即停；只改手部：v5.grip / grip2 拳槽参数收紧 + 带子从拳槽小指端出拳，文案 / 语音 / 剂量不变；预览出 contact.jpg 与 mp4，另出近镜侧拳特写随回报发）。 熊式↔深蹲往返（第二路，mhgd 18:56 派单；第二路在 qua/fitness-r14-l2 做后 rebase 合入本分支；3 轮不过即跳，严格每出一次全周期预览算一轮；开工前中英多关键词（熊式 / 熊爬 / bear / 深蹲 / squat / 跪 / kneel）grep 本分支与 hark/fitness-r14、antigravity/fitness-r14-anti 的 catalog / specs（含基线），无同动作：相近 h-bear-rock-back、h-kneel-to-squat、h-squat-to-stand、h-kang-squat，区分写进 review.flags）。本条 allowContact 只登真实接触（handL|mat、handR|mat（熊式与后坐按垫 ↔ 起身离垫）、footL|mat、footR|mat（脚尖 ↔ 全脚掌））；预览出 contact.jpg（mp4 每 5 张取 1 拼 6×4，`previews/<id>-contact.jpg`）与 mp4。
 
 只出沙箱预览（V5 低清拼图 + 低清 mp4；mp4 按 `.gitignore` 不进 Git，在沙箱 `output/fitness-r14-qua/<id>-preview.mp4`，已随回报发到飞书话题），**未渲染成片、未上传 R2、未切指针、未合 main、未开 PR**；配方 `reviewed:false`、`releaseEligible:false`。
 
@@ -82,6 +82,7 @@
 | `h-db-floor-fly-to-press` | 哑铃地板飞鸟接推 | 10 s（2 次 × 5.0 s，300 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-floor-fly-to-press.js) · [recipe](recipes/h-db-floor-fly-to-press.json) · [text](../v3-text/h-db-floor-fly-to-press.json) · [ai-tags](../../ai-tags/actions/h-db-floor-fly-to-press.json) · [sheet](previews/h-db-floor-fly-to-press-sheet.png) |
 | `h-pigeon-back-leg-lift` | 鸽子式后腿主动抬起 | 9 s（右腿在前 2 次 × 4.5 s，270 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-pigeon-back-leg-lift.js) · [recipe](recipes/h-pigeon-back-leg-lift.json) · [text](../v3-text/h-pigeon-back-leg-lift.json) · [ai-tags](../../ai-tags/actions/h-pigeon-back-leg-lift.json) · [sheet](previews/h-pigeon-back-leg-lift-sheet.png) |
 | `h-kang-squat` | 康式深蹲 | 10 s（2 次 × 5.0 s，300 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-kang-squat.js) · [recipe](recipes/h-kang-squat.json) · [text](../v3-text/h-kang-squat.json) · [ai-tags](../../ai-tags/actions/h-kang-squat.json) · [sheet](previews/h-kang-squat-sheet.png) |
+| `h-bear-to-squat` | 熊式↔深蹲往返 | 12 s（2 次 × 6.0 s，360 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-bear-to-squat.js) · [recipe](recipes/h-bear-to-squat.json) · [text](../v3-text/h-bear-to-squat.json) · [ai-tags](../../ai-tags/actions/h-bear-to-squat.json) · [sheet](previews/h-bear-to-squat-sheet.png) |
 
 ## 自检（`check.mjs` V5 蒙皮网格 stride 6；数值见 `previews/<id>.metrics.json`）
 
@@ -200,6 +201,10 @@
   探测（只读，不算轮次）：踝 x ±0.105、外开 8°、深蹲底膝 62°、前 45% 保持躯干角度时，下沉中段大腿 50% 以外–躯干 41.5–42.6 mm、深蹲底 60 mm 封顶（肚子压大腿）→ 踝放宽到 ±0.13、外开 18°、底部膝 72°（大腿约水平）、保持段 35%：50% 以外下沉中段 0、深蹲底 ≤15.7 mm。
   轮次：第 1 轮即过。
   自检（第 1 轮）：求解告警 0、位置误差 0；双脚钉点 V5/hub 0/0 mm（100 帧），脚 0 mm 贴地；**站直相位两膝 173.9°（≥172°）**、铰链位膝 156°、深蹲底膝 72°；双肘全程 175.7–177.5°；**V5 肘夹 0.843（mp4 每 3 帧最低，f75 深蹲底）/ hub 0.991**，肘扭转 ≤5.6°；膝对脚尖偏差 36.0–37.2 mm；网格穿插 手 / 前臂–大腿 全 0；大腿–躯干：50% 以外 ≤15.7 / 14.5 mm（深蹲底 f75–78，右 / 左），30% 以外及大腿根 60 mm 封顶为屈胯时腹股沟的关节蒙皮挤压（只记录，与已收 h-lunge-to-half-split-flow 30% 以外 60 mm 同档）；胶囊最近 shinR|thighL 余 108 mm（无重叠）；循环：spec 29 条轨道首尾 / 末帧差 0；低清 mp4 100 张配方机位全部不出框（边缘 0 像素）。
+- **h-bear-to-squat**：新 spec，闭式不跑求解器（先读 h-bear-rock-back、h-kneel-to-squat 的 spec 借姿态：熊式悬膝、勾脚尖刚体脚的脚尖几何）。查重：中英多关键词（熊式 / 熊爬 / bear / 深蹲 / squat / 跪 / kneel / 熊式深蹲 / bear to squat / bear squat）grep 本分支 + hark/fitness-r14 + antigravity/fitness-r14-anti 的 catalog / specs（含基线），无同动作；相近 h-bear-rock-back、h-kneel-to-squat、h-squat-to-stand（三分支都在）、h-kang-squat（本分支）。主相位 q：0 熊式、1 后坐（手仍按垫）、2 深蹲底，回程同一路径倒放。双脚 floor 模式、脚尖点固定（踝 x ±0.115、脚尖外开 14°），脚背俯角 62°（勾脚尖）→ 40°（后坐）→ 0°（全脚掌），踝 xz = 脚尖 − 脚尖前伸量(俯角)，脚绕脚尖滚动不滑。熊式：膝关节中心离垫 0.064 m（皮肤离垫约 3 cm）、膝 x 在胯与踝中间、胯在膝正上方，躯干前倾二分到肩高 = 腕高 + 肘 176° 臂长（85.0°），双腕落在熊式肩正下方（x ±0.19、平掌、世界坐标自由手、腕高 0.030）。q 0→1 双手不动：胯 z 往后 0.26 m，胯高逐点二分让 IK 膝仍离垫 0.064（悬膝后坐），躯干前倾查表二分让肩–腕 = 臂长（手臂全程伸直）；q 1→2：膝角从后坐 42.4° 单调到深蹲底 48°、胯 z 再往后 0.42 m，胯高按腿长在踝上方反解，前倾 → 42°、腰段 −8°（胸口抬起），伸直的手臂方向从按垫方向 slerp 到水平前伸（前 85% 完成），掌心朝下、手指由朝前转到顺着手臂；膝 IK 极点从熊式「膝下前方」缓到深蹲「沿脚尖远前方」。一次 6.0 s（熊式 0.5、后坐 1.0、起身落蹲 1.1、深蹲停 1.0、前倾按手 1.1、回熊式 1.0、静 0.3）× 2；高亮脉冲 drive = q / 2。
+  探测（只读，不算轮次）：腕高 0.036 时手离垫 6.2 mm → 0.030；起初按 pelvisTwoLegs 解熊式胯高落到上方解（膝离垫 37 cm）→ 改为膝悬空几何直接给胯；后坐段胯按插值时膝落到 0.028（压垫）→ 改为逐点二分保持膝离垫；起身段膝角最低 33°（比深蹲底还深）→ 改为膝角单调 42.4° → 48°、胯高按腿长反解。
+  轮次：第 1 轮即过。
+  自检（第 1 轮）：求解告警 0、位置误差 0；双手按垫窗口、双脚勾脚尖窗口与全脚掌窗口钉点 V5/hub 0/0 mm（mp4 每 3 帧 120 帧：手 58 帧、脚尖 18 帧、全脚掌 22 帧）；**熊式与后坐按垫阶段双肘 175.8–176.7°（≥172°）**，起身前伸段同样伸直；熊式膝 66°、后坐膝 42.5°、深蹲底膝 48°；**V5 肘夹 0.844（mp4 每 3 帧最低，f24 后坐起步）/ hub 0.996**，肘扭转 ≤7.0°；熊式膝离垫：小腿 30.2 / 30.3 mm、大腿 35.0 / 35.9 mm（约 3 cm）；手–垫 0.2 / 1.0 mm（按垫不穿）；脚 −0.1–0 mm；**脚尖滚动：脚尖着垫点从勾脚尖到踝高 126 mm（俯角约 20°）漂移 ≤1.7 mm**，之后前脚掌与脚跟落平（f78 起全脚掌）；网格穿插 手 / 前臂–大腿 / 小腿 全 0；躯干–大腿：深蹲底与后坐位大腿根 / 30% 以外 60 mm 封顶、大腿 50% 以外 0（深蹲底）/ ≤13.8 mm（起身段 f57），为深屈胯时腹股沟与肚子贴大腿的关节蒙皮挤压，按先例只记录（50% 以外低于 h-kang-squat 15.7 mm）；胶囊最近 shinL|thighR 余 51 mm（无重叠）；循环：spec 42 条轨道首尾 / 末帧差 0；mp4 120 张配方机位不出框（边缘 0 像素）。
 
 ## 元数据（`tools/fitness-r14-qua/meta.json`；语音产物在沙箱 `/workspace/work/r14q-voice`，不进 Git）
 
@@ -240,6 +245,7 @@
 | `h-db-floor-fly-to-press` | {"mode": "reps", "sets": 3, "reps": 10, "restSeconds": 60} | rep_updown | 60 / 300（2.0 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 | `h-pigeon-back-leg-lift` | {"mode": "reps", "sets": 2, "reps": 8, "restSeconds": 30} | rep_hold / each-side-separately | 69 / 270（2.3 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 | `h-kang-squat` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 60} | rep_updown | 78 / 300（2.6 s） | home, gym, hotel, outdoor | 10+4=14，technical-passed，auditFailed [] |
+| `h-bear-to-squat` | {"mode": "reps", "sets": 3, "reps": 6, "restSeconds": 45} | rep_hold | 93 / 360（3.1 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 
 语音：Edge zh-CN-XiaoxiaoNeural +6% / en-US-JennyNeural +4%，`tools/fitness-meta-r1/voice_fill.py`；人工试听 pending。doseRange 按 r1 规则（次数 [d//2, d+d//2]、秒数 [d//2, 2d]，组数与休息为默认值单点）。family `fitness-r14-qua` 已加进 `tools/ai-tags/validate.py` 的 CANDIDATE_FAMILIES；`catalog/ai-tags/library-index.md` 用 `tools/ai-tags/index.py` 重新生成（基线上已 stale，一并带上其余候选）。
 

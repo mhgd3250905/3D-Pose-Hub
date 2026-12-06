@@ -3895,6 +3895,181 @@
       "related": "h-good-morning",
       "status": "sandbox-passing",
       "brief": "健身动作库 r14 第十六批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 18:05 派单）：鸽子式后腿主动抬起（第一路）、康式深蹲（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "support",
+        "right": "support"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "torso:thighR,torso:thighL,thighR@0.3:torso,thighR@0.5:torso,thighL@0.5:torso,handL:thighL,handR:thighR,forearmL:thighL,forearmR:thighR,handL:shinL,handR:shinR,forearmL:shinL,forearmR:shinR",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs"
+      ],
+      "id": "h-bear-to-squat",
+      "nameZh": "熊式↔深蹲往返",
+      "nameEn": "Bear to Squat",
+      "item": "熊式↔深蹲往返（瑜伽垫，徒手双侧复合；r14 第十七批）",
+      "plans": "四点跪撑，手在肩下、膝在胯下，勾脚尖，膝离地约 3 cm 成熊式，手臂伸直；(1) 屁股往后下坐，双手仍按在垫上、手臂伸直，肩移到手后方，脚跟开始往下落 (2) 双手离垫、上身抬起，脚跟落地踩成全脚掌，落到深蹲底部，双臂前伸，停 1 s (3) 上身前倾，双手按回原位 (4) 往前回到熊式；脚尖全程不动（脚从脚尖踩到全脚掌是绕脚尖滚动）；一次 6.0 s（熊式 0.5、后坐 1.0、起身落蹲 1.1、深蹲停 1.0、前倾按手 1.1、回熊式 1.0、静 0.3），2 次 12 s，首尾帧相同；区别于 h-bear-rock-back（熊式悬膝前后摇，手脚不离垫）、h-kneel-to-squat（跪立逐脚踩起到深蹲）、h-squat-to-stand（抓脚尖深蹲到体前屈）、h-kang-squat（站姿铰链↔深蹲）；闭式：主相位 q（0 熊式、1 后坐手仍按垫、2 深蹲底），脚尖固定、脚背俯角 62°→0；按手阶段躯干前倾逐帧二分让肩–腕 = 肘 176° 臂长",
+      "spec": "drill-anim/specs/h-bear-to-squat.js",
+      "camera": {
+        "dir": [
+          -0.9,
+          0.25,
+          0.45
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee",
+          "leftWrist",
+          "rightWrist"
+        ],
+        "pad": 0.12,
+        "k": 1.0,
+        "at": 3.1
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                1.5
+              ],
+              [
+                4.7,
+                7.5
+              ],
+              [
+                10.7,
+                12
+              ]
+            ],
+            "label": "hand-L-mat"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                1.5
+              ],
+              [
+                4.7,
+                7.5
+              ],
+              [
+                10.7,
+                12
+              ]
+            ],
+            "label": "hand-R-mat"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                0.5
+              ],
+              [
+                5.7,
+                6.5
+              ],
+              [
+                11.7,
+                12
+              ]
+            ],
+            "label": "foot-L-toes"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                0.5
+              ],
+              [
+                5.7,
+                6.5
+              ],
+              [
+                11.7,
+                12
+              ]
+            ],
+            "label": "foot-R-toes"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                2.6,
+                3.6
+              ],
+              [
+                8.6,
+                9.6
+              ]
+            ],
+            "label": "foot-L-flat"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                2.6,
+                3.6
+              ],
+              [
+                8.6,
+                9.6
+              ]
+            ],
+            "label": "foot-R-flat"
+          }
+        ],
+        "allowContact": [
+          "handL|mat",
+          "handR|mat",
+          "footL|mat",
+          "footR|mat"
+        ]
+      },
+      "sheetFrames": [
+        8,
+        45,
+        63,
+        93
+      ],
+      "sheetLabels": [
+        "bear: hands under shoulders, knees hovering, toes tucked",
+        "rocked back: hands still down, arms straight, heels dropping",
+        "hands off: chest rising, heels rolling down",
+        "squat bottom: whole feet down, arms forward (1 s hold)"
+      ],
+      "sheetViews": "cam:-0.9,0.25,0.45;side:-1,0.12,0.02;front:0.02,0.15,1;top:0.2,1,0.4;feet:-1,0.05,-0.3",
+      "related": "h-bear-rock-back",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十七批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 18:56 派单）：仰卧弹力带蹬腿修正（第一路）、熊式↔深蹲往返（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
     }
   ]
 }

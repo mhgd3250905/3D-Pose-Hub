@@ -608,6 +608,23 @@ T['h-kang-squat'] = dict(
     confidence='medium',
     diffReason='徒手双侧，早安式和徒手深蹲都是 1 级；连起来要在铰链位控制背平再下沉，比单做多一段控制，定 2')
 
+T['h-bear-to-squat'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='mat', floorRequired=True, impact='none', sweat='moderate',
+    requiredEquipment=['mat'], optionalEquipment=[], substitutes=[{'for': 'mat', 'use': ['towel'], 'loadNote': 'similar'}],
+    trainingType=['strength', 'mobility'], movementPattern=['squat', 'anti-extension'],
+    contraction=['dynamic', 'isometric'], plane=['sagittal'], bodyRegion=['lower', 'core', 'upper'],
+    primaryMuscles=['quadriceps', 'glute-max', 'abs'], secondaryMuscles=['deltoids', 'hip-flexors', 'calves'], stabilizers=['serratus', 'triceps', 'erectors'],
+    joints=[{'joint': 'hip', 'actions': ['flexion', 'extension']}, {'joint': 'knee', 'actions': ['flexion', 'extension']},
+            {'joint': 'ankle', 'actions': ['dorsiflexion']}, {'joint': 'shoulder', 'actions': ['flexion']}, {'joint': 'wrist', 'actions': ['extension']}],
+    intensity='moderate', prerequisites=['wrist-loading', 'floor-transfer', 'deep-squat-range'], laterality='bilateral',
+    jointStress=js(knee='low', lumbar='low', hip='low', ankle='low', shoulder='low', wrist='moderate'),
+    populationNotes=[], sessionRole=['main', 'warmup'], goals=['strength', 'mobility'],
+    alternatives=['h-kneel-to-squat', 'h-bear-rock-back'], regressions=['h-bear-rock-back', 'h-squat'], progressions=[],
+    aiSummary={'zh': '从膝盖悬空的熊式往后坐到深蹲底、双臂前伸停一下，再前倾按手回熊式，练大腿、屁股和腹部。',
+               'en': 'From a bear hold with the knees hovering, sit back into the bottom of a squat with the arms forward, pause, then lean forward and plant the hands back into the bear, for thighs, glutes and abs.'},
+    confidence='medium',
+    diffReason='徒手双侧；熊式悬膝前后摇与徒手深蹲各 1–2 级，连起来要在手离垫、脚跟落地时控制重心，定 2')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

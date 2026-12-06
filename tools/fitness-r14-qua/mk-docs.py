@@ -93,7 +93,7 @@ pinnedSources、共享模型与默认值、`drill-anim/page/`、candidates / 发
 """ % (N['summary'], N.get('summary2', ''), N.get('summary3', ''), N.get('summary4', ''), N.get('summary5', ''), N.get('summary6', ''), N.get('summary7', ''), N.get('summary8', ''), N.get('summary9', ''), N.get('summary10', ''), N.get('summary11', ''), N.get('summary12', ''), N.get('summary13', ''), N.get('summary14', ''), N.get('summary15', ''), N.get('summary16', ''), N.get('summary17', ''), '\n'.join(rows), '\n'.join('- **%s**：%s' % (k, v) for k, v in N['how'].items()), '\n'.join(meta_rows))
 open(os.path.join(ROOT, 'catalog/production/fitness-r14-qua/README.md'), 'w', encoding='utf-8', newline='\n').write(readme)
 fam = {'format': 'pose-hub-motion-family@1', 'id': 'fitness-r14-qua',
-  'name': {'zh': '健身动作库 r14 第一至十六批（qua 线，qua/fitness-r14）', 'en': 'Fitness Library r14 Batches 1-16 (qua line, qua/fitness-r14)'},
+  'name': {'zh': '健身动作库 r14 第一至十七批（qua 线，qua/fitness-r14）', 'en': 'Fitness Library r14 Batches 1-17 (qua line, qua/fitness-r14)'},
   'baselinePack': 'r2-v44', 'scenes': ['home'], 'reviewed': False, 'releaseEligible': False, 'release': 'fitness-r14',
   'groups': [{'nameZh': a['nameZh'], 'newIds': [a['id']]} for a in done]}
 open(os.path.join(ROOT, 'catalog/production/fitness-r14-qua/family.json'), 'w', encoding='utf-8', newline='\n').write(json.dumps(fam, ensure_ascii=False, indent=2) + '\n')
