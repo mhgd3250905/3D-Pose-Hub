@@ -1,4 +1,4 @@
-// h-towel-isometric-deadlift 踩毛巾等长硬拉 (Foot-Anchored Towel Isometric Deadlift) · antigravity/fitness-r14-anti
+// h-towel-isometric-deadlift 踩毛巾静力硬拉 (Foot-Anchored Towel Isometric Deadlift) · antigravity/fitness-r14-anti
 // Stance: both feet hip-width apart stepping on the middle of a long towel (0.0 mm drift), knees bent (~106 deg),
 // hips hinged (~65 deg) with a flat neutral back, arms straight (elbow >= 172 deg), palms facing backward (overhand grip)
 // with closed fists gripping the two ends of the towel at mid-shin height (~0.32 m) outside the shins (zero knee/shoe clipping).
@@ -132,7 +132,7 @@ export const probe = { tautAt, effortAt, bodyState, armState };
 
 export default {
   id: 'h-towel-isometric-deadlift',
-  name: '踩毛巾等长硬拉',
+  name: '踩毛巾静力硬拉',
   nameEn: 'Foot-Anchored Towel Isometric Deadlift',
   sourceBatch: 'fitness-r14-anti',
   modelProfile: 'training-human-v2plus',
