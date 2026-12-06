@@ -629,9 +629,9 @@ T['h-flexed-arm-hang'] = dict(
              '演示 8 s 一轮（保持 3.0 / 慢放 2.6 / 直臂 0.4 / 拉起 1.3 / 保持 0.7），首尾都在保持位；保持位肘约 56–59°、颈部关节高过杠顶约 2 cm，直臂肘 175.4°；杠、身体与腿同 h-doorway-bar-full-chin-up，握法取 h-doorway-bar-foot-assisted-full-pull-up 正手（握杠要求静态手设置，前臂扭转靠固定肘极点压住，所以选正手、肘向两侧）'],
     flags=['与 h-doorway-bar-full-chin-up（门框单杠完整反手引体：反手从直臂拉到下巴过杠再放下，反复做次数）区分：本条正手、在下巴过杠的位置计时挂住不动',
            '与 h-straight-arm-hang-native（单杠直臂悬垂：手臂伸直挂住）区分：本条手臂弯着、下巴在杠上方',
-           '与 h-tuck-front-lever（团身前水平：身体水平团身，另一方在做，可能不在库内）区分：本条身体竖直挂在杠下',
-           '门框杠高 1.86 m，双腿屈膝约 94° 挂着（直臂时伸直腿会碰地，同 h-doorway-bar-full-chin-up），比「微屈」弯得多，请审核定',
-           '派单未定握法，演示用正手（反手版 V5 前臂扭转随动作变化约 120°，固定握杠无法按时间补偿）；如要反手请审核定'])
+           '与 h-tuck-front-lever（团身前水平：身体水平团身，hark/fitness-r14 @f24d0b93）区分：本条身体竖直挂在杠下',
+           '门框杠高 1.86 m，双腿屈膝约 94° 挂着（直臂时伸直腿会碰地），同 h-doorway-bar-full-chin-up 先例接受（mhgd 2026-12-06 10:44）',
+           '演示用正手是握杠管线限制：fixed bar grip 只允许静态手设置，反手版 V5 前臂扭转随动作变化约 120° 无法按时间补偿；要反手需改握杠管线（mhgd 2026-12-06 10:44 审过）'])
 
 ORDER = ['format', 'id', 'reviewStatus', 'sources', 'name', 'purpose', 'cues', 'commonErrors', 'cautions', 'tags', 'unilateral', 'startingSide',
          'defaultDose', 'doseRange', 'phases', 'training', 'review', 'voiceGuide']
