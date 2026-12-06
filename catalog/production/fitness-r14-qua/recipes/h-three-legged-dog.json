@@ -1,0 +1,79 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-three-legged-dog",
+  "nameZh": "三腿下犬式",
+  "nameEn": "Three-Legged Downward Dog",
+  "spec": "drill-anim/specs/h-three-legged-dog.js",
+  "specSha256Lf": "6086d16718b800c0cf10709ca6b87b6137591fbdf30bc3c97269bef68abb86d1",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.2,
+      0.22,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder"
+    ],
+    "at": 2.5
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14 第九批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 09:44 派单）：哑铃弯举接推举、单杠屈臂悬垂、三腿下犬式；沙箱预览（拼图 + 低清 mp4），成片交渲染机：三腿下犬式（瑜伽垫；r14 第九批）",
+    "plans": "下犬式起（双手与肩同宽、手臂伸直、髋抬高、两腿伸直膝 ≥172°、脚跟往垫子沉）；一条腿伸直向后上方抬起（膝 ≥172°），大致沿背部延长线，停 2 s，再放回垫上；双手和支撑脚全程不动，髋保持正对地面；演示右腿，另一侧镜像；一次 5.0 s（下犬 0.5、抬腿 1.0、停 2.0、放回 1.0、下犬 0.5），2 次 10 s，首尾帧相同；下犬身体与求解器同 h-plank-to-down-dog 的 V 位，抬起的脚为世界坐标自由脚，绕右髋关节在矢状面旋转",
+    "selectedSpec": "drill-anim/specs/h-three-legged-dog.js",
+    "relatedPublishedAction": "h-plank-to-down-dog"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

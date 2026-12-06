@@ -50,6 +50,7 @@
 | `h-side-plank-crunch` | 前臂侧桥肘膝收 | 6 s（右侧在上 2 次 × 3.0 s，180 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-side-plank-crunch.js) · [recipe](recipes/h-side-plank-crunch.json) · [text](../v3-text/h-side-plank-crunch.json) · [ai-tags](../../ai-tags/actions/h-side-plank-crunch.json) · [sheet](previews/h-side-plank-crunch-sheet.png) |
 | `h-db-curl-to-press` | 哑铃弯举接推举 | 10 s（2 次 × 5.0 s，300 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-db-curl-to-press.js) · [recipe](recipes/h-db-curl-to-press.json) · [text](../v3-text/h-db-curl-to-press.json) · [ai-tags](../../ai-tags/actions/h-db-curl-to-press.json) · [sheet](previews/h-db-curl-to-press-sheet.png) |
 | `h-flexed-arm-hang` | 单杠屈臂悬垂 | 8 s（保持—慢放—直臂—拉起一轮，240 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-flexed-arm-hang.js) · [recipe](recipes/h-flexed-arm-hang.json) · [text](../v3-text/h-flexed-arm-hang.json) · [ai-tags](../../ai-tags/actions/h-flexed-arm-hang.json) · [sheet](previews/h-flexed-arm-hang-sheet.png) |
+| `h-three-legged-dog` | 三腿下犬式 | 10 s（右腿 2 次 × 5.0 s，300 帧） | **自检过，元数据全套** · [spec](../../../drill-anim/specs/h-three-legged-dog.js) · [recipe](recipes/h-three-legged-dog.json) · [text](../v3-text/h-three-legged-dog.json) · [ai-tags](../../ai-tags/actions/h-three-legged-dog.json) · [sheet](previews/h-three-legged-dog-sheet.png) |
 
 ## 自检（`check.mjs` V5 蒙皮网格 stride 6；数值见 `previews/<id>.metrics.json`）
 
@@ -120,6 +121,8 @@
   轮次：第 1 轮（机位同引体，从背后看）：V5 肘夹 0.820、hub 0.955、告警 0，但从背后看不到下巴、保持位颈部关节与杠顶齐平（下巴是否过杠看不清）→ 第 2 轮机位改从正前偏上 [0.55, 0.2, 1]、保持位骨盆升 3 cm（1.404 → 1.434）：即过。
   自检（第 2 轮）：求解告警 0、位置误差 0.1 mm；双手钉点 V5 0.1 / hub 0 mm；**直臂肘 175.4°（≥172°）**，保持位肘 56–59°；**V5 肘夹 0.822（mp4 每 3 帧全程最低，慢放段肘约 134°；拼图 stride 6 为 0.829）、hub 0.957**，肘扭转 ≤12.2°；头 / 手 / 前臂–门框与杠最近：头 97.9 mm、前臂 47 mm（不碰杠和门框）；手–头、头–前臂网格穿插 0；膝全程 94°（门框杠矮，伸直腿直臂时会碰地；mhgd 10:44 按 h-doorway-bar-full-chin-up 先例接受）；循环：spec 17 条轨道首尾/末帧差 0；mp4 80 张配方机位不出框（边缘 0 像素）。
   mhgd 2026-12-06 10:44 审过：正手是握杠管线限制（反手需改管线）、屈膝约 94° 按引体先例接受，写进 review.flags；h-tuck-front-lever 已在 hark/fitness-r14 @f24d0b93。
+- **h-three-legged-dog**：新 spec，闭式不跑求解器。mhgd 已查重。下犬身体取 h-plank-to-down-dog 的 V 位（dog = 1、press = 1 时的求解结果：骨盆 [0.6266, 0.7102, 0]、髋绕 Z 转 51.55°，只读探测读出后冻结，不再求解——抬起的腿退出求解时骨盆会漂 2–3 mm 把手臂锁死）；双手掌 floor 模式钉在垫上（与肩同宽 ±0.215），左脚 floor 模式脚跟往垫沉（同下犬）。抬起的右脚为世界坐标自由脚：lift 0 时踝与朝向等于着地脚（探测读出），随 lift 绕右髋关节在矢状面（世界 Z 轴）转 95°，腿长不变、保持伸直；右腿 reach / legAlign 权重随 lift 退出。一次 5.0 s（下犬 0.5、抬腿 1.0、停 2.0、放回 1.0、下犬 0.5），2 次 10 s；文本节奏一下 4.5 s（派单要求停 2 s，按含停顿的复合节奏写理由）。
+  第 1 轮即过。自检：求解告警 0、位置误差 0；双手与左脚钉点 V5/hub 0/0 mm，右脚着地窗口（0–0.5 / 4.5–5.5 / 9.5–10 s）钉点 0 mm；手离垫 1.2 / 2.1 mm、双脚 0 mm 贴垫；**两膝全程 173.2°（含抬起的右腿，≥172°）、双肘全程 178.3°（≥172°）**；**V5 肘夹 0.847（mp4 每 3 帧全程最低）/ hub 0.989**，肘扭转 ±8°；抬起的右脚离垫最低出现在起落那一帧（0 → 25 mm 平滑离开），空中不入垫，停留段脚离垫 1.38 m；双脚 / 两小腿互插、手–头穿插 0；胶囊最近 shinL|thighR +42.4 mm（下犬两腿并行的胶囊重叠，网格不穿）；循环：spec 10 条轨道首尾/末帧差 0；mp4 100 张配方机位不出框（边缘 0 像素）。抬腿到停留位比后背延长线略高（腿与水平约 60°，后背约 45°），属常见三腿下犬幅度。
 
 ## 元数据（`tools/fitness-r14-qua/meta.json`；语音产物在沙箱 `/workspace/work/r14q-voice`，不进 Git）
 
@@ -144,6 +147,7 @@
 | `h-side-plank-crunch` | {"mode": "reps", "sets": 3, "reps": 8, "restSeconds": 30} | rep_updown / each-side-separately | 44 / 180（1.45 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 | `h-db-curl-to-press` | {"mode": "reps", "sets": 3, "reps": 10, "restSeconds": 45} | rep_updown | 74 / 300（2.45 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 | `h-flexed-arm-hang` | {"mode": "time", "sets": 4, "seconds": 15, "restSeconds": 60} | hold | 45 / 240（1.5 s） | home, gym, outdoor | 10+4=14，technical-passed，auditFailed [] |
+| `h-three-legged-dog` | {"mode": "reps", "sets": 3, "reps": 5, "restSeconds": 20} | rep_hold / each-side-separately | 75 / 300（2.5 s） | home, gym, hotel | 10+4=14，technical-passed，auditFailed [] |
 
 语音：Edge zh-CN-XiaoxiaoNeural +6% / en-US-JennyNeural +4%，`tools/fitness-meta-r1/voice_fill.py`；人工试听 pending。doseRange 按 r1 规则（次数 [d//2, d+d//2]、秒数 [d//2, 2d]，组数与休息为默认值单点）。family `fitness-r14-qua` 已加进 `tools/ai-tags/validate.py` 的 CANDIDATE_FAMILIES；`catalog/ai-tags/library-index.md` 用 `tools/ai-tags/index.py` 重新生成（基线上已 stale，一并带上其余候选）。
 

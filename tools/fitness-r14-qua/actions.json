@@ -2270,6 +2270,119 @@
           }
         }
       }
+    },
+    {
+      "hands": {
+        "left": "support",
+        "right": "support"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "footR:footL,shinR:shinL,handL:head,handR:head",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-three-legged-dog",
+      "nameZh": "三腿下犬式",
+      "nameEn": "Three-Legged Downward Dog",
+      "item": "三腿下犬式（瑜伽垫；r14 第九批）",
+      "plans": "下犬式起（双手与肩同宽、手臂伸直、髋抬高、两腿伸直膝 ≥172°、脚跟往垫子沉）；一条腿伸直向后上方抬起（膝 ≥172°），大致沿背部延长线，停 2 s，再放回垫上；双手和支撑脚全程不动，髋保持正对地面；演示右腿，另一侧镜像；一次 5.0 s（下犬 0.5、抬腿 1.0、停 2.0、放回 1.0、下犬 0.5），2 次 10 s，首尾帧相同；下犬身体与求解器同 h-plank-to-down-dog 的 V 位，抬起的脚为世界坐标自由脚，绕右髋关节在矢状面旋转",
+      "spec": "drill-anim/specs/h-three-legged-dog.js",
+      "camera": {
+        "dir": [
+          -0.2,
+          0.22,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftShoulder",
+          "rightShoulder"
+        ],
+        "pad": 0.12,
+        "k": 1.0,
+        "at": 2.5
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "hand-R"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "hand-L"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "foot-L"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                0.5
+              ],
+              [
+                4.5,
+                5.5
+              ],
+              [
+                9.5,
+                10
+              ]
+            ],
+            "label": "foot-R-planted"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        6,
+        30,
+        75,
+        120
+      ],
+      "sheetLabels": [
+        "down dog: hands and feet planted",
+        "right leg lifting, knee straight",
+        "hold: leg in line with the back",
+        "lowering back to the mat"
+      ],
+      "sheetViews": "cam:-0.2,0.22,1;side:0.02,0.15,1;back:1,0.3,0.05;top:0.05,1,0.3",
+      "related": "h-plank-to-down-dog",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第九批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 09:44 派单）：哑铃弯举接推举、单杠屈臂悬垂、三腿下犬式；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
     }
   ]
 }

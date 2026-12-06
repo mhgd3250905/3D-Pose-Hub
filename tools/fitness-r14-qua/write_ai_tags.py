@@ -341,6 +341,22 @@ T['h-flexed-arm-hang'] = dict(
     confidence='high',
     diffReason='要拉得到下巴过杠并屈臂挂住，入门者多数挂不住（退阶踩凳子或只做慢放），定 3（封顶）')
 
+T['h-three-legged-dog'] = dict(
+    scenes=['home', 'gym', 'hotel'], space='mat', floorRequired=True, impact='none', sweat='light',
+    requiredEquipment=['mat'], optionalEquipment=[], substitutes=[],
+    trainingType=['strength', 'mobility'], movementPattern=['isolation', 'anti-rotation'],
+    contraction=['dynamic', 'isometric'], plane=['sagittal'], bodyRegion=['full'],
+    primaryMuscles=['glute-max', 'deltoids'], secondaryMuscles=['hamstrings', 'triceps'], stabilizers=['abs', 'serratus', 'calves'],
+    joints=[{'joint': 'hip', 'actions': ['extension', 'flexion']}, {'joint': 'shoulder', 'actions': ['flexion', 'isometric-hold']}, {'joint': 'wrist', 'actions': ['isometric-hold']}],
+    intensity='low', prerequisites=['wrist-loading', 'overhead-range'], laterality='unilateral',
+    jointStress=js(wrist='moderate', shoulder='low'),
+    populationNotes=[], sessionRole=['main', 'warmup'], goals=['strength', 'mobility'],
+    alternatives=['h-plank-to-down-dog'], regressions=['h-dd-shoulder'], progressions=[],
+    aiSummary={'zh': '下犬式里一条腿伸直往后上方抬到和后背一线，停两秒放回，双手和撑地的脚不动，练肩和臀，也拉开支撑腿后侧。',
+               'en': 'In downward dog, lift one straight leg up and back in line with your back, hold two seconds and lower; hands and standing foot stay put.'},
+    confidence='high',
+    diffReason='要先撑得住下犬式，再单腿支撑抬腿，入门者能做，定 2')
+
 for i in sys.argv[1:]:
     a = T[i]
     tp = os.path.join(ROOT, 'catalog/production/v3-text/%s.json' % i)

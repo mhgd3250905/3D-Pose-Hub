@@ -203,6 +203,15 @@ A = [
   pins=[{'bone': 'rightHand', 'hub': 'rightPalm', 'when': [[0, 8]], 'label': 'grip-R'}, {'bone': 'leftHand', 'hub': 'leftPalm', 'when': [[0, 8]], 'label': 'grip-L'}],
   recipeExtra={'fixedCorrectionStack': {'profile': 'fixed-wrist-corrections-r1', 'version': '0.1.0-r1'}, 'fixedBarGrip': {'profile': 'fixed-bar-grip-r1', 'note': 'Pronated grip on the doorway pull-up bar (as h-doorway-bar-foot-assisted-full-pull-up), stationary bent knees, no foot support.', 'bars': {'left': {'bar': [0.235, 1.86, 0.02], 'axis': [-1, 0, 0], 'palm': [0, 0.33513, -0.94217]}, 'right': {'bar': [-0.235, 1.86, 0.02], 'axis': [1, 0, 0], 'palm': [0, 0.33513, -0.94217]}}}},
   deps=['drill-anim/specs/h-doorway-bar-negative-pull-up-r2.js', 'drill-anim/specs/_r3-doorway-head-clearance-r2.mjs', 'tools/action-completion-v3-r2/fixed-bar-grip-r1.mjs'], b9=True),
+ dict(id='h-three-legged-dog', nameZh='三腿下犬式', nameEn='Three-Legged Downward Dog',
+  item='三腿下犬式（瑜伽垫；r14 第九批）',
+  plans='下犬式起（双手与肩同宽、手臂伸直、髋抬高、两腿伸直膝 ≥172°、脚跟往垫子沉）；一条腿伸直向后上方抬起（膝 ≥172°），大致沿背部延长线，停 2 s，再放回垫上；双手和支撑脚全程不动，髋保持正对地面；演示右腿，另一侧镜像；一次 5.0 s（下犬 0.5、抬腿 1.0、停 2.0、放回 1.0、下犬 0.5），2 次 10 s，首尾帧相同；下犬身体与求解器同 h-plank-to-down-dog 的 V 位，抬起的脚为世界坐标自由脚，绕右髋关节在矢状面旋转',
+  camera={'dir': [-0.2, 0.22, 1], 'fit': ['head', 'leftPalm', 'rightPalm', 'leftToe', 'rightToe', 'pelvis', 'leftShoulder', 'rightShoulder'], 'pad': 0.12, 'k': 1.0, 'at': 2.5},
+  pen='footR:footL,shinR:shinL,handL:head,handR:head', T=10, frames=[6, 30, 75, 120], mat=True, cs=1.15, handsMode='support',
+  labels=['down dog: hands and feet planted', 'right leg lifting, knee straight', 'hold: leg in line with the back', 'lowering back to the mat'],
+  cam='-0.2,0.22,1', views='cam:-0.2,0.22,1;side:0.02,0.15,1;back:1,0.3,0.05;top:0.05,1,0.3', related='h-plank-to-down-dog',
+  pins=[{'bone': 'rightHand', 'hub': 'rightPalm', 'when': [[0, 10]], 'label': 'hand-R'}, {'bone': 'leftHand', 'hub': 'leftPalm', 'when': [[0, 10]], 'label': 'hand-L'}, {'bone': 'leftFoot', 'hub': 'leftAnkle', 'when': [[0, 10]], 'label': 'foot-L'}, {'bone': 'rightFoot', 'hub': 'rightAnkle', 'when': [[0, 0.5], [4.5, 5.5], [9.5, 10]], 'label': 'foot-R-planted'}],
+  deps=[], b9=True),
 ]
 B9 = '健身动作库 r14 第九批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 09:44 派单）：哑铃弯举接推举、单杠屈臂悬垂、三腿下犬式；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
 B8 = '健身动作库 r14 第八批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 08:15 派单）：脚跟搭椅直腿臀桥、前臂撑起臂屈伸、前臂侧桥肘膝收；沙箱预览（拼图 + 低清 mp4），成片交渲染机'
