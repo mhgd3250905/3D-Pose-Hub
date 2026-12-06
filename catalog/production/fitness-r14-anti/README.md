@@ -2,7 +2,7 @@
 
 基线 `origin/qua/user-fix-r1` `@f6e6ace60df57c94392ee56b372707646bd3d847`。采用 V5 健身身体（`coach-v3r3-wristfix.glb` + toon，`training-human-v3-armfix@0.1.0-r2`），未合入 `main`、未上传媒体、未切指针；所有条目保持 `reviewed:false`、`releaseEligible:false`。
 
-## 动作清单（21 项通过，1 项 3 轮未过已跳过）
+## 动作清单（22 项通过，1 项 3 轮未过已跳过）
 
 | # | id | 名称 | 时长 / coverFrame | 状态 | 规格 / 配方 / 文案 / 标签 / 拼图 |
 |---|---|---|---|---|---|
@@ -27,6 +27,7 @@
 | 19 | `h-table-inverted-curl` | 桌沿反握徒手弯举（Table Inverted Bodyweight Curl） | 8.0 s（240 帧，2 下）/ `coverFrame: 54` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-table-inverted-curl.js) · [recipe](recipes/h-table-inverted-curl.json) · [text](../v3-text/h-table-inverted-curl.json) · [ai-tags](../../ai-tags/actions/h-table-inverted-curl.json) · [sheet](previews/h-table-inverted-curl-sheet.png) |
 | 20 | `h-towel-isometric-deadlift` | 踩毛巾静力硬拉（Foot-Anchored Towel Deadlift Hold） | 6.0 s（180 帧）/ `coverFrame: 90` | **通过**（2 轮定版，`bilateral`） | [spec](../../../drill-anim/specs/h-towel-isometric-deadlift.js) · [recipe](recipes/h-towel-isometric-deadlift.json) · [text](../v3-text/h-towel-isometric-deadlift.json) · [ai-tags](../../ai-tags/actions/h-towel-isometric-deadlift.json) · [sheet](previews/h-towel-isometric-deadlift-sheet.png) |
 | 21 | `h-db-rotational-row` | 哑铃分腿单臂转体划船（Split-Stance Single-Arm Rotational Dumbbell Row） | 8.0 s（240 帧，2 下）/ `coverFrame: 54` | **通过**（3 轮定版，`unilateral`） | [spec](../../../drill-anim/specs/h-db-rotational-row.js) · [recipe](recipes/h-db-rotational-row.json) · [text](../v3-text/h-db-rotational-row.json) · [ai-tags](../../ai-tags/actions/h-db-rotational-row.json) · [sheet](previews/h-db-rotational-row-sheet.png) |
+| 22 | `h-b-stance-bridge` | 错步臀桥（B-Stance Glute Bridge） | 8.0 s（240 帧，2 下）/ `coverFrame: 60` | **通过**（首轮一次定版，`unilateral`） | [spec](../../../drill-anim/specs/h-b-stance-bridge.js) · [recipe](recipes/h-b-stance-bridge.json) · [text](../v3-text/h-b-stance-bridge.json) · [ai-tags](../../ai-tags/actions/h-b-stance-bridge.json) · [sheet](previews/h-b-stance-bridge-sheet.png) |
 
 ## 跳过表（3 轮不过即跳，不入 family / ai-tags / 渲染）
 
@@ -621,3 +622,29 @@
 | `primaryCue` | 4.64 s / -16.2 | 4.09 s / -16.1 | — | pass / pass |
 | `r.2`（`afterRep: 2`） | 2.30 s / -16.0 | 2.23 s / -16.1 | <= 3.0 s | pass / pass |
 | `r.5`（`afterRep: 5`） | 2.41 s / -16.1 | 2.14 s / -16.1 | <= 3.0 s | pass / pass |
+
+---
+
+## `h-b-stance-bridge`（错步臀桥 · 第二十二批 1/1，Round 1 首轮一次定版，`unilateral`）
+
+- **查重记录与近似动作区分**：开工前已中英多关键词复查本地全库及全部 268 个远端分支 0 撞车；已于 [h-b-stance-bridge.json](../v3-text/h-b-stance-bridge.json) `review.r3.flags` 明确区分双脚臀桥 `o-floor-glute-bridge`（双脚平行全掌踩垫、双侧均分负荷）与单腿臀桥 `glute-max-A` / `glute-max-A-straight-line`（非发力腿全程离地悬空抬起）。
+- **动作设计与真实接触说明**：
+  - 复用 `o-floor-glute-bridge` 仰卧垫面臀桥底座（8.0 s / 240 帧 2 下闭环），单侧动作 `startingSide: right`：发力侧（右脚）全脚掌踩实膝下（`x = 0.52, pitch = 0°`、`rightAnkle/Toe y = 90.0 / 90.0 mm`），辅助侧（左脚）前移半步（`x = 0.76`，`+24 cm`）并勾脚仅脚跟点垫（`pitch = -26°`、`leftAnkle/Toe y = 100.7 / 179.6 mm`，前脚掌清晰翘起）。
+  - 顶峰（`f60`、`t = 2.0 s`，停 `1.0 s`）右肩-右胯-右膝连成直线（矢状面夹角 **`173.3°`**）且骨盆水平不偏斜；双直臂略外展平掌贴垫（`v5r2.hands`，`elbow = 176.2–176.5°`、`armMinRadius = 0.814`）；`qa.allowContact` 仅登记真实垫面接触 `['footL|floor', 'footR|floor', 'handL|floor', 'handR|floor']`。
+- **V5 数值结果（`stride 3` 80 帧全周期复验，完整明细见 [h-b-stance-bridge.metrics.json](previews/h-b-stance-bridge.metrics.json)）**：
+  - `solverWarnFrames = 0`、`pageErrors = 0`、`maxPosErrMm = 0.11 mm`、`loopMm = 0.028 mm`
+  - **关键姿态达标**：双臂伸直肘角 **`176.2–176.5°`**（`L=R`，`>= 172°` PASS）；发力右膝 `80.2–90.3°`、前移辅助左膝 `138.0–159.3°`；顶峰肩-胯-发力膝直线 **`173.3°`**；双脚与双手 80 帧钉垫漂移 `0.0 / 0.0 / 0.1 / 0.1 mm`（`hubPins` 全 `0.0 mm`）；`floorMinMm`：`torso = -1.6 mm`（在 `-2.0 mm` 容差内）、`head = +3.0 mm`、`handL/R = +2.3/+3.2 mm`、`footL/R = +6.0/+6.0 mm`；`armMinRadius = 0.814 / 0.814`、`selfClipWorst = +103.9 mm`（`shinR|thighL`，零穿模）。
+- **预览验证**：
+  - 4×4 拼图：[h-b-stance-bridge-sheet.png](previews/h-b-stance-bridge-sheet.png)（`cam / side / front / top` × `f0 / f27 / f60 / f237`，Round 1 视觉复核 **ONE-SHOT CLEAN PASS**）
+  - 低分辨率预览视频（本地 `output/r14/h-b-stance-bridge-preview.mp4`，按 `.gitignore` 不入 Git）：80 帧 @ 10 fps = 8.0 s（360×360，27 KB，2 下闭环），首尾帧平均像素差 `0.0000`。
+- **文案、AI 标签与语音审计**：
+  - `v3-text`（[h-b-stance-bridge.json](../v3-text/h-b-stance-bridge.json)）：STYLE r3 + §8 + §9，`unilateral`（`startingSide: right`、`perSide: each-side-separately`），`rep_hold` 每侧 `3 组 × 10 次，休 45 s`（`doseRange: 2–4 × 8–15 次 / 30–60 s`，`repSeconds: 3.5 s`：`go 1.2 / hold 1.0 / back 1.3`），仅写 `tags.difficulty: 1`，器械正式 id `mat`，`coverFrame: 60`、`review.r3.flags`；口播用「同一侧/另一侧」、全文件零禁词，`text.py --tempo --weak --dupes` 全 0。
+  - `ai-tags`（[h-b-stance-bridge.json](../../ai-tags/actions/h-b-stance-bridge.json)）：`scenes: ["home", "gym", "hotel"]`、`requiredEquipment: ["mat"]`、`laterality: "unilateral"`、`difficulty: 1`；`tools/ai-tags/validate.py --strict` 返回 `521/521 OK`（0 警告），`tools/ai-tags/index.py --check` 通过。
+  - 语音（Xiaoxiao +6% / Jenny +4%，-16 LUFS，HipLab 逐句审计；音频存本地 `output/r14/voice/h-b-stance-bridge/`，不入 Git）：8/8 全部 `passed`：
+
+| 句键 | 中文时长 / LUFS | 英文时长 / LUFS | 时间窗 | 审计 |
+|---|---|---|---|---|
+| `name` | 0.95 s / -16.2 | 1.32 s / -16.1 | — | pass / pass |
+| `primaryCue` | 4.02 s / -16.1 | 3.58 s / -16.2 | — | pass / pass |
+| `r.3`（`afterRep: 3`） | 2.25 s / -16.2 | 1.86 s / -16.2 | <= 2.5 s | pass / pass |
+| `r.6`（`afterRep: 6`） | 1.97 s / -16.0 | 1.74 s / -16.2 | <= 2.5 s | pass / pass |

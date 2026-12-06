@@ -1,13 +1,13 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 520 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 180 个设计候选。
+本表按稳定 ID 收录 521 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 181 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
 
 [维护说明](README.md) · [版本台账](../../docs/version-ledger.md) · [公开 r2-v44 原目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
 
-## 力量（300）
+## 力量（301）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -35,6 +35,7 @@
 | [仰卧左右交替摸脚跟](actions/h-alternating-heel-touch.json)<br>Alternating Heel Touch | [双语说明](../production/v3-text/h-alternating-heel-touch.json) | 设计候选 | 核心 | 瑜伽垫 | 居家、健身房、酒店 | 双肩离垫，先向右侧弯摸右脚跟，再向左侧弯摸左脚跟；两侧合计一次。 |
 | [进阶北欧挺（低位停顿）](actions/h-anchored-nordic-eccentric-pause.json)<br>Anchored Nordic Low Pause | [双语说明](../production/v3-text/h-anchored-nordic-eccentric-pause.json) | r2-v44 已收录 | 下肢、核心 | 瑜伽垫、重家具（脚勾固定） | 居家 | 固定脚踝，练大腿后侧让身体从膝盖处缓缓前倾。 |
 | [弓箭手俯卧撑](actions/h-archer-pushup.json)<br>Archer Push-Up | [双语说明](../production/v3-text/h-archer-pushup.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 双手宽撑，胸口先移向弯曲的左臂，右臂伸直辅助；推回中央后换边。 |
+| [错步臀桥](actions/h-b-stance-bridge.json)<br>B-Stance Glute Bridge | [双语说明](../production/v3-text/h-b-stance-bridge.json) | 设计候选 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧一只脚全掌踩垫发力、另一只脚前移半步脚跟轻点辅助的错步臀桥，双腿向单腿臀桥过渡，难度 1。 |
 | [踩带俯身双臂划船](actions/h-band-bent-over-row.json)<br>Bent-Over Band Row (Band Under Feet) | [双语说明](../production/v3-text/h-band-bent-over-row.json) | 设计候选 | 上肢 | 长弹力带 | 居家、健身房、酒店 | 双脚踩住弹力带中段、平背俯身约 45 度，手肘贴身把两端拉到肋骨旁，练背阔和上背。 |
 | [站姿踩带弹力带弯举](actions/h-band-biceps-curl.json)<br>Standing Band Biceps Curl | [双语说明](../production/v3-text/h-band-biceps-curl.json) | r2-v44 已收录 | 上肢 | 长弹力带 | 居家、办公室、健身房、户外、酒店 | 只带一根弹力带就能练二头肌，适合居家、酒店和工间。 |
 | [站姿单臂弹力带夹胸](actions/h-band-chest-fly.json)<br>Standing One-Arm Band Chest Fly | [双语说明](../production/v3-text/h-band-chest-fly.json) | r2-v44 已收录 | 上肢 | 长弹力带、门锚 | 居家、健身房、酒店 | 居家或酒店用弹力带站姿单臂练胸，需要门或柱子做固定点。 |

@@ -1,0 +1,205 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-b-stance-bridge",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-b-stance-bridge.js"
+  ],
+  "name": {
+    "zh": "错步臀桥",
+    "en": "B-Stance Glute Bridge"
+  },
+  "purpose": {
+    "zh": "仰卧用一只脚全脚掌发力、另一只脚前移半步脚跟轻点辅助抬胯，比双腿臀桥更偏重单侧屁股和大腿后面，又比悬空单腿臀桥更易上手",
+    "en": "Lying on your back with one flat working foot and the other heel staggered half a step ahead for light balance, loading one glute and hamstring more than a two-leg bridge without lifting a leg in the air."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "一只脚全掌踩实，另一只脚跟前点，夹臀顶胯",
+        "en": "Plant one foot flat, tap the other heel ahead, drive your hips up"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "仰卧在垫上，双臂伸直平放身侧、手掌朝下贴垫，发力那一侧全脚掌踩稳在膝盖正下方，另一只脚往前挪半步、脚尖勾起只用脚跟轻轻点垫。",
+        "en": "Lie on your back with straight arms and palms flat at your sides; plant your working foot flat under your knee and step the other foot half a step forward with toes lifted so only the heel touches lightly."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "重心主要压在全掌踩地的发力脚上，夹紧同一侧屁股把胯顶到肩膀、胯、膝盖连成一条斜线，两边胯骨保持水平，停稳后再放回垫面。",
+        "en": "Drive mainly through your flat working foot, squeeze that glute to lift until shoulders, hips, and knee form one straight line with level hips, pause cleanly, then lower back to the mat."
+      }
+    },
+    {
+      "id": "cue4",
+      "primary": false,
+      "text": {
+        "zh": "一侧做满次数后，交换两只脚的位置换另一侧重复。",
+        "en": "Finish all reps on one side, then swap your foot positions to work the other side."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "把大部分重心压到前面点地的辅助脚上，做成普通双脚臀桥",
+      "en": "Pushing hard through the forward assist heel instead of letting the flat foot do most of the work."
+    },
+    {
+      "zh": "顶太高把腰往上拱，或者辅助那一侧的胯往下掉、两边不齐",
+      "en": "Arching your lower back past the straight line or letting the assist-side hip drop."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "下背发紧时顶到肩胯膝成一条线就停，别继续往上挺肚子",
+      "en": "Stop right at the shoulder-hip-knee straight line if your lower back tightens instead of pushing your belly higher."
+    },
+    {
+      "zh": "重量放在上背和发力脚掌上，后脑勺轻贴垫面、脖子别往下死顶",
+      "en": "Keep your weight on your upper back and working foot with the back of your head resting lightly, not pressing your neck into the mat."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "glutes"
+    ],
+    "synergistMuscles": [
+      "hamstrings",
+      "abs"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "supine",
+    "difficulty": 1
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 10,
+    "restSeconds": 45
+  },
+  "doseRange": {
+    "sets": [
+      2,
+      4
+    ],
+    "reps": [
+      8,
+      15
+    ],
+    "restSeconds": [
+      30,
+      60
+    ]
+  },
+  "coverFrame": 60,
+  "phases": {
+    "start": {
+      "zh": "单脚顶胯",
+      "en": "Drive hips up"
+    },
+    "peak": {
+      "zh": "肩胯膝成线",
+      "en": "Hold in line"
+    },
+    "end": {
+      "zh": "落回垫面",
+      "en": "Lower down"
+    }
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.2
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 1.3
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "antigravity/fitness-r14-anti 第二十二批 1/1（r14j 清单）：按 STYLE r3 + §8 + §9 与 12-05 标准编写错步臀桥",
+        "单侧动作 startingSide right（右脚全掌踩垫发力，左脚前移半步 +24 cm 勾脚仅脚跟点垫辅助），每侧 3×10 休 45 s，仅写 tags.difficulty: 1，器械正式 id mat，coverFrame 60",
+        "节奏定为 rep_hold：单次 3.5 s（顶胯 1.2 s / 顶峰停 1.0 s / 落回 1.3 s），口播用「同一侧/另一侧」、全文件零禁词"
+      ],
+      "flags": [
+        "已与双脚臀桥及单腿臀桥明确区分：o-floor-glute-bridge（双脚平行全掌踩垫、双侧均分负荷）、glute-max-A / glute-max-A-straight-line（单腿臀桥，非发力腿全程离地悬空抬起，平衡与单腿负荷要求更高）；本动作为两者的过渡辅助动作，一只脚全掌踩垫主导发力、另一只脚前移半步仅脚跟轻点辅助平衡，顶峰肩-胯-发力膝成直线（173.3°）且骨盆水平，allowContact 仅登记 ['footL|floor', 'footR|floor', 'handL|floor', 'handR|floor']。"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 3.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "前脚跟轻点，全掌脚推",
+        "en": "Light front heel, push flat",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "两边胯对齐，别拱腰",
+        "en": "Hips level, no back arch",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}
