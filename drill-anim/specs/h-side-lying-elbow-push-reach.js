@@ -11,14 +11,17 @@
 // -> OPEN (behind); chest turns open about the body long axis by ROT on the way back. r2 (Hark wt-f1, 2026-12-07): the top arm is
 // straight (wrist radius AR from the bone lengths at elbow ELB deg, was a fixed 0.472 m = 154 deg), and the push is bigger (left shoulder
 // shift PUSH toward the mat and DEP toward the feet in the chest frame; no top-shoulder shift) so the chest visibly rises off the support arm.
+// r4 (Hark wt-f5, 2026-12-07): the support shoulder no longer swings back behind the elbow in the open phase: OPEN -150 -> -115 and the
+// chest turn ROT 30 -> 12 deg; the elbow pin EZ moved back 55 mm under the shoulder (upper arm near vertical all through), and the left
+// shoulder shifts a further PO toward the mat with open(t) so the chest stays pushed up behind (BODYP is cancelled by c0, left at 0).
 // Loop 10 s: rest 0.4, push + reach forward-down 1.4, hold 0.4, sweep up and open 2.4, hold 1.0, sweep back 2.6, release 1.2, rest 0.6.
 import { build, keys } from '../lib/home-anim.mjs';
 import { SHAPES, perFrame } from '../lib/flare2-r3.mjs';
 import { REST, leg, r4, UA, FA } from './_home-armfix-r1.mjs';
 import { footRotW } from '../lib/ss-geo.mjs';
 const DUR = 10;
-export const CAL = { PX: -0.42, PY: 0.178, BODY: 18, SB: 16, EX: 0.03, EY: 0.048, EZ: 0.05, WY: 0.031, FAL: 0.228, PUSH: 0.05, DEP: 0.05,
-  A0: 28, REACH: 38, OPEN: -150, ROT: 30, HF: 50, KF: 95, ELB: 175, BODYP: 0 };
+export const CAL = { PX: -0.42, PY: 0.178, BODY: 18, SB: 16, EX: 0.03, EY: 0.048, EZ: -0.005, WY: 0.031, FAL: 0.228, PUSH: 0.05, DEP: 0.05,
+  A0: 28, REACH: 38, OPEN: -115, ROT: 12, HF: 50, KF: 95, ELB: 175, BODYP: 0, PO: 0.015 };
 const AR = Math.sqrt(UA ** 2 + FA ** 2 - 2 * UA * FA * Math.cos(CAL.ELB * Math.PI / 180));
 const push = keys([[0, 0], [0.4, 0], [1.8, 1], [7.8, 1], [9.0, 0]], DUR);
 // arm angle schedule as a 0..3 path: 0 rest, 1 reach, 2 ceiling, 3 open
@@ -36,7 +39,7 @@ const P = build(DUR, {
   pelvis: [CAL.PX, CAL.PY, 0],
   hips,
   chest: { body: [[[0, 0, 1], t => +(CAL.BODY + CAL.BODYP * push(t)).toFixed(4)]], waist: [[[0, 0, 1], CAL.SB], [[1, 0, 0], t => +(-CAL.ROT * open(t)).toFixed(4)]] },
-  shoulders: { left: t => r4([CAL.PUSH * push(t), -CAL.DEP * push(t), 0.012 * push(t)]), right: [0, 0, 0] },
+  shoulders: { left: t => r4([CAL.PUSH * push(t) + CAL.PO * open(t), -CAL.DEP * push(t), 0.012 * push(t)]), right: [0, 0, 0] },
   hands: {
     left: { mode: 'free', frame: 'world', wrist: [CAL.EX, CAL.WY, CAL.EZ + CAL.FAL], finger: [0, 0, 1], normal: [0, -1, 0], pole: t => r4([CAL.EX - 0.05 * push(t), -0.6, -0.4]) },
     right: { mode: 'free', frame: 'chest', wrist: t => { const d = dR(t); return r4(SR.map((x, k) => x + d[k] * AR)); },
