@@ -1,4 +1,4 @@
-// h-tall-kneeling-hip-hinge 跪立髋铰链 (tall-kneeling hip hinge, bodyweight) · fitness-b2 extra (Hark, 2026-12-04, branch
+// h-tall-kneeling-hip-hinge 跪立前倾挺胯 (tall-kneeling hip hinge, bodyweight) · fitness-b2 extra (Hark, 2026-12-04, branch
 // qua/fitness-b2-hark).
 // Tall kneeling on the mat, knees hip-width, shins and insteps flat on the mat (toes pointing back). Keeping the trunk one straight
 // line (no spine bend, head in line), push the hips back so the thighs tilt back and the upper body leans forward to ~45 deg, hold,
@@ -49,7 +49,7 @@ const P = build(DUR, {
   solve: { vars: [], reg: {} },
 }, { hinge: uOf });
 export default {
-  id: 'h-tall-kneeling-hip-hinge', name: '跪立髋铰链', nameEn: 'Tall-Kneeling Hip Hinge',
+  id: 'h-tall-kneeling-hip-hinge', name: '跪立前倾挺胯', nameEn: 'Tall-Kneeling Hip Hinge',
   sourceBatch: 'fitness-b2',
   modelProfile: 'training-human-v2plus', fps: 30, size: 1080, alignClavicles: false,
   v2plus: { outfit: 'compression', torso: 'base', limbs: 'base', hands: 'base', skin: 'realistic' },
