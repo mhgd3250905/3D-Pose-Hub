@@ -39,6 +39,8 @@ CANDIDATE_FAMILIES = (
     'fitness-yao',
     # fitness-yao-sk (Hark hark-sk, 刀刻特Yao 投稿第 213–424 条, 2026-12-07)
     'fitness-yao-sk',
+    # wrist-db-r1 (手腕单头哑铃 4 项)
+    'wrist-db-r1',
 )
 CAUTION_WORDS = {'knee': ['膝'], 'lumbar': ['腰', '下背'], 'shoulder': ['肩'], 'wrist': ['手腕', '腕'], 'neck': ['脖子', '颈'], 'ankle': ['脚踝', '踝'], 'hip': ['髋']}
 ORDER = {'none': 0, 'low': 1, 'moderate': 2}
