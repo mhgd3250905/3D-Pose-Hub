@@ -1,0 +1,69 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-lateral-plank-walk",
+  "nameZh": "直臂平板横向行走",
+  "spec": "drill-anim/specs/h-lateral-plank-walk.js",
+  "specSha256Lf": "c230fa2b53a781e36df50f476f8dabf2ee8d5864c954057dbad0c0ccfcc7d763",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -0.85,
+      0.75,
+      0.45
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder"
+    ],
+    "pad": 0.04,
+    "k": 1,
+    "at": 3.0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "drift": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "fitness-b5-draft",
+    "method": "Sandbox draft (CPU solve + V5 low-res preview), Hark 2026-12-04."
+  },
+  "source": {
+    "brief": "开哥 2026-12-04 Pose-Hub 健身动作第五批 Hark 份（candidates-r3.md）"
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

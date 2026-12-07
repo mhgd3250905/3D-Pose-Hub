@@ -1,0 +1,202 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-standing-figure4-squat",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-standing-figure4-squat.js",
+  "catalog/production/fitness-b4/README.md"
+ ],
+ "name": {
+  "zh": "站姿4字单腿蹲",
+  "en": "Standing Figure-4 Squat"
+ },
+ "purpose": {
+  "zh": "一条腿搭成 4 字、另一条腿下蹲，练屁股和大腿，同时开胯",
+  "en": "Squatting on one leg with the other crossed in a figure-4 works your butt and thigh while opening the hip."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "像要坐椅子一样屁股往后，用站着的那条腿往下蹲",
+    "en": "Sit back as if onto a chair and squat on the standing leg"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "一只脚的外脚踝搭在另一条腿膝盖上方，膝盖往外打开。",
+    "en": "Rest one outer ankle just above the other knee and let that knee open out."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "两手往前伸，背挺平，上身跟着往前倾。",
+    "en": "Reach both arms forward, keep your back flat and let your upper body lean forward."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "站着那条腿的膝盖往里倒",
+   "en": "Standing knee caving inward."
+  },
+  {
+   "zh": "弓着背往下够，屁股没往后坐",
+   "en": "Rounding your back to reach instead of sitting back."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "单脚站不稳就一只手扶墙或椅背",
+   "en": "If you wobble, hold a wall or chair back with one hand."
+  },
+  {
+   "zh": "搭着那侧膝盖疼就别往下压，蹲浅一点",
+   "en": "If the crossed knee hurts, don't press it down; squat shallower."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "glutes",
+   "quadriceps"
+  ],
+  "synergistMuscles": [
+   "hip-rotators",
+   "abs"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 3
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 6,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "往后坐",
+   "en": "Sit back"
+  },
+  "peak": {
+   "zh": "蹲低不动",
+   "en": "Stay low"
+  },
+  "end": {
+   "zh": "站直",
+   "en": "Stand tall"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：b4 spec 右腿站、左踝搭右膝上（App 镜像另一侧）；最低处停约 1 s → rep_hold 2.0+1.0+1.5=4.5 s；每侧 2×6，休息 45 s",
+    "qua 审稿 1049：撞句去重：voiceGuide 第 2 句改「背挺平，屁股去找身后的椅子」；primary cue 改「像要坐椅子一样屁股往后，用站着的那条腿往下蹲」，phases.start「屁股往后坐」→「往后坐」（同句库内已 ≥4 个动作）",
+    "ai-tags 已建（catalog/ai-tags/actions/h-standing-figure4-squat.json），difficulty 3 与 tags.difficulty 同步"
+   ],
+   "flags": [
+    "动画为右腿支撑，startingSide 写 right（指支撑蹲的那条腿）"
+   ]
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：tags.synergistMuscles core→abs"
+   ],
+   "flags": [],
+   "r2By": "qua audit-r1 第二轮 G 组 2026-12-05"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "站着那条腿膝盖对着脚尖",
+    "en": "Standing knee tracks over your toes",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "背挺平，像往身后椅子上坐",
+    "en": "Flat back, sit back like into a chair",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边"
+  }
+ }
+}

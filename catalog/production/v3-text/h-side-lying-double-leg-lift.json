@@ -1,0 +1,214 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-side-lying-double-leg-lift",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-side-lying-double-leg-lift.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "侧卧双腿并拢侧抬",
+  "en": "Side-Lying Double Leg Lift"
+ },
+ "purpose": {
+  "zh": "侧躺用下面的前臂撑住，双腿伸直并拢，一起抬离垫子再慢慢放下；主要练侧腰和大腿两侧的力量",
+  "en": "Lying on your side propped on your bottom forearm, keep both legs straight and together, lift them off the mat as one, then lower them slowly. Mainly builds strength in the side of your waist and the outsides and insides of your thighs."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "双腿并拢伸直，一起抬起",
+    "en": "Legs straight and together, lift them as one"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "侧躺在垫子上，下面的前臂撑地、手肘在肩膀下方；上面的手扶在胯上，从头到脚成一条直线。",
+    "en": "Lie on your side on the mat, bottom forearm on the floor with the elbow under your shoulder; rest your top hand on your hip and line up from head to feet."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "收紧侧腰，两条腿贴在一起抬离垫子约 15 厘米，停 1 秒，再慢慢放下，别砸到垫子；一侧做完再换另一侧。",
+    "en": "Tighten the side of your waist and lift both legs together about 15 cm off the mat, pause for 1 second, then lower them slowly without dropping them. Finish one side, then switch to the other."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "只抬上面那条腿，两条腿分开了",
+   "en": "Lifting only the top leg so the legs come apart."
+  },
+  {
+   "zh": "身体往后翻，或者腿往前摆",
+   "en": "Rolling back, or letting your legs swing forward."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "双腿抬不起来时，先只抬上面那条腿，或者抬低一点",
+   "en": "If you can't lift both legs, start by lifting only the top leg, or lift a little lower."
+  },
+  {
+   "zh": "腰部不舒服就把动作做小一点，或者先停下",
+   "en": "If your lower back feels uncomfortable, make the move smaller or stop for now."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "obliques"
+  ],
+  "synergistMuscles": [
+   "hip-abductors",
+   "adductors"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "side-lying",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 30
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   8,
+   15
+  ],
+  "restSeconds": [
+   20,
+   45
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "侧躺并腿",
+   "en": "Legs stacked"
+  },
+  "peak": {
+   "zh": "双腿抬起",
+   "en": "Both legs up"
+  },
+  "end": {
+   "zh": "慢慢放下",
+   "en": "Lower slowly"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   }
+  ],
+  "perSide": "each-side-separately",
+  "sideSwitchSeconds": 10,
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第十三批新写（Hark 2026-12-06）：t-side-lying-straight-leg-abduction 的侧卧底子（左侧在下、左前臂撑垫、右手扶胯，骨盆不动不后翻）；两条腿各绕自己的胯关节一起上转 12°（上腿叠在下腿上，间距不变），骨盆比原底子抬高 5 mm（开了 6 mm 瑜伽垫，否则下脚和侧身陷进垫子约 7 mm）；脚踝中心高 7.2→24.3 cm（抬高约 17 cm），双膝全程 175.5–175.9°；一下 4 s：抬 1.0 s、停 1.0 s、放 1.2 s、垫上 0.8 s；8 s 两下",
+    "rep_hold（真实节奏 1.0 + 1.0 + 1.2 = 3.2 s 一下）；每侧 3 组 × 10 下，休 30 s；难度 2；startingSide=right 表示左侧在下、先练右侧（同 h-side-lying-oblique-v-up、t-side-lying-straight-leg-abduction 先例）",
+    "coverFrame 57（1.9 s，顶端停中段）"
+   ],
+   "flags": [
+    "垫上读数：躯干最低 −1.8～−0.1 mm、下脚 −2.2 mm、下手 −4.8 mm（垫子 6 mm 测量基准差，同以往有垫动作）；下侧大腿最低 1.9–2.9 mm（抬腿时以胯根为支点）",
+    "偏离派单：派单写「下侧前臂或手臂枕头」，候选表写「下臂伸直垫头、上手掌撑胸前地面」。本条按派单的前臂撑法做（t-side-lying-straight-leg-abduction 已发布底子），上手扶胯；未做伸直下臂垫头（需重写头/手臂构造，且模型头只能整体侧倾），上手撑地够不到（前臂撑起后上肩离地约 50 cm）",
+    "与 t-side-lying-straight-leg-abduction 侧卧直腿外展区分：那条只抬上面一条腿；本条两条腿并拢一起抬，下面的腿也离地",
+    "与 h-side-lying-oblique-v-up 侧卧侧屈 V 字起区分：那条上身和双腿同时抬成 V；本条上身不动，只抬双腿",
+    "与 h-inner-thigh 侧卧下腿内收区分：那条只抬下面的腿；本条双腿一起",
+    "接触：双腿并拢为真实接触，allowContact 只登记 thighL|thighR、footL|footR（检测网格：两脚 +2.2 → −1.7 mm、5–17 个接触格；两大腿靠胯根 −1.4 → −9.4 mm，顶端最深，在两腿之间、各机位看不到）；小腿之间 23–34 mm 空隙（膝稍朝前，非贴实）",
+    "右手扶胯：掌心离胯约 4 mm（1 个接触格，近景看是扶着）；粗胶囊自检 forearmR|torso −6 mm，网格竖直间距 54 mm，属胶囊模型偏差，非穿模；手位按原 spec 引擎 touch 解出位置固定（骨盆不动，结果恒定），未改检查工具"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.2,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "两腿贴紧一起抬",
+    "en": "Legs stay together",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "身体别往后翻",
+    "en": "Don't roll back",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边；换边准备 10 秒（training.sideSwitchSeconds，App 未接入）"
+  }
+ }
+}

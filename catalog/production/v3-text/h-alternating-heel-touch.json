@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-alternating-heel-touch",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-alternating-heel-touch.js",
     "https://www.nsca.com/contentassets/116c55d64e1343d2b264e05aaf158a91/basics_of_strength_and_conditioning_manual.pdf#page=57"
@@ -11,45 +11,53 @@
     "en": "Alternating Heel Touch"
   },
   "purpose": {
-    "zh": "肩胛离垫，左右侧弯，练习用腰腹两侧带动上身。",
-    "en": "Use the sides of your waist to move your upper body while the shoulders stay lifted."
+    "zh": "练肚子两侧，侧腰发力把上身往一边带",
+    "en": "Works the sides of your waist by bending your upper body side to side."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "双脚踩稳，右肩向右脚跟靠，让右手指尖轻碰鞋跟。",
-        "en": "Keep both feet planted and reach your right fingertips toward your right heel."
+        "zh": "肩膀离地，侧腰一弯，手指去碰这边脚跟",
+        "en": "Shoulders up, bend sideways and tap the heel on that side"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "两膝朝前，胸口朝上，左手也沿身体外侧去摸左脚跟。",
-        "en": "Point your knees forward and your chest up as the left hand reaches its heel."
+        "zh": "两脚踩实，膝盖朝上不动，只是上身往两边弯。",
+        "en": "Feet flat, knees still and pointing up. Only your upper body bends side to side."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "双肩保持离垫，两边各摸一次算一下。",
-        "en": "Keep your shoulders lifted. A reach to each side makes one pair."
+        "zh": "左右各碰一次算 1 次，肩膀一直别落回垫子。",
+        "en": "Tap both sides for 1 rep. Keep your shoulders off the mat the whole time."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "靠甩手去够脚，肩膀和腰侧几乎没动。",
-      "en": "Swinging the arms while the shoulders and waist barely move."
+      "zh": "光甩胳膊去够，肩膀和侧腰根本没动",
+      "en": "Swinging your arm to reach while your shoulders and waist barely move."
+    },
+    {
+      "zh": "头往前探，下巴顶着胸口",
+      "en": "Pushing your head forward with your chin jammed into your chest."
     }
   ],
   "cautions": [
     {
-      "zh": "脚跟靠近一些，手指轻轻能碰到就够。",
-      "en": "Bring the heels close enough for a light fingertip touch."
+      "zh": "碰不到就把脚往屁股这边挪近一点",
+      "en": "Can't reach? Move your feet closer to your butt."
+    },
+    {
+      "zh": "脖子发酸时把头放回垫上歇两下",
+      "en": "If your neck tires, rest your head on the mat for a couple of reps."
     }
   ],
   "tags": {
@@ -70,16 +78,16 @@
   "alternative": "h-crunch",
   "phases": {
     "start": {
-      "zh": "抬肩准备",
-      "en": "Lift the shoulders"
+      "zh": "抬起肩膀",
+      "en": "Lift your shoulders"
     },
     "peak": {
-      "zh": "向一侧轻碰",
-      "en": "Reach to one side"
+      "zh": "侧弯碰脚跟",
+      "en": "Tap your heel"
     },
     "end": {
-      "zh": "回中换边",
-      "en": "Return and alternate"
+      "zh": "回到中间",
+      "en": "Back to center"
     }
   },
   "defaultDose": {
@@ -90,22 +98,85 @@
   },
   "training": {
     "kind": "rep_alternate",
-    "perSide": "alternate",
-    "repUnit": "left+right",
     "leadSeconds": 1,
     "phases": [
       {
         "id": "go",
-        "seconds": 0.85
+        "seconds": 0.9
       },
       {
         "id": "hold",
-        "seconds": 0.23
+        "seconds": 0.3
       },
       {
         "id": "back",
-        "seconds": 0.92
+        "seconds": 0.8
       }
-    ]
+    ],
+    "perSide": "alternate",
+    "repUnit": "left+right",
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "肩膀离地，侧腰带着手走",
+        "en": "Shoulders up, waist leads the reach",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "下巴别顶着胸口，头放松",
+        "en": "Keep your chin off your chest",
+        "from": [
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
+        "cue1 去掉写死的「右肩/右手」（STYLE §4）；training 每侧 2.0 s 保留（0.9/0.3/0.8，source real-tempo r3），repSeconds 4.0",
+        "新增 voiceGuide（2 句讲解）",
+        "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）"
+      ],
+      "flags": [],
+      "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）"
+    }
   }
 }

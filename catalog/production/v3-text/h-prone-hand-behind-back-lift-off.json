@@ -1,158 +1,189 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "h-prone-hand-behind-back-lift-off",
-  "sources": [
-    "drill-anim/specs/h-prone-hand-behind-back-lift-off.js"
-  ],
-  "purpose": {
-    "zh": "手背从腰后轻抬，练肩膀在这个位置自己发力。",
-    "en": "Practise lifting the hand away from the lower back using the shoulder."
+ "format": "pose-hub-action-text@1",
+ "id": "h-prone-hand-behind-back-lift-off",
+ "sources": [
+  "drill-anim/specs/h-prone-hand-behind-back-lift-off.js"
+ ],
+ "purpose": {
+  "zh": "手背从腰后轻抬，练肩膀在这个位置自己发力。",
+  "en": "Practise lifting the hand away from the lower back using the shoulder."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "胸口留在垫上，轻轻抬起腰后的手背",
+    "en": "Keep your chest on the mat and lift the back of your hand gently"
+   }
   },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "胸口留在垫上，轻轻抬起腰后的手背",
-        "en": "Keep your chest on the mat and lift the back of your hand gently"
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "另一只手撑在垫上，肩别往耳边挤。",
-        "en": "Keep the other hand on the mat and the shoulders away from the ears."
-      }
-    },
-    {
-      "id": "cue3",
-      "primary": false,
-      "text": {
-        "zh": "抬一点就够，肘沿原来的方向移动。",
-        "en": "A small lift is enough, with the elbow following the same path."
-      }
-    }
-  ],
-  "commonErrors": [
-    {
-      "zh": "抬胸滚到一侧，把手从腰后甩开。",
-      "en": "Rolling the chest or using momentum to lift the hand."
-    }
-  ],
-  "cautions": [
-    {
-      "zh": "只做肩前方舒服的范围。",
-      "en": "Use a range that feels comfortable at the front of the shoulder."
-    }
-  ],
-  "phases": {
-    "start": {
-      "zh": "手背离腰",
-      "en": "Lift hand off back"
-    },
-    "peak": {
-      "zh": "胸口贴垫",
-      "en": "Keep chest down"
-    },
-    "end": {
-      "zh": "手背回腰",
-      "en": "Bring hand to back"
-    }
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "另一只手撑在垫上，肩别往耳边挤。",
+    "en": "Keep the other hand on the mat and the shoulders away from the ears."
+   }
   },
-  "name": {
-    "zh": "俯卧手背离腰",
-    "en": "Prone Hand-Behind-Back Lift-Off"
-  },
-  "reviewStatus": "ai-reviewed-r3-needs-user-review",
-  "tags": {
-    "category": "mobility",
-    "position": "prone",
-    "difficulty": 2,
-    "activeMuscles": [
-      "rotator-cuff"
-    ],
-    "synergistMuscles": [],
-    "equipment": [
-      "mat"
-    ]
-  },
-  "unilateral": true,
-  "startingSide": "right",
-  "defaultDose": {
-    "mode": "reps",
-    "sets": 2,
-    "reps": 7,
-    "restSeconds": 60
-  },
-  "training": {
-    "kind": "rep_hold",
-    "leadSeconds": 1,
-    "phases": [
-      {
-        "id": "go",
-        "seconds": 1
-      },
-      {
-        "id": "hold",
-        "seconds": 1
-      },
-      {
-        "id": "back",
-        "seconds": 2
-      }
-    ],
-    "source": "real-tempo r3",
-    "perSide": "each-side-separately",
-    "sideSwitchSeconds": 10
-  },
-  "voiceGuide": {
-    "format": "pose-hub-voice-guide@1",
-    "status": "script-only",
-    "mode": "reps",
-    "speechRate": {
-      "zhCharsPerSecond": 4,
-      "enWordsPerSecond": 2.5
-    },
-    "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 4,
-    "phaseCues": "none",
-    "count": {
-      "key": "n.{rep}",
-      "at": "rep-end"
-    },
-    "reminders": [
-      {
-        "afterRep": 6,
-        "key": "p.last_rep"
-      }
-    ],
-    "afterSet": {
-      "moreSets": [
-        "p.rest",
-        "sec.60"
-      ],
-      "allDone": [
-        "p.nice"
-      ],
-      "sideDone": [
-        "p.switch_left"
-      ]
-    },
-    "sides": {
-      "order": [
-        "right",
-        "left"
-      ],
-      "perSide": "each-side-separately"
-    }
-  },
-  "review": {
-    "r3": {
-      "changes": [
-        "姿势要点与画面待用户统一审样，训练以实际剂量和节奏执行。"
-      ],
-      "flags": []
-    }
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "抬一点就够，肘沿原来的方向移动。",
+    "en": "A small lift is enough, with the elbow following the same path."
+   }
   }
+ ],
+ "commonErrors": [
+  {
+   "zh": "抬胸滚到一侧，把手从腰后甩开。",
+   "en": "Rolling the chest or using momentum to lift the hand."
+  },
+  {
+   "zh": "耸肩或肩膀往前扣，用这股劲把手带起来。",
+   "en": "Shrugging or rolling the shoulder forward to lift the hand."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "只做肩前方舒服的范围。",
+   "en": "Use a range that feels comfortable at the front of the shoulder."
+  },
+  {
+   "zh": "手背放不到腰后，就先放在屁股上做。",
+   "en": "If your hand won't rest behind your waist, start with it on your butt."
+  }
+ ],
+ "phases": {
+  "start": {
+   "zh": "手背离腰",
+   "en": "Lift hand off back"
+  },
+  "peak": {
+   "zh": "胸口贴垫",
+   "en": "Keep chest down"
+  },
+  "end": {
+   "zh": "手背回腰",
+   "en": "Bring hand to back"
+  }
+ },
+ "name": {
+  "zh": "俯卧手背离腰",
+  "en": "Prone Hand-Behind-Back Lift-Off"
+ },
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "tags": {
+  "category": "mobility",
+  "position": "prone",
+  "difficulty": 2,
+  "activeMuscles": [
+   "rotator-cuff"
+  ],
+  "synergistMuscles": [],
+  "equipment": [
+   "mat"
+  ]
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 7,
+  "restSeconds": 20
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1
+   },
+   {
+    "id": "hold",
+    "seconds": 1
+   },
+   {
+    "id": "back",
+    "seconds": 2
+   }
+  ],
+  "source": "real-tempo r3",
+  "perSide": "each-side-separately",
+  "sideSwitchSeconds": 10
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "胸口贴垫，肩别往前扣",
+    "en": "Chest down, shoulder not rolling in",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.20"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately"
+  }
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "姿势要点与画面待用户统一审样，训练以实际剂量和节奏执行。"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径：常见错 1→2；注意事项 1→2（未改念的句子）"
+   ],
+   "flags": [],
+   "by": "Hark audit-r1-f r2 2026-12-05"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "defaultDose {'mode': 'reps', 'sets': 2, 'reps': 7, 'restSeconds': 60} → {'mode': 'reps', 'sets': 2, 'reps': 7, 'restSeconds': 20}"
+   ]
+  }
+ }
 }

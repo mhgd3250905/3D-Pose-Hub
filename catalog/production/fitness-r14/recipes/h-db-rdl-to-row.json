@@ -1,0 +1,90 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-rdl-to-row",
+  "nameZh": "哑铃硬拉接俯身划船",
+  "nameEn": "Dumbbell RDL to Row",
+  "spec": "drill-anim/specs/h-db-rdl-to-row.js",
+  "specSha256Lf": "9c96c5fd5ab8434060ee01f1d615de0b724b086c1902ede9d2bbf872df16badb",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.85,
+      0.15,
+      0.5
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 2.7
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (closed form, no solver; CPU check stride 1 + low-res stride-3 preview); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "开哥 2026-12-06 Pose-Hub 健身动作库 Hark：哑铃硬拉接俯身划船（candidates-r14h.md #3）",
+    "plans": "双脚与胯同宽站直，双手各握一只哑铃垂在大腿前、掌心朝身体；(1) 膝微屈、屁股向后推、背平，躯干前倾到约 68°，哑铃沿腿前方下滑到膝下（罗马尼亚硬拉）(2) 保持前倾，双臂屈肘把哑铃划到下肋旁、肘贴身侧，划的前段掌心由朝后转到朝里 (3) 顶端停 0.4 s (4) 慢放到手臂垂直 (5) 推胯向前起身站直；一次 5.0 s，2 次 10 s，首尾帧相同；躯干写法取 h-db-bent-over-row（刚性平背、骨盆高度由膝角反解），划船手臂 armRow 与双铃 v5 握铃取 h-db-bent-over-row / h-db-squat-curl",
+    "selectedSpec": "drill-anim/specs/h-db-rdl-to-row.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

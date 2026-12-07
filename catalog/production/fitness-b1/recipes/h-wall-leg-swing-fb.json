@@ -1,0 +1,68 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-wall-leg-swing-fb",
+  "nameZh": "扶墙前后摆腿",
+  "spec": "drill-anim/specs/h-wall-leg-swing-fb.js",
+  "specSha256Lf": "42af3baebc158c1168f346aac8c34c4df9bcd7e2bce5b9e090d730722bd57440",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.2,
+      0.25
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightAnkle",
+      "leftAnkle"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 3.1,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "drift": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "fitness-b1-draft",
+    "method": "Sandbox draft (CPU solve + V5 low-res preview), Hark 2026-12-04."
+  },
+  "source": {
+    "brief": "开哥 2026-12-04 Pose-Hub 新健身动作第一批（candidates.md）"
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

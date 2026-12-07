@@ -1,0 +1,4075 @@
+{
+  "format": "pose-hub-action-plan@1",
+  "base": "origin/qua/user-fix-r1 f6e6ace6",
+  "brief": "健身动作库 r14 第一批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 派单）：站姿三角式拉伸、靠墙倒立屈臂下放、双哑铃俯身划船（重试）、哑铃深蹲推举（重试）；沙箱预览（拼图 + 低清 mp4），成片交渲染机",
+  "status": "sandbox-preview",
+  "actions": [
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.15,
+      "gap": "handR:shinR",
+      "pen": "handR:shinR,handR:thighR,forearmR:thighR,forearmR:shinR",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs"
+      ],
+      "id": "h-triangle-stretch",
+      "nameZh": "站姿三角式拉伸",
+      "nameEn": "Standing Triangle Stretch",
+      "item": "站姿三角式拉伸（徒手，单侧计时拉伸）",
+      "plans": "宽站约 1.05 m，前脚（右）外转 90°、后脚内扣约 12°，两腿全程伸直（膝 176°）；双臂侧平举，上身向前脚一侧侧倾，前手落到小腿上段（膝下），另一臂伸直指天，两臂成一条竖线；保持后回到侧平举；10 s 一轮（0.6 s 静止、2.4 s 侧倾、4 s 保持、2.4 s 回正、0.6 s 静止），首尾帧相同；演示右侧，左侧为镜像",
+      "spec": "drill-anim/specs/h-triangle-stretch.js",
+      "camera": {
+        "dir": [
+          0,
+          0.12,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftWrist",
+          "rightWrist"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 5.0
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        54,
+        150,
+        299
+      ],
+      "sheetLabels": [
+        "start: wide stance, arms in a T",
+        "tipping over the front leg",
+        "hold: hand on the shin, top arm up",
+        "last frame = first frame"
+      ],
+      "sheetViews": "cam:0,0.12,1;side:-1,0.12,0.02;top:0.05,1,0.4;hand:-0.4,0.2,1:0,1,0:rightHand,0.18",
+      "related": "o-stand-sidebend",
+      "status": "sandbox-passing"
+    },
+    {
+      "hands": {
+        "left": "support",
+        "right": "support"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handL:head,handR:head",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/t-wall-handstand-hold.js",
+        "drill-anim/lib/ss-geo.mjs"
+      ],
+      "id": "h-wall-hspu-negative",
+      "nameZh": "靠墙倒立屈臂下放",
+      "nameEn": "Wall Handstand Push-Up Negative",
+      "item": "靠墙倒立屈臂下放（面墙倒立，瑜伽垫 + 墙）",
+      "plans": "面墙倒立（同 t-wall-handstand-hold：双手与肩同宽、掌根离墙约 22 cm、手指朝房间、手臂伸直、脚尖贴墙）；慢慢屈肘（肘向两侧略向后），身体下放到头接近垫面（头略在双手前方靠墙一侧，成三角），底部短停；之后回到顶端作为复位示意（真实做法：屈膝下墙、重新上墙）；10 s 一轮（1 s 顶端、4 s 下放、0.6 s 底部、3.2 s 回顶、1.2 s 顶端），首尾帧相同",
+      "spec": "drill-anim/specs/h-wall-hspu-negative.js",
+      "camera": {
+        "dir": [
+          1,
+          0.12,
+          0.35
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftShoulder",
+          "rightShoulder"
+        ],
+        "pad": 0.12,
+        "k": 1.0,
+        "at": 5.3
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "hand-L"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "hand-R"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        90,
+        159,
+        299
+      ],
+      "sheetLabels": [
+        "top: chest-to-wall handstand, arms straight",
+        "lowering",
+        "bottom: head just above the mat",
+        "last frame = first frame"
+      ],
+      "sheetViews": "cam:1,0.12,0.35;front:0.02,0.1,1;side:1,0.05,0.02;top:0.3,1,0.3",
+      "related": "t-wall-handstand-hold",
+      "status": "sandbox-passing"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.2,
+      "gap": "",
+      "pen": "handL:head,handR:head",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/h-db-bent-over-row.js"
+      ],
+      "id": "h-db-bent-over-row",
+      "nameZh": "双哑铃俯身划船",
+      "nameEn": "Bent-Over Dumbbell Row",
+      "item": "双哑铃俯身划船（双手各一只哑铃；12-04 b8 V5 肘夹 0.752 跳过，r14 重试）",
+      "plans": "双脚与髋同宽，膝盖微屈，屈髋俯身到躯干约前倾 45°，背部平直，头颈与躯干成一线；双手各握一只哑铃，手臂在肩下自然伸直；(1) 把两只哑铃拉向下肋，肘部贴近身体向后走 (2) 顶端停 0.4 s (3) 下放到手臂伸直；躯干、髋、膝全程不动；一次 5 s，循环 2 次 10 s；身体与手臂路径同 qua/fitness-b8-hark @c0978b01，r14 打开 hub elbowTwist 补偿（CAL.ETW，h-band-bent-over-row 同法）；哑铃沿用 b5–b8 双手握铃做法",
+      "spec": "drill-anim/specs/h-db-bent-over-row-r2.js",
+      "camera": {
+        "dir": [
+          -0.85,
+          0.15,
+          0.5
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.0
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        39,
+        60,
+        99
+      ],
+      "sheetLabels": [
+        "start: hinged 45 deg, arms straight",
+        "pulling: elbows back along the body",
+        "top hold: dumbbells by the lower ribs",
+        "lowering"
+      ],
+      "sheetViews": "cam:-0.85,0.15,0.5;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.17",
+      "related": "h-db-row",
+      "status": "skipped-dedupe"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.2,
+      "gap": "",
+      "pen": "handL:head,handR:head",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-db-squat-press",
+      "nameZh": "哑铃深蹲推举",
+      "nameEn": "Dumbbell Squat to Press",
+      "item": "哑铃深蹲推举（两只轻哑铃；12-04 b7 架肩位 V5 肘夹 0.754 跳过，r14 重试）",
+      "plans": "双脚约与肩同宽、脚尖略外开，双手各握一只哑铃架在肩前、掌心相对；(1) 下蹲到大腿约水平，脚跟踩实、膝对脚尖 (2) 站起到膝伸直 (3) 接着推举到手臂伸直、哑铃在肩正上方 (4) 放回肩前；不跳，头颈中立；一次 6 s，2 次 12 s；身体与手臂路径同 qua/fitness-b7-hark @2aa5343e 第 3 轮，r14 加 hub elbowTwist 补偿",
+      "spec": "drill-anim/specs/h-db-squat-press.js",
+      "camera": {
+        "dir": [
+          -0.55,
+          0.12,
+          0.83
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 4.6
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                12
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                12
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        60,
+        105,
+        138
+      ],
+      "sheetLabels": [
+        "start: dumbbells racked, palms facing",
+        "bottom: thighs about parallel",
+        "standing, knees straight",
+        "pressed overhead"
+      ],
+      "sheetViews": "cam:-0.55,0.12,0.83;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.17",
+      "related": "h-squat",
+      "status": "sandbox-passing"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handL:thighL,handR:thighR,handL:shinL,handR:shinR",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs",
+        "drill-anim/specs/_fr14q2.mjs"
+      ],
+      "id": "h-tuck-jump",
+      "nameZh": "抱膝跳",
+      "nameEn": "Tuck Jump",
+      "item": "抱膝跳（徒手，原地连续跳；r14 第二批）",
+      "plans": "双脚与髋同宽站立；快速半蹲（膝约 120°、屈髋、手臂后摆），前脚掌蹬地起跳、手臂前摆；腾空后双膝快速提向胸口（大腿过水平），双手前伸到膝盖上方；落地前腿打开，前脚掌先着地、脚跟落下、屈膝缓冲，再站直；一次 2.0 s（站 0.3、下蹲 0.4、蹬起 0.18、腾空 0.52、缓冲 0.28、站起 0.24、静止 0.08），3 次 6 s，首尾帧相同",
+      "spec": "drill-anim/specs/h-tuck-jump.js",
+      "camera": {
+        "dir": [
+          0.75,
+          0.12,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftKnee",
+          "rightKnee",
+          "leftToe",
+          "rightToe",
+          "pelvis"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 1.14
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                0.7
+              ],
+              [
+                1.55,
+                2.0
+              ],
+              [
+                2.0,
+                2.7
+              ],
+              [
+                3.55,
+                4.0
+              ],
+              [
+                4.0,
+                4.7
+              ],
+              [
+                5.55,
+                6.0
+              ]
+            ],
+            "label": "flat-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                0.7
+              ],
+              [
+                1.55,
+                2.0
+              ],
+              [
+                2.0,
+                2.7
+              ],
+              [
+                3.55,
+                4.0
+              ],
+              [
+                4.0,
+                4.7
+              ],
+              [
+                5.55,
+                6.0
+              ]
+            ],
+            "label": "flat-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        21,
+        34,
+        50
+      ],
+      "sheetLabels": [
+        "start: standing, arms down",
+        "dip: knees ~120, arms back",
+        "air: knees to chest (tuck)",
+        "landing: soft knees"
+      ],
+      "sheetViews": "cam:0.75,0.12,1;front:0,0.1,1;side:-1,0.12,0.02;top:0.2,1,0.6",
+      "related": "h-jumping-jack",
+      "status": "sandbox-passing",
+      "air": [
+        [
+          0.9,
+          1.38
+        ],
+        [
+          2.9,
+          3.38
+        ],
+        [
+          4.9,
+          5.38
+        ]
+      ],
+      "ground": [
+        [
+          0,
+          0.88
+        ],
+        [
+          1.4,
+          2.88
+        ],
+        [
+          3.4,
+          4.88
+        ],
+        [
+          5.4,
+          6.0
+        ]
+      ],
+      "brief": "健身动作库 r14 第二批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 03:37 派单）：抱膝跳、后踢腿跑、原地高抬腿跑；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "footR:torso,footL:torso,handL:torso,handR:torso",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs",
+        "drill-anim/specs/_fr14q2.mjs",
+        "drill-anim/specs/_fr14q2-run.mjs"
+      ],
+      "id": "h-butt-kicks",
+      "nameZh": "后踢腿跑",
+      "nameEn": "Butt Kicks",
+      "item": "后踢腿跑（徒手，原地小跑；r14 第二批）",
+      "plans": "原地小跑：前脚掌轻落地，摆动腿大腿基本朝下、小腿往后折，脚跟踢向屁股（膝约 52°）；上身直立略前倾 3°，手臂屈肘约 95° 前后自然摆、与脚交替；右脚先踢，一左一右 1.0 s，5 对 5 s，周期首尾相接",
+      "spec": "drill-anim/specs/h-butt-kicks.js",
+      "camera": {
+        "dir": [
+          -0.9,
+          0.12,
+          0.6
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftKnee",
+          "rightKnee",
+          "leftToe",
+          "rightToe",
+          "pelvis"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 0.7
+      },
+      "checks": {
+        "pins": [],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        6,
+        14,
+        21,
+        27
+      ],
+      "sheetLabels": [
+        "right foot down, left heel up",
+        "float: changing feet",
+        "left foot down, right heel up",
+        "right heel coming down"
+      ],
+      "sheetViews": "cam:-0.9,0.12,0.6;front:0,0.1,1;side:-1,0.12,0.02;top:0.2,1,0.6",
+      "related": "h-march-in-place",
+      "status": "sandbox-passing",
+      "air": [
+        [
+          0.41,
+          0.49
+        ],
+        [
+          0.91,
+          0.99
+        ],
+        [
+          1.41,
+          1.49
+        ],
+        [
+          1.91,
+          1.99
+        ],
+        [
+          2.41,
+          2.49
+        ],
+        [
+          2.91,
+          2.99
+        ],
+        [
+          3.41,
+          3.49
+        ],
+        [
+          3.91,
+          3.99
+        ],
+        [
+          4.41,
+          4.49
+        ],
+        [
+          4.91,
+          4.99
+        ]
+      ],
+      "groundL": [
+        [
+          0.5,
+          0.9
+        ],
+        [
+          1.5,
+          1.9
+        ],
+        [
+          2.5,
+          2.9
+        ],
+        [
+          3.5,
+          3.9
+        ],
+        [
+          4.5,
+          4.9
+        ]
+      ],
+      "groundR": [
+        [
+          0,
+          0.4
+        ],
+        [
+          1,
+          1.4
+        ],
+        [
+          2,
+          2.4
+        ],
+        [
+          3,
+          3.4
+        ],
+        [
+          4,
+          4.4
+        ]
+      ],
+      "brief": "健身动作库 r14 第二批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 03:37 派单）：抱膝跳、后踢腿跑、原地高抬腿跑；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handL:thighL,handR:thighR,handL:torso,handR:torso,footR:shinL,footL:shinR",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs",
+        "drill-anim/specs/_fr14q2.mjs",
+        "drill-anim/specs/_fr14q2-run.mjs"
+      ],
+      "id": "h-high-knees",
+      "nameZh": "原地高抬腿跑",
+      "nameEn": "High Knees",
+      "item": "原地高抬腿跑（徒手，原地跑；r14 第二批）",
+      "plans": "原地快跑：前脚掌着地，摆动腿膝盖抬到髋高（大腿约水平、小腿垂在膝下），换脚时短暂腾空；上身直立，手臂屈肘约 90° 前后摆、与脚交替；右膝先抬，一左一右 1.0 s，5 对 5 s，周期首尾相接；与 h-march-in-place 区分：跑动节奏、膝到髋高、有腾空",
+      "spec": "drill-anim/specs/h-high-knees.js",
+      "camera": {
+        "dir": [
+          0.75,
+          0.12,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftKnee",
+          "rightKnee",
+          "leftToe",
+          "rightToe",
+          "pelvis"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 0.65
+      },
+      "checks": {
+        "pins": [],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        5,
+        13,
+        20,
+        27
+      ],
+      "sheetLabels": [
+        "right foot down, left knee up",
+        "float: changing feet",
+        "left foot down, right knee at hip height",
+        "right foot landing"
+      ],
+      "sheetViews": "cam:0.75,0.12,1;front:0,0.1,1;side:-1,0.12,0.02;top:0.2,1,0.6",
+      "related": "h-march-in-place",
+      "status": "sandbox-passing",
+      "air": [
+        [
+          0.41,
+          0.49
+        ],
+        [
+          0.91,
+          0.99
+        ],
+        [
+          1.41,
+          1.49
+        ],
+        [
+          1.91,
+          1.99
+        ],
+        [
+          2.41,
+          2.49
+        ],
+        [
+          2.91,
+          2.99
+        ],
+        [
+          3.41,
+          3.49
+        ],
+        [
+          3.91,
+          3.99
+        ],
+        [
+          4.41,
+          4.49
+        ],
+        [
+          4.91,
+          4.99
+        ]
+      ],
+      "groundL": [
+        [
+          0.5,
+          0.9
+        ],
+        [
+          1.5,
+          1.9
+        ],
+        [
+          2.5,
+          2.9
+        ],
+        [
+          3.5,
+          3.9
+        ],
+        [
+          4.5,
+          4.9
+        ]
+      ],
+      "groundR": [
+        [
+          0,
+          0.4
+        ],
+        [
+          1,
+          1.4
+        ],
+        [
+          2,
+          2.4
+        ],
+        [
+          3,
+          3.4
+        ],
+        [
+          4,
+          4.4
+        ]
+      ],
+      "brief": "健身动作库 r14 第二批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 03:37 派单）：抱膝跳、后踢腿跑、原地高抬腿跑；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handR:torso,handL:torso,forearmR:torso,forearmL:torso",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs",
+        "drill-anim/specs/_fr14q2.mjs"
+      ],
+      "id": "h-db-renegade-row",
+      "nameZh": "哑铃俯撑划船",
+      "nameEn": "Dumbbell Renegade Row",
+      "item": "哑铃俯撑划船（两只哑铃立在垫上，双手各握一只；r14 第三批）",
+      "plans": "高位平板：双手各握一只立在垫上的哑铃（六角片平面着垫、握把沿身体方向、掌心相对），哑铃在肩正下方，双脚略宽于髋（踝距约 32 cm），头到脚跟一条直线；一侧把哑铃沿身体划向肋旁/髋前（肘贴身向后走、前臂基本竖直），顶端停 0.4 s，再放回原位；另一侧同样做；髋与躯干全程不转、不塌腰，支撑臂伸直（肘 175.5°）；右侧先做，每侧 3 s（静 0.3、上拉 1.0、顶 0.4、下放 1.0、静 0.3），左右各一次 6 s，首尾帧相同；哑铃沿用 h-db-squat-press 双手握铃做法",
+      "spec": "drill-anim/specs/h-db-renegade-row.js",
+      "camera": {
+        "dir": [
+          -0.5,
+          0.35,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftShoulder",
+          "rightShoulder"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 1.5
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                6
+              ]
+            ],
+            "label": "foot-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                6
+              ]
+            ],
+            "label": "foot-L"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                0.3
+              ],
+              [
+                2.7,
+                6
+              ]
+            ],
+            "label": "hand-R"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                3.3
+              ],
+              [
+                5.7,
+                6
+              ]
+            ],
+            "label": "hand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        24,
+        45,
+        135
+      ],
+      "sheetLabels": [
+        "start: high plank on two dumbbells",
+        "right row: pulling, elbow back",
+        "right top: dumbbell by the ribs",
+        "left top: dumbbell by the ribs"
+      ],
+      "sheetViews": "cam:-0.5,0.35,1;sideR:0,0.12,-1;head:-1,0.2,0.02;hand:-0.3,0.3,-1:0,1,0:rightHand,0.22",
+      "related": "h-plank-alternating-arm-reach",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第三批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 04:34 派单）：哑铃俯撑划船、单臂哑铃抓举；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handR:head,forearmR:head,handL:thighL,handR:thighR,forearmR:thighR",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs"
+      ],
+      "id": "h-db-single-arm-snatch",
+      "nameZh": "单臂哑铃抓举",
+      "nameEn": "Single-Arm Dumbbell Snatch",
+      "item": "单臂哑铃抓举（一只哑铃，单手；r14 第三批）",
+      "plans": "双脚与髋同宽，右手握一只哑铃垂在大腿前（掌心朝内）；屈髋屈膝、背平，把哑铃放到两脚之间小腿中段；伸髋发力站起，哑铃贴着身体前侧往上拉（肘高、往外），翻腕到肘在下、掌心朝前，接着上推到头顶锁肘（肘 ≥172°），停 0.5 s；放回肩前再放回大腿前；左手自然下垂，发力时向侧打开保持平衡；一次 4.0 s（站 0.3、下放 0.8、底 0.2、发力上拉翻腕推起 0.8、顶 0.5、放肩前 0.45、放回 0.65、站 0.3），2 次 8 s，首尾帧相同；哑铃沿用 h-db-squat-press 单手握铃做法",
+      "spec": "drill-anim/specs/h-db-single-arm-snatch.js",
+      "camera": {
+        "dir": [
+          -0.6,
+          0.12,
+          0.8
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.35
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        36,
+        49,
+        55,
+        70
+      ],
+      "sheetLabels": [
+        "bottom: hinged, dumbbell between the feet",
+        "high pull: elbow high",
+        "turnover: elbow under, palm forward",
+        "overhead lockout"
+      ],
+      "sheetViews": "cam:-0.6,0.12,0.8;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.2",
+      "related": "h-kb-swing",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第三批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 04:34 派单）：哑铃俯撑划船、单臂哑铃抓举；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handL:torso,handR:torso,forearmL:torso,forearmR:torso,handL:head,handR:head",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-db-tate-press",
+      "nameZh": "哑铃泰特推举",
+      "nameEn": "Dumbbell Tate Press",
+      "item": "哑铃泰特推举（仰卧屈膝，双手各一只哑铃；r14 第四批）",
+      "plans": "仰卧屈膝、双脚踩垫；双手各握一只哑铃伸直在胸上方（肘 ≥172°），掌心朝脚、两只哑铃两头相对成一线；屈肘时肘向外张，前臂向内倒，哑铃内侧一头向下、向内落到下胸口轻碰（不穿入），上臂不放到垫面；再伸肘推回；不落向额头（区别于 h-db-floor-skull-crusher）、肘不贴身下放（区别于 h-db-floor-press）；一次 3.5 s（顶 0.3、下放 1.4、轻碰 0.3、推回 1.2、顶 0.3），2 次 7 s，首尾帧相同；身体沿用 h-db-floor-skull-crusher 仰卧屈膝，哑铃沿用 h-db-squat-press 双手握铃做法",
+      "spec": "drill-anim/specs/h-db-tate-press.js",
+      "camera": {
+        "dir": [
+          0.65,
+          0.55,
+          0.85
+        ],
+        "fit": [
+          "head",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.16,
+        "k": 0.88,
+        "at": 1.85
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        30,
+        55,
+        90
+      ],
+      "sheetLabels": [
+        "top: arms straight, dumbbells end to end",
+        "elbows out, forearms tipping in",
+        "bottom: inner plates on the chest",
+        "pressing back up"
+      ],
+      "sheetViews": "cam:0.65,0.55,0.85;feet:1,0.35,0.02;side:0.02,0.15,-1;top:0.15,1,0.02",
+      "related": "h-db-floor-skull-crusher",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第四批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 05:39 派单）：哑铃泰特推举、坐地哑铃推举；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handL:head,handR:head,footL:footR",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-db-z-press",
+      "nameZh": "坐地哑铃推举",
+      "nameEn": "Dumbbell Z Press",
+      "item": "坐地哑铃推举（坐垫上双腿伸直并拢，双手各一只哑铃；r14 第四批）",
+      "plans": "坐在垫上，双腿向前伸直并拢（膝 ≥172°）、脚跟着垫脚尖朝上，躯干直立不后仰、背后无靠；双手各握一只哑铃架在肩前、掌心相对；向上推到头顶锁肘（肘 ≥172°）、哑铃在肩正上方，再放回肩前；区别于站姿 h-db-press、坐椅有靠 h-chair-seated-db-shoulder-press；一次 3.5 s（架肩 0.3、推起 1.2、顶 0.4、下放 1.3、架肩 0.3），2 次 7 s，首尾帧相同；手臂路径与 hub elbowTwist 补偿沿用 h-db-squat-press（r14 第 2 轮），坐姿沿用 h-floor-seated-twist 长坐",
+      "spec": "drill-anim/specs/h-db-z-press.js",
+      "camera": {
+        "dir": [
+          -0.75,
+          0.15,
+          0.65
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 1.6
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        27,
+        48,
+        80
+      ],
+      "sheetLabels": [
+        "rack: long sit, dumbbells at the shoulders",
+        "pressing up",
+        "top: elbows locked over the shoulders",
+        "lowering to the shoulders"
+      ],
+      "sheetViews": "cam:-0.75,0.15,0.65;front:0,0.1,1;side:-1,0.12,0.02;top:0.2,1,0.6",
+      "related": "h-db-press",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第四批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 05:39 派单）：哑铃泰特推举、坐地哑铃推举；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "head:upperArmL",
+      "pen": "head:upperArmL,handR:thighR,forearmR:thighR,handR:torso,forearmR:torso",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/flare2-r2.mjs",
+        "drill-anim/lib/neck-relief-floor-r1.mjs"
+      ],
+      "id": "h-db-side-lying-lateral-raise",
+      "nameZh": "侧卧哑铃侧平举",
+      "nameEn": "Side-Lying Dumbbell Lateral Raise",
+      "item": "侧卧哑铃侧平举（侧卧垫上，上侧手一只哑铃；r14 第五批）",
+      "plans": "左侧卧在垫上，下侧（左）手臂伸过头顶贴垫当枕头、头枕在上面，髋膝微屈、双腿叠放；上侧（右）手握一只哑铃放在大腿前方；手臂伸直（肘 ≥172°，可微屈）向体侧上举到约垂直地面，再慢慢放回大腿前方；躯干不后翻；单侧，示范右手，另一侧为镜像；一次 3.5 s（静 0.3、上举 1.2、顶 0.4、下放 1.3、静 0.3），2 次 7 s，首尾帧相同；侧卧身体沿用 h-side-lying-neck-lift，哑铃沿用 h-db-z-press 单手握铃做法",
+      "spec": "drill-anim/specs/h-db-side-lying-lateral-raise.js",
+      "camera": {
+        "dir": [
+          0,
+          0.35,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftElbow",
+          "rightElbow",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 1.6
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "hand-L"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "foot-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "foot-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        27,
+        48,
+        80
+      ],
+      "sheetLabels": [
+        "start: side-lying, dumbbell in front of the thigh",
+        "raising out to the side, arm straight",
+        "top: arm about vertical",
+        "lowering slowly"
+      ],
+      "sheetViews": "cam:0,0.35,1;top:0.02,1,0.3;head:1,0.2,0.05;feet:-1,0.25,0.35",
+      "related": "h-db-lateral",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第五批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 06:14 派单）：侧卧哑铃侧平举、单膝跪姿单臂哑铃推举；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handR:head,forearmR:head,handL:thighL,forearmL:thighL,handL:torso,forearmL:torso",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/lib/neck-relief-floor-r1.mjs"
+      ],
+      "id": "h-db-half-kneeling-press",
+      "nameZh": "单膝跪姿单臂哑铃推举",
+      "nameEn": "Half-Kneeling Single-Arm Dumbbell Press",
+      "item": "单膝跪姿单臂哑铃推举（半跪垫上，与后膝同一侧的手一只哑铃；r14 第五批）",
+      "plans": "半跪在垫上：前（左）脚踩地屈膝约 90°，后（右）膝、小腿、脚背着垫；与后膝同一侧的（右）手握一只哑铃在肩前、掌心朝内；竖直向上推到头顶锁肘（肘 ≥172°）、哑铃在肩正上方，再放回肩前；躯干直立不侧倾，另一只手臂在体侧自然下垂；单侧，示范右手右膝着地，另一侧为镜像；一次 3.5 s（架肩 0.3、推起 1.2、顶 0.4、放回 1.3、架肩 0.3），2 次 7 s，首尾帧相同；半跪身体沿用 h-half-kneeling-overhead-reach，推举臂与 hub elbowTwist 补偿沿用 h-db-z-press，单手握铃同 h-db-z-press",
+      "spec": "drill-anim/specs/h-db-half-kneeling-press.js",
+      "camera": {
+        "dir": [
+          0.7,
+          0.12,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 1.6
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "foot-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "foot-L"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "hand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        27,
+        48,
+        80
+      ],
+      "sheetLabels": [
+        "rack: half kneeling, dumbbell at the shoulder",
+        "pressing straight up",
+        "top: elbow locked over the shoulder",
+        "lowering to the shoulder"
+      ],
+      "sheetViews": "cam:0.7,0.12,1;front:1,0.1,0.02;side:0.02,0.12,1;back:-1,0.15,0.02",
+      "related": "h-db-press",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第五批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 06:14 派单）：侧卧哑铃侧平举、单膝跪姿单臂哑铃推举；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handL:thighL,handR:thighR,forearmL:thighL,forearmR:thighR,handL:head,handR:head,handL:torso,handR:torso",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs"
+      ],
+      "id": "h-db-hang-clean",
+      "nameZh": "双哑铃悬垂翻",
+      "nameEn": "Dumbbell Hang Clean",
+      "item": "双哑铃悬垂翻（双手各一只哑铃；r14 第六批）",
+      "plans": "站姿，双手各握一只哑铃垂在大腿前（掌心朝大腿、握把左右横）；微屈膝屈髋、背平，把哑铃下放到膝盖上方（悬垂位）；快速伸髋伸膝（站直相位膝 ≥172°），哑铃贴身上提、肘高往外，顺势翻肘把哑铃接到肩前（架铃位：肘向前、掌心相对），接铃同时微屈膝缓冲，再站直；之后把哑铃放回大腿前；一次 4.0 s（站 0.3、下放 0.7、悬垂 0.2、发力上拉翻肘 0.6、缓冲站直 0.55、架铃 0.25、放回 1.0、站 0.4），2 次 8 s，首尾帧相同；身体写法同 h-db-single-arm-snatch（屈髋插值 + 接铃屈膝），手臂世界坐标关键帧同抓举，双手握铃同 h-db-squat-press",
+      "spec": "drill-anim/specs/h-db-hang-clean.js",
+      "camera": {
+        "dir": [
+          -0.6,
+          0.12,
+          0.8
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.4
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        33,
+        47,
+        54,
+        72
+      ],
+      "sheetLabels": [
+        "hang: dumbbells just above the knees",
+        "high pull: elbows high and out",
+        "catch: rack with a knee dip",
+        "standing tall in the rack"
+      ],
+      "sheetViews": "cam:-0.6,0.12,0.8;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.2",
+      "related": "h-db-single-arm-snatch",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第六批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 06:48 派单）：双哑铃悬垂翻、哑铃过头深蹲；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handL:head,handR:head,forearmL:head,forearmR:head",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-db-overhead-squat",
+      "nameZh": "哑铃过头深蹲",
+      "nameEn": "Dumbbell Overhead Squat",
+      "item": "哑铃过头深蹲（两只轻哑铃，双手举过头；r14 第六批）",
+      "plans": "双脚约与肩同宽、脚尖略外开，双手各握一只哑铃推到头顶锁肘（肘 ≥172°），掌心朝前偏内；保持手臂锁在头顶、胸口尽量直立，下蹲到大腿约水平，脚后跟踩实、膝对脚尖，再站起到膝伸直（≥172°）；手臂全程在脚掌中段上方附近；一次 4.0 s（静 0.4、下蹲 1.6、底 0.3、站起 1.3、静 0.4），2 次 8 s，首尾帧相同；身体沿用 h-db-squat-press 深蹲写法（底部前倾 36° → 28°），手臂取 h-db-squat-press 头顶锁肘位并按前倾往后补 70%，双手握铃同 h-db-squat-press",
+      "spec": "drill-anim/specs/h-db-overhead-squat.js",
+      "camera": {
+        "dir": [
+          -0.6,
+          0.12,
+          0.8
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.15
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        36,
+        64,
+        90
+      ],
+      "sheetLabels": [
+        "start: dumbbells locked overhead",
+        "squatting down, arms stay up",
+        "bottom: thighs about parallel",
+        "standing back up"
+      ],
+      "sheetViews": "cam:-0.6,0.12,0.8;front:0,0.1,1;side:-1,0.12,0.02;top:0.2,1,0.6",
+      "related": "h-db-squat-press",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第六批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 06:48 派单）：双哑铃悬垂翻、哑铃过头深蹲；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handL:head,handR:head,forearmL:head,forearmR:head,handR:handL,forearmL:handR,forearmR:handL",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-db-halo",
+      "nameZh": "哑铃绕头",
+      "nameEn": "Dumbbell Halo",
+      "item": "哑铃绕头（一只哑铃，双手同握；r14 第七批）",
+      "plans": "站姿，双脚约与髋同宽；双手上下叠握一只哑铃的握把（右手在上），哑铃竖在胸前、铃头朝上；屈肘把哑铃贴近头部绕一圈：从一侧头旁上方经过→脑后→另一侧头旁→回到胸前；躯干与胯全程不动，肩不耸；第 1 次先往右、第 2 次先往左（交替方向），一次 4.0 s（静 0.3、绕一圈 3.4、静 0.3），2 次 8 s，首尾帧相同；双手握铃沿用 h-db-overhead-squat 的握铃设置（右手 v5.grip + 哑铃，左手 v5.grip2 握在同一根握把上）",
+      "spec": "drill-anim/specs/h-db-halo.js",
+      "camera": {
+        "dir": [
+          -0.6,
+          0.15,
+          0.8
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.0
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        45,
+        60,
+        75
+      ],
+      "sheetLabels": [
+        "start: dumbbell upright at the chest",
+        "round the right side of the head",
+        "behind the head",
+        "round the left side"
+      ],
+      "sheetViews": "cam:-0.6,0.15,0.8;front:0,0.1,1;side:-1,0.12,0.02;top:0.05,1,0.25",
+      "related": "h-db-overhead-squat",
+      "status": "skipped-halo",
+      "brief": "健身动作库 r14 第七批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 07:29 派单）：哑铃绕头、原地青蛙跳；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handL:shinL,handR:shinR,forearmL:thighL,forearmR:thighR,upperArmL:thighL,upperArmR:thighR,forearmL:shinL,forearmR:shinR",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs",
+        "drill-anim/specs/_fr14q2.mjs"
+      ],
+      "id": "h-frog-jump",
+      "nameZh": "原地青蛙跳",
+      "nameEn": "Frog Jump",
+      "item": "原地青蛙跳（徒手，原地连续跳；r14 第七批）",
+      "plans": "双脚略宽于肩（踝距约 42 cm）、脚尖外开 25°；深蹲到底（膝约 50°、上身前倾 50°），双手指尖点地（手在两脚之间）；前脚掌蹬地向上跳起，双臂上摆过头，空中身体伸直（膝 ≥172°）；前脚掌先着地、脚跟落下、屈膝缓冲，回到深蹲手点地；原地不前移；一次 3.0 s（底 0.45、蹬起 0.4、腾空 0.55、缓冲回到底 0.9、底 0.7），2 次 6 s，首尾帧相同；脚着地模型同 h-tuck-jump（_fr14q2.mjs 前脚掌接地，脚尖外开时沿脚方向放前脚掌）",
+      "spec": "drill-anim/specs/h-frog-jump.js",
+      "camera": {
+        "dir": [
+          0.7,
+          0.12,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftKnee",
+          "rightKnee",
+          "leftToe",
+          "rightToe",
+          "pelvis"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 1.12
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                0.5
+              ],
+              [
+                1.62,
+                3.5
+              ],
+              [
+                4.62,
+                6.0
+              ]
+            ],
+            "label": "flat-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                0.5
+              ],
+              [
+                1.62,
+                3.5
+              ],
+              [
+                4.62,
+                6.0
+              ]
+            ],
+            "label": "flat-L"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                0.45
+              ],
+              [
+                2.3,
+                3.45
+              ],
+              [
+                5.3,
+                6.0
+              ]
+            ],
+            "label": "touch-R"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                0.45
+              ],
+              [
+                2.3,
+                3.45
+              ],
+              [
+                5.3,
+                6.0
+              ]
+            ],
+            "label": "touch-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        22,
+        34,
+        57
+      ],
+      "sheetLabels": [
+        "bottom: deep squat, fingertips on the floor",
+        "drive: arms swing up, heels rise",
+        "air: body straight, arms overhead",
+        "landing: soft knees, sinking back down"
+      ],
+      "sheetViews": "cam:0.7,0.12,1;front:0,0.1,1;side:-1,0.12,0.02;top:0.2,1,0.6",
+      "related": "h-tuck-jump",
+      "status": "sandbox-passing",
+      "air": [
+        [
+          0.86,
+          1.39
+        ],
+        [
+          3.86,
+          4.39
+        ]
+      ],
+      "ground": [
+        [
+          0,
+          0.85
+        ],
+        [
+          1.4,
+          3.85
+        ],
+        [
+          4.4,
+          6.0
+        ]
+      ],
+      "brief": "健身动作库 r14 第七批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 07:29 派单）：哑铃绕头、原地青蛙跳；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handL:thighL,handR:thighR",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-chair-straight-leg-bridge",
+      "nameZh": "脚跟搭椅直腿臀桥",
+      "nameEn": "Straight-Leg Bridge with Heels on a Chair",
+      "item": "脚跟搭椅直腿臀桥（瑜伽垫 + 椅子；r14 第八批）",
+      "plans": "仰卧在垫上，双脚跟搭在椅面前沿、脚尖朝上，两腿伸直（膝 ≥172°），双臂贴垫、掌心钉地；脚跟往下压把臀部抬到肩–胯–踝一线，顶端停 1 s，再慢慢放到臀部轻触垫面，接着起；一次 4.0 s（静 0.2、上 1.0、停 1.0、放 1.5、触垫 0.3），2 次 8 s，首尾帧相同；坐标、垫、椅、手臂与求解写法同 w-feet-on-chair-bridge（-r2 手臂滚转），脚跟沿椅面外移、双腿 reach 约束伸直",
+      "spec": "drill-anim/specs/h-chair-straight-leg-bridge.js",
+      "camera": {
+        "dir": [
+          0.1,
+          0.2,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee",
+          "leftPalm",
+          "rightPalm"
+        ],
+        "pad": 0.16,
+        "k": 1.0,
+        "at": 1.7
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "heel-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "heel-L"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "hand-R"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "hand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        3,
+        21,
+        51,
+        95
+      ],
+      "sheetLabels": [
+        "bottom: heels on the seat, legs straight",
+        "rising: heels press down",
+        "top hold: shoulders-hips-ankles in one line",
+        "lowering slowly"
+      ],
+      "sheetViews": "cam:0.1,0.2,1;feet:1,0.3,0.05;top:0.05,1,0.3;side:0.02,0.15,-1",
+      "related": "w-feet-on-chair-bridge",
+      "status": "skipped-chair-floor",
+      "brief": "健身动作库 r14 第八批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 08:15 派单）：脚跟搭椅直腿臀桥、前臂撑起臂屈伸、前臂侧桥肘膝收；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handL:thighL,handR:thighR",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-sphinx-pushup",
+      "nameZh": "前臂撑起臂屈伸",
+      "nameEn": "Sphinx Push-Up",
+      "item": "前臂撑起臂屈伸（瑜伽垫；r14 第八批）",
+      "plans": "前臂平板（肘在肩下、前臂贴垫、双手掌平放在肘前方，前脚掌撑地、身体一线），掌根压地伸直双肘把前臂抬离垫面（肘 ≥172° 到顶），再屈肘把前臂放回；手掌全程不挪、脚尖不滑、膝 ≥172°；一次 3.5 s（底 0.4、撑起 1.2、顶 0.4、放回 1.2、底 0.3），2 次 7 s，首尾帧相同；坐标与前臂平板同 h-forearm-plank，求解器 px/py/h0：手臂 reach 角度与肩高按 ext 轨道走（底部肘角 108° 让前臂落垫），双腿伸直绕脚尖转",
+      "spec": "drill-anim/specs/h-sphinx-pushup.js",
+      "camera": {
+        "dir": [
+          -0.45,
+          0.3,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftShoulder",
+          "rightShoulder"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 1.8
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "hand-R"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "hand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        6,
+        30,
+        54,
+        78
+      ],
+      "sheetLabels": [
+        "bottom: forearm plank, palms flat ahead of the elbows",
+        "pressing up: forearms leave the mat",
+        "top: arms straight, body one line",
+        "lowering the forearms back down"
+      ],
+      "sheetViews": "cam:-0.45,0.3,1;side:0.02,0.15,1;front:-1,0.3,0.05;top:0.05,1,0.3",
+      "related": "h-forearm-plank",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第八批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 08:15 派单）：脚跟搭椅直腿臀桥、前臂撑起臂屈伸、前臂侧桥肘膝收；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "forearmR:thighR,upperArmR:thighR,handR:head,forearmR:head",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-side-plank-crunch",
+      "nameZh": "前臂侧桥肘膝收",
+      "nameEn": "Forearm Side Plank Crunch",
+      "item": "前臂侧桥肘膝收（瑜伽垫；r14 第八批）",
+      "plans": "直腿前臂侧桥（左前臂撑、肘在肩下、两腿伸直叠放、髋抬起头–躯干–腿一线），上侧手臂沿身体伸直过头；上侧腿屈膝前提、同时上侧手臂屈肘往下，肘膝靠近（不碰），再伸展回原位；下侧前臂与下侧脚全程不动；一次 3.0 s（起 0.3、收 1.0、停 0.3、伸回 1.1、起 0.3），2 次 6 s，首尾帧相同；身体与求解器原样取 t-forearm-side-plank，只动上侧手臂（胸坐标腕点）与上侧腿（髋坐标踝点）",
+      "spec": "drill-anim/specs/h-side-plank-crunch.js",
+      "camera": {
+        "dir": [
+          0.18,
+          0.12,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "rightKnee",
+          "pelvis"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 1.45
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                6
+              ]
+            ],
+            "label": "forearm-L"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                6
+              ]
+            ],
+            "label": "foot-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        6,
+        24,
+        45,
+        66
+      ],
+      "sheetLabels": [
+        "start: side plank, top arm past the head",
+        "crunching: knee forward, elbow down",
+        "elbow and knee close",
+        "reaching back out"
+      ],
+      "sheetViews": "cam:0.18,0.12,1;front:0.05,0.2,1;top:0.05,1,0.3;feet:-1,0.3,0.1",
+      "related": "t-forearm-side-plank",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第八批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 08:15 派单）：脚跟搭椅直腿臀桥、前臂撑起臂屈伸、前臂侧桥肘膝收；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handL:thighL,handR:thighR,forearmL:torso,forearmR:torso,handL:head,handR:head",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-db-curl-to-press",
+      "nameZh": "哑铃弯举接推举",
+      "nameEn": "Dumbbell Curl to Press",
+      "item": "哑铃弯举接推举（站姿，双手各一只哑铃；r14 第九批）",
+      "plans": "站直，双脚约与髋同宽到肩宽，双手各握一只哑铃垂在体侧（肘 ≥172°、掌心朝内，锤式握）；(1) 锤式弯举到肩前（架铃位：掌心相对、肘在身前）(2) 转腕向上推到头顶锁肘（肘 ≥172°），掌心转向前约 60° (3) 原路放回肩前（掌心相对）(4) 伸肘放回体侧到手臂伸直（肘 ≥172°）；身体不动、不借腿；一次 5.0 s（静 0.25、弯举 0.95、架铃 0.15、推起 0.95、顶 0.3、放回 0.95、架铃 0.15、放下 1.05、静 0.25），2 次 10 s，首尾帧相同；站姿取 h-db-squat-press 站立，推举段手臂路径与 hub elbowTwist 补偿沿用 h-db-squat-press 第 2 轮，双手握铃同 h-db-squat-press",
+      "spec": "drill-anim/specs/h-db-curl-to-press.js",
+      "camera": {
+        "dir": [
+          -0.6,
+          0.12,
+          0.8
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.45
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        22,
+        38,
+        73
+      ],
+      "sheetLabels": [
+        "start: arms straight at the sides, palms in",
+        "hammer curl: elbows bending",
+        "rack: dumbbells at the shoulders, palms facing",
+        "pressed overhead, elbows locked"
+      ],
+      "sheetViews": "cam:-0.6,0.12,0.8;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.2",
+      "related": "h-db-squat-press",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第九批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 09:44 派单）：哑铃弯举接推举、单杠屈臂悬垂、三腿下犬式；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "bar-grasp",
+        "right": "bar-grasp"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.03,
+      "gap": "",
+      "pen": "head:forearmL,head:forearmR,handL:head,handR:head",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/h-doorway-bar-negative-pull-up-r2.js",
+        "drill-anim/specs/_r3-doorway-head-clearance-r2.mjs",
+        "tools/action-completion-v3-r2/fixed-bar-grip-r1.mjs"
+      ],
+      "id": "h-flexed-arm-hang",
+      "nameZh": "单杠屈臂悬垂",
+      "nameEn": "Flexed-Arm Hang",
+      "item": "单杠屈臂悬垂（单杠，正手握；r14 第九批）",
+      "plans": "正手握杠略宽于肩（手距约 47 cm），下巴高过杠，肘向两侧打开、屈臂静止悬垂，双腿自然下垂、膝微屈；保持后慢慢放到手臂伸直（肘 ≥172°）短暂直臂悬垂，再拉回下巴过杠继续保持；8 s 一轮（保持 3.0、慢放 2.6、直臂 0.4、拉起 1.3、保持 0.7），首尾都在保持位；杠、身体与腿、机位同 h-doorway-bar-full-chin-up（-r2 抬高门楣），握法、手距、身体前后位置取 h-doorway-bar-foot-assisted-full-pull-up 正手；肘极点固定朝两侧上方（fixed bar grip 只允许静态手设置），时间线改为保持—慢放—直臂—拉起",
+      "spec": "drill-anim/specs/h-flexed-arm-hang.js",
+      "camera": {
+        "dir": [
+          0.55,
+          0.2,
+          1
+        ],
+        "fit": [
+          "head",
+          "pelvis",
+          "leftElbow",
+          "rightElbow",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe"
+        ],
+        "pad": 0.4,
+        "k": 1.0,
+        "at": 1.5
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "grip-R"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "grip-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        45,
+        129,
+        174
+      ],
+      "sheetLabels": [
+        "hold: chin over the bar, elbows bent",
+        "still holding",
+        "lowering slowly",
+        "straight-arm hang, then pull back up"
+      ],
+      "sheetViews": "cam:0.55,0.2,1;front:0.02,0.25,1;back:0.82,0.16,-1;side:1,0.15,0.35",
+      "related": "h-doorway-bar-full-chin-up",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第九批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 09:44 派单）：哑铃弯举接推举、单杠屈臂悬垂、三腿下犬式；沙箱预览（拼图 + 低清 mp4），成片交渲染机",
+      "recipeExtra": {
+        "fixedCorrectionStack": {
+          "profile": "fixed-wrist-corrections-r1",
+          "version": "0.1.0-r1"
+        },
+        "fixedBarGrip": {
+          "profile": "fixed-bar-grip-r1",
+          "note": "Pronated grip on the doorway pull-up bar (as h-doorway-bar-foot-assisted-full-pull-up), stationary bent knees, no foot support.",
+          "bars": {
+            "left": {
+              "bar": [
+                0.235,
+                1.86,
+                0.02
+              ],
+              "axis": [
+                -1,
+                0,
+                0
+              ],
+              "palm": [
+                0,
+                0.33513,
+                -0.94217
+              ]
+            },
+            "right": {
+              "bar": [
+                -0.235,
+                1.86,
+                0.02
+              ],
+              "axis": [
+                1,
+                0,
+                0
+              ],
+              "palm": [
+                0,
+                0.33513,
+                -0.94217
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "hands": {
+        "left": "support",
+        "right": "support"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "footR:footL,shinR:shinL,handL:head,handR:head",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-three-legged-dog",
+      "nameZh": "三腿下犬式",
+      "nameEn": "Three-Legged Downward Dog",
+      "item": "三腿下犬式（瑜伽垫；r14 第九批）",
+      "plans": "下犬式起（双手与肩同宽、手臂伸直、髋抬高、两腿伸直膝 ≥172°、脚跟往垫子沉）；一条腿伸直向后上方抬起（膝 ≥172°），大致沿背部延长线，停 2 s，再放回垫上；双手和支撑脚全程不动，髋保持正对地面；演示右腿，另一侧镜像；一次 5.0 s（下犬 0.5、抬腿 1.0、停 2.0、放回 1.0、下犬 0.5），2 次 10 s，首尾帧相同；下犬身体与求解器同 h-plank-to-down-dog 的 V 位，抬起的脚为世界坐标自由脚，绕右髋关节在矢状面旋转",
+      "spec": "drill-anim/specs/h-three-legged-dog.js",
+      "camera": {
+        "dir": [
+          -0.2,
+          0.22,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftShoulder",
+          "rightShoulder"
+        ],
+        "pad": 0.12,
+        "k": 1.0,
+        "at": 2.5
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "hand-R"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "hand-L"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "foot-L"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                0.5
+              ],
+              [
+                4.5,
+                5.5
+              ],
+              [
+                9.5,
+                10
+              ]
+            ],
+            "label": "foot-R-planted"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        6,
+        30,
+        75,
+        120
+      ],
+      "sheetLabels": [
+        "down dog: hands and feet planted",
+        "right leg lifting, knee straight",
+        "hold: leg in line with the back",
+        "lowering back to the mat"
+      ],
+      "sheetViews": "cam:-0.2,0.22,1;side:0.02,0.15,1;back:1,0.3,0.05;top:0.05,1,0.3",
+      "related": "h-plank-to-down-dog",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第九批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 09:44 派单）：哑铃弯举接推举、单杠屈臂悬垂、三腿下犬式；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "support",
+        "right": "support"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.1,
+      "gap": "",
+      "pen": "forearmR:thighR,handR:thighR,handL:head,forearmL:head,forearmR:torso,upperArmR:torso,upperArmR@0.3:torso",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs",
+        "drill-anim/specs/_fb4a-body.mjs"
+      ],
+      "id": "h-wide-leg-fold-twist",
+      "nameZh": "宽距前屈扭转（扶砖）",
+      "nameEn": "Wide-Leg Forward Fold Twist (Block)",
+      "item": "宽距前屈扭转（扶砖；瑜伽砖，单侧计时拉伸；r14 第十批）",
+      "plans": "宽距站（两踝相距约 1.2 m），脚尖朝前略内扣，两膝全程伸直（177°，≥172°）；折髋前屈，一手（右）伸直扶在两脚中间平放的瑜伽砖上（15 × 23 × 10 cm），另一臂（左）伸直指天，胸口转向上方手；8 s 单一静止姿势循环，首尾帧相同（同 h-revolved-triangle 静止保持做法）；演示右手扶砖，另一侧为镜像",
+      "spec": "drill-anim/specs/h-wide-leg-fold-twist.js",
+      "camera": {
+        "dir": [
+          0.75,
+          0.2,
+          0.8
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftAnkle",
+          "rightAnkle"
+        ],
+        "pad": 0.12,
+        "k": 1.0,
+        "at": 2.0
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "stand-L"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "hand-R-block"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        60,
+        120,
+        239
+      ],
+      "sheetLabels": [
+        "hold: right hand on the block, left arm up",
+        "still holding",
+        "still holding",
+        "last frame = first frame"
+      ],
+      "sheetViews": "cam:0.75,0.2,0.8;front:0.02,0.15,1;side:1,0.12,0.02;top:0.05,1,0.3",
+      "related": "t-standing-straddle-hands-floor",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 11:21 派单）：宽距前屈扭转（扶砖）、扭转椅子式；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "support",
+        "right": "support"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.1,
+      "gap": "handL:thighR",
+      "pen": "handL:thighR,forearmL:thighR,forearmL:thighL,upperArmL:thighL,forearmL:torso,upperArmL:torso,upperArmL@0.3:torso,thighL:thighR,thighL@0.3:thighR,shinL:shinR,upperArmR@0.3:torso",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs",
+        "drill-anim/specs/_fb4a-body.mjs"
+      ],
+      "id": "h-revolved-chair",
+      "nameZh": "扭转椅子式",
+      "nameEn": "Revolved Chair Pose",
+      "item": "扭转椅子式（徒手，单侧计时；r14 第十批）",
+      "plans": "椅子式：双脚并拢、双膝并拢不前后错开，屈膝约 100°、屁股往后坐低，上身前倾约 55°；躯干转向右侧（胸口朝右），左手（下方手）手掌扶在右大腿外侧，右臂（上方手）向上伸直（肘 ≥172°），不做合掌顶肘版；8 s 单一静止姿势循环，首尾帧相同（同 h-revolved-triangle 静止保持做法）；演示向右转，另一侧为镜像",
+      "spec": "drill-anim/specs/h-revolved-chair.js",
+      "camera": {
+        "dir": [
+          -0.75,
+          0.2,
+          0.8
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.12,
+        "k": 1.0,
+        "at": 2.0
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "stand-L"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "hand-L-thigh"
+          }
+        ],
+        "allowContact": [
+          "handL|thighR",
+          "kneeL|kneeR"
+        ]
+      },
+      "sheetFrames": [
+        0,
+        60,
+        120,
+        239
+      ],
+      "sheetLabels": [
+        "hold: chair, trunk turned right, left hand on the right outer thigh",
+        "still holding",
+        "still holding",
+        "last frame = first frame"
+      ],
+      "sheetViews": "cam:-0.75,0.2,0.8;front:0.02,0.15,1;side:-1,0.12,0.02;top:0.05,1,0.3",
+      "related": "h-chair-pose",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 11:21 派单）：宽距前屈扭转（扶砖）、扭转椅子式；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handL:torso,handR:torso,forearmL:torso,forearmR:torso,thighR:shinL,shinR:shinL,thighR:thighL,thighR@0.3:thighL,thighL@0.3:thighR,footR:shinL",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-supine-band-leg-press",
+      "nameZh": "仰卧弹力带蹬腿",
+      "nameEn": "Supine Band Leg Press",
+      "item": "仰卧弹力带蹬腿（弹力带 + 瑜伽垫，单侧；r14 第十一批）",
+      "plans": "仰卧，弹力带中段套在一只脚（右）前脚掌，双手各握一端放在胸前、大臂与肘贴垫（手全程不动）；另一腿（左）屈膝踩垫；工作腿屈髋屈膝约 90° 起（小腿约水平），向斜上方约 45° 把腿蹬直（膝 ≥172°），再慢慢收回到 90/90；演示右腿，另一侧镜像；一次 4.0 s（静 0.3、蹬出 1.3、伸直 0.3、收回 1.6、静 0.5），2 次 8 s，首尾帧相同；身体沿用 h-db-tate-press 仰卧屈膝，工作腿为髋坐标自由脚；拳头沿用 h-band-bent-over-row 的 v5.grip / grip2（无哑铃）；带子按 h-band-row / h-band-leg-out 画法：两拳各一股到前脚掌两侧、脚底一股横过，拳头偏工作腿一侧让带子从小腿、大腿旁边过",
+      "spec": "drill-anim/specs/h-supine-band-leg-press.js",
+      "camera": {
+        "dir": [
+          0.35,
+          0.55,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 1.75
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "foot-L"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "fist-R"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "fist-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        30,
+        52,
+        84
+      ],
+      "sheetLabels": [
+        "start: right hip and knee at 90, band on the forefoot",
+        "pressing out on the diagonal",
+        "leg straight, about 45 deg up",
+        "bending back to 90/90"
+      ],
+      "sheetViews": "cam:0.35,0.55,1;side:0.02,0.15,1;feet:1,0.35,0.02;top:0.15,1,0.02",
+      "related": "h-supine-band-march",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十一批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 12:26 派单）：仰卧弹力带蹬腿、普拉提双腿伸展、翻转犬式；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "handL:shinL,handR:shinR",
+      "pen": "handL:head,handR:head,forearmL:head,forearmR:head,thighL:torso,thighR:torso,thighL@0.3:torso,thighR@0.3:torso,handL:thighL,handR:thighR,forearmL:thighL,forearmR:thighR,handL:shinL,handR:shinR",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs"
+      ],
+      "id": "h-pilates-double-leg-stretch",
+      "nameZh": "普拉提双腿伸展",
+      "nameEn": "Pilates Double Leg Stretch",
+      "item": "普拉提双腿伸展（瑜伽垫；r14 第十一批）",
+      "plans": "仰卧，头和肩卷离垫面，屈膝团身、双手扶在小腿上；双臂伸直往头后斜上方伸、双腿同时向前斜上方约 45° 伸直（膝、肘 ≥172°），停一下，双臂从身体两侧画弧回到小腿、同时收膝回团身；腰背贴垫，头肩全程卷起；一次 4.0 s（团身 0.4、伸展 1.0、停 0.4、画弧收回 1.6、团身 0.6），2 次 8 s，首尾帧相同；仰卧坐标与腿的写法同 o-bicycle-crunch（chest waist 卷起固定），手臂世界坐标：方向按关键帧 slerp（扶小腿 → 头后斜上 → 体侧 → 扶小腿），团身时掌心点贴在小腿外前侧",
+      "spec": "drill-anim/specs/h-pilates-double-leg-stretch.js",
+      "camera": {
+        "dir": [
+          0.3,
+          0.6,
+          1
+        ],
+        "fit": [
+          "head",
+          "pelvis",
+          "leftPalm",
+          "rightPalm",
+          "leftKnee",
+          "rightKnee",
+          "leftToe",
+          "rightToe"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 1.6
+      },
+      "checks": {
+        "pins": [],
+        "allowContact": [
+          "handL|shinL",
+          "handR|shinR",
+          "thighL|thighR",
+          "shinL|shinR",
+          "footL|footR"
+        ]
+      },
+      "sheetFrames": [
+        6,
+        30,
+        48,
+        78
+      ],
+      "sheetLabels": [
+        "tuck: head and shoulders up, hands on the shins",
+        "reaching out: arms back, legs forward",
+        "long: arms overhead, legs at about 45 deg",
+        "arms circling round the sides, knees coming in"
+      ],
+      "sheetViews": "cam:0.3,0.6,1;side:0.02,0.15,1;feet:1,0.35,0.02;top:0.15,1,0.02",
+      "related": "w-dead-bug",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十一批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 12:26 派单）：仰卧弹力带蹬腿、普拉提双腿伸展、翻转犬式；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "support",
+        "right": "support"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handR:head,forearmR:head,footR:shinL,shinR:shinL,thighR:thighL,footR:thighL,upperArmL:torso,upperArmL@0.3:torso,thighR@0.3:thighL",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs",
+        "drill-anim/specs/h-three-legged-dog.js"
+      ],
+      "id": "h-wild-thing",
+      "nameZh": "翻转犬式",
+      "nameEn": "Wild Thing (Flip Dog)",
+      "item": "翻转犬式（瑜伽垫，单侧；r14 第十一批）",
+      "plans": "三腿下犬起（h-three-legged-dog 的下犬与抬腿）；抬起的腿（右）屈膝翻髋，身体以撑地手（左）为轴翻过来，右脚落到左脚后外侧踩稳；同一侧手（右）离地经头顶向前伸，胸口转向上、髋上推，成单手撑的弓形；停 3 s 原路翻回三腿下犬、放腿回下犬；左手全程不动、左臂伸直；演示右侧，另一侧镜像；9 s 一轮（下犬 0.5、抬腿 1.0、翻转 1.5、停 3.0、翻回 1.5、放腿 1.0、下犬 0.5），首尾帧相同；闭式不跑求解器：髋与胸的转动在下犬（A）和翻转姿势（B）之间四元数插值，骨盆由左肩在撑地手上方的直臂位置反解，左脚保持在原地附近（左髋超出直腿可达时把左肩绕手往脚的方向倾）",
+      "spec": "drill-anim/specs/h-wild-thing.js",
+      "camera": {
+        "dir": [
+          -0.3,
+          0.3,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftShoulder",
+          "rightShoulder"
+        ],
+        "pad": 0.12,
+        "k": 1.0,
+        "at": 4.5
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                9
+              ]
+            ],
+            "label": "hand-L"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                1.5
+              ],
+              [
+                7.5,
+                9
+              ]
+            ],
+            "label": "hand-R-planted"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                1.5
+              ],
+              [
+                7.5,
+                9
+              ]
+            ],
+            "label": "foot-L-dog"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                3.0,
+                6.0
+              ]
+            ],
+            "label": "foot-L-hold"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                0.5
+              ],
+              [
+                8.5,
+                9
+              ]
+            ],
+            "label": "foot-R-dog"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                3.0,
+                6.0
+              ]
+            ],
+            "label": "foot-R-hold"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        6,
+        54,
+        66,
+        135
+      ],
+      "sheetLabels": [
+        "down dog",
+        "flipping: right knee bent, hip opening",
+        "right foot coming down behind, right hand lifting",
+        "hold: one-arm arch, chest up, right arm over the head"
+      ],
+      "sheetViews": "cam:-0.3,0.3,1;side:0.02,0.15,1;back:1,0.3,0.05;top:0.05,1,0.3",
+      "related": "h-three-legged-dog",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十一批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 12:26 派单）：仰卧弹力带蹬腿、普拉提双腿伸展、翻转犬式；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "support",
+        "right": "support"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.1,
+      "gap": "upperArmL:thighR,handL:footR",
+      "pen": "handL:shinR,forearmL:shinR,forearmL:thighR,upperArmL:thighR,handL:footR,torso:thighR,upperArmL:torso,upperArmL@0.3:torso,handR:head,forearmR:head,thighL:thighR,thighL@0.3:thighR,thighR@0.3:torso,thighR@0.5:torso",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs",
+        "drill-anim/specs/_fb4a-body.mjs"
+      ],
+      "id": "h-revolved-side-angle",
+      "nameZh": "扭转侧角式（扶砖）",
+      "nameEn": "Revolved Side Angle (Block)",
+      "item": "扭转侧角式（扶砖；瑜伽砖 + 瑜伽垫，单侧计时；r14 第十二批）",
+      "plans": "前后分腿约 1.15 m：前脚（右）踩平、前膝约 90°、小腿约竖直；后腿（左）伸直（膝 ≥172°）、后脚跟抬起用脚尖撑地；躯干前倾到前大腿上方，转向前腿一侧（胸口朝右），另一侧手（左）越过前腿、手臂伸直扶在前脚外侧平放的瑜伽砖上（15 × 23 × 10 cm），上方手（右）直臂指天；8 s 单一静止姿势循环，首尾帧相同（同 h-revolved-triangle / h-wide-leg-fold-twist 静止保持做法）；演示右腿在前，另一侧为镜像；闭式：前腿膝在踝正上方、大腿约水平定骨盆，后脚 floor 模式脚尖着地（pitch 45°），前倾角由左臂伸直正好够到砖面解出",
+      "spec": "drill-anim/specs/h-revolved-side-angle.js",
+      "camera": {
+        "dir": [
+          -0.9,
+          0.2,
+          0.55
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.12,
+        "k": 1.0,
+        "at": 2.0
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "foot-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "foot-L-toes"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "hand-L-block"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        60,
+        120,
+        239
+      ],
+      "sheetLabels": [
+        "hold: right knee bent, left leg long, left hand on the block outside the right foot",
+        "still holding",
+        "still holding",
+        "last frame = first frame"
+      ],
+      "sheetViews": "cam:-0.9,0.2,0.55;front:0.02,0.15,1;side:-1,0.12,0.02;top:0.05,1,0.3;hand:-1,0.3,0.6:0,1,0:leftHand,0.3",
+      "related": "h-reverse-lunge-twist",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十二批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 14:05 派单）：扭转侧角式（扶砖）、四足直腿画彩虹；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "support",
+        "right": "support"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "footR:footL,shinR:footL,footR:shinL,shinR:shinL,thighR@0.3:thighL",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-quadruped-rainbow",
+      "nameZh": "四足直腿画彩虹",
+      "nameEn": "Quadruped Straight-Leg Rainbow",
+      "item": "四足直腿画彩虹（瑜伽垫，单侧；r14 第十二批）",
+      "plans": "四足跪撑（手在肩下、膝在髋下，双手与撑地膝全程不动、手臂伸直）；一条腿（右）向后伸直、脚尖点在身后正中（不越过撑地腿）；伸直的腿以髋为中心横向画弧，弧顶到髋的高度（不高于髋），落到同一侧外侧脚尖点地，再沿原弧画回正中；骨盆不翻、腰不塌；一次 4.0 s（正中 0.3、画出 1.5、外侧点地 0.4、画回 1.5、正中 0.3），2 次 8 s，首尾帧相同；演示右腿，另一侧镜像；身体取 t-quadruped-straight-leg-raise（求解器只管双臂、撑地膝与右髋高度），工作腿为世界坐标自由脚：静止向量（直腿、髋线下 12.15° 脚尖点垫）先绕 Z 抬起再绕竖直轴转，腿长不变",
+      "spec": "drill-anim/specs/h-quadruped-rainbow.js",
+      "camera": {
+        "dir": [
+          -0.7,
+          0.55,
+          0.75
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightAnkle"
+        ],
+        "pad": 0.12,
+        "k": 1.0,
+        "at": 1.05
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "hand-L"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "hand-R"
+          },
+          {
+            "bone": "leftShin",
+            "hub": "leftKnee",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "knee-L"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftToe",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "foot-L"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightToe",
+            "when": [
+              [
+                0,
+                0.3
+              ],
+              [
+                3.7,
+                4.3
+              ],
+              [
+                7.7,
+                8
+              ]
+            ],
+            "label": "toe-R-middle"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightToe",
+            "when": [
+              [
+                1.8,
+                2.2
+              ],
+              [
+                5.8,
+                6.2
+              ]
+            ],
+            "label": "toe-R-side"
+          }
+        ],
+        "allowContact": [
+          "thighL|shinL"
+        ]
+      },
+      "sheetFrames": [
+        0,
+        32,
+        60,
+        92
+      ],
+      "sheetLabels": [
+        "start: right leg straight back, toe behind the middle",
+        "top of the arc: leg at hip height",
+        "toe tap out to the side",
+        "tracing the arc back"
+      ],
+      "sheetViews": "cam:-0.7,0.55,0.75;back:-1,0.3,0.02;top:0.02,1,0.05;side:0.02,0.15,1",
+      "related": "t-quadruped-straight-leg-raise",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十二批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 14:05 派单）：扭转侧角式（扶砖）、四足直腿画彩虹；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handR:thighL,forearmR:thighL,handR:torso,forearmR:torso,upperArmR:torso,upperArmR@0.3:torso,upperArmR@0.5:torso,handR:head,forearmR:head,handL:thighL",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs"
+      ],
+      "id": "h-band-d2-raise",
+      "nameZh": "弹力带单臂斜上拉",
+      "nameEn": "Band D2 Diagonal Raise",
+      "item": "弹力带单臂斜上拉（弹力带，站姿单侧；r14 第十三批）",
+      "plans": "站姿两脚约与肩同宽，弹力带一端踩在左脚下，右手握另一端；起始右拳在左胯前方、手臂接近伸直、掌心朝身体（胸口略转向左）；沿斜线经胸前向右上方拉到右肩外上方约 45°（肘 ≥172°、拇指朝后上、掌心朝前外），再控制原路回到起点；左臂在体侧自然下垂，双脚、骨盆、腿全程不动；演示右手，另一侧镜像；一次 3.5 s（静 0.3、上拉 1.2、顶 0.4、下放 1.3、静 0.3），2 次 7 s，首尾帧相同；站姿取 h-db-single-arm-snatch 站立，右臂世界坐标三关键方向 slerp（左胯前 → 胸前平举 → 外上 45°），拳头用 v5.grip 拳槽（无哑铃），带子从右拳到左前脚掌内侧地面点、再从脚底横到外侧（h-standing-single-arm-band-curl 画法）",
+      "spec": "drill-anim/specs/h-band-d2-raise.js",
+      "camera": {
+        "dir": [
+          -0.4,
+          0.15,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 1.7
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        27,
+        51,
+        78
+      ],
+      "sheetLabels": [
+        "start: right fist in front of the left hip, band under the left foot",
+        "pulling across the chest",
+        "top: arm up and out about 45 deg, elbow straight",
+        "lowering along the same line"
+      ],
+      "sheetViews": "cam:-0.4,0.15,1;front:0,0.1,1;side:-1,0.12,0.02;top:0.05,1,0.3;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.2",
+      "related": "h-band-overhead-pull-apart",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十三批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 14:51 / 15:01 派单）：弹力带单臂斜上拉（第一路）、扭转半月式（扶砖）（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "support",
+        "right": "support"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.1,
+      "gap": "handL:footR,upperArmL:thighR",
+      "pen": "handL:shinR,handL:footR,forearmL:shinR,forearmL:thighR,upperArmL:thighR,upperArmL:torso,upperArmL@0.3:torso,torso:thighR,thighR@0.3:torso,thighR@0.5:torso,handR:head,forearmR:head,thighL:thighR,thighL@0.3:thighR,shinL:thighR",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs",
+        "drill-anim/specs/_fb4a-body.mjs"
+      ],
+      "id": "h-revolved-half-moon",
+      "nameZh": "扭转半月式（扶砖）",
+      "nameEn": "Revolved Half Moon (Block)",
+      "item": "扭转半月式（扶砖；瑜伽砖 + 瑜伽垫，单侧计时；r14 第十三批）",
+      "plans": "单腿站（右），支撑腿伸直（膝 ≥172°）、脚踩平朝前；上身前折到约水平，后腿（左）向后抬到胯高伸直（不求更高）、胯基本朝下、脚尖朝下；另一侧手（左）手臂伸直扶在支撑脚前方外侧竖放的瑜伽砖上（10 × 15 × 23 cm），胸口转向支撑腿一侧（朝右），上方手（右）直臂指天；8 s 单一静止姿势循环，首尾帧相同（同 h-revolved-side-angle / h-revolved-triangle 静止保持做法）；演示右腿支撑，另一侧为镜像；闭式：右髋在右踝正上方（腿长 膝 177°），骨盆绕世界 X 前折 HINGE（由扶砖手直臂够到砖顶解出）再绕躯干轴 −8°、胸再转 −80°，扶砖手从左肩向支撑脚一侧外偏 21°（h-revolved-triangle 先例）、向后 8°，左踝 = 左髋 + 腿长水平向后（与髋同高）",
+      "spec": "drill-anim/specs/h-revolved-half-moon.js",
+      "camera": {
+        "dir": [
+          -0.9,
+          0.2,
+          0.45
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftAnkle",
+          "rightKnee"
+        ],
+        "pad": 0.12,
+        "k": 1.0,
+        "at": 2.0
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "foot-R"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                8
+              ]
+            ],
+            "label": "hand-L-block"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        60,
+        120,
+        239
+      ],
+      "sheetLabels": [
+        "hold: standing on the right leg, left leg at hip height, left hand on the block",
+        "still holding",
+        "still holding",
+        "last frame = first frame"
+      ],
+      "sheetViews": "cam:-0.9,0.2,0.45;front:0.02,0.15,1;side:-1,0.12,0.02;top:0.05,1,0.3;hand:-1,0.3,0.6:0,1,0:leftHand,0.3",
+      "related": "h-revolved-side-angle",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十三批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 14:51 / 15:01 派单）：弹力带单臂斜上拉（第一路）、扭转半月式（扶砖）（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handR:head,forearmR:head,handL:thighL,forearmL:thighL,handL:torso,forearmL:torso,thighR@0.3:thighL,shinR:thighL",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs"
+      ],
+      "id": "h-db-reverse-lunge-press",
+      "nameZh": "哑铃后撤弓步接单臂推举",
+      "nameEn": "Dumbbell Reverse Lunge to Single-Arm Press",
+      "item": "哑铃后撤弓步接单臂推举（一只哑铃，站姿单侧复合；r14 第十四批）",
+      "plans": "站直，一只手（右）把哑铃托在同一侧肩前、掌心朝内（握把前后向）；同一侧的脚（右）后撤一大步，两腿屈膝下蹲到后膝离地约 2 cm 以上（不碰地），前脚蹬回、并脚站直（膝 ≥172°），再把哑铃推过头顶到手臂伸直（肘 ≥172°）停 1 s，收回肩前；另一只手臂在体侧自然下垂；单侧先做完一侧，演示右手右脚，另一侧为镜像；一次 6 s（静 0.13、后撤下蹲站回 3.24、站直 0.08、推起 0.8、顶端停 1.0、放回 0.7、静 0.05），2 次 12 s，首尾帧相同；组合做法沿用 h-db-squat-press：腿与骨盆取 h-db-reverse-lunge 后撤弓步（时间 ×0.85、只撤右脚），推举臂与 hub elbowTwist 补偿取 h-db-squat-press 第 2 轮（只右臂），单手握铃同 h-db-half-kneeling-press",
+      "spec": "drill-anim/specs/h-db-reverse-lunge-press.js",
+      "camera": {
+        "dir": [
+          -0.75,
+          0.12,
+          0.7
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 4.75
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                12
+              ]
+            ],
+            "label": "foot-L"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                0.13
+              ],
+              [
+                3.4,
+                6.1
+              ],
+              [
+                9.4,
+                12
+              ]
+            ],
+            "label": "foot-R-stand"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        56,
+        103,
+        143
+      ],
+      "sheetLabels": [
+        "rack: dumbbell at the right shoulder, palm in",
+        "bottom: right foot back, back knee just above the floor",
+        "stepped in, standing tall",
+        "top: elbow locked overhead, 1 s hold"
+      ],
+      "sheetViews": "cam:-0.75,0.12,0.7;front:0,0.1,1;side:-1,0.12,0.02;hand:-0.6,0.35,0.75:0,1,0:rightHand,0.2",
+      "related": "h-db-reverse-lunge",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十四批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 15:50 派单）：哑铃后撤弓步接单臂推举（第一路）、仰卧哑铃上拉接卷腹（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handL:head,handR:head,forearmL:head,forearmR:head,upperArmL:head,upperArmR:head,handL:handR",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fb4a-body.mjs",
+        "drill-anim/lib/flare2-r3.mjs",
+        "drill-anim/lib/flare2-r2.mjs",
+        "tools/fitness-r14-qua/v5/v5r2-ext.js"
+      ],
+      "id": "h-db-pullover-crunch",
+      "nameZh": "仰卧哑铃上拉接卷腹",
+      "nameEn": "Dumbbell Pullover to Crunch",
+      "item": "仰卧哑铃上拉接卷腹（哑铃 + 瑜伽垫，双侧复合；r14 第十四批）",
+      "plans": "仰卧屈膝、双脚踩地，双手托住同一只哑铃的一端（手型与哑铃挂点同 h-db-floor-pullover），手臂伸直举过头顶、哑铃停在地面上方；手臂保持伸直，把哑铃画弧拉到胸口正上方，接着卷起上背（肩胛离垫、下背贴垫），把哑铃往膝盖方向送，停 1 s，再卷回，把哑铃按原路放回头顶上方；头只随躯干动、不收下巴；一次 5.5 s（头顶上方静 0.25、画弧上拉 1.2、卷起 0.8、停 1.0、卷回 0.8、放回 1.2、静 0.25），2 次 11 s，首尾帧相同；闭式：手臂在胸坐标系里从肩到手腕伸直（肘 176°），双手腕并到 x ±0.036 托住哑铃，胸段绕 Z 卷起 2°→30°",
+      "spec": "drill-anim/specs/h-db-pullover-crunch.js",
+      "camera": {
+        "dir": [
+          0.15,
+          0.35,
+          1
+        ],
+        "fit": [
+          "head",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.7
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                11
+              ]
+            ],
+            "label": "foot-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                11
+              ]
+            ],
+            "label": "foot-L"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        30,
+        43,
+        81
+      ],
+      "sheetLabels": [
+        "start: arms straight overhead, dumbbell just above the floor",
+        "pulling the arc, arms straight",
+        "dumbbell straight above the chest",
+        "curled up: dumbbell toward the knees (pause)"
+      ],
+      "sheetViews": "cam:0.15,0.35,1;side:0.02,0.1,1;top:0.02,1,0.05:-1,0,0;head:-1,0.35,0.3",
+      "related": "h-db-floor-pullover",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十四批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 15:50 派单）：哑铃后撤弓步接单臂推举（第一路）、仰卧哑铃上拉接卷腹（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机",
+      "dbProbe": "rightHand"
+    },
+    {
+      "hands": {
+        "left": "support",
+        "right": "support"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "handL:footR,handR:footR",
+      "pen": "torso:thighR,thighR@0.3:torso,thighR@0.5:torso,forearmL:thighR,forearmL:shinR,handL:shinR,handL:footR,upperArmL:thighR,forearmR:shinR,handR:footR,upperArmR:thighR",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs",
+        "drill-anim/specs/_fb4a-body.mjs"
+      ],
+      "id": "h-lunge-to-half-split-flow",
+      "nameZh": "低弓步↔半劈叉往返",
+      "nameEn": "Low Lunge to Half Split Flow",
+      "item": "低弓步↔半劈叉往返（瑜伽垫 + 两块瑜伽砖，单侧往返；r14 第十五批）",
+      "plans": "后膝（左）跪垫、小腿和脚背贴垫，前脚（右）在前；双手平掌放在前脚两旁竖放的瑜伽砖上（10 × 15 × 23 cm，内侧砖在前脚内侧、外侧砖在前脚外侧，砖心在前脚跟后方约 27 cm、同 n-half-split 砖位靠后的做法）；低弓步位：胯向前下送、前脚全脚掌踩垫、前膝约 121°，停 2 s；再后坐到胯在后膝正上方，前腿伸直（膝 ≥172°）、勾脚尖（脚跟着垫、脚尖朝上），上身顺势前倾到前腿上方，停 2 s；来回慢做；一次往返 7 s（低弓步停 1.0、后坐 1.5、半劈叉停 2.0、前送 1.5、低弓步停 1.0），首尾帧相同；演示右脚在前，另一侧镜像；闭式：后大腿绕固定后膝转（前倾 28° → 竖直，角度按相位 s^0.7 让胯先往后走），骨盆前倾 8° → 50°，腰段前屈逐帧二分求解让较远一侧肩到砖面手腕距离 = 肘 175° 臂长，前脚绕固定脚跟转（勾脚 0 → 62°），脚跟位置由半劈叉位右胯到脚踝 = 膝 173° 腿长解出",
+      "spec": "drill-anim/specs/h-lunge-to-half-split-flow.js",
+      "camera": {
+        "dir": [
+          -1,
+          0.3,
+          0.5
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.12,
+        "k": 1.0,
+        "at": 3.5
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "foot-L-instep"
+          },
+          {
+            "bone": "leftShin",
+            "hub": "leftKnee",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "knee-L"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                1.0
+              ],
+              [
+                6.0,
+                7
+              ]
+            ],
+            "label": "foot-R-flat"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                2.5,
+                4.5
+              ]
+            ],
+            "label": "foot-R-heel"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "hand-L-block"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                7
+              ]
+            ],
+            "label": "hand-R-block"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        52,
+        105,
+        157
+      ],
+      "sheetLabels": [
+        "low lunge hold: hips forward, front foot flat, palms on the blocks",
+        "sitting back",
+        "half split hold: hips over the back knee, front knee straight, toes up",
+        "gliding forward again"
+      ],
+      "sheetViews": "cam:-1,0.3,0.5;front:0.02,0.15,1;side:-1,0.12,0.02;other:1,0.2,0.02;top:0.05,1,0.3",
+      "related": "n-half-split",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十五批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 16:58 派单）：低弓步↔半劈叉往返（第一路）、哑铃地板飞鸟接推（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "handL:torso,handR:torso,forearmL:torso,forearmR:torso,handL:head,handR:head,forearmL:head,forearmR:head",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs"
+      ],
+      "id": "h-db-floor-fly-to-press",
+      "nameZh": "哑铃地板飞鸟接推",
+      "nameEn": "Dumbbell Floor Fly to Press",
+      "item": "哑铃地板飞鸟接推（两只哑铃 + 瑜伽垫，仰卧屈膝，双侧复合；r14 第十五批）",
+      "plans": "仰卧屈膝、双脚踩垫；双手各握一只哑铃举在胸口上方，掌心相对（握把顺着身体）、手臂接近伸直（肘 ≥172°）；(1) 飞鸟：手肘微屈（约 160°）向两侧张开，到大臂轻触垫子停 0.3 s（掌心转为朝上偏内）(2) 大臂留在垫上并稍收向身体（约 65°），屈肘把哑铃收到胸口两侧、前臂竖直，前臂转到掌心朝脚（地板卧推底部）(3) 从胸口两侧推回起始位，掌心转回相对、肘伸直；一次 5.0 s（顶 0.3、张开 1.6、触垫 0.3、收到胸侧 0.9、底部 0.2、推起 1.3、顶 0.4），2 次 10 s，首尾帧相同；区别于 h-db-floor-fly（只张合不推）、h-db-floor-press（只推不飞鸟）；身体沿用 h-db-tate-press 仰卧屈膝，哑铃握持沿用 h-db-tate-press 双手握铃；手臂在胸坐标三关键位（顶 / 飞鸟底 / 推举底）之间 slerp 上臂、前臂与掌心方向",
+      "spec": "drill-anim/specs/h-db-floor-fly-to-press.js",
+      "camera": {
+        "dir": [
+          0.6,
+          0.8,
+          0.6
+        ],
+        "fit": [
+          "head",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftPalm",
+          "rightPalm",
+          "leftElbow",
+          "rightElbow",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.16,
+        "k": 0.88,
+        "at": 2.0
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": [
+          "back|mat",
+          "footL|mat",
+          "footR|mat",
+          "upperArmL|mat",
+          "upperArmR|mat"
+        ]
+      },
+      "sheetFrames": [
+        0,
+        57,
+        93,
+        118
+      ],
+      "sheetLabels": [
+        "top: dumbbells over the chest, palms facing",
+        "fly bottom: upper arms touch the mat",
+        "press bottom: dumbbells at the chest sides, palms to the feet",
+        "pressing back up, palms turning in"
+      ],
+      "sheetViews": "cam:0.6,0.8,0.6;feet:1,0.35,0.02;side:0.02,0.15,-1;top:0.15,1,0.02;hand:0.5,0.6,-0.6:0,1,0:leftHand,0.22",
+      "related": "h-db-floor-fly",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十五批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 16:58 派单）：低弓步↔半劈叉往返（第一路）、哑铃地板飞鸟接推（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "support",
+        "right": "support"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "torso:thighR,thighR@0.3:torso,forearmR:thighR,handR:thighR,handR:shinR,handL:footR,forearmL:footR,footR:thighL,shinR:thighL",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs",
+        "drill-anim/specs/_fb4a-body.mjs"
+      ],
+      "id": "h-pigeon-back-leg-lift",
+      "nameZh": "鸽子式后腿主动抬起",
+      "nameEn": "Pigeon Back-Leg Lift",
+      "item": "鸽子式后腿主动抬起（瑜伽垫 + 两块瑜伽砖，单侧；r14 第十六批）",
+      "plans": "鸽子式：前腿（右）小腿横在身前，小腿、膝和大腿外侧贴垫；后腿（左）向后伸直（膝 ≥172°），膝前侧和脚背贴垫；双手平掌撑在前腿两旁的瑜伽砖上（10 × 23 × 15 cm，15 cm 一面朝上），上身坐高；夹紧后腿一侧臀部，把后膝和大腿抬离垫 3–5 cm（后脚背贴垫不动，伸直的后腿绕脚背转），停 2 s，再轻轻放下；一次 4.5 s（静 0.3、抬 1.0、停 2.0、放 1.1、静 0.1），2 次 9 s，首尾帧相同；演示右腿在前，另一侧镜像；闭式：骨盆随抬起进度绕世界 Z 侧倾（后腿一侧抬高）并上升，骨盆前后位置逐帧二分让左胯到固定左踝 = 膝 173° 腿长，骨盆左右位置让腰点保持在中线；胸段反向侧倾 0.85 倍，前屈随抬起线性加（较远一侧肩到砖面手腕距离从肘 150° 臂长到肘 170° 臂长）",
+      "spec": "drill-anim/specs/h-pigeon-back-leg-lift.js",
+      "camera": {
+        "dir": [
+          0.9,
+          0.3,
+          0.3
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee"
+        ],
+        "pad": 0.12,
+        "k": 1.0,
+        "at": 2.3
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                9
+              ]
+            ],
+            "label": "foot-L-instep"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                9
+              ]
+            ],
+            "label": "foot-R"
+          },
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                9
+              ]
+            ],
+            "label": "hand-L-block"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                9
+              ]
+            ],
+            "label": "hand-R-block"
+          }
+        ],
+        "allowContact": []
+      },
+      "sheetFrames": [
+        0,
+        24,
+        69,
+        115
+      ],
+      "sheetLabels": [
+        "down: back knee and instep on the mat, palms on the blocks",
+        "lifting: glute squeezes, back knee rising",
+        "hold: back knee and thigh 3-5 cm off the mat, instep down",
+        "lowering softly"
+      ],
+      "sheetViews": "cam:0.9,0.3,0.3;side:1,0.12,0.02;front:0.02,0.15,1;back:-0.4,0.25,-1;top:0.05,1,0.3",
+      "related": "s-pigeon",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十六批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 18:05 派单）：鸽子式后腿主动抬起（第一路）、康式深蹲（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "native",
+        "right": "native"
+      },
+      "exerciseMat": false,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "torso:thighR,torso:thighL,thighR@0.3:torso,thighR@0.5:torso,thighL@0.5:torso,handL:thighL,handR:thighR,forearmL:thighL,forearmR:thighR",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs",
+        "drill-anim/lib/home-anim.mjs"
+      ],
+      "id": "h-kang-squat",
+      "nameZh": "康式深蹲",
+      "nameEn": "Kang Squat",
+      "item": "康式深蹲（徒手，双侧复合；r14 第十六批）",
+      "plans": "双脚与胯同宽、脚尖略外开，双臂伸直前平举；(1) 膝微屈、屈胯推臀、背平，俯身到上身接近水平（铰链位，同早安式）(2) 先保持上身角度，屁股往下沉，髋膝同时屈，落到深蹲底部，上身抬到约 40°、手臂约水平前伸 (3) 从深蹲底部按原路抬回铰链位 (4) 屈胯伸直站起（膝 ≥172°）；脚全程踩实不动；一次 5.0 s（站 0.3、俯身 1.0、停 0.2、下沉 1.0、底 0.3、抬回铰链 1.0、站直 1.0、静 0.2），2 次 10 s，首尾帧相同；区别于 h-good-morning（只铰链不下蹲）、h-squat（直接下蹲，没有铰链位）、h-db-rdl（哑铃硬拉，不下蹲）；新轨迹是「铰链底位↔深蹲底位」一段；闭式：踝固定、每相位给（膝角、骨盆前后位置、躯干前倾），骨盆高度由 _fr14q pelvisTwoLegs 按膝角反解；下沉前 45% 躯干角度保持 76°，之后才抬到 40°",
+      "spec": "drill-anim/specs/h-kang-squat.js",
+      "camera": {
+        "dir": [
+          -0.85,
+          0.15,
+          0.55
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee",
+          "leftWrist",
+          "rightWrist"
+        ],
+        "pad": 0.14,
+        "k": 1.0,
+        "at": 2.6
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-R"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                10
+              ]
+            ],
+            "label": "stand-L"
+          }
+        ],
+        "allowContact": [
+          "footL|floor",
+          "footR|floor"
+        ]
+      },
+      "sheetFrames": [
+        0,
+        42,
+        60,
+        80
+      ],
+      "sheetLabels": [
+        "start: standing tall, arms raised in front",
+        "hinge: flat back near level, knees soft",
+        "sinking: trunk angle held, hips drop",
+        "squat bottom: chest up about 40 deg"
+      ],
+      "sheetViews": "cam:-0.85,0.15,0.55;front:0,0.1,1;side:-1,0.12,0.02;top:0.2,1,0.6",
+      "related": "h-good-morning",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十六批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 18:05 派单）：鸽子式后腿主动抬起（第一路）、康式深蹲（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    },
+    {
+      "hands": {
+        "left": "support",
+        "right": "support"
+      },
+      "exerciseMat": true,
+      "cameraScale": 1.15,
+      "gap": "",
+      "pen": "torso:thighR,torso:thighL,thighR@0.3:torso,thighR@0.5:torso,thighL@0.5:torso,handL:thighL,handR:thighR,forearmL:thighL,forearmR:thighR,handL:shinL,handR:shinR,forearmL:shinL,forearmR:shinR",
+      "deps": [
+        "drill-anim/specs/_fb3h-body.mjs",
+        "drill-anim/specs/_home-armfix-r1.mjs",
+        "drill-anim/specs/_fr14q.mjs"
+      ],
+      "id": "h-bear-to-squat",
+      "nameZh": "熊式↔深蹲往返",
+      "nameEn": "Bear to Squat",
+      "item": "熊式↔深蹲往返（瑜伽垫，徒手双侧复合；r14 第十七批）",
+      "plans": "四点跪撑，手在肩下、膝在胯下，勾脚尖，膝离地约 3 cm 成熊式，手臂伸直；(1) 屁股往后下坐，双手仍按在垫上、手臂伸直，肩移到手后方，脚跟开始往下落 (2) 双手离垫、上身抬起，脚跟落地踩成全脚掌，落到深蹲底部，双臂前伸，停 1 s (3) 上身前倾，双手按回原位 (4) 往前回到熊式；脚尖全程不动（脚从脚尖踩到全脚掌是绕脚尖滚动）；一次 6.0 s（熊式 0.5、后坐 1.0、起身落蹲 1.1、深蹲停 1.0、前倾按手 1.1、回熊式 1.0、静 0.3），2 次 12 s，首尾帧相同；区别于 h-bear-rock-back（熊式悬膝前后摇，手脚不离垫）、h-kneel-to-squat（跪立逐脚踩起到深蹲）、h-squat-to-stand（抓脚尖深蹲到体前屈）、h-kang-squat（站姿铰链↔深蹲）；闭式：主相位 q（0 熊式、1 后坐手仍按垫、2 深蹲底），脚尖固定、脚背俯角 62°→0；按手阶段躯干前倾逐帧二分让肩–腕 = 肘 176° 臂长",
+      "spec": "drill-anim/specs/h-bear-to-squat.js",
+      "camera": {
+        "dir": [
+          -0.9,
+          0.25,
+          0.45
+        ],
+        "fit": [
+          "head",
+          "leftPalm",
+          "rightPalm",
+          "leftToe",
+          "rightToe",
+          "pelvis",
+          "leftKnee",
+          "rightKnee",
+          "leftWrist",
+          "rightWrist"
+        ],
+        "pad": 0.12,
+        "k": 1.0,
+        "at": 3.1
+      },
+      "checks": {
+        "pins": [
+          {
+            "bone": "leftHand",
+            "hub": "leftPalm",
+            "when": [
+              [
+                0,
+                1.5
+              ],
+              [
+                4.7,
+                7.5
+              ],
+              [
+                10.7,
+                12
+              ]
+            ],
+            "label": "hand-L-mat"
+          },
+          {
+            "bone": "rightHand",
+            "hub": "rightPalm",
+            "when": [
+              [
+                0,
+                1.5
+              ],
+              [
+                4.7,
+                7.5
+              ],
+              [
+                10.7,
+                12
+              ]
+            ],
+            "label": "hand-R-mat"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                0,
+                0.5
+              ],
+              [
+                5.7,
+                6.5
+              ],
+              [
+                11.7,
+                12
+              ]
+            ],
+            "label": "foot-L-toes"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                0,
+                0.5
+              ],
+              [
+                5.7,
+                6.5
+              ],
+              [
+                11.7,
+                12
+              ]
+            ],
+            "label": "foot-R-toes"
+          },
+          {
+            "bone": "leftFoot",
+            "hub": "leftAnkle",
+            "when": [
+              [
+                2.6,
+                3.6
+              ],
+              [
+                8.6,
+                9.6
+              ]
+            ],
+            "label": "foot-L-flat"
+          },
+          {
+            "bone": "rightFoot",
+            "hub": "rightAnkle",
+            "when": [
+              [
+                2.6,
+                3.6
+              ],
+              [
+                8.6,
+                9.6
+              ]
+            ],
+            "label": "foot-R-flat"
+          }
+        ],
+        "allowContact": [
+          "handL|mat",
+          "handR|mat",
+          "footL|mat",
+          "footR|mat"
+        ]
+      },
+      "sheetFrames": [
+        8,
+        45,
+        63,
+        93
+      ],
+      "sheetLabels": [
+        "bear: hands under shoulders, knees hovering, toes tucked",
+        "rocked back: hands still down, arms straight, heels dropping",
+        "hands off: chest rising, heels rolling down",
+        "squat bottom: whole feet down, arms forward (1 s hold)"
+      ],
+      "sheetViews": "cam:-0.9,0.25,0.45;side:-1,0.12,0.02;front:0.02,0.15,1;top:0.2,1,0.4;feet:-1,0.05,-0.3",
+      "related": "h-bear-rock-back",
+      "status": "sandbox-passing",
+      "brief": "健身动作库 r14 第十七批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 18:56 派单）：仰卧弹力带蹬腿修正（第一路）、熊式↔深蹲往返（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机"
+    }
+  ]
+}

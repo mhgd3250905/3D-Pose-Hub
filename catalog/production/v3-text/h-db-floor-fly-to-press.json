@@ -1,0 +1,207 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-floor-fly-to-press",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-floor-fly-to-press.js"
+ ],
+ "name": {
+  "zh": "哑铃地板飞鸟接推",
+  "en": "Dumbbell Floor Fly to Press"
+ },
+ "purpose": {
+  "zh": "仰卧双手各拿一只哑铃，先像飞鸟一样向两侧打开到大臂碰垫，再把哑铃收到胸口两侧推回去，一下里练胸、肩前侧和大臂后面",
+  "en": "Lying on your back with a dumbbell in each hand, open your arms out to the sides like a fly until your upper arms touch the mat, then bring the dumbbells to the sides of your chest and press them back up. One rep works your chest, the front of your shoulders and the backs of your arms."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "张开到大臂碰垫，收到胸口两侧再推起",
+    "en": "Open until your upper arms touch, tuck, then press up"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "仰卧屈膝，双脚踩地；双手各握一只哑铃举在胸口上方，掌心相对，手臂接近伸直。",
+    "en": "Lie on your back, knees bent and feet flat. Hold a dumbbell in each hand above your chest, palms facing each other, arms almost straight."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "手肘微弯向两侧张开，大臂轻轻碰到垫子就停；大臂留在垫上，屈肘把哑铃收到胸口两侧，掌心转向脚；再推回胸口上方，掌心转回相对。",
+    "en": "With soft elbows, open your arms out to the sides and stop as your upper arms lightly touch the mat. Keep your upper arms down, bend your elbows to bring the dumbbells to the sides of your chest, palms turning toward your feet. Press back up over your chest as your palms turn to face each other again."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "张开时手肘越弯越多，飞鸟变成了推",
+   "en": "Bending your elbows more and more on the way out, so the fly turns into a press."
+  },
+  {
+   "zh": "大臂砸到垫子上再弹起来",
+   "en": "Dropping your upper arms onto the mat and bouncing off it."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "先用轻哑铃，张开时胸口前面拉得太紧就少张一点",
+   "en": "Start with light dumbbells. If the front of your chest pulls too hard as you open, open less."
+  },
+  {
+   "zh": "肩膀前面发紧就停在大臂碰垫之前，哑铃始终在胸口上方走",
+   "en": "If the front of your shoulders feels tight, stop before your upper arms reach the mat, and keep the dumbbells travelling over your chest."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "chest"
+  ],
+  "synergistMuscles": [
+   "deltoids",
+   "triceps",
+   "biceps"
+  ],
+  "equipment": [
+   "dumbbell",
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 60
+ },
+ "doseRange": {
+  "sets": [
+   3,
+   3
+  ],
+  "restSeconds": [
+   60,
+   60
+  ],
+  "reps": [
+   5,
+   15
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "向两侧打开",
+   "en": "Open wide"
+  },
+  "peak": {
+   "zh": "收到胸口两侧",
+   "en": "Dumbbells at your chest"
+  },
+  "end": {
+   "zh": "推回胸口上方",
+   "en": "Press back up"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   },
+   {
+    "id": "rest",
+    "seconds": 0.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第十五批（qua 第二路 qua/fitness-r14-l2，2026-12-06）新动作，mhgd 16:58 派单（开工前中英多关键词查重三个分支无冲突）：仰卧屈膝、双脚踩地，双手各握一只哑铃举在胸口上方、掌心相对；手肘微屈向两侧张开到大臂轻触垫子，大臂留在垫上屈肘把哑铃收到胸口两侧（掌心转向脚），再推回起始位、掌心转回相对",
+    "双侧同时，3 组 × 10 次，休 60 秒；doseRange 次数 [5, 15]；难度 2（只写 tags.difficulty）；器械 dumbbell、mat（vocabulary 正式 id）",
+    "节奏：复合一下 5.0 s（张开到碰垫 2.0 / 屈肘收到胸口两侧 1.0 / 推回 1.5 / 0.5）：一下里有飞鸟张开、屈肘收回、推起三段，掌心还要从相对转到朝脚再转回，超过 3–4 s 常规，按复合 4.5–6 s 写，单次 ≤8 s",
+    "演示 2 次 × 5.0 s；起始 / 推回位肘 ≥172°，飞鸟段肘约 155°（微屈）；推举底部大臂离身体约 65°、前臂竖直、肘约 69°；身体沿用 h-db-tate-press 仰卧屈膝，双手握铃沿用 h-db-tate-press"
+   ],
+   "flags": [
+    "与 h-db-floor-fly（哑铃地板飞鸟：只张开再合拢，手肘全程微屈，不推；本分支库内）区分：本条张开碰垫后屈肘收到胸口两侧，再推回",
+    "与 h-db-floor-press（哑铃地板卧推：从上往下放到大臂碰地再推起，不飞鸟；本分支库内）区分：本条下放走飞鸟路线（手臂向两侧张开），推起走卧推路线",
+    "与 h-db-tate-press（哑铃泰特推举：肘向外、前臂向内倒，哑铃落到胸口；本分支库内）区分：本条大臂落到垫上、哑铃在胸口两侧，不碰胸口",
+    "大臂–垫轻触按 h-db-floor-fly 先例（碰到就停、不压）；allowContact 按派单只登真实接触：back|mat、footL|mat、footR|mat，另加 upperArmL|mat、upperArmR|mat（大臂碰垫是动作本身的接触）",
+    "手臂张开到两侧时手和哑铃超出常规 0.84–0.9 m 宽的垫子，演示把垫子加宽到 1.3 m（h-quadruped-rainbow 加宽先例），请审核",
+    "推举底部前臂竖直、手腕在肘正上方，大臂落在垫上比肩关节低约 21°，所以肘约 69°（比 h-db-floor-press 约 90° 深）；哑铃在胸口两侧，离躯干 ≥176 mm、离头 ≥318 mm"
+   ],
+   "by": "qua 2026-12-06"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 5.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "打开时手肘别越弯越多",
+    "en": "Keep your elbow bend the same as you open",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "大臂轻碰垫子，不砸不弹",
+    "en": "Upper arms touch the mat lightly, no bouncing",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

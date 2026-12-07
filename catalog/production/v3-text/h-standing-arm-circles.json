@@ -1,0 +1,162 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-standing-arm-circles",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-standing-arm-circles.js",
+  "catalog/production/fitness-b15/README.md"
+ ],
+ "name": {
+  "zh": "站姿直臂绕环",
+  "en": "Standing Arm Circles"
+ },
+ "purpose": {
+  "zh": "双臂侧平举画圈，让肩膀活动开，热身常用",
+  "en": "Draw circles with arms held out to the sides to warm up and loosen your shoulders."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "双臂侧平举，指尖往前画圈",
+    "en": "Arms out to the sides, draw circles with your fingertips"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "胳膊一直伸直、和肩一样高，圈从小画到大。",
+    "en": "Arms stay straight at shoulder height; start with small circles and grow them."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "画一圈算 1 次，前半组往前画，后半组往后画。",
+    "en": "Each circle counts as one. First half of the set circles forward, second half backward."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "耸肩，肩膀贴到耳朵",
+   "en": "Shrugging the shoulders toward the ears."
+  },
+  {
+   "zh": "胳膊越画越往下掉",
+   "en": "Arms drifting lower as you circle."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "肩膀画圈时咔哒响还疼，就把圈画小",
+   "en": "If a shoulder clicks with pain, make the circles smaller."
+  },
+  {
+   "zh": "胳膊举累了就放下甩一甩再接着画",
+   "en": "If your arms tire, drop them, shake out, and pick up again."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "upper-back",
+   "scapular",
+   "rotator-cuff"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 10,
+  "restSeconds": 20
+ },
+ "phases": {
+  "start": {
+   "zh": "画圈",
+   "en": "Circle"
+  },
+  "peak": {
+   "zh": "画大",
+   "en": "Go bigger"
+  },
+  "end": {
+   "zh": "画完一圈",
+   "en": "Finish circle"
+  }
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：窄站 + 侧平举成 T 后直臂画锥（半角 30°），前 3 圈后 3 圈（b15 spec）",
+    "连续画圈 → rep_cycle，一圈 1.5+1.5=3.0 s（真实带练比动画 1.4 s/圈慢些，按 3–4 s/次）；2×10（前 5 后 5），休息 20 s",
+    "qua 审稿 1049：voiceGuide 第 5 下后的「后面五圈往后画」是指挥现在做什么（§8.3）且写死圈数，改「圈画大，胳膊别掉」（qua 原句超出一下 3 s 的长度，缩短）(from cue2, commonErrors[1])；换方向只留屏幕 cue3，App 不分方向计数"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：commonErrors 3→2 条；删 身子跟着晃",
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：单条决定：改 2 s/圈（go 1.0 / back 1.0），repSeconds 2.0；一下 2 秒放不下自写讲解（≤ repSeconds−1），删 2 句引导，只留报数 + p.last_rep（只删不新录）"
+   ],
+   "flags": [],
+   "r2By": "qua audit-r1 第二轮 G 组 2026-12-05"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 2.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.20"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

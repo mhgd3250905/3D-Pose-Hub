@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-wide-pushup",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-wide-pushup.js"
   ],
@@ -10,31 +10,43 @@
     "en": "Wide Push-Up"
   },
   "purpose": {
-    "zh": "在双手宽于肩的支撑面上完成推起。",
-    "en": "Practice a floor press with the hands set wider than the shoulders."
+    "zh": "两手比肩宽，多练胸口和肩膀前面",
+    "en": "Hands wider than your shoulders to work your chest and the fronts of your shoulders more."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "双掌比肩宽，胸口落在两手中间。",
-        "en": "Set the hands wider than the shoulders and lower between them."
+        "zh": "两手比肩宽一掌，胸口落到两手中间",
+        "en": "Hands a palm wider than your shoulders, chest lowers between them"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "胸口落在两掌之间，保持左右肩等高。",
-        "en": "Lower your chest between the palms with both shoulders level."
+        "zh": "从头到脚跟一条线，屁股别撅也别塌。",
+        "en": "Head to heels in one line. Hips neither piked nor sagging."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "手肘往外斜着弯，小臂竖在手腕正上方。",
+        "en": "Elbows bend out at an angle, forearms stacked over your wrists."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "重心偏到一只手上。",
-      "en": "Shifting the load to one hand."
+      "zh": "重心偏到一只手上",
+      "en": "Shifting your weight onto one hand."
+    },
+    {
+      "zh": "手肘张成一字，肩膀前面挤着",
+      "en": "Elbows flared straight out so the fronts of your shoulders pinch."
     }
   ],
   "tags": {
@@ -57,21 +69,21 @@
   "alternative": "h-standard-pushup",
   "phases": {
     "start": {
-      "zh": "控制下放",
-      "en": "Lower with control"
+      "zh": "胸口往下落",
+      "en": "Lower"
     },
     "peak": {
-      "zh": "到达低位",
-      "en": "Reach the bottom"
+      "zh": "停在低处",
+      "en": "Bottom"
     },
     "end": {
-      "zh": "推回起点",
-      "en": "Press back up"
+      "zh": "撑起来",
+      "en": "Push up"
     }
   },
   "defaultDose": {
     "mode": "reps",
-    "sets": 2,
+    "sets": 3,
     "reps": 8,
     "restSeconds": 60
   },
@@ -81,20 +93,87 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 1.55
+        "seconds": 2.0
       },
       {
         "id": "hold",
-        "seconds": 0.2
+        "seconds": 0.3
       },
       {
         "id": "back",
         "seconds": 1.2
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "cautions": [
+    {
+      "zh": "做不满就把膝盖跪在垫子上做",
+      "en": "Can't finish the set? Drop to your knees."
+    },
+    {
+      "zh": "肩膀前面夹着疼就把手收窄一点",
+      "en": "If the fronts of your shoulders pinch, bring your hands in a little."
+    }
+  ],
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 3.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "重心放正中，别偏一只手",
+        "en": "Weight centered, not on one hand",
+        "from": [
+          "commonErrors[0]"
+        ]
       },
       {
-        "id": "rest",
-        "seconds": 1.05
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "手肘斜着弯，别张成一字",
+        "en": "Elbows angled, not straight out",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
       }
-    ]
+    ],
+    "before": [],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "draft 旧稿按 STYLE r3 整条重写（原只有 1 条错误、无注意事项、相位口令套话）；剂量 2×8→3×8 休 60；节奏 2.0/0.3/1.2=3.5 s；补 voiceGuide"
+      ],
+      "flags": [],
+      "by": "qua C 组 2026-12-05"
+    }
   }
 }

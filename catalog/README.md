@@ -1,6 +1,6 @@
 # 统一动作目录（catalog）
 
-按稳定 ID 查动作、AI 标签、单动作中英文说明和可用状态，请读[动作库总表](ai-tags/library-index.md)。[仓库制作文案](production/v3-text/)与[公开目录补充文案](ai-tags/release-text/)共同覆盖总表，公开动作和本地设计候选可分别筛选。App 按渠道固定的公开 pack 与语义目录消费素材和训练定义。[版本与渠道台账](../docs/version-ledger.md)
+按稳定 ID 查动作、AI 标签、单动作中英文说明和可用状态，请读[动作库总表](ai-tags/library-index.md)。[仓库制作文案](production/v3-text/)与[公开目录补充文案](ai-tags/release-text/)（现只剩 Air Flare 展示说明）共同覆盖总表，公开动作和本地设计候选可分别筛选。App 按渠道固定的公开 pack 与语义目录消费素材和训练定义。[版本与渠道台账](../docs/version-ledger.md)
 
 ## 2026-10 动作包 v2 试点
 

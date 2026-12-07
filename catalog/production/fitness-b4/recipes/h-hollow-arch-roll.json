@@ -1,0 +1,74 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-hollow-arch-roll",
+  "nameZh": "空心-拱背侧滚",
+  "spec": "drill-anim/specs/h-hollow-arch-roll.js",
+  "specSha256Lf": "9cc52e3a3745cd311106825f0a4608c635d58bdac0caa22fd0382b02cae8b9df",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.75,
+      0.25
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 0.75,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "drift": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "fitness-b4-draft",
+    "method": "Sandbox draft (CPU solve + V5 low-res preview), Hark 2026-12-04."
+  },
+  "source": {
+    "brief": "开哥 2026-12-04 Pose-Hub 健身动作第四批 Hark 份（candidates.md / candidates-r2.md）"
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

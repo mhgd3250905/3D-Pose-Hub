@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-countertop-wrist-weight-shift",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-countertop-wrist-weight-shift.js"
   ],
@@ -10,53 +10,61 @@
     "en": "Countertop Straight-Arm Weight Shift"
   },
   "purpose": {
-    "zh": "让手腕在轻度承重下适应左右换重。",
-    "en": "Practise shifting your weight from hand to hand while lightly loading your wrists."
+    "zh": "撑着台面左右移重心，让手腕慢慢适应吃劲，撑地动作前先热热手腕",
+    "en": "Shift your weight hand to hand on a countertop to get your wrists used to load before floor work."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "双掌和双脚不动，胸口和髋一起向左、向右移。",
-        "en": "Keep your palms and feet planted as your chest and hips shift together from side to side."
+        "zh": "手脚不动，胸口和胯一起往一边移",
+        "en": "Hands and feet stay, shift chest and hips to one side"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "双掌平贴髋高的稳固台面，手指朝前，两脚分开踩实。",
-        "en": "Place both palms flat on a stable hip-height worktop with fingers forward and feet set apart."
+        "zh": "两掌平按在齐胯高的结实台面上，手指朝前，两脚分开踩实。",
+        "en": "Palms flat on a sturdy hip-high counter, fingers forward, feet apart and planted."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "双臂保持伸直，手肘微松。移向一侧后回到中间，再向另一侧移。",
-        "en": "Keep your arms long with soft elbows. Shift toward one hand, return through center, then shift to the other."
+        "zh": "胳膊伸长、手肘别锁死，移到一边再回到中间。",
+        "en": "Arms long with soft elbows; shift to one side, then back to the middle."
       }
     },
     {
       "id": "cue4",
       "primary": false,
       "text": {
-        "zh": "移向一侧再回到中间算一次，左右交替。",
-        "en": "A shift to one side and back to center counts as one rep. Alternate sides."
+        "zh": "左右各移一次算 1 次。",
+        "en": "One shift to each side counts as 1."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "移重时抬掌根、挪脚，或转胸口借力。",
-      "en": "Lifting the heel of a hand, moving the feet, or twisting the chest."
+      "zh": "移的时候掌根抬起来或脚挪动",
+      "en": "Heels of the hands lifting or feet moving as you shift."
+    },
+    {
+      "zh": "转胸口借力，胯没跟着移过去",
+      "en": "Twisting the chest instead of shifting the hips across."
     }
   ],
   "cautions": [
     {
-      "zh": "用不会移动或倾倒的台面。手腕一有刺痛就停。",
-      "en": "Use a worktop that cannot slide or tip. Stop if you feel sharp wrist pain."
+      "zh": "台面要结实，不会滑也不会翻",
+      "en": "Use a counter that can't slide or tip."
+    },
+    {
+      "zh": "手腕刺痛就停",
+      "en": "Stop if your wrist gets sharp pain."
     }
   ],
   "tags": {
@@ -66,15 +74,15 @@
     ],
     "synergistMuscles": [
       "deltoids",
-      "core"
+      "abs"
     ],
     "equipment": [
-      "countertop"
+      "table"
     ],
     "position": "standing",
     "difficulty": 1
   },
-  "unilateral": false,
+  "unilateral": true,
   "alternative": "t-quadruped-wrist-shift",
   "phases": {
     "start": {
@@ -102,7 +110,7 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 1.4
+        "seconds": 1.2
       },
       {
         "id": "hold",
@@ -110,13 +118,15 @@
       },
       {
         "id": "back",
-        "seconds": 1.4
+        "seconds": 1.0
       },
       {
         "id": "rest",
-        "seconds": 0.7
+        "seconds": 0.3
       }
     ],
+    "perSide": "alternate",
+    "repUnit": "left+right",
     "source": "real-tempo r3"
   },
   "review": {
@@ -125,6 +135,20 @@
         "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
       ],
       "flags": []
+    },
+    "audit-r1": {
+      "changes": [
+        "draft 按 r3 规范：文字改口语；计数口径改「左右各移一次算 1 次」（原为每移一侧算 1 次），补 perSide/repUnit/startingSide left（动画先移向身体左侧）",
+        "小幅活动每侧 4.0 s → 3.0 s（1.2/0.5/1.0/0.3），repSeconds 6.0；剂量 2×8（每侧）不变",
+        "r2 口径：肌群 core→abs（去重）",
+        "r2 口径：器械改正式 id：countertop→table",
+        "r2 口径：常见错误 1→2：「移的时候掌根抬起来、脚挪动，或者转胸口借力」拆成两条",
+        "r2 口径：注意事项 1→2：「台面要结实，不会滑也不会翻；手腕刺痛就停」拆成两条"
+      ],
+      "flags": [
+        "引导句文字未改，原音频可复用"
+      ],
+      "by": "Hark 2026-12-05 全库审核 A；Hark 2026-12-05 全库审核 r2（全库口径）"
     }
   },
   "voiceGuide": {
@@ -136,7 +160,7 @@
       "enWordsPerSecond": 2.5
     },
     "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 4.0,
+    "repSeconds": 6.0,
     "phaseCues": "none",
     "count": {
       "key": "n.{rep}",
@@ -177,5 +201,6 @@
         "p.nice"
       ]
     }
-  }
+  },
+  "startingSide": "left"
 }

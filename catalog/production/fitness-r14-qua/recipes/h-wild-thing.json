@@ -1,0 +1,81 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-wild-thing",
+  "nameZh": "翻转犬式",
+  "nameEn": "Wild Thing (Flip Dog)",
+  "spec": "drill-anim/specs/h-wild-thing.js",
+  "specSha256Lf": "107767b5f9c670ec6782d71341c842285f2108af7af970c7fd405f70b21af9b5",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fr14q.mjs": "8d053f4a94ff812d41a8157cc9dd11e964707d917763ad6e26e9de059712f131",
+    "drill-anim/specs/h-three-legged-dog.js": "44e57f5f533f45f20160ed369ef12c8743a6107d7b88fedf012556cabef6aee0"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.3,
+      0.3,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder"
+    ],
+    "at": 4.5
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14 第十一批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 12:26 派单）：仰卧弹力带蹬腿、普拉提双腿伸展、翻转犬式；沙箱预览（拼图 + 低清 mp4），成片交渲染机：翻转犬式（瑜伽垫，单侧；r14 第十一批）",
+    "plans": "三腿下犬起（h-three-legged-dog 的下犬与抬腿）；抬起的腿（右）屈膝翻髋，身体以撑地手（左）为轴翻过来，右脚落到左脚后外侧踩稳；同一侧手（右）离地经头顶向前伸，胸口转向上、髋上推，成单手撑的弓形；停 3 s 原路翻回三腿下犬、放腿回下犬；左手全程不动、左臂伸直；演示右侧，另一侧镜像；9 s 一轮（下犬 0.5、抬腿 1.0、翻转 1.5、停 3.0、翻回 1.5、放腿 1.0、下犬 0.5），首尾帧相同；闭式不跑求解器：髋与胸的转动在下犬（A）和翻转姿势（B）之间四元数插值，骨盆由左肩在撑地手上方的直臂位置反解，左脚保持在原地附近（左髋超出直腿可达时把左肩绕手往脚的方向倾）",
+    "selectedSpec": "drill-anim/specs/h-wild-thing.js",
+    "relatedPublishedAction": "h-three-legged-dog"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

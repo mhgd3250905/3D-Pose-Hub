@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-self-resisted-row",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-self-resisted-row.js"
   ],
@@ -10,53 +10,53 @@
     "en": "Standing Self-Resisted Row"
   },
   "purpose": {
-    "zh": "用一只手给另一只手增加阻力，在家训练背部向后拉的力量。",
-    "en": "Use one hand to supply resistance for the other and train your back's rowing motion at home."
+    "zh": "一只手给另一只手当阻力，在家也能练背",
+    "en": "Use one hand as resistance for the other and train your back at home."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "左掌给右腕向前的阻力，右肘沿身侧往后拉。",
-        "en": "Press forward on your right wrist as you pull your right elbow back beside your ribs."
+        "zh": "另一只手顶住手腕，手肘贴着肋骨往后拉",
+        "en": "Other hand presses on the wrist as your elbow rows back past your ribs"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "站稳，右手伸在胸前，左掌贴住右手腕靠身体的一侧。",
-        "en": "Stand tall, reach your right hand forward at chest level, and place your left palm against the near side of your right wrist."
+        "zh": "拉的那只手伸在胸前，另一只手掌心贴住它手腕靠身体那面。",
+        "en": "Reach the working hand out at chest height and press your other palm on the inside of its wrist."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "右手拉到肋骨前方时稍停；回程时左掌慢慢向前推，右臂持续抵住。",
-        "en": "Pause with your right hand in front of your lower ribs. On the way out, push forward with your left palm while your right arm keeps resisting."
+        "zh": "拉到手在肋骨前面就停，送出去时两只手一直较着劲。",
+        "en": "Stop when the hand reaches your ribs; on the way out, keep both hands pushing against each other."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "只弯手肘，大臂留在原位。",
-      "en": "Bending only the elbow while the upper arm stays still."
+      "zh": "只弯小臂，大臂没往后走",
+      "en": "Bending only the forearm while the upper arm stays put."
     },
     {
-      "zh": "扭腰转肩或把肩膀耸起来借力。",
-      "en": "Twisting the torso or lifting the shoulders to finish the pull."
+      "zh": "扭腰转肩去够，肩膀跟着提起来",
+      "en": "Twisting your waist or hiking the shoulder to finish the pull."
     }
   ],
   "cautions": [
     {
-      "zh": "先轻轻抵住右腕，让手腕和前臂排成一线。能平稳拉回时，再加一点力。",
-      "en": "Start with light pressure and keep the working wrist in line with the forearm. Add resistance only while the movement stays smooth."
+      "zh": "先轻轻顶，拉得顺了再加力",
+      "en": "Start with light pressure and add more once the pull feels smooth."
     },
     {
-      "zh": "施力在手腕附近，避免扳手指。做完一侧后对调双手。",
-      "en": "Apply pressure near the wrist and keep it off the fingers. Swap the roles of the hands after each side."
+      "zh": "只按手腕附近，别掰手指",
+      "en": "Press near the wrist, never on the fingers."
     }
   ],
   "tags": {
@@ -78,21 +78,21 @@
   "defaultDose": {
     "mode": "reps",
     "sets": 2,
-    "reps": 8,
+    "reps": 10,
     "restSeconds": 45
   },
   "phases": {
     "start": {
       "zh": "肘往后拉",
-      "en": "Draw the elbow back"
+      "en": "Row back"
     },
     "peak": {
       "zh": "停在肋旁",
-      "en": "Pause beside your ribs"
+      "en": "Stop at ribs"
     },
     "end": {
-      "zh": "带着阻力伸回",
-      "en": "Reach forward against resistance"
+      "zh": "顶着送出",
+      "en": "Press out"
     }
   },
   "training": {
@@ -101,23 +101,19 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 1.65
+        "seconds": 1.5
       },
       {
         "id": "hold",
-        "seconds": 0.4
+        "seconds": 0.5
       },
       {
         "id": "back",
-        "seconds": 1.75
-      },
-      {
-        "id": "rest",
-        "seconds": 0.2
+        "seconds": 1.5
       }
     ],
     "perSide": "each-side-separately",
-    "source": "full-body-gaps-r1 authored cycle"
+    "source": "real-tempo r3"
   },
   "voiceGuide": {
     "format": "pose-hub-voice-guide@1",
@@ -128,7 +124,7 @@
       "enWordsPerSecond": 2.5
     },
     "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 4,
+    "repSeconds": 3.5,
     "phaseCues": "none",
     "count": {
       "key": "n.{rep}",
@@ -138,29 +134,25 @@
       {
         "afterRep": 2,
         "role": "form",
-        "zh": "双肩朝前，肘往后拉",
-        "en": "Face forward and draw your elbow back",
+        "zh": "手肘贴着肋骨往后走",
+        "en": "Elbow rows back past your ribs",
         "from": [
-          "cue1",
-          "commonErrors[1]"
+          "cue1"
         ]
       },
       {
-        "afterRep": 4,
+        "afterRep": 5,
         "role": "halfway",
-        "zh": "掌心贴稳手腕",
-        "en": "Keep your palm against your wrist",
+        "zh": "两只手一直较着劲",
+        "en": "Keep both hands pressing",
         "from": [
           "cue3"
         ]
       },
       {
-        "afterRep": 7,
+        "afterRep": 9,
         "key": "p.last_rep"
       }
-    ],
-    "before": [
-      "p.right_first"
     ],
     "afterSet": {
       "moreSets": [
@@ -174,13 +166,25 @@
         "p.switch_left"
       ]
     },
+    "before": [
+      "p.right_first"
+    ],
     "sides": {
       "order": [
         "right",
         "left"
       ],
-      "perSide": "each-side-separately",
-      "note": "动画示范右侧，完成右侧后镜像换边。"
+      "perSide": "each-side-separately"
+    }
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "audit-r1（qua A 组 2026-12-05）：draft 旧稿按 STYLE r3（§8 讲解不是指挥、§9 教练口吻）整条重写：主提示 ≤24 字无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide；单侧不写死左右",
+        "剂量 {'mode': 'reps', 'sets': 2, 'reps': 8, 'restSeconds': 45} → {'mode': 'reps', 'sets': 2, 'reps': 10, 'restSeconds': 45}",
+        "节奏按真实带练：rep_updown [('go', 1.65), ('hold', 0.4), ('back', 1.75), ('rest', 0.2)] → rep_updown [('go', 1.5), ('hold', 0.5), ('back', 1.5)]"
+      ],
+      "flags": []
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-step-back-squat-thrust",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-step-back-squat-thrust.js",
     "https://blog.ohiohealth.com/5-ways-to-do-a-burpee-ohiohealth/",
@@ -12,57 +12,53 @@
     "en": "Step-Back Squat Thrust"
   },
   "purpose": {
-    "zh": "把站立、下蹲和双手撑地连起来，练手脚配合和全身耐力。",
-    "en": "Build coordination and endurance by moving from standing into a high plank and back."
+    "zh": "站、蹲、撑连成一串，练全身配合，让心跳快起来",
+    "en": "Links standing, squatting and a plank to train full-body coordination and get your heart going."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "双掌撑稳，右脚先退、左脚跟上。",
-        "en": "Plant both palms, step the right foot back, then the left."
+        "zh": "两手撑稳，两只脚一只一只往后退成平板",
+        "en": "Hands planted, step your feet back one at a time into a plank"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "双脚比髋略宽，弯膝屈髋，双掌放在脚前。手指张开，掌跟和指腹一起贴地。",
-        "en": "Stand slightly wider than hip width, bend your hips and knees, and plant your hands ahead of your feet. Spread your fingers so the heels of your hands and finger pads share contact."
+        "zh": "蹲下时两手放在脚前面撑地，手指张开、整个手掌贴地。",
+        "en": "Squat and plant your hands in front of your feet, fingers spread, palms flat."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "两脚撤到身后时，肩膀在手腕上方，肩、髋和脚踝连成直线。",
-        "en": "With both feet behind you, stack your shoulders over your wrists and line up the shoulders, hips, and ankles."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "两脚轮流收回。双脚踩稳再抬手站直，全程留一只脚贴地。从站立回到站立算 1 次。",
-        "en": "Step your feet forward one at a time. With both feet planted, lift your hands and stand tall. Keep at least one foot down throughout. Standing to standing counts as one rep."
+        "zh": "平板时肩膀在手腕正上方，肩到脚跟一条线；脚一只一只收回来再站起，站到站算 1 次。",
+        "en": "In the plank, shoulders over wrists and one line from shoulders to heels; step in one foot at a time and stand. Stand to stand is one rep."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "两脚同时跳出去或跳回来。",
+      "zh": "两只脚一起跳出去、跳回来",
       "en": "Jumping both feet out or in together."
     },
     {
-      "zh": "脚还没收稳就抬手，或撑住时腰往下塌。",
-      "en": "Lifting the hands before the feet are planted or letting the hips sag in the plank."
+      "zh": "平板时屁股塌下去",
+      "en": "Hips sagging in the plank."
     }
   ],
   "cautions": [
     {
-      "zh": "留出前后迈步的空间，手脚落在平整防滑的地面。",
-      "en": "Clear enough space behind you and use a flat surface with good traction."
+      "zh": "身后留够退一大步的空间，地面要防滑",
+      "en": "Leave room behind you for a big step and use a non-slip floor."
+    },
+    {
+      "zh": "蹲下手够不着地，就把手撑在矮凳或台阶上",
+      "en": "If you can't reach the floor, put your hands on a low stool or step."
     }
   ],
   "tags": {
@@ -84,16 +80,16 @@
   "unilateral": false,
   "phases": {
     "start": {
-      "zh": "下蹲撑地",
-      "en": "Squat and plant hands"
+      "zh": "蹲下撑地",
+      "en": "Squat, hands down"
     },
     "peak": {
-      "zh": "逐脚撤成平板",
-      "en": "Step back to plank"
+      "zh": "退成平板",
+      "en": "Step back"
     },
     "end": {
-      "zh": "逐脚收回站直",
-      "en": "Step in and stand"
+      "zh": "收脚站起",
+      "en": "Step in, stand"
     }
   },
   "defaultDose": {
@@ -108,22 +104,22 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 3.5
+        "seconds": 2.6
       },
       {
         "id": "hold",
-        "seconds": 0.98
+        "seconds": 0.4
       },
       {
         "id": "back",
-        "seconds": 3.36
+        "seconds": 2.6
       },
       {
         "id": "rest",
-        "seconds": 0.16
+        "seconds": 0.4
       }
     ],
-    "source": "home-essentials-r3 authored cycle"
+    "source": "real-tempo r3"
   },
   "voiceGuide": {
     "format": "pose-hub-voice-guide@1",
@@ -134,7 +130,7 @@
       "enWordsPerSecond": 2.5
     },
     "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 8,
+    "repSeconds": 6.0,
     "phaseCues": "none",
     "count": {
       "key": "n.{rep}",
@@ -144,10 +140,21 @@
       {
         "afterRep": 2,
         "role": "form",
-        "zh": "手指和掌跟都贴地",
-        "en": "Keep fingers and palms grounded",
+        "zh": "两只脚一只一只退，不用跳",
+        "en": "Step back one foot at a time, no jumping",
         "from": [
-          "cue2"
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 4,
+        "role": "halfway",
+        "zh": "平板时屁股别塌，肩膀在手腕上方",
+        "en": "In the plank, hips up, shoulders over wrists",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
         ]
       },
       {
@@ -163,6 +170,15 @@
       "allDone": [
         "p.nice"
       ]
+    }
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "audit-r1（qua A 组 2026-12-05）：draft 旧稿按 STYLE r3（§8 讲解不是指挥、§9 教练口吻）整条重写：主提示 ≤24 字无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide；单侧不写死左右",
+        "节奏按真实带练：rep_cycle [('go', 3.5), ('hold', 0.98), ('back', 3.36), ('rest', 0.16)] → rep_cycle [('go', 2.6), ('hold', 0.4), ('back', 2.6), ('rest', 0.4)]；一下含蹲下撑地、两步后退、两步收回、站起共 6 个动作，按 mhgd 口径取 6.0 s（动画 8 s）"
+      ],
+      "flags": []
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "t-lsit-tuck-planche-switch",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "catalog/production/flare-drills-r1/text/t-lsit-tuck-planche-switch.json (sk/flare 0c300b6f，hark-sk 原稿)",
     "开哥 2026-12-03 验收的 L 撑 v2 动作（codex/full-body-gaps-batch3-20261203 @df026007，flare-drills-r2/recipes/t-lsit-tuck-planche-switch.json）",
@@ -51,16 +51,12 @@
   ],
   "commonErrors": [
     {
-      "zh": "手肘弯了。",
+      "zh": "手肘弯了",
       "en": "Bending your elbows."
     },
     {
-      "zh": "屁股没离地就往前倾，或脚、膝盖在地上拖着走。",
-      "en": "Leaning forward before your hips leave the floor, or dragging your feet or knees along the floor."
-    },
-    {
-      "zh": "低头看肚子，或者抬头看前面。",
-      "en": "Dropping your head to look at your belly, or craning it up to look ahead."
+      "zh": "屁股没离地就往前倾，脚或膝盖在地上拖",
+      "en": "Leaning forward before your hips leave the floor, or dragging your feet or knees."
     }
   ],
   "cautions": [
@@ -69,8 +65,8 @@
       "en": "If your wrists complain, switch to fists or do fewer reps."
     },
     {
-      "zh": "还撑不起团身俄挺时，脚尖留在地上，只练肩膀往前送。",
-      "en": "Can't lift into the tuck planche yet? Keep your toes down and just practise leaning your shoulders forward."
+      "zh": "能稳稳撑住 L 撑和团身俄挺各 10 秒再练；还做不到就脚尖留在地上，只练肩膀往前送",
+      "en": "Hold an L-sit and a tuck planche for 10 seconds each before trying this. Until then, keep your toes down and just practise leaning forward."
     }
   ],
   "tags": {
@@ -147,6 +143,15 @@
         "注意事项沿用 hark-sk 的「握拳撑」退法，但验收动作是手掌撑地；握拳撑是否保留请开哥定",
         "spec 文件以 codex/full-body-gaps-batch3-20261203 @df026007 为准（flare-drills-r2），本 worktree 不含；sources 写的是该提交"
       ]
+    },
+    "r3": {
+      "changes": [
+        "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+        "audit-r1 D（2026-12-05）：难度 ai-tags 4 → 3（口径封顶 3），v3 本就 3；cautions[1] 写清前提（L 撑、团身俄挺各能撑 10 秒）",
+        "audit-r1 D（2026-12-05）：常见错误 3 → 2（低头/抬头并入 cue4 与引导句）",
+        "audit-r1 D（2026-12-05）：节奏 6.0 s/次保留：一下含「L 撑→团身→前送俄挺→原路回 L 撑」多个动作（口径允许 4.5–6 s）"
+      ],
+      "flags": []
     }
   },
   "voiceGuide": {
@@ -171,8 +176,7 @@
         "zh": "脖子跟上背一条线，看手前面的地",
         "en": "Neck in line with your upper back, eyes on the floor",
         "from": [
-          "cue4",
-          "commonErrors[2]"
+          "cue4"
         ]
       },
       {

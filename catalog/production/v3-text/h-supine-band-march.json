@@ -1,0 +1,202 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-supine-band-march",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-supine-band-march.js"
+ ],
+ "name": {
+  "zh": "仰卧套脚弹力带交替提膝",
+  "en": "Supine Mini-Band March"
+ },
+ "purpose": {
+  "zh": "练肚子和大腿根前面，躺着腰贴地就能练",
+  "en": "Trains your abs and the front of your hips with your back flat on the floor."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "腰贴住地，一条腿把膝盖往胸口提",
+    "en": "Keep your back on the floor and lift one knee toward your chest"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "弹力带套在两只脚的脚心，另一只脚踩实地，别被带子拽起来。",
+    "en": "Band round both arches; the other foot stays planted, don't let the band lift it."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "两条腿轮着提，两边都提过一回才记 1 次。",
+    "en": "Take turns with each knee; one lift on each side counts as one."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "提膝时腰拱起来，腰下面能塞进一只手",
+   "en": "Back arching off the floor as the knee comes up."
+  },
+  {
+   "zh": "膝盖甩上去，带子一松脚又砸回地上",
+   "en": "Swinging the knee up and letting the foot slap back down."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "腰发酸时膝盖提低一点，或先不套带子练",
+   "en": "If your lower back gets achy, lift the knee lower or try it without the band."
+  },
+  {
+   "zh": "带子太紧拽得腿发抖，就换根轻一点的",
+   "en": "If the band is so tight your legs shake, switch to a lighter one."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "abs",
+   "hip-flexors"
+  ],
+  "synergistMuscles": [
+   "obliques"
+  ],
+  "equipment": [
+   "mini-band",
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "腰贴住地",
+   "en": "Back flat"
+  },
+  "peak": {
+   "zh": "膝盖提起",
+   "en": "Knee up"
+  },
+  "end": {
+   "zh": "脚踩回地",
+   "en": "Foot down"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.6
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1（qua 批次 B，2026-12-05）：草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "左右轮流提膝：unilateral true、startingSide right（spec 0.3–3.3 s 右膝先提）、rep_alternate、repUnit left+right，剂量每侧 10 次",
+    "节奏按真实带练：一侧一下 2.5 s（提膝 1.0 / 顶点 0.5 / 放下 1.0），不照动画 4 s；一左一右计 1 次 = 5.0 s",
+    "草稿 rep_hold 改 rep_alternate（动画就是左右轮流）；协同肌去掉 glute-max",
+    "单侧/轮流 cue 不写死左右（STYLE §4）；ai-tags 已建，difficulty 2 与 v3-text 同值，textSha 钉当前文本；未登记 candidates/index",
+    "mhgd 审改（qua，2026-12-05）：轮流动作一侧 2.5 s 不足 3 s，phases 按原比例放大到 3.0 s（1.0/0.5/1.0 → 1.2/0.6/1.2），一左一右 repSeconds 6.0"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：cautions 1→2 条；新写 「带子太紧拽得腿发抖，就换根轻一点的」"
+   ],
+   "flags": [],
+   "r2By": "qua audit-r1 第二轮 G 组 2026-12-05"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "ai-tags regressions 去掉 o-supported-march",
+    "ai-tags regressions 加 h-supine-toe-tap",
+    "ai-tags alternatives 去掉 o-supported-march"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "腰一直贴着地，别拱起来",
+    "en": "Keep your lower back on the floor",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "踩地那只脚别被带子拽起来",
+    "en": "Planted foot stays down against the band",
+    "from": [
+     "cue2"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

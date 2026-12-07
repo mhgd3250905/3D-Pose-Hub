@@ -1,0 +1,75 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-bent-knee-backward-walk",
+  "nameZh": "屈膝倒走",
+  "spec": "drill-anim/specs/h-bent-knee-backward-walk.js",
+  "specSha256Lf": "3a93f0f52fec5a32438bc3c65072c07db3756ce728b546b086a6adaddb2008c9",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.2,
+      0.3
+    ],
+    "fit": [
+      "head",
+      "leftShoulder",
+      "rightShoulder",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 1.5,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "drift": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (closed form, no solver; CPU check + low-res 4-phase x 4-view preview sheet); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "开哥 2026-12-07 Pose-Hub 健身动作 fitness-yao（B站「刀刻特Yao」，Hark）",
+    "plans": "站成高位半蹲（膝微屈前送、上身略前倾、双臂屈肘在体侧），向后小步倒走：后伸的脚前脚掌先落地再放下脚跟，支撑腿保持屈膝、膝可超过脚尖，胯保持低位不起伏；向后 4 步（最后一步并脚）停一下，再向前 4 步走回（candidates-yao-w2 #1，来源 211/202/200 倒走）",
+    "selectedSpec": "drill-anim/specs/h-bent-knee-backward-walk.js"
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedDumbbellsHidden": [
+    "left"
+  ],
+  "nameEn": "Bent-Knee Backward Walk"
+}

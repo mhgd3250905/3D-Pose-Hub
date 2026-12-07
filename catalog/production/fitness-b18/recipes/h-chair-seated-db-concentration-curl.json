@@ -1,0 +1,77 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-chair-seated-db-concentration-curl",
+  "nameZh": "椅坐哑铃集中弯举",
+  "spec": "drill-anim/specs/h-chair-seated-db-concentration-curl.js",
+  "specSha256Lf": "7776f105351545f60727098b095cde6a38763a5588c998d0eaa34749918484d4",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "dumbbell-grasp",
+    "right": "dumbbell-grasp"
+  },
+  "camera": {
+    "dir": [
+      -0.35,
+      0.25,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm",
+      "rightElbow"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "at": 2.0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "drift": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "adaptation": {
+    "status": "fitness-b18-draft",
+    "method": "Sandbox draft (CPU solve + V5 low-res preview), Hark 2026-12-04."
+  },
+  "source": {
+    "brief": "开哥 2026-12-04 Pose-Hub 健身动作第十八批 Hark 份"
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedDumbbellsHidden": [
+    "left"
+  ]
+}

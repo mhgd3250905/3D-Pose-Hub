@@ -1,0 +1,172 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-plank-jack",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-plank-jack.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "平板开合跳",
+  "en": "Plank Jack"
+ },
+ "purpose": {
+  "zh": "撑在直臂平板上，两只脚小跳开合，练肚子、肩膀和大腿外侧，心跳也提上来",
+  "en": "Hold a high plank and hop your feet out and in, working your abs, shoulders and outer hips while getting your heart rate up."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手撑在肩膀正下方，两脚一起小跳开再跳回",
+    "en": "Hands under shoulders, hop both feet out and back in"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "屁股和肩膀一样高，跳的时候别往上撅，也别往下塌。",
+    "en": "Keep your hips level with your shoulders; don't pike up or sag as you hop."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "脚尖轻轻落地，跳开比肩稍宽，一开一合算 1 下。",
+    "en": "Land softly on your toes a little wider than your shoulders; out and in counts as one."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "跳的时候屁股一上一下地颠",
+   "en": "Hips bouncing up and down with each hop."
+  },
+  {
+   "zh": "肩膀跑到手后面，手撑得太靠前",
+   "en": "Shoulders drifting behind your hands."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "手腕不舒服时改成小臂撑地做",
+   "en": "If your wrists bother you, do it on your forearms."
+  },
+  {
+   "zh": "想轻一点就一只脚一只脚往外点，不跳",
+   "en": "For a gentler version, step one foot out at a time instead of hopping."
+  }
+ ],
+ "tags": {
+  "category": "cardio",
+  "activeMuscles": [
+   "abs",
+   "deltoids",
+   "abductors"
+  ],
+  "synergistMuscles": [
+   "chest",
+   "triceps",
+   "glutes"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "plank",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 16,
+  "restSeconds": 30
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   10,
+   20
+  ],
+  "restSeconds": [
+   20,
+   45
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "跳开",
+   "en": "Hop out"
+  },
+  "peak": {
+   "zh": "撑稳",
+   "en": "Stay level"
+  },
+  "end": {
+   "zh": "跳回",
+   "en": "Hop in"
+  }
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 0.8
+   },
+   {
+    "id": "back",
+    "seconds": 0.8
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-r14 新写（Hark 2026-12-06）：直臂高位平板，双脚同时小跳开合（离地约 3 cm），髋高度不变；低冲击",
+    "真实节奏 0.8+0.8=1.6 s（动画一下 1.0 s 为演示），rep_cycle；3×16，休息 30 s；doseRange 2–4 组 × 10–20 次；一下太短不放自写讲解，只报数",
+    "coverFrame 18（0.6 s，双脚跳开）"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 1.6,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 15,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

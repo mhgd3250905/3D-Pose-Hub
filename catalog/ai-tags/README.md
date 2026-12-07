@@ -7,7 +7,7 @@
 | 用途 | 源文件 |
 | --- | --- |
 | 可编辑的双语文案、教学与计量 | [本地 v3 文案](../production/v3-text/)和[写法规范](../production/v3-text/STYLE.md) |
-| 本地暂无双语制作文案的 51 个公开条目 | [r2-v40 固定目录与哈希](published-r2-v40.json)、[逐项摘录](release-text/) |
+| 本地暂无双语制作文案的公开条目（自 r2-v44 起只剩 Air Flare 展示 1 项；原 50 个训练动作已移入本地 v3 文案） | [r2-v44 固定目录与哈希](published-r2-v44.json)、[逐项摘录](release-text/) |
 | 动作筛选、部位和相关动作 | [逐项 AI 标签](actions/)、[中英词表](vocabulary.json)、[数据合同](ai-tags.schema.json) |
 | 发布现状与真实来源 | [版本台账](../../docs/version-ledger.md)和对应的固定 App pack |
 

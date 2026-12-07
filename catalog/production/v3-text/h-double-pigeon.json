@@ -1,0 +1,204 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-double-pigeon",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-double-pigeon.js",
+  "catalog/production/fitness-b6/README.md"
+ ],
+ "name": {
+  "zh": "坐姿双鸽式",
+  "en": "Double Pigeon"
+ },
+ "purpose": {
+  "zh": "两条小腿上下叠着坐、上身往前倾，拉开两边屁股和胯外侧，帮你开胯",
+  "en": "Sitting with your shins stacked and leaning forward stretches the outer hips and butt to open your hips."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "两条小腿上下叠齐，背挺直往前倾",
+    "en": "Stack your shins and lean forward with a long back"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "上面的脚踝放在下面的膝盖上，下面的脚踝在上面膝盖底下，两只脚都勾着。",
+    "en": "Top ankle on the bottom knee, bottom ankle under the top knee; flex both feet."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "手指往前爬，两边屁股都坐实。",
+    "en": "Walk your fingertips forward; keep both sit bones down."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "弓着背往前趴",
+   "en": "Rounding your back to get lower."
+  },
+  {
+   "zh": "上面的膝盖翘得高还硬往下压",
+   "en": "Forcing the top knee down when it sits high."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "膝盖有扭着的疼就把上面的脚放到地上，改成盘腿前倾",
+   "en": "If a knee feels twisted, put the top foot on the floor and lean forward from a cross-legged seat."
+  },
+  {
+   "zh": "胯外侧太紧坐不直，就坐在叠好的毛巾上做",
+   "en": "If the outside of your hips is too tight to sit tall, sit on a folded towel."
+  }
+ ],
+ "tags": {
+  "category": "stretch",
+  "activeMuscles": [
+   "glutes",
+   "hip-rotators"
+  ],
+  "synergistMuscles": [
+   "lower-back"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "seated",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "time",
+  "sets": 2,
+  "seconds": 30,
+  "restSeconds": 15
+ },
+ "phases": {
+  "start": {
+   "zh": "叠好小腿",
+   "en": "Stack shins"
+  },
+  "peak": {
+   "zh": "往前倾",
+   "en": "Lean in"
+  },
+  "end": {
+   "zh": "坐直",
+   "en": "Sit tall"
+  }
+ },
+ "training": {
+  "kind": "hold",
+  "leadSeconds": 1,
+  "perSide": "each-side-separately",
+  "sideSwitchSeconds": 10,
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：b6 spec 左胫在下、右胫在上，坐直→前倾停留→换侧；静态拉伸统一每组 30 s，每侧 2 组，休息 15 s",
+    "换边要重叠双腿 → sideSwitchSeconds 10",
+    "ai-tags 已建（catalog/ai-tags/actions/h-double-pigeon.json），difficulty 2 与 tags.difficulty 同步"
+   ],
+   "flags": [
+    "startingSide 写 right，指先叠在上面的右腿（动画 A 侧左胫在下、右胫在上）"
+   ]
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径：注意事项 1→2（补垫毛巾）（未改念的句子）"
+   ],
+   "flags": [],
+   "by": "Hark audit-r1-f r2 2026-12-05"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "hold",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "set": [
+   {
+    "at": 0,
+    "key": "p.go"
+   },
+   {
+    "at": 4,
+    "role": "posture",
+    "zh": "两条小腿上下叠齐，脚勾着",
+    "en": "Shins stacked, both feet flexed",
+    "from": [
+     "cue2"
+    ]
+   },
+   {
+    "at": 12,
+    "role": "halfway",
+    "zh": "背拉长往前倾，别弓着趴",
+    "en": "Long back as you lean, no rounding",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "at": 20,
+    "role": "safety",
+    "zh": "上面膝盖翘就让它翘，别硬压",
+    "en": "Let the top knee sit high, don't force it",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "at": 27,
+    "key": "n.3"
+   },
+   {
+    "at": 28,
+    "key": "n.2"
+   },
+   {
+    "at": 29,
+    "key": "n.1"
+   }
+  ],
+  "afterSet": {
+   "moreSetsSameSide": [
+    "p.rest",
+    "sec.15"
+   ],
+   "sideDone": [
+    "p.release",
+    "p.switch_left"
+   ],
+   "allDone": [
+    "p.release",
+    "p.nice"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边；换边要重新摆姿势，准备 10 秒（training.sideSwitchSeconds，App 未接入）"
+  }
+ }
+}

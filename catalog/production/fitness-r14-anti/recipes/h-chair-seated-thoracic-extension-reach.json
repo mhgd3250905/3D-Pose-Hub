@@ -1,0 +1,82 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-chair-seated-thoracic-extension-reach",
+  "nameZh": "坐椅持物胸椎后仰",
+  "nameEn": "Seated Chair Thoracic Extension Reach",
+  "spec": "drill-anim/specs/h-chair-seated-thoracic-extension-reach.js",
+  "specSha256Lf": "7911ea4e12be75d0be091bad695371c8aacefa4e989b1a9efd427152a6fc4200",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.16,
+    "k": 0.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.85,
+      0.22,
+      0.52
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "at": 3.5
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets + preview mp4); V5 production render left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14（antigravity/fitness-r14-anti）：坐椅面前半、双脚踩地、膝约 90°，双手合握一只哑铃两端、手臂伸直举到前上方约 45°；胯和腿不动，上背向后仰、胸口向上打开 3 s（手臂随上身一起后移，后仰主要在上背、腰不过度塌、臀不离椅面），停 1 s，再 2 s 回到坐直（6s 180 帧闭环，bilateral，chair + dumbbell，难度 2）",
+    "plans": "坐于椅面前半（pelvis 固定、臀部稳贴椅面不离位、双脚踩实膝约 90°），通过分段胸椎后伸（chest.body 仅微伸、chest.waist 主导上背打开并配合 v5.segmentedSpine）带动前上方 45° 伸直双臂与双手合握的哑铃随上身一起后移打开胸口。",
+    "selectedSpec": "drill-anim/specs/h-chair-seated-thoracic-extension-reach.js",
+    "relatedPublishedAction": "h-chair-tspine"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

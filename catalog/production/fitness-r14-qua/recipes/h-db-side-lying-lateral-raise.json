@@ -1,0 +1,83 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-side-lying-lateral-raise",
+  "nameZh": "侧卧哑铃侧平举",
+  "nameEn": "Side-Lying Dumbbell Lateral Raise",
+  "spec": "drill-anim/specs/h-db-side-lying-lateral-raise.js",
+  "specSha256Lf": "b4f16059ac13b1ed52af552b64ecdf57eae7bb6eeae8a6b0d5353b73244da7c0",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/neck-relief-floor-r1.mjs": "6e8614d4de1a0c95979a8ec8e9ac96e7a46583914da074e694bfc25fe44f5e3b"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0,
+      0.35,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftElbow",
+      "rightElbow",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 1.6
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14 第五批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 06:14 派单）：侧卧哑铃侧平举、单膝跪姿单臂哑铃推举；沙箱预览（拼图 + 低清 mp4），成片交渲染机：侧卧哑铃侧平举（侧卧垫上，上侧手一只哑铃；r14 第五批）",
+    "plans": "左侧卧在垫上，下侧（左）手臂伸过头顶贴垫当枕头、头枕在上面，髋膝微屈、双腿叠放；上侧（右）手握一只哑铃放在大腿前方；手臂伸直（肘 ≥172°，可微屈）向体侧上举到约垂直地面，再慢慢放回大腿前方；躯干不后翻；单侧，示范右手，另一侧为镜像；一次 3.5 s（静 0.3、上举 1.2、顶 0.4、下放 1.3、静 0.3），2 次 7 s，首尾帧相同；侧卧身体沿用 h-side-lying-neck-lift，哑铃沿用 h-db-z-press 单手握铃做法",
+    "selectedSpec": "drill-anim/specs/h-db-side-lying-lateral-raise.js",
+    "relatedPublishedAction": "h-db-lateral"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

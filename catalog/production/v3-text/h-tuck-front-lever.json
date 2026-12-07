@@ -1,0 +1,187 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-tuck-front-lever",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-tuck-front-lever.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "单杠团身前水平",
+  "en": "Tuck Front Lever Hold"
+ },
+ "purpose": {
+  "zh": "双手握单杠直臂悬垂，肩膀往下压，把身体向后倒到接近水平、背朝地面，膝盖团向胸口保持住；练背部两侧和肚子的直臂力量，是前水平的入门阶段",
+  "en": "Hang from the bar with straight arms, press your shoulders down and tip your body back until it is close to level with your back to the floor, knees tucked to your chest, and hold. Builds straight-arm strength in your lats and abs; the first stage of the front lever."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手臂伸直，身体后倒到接近水平",
+    "en": "Arms straight, tip back until almost level"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双手与肩同宽握杠，先直臂挂稳；肩膀往下压，别耸到耳朵边。",
+    "en": "Grip the bar shoulder-width apart and settle into a straight-arm hang; press your shoulders down, away from your ears."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "膝盖团向胸口，手臂一直伸直往下压杠，身体后倒到背朝地面、大约和地面平行；保持住，再回到悬垂。",
+    "en": "Tuck your knees to your chest and keep pressing the bar down with straight arms as you tip back until your back faces the floor and your body is about level; hold it, then return to the hang."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "弯手臂把自己拉上去",
+   "en": "Bending your arms to pull yourself up."
+  },
+  {
+   "zh": "屁股往下掉，身体斜着，没到水平",
+   "en": "Letting your hips drop so your body stays tilted instead of level."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "到不了水平时，团得更紧，或者只后倒到一半；稳了以后再伸直一条腿加难",
+   "en": "If you can't reach level, tuck tighter or tip back only halfway; once that feels steady, straighten one leg to make it harder."
+  },
+  {
+   "zh": "先能直臂挂满 30 秒再练；手滑或者肩膀不舒服，就落地休息",
+   "en": "Build up to a 30-second straight-arm hang first; if your grip slips or your shoulders feel uncomfortable, come down and rest."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "lats",
+   "abs"
+  ],
+  "synergistMuscles": [
+   "upper-back",
+   "forearms",
+   "hip-flexors"
+  ],
+  "equipment": [
+   "pullup-bar"
+  ],
+  "position": "hanging",
+  "difficulty": 3
+ },
+ "unilateral": false,
+ "startingSide": null,
+ "defaultDose": {
+  "mode": "time",
+  "sets": 5,
+  "seconds": 8,
+  "restSeconds": 60
+ },
+ "doseRange": {
+  "sets": [
+   3,
+   6
+  ],
+  "restSeconds": [
+   60,
+   120
+  ],
+  "seconds": [
+   5,
+   15
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "直臂挂稳",
+   "en": "Straight-arm hang"
+  },
+  "peak": {
+   "zh": "团身后倒",
+   "en": "Tuck and tip back"
+  },
+  "end": {
+   "zh": "背平保持",
+   "en": "Hold it level"
+  }
+ },
+ "training": {
+  "kind": "hold",
+  "leadSeconds": 1,
+  "source": "timer"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第十二批新写（Hark 2026-12-06）：以 t-hanging-leg-raise 为底（同一单杠、hub 握杠拳、肩宽握 x ±0.19 = legacy-fix-r2 fixedBarGrip，15 mm 主动悬垂下压肩胛）；双臂全程伸直（肘 177.2°），握拳不动，整条直臂绕手腕转 27°（肩往头侧移、杠在下胸上方）；胯部后倒 84°（躯干约与地面平行，背朝地、脸朝上）；双膝团向胸口：屈髋 118°、膝内角 40°；骨盆位置按「肩关节 = 手腕 + 转过的悬垂臂长」逐帧算出，臂长全程等于悬垂时",
+    "一圈 8 s：悬垂 0.8 s、团身后倒 1.8 s、保持 3.0 s、回悬垂 1.8 s、悬垂；双侧保持 5 组 × 8 秒，休 60 秒（同 t-tuck-planche 的 8 秒保持格式）；v3 难度 3（文案最高档），ai-tags 难度 4（进阶）",
+    "coverFrame 120（4.0 s，前水平保持中段）"
+   ],
+   "flags": [
+    "与 t-hanging-leg-raise 悬垂举腿区分：那条躯干保持竖直、直腿前举；本条整个身体后倒到接近水平、团身保持，直臂下压为主",
+    "与 h-straight-arm-hang-native 单杠直臂悬垂、scapular-B 单杠肩胛引体区分：那两条身体始终竖直挂着；本条后倒到前水平",
+    "与 t-floor-tuck-hold 地面团身支撑、t-tuck-planche 区分：那两条撑地；本条挂单杠、背朝地",
+    "偏离说明：器械 id 用 vocabulary.json 正式 id「pullup-bar」（派单写 pull-up-bar，为别名）；退阶（团得更紧/只后倒一半）与进阶（伸直一条腿）只写在 cautions，不画",
+    "肩胛下压在 V5 里画（scapulaShift），方向全程朝地面（悬垂时即原来的向下压 15 mm），让引擎手臂求解不超出臂长；握杠拳静止（满足渲染端 bar-grasp 只接受静止手），前水平段手腕比悬垂多伸约 3°（腕偏 26.6→29.9°，≤35° 目视自然）；握杠近景未见穿模",
+    "自检最近 +28.1 mm（forearmR|thighR，膝团起时大腿靠近前臂，不穿模）；双脚离地最低 149.5 mm；allowContact 为空"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "hold",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "set": [
+   {
+    "at": 0,
+    "key": "p.go"
+   },
+   {
+    "at": 3,
+    "role": "posture",
+    "zh": "手臂伸直不弯",
+    "en": "Arms stay straight",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "at": 5,
+    "key": "n.3"
+   },
+   {
+    "at": 6,
+    "key": "n.2"
+   },
+   {
+    "at": 7,
+    "key": "n.1"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.release",
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.release",
+    "p.nice"
+   ]
+  }
+ }
+}

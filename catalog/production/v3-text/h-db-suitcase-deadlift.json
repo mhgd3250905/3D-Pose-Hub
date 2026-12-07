@@ -1,0 +1,214 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-suitcase-deadlift",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-suitcase-deadlift.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "单手哑铃侧提硬拉",
+  "en": "Single-Arm Suitcase Deadlift"
+ },
+ "purpose": {
+  "zh": "一只手把放在脚边的哑铃提起来，练屁股、大腿和侧腰，单手提重东西时身子不歪",
+  "en": "Lift a dumbbell from beside your foot with one hand, working your butt, thighs and the sides of your waist so you stay upright carrying weight on one side."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "屁股往后坐、背放平，单手提铃站直不歪",
+    "en": "Hips back, flat back, stand up tall without leaning"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "哑铃放在一只脚外侧，把手顺着脚的方向，胳膊伸直垂在身旁去抓。",
+    "en": "Set the dumbbell just outside one foot, handle pointing the same way as your foot, and reach straight down to grab it."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "站直后原路放回去，哑铃轻轻碰地就起；一只手做完所有组，再换另一只手。",
+    "en": "Lower it the same way until it just taps the floor; finish all sets with one hand, then switch to the other."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "身子往哑铃那边歪，肩膀一高一低",
+   "en": "Leaning toward the dumbbell so one shoulder drops."
+  },
+  {
+   "zh": "弯腰驼背去够哑铃",
+   "en": "Rounding your back to reach the weight."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "腰不舒服时换轻一点的哑铃，或者把哑铃垫高再提",
+   "en": "If your low back bothers you, go lighter or lift the dumbbell from a raised spot."
+  },
+  {
+   "zh": "膝盖疼时别蹲那么深，同样把哑铃垫高",
+   "en": "If your knees hurt, don't squat as deep and raise the dumbbell the same way."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "glutes",
+   "quadriceps",
+   "obliques"
+  ],
+  "synergistMuscles": [
+   "hamstrings",
+   "forearms",
+   "lower-back"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 60
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   6,
+   12
+  ],
+  "restSeconds": [
+   45,
+   90
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "下放",
+   "en": "Lower down"
+  },
+  "peak": {
+   "zh": "轻碰地",
+   "en": "Tap the floor"
+  },
+  "end": {
+   "zh": "提起站直",
+   "en": "Stand up"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-r14 新写（Hark 2026-12-06）：哑铃纵放右脚外侧，屁股后坐屈膝、背平，右手直臂垂直提起站直，上身不侧倒，原路放回轻碰地；与 h-suitcase-hold/h-suitcase-march 区别在硬拉全程",
+    "单侧示范右手持铃 → unilateral，startingSide right，一侧做完再换；站姿换手不写 sideSwitchSeconds",
+    "真实节奏 2.0+0.5+1.5=4.0 s（动画 1.6/0.3/1.5），rep_updown；每侧 3×8，休息 60 s；doseRange 2–4 组 × 6–12 次",
+    "coverFrame 63（2.1 s，触地底部）"
+   ],
+   "flags": [
+    "Hub 固定握铃手型的哑铃片偏小（片半径约 4 cm），底部铃片离地约 6 mm、拳头最低点离地约 1 mm，视觉为碰地；完全贴地会让指节入地",
+    "底部为深蹲式屈膝屈髋（膝约 62°、上身前倾约 66°），左臂自然下垂略外展避开大腿"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "身子别往哑铃那边歪",
+    "en": "Don't lean toward the weight",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "背放平，屁股往后坐",
+    "en": "Flat back, hips back",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "before": [],
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边"
+  }
+ }
+}

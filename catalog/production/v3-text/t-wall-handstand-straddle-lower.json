@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "t-wall-handstand-straddle-lower",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "catalog/production/flare-drills-r1/text/t-wall-handstand-straddle-lower.json (sk/flare 0c300b6f，hark-sk 原稿)",
     "drill-anim/specs/t-wall-handstand-straddle-lower.js (sk/flare 0c300b6f)",
@@ -51,25 +51,21 @@
   ],
   "commonErrors": [
     {
-      "zh": "膝盖弯了。",
-      "en": "Bending your knees."
-    },
-    {
-      "zh": "两腿一快一慢，分得不一样宽。",
+      "zh": "两腿一快一慢，分得不一样宽",
       "en": "One leg moving faster or opening wider than the other."
     },
     {
-      "zh": "腰塌下去，身体弯成香蕉。",
+      "zh": "腰塌下去，身子弯成香蕉",
       "en": "Letting your lower back sag into a banana shape."
     }
   ],
   "cautions": [
     {
-      "zh": "倒立不稳时先在墙边做保持，再加分腿。",
-      "en": "If your wall handstand isn't steady yet, practise the hold first before adding the straddle."
+      "zh": "能面墙稳稳倒立 30 秒再练分腿；还不稳就先只练靠墙倒立",
+      "en": "Hold a steady chest-to-wall handstand for 30 seconds before adding the straddle; until then, just practise the hold."
     },
     {
-      "zh": "手腕或肩膀疼就先下来，下次腿分浅一点。",
+      "zh": "手腕或肩膀疼就先下来，下次腿分浅一点",
       "en": "If your wrists or shoulders hurt, come down and open your legs less next time."
     }
   ],
@@ -117,7 +113,7 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 2.5
+        "seconds": 2.0
       },
       {
         "id": "hold",
@@ -125,7 +121,7 @@
       },
       {
         "id": "back",
-        "seconds": 2.5
+        "seconds": 2.0
       }
     ],
     "source": "real-tempo r3"
@@ -142,6 +138,15 @@
         "剂量 2 组×4 次、休息 90 秒，一下约 6 秒（分开 2.5 s、停 1 s、合上 2.5 s）为 AI 拟定，需开哥确认",
         "主要发力肌群（三角肌/大腿内侧）沿用原稿，分腿下放时大腿内侧主要是拉住往下掉的腿，待确认"
       ]
+    },
+    "r3": {
+      "changes": [
+        "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+        "audit-r1 D（2026-12-05）：难度 ai-tags 4 → 3（口径封顶 3），cautions[0] 写清前提（面墙倒立能稳 30 秒）",
+        "audit-r1 D（2026-12-05）：节奏 6.0 → 5.0 s/次（分 2.0 / 停 1.0 / 合 2.0）；一下含分开、合拢两个动作，按口径可到 4.5–6 s",
+        "audit-r1 D（2026-12-05）：常见错误 3 → 2（膝盖弯并入主提示与引导句）"
+      ],
+      "flags": []
     }
   },
   "voiceGuide": {
@@ -153,7 +158,7 @@
       "enWordsPerSecond": 2.5
     },
     "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 6.0,
+    "repSeconds": 5.0,
     "phaseCues": "none",
     "count": {
       "key": "n.{rep}",
@@ -166,8 +171,8 @@
         "zh": "两腿一样快地分开，膝盖别弯",
         "en": "Legs open evenly, knees stay straight",
         "from": [
-          "commonErrors[1]",
-          "commonErrors[0]"
+          "commonErrors[0]",
+          "cue1"
         ]
       },
       {

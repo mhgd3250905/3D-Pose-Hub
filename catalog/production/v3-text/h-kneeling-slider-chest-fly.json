@@ -1,0 +1,196 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-kneeling-slider-chest-fly",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-kneeling-slider-chest-fly.js"
+  ],
+  "name": {
+    "zh": "跪姿滑盘夹胸",
+    "en": "Kneeling Slider Chest Fly"
+  },
+  "purpose": {
+    "zh": "跪撑压住滑盘同步向两侧滑开再夹回，全程微屈肘闭链拉练胸大肌、肩前侧和腹部抗伸展",
+    "en": "Slide both hands wide on sliders from a kneeling plank with softly bent elbows, then squeeze your chest to pull them back under your shoulders."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双膝着垫身拉直，微屈肘滑盘侧开下放再夹回",
+        "en": "Kneel in a straight line, keep soft elbows, slide out wide and squeeze back"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双膝跪在垫子上、脚趾轻点地，从膝盖到肩膀拉成一条直线，两手各平压一块滑盘在肩下，手肘微微弯曲。",
+        "en": "Kneel on a mat with a straight line from knees to shoulders, palms flat on sliders under your shoulders, elbows softly bent."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "保持手肘弯曲角度基本不变，两手同时贴盘向两侧滑开带动胸口下落，落到离地约一拳高时停顿，再用胸发力把两手夹回肩下。",
+        "en": "Keep your elbow angle steady as both hands slide outward and your chest lowers to a fist off the floor, then squeeze your chest to glide back."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "往外滑时塌腰掉胯，或者肩膀往下塌陷耸向耳朵",
+      "en": "Letting your hips sag or shoulders collapse toward your ears as you slide out."
+    },
+    {
+      "zh": "手肘越弯越多变成跪姿俯卧撑，或者滑得太远胸口砸向地面",
+      "en": "Bending your elbows into a regular push-up or sliding so far that your chest drops to the floor."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "肩膀前面拉扯发痛或滑出去拉不回来时，缩小外滑距离、别放太低",
+      "en": "If the front of your shoulders feels strained or you struggle to pull back, slide out a shorter distance."
+    },
+    {
+      "zh": "家中没有滑盘时，可在光滑地板上用两块干毛巾代替，并把双膝垫在瑜伽垫上",
+      "en": "If you do not have sliders, use two dry towels on a smooth floor while keeping your knees on a mat."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "chest",
+      "deltoids"
+    ],
+    "synergistMuscles": [
+      "abs",
+      "triceps"
+    ],
+    "equipment": [
+      "slider",
+      "mat"
+    ],
+    "position": "kneeling",
+    "difficulty": 2
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 8,
+    "restSeconds": 60
+  },
+  "doseRange": {
+    "sets": [
+      2,
+      4
+    ],
+    "reps": [
+      5,
+      12
+    ],
+    "restSeconds": [
+      45,
+      90
+    ]
+  },
+  "coverFrame": 51,
+  "phases": {
+    "start": {
+      "zh": "跪撑压盘",
+      "en": "Kneeling plank"
+    },
+    "peak": {
+      "zh": "侧滑降胸",
+      "en": "Slide wide"
+    },
+    "end": {
+      "zh": "夹胸收回",
+      "en": "Squeeze back"
+    }
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.5
+      },
+      {
+        "id": "hold",
+        "seconds": 0.5
+      },
+      {
+        "id": "back",
+        "seconds": 1.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "fitness-r14-anti（2026-12-06）：按 STYLE r3 + §8 + §9 + 12-05 标准编写新动作完整包",
+        "双侧动态 3 组 × 8 次、休 60 秒（doseRange 5–12 次，repSeconds 3.0 s），难度 2（跪姿降杠杆属中级），coverFrame 51（侧滑底部）",
+        "已建 ai-tags 并跑 Xiaoxiao +6% / Jenny +4% 语音审计"
+      ],
+      "flags": [
+        "查重与区分：已查全库与 chest-A/B/C 基线无撞车；与 h-db-floor-fly（仰卧哑铃地板飞鸟，开链外展夹胸）、h-band-chest-fly（站姿弹力带夹胸，开链水平内收）、h-archer-pushup（弓箭手俯卧撑，单侧屈肘非对称推举）及 h-kneeling-pushup（跪姿俯卧撑，双手固定、主动屈肘推起）明确区分——本条跪姿闭链压滑盘、双肘微屈约 160° 基本不变、双手同步侧滑降胸至离地 ≥5 cm 再发力夹回。"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 3.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "手肘微屈别塌腰",
+        "en": "Soft elbows, hips straight",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "胸发力夹回肩下",
+        "en": "Squeeze chest to pull back",
+        "from": [
+          "cue3"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

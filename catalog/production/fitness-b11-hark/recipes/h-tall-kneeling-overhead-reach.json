@@ -1,0 +1,83 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-tall-kneeling-overhead-reach",
+  "nameZh": "跪立双臂上举",
+  "nameEn": "Tall-Kneeling Overhead Reach",
+  "spec": "drill-anim/specs/h-tall-kneeling-overhead-reach.js",
+  "specSha256Lf": "9b41963da781d31031caccf54b3a195d161d60c1bf3a5ef259d6e99551d48770",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fb11h-raise.mjs": "5f7f18bffc2d1a6db24b4d7e5ec08fb5bca6dde685688f2eeec846b81d6b27bb",
+    "drill-anim/lib/neck-relief-floor-r1.mjs": "6e8614d4de1a0c95979a8ec8e9ac96e7a46583914da074e694bfc25fe44f5e3b"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.55,
+      0.15,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 2.9
+  },
+  "cameraScale": 1.0,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作 fitness-b11（Hark 分支 qua/fitness-b11-hark，mhgd 2026-12-04）：马步双哑铃侧平举、站姿哑铃交替前平举、马步前平举转体、分腿站双臂上举（余量：跪立双臂上举、半跪双臂上举）；只出沙箱预览拼图，mp4 交渲染机：跪立双臂上举（瑜伽垫，无器械）",
+    "plans": "瑜伽垫上跪立（同 fitness-b2 h-tall-kneeling-hip-hinge 的跪立：膝与髋同宽、小腿与脚背贴垫、脚尖朝后），夹臀、骨盆中立、上身直立；双臂伸直从体侧经前平举（停 0.3 s）继续上举过头顶，停 1 s，慢慢放下；肋骨不外翻、不塌腰，头颈中立；双膝 / 小腿 / 脚背全程贴垫不动；一次 5 s，2 次 10 s（300 帧），首尾帧相同",
+    "selectedSpec": "drill-anim/specs/h-tall-kneeling-overhead-reach.js",
+    "relatedPublishedAction": "h-tall-kneeling-hip-hinge"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

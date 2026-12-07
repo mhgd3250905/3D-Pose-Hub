@@ -1,0 +1,198 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-jump-lunge",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-jump-lunge.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "弓步跳",
+  "en": "Jump Lunge"
+ },
+ "purpose": {
+  "zh": "弓步蹲到底后向上跳起，在空中换腿，用另一侧弓步落地缓冲，练大腿前侧、臀部和小腿的爆发力",
+  "en": "Sink into a lunge, jump up, switch legs in the air and land softly in a lunge on the other side. Builds explosive strength in your thighs, glutes and calves."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "弓步蹲下，向上跳起空中换腿，另一侧弓步落地",
+    "en": "Lunge down, jump, switch legs in the air, land in the other lunge"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "蹲到前膝约 90 度，后膝接近地面但不碰地，上身保持直立。",
+    "en": "Lower until your front knee is about 90 degrees and your back knee hovers just above the floor; keep your chest up."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "前脚掌先着地再顺势蹲下缓冲；左脚在前一次、右脚在前一次算 1 下，双手叉腰。",
+    "en": "Land on the balls of your feet and sink straight into the next lunge; left in front then right in front counts as one. Hands on your hips."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "落地膝盖绷直，咚地砸在地上",
+   "en": "Landing stiff-legged with a thud."
+  },
+  {
+   "zh": "前膝往里扣，或者上身往前趴",
+   "en": "Front knee caving in, or your chest dropping forward."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "想降低难度就不跳，后撤步交替弓步",
+   "en": "To make it easier, skip the jump and do alternating reverse lunges."
+  },
+  {
+   "zh": "找块不滑的地面，穿好运动鞋，每次落地都轻一点",
+   "en": "Use a non-slip floor, wear trainers and keep every landing soft."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "synergistMuscles": [
+   "hamstrings",
+   "adductors",
+   "abs"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 3
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 60
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   5,
+   12
+  ],
+  "restSeconds": [
+   45,
+   90
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "弓步蹲下",
+   "en": "Lunge down"
+  },
+  "peak": {
+   "zh": "跳起换腿",
+   "en": "Jump and switch"
+  },
+  "end": {
+   "zh": "另一侧落地",
+   "en": "Land on the other side"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 0.5
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-r14 第五批新写（Hark 2026-12-06）：弓步姿势取 h-reverse-lunge-r5 底部（前脚再前移 5 cm 让前小腿竖直），前膝约 78–83°、后膝离地约 7 cm（后脚前脚掌着地）；从底部蹬起到双腿伸直（膝 173°，前脚跟抬起）离地，空中换腿（膝收到约 128°），前脚掌落地顺势蹲到另一侧弓步；双手叉腰",
+    "真实节奏一侧 1.0+0.5=1.5 s（下蹲蹬起+落地缓冲），左右各一次算 1 下（3.0 s），与动画一致；rep_alternate；起始姿势右脚在前，第一跳换成左脚在前；3×8，休息 60 s；doseRange 2–4 组 × 5–12 次；难度 3",
+    "coverFrame 16（0.53 s，起跳双腿伸直）"
+   ],
+   "flags": [
+    "与 h-forward-lunge 前跨步弓步蹲、h-reverse-lunge 后撤步弓步蹲区分：本条不走步，弓步位直接跳起空中换腿、落地即进入另一侧弓步，有腾空与落地冲击；后撤步弓步是本条的低冲击退阶（cautions 已写）",
+    "与 h-skater-bound 滑冰侧跳区分：滑冰跳是单腿左右横向跳、落地单腿支撑；本条前后分腿、双脚同时落地",
+    "库内 candidates.md 第 46 条 t-lunge-switch-jump 弓步换腿跳只在候选清单、从未制作，本条不与已发布动作重复",
+    "叉腰手：h-reverse-lunge-r5 的叉腰手带 touch 贴合求解，在本条跳跃时间线上会让检测页面崩溃，本条去掉 touch、保留同一手位（手与躯干无穿模），渲染机出图时确认手贴在髋上"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "落地膝盖微弯缓冲",
+    "en": "Soft knees on landing",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "上身保持直立",
+    "en": "Keep your chest up",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

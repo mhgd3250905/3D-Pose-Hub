@@ -1,0 +1,197 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-push-up-shoulder-tap",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-push-up-shoulder-tap.js"
+  ],
+  "name": {
+    "zh": "俯卧撑接交替触肩",
+    "en": "Push-Up to Shoulder Tap"
+  },
+  "purpose": {
+    "zh": "每次俯卧撑撑起后单手交替轻拍另一侧肩头，把推胸力量与单手平板抗旋转合在一起练",
+    "en": "Combine a floor push-up with alternating opposite-shoulder taps at the top to build pressing strength and anti-rotation endurance."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "宽脚撑平做俯卧撑，推起后单手轻拍另一侧肩",
+        "en": "Set wide feet, do a push-up, then tap your opposite shoulder without swaying"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双手撑在肩下、双脚比肩略宽蹬直成直臂平板，弯肘下放再推回手臂伸直，身体全程拉成一条直线。",
+        "en": "Plant hands under shoulders with feet slightly wider than shoulders, lower into a push-up and press back to straight arms in one straight line."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "推回顶端后抬起一只手轻拍另一侧肩头再放回垫子，下一回换另一侧手交替轻拍，胯部全程别左右晃。",
+        "en": "At the top, lift one hand to tap your opposite shoulder and place it back down, alternating sides each rep while keeping your hips square."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "抬手摸另一侧肩时屁股大幅左右歪晃，或者肩膀塌陷",
+      "en": "Letting your hips rock sideways or your supporting shoulder sag during the tap."
+    },
+    {
+      "zh": "俯卧撑没推回手臂伸直就急着抬手，或者塌腰撅屁股",
+      "en": "Lifting your hand before pressing all the way to straight arms, or letting your lower back sag."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "抬手时胯部老晃不住，就把两脚再分开宽半步，或先改跪姿练习",
+      "en": "If your hips rock during the tap, widen your stance slightly or drop to your knees to regress."
+    },
+    {
+      "zh": "手腕发酸刺痛时先活动手腕，或改握俯卧撑架减轻伸腕压力",
+      "en": "Warm up your wrists first, or grip push-up handles if wrist extension feels uncomfortable."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "chest",
+      "triceps",
+      "deltoids"
+    ],
+    "synergistMuscles": [
+      "abs",
+      "obliques"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "plank",
+    "difficulty": 2
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 8,
+    "restSeconds": 60
+  },
+  "doseRange": {
+    "sets": [
+      2,
+      4
+    ],
+    "reps": [
+      6,
+      12
+    ],
+    "restSeconds": [
+      45,
+      90
+    ]
+  },
+  "coverFrame": 93,
+  "phases": {
+    "start": {
+      "zh": "宽脚直臂撑",
+      "en": "Wide plank"
+    },
+    "peak": {
+      "zh": "推起交替触肩",
+      "en": "Press and tap"
+    },
+    "end": {
+      "zh": "落掌回位",
+      "en": "Plant hand back"
+    }
+  },
+  "training": {
+    "kind": "rep_updown",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 2.0
+      },
+      {
+        "id": "hold",
+        "seconds": 0.5
+      },
+      {
+        "id": "back",
+        "seconds": 1.5
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "fitness-r14-anti（2026-12-06）：按 STYLE r3 + §8 + §9 + 12-05 标准编写新动作完整包",
+        "双侧交替动态 3 组 × 8 次（每次触肩算 1）、休 60 秒（doseRange 6–12 次，repSeconds 4.0 s），难度 2，coverFrame 93（触肩峰值帧），口播采用「同一侧/另一侧」",
+        "已建 ai-tags 并跑 Xiaoxiao +6% / Jenny +4% 语音审计"
+      ],
+      "flags": [
+        "查重与区分：已按中英名与 id 前缀全库复查无撞车；与 h-standard-pushup（只做标准俯卧撑推起）、rotator-cuff-A（直臂平板交替触肩，不做俯卧撑）及 h-bear-shoulder-tap（屈膝悬空熊式触肩版）明确区分——本条为俯卧撑 + 顶部交替触肩双段复合动作（组合先例同 h-db-curl-to-press），宽脚防晃、顶部伸直相位肘/膝均 ≥172°。"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "轻拍另一侧肩，胯别晃",
+        "en": "Tap opposite shoulder, hips still",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "支撑那侧肩别塌，背拉平",
+        "en": "Support shoulder strong, back flat",
+        "from": [
+          "cue2",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

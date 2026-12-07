@@ -1,0 +1,183 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "t-kneeling-fingertip-plank",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/t-kneeling-fingertip-plank.js",
+  "drill-anim/specs/t-kneeling-fist-plank.js",
+  "catalog/production/fitness-b3/README.md"
+ ],
+ "name": {
+  "zh": "跪姿指尖平板",
+  "en": "Kneeling Fingertip Plank"
+ },
+ "purpose": {
+  "zh": "跪着用五个指肚撑住身体，练手指和前臂的力量",
+  "en": "Holding a kneeling plank on your fingertips builds finger and forearm strength."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手掌整个抬离地面，只用五个指肚撑住",
+    "en": "Lift your whole palm and hold on five finger pads"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "五指张开，指关节微微弯，拇指也撑地。",
+    "en": "Spread your fingers, knuckles slightly bent, thumb pad down too."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "膝盖、胯、肩一条线，手臂伸直在肩膀正下方。",
+    "en": "Knees, hips and shoulders in one line; straight arms under your shoulders."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "手指塌下去，掌心又贴回地面",
+   "en": "Fingers collapsing so your palm drops to the floor."
+  },
+  {
+   "zh": "屁股往后坐，重量没压到手上",
+   "en": "Sitting back so little weight is on your hands."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "手指撑着疼就把膝盖往前挪，让手上轻一点",
+   "en": "If your fingers hurt, walk your knees forward so less weight is on your hands."
+  },
+  {
+   "zh": "手指关节疼或发麻就停，换成手掌撑",
+   "en": "Stop if your finger joints ache or tingle. Switch to a flat-palm plank."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "forearms"
+  ],
+  "synergistMuscles": [
+   "abs",
+   "triceps"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "kneeling",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "time",
+  "sets": 3,
+  "seconds": 15,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "抬起掌心",
+   "en": "Palms up"
+  },
+  "peak": {
+   "zh": "指尖撑住",
+   "en": "On fingertips"
+  },
+  "end": {
+   "zh": "手掌放平",
+   "en": "Palms flat"
+  }
+ },
+ "training": {
+  "kind": "hold",
+  "leadSeconds": 1,
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：b3 spec 跪姿平板掌撑→五指指肚撑；真实做法静止保持 → time 3×15 s（手指小关节，按 §5 例外取短），休息 30 s",
+    "ai-tags 已建（catalog/ai-tags/actions/t-kneeling-fingertip-plank.json），difficulty 2 与 tags.difficulty 同步"
+   ],
+   "flags": [
+    "动画演示抬掌—保持—放回，训练按指尖静止保持 15 秒计时，请开哥确认时长"
+   ]
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 全库口径：肌群 core→abs（去重）",
+    "r2 全库口径：r3 稿统一错误/注意各 2 条（原 2 错 1 注意）；注意事项按动作实情补写/拆分到 2 条"
+   ],
+   "flags": [],
+   "by": "qua H 组 2026-12-05 r2 全库口径"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "hold",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "set": [
+   {
+    "at": 0,
+    "key": "p.go"
+   },
+   {
+    "at": 4,
+    "role": "posture",
+    "zh": "五个指肚撑住，手心别碰地",
+    "en": "Five finger pads, palm off the floor",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "at": 9,
+    "role": "halfway",
+    "zh": "肩膀压在手正上方",
+    "en": "Shoulders stay over your hands",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "at": 12,
+    "key": "n.3"
+   },
+   {
+    "at": 13,
+    "key": "n.2"
+   },
+   {
+    "at": 14,
+    "key": "n.1"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.release",
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.release",
+    "p.nice"
+   ]
+  }
+ }
+}

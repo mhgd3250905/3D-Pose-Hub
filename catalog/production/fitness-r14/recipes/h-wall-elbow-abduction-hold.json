@@ -1,0 +1,89 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-wall-elbow-abduction-hold",
+  "nameZh": "侧墙屈肘外推静撑",
+  "nameEn": "Standing Wall Elbow Abduction Hold",
+  "spec": "drill-anim/specs/h-wall-elbow-abduction-hold.js",
+  "specSha256Lf": "818d2c52bb9a4680751d9cc78a2fa92ab8771c18437c34261a8712157797ac12",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.2,
+    "k": 0.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.68,
+      0.16,
+      1
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftShoulder"
+    ],
+    "at": 3
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (closed form, no solver; CPU check stride 1 + low-res stride-3 preview); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "开哥 2026-12-06 Pose-Hub 健身动作 r14j 主推 #1（Hark hark-wallabd）",
+    "plans": "侧身站在墙边约一拳远，双脚与胯同宽；靠墙那只手屈肘 90°、前臂朝前、拇指朝上，上臂贴在身侧；用上臂外侧和肘把墙往外推，手臂不动，保持；首段 1 s 上臂从离墙 1 cm 到贴墙，松劲回到离墙 1 cm；6 s 一圈，首尾帧相同（candidates-r14j #1）",
+    "selectedSpec": "drill-anim/specs/h-wall-elbow-abduction-hold.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

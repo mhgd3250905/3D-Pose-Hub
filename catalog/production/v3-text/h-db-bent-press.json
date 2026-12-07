@@ -1,0 +1,222 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-bent-press",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-bent-press.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "哑铃侧弯推举",
+  "en": "Dumbbell Bent Press"
+ },
+ "purpose": {
+  "zh": "一手把哑铃托在肩上，哑铃停在原处，身体往另一侧前下方钻下去，让手臂自己撑直，再托着哑铃站起来；练肩膀、手臂后侧和腰侧的力量",
+  "en": "Hold a dumbbell on one shoulder, keep it where it is and drop your body down and away under it until the arm is straight, then stand back up with the dumbbell overhead. Builds strength in your shoulder, the back of your arm and the side of your waist."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "哑铃别往上推，是身体往下钻",
+    "en": "Don't press the dumbbell up, drop your body under it"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "两脚比肩宽一点，脚尖都转向空手那一侧；同一侧的手把哑铃托在肩前，掌心朝里，手肘在哑铃正下方。",
+    "en": "Feet a little wider than your shoulders, toes turned toward your free hand. Hold the dumbbell at the front of the same-side shoulder, palm facing in, elbow right under the bell."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "屁股往持铃一侧的后方推，上身向另一侧前下方折下去，哑铃不动，手臂跟着身体往下慢慢伸直；手臂伸直、上身快到水平时停 1 秒，手臂保持竖直站起来，再屈肘把哑铃放回肩上。持铃一侧的腿伸直，另一侧膝盖微弯，空手垂向前脚、不扶腿；一侧做完再换另一侧。",
+    "en": "Push your hips back toward the dumbbell side and fold your chest down and forward toward the other side. The dumbbell stays put while your arm straightens as your body goes down. When the arm is straight and your chest is almost level with the floor, pause for 1 second, stand up with the arm still pointing straight up, then bend the elbow and bring the dumbbell back to your shoulder. The leg on the dumbbell side stays straight, the other knee bends a little, and the free hand hangs toward the front foot without touching your leg. Finish one side, then switch."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "用手臂把哑铃推上去，而不是身体往下钻",
+   "en": "Pressing the dumbbell up with your arm instead of dropping your body under it."
+  },
+  {
+   "zh": "举铃的手臂往前或往后倒，哑铃不在肩膀正上方",
+   "en": "Letting the arm tip forward or back so the dumbbell is no longer right over your shoulder."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "先空手或拿一瓶水把路线练熟，再换哑铃",
+   "en": "Learn the path empty-handed or with a water bottle before you pick up a dumbbell."
+  },
+  {
+   "zh": "哑铃在头顶发晃或者腰侧不舒服，就先停下，下次下得浅一点、换轻一点的哑铃",
+   "en": "If the dumbbell wobbles overhead or the side of your waist feels uncomfortable, stop, then next time go less deep and use a lighter dumbbell."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "deltoids",
+   "obliques",
+   "triceps"
+  ],
+  "synergistMuscles": [
+   "glutes",
+   "hamstrings",
+   "abs"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 3
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 5,
+  "restSeconds": 60
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   3,
+   8
+  ],
+  "restSeconds": [
+   45,
+   90
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "托铃在肩",
+   "en": "Bell on shoulder"
+  },
+  "peak": {
+   "zh": "钻到铃下",
+   "en": "Drop under"
+  },
+  "end": {
+   "zh": "托铃站起",
+   "en": "Stand up tall"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 3.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 3.4
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第二路（Hark hark-r41，2026-12-06）新写：h-db-windmill（fitness-b3）的折身写法改到 armfix-r1 底子上并改成往前下方折、闭式摆位无求解：脚尖朝左约 45°、两脚相距 47 cm；骨盆朝左 15°，随折身进度侧倾 30°（空手侧胯下沉）并前屈 60°，腰再前屈 35°、侧弯 20°、上背转开 30°（持铃侧肩膀朝上），骨盆向持铃侧后方移 10/14 cm，骨盆高度取两腿都够得着的最高处（持铃侧腿伸直、另一侧膝自然弯）；持铃手用世界坐标：手的朝向全程不变（小臂竖直、掌心朝里，v5.grip 右手握拳 + spec 哑铃），折身与底部停留时腕点固定在房间里，架铃点 = 底部持铃侧肩膀正上方一臂远（哑铃对准肩膀），所以哑铃全程不动、靠身体往下让手臂自己伸直；站起时腕点跟着肩膀竖直上走（手臂锁直），站直后屈肘把哑铃沿外侧弧线放回肩前；锁直期（3.3–6.6 s）肘 174.9–176.2°，架铃肘 50.9°；底部上身离竖直 79.6°；持铃侧膝全程 173.9–176.1°，另一侧膝底部 154.9°；锁直期哑铃中心与肩关节水平偏差 ≤ 0 mm，折身 0–4.3 s 哑铃中心在房间里漂移 0.1 mm；哑铃—头部球最近 133.0 mm（ff218）、—下巴点 231.3 mm、—身体胶囊 120.3 mm（torso，ff15）；空手—空手侧腿约 58.6 mm（thighL，f0）；一次 8 s：站 0.3、折身下去 3.0、底部停 1.0、锁臂站起 2.0、头顶停 0.3、放回肩上 1.1、站 0.3（首尾都是哑铃托在肩上）",
+    "rep_hold（真实节奏 3.0 + 1.0 + 3.4 = 7.4 s 一下：折身下去 3.0 s、底部停 1.0 s、站起并放回肩上 3.4 s）；每侧 3 组 × 5 次，休 60 s；startingSide=right（动画右手持铃，App 镜像左）；难度 3；器械 dumbbell",
+    "coverFrame 114（3.8 s，底部手臂锁直）"
+   ],
+   "flags": [
+    "最接近：h-db-windmill 哑铃风车——那条先把哑铃举过头锁直再侧着往下折，手臂一直是直的；本条哑铃从肩上开始，靠身体往下钻把手臂撑直（下去时手臂由弯到直），站起来后再把哑铃收回肩上",
+    "与 h-db-press 站姿哑铃推举区分：那条身体不动、靠手臂把哑铃推过头顶；本条哑铃基本不动、是身体往下走",
+    "与侧平板类（h-side-plank-hip-dip、t-forearm-side-plank、h-short-side-plank 等）区分：那些是撑地侧卧支撑；本条站立、单手持铃过头",
+    "与 h-standing-side-crunch、单手哑铃站姿侧屈等侧屈类区分：那些只做侧弯，不涉及持铃手臂由弯到直；本条是「铃不动、身体下去」的推举",
+    "与 deltoids-C 地雷杆半跪单臂推举、单膝跪姿单臂哑铃推举区分：那些靠手臂推；本条靠身体折下去",
+    "偏离研究表：轨迹按研究表「往另一侧前下方折」做，模型上主要是往前下方屈胯加侧倾、转开，没有做纯侧向折（纯侧折时肩膀离开哑铃正下方太远，哑铃无法停在原处）；上身底部约到水平",
+    "偏离研究表：研究表写空手「不扶腿」，按此做，空手竖直垂向前脚、在小腿前方；allowContact 为空（无真实接触）",
+    "持铃手朝向全程不变（掌心朝里，哑铃杆前后方向）：架铃时哑铃在肩前外侧、头的外侧，杆不朝头；放回肩上时腕点向外侧弧 5 cm，避开脸",
+    "双脚全组钉住（脚钉点漂移 0 mm）；自检最近 +67.3 mm（forearmL|thighL，f9）；逐帧 241 帧求解警告 0 帧；首尾帧关节差 0 mm",
+    "预览说明：沙盒预览用 r14bp/check-b3g.mjs（check-b3 的预览副本，只多把 spec v5.grip2 传给 installV5，本条只有右手 grip）；数值检测用仓库 check-b3.mjs"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 7.4,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 1,
+    "role": "form",
+    "zh": "哑铃停在原处，是身体往下走",
+    "en": "The dumbbell stays put, your body goes down",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 3,
+    "role": "halfway",
+    "zh": "哑铃一直在肩膀正上方",
+    "en": "Keep the dumbbell right over your shoulder",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边"
+  }
+ }
+}

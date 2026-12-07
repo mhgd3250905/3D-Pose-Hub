@@ -1,126 +1,185 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "t-prone-y-raise",
-  "reviewStatus": "draft-ai-needs-user-review",
-  "sources": [
-    "drill-anim/specs/t-prone-y-raise-r2.js",
-    "tools/extra-neck-roller-r1/standards/t-prone-y-raise.json"
-  ],
-  "name": {
-    "zh": "俯卧 Y 字抬臂",
-    "en": "Prone Y Raise"
+ "format": "pose-hub-action-text@1",
+ "id": "t-prone-y-raise",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/t-prone-y-raise-r2.js",
+  "tools/extra-neck-roller-r1/standards/t-prone-y-raise.json"
+ ],
+ "name": {
+  "zh": "俯卧 Y 字抬臂",
+  "en": "Prone Y Raise"
+ },
+ "purpose": {
+  "zh": "练上背下面那块肉，让肩胛骨往下往后贴住",
+  "en": "Builds the lower part of your upper back so your shoulder blades sit down and back."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手臂摆成 Y 字，肩胛骨往下收再抬手",
+    "en": "Arms in a Y, draw your shoulder blades down, then lift"
+   }
   },
-  "purpose": {
-    "zh": "俯卧把双臂沿 Y 字方向轻轻抬起，练习肩胛骨和手臂一起移动。",
-    "en": "Lie face down and lift both arms along a Y to coordinate the shoulder blades and arms."
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "趴着，两臂伸直举过头，和身子成 Y 字，大拇指朝上。",
+    "en": "Lie face down, straight arms overhead in a Y, thumbs up."
+   }
   },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "双臂成 Y，肩胛往下收，手臂抬起",
-        "en": "Arms in a Y, shoulder blades down, lift"
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "俯卧，双臂伸直举过头，和身体成 Y 字，拇指朝上。",
-        "en": "Lie face down, arms straight overhead in a Y, thumbs up."
-      }
-    },
-    {
-      "id": "cue3",
-      "primary": false,
-      "text": {
-        "zh": "先把肩胛骨往下、往后收，再把手臂抬离垫子，停 2 秒。",
-        "en": "Draw the shoulder blades down and back, then lift the arms off the mat; hold 2 seconds."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "目光朝下，头保持在背部的延长线上。",
-        "en": "Look down and keep the head in line with the back."
-      }
-    }
-  ],
-  "commonErrors": [
-    {
-      "zh": "耸肩抬臂",
-      "en": "Shrugging to lift the arms."
-    },
-    {
-      "zh": "抬头看前面",
-      "en": "Lifting the head to look forward."
-    },
-    {
-      "zh": "腰往上拱",
-      "en": "Arching the lower back."
-    }
-  ],
-  "cautions": [
-    {
-      "zh": "动作保持轻柔。如果出现疼痛、手臂麻木或头晕，停下。",
-      "en": "Keep the movement gentle. Stop if you feel pain, arm numbness or dizziness."
-    }
-  ],
-  "tags": {
-    "category": "strength",
-    "activeMuscles": [
-      "traps"
-    ],
-    "position": "prone",
-    "difficulty": 2,
-    "synergistMuscles": [],
-    "equipment": [
-      "mat"
-    ]
-  },
-  "unilateral": false,
-  "defaultDose": {
-    "mode": "reps",
-    "sets": 2,
-    "reps": 10,
-    "restSeconds": 30
-  },
-  "phases": {
-    "start": {
-      "zh": "手臂放垫上",
-      "en": "Arms on the mat"
-    },
-    "peak": {
-      "zh": "抬起停住",
-      "en": "Lift and hold"
-    },
-    "end": {
-      "zh": "慢慢放下",
-      "en": "Lower slowly"
-    }
-  },
-  "training": {
-    "kind": "rep_hold",
-    "leadSeconds": 1,
-    "phases": [
-      {
-        "id": "go",
-        "seconds": 0.75
-      },
-      {
-        "id": "hold",
-        "seconds": 1.8
-      },
-      {
-        "id": "back",
-        "seconds": 0.9
-      },
-      {
-        "id": "rest",
-        "seconds": 0.55
-      }
-    ]
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "手抬离垫子几厘米就够，额头朝下，头和背一条线。",
+    "en": "Lift your hands just a few centimetres. Face the floor, head in line with your back."
+   }
   }
+ ],
+ "commonErrors": [
+  {
+   "zh": "耸肩把手往上提",
+   "en": "Shrugging to lift the arms."
+  },
+  {
+   "zh": "抬头看前面或者拱腰",
+   "en": "Lifting your head to look forward or arching your lower back."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "肩膀前面夹着疼就手抬低点，Y 字收窄",
+   "en": "If the front of your shoulder pinches, lift lower and narrow the Y."
+  },
+  {
+   "zh": "手臂发麻就停下歇会儿",
+   "en": "If your arms tingle, stop and rest."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "traps",
+   "upper-back"
+  ],
+  "position": "prone",
+  "difficulty": 1,
+  "synergistMuscles": [
+   "deltoids"
+  ],
+  "equipment": [
+   "mat"
+  ]
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 10,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "肩胛下收",
+   "en": "Blades down"
+  },
+  "peak": {
+   "zh": "抬手停住",
+   "en": "Arms up"
+  },
+  "end": {
+   "zh": "放回垫上",
+   "en": "Arms down"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 2.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+    "audit-r1 D（2026-12-05）：节奏 4.0 s/次（抬 1.0 / 停 2.0 / 放 1.0）",
+    "audit-r1 D（2026-12-05）：tags.activeMuscles 补 upper-back"
+   ],
+   "flags": []
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "难度 2 → 1"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "抬手靠肩胛骨，不靠耸肩",
+    "en": "Shoulder blades lift, not a shrug",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "额头朝下，头不往上抬",
+    "en": "Face down, head stays in line",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
 }

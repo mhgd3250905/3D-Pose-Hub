@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-step-down-heel-tap",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-step-down-heel-tap.js"
   ],
@@ -10,49 +10,53 @@
     "en": "Lateral Step-Down with Heel Tap"
   },
   "purpose": {
-    "zh": "练习用台阶上的一条腿慢慢放低身体，再用这条腿站起来。",
-    "en": "Train the leg on the step to lower you gently and bring you back up."
+    "zh": "站在台阶上单腿慢慢蹲低，脚跟点地再站起来，练大腿前面和屁股",
+    "en": "Lower slowly on one leg from a step, tap a heel down and stand back up to build your thighs and butt."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "左脚整只踩在低台阶边缘，右脚悬在旁边。",
-        "en": "Plant your whole left foot on the step and let the right foot hang beside it."
+        "zh": "台阶上的腿慢慢弯，另一只脚跟轻轻点地",
+        "en": "Bend the leg on the step and lightly tap the other heel down"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "左膝顺着脚尖弯，右脚尖翘起，用右脚跟轻点地面。",
-        "en": "Bend your left knee in line with the toes. Lift the right toes and lightly tap the floor with the right heel."
+        "zh": "整只脚踩在低台阶上，另一只脚悬在台阶旁边，脚尖翘起来。",
+        "en": "Whole foot on a low step, the other foot hanging beside it with the toes lifted."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "右脚跟点地后，用左脚把身体推回高位，再换边练。",
-        "en": "After the heel tap, drive through the left foot to rise. Switch sides after the set."
+        "zh": "脚跟一碰地就起，用台阶上那条腿把自己蹬上来。",
+        "en": "As soon as the heel touches, rise by pushing through the leg on the step."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "右脚踩实地面，借右腿把身体蹬起来。",
-      "en": "Loading the tapping foot and pushing up with it."
+      "zh": "点地的脚踩实了，借它蹬起来",
+      "en": "Putting weight on the tapping foot and pushing off it."
     },
     {
-      "zh": "台阶上的膝盖向内倒。",
-      "en": "Letting the standing knee fall inward."
+      "zh": "台阶上的膝盖往里倒",
+      "en": "The knee on the step caving in."
     }
   ],
   "cautions": [
     {
-      "zh": "用牢固、防滑的低台阶，整只支撑脚都要放在台面上。",
-      "en": "Use a stable, nonslip low step with your entire support foot on the tread."
+      "zh": "用牢固防滑的低台阶，头几次可以扶着扶手或墙",
+      "en": "Use a sturdy, non-slip low step, and hold a rail or wall the first few times."
+    },
+    {
+      "zh": "膝盖前面发疼就少弯一点，脚跟碰不到地也行",
+      "en": "If the front of your knee hurts, bend less; it's fine if the heel doesn't reach the floor."
     }
   ],
   "tags": {
@@ -64,7 +68,7 @@
     "synergistMuscles": [
       "abductors",
       "calves",
-      "core"
+      "abs"
     ],
     "equipment": [
       "stairs"
@@ -77,22 +81,22 @@
   "alternative": "h-chair-sit-to-stand",
   "phases": {
     "start": {
-      "zh": "单脚踩稳",
-      "en": "Stand on the step"
+      "zh": "单腿弯下",
+      "en": "Bend down"
     },
     "peak": {
-      "zh": "脚跟轻点地",
-      "en": "Tap your heel"
+      "zh": "脚跟点地",
+      "en": "Heel tap"
     },
     "end": {
-      "zh": "台上脚蹬起",
-      "en": "Drive back up"
+      "zh": "蹬回台上",
+      "en": "Push up"
     }
   },
   "defaultDose": {
     "mode": "reps",
     "sets": 2,
-    "reps": 6,
+    "reps": 8,
     "restSeconds": 45
   },
   "training": {
@@ -101,21 +105,89 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 1.6
+        "seconds": 1.8
       },
       {
         "id": "hold",
-        "seconds": 0.35
+        "seconds": 0.3
       },
       {
         "id": "back",
-        "seconds": 1.3
-      },
-      {
-        "id": "rest",
-        "seconds": 0.75
+        "seconds": 1.4
       }
     ],
-    "perSide": "each-side-separately"
+    "perSide": "each-side-separately",
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 3.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "台阶上的膝盖对着脚尖",
+        "en": "Step knee tracks your toes",
+        "from": [
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "点地的脚别踩实",
+        "en": "Just tap, don't push off",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ],
+      "sideDone": [
+        "p.switch_right"
+      ]
+    },
+    "sides": {
+      "order": [
+        "left",
+        "right"
+      ],
+      "perSide": "each-side-separately"
+    }
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "audit-r1（qua A 组 2026-12-05）：draft 旧稿按 STYLE r3（§8 讲解不是指挥、§9 教练口吻）整条重写：主提示 ≤24 字无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide；单侧不写死左右",
+        "剂量 {'mode': 'reps', 'sets': 2, 'reps': 6, 'restSeconds': 45} → {'mode': 'reps', 'sets': 2, 'reps': 8, 'restSeconds': 45}",
+        "节奏按真实带练：rep_updown [('go', 1.6), ('hold', 0.35), ('back', 1.3), ('rest', 0.75)] → rep_updown [('go', 1.8), ('hold', 0.3), ('back', 1.4)]",
+        "每侧 6 次偏少（难度 2），改每侧 8 次"
+      ],
+      "flags": []
+    }
   }
 }

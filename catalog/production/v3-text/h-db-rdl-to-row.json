@@ -1,0 +1,211 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-rdl-to-row",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-rdl-to-row.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "哑铃硬拉接俯身划船",
+  "en": "Dumbbell RDL to Row"
+ },
+ "purpose": {
+  "zh": "双手各握一只哑铃站直，屁股往后推、背保持平直，俯身让哑铃沿腿前方滑到膝盖下方；停在这个位置把哑铃划到肋旁，慢慢放回后再起身站直；一个动作同时练大腿后侧、臀部和后背",
+  "en": "Stand tall with a dumbbell in each hand. Push your hips back with a flat back and lean forward until the dumbbells slide down past your knees. Hold that lean, row the dumbbells to your ribs, lower them slowly, then stand back up. Works the backs of your thighs, your glutes and your upper back in one move."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "背平俯身，再把哑铃拉到肋旁",
+    "en": "Lean forward with a flat back, then row"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双脚与胯同宽站直，双手各握一只哑铃垂在大腿前，掌心朝向身体，膝盖微微弯曲。",
+    "en": "Stand with your feet hip-width apart, a dumbbell in each hand hanging in front of your thighs, palms facing you, knees slightly bent."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "屁股往后推，背保持平直，俯身让哑铃沿腿前方滑到膝盖下方；在这里停住，屈肘把哑铃拉到肋旁，手肘贴着身体，掌心慢慢转向里；再把手臂慢慢放直，然后推胯向前站直。",
+    "en": "Push your hips back and keep your back flat as you lean forward, letting the dumbbells slide down the front of your legs to just below your knees. Hold there and bend your elbows to pull the dumbbells to your ribs, elbows close to your body, palms turning in. Lower your arms slowly until they are straight, then drive your hips forward to stand tall."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "俯身时弓背、低头",
+   "en": "Rounding your back or dropping your head as you lean forward."
+  },
+  {
+   "zh": "划船时上身跟着抬起来借力",
+   "en": "Lifting your chest to help the row instead of holding the lean."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "腰背不舒服就俯身浅一点，换轻一点的哑铃",
+   "en": "If your lower back feels uncomfortable, lean forward less and use lighter dumbbells."
+  },
+  {
+   "zh": "起身时用胯往前推，不要用腰往后仰",
+   "en": "Stand up by driving your hips forward, not by leaning back."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "hamstrings",
+   "glutes",
+   "lats",
+   "upper-back"
+  ],
+  "synergistMuscles": [
+   "lower-back",
+   "biceps",
+   "forearms"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "startingSide": null,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 60
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   6,
+   10
+  ],
+  "restSeconds": [
+   45,
+   90
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "背平俯身",
+   "en": "Lean forward"
+  },
+  "peak": {
+   "zh": "拉到肋旁",
+   "en": "Row to ribs"
+  },
+  "end": {
+   "zh": "放回起身",
+   "en": "Lower and stand"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.25
+   },
+   {
+    "id": "hold",
+    "seconds": 0.4
+   },
+   {
+    "id": "back",
+    "seconds": 1.9
+   },
+   {
+    "id": "rest",
+    "seconds": 0.45
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 Hark r14u 新写（2026-12-06）：闭式摆位、无求解：躯干写法取 h-db-bent-over-row（骨盆绕世界 X 前倾、腰 0，平背一体；骨盆高度由膝角目标反解），双脚踝固定（左右 ±0.13 m），膝朝向点正前方；随硬拉进度从站直（前倾 0°、膝 175°）缓到底部（前倾 68°、骨盆后移 19 cm、膝 150°），哑铃沿腿前方下滑到膝下（哑铃最低离地 39 cm，膝心 0.50 m）；垂手时上臂在世界坐标里竖直下垂略向前（站直时前倾较多让哑铃避开大腿），肘 175–176°，掌心朝身体（正握，哑铃横在腿前）；只在底部做划船：沿用 h-db-bent-over-row armRow（插值到把手腕放到下肋旁的两段解，肘贴身），前臂转动比上臂晚（smoothstep），中途双肘略向外鼓（0.12）让哑铃从大腿外侧经过，划的前 35% 掌心由朝后转到半对握；双铃 v5 原生握铃（grip / grip2）＋ spec 哑铃（0.30 m、片径 40 mm）同 h-db-bent-over-row / h-db-squat-curl；一次 5 s：静 0.25、俯身 1.3、底停 0.15、划 0.8、顶停 0.4、放回 0.8、底停 0.1、起身 1.0、静 0.2；10 s 两下",
+    "rep_updown（真实节奏 2.25 + 0.4 + 1.9 + 0.45 = 5.0 s 一下：俯身＋划船算 go，放回＋起身算 back）；3 组 × 8 下，休 60 s；难度 2",
+    "coverFrame 81（2.7 s，俯身拉到肋旁）"
+   ],
+   "flags": [
+    "组合式：哑铃罗马尼亚硬拉＋俯身双臂划船串联，每下都先俯身、在底部划船、放回后起身站直；先例同 h-db-squat-curl（深蹲接弯举）、h-band-squat-to-row（深蹲接划船）、h-db-curl-to-press",
+    "与 h-band-bent-over-row 踩带俯身双臂划船区分（最接近的在库 id）：那条全组停在俯身位只做划船、器械是踩在脚下的弹力带；本条每一下都从站直做完整硬拉俯身到膝下再划船、再起身，大腿后侧和臀部全程参与。已跳过的 h-db-bent-over-row（与 h-band-bent-over-row 同动作换器械）未入库，本条不是它的换名",
+    "与 h-db-rdl 哑铃罗马尼亚硬拉区分：那条只俯身起身、手臂全程垂直不划；本条在底部加一整段双臂划船（肘 176°→70°）；与 h-db-row 扶椅单臂哑铃划船区分：那条单臂、一手扶椅、不起身",
+    "基线 id 与中英近义名（硬拉接划船 / 硬拉划船 / 俯身划船 / 前倾划船 / 铰链划船；RDL to row / deadlift to row / hinge row / RDL row）查重：lib499.tsv、all-ids.tsv、candidates*.md、v3-text / ai-tags / specs，远端 hark/qua/antigravity fitness-r14 与 -l2 分支、qua/user-fix-r1、main 均无同动作",
+    "逐帧 301 帧无求解警告；双脚 0 mm 入地、0 mm 滑移；首尾帧关节差 0 mm；站直膝 174.9–175.1°、硬拉底部躯干前倾 66.6°（骨盆–颈连线）、膝 150°；伸直相位（每下 0–1.7 s、3.7–5 s，含整个俯身与起身）肘 175.0–176.1°；划船顶端肘 69.7°（肘沿躯干在肩后 166 mm、比肩线外移 64 mm，肘贴身侧）；网格最近：拳–大腿 +36.6 mm、前臂–躯干 +33.8 mm、拳–躯干 +92.1 mm、拳–小腿 +66.8 mm、两大腿 +1.7 mm（站立并腿处，不接触）；胶囊自检最近 +67.3 mm（躯干–前臂）",
+    "哑铃（按 spec 道具几何：握点偏移、轴向、片径 40 mm 取样）与身体胶囊最近：哑铃–大腿 +20.3 mm（划船起段）、哑铃–小腿 +24.4 mm、哑铃–躯干 +62.7 mm、两只哑铃 +131 mm；不穿腿、不穿躯干，无出框（推荐机位最小边距 57 px / 480）；第 2 轮通过（第 1 轮划船中段哑铃–大腿估算 −3.7 mm，加肘外鼓 0.12 与脚距 0.13 m 后过）",
+    "上臂–躯干网格读数为负（−40.9 / −45.9 mm）是肩关节连接处相邻区域，同 h-side-plank-band-row、h-band-squat-to-row 先例不计穿插",
+    "allowContact 为空（站姿，无真实身体接触；脚–地由 pins 管；哑铃在手中不登）"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 5.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "背保持平直，别低头",
+    "en": "Flat back, head in line",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "划的时候上身不抬，手肘贴身",
+    "en": "Chest stays low, elbows close",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

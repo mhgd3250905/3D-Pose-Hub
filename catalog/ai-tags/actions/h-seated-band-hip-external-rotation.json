@@ -5,7 +5,7 @@
   "status": "ai-draft",
   "source": {
     "text": "catalog/production/v3-text/h-seated-band-hip-external-rotation.json",
-    "textSha256Lf": "9bf9e7f6f66991a70144cb9c19f6815ef6ebf1e7b54ae4f6767148b731d17b15",
+    "textSha256Lf": "e91bb4b732986c20b5872cd816069d66c0d9278460f6921e34b6ee661caa1101",
     "spec": "drill-anim/specs/h-seated-band-hip-external-rotation.js",
     "catalogV1": null
   },
@@ -23,7 +23,15 @@
     "ankle-strap"
   ],
   "optionalEquipment": [],
-  "substitutes": [],
+  "substitutes": [
+    {
+      "for": "ankle-strap",
+      "use": [
+        "band"
+      ],
+      "loadNote": "similar"
+    }
+  ],
   "trainingType": [
     "strength"
   ],
@@ -90,6 +98,7 @@
   "confidence": "medium",
   "notes": [],
   "reviewNotes": [
-    "R3 居家新增候选，动作画面与文案一起送审。"
+    "R3 居家新增候选，动作画面与文案一起送审。",
+    "audit-r1：ankle-strap 补替代（弹力带直接打环套脚踝），消除 validate 的 gym-only 器械 WARN，与 h-standing-band-hip-adduction 同口径。"
   ]
 }

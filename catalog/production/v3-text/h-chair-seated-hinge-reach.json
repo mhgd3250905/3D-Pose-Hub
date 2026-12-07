@@ -1,0 +1,193 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-chair-seated-hinge-reach",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-chair-seated-hinge-reach.js",
+  "catalog/production/fitness-b15/README.md"
+ ],
+ "name": {
+  "zh": "坐椅前倾直臂前伸",
+  "en": "Seated Chair Lean and Reach"
+ },
+ "purpose": {
+  "zh": "坐着背挺平往前倾，双臂往前够，练背部撑住身体的力气，久坐后让腰背活动开",
+  "en": "Seated, lean forward with a flat back and reach ahead to strengthen your back and loosen it after sitting."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "背挺平，从胯那里往前倾，两手往前够",
+    "en": "Back flat, tip forward from the hips, reach ahead"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双臂和地面平行，头跟着背一条线，别低头。",
+    "en": "Arms parallel to the floor; head in line with your back, not dropping."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "屁股一直坐稳在椅子上，往前倾时别弓背。",
+    "en": "Keep your butt planted on the seat; don't round your back as you lean."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "往前倾时背弓起来",
+   "en": "Rounding the back as you lean."
+  },
+  {
+   "zh": "低头看地",
+   "en": "Dropping the head to look at the floor."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "往前倾腰发紧就倾小一点",
+   "en": "If your lower back tightens, lean less."
+  },
+  {
+   "zh": "用带轮子的转椅容易滑，换成固定的椅子",
+   "en": "Rolling office chairs slide; use a chair without wheels."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "erectors",
+   "upper-back"
+  ],
+  "synergistMuscles": [
+   "deltoids",
+   "hamstrings"
+  ],
+  "equipment": [
+   "chair"
+  ],
+  "position": "seated",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 10,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "往前倾",
+   "en": "Lean forward"
+  },
+  "peak": {
+   "zh": "够远",
+   "en": "Reach far"
+  },
+  "end": {
+   "zh": "坐直",
+   "en": "Sit tall"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.8
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   },
+   {
+    "id": "rest",
+    "seconds": 0.2
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：坐姿底座 + 背直前倾 30°、双臂水平前伸（b15 spec）",
+    "顶点停 0.8 s → rep_hold，1.2+0.8+1.2+0.2=3.4 s；2×10，休息 30 s",
+    "名字含「前伸」（text.py 只拦念句里的前伸，name 不拦）；primary 改说「往前够」"
+   ],
+   "flags": [
+    "英文名 Seated Chair Lean and Reach 避开 hinge 一词；中文名「前伸」是否改「前够」请开哥定"
+   ]
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径：常见错误 3→2：删去「手臂往下垂」（与其他条重复或较弱）"
+   ],
+   "flags": [],
+   "by": "Hark 2026-12-05 全库审核 r2（全库口径）"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.4,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "背挺平，别弓背",
+    "en": "Back flat, not rounded",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "头跟背一条线",
+    "en": "Head in line with back",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

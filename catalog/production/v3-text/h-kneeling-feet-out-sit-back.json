@@ -1,0 +1,208 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-kneeling-feet-out-sit-back",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-kneeling-feet-out-sit-back.js",
+  "catalog/production/fitness-yao/README.md"
+ ],
+ "name": {
+  "zh": "跪姿分脚后坐",
+  "en": "Kneeling Feet-Out Sit-Back"
+ },
+ "purpose": {
+  "zh": "跪着两膝分得比胯宽，两只脚背连同小腿下段搭在瑜伽砖上、脚在胯两侧外面，臀部向后、向下坐再起来；让大腿在向内转的位置上反复受力，练胯向内转的活动范围，也练臀部和大腿前侧",
+  "en": "Kneeling with your knees wider than your hips and the tops of your feet and lower shins resting on yoga blocks outside your hips, sit your hips back and down, then rise again. It loads your thighs while they are turned inward, building how far your hips turn in and working your glutes and the fronts of your thighs."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "上身一直立直，臀部往后坐向两脚之间",
+    "en": "Keep your upper body tall and sit back toward the space between your feet"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "在垫子上跪立，两膝分开、明显比胯宽；身后两侧各平放一块瑜伽砖（也可用一摞书），两只脚背连同小腿下段搭在砖上，小腿稍微向外分，双手抱在胸前。",
+    "en": "Kneel tall on a mat with your knees clearly wider than your hips. Lay a yoga block flat behind you on each side (a stack of books works too) and rest the tops of your feet and lower shins on them, shins angled slightly out. Cross your arms over your chest."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "上身保持立直，臀部慢慢向后、向下坐，坐到自己舒服能停住的深度，停 1 到 2 秒，再夹紧臀部把胯向前顶起，回到跪立。做得轻松以后，可以坐得再深一点。",
+    "en": "Keeping your upper body tall, sit your hips back and down as deep as feels comfortable and pause 1 to 2 seconds, then squeeze your glutes and drive your hips forward to tall kneeling. Once it feels easy, sit a little deeper."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "往后坐时吸气，夹紧臀部顶回跪立时呼气。",
+    "en": "Breathe in as you sit back and breathe out as you squeeze your glutes and rise to kneeling."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "坐下时上身往前趴，或者一屁股往下砸",
+   "en": "Folding your chest forward as you sit, or dropping down hard."
+  },
+  {
+   "zh": "两只脚往里收、压到屁股下面，膝盖被扭着",
+   "en": "Letting your feet tuck in under your seat so your knees get twisted."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "膝盖内侧或前侧不舒服时，坐得浅一点",
+   "en": "If the inside or front of your knees feels uncomfortable, sit less deep."
+  },
+  {
+   "zh": "脚背压着疼时，在砖上垫一条折叠毛巾",
+   "en": "If the tops of your feet hurt, lay a folded towel over the blocks."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "glutes",
+   "quadriceps"
+  ],
+  "synergistMuscles": [
+   "adductors",
+   "abs"
+  ],
+  "equipment": [
+   "mat",
+   "block"
+  ],
+  "position": "kneeling",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 4,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   6,
+   12
+  ],
+  "restSeconds": [
+   30,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "跪立",
+   "en": "Tall kneeling"
+  },
+  "peak": {
+   "zh": "往后坐",
+   "en": "Sitting back"
+  },
+  "end": {
+   "zh": "顶回跪立",
+   "en": "Back to tall kneeling"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-yao": {
+   "changes": [
+    "fitness-yao（Hark，2026-12-07，来源 B站「刀刻特Yao」#153 BV1hb7a6sEaN）第 2 版（hark-sk 第 1 轮互审：按原片改）：第 1 版是书垫在臀下的简易版，改为原片做法——两块瑜伽砖（或书）平放，垫在两只脚背和小腿下段下面（砖高 75 mm），两膝距 0.300–0.301 m（胯宽 0.163 m），小腿向外分 20°",
+    "闭式、无求解：脚 pole 每帧取 K+2·(K−(胯+踝)/2)，膝随下坐抬高 2.6+2.9·(1−u) mm（KV 0.0029），膝漂移 3.2 mm，膝/小腿—垫面 −1.2…+2.4 mm，两膝距 0.300–0.301 m；大腿从膝到胯为刚性线、后倾 0→64°，上身前倾 0→8°、双手抱胸；脚背—砖面 −0.8…−0.7 mm、小腿—砖面 −0.7…−0.3 mm（贴住）；臀部最低离垫 150 mm，在两脚之间、不碰脚和砖",
+    "rep_updown（4 组 × 10 次，休 45 s）；动画 10 s 两下（每下静 0.4、下坐 1.8、停 1.3、起 1.3、静 0.2）；器械 mat、block；推荐机位改为右后方 3/4（看得见脚搭在砖上）"
+   ],
+   "flags": [
+    "与 h-frog-rock 青蛙式前后摇区分：那条四点支撑、两膝大开前后摇；本条跪立上身直立、脚背搭砖往后坐",
+    "与 n-seated-ir-drop 坐姿后撑单膝内倒区分：那条坐着单膝往里倒；本条跪姿两侧同时、带体重往后坐",
+    "与 h-tall-kneeling-hip-hinge（跪立前倾）区分：那条两膝与胯同宽、上身往前倾；本条两膝分宽、脚搭砖、上身立直往后坐",
+    "检测：采样 100 帧（stride 3）求解警告 0 帧（告警 0）；膝角 32.5–82.4°（引擎屈曲读数）；自检（大腿—小腿深屈接触按 allowContact 放行）最近 +63.5 mm（forearmL|upperArmR）；首尾帧关节差 0.0 mm"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 5.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "上身立直，臀部轻轻落到书上",
+    "en": "Upper body tall, hips settling softly onto the books",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "两脚留在胯两侧外面，膝盖舒服",
+    "en": "Feet stay outside your hips, knees comfortable",
+    "from": [
+     "commonErrors[1]",
+     "cautions[0]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

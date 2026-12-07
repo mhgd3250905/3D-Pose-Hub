@@ -1,0 +1,213 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-warrior-two",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-warrior-two.js"
+  ],
+  "name": {
+    "zh": "战士二式",
+    "en": "Warrior II"
+  },
+  "purpose": {
+    "zh": "大步分开屈前膝、后腿蹬直、双臂侧平举停留，练大腿和屁股耐力，同时把胯和肩膀打开",
+    "en": "Hold a wide lunge with your front knee bent, back leg straight, hips open sideways, and arms level to build leg endurance and open your hips."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "前膝屈到直角对准脚尖，后腿蹬直，双臂平举看向前手",
+        "en": "Bend your front knee to ninety degrees over your toes, back leg straight, arms level"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "前脚尖朝正前方，后脚横着微微内扣踩实，胯和胸口朝向侧面、上身保持直立。",
+        "en": "Point your front toes straight ahead, turn your back foot nearly sideways, and keep your hips and torso upright facing the side."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "肩膀放松往下沉，两只手臂前后拉成一条水平线，视线越过前手望向远处。",
+        "en": "Drop your shoulders away from your ears, stretch both arms in one level line, and look out past your front hand."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "前膝盖往内侧塌，或者上身往前探压在前腿上",
+      "en": "Letting your front knee cave inward or leaning your torso forward over the front thigh."
+    },
+    {
+      "zh": "后腿膝盖发软打弯，或者肩膀耸起来手臂一高一低",
+      "en": "Letting your back knee bend or shrugging your shoulders so your arms sit uneven."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "前膝盖前面发酸刺痛时，步子迈小一点、膝盖屈浅些，别让膝盖超过脚尖",
+      "en": "If the front of your knee feels sharp pain, shorten your stance and bend less deeply without pushing the knee past your toes."
+    },
+    {
+      "zh": "大腿内侧或胯拉得太紧时，稍微把臀部抬高一点，稳住呼吸别憋气",
+      "en": "If your inner thigh or hip feels overly tight, lift your hips slightly and breathe steadily."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "quadriceps",
+      "glutes",
+      "adductors"
+    ],
+    "synergistMuscles": [
+      "deltoids",
+      "abs"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "standing",
+    "difficulty": 2
+  },
+  "unilateral": true,
+  "startingSide": "left",
+  "defaultDose": {
+    "mode": "time",
+    "sets": 2,
+    "seconds": 30,
+    "restSeconds": 15
+  },
+  "doseRange": {
+    "sets": [
+      1,
+      3
+    ],
+    "seconds": [
+      15,
+      45
+    ],
+    "restSeconds": [
+      15,
+      30
+    ]
+  },
+  "coverFrame": 90,
+  "phases": {
+    "start": {
+      "zh": "大步宽站",
+      "en": "Take a wide stance"
+    },
+    "peak": {
+      "zh": "屈膝平举",
+      "en": "Bend front knee, arms level"
+    },
+    "end": {
+      "zh": "蹬腿回站",
+      "en": "Straighten and rise"
+    }
+  },
+  "training": {
+    "kind": "hold",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "source": "static-hold r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "fitness-r14-anti（2026-12-06）：按 STYLE r3 + §8 + §9 + 12-05 标准编写新动作完整包",
+        "单侧静态保持每侧 2 组 × 30 秒、休 15 秒（doseRange 15–45 s），startingSide left（左脚在前），coverFrame 90（保持中点：前膝约 91°、后腿 173.5°、双臂水平 173.5°）",
+        "已建 ai-tags 并跑 Xiaoxiao +6% / Jenny +4% 语音审计"
+      ],
+      "flags": [
+        "查重与区分：已查重无此条；与 h-skandasana-hold（侧弓步深蹲停留）明确区分——战士二式髋朝侧方、上身直立、前膝屈约 90° 对第二三脚趾、双臂侧平举与地面平行；h-skandasana-hold 为低坐一侧深屈髋膝、上身微前倾、另一脚勾脚尖。"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 4,
+        "role": "posture",
+        "zh": "前膝对准脚尖别往里塌，上身立直",
+        "en": "Track your front knee over your toes, keep your torso tall",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 13,
+        "role": "halfway",
+        "zh": "后腿蹬直踩实，双臂拉成水平线",
+        "en": "Keep your back leg straight and strong, arms level",
+        "from": [
+          "cue1",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "at": 21,
+        "role": "posture",
+        "zh": "肩膀往下沉，视线越过前手看前方",
+        "en": "Drop your shoulders down, gaze out past your front hand",
+        "from": [
+          "cue3"
+        ]
+      },
+      {
+        "at": 27,
+        "key": "n.3"
+      },
+      {
+        "at": 28,
+        "key": "n.2"
+      },
+      {
+        "at": 29,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSetsSameSide": [
+        "p.rest",
+        "sec.15"
+      ],
+      "sideDone": [
+        "p.release",
+        "p.switch_right"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    },
+    "sides": {
+      "order": [
+        "left",
+        "right"
+      ],
+      "perSide": "each-side-separately",
+      "note": "先做左侧（左脚在前）全部组，再换右侧（右脚在前）；站着换边，不设准备时间"
+    }
+  }
+}

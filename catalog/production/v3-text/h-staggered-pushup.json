@@ -1,102 +1,197 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "h-staggered-pushup",
-  "reviewStatus": "draft-ai-needs-user-review",
-  "sources": [
-    "drill-anim/specs/h-staggered-pushup.js"
+ "format": "pose-hub-action-text@1",
+ "id": "h-staggered-pushup",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-staggered-pushup.js"
+ ],
+ "name": {
+  "zh": "前后错位俯卧撑",
+  "en": "Staggered Push-Up"
+ },
+ "purpose": {
+  "zh": "两手一前一后做俯卧撑，练胸口和手臂，身子还不能歪",
+  "en": "A push-up with one hand ahead of the other that works your chest and arms while you keep from twisting."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "两手一前一后，胸口和胯一起往下",
+    "en": "Hands staggered, chest and hips lower together"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "一只手比另一只往前大约一个手掌，胸口一直朝着地面。",
+    "en": "Place one hand about a hand length ahead of the other; your chest keeps facing the floor."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "这一边做完，再把前后手换过来做。",
+    "en": "Finish your reps, then swap which hand is in front."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "身子朝前面那只手扭过去",
+   "en": "Twisting your body toward the front hand."
+  },
+  {
+   "zh": "屁股塌下去，腰往下沉",
+   "en": "Hips sagging so your lower back dips."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "chest",
+   "triceps"
   ],
-  "name": {
-    "zh": "前后错位俯卧撑",
-    "en": "Staggered Push-Up"
-  },
-  "purpose": {
-    "zh": "在前后错开的手位上推起，同时让胸口和髋保持朝地。",
-    "en": "Press from staggered hands while keeping the torso steady."
-  },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "双手一前一后，两边髋保持等高。",
-        "en": "Stagger the hands and keep both hips level."
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "示范左手在前，下一组交换前后手，保持胸口朝地。",
-        "en": "The demonstration leads with the left hand. Switch the lead hand next set and face the floor throughout."
-      }
-    }
+  "synergistMuscles": [
+   "deltoids",
+   "abs"
   ],
-  "commonErrors": [
-    {
-      "zh": "髋或胸跟着前手扭过去。",
-      "en": "Rotating the hips or chest toward the forward hand."
-    }
+  "equipment": [
+   "mat"
   ],
-  "tags": {
-    "category": "strength",
-    "activeMuscles": [
-      "chest",
-      "triceps"
-    ],
-    "synergistMuscles": [
-      "deltoids",
-      "abs"
-    ],
-    "equipment": [
-      "mat"
-    ],
-    "position": "prone",
-    "difficulty": 3
+  "position": "prone",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "alternative": "h-standard-pushup",
+ "phases": {
+  "start": {
+   "zh": "胸口下去",
+   "en": "Lower"
   },
-  "unilateral": true,
-  "alternative": "h-standard-pushup",
-  "phases": {
-    "start": {
-      "zh": "控制下放",
-      "en": "Lower with control"
-    },
-    "peak": {
-      "zh": "到达低位",
-      "en": "Reach the bottom"
-    },
-    "end": {
-      "zh": "推回起点",
-      "en": "Press back up"
-    }
+  "peak": {
+   "zh": "贴近地面",
+   "en": "Chest low"
   },
-  "defaultDose": {
-    "mode": "reps",
-    "sets": 2,
-    "reps": 6,
-    "restSeconds": 60
+  "end": {
+   "zh": "把地推开",
+   "en": "Press up"
+  }
+ },
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 6,
+  "restSeconds": 60
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.8
+   },
+   {
+    "id": "hold",
+    "seconds": 0.3
+   },
+   {
+    "id": "back",
+    "seconds": 1.4
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "startingSide": "left",
+ "cautions": [
+  {
+   "zh": "做不满就膝盖跪地做",
+   "en": "If you can't finish, do them on your knees."
   },
-  "training": {
-    "kind": "rep_updown",
-    "leadSeconds": 1,
-    "phases": [
-      {
-        "id": "go",
-        "seconds": 1.55
-      },
-      {
-        "id": "hold",
-        "seconds": 0.2
-      },
-      {
-        "id": "back",
-        "seconds": 1.2
-      },
-      {
-        "id": "rest",
-        "seconds": 1.05
-      }
-    ],
-    "perSide": "each-side-separately"
+  {
+   "zh": "后面那只手的手腕或肩膀发疼，就把两手前后距离缩小",
+   "en": "If the back hand's wrist or shoulder hurts, bring your hands closer together."
+  }
+ ],
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
   },
-  "startingSide": "left"
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "胸口一直朝着地面",
+    "en": "Chest keeps facing the floor",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "屁股别塌，腰别往下沉",
+    "en": "Hips up, lower back flat",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_right"
+   ]
+  },
+  "sides": {
+   "order": [
+    "left",
+    "right"
+   ],
+   "perSide": "each-side-separately"
+  }
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "audit-r1（qua A 组 2026-12-05）：draft 旧稿按 STYLE r3（§8 讲解不是指挥、§9 教练口吻）整条重写：主提示 ≤24 字无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide；单侧不写死左右",
+    "节奏按真实带练：rep_updown [('go', 1.55), ('hold', 0.2), ('back', 1.2), ('rest', 1.05)] → rep_updown [('go', 1.8), ('hold', 0.3), ('back', 1.4)]",
+    "动画一组固定一手在前、下一组交换（spec 注释）；按 each-side-separately 每侧 2 组×6 次，换手原地完成不加 sideSwitchSeconds"
+   ],
+   "flags": []
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "难度 3 → 2"
+   ]
+  }
+ }
 }

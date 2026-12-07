@@ -1,0 +1,191 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-standing-back-extension",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-standing-back-extension.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "站姿双手扶腰后仰",
+  "en": "Standing Back Extension"
+ },
+ "purpose": {
+  "zh": "站着双手扶住后腰，胯向前送、胸口上抬，上背小幅向后仰再回正，活动久坐后发紧的腰背、打开身体前侧，工位旁就能做",
+  "en": "Stand with your hands on your lower back, push your hips forward, lift your chest and lean your upper back back a little, then return to upright. Loosens a back that feels stiff from sitting and opens the front of your body; you can do it next to your desk."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "双手扶腰，胯往前送，胸口向上抬",
+    "en": "Hands on your lower back, hips forward, chest lifts"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双脚与胯同宽站直，膝盖伸直；双手掌根贴在后腰两侧，手指朝下，手肘向后。",
+    "en": "Stand tall with your feet hip-width apart and knees straight; rest the heels of your hands on either side of your lower back, fingers pointing down, elbows back."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "上背慢慢向后仰一点，头跟着身体走、别单独往后甩；停 2 秒，再慢慢回到站直。",
+    "en": "Slowly lean your upper back back a little, keeping your head in line with your body rather than throwing it back; pause for 2 seconds, then slowly come back to standing tall."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "只把头往后甩，胸口没有抬起来",
+   "en": "Throwing your head back without lifting your chest."
+  },
+  {
+   "zh": "膝盖弯下去，或者胯往后坐",
+   "en": "Bending your knees or letting your hips sit back."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "只仰到舒服的位置，腰部有挤压感就少仰一点",
+   "en": "Only go as far as feels comfortable; if your lower back feels pinched, lean back less."
+  },
+  {
+   "zh": "站不稳或头晕时就停下，扶着墙或椅背再做",
+   "en": "If you feel unsteady or dizzy, stop, then try again holding a wall or the back of a chair."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "lower-back",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "abs",
+   "hip-flexors",
+   "chest"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "startingSide": null,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 20
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   3
+  ],
+  "reps": [
+   6,
+   10
+  ],
+  "restSeconds": [
+   15,
+   30
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "扶腰站直",
+   "en": "Stand tall, hands on back"
+  },
+  "peak": {
+   "zh": "胸口上抬后仰",
+   "en": "Lift chest, lean back"
+  },
+  "end": {
+   "zh": "回到站直",
+   "en": "Back to upright"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 2.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第十批新写（Hark 2026-12-06）：双脚与胯同宽站直（两踝相距 17 cm，膝全程 176°），双手掌根贴在后腰两侧、手指朝下、手肘向后；胯向前送 5 cm、腰段后伸 26°（胯不后倾），胸口上抬、上背向后小幅后仰，头跟胸口一起走（模型头颈与胸廓刚性相连，未单独后仰）；后仰 1.5 s、停 2.0 s、回正 1.5 s",
+    "rep_hold（同 h-cobra 节奏），一下 5.0 s；3 组 × 8 下，休 20 s；难度 1",
+    "coverFrame 60（2.0 s，后仰停留）"
+   ],
+   "flags": [
+    "与 h-cobra 眼镜蛇式区分：眼镜蛇俯卧、手撑地伸腰；本条站着、双手扶后腰，靠胯前送和上背后仰完成，不用趴下",
+    "与 h-camel-pose 跪姿骆驼式区分：骆驼式跪姿、深后弯、手够脚跟；本条站姿、小幅后仰、手扶后腰（骆驼式退阶「手扶后腰」是跪姿版）",
+    "与 erectors-B 瑞士球背伸、erectors-C 罗马椅背伸区分：那两条俯身在器械上把上身抬起；本条站立、不用器械",
+    "与 h-prone-y-back-extension-hold 俯卧 Y 字背伸停留区分：那条俯卧、手臂前伸成 Y；本条站姿",
+    "手扶后腰为真实接触：allowContact 登记 handL|torso、handR|torso；另登记 forearmL|torso、forearmR|torso——前臂网格离躯干 +22～+55 mm（不接触），但掌根贴腰时腕端落在躯干胶囊（半径 115 mm）里，选区自检读数 −14.4 mm，按 h-pyramid-pose 叉腰手先例登记，留开哥确认",
+    "手掌与后腰网格间隙：后仰停留段 −2～−1 mm（贴实），起落过渡中段最多离开约 2 cm（手掌随腰背皮肤移动的补偿为近似）"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 5.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "头跟着胸口走，别单独往后甩",
+    "en": "Head follows your chest, don't throw it back",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.20"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

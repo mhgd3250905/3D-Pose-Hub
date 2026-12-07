@@ -18,8 +18,8 @@
    "id": "cue1",
    "primary": true,
    "text": {
-    "zh": "两脚别落地，腿伸直再往两边收回来",
-    "en": "Feet stay up, straighten your legs, then bend your knees back out to the sides"
+    "zh": "两脚离地，屈膝把脚收到身前，再伸直向两边分开",
+    "en": "Feet up: tuck your knees in, then straighten your legs wide"
    }
   },
   {
@@ -51,15 +51,19 @@
  ],
  "cautions": [
   {
-   "zh": "胯或腰疼就动小点，还疼就停；做不满就脚跟点地做",
-   "en": "If your hips or lower back hurt, make it smaller. Stop if it still hurts. Can't get them all? Let your heels touch the floor."
+   "zh": "胯或腰疼就动小点，还疼就停",
+   "en": "If your hips or lower back hurt, make it smaller. Stop if it still hurts."
+  },
+  {
+   "zh": "做不满就脚跟点地做",
+   "en": "Can't get them all? Let your heels touch the floor."
   }
  ],
  "tags": {
   "category": "strength",
   "activeMuscles": [
    "hip-flexors",
-   "core"
+   "abs"
   ],
   "synergistMuscles": [
    "quadriceps",
@@ -98,15 +102,15 @@
   "phases": [
    {
     "id": "go",
-    "seconds": 1.0
+    "seconds": 1.2
    },
    {
     "id": "hold",
-    "seconds": 0.5
+    "seconds": 0.6
    },
    {
     "id": "back",
-    "seconds": 1.0
+    "seconds": 1.2
    }
   ],
   "source": "real-tempo r3"
@@ -127,7 +131,8 @@
     "节奏按真实带练：一下 2.0 s → 2.5 s（伸 1.0 / 停 0.5 / 收 1.0）",
     "难度 v3 2 / ai-tags 3 → 统一 3；退阶「脚跟点地做」写进注意事项",
     "purpose 去掉「控制」；「髋」→「胯」，「幅度小一点」→「动小点」",
-    "r3 第二遍（去套话，2026-11-14）：1 句跨动作重复的套话按本动作的真实做法重写（见核对记录「r3 第二遍」）"
+    "r3 第二遍（去套话，2026-11-14）：1 句跨动作重复的套话按本动作的真实做法重写（见核对记录「r3 第二遍」）",
+    "audit-r1 D（2026-12-05）：节奏 2.5 → 3.0 s/次（1.2 / 0.6 / 1.2；口径 3–4 s/次）"
    ],
    "flags": [],
    "audit": {
@@ -158,6 +163,20 @@
    ],
    "flags": [],
    "by": "开哥 2026-11-14 23:45（SF 测试反馈）"
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 全库口径：肌群 core→abs（去重）",
+    "r2 全库口径：r3 稿统一错误/注意各 2 条（原 2 错 1 注意）；注意事项按动作实情补写/拆分到 2 条"
+   ],
+   "flags": [],
+   "by": "qua H 组 2026-12-05 r2 全库口径"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "主提示改清动作路线"
+   ]
   }
  },
  "voiceGuide": {
@@ -169,7 +188,7 @@
    "enWordsPerSecond": 2.5
   },
   "sharedVocabulary": "catalog/voice-v2/script.json#common",
-  "repSeconds": 2.5,
+  "repSeconds": 3.0,
   "phaseCues": "none",
   "count": {
    "key": "n.{rep}",

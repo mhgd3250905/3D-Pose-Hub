@@ -1,0 +1,208 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-sit-up-press",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-sit-up-press.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "哑铃仰卧起坐接推举",
+  "en": "Dumbbell Sit-Up to Overhead Press"
+ },
+ "purpose": {
+  "zh": "屈膝躺在垫子上，双手各握一只哑铃放在肩前，卷起坐到上身接近竖直，坐稳后把两只哑铃推过头顶，再收回肩前、慢慢躺回；一个动作练肚子、肩膀和手臂后侧",
+  "en": "Lie on a mat with your knees bent and a dumbbell in each hand at the front of your shoulders. Curl up until your upper body is nearly upright, press both dumbbells overhead once you are steady, bring them back to your shoulders and roll down slowly. Works your abs, shoulders and the backs of your arms in one move."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "坐起来坐稳，再把哑铃推过头顶",
+    "en": "Sit all the way up, then press overhead"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "屈膝躺好，双脚踩实垫子、与胯同宽，双手各握一只哑铃放在肩前，掌心相对，手肘朝前下方。",
+    "en": "Lie on your back with your knees bent and feet flat on the mat about hip-width apart, a dumbbell in each hand at the front of your shoulders, palms facing each other, elbows pointing forward and down."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "先卷起上背，再一路坐到上身接近竖直，脚掌一直贴住垫子；坐稳后双臂把哑铃推过头顶，手肘伸直；再屈肘把哑铃收回肩前，背一节一节慢慢躺回垫子上。",
+    "en": "Curl your upper back up first, then keep going until your upper body is nearly upright, feet flat on the mat the whole time. Once you are steady, press the dumbbells overhead until your elbows are straight, bend your elbows to bring them back to your shoulders, and roll your back down onto the mat slowly, bit by bit."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "还没坐稳就往上推，或者借推的劲把自己甩起来",
+   "en": "Pressing before you are steady at the top, or using the press to throw yourself up."
+  },
+  {
+   "zh": "坐起来时脚离开垫子，躺回时一下子砸下去",
+   "en": "Letting your feet lift off the mat as you come up, or dropping back down instead of lowering slowly."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "腰不舒服就换更轻的哑铃，或者先只做仰卧起坐",
+   "en": "If your lower back feels uncomfortable, use lighter dumbbells or do plain sit-ups first."
+  },
+  {
+   "zh": "哑铃举过头顶时肩膀发紧，就换轻一点的哑铃，推到手臂快伸直为止",
+   "en": "If your shoulders feel tight overhead, use lighter dumbbells and stop just short of straight arms."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "abs",
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "triceps",
+   "hip-flexors",
+   "obliques"
+  ],
+  "equipment": [
+   "dumbbell",
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 60
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   6,
+   10
+  ],
+  "restSeconds": [
+   45,
+   90
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "卷起坐直",
+   "en": "Curl up, sit tall"
+  },
+  "peak": {
+   "zh": "推过头顶",
+   "en": "Press overhead"
+  },
+  "end": {
+   "zh": "收回慢慢躺下",
+   "en": "Back down slowly"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.9
+   },
+   {
+    "id": "hold",
+    "seconds": 0.4
+   },
+   {
+    "id": "back",
+    "seconds": 3.1
+   },
+   {
+    "id": "rest",
+    "seconds": 0.4
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第二路（Hark hark-r39，2026-12-06）新写：闭式摆位、无求解：身体、双脚与卷起顺序沿用 h-sit-up（脚钉在垫上，先卷上背再起身，顶点上身约 79.4° 接近竖直），只由起坐进度驱动；双臂沿用 h-db-z-press（qua/fitness-r14）的肩前→过头推举写法（胸口坐标内大臂球面插值、肘 54°→175°、推举中掌心由相对转向前 60°，hub elbowTwist 公式与残差表照搬），只由推举进度驱动——起坐和躺回全程哑铃停在肩前；推举顶端肘 176.6°（≥172° 满足），坐直躯干角 79.4°（胯—颈连线与地面），躺平膝 84.2°；哑铃—下巴最近 241.2 mm，哑铃—头部最近 100.7 mm，哑铃离垫最低 260.7 mm；双手握铃取 v5.grip/grip2 与 spec 哑铃（同 h-db-z-press）；一次 7.5 s：躺 0.3、卷起坐直 1.6、坐稳 0.2、推举 1.2、顶停 0.4、收回 1.2、坐稳 0.2、躺回 2.0、躺 0.4",
+    "rep_updown（真实节奏 2.9 + 0.4 + 3.1 + 0.4 = 6.8 s 一下：坐起接推举 2.9 s、顶停 0.4 s、收回并躺回 3.1 s）；3 组 × 8 次，休 60 s；难度 2",
+    "coverFrame 105（3.5 s，坐直、哑铃推到头顶）"
+   ],
+   "flags": [
+    "最接近：h-sit-up 仰卧起坐（屈膝）——同样屈膝起坐到坐直，但双手抱胸、不持铃不推举；本条双手持哑铃在肩前，坐直后接一次过头推举",
+    "与 h-db-z-press 坐地哑铃推举（qua 分支）、h-chair-seated-db-shoulder-press 椅坐双哑铃推举、h-db-press 站姿哑铃推举区分：那些只推举、不起坐；本条每次推举前从躺平卷起坐直，推完再躺回",
+    "与 h-db-pullover-crunch 仰卧哑铃上拉接卷腹（qua 分支）、h-db-floor-pullover 仰卧屈膝哑铃上拉区分：那些仰卧直臂画弧、只卷到肩胛离垫或不起身；本条坐到上身接近竖直并过头推举",
+    "偏离研究表 candidates-r14h 第 8 条：研究表写「双手托一只哑铃贴胸」，派单改为「双手各握一只哑铃放在肩前、掌心相对」，按派单做",
+    "组合式先例：h-db-squat-curl、h-db-curl-to-press（qua 分支）",
+    "双脚全组钉住（脚钉点漂移 0 mm）；自检最近 +64.5 mm；allowContact 为空；逐帧 226 帧无求解警告；首尾帧关节差 0 mm",
+    "真实节奏 6.8 s 一下（动画 7.5 s，演示放慢便于看清起坐和推举）"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.8,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "上身坐稳，手肘伸直",
+    "en": "Sit steady, elbows straight",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "脚掌一直贴住垫子",
+    "en": "Feet stay flat on the mat",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

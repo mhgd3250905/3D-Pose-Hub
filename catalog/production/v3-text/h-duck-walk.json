@@ -1,0 +1,184 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-duck-walk",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-duck-walk.js"
+ ],
+ "name": {
+  "zh": "深蹲鸭子步",
+  "en": "Duck Walk"
+ },
+ "purpose": {
+  "zh": "蹲到底往前往后走，练大腿、屁股和蹲着的平衡",
+  "en": "Walking in a deep squat builds your thighs, butt and balance at the bottom."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "蹲到底不起身，抬脚往前迈一小步再踩实",
+    "en": "Stay low in a deep squat and take small steps, planting each foot"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "脚后跟尽量踩平，两手往前平伸帮你找平衡。",
+    "en": "Keep your heels as flat as you can and reach both arms forward for balance."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "往前走四步再往后退四步；两只脚各迈出一步，算 1 次。",
+    "en": "Four steps forward, four steps back; a step with each foot makes one rep."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "走着走着屁股抬高，变成半蹲",
+   "en": "Hips creeping up into a half squat as you go."
+  },
+  {
+   "zh": "脚尖蹭着地拖过去",
+   "en": "Dragging your toes along the floor."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "膝盖蹲到底发疼时，蹲高一点走，或者换成普通深蹲",
+   "en": "If your knees hurt at the bottom, walk a little higher or do regular squats instead."
+  },
+  {
+   "zh": "脚后跟踩不平、人往后倒时，先练蹲到底停住，再来走",
+   "en": "If your heels lift or you tip backward, practice sitting in a deep squat before walking it."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "calves",
+   "abs"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 3
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 8,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "抬脚迈步",
+   "en": "Step forward"
+  },
+  "peak": {
+   "zh": "脚掌踩实",
+   "en": "Plant the foot"
+  },
+  "end": {
+   "zh": "重心跟上",
+   "en": "Shift your weight"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.8
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 C（qua，2026-12-05）",
+    "草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写（名称保留）",
+    "按步计次：左右脚各迈一步算 1 次（rep_alternate、left+right），每侧 8 次 = 往前 4 步退 4 步做两遍；startingSide right（spec 右脚先迈）",
+    "节奏按真实带练：一步 2.0 s（迈步 1.2 / 踩实换重心 0.8），全蹲走得慢，不照动画 1 s/步；一左一右 = 4.0 s",
+    "草稿 phases 只有 go 1.0 s，补全；肌群码改库内常用 quadriceps/abs",
+    "difficulty 3：要能脚跟踩平蹲到底，入门者可能做不满"
+   ],
+   "flags": [
+    "一步 2.0 s 是按全蹲入门者偏慢的节奏，比 STYLE「3–4 s/下」短，因为计数单位是一步；若要按「往前 4 步再退回」整段计 1 次请定"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "屁股一直蹲低，别抬成半蹲",
+    "en": "Hips stay low the whole way",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "脚掌离地再迈，别蹭着地",
+    "en": "Lift your feet, don't drag your toes",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "t-roll-quads",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/t-roll-quads.js",
     "tools/extra-neck-roller-r1/standards/t-roll-quads.json"
@@ -11,65 +11,53 @@
     "en": "Foam Roller Quads"
   },
   "purpose": {
-    "zh": "用前臂支撑，让泡沫轴沿大腿前侧肌肉缓缓移动。",
-    "en": "Support yourself on the forearms and roll the muscles at the front of the thighs."
+    "zh": "趴着用泡沫轴滚松大腿前面",
+    "en": "Lie face down and roll out the fronts of your thighs."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "前臂撑住，让轴沿大腿前侧滚。",
-        "en": "Support yourself on your forearms and roll the fronts of the thighs."
+        "zh": "小臂撑住像平板，轴在大腿前面来回滚",
+        "en": "Forearms down like a plank, roll the fronts of your thighs"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "前臂撑地，手肘在肩膀正下方，泡沫轴横放在大腿下面靠近膝盖上方。",
-        "en": "Forearms on the mat, elbows under the shoulders, the roller across the thighs just above the knees."
+        "zh": "小臂撑地，手肘在肩膀正下方，轴横在膝盖上方的大腿下面。",
+        "en": "Forearms on the floor, elbows under your shoulders, roller across your thighs just above the knees."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "收腹、夹臀，让腰背保持平直，像平板支撑一样，眼睛看地面。",
-        "en": "Brace the abs and squeeze the glutes so the lower back stays flat, like a plank; eyes on the floor."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "从膝盖骨上方的肌肉滚向大腿上段，再缓慢滚回。两端都停在软组织上。",
-        "en": "Roll from the muscle above the kneecaps toward the upper thighs and back, staying on soft tissue at each end."
+        "zh": "从膝盖上面滚到大腿根下面，用手臂拖着身子前后走。",
+        "en": "Roll from just above your knees to just below your hips, pulling yourself along with your arms."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "塌腰，腰往下沉",
-      "en": "Letting the lower back sag."
+      "zh": "腰往下塌",
+      "en": "Lower back sagging."
     },
     {
       "zh": "滚到膝盖骨上",
-      "en": "Rolling over the kneecap."
-    },
-    {
-      "zh": "耸肩、仰头看前面",
-      "en": "Shrugging and lifting the head to look forward."
+      "en": "Rolling onto your kneecaps."
     }
   ],
   "cautions": [
     {
-      "zh": "压力以能自然呼吸为准。出现刺痛或发麻时停下。",
-      "en": "Use pressure that lets you breathe comfortably. Stop if you feel sharp pain or numbness."
+      "zh": "别压在膝盖骨和大腿根上",
+      "en": "Keep the roller off your kneecaps and the crease at the top of your thighs."
     },
     {
-      "zh": "避开膝盖骨、髋部骨点和腹股沟。",
-      "en": "Keep the roller clear of the kneecaps, bony hip points and groin."
+      "zh": "肩膀累了就趴下歇几口气再滚",
+      "en": "If your shoulders tire, lie down for a few breaths before you carry on."
     }
   ],
   "tags": {
@@ -95,20 +83,124 @@
   },
   "phases": {
     "start": {
-      "zh": "膝盖上方",
-      "en": "Above the knee"
+      "zh": "膝盖上面",
+      "en": "Above the knees"
     },
     "peak": {
-      "zh": "髋前侧",
-      "en": "Front of the hip"
+      "zh": "大腿根下",
+      "en": "Top of thighs"
     },
     "end": {
-      "zh": "滚回膝盖上方",
-      "en": "Back above the knee"
+      "zh": "滚回膝盖上",
+      "en": "Roll back down"
     }
   },
   "training": {
     "kind": "hold",
     "leadSeconds": 1
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+        "audit-r1 D（2026-12-05）：补 voiceGuide"
+      ],
+      "flags": []
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 4,
+        "role": "posture",
+        "zh": "肚子绷住，腰别往下塌",
+        "en": "Belly tight, lower back not sagging",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 13,
+        "role": "safety",
+        "zh": "别滚到膝盖骨上",
+        "en": "Stay off your kneecaps",
+        "from": [
+          "commonErrors[1]",
+          "cautions[0]"
+        ]
+      },
+      {
+        "at": 22,
+        "role": "posture",
+        "zh": "眼睛看地，脖子放松",
+        "en": "Eyes on the floor, neck relaxed",
+        "from": [
+          "cue1"
+        ]
+      },
+      {
+        "at": 31,
+        "role": "halfway",
+        "zh": "哪儿紧就在那儿多压几口气",
+        "en": "Linger a bit on the tight spots",
+        "from": [
+          "cue3"
+        ]
+      },
+      {
+        "at": 40,
+        "role": "posture",
+        "zh": "手臂拖着身子走，腿放松",
+        "en": "Arms pull you along, legs relaxed",
+        "from": [
+          "cue3"
+        ]
+      },
+      {
+        "at": 49,
+        "role": "breath",
+        "zh": "压得喘不上气就轻一点",
+        "en": "If you can't breathe easy, ease off",
+        "from": [
+          "cautions[0]"
+        ]
+      },
+      {
+        "at": 57,
+        "key": "n.3"
+      },
+      {
+        "at": 58,
+        "key": "n.2"
+      },
+      {
+        "at": 59,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.release",
+        "p.rest",
+        "sec.15"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    }
   }
 }

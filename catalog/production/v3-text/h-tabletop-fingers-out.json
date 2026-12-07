@@ -1,0 +1,258 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-tabletop-fingers-out",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "fingers-out r1 2026-11-26（开哥 19:07/19:10）：h-tabletop 的手指朝外变体；文字为原动作草稿原样复制（catalog/production/v3-text/h-tabletop.json），只改 id/名称",
+  "drill-anim/specs/h-tabletop-fingers-out.js",
+  "tools/fingers-out-r1/standards/h-tabletop-fingers-out.md",
+  "文字改法 开哥 2026-11-26 19:41 批准：「手指朝着脚，手臂伸直。」→「手指朝两侧外，手臂伸直。」；「手指朝脚撑地，手腕难受就转向两边」→「手指朝两侧外撑地，掌根在肩下」（只改中文这几句；原 id 文字不动）",
+  "英文同义改（r2-v29 发布准备 2026-11-26，对应上面已批准的中文，只改「fingers toward your feet」几处）：\"Fingers point toward your feet, arms straight.\" → \"Fingers point out to the sides, arms straight.\"；\"Fingers toward your feet. If your wrists complain, turn them out.\" → \"Fingers pointing out to the sides, heels of your hands under your shoulders.\""
+ ],
+ "name": {
+  "zh": "桌面式后撑抬髋（手腕友好版）",
+  "en": "Reverse Tabletop Bridge (Wrist-Friendly)"
+ },
+ "purpose": {
+  "zh": "练屁股和肩膀，打开胸口",
+  "en": "Builds your butt and shoulders and opens your chest."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手和脚后跟推地，把屁股抬到跟膝盖一样高",
+    "en": "Push through your hands and heels and lift your hips level with your knees"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "手指朝两侧外，手臂伸直。",
+    "en": "Fingers point out to the sides, arms straight."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "胸口打开，肩胛骨往中间夹。",
+    "en": "Open your chest, squeeze your shoulder blades together."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "屁股没抬平",
+   "en": "Hips not lifted all the way."
+  },
+  {
+   "zh": "耸肩",
+   "en": "Shrugging your shoulders."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "手指朝两侧外撑地，掌根在肩下",
+   "en": "Fingers pointing out to the sides, heels of your hands under your shoulders."
+  },
+  {
+   "zh": "肩膀前面夹着疼就屁股抬低点",
+   "en": "If the fronts of your shoulders pinch, lift your hips lower."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "glutes",
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "chest",
+   "hamstrings",
+   "triceps"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "seated",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "抬起来",
+   "en": "Hips up"
+  },
+  "peak": {
+   "zh": "停住",
+   "en": "Hold"
+  },
+  "end": {
+   "zh": "慢慢放",
+   "en": "Lower slowly"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "fingersOutR1": {
+  "wordingApproved": "开哥 2026-11-26 19:41",
+  "edits": [
+   {
+    "from": "手指朝着脚，手臂伸直。",
+    "to": "手指朝两侧外，手臂伸直。",
+    "count": 1
+   },
+   {
+    "from": "手指朝脚撑地，手腕难受就转向两边",
+    "to": "手指朝两侧外撑地，掌根在肩下",
+    "count": 1
+   }
+  ],
+  "enUpdated": true,
+  "enEdits": [
+   {
+    "from": "Fingers point toward your feet, arms straight.",
+    "to": "Fingers point out to the sides, arms straight.",
+    "count": 1
+   },
+   {
+    "from": "Fingers toward your feet. If your wrists complain, turn them out.",
+    "to": "Fingers pointing out to the sides, heels of your hands under your shoulders.",
+    "count": 1
+   }
+  ],
+  "voiceResynthesisRequired": [],
+  "voiceNote": "voiceGuide 无改动，语音不用重合成"
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "屁股抬到跟膝盖一样平",
+    "en": "Hips level with your knees",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "胸口打开，肩膀不耸",
+    "en": "Chest open, shoulders low",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ },
+ "review": {
+  "r2": {
+   "changes": [
+    "主口令「髋」改「屁股」口语",
+    "口令按相位缩短（0.7 s 起落 → 抬起 / 放下）",
+    "手腕 caution 改「X 时 Y」"
+   ],
+   "flags": []
+  },
+  "r3": {
+   "changes": [
+    "节奏按真实带练：一下 4.0 s → 3.5 s（抬 1.0 / 停 1.0 / 放 1.5）",
+    "难度 v3 1 / ai-tags 2 → 统一 2",
+    "「臀部」→「屁股」；「肩前侧…缩小幅度或换简单版本」→「抬低点」",
+    "r3 第二遍（去套话，2026-11-14）：2 句跨动作重复的套话按本动作的真实做法重写（见核对记录「r3 第二遍」）"
+   ],
+   "flags": [],
+   "audit": {
+    "dose": [
+     "3 组×10 次，休息 30 秒",
+     "3 组×10 次，休息 30 秒"
+    ],
+    "rep": [
+     "4.0 s",
+     "3.5 s"
+    ],
+    "difficulty": [
+     {
+      "v3": 1,
+      "ai": 2
+     },
+     2
+    ],
+    "voice": "口吻改写",
+    "frame": "一致：反向桌式（面朝上手撑地、屁股抬平）、胸/肩前高亮（b14 第 10 行）",
+    "extreme": null
+   }
+  },
+  "voice-no-tempo-r1": {
+   "changes": [
+    "去掉相位口令绑定（training.phases 的 phase.* 标记），voiceGuide.phaseCues 改为 none：前 2 下不再念「抬起来/停住/慢慢放」",
+    "引导句 3 → 2 句：去掉节拍/速度指令和短口令，只留怎么做对的要领"
+   ],
+   "flags": [],
+   "by": "开哥 2026-11-14 23:45（SF 测试反馈）"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "改名 桌面式后撑抬髋（手指朝外） / Reverse Tabletop Bridge (Fingers Out) → 桌面式后撑抬髋（手腕友好版） / Reverse Tabletop Bridge (Wrist-Friendly)",
+    "ai-tags alternatives 加 h-tabletop"
+   ]
+  }
+ }
+}

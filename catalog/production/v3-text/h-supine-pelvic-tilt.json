@@ -1,0 +1,200 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-supine-pelvic-tilt",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-supine-pelvic-tilt.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "仰卧下背贴垫",
+  "en": "Supine Pelvic Tilt"
+ },
+ "purpose": {
+  "zh": "仰卧屈膝、脚踩地，收紧肚子让下背轻轻压向垫子、耻骨微微往上卷，臀部不离地，停一会儿再放松；练小腹发力，学会找到下背贴地的感觉，适合入门",
+  "en": "Lying on your back with knees bent and feet flat, tighten your belly to press your lower back gently into the mat and curl your pubic bone up a little while your buttocks stay down, pause, then relax. Trains your lower belly and teaches you how to flatten your lower back; a good place to start."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "收紧肚子，下背压向垫子",
+    "en": "Tighten your belly, lower back presses into the mat"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "仰卧在垫子上，双膝弯曲，两脚与胯同宽踩地；双手手心朝下放在身体两侧。",
+    "en": "Lie on your back with your knees bent and feet flat, hip-width apart; arms by your sides, palms down."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "耻骨微微往上卷，臀部贴着垫子不抬起；停 3 秒，再放松，让下背回到一点自然的弧度。",
+    "en": "Curl your pubic bone up a little while your buttocks stay on the mat; pause for 3 seconds, then relax and let your lower back return to its small natural curve."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "把臀部抬离垫子，做成了臀桥",
+   "en": "Lifting your buttocks off the mat and turning it into a bridge."
+  },
+  {
+   "zh": "用脚使劲蹬地，或者憋着气",
+   "en": "Pushing hard through your feet, or holding your breath."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "找不到下背贴地的感觉，就把一只手垫在腰下，用下背压住这只手",
+   "en": "If you can't tell whether your lower back is down, slide a hand under it and press your lower back onto that hand."
+  },
+  {
+   "zh": "腰部不舒服就把动作做小一点，或者先停下",
+   "en": "If your lower back feels uncomfortable, make the move smaller or stop for now."
+  }
+ ],
+ "tags": {
+  "category": "stability",
+  "activeMuscles": [
+   "abs"
+  ],
+  "synergistMuscles": [
+   "glutes",
+   "obliques"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "startingSide": null,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 12,
+  "restSeconds": 20
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   3
+  ],
+  "reps": [
+   8,
+   15
+  ],
+  "restSeconds": [
+   15,
+   30
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "仰卧屈膝",
+   "en": "Knees bent"
+  },
+  "peak": {
+   "zh": "下背贴垫",
+   "en": "Lower back down"
+  },
+  "end": {
+   "zh": "放松回原位",
+   "en": "Relax"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 3.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第十二批新写（Hark 2026-12-06）：仰卧（h-supine-bent-knee-fallout 的仰卧底子），双膝屈约 67°，两脚与胯同宽全掌踩垫，双手手心朝下放在身体两侧；骨盆绕左右轴后倾 10°（耻骨端上卷、头侧下压），腰段反向弯 10.8°（spec chest.waist 2.0→12.8°）让胸口和头留在垫上；骨盆中心随之抬高 17.5 mm 以免下背压穿垫子；一下 6 s：中立 0.5 s、后倾 1.0 s、停 3.0 s、放松 1.0 s、中立 0.5 s",
+    "rep_hold（真实节奏 1.0 + 3.0 + 1.0 = 5.0 s 一下）；2 组 × 12 下，休 20 s；难度 1",
+    "coverFrame 90（3.0 s，后倾停留中段）"
+   ],
+   "flags": [
+    "偏离派单：派单名「仰卧骨盆后倾」，text.py 把「骨盆后倾」列为难听懂的专业词（JARGON，与 abs-B/abs-C 去掉该词同理），「骨盆」也是弱词；中文名改「仰卧下背贴垫」，英文仍为 Supine Pelvic Tilt，id 不变",
+    "动作幅度在预览里很小：模型腰段没有可压平的弧度，后倾主要表现为骨盆轻微上卷；侧面看臀部被手臂挡住，几乎看不出动作，需开哥看预览定是否保留",
+    "模型限制：胸口不动时骨盆后倾会把下背压进垫子，只能把骨盆中心抬高 17.5 mm 抵消，臀部最低点离垫约 1.3 cm（估算，检测工具只给躯干整体最低点），属「耻骨上卷时臀部最下缘微离」，不是臀桥抬起；如开哥要求臀部全程贴实需另想办法",
+    "与 o-floor-glute-bridge 双腿地面臀桥区分：臀桥把臀部抬离地面、胯顶高；本条臀部不离地，只做骨盆小幅上卷",
+    "与 h-crunch 卷腹、h-reverse-crunch 反向卷腹、w-dead-bug 死虫式区分：卷腹抬肩、反向卷腹抬腿卷臀、死虫式手脚交替伸；本条头肩脚都不动，只让下背压向垫子",
+    "躯干最低 −3.7 mm、前臂 −3.4～−5.9 mm（垫子 6 mm 测量基准差，同以往有垫动作）；头离垫 4.2→8.3 mm；allowContact 为空"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 5.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "臀部一直贴着垫子",
+    "en": "Buttocks rest on the mat throughout",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "呼吸别停，脚不用蹬地",
+    "en": "Keep breathing, feet stay relaxed",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 11,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.20"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

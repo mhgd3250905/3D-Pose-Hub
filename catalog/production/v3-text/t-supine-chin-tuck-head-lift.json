@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "t-supine-chin-tuck-head-lift",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/t-supine-chin-tuck-head-lift.js",
     "tools/extra-neck-roller-r1/standards/t-supine-chin-tuck-head-lift.json"
@@ -11,8 +11,8 @@
     "en": "Supine Chin Tuck Head Lift"
   },
   "purpose": {
-    "zh": "仰卧收住下巴后把头轻抬离垫，练习颈前侧耐力。",
-    "en": "Tuck the chin while lying on your back, then lift the head slightly to train endurance at the front of the neck."
+    "zh": "躺着收下巴把头抬离地一点，练脖子前面的耐力",
+    "en": "Lying on your back, tuck your chin and lift your head slightly to build endurance in the front of your neck."
   },
   "cues": [
     {
@@ -20,52 +20,44 @@
       "primary": true,
       "text": {
         "zh": "先收下巴，再把头抬离垫子一点点",
-        "en": "Tuck the chin first, then lift the head just off the mat"
+        "en": "Tuck your chin first, then lift your head just off the mat"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "仰卧屈膝，双手放体侧。先轻轻点头收下巴，后脑贴着垫子。",
-        "en": "Lie on your back, knees bent, arms by your sides. Nod gently to tuck the chin; the back of the head stays on the mat."
+        "zh": "仰躺弯膝，两手放身边，轻轻点头收出双下巴。",
+        "en": "Lie on your back, knees bent, arms by your sides. Nod gently into a double chin."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "保持下巴收住，把头抬离垫子 1-2 厘米，停住。",
-        "en": "Keep the tuck and lift the head 1-2 cm off the mat; hold."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "慢慢放下头，再松开下巴。",
-        "en": "Lower the head slowly, then release the chin."
+        "zh": "头离垫子一两厘米就够，下巴一直收着。",
+        "en": "Lift just a centimetre or two, chin tucked the whole time."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "下巴往前伸、抬得太高",
-      "en": "Poking the chin forward or lifting too high."
+      "zh": "下巴往前伸，头抬太高",
+      "en": "Poking your chin forward and lifting too high."
     },
     {
-      "zh": "抬头时松掉收下巴",
-      "en": "Losing the chin tuck as the head lifts."
-    },
-    {
-      "zh": "憋气、耸肩",
-      "en": "Holding the breath or shrugging."
+      "zh": "一抬头收下巴就松了",
+      "en": "Losing the chin tuck as your head lifts."
     }
   ],
   "cautions": [
     {
-      "zh": "动作保持轻柔。如果出现疼痛、手臂麻木或头晕，停下。",
-      "en": "Keep the movement gentle. Stop if you feel pain, arm numbness or dizziness."
+      "zh": "脖子前面发抖撑不住就放下歇",
+      "en": "If the front of your neck shakes and gives out, rest your head down."
+    },
+    {
+      "zh": "后脑勺不舒服就垫条薄毛巾",
+      "en": "Put a thin towel under your head if the back of it feels uncomfortable."
     }
   ],
   "tags": {
@@ -90,19 +82,77 @@
   "phases": {
     "start": {
       "zh": "收下巴",
-      "en": "Tuck the chin"
+      "en": "Chin tuck"
     },
     "peak": {
-      "zh": "抬头保持",
-      "en": "Lift and hold"
+      "zh": "头离垫子",
+      "en": "Head up"
     },
     "end": {
-      "zh": "放下放松",
-      "en": "Lower and relax"
+      "zh": "放松",
+      "en": "Relax"
     }
   },
   "training": {
     "kind": "hold",
     "leadSeconds": 1
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+        "audit-r1 D（2026-12-05）：补 voiceGuide"
+      ],
+      "flags": []
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 3,
+        "role": "posture",
+        "zh": "下巴一直收着，头离垫一点",
+        "en": "Chin tucked, head just off the mat",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "at": 7,
+        "key": "n.3"
+      },
+      {
+        "at": 8,
+        "key": "n.2"
+      },
+      {
+        "at": 9,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.release",
+        "p.rest",
+        "sec.15"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    }
   }
 }

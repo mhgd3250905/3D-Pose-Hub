@@ -1,0 +1,81 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-towel-isometric-deadlift",
+  "nameZh": "踩毛巾静力硬拉",
+  "nameEn": "Foot-Anchored Towel Isometric Deadlift",
+  "spec": "drill-anim/specs/h-towel-isometric-deadlift.js",
+  "specSha256Lf": "a66da4789e961ac6afc0ed504ff75d123907c9366888ad06cc33cf298010b921",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.16,
+    "k": 0.96,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.82,
+      0.16,
+      0.62
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "pelvis"
+    ],
+    "at": 3
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets + preview mp4); V5 production render left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14（antigravity/fitness-r14-anti）：双脚与胯同宽踩住长毛巾中段，屈膝屈胯背平，双手掌心朝后握毛巾两端、手在小腿中段高度；首段 1 s 毛巾由松弧变直线，用力段轻微抬胸 ≤2 cm 保持等长拉，松劲还原闭环（6s 180 帧，bilateral，3×5 每次 6–8 s 休 60 s，难度 2）",
+    "plans": "站姿双脚踩地锚定毛巾中段（毛巾底段向外延至鞋外侧再拉起，不穿鞋面/小腿/膝盖），屈膝约 106°、屈胯平背约 65°，双臂全程伸直（≥172°）、掌心朝后握拳（v5r2.hands 紧握毛巾两端于小腿中段外前方）；三段重叠直线 band 道具实现首段 1 s 由柔和松弧拉直成直线、用力段抬胸 ≤2 cm 的等长发力变化。",
+    "selectedSpec": "drill-anim/specs/h-towel-isometric-deadlift.js",
+    "relatedPublishedAction": "h-towel-isometric-curl"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

@@ -44,6 +44,10 @@
   {
    "zh": "重量太重，靠甩腿踢上去",
    "en": "Using too much weight and swinging your legs up."
+  },
+  {
+   "zh": "放下太快，让重量砸回去",
+   "en": "Dropping fast so the weight slams down."
   }
  ],
  "cautions": [
@@ -103,7 +107,7 @@
    },
    {
     "id": "back",
-    "seconds": 2.0
+    "seconds": 1.5
    }
   ],
   "source": "real-tempo r3"
@@ -126,7 +130,9 @@
    "changes": [
     "节奏按真实带练：一下 8.0 s → 5.0 s（伸 1.0 / 停 2.0 / 慢放 2.0）；r2「动画 8 秒 1 下偏慢」与节奏脱钩，不改动画",
     "难度 v3 1 / ai-tags 2 → 统一 1",
-    "「踢到完全伸直」→「伸到完全伸直」；「幅度小一点」→「伸少点」"
+    "「踢到完全伸直」→「伸到完全伸直」；「幅度小一点」→「伸少点」",
+    "audit-r1 D（2026-12-05）：voiceGuide 5 下后句英文 10 词放不进 4.5 s 一下，缩成「Back on the pad, knees at the pivot」（需重录英文）",
+    "audit-r1 D（2026-12-05）：节奏 5.0 → 4.5 s/次（伸 1.0 / 顶端停 2.0 / 放 1.5）：主提示要求停 2 秒，一下含停顿，按口径可到 4.5 s"
    ],
    "flags": [],
    "audit": {
@@ -157,6 +163,13 @@
    ],
    "flags": [],
    "by": "开哥 2026-11-14 23:45（SF 测试反馈）"
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 全库口径：r3 稿统一错误/注意各 2 条（原 1 错 2 注意）；错误补写 1 条具体错误"
+   ],
+   "flags": [],
+   "by": "qua H 组 2026-12-05 r2 全库口径"
   }
  },
  "voiceGuide": {
@@ -168,7 +181,7 @@
    "enWordsPerSecond": 2.5
   },
   "sharedVocabulary": "catalog/voice-v2/script.json#common",
-  "repSeconds": 5.0,
+  "repSeconds": 4.5,
   "phaseCues": "none",
   "count": {
    "key": "n.{rep}",
@@ -188,7 +201,7 @@
     "afterRep": 5,
     "role": "halfway",
     "zh": "背靠垫子，膝盖对准转轴",
-    "en": "Back on the pad, knee lined up with the pivot",
+    "en": "Back on the pad, knees at the pivot",
     "from": [
      "cue2",
      "cue3"

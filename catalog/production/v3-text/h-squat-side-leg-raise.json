@@ -1,0 +1,197 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-squat-side-leg-raise",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-squat-side-leg-raise.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "深蹲接侧抬腿",
+  "en": "Squat to Side Leg Raise"
+ },
+ "purpose": {
+  "zh": "双臂前平举，先深蹲，站起来时把一条腿伸直向侧面抬起，落回再蹲，下一次换另一条腿；同时练大腿、臀部和胯外侧的力量",
+  "en": "With your arms raised in front, squat down, and as you stand up lift one straight leg out to the side; set it down, squat again and lift the other leg next time. Works your thighs, glutes and the outside of your hips together."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "蹲下，站起时一条腿向侧抬",
+    "en": "Squat, then lift one leg to the side as you stand"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双脚与肩同宽、脚尖微微朝外，双臂向前平举到肩膀高度，挺胸。",
+    "en": "Stand with your feet shoulder-width apart and toes turned slightly out, raise your arms in front to shoulder height and lift your chest."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "屁股往后坐，蹲到大腿接近水平；站起来时重心移到一只脚，另一条腿伸直向侧面抬起约 35°，落回地面再蹲，下一次换另一条腿。",
+    "en": "Sit your hips back and squat until your thighs are about level. As you stand, shift your weight onto one foot and lift the other leg straight out to the side about 35°, set it back down and squat again, lifting the other leg next time."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "抬腿时上身往另一侧歪很多",
+   "en": "Leaning your upper body far to the other side as the leg lifts."
+  },
+  {
+   "zh": "下蹲时膝盖往里扣",
+   "en": "Letting your knees cave in as you squat."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "站不稳就先扶着椅背或墙做，腿抬低一点",
+   "en": "If you feel unsteady, hold a chair back or a wall and lift your leg lower."
+  },
+  {
+   "zh": "膝盖不舒服就蹲浅一点",
+   "en": "If your knees feel uncomfortable, squat less deep."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps",
+   "glutes",
+   "abductors"
+  ],
+  "synergistMuscles": [
+   "adductors",
+   "abs",
+   "calves"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "startingSide": null,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 12,
+  "restSeconds": 30
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   8,
+   16
+  ],
+  "restSeconds": [
+   20,
+   45
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "站直前平举",
+   "en": "Stand, arms forward"
+  },
+  "peak": {
+   "zh": "蹲到大腿平",
+   "en": "Thighs level"
+  },
+  "end": {
+   "zh": "站起侧抬腿",
+   "en": "Stand, lift leg sideways"
+  }
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 2.0
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第十四批新写（Hark 2026-12-06）：闭式摆位、无求解：骨盆高度取「所有着地脚都在膝 176° 伸直长度以内」的最高点再减下蹲深度，着地腿永不超长；抬起那条腿的脚踝放在自己胯关节出发的直腿（176°）长度上，从离地时的角度转到 35°；膝的朝向点固定在各自脚尖正前方远处（同 h-squat-lfx1），膝跟脚尖走；脚距 ±13.5 cm、脚尖外开 15°；底部骨盆下降 30 cm、后移 13 cm、躯干前倾 36°，膝 80.9°（大腿约水平）；站起时重心向支撑脚移 10 cm 再抬腿，抬起侧脚踝离地约 15 cm，抬腿膝 176.5–176.9°、支撑膝 176.9°；双臂前平举（肩屈 88°+前倾补偿，肘 174.2–174.7°）；半个循环 3 s：蹲 0.85 s、底停 0.2 s、起 0.65 s、抬 0.45 s、停 0.2 s、落 0.4 s；6 s 两下（右腿、左腿）",
+    "rep_cycle（真实节奏 1.0 + 2.0 = 3.0 s 一下，每下抬一侧，左右交替各算 1）；3 组 × 12 下（左右各 6），休 30 s；难度 1",
+    "coverFrame 70（2.33 s，右腿侧抬到顶）"
+   ],
+   "flags": [
+    "与 h-squat 徒手深蹲区分：那条只蹲起；本条每次站起时加一侧直腿侧抬",
+    "与 h-side-leg-raise 站姿侧抬腿区分：那条站着单侧连续抬腿；本条每次侧抬前先深蹲一次、左右交替",
+    "组合式先例：h-reverse-lunge-knee-drive、h-sumo-squat-calf-raise",
+    "文案不用「踢」，侧抬写约 35°；派单写 bilateral 3×12（左右各 6）：unilateral=false、左右交替一下算一侧",
+    "支撑脚、着地脚 0 mm 入地；双臂与身体自检最近 +105.7 mm；allowContact 为空；逐帧 180 帧无求解警告",
+    "近景标签「近景（右脚）」：近景框对准右脚，f70 为抬起的右脚、f160 为支撑的右脚"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "上身别往旁边歪",
+    "en": "Don't lean sideways",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "膝盖对着脚尖",
+    "en": "Knees over toes",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 11,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

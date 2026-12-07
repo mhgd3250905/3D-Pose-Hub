@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-supine-knee-to-opposite-shoulder",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-supine-knee-to-opposite-shoulder.js"
   ],
@@ -10,49 +10,53 @@
     "en": "Supine Knee-to-Opposite-Shoulder Glute Stretch"
   },
   "purpose": {
-    "zh": "仰卧时把膝盖轻轻斜拉向对侧肩膀，拉伸屈膝侧的臀部。",
-    "en": "Stretch one buttock by guiding the bent knee diagonally toward the opposite shoulder."
+    "zh": "躺着把膝盖往另一边肩膀抱，拉开屁股",
+    "en": "Hug your knee toward the opposite shoulder to stretch your butt."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "双手扶住右膝下方，把右膝轻轻带向左肩。",
-        "en": "Hold below your right knee and gently guide it toward your left shoulder."
+        "zh": "两手抱住膝盖下面，往另一边肩膀带",
+        "en": "Hold below your knee and draw it toward the opposite shoulder"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "仰卧，后脑垫一层折好的薄毛巾，左腿在垫上放长。",
-        "en": "Lie on your back with a thin folded towel under your head and your left leg long on the mat."
+        "zh": "另一条腿在垫子上伸直，头下可以垫条叠好的毛巾。",
+        "en": "Other leg long on the mat; a folded towel under your head is fine."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "右侧臀部有轻微拉感就停住，双肩和腰背贴垫。慢慢松手后换边。",
-        "en": "Pause at a gentle stretch in your right buttock. Rest both shoulders and your back on the mat. Ease out before switching sides."
+        "zh": "屁股外侧有点拉就停住，两边肩膀和腰贴着垫子。",
+        "en": "Stop at a mild pull in the outside of your butt, shoulders and back on the mat."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "右边屁股和肩膀一同翻离垫子。",
-      "en": "Rolling the right hip and shoulder off the mat."
+      "zh": "抱腿那边屁股和肩膀一起翻起来",
+      "en": "Rolling the hip and shoulder up with the leg."
     },
     {
-      "zh": "用手扳脚踝，把小腿拧向一边。",
-      "en": "Twisting the lower leg by pulling on the ankle."
+      "zh": "拽着脚踝把小腿往一边拧",
+      "en": "Yanking the ankle and twisting the lower leg."
     }
   ],
   "cautions": [
     {
-      "zh": "双手托在膝盖下方，别压膝盖骨。髋前出现夹痛时，把腿缓缓松回。",
-      "en": "Support the upper shin below the kneecap. Ease the leg back if the front of your hip pinches."
+      "zh": "手托在小腿上端，别压膝盖骨",
+      "en": "Hold the top of your shin, not the kneecap."
+    },
+    {
+      "zh": "大腿根前面夹着疼，就把腿放远一点",
+      "en": "If the front of your hip pinches, let the knee move away a little."
     }
   ],
   "tags": {
@@ -79,22 +83,109 @@
   },
   "phases": {
     "start": {
-      "zh": "扶住小腿",
-      "en": "Hold the shin"
+      "zh": "抱住膝盖",
+      "en": "Hold the knee"
     },
     "peak": {
-      "zh": "膝向对肩",
-      "en": "Guide diagonally"
+      "zh": "带向对肩",
+      "en": "Toward the shoulder"
     },
     "end": {
-      "zh": "缓缓松开",
-      "en": "Ease off slowly"
+      "zh": "松开放腿",
+      "en": "Let go"
     }
   },
   "training": {
     "kind": "hold",
     "leadSeconds": 1,
-    "perSide": "each-side-separately",
-    "sideSwitchSeconds": 8
+    "perSide": "each-side-separately"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 4,
+        "role": "posture",
+        "zh": "两边肩膀和腰贴着垫子，别翻身",
+        "en": "Shoulders and back stay on the mat",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 13,
+        "role": "halfway",
+        "zh": "膝盖往另一边肩膀带，不是往胸口",
+        "en": "Knee toward the opposite shoulder, not your chest",
+        "from": [
+          "cue1"
+        ]
+      },
+      {
+        "at": 21,
+        "role": "safety",
+        "zh": "手托小腿上端，别压膝盖骨",
+        "en": "Hands on your shin, not the kneecap",
+        "from": [
+          "cautions[0]"
+        ]
+      },
+      {
+        "at": 27,
+        "key": "n.3"
+      },
+      {
+        "at": 28,
+        "key": "n.2"
+      },
+      {
+        "at": 29,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSetsSameSide": [
+        "p.rest",
+        "sec.15"
+      ],
+      "sideDone": [
+        "p.release",
+        "p.switch_left"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    },
+    "sides": {
+      "order": [
+        "right",
+        "left"
+      ],
+      "perSide": "each-side-separately",
+      "note": "一侧全部组做完再换边"
+    }
+  },
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "旧稿按 STYLE r3 整条重写：教练口吻、去掉写死的右膝/左肩、常见错误/注意事项各 2 条、补计时 voiceGuide",
+        "仰卧原地换腿，去掉 sideSwitchSeconds 8（STYLE §6）"
+      ],
+      "flags": [],
+      "by": "qua 审核 r1 B 组 2026-12-05"
+    }
   }
 }

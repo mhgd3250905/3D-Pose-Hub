@@ -27,8 +27,8 @@
    "id": "cue2",
    "primary": false,
    "text": {
-    "zh": "弹力带套在膝盖后面，膝盖微弯开始。",
-    "en": "Band behind your knee, start with a slight bend."
+    "zh": "弹力带一头固定在身前膝盖高度的结实处，另一头套在膝盖后面，膝盖微弯开始。",
+    "en": "Anchor the band to something solid at knee height in front of you, loop it behind your knee, and start with a slight bend."
    }
   },
   {
@@ -44,12 +44,20 @@
   {
    "zh": "只把胯往前顶，膝盖没伸直",
    "en": "Pushing your hips forward without straightening the knee."
+  },
+  {
+   "zh": "伸直时脚后跟离地或脚尖往外转",
+   "en": "Heel lifting or toes turning out as you straighten."
   }
  ],
  "cautions": [
   {
    "zh": "膝盖疼就换根轻点的弹力带，还疼就停",
    "en": "If your knee hurts, use a lighter band. Stop if it still hurts."
+  },
+  {
+   "zh": "弹力带另一头要固定牢，别被弹回来打到",
+   "en": "Anchor the band securely so it can't snap back."
   }
  ],
  "tags": {
@@ -59,7 +67,8 @@
   ],
   "synergistMuscles": [],
   "equipment": [
-   "resistance-band"
+   "band",
+   "door-anchor"
   ],
   "position": "standing",
   "difficulty": 1
@@ -123,7 +132,8 @@
     "节奏按真实带练：一下 4.0 s → 4.0 s（伸 0.8 / 停 2.0 / 松 1.2），停 2 秒按原文",
     "新增 sideSwitchSeconds 10（弹力带换到另一条腿、转身）",
     "「大腿前侧」→「大腿前面」，「髋」→「胯」",
-    "难度 1/1 不变"
+    "难度 1/1 不变",
+    "audit-r1 D（2026-12-05）：ai-tags aiSummary 去掉「恢复/预防」功效说法"
    ],
    "flags": [],
    "audit": {
@@ -154,6 +164,21 @@
    ],
    "flags": [],
    "by": "开哥 2026-11-14 23:45（SF 测试反馈）"
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 全库口径：器械改正式 id：resistance-band→band",
+    "r2 全库口径：r3 稿统一错误/注意各 2 条（原 1 错 1 注意）；错误补写 1 条具体错误；注意事项按动作实情补写/拆分到 2 条"
+   ],
+   "flags": [],
+   "by": "qua H 组 2026-12-05 r2 全库口径"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "cue2 写清弹力带怎么套 / 固定在哪",
+    "器械加 door-anchor"
+   ]
   }
  },
  "voiceGuide": {

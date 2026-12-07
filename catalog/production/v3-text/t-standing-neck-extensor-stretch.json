@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "t-standing-neck-extensor-stretch",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/t-standing-neck-extensor-stretch.js",
     "tools/extra-neck-roller-r1/standards/t-standing-neck-extensor-stretch.json"
@@ -11,61 +11,53 @@
     "en": "Standing Hands-Behind-Head Neck Stretch"
   },
   "purpose": {
-    "zh": "站着缓慢低头，轻柔伸展两侧后颈。",
-    "en": "Slowly lower the chin while standing for a gentle stretch along the back of the neck."
+    "zh": "站着低头，拉开后脖子两边",
+    "en": "Lower your chin while standing to stretch both sides of the back of your neck."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "双手搭后脑，下巴慢慢靠胸口",
-        "en": "Hands on the back of the head, chin slowly to the chest"
+        "zh": "两手搭后脑，下巴慢慢往胸口靠",
+        "en": "Hands on the back of your head, ease your chin toward your chest"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "站直，双手放在后脑两侧，手指朝上，两手不用扣在一起。",
-        "en": "Stand tall, hands on both sides of the back of your head, fingers up; the hands need not clasp."
+        "zh": "站直，两手放在后脑两边，手指朝上，不用扣在一起。",
+        "en": "Stand tall, hands on the back of your head, fingers up, no need to interlace."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "下巴慢慢靠近胸口。双手轻轻接触后脑，头部自己低下。",
-        "en": "Lower the chin gently toward the chest. Let the hands make light contact as the head moves on its own."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "背保持直，只是脖子在弯。",
-        "en": "Keep the back straight; only the neck bends."
+        "zh": "背挺直，只是脖子在弯，手跟着头走、不往下按。",
+        "en": "Back straight, only your neck bends. Your hands ride along without pressing."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "用手往下按头",
-      "en": "Pushing the head down with the hands."
+      "zh": "两手往下按头",
+      "en": "Pushing your head down with your hands."
     },
     {
       "zh": "弯腰驼背代替低头",
-      "en": "Rounding the back instead of bending the neck."
-    },
-    {
-      "zh": "憋气",
-      "en": "Holding the breath."
+      "en": "Rounding your back instead of bending your neck."
     }
   ],
   "cautions": [
     {
-      "zh": "动作保持轻柔。如果出现疼痛、手臂麻木或头晕，停下。",
-      "en": "Keep the movement gentle. Stop if you feel pain, arm numbness or dizziness."
+      "zh": "后脖子拉得发紧就够，别往下压到疼",
+      "en": "A tight pull at the back of your neck is enough; don't press into pain."
+    },
+    {
+      "zh": "手发麻或头晕就抬头歇会儿",
+      "en": "If your hands tingle or you feel dizzy, lift your head and rest."
     }
   ],
   "tags": {
@@ -88,20 +80,97 @@
   },
   "phases": {
     "start": {
-      "zh": "双手轻搭后脑",
-      "en": "Rest hands behind head"
+      "zh": "两手搭后脑",
+      "en": "Hands on head"
     },
     "peak": {
-      "zh": "低头保持",
-      "en": "Chin down, hold"
+      "zh": "下巴靠胸口",
+      "en": "Chin to chest"
     },
     "end": {
-      "zh": "慢慢抬头放手",
-      "en": "Slowly up, hands down"
+      "zh": "抬头放手",
+      "en": "Head up"
     }
   },
   "training": {
     "kind": "hold",
     "leadSeconds": 1
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+        "audit-r1 D（2026-12-05）：补 voiceGuide"
+      ],
+      "flags": []
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 4,
+        "role": "posture",
+        "zh": "手轻轻搭着，不往下按",
+        "en": "Hands rest lightly, no pressing",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 12,
+        "role": "halfway",
+        "zh": "背挺直，只有脖子在弯",
+        "en": "Back straight, only your neck bends",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "at": 20,
+        "role": "safety",
+        "zh": "后脖子发紧就够，别压到疼",
+        "en": "A tight pull is enough, never pain",
+        "from": [
+          "cautions[0]"
+        ]
+      },
+      {
+        "at": 27,
+        "key": "n.3"
+      },
+      {
+        "at": 28,
+        "key": "n.2"
+      },
+      {
+        "at": 29,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.release",
+        "p.rest",
+        "sec.10"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    }
   }
 }

@@ -1,0 +1,82 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-single-arm-snatch",
+  "nameZh": "单臂哑铃抓举",
+  "nameEn": "Single-Arm Dumbbell Snatch",
+  "spec": "drill-anim/specs/h-db-single-arm-snatch.js",
+  "specSha256Lf": "28ff91b718e66d0d23329e40d2df43ab30b51310087926eb7c5e64219d78b3c8",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fr14q.mjs": "8d053f4a94ff812d41a8157cc9dd11e964707d917763ad6e26e9de059712f131"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.6,
+      0.12,
+      0.8
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 2.35
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14 第三批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 04:34 派单）：哑铃俯撑划船、单臂哑铃抓举；沙箱预览（拼图 + 低清 mp4），成片交渲染机：单臂哑铃抓举（一只哑铃，单手；r14 第三批）",
+    "plans": "双脚与髋同宽，右手握一只哑铃垂在大腿前（掌心朝内）；屈髋屈膝、背平，把哑铃放到两脚之间小腿中段；伸髋发力站起，哑铃贴着身体前侧往上拉（肘高、往外），翻腕到肘在下、掌心朝前，接着上推到头顶锁肘（肘 ≥172°），停 0.5 s；放回肩前再放回大腿前；左手自然下垂，发力时向侧打开保持平衡；一次 4.0 s（站 0.3、下放 0.8、底 0.2、发力上拉翻腕推起 0.8、顶 0.5、放肩前 0.45、放回 0.65、站 0.3），2 次 8 s，首尾帧相同；哑铃沿用 h-db-squat-press 单手握铃做法",
+    "selectedSpec": "drill-anim/specs/h-db-single-arm-snatch.js",
+    "relatedPublishedAction": "h-kb-swing"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

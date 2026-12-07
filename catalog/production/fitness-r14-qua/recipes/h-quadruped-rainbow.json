@@ -1,0 +1,79 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-quadruped-rainbow",
+  "nameZh": "四足直腿画彩虹",
+  "nameEn": "Quadruped Straight-Leg Rainbow",
+  "spec": "drill-anim/specs/h-quadruped-rainbow.js",
+  "specSha256Lf": "523a39203501a85e3879149c5f76f2d89d5608b8a76520c210a4d7d8c87173b4",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.7,
+      0.55,
+      0.75
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightAnkle"
+    ],
+    "at": 1.05
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14 第十二批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 14:05 派单）：扭转侧角式（扶砖）、四足直腿画彩虹；沙箱预览（拼图 + 低清 mp4），成片交渲染机：四足直腿画彩虹（瑜伽垫，单侧；r14 第十二批）",
+    "plans": "四足跪撑（手在肩下、膝在髋下，双手与撑地膝全程不动、手臂伸直）；一条腿（右）向后伸直、脚尖点在身后正中（不越过撑地腿）；伸直的腿以髋为中心横向画弧，弧顶到髋的高度（不高于髋），落到同一侧外侧脚尖点地，再沿原弧画回正中；骨盆不翻、腰不塌；一次 4.0 s（正中 0.3、画出 1.5、外侧点地 0.4、画回 1.5、正中 0.3），2 次 8 s，首尾帧相同；演示右腿，另一侧镜像；身体取 t-quadruped-straight-leg-raise（求解器只管双臂、撑地膝与右髋高度），工作腿为世界坐标自由脚：静止向量（直腿、髋线下 12.15° 脚尖点垫）先绕 Z 抬起再绕竖直轴转，腿长不变",
+    "selectedSpec": "drill-anim/specs/h-quadruped-rainbow.js",
+    "relatedPublishedAction": "t-quadruped-straight-leg-raise"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

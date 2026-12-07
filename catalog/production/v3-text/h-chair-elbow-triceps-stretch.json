@@ -34,8 +34,8 @@
    "id": "cue3",
    "primary": false,
    "text": {
-    "zh": "手肘搭在椅背上别挪，让胸口自己往下沉。",
-    "en": "Keep your elbows on the chair back and let your chest sink."
+    "zh": "头放在两臂中间，脖子放松，别抬头看前面。",
+    "en": "Let your head sit between your arms, neck relaxed, not looking up."
    }
   },
   {
@@ -51,10 +51,6 @@
   {
    "zh": "用手压头或脖子",
    "en": "Pushing on your head or neck."
-  },
-  {
-   "zh": "憋气",
-   "en": "Holding your breath."
   },
   {
    "zh": "手肘从椅背上滑下去",
@@ -161,6 +157,14 @@
    ],
    "flags": [],
    "by": "开哥 2026-11-14 23:45（SF 测试反馈）"
+  },
+  "audit-r1": {
+   "changes": [
+    "cue3 与主提示重复（手肘搭椅背、胸口往下沉），改成头和脖子的要领；引导句 at20 出处改指 cue1（句子不变）",
+    "r2 口径：常见错误 3→2：删去「憋气」（与其他条重复或较弱），引导句出处序号顺移（句子不变）"
+   ],
+   "flags": [],
+   "by": "Hark 2026-12-05 全库审核 A；Hark 2026-12-05 全库审核 r2（全库口径）"
   }
  },
  "voiceGuide": {
@@ -202,7 +206,7 @@
     "zh": "手肘搭稳不挪，胸口自己往下沉",
     "en": "Elbows stay put, let your chest sink",
     "from": [
-     "cue3"
+     "cue1"
     ]
    },
    {

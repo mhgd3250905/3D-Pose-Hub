@@ -1,164 +1,198 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "n-seated-straddle-active-fold",
-  "reviewStatus": "ai-reviewed-r3-needs-user-review",
-  "sources": [
-    "EP.02 5B 制作说明（飞书原话题，2026-12-01）",
-    "drill-anim/specs/n-seated-straddle-active-fold.js",
-    "drill-anim/specs/n-seated-straddle-active-fold-r2.js"
-  ],
-  "name": {
-    "zh": "分腿坐主动前屈",
-    "en": "Active Seated Straddle Forward Fold"
+ "format": "pose-hub-action-text@1",
+ "id": "n-seated-straddle-active-fold",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "EP.02 5B 制作说明（飞书原话题，2026-12-01）",
+  "drill-anim/specs/n-seated-straddle-active-fold.js",
+  "drill-anim/specs/n-seated-straddle-active-fold-r2.js"
+ ],
+ "name": {
+  "zh": "分腿坐主动前屈",
+  "en": "Active Seated Straddle Forward Fold"
+ },
+ "purpose": {
+  "zh": "两腿分开坐，不用手撑，练从胯带着上身往前倾",
+  "en": "Seated straddle, no hands: practise tipping forward from your hips."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "两手悬空，从胯带着胸口往前倾",
+    "en": "Hands off the floor, tip your chest forward from your hips"
+   }
   },
-  "purpose": {
-    "zh": "两腿分开坐稳，练习不用手借力也能从胯带动上身往前倾。",
-    "en": "Practice tipping your torso forward from the hips in a seated straddle without using your hands for support."
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "分腿坐稳，两膝伸直，膝盖和脚尖朝上。",
+    "en": "Sit firmly with your legs apart and straight, with knees and toes pointing up."
+   }
   },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "双手悬空，从胯带着胸口往前",
-        "en": "Keep your hands in the air and reach your chest forward from your hips"
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "分腿坐稳，两膝伸直，膝盖和脚尖朝上。",
-        "en": "Sit firmly with your legs apart and straight, with knees and toes pointing up."
-      }
-    },
-    {
-      "id": "cue3",
-      "primary": false,
-      "text": {
-        "zh": "双手放在胸前或向前伸，整个动作都离开地面和脚。",
-        "en": "Keep your hands in front of your chest or reaching forward, away from the floor and your feet throughout."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "倾到自己能停住的位置，停两秒，再慢慢坐直。",
-        "en": "Fold to a position you can hold for two seconds, then sit upright again."
-      }
-    }
-  ],
-  "commonErrors": [
-    {
-      "zh": "手搭地或抓脚把自己往前拉。",
-      "en": "Touching the floor or pulling on your feet."
-    },
-    {
-      "zh": "只低头弓背，胯没有往前带。",
-      "en": "Just dropping your head and rounding your back instead of moving from your hips."
-    },
-    {
-      "zh": "前倾时屈膝，或让脚尖往前倒。",
-      "en": "Bending your knees or letting your toes tip forward as you fold."
-    }
-  ],
-  "cautions": [
-    {
-      "zh": "前倾时坐不住，就少往前一点。出现尖锐疼痛就停。",
-      "en": "Use a smaller fold if you cannot stay seated steadily. Stop if you feel sharp pain."
-    }
-  ],
-  "tags": {
-    "category": "mobility",
-    "position": "seated",
-    "difficulty": 2,
-    "activeMuscles": [
-      "hip-flexors"
-    ],
-    "synergistMuscles": [
-      "abs",
-      "quadriceps"
-    ],
-    "equipment": []
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "两手放胸前或往前伸，别碰地也别抓脚。",
+    "en": "Hands at your chest or reaching forward, never touching the floor or your feet."
+   }
   },
-  "unilateral": false,
-  "defaultDose": {
-    "mode": "reps",
-    "sets": 2,
-    "reps": 7,
-    "restSeconds": 60
-  },
-  "phases": {
-    "start": {
-      "zh": "从胯前倾",
-      "en": "Tip forward from hips"
-    },
-    "peak": {
-      "zh": "前倾停住",
-      "en": "Pause in the fold"
-    },
-    "end": {
-      "zh": "坐回直身",
-      "en": "Return upright"
-    }
-  },
-  "training": {
-    "kind": "rep_hold",
-    "leadSeconds": 1,
-    "phases": [
-      {
-        "id": "go",
-        "seconds": 2
-      },
-      {
-        "id": "hold",
-        "seconds": 2
-      },
-      {
-        "id": "back",
-        "seconds": 2
-      }
-    ],
-    "source": "real-tempo r3"
-  },
-  "voiceGuide": {
-    "format": "pose-hub-voice-guide@1",
-    "status": "script-only",
-    "mode": "reps",
-    "speechRate": {
-      "zhCharsPerSecond": 4,
-      "enWordsPerSecond": 2.5
-    },
-    "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 6,
-    "phaseCues": "none",
-    "count": {
-      "key": "n.{rep}",
-      "at": "rep-end"
-    },
-    "reminders": [
-      {
-        "afterRep": 6,
-        "key": "p.last_rep"
-      }
-    ],
-    "afterSet": {
-      "moreSets": [
-        "p.rest",
-        "sec.60"
-      ],
-      "allDone": [
-        "p.nice"
-      ]
-    }
-  },
-  "review": {
-    "r3": {
-      "changes": [
-        "姿势要点与画面待用户统一审样，训练以实际剂量和节奏执行。"
-      ],
-      "flags": []
-    }
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "倾到能停住的地方停两秒，再坐直。",
+    "en": "Fold only as far as you can hold for two seconds, then sit up."
+   }
   }
+ ],
+ "commonErrors": [
+  {
+   "zh": "手搭地或抓脚把自己往前拉",
+   "en": "Touching the floor or pulling on your feet."
+  },
+  {
+   "zh": "只低头弓背，胯没往前带",
+   "en": "Just dropping your head and rounding your back instead of moving from your hips."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "坐不稳、人往后倒，就少往前倾一点",
+   "en": "If you can't stay seated steadily, don't fold as far."
+  },
+  {
+   "zh": "大腿后面或内侧扯着疼就停，别硬往下够",
+   "en": "Stop if the backs or insides of your thighs pull sharply. Don't force the reach."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "position": "seated",
+  "difficulty": 2,
+  "activeMuscles": [
+   "hip-flexors"
+  ],
+  "synergistMuscles": [
+   "abs",
+   "quadriceps"
+  ],
+  "equipment": []
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 7,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "从胯前倾",
+   "en": "Tip forward from hips"
+  },
+  "peak": {
+   "zh": "前倾停住",
+   "en": "Pause in the fold"
+  },
+  "end": {
+   "zh": "坐回直身",
+   "en": "Return upright"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2
+   },
+   {
+    "id": "hold",
+    "seconds": 2
+   },
+   {
+    "id": "back",
+    "seconds": 2
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "从胯往前倾，别光低头弓背",
+    "en": "Tip from your hips, don't just drop your head",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "手悬在空中，别碰地也别抓脚",
+    "en": "Hands stay up, off the floor and feet",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "姿势要点与画面待用户统一审样，训练以实际剂量和节奏执行。"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "文案去书面腔（purpose、cue1/3/4、常见错误去句号）；注意事项「尖锐疼痛」改具体，拆成两条；voiceGuide 原只有「最后一次」，补 2 句要领；主提示改写。一下 6 s（前倾 2 + 停 2 + 坐直 2）沿用，属口径 3 的 4.5–6 s",
+    "r2 全库口径：r3 稿统一错误/注意各 2 条（原 3 错 2 注意）；错误删/并到 2 条"
+   ],
+   "flags": [],
+   "by": "qua C 组 2026-12-05；qua H 组 2026-12-05 r2 全库口径"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "defaultDose {'mode': 'reps', 'sets': 2, 'reps': 7, 'restSeconds': 60} → {'mode': 'reps', 'sets': 2, 'reps': 7, 'restSeconds': 30}"
+   ]
+  }
+ }
 }

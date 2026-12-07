@@ -1,0 +1,213 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-pyramid-pose",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-pyramid-pose.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "加强侧伸展式（金字塔式）",
+  "en": "Pyramid Pose"
+ },
+ "purpose": {
+  "zh": "前后分腿站、双腿伸直，从胯部向前腿折叠，拉开前腿大腿后侧和小腿",
+  "en": "Stand in a long split stance with both legs straight and fold from your hips over the front leg to stretch the back of your front thigh and calf."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "双腿伸直，从胯部折叠，上身压向前腿",
+    "en": "Legs straight, fold from your hips over the front leg"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "两脚前后分开约一条腿长，两只脚都踩实，后脚尖向外转约 30 度；双手叉腰，胯摆正朝前。",
+    "en": "Step your feet about a leg length apart front to back, both feet flat, back toes turned out about 30 degrees; hands on your hips, hips square to the front."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "背部保持平直，头和后背连成一线，上身折到大约与地面平行；一侧做完再换另一侧。",
+    "en": "Keep your back flat with your head in line, folding until your chest is about level with the floor. Finish one side before switching."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "为了压得更低，把前腿膝盖弯了",
+   "en": "Bending the front knee to fold lower."
+  },
+  {
+   "zh": "弓背低头，或者胯歪向一边",
+   "en": "Rounding your back and dropping your head, or letting your hips twist."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "腿后侧太紧时，双手扶椅子或瑜伽砖，前膝也可以微微弯一点",
+   "en": "If the back of your leg is too tight, rest your hands on a chair or yoga blocks, and soften the front knee a little."
+  },
+  {
+   "zh": "站不稳时，把两脚左右再分开一点，像站在两条铁轨上",
+   "en": "If you wobble, widen your feet side to side a little, like standing on two rails."
+  }
+ ],
+ "tags": {
+  "category": "stretch",
+  "activeMuscles": [
+   "hamstrings",
+   "calves"
+  ],
+  "synergistMuscles": [
+   "glutes",
+   "lower-back"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "defaultDose": {
+  "mode": "time",
+  "sets": 2,
+  "seconds": 30,
+  "restSeconds": 15
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   2
+  ],
+  "restSeconds": [
+   15,
+   15
+  ],
+  "seconds": [
+   15,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "分腿站稳",
+   "en": "Split stance"
+  },
+  "peak": {
+   "zh": "从髋折叠",
+   "en": "Fold from the hips"
+  },
+  "end": {
+   "zh": "背平保持",
+   "en": "Flat back, hold"
+  }
+ },
+ "training": {
+  "kind": "hold",
+  "leadSeconds": 1,
+  "perSide": "each-side-separately",
+  "source": "timer"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第六批新写（Hark 2026-12-06）：前后分腿约 88 cm（一腿长），左脚在前朝正前、右脚在后外转 30°，双脚全掌着地；双膝 178°；胯朝前，从髋折叠 88°（上身约与地面平行），头与背一线；双手叉腰；8 s 单一静止姿势循环",
+    "静态拉伸按 STYLE §5 每侧 2 组 × 30 秒，休 15 秒；站着原地换脚，不写 sideSwitchSeconds；演示左腿在前（startingSide left），文字不写死左右；难度 2",
+    "coverFrame 60（2.0 s，静止保持）"
+   ],
+   "flags": [
+    "与 h-triangle-stretch 三角式区分：三角式前脚尖转向正侧面、上身向侧面倒、一臂指天；本条两脚前后同向（髋朝前）、上身向正前方折叠压向前腿",
+    "与 h-close-stance-forward-fold-native 并脚站立体前屈区分：那条两脚并拢、双腿同时前屈；本条前后分腿，只拉前腿一侧，一侧做完再换",
+    "与站姿腿后侧拉伸类（o-stand-ham 扶椅单腿、hamstrings-A/B/C、h-supine-active-hamstring-stretch）区分：本条无器械、双脚着地前后分腿站、双腿伸直从髋折叠保持",
+    "库内未发布同名动作；qua fitness-b9 的 h-standing-pyramid-fold（扶砖版）两轮未过、未入库，本条沿用其腿部闭式解，手改为叉腰，扶砖/扶椅写进退阶（cautions）"
+   ],
+   "by": "Hark 2026-12-06"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "hold",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "set": [
+   {
+    "at": 0,
+    "key": "p.go"
+   },
+   {
+    "at": 4,
+    "role": "posture",
+    "zh": "两条腿都伸直，后脚踩实",
+    "en": "Both legs straight, back foot flat",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "at": 13,
+    "role": "halfway",
+    "zh": "背保持平直，胯摆正",
+    "en": "Flat back, hips square",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "at": 21,
+    "role": "safety",
+    "zh": "腿后面太紧，前膝就微微弯一点",
+    "en": "Too tight? Soften your front knee a little",
+    "from": [
+     "cautions[0]"
+    ]
+   },
+   {
+    "at": 27,
+    "key": "n.3"
+   },
+   {
+    "at": 28,
+    "key": "n.2"
+   },
+   {
+    "at": 29,
+    "key": "n.1"
+   }
+  ],
+  "afterSet": {
+   "moreSetsSameSide": [
+    "p.rest",
+    "sec.15"
+   ],
+   "sideDone": [
+    "p.release",
+    "p.switch_right"
+   ],
+   "allDone": [
+    "p.release",
+    "p.nice"
+   ]
+  },
+  "sides": {
+   "order": [
+    "left",
+    "right"
+   ],
+   "perSide": "each-side-separately"
+  }
+ }
+}

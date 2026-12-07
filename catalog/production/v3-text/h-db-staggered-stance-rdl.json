@@ -1,0 +1,201 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-staggered-stance-rdl",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-staggered-stance-rdl.js",
+  "catalog/production/fitness-b11-anti/README.md"
+ ],
+ "name": {
+  "zh": "错步哑铃罗马尼亚硬拉",
+  "en": "Staggered-Stance Dumbbell RDL"
+ },
+ "purpose": {
+  "zh": "一脚在前一脚在后点地，重点练前腿那侧的屁股和大腿后面，比单腿版好站稳",
+  "en": "One foot forward, the back foot just touching down, so the front leg's butt and hamstring do most of the work with easier balance than the single-leg version."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "重心压在前脚，屁股往后顶，哑铃贴着前腿滑下",
+    "en": "Weight on the front foot, drive your hips back, dumbbells skim down the front leg"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "后脚跟抬起，只用脚掌轻点地，前膝微弯。",
+    "en": "Back heel up, just the ball of the foot touching; front knee softly bent."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "背挺平，哑铃放到小腿中间就站起来。",
+    "en": "Back flat; stand up once the dumbbells reach mid-shin."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "为了放更低弯腰驼背",
+   "en": "Rounding your back to go lower."
+  },
+  {
+   "zh": "重心坐到后腿上，或者前膝往前顶成了蹲",
+   "en": "Sitting back onto the back leg, or pushing the front knee forward into a squat."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "大腿后面拉得发疼就放到膝盖下面就站起",
+   "en": "If the back of your thigh pulls painfully, stop just below the knee."
+  },
+  {
+   "zh": "先用轻哑铃，站不稳就让后脚多踩点地",
+   "en": "Start with light dumbbells; if you wobble, put more of your back foot down."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "hamstrings",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "lower-back"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "屁股往后顶",
+   "en": "Hips back"
+  },
+  "peak": {
+   "zh": "到小腿中间",
+   "en": "Mid-shin"
+  },
+  "end": {
+   "zh": "站直",
+   "en": "Stand tall"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "hold",
+    "seconds": 0.4
+   },
+   {
+    "id": "back",
+    "seconds": 1.6
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1：按 STYLE r3/§9 重写 b11-anti 草稿（原稿书面腔、节奏 2.7+3.8 照动画）",
+    "单侧：左脚在前 → unilateral，startingSide left（指前脚），一侧做完再换；站姿换脚不写 sideSwitchSeconds",
+    "真实节奏 2.0+0.4+1.6=4.0 s，rep_updown；每侧 3×10，休息 60 s",
+    "qua 审稿 1049：撞句去重：primary cue 改「重心压在前脚，屁股往后顶，哑铃贴着前腿滑下」，phases.start 同步「屁股往后顶」"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径：常见错 3→2（前膝前顶并入重心后坐）；注意事项 1→2（补轻重量/站不稳）（未改念的句子）"
+   ],
+   "flags": [],
+   "by": "Hark audit-r1-f r2 2026-12-05"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "重心放在前脚上",
+    "en": "Weight on the front foot",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "背挺平，别驼背",
+    "en": "Flat back, no rounding",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_right"
+   ]
+  },
+  "sides": {
+   "order": [
+    "left",
+    "right"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边"
+  }
+ }
+}

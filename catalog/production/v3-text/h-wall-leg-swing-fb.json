@@ -1,0 +1,181 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-wall-leg-swing-fb",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-wall-leg-swing-fb.js",
+  "catalog/production/fitness-b1/README.md"
+ ],
+ "name": {
+  "zh": "扶墙前后摆腿",
+  "en": "Wall-Supported Front-to-Back Leg Swing"
+ },
+ "purpose": {
+  "zh": "扶墙让腿前后摆，把胯前后都活动开，适合热身",
+  "en": "Swinging your leg front to back loosens up your hips; a good warm-up."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "像钟摆一样让腿前后自然摆",
+    "en": "Let your leg swing forward and back like a pendulum"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "侧身站，一只手扶墙，支撑腿站直。",
+    "en": "Stand side-on, one hand on the wall, standing leg straight."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "腿往后摆时上身别跟着往前栽。",
+    "en": "As the leg swings back, don't let your upper body tip forward."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "用腰甩腿，上身前后晃",
+   "en": "Throwing the leg from your lower back so your upper body rocks."
+  },
+  {
+   "zh": "支撑腿膝盖弯了",
+   "en": "Bending the standing knee."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "胯前面扯得疼就摆小一点",
+   "en": "If the front of your hip pulls hard, make the swing smaller."
+  },
+  {
+   "zh": "站不稳就离墙近一点，手扶牢了再摆",
+   "en": "If you wobble, stand closer to the wall and hold on firmly before you swing."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "hip-flexors",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "hamstrings",
+   "abs"
+  ],
+  "equipment": [
+   "wall"
+  ],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 10,
+  "restSeconds": 15
+ },
+ "phases": {
+  "start": {
+   "zh": "往前摆",
+   "en": "Swing forward"
+  },
+  "peak": {
+   "zh": "往后摆",
+   "en": "Swing back"
+  },
+  "end": {
+   "zh": "回到中间",
+   "en": "Center"
+  }
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：b1 spec 右腿前后摆（App 镜像左腿）；一前一后算 1 次，rep_cycle 1.2+1.2=2.4 s；每侧 2×10，休息 15 s",
+    "一下 2.4 s 放不下自写讲解，只报数",
+    "qua 审稿 1049：英文名改 Wall-Supported Front-to-Back Leg Swing",
+    "ai-tags 已建（catalog/ai-tags/actions/h-wall-leg-swing-fb.json），difficulty 1 与 tags.difficulty 同步"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：tags.synergistMuscles core→abs",
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：cautions 1→2 条；新写 「站不稳就离墙近一点，手扶牢了再摆」"
+   ],
+   "flags": [],
+   "r2By": "qua audit-r1 第二轮 G 组 2026-12-05"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 2.4,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.15"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边"
+  }
+ }
+}

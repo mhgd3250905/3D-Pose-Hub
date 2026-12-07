@@ -1,0 +1,186 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-supine-toe-reach-crunch",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-supine-toe-reach-crunch.js"
+ ],
+ "name": {
+  "zh": "仰卧直腿触脚尖卷腹",
+  "en": "Supine Toe Reach Crunch"
+ },
+ "purpose": {
+  "zh": "双腿竖直举着做卷腹，专门练肚子上半段",
+  "en": "A crunch with your legs straight up that zeroes in on your upper abs."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "肚子发力把肩胛骨卷离垫子，手去够脚尖",
+    "en": "Curl your shoulder blades off the mat and reach for your toes"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双腿并拢竖直朝天，膝盖伸直，整组都别让腿往下倒。",
+    "en": "Legs together and pointing at the ceiling, knees straight; don't let them drift down."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "下巴和胸口留一拳距离，靠肚子卷起来，别拿脖子往前探。",
+    "en": "Keep a fist of space under your chin; curl with your abs, don't crane your neck."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "只是手臂往上甩，肩胛骨根本没离开垫子",
+   "en": "Just flinging the arms up while the shoulder blades never leave the mat."
+  },
+  {
+   "zh": "腿越做越往脸这边倒，变成腿在帮忙",
+   "en": "Legs tipping toward your face so they start doing the work."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "脖子发酸时一只手托住后脑，另一只手去够",
+   "en": "If your neck gets sore, cradle your head with one hand and reach with the other."
+  },
+  {
+   "zh": "大腿后面太紧伸不直时，膝盖微弯也可以",
+   "en": "If tight hamstrings stop your knees straightening, a slight bend is fine."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "abs"
+  ],
+  "synergistMuscles": [
+   "hip-flexors"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 12,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "卷起够脚",
+   "en": "Curl and reach"
+  },
+  "peak": {
+   "zh": "肚子挤紧",
+   "en": "Squeeze"
+  },
+  "end": {
+   "zh": "肩背躺平",
+   "en": "Lie flat"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.8
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 D（qua，2026-12-05）：Anti 草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "节奏按真实带练：rep_hold 一下 3.5 s（卷起 1.2 / 顶点挤 0.8 / 躺下 1.5），Anti 6 s 重算",
+    "剂量 3 组 × 12 次，休息 30 → 45 s（力量组口径 45–60 s）；spec 取 origin/antigravity/fitness-b9-anti 最新 44d0b9c5 复修版",
+    "ai-tags 已建（catalog/ai-tags/actions/h-supine-toe-reach-crunch.json），difficulty 2 两边同值；未登记 candidates/index/production family"
+   ],
+   "flags": [
+    "查重（开哥 10:43 同一动作只留一条）：与 h-crunch 卷腹相近：本条双腿竖直举起、手够脚尖，判为不同动作"
+   ]
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "ai-tags alternatives 去掉 h-crunch"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "肩胛骨要卷离垫子",
+    "en": "Shoulder blades leave the mat",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "role": "halfway",
+    "zh": "双腿一直竖直朝天",
+    "en": "Legs stay pointing at the ceiling",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 11,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

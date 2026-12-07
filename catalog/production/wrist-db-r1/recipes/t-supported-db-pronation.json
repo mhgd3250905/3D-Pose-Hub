@@ -1,0 +1,72 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-supported-db-pronation",
+  "nameZh": "单头哑铃内旋",
+  "spec": "drill-anim/specs/t-supported-db-pronation.js",
+  "specSha256Lf": "7beeea51a23d8ababc1d314edafa34ba551b2d65c3c952e02d27aad57227ce88",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "dumbbell-grasp",
+    "right": "dumbbell-grasp"
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "fixedDumbbellsHidden": [
+    "right"
+  ],
+  "adaptation": {
+    "status": "wrist-db-r1-draft",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview); single-head dumbbell = two foamRoller cylinders on the frozen dumbbell fist shaft axis; only the right hub fixed dumbbell hidden (r4), the left fist with its fixed dumbbell rests out of view."
+  },
+  "source": {
+    "brief": "开哥 2026-12-03 手腕单头哑铃演示动作 r1（参考开哥本人训练视频）"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "camera": {
+    "pad": 0.1,
+    "k": 1.0313,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.1776,
+      0.4063,
+      0.8963
+    ],
+    "fit": [
+      "pelvis",
+      "rightElbow",
+      "rightPalm"
+    ],
+    "at": 2.25,
+    "fov": 30
+  }
+}

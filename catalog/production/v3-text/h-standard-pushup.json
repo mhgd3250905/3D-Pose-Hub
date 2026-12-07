@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-standard-pushup",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-standard-pushup.js",
     "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/"
@@ -11,31 +11,43 @@
     "en": "Standard Push-Up"
   },
   "purpose": {
-    "zh": "用胸和手臂将整个身体从地面推起。",
-    "en": "Press the body up from the floor using the chest and arms."
+    "zh": "练胸口、手臂和肩膀，最基本的推地力量",
+    "en": "Builds your chest, arms and shoulders: the basic pushing strength."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "双掌约与肩同宽，胸口和髋一起升降。",
-        "en": "Keep your hands about shoulder-width apart. Move your chest and hips together."
+        "zh": "身子像一块木板，胸口和胯一起下去",
+        "en": "Body like a plank, chest and hips lower together"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "弯肘让胸口靠近地面，再把地推开，肩和髋一起升起。",
-        "en": "Lower your chest and press the floor away so the shoulders and hips rise together."
+        "zh": "两手比肩稍宽，手指朝前，手肘往身后斜着弯。",
+        "en": "Hands a bit wider than your shoulders, fingers forward, elbows bending back at an angle."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "胸口快贴地时，用手把地推开。",
+        "en": "When your chest nearly touches the floor, push the floor away."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "胸口先起，髋还落在后面。",
-      "en": "Lifting the chest before the hips."
+      "zh": "胸口先起来，屁股还落在后面",
+      "en": "Chest rising first while your hips lag behind."
+    },
+    {
+      "zh": "手肘往两边张开成一字",
+      "en": "Elbows flaring straight out to the sides."
     }
   ],
   "tags": {
@@ -58,16 +70,16 @@
   "alternative": "h-incline-pushup",
   "phases": {
     "start": {
-      "zh": "控制下放",
-      "en": "Lower with control"
+      "zh": "胸口下去",
+      "en": "Lower"
     },
     "peak": {
-      "zh": "到达低位",
-      "en": "Reach the bottom"
+      "zh": "贴近地面",
+      "en": "Chest low"
     },
     "end": {
-      "zh": "推回起点",
-      "en": "Press back up"
+      "zh": "把地推开",
+      "en": "Press up"
     }
   },
   "defaultDose": {
@@ -82,20 +94,87 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 1.55
+        "seconds": 1.6
       },
       {
         "id": "hold",
-        "seconds": 0.2
+        "seconds": 0.4
       },
       {
         "id": "back",
         "seconds": 1.2
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "cautions": [
+    {
+      "zh": "做不满就膝盖跪地，或者手撑在桌边、床边做",
+      "en": "If you can't finish, do them on your knees or with your hands on a table or bed edge."
+    },
+    {
+      "zh": "手腕撑着疼，就把手指往外转一点再撑",
+      "en": "If your wrists hurt, turn your fingers out a little."
+    }
+  ],
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 3.2,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "胸口和胯一起往下",
+        "en": "Chest and hips together",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
       },
       {
-        "id": "rest",
-        "seconds": 1.05
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "手肘往身后斜着弯",
+        "en": "Elbows angle back",
+        "from": [
+          "cue2",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
       }
-    ]
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "audit-r1（qua A 组 2026-12-05）：draft 旧稿按 STYLE r3（§8 讲解不是指挥、§9 教练口吻）整条重写：主提示 ≤24 字无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide；单侧不写死左右",
+        "节奏按真实带练：rep_updown [('go', 1.55), ('hold', 0.2), ('back', 1.2), ('rest', 1.05)] → rep_updown [('go', 1.6), ('hold', 0.4), ('back', 1.2)]"
+      ],
+      "flags": []
+    }
   }
 }

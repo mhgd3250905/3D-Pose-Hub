@@ -1,0 +1,221 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-pigeon-back-leg-lift",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-pigeon-back-leg-lift.js"
+ ],
+ "name": {
+  "zh": "鸽子式后腿主动抬起",
+  "en": "Pigeon Back-Leg Lift"
+ },
+ "purpose": {
+  "zh": "在鸽子式里扶砖坐稳，夹紧后腿那一侧的屁股，把后膝和大腿抬离垫子，练后腿一侧屁股在胯前侧拉长时的发力",
+  "en": "Settled in pigeon with your hands on blocks, squeeze the glute on the back-leg side to lift the back knee and thigh off the mat, training that glute while the front of the hip is lengthened."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "夹紧屁股，把后膝抬离垫子几厘米",
+    "en": "Squeeze your glute and lift the back knee an inch or two"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "前腿小腿横在身前，后腿往后伸直，膝盖和脚背贴垫；两块瑜伽砖放在前腿两旁，双手平掌撑在砖上，上身坐高。",
+    "en": "Front shin across in front of you, back leg straight behind with the knee and top of the foot on the mat. Set two yoga blocks either side of the front leg, palms flat on them, and sit tall."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "后脚背贴着垫子不动，夹紧后腿那一侧的屁股，把后膝和大腿抬离垫子 3 到 5 厘米，停 2 秒，再轻轻放下。同一侧做完再换另一侧。",
+    "en": "Keep the top of the back foot on the mat. Squeeze the glute on the back-leg side to lift the back knee and thigh 3 to 5 centimetres off the mat, hold for 2 seconds, then lower softly. Finish one side before switching to the other."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "靠塌腰往上顶，后腿抬得太高",
+   "en": "Arching your lower back to lift the leg too high."
+  },
+  {
+   "zh": "后脚背跟着离开垫子，或者后膝弯起来",
+   "en": "Letting the top of the back foot leave the mat or bending the back knee."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "腰或后膝不舒服就少抬一点，大腿刚离开垫子就够",
+   "en": "If your lower back or back knee feels uncomfortable, lift less. Just clearing the mat is enough."
+  },
+  {
+   "zh": "前腿膝盖不舒服，就在前侧屁股底下垫个软垫，或者把砖放高一点",
+   "en": "If your front knee feels uncomfortable, put a cushion under the front-side hip or set the blocks higher."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "hamstrings",
+   "abs"
+  ],
+  "equipment": [
+   "block",
+   "mat"
+  ],
+  "position": "other",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 8,
+  "restSeconds": 30
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   2
+  ],
+  "restSeconds": [
+   30,
+   30
+  ],
+  "reps": [
+   4,
+   12
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "鸽子式扶砖",
+   "en": "Pigeon on blocks"
+  },
+  "peak": {
+   "zh": "后膝抬离垫子",
+   "en": "Back knee up"
+  },
+  "end": {
+   "zh": "轻轻放下",
+   "en": "Lower softly"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 2.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   },
+   {
+    "id": "rest",
+    "seconds": 0.5
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第十六批（qua 第一路，2026-12-06）新动作，mhgd 18:05 派单（开工前中英多关键词查重三个分支无冲突）：鸽子式，前腿小腿横在身前，后腿伸直，双手平掌撑在前腿两旁的砖上；后脚背贴垫不动，夹紧臀部把后膝和大腿抬离垫 3–5 cm，停 2 s，轻放",
+    "单侧先做完一侧再换（each-side-separately），每侧 2 组 × 8 次，休 30 秒；doseRange 次数 [4, 12]；难度 2（只写 tags.difficulty）；器械 block、mat（vocabulary 正式 id）",
+    "节奏：一下 4.5 s = 抬起 1.0 + 停 2.0 + 放下 1.0 + 0.5；停 2 s 是派单要求，超过 3–4 s 常规，按含停顿的复合节奏写（4.5 s，≤8 s，同 h-three-legged-dog 先例）；演示 2 次 × 4.5 s",
+    "演示右腿在前、左腿在后（startingSide right），文字不写死左右，口播与 flags 用「同一侧 / 另一侧」"
+   ],
+   "flags": [
+    "与 s-pigeon（鸽子式：臀下垫支撑、静止保持计时的拉伸）区分：本条后腿伸直贴垫，后膝和大腿主动抬起再放下，按次数计",
+    "与 h-double-pigeon（坐姿双鸽式：两条小腿上下叠放、上身前倾）区分：本条一条腿在前横放、另一条腿向后伸直",
+    "与 h-9090-liftoff（90/90 后腿小腿抬起：膝盖贴地、抬小腿和脚）、t-9090-back-knee-lift（90/90 后腿膝盖抬起：后脚踩地、膝盖绕胯–踝连线抬起）区分：本条后腿在身后伸直，脚背贴垫不动，伸直的后腿绕脚背抬起（4 个 id 本分支、hark/fitness-r14、antigravity/fitness-r14-anti 均在库内）",
+    "接触切换：前腿小腿 / 膝 / 大腿外侧、后脚背全程贴垫，双手全程扶砖；后膝下放时贴垫、抬起时离垫",
+    "交审核：后膝离垫约 37 mm（膝关节升 36 mm、近膝大腿离垫 36.8 mm，在 3–5 cm 内）；抬起靠骨盆向后腿一侧侧倾 16° 并上升 4.7 cm，前腿一侧胯基本不动，胸段反向转回保持上身正、略前倾约 9°；双手扶砖肘 150° → 172°（抬起时手撑直）；砖 15 cm 一面朝上放在前腿两旁偏前（砖心在前膝外侧前方），两臂略外展；前大腿根与腹部的屈胯蒙皮挤压 46.6 mm（30% 以外 3.1 mm），与 41.4 mm 先例同档，只记录"
+   ],
+   "by": "qua 2026-12-06"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "后脚背贴住垫子",
+    "en": "Back foot stays down",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "用屁股发力，别塌腰",
+    "en": "Lift from your glute",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边；坐在垫上换腿，不写 sideSwitchSeconds"
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-kneeling-feet-out-sit-back",
+  "nameZh": "跪姿分脚后坐",
+  "spec": "drill-anim/specs/h-kneeling-feet-out-sit-back.js",
+  "specSha256Lf": "a3db751f92afc2f79fdf075f73a539780ece2f99bc5c4489f9a80494f989ab10",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.6,
+      0.35,
+      0.85
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 2.8,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "drift": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (closed form, no solver; CPU check + low-res 4-phase x 4-view preview sheet); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "开哥 2026-12-07 Pose-Hub 健身动作 fitness-yao（B站「刀刻特Yao」，Hark）",
+    "plans": "垫上跪立，两膝与胯同宽，两小腿向外分开约 30°、脚背贴地、脚在胯两侧外面，两本厚书叠放在两脚之间；上身直立、双手抱胸，臀部慢慢向后向下坐到书上（膝约屈 140°，不坐到底），停一下，再夹臀顶回跪立（candidates-yao-w2 #3，来源 153，瑜伽砖换成厚书；原画面不清，按安全版设计）",
+    "selectedSpec": "drill-anim/specs/h-kneeling-feet-out-sit-back.js"
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedDumbbellsHidden": [
+    "left"
+  ],
+  "nameEn": "Kneeling Feet-Out Sit-Back"
+}

@@ -1,0 +1,202 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-chair-seated-db-concentration-curl",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-chair-seated-db-concentration-curl.js",
+  "catalog/production/fitness-b18/README.md"
+ ],
+ "name": {
+  "zh": "坐椅哑铃集中弯举",
+  "en": "Chair-Seated Dumbbell Concentration Curl"
+ },
+ "purpose": {
+  "zh": "坐着把大臂架在大腿上弯举，只练大臂前面，借不了力",
+  "en": "A seated curl with your upper arm braced on your thigh, so the front of your arm does all the work."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "大臂靠住大腿内侧，只让小臂往上弯",
+    "en": "Brace your upper arm on your inner thigh, only the forearm curls"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "坐椅子前半截，两脚分开踩实，上身往前倾，持铃的手臂垂在两腿之间。",
+    "en": "Sit on the front of the chair, feet wide and flat, lean forward and let the working arm hang between your legs."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "手心朝上握紧哑铃，弯到肩膀前面，再一路放到手臂快伸直。",
+    "en": "Palm up, grip the dumbbell, curl toward the front of your shoulder, then lower until the arm is almost straight."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "上身跟着往后仰，把哑铃甩上来",
+   "en": "Rocking your upper body back to swing the weight up."
+  },
+  {
+   "zh": "大臂离开大腿，手肘往前跑",
+   "en": "Upper arm leaving the thigh as the elbow drifts forward."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "手肘里面疼，就换轻一点的哑铃",
+   "en": "If the inside of your elbow hurts, use a lighter dumbbell."
+  },
+  {
+   "zh": "坐稳的椅子，别用带轮子的转椅",
+   "en": "Use a steady chair without wheels."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "biceps"
+  ],
+  "synergistMuscles": [
+   "forearms"
+  ],
+  "equipment": [
+   "dumbbell",
+   "chair"
+  ],
+  "position": "seated",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "弯上来",
+   "en": "Curl up"
+  },
+  "peak": {
+   "zh": "握紧",
+   "en": "Squeeze"
+  },
+  "end": {
+   "zh": "放直",
+   "en": "Lower"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.8
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：坐椅前半截前倾，右大臂背面靠右大腿内侧，握铃（握拳手型）只屈肘弯举，左手放左膝上（b18 spec）",
+    "单臂示范 → unilateral，startingSide right，一侧做完再换；站起换手不算重新摆姿势 → 不写 sideSwitchSeconds",
+    "顶点停约 0.5 s → rep_updown，1.2+0.5+1.8=3.5 s；每侧 3×10，休息 45 s"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径：常见错误 3→2：删去「只弯一半就放，手臂没放直」（与其他条重复或较弱）",
+    "r2 口径：注意事项 1→2：补「坐稳的椅子，别用带轮子的转椅」（不进语音）"
+   ],
+   "flags": [],
+   "by": "Hark 2026-12-05 全库审核 r2（全库口径）"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "大臂一直贴着大腿",
+    "en": "Upper arm stays on your thigh",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "上身别往后仰，别甩",
+    "en": "No rocking back, no swinging",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边"
+  }
+ }
+}

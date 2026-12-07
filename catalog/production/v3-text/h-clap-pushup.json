@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-clap-pushup",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-clap-pushup.js"
   ],
@@ -10,31 +10,43 @@
     "en": "Clap Push-Up"
   },
   "purpose": {
-    "zh": "用快速推地让双手同时离开地面，在空中合掌，再落回支撑位。",
-    "en": "Press explosively so both hands leave the ground, clap, then land in the support position."
+    "zh": "练胸和手臂的爆发力，推得又快又猛，双手能离地拍一下",
+    "en": "Builds explosive chest and arm power so you push hard enough to clap."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "推地腾空后合掌，双手分开落地。",
-        "en": "Press off the ground, clap in the air and separate the hands to land."
+        "zh": "猛推地，手离地拍一下再落回原位",
+        "en": "Push hard, clap, land with hands back in place"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "落掌后顺势弯肘缓冲，肩和髋一起下降。",
-        "en": "Bend the elbows on landing and let the shoulders and hips descend together."
+        "zh": "落地时手肘顺势弯一点，像接住自己，别直着胳膊砸地。",
+        "en": "Land on soft elbows like you're catching yourself, not on locked arms."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "从头到脚跟像一块板，屁股别撅起来也别塌。",
+        "en": "Head to heels like one plank; hips don't pike or sag."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "手臂伸直僵硬着地。",
-      "en": "Landing with rigid elbows."
+      "zh": "胳膊伸得笔直砸地",
+      "en": "Landing on locked arms."
+    },
+    {
+      "zh": "腰先塌，屁股跟不上胸口",
+      "en": "Hips sagging so they lag behind your chest."
     }
   ],
   "tags": {
@@ -63,31 +75,92 @@
   },
   "phases": {
     "start": {
-      "zh": "屈肘下放",
-      "en": "Lower"
+      "zh": "沉下去",
+      "en": "Sink down"
     },
     "peak": {
-      "zh": "腾空合掌",
-      "en": "Clap in the air"
+      "zh": "推地拍手",
+      "en": "Push and clap"
     },
     "end": {
-      "zh": "落掌缓冲",
+      "zh": "软着落地",
       "en": "Land softly"
     }
   },
   "training": {
-    "kind": "rep_cycle",
+    "kind": "rep_updown",
     "leadSeconds": 1,
     "phases": [
       {
         "id": "go",
-        "seconds": 2
+        "seconds": 1.5
       },
       {
         "id": "back",
-        "seconds": 2
+        "seconds": 1.0
+      },
+      {
+        "id": "rest",
+        "seconds": 0.5
       }
     ],
-    "source": "draft training cadence"
+    "source": "real-tempo r3"
+  },
+  "cautions": [
+    {
+      "zh": "普通俯卧撑能连做 10 个再练；拍不了就先只推离地不拍手",
+      "en": "Get 10 regular push-ups first. If you can't clap yet, just push off without clapping."
+    },
+    {
+      "zh": "在垫子上做，落地手腕疼就停",
+      "en": "Use a mat, and stop if your wrists hurt on landing."
+    }
+  ],
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "repSeconds": 3.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 1,
+        "role": "form",
+        "zh": "落地手肘弯一点",
+        "en": "Land on soft elbows",
+        "from": [
+          "cue2"
+        ]
+      },
+      {
+        "afterRep": 3,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.90"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "draft 按 r3 规范补齐：文字改教练口吻，补 cautions（先练够普通俯卧撑、手腕）",
+        "节奏 rep_cycle 2+2 s（动画时长）→ rep_updown 1.5/1.0/0.5=3.0 s 真实节奏",
+        "新增 voiceGuide（script-only，需新录）",
+        "ai-tags 难度 4→3"
+      ],
+      "flags": [],
+      "by": "Hark 2026-12-05 全库审核 A"
+    }
   }
 }

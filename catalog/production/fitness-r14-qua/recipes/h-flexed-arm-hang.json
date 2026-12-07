@@ -1,0 +1,126 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-flexed-arm-hang",
+  "nameZh": "单杠屈臂悬垂",
+  "nameEn": "Flexed-Arm Hang",
+  "spec": "drill-anim/specs/h-flexed-arm-hang.js",
+  "specSha256Lf": "fb626d264c22c13814071bbd2f9167253ffd1d2383e98311c5702b5515850fa4",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/h-doorway-bar-negative-pull-up-r2.js": "011ef09ff154ae89a4b3b565a0f3860afe7d98c2de6e79bcc3944fe5bf626335",
+    "drill-anim/specs/_r3-doorway-head-clearance-r2.mjs": "16bef359e163a4ae84aef7e2033507b62dc69e44af0579ab338538b7a20d8ec0",
+    "tools/action-completion-v3-r2/fixed-bar-grip-r1.mjs": "2781e8605b9d2fcc44bb253924bfa091e56cc0c9b45a81156e0644f2537b8f02"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "bar-grasp",
+    "right": "bar-grasp"
+  },
+  "camera": {
+    "pad": 0.4,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.55,
+      0.2,
+      1
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftElbow",
+      "rightElbow",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe"
+    ],
+    "at": 1.5
+  },
+  "cameraScale": 1.03,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14 第九批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 09:44 派单）：哑铃弯举接推举、单杠屈臂悬垂、三腿下犬式；沙箱预览（拼图 + 低清 mp4），成片交渲染机：单杠屈臂悬垂（单杠，正手握；r14 第九批）",
+    "plans": "正手握杠略宽于肩（手距约 47 cm），下巴高过杠，肘向两侧打开、屈臂静止悬垂，双腿自然下垂、膝微屈；保持后慢慢放到手臂伸直（肘 ≥172°）短暂直臂悬垂，再拉回下巴过杠继续保持；8 s 一轮（保持 3.0、慢放 2.6、直臂 0.4、拉起 1.3、保持 0.7），首尾都在保持位；杠、身体与腿、机位同 h-doorway-bar-full-chin-up（-r2 抬高门楣），握法、手距、身体前后位置取 h-doorway-bar-foot-assisted-full-pull-up 正手；肘极点固定朝两侧上方（fixed bar grip 只允许静态手设置），时间线改为保持—慢放—直臂—拉起",
+    "selectedSpec": "drill-anim/specs/h-flexed-arm-hang.js",
+    "relatedPublishedAction": "h-doorway-bar-full-chin-up"
+  },
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "fixedBarGrip": {
+    "profile": "fixed-bar-grip-r1",
+    "note": "Pronated grip on the doorway pull-up bar (as h-doorway-bar-foot-assisted-full-pull-up), stationary bent knees, no foot support.",
+    "bars": {
+      "left": {
+        "bar": [
+          0.235,
+          1.86,
+          0.02
+        ],
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "palm": [
+          0,
+          0.33513,
+          -0.94217
+        ]
+      },
+      "right": {
+        "bar": [
+          -0.235,
+          1.86,
+          0.02
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "palm": [
+          0,
+          0.33513,
+          -0.94217
+        ]
+      }
+    }
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-seated-towel-calf-stretch",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-seated-towel-calf-stretch.js"
   ],
@@ -10,49 +10,53 @@
     "en": "Seated Straight-Knee Calf Stretch with Towel"
   },
   "purpose": {
-    "zh": "坐着拉伸小腿后侧，练习把前脚掌向小腿靠近。",
-    "en": "Stretch the back of your calf while seated by drawing the forefoot toward the shin."
+    "zh": "坐着用毛巾把脚掌往回拉，拉开小腿后面",
+    "en": "Sit and draw your forefoot back with a towel to stretch the back of your calf."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "脚跟留在垫上，轻拉毛巾，让右脚掌朝小腿靠近。",
-        "en": "Rest your heel on the mat and draw your forefoot toward your shin with the towel."
+        "zh": "腿伸直，用毛巾把脚掌往身体这边拉",
+        "en": "Leg straight, use the towel to draw your forefoot toward you"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "坐直，右腿向前伸长，毛巾绕过右前脚掌，两手各握一端。",
-        "en": "Sit upright with your right leg long. Loop a rolled towel around the ball of your right foot and hold one end in each hand."
+        "zh": "坐直，毛巾绕在前脚掌最宽的地方，两手各拉一头。",
+        "en": "Sit tall, loop the towel around the widest part of your forefoot and hold one end in each hand."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "膝盖朝上，小腿后侧有轻微拉感就停住；慢慢松开后换脚。",
-        "en": "Keep your kneecap facing up. Pause at a gentle calf stretch, then release the towel slowly and switch feet."
+        "zh": "膝盖朝天别弯，小腿后面有拉的感觉就停在那儿。",
+        "en": "Kneecap points up and the knee stays straight; stop where your calf starts to pull."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "为了够到脚而弓背低头。",
+      "zh": "为了够脚弓着背、低着头",
       "en": "Rounding your back and dropping your head to reach the foot."
     },
     {
-      "zh": "只钩住脚趾，或屈膝把整条腿往回拉。",
-      "en": "Hooking the towel over the toes alone or bending the knee to draw the whole leg back."
+      "zh": "膝盖弯起来，拉的是整条腿不是脚掌",
+      "en": "Bending the knee so you pull the whole leg instead of the foot."
     }
   ],
   "cautions": [
     {
-      "zh": "把毛巾铺在前脚掌最宽处，慢慢加力。跟腱或脚底有刺痛就松开。",
-      "en": "Rest the towel across the broad part of your forefoot and pull gently. Release if your Achilles tendon or sole feels sharp pain."
+      "zh": "脚后跟上面那根筋扯得刺疼，就把毛巾放松一点",
+      "en": "If the cord above your heel gets a sharp pull, ease off the towel."
+    },
+    {
+      "zh": "腿后面太紧坐不直，屁股下垫条折好的毛巾",
+      "en": "If tight hamstrings stop you sitting tall, sit on a folded towel."
     }
   ],
   "tags": {
@@ -79,22 +83,111 @@
   },
   "phases": {
     "start": {
-      "zh": "绕住前脚掌",
+      "zh": "毛巾绕脚",
       "en": "Loop the towel"
     },
     "peak": {
-      "zh": "脚掌轻轻勾回",
-      "en": "Draw the forefoot back"
+      "zh": "脚掌拉回",
+      "en": "Draw foot back"
     },
     "end": {
-      "zh": "轻放毛巾",
-      "en": "Ease off the towel"
+      "zh": "慢慢松开",
+      "en": "Ease off"
     }
   },
   "training": {
     "kind": "hold",
     "leadSeconds": 1,
-    "perSide": "each-side-separately",
-    "sideSwitchSeconds": 8
+    "perSide": "each-side-separately"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 4,
+        "role": "posture",
+        "zh": "膝盖朝天，腿一直伸直",
+        "en": "Kneecap up, leg stays straight",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "at": 13,
+        "role": "halfway",
+        "zh": "背挺直坐高，别为了够脚弓背",
+        "en": "Sit tall, no rounding to reach the foot",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 21,
+        "role": "safety",
+        "zh": "脚跟上面扯得刺疼，毛巾就放松点",
+        "en": "Sharp pull above the heel? Ease off the towel",
+        "from": [
+          "cautions[0]"
+        ]
+      },
+      {
+        "at": 27,
+        "key": "n.3"
+      },
+      {
+        "at": 28,
+        "key": "n.2"
+      },
+      {
+        "at": 29,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSetsSameSide": [
+        "p.rest",
+        "sec.15"
+      ],
+      "sideDone": [
+        "p.release",
+        "p.switch_left"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    },
+    "before": [
+      "p.right_first"
+    ],
+    "sides": {
+      "order": [
+        "right",
+        "left"
+      ],
+      "perSide": "each-side-separately"
+    }
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "audit-r1（qua A 组 2026-12-05）：draft 旧稿按 STYLE r3（§8 讲解不是指挥、§9 教练口吻）整条重写：主提示 ≤24 字无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide；单侧不写死左右",
+        "坐姿原地换脚不用重新摆姿势，去掉 sideSwitchSeconds 8（STYLE §6）"
+      ],
+      "flags": []
+    }
   }
 }

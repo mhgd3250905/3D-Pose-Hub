@@ -1,0 +1,211 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-standing-side-crunch",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-standing-side-crunch.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "站姿侧屈提膝",
+  "en": "Standing Side Crunch"
+ },
+ "purpose": {
+  "zh": "站着双手抱头，一侧膝盖向外上提，同一侧手肘往下靠近膝盖，练腰两侧的肌肉和单腿站稳",
+  "en": "Stand with your hands behind your head, lift one knee up and out to the side and bring the elbow on the same side down toward it. Works the sides of your waist and one-leg balance."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "膝盖向外上提，同一侧手肘往下靠近膝盖",
+    "en": "Lift your knee out to the side and bring the same-side elbow down to meet it"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双手轻抱在脑后，手肘向两边张开，别用手拽脖子。",
+    "en": "Hands lightly behind your head, elbows wide; don't pull on your neck."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "身体往侧面弯，不转身；一侧做完全部次数再换另一侧，站着的腿伸直踩稳。",
+    "en": "Bend sideways without twisting; finish all reps on one side before switching. Keep the standing leg straight and steady."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "转身去找膝盖，变成对角碰肘",
+   "en": "Twisting to reach across instead of bending sideways."
+  },
+  {
+   "zh": "手拽着脖子往下拉",
+   "en": "Pulling on your neck with your hands."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "单腿站着晃时，抬起的脚尖可以轻点地面，或者一只手扶墙",
+   "en": "If you wobble on one leg, tap the lifted toes on the floor or hold a wall with one hand."
+  },
+  {
+   "zh": "脖子发酸时，手离开头，放在耳朵旁边",
+   "en": "If your neck gets tired, take your hands off your head and keep them by your ears."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "obliques"
+  ],
+  "synergistMuscles": [
+   "abs",
+   "hip-flexors",
+   "abductors"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 12,
+  "restSeconds": 30
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   3
+  ],
+  "reps": [
+   8,
+   15
+  ],
+  "restSeconds": [
+   20,
+   45
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "提膝侧屈",
+   "en": "Lift and bend"
+  },
+  "peak": {
+   "zh": "肘膝靠近",
+   "en": "Squeeze"
+  },
+  "end": {
+   "zh": "还原站直",
+   "en": "Stand tall"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 0.4
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-r14 第五批新写（Hark 2026-12-06）：站姿双手抱在脑后、手肘张开；右膝屈约 105° 向外上提到约髋高（屈髋 95°、向外打开 75°），右侧髋上提 10°，躯干向右侧屈（腰段 52°、净约 42°，不转身），右肘向下靠近右膝（最近时肘、膝关节中心相距约 28 cm），再还原站直；左腿支撑，膝全程 176.8°，重心向左移 3 cm",
+    "单侧分开做：示范右侧，unilateral，startingSide right，一侧做完全部次数再换另一侧；站着换边不加 sideSwitchSeconds（同 h-db-side-bend）",
+    "真实节奏 1.0+0.4+1.0=2.4 s（动画一下 3.0 s 含 0.6 s 站立）；rep_updown；2×12 每侧，休息 30 s；doseRange 2–3 组 × 8–15 次；难度 1",
+    "coverFrame 45（1.5 s，侧屈到底、肘膝最近）"
+   ],
+   "flags": [
+    "与 h-standing-knee-to-elbow（站姿提膝碰肘）区分：那条膝盖向前上提、胸口转向、另一侧手肘斜向碰膝（对角转体、左右交替）；本条膝盖向外侧上提、同一侧手肘向下靠近、躯干侧屈不转身，一侧做完再换另一侧",
+    "与 h-db-side-bend 单手哑铃站姿侧屈、o-stand-sidebend 站姿举手侧屈区分：那两条双脚站地只做侧屈；本条加单腿外展提膝",
+    "肘与膝只做到靠近（关节中心约 28 cm，表面约十几厘米），未贴碰，口播与文案写「靠近」不写「碰到」"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 2.4,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "侧弯不转身",
+    "en": "Bend sideways only",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "手肘向外张",
+    "en": "Elbows stay wide",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 11,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "before": [],
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边"
+  }
+ }
+}

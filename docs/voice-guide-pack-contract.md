@@ -17,7 +17,7 @@
   ]
 }
 ```
-键集合 = `catalog/voice-v2/script.json` 的 `common`：`n.0`–`n.20`、`p.ready p.go p.last_rep p.release p.again p.right_first p.switch_left p.switch_right p.rest p.nice`、`sec.5 sec.10 sec.15 sec.20 sec.30 sec.45 sec.60 sec.90`，中英各一份。App 里打包的旧共用词仍可做兜底，**包里有就用包里的**。
+键集合 = `catalog/voice-v2/script.json` 的 `common`：`n.0`–`n.20`、`p.ready p.go p.last_rep p.last_set p.release p.again p.right_first p.switch_left p.switch_right p.rest p.nice p.di p.set u.sets`、`sec.5 sec.10 sec.15 sec.20 sec.30 sec.45 sec.60 sec.90`，中英各一份。App 里打包的旧共用词仍可做兜底，**包里有就用包里的**。
 
 ## 2. 每个动作
 - `voice.files` 照旧有 `name`、`primaryCue`、`phase.start/peak/end`（按新文字重合成，路径改为 `voice/<id>/r2-v14/<lang>/<clipId>.m4a`），另加引导句，`role: "guide"`，`clipId` 见下。

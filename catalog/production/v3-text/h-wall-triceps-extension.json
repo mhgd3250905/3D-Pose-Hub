@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-wall-triceps-extension",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-wall-triceps-extension.js",
     "https://www.youtube.com/watch?v=PxtPjBXrtY8"
@@ -11,45 +11,53 @@
     "en": "Wall Triceps Extension"
   },
   "purpose": {
-    "zh": "双手撑在墙上，伸直手肘，练上臂后侧。",
-    "en": "Strengthen the backs of your arms by straightening your elbows against the wall."
+    "zh": "双手扶墙弯肘再推直，练胳膊后面",
+    "en": "Bend and straighten your elbows against the wall to build the backs of your arms."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "双掌撑墙，手指朝上，弯肘让前臂靠近墙面。",
-        "en": "Plant your palms on the wall, fingers up, and bend your elbows toward it."
+        "zh": "手掌贴墙，弯手肘让小臂贴近墙",
+        "en": "Palms on the wall, bend your elbows toward it"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "两肘大致与肩同宽，双脚踩实，肩和髋一起向墙靠。",
-        "en": "Keep your elbows shoulder-width apart and your feet planted as your shoulders and hips move together."
+        "zh": "两个手肘朝下，跟肩一样宽，别往两边张。",
+        "en": "Elbows point down, shoulder-width, not flared out."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "手掌推墙，伸直双臂回到起点。",
-        "en": "Press through the palms and straighten both elbows to return."
+        "zh": "从头到脚一条线，靠手掌把身子推回来。",
+        "en": "Head to heels in one line. Press through your palms to push back."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "两肘向外张开，胸口先贴向墙。",
-      "en": "Flaring the elbows and leading toward the wall with the chest."
+      "zh": "手肘往两边张开",
+      "en": "Elbows flaring out to the sides."
+    },
+    {
+      "zh": "塌腰，屁股先往墙那边掉",
+      "en": "Hips sagging toward the wall first."
     }
   ],
   "cautions": [
     {
-      "zh": "双脚靠近墙面一些，就能减少双臂承担的重量。",
-      "en": "Step closer to the wall to reduce the load on your arms."
+      "zh": "太轻就脚往后站一点，太累就往墙走近点",
+      "en": "Too easy? Step your feet back. Too hard? Step closer to the wall."
+    },
+    {
+      "zh": "手肘里面刺疼就弯浅一点",
+      "en": "If your elbows ache sharply, don't bend as deep."
     }
   ],
   "tags": {
@@ -59,7 +67,7 @@
     ],
     "synergistMuscles": [
       "deltoids",
-      "core"
+      "abs"
     ],
     "equipment": [
       "wall"
@@ -71,22 +79,22 @@
   "alternative": "h-wall-pushup",
   "phases": {
     "start": {
-      "zh": "掌心撑墙",
-      "en": "Set the palms"
+      "zh": "弯手肘",
+      "en": "Bend"
     },
     "peak": {
-      "zh": "屈肘靠墙",
-      "en": "Bend the elbows"
+      "zh": "小臂贴近墙",
+      "en": "Near the wall"
     },
     "end": {
-      "zh": "推墙伸肘",
-      "en": "Straighten the arms"
+      "zh": "推直",
+      "en": "Press straight"
     }
   },
   "defaultDose": {
     "mode": "reps",
-    "sets": 2,
-    "reps": 8,
+    "sets": 3,
+    "reps": 10,
     "restSeconds": 45
   },
   "training": {
@@ -95,20 +103,79 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 1.4
+        "seconds": 1.5
       },
       {
         "id": "hold",
-        "seconds": 0.4
+        "seconds": 0.5
       },
       {
         "id": "back",
-        "seconds": 1.4
+        "seconds": 1.5
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 3.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "手肘朝下，别往外张",
+        "en": "Elbows down, not flared",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
       },
       {
-        "id": "rest",
-        "seconds": 0.8
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "身子一条线，腰别塌",
+        "en": "Body in one line, hips up",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
       }
-    ]
+    ],
+    "before": [],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "draft 旧稿按 STYLE r3 整条重写：教练口吻、主提示 ≤24 字无句号、错误/注意各 2 条、补 voiceGuide；剂量 2×8→3×10 休 45；节奏 1.5/0.5/1.5=3.5 s（去掉 rest 相位）",
+        "tags 肌群 core→abs（meta-r1 口径）"
+      ],
+      "flags": [],
+      "by": "qua C 组 2026-12-05"
+    }
   }
 }

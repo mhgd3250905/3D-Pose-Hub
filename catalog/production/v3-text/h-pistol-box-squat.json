@@ -1,0 +1,217 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-pistol-box-squat",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-pistol-box-squat-r3.js"
+ ],
+ "name": {
+  "zh": "单腿坐椅站起",
+  "en": "Single-Leg Box Squat to Chair"
+ },
+ "purpose": {
+  "zh": "练单腿蹲起的力量，椅子帮你定深度、也能接住你",
+  "en": "Builds one-leg squat strength, with a chair that shows you how low to go and catches you."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "单腿站，屁股往后找椅子，碰到就站起来",
+    "en": "On one leg, reach your hips back to the chair, touch, and stand up"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "另一条腿伸在前面别落地，支撑腿膝盖对着脚尖。",
+    "en": "Keep the other leg out in front off the floor; standing knee tracks over your toes."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "屁股轻轻点到椅面就起，别整个坐实了再起。",
+    "en": "Just tap the seat and rise; don't settle all the way down first."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "一条腿做完这一侧的次数，再换另一条腿站。",
+    "en": "Finish all your reps on one leg, then stand on the other."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "最后一段撑不住，一屁股砸在椅子上",
+   "en": "Losing it near the bottom and dropping onto the chair."
+  },
+  {
+   "zh": "起身时前面那只脚落地帮忙蹬",
+   "en": "Putting the free foot down to push off."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "单腿站不起来就换高一点的椅子，或垫个靠垫",
+   "en": "If you can't stand up on one leg, use a higher chair or add a cushion."
+  },
+  {
+   "zh": "椅子靠墙放稳，别让它往后滑",
+   "en": "Set the chair against a wall so it can't slide back."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "abductors",
+   "adductors",
+   "calves"
+  ],
+  "equipment": [
+   "chair"
+  ],
+  "position": "standing",
+  "difficulty": 3
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "alternative": "h-doorframe-assisted-pistol-squat",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 5,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "屁股找椅",
+   "en": "Sit back"
+  },
+  "peak": {
+   "zh": "轻点椅面",
+   "en": "Tap the seat"
+  },
+  "end": {
+   "zh": "单腿站起",
+   "en": "Stand up"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.5
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1（qua 批次 B，2026-12-05）：草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "Codex 动作（origin/qua/fitness-b3，spec h-pistol-box-squat-r2.js），文字按 STYLE r3 + §8 + §9 重写，补 voiceGuide",
+    "节奏按真实带练：一下 4.5 s（下蹲找椅 2.5 / 轻点 0.5 / 站起 1.5），不照动画 5 s 里椅面停 1 s；轻点 <0.8 s 用 rep_updown",
+    "剂量 2×5 → 3×每侧 5、休 60 秒；单侧分开做、站着换腿不加 sideSwitchSeconds；hip-abductors 由主动肌移到协同",
+    "sources 只列 r2 spec（recipe 指向 h-pistol-box-squat-r2.js；旧 h-pistol-box-squat.js 不在本分支）",
+    "单侧/轮流 cue 不写死左右（STYLE §4）；ai-tags 已建，difficulty 3 与 v3-text 同值，textSha 钉当前文本；未登记 candidates/index",
+    "mhgd 审改（qua，2026-12-05）：补 voiceGuide.sides（order right→left，与 startingSide 一致），要点加一句换边说明（不写死左右）；肌群码 glute-max→glutes、hip-abductors→abductors（v3-text 库内常用码；ai-tags 词表用 glute-max/hip-abductors，保持原样）"
+   ],
+   "flags": [
+    "命名待开哥定：Codex 做的动作，id h-pistol-box-squat，暂用「单腿坐椅站起 / Single-Leg Box Squat to Chair」，与全库不重名"
+   ]
+  },
+  "fix-r1": {
+   "changes": [
+    "画面 spec r2→r3：r2 椅面坐停 1 s（一下 5 s），与本稿「轻点就起、4.5 s」不符；r3 时序改成下 2.5 / 轻点 0.5 / 起 1.5，姿势不变；高亮去掉髋外展肌（本稿列为协同）",
+    "文字未改"
+   ],
+   "flags": [],
+   "by": "qua fix-r1 2026-12-05（mhgd 派单第 3 项）"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 1,
+    "role": "form",
+    "zh": "前面那只脚一直悬着别落地",
+    "en": "Free foot stays off the floor",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 3,
+    "role": "halfway",
+    "zh": "屁股点到椅面就走，别坐实",
+    "en": "Tap the seat, don't settle in",
+    "from": [
+     "cue3"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately"
+  }
+ }
+}

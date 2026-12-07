@@ -1,0 +1,149 @@
+{
+  "format": "pose-hub-ai-tags@1",
+  "id": "h-puppy-pose",
+  "vocabularyVersion": "0.2.0",
+  "status": "ai-draft",
+  "source": {
+    "text": "catalog/production/v3-text/h-puppy-pose.json",
+    "textSha256Lf": "7aa8577f84626760f851a2ee42e930f566ab61c985485b39b366fb68e0e0b78a",
+    "spec": "drill-anim/specs/h-puppy-pose.js",
+    "catalogV1": null
+  },
+  "scenes": [
+    "home",
+    "gym",
+    "hotel"
+  ],
+  "space": "mat",
+  "floorRequired": true,
+  "impact": "none",
+  "sweat": "none",
+  "requiredEquipment": [
+    "mat"
+  ],
+  "optionalEquipment": [],
+  "substitutes": [
+    {
+      "for": "mat",
+      "use": [
+        "towel"
+      ],
+      "loadNote": "similar"
+    }
+  ],
+  "trainingType": [
+    "static-stretch",
+    "mobility"
+  ],
+  "movementPattern": [],
+  "contraction": [
+    "isometric"
+  ],
+  "plane": [
+    "sagittal"
+  ],
+  "bodyRegion": [
+    "upper"
+  ],
+  "primaryMuscles": [],
+  "secondaryMuscles": [],
+  "stabilizers": [],
+  "stretchedMuscles": [
+    "lats",
+    "chest",
+    "deltoids"
+  ],
+  "joints": [
+    {
+      "joint": "shoulder",
+      "actions": [
+        "flexion"
+      ]
+    },
+    {
+      "joint": "thoracic-spine",
+      "actions": [
+        "extension"
+      ]
+    }
+  ],
+  "difficulty": 1,
+  "intensity": "low",
+  "prerequisites": [
+    "floor-transfer",
+    "kneeling-tolerance",
+    "overhead-range"
+  ],
+  "laterality": "bilateral",
+  "jointStress": {
+    "knee": "low",
+    "lumbar": "low",
+    "shoulder": "moderate",
+    "wrist": "none",
+    "neck": "none",
+    "ankle": "none",
+    "hip": "none"
+  },
+  "populationNotes": [
+    {
+      "population": "beginner",
+      "flag": "suitable",
+      "reasons": [
+        "low-demand"
+      ]
+    },
+    {
+      "population": "older-adult",
+      "flag": "modify",
+      "reasons": [
+        "floor-transfer"
+      ]
+    }
+  ],
+  "sessionRole": [
+    "cooldown",
+    "warmup"
+  ],
+  "goals": [
+    "mobility",
+    "posture",
+    "desk-relief",
+    "recovery"
+  ],
+  "alternatives": [
+    "h-sphinx"
+  ],
+  "regressions": [],
+  "progressions": [],
+  "aiSummary": {
+    "zh": "四足跪姿保持屁股在膝盖正上方，双臂伸直往前够、胸口往垫面下沉，深度拉开肩膀、胸前与上背，适合久坐后或练后放松。",
+    "en": "Kneeling stretch with hips stacked over knees, arms reaching straight ahead and chest melting toward the mat to open the shoulders, chest, and upper back."
+  },
+  "confidence": "high",
+  "notes": [
+    {
+      "field": "difficulty",
+      "existing": null,
+      "chosen": 1,
+      "reason": "fitness-r14-anti（2026-12-06）新动作，与 v3 tags.difficulty 同值：跪姿静态开肩开胸，入门 1"
+    },
+    {
+      "field": "muscles",
+      "existing": null,
+      "chosen": {
+        "primaryMuscles": [],
+        "secondaryMuscles": [],
+        "stabilizers": [],
+        "stretchedMuscles": [
+          "lats",
+          "chest",
+          "deltoids"
+        ]
+      },
+      "reason": "静态拉伸，与 spec highlight lats+chest+deltoids 及 v3 activeMuscles/synergistMuscles 一致，主拉腋窝背阔肌与胸前、副拉肩前束"
+    }
+  ],
+  "reviewNotes": [
+    "fitness-r14-anti（2026-12-06）r14 第二批换题新动作；已登记 family fitness-r14-anti，未合 main/未上传。"
+  ]
+}
