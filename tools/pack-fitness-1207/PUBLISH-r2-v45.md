@@ -89,7 +89,7 @@ ffmpeg -hide_banner -encoders | Select-String -Pattern 'libx264 |libvpx-vp9|libw
 ffmpeg -hide_banner -decoders | Select-String -Pattern 'libvpx-vp9'
 python -m py_compile $TR; echo $LASTEXITCODE
 Select-String -Path $TR -Pattern '^\s*BUCKET\s*=|^class R2'
-python $T0/test_pack.py                           # 约 5–15 分钟；最后一行 {"passed": 48, "total": 48, "failed": []}；退出码 0
+python $T0/test_pack.py                           # 约 5–15 分钟；最后一行 {"passed": 49, "total": 49, "failed": []}；退出码 0
 python tools/action-package-v3/text.py            # 最后一行 "failed": 0
 python tools/action-package-v3/text.py --tempo    # 最后一行 "tempoHits": 0
 python tools/ai-tags/validate.py --strict         # 最后两行 library actions: 642 … missing: 0 / OK
@@ -289,6 +289,15 @@ stable 5a66b746…(r2-v44) 未动；af-plans/dev c6fd815e… 未动；af-plans/b
 | F | 原命令重跑：日志里已成功的跳过；已存在且一致的跳过；不一致停下 |
 | G prepare 之后 / H / I | `python $PP status --out $W` 看 `next`：`apply dev` / `apply beta` → 设 `$ch` 从 apply 做；`preflight dev` / `preflight beta` → 设 `$ch` 只重跑预检 foreach + verdict；`report` → 做 J；`停：…` → 停下回报 status 原文 |
 | J | 只读，可重跑；清理前必须先核 `status --porcelain` |
+
+## 沙箱自测（hark-sk，2026-12-07，本分支同一份代码）
+- `python tools/pack-fitness-1207/test_pack.py`：**49 / 49 通过**。假成片目录 248 个 V5 成片包（真 720 VP9 透明循环 + 真 1080 透明 PNG；其余深浅两版文件用小替身但 package.json 字节 / SHA 一致），R1 20 + pistol-r3 1 / R2 21 / YAO 1 / 盘点清单 205（另放 1 个 R1 动作的旧坏副本在盘点清单里，验证 R1 优先）。
+  - 齐全：scan 退出 0、248 全解析、优先级正确；build 退出 0（588 项、744 媒体、748 上传对象），重跑目录逐字节相同；前 340 项与 r2-v44 逐字节相同；只出 dev / beta 候选指针（无 stable），候选指针 = 线上 dev 只改 5 个键；verify local 748。
+  - 缺 1 条（删掉一个动作的 `light\loop.720.mp4`）：scan 退出 1 且只列该动作；build 退出 1、不建输出目录。SHA 不符 → 退出 1；整包缺 → 退出 1；只有 App 四件套 → 退出 4。改动一个已导出媒体 → verify local 退出 1。
+  - 假公网 + 假 R2：snapshot / absent 通过；上传前 prepare 被拒；R2 上已有不同对象 → upload 退出 1 且不覆盖；PUT 遇 503 退避重试后成功、748 全传，PUT 全带 `If-None-Match: *`、`catalog.json` 最后；续传不重传；readback / verify online 748；prepare 写出两份回滚文件 = 线上原字节；先 beta / 切 stable 都被拒（退出 2）；dev apply + verdict 通过；beta apply 后用一个失败的 SDK 日志 verdict → 退出 3、beta 自动写回 r2-v44 原字节；stable 从未被写；指针 PUT 3 次全带 `If-Match`。
+- 真 SDK 本地预检（沙箱 Flutter，`p45_preflight_test.dart` 原样，对上面 build 出的假成片包，本地模式）：SDK 0.8.0（`036b5fcd`）与 1.0.5（tag `ugk_trainer-v1.0.5` = `5dcb0555`）都 `All tests passed`：588 项解析、AI 目录 587 项 0 问题、744 个新媒体字节 / SHA 全对、248 项 pending-voice、semanticComplete 587、pending 只有 breaking-airflare、旧 340 项讲解句 662 不变。`local-preflight` 解析这两份真日志通过。
+- 仓库校验（main 96263447）：`text.py` 641 条 0 失败 0 警告；`--tempo` 0；`validate.py --strict` 642/642 OK；`index.py --check` OK。
+- 沙箱验不了的：真成片（F 盘）的目录结构与盘点清单格式、真 R2 客户端模块接口（按 `publish_r2_v43.py` 的用法写，A 步只核 `BUCKET` 与 `class R2`）、线上 / 候选模式 SDK 预检、真机播放。
 
 ## 附：本分支 `tools/pack-fitness-1207/`
 | 文件 | 作用 |
