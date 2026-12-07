@@ -1,0 +1,159 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-wall-slide-squat-overhead",
+  "text": {
+    "path": "catalog/production/v3-text/h-wall-slide-squat-overhead.json",
+    "sha256": "4817964ed9a590c691cfd6921db9005aa9650b48931789ed0837f37f1821a068",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-wallslide/recipes/h-wall-slide-squat-overhead.json",
+    "sha256": "349246cfc63a91b0a681e38e2bae82c2525f2c52425e1deb554350e381d42fde",
+    "spec": "drill-anim/specs/h-wall-slide-squat-overhead.js",
+    "specSha256Lf": "8741ebac4c15f2f2f98f0c72d9ab1e982c3321e750019579027ffd067216dc13"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "背靠墙举臂下滑蹲",
+      "en": "Overhead Wall Slide Squat"
+    },
+    "purpose": {
+      "zh": "沿墙蹲起，练大腿和臀部的力量。",
+      "en": "Builds thigh and glute strength while you squat against the wall."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "后脑、上背和臀贴墙，双臂伸直举过头，手背也贴墙。",
+          "en": "Keep your upper back on the wall and reach overhead, with the backs of your hands touching."
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "脚跟离墙约一脚长，双脚与肩同宽，脚掌踩实。",
+          "en": "Stand with your heels about one foot-length from the wall. Set your feet shoulder-width apart and flat on the floor. Keep the back of your head and your hips against the wall."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "沿墙滑到膝盖约成直角，停一秒，再沿墙滑回站直。",
+          "en": "Slide down the wall until your knees are bent about 90 degrees. Hold for one second, then slide back to standing."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "膝盖跟脚尖朝一个方向，从侧面看别超过脚尖。",
+          "en": "Point your knees in the same direction as your toes. From the side, keep your knees at or behind your toes."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "往下滑时抬起脚跟，膝盖跑到脚尖前。",
+        "en": "Lifting your heels and letting your knees drift past your toes as you lower."
+      },
+      {
+        "zh": "臀部或手背离开墙，手肘弯起来。",
+        "en": "Losing wall contact at your hips or hands, or bending your elbows."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "手背或臀快离开墙时，就蹲浅一点。",
+        "en": "Use a shallower squat if you lose contact with the wall."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "core",
+        "adductors"
+      ],
+      "equipment": [
+        "wall"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 3
+        },
+        {
+          "id": "hold",
+          "seconds": 1
+        },
+        {
+          "id": "back",
+          "seconds": 2
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "背靠墙举臂下滑蹲",
+      "en": "Overhead Wall Slide Squat"
+    },
+    "primaryCue": {
+      "zh": "后脑、上背和臀贴墙，双臂伸直举过头，手背也贴墙。",
+      "en": "Keep your upper back on the wall and reach overhead, with the backs of your hands touching."
+    },
+    "phase.start": {
+      "zh": "沿墙下滑",
+      "en": "Slide down the wall"
+    },
+    "phase.peak": {
+      "zh": "底部停住",
+      "en": "Hold at the bottom"
+    },
+    "phase.end": {
+      "zh": "沿墙站直",
+      "en": "Slide back up to standing"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.0,
+      "peak": 3.0,
+      "end": 5.033,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

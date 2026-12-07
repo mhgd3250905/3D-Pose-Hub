@@ -1,0 +1,321 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-supine-pelvic-tilt",
+  "definitionSha256": "dda616a207dca02755cb5d245e295c0beb4ac96e9a4c9e97d5823c27f4377886",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.833,
+    "peak": 1.5,
+    "end": 5.033,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "仰卧下背贴垫",
+        "ref": {
+          "path": "packages/h-supine-pelvic-tilt/voice/zh/name.m4a",
+          "sha256": "0ca9e6d41588f777657dc7850c664cd1eb21a1a7f1295e82b8c0c45da746e475",
+          "bytes": 11623,
+          "durationSeconds": 1.277098
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "77bdff7854d47e162c2de557048ee4ac7d541eb404fe1b0f80c94498e2aa6d6e",
+          "ttsFingerprint": "43235e73a14d69b12324687ed80547682891dbb8898932e55dc5b30cee51bba7"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 87
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "收紧肚子，下背压向垫子",
+        "ref": {
+          "path": "packages/h-supine-pelvic-tilt/voice/zh/primaryCue.m4a",
+          "sha256": "5c071722348c575a152e1aeee69b44b9565dbbe4cd7ec44324a1e3d99a25257d",
+          "bytes": 20286,
+          "durationSeconds": 2.345215
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "fc292eb84d3ef259f46f6e7ed49b1548a8ecc82c1d09a0bc637eb43c9ced515f",
+          "ttsFingerprint": "6dcbc43784a54bc81b51b527370caebaf8b00b49767d034f8b39628cc5bde641"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 95
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "仰卧屈膝",
+        "ref": {
+          "path": "packages/h-supine-pelvic-tilt/voice/zh/phase.start.m4a",
+          "sha256": "4a57d93549a31ab11f494a6b8259fb07ea39459d1a9432c4d621465157559b3b",
+          "bytes": 8932,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "05902a25dd0fcc05d067c1af0228099bc489107ae9a32b72e4fecb6043d575cb",
+          "ttsFingerprint": "f3220f331a45fe5ac7a42629ea59b14b794d2da7bedba57cf4aab317dfaaac40"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.833,
+          "gapSeconds": 0.667,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "下背贴垫",
+        "ref": {
+          "path": "packages/h-supine-pelvic-tilt/voice/zh/phase.peak.m4a",
+          "sha256": "65874d1b475d3ff435fda1f4d35c5f03f61622cafa24563f7e5288d45f6a88e9",
+          "bytes": 9561,
+          "durationSeconds": 1.021678
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "9380883c051354587d428f129d551cff79fa0cbab0f09f6a7ae6374e4dc104a6",
+          "ttsFingerprint": "b173adb80dcf9e075b28bf362b059a8bba2e4d723a3193bc68879fb3d4567320"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.5,
+          "gapSeconds": 3.533,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "放松回原位",
+        "ref": {
+          "path": "packages/h-supine-pelvic-tilt/voice/zh/phase.end.m4a",
+          "sha256": "148ad6151b523b52868678d9e9fe4cdeb6a582749d20347ad4863274a9981163",
+          "bytes": 10037,
+          "durationSeconds": 1.091338
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "3ebcc3ce2ddece7db90ba478a9de34ad723c830410b1d474f8e5416a7d673bf4",
+          "ttsFingerprint": "69902a0195d13dc1c21b3b2e9e4869a46f223fb87f57aa5a66242af5487e9e1d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.6,
+          "leadMs": 40,
+          "tailMs": 71
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 5.033,
+          "gapSeconds": 0.967,
+          "fit": "schedule-early"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Supine Pelvic Tilt",
+        "ref": {
+          "path": "packages/h-supine-pelvic-tilt/voice/en/name.m4a",
+          "sha256": "73d562454b936586a5791ad58736796b65449ecf6d59a9eace0cfab0ca69b144",
+          "bytes": 12186,
+          "durationSeconds": 1.369977
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "e106a5c1a6660b459db1df2625f9f013fcbbc4c8be088a44e58c62bfec7c626e",
+          "ttsFingerprint": "adde290ac3d332c8154f5b62d04e71bfd40b44c322a113113c0302424adb7491"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 80
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Tighten your belly, lower back presses into the mat",
+        "ref": {
+          "path": "packages/h-supine-pelvic-tilt/voice/en/primaryCue.m4a",
+          "sha256": "f54dc3cccc4f66e8673e2f4977c2cd00f6b4eeeadfd46aed4f4124a1b971ca38",
+          "bytes": 22735,
+          "durationSeconds": 2.647075
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "72798427ba8d57238a33409936b5c658c4c19c2a6b4134002e240484f00ed86b",
+          "ttsFingerprint": "e720a259f0857a4842c0245e119fe25e61cd19719e5ae8e13fc6d646f7c2d0f5"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.1,
+          "leadMs": 30,
+          "tailMs": 87
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Knees bent",
+        "ref": {
+          "path": "packages/h-supine-pelvic-tilt/voice/en/phase.start.m4a",
+          "sha256": "24e3baa929709e02e32569d9ac022afffbf16b4a6be1c9772e1b30f1826e311d",
+          "bytes": 7667,
+          "durationSeconds": 0.789478
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "be7350004e78d014d712bcb07c54053c72ae96015c61f836b622074f9183d68c",
+          "ttsFingerprint": "6a9769110813d56c1f3b4e22b639acf19c8c17ed8b19201d856bbc6f336a4845"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 79
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.833,
+          "gapSeconds": 0.667,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Lower back down",
+        "ref": {
+          "path": "packages/h-supine-pelvic-tilt/voice/en/phase.peak.m4a",
+          "sha256": "6099183b45f1b97aa480585557fdb3dd8f7e49d0d2bdb76c96eade915e709fc9",
+          "bytes": 10145,
+          "durationSeconds": 1.091338
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "1955395ac950e825471e7b0f72afd66eaeca1c64cb69f7209a9a41cfa0cae34f",
+          "ttsFingerprint": "5d6ae378a84142c6cf6a47f3242af85ac3aa0bdeb23db32bccadb4d43e65dad2"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 81
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.5,
+          "gapSeconds": 3.533,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Relax",
+        "ref": {
+          "path": "packages/h-supine-pelvic-tilt/voice/en/phase.end.m4a",
+          "sha256": "6bffb05fcfcc753cf47eabe16c43e7d1fe55d5ff7ae12bc685ba6eef18a3dd2c",
+          "bytes": 6916,
+          "durationSeconds": 0.719819
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "5eb5ce2c5017881a05fd37685b89445b28d30b35bae3c1a6ea04edd77fa274a8",
+          "ttsFingerprint": "c1e7a5b5e455ea372aa13d8602553b6c4d2cdd774f325d7460d7f0d7b1308523"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 80
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 5.033,
+          "gapSeconds": 0.967,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-supine-pelvic-tilt/voice/zh/phase.start.m4a",
+      "packages/h-supine-pelvic-tilt/voice/zh/phase.end.m4a",
+      "packages/h-supine-pelvic-tilt/voice/en/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

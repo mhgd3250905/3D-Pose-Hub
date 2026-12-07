@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-bowler-squat",
+  "text": {
+    "path": "catalog/production/v3-text/h-bowler-squat.json",
+    "sha256": "cdfe14379389a8bae8cdf13713de27a80135442bad560ea02d1bb977ec26daa0",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b9-anti/recipes/h-bowler-squat.json",
+    "sha256": "096623ab12e386c1ad5b2f618c7a77be170438e9b6addba1b5479463a545040b",
+    "spec": "drill-anim/specs/h-bowler-squat.js",
+    "specSha256Lf": "24bf483b72d9ba57889db73c4347687fb5563c2cd49ee5a8c019b67391cd1e19"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "保龄球手单腿蹲",
+      "en": "Bowler Squat"
+    },
+    "purpose": {
+      "zh": "单腿蹲加斜着够地，专练屁股外侧和单腿站稳",
+      "en": "A one-leg squat with a cross-body reach that works the side of your butt and one-leg balance."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "后腿往斜后方划，另一侧手去够站腿脚外侧",
+          "en": "Sweep the back leg diagonally behind; the opposite hand reaches past the standing foot"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "像打保龄球出手那样，屁股往后坐、上身往前倒，后背是平的。",
+          "en": "Like rolling a bowling ball: hips back, chest forward, back flat."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "后脚整组悬空不着地，站着那只脚踩实，夹紧屁股站直。",
+          "en": "The back foot never touches down; standing foot flat, squeeze your butt to stand tall."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "站腿膝盖跟着往里倒，胯往外顶",
+        "en": "Standing knee caving in and the hip jutting out to the side."
+      },
+      {
+        "zh": "弯腰去够，背拱得像虾米",
+        "en": "Rounding your back to reach instead of sitting the hips back."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "站不稳就一只手扶墙或椅背，够得浅一点",
+        "en": "If you're wobbly, hold a wall or chair back and don't reach as far."
+      },
+      {
+        "zh": "腰后面发紧时少往前倒，手够到小腿就行",
+        "en": "If your lower back tightens, lean less and reach only to the shin."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glutes",
+        "abductors"
+      ],
+      "synergistMuscles": [
+        "quadriceps",
+        "hamstrings"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 6,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.2
+        },
+        {
+          "id": "hold",
+          "seconds": 0.6
+        },
+        {
+          "id": "back",
+          "seconds": 1.4
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "保龄球手单腿蹲",
+      "en": "Bowler Squat"
+    },
+    "primaryCue": {
+      "zh": "后腿往斜后方划，另一侧手去够站腿脚外侧",
+      "en": "Sweep the back leg diagonally behind; the opposite hand reaches past the standing foot"
+    },
+    "phase.start": {
+      "zh": "后腿斜划",
+      "en": "Sweep back"
+    },
+    "phase.peak": {
+      "zh": "伸手够地",
+      "en": "Reach down"
+    },
+    "phase.end": {
+      "zh": "站直收腿",
+      "en": "Stand tall"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.9,
+      "peak": 2.167,
+      "end": 4.233,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

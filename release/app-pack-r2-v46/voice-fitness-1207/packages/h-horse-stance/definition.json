@@ -1,0 +1,139 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-horse-stance",
+  "text": {
+    "path": "catalog/production/v3-text/h-horse-stance.json",
+    "sha256": "3eba7efcdad22effd3687eef4854e047211b7bcb6c314c9103e8f342e05ee0d2",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b1/recipes/h-horse-stance.json",
+    "sha256": "f4868d6632585dbf269b72b82ddd5cc3d97b3f0901c8048d5c065bf63668d06f",
+    "spec": "drill-anim/specs/h-horse-stance.js",
+    "specSha256Lf": "658807d953626e07d7296f43e40f28e59114659ef21a833eb5e84fce0898a14d"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "马步静蹲",
+      "en": "Horse Stance Hold"
+    },
+    "purpose": {
+      "zh": "两脚宽站蹲成马步不动，练大腿前面和屁股的耐力",
+      "en": "A wide-stance squat held still to build endurance in your thighs and butt."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "两脚宽站，屁股往下坐，大腿接近水平",
+          "en": "Wide stance, sit straight down until your thighs are nearly level"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "膝盖往外撑，对着脚尖的方向。",
+          "en": "Push your knees out so they point over your toes."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "上身立直，两手平举在胸前帮你站稳。",
+          "en": "Keep your chest tall; reach your arms forward at shoulder height for balance."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "膝盖往里扣",
+        "en": "Knees caving in."
+      },
+      {
+        "zh": "上身往前趴、屁股往后撅，脚后跟跟着翘起来",
+        "en": "Leaning forward with your butt out until your heels pop up."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "膝盖疼就蹲高一点，不用非到水平",
+        "en": "If your knees hurt, sit higher; you don't have to reach level."
+      },
+      {
+        "zh": "大腿抖得厉害就站直歇几秒",
+        "en": "If your thighs shake hard, stand up and rest a few seconds."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "adductors",
+        "abs"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "time",
+      "sets": 3,
+      "seconds": 30,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "马步静蹲",
+      "en": "Horse Stance Hold"
+    },
+    "primaryCue": {
+      "zh": "两脚宽站，屁股往下坐，大腿接近水平",
+      "en": "Wide stance, sit straight down until your thighs are nearly level"
+    },
+    "phase.start": {
+      "zh": "蹲成马步",
+      "en": "Sit down"
+    },
+    "phase.peak": {
+      "zh": "不动",
+      "en": "Stay low"
+    },
+    "phase.end": {
+      "zh": "站直",
+      "en": "Stand tall"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.033,
+      "peak": 2.1,
+      "end": 8.067,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

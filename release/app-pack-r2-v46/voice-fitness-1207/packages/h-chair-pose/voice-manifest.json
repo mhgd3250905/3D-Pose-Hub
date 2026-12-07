@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-chair-pose",
+  "definitionSha256": "225ea7aa5e303ebb74b7bd86cd5816f08cb81cb75bec556bf63fc13226f188a9",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.8,
+    "peak": 1.7,
+    "end": 5.0,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "幻椅式",
+        "ref": {
+          "path": "packages/h-chair-pose/voice/zh/name.m4a",
+          "sha256": "3b27d1cc16a9c0f0f4745ac549a85b57a7f53ca10d66df985497df88684b3600",
+          "bytes": 7273,
+          "durationSeconds": 0.743039
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "3d6bda545b643c25ebe86243917f7cfe95c73872d1f53687e305f5ed6853add9",
+          "ttsFingerprint": "80046abc220de95d57a1eb2aad661d83813dfb2c77b1da015179ec80fea5b1af"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 73
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "臀部往后坐，背挺直微前倾，双臂经耳侧斜上伸直",
+        "ref": {
+          "path": "packages/h-chair-pose/voice/zh/primaryCue.m4a",
+          "sha256": "c0ea3a970caf4b741190180313e38bc42790be9094a70f7c6aff4d74f90252e9",
+          "bytes": 38820,
+          "durationSeconds": 4.597551
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "9b38d067b71eef7bab0948cd997ba9ba13332039788d1ee43d90d8585c84c9c9",
+          "ttsFingerprint": "63aff2e179f162e908593ebfdec9389ee63b4eee2f06f150f4afbef188ef351d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 88
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "平行站稳",
+        "ref": {
+          "path": "packages/h-chair-pose/voice/zh/phase.start.m4a",
+          "sha256": "94ad5768dd84892ecd89a5b70557c5875e94193aa18c5a880386dd1b893023df",
+          "bytes": 9201,
+          "durationSeconds": 0.998458
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "2919adfc556d1f650b0347d2259ac24412ef90484663af68067480892e01b76e",
+          "ttsFingerprint": "5a24c94a03c51cb45bdb273466ab0aec86c905f09a09afb5c5e871adadadbed2"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -15.9,
+          "truePeak": -2.6,
+          "leadMs": 40,
+          "tailMs": 98
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.8,
+          "gapSeconds": 0.9,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "后坐举臂",
+        "ref": {
+          "path": "packages/h-chair-pose/voice/zh/phase.peak.m4a",
+          "sha256": "4995c2d3c98b48ebc2ffe1f9b65db40149f68c82eb995fbc9cacb4ffdaa41303",
+          "bytes": 8928,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "6b73a42763ffe4a0c859cbbedf29adc962caf61f7d8c927d8b6a1f85e96334cd",
+          "ttsFingerprint": "43072e781a60281584559a79b9b2e1a05d51f3d6b37ead3aa8c8c89ff146e3c7"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.5,
+          "leadMs": 30,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.7,
+          "gapSeconds": 3.3,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "起身回站",
+        "ref": {
+          "path": "packages/h-chair-pose/voice/zh/phase.end.m4a",
+          "sha256": "94b6e164e843bb2951c4d2e8e9c777ef2eef68cc585829114e7e83ddf944042b",
+          "bytes": 9123,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "9f68974b2068a6f6abfa0ee3e46d4d6fa35bc8c0a22ccf4724d64c56281556e8",
+          "ttsFingerprint": "7b7ee7ebf356de27da8d0bed793a9bce112ee43851e17172d52c402873b6798b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 75
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 5.0,
+          "gapSeconds": 1.0,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Chair Pose",
+        "ref": {
+          "path": "packages/h-chair-pose/voice/en/name.m4a",
+          "sha256": "5a8a2634441f2985cf7dc38af95dcea4caff2ab03a05fbcf076c49e2a245a050",
+          "bytes": 7978,
+          "durationSeconds": 0.835918
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "ca4108b42f0a90bbda6d7419a57c4535e20c638f62d4a398506eb52e44f62c9b",
+          "ttsFingerprint": "a2f6820c303de1945c86ad782a4601f8e57821c4a71a79caf4189a6e723d2dda"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 76
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Sit your hips back, keep your spine long, and reach both arms straight overhead",
+        "ref": {
+          "path": "packages/h-chair-pose/voice/en/primaryCue.m4a",
+          "sha256": "ef277fe7c86e3def586759283d13fe7b06eeff154d09fac970536b069ba858b3",
+          "bytes": 35502,
+          "durationSeconds": 4.179592
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "efa78fd30bd4bf76c4d4233bda28772215a267add7925edc2cd774560995a036",
+          "ttsFingerprint": "341dc47bee92d4144426d561d07d856998f469891969322cbb8133004c70559c"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 80
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Stand hip-width",
+        "ref": {
+          "path": "packages/h-chair-pose/voice/en/phase.start.m4a",
+          "sha256": "19cf274f3ce993db2f1bc2e5f2a01a7796a49ae8041001b1279669d3685e6386",
+          "bytes": 9189,
+          "durationSeconds": 0.998458
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "206b61c1b807556307dc8b61d800d687b3e49be10a2f719de242b41d58c8c2fb",
+          "ttsFingerprint": "abfff9c40506f7b25695f1046f961788781f05b681d73e264b8cbc11a540a697"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 88
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.8,
+          "gapSeconds": 0.9,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Sit back, arms overhead",
+        "ref": {
+          "path": "packages/h-chair-pose/voice/en/phase.peak.m4a",
+          "sha256": "913b770570b5caefedeb651bde7d938b6f4e430d1a95db5a9d40d3bfccc68bdc",
+          "bytes": 14140,
+          "durationSeconds": 1.602177
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "274a29137b1fd5febd7f4545812b8d0b9729fdbeb7a49e4dca1a697062d79aa9",
+          "ttsFingerprint": "5889b238216752f9b2684138fa1c8c998f1fc165fe2da7e4c149fcc3f0a74440"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.5,
+          "leadMs": 30,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.7,
+          "gapSeconds": 3.3,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Stand back up",
+        "ref": {
+          "path": "packages/h-chair-pose/voice/en/phase.end.m4a",
+          "sha256": "bda05bd9f4deb74ea5a7997edaf8774e310cab791e58ad476b4f2ad91a3655d0",
+          "bytes": 8979,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "444626b366f16f92edfd78a7da58739a186bae94b3d17669255ffb2182b20b8d",
+          "ttsFingerprint": "7686f45eb2c9784f40e2e9c6abb732da34707c4c8afe96000b59dd4312fdf283"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 72
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 5.0,
+          "gapSeconds": 1.0,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-chair-pose/voice/zh/phase.start.m4a",
+      "packages/h-chair-pose/voice/en/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

@@ -1,0 +1,160 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-floor-fly-to-press",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-floor-fly-to-press.json",
+    "sha256": "7be9ebcc857b191c15aecdf5e93229448db849a5f0349b9c8cb646d682a6b8d1",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-db-floor-fly-to-press.json",
+    "sha256": "bea76f9b4a7011a52a481239599fc45ab4bf41e789a99f6cf2aec271d227ed77",
+    "spec": "drill-anim/specs/h-db-floor-fly-to-press.js",
+    "specSha256Lf": "129bc63b697b3c6b934da1183e656ad1b6f9193994b8001dafa8ddb8088d1db5"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "哑铃地板飞鸟接推",
+      "en": "Dumbbell Floor Fly to Press"
+    },
+    "purpose": {
+      "zh": "仰卧双手各拿一只哑铃，先像飞鸟一样向两侧打开到大臂碰垫，再把哑铃收到胸口两侧推回去，一下里练胸、肩前侧和大臂后面",
+      "en": "Lying on your back with a dumbbell in each hand, open your arms out to the sides like a fly until your upper arms touch the mat, then bring the dumbbells to the sides of your chest and press them back up. One rep works your chest, the front of your shoulders and the backs of your arms."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "张开到大臂碰垫，收到胸口两侧再推起",
+          "en": "Open until your upper arms touch, tuck, then press up"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "仰卧屈膝，双脚踩地；双手各握一只哑铃举在胸口上方，掌心相对，手臂接近伸直。",
+          "en": "Lie on your back, knees bent and feet flat. Hold a dumbbell in each hand above your chest, palms facing each other, arms almost straight."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "手肘微弯向两侧张开，大臂轻轻碰到垫子就停；大臂留在垫上，屈肘把哑铃收到胸口两侧，掌心转向脚；再推回胸口上方，掌心转回相对。",
+          "en": "With soft elbows, open your arms out to the sides and stop as your upper arms lightly touch the mat. Keep your upper arms down, bend your elbows to bring the dumbbells to the sides of your chest, palms turning toward your feet. Press back up over your chest as your palms turn to face each other again."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "张开时手肘越弯越多，飞鸟变成了推",
+        "en": "Bending your elbows more and more on the way out, so the fly turns into a press."
+      },
+      {
+        "zh": "大臂砸到垫子上再弹起来",
+        "en": "Dropping your upper arms onto the mat and bouncing off it."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "先用轻哑铃，张开时胸口前面拉得太紧就少张一点",
+        "en": "Start with light dumbbells. If the front of your chest pulls too hard as you open, open less."
+      },
+      {
+        "zh": "肩膀前面发紧就停在大臂碰垫之前，哑铃始终在胸口上方走",
+        "en": "If the front of your shoulders feels tight, stop before your upper arms reach the mat, and keep the dumbbells travelling over your chest."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "chest"
+      ],
+      "synergistMuscles": [
+        "deltoids",
+        "triceps",
+        "biceps"
+      ],
+      "equipment": [
+        "dumbbell",
+        "mat"
+      ],
+      "position": "supine",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        },
+        {
+          "id": "rest",
+          "seconds": 0.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "哑铃地板飞鸟接推",
+      "en": "Dumbbell Floor Fly to Press"
+    },
+    "primaryCue": {
+      "zh": "张开到大臂碰垫，收到胸口两侧再推起",
+      "en": "Open until your upper arms touch, tuck, then press up"
+    },
+    "phase.start": {
+      "zh": "向两侧打开",
+      "en": "Open wide"
+    },
+    "phase.peak": {
+      "zh": "收到胸口两侧",
+      "en": "Dumbbells at your chest"
+    },
+    "phase.end": {
+      "zh": "推回胸口上方",
+      "en": "Press back up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.833,
+      "peak": 1.9,
+      "end": 3.967,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

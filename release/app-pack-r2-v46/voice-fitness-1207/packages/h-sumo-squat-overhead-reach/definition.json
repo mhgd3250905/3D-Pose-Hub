@@ -1,0 +1,153 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-sumo-squat-overhead-reach",
+  "text": {
+    "path": "catalog/production/v3-text/h-sumo-squat-overhead-reach.json",
+    "sha256": "c0ab3a307095842368cf63330b6b1371a10d146be9a76a849afac33b22a02b45",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-sumo-squat-overhead-reach.json",
+    "sha256": "14b59013f842941a5ddc8eac77326da317f1d3b1314c1c2cb762f6844c87097d",
+    "spec": "drill-anim/specs/h-sumo-squat-overhead-reach.js",
+    "specSha256Lf": "87e8d0fcaadc99d91ce666b522fb29d0dbc472d879204fb55d5ed784efcecdec"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "宽距深蹲起身举臂",
+      "en": "Sumo Squat to Overhead Reach"
+    },
+    "purpose": {
+      "zh": "宽站距深蹲搭配起身双臂经体侧高举过头，一次联动大腿前侧、内侧、屁股和肩膀，适合徒手热身或全身入门训练",
+      "en": "Pairs a wide-stance sumo squat with sweeping both straight arms out through the sides overhead as you stand, working the quads, inner thighs, glutes, and shoulders in one beginner-friendly bodyweight flow."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "宽站距顺脚尖下蹲，起身双臂经体侧举过头",
+          "en": "Squat wide over your toes, sweep arms out overhead as you stand"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚比肩宽站稳、脚尖向外转约二十五度，全脚掌平踩地面；胸口挺起、视线看前方，下蹲时双膝顺着脚尖方向打开，双臂伸直自然落在大腿外侧。",
+          "en": "Stand wider than shoulder width with toes turned out about twenty-five degrees and feet flat; keep your chest tall and knees tracking over your toes as you squat with straight arms beside your outer thighs."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "脚掌踩地发力站起，同时将双臂保持伸直经身体两侧划大弧举过头顶、掌心相对贴近耳旁；接着再一边屈膝下蹲一边将双臂经体侧放回身旁，连贯循环。",
+          "en": "Drive through flat feet to stand tall while sweeping both straight arms wide out through the sides overhead with palms facing inward near your ears, then bring your arms smoothly back down through the sides as you sink into the next squat."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "下蹲时双膝往里扣，或者脚跟离地、上身向前趴太多",
+        "en": "Letting your knees cave inward, lifting your heels, or folding your torso far forward."
+      },
+      {
+        "zh": "举臂时把胳膊从身前甩上去，或者举过头时耸肩、挺肚子拱腰",
+        "en": "Swinging your arms straight up in front instead of through the sides, shrugging your shoulders, or overarching your back overhead."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "膝盖顺着脚尖方向走、脚跟全程踩实地面，大腿蹲到接近水平或舒适深度即可，不用硬蹲太低",
+        "en": "Track your knees over your toes with heels flat, and squat only to a comfortable depth near parallel."
+      },
+      {
+        "zh": "举过头时肋骨轻收别把腰往前顶，肩膀发紧时双臂呈略宽的 V 字上举即可",
+        "en": "Keep your ribs down without arching your back overhead, and reach in a slightly wider V if your shoulders feel tight."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "adductors",
+        "shoulders"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 12,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 2.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "宽距深蹲起身举臂",
+      "en": "Sumo Squat to Overhead Reach"
+    },
+    "primaryCue": {
+      "zh": "宽站距顺脚尖下蹲，起身双臂经体侧举过头",
+      "en": "Squat wide over your toes, sweep arms out overhead as you stand"
+    },
+    "phase.start": {
+      "zh": "宽距下蹲",
+      "en": "Squat wide"
+    },
+    "phase.peak": {
+      "zh": "起身举臂",
+      "en": "Stand and reach"
+    },
+    "phase.end": {
+      "zh": "随蹲放臂",
+      "en": "Arms down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.8,
+      "peak": 1.767,
+      "end": 2.933,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

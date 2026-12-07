@@ -1,0 +1,169 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-chair-seated-heel-dig",
+  "text": {
+    "path": "catalog/production/v3-text/h-chair-seated-heel-dig.json",
+    "sha256": "9560c5690259297814e208e9c698e56ef3ff8620f75e55e69793f1f9c91b68f5",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b17/recipes/h-chair-seated-heel-dig.json",
+    "sha256": "514b6e8f47179cc8348fd4e2abb0bd4e1e1b6bb973b12bfad2fa47959cde0365",
+    "spec": "drill-anim/specs/h-chair-seated-heel-dig.js",
+    "specSha256Lf": "b32da3613ea42b2750c0cfaf76b302c1151f18d04495ba90ed41b4b9ccb85a7c"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "坐椅交替伸腿脚跟点地",
+      "en": "Chair-Seated Alternating Heel Dig"
+    },
+    "purpose": {
+      "zh": "坐着就能练大腿前面和小腿前面，久坐时让腿动起来",
+      "en": "Works the front of your thighs and shins from a chair, a quick way to get your legs moving when you sit a lot."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "腿伸直往前送，勾脚尖让脚跟轻轻点地",
+          "en": "Straighten your leg forward, toes up, heel taps the floor"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "坐到椅子前半截，背挺直，两手自然垂在椅子两边。",
+          "en": "Sit on the front half of the chair, back tall, arms hanging by the seat."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "脚先离地一点再往前送，最后脚跟竖着落下去，别在地上拖。",
+          "en": "Lift the foot a little before it travels out, then set the heel straight down; no dragging along the floor."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "左右各点一次，算做了 1 次。",
+          "en": "One tap on each side counts as one rep."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "膝盖没伸直就点地，大腿前面没出力",
+        "en": "Tapping before the knee is straight, so the front of the thigh barely works."
+      },
+      {
+        "zh": "身子往后靠着椅背借力",
+        "en": "Leaning back into the chair to help the leg out."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "膝盖伸直时膝盖前面疼，就别伸那么直",
+        "en": "If the front of your knee hurts when it straightens, don't straighten it all the way."
+      },
+      {
+        "zh": "坐稳的椅子，别用带轮子的转椅",
+        "en": "Use a steady chair without wheels."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "tibialis"
+      ],
+      "synergistMuscles": [
+        "hip-flexors"
+      ],
+      "equipment": [
+        "chair"
+      ],
+      "position": "seated",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 10,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 0.8
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        },
+        {
+          "id": "rest",
+          "seconds": 0.3
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "坐椅交替伸腿脚跟点地",
+      "en": "Chair-Seated Alternating Heel Dig"
+    },
+    "primaryCue": {
+      "zh": "腿伸直往前送，勾脚尖让脚跟轻轻点地",
+      "en": "Straighten your leg forward, toes up, heel taps the floor"
+    },
+    "phase.start": {
+      "zh": "伸腿",
+      "en": "Reach out"
+    },
+    "phase.peak": {
+      "zh": "脚跟点地",
+      "en": "Heel taps"
+    },
+    "phase.end": {
+      "zh": "收脚",
+      "en": "Foot in"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.8,
+      "peak": 1.6,
+      "end": 3.133,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

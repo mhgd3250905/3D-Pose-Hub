@@ -1,0 +1,141 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-boat-pose",
+  "text": {
+    "path": "catalog/production/v3-text/h-boat-pose.json",
+    "sha256": "13fe81c002716cc46f0518ffa7c8f864d22d51d0d7cdeed9d5bef1f86e2b58e7",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-boat-pose.json",
+    "sha256": "c8602efaa52f1c0548f04b162ac4401686339c627e0ed2e894e3c6ca90aee61a",
+    "spec": "drill-anim/specs/h-boat-pose.js",
+    "specSha256Lf": "7aee3e55b9b38bde30ee9a6430b15f59f525bba1f4507411c1a8cc20e51ea4d1"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "屈膝船式",
+      "en": "Bent-Knee Boat Pose"
+    },
+    "purpose": {
+      "zh": "坐骨稳坐垫面，上身挺直后倾，双腿屈膝抬到小腿水平、双臂平伸停留，练腹部和腿根耐力",
+      "en": "Balance on your sit-bones with a straight reclined back, shins level, and straight arms forward to build abs and hip-flexor endurance."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "背挺直后倾，小腿抬平，双臂平伸掌心相对",
+          "en": "Lean back with a straight spine, lift your shins parallel to the floor, arms forward"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "用坐骨稳住身体，胸口轻轻挺起别塌腰，双脚离开垫子、膝盖弯成直角。",
+          "en": "Balance on your sit-bones, keep your chest tall without rounding your lower back, and bend your knees to right angles."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "两手向前伸直、掌心相对，肩膀放松往下沉，眼睛平看前方脚尖。",
+          "en": "Reach both arms straight ahead with palms facing each other, drop your shoulders, and look forward toward your toes."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "下背弓起来塌腰，重心往尾骨后面滚",
+        "en": "Rounding your lower back and rolling backward off your sit-bones."
+      },
+      {
+        "zh": "小腿往下掉不水平，或者耸肩含胸憋气",
+        "en": "Letting your shins droop below level, shrugging your shoulders, or holding your breath."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "觉得轻松想进阶时，在背挺直不塌腰的前提下慢慢把双腿伸直成 V 字；腰一弓就退回屈膝",
+        "en": "To progress once steady, slowly straighten your legs into a full V while keeping your back straight; bend your knees again if your lower back rounds."
+      },
+      {
+        "zh": "下背发紧或酸胀时，把脚放回垫子歇一下，或者上身少往后倾一点",
+        "en": "If your lower back feels strained, set your feet down to rest or lean back less far."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "abs",
+        "hip-flexors"
+      ],
+      "synergistMuscles": [
+        "quadriceps",
+        "erectors"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "seated",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "time",
+      "sets": 3,
+      "seconds": 20,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "source": "static-hold r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "屈膝船式",
+      "en": "Bent-Knee Boat Pose"
+    },
+    "primaryCue": {
+      "zh": "背挺直后倾，小腿抬平，双臂平伸掌心相对",
+      "en": "Lean back with a straight spine, lift your shins parallel to the floor, arms forward"
+    },
+    "phase.start": {
+      "zh": "坐稳屈膝",
+      "en": "Sit tall, knees bent"
+    },
+    "phase.peak": {
+      "zh": "后倾抬腿",
+      "en": "Lean back, shins level"
+    },
+    "phase.end": {
+      "zh": "放脚回坐",
+      "en": "Lower feet, sit up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.8,
+      "peak": 1.7,
+      "end": 5.0,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-side-plank-reach-through-straight",
+  "text": {
+    "path": "catalog/production/v3-text/h-side-plank-reach-through-straight.json",
+    "sha256": "5ae4980e8ebf24080c66fad81087e6dcdfa836f63d837764eac5af1722e260df",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b4-hark/recipes/h-side-plank-reach-through-straight.json",
+    "sha256": "6778b02053b9eac5c4bc50f838b085fd3d7261942cb094ea2f0df6095e851d11",
+    "spec": "drill-anim/specs/h-side-plank-reach-through-straight.js",
+    "specSha256Lf": "31ccaca09c0f75ace0a75fd9dbbdecfbcf4ac6b4469a4281aa06622ea927479c"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "侧桥穿手转体（直臂）",
+      "en": "Straight-Arm Side Plank Reach-Through"
+    },
+    "purpose": {
+      "zh": "练腰两侧和肩膀，转身穿手时身体照样撑得住",
+      "en": "Works the sides of your waist and your shoulders, holding the side plank while you turn and thread your arm under."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "胸口转向地面，上面的手从胸口下面穿过去",
+          "en": "Turn your chest to the floor and thread your top hand under it"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "撑地的手掌在肩膀正下方，胳膊伸直，屁股抬起成一条线。",
+          "en": "Support hand right under the shoulder, arm straight, hips up in one line."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "打开时上面的手指向天花板，胸口跟着转向前面。",
+          "en": "Open back up with the top hand pointing to the ceiling, chest turning to the front."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "屁股往下掉，身体弯成香蕉",
+        "en": "Hips sagging so your body bends like a banana."
+      },
+      {
+        "zh": "撑地的手跑到肩膀前面",
+        "en": "Support hand drifting out in front of the shoulder."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "撑不住就把下面的膝盖跪在垫子上做",
+        "en": "If you can't hold it, drop the bottom knee to the mat."
+      },
+      {
+        "zh": "撑地的手腕发疼，就改成前臂撑着做",
+        "en": "If the support wrist hurts, do it on your forearm instead."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "obliques",
+        "abs"
+      ],
+      "synergistMuscles": [
+        "deltoids",
+        "glutes"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "side-lying",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 6,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "perSide": "each-side-separately",
+      "sideSwitchSeconds": 10,
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "侧桥穿手转体（直臂）",
+      "en": "Straight-Arm Side Plank Reach-Through"
+    },
+    "primaryCue": {
+      "zh": "胸口转向地面，上面的手从胸口下面穿过去",
+      "en": "Turn your chest to the floor and thread your top hand under it"
+    },
+    "phase.start": {
+      "zh": "手往下穿",
+      "en": "Thread under"
+    },
+    "phase.peak": {
+      "zh": "穿到最远",
+      "en": "Reach through"
+    },
+    "phase.end": {
+      "zh": "打开指天",
+      "en": "Open up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 11.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.933,
+      "peak": 2.267,
+      "end": 4.267,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

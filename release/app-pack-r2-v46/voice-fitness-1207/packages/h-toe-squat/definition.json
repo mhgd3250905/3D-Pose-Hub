@@ -1,0 +1,139 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-toe-squat",
+  "text": {
+    "path": "catalog/production/v3-text/h-toe-squat.json",
+    "sha256": "852a439e2d61ec9947dd23dac2ab703628c4a994afd87a90002f627869cc4a7e",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-toe-squat.json",
+    "sha256": "11732e5fbcbe41f6bbe11f0950605985cdd5ebc896755750617f786be50adf81",
+    "spec": "drill-anim/specs/h-toe-squat.js",
+    "specSha256Lf": "940c837815082d565f08dddde63d0191eeb60f6ebb1fc11626483fceaaa41cf0"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "跪坐勾趾足底拉伸",
+      "en": "Toe Squat"
+    },
+    "purpose": {
+      "zh": "双膝跪地、十个脚趾回勾踩实，坐到竖起的脚跟上，拉开脚底和脚趾后侧，顺带放松小腿",
+      "en": "Kneel with your toes tucked under and sit back onto your upright heels to open up the soles of your feet, toes, and calves."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "十个脚趾回勾踩实垫子，屁股坐到竖起的脚跟上",
+          "en": "Tuck all ten toes under and sit onto your upright heels"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "两膝盖微微分开跪实垫面，脚后跟朝上立直，别往两边倒。",
+          "en": "Rest your knees solidly on the mat, slightly apart, and keep your heels upright instead of rolling out."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "上身立直，双手轻轻放在大腿前面，眼睛平看前方，别驼背低头。",
+          "en": "Sit tall with your hands resting lightly on your thighs, eyes forward, without slouching."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "脚后跟往外撇开，小脚趾翘离垫子",
+        "en": "Heels rolling outward so your pinky toes lift off the mat."
+      },
+      {
+        "zh": "上身往前趴或驼背，把重量全压到膝盖上",
+        "en": "Leaning forward or rounding your back, shifting all your weight onto your knees."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "脚底、脚趾或脚踝绷得太狠时，上身微微往前倾，手扶垫子分担重量",
+        "en": "If your soles, toes, or ankles feel too intense, lean slightly forward with your hands on the mat to take some weight off."
+      },
+      {
+        "zh": "跪着的膝盖不舒服时，膝盖下面多垫一条折好的毛巾",
+        "en": "If your knees feel sore on the mat, slide a folded towel underneath them."
+      }
+    ],
+    "tags": {
+      "category": "stretch",
+      "activeMuscles": [
+        "calves"
+      ],
+      "synergistMuscles": [
+        "quadriceps"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "kneeling",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 30,
+      "restSeconds": 15
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "source": "static-hold r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "跪坐勾趾足底拉伸",
+      "en": "Toe Squat"
+    },
+    "primaryCue": {
+      "zh": "十个脚趾回勾踩实垫子，屁股坐到竖起的脚跟上",
+      "en": "Tuck all ten toes under and sit onto your upright heels"
+    },
+    "phase.start": {
+      "zh": "勾趾跪好",
+      "en": "Tuck toes, kneel"
+    },
+    "phase.peak": {
+      "zh": "坐上脚跟",
+      "en": "Sit on heels"
+    },
+    "phase.end": {
+      "zh": "轻轻抬起",
+      "en": "Ease up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.767,
+      "peak": 1.567,
+      "end": 5.167,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-supine-alternating-leg-lower",
+  "definitionSha256": "a9aa8ed04b1d547c627eaa9c3cf88e4db8a9177e84cce52f0bcff6b2b61c944e",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 1.0,
+    "peak": 2.067,
+    "end": 3.267,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "仰卧交替直腿下放",
+        "ref": {
+          "path": "packages/h-supine-alternating-leg-lower/voice/zh/name.m4a",
+          "sha256": "82efc5c224ac981959f72ba0a0b1de78198fdcf19785fc8c712e20deccb4a90f",
+          "bytes": 14978,
+          "durationSeconds": 1.695057
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "509f9c69be951072d2dadc882edc2491e6552282c04874a42c2d6e2062c20e92",
+          "ttsFingerprint": "8dbb71352a62c46b49645667c7034d660161ed799eac1ee2152ae0a944b23626"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 95
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "腰贴住垫子，一条直腿往下放，另一条竖着不动",
+        "ref": {
+          "path": "packages/h-supine-alternating-leg-lower/voice/zh/primaryCue.m4a",
+          "sha256": "e7edbe0981ab640d6313afddcf8fb2f8d52d7ec79d02bec39a10c685110a56e6",
+          "bytes": 33849,
+          "durationSeconds": 3.993832
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "a91b0b8cf621fb6250eacb9d7768d08f9121e632118a6976ca41930645d3e1a2",
+          "ttsFingerprint": "607503d5cf75c2b0f167723127175110d4256e3ad40db919d023af53f49a0527"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 84
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "放一条腿",
+        "ref": {
+          "path": "packages/h-supine-alternating-leg-lower/voice/zh/phase.start.m4a",
+          "sha256": "dd40d7d08bb4ceb9d2972925df3410620f139a5374d8d3511ce36589c707f3b6",
+          "bytes": 8204,
+          "durationSeconds": 0.882358
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "a255c568ea80d9c55fdcf83097a6576e7dca9290556640a28eb29ac909633388",
+          "ttsFingerprint": "ba72f73a1a74ed65ad6a3c941640d01cd05776a581735ac40c93a566121773e9"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 10,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.0,
+          "gapSeconds": 1.067,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "离地一拳",
+        "ref": {
+          "path": "packages/h-supine-alternating-leg-lower/voice/zh/phase.peak.m4a",
+          "sha256": "3a3a77d5b9dc01de710288c7dcbb26e1ebe8223842fe146eb4bee53f3d127688",
+          "bytes": 8611,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "640eaa0b074fa497f8c6d9e9b6d071fef032d9dd9903cc514e4ec40cdc402843",
+          "ttsFingerprint": "3ab267c983ed6d7c9629c5b649cdebb1029dc82cea5b4cff3f1e907bf3c52f45"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -3.1,
+          "leadMs": 40,
+          "tailMs": 99
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.067,
+          "gapSeconds": 1.2,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "抬回竖直",
+        "ref": {
+          "path": "packages/h-supine-alternating-leg-lower/voice/zh/phase.end.m4a",
+          "sha256": "6dba4fd64964f1eea410f24572280eaded05fc9d4447960eb4e503e2fd221154",
+          "bytes": 9613,
+          "durationSeconds": 1.044898
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "f4c13ab099a818a3b68656b0810e4896b52ebdc4144ca4dc7b4ee048a48c97ce",
+          "ttsFingerprint": "beceacb1f83a44a080fd468839868991547420e19ad5428dd0b42a636ea7b727"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 95
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.267,
+          "gapSeconds": 5.233,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Supine Alternating Leg Lower",
+        "ref": {
+          "path": "packages/h-supine-alternating-leg-lower/voice/en/name.m4a",
+          "sha256": "8e476540e8fac1f910188fb770521a11635fcca09784957561ca65126b65b53f",
+          "bytes": 15804,
+          "durationSeconds": 1.811156
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "41dbe15d1396139873186927baa6b25254db88cc7b12196a410b3f4d779ccec6",
+          "ttsFingerprint": "3d9befc068041a788de7c618425fa0617fcb73814c4cfba765f04ae81fec9a01"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -1.8,
+          "leadMs": 40,
+          "tailMs": 91
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Lower back on the mat; lower one straight leg while the other stays up",
+        "ref": {
+          "path": "packages/h-supine-alternating-leg-lower/voice/en/primaryCue.m4a",
+          "sha256": "7e9d83b639979fc8fe7938cbca5db65a278ad7aaaebd35f4817391941cae5cc6",
+          "bytes": 30306,
+          "durationSeconds": 3.552653
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "0ffd5c7235942d82e1414b80ff45b852d90713f96c68b207f84ecef0f82d1d40",
+          "ttsFingerprint": "ed6bd6345f6d121dbb829f1e5d332d907f840436a6235632fb89ff3aab4bd37d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.0,
+          "leadMs": 30,
+          "tailMs": 63
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Lower one leg",
+        "ref": {
+          "path": "packages/h-supine-alternating-leg-lower/voice/en/phase.start.m4a",
+          "sha256": "055929e113bba17690e63fb483c9e23bf20efe7848002ee571b2e323f755139d",
+          "bytes": 9419,
+          "durationSeconds": 1.044898
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "a6883984adb576a61ecec12c79cc4b4c1412ef8391df2bbae59f892627fb291d",
+          "ttsFingerprint": "88e6f94205356f31f28229804f382379fe2b9b8214e136eec539b449207f752d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 75
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.0,
+          "gapSeconds": 1.067,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "Fist above floor",
+        "ref": {
+          "path": "packages/h-supine-alternating-leg-lower/voice/en/phase.peak.m4a",
+          "sha256": "aea02c702a377f5bc74a4764c45a5e82f5e9b829afea268394beaced1f45a878",
+          "bytes": 10383,
+          "durationSeconds": 1.137778
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "9e8523cc53c3001ae4759403bb95e0df1e07e90cfcfb42cf9c3e7a15a8f3be83",
+          "ttsFingerprint": "04a9cf5143477b7d37ac66f6c342c61d0cf8ea46ce01ba8c3359b3f22560e1bb"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 20,
+          "tailMs": 88
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.067,
+          "gapSeconds": 1.2,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Leg up",
+        "ref": {
+          "path": "packages/h-supine-alternating-leg-lower/voice/en/phase.end.m4a",
+          "sha256": "40bf9300c08436b03882823971006bbf131a398f7f8cd74403bdd1fa1b5a7fcc",
+          "bytes": 6138,
+          "durationSeconds": 0.603719
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "50a2d01dd51e47f8301d6ba36eb4c5a9dd5d8a607e214a947658a3540284b7c2",
+          "ttsFingerprint": "fe923146a59a2004ddf0d7614173015398775b54bc230212aba27d87bbfb1e9b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 54
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.267,
+          "gapSeconds": 5.233,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": []
+  },
+  "status": "technical-passed"
+}

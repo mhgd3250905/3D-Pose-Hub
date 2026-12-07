@@ -1,0 +1,322 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-lateral-line-hop",
+  "definitionSha256": "920c6ae09d9dfadf5b57217c554679ff8fedfffcc6e2081bf47e0cf0526fbde5",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.3,
+    "peak": 0.367,
+    "end": 0.467,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "双脚左右跳线",
+        "ref": {
+          "path": "packages/h-lateral-line-hop/voice/zh/name.m4a",
+          "sha256": "671d0a0f7e9040ebf505b5b068c2ed0c55f268e70831dca063c68b1f4c6d51d6",
+          "bytes": 12401,
+          "durationSeconds": 1.369977
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "eae4fbe7403506b9dbede995441c24f78e1d69d96b0e335106f2a46c01cef7c7",
+          "ttsFingerprint": "b7ccd54671f2da880821e0b648ba3cbe88b39409bfe3ea498f6e627c61ced00f"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 80
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "双脚并拢，左右小跳过线",
+        "ref": {
+          "path": "packages/h-lateral-line-hop/voice/zh/primaryCue.m4a",
+          "sha256": "c7854016c9032215aa781b15d1f692409f678faf695859c4c3c3f1bd35cdae7d",
+          "bytes": 20035,
+          "durationSeconds": 2.298776
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "9049655b5f20ce0f7c7100e4dfd500f065c280df8c28d975dc25f99f1165ad6a",
+          "ttsFingerprint": "adcb8dec12da5be7f34ecf0ffe78432c003d36241454f28e07aa9af196511d42"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 79
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "并脚站在线右边",
+        "ref": {
+          "path": "packages/h-lateral-line-hop/voice/zh/phase.start.m4a",
+          "sha256": "d8a8e37d8d0250f5c94cea5ee29e2c65431ba89cad6bd2f64f71c49cf69ee17f",
+          "bytes": 13540,
+          "durationSeconds": 1.509297
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "226b72afff693d3b6c52801535e0400d05b52b86d3791b68a5f29639ae9289f0",
+          "ttsFingerprint": "4df330691f2e556d19d47cd8993bbafd736c2f1466a9db03c56ce06e12c4d283"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.1,
+          "leadMs": 40,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.3,
+          "gapSeconds": 0.067,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "跳到左边",
+        "ref": {
+          "path": "packages/h-lateral-line-hop/voice/zh/phase.peak.m4a",
+          "sha256": "daac5d675a5d5afc9e45c108fb0b6686186d31b99c929c1f75ffe75751961c86",
+          "bytes": 8947,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "3e22518f7a284a81f1a3eaa3eed8df49052092a9b5ba8f27167bfa5ce7af8754",
+          "ttsFingerprint": "3ac8f936a77a8b2cdbeb2e0007f861f7917db6d9971d63dce4055f4a903526c8"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -3.8,
+          "leadMs": 40,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.367,
+          "gapSeconds": 0.1,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "跳回右边",
+        "ref": {
+          "path": "packages/h-lateral-line-hop/voice/zh/phase.end.m4a",
+          "sha256": "371bbd77a88efd1d87ee49bdfb2c068a2d5e74b8eae591ceca8064594bb1781a",
+          "bytes": 9022,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "211fa6e321c0891e744a5362aef55eb02734479a0a76179c30251159ff3e61d6",
+          "ttsFingerprint": "de5e22ace51bd48eac1e98847b8039c3f8e59ac90df5b67032fc73330e34a8d3"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -3.6,
+          "leadMs": 40,
+          "tailMs": 95
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.467,
+          "gapSeconds": 2.533,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Lateral Line Hop",
+        "ref": {
+          "path": "packages/h-lateral-line-hop/voice/en/name.m4a",
+          "sha256": "a782b5bc350eb91f4aaea4dc38dde2d8e8382492ee14aec7132a8792c2439931",
+          "bytes": 9956,
+          "durationSeconds": 1.091338
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "206947db34eacce4fc9218cb9b1884da4ab570aa54811740ddb9051db12c8986",
+          "ttsFingerprint": "012a03a6ea03915252dcd478ac120187ea779416ba6d99c1dae95fe6395679e8"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.0,
+          "leadMs": 40,
+          "tailMs": 101
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Feet together, hop side to side over the line",
+        "ref": {
+          "path": "packages/h-lateral-line-hop/voice/en/primaryCue.m4a",
+          "sha256": "49aa5ac9d2fa05e0eaf1a1fee07dc6386253adfa0f56c464c10af3438403d662",
+          "bytes": 22207,
+          "durationSeconds": 2.577415
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "4229dea5bd767c7a198ba27fbd5cdc983a88ae02f859f8016e55ea8a58f9eddd",
+          "ttsFingerprint": "5576f5ba76b1f38d04ae7a9ae9a6df1687fe3b0ea7c324089222c24cdd7f98c0"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 10,
+          "tailMs": 97
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Feet together, right side",
+        "ref": {
+          "path": "packages/h-lateral-line-hop/voice/en/phase.start.m4a",
+          "sha256": "f9d6605f580a4b7d5dc12bcb838a7da8f3b672cc6fa1effdcd65f20658cfcde0",
+          "bytes": 15097,
+          "durationSeconds": 1.695057
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "984f3f1250844fdb7fd50a40fac4e2a8f6cbc5c68106cb82a1e0e58ac3f0c4ee",
+          "ttsFingerprint": "3472be641223c5ab40934f422f83be88e66b23878c9beecf3cfebe4cac61c124"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 10,
+          "tailMs": 75
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.3,
+          "gapSeconds": 0.067,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Hop left",
+        "ref": {
+          "path": "packages/h-lateral-line-hop/voice/en/phase.peak.m4a",
+          "sha256": "39785f0a7ce76d1a63edf5123d7368cf982f173d941d2186ebb0347ec5e14748",
+          "bytes": 7446,
+          "durationSeconds": 0.766259
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "ad7bb584926f39642e8a7688de807cd0d11d0be36747ac23a7095cad49bd6125",
+          "ttsFingerprint": "d488ed37e086c2d32c7e73b11137e9293d2b8d06e319fff90857ddeb8ce33883"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 76
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.367,
+          "gapSeconds": 0.1,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "Hop back right",
+        "ref": {
+          "path": "packages/h-lateral-line-hop/voice/en/phase.end.m4a",
+          "sha256": "52bdd5ab13a354f590146c4acc5e7efb29dc135109bbc22f11c6b130e9b9f8a4",
+          "bytes": 9143,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "39b9c7c5afd6a61d2220691ec896ff3e4119b60a02768735eb33b5a6fe1a173e",
+          "ttsFingerprint": "b34ca0344560f531cd8402829c7f7ff2ddb9fc5ee01f49cf1e026abea356ea2a"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -1.7,
+          "leadMs": 20,
+          "tailMs": 65
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.467,
+          "gapSeconds": 2.533,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-lateral-line-hop/voice/zh/phase.start.m4a",
+      "packages/h-lateral-line-hop/voice/zh/phase.peak.m4a",
+      "packages/h-lateral-line-hop/voice/en/phase.start.m4a",
+      "packages/h-lateral-line-hop/voice/en/phase.peak.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

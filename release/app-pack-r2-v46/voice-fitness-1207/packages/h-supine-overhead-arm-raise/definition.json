@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-supine-overhead-arm-raise",
+  "text": {
+    "path": "catalog/production/v3-text/h-supine-overhead-arm-raise.json",
+    "sha256": "12c29fe08f13e574d942d8a4ab18380162fddddb2b112cbc74909911099fde82",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b16/recipes/h-supine-overhead-arm-raise.json",
+    "sha256": "a9ca315312263cf68596678487b99060ae8d623fcbdbc2ee138ae98f8ac6dc13",
+    "spec": "drill-anim/specs/h-supine-overhead-arm-raise.js",
+    "specSha256Lf": "b3a805a521c33483929082c96feb352e0eff2534a9ceca5ccedaef8f4daf7617"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "仰卧直臂上举过头",
+      "en": "Supine Overhead Arm Raise"
+    },
+    "purpose": {
+      "zh": "躺着把胳膊举过头顶，让肩膀往上举得更开、更顺",
+      "en": "Raise your arms overhead while lying down to open up your shoulders for reaching up."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "肋骨贴住垫子，两臂伸直举过头",
+          "en": "Ribs stay down, straight arms reach overhead"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "起手时手心朝下贴垫，举到胸口上方时转成掌心相对。",
+          "en": "Start palms down on the mat; by the time your arms pass over your chest, palms face each other."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "举到头后面能到哪儿到哪儿，手悬在垫子上方就够，不用硬贴地。",
+          "en": "Go as far behind your head as feels easy; hands hovering above the mat is plenty."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "手往头后够的时候腰拱起来、肋骨往上翻",
+        "en": "Arching your lower back and flaring your ribs as your hands go overhead."
+      },
+      {
+        "zh": "弯手肘把手凑到垫子上",
+        "en": "Bending your elbows to get your hands down to the mat."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "肩膀前面夹着疼，就只举到脸正上方",
+        "en": "If the front of your shoulder pinches, stop with your arms above your face."
+      },
+      {
+        "zh": "手臂举过头发麻，就放下来歇一下",
+        "en": "If your arms tingle overhead, bring them down and rest a moment."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "lats",
+        "upper-back",
+        "abs"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "supine",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 10,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "仰卧直臂上举过头",
+      "en": "Supine Overhead Arm Raise"
+    },
+    "primaryCue": {
+      "zh": "肋骨贴住垫子，两臂伸直举过头",
+      "en": "Ribs stay down, straight arms reach overhead"
+    },
+    "phase.start": {
+      "zh": "举过头",
+      "en": "Reach overhead"
+    },
+    "phase.peak": {
+      "zh": "停在头后",
+      "en": "Hold behind head"
+    },
+    "phase.end": {
+      "zh": "放回体侧",
+      "en": "Arms to sides"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 7.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.233,
+      "peak": 2.7,
+      "end": 4.833,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

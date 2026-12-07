@@ -1,0 +1,159 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-bear-bird-dog",
+  "text": {
+    "path": "catalog/production/v3-text/h-bear-bird-dog.json",
+    "sha256": "57cca0b4798f0254691b319458e8048b578b10163b1bf171bd735ce77c5083cf",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b9-anti/recipes/h-bear-bird-dog.json",
+    "sha256": "92bdbfa1fb8e6c68941eca1967153e441a03a9db376db1a6ea929bbf84f4d053",
+    "spec": "drill-anim/specs/h-bear-bird-dog.js",
+    "specSha256Lf": "4dcd66fb7ca73965c8f598ecea4a1358ceb7b73d70814917b50992ffd83921fc"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "熊式悬膝鸟狗",
+      "en": "Bear Plank Bird Dog"
+    },
+    "purpose": {
+      "zh": "膝盖悬空做鸟狗，比普通鸟狗更练肚子、屁股和肩膀",
+      "en": "A bird dog with your knees hovering, much harder on your abs, glutes and shoulders than the regular one."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "膝盖离地悬着，伸一只手和另一侧的腿",
+          "en": "Knees hover; reach one arm and the opposite leg"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双手在肩膀下面、膝盖在胯下面，膝盖只离地一点点，背平得能放一杯水。",
+          "en": "Hands under shoulders, knees under hips and just off the floor; back flat enough to balance a cup."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "一只手配另一侧的腿，两组手脚各伸一回记 1 次；撑地那侧的膝盖整组都不落地。",
+          "en": "One arm with the opposite leg; once both pairs have reached, that is one. The support knee never touches down."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "伸腿时屁股往一边翻，腿踢得比屁股还高",
+        "en": "Hips rolling open and the leg kicking higher than your butt."
+      },
+      {
+        "zh": "撑地那侧的膝盖落到垫子上歇着",
+        "en": "Letting the support knee drop to the mat for a rest."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "做不满时膝盖跪地，先做普通鸟狗",
+        "en": "If you can't finish, put your knees down and do a regular bird dog."
+      },
+      {
+        "zh": "手腕吃不住劲时，手指张开抓地分担一下",
+        "en": "If your wrists complain, spread your fingers and grip the floor to share the load."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "abs",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "quadriceps",
+        "deltoids",
+        "lower-back"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "quadruped",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 6,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "熊式悬膝鸟狗",
+      "en": "Bear Plank Bird Dog"
+    },
+    "primaryCue": {
+      "zh": "膝盖离地悬着，伸一只手和另一侧的腿",
+      "en": "Knees hover; reach one arm and the opposite leg"
+    },
+    "phase.start": {
+      "zh": "伸手蹬腿",
+      "en": "Reach out"
+    },
+    "phase.peak": {
+      "zh": "身子放平",
+      "en": "Stay flat"
+    },
+    "phase.end": {
+      "zh": "手脚收回",
+      "en": "Tuck back in"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.533,
+      "peak": 1.167,
+      "end": 2.367,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

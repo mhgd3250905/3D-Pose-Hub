@@ -1,0 +1,160 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-kneeling-band-crunch",
+  "text": {
+    "path": "catalog/production/v3-text/h-kneeling-band-crunch.json",
+    "sha256": "c6eee8732b409aba3c5d525b651f5825d969b8988cfcc3d75250e991210acb5c",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-kneeling-band-crunch.json",
+    "sha256": "16be15067cf6f7638b277f5908a077d49e5e2bdac4bc347ba5aa783cceca7b48",
+    "spec": "drill-anim/specs/h-kneeling-band-crunch.js",
+    "specSha256Lf": "95d20082c7c7007cf38ef6b1e86424762334c2ec8a9ac3b14154bd3604bd814b"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "跪姿弹力带卷腹",
+      "en": "Kneeling Band Crunch"
+    },
+    "purpose": {
+      "zh": "弹力带挂在门顶的门锚上，面向门跪在垫子上，双手握住带子两端放在头两侧；胯留在膝盖上方不动，把上身卷下去、胸口朝向大腿，再慢慢卷回挺直；练肚子前面的腹肌。",
+      "en": "With a band looped over a door anchor, kneel on the mat facing the door and hold both ends of the band beside your head. Keep your hips over your knees, curl your upper body down until your chest faces your thighs, then slowly roll back up tall. Works the abs at the front of your stomach."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "卷下去，胸口找大腿",
+          "en": "Curl down, chest toward your thighs"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "把弹力带挂在门顶的门锚上，面向门跪在垫子上，两膝与胯同宽，脚背贴垫。双手各握带子一端，拳头放在头两侧、别贴住头，上身挺直、稍微前倾。",
+          "en": "Loop the band over a door anchor at the top of the door and kneel on the mat facing it, knees hip-width apart, tops of your feet on the mat. Hold one end of the band in each hand with your fists beside your head, not touching it, and kneel tall with a slight forward lean."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "胯留在膝盖正上方，吐气把上身一节一节卷下去，胸口朝向大腿，手肘往大腿中段带、不碰到腿；停一下，再慢慢把上身卷回挺直。",
+          "en": "Keep your hips right above your knees. Breathe out and curl your upper body down bit by bit until your chest faces your thighs, bringing your elbows toward the middle of your thighs without touching them. Pause, then slowly roll back up tall."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "屁股往后坐、用身体重量往下压，变成跪坐",
+        "en": "Sitting back toward your heels and using your body weight to pull down."
+      },
+      {
+        "zh": "用手臂把带子往下拉，拳头离开了头两侧",
+        "en": "Pulling the band down with your arms so your fists leave the sides of your head."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "跪着膝盖不舒服，就在膝盖下面多垫一层",
+        "en": "If kneeling bothers your knees, add extra padding under them."
+      },
+      {
+        "zh": "门要关紧、门锚卡牢再开始；背不舒服就卷浅一点，换松一点的弹力带",
+        "en": "Close the door fully and make sure the anchor is secure before you start. If your back feels uncomfortable, curl less deeply and use a lighter band."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "abs"
+      ],
+      "synergistMuscles": [
+        "obliques"
+      ],
+      "equipment": [
+        "band",
+        "door-anchor",
+        "mat"
+      ],
+      "position": "kneeling",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "startingSide": null,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 12,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.6
+        },
+        {
+          "id": "rest",
+          "seconds": 0.4
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "跪姿弹力带卷腹",
+      "en": "Kneeling Band Crunch"
+    },
+    "primaryCue": {
+      "zh": "卷下去，胸口找大腿",
+      "en": "Curl down, chest toward your thighs"
+    },
+    "phase.start": {
+      "zh": "卷下去",
+      "en": "Curl down"
+    },
+    "phase.peak": {
+      "zh": "胸口找大腿",
+      "en": "Chest to thighs"
+    },
+    "phase.end": {
+      "zh": "慢慢卷回",
+      "en": "Roll back up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.767,
+      "peak": 1.767,
+      "end": 3.067,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

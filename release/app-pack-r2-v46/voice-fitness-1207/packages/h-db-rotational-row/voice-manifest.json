@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-db-rotational-row",
+  "definitionSha256": "ad308d940eda4a17a0f95bdd6ad4ed11dcefb604914ccccefde62175a38b80dd",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.6,
+    "peak": 1.4,
+    "end": 3.133,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "哑铃分腿单臂转体划船",
+        "ref": {
+          "path": "packages/h-db-rotational-row/voice/zh/name.m4a",
+          "sha256": "66993a3ef1a65d1fe5e292289b7499e17263b5d34a28258f6f642ff4208638dd",
+          "bytes": 18997,
+          "durationSeconds": 2.182676
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "dbc065e583a8e12de067641d8901a872a7f7ce2f4ef4c7ef86ad6ac8f8389c4f",
+          "ttsFingerprint": "9703a0764e798dcbe679011f8ed7309be247c9be3a89e2ec2c7958de3a6bab6d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.5,
+          "leadMs": 30,
+          "tailMs": 73
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "空手稳放前腿大腿上，持铃划向胯侧并把胸口转开",
+        "ref": {
+          "path": "packages/h-db-rotational-row/voice/zh/primaryCue.m4a",
+          "sha256": "4fdd5dd22660de4cad6b8b6a4f33b5e5bbc582b0da4d5db228952702a90cb51c",
+          "bytes": 39176,
+          "durationSeconds": 4.643991
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "8886a30fd566e542b295e77f7edf79e0c934f1b44b50329d01b87451c4394a71",
+          "ttsFingerprint": "64afc9371d8f40cd303b61289d7094b275b84f3ac6ee1c73ef9c4ac9c967b240"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 84
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "划向胯侧",
+        "ref": {
+          "path": "packages/h-db-rotational-row/voice/zh/phase.start.m4a",
+          "sha256": "3d2a1c1a69fbc73f1bf5e4c3311a557210fc083a1597b8ffadfdb4b87127be48",
+          "bytes": 9365,
+          "durationSeconds": 0.998458
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "5dfeb05b977952ef65bf2b28c541769fa20143c9ed0d74e297779629c8db3df1",
+          "ttsFingerprint": "5b6f9fa634aa94bd721114423a206d89c02d45053ba1ace2081210c3dc13292d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 88
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.6,
+          "gapSeconds": 0.8,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "胸口转开",
+        "ref": {
+          "path": "packages/h-db-rotational-row/voice/zh/phase.peak.m4a",
+          "sha256": "01e8d74c886eb4c59420c28f3e2892ce49016f7fee81e1f43793f8fcff7070b2",
+          "bytes": 9917,
+          "durationSeconds": 1.068118
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "86e583fd5697c686622be099fac7dcc86fdd642e205de9af0ff58f37406c9dbe",
+          "ttsFingerprint": "4a9e76dbffd59f1a12cae37a1a688939af9b0d6321bb63bae33d6fe124353c7c"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 78
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.4,
+          "gapSeconds": 1.733,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "转回放直",
+        "ref": {
+          "path": "packages/h-db-rotational-row/voice/zh/phase.end.m4a",
+          "sha256": "48eb06c14c4258a141bf95dc5805e47b91e8baa0cc6b827c36c229804a350edd",
+          "bytes": 9541,
+          "durationSeconds": 1.021678
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "01a7172c04189df9072fb5e5d771770765bf67d7068ffc62cf4221e49ebc2c96",
+          "ttsFingerprint": "0f8f5d4fcebb78160ec4d527166aa88c9f55cb5bf8de6857f9abcd52ee5c4c21"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.5,
+          "leadMs": 30,
+          "tailMs": 82
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.133,
+          "gapSeconds": 4.867,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Split-Stance Single-Arm Rotational Dumbbell Row",
+        "ref": {
+          "path": "packages/h-db-rotational-row/voice/en/name.m4a",
+          "sha256": "6e0ca56d8fd22e621ca6bb227cf903422ba9587672d5c40104183e82c4244eb6",
+          "bytes": 21389,
+          "durationSeconds": 2.461315
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "222efa2ad0b7a24bab83d83643bdbef781f85ae3671304735187baf00d884892",
+          "ttsFingerprint": "9e5b76fbe724cff72b5e22f201f893b4fb4f43d4492131cd4fa40713625bcad7"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 91
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Brace your free hand on your front thigh, row the weight to your hip and open your chest",
+        "ref": {
+          "path": "packages/h-db-rotational-row/voice/en/primaryCue.m4a",
+          "sha256": "147291479151ab6f342cfdafe0fbcb11c496d3ff60d09c30da0fe2bab4c79348",
+          "bytes": 34720,
+          "durationSeconds": 4.086712
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "3a58092724966bc962f927b6f7f2de6d9913620694fd44a96a422617e4a41c76",
+          "ttsFingerprint": "014a94ed5b25981ebf2bd98f1c798d64eb37552f4a1ae967fc016543883fed89"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 77
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Row and open",
+        "ref": {
+          "path": "packages/h-db-rotational-row/voice/en/phase.start.m4a",
+          "sha256": "e1b66dac33006d3fe58369580bf4675747effade1e7d7ba9a56a9f859116c192",
+          "bytes": 8607,
+          "durationSeconds": 0.905578
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "72cf60a0ac1bad01672e7db7a1a131bae3dcf07330ead1a20833c5c383c2ebcd",
+          "ttsFingerprint": "33a528dfd42cecf51ec7057ea4d35b0af8d0911af397045fc902b964c3d39233"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.6,
+          "leadMs": 40,
+          "tailMs": 86
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.6,
+          "gapSeconds": 0.8,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Hold open",
+        "ref": {
+          "path": "packages/h-db-rotational-row/voice/en/phase.peak.m4a",
+          "sha256": "1b8a5866d390d05e98cc891e523245a82343bc60742de9e27c574c393be537dc",
+          "bytes": 7482,
+          "durationSeconds": 0.789478
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "a30743efa5082babb808e4e3e670b40677394ec72ac0ae5a880426df51336104",
+          "ttsFingerprint": "28745c017cf322130dfdc9c4e9eb5410f1764aec7838881761769fb7214e0577"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.4,
+          "gapSeconds": 1.733,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Unwind straight",
+        "ref": {
+          "path": "packages/h-db-rotational-row/voice/en/phase.end.m4a",
+          "sha256": "339e169511c9a6f5185b5a7bb3230576da5b41786a825747147a580a8dc3e7fc",
+          "bytes": 9070,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "d19d570b0f2cc276010de15baeb8e69d81b84450de17ab168f3af3552575a605",
+          "ttsFingerprint": "0a960f00d1f05321a7f9e623a7199e27f0ea68cf4643b46f6c3ba3263aef5a9b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.0,
+          "leadMs": 40,
+          "tailMs": 85
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.133,
+          "gapSeconds": 4.867,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-db-rotational-row/voice/zh/phase.start.m4a",
+      "packages/h-db-rotational-row/voice/en/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

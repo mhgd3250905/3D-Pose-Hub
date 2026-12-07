@@ -1,0 +1,158 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-forearm-plank-knee-tap",
+  "text": {
+    "path": "catalog/production/v3-text/h-forearm-plank-knee-tap.json",
+    "sha256": "9db2f06825814c52dff52ca727e934997589f9265cb7f2dcd3751e831d9a593e",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b6-anti/recipes/h-forearm-plank-knee-tap.json",
+    "sha256": "78f8332818db9c3f8ec76c73a93172af37a7dfeac8316941403a0248e8fbe497",
+    "spec": "drill-anim/specs/h-forearm-plank-knee-tap.js",
+    "specSha256Lf": "0e2037227f10461b77c1a078e80f8b20cfef7dfd483eb3c513b50f432eff245a"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "前臂平板交替点膝",
+      "en": "Forearm Plank Knee Taps"
+    },
+    "purpose": {
+      "zh": "平板里轮流弯一条腿点地，练肚子撑得住不晃",
+      "en": "Tapping one knee down at a time in a forearm plank trains your abs to stay steady."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "屁股和肩膀不动，一边膝盖弯下来轻点垫子再蹬直",
+          "en": "Hips and shoulders stay still; bend one knee to tap the mat and straighten it"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "另一条腿一直伸直蹬住，手肘压在肩膀正下方。",
+          "en": "The other leg stays straight and pushing; elbows right under your shoulders."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "点到就走，别两腿一起跪下；两个膝盖轮流点，都点过一次是 1 次。",
+          "en": "Just a light tap; don't kneel on both legs. Knees take turns, and both tapping once is one rep."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "点膝时屁股往上撅或往下塌",
+        "en": "Hips popping up or sagging as you tap."
+      },
+      {
+        "zh": "膝盖重重砸在垫子上",
+        "en": "Banging the knee into the mat."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "膝盖碰垫子疼时，垫子折两层",
+        "en": "If your knee hurts touching down, fold the mat double."
+      },
+      {
+        "zh": "腰撑不住往下塌时，先练普通前臂平板",
+        "en": "If your lower back sags and you can't hold it, practice a regular forearm plank first."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "abs"
+      ],
+      "synergistMuscles": [
+        "quadriceps",
+        "deltoids",
+        "hip-flexors"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "plank",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.3
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "前臂平板交替点膝",
+      "en": "Forearm Plank Knee Taps"
+    },
+    "primaryCue": {
+      "zh": "屁股和肩膀不动，一边膝盖弯下来轻点垫子再蹬直",
+      "en": "Hips and shoulders stay still; bend one knee to tap the mat and straighten it"
+    },
+    "phase.start": {
+      "zh": "弯膝点垫",
+      "en": "Tap the knee"
+    },
+    "phase.peak": {
+      "zh": "轻轻一点",
+      "en": "Light touch"
+    },
+    "phase.end": {
+      "zh": "腿再蹬直",
+      "en": "Straighten the leg"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.567,
+      "peak": 1.167,
+      "end": 2.267,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

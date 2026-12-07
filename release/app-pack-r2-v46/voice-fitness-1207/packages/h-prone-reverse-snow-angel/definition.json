@@ -1,0 +1,154 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-prone-reverse-snow-angel",
+  "text": {
+    "path": "catalog/production/v3-text/h-prone-reverse-snow-angel.json",
+    "sha256": "72fdb9ca190f706372073a7411fc5b07d7bdc3922010fde63fccfbf4c966753b",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b6-hark/recipes/h-prone-reverse-snow-angel.json",
+    "sha256": "c262bc2c14e7f4eb731bc0c804a1a98350adb8ae5c741f0246e0049e5478b3ae",
+    "spec": "drill-anim/specs/h-prone-reverse-snow-angel.js",
+    "specSha256Lf": "493fdc39119980fde47f29ab87b7630bbd8010d7f18b1421bb2f2084d9d25502"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "俯卧反向雪天使",
+      "en": "Prone Reverse Snow Angel"
+    },
+    "purpose": {
+      "zh": "练上背和肩胛骨周围，让肩膀更容易往后打开",
+      "en": "Works your upper back and the muscles around your shoulder blades so your shoulders open back more easily."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "胳膊伸直贴着垫子上方，从身侧画半圆到头顶",
+          "en": "Arms straight, sweep a half circle just above the mat from your sides to overhead"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "趴好，胸口和双手一起抬离垫子几厘米，眼睛一直看垫子。",
+          "en": "Lie face down and lift your chest and hands a few centimetres off the mat, eyes on the mat."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "原路把胳膊画回身体两侧，再把胸口放回垫子。",
+          "en": "Sweep the arms back the same way to your sides, then lower your chest."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "抬头看前面，脖子往后折",
+        "en": "Looking forward so your neck bends back."
+      },
+      {
+        "zh": "胳膊弯了，或者手蹭到垫子",
+        "en": "Bending the arms or dragging the hands on the mat."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "胸口离垫子几厘米就够，腰不舒服就只抬手、胸口贴地",
+        "en": "A few centimetres is plenty; if your back complains, lift only the arms and leave your chest down."
+      },
+      {
+        "zh": "胳膊画到头顶时肩膀卡着疼，就只画到 T 字",
+        "en": "If your shoulders pinch near the top, sweep only to a T."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "upper-back"
+      ],
+      "synergistMuscles": [
+        "deltoids",
+        "lower-back"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "prone",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 2.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "俯卧反向雪天使",
+      "en": "Prone Reverse Snow Angel"
+    },
+    "primaryCue": {
+      "zh": "胳膊伸直贴着垫子上方，从身侧画半圆到头顶",
+      "en": "Arms straight, sweep a half circle just above the mat from your sides to overhead"
+    },
+    "phase.start": {
+      "zh": "抬起画弧",
+      "en": "Lift and sweep"
+    },
+    "phase.peak": {
+      "zh": "画到头顶",
+      "en": "Reach overhead"
+    },
+    "phase.end": {
+      "zh": "画回放下",
+      "en": "Sweep back down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.533,
+      "peak": 1.0,
+      "end": 6.533,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

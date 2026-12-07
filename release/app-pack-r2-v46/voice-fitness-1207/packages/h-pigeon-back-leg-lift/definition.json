@@ -1,0 +1,161 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-pigeon-back-leg-lift",
+  "text": {
+    "path": "catalog/production/v3-text/h-pigeon-back-leg-lift.json",
+    "sha256": "190bcf7bc696c06a996cb4beec945a91da59b0a276e5fb1e2d5de37e1ad48d37",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-pigeon-back-leg-lift.json",
+    "sha256": "eaab336198b78737f6d243b49d8ff123e1e31cf77c76657935eb7db092b2bcbc",
+    "spec": "drill-anim/specs/h-pigeon-back-leg-lift.js",
+    "specSha256Lf": "378be73dc95993e20c8b98a53d57fc26c015b3cd35f874bd5b97e8603093c9b2"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "鸽子式后腿主动抬起",
+      "en": "Pigeon Back-Leg Lift"
+    },
+    "purpose": {
+      "zh": "在鸽子式里扶砖坐稳，夹紧后腿那一侧的屁股，把后膝和大腿抬离垫子，练后腿一侧屁股在胯前侧拉长时的发力",
+      "en": "Settled in pigeon with your hands on blocks, squeeze the glute on the back-leg side to lift the back knee and thigh off the mat, training that glute while the front of the hip is lengthened."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "夹紧屁股，把后膝抬离垫子几厘米",
+          "en": "Squeeze your glute and lift the back knee an inch or two"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "前腿小腿横在身前，后腿往后伸直，膝盖和脚背贴垫；两块瑜伽砖放在前腿两旁，双手平掌撑在砖上，上身坐高。",
+          "en": "Front shin across in front of you, back leg straight behind with the knee and top of the foot on the mat. Set two yoga blocks either side of the front leg, palms flat on them, and sit tall."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "后脚背贴着垫子不动，夹紧后腿那一侧的屁股，把后膝和大腿抬离垫子 3 到 5 厘米，停 2 秒，再轻轻放下。同一侧做完再换另一侧。",
+          "en": "Keep the top of the back foot on the mat. Squeeze the glute on the back-leg side to lift the back knee and thigh 3 to 5 centimetres off the mat, hold for 2 seconds, then lower softly. Finish one side before switching to the other."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "靠塌腰往上顶，后腿抬得太高",
+        "en": "Arching your lower back to lift the leg too high."
+      },
+      {
+        "zh": "后脚背跟着离开垫子，或者后膝弯起来",
+        "en": "Letting the top of the back foot leave the mat or bending the back knee."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腰或后膝不舒服就少抬一点，大腿刚离开垫子就够",
+        "en": "If your lower back or back knee feels uncomfortable, lift less. Just clearing the mat is enough."
+      },
+      {
+        "zh": "前腿膝盖不舒服，就在前侧屁股底下垫个软垫，或者把砖放高一点",
+        "en": "If your front knee feels uncomfortable, put a cushion under the front-side hip or set the blocks higher."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "hamstrings",
+        "abs"
+      ],
+      "equipment": [
+        "block",
+        "mat"
+      ],
+      "position": "other",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 2.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.0
+        },
+        {
+          "id": "rest",
+          "seconds": 0.5
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "鸽子式后腿主动抬起",
+      "en": "Pigeon Back-Leg Lift"
+    },
+    "primaryCue": {
+      "zh": "夹紧屁股，把后膝抬离垫子几厘米",
+      "en": "Squeeze your glute and lift the back knee an inch or two"
+    },
+    "phase.start": {
+      "zh": "鸽子式扶砖",
+      "en": "Pigeon on blocks"
+    },
+    "phase.peak": {
+      "zh": "后膝抬离垫子",
+      "en": "Back knee up"
+    },
+    "phase.end": {
+      "zh": "轻轻放下",
+      "en": "Lower softly"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 9.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.633,
+      "peak": 1.3,
+      "end": 3.867,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

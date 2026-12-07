@@ -1,0 +1,165 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-side-plank-band-row",
+  "text": {
+    "path": "catalog/production/v3-text/h-side-plank-band-row.json",
+    "sha256": "4ae0b988f8607969498d2cd5ac04cd9c120c89f13a9d7506d128628c5eaa448c",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-side-plank-band-row.json",
+    "sha256": "3b68479427e3663a730369a36b8076a07f66c2259a25e0260d1a0ba920629d49",
+    "spec": "drill-anim/specs/h-side-plank-band-row.js",
+    "specSha256Lf": "672374b536ef29b8c3b32a2441497cc9d8a7588c2e718bd2b6dc3207ac19d616"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "屈膝侧桥弹力带单臂划船",
+      "en": "Short Side Plank Band Row"
+    },
+    "purpose": {
+      "zh": "弹力带锚在门下方，面朝门做屈膝侧桥，上方的手握住带子从前方把带拉到肋骨旁边；一边撑住侧桥一边划船，同时练背和侧腰。",
+      "en": "With a band anchored low on a door, hold a bent-knee side plank facing the door and row the band from in front of you to the side of your ribs with your top hand. You hold the side plank while you row, so it works your back and the sides of your waist together."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "侧桥撑稳，手肘拉到肋旁",
+          "en": "Hold the side plank and row your elbow to your ribs"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "把弹力带锚在门下方、离地约 30 厘米，面朝门侧躺在垫子上，离门远一点让带子拉直。下方前臂撑地、手肘在肩膀正下方，双膝弯曲着地，把屁股抬起来，让头、肩、屁股和膝盖成一条线。上方的手握住带子一端，手臂伸直指向门。",
+          "en": "Anchor the band low on a door, about 30 cm off the floor. Lie on your side on the mat facing the door, far enough away that the band is straight. Put your bottom forearm on the floor with the elbow under your shoulder, bend both knees on the floor and lift your hips so your head, shoulders, hips and knees make one line. Hold one end of the band in your top hand with the arm straight, pointing at the door."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "屁股别往下掉、身体别转，屈肘把带子拉到肋骨旁边，手肘贴着身体侧面往后走；停一下，再慢慢把手臂伸直。一侧做完全部组数再换另一侧。",
+          "en": "Keep your hips up and your body still. Bend your elbow and pull the band to the side of your ribs, elbow brushing past your side. Pause, then slowly straighten your arm. Finish all sets on one side before you change sides."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "拉的时候屁股往下掉，或者身体跟着往后转",
+        "en": "Hips dropping, or the body turning back as you pull."
+      },
+      {
+        "zh": "手肘离开身体往外张，肩膀往耳朵那边耸",
+        "en": "Elbow flaring away from your side and the shoulder shrugging up toward your ear."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "手肘压在地上硌得疼，就在下面垫条毛巾；肩膀前面夹着疼就先停",
+        "en": "If your elbow digs into the floor, put a folded towel under it. If the front of your shoulder pinches, stop."
+      },
+      {
+        "zh": "门要关紧、锚点卡牢再开始；用之前看一眼带子有没有裂口",
+        "en": "Close the door fully and make sure the anchor is secure before you start. Check the band for nicks or tears first."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "lats",
+        "upper-back",
+        "obliques"
+      ],
+      "synergistMuscles": [
+        "biceps",
+        "abs"
+      ],
+      "equipment": [
+        "band",
+        "door-anchor",
+        "mat"
+      ],
+      "position": "side-lying",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        },
+        {
+          "id": "rest",
+          "seconds": 0.5
+        }
+      ],
+      "perSide": "each-side-separately",
+      "sideSwitchSeconds": 10,
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "屈膝侧桥弹力带单臂划船",
+      "en": "Short Side Plank Band Row"
+    },
+    "primaryCue": {
+      "zh": "侧桥撑稳，手肘拉到肋旁",
+      "en": "Hold the side plank and row your elbow to your ribs"
+    },
+    "phase.start": {
+      "zh": "手臂伸直",
+      "en": "Arm straight"
+    },
+    "phase.peak": {
+      "zh": "手肘到肋旁",
+      "en": "Elbow to ribs"
+    },
+    "phase.end": {
+      "zh": "慢慢伸直",
+      "en": "Straighten slowly"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.633,
+      "peak": 1.3,
+      "end": 3.067,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

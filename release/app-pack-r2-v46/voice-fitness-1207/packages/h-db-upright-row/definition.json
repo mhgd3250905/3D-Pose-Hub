@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-upright-row",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-upright-row.json",
+    "sha256": "e109279acc6126e0ffa6f94e1fe7114bde893cf4195cbcf7aeddb59c2a47f56b",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b7-hark/recipes/h-db-upright-row.json",
+    "sha256": "f5219ba371077985fd628358b68aa5eda2d6362565457def0f6bc2497a30dbb3",
+    "spec": "drill-anim/specs/h-db-upright-row.js",
+    "specSha256Lf": "5dcd28337c348fd2e063f60a4cc2076cc7033096f4fd2e1877be92af1693f11c"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "哑铃直立划船",
+      "en": "Dumbbell Upright Row"
+    },
+    "purpose": {
+      "zh": "练肩膀侧面和上背",
+      "en": "Works the sides of your shoulders and your upper back."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手肘带着往外往上拉，哑铃贴着身体上来",
+          "en": "Lead with your elbows out and up, dumbbells close to your body"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "站直，双手握哑铃垂在大腿前，两手距离和肩同宽。",
+          "en": "Stand tall with the dumbbells hanging in front of your thighs, hands shoulder-width apart."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "拉到哑铃在胸口下面，手肘比手稍高、但不超过肩膀。",
+          "en": "Pull until the dumbbells are just below your chest, elbows a bit higher than your hands but not above your shoulders."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "手肘抬得比肩膀还高",
+        "en": "Lifting the elbows above shoulder height."
+      },
+      {
+        "zh": "身子往后仰着把哑铃甩上来",
+        "en": "Swinging the dumbbells up with a backward lean."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "用轻哑铃，肩膀前面夹着疼就拉低一点",
+        "en": "Go light, and stop lower if the front of your shoulder pinches."
+      },
+      {
+        "zh": "手腕放直别往下折，手腕不舒服就换轻哑铃",
+        "en": "Keep your wrists straight, not bent down; if they complain, go lighter."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "deltoids",
+        "upper-back"
+      ],
+      "synergistMuscles": [
+        "biceps",
+        "forearms"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.8
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "哑铃直立划船",
+      "en": "Dumbbell Upright Row"
+    },
+    "primaryCue": {
+      "zh": "手肘带着往外往上拉，哑铃贴着身体上来",
+      "en": "Lead with your elbows out and up, dumbbells close to your body"
+    },
+    "phase.start": {
+      "zh": "肘带着拉",
+      "en": "Elbows lead"
+    },
+    "phase.peak": {
+      "zh": "拉到胸下",
+      "en": "Pull to chest"
+    },
+    "phase.end": {
+      "zh": "放到伸直",
+      "en": "Lower to straight"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.0,
+      "peak": 1.9,
+      "end": 3.367,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

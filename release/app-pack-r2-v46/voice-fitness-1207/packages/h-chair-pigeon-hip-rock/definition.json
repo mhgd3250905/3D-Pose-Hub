@@ -1,0 +1,171 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-chair-pigeon-hip-rock",
+  "text": {
+    "path": "catalog/production/v3-text/h-chair-pigeon-hip-rock.json",
+    "sha256": "411c46384f2daf614d1637840891d3efaebb0e7882ab113c94944b85f82ba2e8",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-yao-sk/recipes/h-chair-pigeon-hip-rock.json",
+    "sha256": "d3ed964c8fca5cf72cdffae76b1a7fd4fc2a3457baee6d0157c947c15692a3ab",
+    "spec": "drill-anim/specs/h-chair-pigeon-hip-rock.js",
+    "specSha256Lf": "d9cd965c6495e888f4db30711c2b00412d04d310f2d05efd442e99f4b360a6ea"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "椅面鸽子式前后送胯",
+      "en": "Chair Pigeon Hip Rock"
+    },
+    "purpose": {
+      "zh": "一条小腿横搭在椅面上、另一只脚在身后踩地，上身压向小腿拉屁股，再直起身把胯往前送、拉大腿根前面；一来一回把屁股和胯前面都活动开，久坐后做正合适",
+      "en": "With one shin across a chair seat and the other foot on the floor behind, fold over the shin to stretch your buttock, then rise and push your hips forward to open the front of the hip. Rocking between the two loosens both, great after long sitting."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "压向小腿拉屁股，直起来把胯往前送",
+          "en": "Fold over your shin, then rise and push your hips forward"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "椅子座面朝向自己放稳，站在椅子前面。抬起一条腿，膝盖放在座面靠近自己的一半，小腿横搭在座面上，脚踝外侧贴住座面、勾脚；另一只脚往后退一步踩稳，两手在胸前自然放着。",
+          "en": "Set a sturdy chair with the seat facing you and stand in front of it. Lift one leg, rest the knee on the near half of the seat and lay the shin across it, outer ankle on the seat, foot flexed. Step the other foot back and plant it. Hands relaxed in front of your chest."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "上身往前压到小腿上方，屁股往后往下坐，后面的膝盖可以微弯，搭在椅子上那条腿的屁股会被拉开；再直起上身，胯往前送，后腿伸长，后腿的大腿根前面会被拉开。搭在椅子上的膝盖和脚一直不挪。",
+          "en": "Fold your chest forward over the shin and sit your hips back and down, letting the back knee bend a little; you'll feel it in the buttock of the leg on the chair. Then stand tall and push your hips forward with the back leg long to open the front of the back hip. The knee and foot on the chair stay put."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "往前压时慢慢呼气，直起上身送胯时吸气。",
+          "en": "Breathe out slowly as you fold forward and breathe in as you rise and push the hips forward."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "弯腰驼背往前够，屁股反而没感觉",
+        "en": "Rounding the back to reach forward, so the buttock barely feels it."
+      },
+      {
+        "zh": "送胯时腰往后折，胯根本没往前走",
+        "en": "Arching the lower back instead of moving the hips forward."
+      },
+      {
+        "zh": "膝盖、脚踝在椅面上滑来滑去",
+        "en": "Letting the knee or ankle slide around on the seat."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "搭在椅子上的膝盖别扭时，把脚往身体这边收一点，让膝盖多弯一些",
+        "en": "If the knee on the chair feels twisted, bring that foot closer to you so the knee bends more."
+      },
+      {
+        "zh": "椅子先靠墙放稳，别用带轮子的椅子",
+        "en": "Brace the chair against a wall first, and don't use one on wheels."
+      }
+    ],
+    "tags": {
+      "category": "stretch",
+      "activeMuscles": [
+        "glutes",
+        "hip-flexors"
+      ],
+      "synergistMuscles": [],
+      "equipment": [
+        "chair"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 20
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        },
+        {
+          "id": "rest",
+          "seconds": 1.0
+        }
+      ],
+      "perSide": "each-side-separately",
+      "sideSwitchSeconds": 10,
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "椅面鸽子式前后送胯",
+      "en": "Chair Pigeon Hip Rock"
+    },
+    "primaryCue": {
+      "zh": "压向小腿拉屁股，直起来把胯往前送",
+      "en": "Fold over your shin, then rise and push your hips forward"
+    },
+    "phase.start": {
+      "zh": "压向小腿",
+      "en": "Fold forward"
+    },
+    "phase.peak": {
+      "zh": "屁股拉开",
+      "en": "Feel the stretch"
+    },
+    "phase.end": {
+      "zh": "直起送胯",
+      "en": "Rise, hips forward"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 0.0,
+      "end": 1.633,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

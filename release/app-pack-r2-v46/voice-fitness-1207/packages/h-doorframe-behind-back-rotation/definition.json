@@ -1,0 +1,145 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-doorframe-behind-back-rotation",
+  "text": {
+    "path": "catalog/production/v3-text/h-doorframe-behind-back-rotation.json",
+    "sha256": "d57904cd8e1c49d702ad116a86ada6ab5d7617bec6f637947cc9d05862d5c4e5",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-r14j/recipes/h-doorframe-behind-back-rotation.json",
+    "sha256": "5213fa73eef78737605ec8d7700c7c8b76a7d5534bb429459c501973037b0d39",
+    "spec": "drill-anim/specs/h-doorframe-behind-back-rotation.js",
+    "specSha256Lf": "326da84a7109f99b6d56a5f092dbe9ff653e3fcc3aaa99ce708a43c812a805f2"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "门框背手转体",
+      "en": "Doorframe Back-Hand Turn"
+    },
+    "purpose": {
+      "zh": "拉开靠门框那一侧肩膀前面。",
+      "en": "Stretch the front of the shoulder nearest the doorframe."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手背贴门框，胸口转向另一侧。",
+          "en": "Keep the back of your hand on the frame and turn your chest away."
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "侧对门框站稳，把靠门框的手放在腰后，手背轻贴内侧。",
+          "en": "Stand side-on to the doorway and rest the back of your near hand against the inside of the frame, behind your waist."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "双脚踩实，胸口慢慢转开。肩膀前面有轻轻拉开的感觉就停住，照常呼吸。",
+          "en": "Keep both feet planted. Turn your chest away until you feel a gentle pull at the front of the shoulder. Breathe as usual."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "慢慢转回，做完同一侧再换另一侧。",
+          "en": "Turn back gently. Finish your sets on one side before you switch."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "手背顺着门框滑动，或肩膀往耳朵抬。",
+        "en": "Sliding the back of the hand along the frame or shrugging the shoulder."
+      },
+      {
+        "zh": "脚在地上拧动，胯跟着胸口一起转。",
+        "en": "Pivoting the feet and turning the hips along with the chest."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "肩膀前面或手腕疼时，转小一点。还是不舒服就停。",
+        "en": "Turn less if the front of your shoulder or your wrist hurts. Stop if it still feels uncomfortable."
+      }
+    ],
+    "tags": {
+      "category": "stretch",
+      "activeMuscles": [
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "chest"
+      ],
+      "equipment": [
+        "doorframe"
+      ],
+      "position": "standing",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 20,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "fitness-r14 static hold"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "门框背手转体",
+      "en": "Doorframe Back-Hand Turn"
+    },
+    "primaryCue": {
+      "zh": "手背贴门框，胸口转向另一侧。",
+      "en": "Keep the back of your hand on the frame and turn your chest away."
+    },
+    "phase.start": {
+      "zh": "胸口慢慢转开",
+      "en": "Gently turn away"
+    },
+    "phase.peak": {
+      "zh": "停住，照常呼吸",
+      "en": "Stay here and breathe"
+    },
+    "phase.end": {
+      "zh": "慢慢转回来",
+      "en": "Gently turn back"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.7,
+      "peak": 2.0,
+      "end": 9.033,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

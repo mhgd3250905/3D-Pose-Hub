@@ -1,0 +1,165 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-wall-split-arm-slide",
+  "text": {
+    "path": "catalog/production/v3-text/h-wall-split-arm-slide.json",
+    "sha256": "158c36a2e7d80b4ee154968b6eefe557a319581736d8069d0c7a4df5e6bb0e13",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-yao/recipes/h-wall-split-arm-slide.json",
+    "sha256": "c3a816b0fea122d4658bf90228f5ab9ea976a372f6f109644fded3725690ee36",
+    "spec": "drill-anim/specs/h-wall-split-arm-slide.js",
+    "specSha256Lf": "5da796a45feafcbbc799f9a25f3a23b2b7685d0db734827220e3cef9099f7f49"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "贴墙一臂上滑一臂下压",
+      "en": "Wall Split Arm Slide"
+    },
+    "purpose": {
+      "zh": "面对墙、身体往墙上靠，一只手掌沿墙往上滑到手臂伸直，另一只手掌同时往侧下方滑到手臂伸直、压住墙；练手臂举过头和往侧面伸时肩膀的活动范围",
+      "en": "Facing a wall and leaning onto it, slide one palm up the wall until the arm is straight while the other palm slides out and down until that arm is straight, pressing into the wall. Trains how far your shoulders move as you reach overhead and out to the side."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "上手往上滑，下手往侧下方压，两只手掌都贴住墙",
+          "en": "Slide the top hand up, press the bottom hand out and down, both palms on the wall"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "面对墙站，双脚离墙约一步，身体挺直往前靠向墙。一只手掌贴墙放在头旁边、肘弯着，另一只手掌贴墙放在另一侧胸口旁边、肘弯着。",
+          "en": "Stand facing a wall with your feet about one step from it and lean your straight body toward it. Put one palm on the wall beside your head, elbow bent, and the other palm on the wall beside the other side of your chest, elbow bent."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "上面的手沿墙往上滑到手臂伸直，同时另一只手沿墙往侧下方滑到手臂伸直、手掌压住墙，用 2 秒；停 1 秒，再用 2 秒慢慢滑回起始位置。一侧做完规定次数再换手。",
+          "en": "Over 2 seconds slide the top hand up until the arm is straight while the other hand slides out and down until that arm is straight, palm pressing the wall. Pause 1 second, then take 2 seconds to slide back. Finish all reps on one side before switching hands."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "两只手往两头滑开时呼气，滑回时吸气。",
+          "en": "Breathe out as the hands slide apart and breathe in as they slide back."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "耸肩、把头往前伸去够高度",
+        "en": "Shrugging and pushing your head forward to reach higher."
+      },
+      {
+        "zh": "手掌离开墙，或者塌腰、屁股往后撅，身体折成两段",
+        "en": "Letting a palm leave the wall, or sagging and pushing your hips back so your body bends in two."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "肩膀前侧有刺痛时，减小上滑的高度",
+        "en": "If the front of your shoulder feels sharp, slide the top hand less high."
+      },
+      {
+        "zh": "先确认脚下不滑，身体靠墙的角度不用太大",
+        "en": "Make sure your feet will not slip, and do not lean onto the wall too steeply."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "deltoids",
+        "scapular"
+      ],
+      "synergistMuscles": [
+        "triceps",
+        "chest"
+      ],
+      "equipment": [
+        "wall"
+      ],
+      "position": "standing",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 2.0
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "贴墙一臂上滑一臂下压",
+      "en": "Wall Split Arm Slide"
+    },
+    "primaryCue": {
+      "zh": "上手往上滑，下手往侧下方压，两只手掌都贴住墙",
+      "en": "Slide the top hand up, press the bottom hand out and down, both palms on the wall"
+    },
+    "phase.start": {
+      "zh": "手放墙上",
+      "en": "Hands on wall"
+    },
+    "phase.peak": {
+      "zh": "上推下压",
+      "en": "Up and down"
+    },
+    "phase.end": {
+      "zh": "慢慢回位",
+      "en": "Slowly back"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.2,
+      "peak": 2.5,
+      "end": 4.533,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

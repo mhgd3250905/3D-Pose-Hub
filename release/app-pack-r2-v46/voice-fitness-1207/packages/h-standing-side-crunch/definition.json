@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-standing-side-crunch",
+  "text": {
+    "path": "catalog/production/v3-text/h-standing-side-crunch.json",
+    "sha256": "61f84294497dbfa0448a55f102edd286d38b96def09e406b8bd7065e294cac11",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-standing-side-crunch.json",
+    "sha256": "69f37314a30150d3cf95c99e8c5780f4b917910383a0341777366d4636407a33",
+    "spec": "drill-anim/specs/h-standing-side-crunch.js",
+    "specSha256Lf": "18cbb0126c8673ede48bfebf8a729ac867ec9fbaeee8c2ef829a1bac56597245"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "站姿侧屈提膝",
+      "en": "Standing Side Crunch"
+    },
+    "purpose": {
+      "zh": "站着双手抱头，一侧膝盖向外上提，同一侧手肘往下靠近膝盖，练腰两侧的肌肉和单腿站稳",
+      "en": "Stand with your hands behind your head, lift one knee up and out to the side and bring the elbow on the same side down toward it. Works the sides of your waist and one-leg balance."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "膝盖向外上提，同一侧手肘往下靠近膝盖",
+          "en": "Lift your knee out to the side and bring the same-side elbow down to meet it"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双手轻抱在脑后，手肘向两边张开，别用手拽脖子。",
+          "en": "Hands lightly behind your head, elbows wide; don't pull on your neck."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "身体往侧面弯，不转身；一侧做完全部次数再换另一侧，站着的腿伸直踩稳。",
+          "en": "Bend sideways without twisting; finish all reps on one side before switching. Keep the standing leg straight and steady."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "转身去找膝盖，变成对角碰肘",
+        "en": "Twisting to reach across instead of bending sideways."
+      },
+      {
+        "zh": "手拽着脖子往下拉",
+        "en": "Pulling on your neck with your hands."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "单腿站着晃时，抬起的脚尖可以轻点地面，或者一只手扶墙",
+        "en": "If you wobble on one leg, tap the lifted toes on the floor or hold a wall with one hand."
+      },
+      {
+        "zh": "脖子发酸时，手离开头，放在耳朵旁边",
+        "en": "If your neck gets tired, take your hands off your head and keep them by your ears."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "obliques"
+      ],
+      "synergistMuscles": [
+        "abs",
+        "hip-flexors",
+        "abductors"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 12,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 0.4
+        },
+        {
+          "id": "back",
+          "seconds": 1.0
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "站姿侧屈提膝",
+      "en": "Standing Side Crunch"
+    },
+    "primaryCue": {
+      "zh": "膝盖向外上提，同一侧手肘往下靠近膝盖",
+      "en": "Lift your knee out to the side and bring the same-side elbow down to meet it"
+    },
+    "phase.start": {
+      "zh": "提膝侧屈",
+      "en": "Lift and bend"
+    },
+    "phase.peak": {
+      "zh": "肘膝靠近",
+      "en": "Squeeze"
+    },
+    "phase.end": {
+      "zh": "还原站直",
+      "en": "Stand tall"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.633,
+      "peak": 1.3,
+      "end": 2.233,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

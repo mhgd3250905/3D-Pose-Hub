@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-arnold-press",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-arnold-press.json",
+    "sha256": "1aa35588151e355f0c3d3ad42e08262a39f593ddfe54b41949df59389ffb5084",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b6-hark/recipes/h-db-arnold-press.json",
+    "sha256": "a7595ad10921e259e494e79ef3ed6216f5983fb7ba0fa145e9ceb21b4852fa0d",
+    "spec": "drill-anim/specs/h-db-arnold-press.js",
+    "specSha256Lf": "c2fc83706ce1d88b75fe06478f269f4609d3769bd483f2d85c2137534dd5bef0"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "站姿双哑铃阿诺德推举",
+      "en": "Standing Dumbbell Arnold Press"
+    },
+    "purpose": {
+      "zh": "练肩膀前面和侧面，推的时候转手腕，整个肩膀都练到",
+      "en": "Builds the front and sides of your shoulders; turning the wrists as you press works the whole shoulder."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "往上推的同时转手腕，到头顶时掌心朝前",
+          "en": "Turn your wrists as you press, palms facing forward overhead"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "哑铃从下巴前起，掌心朝着自己，手肘在胸前。",
+          "en": "Start with the dumbbells in front of your chin, palms toward you, elbows in front of your chest."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "推到胳膊伸直、哑铃在头顶，下放时原路把掌心转回来。",
+          "en": "Press until your arms are straight overhead, and turn the palms back as you lower the same way."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "推的时候腰往后仰，肋骨往外顶",
+        "en": "Arching your lower back and flaring your ribs as you press."
+      },
+      {
+        "zh": "先推直再转手腕，两件事分开做",
+        "en": "Pressing first and turning after, instead of together."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "肩膀推到上面卡着疼时，只推到头两侧就行，不用伸直",
+        "en": "If your shoulder pinches near the top, stop at head height instead of straightening."
+      },
+      {
+        "zh": "先用轻哑铃，推的时候腰往后仰就再减重",
+        "en": "Start light, and go lighter if your back starts to arch as you press."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "triceps",
+        "upper-back",
+        "abs"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 2.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "站姿双哑铃阿诺德推举",
+      "en": "Standing Dumbbell Arnold Press"
+    },
+    "primaryCue": {
+      "zh": "往上推的同时转手腕，到头顶时掌心朝前",
+      "en": "Turn your wrists as you press, palms facing forward overhead"
+    },
+    "phase.start": {
+      "zh": "转腕上推",
+      "en": "Turn and press"
+    },
+    "phase.peak": {
+      "zh": "推到头顶",
+      "en": "Reach overhead"
+    },
+    "phase.end": {
+      "zh": "原路放下",
+      "en": "Lower the same way"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.3,
+      "peak": 2.6,
+      "end": 3.967,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

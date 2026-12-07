@@ -1,0 +1,144 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-warrior-two",
+  "text": {
+    "path": "catalog/production/v3-text/h-warrior-two.json",
+    "sha256": "2bc096de9dab61d5e55731ef3ce5046725b90824c749e4547c84b02415dc1580",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-warrior-two.json",
+    "sha256": "d685d7631b68a34f069de264f889e6336bb1f218414e824b7a4766e97e9f8370",
+    "spec": "drill-anim/specs/h-warrior-two.js",
+    "specSha256Lf": "1331c6689a6488633c3b77f816b8654500216271c6018ed23a4bfd22a5a4a5aa"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "战士二式",
+      "en": "Warrior II"
+    },
+    "purpose": {
+      "zh": "大步分开屈前膝、后腿蹬直、双臂侧平举停留，练大腿和屁股耐力，同时把胯和肩膀打开",
+      "en": "Hold a wide lunge with your front knee bent, back leg straight, hips open sideways, and arms level to build leg endurance and open your hips."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "前膝屈到直角对准脚尖，后腿蹬直，双臂平举看向前手",
+          "en": "Bend your front knee to ninety degrees over your toes, back leg straight, arms level"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "前脚尖朝正前方，后脚横着微微内扣踩实，胯和胸口朝向侧面、上身保持直立。",
+          "en": "Point your front toes straight ahead, turn your back foot nearly sideways, and keep your hips and torso upright facing the side."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "肩膀放松往下沉，两只手臂前后拉成一条水平线，视线越过前手望向远处。",
+          "en": "Drop your shoulders away from your ears, stretch both arms in one level line, and look out past your front hand."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "前膝盖往内侧塌，或者上身往前探压在前腿上",
+        "en": "Letting your front knee cave inward or leaning your torso forward over the front thigh."
+      },
+      {
+        "zh": "后腿膝盖发软打弯，或者肩膀耸起来手臂一高一低",
+        "en": "Letting your back knee bend or shrugging your shoulders so your arms sit uneven."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "前膝盖前面发酸刺痛时，步子迈小一点、膝盖屈浅些，别让膝盖超过脚尖",
+        "en": "If the front of your knee feels sharp pain, shorten your stance and bend less deeply without pushing the knee past your toes."
+      },
+      {
+        "zh": "大腿内侧或胯拉得太紧时，稍微把臀部抬高一点，稳住呼吸别憋气",
+        "en": "If your inner thigh or hip feels overly tight, lift your hips slightly and breathe steadily."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes",
+        "adductors"
+      ],
+      "synergistMuscles": [
+        "deltoids",
+        "abs"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 30,
+      "restSeconds": 15
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "static-hold r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "战士二式",
+      "en": "Warrior II"
+    },
+    "primaryCue": {
+      "zh": "前膝屈到直角对准脚尖，后腿蹬直，双臂平举看向前手",
+      "en": "Bend your front knee to ninety degrees over your toes, back leg straight, arms level"
+    },
+    "phase.start": {
+      "zh": "大步宽站",
+      "en": "Take a wide stance"
+    },
+    "phase.peak": {
+      "zh": "屈膝平举",
+      "en": "Bend front knee, arms level"
+    },
+    "phase.end": {
+      "zh": "蹬腿回站",
+      "en": "Straighten and rise"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.8,
+      "peak": 1.7,
+      "end": 5.0,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

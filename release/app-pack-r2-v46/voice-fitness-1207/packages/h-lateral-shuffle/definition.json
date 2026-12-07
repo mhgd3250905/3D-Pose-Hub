@@ -1,0 +1,150 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-lateral-shuffle",
+  "text": {
+    "path": "catalog/production/v3-text/h-lateral-shuffle.json",
+    "sha256": "9cda4a3c2f49d8956755f1d477a20d7de6213b93dd95a414fa36c4267e93a41c",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-lateral-shuffle.json",
+    "sha256": "e655cdfbd3dcd659bb568ad6da17da3e60c2e4dd8bdee54663b7281dc645d91d",
+    "spec": "drill-anim/specs/h-lateral-shuffle.js",
+    "specSha256Lf": "b624344cda477f917388295f96c323d5c1b00acb0af628ec6944893676b7d5b2"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "侧向滑步",
+      "en": "Lateral Shuffle"
+    },
+    "purpose": {
+      "zh": "半蹲成运动准备姿势，向一边快速滑两步、再滑回来，练大腿、臀部侧面和左右移动的灵活，也能把心率带起来",
+      "en": "Drop into an athletic half squat and shuffle quickly two steps to one side and back. Works your thighs and the sides of your hips, sharpens side-to-side movement and gets your heart rate up."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "保持半蹲，向右滑两步，再向左滑两步回到原位",
+          "en": "Stay low, shuffle two steps right, then two steps left back to the start"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚比肩稍宽，膝盖弯曲对着脚尖，屈胯、背部平直，双手放在胸前。",
+          "en": "Feet a little wider than your shoulders, knees bent over your toes, hips back with a flat back, hands in front of your chest."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "前面的脚先往外迈，后面的脚蹬地跟上，两脚不交叉也不并拢；往右两步再往左两步算 1 下。",
+          "en": "Step the lead foot out and push off the trailing foot to follow; never cross or click your feet together. Two steps right and two steps left count as one."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "站起来了，身体一上一下地起伏",
+        "en": "Standing up tall and bobbing up and down."
+      },
+      {
+        "zh": "两只脚碰到一起，或者交叉",
+        "en": "Letting your feet touch or cross."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "想降低难度就放慢，步子小一点，不用蹲那么低",
+        "en": "To make it easier, slow down, take smaller steps and don't sit as low."
+      },
+      {
+        "zh": "找块不滑的地面，穿好运动鞋，身体两边各留出两三步的空地",
+        "en": "Use a non-slip floor, wear trainers and keep a few steps of clear space on each side."
+      }
+    ],
+    "tags": {
+      "category": "cardio",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes",
+        "abductors"
+      ],
+      "synergistMuscles": [
+        "adductors",
+        "calves",
+        "abs"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "侧向滑步",
+      "en": "Lateral Shuffle"
+    },
+    "primaryCue": {
+      "zh": "保持半蹲，向右滑两步，再向左滑两步回到原位",
+      "en": "Stay low, shuffle two steps right, then two steps left back to the start"
+    },
+    "phase.start": {
+      "zh": "半蹲准备",
+      "en": "Athletic stance"
+    },
+    "phase.peak": {
+      "zh": "向一边滑两步",
+      "en": "Shuffle two steps"
+    },
+    "phase.end": {
+      "zh": "滑回原位",
+      "en": "Shuffle back"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.133,
+      "peak": 0.367,
+      "end": 0.567,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

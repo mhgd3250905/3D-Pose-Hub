@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-burpee",
+  "definitionSha256": "8a22f96a1c6ddf2cdb1eb9f8cfbe63af0574cf4610c21d0296c65daee14d1430",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.433,
+    "peak": 0.9,
+    "end": 2.733,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "波比跳",
+        "ref": {
+          "path": "packages/h-burpee/voice/zh/name.m4a",
+          "sha256": "e1a9a469cba6b60e8a7a78a2183e99606a651c739503b3df16435f131e0b824e",
+          "bytes": 7295,
+          "durationSeconds": 0.743039
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "5c0850e759c4106ae6de4bb7ff6f597f98d1de32eb9cdd38be560b6077ba3fe8",
+          "ttsFingerprint": "edb18866d1ffeb1b8dccaea5199629e7f64d90f9992bbdc6f46a11d6b6d1d4e7"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 83
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "蹲下撑地，双脚跳成平板，跳回后向上跳",
+        "ref": {
+          "path": "packages/h-burpee/voice/zh/primaryCue.m4a",
+          "sha256": "9404366923eb2bf0a7a6550bee44a5f1a624b31cb39aa3e38a039a60039fdb90",
+          "bytes": 32788,
+          "durationSeconds": 3.877732
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "abfbad2fea2efd4892adb3614fe8f333ced1fcd6cda0ae093d9967036bc3f9cd",
+          "ttsFingerprint": "d3f55c9a64c4f05d897fb528644fd0fc8e714ab5d6779a736df6b94be3e4053d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 98
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "蹲下撑地",
+        "ref": {
+          "path": "packages/h-burpee/voice/zh/phase.start.m4a",
+          "sha256": "c336291e523e2db750cb46c5f8da7954006c2c18777512836322c71fa33ac26b",
+          "bytes": 8968,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "44aabb35f44794a25e6fff3d1e6f096993285082623e0d6ee866e27af06e9c21",
+          "ttsFingerprint": "34db8948af1ec8d3a8a4cff8bc880808086b902980452cc363d8cda34f10c864"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -3.1,
+          "leadMs": 30,
+          "tailMs": 82
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.433,
+          "gapSeconds": 0.467,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "跳成平板",
+        "ref": {
+          "path": "packages/h-burpee/voice/zh/phase.peak.m4a",
+          "sha256": "275733493268d79b57c5958443e852bba44c8700c022dd8758ddaedf655d5f44",
+          "bytes": 9014,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "08d18a9018e04f9d07bce718d2a69f4af794dc42436af8eab34af1fdd943af08",
+          "ttsFingerprint": "9f9c1cce3d43d1c68c115ace7519f61c1d4caffa7becb4ba1b11d6938c440c41"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.7,
+          "leadMs": 40,
+          "tailMs": 95
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.9,
+          "gapSeconds": 1.833,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "跳回起跳",
+        "ref": {
+          "path": "packages/h-burpee/voice/zh/phase.end.m4a",
+          "sha256": "d5737a17ffda589a8e846802676ae75a140fcb36bb6cc1a29b520818f6e5b5b0",
+          "bytes": 8978,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "98535d29face51b339e284736c59e5a422c75bc807a85e42a94e3109010aaacd",
+          "ttsFingerprint": "de1ced823da9db0ccdcb5393b00451e3473d70b1a1232d7070f781abc045b3d6"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 82
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.733,
+          "gapSeconds": 2.267,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Burpee",
+        "ref": {
+          "path": "packages/h-burpee/voice/en/name.m4a",
+          "sha256": "1e8f703cd97d2bf67e4c7babc245f7e3f6aad43dc312b36fd0cb2ed4c36867d1",
+          "bytes": 5602,
+          "durationSeconds": 0.534059
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "baf6af0e47c7dc73ddbb73a71447c618e0b99398331ff31c119912259aaaec0d",
+          "ttsFingerprint": "27aea0d4b65888718256cc9a9f32d2260f51d3397f6389d75bc509fd08d478f1"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 84
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Squat, hands down, jump back to a plank, jump in, then jump up",
+        "ref": {
+          "path": "packages/h-burpee/voice/en/primaryCue.m4a",
+          "sha256": "2fedd75806cec7f5816be41d616f0835869000bf96e9e57056442c94be78622f",
+          "bytes": 34908,
+          "durationSeconds": 4.133152
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "e2deab9de573d303f00f5c4d34290c7bca2f9c00115b2f9b1552143d3e003002",
+          "ttsFingerprint": "c969a0b5b7cf7664b0bb27daf740721dce1e81e175b189b9203bde0459e098ee"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.1,
+          "leadMs": 30,
+          "tailMs": 93
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Squat, hands down",
+        "ref": {
+          "path": "packages/h-burpee/voice/en/phase.start.m4a",
+          "sha256": "d3c4d0b651c96b1e5b1196e21e6579cffdcd7f17e387f722f7d21861d4817a1f",
+          "bytes": 13388,
+          "durationSeconds": 1.509297
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "c9763c523c1f5948deb15a79ae7c5d35ec4ae6f8d9a112c569e60343c3a2a727",
+          "ttsFingerprint": "9524f36eacd6a8eaba516f7837efe685136774d051321d87e7844047e5999180"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.1,
+          "leadMs": 30,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.433,
+          "gapSeconds": 0.467,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Jump back",
+        "ref": {
+          "path": "packages/h-burpee/voice/en/phase.peak.m4a",
+          "sha256": "82e371cb5421324b17d2c297773f6f404aaa6abaf6f44f0ccc6cfb7631226a9e",
+          "bytes": 7232,
+          "durationSeconds": 0.743039
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "47d50ed728bfcca8cf2a3983c4cb8d101f1aca49fa56d5d81b35bdf7b5ca1975",
+          "ttsFingerprint": "948cacb5bb985435bd80b4559cac9207909808a6f2d256b8325f984e78697f66"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 73
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.9,
+          "gapSeconds": 1.833,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Jump in, jump up",
+        "ref": {
+          "path": "packages/h-burpee/voice/en/phase.end.m4a",
+          "sha256": "63dc98aff08196446f08bfe444e6b8215ba52292976f9b60578017da3d6503ab",
+          "bytes": 11056,
+          "durationSeconds": 1.230658
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "13786a68cd4e6595b3b4c1295fec8aff80ea56d39c6c75c242675c2781648080",
+          "ttsFingerprint": "e567ba39036b4e5e9360cd7ef6ba6ea52bdae9adc60e1abe28f06bfe06c30911"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 91
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.733,
+          "gapSeconds": 2.267,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-burpee/voice/zh/phase.start.m4a",
+      "packages/h-burpee/voice/en/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

@@ -1,0 +1,321 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-band-d2-raise",
+  "definitionSha256": "d249e6e707419dfe21b2e24beea48ca8b13c466915149aa6d340b3a0cb990684",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.7,
+    "peak": 1.5,
+    "end": 2.567,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "弹力带单臂斜上拉",
+        "ref": {
+          "path": "packages/h-band-d2-raise/voice/zh/name.m4a",
+          "sha256": "8b94407ca897b2125a2cec0f98272deb798f0d67ce9dc24428f4efaa500c9f6d",
+          "bytes": 15101,
+          "durationSeconds": 1.718277
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "687825e5fbca295dbe8690497fb0dc8ee7ed7c29d5057e8b60f6bdfad19c7880",
+          "ttsFingerprint": "25ef04457dca5c4b2e4661c478d771232a1fd67cd38d16b22a639cc441a2d9c2"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.8,
+          "leadMs": 40,
+          "tailMs": 98
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "沿斜线经过胸前，把手拉到肩膀外上方",
+        "ref": {
+          "path": "packages/h-band-d2-raise/voice/zh/primaryCue.m4a",
+          "sha256": "bcbad2e87dfe604412400576ae139f7802c529b016cf236d0053664a4692a2a1",
+          "bytes": 30482,
+          "durationSeconds": 3.575873
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "b1a6a2b0e121fc36d729906a7400c13f7e56896ffe7c05e38809efd207c6e77b",
+          "ttsFingerprint": "94c621b60c2d54e1970a2511919679fe72f00cd347abea4527cd05f7259a54c8"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 76
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "胯前握带",
+        "ref": {
+          "path": "packages/h-band-d2-raise/voice/zh/phase.start.m4a",
+          "sha256": "a140c94f529c658f5b9dbb9c6ec4e8f3ca3181e7bb82395ef39350158ca18096",
+          "bytes": 8381,
+          "durationSeconds": 0.882358
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "ed6dd8e6417e191dd52a0767cb88f03374e2e395e8dd50935552a07c207b3ff2",
+          "ttsFingerprint": "90a30608569dd0235c4e82fe67a8352943d615628f19fac62685fa21b3947e42"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -3.1,
+          "leadMs": 40,
+          "tailMs": 72
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.7,
+          "gapSeconds": 0.8,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "拉到肩外上方",
+        "ref": {
+          "path": "packages/h-band-d2-raise/voice/zh/phase.peak.m4a",
+          "sha256": "ef650d6d190239a8a146022359b87a60d59de83d0d1ecaa7a1862ee59e065005",
+          "bytes": 11883,
+          "durationSeconds": 1.300317
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "42619b3b10b49912a28a81285db52223ef025dfc585d2ccb35b6d64f94ae9b65",
+          "ttsFingerprint": "c2841b92c0a163fb975b5100838124901a2b79482e294bb650563aa9883a90fb"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -3.6,
+          "leadMs": 40,
+          "tailMs": 90
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.5,
+          "gapSeconds": 1.067,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "沿原路放回",
+        "ref": {
+          "path": "packages/h-band-d2-raise/voice/zh/phase.end.m4a",
+          "sha256": "ed5c788bb48105a2b8a6fc4f63e2b272d2479ee9176abe0b43f806d266eff8f3",
+          "bytes": 10764,
+          "durationSeconds": 1.184218
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "4a8d046b2667fee0d5925174eb489d8365d49103453d4957e5b7c8d870e198d5",
+          "ttsFingerprint": "6e699a0d6702df8f11ece63ba8069bdc770292fd3bea95eb29d580a4bf7ca9bb"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.5,
+          "leadMs": 30,
+          "tailMs": 94
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.567,
+          "gapSeconds": 4.433,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Band D2 Diagonal Raise",
+        "ref": {
+          "path": "packages/h-band-d2-raise/voice/en/name.m4a",
+          "sha256": "f22b0470286d5c954b0f510c807bec88c423fc49c9f60387d714bf3f09908fce",
+          "bytes": 14901,
+          "durationSeconds": 1.671837
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "bfb73e0ed57a6ccefe2378cf0f01b53ce217e28c16c17ac904d51eed8f9076a0",
+          "ttsFingerprint": "7fffa510a599e9f54045226e1e829a7657c6c7544f8ce12ad87d602184029652"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -1.8,
+          "leadMs": 30,
+          "tailMs": 82
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Pull on a diagonal across your chest, up and out past your shoulder",
+        "ref": {
+          "path": "packages/h-band-d2-raise/voice/en/primaryCue.m4a",
+          "sha256": "8cf0993c45da1829d294e2161dc47163753dfb0c2ffc564475c09b6bf6b74969",
+          "bytes": 32118,
+          "durationSeconds": 3.552653
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "8c05aea9b1d3cf1e0aa0e10ab9b1e9f72fd0cc28d198ee8a8e5ea6410ad80d16",
+          "ttsFingerprint": "499f47af701f367018405068bdf2765e1e5bad349903942932a19600c3eef533"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 73
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Fist by the hip",
+        "ref": {
+          "path": "packages/h-band-d2-raise/voice/en/phase.start.m4a",
+          "sha256": "035931a11b055e18d6092408fe81224d7d26db1800e1d14a93a9c3e1ef767502",
+          "bytes": 8950,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "ec40264d85ceb5a4e7945a1bd052041d7c279beb371e164e46443499da10f441",
+          "ttsFingerprint": "a67a0b1a23e06732c833c40875c230fa328bb9c21854e7245b3e90851525624e"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 20,
+          "tailMs": 72
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.7,
+          "gapSeconds": 0.8,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Up and out",
+        "ref": {
+          "path": "packages/h-band-d2-raise/voice/en/phase.peak.m4a",
+          "sha256": "c57a24aeceb0b89cef94550d00105125d5f49a484ae109e27042a903eeadd23e",
+          "bytes": 7208,
+          "durationSeconds": 0.743039
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "cd76c17730be85bf59e0c992cf261d973c8f40daa1c19ac43ad4ec6cfd68402b",
+          "ttsFingerprint": "39458bb521a33da7ca18c1ff314f601f1221bc0fd36967272d4ac76825ed3584"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.1,
+          "leadMs": 30,
+          "tailMs": 83
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.5,
+          "gapSeconds": 1.067,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Lower back down",
+        "ref": {
+          "path": "packages/h-band-d2-raise/voice/en/phase.end.m4a",
+          "sha256": "6099183b45f1b97aa480585557fdb3dd8f7e49d0d2bdb76c96eade915e709fc9",
+          "bytes": 10145,
+          "durationSeconds": 1.091338
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "1955395ac950e825471e7b0f72afd66eaeca1c64cb69f7209a9a41cfa0cae34f",
+          "ttsFingerprint": "5d6ae378a84142c6cf6a47f3242af85ac3aa0bdeb23db32bccadb4d43e65dad2"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 81
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.567,
+          "gapSeconds": 4.433,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-band-d2-raise/voice/zh/phase.start.m4a",
+      "packages/h-band-d2-raise/voice/zh/phase.peak.m4a",
+      "packages/h-band-d2-raise/voice/en/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

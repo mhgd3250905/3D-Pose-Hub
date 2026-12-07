@@ -1,0 +1,156 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-plank-to-down-dog",
+  "text": {
+    "path": "catalog/production/v3-text/h-plank-to-down-dog.json",
+    "sha256": "246a008197b694469be64177eae0d8a0957ee1dc4a1298d551b4023932530a40",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b1/recipes/h-plank-to-down-dog.json",
+    "sha256": "b9784206d993bc3982ae8749561d1226e2e765f24d351c0b364cd4a4d98ea802",
+    "spec": "drill-anim/specs/h-plank-to-down-dog.js",
+    "specSha256Lf": "b12f9a1b290c385803f3a0654cdacc7d1c66925c042d9ddd0331f7faa28d5868"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "平板到下犬往返",
+      "en": "Plank to Down Dog"
+    },
+    "purpose": {
+      "zh": "在平板和下犬之间来回推，活动肩膀、拉开大腿后侧",
+      "en": "Moving between plank and down dog opens your shoulders and stretches the backs of your legs."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手推地，屁股往后上方送成倒 V",
+          "en": "Push the floor away and send your hips up and back into a V"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "手和脚尖都不挪，只有屁股上下走。",
+          "en": "Hands and toes stay put; only your hips travel."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "倒 V 时手臂和背一条线，脚跟往地上沉。",
+          "en": "In the V, arms and back make one line and your heels sink toward the floor."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "背弓起来，屁股没往后送",
+        "en": "Rounding your back instead of sending your hips back."
+      },
+      {
+        "zh": "回平板时腰往下塌",
+        "en": "Lower back sagging when you return to plank."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "大腿后侧太紧就把膝盖微弯，先把背拉长",
+        "en": "If your hamstrings are tight, bend your knees a little and keep your back long."
+      },
+      {
+        "zh": "手腕撑久了酸就跪下歇一会儿再做",
+        "en": "If your wrists get achy, drop to your knees and rest before the next rep."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "deltoids",
+        "hamstrings"
+      ],
+      "synergistMuscles": [
+        "abs",
+        "calves",
+        "triceps"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "plank",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "平板到下犬往返",
+      "en": "Plank to Down Dog"
+    },
+    "primaryCue": {
+      "zh": "手推地，屁股往后上方送成倒 V",
+      "en": "Push the floor away and send your hips up and back into a V"
+    },
+    "phase.start": {
+      "zh": "屁股往上送",
+      "en": "Hips up"
+    },
+    "phase.peak": {
+      "zh": "脚跟往下沉",
+      "en": "Heels down"
+    },
+    "phase.end": {
+      "zh": "回到平板",
+      "en": "Back to plank"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.2,
+      "peak": 2.5,
+      "end": 4.533,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

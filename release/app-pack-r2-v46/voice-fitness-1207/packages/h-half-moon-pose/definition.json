@@ -1,0 +1,144 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-half-moon-pose",
+  "text": {
+    "path": "catalog/production/v3-text/h-half-moon-pose.json",
+    "sha256": "b781a5fd2adf97128df4a2a529447ce8cea1d5db040cc8f172dbbc49c9b29c6e",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-half-moon-pose.json",
+    "sha256": "1f5a808a375e92f9b661637b51b269a0c4a0367b3d10e807eac103f5b5c85ef8",
+    "spec": "drill-anim/specs/h-half-moon-pose.js",
+    "specSha256Lf": "c6202fef93799e480b171ba0b5226dbbb06917c3173caaa1574be34a0395cec1"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "半月式",
+      "en": "Half Moon Pose"
+    },
+    "purpose": {
+      "zh": "单腿站稳，身体向侧面倒到接近与地面平行，下方手扶瑜伽砖、上方手臂指向天花板，另一条腿向后抬平，练单腿平衡和臀部侧面的力量，同时打开胸口、开胯",
+      "en": "Balance on one leg with your body tipped over to about level, lower hand on a yoga block, top arm reaching to the ceiling and the other leg lifted straight behind you. Builds one-leg balance and strength in the side of your hip while opening your chest and hips."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "支撑腿伸直，后腿抬平，胸口和胯向侧面打开",
+          "en": "Standing leg straight, back leg level, chest and hips open to the side"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "下方手扶在支撑脚前方约一个脚长的瑜伽砖上，手臂伸直；支撑脚的脚尖朝向砖的方向。",
+          "en": "Rest your lower hand on a yoga block about a foot's length in front of your standing foot, arm straight; point your standing toes toward the block."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "抬起的腿伸直，大约和胯一样高，脚尖朝前、脚跟向后蹬；上方手臂伸直指向天花板。一侧做完再换另一侧。",
+          "en": "Keep the lifted leg straight at about hip height, toes facing forward and heel pressing back; reach your top arm straight up. Finish one side before switching."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "支撑腿膝盖弯了，或者往里扣",
+        "en": "Bending the standing knee or letting it cave in."
+      },
+      {
+        "zh": "胸口转向地面，上方手臂往前倒",
+        "en": "Rolling your chest toward the floor and letting the top arm drop forward."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "站不稳时，背靠墙来做，或者下方手扶在椅子上",
+        "en": "If you wobble, do it with your back against a wall, or rest your lower hand on a chair."
+      },
+      {
+        "zh": "没有瑜伽砖，可以用一摞厚书代替；支撑腿后侧发紧时，膝盖微微弯一点，别锁死",
+        "en": "No block? Use a stack of thick books. If the back of your standing leg feels tight, soften the knee a little instead of locking it."
+      }
+    ],
+    "tags": {
+      "category": "balance",
+      "activeMuscles": [
+        "abductors",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "obliques",
+        "quadriceps",
+        "hamstrings"
+      ],
+      "equipment": [
+        "block"
+      ],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 20,
+      "restSeconds": 15
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "timer"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "半月式",
+      "en": "Half Moon Pose"
+    },
+    "primaryCue": {
+      "zh": "支撑腿伸直，后腿抬平，胸口和胯向侧面打开",
+      "en": "Standing leg straight, back leg level, chest and hips open to the side"
+    },
+    "phase.start": {
+      "zh": "单腿站稳",
+      "en": "Balance on one leg"
+    },
+    "phase.peak": {
+      "zh": "侧倒打开",
+      "en": "Tip over and open"
+    },
+    "phase.end": {
+      "zh": "保持平衡",
+      "en": "Hold steady"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 4.0,
+      "end": 8,
+      "method": "flat pulse (hold): 0 / mid / end (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

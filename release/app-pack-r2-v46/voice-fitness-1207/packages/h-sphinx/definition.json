@@ -1,0 +1,140 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-sphinx",
+  "text": {
+    "path": "catalog/production/v3-text/h-sphinx.json",
+    "sha256": "1096982579d6156407ae2c6871d5fd696140697483088d847f54756154d9d637",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b8-anti/recipes/h-sphinx.json",
+    "sha256": "4725bb4beeea59f718cd8421d12468b06a0d2ba6c529d0817c0d2f2c862df467",
+    "spec": "drill-anim/specs/h-sphinx.js",
+    "specSha256Lf": "b175e3fb6290379e9dc9b83a22f11e484156f69613d88cc024e054b090043cce"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "狮身人面式",
+      "en": "Sphinx Pose"
+    },
+    "purpose": {
+      "zh": "趴着用小臂撑起胸口，腰背轻轻往后弯，拉开肚子前面；比眼镜蛇式轻松",
+      "en": "Propped on your forearms, your back bends gently and the front of your belly opens up; an easier take on the Cobra."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "小臂压住垫子，把胸口往前上方送",
+          "en": "Press your forearms down and lift your chest forward"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "手肘在肩膀正下方，两条小臂平行，手掌平放、指尖朝前。",
+          "en": "Elbows right under your shoulders, forearms parallel, palms flat with fingers pointing forward."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "胯、大腿和脚背一直贴着垫子，两腿伸直放松。",
+          "en": "Hips, thighs and the tops of your feet stay on the mat, legs long and relaxed."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "肩膀耸到耳朵边，胸口塌在两臂中间",
+        "en": "Shrugging your shoulders to your ears and sagging between your arms."
+      },
+      {
+        "zh": "手肘往两边张开，或者胯翘离垫子",
+        "en": "Elbows sliding out wide, or hips lifting off the mat."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腰后面挤得难受时，手肘往前挪一点，胸口放低些",
+        "en": "If your lower back feels pinched, walk your elbows a little forward and let your chest drop a bit."
+      },
+      {
+        "zh": "下巴别往上翘，后脖子留长，眼睛看垫子前端",
+        "en": "Don't jut your chin up; keep the back of your neck long and look at the front of the mat."
+      }
+    ],
+    "tags": {
+      "category": "stretch",
+      "activeMuscles": [
+        "erectors",
+        "abs"
+      ],
+      "synergistMuscles": [
+        "deltoids"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "prone",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 30,
+      "restSeconds": 15
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "source": "static-hold r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "狮身人面式",
+      "en": "Sphinx Pose"
+    },
+    "primaryCue": {
+      "zh": "小臂压住垫子，把胸口往前上方送",
+      "en": "Press your forearms down and lift your chest forward"
+    },
+    "phase.start": {
+      "zh": "小臂撑好",
+      "en": "Set your forearms"
+    },
+    "phase.peak": {
+      "zh": "胸口往前送",
+      "en": "Chest forward"
+    },
+    "phase.end": {
+      "zh": "胸口放低",
+      "en": "Ease down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.033,
+      "peak": 2.367,
+      "end": 4.633,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-pilates-double-leg-stretch",
+  "text": {
+    "path": "catalog/production/v3-text/h-pilates-double-leg-stretch.json",
+    "sha256": "0fb050c125ab4a54b30442e3520d167a92e7ed7788351ef898dc02c92183b6b9",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-pilates-double-leg-stretch.json",
+    "sha256": "419ea7d8344bb3016385f2b1049d3c8b638f38d1474cccda9081b06ef40089f2",
+    "spec": "drill-anim/specs/h-pilates-double-leg-stretch.js",
+    "specSha256Lf": "1b050c9ffc01779eebebe77d175935512e1647ced4b2933b54a00ac6d9996433"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "普拉提双腿伸展",
+      "en": "Pilates Double Leg Stretch"
+    },
+    "purpose": {
+      "zh": "头肩卷起不放，手脚一起伸远再收回团身，练腹部的力量和手脚配合",
+      "en": "Keep your head and shoulders curled up while you reach your arms and legs long and pull back into a tuck. It builds ab strength and arm-leg coordination."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手往头后上方、腿往前斜上方同时伸直",
+          "en": "Reach arms back overhead and legs forward on a diagonal at the same time"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "仰卧，头和肩卷离垫子，屈膝把膝盖收向胸口，双手扶在小腿上。",
+          "en": "Lie on your back, curl your head and shoulders off the mat, draw your knees toward your chest and hold your shins."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "双臂从身体两侧画一个大圈回到小腿，膝盖同时收回来；腰一直贴着垫子，头肩一直卷着。",
+          "en": "Sweep your arms in a wide circle round your sides back to your shins as your knees come back in. Keep your lower back on the mat and your head and shoulders curled up."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "腿伸出去时腰拱起来离开垫子",
+        "en": "Arching your lower back off the mat as your legs reach out."
+      },
+      {
+        "zh": "手伸过头时头和肩落回垫子",
+        "en": "Dropping your head and shoulders to the mat as your arms go overhead."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腰拱起来时就把腿伸得高一点",
+        "en": "If your lower back arches, reach your legs out higher."
+      },
+      {
+        "zh": "脖子酸就把头放回垫子，只做手脚的动作",
+        "en": "If your neck gets tired, rest your head on the mat and keep moving your arms and legs."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "abs"
+      ],
+      "synergistMuscles": [
+        "hip-flexors",
+        "obliques",
+        "deltoids"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "supine",
+      "difficulty": 3
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 0.4
+        },
+        {
+          "id": "back",
+          "seconds": 1.6
+        },
+        {
+          "id": "rest",
+          "seconds": 1.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "普拉提双腿伸展",
+      "en": "Pilates Double Leg Stretch"
+    },
+    "primaryCue": {
+      "zh": "手往头后上方、腿往前斜上方同时伸直",
+      "en": "Reach arms back overhead and legs forward on a diagonal at the same time"
+    },
+    "phase.start": {
+      "zh": "团身扶小腿",
+      "en": "Tuck, hands on shins"
+    },
+    "phase.peak": {
+      "zh": "手脚伸远",
+      "en": "Arms and legs long"
+    },
+    "phase.end": {
+      "zh": "画圈收回",
+      "en": "Circle back in"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.733,
+      "peak": 1.4,
+      "end": 2.633,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

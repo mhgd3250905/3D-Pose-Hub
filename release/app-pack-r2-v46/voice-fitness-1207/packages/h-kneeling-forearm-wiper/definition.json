@@ -1,0 +1,161 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-kneeling-forearm-wiper",
+  "text": {
+    "path": "catalog/production/v3-text/h-kneeling-forearm-wiper.json",
+    "sha256": "a770f52a77ab41793eb4ed2cc30182ebe88527c7b19a8a086992df36eef06ce0",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-yao/recipes/h-kneeling-forearm-wiper.json",
+    "sha256": "297ee9d1af76385436dc3d66460767aa808c892a2fcaf87ba8711344a872006d",
+    "spec": "drill-anim/specs/h-kneeling-forearm-wiper.js",
+    "specSha256Lf": "a6439334fb53a3b8c0407933cb7d96dfd5b25577cfcd73e5d53803bdec5606ce"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "跪撑前臂左右摆",
+      "en": "Kneeling Forearm Wiper"
+    },
+    "purpose": {
+      "zh": "双膝跪地、前臂撑地，手肘不动，两条前臂贴着地面像雨刷一样一起左右摆；肩膀跟着向内转、向外转，活动肩膀的转动范围，也练肩膀后侧的力量",
+      "en": "Kneel with your forearms on the floor. Keeping the elbows still, sweep both forearms across the floor together like windscreen wipers, so your shoulders turn in and out. Moves your shoulders through their turning range and works the muscles at the back of the shoulders."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手肘在肩膀正下方不动，只有前臂左右摆",
+          "en": "Elbows stay under your shoulders, only the forearms sweep"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双膝跪在垫子上，身体从头到膝盖成一条斜线；上臂竖直，手肘在肩膀正下方，两条前臂平放在地上、手朝前，手心朝下。",
+          "en": "Kneel on the mat with your body in one slanted line from head to knees. Keep your upper arms vertical with the elbows right under your shoulders, forearms flat on the floor, hands pointing forward and palms down."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "手肘位置不变，两条前臂贴着地面一起慢慢摆向身体一侧：同一侧的手往外、另一侧的手往里；摆到自己舒服的位置停一下，再经过中间摆向另一侧。前臂轻轻压着地面摆。",
+          "en": "Keeping your elbows in place, slowly sweep both forearms across the floor to one side: the hand on that side moves out and the other hand moves in. Pause where it still feels comfortable, then sweep through the middle to the other side, pressing the forearms lightly into the floor."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "前臂摆动时自然呼吸，别憋气。",
+          "en": "Breathe naturally while the forearms swing; don't hold your breath."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "前臂摆的时候手肘跟着在地上滑动",
+        "en": "Letting the elbows slide across the floor as the forearms sweep."
+      },
+      {
+        "zh": "肩膀耸到耳朵边，或者胸口往下塌",
+        "en": "Shrugging the shoulders up to your ears or letting your chest sag toward the floor."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "只摆到舒服的位置，肩膀有夹住或刺痛感就把摆动范围缩小",
+        "en": "Only sweep as far as feels comfortable; if a shoulder pinches or feels sharp, make the sweep smaller."
+      },
+      {
+        "zh": "膝盖跪着不舒服可以在膝盖下多垫一层毛巾",
+        "en": "If kneeling bothers your knees, put an extra folded towel under them."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "rotator-cuff"
+      ],
+      "synergistMuscles": [
+        "scapular"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "kneeling",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 10,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.6
+        },
+        {
+          "id": "hold",
+          "seconds": 0.4
+        },
+        {
+          "id": "back",
+          "seconds": 1.6
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "跪撑前臂左右摆",
+      "en": "Kneeling Forearm Wiper"
+    },
+    "primaryCue": {
+      "zh": "手肘在肩膀正下方不动，只有前臂左右摆",
+      "en": "Elbows stay under your shoulders, only the forearms sweep"
+    },
+    "phase.start": {
+      "zh": "前臂朝前",
+      "en": "Forearms forward"
+    },
+    "phase.peak": {
+      "zh": "摆到一侧",
+      "en": "Swept to a side"
+    },
+    "phase.end": {
+      "zh": "回到中间",
+      "en": "Back to middle"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.933,
+      "peak": 2.0,
+      "end": 3.5,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

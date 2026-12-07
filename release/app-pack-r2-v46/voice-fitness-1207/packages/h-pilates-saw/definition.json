@@ -1,0 +1,158 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-pilates-saw",
+  "text": {
+    "path": "catalog/production/v3-text/h-pilates-saw.json",
+    "sha256": "21c136d173ae99927828e8a9c2e3540fde9a293baeba198dc0476d17384cc214",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b5-anti/recipes/h-pilates-saw.json",
+    "sha256": "0215866dfcbef18c14b0e5cfeefd586b64056d90c70903da81b7f7e4b31363c6",
+    "spec": "drill-anim/specs/h-pilates-saw.js",
+    "specSha256Lf": "1cc1fbdf27950b73c31a3465d35318ecf450fa4de67c76c06d9c12deeafeabe0"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "分腿坐锯式转体",
+      "en": "Seated Pilates Saw"
+    },
+    "purpose": {
+      "zh": "坐着转身再往前够，让上背转得开，也拉一拉大腿后面",
+      "en": "Twisting and reaching forward from a wide seat loosens your upper back and stretches the backs of your thighs."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "坐直分开腿，转身用手去够另一边脚的小脚趾外侧",
+          "en": "Sit tall with legs wide, twist and reach your hand past the opposite little toe"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "两边屁股坐稳在垫子上，转身往前够时，后面那边屁股别掀起来。",
+          "en": "Keep both sit bones on the mat; the back hip doesn't lift as you twist and reach."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "两边轮流转，各够一次合起来算 1 次；后面那只手同时往后上方伸长。",
+          "en": "Twist to each side in turn; a reach to both sides makes one rep. The back arm stretches long behind you."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "屁股掀起一边去凑远",
+        "en": "Lifting one hip to reach farther."
+      },
+      {
+        "zh": "只弯腰不转身，胸口冲着地",
+        "en": "Folding forward without twisting, chest facing the floor."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "大腿后面太紧够不到脚时，膝盖微微弯一点",
+        "en": "If tight backs of the thighs stop your reach, bend your knees slightly."
+      },
+      {
+        "zh": "往前弯时腰发紧，就坐在折好的毛巾上做",
+        "en": "If your lower back feels tight bending forward, sit on a folded towel."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "obliques",
+        "hamstrings"
+      ],
+      "synergistMuscles": [
+        "lower-back",
+        "adductors"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "seated",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 6,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 0.6
+        },
+        {
+          "id": "back",
+          "seconds": 1.4
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "分腿坐锯式转体",
+      "en": "Seated Pilates Saw"
+    },
+    "primaryCue": {
+      "zh": "坐直分开腿，转身用手去够另一边脚的小脚趾外侧",
+      "en": "Sit tall with legs wide, twist and reach your hand past the opposite little toe"
+    },
+    "phase.start": {
+      "zh": "转身前够",
+      "en": "Twist and reach"
+    },
+    "phase.peak": {
+      "zh": "够到脚外",
+      "en": "Past the toe"
+    },
+    "phase.end": {
+      "zh": "坐直打开",
+      "en": "Sit tall"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 9.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.333,
+      "peak": 2.0,
+      "end": 3.133,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

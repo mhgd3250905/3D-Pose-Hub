@@ -1,0 +1,143 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-gate-pose",
+  "text": {
+    "path": "catalog/production/v3-text/h-gate-pose.json",
+    "sha256": "6f94b150c434978f2d2988e4c29f4047835f643fa5b28b988463f8f02e3e760d",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b4-anti/recipes/h-gate-pose.json",
+    "sha256": "eefbf88043fbd36b5c94d742bc4d53bc2ee9d84fbbac9cf431ab86ef84ce637f",
+    "spec": "drill-anim/specs/h-gate-pose.js",
+    "specSha256Lf": "2bddd738b0895e0649732a70a41a6694c8574362143f2d198f5cb88d80d89025"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "跪姿门闩式侧伸",
+      "en": "Kneeling Gate Pose Side Stretch"
+    },
+    "purpose": {
+      "zh": "拉开身体侧面和大腿内侧，侧弯更舒展",
+      "en": "Stretches the side of your body and your inner thigh so side bends feel easier."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "胸口朝前，上面的胳膊贴着耳朵往伸腿那边够",
+          "en": "Chest faces forward; reach the top arm past your ear toward the straight leg"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "一边膝盖跪在垫上，另一条腿往正侧面伸直，整个脚掌踩地。",
+          "en": "Kneel on one knee and stretch the other leg straight out to the side, whole foot down."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "下面的手顺着小腿轻轻滑，别压在膝盖上；一侧做完再换另一侧。",
+          "en": "Slide the lower hand lightly along your shin, not pressing on the knee. Finish one side before switching."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "身子往前倒，胸口冲着地",
+        "en": "Folding forward so your chest turns to the floor."
+      },
+      {
+        "zh": "手压着膝盖硬往下弯",
+        "en": "Leaning on your knee to force a deeper bend."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "跪着的膝盖疼时，膝盖下面多垫一条毛巾",
+        "en": "If the kneeling knee hurts, put a folded towel under it."
+      },
+      {
+        "zh": "腰侧拉得发紧时，弯小一点，不用硬够",
+        "en": "If the side of your waist feels tight, bend less; don't force the reach."
+      }
+    ],
+    "tags": {
+      "category": "stretch",
+      "activeMuscles": [
+        "obliques",
+        "lats"
+      ],
+      "synergistMuscles": [
+        "adductors"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "kneeling",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 30,
+      "restSeconds": 15
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "sideSwitchSeconds": 10,
+      "source": "timer"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "跪姿门闩式侧伸",
+      "en": "Kneeling Gate Pose Side Stretch"
+    },
+    "primaryCue": {
+      "zh": "胸口朝前，上面的胳膊贴着耳朵往伸腿那边够",
+      "en": "Chest faces forward; reach the top arm past your ear toward the straight leg"
+    },
+    "phase.start": {
+      "zh": "跪好伸腿",
+      "en": "Kneel, leg out"
+    },
+    "phase.peak": {
+      "zh": "侧弯够远",
+      "en": "Bend to the side"
+    },
+    "phase.end": {
+      "zh": "就停在这儿",
+      "en": "Stay long"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 9.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.5,
+      "peak": 3.5,
+      "end": 7.533,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

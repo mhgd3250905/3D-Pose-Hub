@@ -1,0 +1,164 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-side-lying-triceps-press",
+  "text": {
+    "path": "catalog/production/v3-text/h-side-lying-triceps-press.json",
+    "sha256": "4955a86d04897c411d3a533c31582076960150b7970dd417ff4c311c91c086eb",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-side-lying-triceps-press.json",
+    "sha256": "3b79f8cb074d1cf9e8af864f89127010f2b51c24eda7ff3cc2be43e50d428abb",
+    "spec": "drill-anim/specs/h-side-lying-triceps-press.js",
+    "specSha256Lf": "7e670a7d9a7f7d45ff00b2a005663797335e37381b68bd675423a4aef2a203bb"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "侧卧单臂三头撑起",
+      "en": "Side-Lying Single-Arm Triceps Press"
+    },
+    "purpose": {
+      "zh": "侧卧在垫上、下臂环抱腰肋，单靠上方一手撑地伸肘把上身推离垫面，集中练单侧上臂后侧力量，居家徒手就能做",
+      "en": "Lying on one side with the bottom arm wrapped around your ribs, pressing through the top palm to straighten the elbow and lift your torso off the mat for isolated unilateral triceps strength."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "侧卧下臂抱腰，上手按胸前推直手肘撑起上身",
+          "en": "Bottom arm around ribs, press through the top palm to lift"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "侧卧在垫上，双膝微弯叠放稳住身体，贴地一侧手臂自然环抱在腰肋前方，上方手掌平按在胸前垫面、指尖朝前。",
+          "en": "Lie on your side with knees softly bent and stacked to keep your hips steady, wrap your bottom arm around your lower ribs, and plant your top palm flat in front of your chest with fingers forward."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "靠上方手臂伸直手肘用力推地，把贴地一侧的肩膀和肋骨稳稳撑离垫面，顶端短暂停顿让上臂后侧发力收紧，再屈肘把上身放回垫面；双腿和贴地一侧胯部全程保持平稳。",
+          "en": "Drive through your top palm to straighten the elbow and press your bottom shoulder and ribs off the mat, pause briefly at the top feeling the back of your arm work, then bend the elbow to return to the mat while keeping your legs and bottom hip grounded."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "一侧做满次数后，翻身换另一侧手臂重复。",
+          "en": "Finish all reps on one side, then roll over and repeat with the other arm."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "撑起时耸肩缩颈，或靠甩头、扭腰代替手臂发力推地",
+        "en": "Shrugging your shoulder toward your ear or swinging your head and torso instead of pressing through the arm."
+      },
+      {
+        "zh": "上方手掌放得离胸太远，导致手肘难以发力或撑起高度太小",
+        "en": "Planting the top palm too far away from your chest, limiting leverage and lifting height."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "整掌压实垫面，手腕发紧时可在掌下垫折起的毛巾减小弯折角",
+        "en": "Spread weight evenly across the palm; place a folded towel under the heel of your hand if your wrist feels tight."
+      },
+      {
+        "zh": "发力集中在上方上臂后侧，下臂只轻抱腰肋不要借力撑垫",
+        "en": "Keep the effort in the back of your top arm and let your bottom arm rest lightly across your ribs without pushing."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "triceps"
+      ],
+      "synergistMuscles": [
+        "shoulders",
+        "abs"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "side-lying",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.4
+        },
+        {
+          "id": "hold",
+          "seconds": 0.6
+        },
+        {
+          "id": "back",
+          "seconds": 2.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "侧卧单臂三头撑起",
+      "en": "Side-Lying Single-Arm Triceps Press"
+    },
+    "primaryCue": {
+      "zh": "侧卧下臂抱腰，上手按胸前推直手肘撑起上身",
+      "en": "Bottom arm around ribs, press through the top palm to lift"
+    },
+    "phase.start": {
+      "zh": "推掌撑起",
+      "en": "Press up"
+    },
+    "phase.peak": {
+      "zh": "顶端停稳",
+      "en": "Hold at top"
+    },
+    "phase.end": {
+      "zh": "屈肘落回",
+      "en": "Bend and return"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.9,
+      "peak": 1.8,
+      "end": 3.133,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

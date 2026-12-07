@@ -1,0 +1,141 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-flexed-arm-hang",
+  "text": {
+    "path": "catalog/production/v3-text/h-flexed-arm-hang.json",
+    "sha256": "c30e54b60a77e2e820d20b13d42bac86b11bd1c3d1d9e21fd8eb79019fe06007",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-flexed-arm-hang.json",
+    "sha256": "04f48e489bd47699e95fa7dac738c075d832035486e3400e8ed29759a89e886a",
+    "spec": "drill-anim/specs/h-flexed-arm-hang.js",
+    "specSha256Lf": "fb626d264c22c13814071bbd2f9167253ffd1d2383e98311c5702b5515850fa4"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "单杠屈臂悬垂",
+      "en": "Flexed-Arm Hang"
+    },
+    "purpose": {
+      "zh": "下巴停在杠上方，屈着手臂挂住不动，练背部、手臂前侧和握力",
+      "en": "Hold your chin over the bar with your arms bent. It works your back, the front of your arms and your grip."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "下巴停在杠上方，手臂弯着挂住不动",
+          "en": "Keep your chin over the bar and hold still with bent arms"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双手正握单杠，比肩稍宽；可以踩凳子或跳一下，直接到下巴过杠的位置。",
+          "en": "Grip the bar overhand, a little wider than your shoulders. Step up on a stool or jump so you start with your chin over the bar."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "肩膀往下沉、胸口靠近杠，双腿自然垂着不晃；时间到了慢慢放到手臂伸直再下杠。",
+          "en": "Pull your shoulders down and keep your chest near the bar, legs hanging still. When time is up, lower slowly until your arms are straight, then step down."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "下巴慢慢掉到杠下面还在硬撑",
+        "en": "Letting your chin sink below the bar and hanging on anyway."
+      },
+      {
+        "zh": "耸着肩、腿乱蹬着借力",
+        "en": "Shrugging your shoulders and kicking your legs."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "挂不住就踩凳子帮一点，或者先只做慢放",
+        "en": "If you can't hold it, let a stool take some weight, or just practise the slow lower."
+      },
+      {
+        "zh": "下杠时先把手臂放直、脚踩稳再松手，别直接跳下来",
+        "en": "Straighten your arms and get your feet down before letting go. Don't drop off the bar."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "lats",
+        "biceps"
+      ],
+      "synergistMuscles": [
+        "scapular",
+        "forearms"
+      ],
+      "equipment": [
+        "pullup-bar"
+      ],
+      "position": "hanging",
+      "difficulty": 3
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "time",
+      "sets": 4,
+      "seconds": 15,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "source": "timer"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "单杠屈臂悬垂",
+      "en": "Flexed-Arm Hang"
+    },
+    "primaryCue": {
+      "zh": "下巴停在杠上方，手臂弯着挂住不动",
+      "en": "Keep your chin over the bar and hold still with bent arms"
+    },
+    "phase.start": {
+      "zh": "下巴过杠",
+      "en": "Chin over the bar"
+    },
+    "phase.peak": {
+      "zh": "挂住不动",
+      "en": "Hold still"
+    },
+    "phase.end": {
+      "zh": "慢慢放直",
+      "en": "Lower slowly"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 0.0,
+      "end": 4.333,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

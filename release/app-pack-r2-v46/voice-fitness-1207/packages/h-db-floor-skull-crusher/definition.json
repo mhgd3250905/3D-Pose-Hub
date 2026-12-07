@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-floor-skull-crusher",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-floor-skull-crusher.json",
+    "sha256": "8e5eb0d8d1fa6906fb1396eca844dcdfd1c06323889a8c1aa0c06bb74432c171",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b10-anti/recipes/h-db-floor-skull-crusher.json",
+    "sha256": "a50d2f539152b5315fef8f0c96ac1a30f078a050a5aee44c6e7abe5064cd536b",
+    "spec": "drill-anim/specs/h-db-floor-skull-crusher.js",
+    "specSha256Lf": "c4ee789beb218438dcdd690eb5532aa390ffe8668904b1d04a19db11df3dce92"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "仰卧哑铃臂屈伸",
+      "en": "Dumbbell Floor Skull Crusher"
+    },
+    "purpose": {
+      "zh": "躺在地上弯伸手肘，专练大臂后面",
+      "en": "Bend and straighten your elbows lying on the floor to work the backs of your arms."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "大臂竖着别动，只弯手肘把哑铃放到额头两边",
+          "en": "Upper arms stay upright, only the elbows bend to lower beside your forehead"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "屈膝躺好，两手掌心相对握铃，胳膊先伸直举在肩膀正上方。",
+          "en": "Lie with knees bent, palms facing each other, arms straight above your shoulders."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "哑铃落到额头两边、离头一拳远，再用大臂后面把它推直。",
+          "en": "Lower the dumbbells to either side of your forehead, a fist away, then straighten using the backs of your arms."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "大臂跟着往头顶或往腿那边晃",
+        "en": "Upper arms swinging toward your head or your legs."
+      },
+      {
+        "zh": "手肘往两边张开",
+        "en": "Elbows flaring out to the sides."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "手肘疼就换轻哑铃，只弯到不疼的深度",
+        "en": "If your elbows hurt, go lighter and only bend as far as stays pain-free."
+      },
+      {
+        "zh": "哑铃放得稳一点，离头一拳远就停",
+        "en": "Lower steadily and stop a fist away from your head."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "triceps"
+      ],
+      "synergistMuscles": [
+        "deltoids",
+        "forearms"
+      ],
+      "equipment": [
+        "dumbbell",
+        "mat"
+      ],
+      "position": "supine",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        },
+        {
+          "id": "rest",
+          "seconds": 0.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "仰卧哑铃臂屈伸",
+      "en": "Dumbbell Floor Skull Crusher"
+    },
+    "primaryCue": {
+      "zh": "大臂竖着别动，只弯手肘把哑铃放到额头两边",
+      "en": "Upper arms stay upright, only the elbows bend to lower beside your forehead"
+    },
+    "phase.start": {
+      "zh": "弯手肘",
+      "en": "Bend elbows"
+    },
+    "phase.peak": {
+      "zh": "到额头边",
+      "en": "Beside forehead"
+    },
+    "phase.end": {
+      "zh": "推直",
+      "en": "Straighten"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 0.0,
+      "end": 1.267,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

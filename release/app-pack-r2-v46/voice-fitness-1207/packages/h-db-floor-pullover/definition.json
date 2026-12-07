@@ -1,0 +1,157 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-floor-pullover",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-floor-pullover.json",
+    "sha256": "01d80234cfba44bac20056214a7c77d0a8a323ab240b2a7ed7a4b981b89d7c30",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b4-anti/recipes/h-db-floor-pullover.json",
+    "sha256": "428b53040d60f7216c2215eb667730f954404ecda3ffe8361691cf90344efd2e",
+    "spec": "drill-anim/specs/h-db-floor-pullover.js",
+    "specSha256Lf": "f4d7d27230f01104d6bd78dde9f70ed97f7d5c8e2b4116774946d9347cd5e9c1"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "仰卧屈膝哑铃上拉",
+      "en": "Dumbbell Floor Pullover"
+    },
+    "purpose": {
+      "zh": "练背两侧和胸口，也让胳膊举过头顶更顺",
+      "en": "Works the sides of your back and your chest, and helps your arms reach overhead more freely."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "双手捧住哑铃，手肘微弯，往头后放再拉回胸口上方",
+          "en": "Cup the dumbbell with soft elbows, take it behind your head and pull it back over your chest"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "屈膝躺平，两脚踩实，两手掌心托住哑铃一头。",
+          "en": "Lie on your back, knees bent and feet flat; both palms cradle one end of the dumbbell."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "哑铃到头后时腰贴住垫子，哑铃停在地面上方，别磕地。",
+          "en": "As the dumbbell goes behind your head, keep your lower back on the mat and stop before it touches the floor."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "哑铃往后放时腰拱起来离开垫子",
+        "en": "Lower back arching off the mat as the weight goes back."
+      },
+      {
+        "zh": "手肘一会儿弯一会儿直，变成了推举",
+        "en": "Bending and straightening the elbows so it turns into a press."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "肩膀到头后卡着疼时，只放到耳朵旁边就拉回来",
+        "en": "If your shoulder pinches overhead, stop at ear level."
+      },
+      {
+        "zh": "先用轻哑铃，两手托不牢就别加重",
+        "en": "Start light; if your grip on the end feels shaky, don't go heavier."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "lats",
+        "chest"
+      ],
+      "synergistMuscles": [
+        "triceps",
+        "serratus",
+        "abs"
+      ],
+      "equipment": [
+        "dumbbell",
+        "mat"
+      ],
+      "position": "supine",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "仰卧屈膝哑铃上拉",
+      "en": "Dumbbell Floor Pullover"
+    },
+    "primaryCue": {
+      "zh": "双手捧住哑铃，手肘微弯，往头后放再拉回胸口上方",
+      "en": "Cup the dumbbell with soft elbows, take it behind your head and pull it back over your chest"
+    },
+    "phase.start": {
+      "zh": "往头后放",
+      "en": "Reach back"
+    },
+    "phase.peak": {
+      "zh": "停在头后",
+      "en": "Stretch overhead"
+    },
+    "phase.end": {
+      "zh": "拉回胸口",
+      "en": "Pull over chest"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 7.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.5,
+      "peak": 3.5,
+      "end": 5.533,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

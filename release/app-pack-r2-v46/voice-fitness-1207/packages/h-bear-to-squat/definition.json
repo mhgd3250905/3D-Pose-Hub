@@ -1,0 +1,161 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-bear-to-squat",
+  "text": {
+    "path": "catalog/production/v3-text/h-bear-to-squat.json",
+    "sha256": "2d610cdab8e053b93ada9cafc8a9283ac6e5ce717069a4070c169e3456b1e447",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-bear-to-squat.json",
+    "sha256": "ca15a4e229d6d1ad693ec2d9c234f69a025e94c1e3c7b243c60c8b2a356eb6b1",
+    "spec": "drill-anim/specs/h-bear-to-squat.js",
+    "specSha256Lf": "77766a99567066cdc98546c4ba2fde08a5ce5c4d8eb2a5409e3be0736e051f49"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "熊式↔深蹲往返",
+      "en": "Bear to Squat"
+    },
+    "purpose": {
+      "zh": "从熊式往后坐到深蹲底，再前倾按手回到熊式，一下里练大腿、屁股和腹部，也练脚踝和胯的活动",
+      "en": "Sit back from a bear hold into the bottom of a squat, then lean forward and plant your hands to return to the bear. One rep works your thighs, butt and abs, and moves your ankles and hips through a big range."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "往后坐到深蹲，再前倾按回熊式",
+          "en": "Sit back into a squat, then lean forward into the bear"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "四点跪撑，手在肩膀正下方，膝盖在胯正下方，勾起脚尖；膝盖离地约 3 厘米，手臂伸直。",
+          "en": "Get on all fours with your hands under your shoulders and knees under your hips, toes tucked. Lift your knees about 3 cm off the mat with your arms straight."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "屁股往后往下坐，脚跟慢慢落下踩实，双手离开垫子、上身抬起，蹲到底、双臂向前伸，停 1 秒；再前倾，双手按回原来的位置，回到熊式。",
+          "en": "Sit your hips back and down as your heels lower to the mat. Let your hands leave the mat and lift your chest, landing at the bottom of a squat with both arms reaching forward. Hold for 1 second. Lean forward, put your hands back where they were, and return to the bear."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "往后坐时膝盖先落到垫子上，熊式没撑住",
+        "en": "Letting your knees drop to the mat as you sit back, so the bear hold is lost."
+      },
+      {
+        "zh": "回熊式时手按得比原来远或近，或者脚往前挪了",
+        "en": "Planting your hands nearer or farther than before, or shuffling your feet, on the way back to the bear."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "脚跟落不下去就蹲浅一点，背保持平直，不要硬压",
+        "en": "If your heels will not come down, squat less deep and keep your back flat. Do not force it."
+      },
+      {
+        "zh": "手腕或膝盖不舒服就停下，先单独练熊式悬膝前后摇",
+        "en": "If your wrists or knees complain, stop and practice the bear hold rock back on its own first."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes",
+        "abs"
+      ],
+      "synergistMuscles": [
+        "deltoids",
+        "hip-flexors",
+        "calves"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "quadruped",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 6,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.1
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 2.1
+        },
+        {
+          "id": "rest",
+          "seconds": 0.8
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "熊式↔深蹲往返",
+      "en": "Bear to Squat"
+    },
+    "primaryCue": {
+      "zh": "往后坐到深蹲，再前倾按回熊式",
+      "en": "Sit back into a squat, then lean forward into the bear"
+    },
+    "phase.start": {
+      "zh": "熊式膝离地",
+      "en": "Bear hold, knees up"
+    },
+    "phase.peak": {
+      "zh": "蹲到底，双臂向前",
+      "en": "Squat bottom, arms forward"
+    },
+    "phase.end": {
+      "zh": "按手回熊式",
+      "en": "Hands down, back to bear"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 12.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.0,
+      "peak": 2.6,
+      "end": 4.733,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

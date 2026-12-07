@@ -1,0 +1,154 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-chair-seated-db-lateral-raise",
+  "text": {
+    "path": "catalog/production/v3-text/h-chair-seated-db-lateral-raise.json",
+    "sha256": "0a4d4e4ee010b68fe905d976f658131aa1d27c14155b656915651481d0625164",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b11-anti/recipes/h-chair-seated-db-lateral-raise.json",
+    "sha256": "c13d293bce3606cf9d2e5e5e22b83ac42d916ab8c5bc04f50baa3decceef04fd",
+    "spec": "drill-anim/specs/h-chair-seated-db-lateral-raise.js",
+    "specSha256Lf": "a33a8eff85e5b2714f5ebf91410d1c797517b8f66d4599f63d3aebffbcb2fb1e"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "坐椅哑铃侧平举",
+      "en": "Chair-Seated Dumbbell Lateral Raise"
+    },
+    "purpose": {
+      "zh": "坐着往两边举哑铃，练肩膀两侧，坐着身子借不上力",
+      "en": "Raise dumbbells out to the sides from a chair to work the sides of your shoulders without body swing."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手肘微弯别动，两臂往两边举到肩膀高",
+          "en": "Elbows softly bent and fixed, raise out to shoulder height"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "坐直，两脚踩平，哑铃垂在椅子两边。",
+          "en": "Sit tall, feet flat, dumbbells hanging beside the chair."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "胳膊稍微往前一点举，像往两边倒水，手腕别往上翻。",
+          "en": "Raise slightly in front of your body, like pouring water to each side; don't bend your wrists up."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "耸肩或者晃身子把哑铃甩上去",
+        "en": "Shrugging or rocking to swing the weights up."
+      },
+      {
+        "zh": "举得比肩膀还高",
+        "en": "Raising higher than your shoulders."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "肩膀上面夹着疼，就只举到胸口高度",
+        "en": "If the top of your shoulder pinches, raise only to chest height."
+      },
+      {
+        "zh": "先用轻哑铃，矿泉水瓶也行",
+        "en": "Start light. Water bottles work too."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "upper-back"
+      ],
+      "equipment": [
+        "dumbbell",
+        "chair"
+      ],
+      "position": "seated",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 12,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 2.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "坐椅哑铃侧平举",
+      "en": "Chair-Seated Dumbbell Lateral Raise"
+    },
+    "primaryCue": {
+      "zh": "手肘微弯别动，两臂往两边举到肩膀高",
+      "en": "Elbows softly bent and fixed, raise out to shoulder height"
+    },
+    "phase.start": {
+      "zh": "往两边举",
+      "en": "Raise out"
+    },
+    "phase.peak": {
+      "zh": "到肩高",
+      "en": "Shoulder height"
+    },
+    "phase.end": {
+      "zh": "放回椅边",
+      "en": "Lower to sides"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.5,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.1,
+      "peak": 2.267,
+      "end": 4.233,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

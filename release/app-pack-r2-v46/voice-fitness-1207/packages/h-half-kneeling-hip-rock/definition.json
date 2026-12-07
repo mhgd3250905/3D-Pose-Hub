@@ -1,0 +1,157 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-half-kneeling-hip-rock",
+  "text": {
+    "path": "catalog/production/v3-text/h-half-kneeling-hip-rock.json",
+    "sha256": "ccd9b7a02eba935fe6c0b07a5a3fcbc5718ae6c3cf934bff3927bde3670e435c",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b8-anti/recipes/h-half-kneeling-hip-rock.json",
+    "sha256": "746482b6bf320379a294f0e56bdb49769b413580a3684a57a13947fef5cd9992",
+    "spec": "drill-anim/specs/h-half-kneeling-hip-rock.js",
+    "specSha256Lf": "06b8ae978c8276ffc398edcad456442db2265c4e6dad38e71024ef8013b1a661"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "半跪前后摇胯",
+      "en": "Half-Kneeling Hip Rock"
+    },
+    "purpose": {
+      "zh": "拉开跪着那条腿的胯前面和大腿前面，久坐后胯前发紧时做正好",
+      "en": "Opens the front of the hip and thigh on the kneeling side; great after a long day of sitting."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "夹紧后侧屁股，把胯平着往前送",
+          "en": "Squeeze the back-side glute and glide your hips forward"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "后膝跪在垫子上，前脚整个踩实，双手叉腰，上身一直竖直。",
+          "en": "Back knee on the mat, front foot flat, hands on hips, chest tall the whole time."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "往前送到大腿前面有拉扯感，停一小会儿，再平着往后收。",
+          "en": "Glide forward until the front of the thigh feels a pull, pause briefly, then glide back."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "腰往前挺、肚子往前凸，拉到的是腰不是胯",
+        "en": "Arching the lower back and pushing the belly out, so the stretch lands in your back, not your hip."
+      },
+      {
+        "zh": "前膝往里倒，或者跑到脚尖前面很远",
+        "en": "Front knee caving in or drifting far past the toes."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "跪着的膝盖硌得疼时，膝下多垫一层毛巾",
+        "en": "If the kneeling knee hurts, fold a towel under it."
+      },
+      {
+        "zh": "腰后面发紧时往前少送一点，屁股夹得更紧",
+        "en": "If your lower back tightens, glide less and squeeze the glute harder."
+      }
+    ],
+    "tags": {
+      "category": "stretch",
+      "activeMuscles": [
+        "hip-flexors",
+        "quadriceps"
+      ],
+      "synergistMuscles": [
+        "glutes"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "half-kneeling",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        }
+      ],
+      "perSide": "each-side-separately",
+      "sideSwitchSeconds": 10,
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "半跪前后摇胯",
+      "en": "Half-Kneeling Hip Rock"
+    },
+    "primaryCue": {
+      "zh": "夹紧后侧屁股，把胯平着往前送",
+      "en": "Squeeze the back-side glute and glide your hips forward"
+    },
+    "phase.start": {
+      "zh": "胯往前送",
+      "en": "Glide forward"
+    },
+    "phase.peak": {
+      "zh": "拉开停住",
+      "en": "Feel the pull"
+    },
+    "phase.end": {
+      "zh": "平着后收",
+      "en": "Glide back"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.833,
+      "peak": 2.0,
+      "end": 4.533,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

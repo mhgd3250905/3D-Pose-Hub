@@ -52,6 +52,13 @@ def run(args, env=None):
     return r.returncode, js, r.stdout + r.stderr
 
 
+def link_or_copy(src, dst):
+    try:
+        os.link(src, dst)
+    except OSError:
+        shutil.copy2(src, dst)
+
+
 def fake_r45(work):
     """r2-v45 as build_pack would write it, with placeholder media descriptors."""
     import build_pack as BP
@@ -188,7 +195,7 @@ def main():
 
     # missing one clip -> exit 1, lists it, writes nothing
     broken = work / "vroot-missing"
-    shutil.copytree(vroot, broken, ignore=shutil.ignore_patterns("voice-cache", "attempts"), copy_function=os.link)
+    shutil.copytree(vroot, broken, ignore=shutil.ignore_patterns("voice-cache", "attempts"), copy_function=link_or_copy)
     victim = broken / "packages" / "h-wall-dead-bug" / "voice" / "en" / "g.rem.1.m4a"
     victim.unlink()
     code, js, _ = run([B, "build", "--base", base, "--live-before", LB, "--voice-root", broken, "--out", work / "pack-missing"])
@@ -258,8 +265,9 @@ def main():
     check("prepare before upload: refused (exit 1)", code == 1, js)
     code, js, _ = run([P, "upload", "--package", pack, "--transport", tr, "--gap", "0", "--max-bytes-per-sec", "0"],
                       {**env, "P46_FAKE_FAIL_PUT": plan[20]["objectKey"]})
-    check("upload: 503 retried, all 3492 written", code == 0 and js.get("total") == C.CLIPS + 4
-          and js.get("uploadedTotal") == C.CLIPS + 4, js)
+    check("upload: 503 retried, uploaded + already-identical (from the refused run) = 3492",
+          code == 0 and js.get("total") == C.CLIPS + 4
+          and js.get("uploadedTotal", 0) + js.get("existedIdentical", 0) == C.CLIPS + 4, js)
     log = [json.loads(x) for x in (work / "r2.log").read_text(encoding="utf-8").splitlines()]
     puts = [x for x in log if x["m"] == "PUT"]
     check("every object PUT carries If-None-Match: *, catalog.json last",

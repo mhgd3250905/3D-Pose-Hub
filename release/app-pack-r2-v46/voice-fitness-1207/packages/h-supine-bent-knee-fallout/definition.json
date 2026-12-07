@@ -1,0 +1,170 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-supine-bent-knee-fallout",
+  "text": {
+    "path": "catalog/production/v3-text/h-supine-bent-knee-fallout.json",
+    "sha256": "d5b1d10bd1594b6db9772ee58394593a21f708e1b58408e4ed2045dedb7ca729",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b16/recipes/h-supine-bent-knee-fallout.json",
+    "sha256": "7c74d98f45a6f0f3a3271f6b7a33d981521b389576453d6a9e88fe1e7abdb4eb",
+    "spec": "drill-anim/specs/h-supine-bent-knee-fallout.js",
+    "specSha256Lf": "4f7c0f977ec990ac772fd9c0f4fb36f6558df9f464cf3c7516a52b4b318e06c0"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "仰卧屈膝单腿外倒",
+      "en": "Supine Bent-Knee Fallout"
+    },
+    "purpose": {
+      "zh": "躺着让一侧膝盖往外倒，开胯，同时练肚子让屁股别跟着转",
+      "en": "Lying down, let one knee fall out to open the hip while your belly keeps your pelvis still."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "一侧膝盖往外倒，另一边胯骨别离地",
+          "en": "Let one knee fall open, other hip stays down"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "仰躺屈膝，两脚踩垫，双手放在身体两侧。",
+          "en": "Lie on your back, knees bent, feet on the mat, hands by your sides."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "两边胯骨像车灯一样一直照着天花板。",
+          "en": "Both hip bones shine up at the ceiling like headlights the whole time."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "两边膝盖各倒一次，算 1 次。",
+          "en": "Each knee falls out once; that counts as one rep."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "膝盖往外倒时另一边屁股跟着抬起来",
+        "en": "The other side of your butt lifting as the knee falls out."
+      },
+      {
+        "zh": "腰拱离垫子，或者膝盖一下甩下去",
+        "en": "Arching your lower back off the mat, or letting the knee drop out fast."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "大腿内侧扯得疼就倒小一点",
+        "en": "If the inner thigh pulls painfully, open less."
+      },
+      {
+        "zh": "躺平腰不舒服，就把两只脚往屁股这边收近一点",
+        "en": "If lying flat bothers your lower back, walk your feet closer to your butt."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "hip-rotators",
+        "abs"
+      ],
+      "synergistMuscles": [
+        "adductors",
+        "obliques"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "supine",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.8
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        },
+        {
+          "id": "rest",
+          "seconds": 0.2
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "仰卧屈膝单腿外倒",
+      "en": "Supine Bent-Knee Fallout"
+    },
+    "primaryCue": {
+      "zh": "一侧膝盖往外倒，另一边胯骨别离地",
+      "en": "Let one knee fall open, other hip stays down"
+    },
+    "phase.start": {
+      "zh": "膝盖外倒",
+      "en": "Knee out"
+    },
+    "phase.peak": {
+      "zh": "停住",
+      "en": "Hold"
+    },
+    "phase.end": {
+      "zh": "收回",
+      "en": "Knee in"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.0,
+      "peak": 2.0,
+      "end": 3.767,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

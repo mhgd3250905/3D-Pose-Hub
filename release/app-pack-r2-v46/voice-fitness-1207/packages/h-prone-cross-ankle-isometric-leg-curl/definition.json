@@ -1,0 +1,158 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-prone-cross-ankle-isometric-leg-curl",
+  "text": {
+    "path": "catalog/production/v3-text/h-prone-cross-ankle-isometric-leg-curl.json",
+    "sha256": "9679689ea62e9d29afdac1d9577ff083402a8709feb01e81da5691675b05fb8f",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-r14j/recipes/h-prone-cross-ankle-isometric-leg-curl.json",
+    "sha256": "60bd9db4d3c85e8ec66c769380fbac5021a90ce18c2d266bb84bb3389dc97bdf",
+    "spec": "drill-anim/specs/h-prone-cross-ankle-isometric-leg-curl.js",
+    "specSha256Lf": "f4fe48cf726edc7e0c387e22699bff4ea50409ede6d6c2ca28727891917120f1"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "俯卧交脚腿弯举",
+      "en": "Prone Self-Resisted Leg Curl"
+    },
+    "purpose": {
+      "zh": "两脚互抵，用大腿后面发力。",
+      "en": "Use the opposite foot for resistance as you work the back of your thigh."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "脚跟往屁股收，另一只脚轻轻抵住。",
+          "en": "Draw one heel toward your butt while the other foot gently blocks it."
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "趴好，胯和两条大腿贴地，两膝微微分开。先弯右膝，让左脚抵在右小腿靠脚踝的后侧。",
+          "en": "Lie face down with your hips and thighs on the floor and knees slightly apart. Bend the right knee and rest your left foot behind the right lower shin, close to the ankle."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "右脚跟往屁股方向收，左脚轻轻顶回去。保持右膝弯着，照常呼吸。",
+          "en": "Try to draw the right heel toward your butt. Let the left foot resist so the right knee stays bent at the same angle. Breathe normally."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "松开左脚的力，两只脚分开。同一侧做完再换另一侧。",
+          "en": "Ease the pressure from your left foot and separate your feet. Finish your sets on one side before switching."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "用力时胯抬起来，腰也跟着往下塌。",
+        "en": "Lifting your hips and letting the lower back sag as you push."
+      },
+      {
+        "zh": "抵脚时扭脚尖，或把膝盖往外掰。",
+        "en": "Twisting the toes or forcing the knee outward as you press."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "膝盖或脚踝觉得不舒服时，减小脚上的力。还是不舒服就松开。",
+        "en": "Press more lightly if your knee or ankle feels uncomfortable. Release if it still bothers you."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "hamstrings"
+      ],
+      "synergistMuscles": [
+        "glutes",
+        "core"
+      ],
+      "equipment": [],
+      "position": "prone",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 5,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 5
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "俯卧交脚腿弯举",
+      "en": "Prone Self-Resisted Leg Curl"
+    },
+    "primaryCue": {
+      "zh": "脚跟往屁股收，另一只脚轻轻抵住。",
+      "en": "Draw one heel toward your butt while the other foot gently blocks it."
+    },
+    "phase.start": {
+      "zh": "另一只脚轻抵",
+      "en": "Set the other foot"
+    },
+    "phase.peak": {
+      "zh": "两脚互抵",
+      "en": "Press the feet together"
+    },
+    "phase.end": {
+      "zh": "放松分开",
+      "en": "Release and separate"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 9.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.5,
+      "peak": 1.5,
+      "end": 7.267,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

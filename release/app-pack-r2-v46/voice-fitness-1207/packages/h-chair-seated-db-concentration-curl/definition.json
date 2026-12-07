@@ -1,0 +1,156 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-chair-seated-db-concentration-curl",
+  "text": {
+    "path": "catalog/production/v3-text/h-chair-seated-db-concentration-curl.json",
+    "sha256": "584d74497c466716789b2de0591668e00e66f7db0583cda7b1b9fd5bd76814d1",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b18/recipes/h-chair-seated-db-concentration-curl.json",
+    "sha256": "32de1d4b1c82fbf61df59086dac59eff8a678152583f2de2ad420d76ae0f6076",
+    "spec": "drill-anim/specs/h-chair-seated-db-concentration-curl.js",
+    "specSha256Lf": "7776f105351545f60727098b095cde6a38763a5588c998d0eaa34749918484d4"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "坐椅哑铃集中弯举",
+      "en": "Chair-Seated Dumbbell Concentration Curl"
+    },
+    "purpose": {
+      "zh": "坐着把大臂架在大腿上弯举，只练大臂前面，借不了力",
+      "en": "A seated curl with your upper arm braced on your thigh, so the front of your arm does all the work."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "大臂靠住大腿内侧，只让小臂往上弯",
+          "en": "Brace your upper arm on your inner thigh, only the forearm curls"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "坐椅子前半截，两脚分开踩实，上身往前倾，持铃的手臂垂在两腿之间。",
+          "en": "Sit on the front of the chair, feet wide and flat, lean forward and let the working arm hang between your legs."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "手心朝上握紧哑铃，弯到肩膀前面，再一路放到手臂快伸直。",
+          "en": "Palm up, grip the dumbbell, curl toward the front of your shoulder, then lower until the arm is almost straight."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "上身跟着往后仰，把哑铃甩上来",
+        "en": "Rocking your upper body back to swing the weight up."
+      },
+      {
+        "zh": "大臂离开大腿，手肘往前跑",
+        "en": "Upper arm leaving the thigh as the elbow drifts forward."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "手肘里面疼，就换轻一点的哑铃",
+        "en": "If the inside of your elbow hurts, use a lighter dumbbell."
+      },
+      {
+        "zh": "坐稳的椅子，别用带轮子的转椅",
+        "en": "Use a steady chair without wheels."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "biceps"
+      ],
+      "synergistMuscles": [
+        "forearms"
+      ],
+      "equipment": [
+        "dumbbell",
+        "chair"
+      ],
+      "position": "seated",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.8
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "坐椅哑铃集中弯举",
+      "en": "Chair-Seated Dumbbell Concentration Curl"
+    },
+    "primaryCue": {
+      "zh": "大臂靠住大腿内侧，只让小臂往上弯",
+      "en": "Brace your upper arm on your inner thigh, only the forearm curls"
+    },
+    "phase.start": {
+      "zh": "弯上来",
+      "en": "Curl up"
+    },
+    "phase.peak": {
+      "zh": "握紧",
+      "en": "Squeeze"
+    },
+    "phase.end": {
+      "zh": "放直",
+      "en": "Lower"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.833,
+      "peak": 1.7,
+      "end": 3.033,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-renegade-row",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-renegade-row.json",
+    "sha256": "6a2edf2f705e7d04b0f4afddea5baccdbb2c834252e04b4c94f2949997f9d02f",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-db-renegade-row.json",
+    "sha256": "828bf8bc7762bf197df0cbf130fe0f14dd9bb07d85b56a004d20e6ca18d52f04",
+    "spec": "drill-anim/specs/h-db-renegade-row.js",
+    "specSha256Lf": "2c152691c1c63e0258c2a9cadd24269a3621126e4c9da09c29d9a5d59932845b"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "哑铃俯撑划船",
+      "en": "Dumbbell Renegade Row"
+    },
+    "purpose": {
+      "zh": "撑在两只哑铃上，一边一下把哑铃拉到肋骨旁，同时练背和肚子，身子还要稳住不转",
+      "en": "Hold a high plank on two dumbbells and row one up to your ribs at a time, working your back and abs while you keep your hips from twisting."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手肘贴着身体往后拉，屁股不转不塌",
+          "en": "Drive your elbow back along your side, hips square and level"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双手握住立在垫上的哑铃，撑在肩膀正下方；双脚比胯稍宽，从头到脚跟一条直线。",
+          "en": "Grip two dumbbells standing on the mat, right under your shoulders; feet a little wider than your hips, body straight from head to heels."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "把哑铃拉到肋骨旁停一下，再放回原地换另一侧；两边各拉一次算 1 次。",
+          "en": "Pause with the dumbbell by your ribs, set it back in the same spot and switch sides. One row on each side counts as 1."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "拉起哑铃时身子跟着转，屁股翘起来或往一边歪",
+        "en": "Twisting your torso, lifting or tipping your hips as you row."
+      },
+      {
+        "zh": "腰往下塌，撑着的那只手肘弯了",
+        "en": "Letting your lower back sag or bending your support elbow."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "做不满或身子总在转，就改成跪姿版，膝盖着垫再拉",
+        "en": "Can’t keep it square? Drop to your knees and row from there."
+      },
+      {
+        "zh": "用六角哑铃，放稳在垫上；手腕不舒服就停下",
+        "en": "Use hex dumbbells that sit flat on the mat, and stop if your wrists hurt."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "lats",
+        "upper-back"
+      ],
+      "synergistMuscles": [
+        "abs",
+        "biceps",
+        "deltoids"
+      ],
+      "equipment": [
+        "dumbbell",
+        "mat"
+      ],
+      "position": "plank",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "哑铃俯撑划船",
+      "en": "Dumbbell Renegade Row"
+    },
+    "primaryCue": {
+      "zh": "手肘贴着身体往后拉，屁股不转不塌",
+      "en": "Drive your elbow back along your side, hips square and level"
+    },
+    "phase.start": {
+      "zh": "撑稳拉起",
+      "en": "Brace, row"
+    },
+    "phase.peak": {
+      "zh": "拉到肋旁",
+      "en": "Dumbbell to ribs"
+    },
+    "phase.end": {
+      "zh": "放回换边",
+      "en": "Set down, switch"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.633,
+      "peak": 1.3,
+      "end": 2.233,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

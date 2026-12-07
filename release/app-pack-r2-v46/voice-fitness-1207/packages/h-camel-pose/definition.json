@@ -1,0 +1,142 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-camel-pose",
+  "text": {
+    "path": "catalog/production/v3-text/h-camel-pose.json",
+    "sha256": "6b690284ccd85b399d604968ae2baa73a16bdb7c64012be2aa642342b7d98e08",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b5-hark/recipes/h-camel-pose.json",
+    "sha256": "bf9df6b6c1360acba971df8be27e539fbdf8f2f073388c558a83f35b1ca1abe5",
+    "spec": "drill-anim/specs/h-camel-pose.js",
+    "specSha256Lf": "14ec560af15607d5ba97f6ec65e15f568ba5f2e3cefb46cb7d40a756d1ed1002"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "跪姿骆驼式",
+      "en": "Kneeling Camel Pose"
+    },
+    "purpose": {
+      "zh": "打开胸口和大腿前面，把弓着的上背伸展开",
+      "en": "Opens up your chest and the front of your thighs, and stretches out a hunched upper back."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "胯先往前推，再抬胸往后仰，手扶脚跟",
+          "en": "Hips forward first, then lift your chest and reach back for your heels"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "跪直，膝盖和胯同宽，脚尖勾住踩在垫子上，脚跟立起来。",
+          "en": "Kneel tall, knees hip-width, toes tucked under so your heels stand up."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "头跟着胸口走，别先把脖子往后甩。",
+          "en": "Your head follows your chest; don't throw your neck back first."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "屁股往后坐，胯没往前推",
+        "en": "Sitting the hips back instead of pushing them forward."
+      },
+      {
+        "zh": "脖子先往后仰，胸口没打开",
+        "en": "Dropping the head back before the chest opens."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "手够不到脚跟，就双手扶在后腰上往后仰",
+        "en": "If you can't reach your heels, keep your hands on your lower back as you lean."
+      },
+      {
+        "zh": "腰被挤得疼，就少仰一点，把胯再往前送",
+        "en": "If your lower back feels pinched, lean back less and push the hips further forward."
+      }
+    ],
+    "tags": {
+      "category": "stretch",
+      "activeMuscles": [
+        "hip-flexors",
+        "chest"
+      ],
+      "synergistMuscles": [
+        "quadriceps",
+        "abs",
+        "glutes"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "kneeling",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 30,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "source": "timer"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "跪姿骆驼式",
+      "en": "Kneeling Camel Pose"
+    },
+    "primaryCue": {
+      "zh": "胯先往前推，再抬胸往后仰，手扶脚跟",
+      "en": "Hips forward first, then lift your chest and reach back for your heels"
+    },
+    "phase.start": {
+      "zh": "推胯后仰",
+      "en": "Lean back"
+    },
+    "phase.peak": {
+      "zh": "扶住脚跟",
+      "en": "Hands on heels"
+    },
+    "phase.end": {
+      "zh": "胸口带着起",
+      "en": "Rise chest first"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 9.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.333,
+      "peak": 3.0,
+      "end": 7.267,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

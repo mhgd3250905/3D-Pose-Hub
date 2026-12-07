@@ -1,0 +1,143 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-tuck-front-lever",
+  "text": {
+    "path": "catalog/production/v3-text/h-tuck-front-lever.json",
+    "sha256": "2216817aef427e1f91b3b4ce49069e2b175b6f8e6bb8be6d799a878fd009ee5c",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-tuck-front-lever.json",
+    "sha256": "896194f39a61c8c0822fbdef38944adc583cfdef929d93eebadea6da55d31a81",
+    "spec": "drill-anim/specs/h-tuck-front-lever.js",
+    "specSha256Lf": "015dc62cb01a10080ad16782dabbbb0e9ae96d5adc4d54b1ff742b465bbbd147"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "单杠团身前水平",
+      "en": "Tuck Front Lever Hold"
+    },
+    "purpose": {
+      "zh": "双手握单杠直臂悬垂，肩膀往下压，把身体向后倒到接近水平、背朝地面，膝盖团向胸口保持住；练背部两侧和肚子的直臂力量，是前水平的入门阶段",
+      "en": "Hang from the bar with straight arms, press your shoulders down and tip your body back until it is close to level with your back to the floor, knees tucked to your chest, and hold. Builds straight-arm strength in your lats and abs; the first stage of the front lever."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手臂伸直，身体后倒到接近水平",
+          "en": "Arms straight, tip back until almost level"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双手与肩同宽握杠，先直臂挂稳；肩膀往下压，别耸到耳朵边。",
+          "en": "Grip the bar shoulder-width apart and settle into a straight-arm hang; press your shoulders down, away from your ears."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "膝盖团向胸口，手臂一直伸直往下压杠，身体后倒到背朝地面、大约和地面平行；保持住，再回到悬垂。",
+          "en": "Tuck your knees to your chest and keep pressing the bar down with straight arms as you tip back until your back faces the floor and your body is about level; hold it, then return to the hang."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "弯手臂把自己拉上去",
+        "en": "Bending your arms to pull yourself up."
+      },
+      {
+        "zh": "屁股往下掉，身体斜着，没到水平",
+        "en": "Letting your hips drop so your body stays tilted instead of level."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "到不了水平时，团得更紧，或者只后倒到一半；稳了以后再伸直一条腿加难",
+        "en": "If you can't reach level, tuck tighter or tip back only halfway; once that feels steady, straighten one leg to make it harder."
+      },
+      {
+        "zh": "先能直臂挂满 30 秒再练；手滑或者肩膀不舒服，就落地休息",
+        "en": "Build up to a 30-second straight-arm hang first; if your grip slips or your shoulders feel uncomfortable, come down and rest."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "lats",
+        "abs"
+      ],
+      "synergistMuscles": [
+        "upper-back",
+        "forearms",
+        "hip-flexors"
+      ],
+      "equipment": [
+        "pullup-bar"
+      ],
+      "position": "hanging",
+      "difficulty": 3
+    },
+    "unilateral": false,
+    "startingSide": null,
+    "defaultDose": {
+      "mode": "time",
+      "sets": 5,
+      "seconds": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "source": "timer"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "单杠团身前水平",
+      "en": "Tuck Front Lever Hold"
+    },
+    "primaryCue": {
+      "zh": "手臂伸直，身体后倒到接近水平",
+      "en": "Arms straight, tip back until almost level"
+    },
+    "phase.start": {
+      "zh": "直臂挂稳",
+      "en": "Straight-arm hang"
+    },
+    "phase.peak": {
+      "zh": "团身后倒",
+      "en": "Tuck and tip back"
+    },
+    "phase.end": {
+      "zh": "背平保持",
+      "en": "Hold it level"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.533,
+      "peak": 2.6,
+      "end": 6.433,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

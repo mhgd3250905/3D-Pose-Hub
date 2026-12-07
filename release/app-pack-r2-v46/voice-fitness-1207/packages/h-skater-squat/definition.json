@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-skater-squat",
+  "text": {
+    "path": "catalog/production/v3-text/h-skater-squat.json",
+    "sha256": "3952b858c59c3127f36d381d7a4509a5b2c136c36c307503e3bd48a5407a54b4",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b9-anti/recipes/h-skater-squat.json",
+    "sha256": "2697827dceaa6076e64620492e01d3b96d2b1556472e8068b4b3146593b104e3",
+    "spec": "drill-anim/specs/h-skater-squat.js",
+    "specSha256Lf": "4282ec0fc974b853892a810ace7551daf2eb71d6429af791be1d6737266d5853"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "滑冰者单腿蹲",
+      "en": "Skater Squat"
+    },
+    "purpose": {
+      "zh": "单腿往下蹲，练大腿前面和屁股，也练单腿站得稳",
+      "en": "A one-leg squat that builds your thighs and butt and one-leg balance."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "屁股往后坐，后腿膝盖往地面轻轻靠",
+          "en": "Sit your hips back and let the back knee drift toward the floor"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "后腿弯着悬在身后，双手往前伸到肩高，帮你配重。",
+          "en": "Bend the back leg behind you and reach your arms forward to shoulder height as a counterweight."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "站着那只脚整个脚掌踩实，蹲到最低停一下，用脚后跟蹬起来。",
+          "en": "Keep the whole standing foot down; pause at the bottom and drive up through the heel."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "站着那条腿的膝盖往里倒",
+        "en": "Standing knee caving in."
+      },
+      {
+        "zh": "后腿膝盖砸到地上借力弹起来",
+        "en": "Dropping the back knee onto the floor and bouncing off it."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "做不满就一只手扶椅背，或者只蹲一半",
+        "en": "If you can't finish, hold a chair back or squat halfway."
+      },
+      {
+        "zh": "膝盖前面疼时蹲浅一点，屁股多往后坐",
+        "en": "If the front of your knee hurts, squat shallower and sit back more."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "hamstrings",
+        "abs"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 6,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.2
+        },
+        {
+          "id": "hold",
+          "seconds": 0.6
+        },
+        {
+          "id": "back",
+          "seconds": 1.4
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "滑冰者单腿蹲",
+      "en": "Skater Squat"
+    },
+    "primaryCue": {
+      "zh": "屁股往后坐，后腿膝盖往地面轻轻靠",
+      "en": "Sit your hips back and let the back knee drift toward the floor"
+    },
+    "phase.start": {
+      "zh": "屁股后坐",
+      "en": "Sit back"
+    },
+    "phase.peak": {
+      "zh": "蹲到最低",
+      "en": "Bottom"
+    },
+    "phase.end": {
+      "zh": "蹬地站起",
+      "en": "Drive up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.9,
+      "peak": 2.167,
+      "end": 4.233,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

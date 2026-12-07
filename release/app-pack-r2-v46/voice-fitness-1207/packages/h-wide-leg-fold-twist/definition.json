@@ -1,0 +1,143 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-wide-leg-fold-twist",
+  "text": {
+    "path": "catalog/production/v3-text/h-wide-leg-fold-twist.json",
+    "sha256": "28cecc62aa8d3cbbb2ad960e67a461b43ab063592bf0f72b0749c63c245f09b1",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-wide-leg-fold-twist.json",
+    "sha256": "2ee1db8070bfb6b21f39971c219f7695ca2bf67276e1a052c84593b47047ada8",
+    "spec": "drill-anim/specs/h-wide-leg-fold-twist.js",
+    "specSha256Lf": "c4025c662006ad5aed47356fd45c069bcfad91060c9e0c111d8b891680d00a18"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "宽距前屈扭转（扶砖）",
+      "en": "Wide-Leg Forward Fold Twist (Block)"
+    },
+    "purpose": {
+      "zh": "两脚大大分开往前折，一只手扶砖、另一只手指天，胸口转向上方的手，拉开腿后侧和大腿内侧，同时活动上背的转动",
+      "en": "Fold forward from a very wide stance, one hand on a block and the other arm reaching up as your chest turns toward the top hand. Stretches the backs and insides of your legs and works upper-back rotation."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "一手扶砖，另一臂指天，胸口转向上方手",
+          "en": "One hand on the block, other arm up, chest turns to the top hand"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "两脚分开很宽，脚尖朝前略往里扣；两膝伸直，屁股往后推，上身往前折，背尽量平。",
+          "en": "Step your feet very wide, toes forward and turned in a little. Keep both knees straight, push your hips back and fold forward with a long back."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "扶砖的手放在两脚中间、肩膀下方，手臂伸直；转胸口时髋尽量朝着地面。同一侧做完再换另一侧。",
+          "en": "Set the block between your feet under your shoulder and keep that arm straight. As your chest turns, keep your hips facing the floor as much as you can. Finish one side before switching to the other."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "为了够到砖把膝盖弯了",
+        "en": "Bending your knees to reach the block."
+      },
+      {
+        "zh": "只转头和手臂，胸口没转过去",
+        "en": "Turning only your head and arm while your chest stays facing down."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腿后面拉得太紧时，把砖竖起来放高一点",
+        "en": "If the backs of your legs pull too hard, stand the block up on end to make it taller."
+      },
+      {
+        "zh": "起身时先把双手扶在大腿上，慢慢站直，别猛地抬头",
+        "en": "To come up, put both hands on your thighs and rise slowly. Don't lift your head suddenly."
+      }
+    ],
+    "tags": {
+      "category": "stretch",
+      "activeMuscles": [
+        "hamstrings",
+        "adductors"
+      ],
+      "synergistMuscles": [
+        "obliques",
+        "upper-back"
+      ],
+      "equipment": [
+        "block"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 20,
+      "restSeconds": 15
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "timer"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "宽距前屈扭转（扶砖）",
+      "en": "Wide-Leg Forward Fold Twist (Block)"
+    },
+    "primaryCue": {
+      "zh": "一手扶砖，另一臂指天，胸口转向上方手",
+      "en": "One hand on the block, other arm up, chest turns to the top hand"
+    },
+    "phase.start": {
+      "zh": "宽站前屈",
+      "en": "Wide fold"
+    },
+    "phase.peak": {
+      "zh": "转胸指天",
+      "en": "Turn and reach up"
+    },
+    "phase.end": {
+      "zh": "扶砖保持",
+      "en": "Hold on the block"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 4.0,
+      "end": 8,
+      "method": "flat pulse (hold): 0 / mid / end (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

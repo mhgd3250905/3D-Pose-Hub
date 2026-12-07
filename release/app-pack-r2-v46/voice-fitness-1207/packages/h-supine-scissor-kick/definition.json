@@ -1,0 +1,159 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-supine-scissor-kick",
+  "text": {
+    "path": "catalog/production/v3-text/h-supine-scissor-kick.json",
+    "sha256": "e724c084cb3710d10e98a5d586f72c48e7d64bd58c927eb4756d84b8310341d2",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-supine-scissor-kick.json",
+    "sha256": "2e0c5899c5997b0270707185ccd08d54a3a150a49482f1c83bdacd95baeee1f7",
+    "spec": "drill-anim/specs/h-supine-scissor-kick.js",
+    "specSha256Lf": "765f33120bfb1f91e7f0285c8c34934e451750fb07dc25341929645c001e4bfa"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "仰卧剪刀腿",
+      "en": "Supine Scissor Kick"
+    },
+    "purpose": {
+      "zh": "仰卧下背贴垫，双腿伸直抬离地面，在空中左右开合交叉，练下腹和抬腿的力量，大腿内外侧也一起出力",
+      "en": "Lie on your back with your lower back on the mat, lift your straight legs and open and cross them side to side. Builds lower-abs and leg-lifting strength, with your inner and outer thighs working too."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "下背贴住垫子，两腿伸直左右打开再交叉",
+          "en": "Lower back on the mat, straight legs open wide and cross"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双腿抬离地面约 20 到 30 厘米，膝盖伸直，脚尖绷住。",
+          "en": "Keep your legs about 20 to 30 cm off the mat, knees straight, toes pointed."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "每次交叉换一条腿在上面，左腿在上一次、右腿在上一次算 1 下；双手平放在身体两侧。",
+          "en": "Switch the top leg each time they cross; left on top then right on top counts as one. Palms flat by your sides."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "腰拱起来，下背离开垫子",
+        "en": "Lower back arching off the mat."
+      },
+      {
+        "zh": "腿越放越低快碰到地，或者膝盖弯了",
+        "en": "Legs sinking toward the floor, or knees bending."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "下背贴不住时，把腿抬高些，或者把双手垫在屁股下面",
+        "en": "If your lower back lifts, raise your legs higher or slide your hands under your hips."
+      },
+      {
+        "zh": "腰不舒服就先停，休息一下再做",
+        "en": "If your lower back feels uncomfortable, stop and rest before the next set."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "abs",
+        "hip-flexors"
+      ],
+      "synergistMuscles": [
+        "adductors",
+        "hip-abductors",
+        "quadriceps"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "supine",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 0.8
+        },
+        {
+          "id": "hold",
+          "seconds": 0.2
+        },
+        {
+          "id": "back",
+          "seconds": 0.8
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "仰卧剪刀腿",
+      "en": "Supine Scissor Kick"
+    },
+    "primaryCue": {
+      "zh": "下背贴住垫子，两腿伸直左右打开再交叉",
+      "en": "Lower back on the mat, straight legs open wide and cross"
+    },
+    "phase.start": {
+      "zh": "两腿打开",
+      "en": "Legs open"
+    },
+    "phase.peak": {
+      "zh": "左右交叉",
+      "en": "Cross"
+    },
+    "phase.end": {
+      "zh": "换腿在上",
+      "en": "Switch top leg"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 5.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 0.0,
+      "end": 0.167,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

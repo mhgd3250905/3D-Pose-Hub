@@ -1,0 +1,153 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-wall-hspu-negative",
+  "text": {
+    "path": "catalog/production/v3-text/h-wall-hspu-negative.json",
+    "sha256": "4c7c9c099260b0971d2ea5367593fb2f7fe7ed4dd4b8359a372ccbff07772be1",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-wall-hspu-negative.json",
+    "sha256": "c9f1b8094a7e17d8c53b14cd27af9bb5490970a39821768a713eccde99a55bab",
+    "spec": "drill-anim/specs/h-wall-hspu-negative.js",
+    "specSha256Lf": "4cd32e7c2e1617e86863363f6a044beed6808511ab2aa85a9534320d0950d2ae"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "靠墙倒立屈臂下放",
+      "en": "Wall Handstand Push-Up Negative"
+    },
+    "purpose": {
+      "zh": "面墙倒立，把头一点点放到垫子上，练肩膀和手臂后侧的推力，为倒立撑打底",
+      "en": "Lower yourself from a chest-to-wall handstand until your head nears the mat, building shoulder and triceps strength for handstand push-ups."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手肘往两边略往后弯，头一点点落向垫子",
+          "en": "Bend your elbows out and a little back as your head sinks toward the mat"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "胸口朝墙倒立：双手与肩同宽、手指朝房间，脚尖轻贴墙，两腿并拢伸直。",
+          "en": "Get into a chest-to-wall handstand: hands shoulder-width, fingers pointing into the room, toes lightly on the wall, legs straight and together."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "头落在双手前面一点，和两只手成三角形；到底就屈膝下墙，重新上墙再做下一次。",
+          "en": "Bring your head to a spot just in front of your hands so they make a triangle. At the bottom, bend your knees, come off the wall and walk back up for the next rep."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "越往下越快，最后一下砸到头",
+        "en": "Speeding up near the bottom and dropping onto your head."
+      },
+      {
+        "zh": "手肘直直往两边张开，肩膀没处使劲",
+        "en": "Flaring your elbows straight out to the sides."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "肩膀或手腕疼时就停下，先练靠墙倒立保持",
+        "en": "If your shoulders or wrists hurt, stop and go back to the wall handstand hold."
+      },
+      {
+        "zh": "先学会侧翻或走下墙退出再练，头下面多垫一块软垫",
+        "en": "Learn to cartwheel or walk off the wall before you start, and put extra padding under your head."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "deltoids",
+        "triceps"
+      ],
+      "synergistMuscles": [
+        "scapular",
+        "serratus",
+        "abs"
+      ],
+      "equipment": [
+        "wall",
+        "mat"
+      ],
+      "position": "other",
+      "difficulty": 3
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 4,
+      "restSeconds": 90
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 3.0
+        },
+        {
+          "id": "back",
+          "seconds": 3.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "靠墙倒立屈臂下放",
+      "en": "Wall Handstand Push-Up Negative"
+    },
+    "primaryCue": {
+      "zh": "手肘往两边略往后弯，头一点点落向垫子",
+      "en": "Bend your elbows out and a little back as your head sinks toward the mat"
+    },
+    "phase.start": {
+      "zh": "倒立撑直",
+      "en": "Stack up"
+    },
+    "phase.peak": {
+      "zh": "头近垫子",
+      "en": "Head near the mat"
+    },
+    "phase.end": {
+      "zh": "屈膝下墙",
+      "en": "Knees down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 2.333,
+      "peak": 5.0,
+      "end": 7.233,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

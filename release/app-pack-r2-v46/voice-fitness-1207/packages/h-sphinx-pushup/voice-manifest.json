@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-sphinx-pushup",
+  "definitionSha256": "a07da650d6091cdc3811ff749674050386caa2591b93710794257c8bd161a3a5",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.8,
+    "peak": 1.6,
+    "end": 2.633,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "前臂撑起臂屈伸",
+        "ref": {
+          "path": "packages/h-sphinx-pushup/voice/zh/name.m4a",
+          "sha256": "b00e6bba1c4096142983669e550bba8e0d76b64fcbebc31e3df93550f202aac5",
+          "bytes": 14123,
+          "durationSeconds": 1.578957
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "64eaced5f872b75441a41667fc83f8da26a66d24f78f96cb1d7ed7a60758ace7",
+          "ttsFingerprint": "bb2537660cb5da237744d9ff19fb4842765c9b041d29bb334458997f5f196daf"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 89
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "手掌压地，把手肘推直，前臂离开垫子",
+        "ref": {
+          "path": "packages/h-sphinx-pushup/voice/zh/primaryCue.m4a",
+          "sha256": "9ef8e41e65bae3d2428dff3f34d196b175a1a019de034fd3e8ea3b801151ceb1",
+          "bytes": 29752,
+          "durationSeconds": 3.482993
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "7b1211242745fac2a75be51b4306ef5c5f40641caf05a03e1372b60f3424f3ba",
+          "ttsFingerprint": "fbb663f4f95a4556e820430530012304e0e418ce75c447cd128423913208eb63"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 73
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "掌根压地",
+        "ref": {
+          "path": "packages/h-sphinx-pushup/voice/zh/phase.start.m4a",
+          "sha256": "d5cc86fc225343e84166600c1272b230a40cc568d58cf687e69de7a32060597d",
+          "bytes": 8775,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "a54ad73594001bd3267212b06113f9aa01186ab1336a5fc9b5a27a0758d118ab",
+          "ttsFingerprint": "6fe144a12e04881d38d6cd5abfa8ab35a38c1d4796557557bc6bd09b292c9d0f"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 79
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.8,
+          "gapSeconds": 0.8,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "手臂伸直",
+        "ref": {
+          "path": "packages/h-sphinx-pushup/voice/zh/phase.peak.m4a",
+          "sha256": "dd407a6caaffac8e5945e82af5e91033c89ce341089f7b4777fc64539b00e16b",
+          "bytes": 10091,
+          "durationSeconds": 1.091338
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "b5b709733045b8b1a80ee9e8854badb13f556ff4fc1528f3f4fbccd22a629cac",
+          "ttsFingerprint": "26ef30a159f24a0171d43e2e7a9f9fe8f3b3d59b59d161397b481614163a6399"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 91
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.6,
+          "gapSeconds": 1.033,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "前臂放回",
+        "ref": {
+          "path": "packages/h-sphinx-pushup/voice/zh/phase.end.m4a",
+          "sha256": "7186d20901ada96a5b543f299a5955bcbc3eebdc2f867e3d8497fdc03b6df7a0",
+          "bytes": 9552,
+          "durationSeconds": 1.021678
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "329be3875d3f1b01e0d102282f587a3bdd03f4de86d1e8ce347a5293e5ef40ac",
+          "ttsFingerprint": "7e36437a892d7f969a037d292fd7b3d74768333e0d57d9a7e2242f16dce38ac2"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 82
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.633,
+          "gapSeconds": 4.367,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Sphinx Push-Up",
+        "ref": {
+          "path": "packages/h-sphinx-pushup/voice/en/name.m4a",
+          "sha256": "d9c98d3c2f3b2819f174377b6c2b0a0bfe6982fcc6ae1aa91378d1b93fcffcd7",
+          "bytes": 9120,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "c1ef82c314bbbbc9afc49754254c13313bf8ed009a69e45bc81af2c182fc6937",
+          "ttsFingerprint": "5ab66ad797c106576f862427bb9643706ebcdbe1722220028712b9b74da22ab7"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 65
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Press your palms down and straighten your elbows, forearms off the mat",
+        "ref": {
+          "path": "packages/h-sphinx-pushup/voice/en/primaryCue.m4a",
+          "sha256": "eb737d6104381789639b2ddf1b7f31d0a8610a16d9482ce789b29645a74a2a43",
+          "bytes": 29674,
+          "durationSeconds": 3.482993
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "c3868cfff1faa778a8c8c8456a823810849db3e3e81a444e3ac296b70a6190af",
+          "ttsFingerprint": "334f244a32ddfa9448ee5adc4b73f047659ec1b013a0a9f4ebe5c2539769b8ac"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 93
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Press down",
+        "ref": {
+          "path": "packages/h-sphinx-pushup/voice/en/phase.start.m4a",
+          "sha256": "1ebef6c5cb0bd132c2596113f608c7965c39da9aef955dafc4f59775922e9244",
+          "bytes": 7587,
+          "durationSeconds": 0.789478
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "1904c3193d18253d89a10b663ffb4efe77cd18fb8a963f43adc239560b39c037",
+          "ttsFingerprint": "b9a50c32714ba1d7b2f82d46f2ab1d3e9e4840a4e61b7f71058a58f7b7aa1ee4"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 79
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.8,
+          "gapSeconds": 0.8,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "Arms straight",
+        "ref": {
+          "path": "packages/h-sphinx-pushup/voice/en/phase.peak.m4a",
+          "sha256": "12447869a299a434043e7dd42621039ccc8595797342eee5be5b8d30729ca754",
+          "bytes": 7904,
+          "durationSeconds": 0.835918
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "2765fc2eb399b5764dec63472d44d746af7790c3e9edb6bd553819aae9a099bd",
+          "ttsFingerprint": "47230e5d965acdfc88e0fb99abcedd04b939f149c218057e32d8f085099484d2"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 96
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.6,
+          "gapSeconds": 1.033,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Forearms down",
+        "ref": {
+          "path": "packages/h-sphinx-pushup/voice/en/phase.end.m4a",
+          "sha256": "7e91d85e057ebae8236ff3150c3d7b178b4423dc61f308bc5c6119a2ca974420",
+          "bytes": 9351,
+          "durationSeconds": 0.998458
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "e761493f3145112f3500e0a611a7fe2406d9d398e5fd74248244c5fdb5427c51",
+          "ttsFingerprint": "8b6b4431c480e17298881d9b0b6119ef85de68ab64028719973590345757c0d6"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 88
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.633,
+          "gapSeconds": 4.367,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-sphinx-pushup/voice/zh/phase.start.m4a",
+      "packages/h-sphinx-pushup/voice/zh/phase.peak.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

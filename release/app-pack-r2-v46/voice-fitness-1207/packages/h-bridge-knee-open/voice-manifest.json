@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-bridge-knee-open",
+  "definitionSha256": "2cf9f2cabbec4797668d48cafa779a401e627f391d96bdc0bde6ed0cd18d7f29",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.8,
+    "peak": 2.4,
+    "end": 3.267,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "臀桥开合膝",
+        "ref": {
+          "path": "packages/h-bridge-knee-open/voice/zh/name.m4a",
+          "sha256": "7220608958036c4f49580b9205cd0c0858efa38d8ded5a19a8b44dea47a0b85a",
+          "bytes": 10823,
+          "durationSeconds": 1.184218
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "93f2bab7ded9fb3ce0263e5f4ebb469d8d0a6f143eeaf895137a2ccb55a7f780",
+          "ttsFingerprint": "91a33126ae1df4d1d718a14c3d5b203e17b37fc4717299a38b6f9d4573422a1b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 84
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "胯顶起来不掉，两个膝盖往外打开再并拢两次",
+        "ref": {
+          "path": "packages/h-bridge-knee-open/voice/zh/primaryCue.m4a",
+          "sha256": "beee354d98fdb7f50a2402e5591a7f9eb3c14dccdaa1b55aca63442d8f7c1866",
+          "bytes": 32946,
+          "durationSeconds": 3.877732
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "4ecc5473361025f53e76dce0ea370e9a216511c442bb9dcd782069f0b26a7b8d",
+          "ttsFingerprint": "746af9a6823fc0215302fbe96c1d239f94f9bd83490b2b9ad96a13c872cd6924"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.5,
+          "leadMs": 30,
+          "tailMs": 88
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "顶起胯",
+        "ref": {
+          "path": "packages/h-bridge-knee-open/voice/zh/phase.start.m4a",
+          "sha256": "5530aa80d4902d30ad191b99111d98add93d83c631ff8066a97fd31c2f3c554a",
+          "bytes": 7285,
+          "durationSeconds": 0.766259
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "53f6bd870784d3f9837b0411d06ea86f1077efd52bd14262e877d7fe9c383855",
+          "ttsFingerprint": "2fae13465c3defe01dcc7b8471e24737dfe84b8e1d953a1a5a5fb52075b58436"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 86
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.8,
+          "gapSeconds": 1.6,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "膝盖开合",
+        "ref": {
+          "path": "packages/h-bridge-knee-open/voice/zh/phase.peak.m4a",
+          "sha256": "630f6e991991fc651122dbc1031eef7a260e764b3e9d2231eabf886beb5c5aed",
+          "bytes": 9526,
+          "durationSeconds": 1.021678
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "6136b720335b1a4af97e1e5901f342e9dd313422503f6c4e6a49abc5bf713cd5",
+          "ttsFingerprint": "1cb619fe2ee1ae4bede1ce6dc99aef1a77ad24238265da68ecf8cf91e972e9c3"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 72
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.4,
+          "gapSeconds": 0.867,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "放下胯",
+        "ref": {
+          "path": "packages/h-bridge-knee-open/voice/zh/phase.end.m4a",
+          "sha256": "2ce6a31fae1fa4c0414b1a04575a74cc06a861e811655fac5e53527c8697e3d7",
+          "bytes": 7237,
+          "durationSeconds": 0.743039
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "f219e1e1d8a29a8afcaa519a3184f4fb321017384ee7157787a65e8b7ca27520",
+          "ttsFingerprint": "38f5c79d0a733e7bb15d4465a107cc3b3da92574d8746f459d3e4087770b1863"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 20,
+          "tailMs": 93
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.267,
+          "gapSeconds": 4.733,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Glute Bridge with Knee Opens",
+        "ref": {
+          "path": "packages/h-bridge-knee-open/voice/en/name.m4a",
+          "sha256": "a106362c97e21072dde574c6684697d1b731c5a762efe07b573c9fbead3deb58",
+          "bytes": 13556,
+          "durationSeconds": 1.509297
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "e82135785231a165a9bf2c910d268f743844c554b4d998b4b271485385ad4a44",
+          "ttsFingerprint": "044a13ffde14c71846aeff33eb307fe2d7f07b52dca1dadac8baadaa61398fa2"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 69
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Keep your hips up and open your knees out and back in twice",
+        "ref": {
+          "path": "packages/h-bridge-knee-open/voice/en/primaryCue.m4a",
+          "sha256": "9f95beb96de45a303d325ac8b0b73861593bdec3b9366314bfd3cf3d1c7b2830",
+          "bytes": 23777,
+          "durationSeconds": 2.763175
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "d0f42f2e92e867c8dead3ab708e1f758bc9c16ea717ae6ebe3d2df5220a188f3",
+          "ttsFingerprint": "a78226a53d05a8069d4203641e04406d939a69ffd8ae668049f0228088230263"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.1,
+          "leadMs": 40,
+          "tailMs": 93
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Lift your hips",
+        "ref": {
+          "path": "packages/h-bridge-knee-open/voice/en/phase.start.m4a",
+          "sha256": "a7f50d09a73abc32fad3eab11850f01b32e91531c1142bd9f1104945b0c9b751",
+          "bytes": 8702,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "46e7ccb328d716ffcca502542a9669dcc9ce09792e372a896b56512cdf79999c",
+          "ttsFingerprint": "02e0e1d2c2ad19dbb5dbddfbcda6dc89661f172298e20f8e030616b643655513"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 69
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.8,
+          "gapSeconds": 1.6,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "Open the knees",
+        "ref": {
+          "path": "packages/h-bridge-knee-open/voice/en/phase.peak.m4a",
+          "sha256": "6417be2efd0e681bdeec5b2ac1fc47b822f4d6627e5e099a89a8e31bbd1054f8",
+          "bytes": 8797,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "7f2db20fe6e2f76e9768c4d0b82a65287d427f17be428a6d5ab33521fa1f53bb",
+          "ttsFingerprint": "5e8e7f83449e18a6b6a4c265b68cc2f2100d0cc4a59ac758f865777b759ff72b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.4,
+          "gapSeconds": 0.867,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "Hips down",
+        "ref": {
+          "path": "packages/h-bridge-knee-open/voice/en/phase.end.m4a",
+          "sha256": "6ede50295b8b0f89ceffa09e26813cd9dcee62562c4e4ea51d501e45018dad4b",
+          "bytes": 7631,
+          "durationSeconds": 0.789478
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "81ef93fc8d59a27a7559c583f8f18938efd3bc9572de7883e3b04c56dd876cf6",
+          "ttsFingerprint": "0f0c549a8342a5f394273a29355baa5aa5fd28dc0d37294bd206dd7408ce7f0f"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.267,
+          "gapSeconds": 4.733,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-bridge-knee-open/voice/zh/phase.peak.m4a",
+      "packages/h-bridge-knee-open/voice/en/phase.peak.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

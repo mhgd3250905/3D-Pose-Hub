@@ -1,0 +1,166 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-rotational-row",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-rotational-row.json",
+    "sha256": "ef7e72af0eb26b2b69220d856fe49f342efd12f89efcf699c6335a4cc1d15d7e",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-db-rotational-row.json",
+    "sha256": "70ed92dc45f93d9e4d31e48d01a80ae39d6c3acc8f3fab1d6af8909650bf2670",
+    "spec": "drill-anim/specs/h-db-rotational-row.js",
+    "specSha256Lf": "0439b227a18f1dd196a2da94d58e8f6e1df869c789078cb98ae3d7155d843866"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "哑铃分腿单臂转体划船",
+      "en": "Split-Stance Single-Arm Rotational Dumbbell Row"
+    },
+    "purpose": {
+      "zh": "前后分腿俯身单臂划船并配合胸口转动，练单侧上背和背阔肌，同时锻炼腰腹转体发力",
+      "en": "Combines a split-stance single-arm row with upper-body rotation to build your lats, upper back, and oblique strength."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "空手稳放前腿大腿上，持铃划向胯侧并把胸口转开",
+          "en": "Brace your free hand on your front thigh, row the weight to your hip and open your chest"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "前后分腿站稳、前膝微屈，屈胯俯身背部挺平，前腿同一侧空手平放在大腿上稳住不滑，另一侧手持哑铃伸直垂在肩下。",
+          "en": "Take a split stance with a soft front knee and flat hinged back, plant the same-side free hand flat on your front thigh, and let the other arm hang straight down with the dumbbell."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "把哑铃往持铃这一侧的胯旁拉起，同时胸口向持铃一侧转开、手肘朝上并与身子留出空隙，胯部朝前不动，停稳后再转回把手臂放直。",
+          "en": "Row the dumbbell toward your hip while rotating your chest open toward the dumbbell side with your elbow pointing up and clear of your body, keeping your hips square; pause, then unwind to a straight arm."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "一侧做满次数后换另一侧前后脚和持铃手重复。",
+          "en": "Finish all reps on one side, then switch your stance and dumbbell hand for the other side."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "拉起时连着胯部和后脚一起扭转，变成整个人歪身借力",
+        "en": "Twisting your hips and back foot along with your chest instead of keeping your pelvis square."
+      },
+      {
+        "zh": "手肘贴着身子往后挤或腰背弓起，或者下放时手臂没伸直就急着拉下一下",
+        "en": "Jamming your elbow against your ribs, rounding your back, or failing to straighten your arm at the bottom."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "先用轻哑铃体会只转胸口、不拧腰胯的感觉，动作稳了再加重",
+        "en": "Start with a light dumbbell to feel your upper back rotate while your hips stay square before adding weight."
+      },
+      {
+        "zh": "下背发紧时少转一点胸口，收紧腹部并双脚全掌踩实地面",
+        "en": "Turn your chest a little less if your lower back tightens, keeping your abs braced and both feet planted flat."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "lats",
+        "upper-back"
+      ],
+      "synergistMuscles": [
+        "obliques",
+        "biceps",
+        "forearms"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.8
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "哑铃分腿单臂转体划船",
+      "en": "Split-Stance Single-Arm Rotational Dumbbell Row"
+    },
+    "primaryCue": {
+      "zh": "空手稳放前腿大腿上，持铃划向胯侧并把胸口转开",
+      "en": "Brace your free hand on your front thigh, row the weight to your hip and open your chest"
+    },
+    "phase.start": {
+      "zh": "划向胯侧",
+      "en": "Row and open"
+    },
+    "phase.peak": {
+      "zh": "胸口转开",
+      "en": "Hold open"
+    },
+    "phase.end": {
+      "zh": "转回放直",
+      "en": "Unwind straight"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.6,
+      "peak": 1.4,
+      "end": 3.133,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

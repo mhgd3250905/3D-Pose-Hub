@@ -1,0 +1,158 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-horse-stance-arm-opener",
+  "text": {
+    "path": "catalog/production/v3-text/h-horse-stance-arm-opener.json",
+    "sha256": "448c8c8b82ca707a8292faab797a48d4b2b021b976f423fc3de61727692cafa7",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b13/recipes/h-horse-stance-arm-opener.json",
+    "sha256": "648831c08b56a3e243a3d5cd39d646b0627871f44b324f02797c3bc03cb5df1a",
+    "spec": "drill-anim/specs/h-horse-stance-arm-opener.js",
+    "specSha256Lf": "a030dc48cfd181bf2061117b9c950050fe0e78264738c080021981471f142287"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "马步双臂开合",
+      "en": "Horse Stance Arm Opener"
+    },
+    "purpose": {
+      "zh": "蹲住马步，双臂从前面打开成一字，练腿的耐力，也让胸口和上背活动开",
+      "en": "Hold a horse stance and open your arms from front to a T, building leg endurance and opening your chest and upper back."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "蹲住马步，双臂从前面往两边打开成一字",
+          "en": "Hold the horse stance, open straight arms out to a T"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "两脚比肩宽一倍，脚尖朝外，膝盖对着脚尖。",
+          "en": "Feet about twice shoulder width, toes out, knees over your toes."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "打开时肩胛骨往中间夹，手掌转向前。",
+          "en": "As you open, squeeze your shoulder blades together and turn your palms forward."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "开手时腿跟着站起来",
+        "en": "Standing up out of the squat as the arms open."
+      },
+      {
+        "zh": "耸肩，肩膀贴到耳朵",
+        "en": "Shrugging the shoulders toward the ears."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "膝盖前面发酸发疼，就站高一点，马步不用蹲那么低",
+        "en": "If the front of your knees aches, stand taller; the horse stance doesn't need to be that low."
+      },
+      {
+        "zh": "肩膀前面夹着疼，就打开得小一点",
+        "en": "If the front of the shoulder pinches, open the arms less."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "upper-back"
+      ],
+      "synergistMuscles": [
+        "glutes",
+        "adductors",
+        "deltoids"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 0.8
+        },
+        {
+          "id": "back",
+          "seconds": 1.0
+        },
+        {
+          "id": "rest",
+          "seconds": 0.2
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "马步双臂开合",
+      "en": "Horse Stance Arm Opener"
+    },
+    "primaryCue": {
+      "zh": "蹲住马步，双臂从前面往两边打开成一字",
+      "en": "Hold the horse stance, open straight arms out to a T"
+    },
+    "phase.start": {
+      "zh": "打开",
+      "en": "Open"
+    },
+    "phase.peak": {
+      "zh": "夹背",
+      "en": "Squeeze back"
+    },
+    "phase.end": {
+      "zh": "合到前面",
+      "en": "Arms forward"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 11.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 2.733,
+      "peak": 3.4,
+      "end": 4.733,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

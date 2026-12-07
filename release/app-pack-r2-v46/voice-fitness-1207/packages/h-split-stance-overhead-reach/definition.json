@@ -1,0 +1,160 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-split-stance-overhead-reach",
+  "text": {
+    "path": "catalog/production/v3-text/h-split-stance-overhead-reach.json",
+    "sha256": "01c97867e5edb84a2d241d2d6664a0fb9e3a2e6f12ffd31afed3f277f4e1f8f9",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b11-hark/recipes/h-split-stance-overhead-reach.json",
+    "sha256": "805d9d91db953ff0e9d0f9bef64fc9476f5ef38705274a9d9aa3a2f34290db61",
+    "spec": "drill-anim/specs/h-split-stance-overhead-reach.js",
+    "specSha256Lf": "dd5240b0ea7e8ba331c2e7afa19e13231129e254ae4bf29980a2973b25055cb6"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "分腿站双臂上举",
+      "en": "Split Stance Overhead Reach"
+    },
+    "purpose": {
+      "zh": "练手臂往上举的范围，举过头时腰也不往前顶",
+      "en": "Opens up your overhead reach and teaches you to lift your arms without arching your back."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "前后分腿站好，两臂伸直举过头，肋骨往下收",
+          "en": "Stand in a split stance, reach both arms overhead, ribs down"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "前脚整个踩实，后脚跟抬起；两脚左右留一拳宽，别踩成一条线。",
+          "en": "Front foot flat, back heel up; keep your feet a fist apart side to side, not on one line."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "每举一次就换前脚：后脚往前迈，原来的前脚往后退；两边各举一次算 1 次。",
+          "en": "Switch feet after every reach: back foot steps through, front foot steps back. One reach on each side counts as one."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "手一举过头，肚子就往前挺、腰往后折",
+        "en": "Belly pushing forward and back arching as the arms go up."
+      },
+      {
+        "zh": "举手时肩膀跟着耸到耳朵边",
+        "en": "Shoulders shrugging up to your ears as you reach."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "肩膀卡着举不直时，举到能举的高度就停",
+        "en": "If your shoulders feel blocked, stop where your arms go comfortably."
+      },
+      {
+        "zh": "换脚时站不稳，两脚左右再分开一点",
+        "en": "If you wobble when you switch feet, set your feet wider apart side to side."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "deltoids",
+        "abs"
+      ],
+      "synergistMuscles": [
+        "upper-back",
+        "glutes"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.3
+        },
+        {
+          "id": "rest",
+          "seconds": 1.2
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "分腿站双臂上举",
+      "en": "Split Stance Overhead Reach"
+    },
+    "primaryCue": {
+      "zh": "前后分腿站好，两臂伸直举过头，肋骨往下收",
+      "en": "Stand in a split stance, reach both arms overhead, ribs down"
+    },
+    "phase.start": {
+      "zh": "两臂上举",
+      "en": "Reach up"
+    },
+    "phase.peak": {
+      "zh": "举过头顶",
+      "en": "Overhead"
+    },
+    "phase.end": {
+      "zh": "手臂放下",
+      "en": "Arms down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.666666666666666,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.7,
+      "peak": 1.5,
+      "end": 3.133,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

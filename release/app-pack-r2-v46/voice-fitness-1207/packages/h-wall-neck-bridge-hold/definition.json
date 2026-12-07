@@ -1,0 +1,149 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-wall-neck-bridge-hold",
+  "text": {
+    "path": "catalog/production/v3-text/h-wall-neck-bridge-hold.json",
+    "sha256": "96ac2b10cdfd03867be9fc242b61c00c1d26747773c258d6563df68cfd1c2b45",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-yao/recipes/h-wall-neck-bridge-hold.json",
+    "sha256": "06d094ed7bc4e1afcc5be1040cb92265d46495c2e7c93745bcfa78e2e285bc45",
+    "spec": "drill-anim/specs/h-wall-neck-bridge-hold.js",
+    "specSha256Lf": "b2a6f05cbae074c4eb4e606c64ada223e4cf5d057f1bd31debf14cd86c42ed52"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "靠墙后脑撑",
+      "en": "Wall Neck Bridge Hold"
+    },
+    "purpose": {
+      "zh": "背对墙、身体成一条直线稍微向后倾，用后脑轻轻靠住墙上的毛巾把自己撑住，练脖子后侧不动时的力量，让头颈能稳稳托住一部分体重",
+      "en": "With your back to a wall and your body in one straight line leaning slightly back, rest the back of your head on a towel on the wall and hold yourself there. Builds still strength in the back of your neck so it can steadily carry part of your body weight."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "从脚到头一条直线，后脑轻压毛巾，头不转不歪",
+          "en": "One straight line from feet to head, the back of your head pressing the towel"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "在墙上头的高度垫一块折叠毛巾；背对墙站，双脚与胯同宽、离墙约一步，双手抱在胸前。",
+          "en": "Hang a folded towel on the wall at head height. Stand with your back to the wall, feet hip-width and about one step away from it, arms crossed over your chest."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "身体保持一条直线，整个人慢慢向后倾，直到后脑靠上毛巾；后脑轻轻压住毛巾，脖子后侧用力撑住，保持规定的时间，再把头轻推离墙、站直。想更吃力，双脚离墙远一点。",
+          "en": "Keeping your body in one straight line, lean back as one piece until the back of your head rests on the towel. Press the back of your head gently into the towel and let the back of your neck hold you there for the set time, then press away and stand tall. For more effort, stand a little farther from the wall."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "撑住的整段时间一直正常呼吸，别憋气。",
+          "en": "Keep breathing evenly for the whole hold; don't hold your breath."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "塌腰挺肚子，或者屁股往后坐，身体折成两段",
+        "en": "Arching your lower back or sitting your hips back so your body bends in two."
+      },
+      {
+        "zh": "下巴抬高、头往后仰着顶墙，或者头歪向一边",
+        "en": "Lifting your chin and tipping your head back into the wall, or letting it tilt to one side."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "第一次先离墙近一点、只稍微后倾，熟悉了再慢慢加大距离",
+        "en": "Start close to the wall with only a slight lean, and move farther out only once it feels familiar."
+      },
+      {
+        "zh": "脖子有刺痛、发麻或者头晕时，马上站直停下",
+        "en": "Stand up and stop right away if you feel sharp pain, tingling or dizziness in your neck."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "neck"
+      ],
+      "synergistMuscles": [
+        "abs",
+        "glutes"
+      ],
+      "equipment": [
+        "wall",
+        "towel"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "time",
+      "sets": 3,
+      "seconds": 20,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "source": "static-hold r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "靠墙后脑撑",
+      "en": "Wall Neck Bridge Hold"
+    },
+    "primaryCue": {
+      "zh": "从脚到头一条直线，后脑轻压毛巾，头不转不歪",
+      "en": "One straight line from feet to head, the back of your head pressing the towel"
+    },
+    "phase.start": {
+      "zh": "背对墙站好",
+      "en": "Back to the wall"
+    },
+    "phase.peak": {
+      "zh": "后脑靠墙撑住",
+      "en": "Head on the wall"
+    },
+    "phase.end": {
+      "zh": "站直",
+      "en": "Stand tall"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.033,
+      "peak": 2.1,
+      "end": 8.333,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-table-hands-behind-squat-lean",
+  "text": {
+    "path": "catalog/production/v3-text/h-table-hands-behind-squat-lean.json",
+    "sha256": "f0966ec1f93b2d1464788f8cd50d7f3e304effda2a98bcd4a5b936141966dd7f",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-yao/recipes/h-table-hands-behind-squat-lean.json",
+    "sha256": "00f59fc2df199438f8151c5ec2503f9f49da791335bd33fd9b35a253343482ce",
+    "spec": "drill-anim/specs/h-table-hands-behind-squat-lean.js",
+    "specSha256Lf": "16dce5e2af356d454acaab935cec50ef3141332cb8bc269d6a3539fe09b92524"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "背手扶桌下蹲前倾",
+      "en": "Hands-Behind Table Squat and Lean"
+    },
+    "purpose": {
+      "zh": "背对桌子、双手在身后按住桌沿，屈膝往下蹲、上身往前倾，手臂被带着在身后抬起；练肩膀前侧和胸口往后打开，同时练大腿前侧",
+      "en": "With your back to a table and both palms on its edge behind you, bend your knees to lower down and lean your upper body forward so your arms rise behind you. Works how far the fronts of your shoulders and your chest open back, and works the fronts of your thighs."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手掌按住桌面不动，屈膝往下蹲、胸口往前送",
+          "en": "Palms stay on the table, bend your knees and bring your chest forward"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "背对一张稳固的桌子站，双手向后伸直，两只手掌平按在桌沿上、指尖朝后稍向外；双脚往前走一小步，离桌沿约一脚半，膝盖微屈，上身立直。",
+          "en": "Stand with your back to a sturdy table, reach both arms straight back and put your palms flat on the table edge, fingers pointing back and a little out. Step your feet forward until they are about a foot and a half from the edge, knees slightly bent, upper body tall."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "屈膝慢慢往下蹲，同时上身往前倾，手掌不离开桌面，手臂在身后跟着往上抬，肩膀前侧和胸口打开；停 1 秒左右，再用双脚踩地站回。连续来回做。",
+          "en": "Slowly bend your knees to lower down while your upper body leans forward. Keep your palms on the table so your arms rise behind you and the fronts of your shoulders and your chest open. Pause about 1 second, then press through your feet to come back up. Keep moving between the two."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "往下蹲、胸口打开时慢慢呼气，站回时吸气。",
+          "en": "Breathe out slowly as you sink and the chest opens, breathe in as you stand back up."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "下蹲时屈肘，手臂弯下来",
+        "en": "Bending your elbows as you lower down."
+      },
+      {
+        "zh": "耸肩，肩膀顶到耳朵边",
+        "en": "Shrugging your shoulders up toward your ears."
+      },
+      {
+        "zh": "膝盖往里扣，或者脚跟离地",
+        "en": "Letting your knees cave in or your heels lift."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "桌子要稳，别用带轮子的桌子，必要时让桌子靠墙",
+        "en": "Use a steady table without wheels, pushed against a wall if needed."
+      },
+      {
+        "zh": "肩膀前侧拉得太紧时，少蹲一点，上身少往前倾",
+        "en": "If the fronts of your shoulders feel too tight, lower less and lean forward less."
+      },
+      {
+        "zh": "手腕压着不舒服时，手指转向两侧，或者握住桌沿",
+        "en": "If your wrists feel uncomfortable, turn your fingers out to the sides or hold the table edge."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "deltoids",
+        "chest",
+        "quadriceps"
+      ],
+      "synergistMuscles": [
+        "glutes",
+        "triceps"
+      ],
+      "equipment": [
+        "table"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.7
+        },
+        {
+          "id": "rest",
+          "seconds": 0.3
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "背手扶桌下蹲前倾",
+      "en": "Hands-Behind Table Squat and Lean"
+    },
+    "primaryCue": {
+      "zh": "手掌按住桌面不动，屈膝往下蹲、胸口往前送",
+      "en": "Palms stay on the table, bend your knees and bring your chest forward"
+    },
+    "phase.start": {
+      "zh": "膝微屈、上身立直",
+      "en": "Knees soft, upper body tall"
+    },
+    "phase.peak": {
+      "zh": "蹲低、上身前倾",
+      "en": "Low, leaning forward"
+    },
+    "phase.end": {
+      "zh": "站回",
+      "en": "Back up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.933,
+      "peak": 2.0,
+      "end": 3.333,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

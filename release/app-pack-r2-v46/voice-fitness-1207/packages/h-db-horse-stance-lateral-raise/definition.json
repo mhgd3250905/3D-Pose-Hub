@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-horse-stance-lateral-raise",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-horse-stance-lateral-raise.json",
+    "sha256": "4e156c6d139dfb3e9a380eba48387db8268c11f9c365c3af67c04bcf77c85366",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b11-hark/recipes/h-db-horse-stance-lateral-raise.json",
+    "sha256": "d1725403a99c0bed69328076d15f2866065768dec7f7c6238008fb8662314154",
+    "spec": "drill-anim/specs/h-db-horse-stance-lateral-raise.js",
+    "specSha256Lf": "2467b152cc2b0769f86ddf629f887227020e652cb7ea1a74cca932576ed4742e"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "马步双哑铃侧平举",
+      "en": "Horse Stance Dumbbell Lateral Raise"
+    },
+    "purpose": {
+      "zh": "练肩膀两侧，同时蹲住马步练大腿",
+      "en": "Builds the sides of your shoulders while the horse stance works your thighs."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "马步蹲住别起，两臂往两边抬到肩膀高",
+          "en": "Stay low in the stance and raise both arms out to shoulder height"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "手肘微微弯着，抬到和肩一样平就停，别往上耸肩。",
+          "en": "Elbows slightly bent; stop level with your shoulders, no shrugging."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "膝盖往外撑着对准脚尖，屁股像坐在一张矮凳上。",
+          "en": "Push your knees out over your toes, like sitting on a low stool."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "举到最高时肩膀耸到耳朵边",
+        "en": "Shoulders creeping up to your ears at the top."
+      },
+      {
+        "zh": "举着举着人站起来了，马步越蹲越高",
+        "en": "Slowly standing up out of the stance as the set goes on."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "膝盖不舒服就蹲高一点，哑铃换轻的",
+        "en": "If your knees complain, stand a bit higher and use lighter dumbbells."
+      },
+      {
+        "zh": "肩膀上面夹着疼，就只举到胸口高",
+        "en": "If the top of your shoulder pinches, raise only to chest height."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "quadriceps",
+        "adductors",
+        "glutes"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.8
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "马步双哑铃侧平举",
+      "en": "Horse Stance Dumbbell Lateral Raise"
+    },
+    "primaryCue": {
+      "zh": "马步蹲住别起，两臂往两边抬到肩膀高",
+      "en": "Stay low in the stance and raise both arms out to shoulder height"
+    },
+    "phase.start": {
+      "zh": "两臂侧抬",
+      "en": "Raise out"
+    },
+    "phase.peak": {
+      "zh": "抬到肩平",
+      "en": "Shoulder height"
+    },
+    "phase.end": {
+      "zh": "手臂放下",
+      "en": "Lower down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.8,
+      "peak": 1.6,
+      "end": 2.833,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

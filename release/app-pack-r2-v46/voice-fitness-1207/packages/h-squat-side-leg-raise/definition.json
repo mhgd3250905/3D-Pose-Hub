@@ -1,0 +1,152 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-squat-side-leg-raise",
+  "text": {
+    "path": "catalog/production/v3-text/h-squat-side-leg-raise.json",
+    "sha256": "67d9b2458bde56484ec348f4c1c6e9060f581fceb11f2217bbcea3c618dda494",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-squat-side-leg-raise.json",
+    "sha256": "88376eb7569a561e72dc18258443a82cdaa0393018830489e3ce6f4b4ea125b5",
+    "spec": "drill-anim/specs/h-squat-side-leg-raise.js",
+    "specSha256Lf": "f08b2bbd7b6ee9a9d6cade738a86d822d70b7a319cfebcf1ebe785854b790946"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "深蹲接侧抬腿",
+      "en": "Squat to Side Leg Raise"
+    },
+    "purpose": {
+      "zh": "双臂前平举，先深蹲，站起来时把一条腿伸直向侧面抬起，落回再蹲，下一次换另一条腿；同时练大腿、臀部和胯外侧的力量",
+      "en": "With your arms raised in front, squat down, and as you stand up lift one straight leg out to the side; set it down, squat again and lift the other leg next time. Works your thighs, glutes and the outside of your hips together."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "蹲下，站起时一条腿向侧抬",
+          "en": "Squat, then lift one leg to the side as you stand"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚与肩同宽、脚尖微微朝外，双臂向前平举到肩膀高度，挺胸。",
+          "en": "Stand with your feet shoulder-width apart and toes turned slightly out, raise your arms in front to shoulder height and lift your chest."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "屁股往后坐，蹲到大腿接近水平；站起来时重心移到一只脚，另一条腿伸直向侧面抬起约 35°，落回地面再蹲，下一次换另一条腿。",
+          "en": "Sit your hips back and squat until your thighs are about level. As you stand, shift your weight onto one foot and lift the other leg straight out to the side about 35°, set it back down and squat again, lifting the other leg next time."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "抬腿时上身往另一侧歪很多",
+        "en": "Leaning your upper body far to the other side as the leg lifts."
+      },
+      {
+        "zh": "下蹲时膝盖往里扣",
+        "en": "Letting your knees cave in as you squat."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "站不稳就先扶着椅背或墙做，腿抬低一点",
+        "en": "If you feel unsteady, hold a chair back or a wall and lift your leg lower."
+      },
+      {
+        "zh": "膝盖不舒服就蹲浅一点",
+        "en": "If your knees feel uncomfortable, squat less deep."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes",
+        "abductors"
+      ],
+      "synergistMuscles": [
+        "adductors",
+        "abs",
+        "calves"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "startingSide": null,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 12,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_cycle",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 2.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "深蹲接侧抬腿",
+      "en": "Squat to Side Leg Raise"
+    },
+    "primaryCue": {
+      "zh": "蹲下，站起时一条腿向侧抬",
+      "en": "Squat, then lift one leg to the side as you stand"
+    },
+    "phase.start": {
+      "zh": "站直前平举",
+      "en": "Stand, arms forward"
+    },
+    "phase.peak": {
+      "zh": "蹲到大腿平",
+      "en": "Thighs level"
+    },
+    "phase.end": {
+      "zh": "站起侧抬腿",
+      "en": "Stand, lift leg sideways"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.4,
+      "peak": 0.967,
+      "end": 1.5,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

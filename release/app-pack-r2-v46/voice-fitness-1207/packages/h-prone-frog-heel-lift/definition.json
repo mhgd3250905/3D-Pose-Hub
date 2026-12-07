@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-prone-frog-heel-lift",
+  "text": {
+    "path": "catalog/production/v3-text/h-prone-frog-heel-lift.json",
+    "sha256": "de92ad81024b3c7207b708ffeeb6ac332e8920a10d40790830cb0c5ab1ab69ff",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-prone-frog-heel-lift.json",
+    "sha256": "6fd6aea4e264c73a52599ab2de7cdf01bd456d5ed33de013402a20fd13aa9bed",
+    "spec": "drill-anim/specs/h-prone-frog-heel-lift.js",
+    "specSha256Lf": "b4eb32ea83b8acc1e4fe627aab9944ad0feae01b2abe3f92b47a5ab3a9835173"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "俯卧蛙腿抬膝",
+      "en": "Prone Frog Heel Squeeze Lift"
+    },
+    "purpose": {
+      "zh": "趴着屈膝、双膝向外分开、两只脚跟贴在一起，夹紧臀部把双膝微微抬离垫子，练臀部的力量，同时开胯",
+      "en": "Lying face down with your knees bent and opened wide and your heels pressed together, squeeze your glutes to lift both knees slightly off the mat. Strengthens your glutes while opening your hips."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "脚跟相贴，夹紧臀部，双膝抬离垫子",
+          "en": "Heels together, squeeze your glutes, knees lift off the mat"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "趴在垫子上，双手交叠垫在额头下；屈膝约 90 度，膝盖向外分开，两只脚跟贴在一起、脚尖朝上。",
+          "en": "Lie face down with your hands stacked under your forehead; bend your knees to about 90 degrees, open them wide and press your heels together, toes pointing up."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "脚跟互相压紧，用臀部的力把双膝微微抬离垫子，停 1 秒，再慢慢放下；胯骨一直贴着垫子。",
+          "en": "Press your heels into each other and use your glutes to lift both knees slightly off the mat, pause for 1 second, then lower slowly; keep your hip bones on the mat."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "腰往上拱，靠腰的力把腿抬起来",
+        "en": "Arching your lower back to lift your legs."
+      },
+      {
+        "zh": "两只脚跟分开了",
+        "en": "Letting your heels come apart."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腰有挤压感就抬低一点，或者在肚子下面垫个薄枕头",
+        "en": "If your lower back feels pinched, lift less or put a thin pillow under your belly."
+      },
+      {
+        "zh": "膝盖压在地上不舒服，就在膝盖下面垫条毛巾",
+        "en": "If your knees are uncomfortable on the floor, put a towel under them."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "hamstrings",
+        "abductors"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "prone",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "startingSide": null,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 12,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "俯卧蛙腿抬膝",
+      "en": "Prone Frog Heel Squeeze Lift"
+    },
+    "primaryCue": {
+      "zh": "脚跟相贴，夹紧臀部，双膝抬离垫子",
+      "en": "Heels together, squeeze your glutes, knees lift off the mat"
+    },
+    "phase.start": {
+      "zh": "趴好脚跟相贴",
+      "en": "Heels together"
+    },
+    "phase.peak": {
+      "zh": "双膝抬离垫子",
+      "en": "Knees lift"
+    },
+    "phase.end": {
+      "zh": "慢慢放下",
+      "en": "Lower slowly"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 7.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.633,
+      "peak": 1.3,
+      "end": 2.933,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

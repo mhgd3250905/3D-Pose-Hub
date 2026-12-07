@@ -1,0 +1,157 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-side-lying-double-leg-lift",
+  "text": {
+    "path": "catalog/production/v3-text/h-side-lying-double-leg-lift.json",
+    "sha256": "36d0467896b7c62f04693909d8b17c424eec85c83915848612adb5dd920ebbdc",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-side-lying-double-leg-lift.json",
+    "sha256": "dec94b663377a1df56a2a605883664ff423b6ec89657f87a5fd1ab7fd1163f27",
+    "spec": "drill-anim/specs/h-side-lying-double-leg-lift.js",
+    "specSha256Lf": "e9549730643d6d2150f683c9c797cd0fe9d7e8c89962180558acbb424dd3fde2"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "侧卧双腿并拢侧抬",
+      "en": "Side-Lying Double Leg Lift"
+    },
+    "purpose": {
+      "zh": "侧躺用下面的前臂撑住，双腿伸直并拢，一起抬离垫子再慢慢放下；主要练侧腰和大腿两侧的力量",
+      "en": "Lying on your side propped on your bottom forearm, keep both legs straight and together, lift them off the mat as one, then lower them slowly. Mainly builds strength in the side of your waist and the outsides and insides of your thighs."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "双腿并拢伸直，一起抬起",
+          "en": "Legs straight and together, lift them as one"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "侧躺在垫子上，下面的前臂撑地、手肘在肩膀下方；上面的手扶在胯上，从头到脚成一条直线。",
+          "en": "Lie on your side on the mat, bottom forearm on the floor with the elbow under your shoulder; rest your top hand on your hip and line up from head to feet."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "收紧侧腰，两条腿贴在一起抬离垫子约 15 厘米，停 1 秒，再慢慢放下，别砸到垫子；一侧做完再换另一侧。",
+          "en": "Tighten the side of your waist and lift both legs together about 15 cm off the mat, pause for 1 second, then lower them slowly without dropping them. Finish one side, then switch to the other."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "只抬上面那条腿，两条腿分开了",
+        "en": "Lifting only the top leg so the legs come apart."
+      },
+      {
+        "zh": "身体往后翻，或者腿往前摆",
+        "en": "Rolling back, or letting your legs swing forward."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "双腿抬不起来时，先只抬上面那条腿，或者抬低一点",
+        "en": "If you can't lift both legs, start by lifting only the top leg, or lift a little lower."
+      },
+      {
+        "zh": "腰部不舒服就把动作做小一点，或者先停下",
+        "en": "If your lower back feels uncomfortable, make the move smaller or stop for now."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "obliques"
+      ],
+      "synergistMuscles": [
+        "hip-abductors",
+        "adductors"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "side-lying",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        }
+      ],
+      "perSide": "each-side-separately",
+      "sideSwitchSeconds": 10,
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "侧卧双腿并拢侧抬",
+      "en": "Side-Lying Double Leg Lift"
+    },
+    "primaryCue": {
+      "zh": "双腿并拢伸直，一起抬起",
+      "en": "Legs straight and together, lift them as one"
+    },
+    "phase.start": {
+      "zh": "侧躺并腿",
+      "en": "Legs stacked"
+    },
+    "phase.peak": {
+      "zh": "双腿抬起",
+      "en": "Both legs up"
+    },
+    "phase.end": {
+      "zh": "慢慢放下",
+      "en": "Lower slowly"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.733,
+      "peak": 1.4,
+      "end": 3.033,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

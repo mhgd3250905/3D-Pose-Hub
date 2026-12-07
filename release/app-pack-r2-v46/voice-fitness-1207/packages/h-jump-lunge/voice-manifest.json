@@ -1,0 +1,322 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-jump-lunge",
+  "definitionSha256": "472b30192bbc58d144af909a63bfd1c08c8effb9b8601349cf4970969181f6e1",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.0,
+    "peak": 0.0,
+    "end": 0.4,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "弓步跳",
+        "ref": {
+          "path": "packages/h-jump-lunge/voice/zh/name.m4a",
+          "sha256": "ad61704e77137df7c5c75b3956cb86836463cade21672f7f861107834b32ccc5",
+          "bytes": 6835,
+          "durationSeconds": 0.719819
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "8bb515d4163e41db4bb5a691500de4c3dc52a0956117f1b91f2149e244a9636e",
+          "ttsFingerprint": "6e8293965b20b871e16e495337045dab48e3b5eeb042decfb9416f07b050f3c2"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.1,
+          "leadMs": 40,
+          "tailMs": 90
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "弓步蹲下，向上跳起空中换腿，另一侧弓步落地",
+        "ref": {
+          "path": "packages/h-jump-lunge/voice/zh/primaryCue.m4a",
+          "sha256": "7d6221b3a530eaea2280afe9909b92d54cde04fea56a22b37287b33a45abbd40",
+          "bytes": 34261,
+          "durationSeconds": 4.040272
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "791df89376b0ea1ef4173718d6538a6f7de15660d906723af8b4ae08f4a04ef7",
+          "ttsFingerprint": "2fc19a7a86a216f69b612644176cd8b35e948fe1a4f187b8bad48e32e32cecb6"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 90
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "弓步蹲下",
+        "ref": {
+          "path": "packages/h-jump-lunge/voice/zh/phase.start.m4a",
+          "sha256": "33fa414fac6b8057dac389f05ad9fcbb0e3b6a8947a08bc579fd8efdf93a9ba2",
+          "bytes": 8188,
+          "durationSeconds": 0.882358
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "f050a92308b9386584ce3365e22434194905e14f8092702d8ce29b56f223ea98",
+          "ttsFingerprint": "968d36df167ac9f87ff99ff925653c9fe988a04ff8334b3d1cd1b90924d298d3"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.0,
+          "leadMs": 40,
+          "tailMs": 102
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.0,
+          "gapSeconds": 0.0,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "跳起换腿",
+        "ref": {
+          "path": "packages/h-jump-lunge/voice/zh/phase.peak.m4a",
+          "sha256": "d2968f73ff2fceb032546e52cf6fb9effa5cd3fe0ea161f3340ad95535f2d7a0",
+          "bytes": 9366,
+          "durationSeconds": 0.998458
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "4b56ffdb46d3a0eec1cf34f8dad896dd53464b746d54fec91894548746429427",
+          "ttsFingerprint": "c29ffef8557b21d4693df913f18407ad595a247907967c1f571c3e200b945134"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 88
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.0,
+          "gapSeconds": 0.4,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "另一侧落地",
+        "ref": {
+          "path": "packages/h-jump-lunge/voice/zh/phase.end.m4a",
+          "sha256": "e4d494fbb4b543391fd912ad40e1312b2f70cf4dbe102f8a43ef52af0c9fd67b",
+          "bytes": 9482,
+          "durationSeconds": 1.021678
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "837987c019e6908eed9c9843696bc782d5084be918cb5ffc8beef5b155de0c11",
+          "ttsFingerprint": "2800984af14d1b99969122326265b0c6fc4993c881d48fd90b84baef2dd3692c"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -4.1,
+          "leadMs": 40,
+          "tailMs": 82
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.4,
+          "gapSeconds": 5.6,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Jump Lunge",
+        "ref": {
+          "path": "packages/h-jump-lunge/voice/en/name.m4a",
+          "sha256": "79d1b0f71dc496e98c9233840fc77ee227cbef1a09fdc7d9e256dd08d7e92fe3",
+          "bytes": 8047,
+          "durationSeconds": 0.859138
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "089700d51de736d8176febcd9f761af7ecc03a7bef42bd12e0a8cb209b1f6ee9",
+          "ttsFingerprint": "10c44cefa0bfa1ce9a4b6b5357fd10b417ed9c8039343ec89d0e036cf3e5e345"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 89
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Lunge down, jump, switch legs in the air, land in the other lunge",
+        "ref": {
+          "path": "packages/h-jump-lunge/voice/en/primaryCue.m4a",
+          "sha256": "bce5e0128700d0c010eeb87cb70a1f3e96956fd86cb529bf82c39812caa510ad",
+          "bytes": 33581,
+          "durationSeconds": 3.947392
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "aaf1e810aca0e5f503334a953f62d0e626746b1c3782aa3f501dbbd3646406c9",
+          "ttsFingerprint": "a6da65f0735e36d089e36d27376ce85d44ec308ec7a49c63d7af64a27dc4fdde"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.1,
+          "leadMs": 30,
+          "tailMs": 87
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Lunge down",
+        "ref": {
+          "path": "packages/h-jump-lunge/voice/en/phase.start.m4a",
+          "sha256": "b4c4bb520c36309d03305242ef675100a729d9fc2b0db5bfffd9be554d984c96",
+          "bytes": 8211,
+          "durationSeconds": 0.859138
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "b3acb4eaf099587848d21bbc3947975edcad1250d3f3cc624da4e1a3a05a3316",
+          "ttsFingerprint": "2a87179b283a9549e5590813233103091bae0a960c3850a2105651affa85649b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.0,
+          "gapSeconds": 0.0,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Jump and switch",
+        "ref": {
+          "path": "packages/h-jump-lunge/voice/en/phase.peak.m4a",
+          "sha256": "0472aa0432500a95a0ba6c7d8f647f278d19be839aaca88418cc914662707ea5",
+          "bytes": 9144,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "9723d9863c111c45a7cf1d0e68ca431d82c931ff28c4a11475f1075e6ccb4a98",
+          "ttsFingerprint": "03432324a53655f86c17155e3fc13bb3c3ae88a6719b745cd48fb20334291e4a"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.0,
+          "leadMs": 40,
+          "tailMs": 85
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.0,
+          "gapSeconds": 0.4,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "Land on the other side",
+        "ref": {
+          "path": "packages/h-jump-lunge/voice/en/phase.end.m4a",
+          "sha256": "b86cd06e2e9224ae0e5a841bd1d948ac17d460112dac11430b643531937e51ff",
+          "bytes": 11701,
+          "durationSeconds": 1.300317
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "646cef2478eb65d98d1c0429951081d890639141819acc4b439758b1780a541d",
+          "ttsFingerprint": "fa00aa64c75e85d68a56484e52074f5ea0fa53d084eee0511dedfbd7bd4301d9"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 80
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.4,
+          "gapSeconds": 5.6,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-jump-lunge/voice/zh/phase.start.m4a",
+      "packages/h-jump-lunge/voice/zh/phase.peak.m4a",
+      "packages/h-jump-lunge/voice/en/phase.start.m4a",
+      "packages/h-jump-lunge/voice/en/phase.peak.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

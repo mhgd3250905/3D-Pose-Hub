@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-wall-leg-swing-fb",
+  "definitionSha256": "5ea90bd63f18e9fb874443358f9c8421c06af92a3027cf3ca0af6e814e694942",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.6,
+    "peak": 3.0,
+    "end": 3.533,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "扶墙前后摆腿",
+        "ref": {
+          "path": "packages/h-wall-leg-swing-fb/voice/zh/name.m4a",
+          "sha256": "243ce6cee4c935841e84b0a1b1387ad577c69870aefe17632e522854c88ec90e",
+          "bytes": 12621,
+          "durationSeconds": 1.416417
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "305e5abb9fad92bbc20f25f10ed53f2b70b53906de3b4691b1015035bd5a0ae6",
+          "ttsFingerprint": "629c0635b4d0e4819b95b61d749c12b2a743b3d8b92b50195bb5cff1bad93af5"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 86
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "像钟摆一样让腿前后自然摆",
+        "ref": {
+          "path": "packages/h-wall-leg-swing-fb/voice/zh/primaryCue.m4a",
+          "sha256": "6c694a2a3d86cb9c2445c6b64b9c73ed861aa5d3a8f11b57a714f091626e8b35",
+          "bytes": 20523,
+          "durationSeconds": 2.391655
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "9b55f9824dee49e87d7c691a210d6eea40920a81017917a5dadcb5d663a253fb",
+          "ttsFingerprint": "d2048377488132367bb385584257d9e2b576d16e095add7b8b35ea3ce9a41c43"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 92
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "往前摆",
+        "ref": {
+          "path": "packages/h-wall-leg-swing-fb/voice/zh/phase.start.m4a",
+          "sha256": "7abc10101ea112686c891d0957d10f9e994af5b13b93d79e3c5c41471823da46",
+          "bytes": 7438,
+          "durationSeconds": 0.789478
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "54b1c153a8551e057fb4e8689e81a9bf93788a0e44f4f8aa7a515e2802a6ba06",
+          "ttsFingerprint": "61e67334f008e6784f7d3e916bcf05551f41b1ac7110d25b89e6a5219141dfe4"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.9,
+          "leadMs": 40,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.6,
+          "gapSeconds": 2.4,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "往后摆",
+        "ref": {
+          "path": "packages/h-wall-leg-swing-fb/voice/zh/phase.peak.m4a",
+          "sha256": "033af2b3bcd18e0db614c5cff0d016c97ef05c6c860473ff5c420c7dfcf8c7f7",
+          "bytes": 7444,
+          "durationSeconds": 0.766259
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "c692143aed79ebff7f232ef4d8844d2468931eeb4b4f7dfeddbc4f5369a13a13",
+          "ttsFingerprint": "c86a3446e9da99039d18e29929a3b6741745775cfbfb28650b4632c851538342"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.6,
+          "leadMs": 40,
+          "tailMs": 86
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.0,
+          "gapSeconds": 0.533,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "回到中间",
+        "ref": {
+          "path": "packages/h-wall-leg-swing-fb/voice/zh/phase.end.m4a",
+          "sha256": "56403e8d8eeb4773b15b6821c92e5d7368801385ce6d829d2da5412f5be5cc50",
+          "bytes": 8753,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "e47c2a7dac8d706b0fd8c458e9109165ce57a71190028ff0b2bf4ea3ecd59461",
+          "ttsFingerprint": "0f7bda5b40cd33e58ab805bb2aa510f104832bf9d21d8aa42167abffd12b277e"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.533,
+          "gapSeconds": 4.467,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Wall-Supported Front-to-Back Leg Swing",
+        "ref": {
+          "path": "packages/h-wall-leg-swing-fb/voice/en/name.m4a",
+          "sha256": "b675077175e322911c123b9ef09564a3dcc1d585a259aeaec747bd6af99e5941",
+          "bytes": 17572,
+          "durationSeconds": 1.996916
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "3ef8ae3485340e2b5a7bd8a53449e7432ad0d936604114732e5881f6319725df",
+          "ttsFingerprint": "236530b3f627ae362bc45c04ea83cbebfe273e6ac818f64ea99d32a34bd59433"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.1,
+          "leadMs": 30,
+          "tailMs": 77
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Let your leg swing forward and back like a pendulum",
+        "ref": {
+          "path": "packages/h-wall-leg-swing-fb/voice/en/primaryCue.m4a",
+          "sha256": "59b6cb8407ed6e902f470f7282326e9721ffe37bc331e5e4d28fbd993014b767",
+          "bytes": 22237,
+          "durationSeconds": 2.577415
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "08d863e76610a8fbc90fd008874f15098a2256ed534620c69a3856850464aa4f",
+          "ttsFingerprint": "794932d99a438a0503a2bcb8890ee0dd2b9fbb871d00a5637869422ce5f2bd19"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 77
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Swing forward",
+        "ref": {
+          "path": "packages/h-wall-leg-swing-fb/voice/en/phase.start.m4a",
+          "sha256": "04dcbeda8ad96e3d027e9f17223f45de8655f89bda24c68b0923911b66aa548a",
+          "bytes": 8841,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "a9c0be579441703651108474c8ae7c3512430c4e39c50d2bc411a3ca4dfad5f4",
+          "ttsFingerprint": "38513d6a48b0968036756ec7335e666b1f233561d9453be89d96c91492206aaa"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.7,
+          "truePeak": -5.8,
+          "leadMs": 30,
+          "tailMs": 79
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.6,
+          "gapSeconds": 2.4,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "Swing back",
+        "ref": {
+          "path": "packages/h-wall-leg-swing-fb/voice/en/phase.peak.m4a",
+          "sha256": "8c267d42923252664eec9dee66482b7512e942fb36626ba7fce26aabfbeba4f5",
+          "bytes": 7639,
+          "durationSeconds": 0.812698
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "e36e9bd474fdec5f909ce860e7cbbf26fb151c1bd9c0ca0a28fff821fd982842",
+          "ttsFingerprint": "8c397a62f2b3dab75e9e9e80c5924bac342afa4e89b00b86658ce1fa38e68ed4"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -15.9,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 93
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.0,
+          "gapSeconds": 0.533,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "Center",
+        "ref": {
+          "path": "packages/h-wall-leg-swing-fb/voice/en/phase.end.m4a",
+          "sha256": "1bb71a3cc2bff3319b5eef245d6e14744f4d3c64da0b35ba0b4a116ec1cd81d6",
+          "bytes": 6343,
+          "durationSeconds": 0.650159
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "9fe52306524fb29d1c0a65e8fcd07d94f40add5466db44b6ab753de6e13093b8",
+          "ttsFingerprint": "d2c87fd680c9683c98cb80097425b334e66dea191c47cb5586f4c8cd34f37dd4"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 80
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.533,
+          "gapSeconds": 4.467,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-wall-leg-swing-fb/voice/zh/phase.peak.m4a",
+      "packages/h-wall-leg-swing-fb/voice/en/phase.peak.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

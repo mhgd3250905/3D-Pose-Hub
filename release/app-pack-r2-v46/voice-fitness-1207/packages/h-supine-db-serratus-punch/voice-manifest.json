@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-supine-db-serratus-punch",
+  "definitionSha256": "1bd37c4e7f43d6b4739cc38d9241c4ffdc50e47da51d16cd8a0a777762d9955f",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.6,
+    "peak": 1.3,
+    "end": 3.033,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "仰卧哑铃单臂肩胛上推",
+        "ref": {
+          "path": "packages/h-supine-db-serratus-punch/voice/zh/name.m4a",
+          "sha256": "3705a0178319b1f3d24651d896b737adec0a4e27ae3fa672eca1d66d90681ac2",
+          "bytes": 19284,
+          "durationSeconds": 2.205896
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "16aee5d70c65be3ebe36e34f61a8e690def6c29c273c47d87f69feb0402bc5b2",
+          "ttsFingerprint": "918559186b91284ad8d1d0d0465f31207cd16af385c0dc019df28d01817ae296"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 76
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "仰卧直臂举哑铃，肘不弯，只推这一侧肩胛离垫",
+        "ref": {
+          "path": "packages/h-supine-db-serratus-punch/voice/zh/primaryCue.m4a",
+          "sha256": "0819cc06eb538081a99181b78aa78c9cd36ef851e20e1e69d6236550efc47131",
+          "bytes": 35650,
+          "durationSeconds": 4.226032
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "c7c6885368af144481939a514d377b2d6f3b97874106ddb1edb9d6d2b08a015b",
+          "ttsFingerprint": "f9c02eb340f5aff4fea887d381033a328a0b72e79cea4da075b2e0d44812b85d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 96
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "肩胛贴垫",
+        "ref": {
+          "path": "packages/h-supine-db-serratus-punch/voice/zh/phase.start.m4a",
+          "sha256": "bcc169c984a26987bd705f59ce40fb4db82cc6ff3adcb0abe3a1efae42b8821c",
+          "bytes": 9054,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "5d2a6dc159fd03b937e7054f8814fa1e6048dbc506506d456e3205fb3c55e540",
+          "ttsFingerprint": "b4cbd961af491699de7d9d9853a6788ef7e85be9b8e1deebb1af148e9afaefb9"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 85
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.6,
+          "gapSeconds": 0.7,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "肩胛上推",
+        "ref": {
+          "path": "packages/h-supine-db-serratus-punch/voice/zh/phase.peak.m4a",
+          "sha256": "3b20ee7f8cde9430c7a7b6b90bd9c7f506418a2bf74443204b41d32b58581bda",
+          "bytes": 9342,
+          "durationSeconds": 0.998458
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "ddbe55de689eb896ab32f61bae3f1955ec28a89003bc25bec106f878558d3074",
+          "ttsFingerprint": "b0811239f1494f73ee57fc0217863a7aa5f98e684991fe891cd0c9efae358be8"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 88
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.3,
+          "gapSeconds": 1.733,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "控回贴垫",
+        "ref": {
+          "path": "packages/h-supine-db-serratus-punch/voice/zh/phase.end.m4a",
+          "sha256": "c3228e6b91cb9245ffc7740d0357dfdf2765c756d0d73a577dbae76834dca96f",
+          "bytes": 8923,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "8fadf584942ac8ef0bd872737367d58f7ae8fa2a84cc51235d7712e98d031c86",
+          "ttsFingerprint": "6866b767e4ddce6c374b2c00befdd8e82ff631ccbec13c568e0e9e6ee46d7a72"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 72
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.033,
+          "gapSeconds": 4.967,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Supine Dumbbell Single-Arm Serratus Punch",
+        "ref": {
+          "path": "packages/h-supine-db-serratus-punch/voice/en/name.m4a",
+          "sha256": "e080dbb0fcdb372a83fda9ea7d01726c1d94d8d6852f52cb6db368e1c5630ff3",
+          "bytes": 20041,
+          "durationSeconds": 2.321995
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "2ff79bf7c1dd2a5c3f8500cd4dcbd8324171e327cfee2cb807ec652068197cf7",
+          "ttsFingerprint": "8e4967a7397dadf68ceafa7956da6006321ddd51e0eb727f939d96b1e0a706a0"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 102
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Lie back with one straight arm up, push only that shoulder blade off the mat",
+        "ref": {
+          "path": "packages/h-supine-db-serratus-punch/voice/en/primaryCue.m4a",
+          "sha256": "5b5432e2f8b876a1a16bb2db24d3418c6fbd474a8729f95e96c3f8c2b01a401f",
+          "bytes": 32120,
+          "durationSeconds": 3.761633
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "871cf24093e9c224e009d9ceda300a8a233def8b0047ec580ea21b390d0ec24f",
+          "ttsFingerprint": "9ade185e4fa80aef098d388d2f9987b8f180c8f44f0099c5f59965a5ba877510"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 72
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Scapula flat",
+        "ref": {
+          "path": "packages/h-supine-db-serratus-punch/voice/en/phase.start.m4a",
+          "sha256": "7126e7a48f9279c66bb02c47731cdaca5e125d5024ae3ca9ab028747df70f28a",
+          "bytes": 10893,
+          "durationSeconds": 1.184218
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "19d079ecda9dd09e5cfbd73719ca999a91a96f4d9b9332dc298b82c24cb630a5",
+          "ttsFingerprint": "81c34ec068d1344467f51e0af654c4b81a54ec23c08852e199cc88e180a59173"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 74
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.6,
+          "gapSeconds": 0.7,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Punch scapula up",
+        "ref": {
+          "path": "packages/h-supine-db-serratus-punch/voice/en/phase.peak.m4a",
+          "sha256": "79ff31aef00b479125d963a66d5a765862198987eb759dd746bfaef217e50cd1",
+          "bytes": 10615,
+          "durationSeconds": 1.160998
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "c4a0c8307a567edfa6d0715836855d3aa2d5dd2c5eb90b85c286776f6dbb3aeb",
+          "ttsFingerprint": "1d4394a7deb80afd738cc0380abe18933ffbc7184a3040fe427d8493f8873154"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 61
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.3,
+          "gapSeconds": 1.733,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Lower to mat",
+        "ref": {
+          "path": "packages/h-supine-db-serratus-punch/voice/en/phase.end.m4a",
+          "sha256": "343e1bca75e980510b7e0ca25cc8e534073e67402f7e4efae27ee5e773a864d9",
+          "bytes": 8959,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "7b931af9c557aa1e7ab17aade03d1cc34e389129df12472491f5e738eb11bfae",
+          "ttsFingerprint": "bec129ebc955342fb5a60b1aee4c50f9e927e55a6661a76ed8d1a44ff3d4d4ce"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -1.4,
+          "leadMs": 40,
+          "tailMs": 72
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.033,
+          "gapSeconds": 4.967,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-supine-db-serratus-punch/voice/zh/phase.start.m4a",
+      "packages/h-supine-db-serratus-punch/voice/en/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

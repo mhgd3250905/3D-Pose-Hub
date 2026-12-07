@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-db-sit-up-press",
+  "definitionSha256": "0cc0576d11831ffaad8e283bcd66c260784744386f8f6c8063c032c1723298c8",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.967,
+    "peak": 1.9,
+    "end": 6.0,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "哑铃仰卧起坐接推举",
+        "ref": {
+          "path": "packages/h-db-sit-up-press/voice/zh/name.m4a",
+          "sha256": "a093f0e20ec20fc478035b8427c96a2dc02c0f4ba588739bdb05720d53885133",
+          "bytes": 16202,
+          "durationSeconds": 1.834376
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "e7ae04ddf663cb97a7b81edbd25d9852647b694cb59529a88d2101d272449b68",
+          "ttsFingerprint": "0c94a5bdb1f35da1fc9c79750597a2b130fce39f48c5cc8126103f7225c12071"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 74
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "坐起来坐稳，再把哑铃推过头顶",
+        "ref": {
+          "path": "packages/h-db-sit-up-press/voice/zh/primaryCue.m4a",
+          "sha256": "a3069baee24ef0fcba9bf01dc48f4ac0658cbf8426ee31213678a85449d89916",
+          "bytes": 23192,
+          "durationSeconds": 2.693515
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "142871be7e2d1753c625b24b0b11bc83b1e2b3b072e9f2eb0616d7ef223e831a",
+          "ttsFingerprint": "86d7a6ad125b68541eba7b63f6a1dc42e8e893c0426e4f37bb513ab46781aba2"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 94
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "卷起坐直",
+        "ref": {
+          "path": "packages/h-db-sit-up-press/voice/zh/phase.start.m4a",
+          "sha256": "8a321c7fe4dbfb75ac52c27b382b141c8f2dc66d5dd50eba6816f0e643e05eb1",
+          "bytes": 9212,
+          "durationSeconds": 0.998458
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "08c65d1da0c876dc780ea4dca5279fb3107a9aba456ddf68607b3b0db6403636",
+          "ttsFingerprint": "960698b34cb85511b5df84f95cff9f05777a942c95b3c7b938ce825cc9adc755"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 88
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.967,
+          "gapSeconds": 0.933,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "推过头顶",
+        "ref": {
+          "path": "packages/h-db-sit-up-press/voice/zh/phase.peak.m4a",
+          "sha256": "73fd47c2e4b97a2763532c5786dc85828b14b23e4c5756fef140baf7bb548a89",
+          "bytes": 8601,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "444c140b58f1b19303f915da8178270b2e5b485133587385e0c2a02adc663a55",
+          "ttsFingerprint": "afc735390fbcb36ac2d418eef3e40d4d452e1ec570bf19074dd8ad91008e7d0e"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.9,
+          "gapSeconds": 4.1,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "收回慢慢躺下",
+        "ref": {
+          "path": "packages/h-db-sit-up-press/voice/zh/phase.end.m4a",
+          "sha256": "f1a50b2f2d7f60133da23da10e02a56bcb916f0ee8a25309a98174a9a18b0e2d",
+          "bytes": 12654,
+          "durationSeconds": 1.416417
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "df2880cc2c9759545a8742133a6474627116ed430ef46a50d4dc74b1760b41d9",
+          "ttsFingerprint": "ccc495c89a5cb379c5533f69769e45ead9e2934a7074b8b50fa0359eb88b87ce"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 96
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 6.0,
+          "gapSeconds": 1.5,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Dumbbell Sit-Up to Overhead Press",
+        "ref": {
+          "path": "packages/h-db-sit-up-press/voice/en/name.m4a",
+          "sha256": "3d8ba700898bc1a1c3dce0069e2b3b0c405fc8f0437e8e99ebf88a8110fa98e3",
+          "bytes": 16024,
+          "durationSeconds": 1.811156
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "3b5ded6fdfdfcddf0966588a380b5ffcc98a95d9310730d6e27f113d2337ebbf",
+          "ttsFingerprint": "fc9b77220eb9d6b61d4a38a47e9d999ae8fd229f4aafb29e9c693ecb13064703"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 71
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Sit all the way up, then press overhead",
+        "ref": {
+          "path": "packages/h-db-sit-up-press/voice/en/primaryCue.m4a",
+          "sha256": "e7373f5a28785fb752f235dde7f49cc4ae9a9f2b6ce80b33e36f1ada57ac68cd",
+          "bytes": 19501,
+          "durationSeconds": 2.229116
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "18a1259cbbf8af4a8a0c73a4870a094ae123c3ff09fb203a18a659bc52189989",
+          "ttsFingerprint": "d945594814f6d2559c56aeabb6497131d2635669abdeab4b733ab7ff9233d059"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 89
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Curl up, sit tall",
+        "ref": {
+          "path": "packages/h-db-sit-up-press/voice/en/phase.start.m4a",
+          "sha256": "d2a62ed00651182f1e4a7a49159949ead8401b039cf3a0856d69a7335a9f525f",
+          "bytes": 12970,
+          "durationSeconds": 1.439637
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "74ec237d6f8975614a84df06cec345d1d5cffb092f2b38aae30a84ae2c2fdbfd",
+          "ttsFingerprint": "40d99363a4df867aab36afa7afff92da57049e048b844154f3e77cc1d904f125"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.1,
+          "leadMs": 40,
+          "tailMs": 80
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.967,
+          "gapSeconds": 0.933,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Press overhead",
+        "ref": {
+          "path": "packages/h-db-sit-up-press/voice/en/phase.peak.m4a",
+          "sha256": "d7aeb503b979f22c70c0a9f13e71a2bb89dab832b5a4ea8a434e2f1054dc3453",
+          "bytes": 8612,
+          "durationSeconds": 0.905578
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "12b4211935c9cf3fc34ae04dda7a9ab716305fa3da42f323e4575acebb2147ed",
+          "ttsFingerprint": "de0fc0e462b961527d2a04e8c7df86d6414aa5fc94d2b8bdcb2a19a9183f1b0b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 86
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.9,
+          "gapSeconds": 4.1,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Back down slowly",
+        "ref": {
+          "path": "packages/h-db-sit-up-press/voice/en/phase.end.m4a",
+          "sha256": "140e7859194af8106069640f8b43a4e2826e4c0359163754f984c7f82bfcdf62",
+          "bytes": 10255,
+          "durationSeconds": 1.114558
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "7db48d139061e202da7981be991e3774784a903cf32f85fa11c2dabb4cd92186",
+          "ttsFingerprint": "b5db9d9a584f07d045e566499af4579a60806a32c681c5ced2655d0cbb379e4d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 95
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 6.0,
+          "gapSeconds": 1.5,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-db-sit-up-press/voice/zh/phase.start.m4a",
+      "packages/h-db-sit-up-press/voice/en/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

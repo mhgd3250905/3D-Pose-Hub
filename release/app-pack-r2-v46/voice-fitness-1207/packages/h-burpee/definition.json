@@ -1,0 +1,160 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-burpee",
+  "text": {
+    "path": "catalog/production/v3-text/h-burpee.json",
+    "sha256": "693042da9996250b7ad70702dafa3338c354599b1d2a10545a1694e78a6d3afb",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-burpee.json",
+    "sha256": "321d219abdd3c1e86e5a7c7622bd2aaa3a5bbddd43224106b0434c8a5da57f4d",
+    "spec": "drill-anim/specs/h-burpee.js",
+    "specSha256Lf": "fb2bcc241eb4f8809883f157ef4103b0781a9bee50fe6755547548e22de98814"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "波比跳",
+      "en": "Burpee"
+    },
+    "purpose": {
+      "zh": "蹲下撑地、双脚跳成平板、跳回再向上跳，一口气练全身，心跳很快提上来",
+      "en": "Squat and plant your hands, jump your feet back to a plank, jump them in and leap up. A full-body move that gets your heart rate up fast."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "蹲下撑地，双脚跳成平板，跳回后向上跳",
+          "en": "Squat, hands down, jump back to a plank, jump in, then jump up"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "平板时手在肩膀正下方，屁股不塌也不撅；这一版不做俯卧撑。",
+          "en": "In the plank, hands under shoulders, hips neither sagging nor piking. No push-up in this version."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "向上跳时双手举过头，落地膝盖微弯接住，接着做下一个。",
+          "en": "Reach both arms overhead as you jump, land with soft knees and flow into the next one."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "跳成平板时腰塌下去",
+        "en": "Lower back sagging when you land in the plank."
+      },
+      {
+        "zh": "落地膝盖绷直，咚地砸下来",
+        "en": "Landing stiff-legged with a thud."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "想低冲击就走着做：一只脚一只脚往后撤再收回，最后踮脚伸手，不跳",
+        "en": "For low impact, step it out: step back one foot at a time, step in, then rise onto your toes and reach without jumping."
+      },
+      {
+        "zh": "手腕不舒服就先停，可以撑在矮凳或台阶上做",
+        "en": "If your wrists bother you, stop; you can put your hands on a low step instead."
+      }
+    ],
+    "tags": {
+      "category": "cardio",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes",
+        "abs"
+      ],
+      "synergistMuscles": [
+        "deltoids",
+        "triceps",
+        "calves",
+        "chest"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_cycle",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.4
+        },
+        {
+          "id": "hold",
+          "seconds": 0.3
+        },
+        {
+          "id": "back",
+          "seconds": 1.6
+        },
+        {
+          "id": "rest",
+          "seconds": 0.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "波比跳",
+      "en": "Burpee"
+    },
+    "primaryCue": {
+      "zh": "蹲下撑地，双脚跳成平板，跳回后向上跳",
+      "en": "Squat, hands down, jump back to a plank, jump in, then jump up"
+    },
+    "phase.start": {
+      "zh": "蹲下撑地",
+      "en": "Squat, hands down"
+    },
+    "phase.peak": {
+      "zh": "跳成平板",
+      "en": "Jump back"
+    },
+    "phase.end": {
+      "zh": "跳回起跳",
+      "en": "Jump in, jump up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 5.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.433,
+      "peak": 0.9,
+      "end": 2.733,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

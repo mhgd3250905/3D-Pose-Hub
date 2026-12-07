@@ -1,0 +1,322 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-plank-jack",
+  "definitionSha256": "2fff1c0e1e04371a81d0559c2fde968abdf5d8d5340640d33cd13c27c227ba3d",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.233,
+    "peak": 0.5,
+    "end": 0.8,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "平板开合跳",
+        "ref": {
+          "path": "packages/h-plank-jack/voice/zh/name.m4a",
+          "sha256": "03426fcdbdba3cdd2316f4abde7447aecaf4235ac785027ed2c88b431cad65ee",
+          "bytes": 10567,
+          "durationSeconds": 1.160998
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "97715c83b568c0026375ca4d7800e3e75ca2a9cf901141b379f5a280a24bb472",
+          "ttsFingerprint": "a8f3c42367f22c85988a8d56b8914eb9eca7493745bc79becb64aeb0f6c6c6a3"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 101
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "手撑在肩膀正下方，两脚一起小跳开再跳回",
+        "ref": {
+          "path": "packages/h-plank-jack/voice/zh/primaryCue.m4a",
+          "sha256": "b8c9e421739d32de512c138e555f37763929a11d99094cc001b59ccb810c8d42",
+          "bytes": 36682,
+          "durationSeconds": 4.342132
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "90dd7776e600443f776dd6656cd61765ff008bc8884b7fcad46c8ce54de85302",
+          "ttsFingerprint": "27e992436c5ac6b5758b3f489a3c06b99eebea807cc820f0a0e2e1630e0ca766"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 82
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "跳开",
+        "ref": {
+          "path": "packages/h-plank-jack/voice/zh/phase.start.m4a",
+          "sha256": "187df7a900eae5cbd86a11d9808b7600d30d43da2553fc55fe8c5c1155296c3b",
+          "bytes": 6275,
+          "durationSeconds": 0.650159
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "34044912c892b6c25a6d0006b6a18bca5a254bb688ba4fa3ec294fd6ac81b88a",
+          "ttsFingerprint": "4cb793f598e639abf7e2374e5f9f882d8fdad2717b3d90430d2285af433f353e"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 90
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.233,
+          "gapSeconds": 0.267,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "撑稳",
+        "ref": {
+          "path": "packages/h-plank-jack/voice/zh/phase.peak.m4a",
+          "sha256": "52b888db0957f167e55efee382cbe1243ed7a316c77ebdd8003606df6e37a1ea",
+          "bytes": 6312,
+          "durationSeconds": 0.626939
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "f04841da244dc0118e795283816a6a42f18bdc47101a8c850bc8a9f060ff8156",
+          "ttsFingerprint": "3a728cf33f72566ed3e758c2430ad41972b781419097d4cc43711fec937ddd70"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 87
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.5,
+          "gapSeconds": 0.3,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "跳回",
+        "ref": {
+          "path": "packages/h-plank-jack/voice/zh/phase.end.m4a",
+          "sha256": "3dd8a4c0f6ecc14b1c76dea563bef75cbe56e997949dbfb4cba48ebbcf25c8af",
+          "bytes": 6522,
+          "durationSeconds": 0.650159
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "504430966116aee9e9b5a152490a3c4248563513eaec4642aa7ac2445809871a",
+          "ttsFingerprint": "3afc321b2d9860f121d170327ec5e11d9d673b5a607cc3cf6d6d979bd5ea48ae"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 80
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.8,
+          "gapSeconds": 3.2,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Plank Jack",
+        "ref": {
+          "path": "packages/h-plank-jack/voice/en/name.m4a",
+          "sha256": "b3a8d2fdb58956e99888bc5888aed32e3d1769863f08a100b83bfe3eb538a32e",
+          "bytes": 7690,
+          "durationSeconds": 0.812698
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "2958215070743f83a70028f50d5c79e7d4d5cc78ef5e1d01a75549c841744d7e",
+          "ttsFingerprint": "cdc07a42c2c64d45ee24d5db3bcf31e0b5753a970997e8d969c9d44f7c56eb1c"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 83
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Hands under shoulders, hop both feet out and back in",
+        "ref": {
+          "path": "packages/h-plank-jack/voice/en/primaryCue.m4a",
+          "sha256": "bc09aa762637f073feaf118bcd30a69dfb8ebcd5a77a8ff5870ac5b2fdfa885d",
+          "bytes": 24462,
+          "durationSeconds": 2.856054
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "f19953887d43fb9cfbaf8666ac496e0149627f4b15fc60993febbe8613bbaa85",
+          "ttsFingerprint": "2353492f59e705d62f0c03d0ad221ec1b28b488517cd4624ba68798920dd772d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.4,
+          "truePeak": -2.8,
+          "leadMs": 30,
+          "tailMs": 86
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Hop out",
+        "ref": {
+          "path": "packages/h-plank-jack/voice/en/phase.start.m4a",
+          "sha256": "a3f142a2ee853bec108ec36ed3681fdfb178c8a95d1f69b36516df1d2286c913",
+          "bytes": 6866,
+          "durationSeconds": 0.696599
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "bbec98a3f037cd2155aa2a41a5c2db2e128a92b88a9381fa269f963348b820f4",
+          "ttsFingerprint": "3397d7cfcff58c7bd6e38096ed28f3dd6329274a6d5627f4a4e6aea7346f7a22"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.1,
+          "leadMs": 20,
+          "tailMs": 77
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.233,
+          "gapSeconds": 0.267,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Stay level",
+        "ref": {
+          "path": "packages/h-plank-jack/voice/en/phase.peak.m4a",
+          "sha256": "cf0ee7e1fde71d692685936758cbc21f54eccb97742cda8d7596535e2c4f2479",
+          "bytes": 8029,
+          "durationSeconds": 0.835918
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "15d44e8b086ffacc28fb9974da3f294f5e680cc62b41dd11e0d502f3205c8997",
+          "ttsFingerprint": "18d8dfcb717077db127bb4af521e1d532413f3555ededfb63250754b8075db5d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.6,
+          "leadMs": 40,
+          "tailMs": 76
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.5,
+          "gapSeconds": 0.3,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "Hop in",
+        "ref": {
+          "path": "packages/h-plank-jack/voice/en/phase.end.m4a",
+          "sha256": "7f5c5d4825afeedeeb9e1e3ee77572823d61bd85848a847358b72c07c93a3f96",
+          "bytes": 6323,
+          "durationSeconds": 0.650159
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "81687fbe0e1233f7e0f1ac9bce42e52b56ea7f30b0665dd757361acd3f63a40f",
+          "ttsFingerprint": "bf4e42e7c4c49d626e177f1c8cb3700e58690fe0d96443cc8f93912f8c89bf5e"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -1.9,
+          "leadMs": 30,
+          "tailMs": 90
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.8,
+          "gapSeconds": 3.2,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-plank-jack/voice/zh/phase.start.m4a",
+      "packages/h-plank-jack/voice/zh/phase.peak.m4a",
+      "packages/h-plank-jack/voice/en/phase.start.m4a",
+      "packages/h-plank-jack/voice/en/phase.peak.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

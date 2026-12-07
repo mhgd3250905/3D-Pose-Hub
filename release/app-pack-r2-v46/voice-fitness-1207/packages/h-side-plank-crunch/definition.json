@@ -1,0 +1,162 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-side-plank-crunch",
+  "text": {
+    "path": "catalog/production/v3-text/h-side-plank-crunch.json",
+    "sha256": "74cffa66d48871cf52ec07c76991c6b6e8e309b4b0eac2eafe63610d59fdfe47",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-side-plank-crunch.json",
+    "sha256": "3a38f994f865729f07648aad3c4a3b2af022888c56341bde626e7c1c6c3f7a76",
+    "spec": "drill-anim/specs/h-side-plank-crunch.js",
+    "specSha256Lf": "50e86b70601dc5a4198f4a07ccad5eb046b29d20803dbaf607808abde65f551f"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "前臂侧桥肘膝收",
+      "en": "Forearm Side Plank Crunch"
+    },
+    "purpose": {
+      "zh": "在侧桥里把同一侧的手肘和膝盖往一起收，练腰两侧，也练撑地那侧肩膀的支撑",
+      "en": "Bring the top elbow and knee toward each other while holding a side plank. It works the sides of your waist and the shoulder you are leaning on."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "上面的手肘和膝盖往中间靠近",
+          "en": "Bring your top elbow and knee toward each other"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "前臂侧桥：手肘在肩膀正下方，两腿伸直叠在一起，屁股抬起，从头到脚一条线；上面的手臂伸直举过头。",
+          "en": "Forearm side plank: elbow right under your shoulder, legs straight and stacked, hips lifted so your body is one line from head to feet. Reach your top arm straight past your head."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "同一侧的膝盖弯起来往前提，手肘同时往下收，两者靠近后再伸展回原位；屁股一直抬着。一侧做完再换另一侧。",
+          "en": "Bend the knee on the same side and draw it forward as the elbow comes down to meet it, then reach both back out. Keep your hips up the whole time. Finish one side before switching."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "收的时候屁股往下掉",
+        "en": "Letting your hips drop as you crunch."
+      },
+      {
+        "zh": "只动手和腿，腰两侧没用上劲",
+        "en": "Moving only your arm and leg without squeezing the side of your waist."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "太难就先把下面那条腿屈膝跪在垫上做",
+        "en": "If it's too hard, bend your bottom knee and rest it on the mat."
+      },
+      {
+        "zh": "撑地的肩膀疼就停下",
+        "en": "Stop if the shoulder you are leaning on hurts."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "obliques"
+      ],
+      "synergistMuscles": [
+        "abs",
+        "hip-flexors",
+        "deltoids"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "side-lying",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 0.3
+        },
+        {
+          "id": "back",
+          "seconds": 1.1
+        },
+        {
+          "id": "rest",
+          "seconds": 0.6
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3",
+      "sideSwitchSeconds": 10
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "前臂侧桥肘膝收",
+      "en": "Forearm Side Plank Crunch"
+    },
+    "primaryCue": {
+      "zh": "上面的手肘和膝盖往中间靠近",
+      "en": "Bring your top elbow and knee toward each other"
+    },
+    "phase.start": {
+      "zh": "伸展开",
+      "en": "Reach long"
+    },
+    "phase.peak": {
+      "zh": "肘膝靠近",
+      "en": "Elbow to knee"
+    },
+    "phase.end": {
+      "zh": "伸回原位",
+      "en": "Reach back out"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.633,
+      "peak": 1.3,
+      "end": 2.167,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

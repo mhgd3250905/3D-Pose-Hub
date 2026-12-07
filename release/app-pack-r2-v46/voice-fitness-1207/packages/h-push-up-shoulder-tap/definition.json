@@ -1,0 +1,156 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-push-up-shoulder-tap",
+  "text": {
+    "path": "catalog/production/v3-text/h-push-up-shoulder-tap.json",
+    "sha256": "d1562e363d400dd981ee7b006e17f47473859f652b043fb61609322957cb8c09",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-push-up-shoulder-tap.json",
+    "sha256": "b4ecc5ee2e11fc59a43f75ff7c23d4aa00afd8d19f6fe2e6882c8954ebac5be9",
+    "spec": "drill-anim/specs/h-push-up-shoulder-tap.js",
+    "specSha256Lf": "0b4d980f86bbd4b35cc7b7e1a67832db6f5986ed4259961870f6c9e50f2c81f2"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "俯卧撑接交替触肩",
+      "en": "Push-Up to Shoulder Tap"
+    },
+    "purpose": {
+      "zh": "每次俯卧撑撑起后单手交替轻拍另一侧肩头，把推胸力量与单手平板抗旋转合在一起练",
+      "en": "Combine a floor push-up with alternating opposite-shoulder taps at the top to build pressing strength and anti-rotation endurance."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "宽脚撑平做俯卧撑，推起后单手轻拍另一侧肩",
+          "en": "Set wide feet, do a push-up, then tap your opposite shoulder without swaying"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双手撑在肩下、双脚比肩略宽蹬直成直臂平板，弯肘下放再推回手臂伸直，身体全程拉成一条直线。",
+          "en": "Plant hands under shoulders with feet slightly wider than shoulders, lower into a push-up and press back to straight arms in one straight line."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "推回顶端后抬起一只手轻拍另一侧肩头再放回垫子，下一回换另一侧手交替轻拍，胯部全程别左右晃。",
+          "en": "At the top, lift one hand to tap your opposite shoulder and place it back down, alternating sides each rep while keeping your hips square."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "抬手摸另一侧肩时屁股大幅左右歪晃，或者肩膀塌陷",
+        "en": "Letting your hips rock sideways or your supporting shoulder sag during the tap."
+      },
+      {
+        "zh": "俯卧撑没推回手臂伸直就急着抬手，或者塌腰撅屁股",
+        "en": "Lifting your hand before pressing all the way to straight arms, or letting your lower back sag."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "抬手时胯部老晃不住，就把两脚再分开宽半步，或先改跪姿练习",
+        "en": "If your hips rock during the tap, widen your stance slightly or drop to your knees to regress."
+      },
+      {
+        "zh": "手腕发酸刺痛时先活动手腕，或改握俯卧撑架减轻伸腕压力",
+        "en": "Warm up your wrists first, or grip push-up handles if wrist extension feels uncomfortable."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "chest",
+        "triceps",
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "abs",
+        "obliques"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "plank",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "俯卧撑接交替触肩",
+      "en": "Push-Up to Shoulder Tap"
+    },
+    "primaryCue": {
+      "zh": "宽脚撑平做俯卧撑，推起后单手轻拍另一侧肩",
+      "en": "Set wide feet, do a push-up, then tap your opposite shoulder without swaying"
+    },
+    "phase.start": {
+      "zh": "宽脚直臂撑",
+      "en": "Wide plank"
+    },
+    "phase.peak": {
+      "zh": "推起交替触肩",
+      "en": "Press and tap"
+    },
+    "phase.end": {
+      "zh": "落掌回位",
+      "en": "Plant hand back"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.733,
+      "peak": 3.1,
+      "end": 3.5,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

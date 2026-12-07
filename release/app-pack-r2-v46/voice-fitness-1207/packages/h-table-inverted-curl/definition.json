@@ -1,0 +1,163 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-table-inverted-curl",
+  "text": {
+    "path": "catalog/production/v3-text/h-table-inverted-curl.json",
+    "sha256": "18da4cef476d8ce926eabadc05b056ad1063541dbf30e22d600f6bba7286f8e0",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-table-inverted-curl.json",
+    "sha256": "73e337aff3c850306198c3f41ba2e56e9cfefa0353e131b92ec7d508c6e5b690",
+    "spec": "drill-anim/specs/h-table-inverted-curl.js",
+    "specSha256Lf": "4ee8db6f0111ab8ff5e3add220da361961ef7d81465e347f6915e69083d23899"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "桌沿反握徒手弯举",
+      "en": "Table Inverted Bodyweight Curl"
+    },
+    "purpose": {
+      "zh": "仰卧在结实的桌子下反握桌沿，上臂不动只屈肘把额头拉向双手，用自身体重集中练手臂前侧和握力",
+      "en": "Lie under a sturdy table with an underhand grip and flex only your elbows to curl your forehead toward your hands for bodyweight biceps and grip strength."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "反握桌沿上臂不动，只屈肘把额头拉向双手",
+          "en": "Underhand grip on the table edge, keep upper arms still and curl your forehead toward your hands"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "仰卧在稳固桌沿下方，双手掌心朝自己反握桌沿，四指扣在桌下、拇指压在桌沿上方，双臂伸直；屈膝双脚全掌踩实地面，肩到膝成一条斜线。",
+          "en": "Lie beneath a sturdy table edge with palms facing you, four fingers hooked underneath and thumbs on top, arms straight, knees bent with flat feet, and a straight line from shoulders to knees."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "上臂始终指向桌沿不动，只靠屈肘把额头拉向双手方向，头和脸与桌沿桌面留出安全空隙，顶点停稳后再伸直手臂放回。",
+          "en": "Keep your upper arms pointing toward the table edge and bend only your elbows to draw your forehead toward your hands with clear space under the tabletop, pause cleanly, then extend back to straight arms."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "全程收紧臀部和腹部，胯不下沉，双脚稳踩地面不滑动。",
+          "en": "Keep your glutes and abs tight so your hips never sag and your feet stay planted flat."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "拉起时手肘往身后拉、把胸口往桌沿凑，做成划船而不是只屈肘弯举",
+        "en": "Pulling your elbows behind your back toward your chest like a row instead of curling with fixed upper arms."
+      },
+      {
+        "zh": "拉起或下放时臀部往下掉，或者拉得太近让额头撞到桌沿",
+        "en": "Letting your hips sag toward the floor or pulling so close that your forehead bumps the table edge."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "只用结实稳重、不会翻倒滑动的木桌或餐桌，开始前先试拉确认桌体稳固",
+        "en": "Use only a heavy, stable table that will not tip or slide, and test it gently before starting."
+      },
+      {
+        "zh": "手腕发紧或手臂前侧力竭时及时下放落地，拉到顶始终留出额头与桌沿的空隙",
+        "en": "Stop and rest when your grip or arms tire, and always leave clear space between your forehead and the table."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "biceps",
+        "forearms"
+      ],
+      "synergistMuscles": [
+        "abs",
+        "glutes"
+      ],
+      "equipment": [
+        "table"
+      ],
+      "position": "supine",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.8
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "桌沿反握徒手弯举",
+      "en": "Table Inverted Bodyweight Curl"
+    },
+    "primaryCue": {
+      "zh": "反握桌沿上臂不动，只屈肘把额头拉向双手",
+      "en": "Underhand grip on the table edge, keep upper arms still and curl your forehead toward your hands"
+    },
+    "phase.start": {
+      "zh": "直臂反握",
+      "en": "Straight hang"
+    },
+    "phase.peak": {
+      "zh": "屈肘拉近",
+      "en": "Curl to hands"
+    },
+    "phase.end": {
+      "zh": "伸直放回",
+      "en": "Lower straight"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.667,
+      "peak": 1.367,
+      "end": 3.033,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

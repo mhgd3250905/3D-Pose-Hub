@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-supine-pelvic-tilt",
+  "text": {
+    "path": "catalog/production/v3-text/h-supine-pelvic-tilt.json",
+    "sha256": "f1b2b6b4e4b1e08db10a5a09811398ff87e3a17f8eaadc81bb33c1d0f0e2e3d2",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-supine-pelvic-tilt.json",
+    "sha256": "9f2397a5e0dd270daf69e9c5a0f67cc4d60cf5cd470ab05a76fe7eece3b47fc6",
+    "spec": "drill-anim/specs/h-supine-pelvic-tilt.js",
+    "specSha256Lf": "4a5b2dcbafec2afd9be4a886af45b50ae55f7aa49cc91ae49b84a77786dfc3eb"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "仰卧下背贴垫",
+      "en": "Supine Pelvic Tilt"
+    },
+    "purpose": {
+      "zh": "仰卧屈膝、脚踩地，收紧肚子让下背轻轻压向垫子、耻骨微微往上卷，臀部不离地，停一会儿再放松；练小腹发力，学会找到下背贴地的感觉，适合入门",
+      "en": "Lying on your back with knees bent and feet flat, tighten your belly to press your lower back gently into the mat and curl your pubic bone up a little while your buttocks stay down, pause, then relax. Trains your lower belly and teaches you how to flatten your lower back; a good place to start."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "收紧肚子，下背压向垫子",
+          "en": "Tighten your belly, lower back presses into the mat"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "仰卧在垫子上，双膝弯曲，两脚与胯同宽踩地；双手手心朝下放在身体两侧。",
+          "en": "Lie on your back with your knees bent and feet flat, hip-width apart; arms by your sides, palms down."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "耻骨微微往上卷，臀部贴着垫子不抬起；停 3 秒，再放松，让下背回到一点自然的弧度。",
+          "en": "Curl your pubic bone up a little while your buttocks stay on the mat; pause for 3 seconds, then relax and let your lower back return to its small natural curve."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "把臀部抬离垫子，做成了臀桥",
+        "en": "Lifting your buttocks off the mat and turning it into a bridge."
+      },
+      {
+        "zh": "用脚使劲蹬地，或者憋着气",
+        "en": "Pushing hard through your feet, or holding your breath."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "找不到下背贴地的感觉，就把一只手垫在腰下，用下背压住这只手",
+        "en": "If you can't tell whether your lower back is down, slide a hand under it and press your lower back onto that hand."
+      },
+      {
+        "zh": "腰部不舒服就把动作做小一点，或者先停下",
+        "en": "If your lower back feels uncomfortable, make the move smaller or stop for now."
+      }
+    ],
+    "tags": {
+      "category": "stability",
+      "activeMuscles": [
+        "abs"
+      ],
+      "synergistMuscles": [
+        "glutes",
+        "obliques"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "supine",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "startingSide": null,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 12,
+      "restSeconds": 20
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 3.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "仰卧下背贴垫",
+      "en": "Supine Pelvic Tilt"
+    },
+    "primaryCue": {
+      "zh": "收紧肚子，下背压向垫子",
+      "en": "Tighten your belly, lower back presses into the mat"
+    },
+    "phase.start": {
+      "zh": "仰卧屈膝",
+      "en": "Knees bent"
+    },
+    "phase.peak": {
+      "zh": "下背贴垫",
+      "en": "Lower back down"
+    },
+    "phase.end": {
+      "zh": "放松回原位",
+      "en": "Relax"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.833,
+      "peak": 1.5,
+      "end": 5.033,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

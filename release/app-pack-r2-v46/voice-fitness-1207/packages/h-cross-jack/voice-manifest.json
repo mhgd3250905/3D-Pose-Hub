@@ -1,0 +1,321 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-cross-jack",
+  "definitionSha256": "4c12ac228c412f44afea33820860add52ad9fa4a0ef55b4613f234bb248d7352",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.333,
+    "peak": 0.5,
+    "end": 1.133,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "交叉开合跳",
+        "ref": {
+          "path": "packages/h-cross-jack/voice/zh/name.m4a",
+          "sha256": "d8131ed337671d28257b25cb1418e436754a45d344c38e217bcfed3def738756",
+          "bytes": 10879,
+          "durationSeconds": 1.184218
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "e7777ec054f0c7fb4767716829c92c39f78f5dd48de2e3016a34d0e41e9bb817",
+          "ttsFingerprint": "4c00f9050e52c3933e95747734bf52028683fbeef214a4339ffb6db140bec71f"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 74
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "跳开手脚同时打开，跳回手臂胸前交叉、双脚交叉落地",
+        "ref": {
+          "path": "packages/h-cross-jack/voice/zh/primaryCue.m4a",
+          "sha256": "31a9657778bcfec724b22e775c59120428169dba2decdcff4a82671087fed55e",
+          "bytes": 42933,
+          "durationSeconds": 5.06195
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "4e12f4c2be8344ae84e48d7ac45582e037869f0de0078d2ede1c2635299dc8ba",
+          "ttsFingerprint": "7891d4f81da0cfc9b2ba4819ba5d4bb898186d00b6da52cad6dff755bee54e58"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 102
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "跳开",
+        "ref": {
+          "path": "packages/h-cross-jack/voice/zh/phase.start.m4a",
+          "sha256": "187df7a900eae5cbd86a11d9808b7600d30d43da2553fc55fe8c5c1155296c3b",
+          "bytes": 6275,
+          "durationSeconds": 0.650159
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "34044912c892b6c25a6d0006b6a18bca5a254bb688ba4fa3ec294fd6ac81b88a",
+          "ttsFingerprint": "4cb793f598e639abf7e2374e5f9f882d8fdad2717b3d90430d2285af433f353e"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 90
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.333,
+          "gapSeconds": 0.167,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "手脚交叉",
+        "ref": {
+          "path": "packages/h-cross-jack/voice/zh/phase.peak.m4a",
+          "sha256": "ffa06b27563a50664350a69d4ae277807a45196e1ccb9d1e2e657ca3c4291470",
+          "bytes": 9764,
+          "durationSeconds": 1.068118
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "4608b277b6788cdcdfd18389af70d1f0e3b16e7e4711adb37e136b829d7357e7",
+          "ttsFingerprint": "ad08b1e8e39ec2f7540915272617926eb6e46b74eb2ca4635167a28251176098"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.1,
+          "leadMs": 40,
+          "tailMs": 98
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.5,
+          "gapSeconds": 0.633,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "换脚在前",
+        "ref": {
+          "path": "packages/h-cross-jack/voice/zh/phase.end.m4a",
+          "sha256": "299c46c424e25984db57273e28a0cc1823cea45fc5b96ab1746b323bf4632d3e",
+          "bytes": 9554,
+          "durationSeconds": 1.021678
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "d2d6fffdb3cf9742aba37a852e3573ceff3717ad650f09b2b17f5a38c5730f2f",
+          "ttsFingerprint": "8765f4a275895c6706d704d73a631807737e7ec4fb07935b496f66cde3cb80f1"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 20,
+          "tailMs": 82
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.133,
+          "gapSeconds": 4.867,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Cross Jack",
+        "ref": {
+          "path": "packages/h-cross-jack/voice/en/name.m4a",
+          "sha256": "8c8bb89b80ccbcd6a514cca0cd0f060075bd9fe849e42815435a8c3236c888ed",
+          "bytes": 7898,
+          "durationSeconds": 0.812698
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "da0db785915962a55f7f0ce3e812b8e80890f36c68114ed8f68947ee657070cc",
+          "ttsFingerprint": "3bc5adfc8eed7e287a956e505c15037822fa9f8404468bf60818ea6a33410992"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.3,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 73
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Jump out wide, jump in crossing your arms at your chest and your feet",
+        "ref": {
+          "path": "packages/h-cross-jack/voice/en/primaryCue.m4a",
+          "sha256": "c6ff8ab50dfdca1454ae724a71335552f25d1579c6f986aafe3eaea518d99819",
+          "bytes": 30946,
+          "durationSeconds": 3.645533
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "96d87e04e0075babe7cb9c5dc48738fca4b2d98485fc64854176ab0ef5b4faa6",
+          "ttsFingerprint": "9afbdeb108bbe83dc62ea48c55ab4e7562c90fc7041493fe7000a49a428050cb"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 76
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Jump out",
+        "ref": {
+          "path": "packages/h-cross-jack/voice/en/phase.start.m4a",
+          "sha256": "a153158f726290282549e2b745cfee80e55004d8ba527b35aab6bda3bfde42db",
+          "bytes": 6874,
+          "durationSeconds": 0.696599
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "f3c8fa65cd741f35ef39384f8d2fc95ef859ed30f1129a76d90322912fa1d872",
+          "ttsFingerprint": "b30caa24999f0de6b6e7716b0144f764b737b4065e9753f9a499af1675da902c"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 67
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.333,
+          "gapSeconds": 0.167,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Cross",
+        "ref": {
+          "path": "packages/h-cross-jack/voice/en/phase.peak.m4a",
+          "sha256": "fa42ac14b5c4b01f15dd354b4bb715f7171ac9c1c72ca3b024b684e4a754a18b",
+          "bytes": 6067,
+          "durationSeconds": 0.603719
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "638ff5bef9bd0ef5492b0665fe706fe3a8f4dcb8e8e6ae7fa8c2714d9f517207",
+          "ttsFingerprint": "2119bad59ea8151897bb59308dcf7d0f1d6421c6009423b23a3875fc99ac98aa"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 64
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.5,
+          "gapSeconds": 0.633,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Switch front foot",
+        "ref": {
+          "path": "packages/h-cross-jack/voice/en/phase.end.m4a",
+          "sha256": "c30bb07728e94475fe7ad5cf993289593e408a480235c12ad03e58791ad2264d",
+          "bytes": 9718,
+          "durationSeconds": 1.044898
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "8f4a154404c7e842482c11ca2ff3014b7699b1684448a0e00a22f57629791b88",
+          "ttsFingerprint": "8a6d00d29c14b23e6c1bc04addc3f8988f122c043907093b3723afc43c57d033"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 85
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.133,
+          "gapSeconds": 4.867,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-cross-jack/voice/zh/phase.start.m4a",
+      "packages/h-cross-jack/voice/zh/phase.peak.m4a",
+      "packages/h-cross-jack/voice/en/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

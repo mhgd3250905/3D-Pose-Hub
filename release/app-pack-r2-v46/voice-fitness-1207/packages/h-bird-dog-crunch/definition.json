@@ -1,0 +1,158 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-bird-dog-crunch",
+  "text": {
+    "path": "catalog/production/v3-text/h-bird-dog-crunch.json",
+    "sha256": "9dd119ec529fa3a5aabdccb1eb6eb3436e6f90c1fbc8ce5ca47cb8ca0faacf45",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b8/recipes/h-bird-dog-crunch.json",
+    "sha256": "ddeab7c511174c4895f6e4cb10f29562a64684d065e786d8b5674e61cce196bb",
+    "spec": "drill-anim/specs/h-bird-dog-crunch.js",
+    "specSha256Lf": "21d478a1f272e1dfb6211266bf738ab31001cb324d6fce850f2c9a7a0158021b"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "鸟狗收膝碰肘",
+      "en": "Bird Dog Crunch"
+    },
+    "purpose": {
+      "zh": "鸟狗式伸平后把肘和膝收到肚子下相碰，练肚子和屁股",
+      "en": "A bird dog that pulls elbow and knee together under your belly to work your abs and butt."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "伸平手和腿，再收到肚子下面肘碰膝",
+          "en": "Reach arm and leg long, then bring elbow and knee together under you"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "伸出去时手、背、腿一条线，跟地面平。",
+          "en": "Reaching out, hand, back and leg form one line, level with the floor."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "肘膝相碰时背可以拱一点，撑地的手和膝盖不动。",
+          "en": "As they meet, let your back round a little; the support hand and knee stay put."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "腿抬太高，腰往下塌",
+        "en": "Lifting the leg too high so your lower back sags."
+      },
+      {
+        "zh": "身子往撑地那边歪",
+        "en": "Leaning toward the support side."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "撑地的手腕不舒服就握拳撑",
+        "en": "If your support wrist is uncomfortable, press through a fist."
+      },
+      {
+        "zh": "膝盖底下垫软点；站不稳就先只动腿",
+        "en": "Pad under your knees. If you're wobbly, move only the leg at first."
+      }
+    ],
+    "tags": {
+      "category": "stability",
+      "activeMuscles": [
+        "abs",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "lower-back",
+        "deltoids",
+        "obliques"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "quadruped",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.8
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "鸟狗收膝碰肘",
+      "en": "Bird Dog Crunch"
+    },
+    "primaryCue": {
+      "zh": "伸平手和腿，再收到肚子下面肘碰膝",
+      "en": "Reach arm and leg long, then bring elbow and knee together under you"
+    },
+    "phase.start": {
+      "zh": "伸平手腿",
+      "en": "Reach long"
+    },
+    "phase.peak": {
+      "zh": "肘碰膝",
+      "en": "Elbow to knee"
+    },
+    "phase.end": {
+      "zh": "再伸平",
+      "en": "Reach out"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 11.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 2.5,
+      "peak": 3.1,
+      "end": 3.867,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

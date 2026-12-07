@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "t-supported-db-wrist-lever-low",
+  "text": {
+    "path": "catalog/production/v3-text/t-supported-db-wrist-lever-low.json",
+    "sha256": "23013868e1561f01814b0ee709f82a7106b52e22d6310315d1e4555ef10c5be1",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/wrist-db-r1/recipes/t-supported-db-wrist-lever-low.json",
+    "sha256": "23b8122c129c8bc45afd515f6d424789c6075a5d966247a029db764e3b5936e2",
+    "spec": "drill-anim/specs/t-supported-db-wrist-lever-low.js",
+    "specSha256Lf": "7943acbb74b7ac13c1f467cb89ee02c32b04879aef1c9971414aee1561caf036"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "单头哑铃前压下半段",
+      "en": "Single-Head Dumbbell Low-Range Wrist Lever"
+    },
+    "purpose": {
+      "zh": "专练手腕往前压的最后一段，铃头压到比水平还低时手腕也有劲",
+      "en": "Trains the last part of the forward tip, so your wrist stays strong as the head goes below level."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "小臂顺着斜凳放稳，铃头从水平往下压",
+          "en": "Rest your forearm on the sloped stool and press the head below level"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "矮凳前低后高，斜度大约 35 度；坐在长凳上，练的那只小臂平放在身旁的矮凳上，手腕伸出凳沿；握住单头哑铃没有铃片的那一端（可拆卸哑铃只装一头铃片），小臂顺着斜面放好，拇指朝上，哑铃朝前放平。",
+          "en": "Set the low stool so it slopes down toward the front, about 35 degrees. Sit on a bench with your working forearm flat on a low stool beside you, wrist just past the edge. Hold the bare end of a single-head dumbbell (an adjustable dumbbell with plates on one end only), forearm along the slope, thumb up, dumbbell pointing straight ahead and level."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "手腕往小指那边弯，铃头从水平往前下方压到比水平略低，再抬到水平，一压一抬算一次；只走下面这一段，小臂别转。",
+          "en": "Bend your wrist toward the little finger to press the head from level to just below it, then lift it back to level. Down and up is one rep. Work only this lower part and keep the forearm from turning."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "抬过水平，变成整段前压抬起。",
+        "en": "Lifting past level, which turns it into the full wrist lever."
+      },
+      {
+        "zh": "小臂从斜面上往下滑，或手肘抬起来。",
+        "en": "Letting the forearm slide down the slope or the elbow lift."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "压到比水平略低就够，手腕发紧时少压一点。",
+        "en": "Go just below level; if your wrist feels tight, press a little less."
+      },
+      {
+        "zh": "斜凳要放稳，晃的话先垫好再练。",
+        "en": "Make sure the sloped stool is steady; wedge it before you start if it wobbles."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "forearms"
+      ],
+      "synergistMuscles": [],
+      "equipment": [
+        "bench",
+        "dumbbell"
+      ],
+      "position": "seated",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 2.0
+        }
+      ],
+      "perSide": "each-side-separately",
+      "sideSwitchSeconds": 10,
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "单头哑铃前压下半段",
+      "en": "Single-Head Dumbbell Low-Range Wrist Lever"
+    },
+    "primaryCue": {
+      "zh": "小臂顺着斜凳放稳，铃头从水平往下压",
+      "en": "Rest your forearm on the sloped stool and press the head below level"
+    },
+    "phase.start": {
+      "zh": "往下压",
+      "en": "Press down"
+    },
+    "phase.peak": {
+      "zh": "停在低处",
+      "en": "Pause below level"
+    },
+    "phase.end": {
+      "zh": "抬到水平",
+      "en": "Lift to level"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 4.5,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.7,
+      "peak": 2.0,
+      "end": 3.533,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

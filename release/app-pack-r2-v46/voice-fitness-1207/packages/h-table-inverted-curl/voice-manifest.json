@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-table-inverted-curl",
+  "definitionSha256": "6a6e8f8dc14848280f95e6d146998fe68260ca404f9d5517003dbbfeb219b063",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.667,
+    "peak": 1.367,
+    "end": 3.033,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "桌沿反握徒手弯举",
+        "ref": {
+          "path": "packages/h-table-inverted-curl/voice/zh/name.m4a",
+          "sha256": "8311eb7f2bb035671149cb368f782556981d383687853835d9172e9a39f0ef44",
+          "bytes": 16410,
+          "durationSeconds": 1.857596
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "86ed7550ae8e0d2ee886a63817ef79d3b4b9766223b6a621ce9186f5b96dfaae",
+          "ttsFingerprint": "c843f4d063ad8604a9c2132ed20e063c3f614d7563426ad2e06fc585a87bb18d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 88
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "反握桌沿上臂不动，只屈肘把额头拉向双手",
+        "ref": {
+          "path": "packages/h-table-inverted-curl/voice/zh/primaryCue.m4a",
+          "sha256": "de0b579e1223dec507fdd9054b1ede417d234265e69d328174e03ca119f0f6a3",
+          "bytes": 33698,
+          "durationSeconds": 3.970612
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "e4461bdbdc72d214b4cc11579aafe9da01f0cf1c701f6058a6157c90e4cf835a",
+          "ttsFingerprint": "fed5a7954ce6680388ace303841e18c615fa937f5ac51db892b0930a0a0aa16c"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 91
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "直臂反握",
+        "ref": {
+          "path": "packages/h-table-inverted-curl/voice/zh/phase.start.m4a",
+          "sha256": "f008926dd045311677b71c76b42c8a4980dc62fcb61017a93fab01010965d990",
+          "bytes": 8771,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "5bbda2b01629be108ca390c16f35e70c0afee91ee4ea2cd1d3871b92dd0ad492",
+          "ttsFingerprint": "7d88a89f55116a2add9da5e8db4509420cc149cfc59a6fc1dbd3a0bbaa91ed46"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.7,
+          "leadMs": 40,
+          "tailMs": 102
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.667,
+          "gapSeconds": 0.7,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "屈肘拉近",
+        "ref": {
+          "path": "packages/h-table-inverted-curl/voice/zh/phase.peak.m4a",
+          "sha256": "60a957fb1372f7ac871c6ffc1c474b491c4a0bf0d5be99d435daac8052f89c52",
+          "bytes": 9094,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "e6ebd1cad404443761a8643bb1b91464f50f2d915c514fb1cc574e3dd5ef2565",
+          "ttsFingerprint": "11c7c7d1adcd58790fca18c97de28d68238c19be8cf2c9405cedaacbf9d082ec"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 75
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.367,
+          "gapSeconds": 1.666,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "伸直放回",
+        "ref": {
+          "path": "packages/h-table-inverted-curl/voice/zh/phase.end.m4a",
+          "sha256": "1e191d2774e9e30568dd09c26aeb1ecd22b43374db78c5a741f4784c08a71b8f",
+          "bytes": 9548,
+          "durationSeconds": 1.021678
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "e117ba99f4fdb9ce656b47517148037a4fb9019c0f2e6d7a1bd392e54e84c038",
+          "ttsFingerprint": "f9f111cfadd5350ed6305dda4bc16e1781721367f41563c0cf30d0919be06f4a"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.5,
+          "leadMs": 30,
+          "tailMs": 72
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.033,
+          "gapSeconds": 4.967,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Table Inverted Bodyweight Curl",
+        "ref": {
+          "path": "packages/h-table-inverted-curl/voice/en/name.m4a",
+          "sha256": "a38f4d33ac1eb9cfee580d818005b15a8412e0bc030d7643ffa10241f6b3858d",
+          "bytes": 14700,
+          "durationSeconds": 1.671837
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "97089f28d8716f448d21e0a82359ecfcdfbb3ee98e95b1ba3b7c78d541a2b5a6",
+          "ttsFingerprint": "bf400a6b7a40a8f872aeccc748a6240b76f5525c0052e723cea4b14dce2bcfdc"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -1.8,
+          "leadMs": 30,
+          "tailMs": 102
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Underhand grip on the table edge, keep upper arms still and curl your forehead toward your hands",
+        "ref": {
+          "path": "packages/h-table-inverted-curl/voice/en/primaryCue.m4a",
+          "sha256": "843e38f0bc673a9549224f13fd5eab13ff7312e0463ee0522f1afb3d4af81a0d",
+          "bytes": 40518,
+          "durationSeconds": 4.760091
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "44edf8b5cf0e7a57b3358bc7b80a053e7f4924d718e8a735192a167d6726f14a",
+          "ttsFingerprint": "20da4d51f0c942c8db977571f1e77432ab98ea48450875c34be39e617734fcc7"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.3,
+          "truePeak": -4.8,
+          "leadMs": 40,
+          "tailMs": 80
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Straight hang",
+        "ref": {
+          "path": "packages/h-table-inverted-curl/voice/en/phase.start.m4a",
+          "sha256": "21d9f78dee8ae47642085da932947a4c8187726939ae93cef6bf0bbbe0ecd6a9",
+          "bytes": 7933,
+          "durationSeconds": 0.835918
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "9ff14d4fb029d04803d5a6e488ed24de3ae91fedfa8cf69ae9273b0a6bb3e6c6",
+          "ttsFingerprint": "999a0a97a626a1425b2835a742b60985b40374668658da8aa2b53e9e862f890d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 86
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.667,
+          "gapSeconds": 0.7,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Curl to hands",
+        "ref": {
+          "path": "packages/h-table-inverted-curl/voice/en/phase.peak.m4a",
+          "sha256": "ec0fe028ecceffba75804af3b33ba17dc66b14b62f1e78802905aab1abd03f8e",
+          "bytes": 8660,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "9d2ba01b781e5d257216b467c57842a7c660585c028fc712576dba345e7b683b",
+          "ttsFingerprint": "d5d862b096ff107e351ff78836f3605a564a439cf07ee983a9dd8c3628e9d0e8"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 79
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.367,
+          "gapSeconds": 1.666,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Lower straight",
+        "ref": {
+          "path": "packages/h-table-inverted-curl/voice/en/phase.end.m4a",
+          "sha256": "03d858e6458a5186aadbda103316f2eeca8ac45af0698589ca66521937bb9b95",
+          "bytes": 8547,
+          "durationSeconds": 0.905578
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "fd76a4b07b77b442ab98f00d41a444dac5ef653e3b2048fc8bea8e850fb22156",
+          "ttsFingerprint": "9ccb51d26c35646f447243f24b4162a19e5c2b05e746cb343fc9b9646a6906aa"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 66
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.033,
+          "gapSeconds": 4.967,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-table-inverted-curl/voice/zh/phase.start.m4a",
+      "packages/h-table-inverted-curl/voice/en/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

@@ -1,0 +1,317 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-db-waiter-march",
+  "definitionSha256": "e43cde11c119f206e7a2bd4ed64a1a7029466cca39cfdf39440193e940256dad",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.7,
+    "peak": 2.0,
+    "end": 3.033,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "单手过头托哑铃原地踏步",
+        "ref": {
+          "path": "packages/h-db-waiter-march/voice/zh/name.m4a",
+          "sha256": "c9871a4d21d264de2812538318e01db08b712b89b76f814b1fb35f846d93b55b",
+          "bytes": 20379,
+          "durationSeconds": 2.368435
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "452117a14766a2f7d688c2bac6933438976981c65532d4f54e6146e19a4f8ae0",
+          "ttsFingerprint": "08ce3494036305c45e857cbcad062e1aed63952d549b762dd82dd8a0a54c6a9b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 98
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "哑铃举在肩膀正上方，胳膊伸直，原地慢慢提膝",
+        "ref": {
+          "path": "packages/h-db-waiter-march/voice/zh/primaryCue.m4a",
+          "sha256": "9a3d561f23b9293fd7ab3d52bf995dc241c735ed64777964ecf7fa5f2dca0909",
+          "bytes": 36761,
+          "durationSeconds": 4.342132
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "9f2c2a165e7a6e6d0ff8e6b29020a89f295d9e593c5f572204431c53307d8950",
+          "ttsFingerprint": "08f3b71f05c2c3204068bf3768dc6f1dfe0ec36c521913315a7a775cd88602e2"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 72
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "举铃提膝",
+        "ref": {
+          "path": "packages/h-db-waiter-march/voice/zh/phase.start.m4a",
+          "sha256": "3333165de69d98f86021f8720c3532b82bd970492ec028801617d0f284d6e1e8",
+          "bytes": 8788,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "b356d3285b20f86e43e08c9d0558d18341e9ae4188f58aeaeffd555202d23135",
+          "ttsFingerprint": "f5d9ac74669a382c7ab0018e5780b09683c8c756d3cdd05e45f94ab31eaea015"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -3.1,
+          "leadMs": 40,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.7,
+          "gapSeconds": 1.3,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "膝到胯高",
+        "ref": {
+          "path": "packages/h-db-waiter-march/voice/zh/phase.peak.m4a",
+          "sha256": "e0d34104469835d4205f1df6d8ee8de4fb6a396ea517e352c6f5f59a76bd6ca9",
+          "bytes": 9072,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "24f52c7d7d2ad0d7ddec81ccd88da61437df578a606b079fdfa00f8ea02ace9c",
+          "ttsFingerprint": "f1071bacd3f789d7d5b8883387de4eb96a964d8277020585f4a6b4ae09175a5a"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.6,
+          "leadMs": 40,
+          "tailMs": 95
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.0,
+          "gapSeconds": 1.033,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "脚轻落地",
+        "ref": {
+          "path": "packages/h-db-waiter-march/voice/zh/phase.end.m4a",
+          "sha256": "cb3b0eaf588ec88a2ac6089f01cbb2122cca31c23dc5db4b0a5c8ebda3db9239",
+          "bytes": 8963,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "d1f5210aa8cacb10b1d03dc70b42fd580f1be254f04a84d8c43922efb985b70b",
+          "ttsFingerprint": "45f88cd83d100deca72bc1a19da593637c89f84132ff44dab0cd82b18e1f1bc2"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.0,
+          "leadMs": 30,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.033,
+          "gapSeconds": 4.967,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Single-Arm Overhead Dumbbell March",
+        "ref": {
+          "path": "packages/h-db-waiter-march/voice/en/name.m4a",
+          "sha256": "d4783abd99233018c2d1c9f03f0bea70536f990a23ee441def3169a3abe53f1c",
+          "bytes": 16271,
+          "durationSeconds": 1.857596
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "fc8f7d657ca605efa0c12e42964697940bf27fb3ee5743776677770ce7b5c29d",
+          "ttsFingerprint": "013a8b8ccc611448d184b5d6278e71d122f06d08b189fedca9d522bcffc14890"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 98
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Dumbbell straight over your shoulder, arm locked, march in place",
+        "ref": {
+          "path": "packages/h-db-waiter-march/voice/en/primaryCue.m4a",
+          "sha256": "049b46eedfa8c68c34dfce1eb9bd9b2fd874a18a78367c189e40a11cde8fbbe0",
+          "bytes": 29316,
+          "durationSeconds": 3.413333
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "75e5d1921f809f7daf219745c22dc23aeac6c86e508b7852cda732cc8ddc8aa6",
+          "ttsFingerprint": "2456253b6e27a1dbfd4a88aba4a1dcbdb63ee3046d4383a8e77fbaf9b3e7326f"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 73
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Lift the knee",
+        "ref": {
+          "path": "packages/h-db-waiter-march/voice/en/phase.start.m4a",
+          "sha256": "c1b4b4b60204a4007d9c59d926bb06a68a1adfa1ed77fcd7992d96b02b802cd0",
+          "bytes": 7393,
+          "durationSeconds": 0.766259
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "706a81353a3400ae595dff8f4fa886e0a979fc3f6abddbde229cba2eb3b8e500",
+          "ttsFingerprint": "c9bad48a16d78fb34bc0fa1e3585db20e5f604f53e195bee00b1adbbc9a704ce"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.1,
+          "leadMs": 40,
+          "tailMs": 76
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.7,
+          "gapSeconds": 1.3,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "Knee to hip",
+        "ref": {
+          "path": "packages/h-db-waiter-march/voice/en/phase.peak.m4a",
+          "sha256": "1a2033cb3db1da50445b36e794fe5a29f80011ed6a2cb5e5312af0236165aa28",
+          "bytes": 6915,
+          "durationSeconds": 0.719819
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "ac000b692cfa39da6a34ecc1593008fa50cf4339f778a2efdeb3900ab8c6c5a3",
+          "ttsFingerprint": "aaa85504f7a4a8cd5df8a2b203e6e12a5b40eb1202f578a6eb6f15ea7b171bcb"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 90
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.0,
+          "gapSeconds": 1.033,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Step down",
+        "ref": {
+          "path": "packages/h-db-waiter-march/voice/en/phase.end.m4a",
+          "sha256": "d83e8fa4c1fb4884adad2a89164cb47d29e70a21a0bce03cc4e3d0a9e756720f",
+          "bytes": 8218,
+          "durationSeconds": 0.882358
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "08672054ebf4fe031c839b68ebb136cc786cf36c15ef19318d4467ef4208e0ed",
+          "ttsFingerprint": "2187221d3b29397c27f1d3436332f3f57f3643de6a0dbe7e0f985916c2fe0c79"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.033,
+          "gapSeconds": 4.967,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": []
+  },
+  "status": "technical-passed"
+}

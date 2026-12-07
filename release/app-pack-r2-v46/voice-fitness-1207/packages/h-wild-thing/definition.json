@@ -1,0 +1,162 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-wild-thing",
+  "text": {
+    "path": "catalog/production/v3-text/h-wild-thing.json",
+    "sha256": "4af967a5094e1b1c5822f38a66eb31295dcc5d93fe645ed6b75553e5c74c14f5",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-wild-thing.json",
+    "sha256": "1f27f81f0719590107c455582a80ee7c83fd30f5001467c9d70ca4e1d87d1438",
+    "spec": "drill-anim/specs/h-wild-thing.js",
+    "specSha256Lf": "107767b5f9c670ec6782d71341c842285f2108af7af970c7fd405f70b21af9b5"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "翻转犬式",
+      "en": "Wild Thing (Flip Dog)"
+    },
+    "purpose": {
+      "zh": "从三腿下犬翻过身来，一只手撑地、胸口朝上、髋往上推成弓形，练肩膀和臀部的力量，同时打开胸口和髋前侧",
+      "en": "Flip over from three-legged dog into a one-arm arch with your chest up and hips pressed high. It strengthens your shoulders and glutes and opens your chest and the front of your hip."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "翻过来脚踩稳，胸口朝上、髋往上推",
+          "en": "Flip over, plant the foot, chest up and hips high"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "从三腿下犬开始：双手撑垫，一条腿往后上方抬起；抬起的腿屈膝，髋往外翻开。",
+          "en": "Start in three-legged dog: hands on the mat, one leg lifted up and back. Bend the lifted knee and let that hip open."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "撑地的手和手臂伸直不动，身体以它为轴翻过来，抬起的脚落到撑地脚的后外侧踩稳；同一侧的手离地经头顶往前伸，停 3 秒，再原路翻回三腿下犬。同一侧做完再换另一侧。",
+          "en": "Keep your supporting arm straight and still and pivot over it. Land the lifted foot behind and outside your standing foot. Lift the same-side hand and reach it over your head, hold 3 seconds, then flip back the same way to three-legged dog. Finish one side before switching to the other."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "翻过来后髋往下塌，身体没成弓形",
+        "en": "Letting your hips sag after the flip instead of pressing them up into an arch."
+      },
+      {
+        "zh": "撑地的手臂弯下去，肩膀往下沉",
+        "en": "Bending your supporting arm and sinking into the shoulder."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "翻不过来就先在三腿下犬里屈膝、让髋往外翻开，脚不落地",
+        "en": "If you can't flip over yet, practise three-legged dog with the knee bent and hip open, without landing the foot."
+      },
+      {
+        "zh": "手腕或肩膀不舒服就翻回下犬式休息",
+        "en": "If your wrist or shoulder feels uncomfortable, flip back to downward dog and rest."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "deltoids",
+        "glute-max"
+      ],
+      "synergistMuscles": [
+        "triceps",
+        "obliques",
+        "hamstrings"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "other",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 3,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 3.0
+        },
+        {
+          "id": "back",
+          "seconds": 2.0
+        },
+        {
+          "id": "rest",
+          "seconds": 1.0
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "翻转犬式",
+      "en": "Wild Thing (Flip Dog)"
+    },
+    "primaryCue": {
+      "zh": "翻过来脚踩稳，胸口朝上、髋往上推",
+      "en": "Flip over, plant the foot, chest up and hips high"
+    },
+    "phase.start": {
+      "zh": "三腿下犬",
+      "en": "Three-legged dog"
+    },
+    "phase.peak": {
+      "zh": "翻成单手撑弓形",
+      "en": "Flip into the one-arm arch"
+    },
+    "phase.end": {
+      "zh": "原路翻回",
+      "en": "Flip back"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 9.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 2.0,
+      "peak": 3.0,
+      "end": 6.767,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

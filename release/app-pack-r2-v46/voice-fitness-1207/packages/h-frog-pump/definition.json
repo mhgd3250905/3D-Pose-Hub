@@ -1,0 +1,154 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-frog-pump",
+  "text": {
+    "path": "catalog/production/v3-text/h-frog-pump.json",
+    "sha256": "02504f5182ff1e32c50b29ca090b7da23bee204c023cb9449da62e3e268ef8cc",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b1/recipes/h-frog-pump.json",
+    "sha256": "8ba8c3273b27aa8ad1468520a0cde85914266ab914e87a999a9dda0f3e1ed689",
+    "spec": "drill-anim/specs/h-frog-pump.js",
+    "specSha256Lf": "d60afc3b6a89e5f044cfd5fd9fb436194694b2bb87d3deb4aa7c7b20488dd3af"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "青蛙泵臀桥",
+      "en": "Frog Pump"
+    },
+    "purpose": {
+      "zh": "脚掌对脚掌把胯往上顶，专门把屁股练得更有劲",
+      "en": "Soles together, you drive your hips up to build a stronger butt."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "脚掌对脚掌，用脚外侧推地把胯顶起",
+          "en": "Soles together, press through the outer edges of your feet and lift your hips"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "两个膝盖往两边倒，脚跟离屁股大约一脚掌远。",
+          "en": "Let your knees fall out to the sides, heels about a foot from your butt."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "顶到肩膀和胯一条线就够，肋骨往下收，别挺肚子。",
+          "en": "Lift until shoulders and hips line up; keep your ribs down and don't push your belly up."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "顶太高，靠拱腰往上顶",
+        "en": "Lifting too high by arching your lower back."
+      },
+      {
+        "zh": "两只脚掌分开，膝盖跟着往里并",
+        "en": "Feet coming apart so your knees close in."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "大腿内侧扯得发紧就把脚跟挪远一点",
+        "en": "If your inner thighs feel too tight, move your heels farther away."
+      },
+      {
+        "zh": "做完腰发酸就顶低一点，到肩胯一条线为止",
+        "en": "If your lower back aches afterward, lift less and stop at a shoulder-hip line."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "hip-abductors",
+        "abs"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "supine",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 15,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "青蛙泵臀桥",
+      "en": "Frog Pump"
+    },
+    "primaryCue": {
+      "zh": "脚掌对脚掌，用脚外侧推地把胯顶起",
+      "en": "Soles together, press through the outer edges of your feet and lift your hips"
+    },
+    "phase.start": {
+      "zh": "胯往上顶",
+      "en": "Hips up"
+    },
+    "phase.peak": {
+      "zh": "夹紧屁股",
+      "en": "Squeeze"
+    },
+    "phase.end": {
+      "zh": "屁股落地",
+      "en": "Hips down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.533,
+      "peak": 1.2,
+      "end": 3.067,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

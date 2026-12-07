@@ -1,0 +1,145 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-revolved-half-moon",
+  "text": {
+    "path": "catalog/production/v3-text/h-revolved-half-moon.json",
+    "sha256": "47747328da4708449c1a48d2b2124178bf1dc7033c9559a75819881347b3bfd8",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-revolved-half-moon.json",
+    "sha256": "a4da26a6346471f43fa54a1ca23b60a0e82e44b4a684ea0689c0b73c9b1ab6f7",
+    "spec": "drill-anim/specs/h-revolved-half-moon.js",
+    "specSha256Lf": "07227903758b2c2019b38173c503a7c79a02b447e0d939791d6e1e7506129e80"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "扭转半月式（扶砖）",
+      "en": "Revolved Half Moon (Block)"
+    },
+    "purpose": {
+      "zh": "单腿站稳，上身前折、后腿抬到胯高，另一侧手扶砖，胸口转向支撑腿，练单腿站的平衡和臀腿力量，同时活动上背的转动",
+      "en": "Balance on one leg with your chest folded forward and the back leg at hip height, the other hand on a block, and turn your chest toward the standing leg. It trains one-leg balance, glute and leg strength, and upper-back rotation."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "单腿站稳，另一侧手扶砖，胸口转向支撑腿",
+          "en": "Balance on one leg, other hand on the block, chest turns to the standing leg"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "砖竖放在支撑脚前方稍外侧。支撑腿伸直站稳，上身往前折，后腿向后抬起，伸直抬到和胯一样高，脚尖朝下。",
+          "en": "Stand a block on its tall side just in front of and outside the standing foot. Keep the standing leg straight, fold your chest forward, and lift the back leg straight behind you to hip height, toes pointing down."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "另一侧手伸直扶在砖上，胸口慢慢转向支撑腿一侧，上方手臂伸直指向天花板，胯保持朝下。同一侧做完再换另一侧。",
+          "en": "Rest the other hand on the block with a straight arm, slowly turn your chest toward the standing leg, and reach the top arm to the ceiling while your hips keep facing the floor. Finish one side before switching to the other."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "后腿那一侧的胯往上翻，整个身体跟着打开",
+        "en": "Letting the lifted-leg hip roll up so your whole body opens to the side."
+      },
+      {
+        "zh": "支撑腿弯下去，或者后腿垂到胯以下",
+        "en": "Bending the standing leg, or letting the back leg drop below hip height."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "站不稳就先让后脚尖点地，或者在墙边练",
+        "en": "If you wobble, tap the back toes down first or practise next to a wall."
+      },
+      {
+        "zh": "转不过去就少转一点，下方手轻扶砖，不用力压",
+        "en": "If the turn feels tight, turn less and keep the lower hand light on the block instead of pushing into it."
+      }
+    ],
+    "tags": {
+      "category": "balance",
+      "activeMuscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "synergistMuscles": [
+        "obliques",
+        "quadriceps",
+        "upper-back"
+      ],
+      "equipment": [
+        "block",
+        "mat"
+      ],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 20,
+      "restSeconds": 20
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "timer"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "扭转半月式（扶砖）",
+      "en": "Revolved Half Moon (Block)"
+    },
+    "primaryCue": {
+      "zh": "单腿站稳，另一侧手扶砖，胸口转向支撑腿",
+      "en": "Balance on one leg, other hand on the block, chest turns to the standing leg"
+    },
+    "phase.start": {
+      "zh": "单腿站，上身前折",
+      "en": "One-leg fold"
+    },
+    "phase.peak": {
+      "zh": "转身扶砖",
+      "en": "Turn, hand on the block"
+    },
+    "phase.end": {
+      "zh": "稳住保持",
+      "en": "Hold steady"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 4.0,
+      "end": 8,
+      "method": "flat pulse (hold): 0 / mid / end (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

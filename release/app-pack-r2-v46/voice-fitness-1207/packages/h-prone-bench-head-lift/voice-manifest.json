@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-prone-bench-head-lift",
+  "definitionSha256": "b44875527186fda4420b220002e27da479c2850bd7af12c55cb35e290f76eecf",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 1.1,
+    "peak": 2.4,
+    "end": 3.333,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "俯卧凳沿悬头抬头",
+        "ref": {
+          "path": "packages/h-prone-bench-head-lift/voice/zh/name.m4a",
+          "sha256": "ac43ff7263b5be243dfe52018d222648081c33dc056de046402bfaddc9697e01",
+          "bytes": 15266,
+          "durationSeconds": 1.718277
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "7412b0139144f9c203c9dd92239837fd6a98a2fbb632833717ad5eb48b6b8e08",
+          "ttsFingerprint": "37dbd4cabfffd8747a8e42c4eef10318842fc0ef6f2912db841a97e22c25d20d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 88
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "低头时下巴找胸口，抬头抬到和背一条线",
+        "ref": {
+          "path": "packages/h-prone-bench-head-lift/voice/zh/primaryCue.m4a",
+          "sha256": "30be0274d683f34ee24e27badfa31e3844fe2c8af37d3da484846c8f3203a2a1",
+          "bytes": 31223,
+          "durationSeconds": 3.622313
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "da46485dcfd7477dfa7a9b22d4f22e54b8cc59fa5135a52e42c48759133b128c",
+          "ttsFingerprint": "79f38c62bafa204143c0a2ffefb1eef78a2a6f7854bd273744d3b2fafe680040"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 92
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "让头往下沉",
+        "ref": {
+          "path": "packages/h-prone-bench-head-lift/voice/zh/phase.start.m4a",
+          "sha256": "fb6fa92c109efd048d42bedf208950ccf5b091ea38bf499d13e28c4179b921f6",
+          "bytes": 11243,
+          "durationSeconds": 1.253878
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "8ace44aed9cf93ab5af325e2895dcb80e7f744cdf0db6f9f0f18b3a2d9d3ce27",
+          "ttsFingerprint": "46ad1b025a0e7952357279644cd33afb802a8b096804aa406db2321691ac9f34"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.5,
+          "leadMs": 30,
+          "tailMs": 94
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.1,
+          "gapSeconds": 1.3,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "下巴靠胸口",
+        "ref": {
+          "path": "packages/h-prone-bench-head-lift/voice/zh/phase.peak.m4a",
+          "sha256": "1dbc679c943611213755e941c2a93583996701729f05dea4e7cac9b949203023",
+          "bytes": 10676,
+          "durationSeconds": 1.160998
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "c3a9c26fb737d5370cd1301935e08cce9c150768e3cb58442e6cfefa1805b89f",
+          "ttsFingerprint": "f36cae4a2e624ae22eae69d75f793fe1df46249e1b33509b482a55a06fac8cf0"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 81
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.4,
+          "gapSeconds": 0.933,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "抬到一条线",
+        "ref": {
+          "path": "packages/h-prone-bench-head-lift/voice/zh/phase.end.m4a",
+          "sha256": "e43a12916f9f66f747aea8e2ed96e3017ef7bd2cfcd870a5d8df6ff67f91c205",
+          "bytes": 9890,
+          "durationSeconds": 1.068118
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "7816bb5532e610c8c8987647d6c67b8640f988c597704c84eec239f737512c4c",
+          "ttsFingerprint": "c5da9e3e9564e7f7f5fea20f24770fda8a7a2904abaa14ac7858aad7ffdc879c"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 88
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.333,
+          "gapSeconds": 4.667,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Prone Bench Head Lift",
+        "ref": {
+          "path": "packages/h-prone-bench-head-lift/voice/en/name.m4a",
+          "sha256": "9b3383bfd6ecb12c9d2b494c380a8317f0f09201c294da9deb8c48a41405284d",
+          "bytes": 11097,
+          "durationSeconds": 1.207438
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "482dfa23005f7de3aa284342f6122635fc71444a7e621aa3e4bfd42b07ae00af",
+          "ttsFingerprint": "54a92d9c47ac77366924513ae64d4c18f5a22a00d35a125d22f04d80afc149fa"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 77
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Chin toward your chest, then lift level with your back",
+        "ref": {
+          "path": "packages/h-prone-bench-head-lift/voice/en/primaryCue.m4a",
+          "sha256": "af8f0e3d0a5ca9246e39157b32484c2f85c2b87b2177f1447e15d16f60c348a0",
+          "bytes": 24095,
+          "durationSeconds": 2.809615
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "a1c5d2b3c39b1ca3ea7993767b01d2315bbb478df389247f41b4e5ac6b9fae95",
+          "ttsFingerprint": "8358fe32c01e9017c2d6da42e47e9e92d384d40635ac28ac2d78de17cac814ce"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.0,
+          "leadMs": 30,
+          "tailMs": 90
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Let it sink",
+        "ref": {
+          "path": "packages/h-prone-bench-head-lift/voice/en/phase.start.m4a",
+          "sha256": "c838c9e8f7ebeae3ce5630bb291047bea3f68d129bfe9b65b5d5a959abfab2a5",
+          "bytes": 8028,
+          "durationSeconds": 0.859138
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "b03690d55d4c55f8760bf17b43a3f56a4fb9179269da238b3603b68b36cfbc52",
+          "ttsFingerprint": "22a830d0d26073109c74583b33464df1fbc74d40352ae46132923d0a00507fdd"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 79
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.1,
+          "gapSeconds": 1.3,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "Chin to chest",
+        "ref": {
+          "path": "packages/h-prone-bench-head-lift/voice/en/phase.peak.m4a",
+          "sha256": "1633c3b7181ea65fbee1c746e988525c17c95eb047932c83b9c3161ef28fd7a2",
+          "bytes": 9137,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "c79652d1f5d60d7ff1f564cd9f21e4bc26ed419961262bd573c8e25b007879b5",
+          "ttsFingerprint": "f989426a5a3ab075d69f297c9ac569f3f74069b11caf24acb84afcbd901960c9"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 85
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.4,
+          "gapSeconds": 0.933,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "Lift level",
+        "ref": {
+          "path": "packages/h-prone-bench-head-lift/voice/en/phase.end.m4a",
+          "sha256": "c11d2648e94b016dca1974647fcffcb41140c46f9c9c2a283f19135d0c360aba",
+          "bytes": 7682,
+          "durationSeconds": 0.789478
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "d92cf5377ace832dc1eb96521888b185f6d7c30263b895ed2b4ad119514540dd",
+          "ttsFingerprint": "743ff5e060ca151c0638acefb2e7e85f2355ecd62fef3c1f0e25385b757003a1"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 79
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.333,
+          "gapSeconds": 4.667,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-prone-bench-head-lift/voice/zh/phase.peak.m4a",
+      "packages/h-prone-bench-head-lift/voice/en/phase.peak.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

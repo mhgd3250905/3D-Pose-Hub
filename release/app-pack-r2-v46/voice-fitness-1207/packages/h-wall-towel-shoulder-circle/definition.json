@@ -1,0 +1,147 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-wall-towel-shoulder-circle",
+  "text": {
+    "path": "catalog/production/v3-text/h-wall-towel-shoulder-circle.json",
+    "sha256": "7e25159f858dc423fbdf7743969dfe6ee54e82893b7088b294b076fc0d49d3cf",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-r14j/recipes/h-wall-towel-shoulder-circle.json",
+    "sha256": "34b409640e89b236835fb6492c37f1641c4148af74f1dab92d5676219c6b9375",
+    "spec": "drill-anim/specs/h-wall-towel-shoulder-circle.js",
+    "specSha256Lf": "e2a08e344966135b79668bf4a12b1fba7e512a3eff19bb222e9cf03376b0d54c"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "单手贴墙毛巾画圈",
+      "en": "Wall Towel Shoulder Circles"
+    },
+    "purpose": {
+      "zh": "练习一只手往不同方向伸时带动肩膀，胸口仍朝前。",
+      "en": "Move your shoulder as one hand reaches in different directions while your chest stays forward."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "掌心压住毛巾，在墙上顺反各画一圈。",
+          "en": "Keep your palm on the towel and trace one circle each way."
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "面对墙，双脚踩实。用右手把折好的毛巾按在肩膀高度，手肘微弯。",
+          "en": "Face the wall with both feet planted. Press a folded towel against the wall at shoulder height with your right palm. Keep your elbow soft."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "在墙上画小圆，肩膀放低。画完一圈沿原路反着画，胸口和胯都朝墙。",
+          "en": "Draw a small circle on the wall with your shoulder down. Trace the same circle in reverse, keeping your chest and hips facing the wall."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "做完右手的两组，再换左手。",
+          "en": "Finish both sets with your right hand before switching to your left."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "毛巾离墙，或手在毛巾上打滑。",
+        "en": "Letting the towel lift off the wall or the hand slide on the towel."
+      },
+      {
+        "zh": "画到上方时耸肩，或胸口跟着转。",
+        "en": "Shrugging at the top or turning your chest as the hand moves."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "肩膀不舒服时把圈画小一点，别加重手掌的压力。",
+        "en": "Use a smaller circle and ease the hand pressure if your shoulder feels uncomfortable."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "deltoids",
+        "rotator-cuff"
+      ],
+      "synergistMuscles": [
+        "scapular"
+      ],
+      "equipment": [
+        "wall",
+        "towel"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 20,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "fitness-r14 steady shoulder circles"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "单手贴墙毛巾画圈",
+      "en": "Wall Towel Shoulder Circles"
+    },
+    "primaryCue": {
+      "zh": "掌心压住毛巾，在墙上顺反各画一圈。",
+      "en": "Keep your palm on the towel and trace one circle each way."
+    },
+    "phase.start": {
+      "zh": "掌心贴毛巾",
+      "en": "Palm on the towel"
+    },
+    "phase.peak": {
+      "zh": "在墙上画小圈",
+      "en": "Trace a small circle"
+    },
+    "phase.end": {
+      "zh": "反着画回来",
+      "en": "Circle the other way"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 4.0,
+      "end": 8,
+      "method": "flat pulse (hold): 0 / mid / end (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

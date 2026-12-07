@@ -1,0 +1,164 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-prone-straight-leg-abduction",
+  "text": {
+    "path": "catalog/production/v3-text/h-prone-straight-leg-abduction.json",
+    "sha256": "92e809bb566db218212884ddb67df2c0355a0f3f0b8e94d6e965b2d7ebdbe16d",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-prone-straight-leg-abduction.json",
+    "sha256": "a67e1d79d6a63d7e40d9675a40995ab66f6f21091c28616fff07721c90e5388a",
+    "spec": "drill-anim/specs/h-prone-straight-leg-abduction.js",
+    "specSha256Lf": "9425622a6fac1c24fe1d241f7fa4c079410afe6afd0a582ac0d4fa4c4df19cfc"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "俯卧直腿外展",
+      "en": "Prone Straight-Leg Abduction"
+    },
+    "purpose": {
+      "zh": "俯卧位保持双胯平贴垫面，一条腿微离垫后直腿往外平划并停稳，练到臀外侧和护住胯部不晃的肌群，动作轻缓易上手",
+      "en": "Lying face down with both hips flat on the mat, lifting one straight leg just off the mat to sweep out to the side and pause, targeting the outer glutes while keeping your hips steady at a beginner level."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "额头垫手背，一条腿微离垫直腿外划，胯贴稳",
+          "en": "Forehead on hands, hover one straight leg and sweep out with hips flat"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "俯卧在垫上，额头轻靠在叠放的手背上、双肘自然落垫，双腿伸直并拢、脚尖向后绷直朝下。",
+          "en": "Lie face down with your forehead resting on stacked hands, elbows relaxed on the mat, and both legs straight together with toes pointed back."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "两边胯骨全程平贴垫面不翻起，工作腿保持膝盖伸直先轻轻抬离垫面约三厘米，贴着垫面上方往外平划开约三十度且不蹭垫，停稳一秒后悬空收回并拢，再轻落回垫面；另一条腿全程伸直平贴垫面。",
+          "en": "Keep both hips flat on the mat without rolling; lift your working leg straight about three centimeters off the mat, sweep it out about thirty degrees while hovering cleanly, hold one second, sweep back together above the mat, then lower while the resting leg stays straight on the mat."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "一侧做满次数后，换另一条腿重复。",
+          "en": "Finish all reps on one side, then repeat with the other leg."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "往外划腿时把同一侧的胯跟着翻离垫面，或腰部反弓借力",
+        "en": "Rolling your working-side hip off the mat or arching your lower back as you sweep out."
+      },
+      {
+        "zh": "小腿或脚背拖着垫面摩擦滑动，或者弯膝盖、把腿抬得过高",
+        "en": "Dragging the foot or shin along the mat, bending the knee, or lifting the leg too high."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "只需轻离垫约三厘米、往外划开约三十度，下背发紧时少往外划一点，别把胯拧离垫面",
+        "en": "Keep the hover low around three centimeters and the sweep near thirty degrees; sweep a little less if your lower back tightens instead of twisting your hips off the mat."
+      },
+      {
+        "zh": "额头轻靠手背，颈肩保持放松，不要耸肩或抬头往前看",
+        "en": "Rest your forehead lightly on your hands with neck and shoulders relaxed instead of shrugging or looking up."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "hamstrings",
+        "abs"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "prone",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.4
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.6
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "俯卧直腿外展",
+      "en": "Prone Straight-Leg Abduction"
+    },
+    "primaryCue": {
+      "zh": "额头垫手背，一条腿微离垫直腿外划，胯贴稳",
+      "en": "Forehead on hands, hover one straight leg and sweep out with hips flat"
+    },
+    "phase.start": {
+      "zh": "微抬外划",
+      "en": "Lift and sweep"
+    },
+    "phase.peak": {
+      "zh": "停稳一秒",
+      "en": "Hold out"
+    },
+    "phase.end": {
+      "zh": "悬空收回",
+      "en": "Return and lower"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.5,
+      "peak": 1.4,
+      "end": 3.0,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

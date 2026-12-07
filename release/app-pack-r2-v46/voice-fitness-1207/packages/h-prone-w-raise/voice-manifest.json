@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-prone-w-raise",
+  "definitionSha256": "110da81c5fe9ead6db679fc3122e27f8451c7092e376387a1a189a8ab3631d2c",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.633,
+    "peak": 1.3,
+    "end": 3.333,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "俯卧 W 字上提",
+        "ref": {
+          "path": "packages/h-prone-w-raise/voice/zh/name.m4a",
+          "sha256": "26a5bffea7a3b97d4eea004a4a3862d1e1fcfbd43f1195014fc111b9f31422fe",
+          "bytes": 14118,
+          "durationSeconds": 1.602177
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "2795f23cc31ba1eae73b9b7e9df3adc07ab9d80d044c6b25eea5b2e3417c9fb5",
+          "ttsFingerprint": "6c59127b1aa4c7cf8988f000794f44b0d98d4e76f6caa919d2f0b6862c2eaef7"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 92
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "肩胛往后往下收，手臂和胸口微微抬起",
+        "ref": {
+          "path": "packages/h-prone-w-raise/voice/zh/primaryCue.m4a",
+          "sha256": "05b883c29c31d5a125c2b33bb8e05c1805c8a210e60924090e6a2e8d3ccdfa50",
+          "bytes": 30116,
+          "durationSeconds": 3.552653
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "10cd2a2e8f633e278c1b3ea0b08d170a49afb04db934ea36ee9f74ab9b17635a",
+          "ttsFingerprint": "d60c6bc4a43c9c997b868e644fbfd773b6a3f58a0a4a9015ce2ee13654050f2a"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 103
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "肩胛后收",
+        "ref": {
+          "path": "packages/h-prone-w-raise/voice/zh/phase.start.m4a",
+          "sha256": "07d7db792b9ba16bf77d350f251b67d1c493a3df6d99b0fc06582157bdd94c99",
+          "bytes": 9340,
+          "durationSeconds": 1.021678
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "6f08be7ee31b01cf12cdc057c658da71e2bf2b8652b7420b254e0465226c0c43",
+          "ttsFingerprint": "c460e252c2307c3539d05fb49192d8f71f3cd2c81fea1171d381d0b1ecd36412"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.5,
+          "leadMs": 30,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.633,
+          "gapSeconds": 0.667,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "抬起停住",
+        "ref": {
+          "path": "packages/h-prone-w-raise/voice/zh/phase.peak.m4a",
+          "sha256": "1e0e2eba41bb9be7dd525ebc4d3ef5311b9f7dfee0d376c45e2d6c6b88b0f84b",
+          "bytes": 8715,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "bb9ffa3c86123401b3fd0bd88e077c477669127049c93c050893bc09b3a5da0b",
+          "ttsFingerprint": "053319d66e652660e86cb1a56a3da0ee074bd2389859cbab1a37d9c647704a32"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 79
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.3,
+          "gapSeconds": 2.033,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "放回垫上",
+        "ref": {
+          "path": "packages/h-prone-w-raise/voice/zh/phase.end.m4a",
+          "sha256": "9c7b12123b21fecbbbda917e2960c72b52ce3938cd8f798cf1f187da6a6cf062",
+          "bytes": 8511,
+          "durationSeconds": 0.905578
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "3d8748cec8a48195ce924b3957864be211e269c2e07a007348077beca40be1a0",
+          "ttsFingerprint": "4ef27cbae8730b80b6ef0981f6ad408ab1acfa8a52c3fd72d01c3c9af271f32a"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.5,
+          "leadMs": 30,
+          "tailMs": 76
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.333,
+          "gapSeconds": 4.667,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Prone W Raise",
+        "ref": {
+          "path": "packages/h-prone-w-raise/voice/en/name.m4a",
+          "sha256": "196936da59b88a27f106f0e4ba35da5b372c72feeeae43a10e5e30f168f0fd58",
+          "bytes": 11278,
+          "durationSeconds": 1.230658
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "285f43cf85674c04634cc5b376954989d3f5004fea2bd0667436220855b50194",
+          "ttsFingerprint": "0f7193e514a84245e3acc2572adc7de040b87a9a1e0f3a6a4b1e8fe7ab63a0e9"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 71
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Shoulder blades back and down, lift arms and chest slightly",
+        "ref": {
+          "path": "packages/h-prone-w-raise/voice/en/primaryCue.m4a",
+          "sha256": "6a32376c6ae78e463adc3cb28d148a01b3c51b4e8578b4887ba91e3df7d07dbe",
+          "bytes": 27501,
+          "durationSeconds": 3.227574
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "10865ef4dc850e520b5cdb489735aa726280725a3ee56e76dd691a8da9b5d32b",
+          "ttsFingerprint": "077208166d883cd2b835737ab4459a4e81e7b26b48a42707a22ea86ddbbd5231"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 98
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Blades back",
+        "ref": {
+          "path": "packages/h-prone-w-raise/voice/en/phase.start.m4a",
+          "sha256": "71d0c7053e60c3af260934991ec489e4d489bd0dbddb163f6a3f0814f9c7fde5",
+          "bytes": 7443,
+          "durationSeconds": 0.789478
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "ba2cc3a83ac007d11443720eedc90dc43c675de71478c082c1eab834845e5544",
+          "ttsFingerprint": "0b5f127750b480ae1e30fee033bb5b01ecf3a75e07e923b1df4dcae64973477f"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.633,
+          "gapSeconds": 0.667,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Lift and hold",
+        "ref": {
+          "path": "packages/h-prone-w-raise/voice/en/phase.peak.m4a",
+          "sha256": "8fd69c812bfb79185937e9b51d1a48f3edc7d329ad609acb91e582ab5c9e389c",
+          "bytes": 8591,
+          "durationSeconds": 0.905578
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "6cac51e5796f3bb42aa919a009948832863c4e5f3f9e5f92374d34b5e7727811",
+          "ttsFingerprint": "b5f38d0d339b0f81cb3c524520391f4f7bc1b0d82529d52f793018fe43be2e96"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.0,
+          "leadMs": 40,
+          "tailMs": 66
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.3,
+          "gapSeconds": 2.033,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Lower down",
+        "ref": {
+          "path": "packages/h-prone-w-raise/voice/en/phase.end.m4a",
+          "sha256": "743b57762c740a64a7ed58f3d16d31c3c208b29ce111002365a29055311e452b",
+          "bytes": 7974,
+          "durationSeconds": 0.835918
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "6504a3da80f5261ad23ad0371ba34ed256d1a99f87d7a9c93e3863865ed873d7",
+          "ttsFingerprint": "4a55a66e66824cadab591e477898cf7a9bad653a2afb460a6081e656c2c205d4"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 96
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.333,
+          "gapSeconds": 4.667,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-prone-w-raise/voice/zh/phase.start.m4a",
+      "packages/h-prone-w-raise/voice/en/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

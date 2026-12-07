@@ -1,0 +1,160 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-chair-seated-hinge-reverse-fly",
+  "text": {
+    "path": "catalog/production/v3-text/h-chair-seated-hinge-reverse-fly.json",
+    "sha256": "404253ce17466bf139761af3b6a8d5b3eea5a3c94cd0db9c8616d0db7eea184f",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b15/recipes/h-chair-seated-hinge-reverse-fly.json",
+    "sha256": "308e38c8609061acfbe1dcb7173fb365de1864fb5e3f449942a0ca3fc9b46892",
+    "spec": "drill-anim/specs/h-chair-seated-hinge-reverse-fly.js",
+    "specSha256Lf": "48ed314d64091582bffd08ff382b1c15ef3deb97deea28ef0052b0a5eae1df4e"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "坐椅前倾直臂后展",
+      "en": "Seated Chair Bent-Over Reverse Fly"
+    },
+    "purpose": {
+      "zh": "坐着前倾，直臂往两边打开，练上背和肩膀后侧，帮你把圆肩往后拉",
+      "en": "Seated and leaning forward, open straight arms out to the sides to work your upper back and rear shoulders."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "背挺平往前倾，直臂往两边打开到肩高",
+          "en": "Lean forward with a flat back, open straight arms to shoulder height"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "手从膝盖外侧开始，打开时手掌转向地面。",
+          "en": "Start with hands beside your knees; palms turn to the floor as you open."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "打开时两块肩胛骨往中间夹，脖子放松。",
+          "en": "Squeeze your shoulder blades together as you open; keep your neck relaxed."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "打开时耸肩",
+        "en": "Shrugging as the arms open."
+      },
+      {
+        "zh": "背弓起来，上身越抬越高",
+        "en": "Rounding the back or sitting up more and more."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "前倾时腰发紧就倾小一点",
+        "en": "If your lower back tightens, lean less."
+      },
+      {
+        "zh": "想加量就拿两瓶水，别甩",
+        "en": "To add load, hold water bottles and don't swing."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "upper-back",
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "traps",
+        "scapular",
+        "erectors"
+      ],
+      "equipment": [
+        "chair"
+      ],
+      "position": "seated",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 12,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        },
+        {
+          "id": "rest",
+          "seconds": 0.2
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "坐椅前倾直臂后展",
+      "en": "Seated Chair Bent-Over Reverse Fly"
+    },
+    "primaryCue": {
+      "zh": "背挺平往前倾，直臂往两边打开到肩高",
+      "en": "Lean forward with a flat back, open straight arms to shoulder height"
+    },
+    "phase.start": {
+      "zh": "打开",
+      "en": "Open"
+    },
+    "phase.peak": {
+      "zh": "夹背",
+      "en": "Squeeze back"
+    },
+    "phase.end": {
+      "zh": "合到膝旁",
+      "en": "Arms in"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 2.133,
+      "peak": 2.8,
+      "end": 4.133,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

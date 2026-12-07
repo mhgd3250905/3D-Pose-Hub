@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "t-supported-db-wrist-lever",
+  "text": {
+    "path": "catalog/production/v3-text/t-supported-db-wrist-lever.json",
+    "sha256": "39be8abf490bb0a57177c5c4ee1e086bfde07c224630114420a6ca39f80969d1",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/wrist-db-r1/recipes/t-supported-db-wrist-lever.json",
+    "sha256": "4763af4f16ec30b64ae3e06bf66fdb9b3411a98261a171c647cd820f35c20622",
+    "spec": "drill-anim/specs/t-supported-db-wrist-lever.js",
+    "specSha256Lf": "3e6208732a161426e6aa0228381c5caeecf7651678a72cf46e266c860a43d759"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "单头哑铃前压抬起",
+      "en": "Single-Head Dumbbell Wrist Lever"
+    },
+    "purpose": {
+      "zh": "练手腕往前压、往上抬的力量，拿锤子这类一头重的东西更稳",
+      "en": "Builds wrist strength for tipping forward and lifting back up, so you hold end-heavy things like a hammer more steadily."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "小臂不动，只用手腕把铃头往前压再抬起",
+          "en": "Keep your forearm still and tip the head forward and up with your wrist"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "坐在长凳上，练的那只小臂平放在身旁的矮凳上，手腕伸出凳沿；握住单头哑铃没有铃片的那一端（可拆卸哑铃只装一头铃片），拇指朝上，铃头在前面。",
+          "en": "Sit on a bench with your working forearm flat on a low stool beside you, wrist just past the edge. Hold the bare end of a single-head dumbbell (an adjustable dumbbell with plates on one end only), thumb up, head out in front."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "手腕往小指那边弯，铃头往前往下压；再往拇指那边弯，把铃头抬到接近竖直，一压一抬算一次；小臂别转，掌心一直朝里。",
+          "en": "Bend your wrist toward the little finger so the head tips forward and down, then toward the thumb to lift it nearly upright. Down and up is one rep. The forearm does not turn and your palm keeps facing in."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "小臂跟着转，或手肘抬起来借力。",
+        "en": "Turning the forearm or lifting the elbow to help."
+      },
+      {
+        "zh": "铃头一压就甩下去，手腕被带着走。",
+        "en": "Letting the head fall forward so it drags your wrist along."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "手腕发酸发紧时把铃片换轻，或握得靠近铃片一点。",
+        "en": "If your wrist feels tight, use a lighter plate or grip closer to it."
+      },
+      {
+        "zh": "往上抬到接近竖直就够，别往后硬掰。",
+        "en": "Lift only until the head is nearly upright; do not force it back."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "forearms"
+      ],
+      "synergistMuscles": [],
+      "equipment": [
+        "bench",
+        "dumbbell"
+      ],
+      "position": "seated",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 2.0
+        }
+      ],
+      "perSide": "each-side-separately",
+      "sideSwitchSeconds": 10,
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "单头哑铃前压抬起",
+      "en": "Single-Head Dumbbell Wrist Lever"
+    },
+    "primaryCue": {
+      "zh": "小臂不动，只用手腕把铃头往前压再抬起",
+      "en": "Keep your forearm still and tip the head forward and up with your wrist"
+    },
+    "phase.start": {
+      "zh": "往前压",
+      "en": "Tip forward"
+    },
+    "phase.peak": {
+      "zh": "停在下面",
+      "en": "Pause low"
+    },
+    "phase.end": {
+      "zh": "抬到竖直",
+      "en": "Lift upright"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 4.5,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.7,
+      "peak": 2.0,
+      "end": 3.533,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

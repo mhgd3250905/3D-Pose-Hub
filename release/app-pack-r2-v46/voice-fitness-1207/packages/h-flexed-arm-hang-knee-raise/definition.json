@@ -1,0 +1,165 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-flexed-arm-hang-knee-raise",
+  "text": {
+    "path": "catalog/production/v3-text/h-flexed-arm-hang-knee-raise.json",
+    "sha256": "879611cc8102eb36df23107b63b726708db055026d49d3c375c7621c91fe22ba",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-flexed-arm-hang-knee-raise.json",
+    "sha256": "2526d5e5936f272a36865e97c805b2b9b33909739480c19dfae518ff2ded06ac",
+    "spec": "drill-anim/specs/h-flexed-arm-hang-knee-raise.js",
+    "specSha256Lf": "5e7ab8b237330575529b71fa8647d7b1fc6b1aedb0a7d77f0519ded18452cb01"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "单杠屈臂悬垂抬膝",
+      "en": "Flexed-Arm Hang Knee Raise"
+    },
+    "purpose": {
+      "zh": "反手屈臂挂在单杠上稳住下巴过杠，同时收腹把双膝抬到大腿水平，一起练背、手臂前侧、握力和腹部",
+      "en": "Hold a supinated chin-over-bar hang while lifting both knees to horizontal thighs to work your upper back, biceps, grip, and abs."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "反手屈臂挂稳下巴过杠，双膝抬到大腿水平停稳",
+          "en": "Underhand chin-over-bar hold, lift both knees until thighs are level"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "反手与肩同宽握实单杠，拉起到下巴高过杠面，双肘贴近肋部夹紧挂住，整组手臂不动、下巴不掉到杠下。",
+          "en": "Grip the pull-up bar underhand at shoulder width, hold your chin clearly above the bar with elbows tucked tight, and keep your arms locked in place."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "收紧腹部把双膝向胸口方向抬起，直到大腿与地面水平、小腿自然垂下，膝盖留出空隙不贴胸，顶点停稳后稳稳放回。",
+          "en": "Brace your abs to lift both knees until your thighs are parallel to the floor with shins hanging straight down, pause cleanly without touching your chest, then lower smoothly."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "抬腿和下放全程稳住上身，不要靠前后荡身借力，双手牢牢握紧单杠。",
+          "en": "Keep your trunk steady with zero forward or backward swing throughout every rep."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "抬膝时手肘松开，下巴掉到单杠下面",
+        "en": "Letting the elbows open so your chin drops below the bar during the knee raise."
+      },
+      {
+        "zh": "下放双腿时身子跟着前后荡，靠惯性把膝盖甩起来",
+        "en": "Swinging your torso back and forth to kick your knees up with momentum."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "挂不住下巴过杠或握力提前发酸时，先练单杠屈臂悬垂或缩短每组次数",
+        "en": "If you cannot keep your chin over the bar or your grip fatigues early, build up with flexed-arm hangs first or reduce reps."
+      },
+      {
+        "zh": "确认门框单杠或龙门单杠安装牢靠后再上杠，落地时屈膝缓冲",
+        "en": "Confirm the pull-up bar is firmly mounted before hanging, and bend your knees softly when stepping down."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "abs",
+        "hip-flexors",
+        "lats",
+        "biceps"
+      ],
+      "synergistMuscles": [
+        "forearms",
+        "scapular"
+      ],
+      "equipment": [
+        "pullup-bar"
+      ],
+      "position": "hanging",
+      "difficulty": 3
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 5,
+      "restSeconds": 90
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.8
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "单杠屈臂悬垂抬膝",
+      "en": "Flexed-Arm Hang Knee Raise"
+    },
+    "primaryCue": {
+      "zh": "反手屈臂挂稳下巴过杠，双膝抬到大腿水平停稳",
+      "en": "Underhand chin-over-bar hold, lift both knees until thighs are level"
+    },
+    "phase.start": {
+      "zh": "屈臂悬垂",
+      "en": "Flexed hang"
+    },
+    "phase.peak": {
+      "zh": "大腿水平",
+      "en": "Thighs level"
+    },
+    "phase.end": {
+      "zh": "控放回垂",
+      "en": "Lower knees"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.667,
+      "peak": 1.367,
+      "end": 3.033,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

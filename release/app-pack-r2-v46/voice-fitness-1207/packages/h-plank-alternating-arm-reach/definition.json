@@ -1,0 +1,158 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-plank-alternating-arm-reach",
+  "text": {
+    "path": "catalog/production/v3-text/h-plank-alternating-arm-reach.json",
+    "sha256": "b5b2b0d9c0c56e13b8457f99440716b9d61146390eaab52ac879e97042e97c0b",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b9-anti/recipes/h-plank-alternating-arm-reach.json",
+    "sha256": "1db671426d1a78d541f991582af13a81bb0a92676499213d7eac3dead72f019c",
+    "spec": "drill-anim/specs/h-plank-alternating-arm-reach.js",
+    "specSha256Lf": "449964673eb392e638ee9f2e7294f1faff5a8395f49cf2fb7831888f362d5c23"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "直臂平板交替前伸手",
+      "en": "High Plank Alternating Arm Reach"
+    },
+    "purpose": {
+      "zh": "练肚子和肩膀，一只手离地时身子照样不歪不转",
+      "en": "Builds abs and shoulders by keeping your body square while one hand leaves the floor."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "一只手伸向前方时，屁股和肩膀都别转",
+          "en": "Reach one arm forward without letting hips or shoulders turn"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚比肩稍宽，从头到脚跟一条直线，屁股别翘也别塌。",
+          "en": "Feet a bit wider than your shoulders; head to heels in one line, hips neither up nor sagging."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "两只手轮流伸，各伸出去一回才记 1 次。",
+          "en": "Hands take turns; it counts as one once each hand has reached."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "伸手时屁股往一边晃，或者翘高",
+        "en": "Hips swaying to one side or popping up as you reach."
+      },
+      {
+        "zh": "撑地那只手的手肘弯了，肩膀往下沉",
+        "en": "The support elbow bending and the shoulder sinking."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "做不满时膝盖跪地，用跪姿平板来伸手",
+        "en": "If you can't finish, drop your knees and reach from a kneeling plank."
+      },
+      {
+        "zh": "手腕疼时握拳撑地，让手腕立直",
+        "en": "If your wrists hurt, make fists so your wrists stay straight."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "abs",
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "obliques",
+        "triceps"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "plank",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.0
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "直臂平板交替前伸手",
+      "en": "High Plank Alternating Arm Reach"
+    },
+    "primaryCue": {
+      "zh": "一只手伸向前方时，屁股和肩膀都别转",
+      "en": "Reach one arm forward without letting hips or shoulders turn"
+    },
+    "phase.start": {
+      "zh": "伸手向前",
+      "en": "Reach forward"
+    },
+    "phase.peak": {
+      "zh": "伸直别晃",
+      "en": "Stay square"
+    },
+    "phase.end": {
+      "zh": "手落回地",
+      "en": "Hand down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.533,
+      "peak": 1.167,
+      "end": 2.367,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

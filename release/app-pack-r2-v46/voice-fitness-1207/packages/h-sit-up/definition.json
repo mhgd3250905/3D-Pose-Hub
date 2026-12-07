@@ -1,0 +1,154 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-sit-up",
+  "text": {
+    "path": "catalog/production/v3-text/h-sit-up.json",
+    "sha256": "0303c260d86500ce40e9db61f67719fa1a46d425bb74933dd93cd0f8cc296c25",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-sit-up.json",
+    "sha256": "40ba262588917bc3cfad970aa1d08fc17961d37eb73a30e1091095c8aa8c641a",
+    "spec": "drill-anim/specs/h-sit-up.js",
+    "specSha256Lf": "1c312fdfdf75677f4fd6183583e32565d2fa81f1301335615734daf63a0d8b8c"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "仰卧起坐（屈膝）",
+      "en": "Bent-Knee Sit-Up"
+    },
+    "purpose": {
+      "zh": "屈膝躺着，从躺平一路坐起来，练肚子，也带上大腿根前面",
+      "en": "Lie with your knees bent and come all the way up to sitting, working your abs and the fronts of your hips."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "双手交叉抱胸，先卷起上背，再一路坐直",
+          "en": "Arms crossed on your chest, curl up, then sit all the way up"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "膝盖弯着，脚掌踩实垫子，坐起来时脚别离地。",
+          "en": "Knees bent and feet flat on the mat; keep your feet down as you come up."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "坐直后慢慢往回躺，背一节一节放回垫子上。",
+          "en": "From the top, lower slowly and roll your back down onto the mat bit by bit."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "甩胳膊、借冲劲猛地坐起来",
+        "en": "Swinging your arms to throw yourself up."
+      },
+      {
+        "zh": "往回躺时一下子砸回垫子",
+        "en": "Dropping back onto the mat instead of lowering slowly."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腰不舒服时改做卷腹，肩胛离开垫子就停",
+        "en": "If your low back bothers you, switch to crunches and stop once your shoulder blades leave the mat."
+      },
+      {
+        "zh": "坐不起来时双手往前伸着够膝盖，借一点力",
+        "en": "If you can't sit up yet, reach your arms toward your knees to help."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "abs"
+      ],
+      "synergistMuscles": [
+        "hip-flexors",
+        "obliques"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "supine",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 12,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 2.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "仰卧起坐（屈膝）",
+      "en": "Bent-Knee Sit-Up"
+    },
+    "primaryCue": {
+      "zh": "双手交叉抱胸，先卷起上背，再一路坐直",
+      "en": "Arms crossed on your chest, curl up, then sit all the way up"
+    },
+    "phase.start": {
+      "zh": "卷起",
+      "en": "Curl up"
+    },
+    "phase.peak": {
+      "zh": "坐直",
+      "en": "Sit tall"
+    },
+    "phase.end": {
+      "zh": "慢慢躺回",
+      "en": "Roll down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.9,
+      "peak": 1.9,
+      "end": 3.167,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

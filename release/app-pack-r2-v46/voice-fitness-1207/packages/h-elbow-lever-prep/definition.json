@@ -1,0 +1,159 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-elbow-lever-prep",
+  "text": {
+    "path": "catalog/production/v3-text/h-elbow-lever-prep.json",
+    "sha256": "e3f722314085d9a69a7b49518cb040c4157633e9846a8071e2b9c89b21e49c11",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-elbow-lever-prep.json",
+    "sha256": "b74c7e6215e9f1ecbd48f0fc9879fe61679af0d8980104e2cd4974f2ea00d462",
+    "spec": "drill-anim/specs/h-elbow-lever-prep.js",
+    "specSha256Lf": "f798a7694e90ccb8dd793d5eef97c20858fb5b885b0677da91a8e8371fd6f496"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "肘杠杆预备",
+      "en": "Elbow Lever Prep"
+    },
+    "purpose": {
+      "zh": "双手撑地、双肘顶紧下腹两侧，身体前倾把双脚轻轻带离地面，练出支撑平衡与腰腹、肩膀力量",
+      "en": "Plant your hands, brace both elbows under your lower belly, and lean forward to float your feet off the floor, building balance and strength in your abs and shoulders."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "双肘顶紧下腹两侧，身体往前探，让脚尖轻轻离地",
+          "en": "Tuck both elbows into your lower belly and lean forward to float your toes"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双手撑在垫子上，指尖朝外分开，五指压实地面。",
+          "en": "Plant your hands on the mat with fingers turned outward and spread wide into the floor."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "肚子绷紧、背放平，眼睛看双手前面一点的垫子，别低头。",
+          "en": "Brace your belly tight, keep your back flat, and look just ahead of your hands instead of dropping your head."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "手肘往外张开没顶住下腹，重量全悬在胳膊上",
+        "en": "Letting your elbows flare out instead of bracing them under your belly, leaving your arms unsupported."
+      },
+      {
+        "zh": "猛往前冲或往后蹬脚起跳，不是靠前倾把脚带起来",
+        "en": "Jumping your feet off the floor instead of shifting your weight forward until they float."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "手腕压着不舒服时，指尖再多朝外转一点，或者只留脚尖点地练前倾",
+        "en": "If your wrists feel sore, turn your fingers further outward or keep your toes lightly on the mat while leaning."
+      },
+      {
+        "zh": "肩膀发紧撑不住时，先把脚落回垫子歇一下，别硬顶",
+        "en": "If your shoulders tighten up or fatigue, set your feet back down to rest instead of forcing the balance."
+      }
+    ],
+    "tags": {
+      "category": "balance",
+      "activeMuscles": [
+        "abs",
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "triceps",
+        "forearms"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "prone",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 6,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.3
+        },
+        {
+          "id": "hold",
+          "seconds": 2.7
+        },
+        {
+          "id": "back",
+          "seconds": 1.3
+        },
+        {
+          "id": "rest",
+          "seconds": 0.7
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "肘杠杆预备",
+      "en": "Elbow Lever Prep"
+    },
+    "primaryCue": {
+      "zh": "双肘顶紧下腹两侧，身体往前探，让脚尖轻轻离地",
+      "en": "Tuck both elbows into your lower belly and lean forward to float your toes"
+    },
+    "phase.start": {
+      "zh": "蹲撑顶肘",
+      "en": "Brace your elbows"
+    },
+    "phase.peak": {
+      "zh": "前倾悬停",
+      "en": "Lean and float"
+    },
+    "phase.end": {
+      "zh": "轻落回垫",
+      "en": "Touch toes down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.8,
+      "peak": 1.667,
+      "end": 5.033,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

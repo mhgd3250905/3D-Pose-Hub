@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-db-half-kneeling-press",
+  "definitionSha256": "ef54b1f2edc3cd1ca89a34cfbe4833cc58c23d0680f5b5f3fdc59312e2b5e7e9",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.7,
+    "peak": 1.5,
+    "end": 2.567,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "单膝跪姿单臂哑铃推举",
+        "ref": {
+          "path": "packages/h-db-half-kneeling-press/voice/zh/name.m4a",
+          "sha256": "361524c85d25b9b805f83f603773cf379be8eea4379e3441654a1ec2884bd69e",
+          "bytes": 19278,
+          "durationSeconds": 2.205896
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "cf7c1c75c27f6fa4cdeb64d5f0ce21aa3b5389b0dc6a115f1e087859829c01a3",
+          "ttsFingerprint": "eeb2e2e3790c516bec206d4edb696bbe373d09ffe62cffcc516c7be6fc45c72d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.5,
+          "leadMs": 30,
+          "tailMs": 86
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "上身直立不歪，把哑铃竖直推过头顶",
+        "ref": {
+          "path": "packages/h-db-half-kneeling-press/voice/zh/primaryCue.m4a",
+          "sha256": "02dc0c10484cf717f135f0e026936ec42e6c7f227b9a7bdeb8400070ed50228c",
+          "bytes": 29178,
+          "durationSeconds": 3.413333
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "514628846f85116795eeaa79e6885eb7e481aec21341a3e8ea6fd936f02d656f",
+          "ttsFingerprint": "93e58b63cdec038475ec38473ca6888aab9c948ef077f7252a4ac40cda96c32b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 83
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "跪稳架肩",
+        "ref": {
+          "path": "packages/h-db-half-kneeling-press/voice/zh/phase.start.m4a",
+          "sha256": "e10f4aa7a00efc71413bf7cfbbfbeab0329d405d64aad5fe4f89d54396c689cc",
+          "bytes": 8960,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "55b557f8a514e7f96c229248314bb4b6897687f0aa55fc631a869665f8a51d22",
+          "ttsFingerprint": "b93eeb14c5cded275b6ceb49ece2cc2ed41b45057cbaada5827245e6e8c900e5"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 82
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.7,
+          "gapSeconds": 0.8,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "推过头顶",
+        "ref": {
+          "path": "packages/h-db-half-kneeling-press/voice/zh/phase.peak.m4a",
+          "sha256": "73fd47c2e4b97a2763532c5786dc85828b14b23e4c5756fef140baf7bb548a89",
+          "bytes": 8601,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "444c140b58f1b19303f915da8178270b2e5b485133587385e0c2a02adc663a55",
+          "ttsFingerprint": "afc735390fbcb36ac2d418eef3e40d4d452e1ec570bf19074dd8ad91008e7d0e"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.5,
+          "gapSeconds": 1.067,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "哑铃回到肩前",
+        "ref": {
+          "path": "packages/h-db-half-kneeling-press/voice/zh/phase.end.m4a",
+          "sha256": "dd514332f1eaa3e726ec977a1368bde0d35dffbd349bb6dc856b1d1a74c4cc34",
+          "bytes": 12502,
+          "durationSeconds": 1.393197
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "3a94a7bd2dea5f0652b2704a4b180bf1477ca16be898bffbe95fa05f053d530f",
+          "ttsFingerprint": "cc644cd299221eed8052f49de60e2ee80e7da8f884b5c0eab35c53ca22242272"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 83
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.567,
+          "gapSeconds": 4.433,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Half-Kneeling Single-Arm Dumbbell Press",
+        "ref": {
+          "path": "packages/h-db-half-kneeling-press/voice/en/name.m4a",
+          "sha256": "d8eff0f5493255ab026fa3731368e4e8fcaf366960c0e34a020ca3a488729456",
+          "bytes": 17570,
+          "durationSeconds": 2.020136
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "a4ea6fd0e602d399d5f3748e58cb652cce72e526c95acfb34a0c4d8a1cda12b6",
+          "ttsFingerprint": "c44a5f0b88d61973a854daa12b8fc8f022fa8f1053dfc715cfa98a5c54861cec"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 90
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Stay tall without leaning and press the dumbbell straight overhead",
+        "ref": {
+          "path": "packages/h-db-half-kneeling-press/voice/en/primaryCue.m4a",
+          "sha256": "20a9e15691828df4fde4041a1e41aab82002813769d6ddc93d6b95899abfeced",
+          "bytes": 25730,
+          "durationSeconds": 2.995374
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "d6963bc7346fc59ec08194b027dfb30316f1456cbe6b0ac1f6916bb533e060fc",
+          "ttsFingerprint": "653aa2a1b5bf27ed8894ba4892b03c6a60ccc782ae9369e65f19378c02830521"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.1,
+          "leadMs": 40,
+          "tailMs": 75
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Kneel tall, rack",
+        "ref": {
+          "path": "packages/h-db-half-kneeling-press/voice/en/phase.start.m4a",
+          "sha256": "09276f3757c7b5da0662a816eb1da205dc5d88003ce206a2a7f8dd2dcb2aa97e",
+          "bytes": 11640,
+          "durationSeconds": 1.277098
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "e4e1df5c649cdb32a2fbb92f84a676188d1e77d9ec1b04298bfac9b00fa4fa70",
+          "ttsFingerprint": "26fc76625aaa3162ca403f6707abf5732b6a4f496a4d02ce85e26480f92c6d87"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.0,
+          "leadMs": 40,
+          "tailMs": 77
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.7,
+          "gapSeconds": 0.8,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Press overhead",
+        "ref": {
+          "path": "packages/h-db-half-kneeling-press/voice/en/phase.peak.m4a",
+          "sha256": "d7aeb503b979f22c70c0a9f13e71a2bb89dab832b5a4ea8a434e2f1054dc3453",
+          "bytes": 8612,
+          "durationSeconds": 0.905578
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "12b4211935c9cf3fc34ae04dda7a9ab716305fa3da42f323e4575acebb2147ed",
+          "ttsFingerprint": "de0fc0e462b961527d2a04e8c7df86d6414aa5fc94d2b8bdcb2a19a9183f1b0b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 86
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.5,
+          "gapSeconds": 1.067,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Dumbbell at the shoulder",
+        "ref": {
+          "path": "packages/h-db-half-kneeling-press/voice/en/phase.end.m4a",
+          "sha256": "da9dcb83c29fcb4fd13b82835d36a2c073730ebc0a140b3b1fe6dbe445add9dd",
+          "bytes": 10485,
+          "durationSeconds": 1.137778
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "5cc239bfe6eb7d02e41503e05b8d1c820359b8e7d13b0f1317388e1a5ed601f9",
+          "ttsFingerprint": "ea6bd5b7e5984d59fe7148034232ecfe044a1cadff070d1fa97bb18521478deb"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 78
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.567,
+          "gapSeconds": 4.433,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-db-half-kneeling-press/voice/zh/phase.start.m4a",
+      "packages/h-db-half-kneeling-press/voice/en/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

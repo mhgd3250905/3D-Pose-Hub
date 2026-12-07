@@ -1,0 +1,159 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-bear-shoulder-tap",
+  "text": {
+    "path": "catalog/production/v3-text/h-bear-shoulder-tap.json",
+    "sha256": "a3df0e88809a824f042e526dbf8067bafb94168cc12c9449c4fd028a8752b218",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b10/recipes/h-bear-shoulder-tap.json",
+    "sha256": "9ecc7404e9a8ff3f66b0f220e44ec81191088e492878584bb56d0038198b65f5",
+    "spec": "drill-anim/specs/h-bear-shoulder-tap.js",
+    "specSha256Lf": "5508fa2a8af553d1675d50f6a0952dc26d926437347ab8107a866d73e92614b8"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "熊式支撑交替触肩",
+      "en": "Bear Plank Shoulder Tap"
+    },
+    "purpose": {
+      "zh": "膝盖悬空撑住、轮流抬手摸肩，练肚子和肩膀撑稳不晃",
+      "en": "Hovering your knees and tapping each shoulder trains your belly and shoulders to stay steady."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "膝盖悬空，一只手抬起去摸另一边肩膀",
+          "en": "Knees hovering, lift one hand to tap the opposite shoulder"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "膝盖离地一拳高，全程不落下。",
+          "en": "Knees stay a fist off the floor the whole time."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "左右各摸一次算 1 次，手放回原来的位置。",
+          "en": "One tap each side counts as 1; put each hand back where it was."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "抬手时屁股往一边晃",
+        "en": "Hips swaying to one side as the hand lifts."
+      },
+      {
+        "zh": "屁股翘得比肩膀高",
+        "en": "Hips piking higher than your shoulders."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "撑不住就让膝盖落地，跪着摸肩",
+        "en": "If you can't hold it, put your knees down and tap from kneeling."
+      },
+      {
+        "zh": "手腕压着疼就握拳撑",
+        "en": "If your wrists hurt, support on your fists."
+      }
+    ],
+    "tags": {
+      "category": "stability",
+      "activeMuscles": [
+        "abs",
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "quadriceps",
+        "serratus",
+        "obliques"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "quadruped",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 0.6
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "熊式支撑交替触肩",
+      "en": "Bear Plank Shoulder Tap"
+    },
+    "primaryCue": {
+      "zh": "膝盖悬空，一只手抬起去摸另一边肩膀",
+      "en": "Knees hovering, lift one hand to tap the opposite shoulder"
+    },
+    "phase.start": {
+      "zh": "抬手摸肩",
+      "en": "Tap"
+    },
+    "phase.peak": {
+      "zh": "摸住",
+      "en": "Touch"
+    },
+    "phase.end": {
+      "zh": "手放回",
+      "en": "Hand down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 5.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.933,
+      "peak": 1.5,
+      "end": 1.933,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

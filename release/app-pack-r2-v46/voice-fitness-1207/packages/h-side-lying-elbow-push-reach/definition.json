@@ -1,0 +1,166 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-side-lying-elbow-push-reach",
+  "text": {
+    "path": "catalog/production/v3-text/h-side-lying-elbow-push-reach.json",
+    "sha256": "0a30008dc4921862b580b7c523977e994b8cc1bc676ce940833dc4da2d6b0931",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-yao/recipes/h-side-lying-elbow-push-reach.json",
+    "sha256": "b1094669b4a6c83728ce277c7095d56340b3107556e6be3916c52ab2dac5ffad",
+    "spec": "drill-anim/specs/h-side-lying-elbow-push-reach.js",
+    "specSha256Lf": "911dffd92ebb70a85bcee61b1ef11219eea17eebff9be693608f100a76cdefda"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "侧卧肘撑推起开臂",
+      "en": "Side-Lying Elbow Push and Reach"
+    },
+    "purpose": {
+      "zh": "侧躺用下面的前臂撑地，压地把胸口顶起来，同时上面的手臂先往前下方伸，再向天花板、向后画一个大弧打开；练撑地一侧肩胛的推力，也打开上背和胸口",
+      "en": "Lie on your side propped on your bottom forearm. Press into the floor to lift your chest away from it while your top arm reaches forward and down, then sweeps up toward the ceiling and back in a big arc. Builds pushing strength around the bottom shoulder blade and opens your upper back and chest."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "前臂压地，把胸口从地上推高",
+          "en": "Press the forearm down and lift your chest"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "侧躺，下面的手肘弯成直角撑在肩膀正下方，前臂朝前平放；双膝弯曲叠在一起，下面的胯贴着垫子；上面的手臂伸直放在胸前。",
+          "en": "Lie on your side with the bottom elbow bent to a right angle right under the shoulder and the forearm flat, pointing forward. Bend your knees and stack them, bottom hip on the mat, and hold your top arm straight out in front of your chest."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "下面的前臂压地，把胸口往上推高；上面的手臂伸直，先往前下方伸远，再向天花板、往身后画一个大弧打开，胸口跟着转开，眼睛看着手；在后面停一下，再沿原路慢慢放回。一侧做完全部组再换另一侧。",
+          "en": "Press the bottom forearm into the floor and lift your chest. With the top arm straight, reach long forward and down, then sweep it up toward the ceiling and behind you in a big arc, letting your chest turn open and your eyes follow the hand. Pause behind, then slowly bring it back the same way. Finish all sets on one side before switching."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "推高胸口时呼气，手臂往后打开时吸气，别憋气。",
+          "en": "Breathe out as you push the chest up and breathe in as the arm opens behind you; don't hold your breath."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "撑地的肩膀塌下去，胸口贴回地面",
+        "en": "Letting the supporting shoulder sag so your chest sinks back toward the floor."
+      },
+      {
+        "zh": "手往后打开时膝盖分开、上面的胯跟着往后倒",
+        "en": "Letting the knees come apart and the top hip roll back as the arm opens."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "撑地的肩膀不舒服就把胸口推得低一点，或者先躺平只做手臂画弧",
+        "en": "If the supporting shoulder is uncomfortable, push up less, or lie flat and do just the arm sweep."
+      },
+      {
+        "zh": "手往后打开到肩前侧有拉伸感就停，不要硬压",
+        "en": "Stop opening once you feel a stretch across the front of the shoulder instead of forcing it."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "scapular",
+        "serratus"
+      ],
+      "synergistMuscles": [
+        "obliques",
+        "chest"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "side-lying",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 3.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 3.0
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3",
+      "sideSwitchSeconds": 10
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "侧卧肘撑推起开臂",
+      "en": "Side-Lying Elbow Push and Reach"
+    },
+    "primaryCue": {
+      "zh": "前臂压地，把胸口从地上推高",
+      "en": "Press the forearm down and lift your chest"
+    },
+    "phase.start": {
+      "zh": "侧躺肘撑",
+      "en": "Propped on side"
+    },
+    "phase.peak": {
+      "zh": "胸口转开",
+      "en": "Chest open"
+    },
+    "phase.end": {
+      "zh": "手放回前面",
+      "en": "Hand in front"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.9,
+      "peak": 1.8,
+      "end": 8.433,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

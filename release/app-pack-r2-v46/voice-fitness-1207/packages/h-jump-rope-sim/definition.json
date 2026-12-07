@@ -1,0 +1,149 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-jump-rope-sim",
+  "text": {
+    "path": "catalog/production/v3-text/h-jump-rope-sim.json",
+    "sha256": "36b3660bebf9ffad124e5cd9060122c5669da7524de100f93de2dd7ac407a1b7",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-jump-rope-sim.json",
+    "sha256": "d62b61d297dbe2da2857dda75a490f573e07aac1ce3a7bb382b45274d9d7350a",
+    "spec": "drill-anim/specs/h-jump-rope-sim.js",
+    "specSha256Lf": "e16e607618e134108b811ffaf89bef0fcb182c288fc8e09e1352e7b0ff8fc3ff"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "模拟跳绳（无绳）",
+      "en": "Imaginary Jump Rope"
+    },
+    "purpose": {
+      "zh": "不用绳子，双脚并拢用前脚掌连续小跳，双手在胯旁画小圈模拟甩绳，让心跳快起来，练小腿弹性和节奏感",
+      "en": "No rope needed: small, steady hops on the balls of your feet with your feet together while your wrists circle by your hips as if turning a rope. Gets your heart rate up and builds springy calves and rhythm."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "前脚掌轻轻小跳，手腕在胯旁画小圈",
+          "en": "Small hops on the balls of your feet, wrists circle by your hips"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "站直，双脚并拢；大臂贴住身体两侧，手肘弯约 90 度，双手放在胯旁稍前，像握着绳柄。",
+          "en": "Stand tall with your feet together; upper arms by your sides, elbows bent about 90 degrees, hands just in front of your hips as if holding the handles."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "每次只离地几厘米，落地膝盖微弯、脚跟不砸地；手腕转一圈跳一下，跳两下算 1 次。",
+          "en": "Leave the floor just a few centimetres, land with soft knees and quiet heels; one wrist circle per hop, two hops is 1 rep."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "跳得太高，落地脚跟砸地咚咚响",
+        "en": "Jumping too high and landing hard on your heels."
+      },
+      {
+        "zh": "甩整条手臂，大臂离开身体",
+        "en": "Swinging your whole arms so your upper arms leave your sides."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "跳不动就不跳，原地踮脚，手腕照样画圈",
+        "en": "Too much? Skip the hop: rise onto your toes on the spot and keep circling your wrists."
+      },
+      {
+        "zh": "穿运动鞋，在不滑的地面上做，身边留出空间",
+        "en": "Wear trainers, use a non-slip floor and leave room around you."
+      }
+    ],
+    "tags": {
+      "category": "cardio",
+      "activeMuscles": [
+        "calves"
+      ],
+      "synergistMuscles": [
+        "quadriceps",
+        "forearms"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "startingSide": null,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 15,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_cycle",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 0.75
+        },
+        {
+          "id": "back",
+          "seconds": 0.75
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "模拟跳绳（无绳）",
+      "en": "Imaginary Jump Rope"
+    },
+    "primaryCue": {
+      "zh": "前脚掌轻轻小跳，手腕在胯旁画小圈",
+      "en": "Small hops on the balls of your feet, wrists circle by your hips"
+    },
+    "phase.start": {
+      "zh": "并脚站好",
+      "en": "Feet together"
+    },
+    "phase.peak": {
+      "zh": "前脚掌小跳",
+      "en": "Small hop"
+    },
+    "phase.end": {
+      "zh": "落地膝微弯",
+      "en": "Soft landing"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.333,
+      "peak": 0.4,
+      "end": 0.467,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

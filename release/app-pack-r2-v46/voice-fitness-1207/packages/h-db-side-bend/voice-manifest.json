@@ -1,0 +1,319 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-db-side-bend",
+  "definitionSha256": "8c3df2b051047a13367bbbab635e92c2f65be490385b26645fc9f690b3f51f78",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 1.0,
+    "peak": 2.0,
+    "end": 3.367,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "单手哑铃站姿侧屈",
+        "ref": {
+          "path": "packages/h-db-side-bend/voice/zh/name.m4a",
+          "sha256": "6d6438d869dd5fd3730a3b9a273214b3bca9784ee776d2a59d227627b99db9e6",
+          "bytes": 15492,
+          "durationSeconds": 1.764717
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "5c2ed0510575b6e4f25b4add9b6c0f9b7d28cee07b2423b884e3d1e46797b483",
+          "ttsFingerprint": "c8d154ed77e3f50313a96577afb32892db305b9d8dd9fdb705809da88ad96621"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 95
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "胯不动，上身往哑铃那边弯，靠另一侧腰拉回来",
+        "ref": {
+          "path": "packages/h-db-side-bend/voice/zh/primaryCue.m4a",
+          "sha256": "1fa15427bc10f71ace0de8a4895288c16c441c9e7b97eed3f12de78af9474d3f",
+          "bytes": 33206,
+          "durationSeconds": 3.900952
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "7dccc1f861c3143e66ba5546a7eb5a36438c0076769a54eb44da31ccc54cb94d",
+          "ttsFingerprint": "72ae918c042fb96d303b249bcebe07b032d34628ff8bcc7c90220843ad6945c1"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 81
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "往侧边弯",
+        "ref": {
+          "path": "packages/h-db-side-bend/voice/zh/phase.start.m4a",
+          "sha256": "c61ff4448029f0652afc6350d8bbecb540128d7eb27ac7e815b906c9a4ffcda3",
+          "bytes": 8795,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "8fd30437783cbcbc67aa385e6282d4a45662a6e977b709f2277eb035c0836592",
+          "ttsFingerprint": "98b19f7f428dc17147ca0ea9d3991b840dfb6e48d7e1c6e435bcd27380f23559"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.6,
+          "leadMs": 30,
+          "tailMs": 102
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.0,
+          "gapSeconds": 1.0,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "腰侧拉开",
+        "ref": {
+          "path": "packages/h-db-side-bend/voice/zh/phase.peak.m4a",
+          "sha256": "4822b15f1869c46778d1937b0a4901b3bcb178e68c2246cddc08cb690826de56",
+          "bytes": 9051,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "78cc1a85679e2b00876c8d735b82addd1f4bf49c637d7b13bd180ea4637b1d40",
+          "ttsFingerprint": "018e40ada1ec2d49c06c2b3cc01e68d953412121c2be36bbbc050e2b8b580d0e"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -3.0,
+          "leadMs": 30,
+          "tailMs": 85
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.0,
+          "gapSeconds": 1.367,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "拉回站直",
+        "ref": {
+          "path": "packages/h-db-side-bend/voice/zh/phase.end.m4a",
+          "sha256": "81a538d13f3e344902c9e7f0d0b343a27cb692a76833bfddd7dc3e3d03e482e8",
+          "bytes": 9533,
+          "durationSeconds": 1.021678
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "3fe4a915c50334a5ecde394b0a39ec058c30a6f2ec834a58c5052226803841ed",
+          "ttsFingerprint": "226b39317d517f760d5c868ab0e18afd75fb626a91caaba9f59017b883d77fb2"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.6,
+          "leadMs": 30,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.367,
+          "gapSeconds": 6.633,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Standing One-Dumbbell Side Bend",
+        "ref": {
+          "path": "packages/h-db-side-bend/voice/en/name.m4a",
+          "sha256": "58e48c802c95c9a06128f3857aef7e30845196f4aefd33a7b966c71a5c0911da",
+          "bytes": 15416,
+          "durationSeconds": 1.741497
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "6b4eb9f7bd0fee89941e6fee88b327f8cc374c2360da3b262b605f7beb58b64b",
+          "ttsFingerprint": "613393086821f81b4cba60bef6d88e3832d46fbf208e5b2deb04d0565beb3a1b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 81
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Hips still, bend toward the dumbbell and pull up with the other side of your waist",
+        "ref": {
+          "path": "packages/h-db-side-bend/voice/en/primaryCue.m4a",
+          "sha256": "9dcba76978e1a8444466e202c30be1f9e5ac74a4fb83f27b2172f6b39f71336e",
+          "bytes": 33342,
+          "durationSeconds": 3.924172
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "ade228da22218ab016605b538fa5087038713d1a0c5b0a2c8b8b4f9f8c18cd11",
+          "ttsFingerprint": "c31998c26c739b1be5dfb17df95f92f9a06d218c1f48425504e078048f2b9f02"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -1.9,
+          "leadMs": 30,
+          "tailMs": 94
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Bend sideways",
+        "ref": {
+          "path": "packages/h-db-side-bend/voice/en/phase.start.m4a",
+          "sha256": "b6db17e2bf7c27686c9ea3b4265a3ef6b0c480708a5c3d6d94e4d32d48cc9317",
+          "bytes": 9493,
+          "durationSeconds": 1.021678
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "d4294635712cbb772be9dc9853aa4e520eb45fb49c59a0ac866ba9416d18f0c8",
+          "ttsFingerprint": "8db1e27b71a73606ed0cd00e6607e7e8bcda72f9526c89b0484c45810ef45bf8"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 82
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.0,
+          "gapSeconds": 1.0,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Feel the side",
+        "ref": {
+          "path": "packages/h-db-side-bend/voice/en/phase.peak.m4a",
+          "sha256": "fae29cfad168ff646026c8e63a58fe9ca0b807655c4c53a0855835d3b310494c",
+          "bytes": 8206,
+          "durationSeconds": 0.882358
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "1a46c5bbed581b9f4bb099fa2e9553e3366faac061135b2e7beafe9bcab042c2",
+          "ttsFingerprint": "cf97c63d2dd92c8820317a45aaf2bc7fce7c237e1eef9c47aff6503092a07f43"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.3,
+          "leadMs": 20,
+          "tailMs": 82
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.0,
+          "gapSeconds": 1.367,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Stand tall",
+        "ref": {
+          "path": "packages/h-db-side-bend/voice/en/phase.end.m4a",
+          "sha256": "57c3444f71c2324bc463dff3ebe9a25c55adaa78d0421cbfc7ee6ef2ce489e86",
+          "bytes": 8212,
+          "durationSeconds": 0.882358
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "f631d16f4d25825bff82197f5a1bddace05d7b3c8afc1180f57aa92c0c43bd8d",
+          "ttsFingerprint": "be9117c57aba8d968dfb046d8eabd24bbe589c2c9b0b873ee6440c8eeed76edb"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 102
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.367,
+          "gapSeconds": 6.633,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-db-side-bend/voice/en/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

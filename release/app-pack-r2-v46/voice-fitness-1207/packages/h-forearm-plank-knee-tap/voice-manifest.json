@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-forearm-plank-knee-tap",
+  "definitionSha256": "1e3c2dc036487d8f252c132fb0c1a9ec3eac84ed81489e082bf7f0510a75408c",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.567,
+    "peak": 1.167,
+    "end": 2.267,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "前臂平板交替点膝",
+        "ref": {
+          "path": "packages/h-forearm-plank-knee-tap/voice/zh/name.m4a",
+          "sha256": "c0b02202a378a8f2912edd5cd39f5078b68eb1db08695715100294988d564e69",
+          "bytes": 16634,
+          "durationSeconds": 1.880816
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "1edf45f1a61b1aa548e237feb397da3129833b3723bd2190ffffc8290c83e98d",
+          "ttsFingerprint": "92db894fec2acf05c2f6bb968f894e5a68bd87af822e1c94977530268550a8f3"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.1,
+          "leadMs": 40,
+          "tailMs": 91
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "屁股和肩膀不动，一边膝盖弯下来轻点垫子再蹬直",
+        "ref": {
+          "path": "packages/h-forearm-plank-knee-tap/voice/zh/primaryCue.m4a",
+          "sha256": "5897d7c191a3d4ef34f6e0e6fb47dc1a921da2fc55b29e5275f8c6833a12b23b",
+          "bytes": 36440,
+          "durationSeconds": 4.318912
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "ad31b0436059e490b995072a2c53a5f3b706d89fa0a2eedfdeed0165880082bf",
+          "ttsFingerprint": "389f6b780f12e2b635f21f01ec1e3421f422f39ef3f7535d1b9130854da36f16"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 99
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "弯膝点垫",
+        "ref": {
+          "path": "packages/h-forearm-plank-knee-tap/voice/zh/phase.start.m4a",
+          "sha256": "90274ea04c2ee2ddf8d78e5270b15ac85cb025db540cd481b829d2d604f8d6b8",
+          "bytes": 8790,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "f4edd7a64fbadd0a37d8ab55e14e9a3ec2de7b968864ceaaef8d83c31270f8a6",
+          "ttsFingerprint": "0ca9b99c195f445b42c430b2a090a6ef274d74178cac9caaa6ad501430bce652"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 79
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.567,
+          "gapSeconds": 0.6,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "轻轻一点",
+        "ref": {
+          "path": "packages/h-forearm-plank-knee-tap/voice/zh/phase.peak.m4a",
+          "sha256": "4525b4f7101736d341d795d1627319378d7e311f48fe69bbe1fdf019723d2ace",
+          "bytes": 8785,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "c7035304f45c9f7173316a922f963cbe65db5b3355ee947d5f72aadffb991388",
+          "ttsFingerprint": "6d089899c6ca0a1fb45c8d269520efd9048e0c3d9dfeda7259d9e20265c47c71"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 79
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.167,
+          "gapSeconds": 1.1,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "腿再蹬直",
+        "ref": {
+          "path": "packages/h-forearm-plank-knee-tap/voice/zh/phase.end.m4a",
+          "sha256": "23a7b84409ac4863e7edfba754a4a8cab14ba5f7c6479797d37cae5d6d7d7261",
+          "bytes": 9669,
+          "durationSeconds": 1.044898
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "d02c82c96b10b3902d1bd66611ef5a4aaf1c936206c854f8ed4e206e5358b941",
+          "ttsFingerprint": "2e6040dfc3fa7937c090b090084c0f233c7678c2530b3760ae75d78d49c41b2f"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -15.9,
+          "truePeak": -2.6,
+          "leadMs": 30,
+          "tailMs": 95
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.267,
+          "gapSeconds": 3.733,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Forearm Plank Knee Taps",
+        "ref": {
+          "path": "packages/h-forearm-plank-knee-tap/voice/en/name.m4a",
+          "sha256": "0815a7025fb44cbe3c7e1e3e80a0983465aea2effd7082898d480db175cee611",
+          "bytes": 13086,
+          "durationSeconds": 1.462857
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "fbe064dadac2a3763f1711631b95de350d1d3cd79f2d4f5d492921685f6c2df1",
+          "ttsFingerprint": "6c9913af5c12ee229bd4442e6a88fdfdd0479998ef664119954812c18d6e4b9b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.3,
+          "truePeak": -3.1,
+          "leadMs": 30,
+          "tailMs": 83
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Hips and shoulders stay still; bend one knee to tap the mat and straighten it",
+        "ref": {
+          "path": "packages/h-forearm-plank-knee-tap/voice/en/primaryCue.m4a",
+          "sha256": "dab4189bfb14f66ce83ad6bf08a3b84871ddb4c27d8e8464a6f544c3cbd71451",
+          "bytes": 32608,
+          "durationSeconds": 3.831293
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "e96e8203a6cb5a22038f49af830c1088079dfaa992fcfcef105fdef750ab7aa3",
+          "ttsFingerprint": "beaf2be6773f1150e328159e64b44e43c6d2627e9a58e504f143354d09f5b7c9"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -3.7,
+          "leadMs": 40,
+          "tailMs": 81
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Tap the knee",
+        "ref": {
+          "path": "packages/h-forearm-plank-knee-tap/voice/en/phase.start.m4a",
+          "sha256": "4c22000e5b8e947f5c28af9fb11ab61aa7e8e8b7c1b9c3ae94fe4af6b21a545e",
+          "bytes": 7278,
+          "durationSeconds": 0.766259
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "1720c3069524ce91535911d34d958395eee57b029f1728ba91894eefdf83fdb7",
+          "ttsFingerprint": "8dceb5f2a74fa82a5ff1fb9374b862ded05f0e3f4a3d7af35d9ca498d9190296"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 96
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.567,
+          "gapSeconds": 0.6,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Light touch",
+        "ref": {
+          "path": "packages/h-forearm-plank-knee-tap/voice/en/phase.peak.m4a",
+          "sha256": "086a47c102cd1c955ba1e86d6d3fdf43256dcad3dbb110c0368c45d48b078596",
+          "bytes": 8195,
+          "durationSeconds": 0.882358
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "f10ab8205da79f1940e005654051f6c90b44813743ca9c613ad586fd2c30bb8a",
+          "ttsFingerprint": "7e53a7fcb98d26582db51998e881c70ab7d36408ae08de10c7d84938e74ea583"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.167,
+          "gapSeconds": 1.1,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Straighten the leg",
+        "ref": {
+          "path": "packages/h-forearm-plank-knee-tap/voice/en/phase.end.m4a",
+          "sha256": "ed0e5a3eeb23104442184db278066de31f00110f0661cc83a1c136767ea941e6",
+          "bytes": 9569,
+          "durationSeconds": 1.021678
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "e63ec879dd31a474f3e27f7ee9b5e99c7ccaaf4e3ef11be58aae519ceace24b3",
+          "ttsFingerprint": "3e4d4b613ddc37f48011ae53e4e78447dea57c21f7242b3ab4301b599711236d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 72
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.267,
+          "gapSeconds": 3.733,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-forearm-plank-knee-tap/voice/zh/phase.start.m4a",
+      "packages/h-forearm-plank-knee-tap/voice/en/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

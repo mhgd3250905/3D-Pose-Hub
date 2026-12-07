@@ -1,0 +1,150 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-squat-pulse",
+  "text": {
+    "path": "catalog/production/v3-text/h-squat-pulse.json",
+    "sha256": "45e6ddc74150b9a407ccc5313e0a8cf3de50d311205761124fc8a4d340bb0471",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-squat-pulse.json",
+    "sha256": "364e891dcc8012019b41d8820c790e470c528cb51efb26b307192ffa86c08127",
+    "spec": "drill-anim/specs/h-squat-pulse.js",
+    "specSha256Lf": "83e2161c3a852635d5bd5c614f14d6312c39b47417e9591106ed7ba1d8aca625"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "深蹲脉冲",
+      "en": "Squat Pulse"
+    },
+    "purpose": {
+      "zh": "蹲到大腿约与地面平行后不站起来，在低位小幅上下起伏，让大腿前侧和臀部一直用力，做完最后一下再站起",
+      "en": "Squat until your thighs are about level with the floor, then stay low and pulse up and down a little without standing up, so your quads and glutes keep working. Stand up after the last rep."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "蹲在低位小幅起伏，中间不站起来",
+          "en": "Stay low and pulse, no standing up in between"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚略比胯宽、脚尖稍向外，屁股向后坐，蹲到大腿约与地面平行，双臂向前伸平帮助平衡。",
+          "en": "Feet a little wider than your hips, toes slightly out; sit your hips back until your thighs are about level, arms reaching forward for balance."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "每次只起来约一拳高再沉回去，脚后跟踩实，膝盖对着脚尖；做完最后一下再慢慢站起来。",
+          "en": "Rise only about a fist's height and sink back, heels down, knees over your toes; after the last rep, stand up slowly."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "起伏太大，每下都快站直了",
+        "en": "Moving too far, nearly standing up each rep."
+      },
+      {
+        "zh": "膝盖往里扣，或者脚后跟离地",
+        "en": "Knees caving in or heels lifting."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "蹲不到那么低，就在半蹲的位置起伏",
+        "en": "Can't get that low? Pulse from a half squat."
+      },
+      {
+        "zh": "膝盖不舒服就把起伏做小一点，或者停下",
+        "en": "If your knees feel uncomfortable, make the pulses smaller or stop."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "adductors",
+        "hamstrings"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "startingSide": null,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 15,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_cycle",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 0.8
+        },
+        {
+          "id": "back",
+          "seconds": 0.8
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "深蹲脉冲",
+      "en": "Squat Pulse"
+    },
+    "primaryCue": {
+      "zh": "蹲在低位小幅起伏，中间不站起来",
+      "en": "Stay low and pulse, no standing up in between"
+    },
+    "phase.start": {
+      "zh": "蹲到低位",
+      "en": "Sit low"
+    },
+    "phase.peak": {
+      "zh": "小幅上起",
+      "en": "Pulse up"
+    },
+    "phase.end": {
+      "zh": "沉回低位",
+      "en": "Sink back"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 0.0,
+      "end": 0.5,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

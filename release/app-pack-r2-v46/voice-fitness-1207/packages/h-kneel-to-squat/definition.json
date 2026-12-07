@@ -1,0 +1,164 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-kneel-to-squat",
+  "text": {
+    "path": "catalog/production/v3-text/h-kneel-to-squat.json",
+    "sha256": "f6d5b92c4e33a37ae81614fae3e4c71753e3edb7c013c1165593940886ca7896",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b4/recipes/h-kneel-to-squat.json",
+    "sha256": "3e2bc9fa4b0321091b514ff48af57c0e01ff812c53dfb40d7608b324af2ac748",
+    "spec": "drill-anim/specs/h-kneel-to-squat.js",
+    "specSha256Lf": "fd4f4ec138d854c5f3779332a3382edf4a62f835396945b2bfb7e4af4bf633a2"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "跪立到深蹲往返",
+      "en": "Kneel to Squat"
+    },
+    "purpose": {
+      "zh": "从跪着一脚一脚站成深蹲再跪回，练腿的力量和蹲起的灵活",
+      "en": "Stepping from kneeling up into a deep squat and back builds leg strength and an easy deep squat."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "一只脚往前迈踩实，另一只脚跟上蹲到底",
+          "en": "Step one foot forward, then bring the other up into a full squat"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "蹲着时两只脚后跟都踩地，手往前伸帮你平衡。",
+          "en": "In the squat both heels stay down; reach your arms forward for balance."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "跪回也一只脚一只脚来，膝盖轻轻放到垫子上。",
+          "en": "Go back to kneeling one foot at a time, setting each knee down softly."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "两只脚轮流先迈：这次左脚先，下次就右脚先。",
+          "en": "Alternate your lead foot: left first this rep, right first the next."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "膝盖重重砸在地上",
+        "en": "Dropping your knees hard onto the floor."
+      },
+      {
+        "zh": "蹲着时脚后跟抬起来",
+        "en": "Heels lifting in the squat."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "跪着膝盖硌得疼就加厚垫子或垫条毛巾",
+        "en": "If kneeling hurts your knees, add a thicker mat or a folded towel."
+      },
+      {
+        "zh": "起不来就一只手扶椅子借点力",
+        "en": "If you can't get up, hold a chair with one hand for help."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "hip-flexors",
+        "calves",
+        "abs"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "kneeling",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 3.0
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 2.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "跪立到深蹲往返",
+      "en": "Kneel to Squat"
+    },
+    "primaryCue": {
+      "zh": "一只脚往前迈踩实，另一只脚跟上蹲到底",
+      "en": "Step one foot forward, then bring the other up into a full squat"
+    },
+    "phase.start": {
+      "zh": "迈步蹲起",
+      "en": "Step up"
+    },
+    "phase.peak": {
+      "zh": "深蹲",
+      "en": "Deep squat"
+    },
+    "phase.end": {
+      "zh": "跪回",
+      "en": "Kneel down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.7,
+      "peak": 4.4,
+      "end": 7.433,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

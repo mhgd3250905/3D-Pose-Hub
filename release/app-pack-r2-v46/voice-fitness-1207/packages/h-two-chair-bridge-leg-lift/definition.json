@@ -1,0 +1,157 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-two-chair-bridge-leg-lift",
+  "text": {
+    "path": "catalog/production/v3-text/h-two-chair-bridge-leg-lift.json",
+    "sha256": "9a111066e11bc8c2569bc3b8c66977aeaab073698db7b8db985edfcfb6ada9eb",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-two-chair-bridge-leg-lift.json",
+    "sha256": "105f68f1ad84cf8345e37941fd12c3c1be06a0a0f85dd7ef9d4b2663fc77161d",
+    "spec": "drill-anim/specs/h-two-chair-bridge-leg-lift.js",
+    "specSha256Lf": "10a7b7d08cc9badd167cd3023a718132ce7f660b298586411be6cb47ffefcb18"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "双椅仰卧挺身单腿上抬",
+      "en": "Two-Chair Bridge with Single-Leg Lift"
+    },
+    "purpose": {
+      "zh": "肩背躺在一把椅子上、脚跟搭在另一把椅子上，把身体撑成一条直线，再左右轮流把一条腿抬起、放回；练臀部、大腿后侧和核心，让身体只剩一只脚支撑时也不塌",
+      "en": "Lie with your upper back on one chair and your heels on another, lift your body into one straight line, then take turns lifting one leg and setting it back down. Builds your glutes, the backs of your thighs and your core so your body stays level even on one heel."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "身体撑成一条直线，抬腿时胯不往下掉",
+          "en": "Keep one straight line, don't let your hips drop as the leg lifts"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "两把椅子相距约一个身长；肩胛和上背横躺在一把椅面上，双脚跟搭在另一把椅子的椅面前沿，双手放在胯前，臀部抬起，让肩、胯、踝成一条直线。",
+          "en": "Set two chairs about one body length apart. Lie with your shoulder blades and upper back across one seat and both heels on the front edge of the other seat, hands resting on the front of your hips. Lift your hips until your shoulders, hips and ankles make one straight line."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "身体保持不塌，一条腿伸直慢慢抬起约 30 厘米，用 2 秒；在上面停 1 秒，再用 2 秒放回椅面，换另一条腿。左右各算 1 次。",
+          "en": "Without letting your body sag, lift one straight leg about 30 cm over 2 seconds, pause for 1 second, take 2 seconds to set it back on the seat, then do the other leg. Each leg counts as one rep."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "抬腿时胯往下沉，身体从中间折下去",
+        "en": "Letting your hips sink as the leg lifts so your body folds in the middle."
+      },
+      {
+        "zh": "抬腿那一侧的胯往下歪，或者支撑的脚跟在椅面上往前滑",
+        "en": "Letting the lifting side of your hips tip down, or letting the supporting heel slide along the seat."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "先确认两把椅子都稳、不会滑开，椅脚最好抵住墙或放在防滑垫上",
+        "en": "Make sure both chairs are steady and cannot slide apart; brace their legs against a wall or set them on a non-slip mat."
+      },
+      {
+        "zh": "身体撑不成一条直线时，先只做双脚搭椅的挺身，不抬腿",
+        "en": "If you cannot hold a straight line yet, practise the bridge with both heels on the chair and skip the leg lift."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "synergistMuscles": [
+        "abs",
+        "erectors"
+      ],
+      "equipment": [
+        "chair"
+      ],
+      "position": "supine",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 2.0
+        }
+      ],
+      "perSide": "alternate",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "双椅仰卧挺身单腿上抬",
+      "en": "Two-Chair Bridge with Single-Leg Lift"
+    },
+    "primaryCue": {
+      "zh": "身体撑成一条直线，抬腿时胯不往下掉",
+      "en": "Keep one straight line, don't let your hips drop as the leg lifts"
+    },
+    "phase.start": {
+      "zh": "身体成一线",
+      "en": "Body in a line"
+    },
+    "phase.peak": {
+      "zh": "一腿抬起",
+      "en": "Leg up"
+    },
+    "phase.end": {
+      "zh": "脚跟落回椅面",
+      "en": "Heel on the seat"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 11.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.0,
+      "peak": 2.3,
+      "end": 4.333,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

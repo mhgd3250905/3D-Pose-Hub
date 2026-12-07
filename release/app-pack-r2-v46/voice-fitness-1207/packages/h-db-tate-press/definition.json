@@ -1,0 +1,159 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-tate-press",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-tate-press.json",
+    "sha256": "54c0925992d98c91294fed7494464c1c62abb698bb23f1a02f12aa65fdef40cf",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-db-tate-press.json",
+    "sha256": "8197098fd368e6d08925920a189f20963829a9464305d3fa0e7b08d1d8d8b87e",
+    "spec": "drill-anim/specs/h-db-tate-press.js",
+    "specSha256Lf": "6661eb9864a5d5e69e7837b30e103977cd734551b63cc7660fd9d34709b01822"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "哑铃泰特推举",
+      "en": "Dumbbell Tate Press"
+    },
+    "purpose": {
+      "zh": "躺着用两只哑铃练手臂后侧，肘往外张、哑铃往胸口收，推的时候手臂后侧使劲",
+      "en": "Lie on your back with two dumbbells and work the backs of your arms: elbows flare out, the dumbbells come in to your chest, and your triceps push them back up."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手肘往外张，哑铃内侧一头落到胸口",
+          "en": "Flare your elbows out and lower the inner ends to your chest"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "仰卧屈膝、双脚踩垫，两手把哑铃举在胸口正上方，手臂伸直、掌心朝脚，两只哑铃头对头排成一条线。",
+          "en": "Lie on your back, knees bent, feet flat. Hold the dumbbells straight up over your chest, palms facing your feet, the two dumbbells end to end in one line."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "哑铃轻轻碰到胸口就停，别砸下去；手臂后侧发力把手肘伸直，推回起始位置。",
+          "en": "Stop as soon as they lightly touch your chest, no dropping. Straighten your elbows with the backs of your arms to press back to the start."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "把哑铃落向额头或头两边，做成了仰卧臂屈伸",
+        "en": "Bringing the dumbbells toward your forehead, which turns it into a skull crusher."
+      },
+      {
+        "zh": "手肘贴着身体往下放，大臂落到垫子上，做成了地板卧推",
+        "en": "Tucking your elbows and lowering your upper arms to the mat, which turns it into a floor press."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "先用轻哑铃，下放时盯着哑铃，慢慢碰到胸口",
+        "en": "Start light and keep your eyes on the dumbbells as you lower them slowly to your chest."
+      },
+      {
+        "zh": "手肘内侧或手腕不舒服就停下，换更轻的哑铃，或只放到一半",
+        "en": "If your inner elbows or wrists feel uncomfortable, stop, then go lighter or lower only halfway."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "triceps"
+      ],
+      "synergistMuscles": [
+        "chest",
+        "deltoids"
+      ],
+      "equipment": [
+        "dumbbell",
+        "mat"
+      ],
+      "position": "supine",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.3
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        },
+        {
+          "id": "rest",
+          "seconds": 0.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "哑铃泰特推举",
+      "en": "Dumbbell Tate Press"
+    },
+    "primaryCue": {
+      "zh": "手肘往外张，哑铃内侧一头落到胸口",
+      "en": "Flare your elbows out and lower the inner ends to your chest"
+    },
+    "phase.start": {
+      "zh": "手臂伸直",
+      "en": "Arms straight"
+    },
+    "phase.peak": {
+      "zh": "哑铃碰胸口",
+      "en": "Light touch on the chest"
+    },
+    "phase.end": {
+      "zh": "伸肘推回",
+      "en": "Press back up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 7.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.8,
+      "peak": 1.7,
+      "end": 2.633,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

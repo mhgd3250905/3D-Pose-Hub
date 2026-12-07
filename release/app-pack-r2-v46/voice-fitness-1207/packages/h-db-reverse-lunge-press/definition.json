@@ -1,0 +1,163 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-reverse-lunge-press",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-reverse-lunge-press.json",
+    "sha256": "169b970ef65beb636d6e95f6ea8c404b545c4f958ec5d35549b3799433af5dc6",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-db-reverse-lunge-press.json",
+    "sha256": "4343aa9b15eba1bd36a180feb733be1e8dc0e88d32304f80c7d4f597424552c2",
+    "spec": "drill-anim/specs/h-db-reverse-lunge-press.js",
+    "specSha256Lf": "64cc30ff5801c27120caa91d7d698d4a045b239f7846ed3ea782e395467db41b"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "哑铃后撤弓步接单臂推举",
+      "en": "Dumbbell Reverse Lunge to Single-Arm Press"
+    },
+    "purpose": {
+      "zh": "一只手托着哑铃，先往后撤一步蹲下再站回来，接着把哑铃推过头顶，一下练到大腿、屁股和肩膀",
+      "en": "Hold one dumbbell at your shoulder, step back into a lunge and stand back up, then press the dumbbell overhead to work your thighs, glutes and shoulder in one move."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "前脚蹬地站回并脚，再把哑铃推过头顶",
+          "en": "Drive through your front foot to stand, then press overhead"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "站直，一只手把哑铃托在同一侧肩前，掌心朝内；同一侧的脚往后撤一大步，两腿弯下去，后膝停在离地一点的地方。",
+          "en": "Stand tall with one dumbbell at the shoulder on the same side, palm facing in. Step that same foot a long way back and bend both knees until the back knee stops just above the floor."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "两脚并拢站直后再推，推到手臂伸直停一秒，慢慢放回肩前；上身挺直，别往前趴。同一侧做完再换另一侧。",
+          "en": "Only press once your feet are together and you are standing tall. Straighten your arm, hold for a second, then lower slowly to your shoulder. Keep your chest up and do not fold forward. Finish one side before switching to the other."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "还没站直就急着推，用腿把哑铃顶上去",
+        "en": "Pressing before you are fully standing and using your legs to throw the dumbbell up."
+      },
+      {
+        "zh": "后膝砸到地上，或者前膝往里倒",
+        "en": "Letting the back knee bang the floor or the front knee cave in."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "站不稳就先不拿哑铃练后撤步，或在旁边扶着椅背",
+        "en": "If you feel wobbly, practise the step back without the dumbbell or keep a chair back beside you."
+      },
+      {
+        "zh": "举过头顶时肩膀发紧，就换轻一点的哑铃，推到手臂快伸直为止",
+        "en": "If your shoulder feels tight overhead, use a lighter dumbbell and stop just short of a straight arm."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes",
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "triceps",
+        "hamstrings",
+        "abs"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 3.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.0
+        },
+        {
+          "id": "rest",
+          "seconds": 0.5
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "哑铃后撤弓步接单臂推举",
+      "en": "Dumbbell Reverse Lunge to Single-Arm Press"
+    },
+    "primaryCue": {
+      "zh": "前脚蹬地站回并脚，再把哑铃推过头顶",
+      "en": "Drive through your front foot to stand, then press overhead"
+    },
+    "phase.start": {
+      "zh": "托铃站直",
+      "en": "Stand tall, rack"
+    },
+    "phase.peak": {
+      "zh": "推过头顶",
+      "en": "Press overhead"
+    },
+    "phase.end": {
+      "zh": "哑铃回到肩前",
+      "en": "Dumbbell at the shoulder"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 12.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.767,
+      "peak": 1.667,
+      "end": 2.6,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

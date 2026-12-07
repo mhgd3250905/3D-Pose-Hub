@@ -1,0 +1,319 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "t-supported-db-supination",
+  "definitionSha256": "cd75fb72490ddc722a0a7158976d680197c5e65c37a81644ca21a833194f22b2",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.7,
+    "peak": 2.0,
+    "end": 3.533,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "单头哑铃向外转",
+        "ref": {
+          "path": "packages/t-supported-db-supination/voice/zh/name.m4a",
+          "sha256": "dd69c7d44c2c982c7847326dc7ee8f15ac20e8ed8d3983abcb26c8995d781f76",
+          "bytes": 13926,
+          "durationSeconds": 1.555737
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "c58bc5108d97516f94b01cf0479fb6b72aef757682054353d8b5e7b009485fe8",
+          "ttsFingerprint": "442008da757863f7e5bc9946cb1091de19e46e9e4976b0946a6d4d9386a98a47"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 86
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "小臂贴住凳面，只把铃头往外转倒",
+        "ref": {
+          "path": "packages/t-supported-db-supination/voice/zh/primaryCue.m4a",
+          "sha256": "e3f330c6331b4efea53da37269a7bbb41380c03cbcb2a045a125e580d7520e81",
+          "bytes": 25934,
+          "durationSeconds": 3.041814
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "99a498af34664200d728b1d7b134c342c15a8d6eb8be1f98058dacd80c2d5cd9",
+          "ttsFingerprint": "55cff75836616a144474478874fbbb628507e8b57ea7e080af9e30a7762fe344"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -3.5,
+          "leadMs": 30,
+          "tailMs": 92
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "往外转",
+        "ref": {
+          "path": "packages/t-supported-db-supination/voice/zh/phase.start.m4a",
+          "sha256": "ba562f2fc964a4b055c1284b50bf1099ffe1ddfa2a6bba4840d749b193f62628",
+          "bytes": 7823,
+          "durationSeconds": 0.812698
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "ec37bfc3a29fa7814c12e14c6fa3397d1a8cd91cf7ac0596c2e851a24a1c3257",
+          "ttsFingerprint": "89857e3cdb8614f90b325245ae801efd05c144dc1372932e60cc2bd41a0dd047"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -3.2,
+          "leadMs": 40,
+          "tailMs": 93
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.7,
+          "gapSeconds": 1.3,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "停在接近平",
+        "ref": {
+          "path": "packages/t-supported-db-supination/voice/zh/phase.peak.m4a",
+          "sha256": "82d5139388f7c33f0627d1d2d92f53d6cad7a1ec379553512efdf86b67c83604",
+          "bytes": 11198,
+          "durationSeconds": 1.230658
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "8740e6eeadd0780c6637b5bca20bed92fe059e81586830f573153defaf4e32f8",
+          "ttsFingerprint": "7e8cd8d6f34d0c27594e2fc7c8c5159f1e756eb02384c6660088b1d8b8b69755"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -4.2,
+          "leadMs": 40,
+          "tailMs": 91
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.0,
+          "gapSeconds": 1.533,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "转回竖直",
+        "ref": {
+          "path": "packages/t-supported-db-supination/voice/zh/phase.end.m4a",
+          "sha256": "80faf85936b49de96b8b328e17080c281cfdce68d187593443a3c3288b97a257",
+          "bytes": 9356,
+          "durationSeconds": 0.998458
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "a753f0aaa518268daf906ba167eb0ffd43f28fd5d0393f48ffd835c7ca21c9ab",
+          "ttsFingerprint": "e2a93f4d9f11985ac1b48d3db7b86a9b77a4880b62d8306b288389d24263eb23"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 88
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.533,
+          "gapSeconds": 0.967,
+          "fit": "schedule-early"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Single-Head Dumbbell Outward Turn",
+        "ref": {
+          "path": "packages/t-supported-db-supination/voice/en/name.m4a",
+          "sha256": "90c45d9969d238a0c9f0a41134b713135e1225a6d35a4936139fc9e85656100b",
+          "bytes": 15716,
+          "durationSeconds": 1.787937
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "79525f63e9b710e46942804138d1b7864ef022b6f61c729235caae500a3bc98c",
+          "ttsFingerprint": "1555dfb4a692c2a11235e143f67d840e2a54ac01693083da2e4d6ca519e5cd6f"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.1,
+          "leadMs": 30,
+          "tailMs": 88
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Keep your forearm on the stool and turn the dumbbell head outward",
+        "ref": {
+          "path": "packages/t-supported-db-supination/voice/en/primaryCue.m4a",
+          "sha256": "8c27c95a3bf0fc77c12a9e09e23eeae9f5622d15d1ab4ffb9af9bb769658acaa",
+          "bytes": 24355,
+          "durationSeconds": 2.809615
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "36abeb3d7c8bf77ce58a37a2cfccb028657f0ea0fd8cae6f016ae7f98415665f",
+          "ttsFingerprint": "516c7c351a1438631af671f02e69b4184406a2e0d36feccb2f9288f0932c510d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.1,
+          "leadMs": 30,
+          "tailMs": 80
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Turn outward",
+        "ref": {
+          "path": "packages/t-supported-db-supination/voice/en/phase.start.m4a",
+          "sha256": "98e354e61c7dca8eedb879d09bcae1907237282c635324cdf14e838ec2e489c8",
+          "bytes": 7433,
+          "durationSeconds": 0.789478
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "5f896cc618c6a40c122c87452e1ed1a37b89cb86826c1357f7c689c817b6a106",
+          "ttsFingerprint": "4bf0868bed8f4943a2bd1cb59e260a4d094cac417306a6475d331f37a076d1db"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.6,
+          "leadMs": 40,
+          "tailMs": 99
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.7,
+          "gapSeconds": 1.3,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "Pause near level",
+        "ref": {
+          "path": "packages/t-supported-db-supination/voice/en/phase.peak.m4a",
+          "sha256": "6362f92520507cb80e03848249f3e4979d1597fabd59e2dcdfa0dee418b09457",
+          "bytes": 9664,
+          "durationSeconds": 1.044898
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "5d1039f439623bac1263a2ad96e1e657cf593d54b2a2a7457ca74ff57b5155da",
+          "ttsFingerprint": "255fcf84260fe5f141104aae803723dfb46f623c9d1f3615a87e8701db7f89e4"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.0,
+          "leadMs": 40,
+          "tailMs": 85
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.0,
+          "gapSeconds": 1.533,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Turn upright",
+        "ref": {
+          "path": "packages/t-supported-db-supination/voice/en/phase.end.m4a",
+          "sha256": "67e95d385c1d7aaa753c186cd7b4b9eaccbaa5c341c69d00b9e117786daf65fb",
+          "bytes": 8179,
+          "durationSeconds": 0.882358
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "61666dd3b785f606bdc9e6ed74cbc13c3a442163802af538aa44c182d4fd93ba",
+          "ttsFingerprint": "5d9a6eaebb734dc6fedb23edd162ee17dadb18f0477d12cd2e25f17e8ec315e7"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.533,
+          "gapSeconds": 0.967,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/t-supported-db-supination/voice/zh/phase.end.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

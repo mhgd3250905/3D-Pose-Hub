@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-standing-trunk-rotation",
+  "text": {
+    "path": "catalog/production/v3-text/h-standing-trunk-rotation.json",
+    "sha256": "be5d26f1cde7069ca81f44f2d9919a8abe3df807a5db5ac4803fe940105f589f",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b6-anti/recipes/h-standing-trunk-rotation.json",
+    "sha256": "6b843f96fccd6828d6788c3faccc16f294f611fa03d006825efb36a1c5e5c78e",
+    "spec": "drill-anim/specs/h-standing-trunk-rotation.js",
+    "specSha256Lf": "24f3c1218753a4f3e806043d76e62a58f1b5c17cf2c7c106fd4de8c3a5b47d6e"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "站姿平举转体",
+      "en": "Standing Trunk Rotation"
+    },
+    "purpose": {
+      "zh": "胯不动只转上身，让上背转得开",
+      "en": "Turning only your upper body while your hips stay still loosens your upper back."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "胯和膝盖一直朝前，胸口带着平举的两手往一边转",
+          "en": "Hips and knees face forward; your chest turns your straight arms to one side"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "两脚比肩稍宽，膝盖微弯，两手往前平举到胸口高，中间隔一拳。",
+          "en": "Feet a bit wider than your shoulders, knees soft, arms straight out at chest height a fist apart."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "头跟着胸口一起转，别光扭脖子；往两边各转一回，算 1 次。",
+          "en": "Your head turns with your chest, not on its own. One turn each way is one rep."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "胯和膝盖跟着一起转过去",
+        "en": "Hips and knees turning along with you."
+      },
+      {
+        "zh": "只是胳膊甩过去，胸口没转",
+        "en": "Swinging the arms without turning the chest."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腰扭着发紧时，转小一点，有拉开的感觉就够了",
+        "en": "If your lower back feels tight, turn less; a gentle stretch is enough."
+      },
+      {
+        "zh": "胳膊举累了，就两手交叉放在胸前转",
+        "en": "If your arms tire, cross them over your chest and keep turning."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "obliques"
+      ],
+      "synergistMuscles": [
+        "abs",
+        "deltoids"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.3
+        },
+        {
+          "id": "hold",
+          "seconds": 0.6
+        },
+        {
+          "id": "back",
+          "seconds": 1.1
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "站姿平举转体",
+      "en": "Standing Trunk Rotation"
+    },
+    "primaryCue": {
+      "zh": "胯和膝盖一直朝前，胸口带着平举的两手往一边转",
+      "en": "Hips and knees face forward; your chest turns your straight arms to one side"
+    },
+    "phase.start": {
+      "zh": "往一边转",
+      "en": "Turn your chest"
+    },
+    "phase.peak": {
+      "zh": "转到最远",
+      "en": "As far as it goes"
+    },
+    "phase.end": {
+      "zh": "转回正中",
+      "en": "Back to center"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.833,
+      "peak": 2.0,
+      "end": 4.033,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

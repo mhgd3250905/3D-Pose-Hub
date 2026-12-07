@@ -1,0 +1,157 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-single-leg-rdl-knee-drive",
+  "text": {
+    "path": "catalog/production/v3-text/h-single-leg-rdl-knee-drive.json",
+    "sha256": "0b5f0b129beaade822628ed5c98013faa449027e831201c3a45504c939e6d57c",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-single-leg-rdl-knee-drive.json",
+    "sha256": "60229e8d7dd8d34e0b991e16a3945f02f2fce72ebe63153a6dc80a28f312f3c5",
+    "spec": "drill-anim/specs/h-single-leg-rdl-knee-drive.js",
+    "specSha256Lf": "d0f5611e9db583dcffd0ce49d3ecefaf641c44cba490ef27a19581b3b30607ce"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "单腿前倾接提膝",
+      "en": "Single-Leg RDL to Knee Drive"
+    },
+    "purpose": {
+      "zh": "单脚站，另一条腿伸直向后抬、上身前倾到接近水平，再起身把后面那条腿直接向前提膝到大腿水平、单脚站稳；练大腿后侧和臀部，同时练单腿平衡和提膝的力量",
+      "en": "Stand on one foot, reach the other leg straight back as your upper body tips forward to nearly level, then stand up and drive that same knee straight up in front until your thigh is level, balancing on one foot. Works the backs of your thighs and your glutes while training single-leg balance and a strong knee drive."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "前倾时后腿伸直，起身直接提膝单脚站",
+          "en": "Reach the leg back, stand up and drive the knee"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚并拢站直，双臂自然垂在身体两侧，重心移到一只脚上，这条腿膝盖微微放松。",
+          "en": "Stand tall with your feet together and arms relaxed at your sides, then shift your weight onto one foot with that knee slightly soft."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "屁股往后推、上身前倾到接近水平，另一条腿伸直向后抬，和上身连成一条线，双臂自然垂向地面；然后起身，后面那条腿不落地，直接向前把膝盖提到大腿水平，单脚站稳约 1 秒，再前倾做下一次。一侧做完所有组再换另一侧。",
+          "en": "Push your hips back and tip your upper body forward to nearly level while the other leg stays straight and rises behind you in one line with your body, arms hanging toward the floor. Then stand up and, without touching down, drive that knee up in front until your thigh is level; balance on one foot for about a second, then tip forward into the next rep. Finish all sets on one side before switching."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "前倾时弓背、低头，后腿弯着往上甩",
+        "en": "Rounding your back and dropping your head, or swinging the back leg up with a bent knee."
+      },
+      {
+        "zh": "前倾时胯往外翻、身体转开，提膝时上身往后仰",
+        "en": "Letting your hips twist open as you tip forward, or leaning back as you drive the knee up."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "站不稳就扶着椅背或墙做，前倾浅一点",
+        "en": "If you feel unsteady, hold a chair back or a wall and tip forward less."
+      },
+      {
+        "zh": "大腿后侧或腰不舒服就前倾浅一点、慢一点做",
+        "en": "If the backs of your thighs or your lower back feel uncomfortable, tip forward less and move more slowly."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "hamstrings",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "hip-flexors",
+        "abs",
+        "calves"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.4
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 0.6
+        }
+      ],
+      "perSide": "each-side-separately",
+      "sideSwitchSeconds": 10,
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "单腿前倾接提膝",
+      "en": "Single-Leg RDL to Knee Drive"
+    },
+    "primaryCue": {
+      "zh": "前倾时后腿伸直，起身直接提膝单脚站",
+      "en": "Reach the leg back, stand up and drive the knee"
+    },
+    "phase.start": {
+      "zh": "单脚站好",
+      "en": "Stand on one foot"
+    },
+    "phase.peak": {
+      "zh": "前倾、后腿伸直",
+      "en": "Tip forward, leg back"
+    },
+    "phase.end": {
+      "zh": "提膝单脚站",
+      "en": "Knee up, one foot"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.833,
+      "peak": 1.7,
+      "end": 4.433,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-double-pigeon",
+  "text": {
+    "path": "catalog/production/v3-text/h-double-pigeon.json",
+    "sha256": "c4cab127cab3a3ea750b60e2c91b2c5f5130ab60f57b4871165156269620e83b",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b6/recipes/h-double-pigeon.json",
+    "sha256": "ab95e4dc50fa4de3762b558a594f2f43c486f71657d0bea1ee27b1f428fef6c4",
+    "spec": "drill-anim/specs/h-double-pigeon.js",
+    "specSha256Lf": "7279e38339c60bf6e79a6a95e55bd9ab95b4396408c9071fe8d4d8607a55a8f9"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "坐姿双鸽式",
+      "en": "Double Pigeon"
+    },
+    "purpose": {
+      "zh": "两条小腿上下叠着坐、上身往前倾，拉开两边屁股和胯外侧，帮你开胯",
+      "en": "Sitting with your shins stacked and leaning forward stretches the outer hips and butt to open your hips."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "两条小腿上下叠齐，背挺直往前倾",
+          "en": "Stack your shins and lean forward with a long back"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "上面的脚踝放在下面的膝盖上，下面的脚踝在上面膝盖底下，两只脚都勾着。",
+          "en": "Top ankle on the bottom knee, bottom ankle under the top knee; flex both feet."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "手指往前爬，两边屁股都坐实。",
+          "en": "Walk your fingertips forward; keep both sit bones down."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "弓着背往前趴",
+        "en": "Rounding your back to get lower."
+      },
+      {
+        "zh": "上面的膝盖翘得高还硬往下压",
+        "en": "Forcing the top knee down when it sits high."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "膝盖有扭着的疼就把上面的脚放到地上，改成盘腿前倾",
+        "en": "If a knee feels twisted, put the top foot on the floor and lean forward from a cross-legged seat."
+      },
+      {
+        "zh": "胯外侧太紧坐不直，就坐在叠好的毛巾上做",
+        "en": "If the outside of your hips is too tight to sit tall, sit on a folded towel."
+      }
+    ],
+    "tags": {
+      "category": "stretch",
+      "activeMuscles": [
+        "glutes",
+        "hip-rotators"
+      ],
+      "synergistMuscles": [
+        "lower-back"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "seated",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 30,
+      "restSeconds": 15
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "sideSwitchSeconds": 10,
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "坐姿双鸽式",
+      "en": "Double Pigeon"
+    },
+    "primaryCue": {
+      "zh": "两条小腿上下叠齐，背挺直往前倾",
+      "en": "Stack your shins and lean forward with a long back"
+    },
+    "phase.start": {
+      "zh": "叠好小腿",
+      "en": "Stack shins"
+    },
+    "phase.peak": {
+      "zh": "往前倾",
+      "en": "Lean in"
+    },
+    "phase.end": {
+      "zh": "坐直",
+      "en": "Sit tall"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 27.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 4.0,
+      "peak": 5.0,
+      "end": 9.533,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

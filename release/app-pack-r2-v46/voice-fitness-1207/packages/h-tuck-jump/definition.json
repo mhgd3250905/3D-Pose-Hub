@@ -1,0 +1,150 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-tuck-jump",
+  "text": {
+    "path": "catalog/production/v3-text/h-tuck-jump.json",
+    "sha256": "9070b864551b3d622e518c4486ecd52c2c74ddcf8dfa134ef4178522ac2e7588",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-tuck-jump.json",
+    "sha256": "00cb3ff3f6edecefec765994b28030872c4b04ca886803672bad7bd466247d7a",
+    "spec": "drill-anim/specs/h-tuck-jump.js",
+    "specSha256Lf": "16f3734bfcd9f3b1ef148ce1000e5af1496e4ccfe6aafc1f6656aba39d02c9d8"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "抱膝跳",
+      "en": "Tuck Jump"
+    },
+    "purpose": {
+      "zh": "原地连跳，在空中把膝盖提向胸口，练腿的爆发力，心跳也跟着上来",
+      "en": "Jump on the spot and snap your knees up toward your chest in the air to build leg power and get your heart pumping."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "膝盖提向胸口，双手往前迎向膝盖",
+          "en": "Knees up to your chest, hands reaching forward to meet them"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚与髋同宽，先屈膝半蹲、手臂往后摆，再用前脚掌蹬地、手臂往前甩着跳起来。",
+          "en": "Feet hip-width. Dip into a half squat with your arms swinging back, then drive through the balls of your feet and swing your arms forward as you jump."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "落地前把腿放下来，前脚掌先着地，膝盖顺势弯曲卸掉冲劲，站稳了再跳下一个。",
+          "en": "Let your legs drop before touch-down: balls of the feet first, knees bending to soak up the landing. Get steady before the next jump."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "落地时腿绷得笔直，砰的一声砸在地上",
+        "en": "Landing stiff-legged with a loud thud."
+      },
+      {
+        "zh": "弯腰低头去够膝盖，膝盖其实没提上来",
+        "en": "Hunching over to meet your knees instead of lifting them."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "跳不动就改成原地高提膝，不离地，一条腿一条腿往胸口提",
+        "en": "Too much? Do standing high knee lifts instead: no jumping, one knee up toward your chest at a time."
+      },
+      {
+        "zh": "穿好运动鞋，找块不滑的地方跳，膝盖或脚踝疼就停下",
+        "en": "Wear trainers on a non-slip floor, and stop if your knees or ankles hurt."
+      }
+    ],
+    "tags": {
+      "category": "cardio",
+      "activeMuscles": [
+        "quadriceps",
+        "glute-max",
+        "calves"
+      ],
+      "synergistMuscles": [
+        "hip-flexors",
+        "abs"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "back",
+          "seconds": 1.3
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "抱膝跳",
+      "en": "Tuck Jump"
+    },
+    "primaryCue": {
+      "zh": "膝盖提向胸口，双手往前迎向膝盖",
+      "en": "Knees up to your chest, hands reaching forward to meet them"
+    },
+    "phase.start": {
+      "zh": "半蹲蓄力",
+      "en": "Dip and load"
+    },
+    "phase.peak": {
+      "zh": "提膝到胸",
+      "en": "Knees to chest"
+    },
+    "phase.end": {
+      "zh": "屈膝落地",
+      "en": "Land soft"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.933,
+      "peak": 1.133,
+      "end": 1.333,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

@@ -94,7 +94,7 @@ ffmpeg -hide_banner -version | Select-Object -First 1
 python -m py_compile $TR; echo $LASTEXITCODE
 Select-String -Path $TR -Pattern '^\s*BUCKET\s*=|^class R2'
 python $T0/voice_fill.py --out "$env:TEMP\p46-vf-check" --check-only   # {"actions": 248, "plannedClips": 3488, "baseClips": 2480, "guideClips": 1008, …7 个 guideChangedFromMain…, "tempoHits": 0}
-python $T0/test_voice.py                          # 约 5–15 分钟；最后一行 {"passed": 44, "total": 44, "failed": []}；退出码 0
+python $T0/test_voice.py                          # 约 5–15 分钟；最后一行 {"passed": 40, "total": 40, "failed": []}；退出码 0
 python tools/action-package-v3/text.py            # 最后一行 "failed": 0
 python tools/action-package-v3/text.py --tempo    # 最后一行 "tempoHits": 0
 python tools/ai-tags/validate.py --strict         # 最后两行 library actions: 642 … missing: 0 / OK
@@ -301,7 +301,15 @@ SDK 名字离线包 $P\sdk-voice-names\（<n> 个 m4a + manifest.json，未上�
 0–C 约 15–25 分钟（test_voice 5–15 分钟）；D 约 2 分钟；E 约 25–40 分钟（8 × pub get + 测试）；F 约 40–70 分钟（3492 个小对象，约 52 MB）；G 约 15–25 分钟（1776c55 全量下载 3488 条）；H、I 各约 15–25 分钟；J 约 3 分钟。**合计约 2.5–3.5 小时。**
 
 ## 沙箱自测（hark-sk，2026-12-07，本分支同一份代码）
-见文末「自测结果」一节（提交时写入）。
+- 合成：`voice_fill.py` 沙箱真 Edge TTS **3488 / 3488**（基础 2480 + 讲解 1008），技术核验失败 0、标点重试 0，TTS 请求 3208 次（其余命中同句缓存），过程中 1 次瞬时网络错误自动重试后恢复；`voice-run.json` 随分支提交。录音 53,121,423 字节。h-wall-dead-bug `g.rem.1` 中文 = 「腰翘起来，脚就抬高点」、英文 = "Back arching? Lift the heel higher"（mhgd 16:35）。
+- `python tools/voice-fitness-1207/test_voice.py`：**40 / 40 通过**（假 r2-v45 = `build_pack.catalog_build` 同结构 + 假公网 + 假 R2 客户端 + 本分支真录音）：
+  - 计划 248 / 3488 / 7 条新讲解 / tempo 0；快照：dev 不是 r2-v45 卡写入的指针 → 退出 1 不落盘；正常 → dev r2-v45、beta / stable r2-v44、gap 404，live-before 原字节落盘，重跑只核对。
+  - build：缺 1 条录音（h-wall-dead-bug en/g.rem.1）→ 退出 1、`missing` 列出该条、不建输出；录音字节被换 → 退出 1；r2-v45 目录与 dev 指针不符 → 退出 1；正常 → 3488 录音 / 3492 上传对象，重跑逐字节相同；前 340 项逐字节 = r2-v45（旧录音一条不动），248 项只差 voice / voiceGuide；语义目录字节不变；candidate 只有 dev / beta。
+  - verify local / absent 3492；R2 已有不同对象 → upload 退出 1 不覆盖；上传前 prepare 被拒；503 退避后全传、每个 PUT 带 `If-None-Match: *`、`catalog.json` 最后；续传不重传；readback / online 3492；local-preflight 八份日志通过、缺 1776c55 那份 → 退出 1。
+  - prepare 回滚文件 = 快照原字节（dev r2-v45、beta r2-v44）；先 beta / 切 stable 被拒；dev apply + verdict 通过；beta 直接 r2-v44 → r2-v46，失败日志 verdict → 退出 3、beta 自动写回 r2-v44 原字节、dev 保持 r2-v46；stable / af-plans 从未写；指针 PUT 3 次全带 `If-Match`；路径断言全部用 `Path` 比较（Windows 安全）。
+- 真 SDK 本地预检（沙箱 Flutter，`p46_preflight_test.dart` 原样，对上面 build 出的包、基线为假 r2-v45，本地模式、录音全量）：**0.8.0（036b5fcd）、1.0.5（5dcb0555）、1776c55 三版都 `All tests passed`**：588 解析、248 项补语音、3488 条录音字节 / SHA 全对、pending 0、讲解缺片 0、旧动作讲解句 662 不变、新动作讲解句 504、AI 目录 0 问题；1776c55 离线名字：`hitsBefore` 486 → `hitsAfter` 486（回退 0），新名字 496 条未内置。`local-preflight` 解析这三份真日志只报「日志数不足 8」。
+- 仓库校验：`text.py` 641 条 0 失败、`--tempo` 0（dead-bug 改字后重跑）；`validate.py --strict` / `index.py --check` 见 A 步（沙箱结果附在派卡消息）。
+- 沙箱验不了的：真 r2-v45 产物（`$P45`）与 r2-v45 卡写入的 dev 指针、真 R2 客户端、候选 / 线上模式 SDK 预检、其余五版 SDK、真机播放与人工试听。
 
 ## 附：本分支 `tools/voice-fitness-1207/`
 | 文件 | 作用 |

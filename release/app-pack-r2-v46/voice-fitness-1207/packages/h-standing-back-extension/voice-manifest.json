@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-standing-back-extension",
+  "definitionSha256": "b1f3476e22b3ef734f0c3967dd4c8db5355c0d377341da427612be0e2d5bc62e",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.5,
+    "peak": 1.5,
+    "end": 4.267,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "站姿双手扶腰后仰",
+        "ref": {
+          "path": "packages/h-standing-back-extension/voice/zh/name.m4a",
+          "sha256": "f51990a52056693c853903f151f85b1eae2a3b6416429771775c191bae3fa425",
+          "bytes": 15085,
+          "durationSeconds": 1.695057
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "282e2278f23287570e918c00fd7b89ce8c3c73965127d66849ab6fc6b4804bdc",
+          "ttsFingerprint": "ed66cefa2b2a8c6b3bfbe3e84933bf3d00c18769cca9f0ea2156a231ce3e5c1b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.6,
+          "leadMs": 30,
+          "tailMs": 85
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "双手扶腰，胯往前送，胸口向上抬",
+        "ref": {
+          "path": "packages/h-standing-back-extension/voice/zh/primaryCue.m4a",
+          "sha256": "74a91fc8e6e77a645bc8f0c2d86d8744c989dee0194a575329f12e5f9d33a4f4",
+          "bytes": 27803,
+          "durationSeconds": 3.250794
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "217e5128fd246f32830d2a1f31d1709741fa18700d1103a86e3348cd44ea6066",
+          "ttsFingerprint": "b8886907af71c80a69566ad929a7ada496ec0c12383fb3db909d4683fd573066"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 81
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "扶腰站直",
+        "ref": {
+          "path": "packages/h-standing-back-extension/voice/zh/phase.start.m4a",
+          "sha256": "9c04af932b6bee3d6be3715387c188c15cb4e7fa599af35c5354a16033e01c2b",
+          "bytes": 9653,
+          "durationSeconds": 1.044898
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "8e4583a7dc1ca3f1ccecf756984b89fdfb08578483ef23d4ab415aa300738b1d",
+          "ttsFingerprint": "7ca1b73f960ab03bf180feb02d6503ee9176d0572b114d8e6eb4c2e8e8b68159"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.0,
+          "leadMs": 40,
+          "tailMs": 95
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.5,
+          "gapSeconds": 1.0,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "胸口上抬后仰",
+        "ref": {
+          "path": "packages/h-standing-back-extension/voice/zh/phase.peak.m4a",
+          "sha256": "a9d10dcd5b0ea0772fa9fd7f9ab0650f6a6177b0ac160e2c8d0866306d2ca2d8",
+          "bytes": 12420,
+          "durationSeconds": 1.369977
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "835e50a0db69cc2ea0d8a7aeb699b42eec0745856f60ef48f85feec9505d56a6",
+          "ttsFingerprint": "f39e12aa60546b4605456553d7ca908b85ef74b7424acc1e79f7d7c824736f7d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 90
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.5,
+          "gapSeconds": 2.767,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "回到站直",
+        "ref": {
+          "path": "packages/h-standing-back-extension/voice/zh/phase.end.m4a",
+          "sha256": "27b31c94a387ef09eceae213c7b3ca218474b75cd4eb532dc344b15c8f0494db",
+          "bytes": 9224,
+          "durationSeconds": 0.998458
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "43b4b8f8f0b341d073b3ed5c115cef18971df32f12f738ad619fce13fc4ba954",
+          "ttsFingerprint": "c5227fe9a18d9c760a7061dff39fd7db79cfe3c6c22a98a5fd8e797f3b3d93f2"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 98
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 4.267,
+          "gapSeconds": 5.733,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Standing Back Extension",
+        "ref": {
+          "path": "packages/h-standing-back-extension/voice/en/name.m4a",
+          "sha256": "69c02f8be4e1234a331a8605cec8b7dfc0cf1711896dfceae47711aa9fe2e2d6",
+          "bytes": 13196,
+          "durationSeconds": 1.462857
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "00cd7af5e8116ede70077a88def6e215b212b7ceb60c94fa3e5eecb33e6dd9d0",
+          "ttsFingerprint": "fffc1fb64b7f9a7d4a72f0e6f5771e896466f5dd9171b9064b3e7dd4fc05a3ed"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 93
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Hands on your lower back, hips forward, chest lifts",
+        "ref": {
+          "path": "packages/h-standing-back-extension/voice/en/primaryCue.m4a",
+          "sha256": "3c4eaa719e23e50699d11b4511e3756e3f1a4a4ed3153d8a769d68cc717210dc",
+          "bytes": 26725,
+          "durationSeconds": 3.111474
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "34a23e4cef79c5752c124a04f636cba014af041c7977d39b326988bd55d68570",
+          "ttsFingerprint": "daa7dcb519d2c5f388a15a16a0077ae45b063e9d388fa72a1b11986dd877bb31"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.0,
+          "leadMs": 30,
+          "tailMs": 81
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Stand tall, hands on back",
+        "ref": {
+          "path": "packages/h-standing-back-extension/voice/en/phase.start.m4a",
+          "sha256": "af0959dd6666af10798416dd9273c6002f66324f9214aaa2dcc61c1b9c35efa9",
+          "bytes": 15616,
+          "durationSeconds": 1.787937
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "768fed6a1af1961d14d5b88116477c7f4b47227c8abb5174627c29540ae9153f",
+          "ttsFingerprint": "4bd185a73821305c1cb8b8cd55529dea6f27394696646646f2c5467100f9a711"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 78
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.5,
+          "gapSeconds": 1.0,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Lift chest, lean back",
+        "ref": {
+          "path": "packages/h-standing-back-extension/voice/en/phase.peak.m4a",
+          "sha256": "9f042978d1d4bc1532ded394170cba1bdf2f5a3e009a5a83b7272c4a1c74666f",
+          "bytes": 14733,
+          "durationSeconds": 1.648617
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "7a5638141656eebdc42368cb12582187a8ad49a78a32f25cf5d6181a091ecdc3",
+          "ttsFingerprint": "3b75912bef96a320714297ea6285b1b09221abdf699b7a958949aa4c3fcfe1bf"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 79
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.5,
+          "gapSeconds": 2.767,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Back to upright",
+        "ref": {
+          "path": "packages/h-standing-back-extension/voice/en/phase.end.m4a",
+          "sha256": "3304fa597aa1d8b2fc4bef5bccce2a18bdf75d9a349810ae85a4917b85be94d3",
+          "bytes": 9120,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "140ba85cf5c82a636c959f767a80e69aa9664f7db109134d90a8122bb4a74460",
+          "ttsFingerprint": "06f9c3ff5ba8dee6a325173dd71d34dbd14987e001736f2face8f7b338ff8f20"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 75
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 4.267,
+          "gapSeconds": 5.733,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-standing-back-extension/voice/zh/phase.start.m4a",
+      "packages/h-standing-back-extension/voice/en/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

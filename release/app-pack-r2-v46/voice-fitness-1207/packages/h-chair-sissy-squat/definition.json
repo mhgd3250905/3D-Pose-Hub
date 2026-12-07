@@ -1,0 +1,154 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-chair-sissy-squat",
+  "text": {
+    "path": "catalog/production/v3-text/h-chair-sissy-squat.json",
+    "sha256": "d85fce832242956eddf6a1601de7ddd6ec11442a85af352facbc0d94dc790560",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b9-anti/recipes/h-chair-sissy-squat.json",
+    "sha256": "e07d8a4011aa5a0c3291b143731d239130450e77d08fcaefcff92e00b6fc5f87",
+    "spec": "drill-anim/specs/h-chair-sissy-squat.js",
+    "specSha256Lf": "2f2d7e2e3fe3947858de0390ed3170fa1253df9611cd4b3c06509e26c8de7515"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "扶椅西西深蹲",
+      "en": "Chair-Supported Sissy Squat"
+    },
+    "purpose": {
+      "zh": "膝盖往前、身子往后倒，把劲全压在大腿前面",
+      "en": "Knees travel forward while you lean back, loading the front of your thighs hard."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "踮起脚，膝盖往前顶，肩到膝盖一条线往后倒",
+          "en": "On your toes, knees forward, lean back in one line"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "一只手轻扶椅背帮着平衡，别拽着椅子借力。",
+          "en": "Rest one hand lightly on the chair back for balance; don't haul on it."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "屁股夹紧别往后坐，肩、胯、膝像一块木板一起往后倒。",
+          "en": "Squeeze your butt so it doesn't sit back; shoulders, hips and knees tip back together like a board."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "屁股往后坐，做成了普通深蹲",
+        "en": "Sitting the hips back so it turns into a regular squat."
+      },
+      {
+        "zh": "脚后跟落地，膝盖顶不出去",
+        "en": "Heels dropping so the knees can't travel forward."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "做不满就往后倒少一点，蹲浅些",
+        "en": "If you can't finish, lean back less and stay shallower."
+      },
+      {
+        "zh": "膝盖前面发疼时别硬做，换成普通深蹲",
+        "en": "If the front of your knee feels sore, switch to a regular squat."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps"
+      ],
+      "synergistMuscles": [
+        "abs",
+        "calves"
+      ],
+      "equipment": [
+        "chair"
+      ],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.2
+        },
+        {
+          "id": "hold",
+          "seconds": 0.6
+        },
+        {
+          "id": "back",
+          "seconds": 1.4
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "扶椅西西深蹲",
+      "en": "Chair-Supported Sissy Squat"
+    },
+    "primaryCue": {
+      "zh": "踮起脚，膝盖往前顶，肩到膝盖一条线往后倒",
+      "en": "On your toes, knees forward, lean back in one line"
+    },
+    "phase.start": {
+      "zh": "膝盖前顶",
+      "en": "Knees forward"
+    },
+    "phase.peak": {
+      "zh": "倒到最低",
+      "en": "Lowest point"
+    },
+    "phase.end": {
+      "zh": "推地站直",
+      "en": "Rise tall"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.9,
+      "peak": 2.167,
+      "end": 4.233,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

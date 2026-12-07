@@ -1,0 +1,152 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-deep-squat-heel-raise",
+  "text": {
+    "path": "catalog/production/v3-text/h-deep-squat-heel-raise.json",
+    "sha256": "d969bcd7ef49eaabcde887b8531078461d4c166272c982e922a5edeeeccd00e6",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b4-anti/recipes/h-deep-squat-heel-raise.json",
+    "sha256": "22da2ce2268d40efcf00f69a04241f4f9ef91a17f1e808940aca8d16bd42916b",
+    "spec": "drill-anim/specs/h-deep-squat-heel-raise.js",
+    "specSha256Lf": "1154cdc4322ced856c7a1964eb34b222b6ce8366063e218ffe2d812c824842bb"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "全蹲位提踵",
+      "en": "Deep Squat Heel Raise"
+    },
+    "purpose": {
+      "zh": "蹲到底再踮脚，练小腿和脚踝，蹲得更稳",
+      "en": "Rising onto your toes at the bottom of a squat builds your calves and ankles for a steadier squat."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "屁股高度不变，踮起脚后跟到前脚掌，再轻轻放平",
+          "en": "Keep hips at one height, rise onto the balls of your feet and set heels down softly"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "两手往前平伸帮平衡，胸口挺起来，背别弓。",
+          "en": "Arms reach forward for balance, chest up, back not rounded."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "踮起时大脚趾那边踩实，脚别往外侧翻，膝盖对着脚尖。",
+          "en": "On your toes, press through the big-toe side so your feet don't roll out; knees track over your toes."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "踮脚时屁股跟着往上抬",
+        "en": "Hips rising as you go up on your toes."
+      },
+      {
+        "zh": "脚往外侧翻，小脚趾那边吃力",
+        "en": "Rolling onto the outer edges of your feet."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "蹲到底脚后跟就离地的人，先扶着门框或椅背做",
+        "en": "If your heels already lift at the bottom, hold a doorframe or chair back."
+      },
+      {
+        "zh": "膝盖蹲深了疼时，蹲高一点再踮",
+        "en": "If deep squatting hurts your knees, sit a little higher before rising."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "calves"
+      ],
+      "synergistMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 10,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "全蹲位提踵",
+      "en": "Deep Squat Heel Raise"
+    },
+    "primaryCue": {
+      "zh": "屁股高度不变，踮起脚后跟到前脚掌，再轻轻放平",
+      "en": "Keep hips at one height, rise onto the balls of your feet and set heels down softly"
+    },
+    "phase.start": {
+      "zh": "踮起脚跟",
+      "en": "Rise up"
+    },
+    "phase.peak": {
+      "zh": "踮着停住",
+      "en": "Stay on your toes"
+    },
+    "phase.end": {
+      "zh": "脚跟放平",
+      "en": "Heels down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 7.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.1,
+      "peak": 2.4,
+      "end": 5.433,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-chair-seated-heel-dig",
+  "definitionSha256": "3def05290ff67777025a77813cbcf135c4f13f23cecb74800dc8b4c022ac072b",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.8,
+    "peak": 1.6,
+    "end": 3.133,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "坐椅交替伸腿脚跟点地",
+        "ref": {
+          "path": "packages/h-chair-seated-heel-dig/voice/zh/name.m4a",
+          "sha256": "a103584bea347775adf1187fbfb9fb74adf4848dcf779eb2ce8da17b5df71f97",
+          "bytes": 17719,
+          "durationSeconds": 2.020136
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "f1f5d0350308132ef225f4c2f79b241b84619e79a8230e3a2994a20a2bed2054",
+          "ttsFingerprint": "2ae3f41653fb70f6a3747e6ec9bc01d98f31216f838945528ae1876a849d0a8b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 80
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "腿伸直往前送，勾脚尖让脚跟轻轻点地",
+        "ref": {
+          "path": "packages/h-chair-seated-heel-dig/voice/zh/primaryCue.m4a",
+          "sha256": "e7d31c47952de7f6d8a2b7ad6e139caed8336b1f5a370d45d8ca192d7d83d76d",
+          "bytes": 29921,
+          "durationSeconds": 3.529433
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "5e45105dd4ae271376c32194b84e1e7a0f485fdb463bcd7e14f83752f7fc3087",
+          "ttsFingerprint": "dca16a9c5b5abb0689e03fd725437ba21a65b001bd98c0a14de850cf07d66c6a"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 99
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "伸腿",
+        "ref": {
+          "path": "packages/h-chair-seated-heel-dig/voice/zh/phase.start.m4a",
+          "sha256": "31acf519f4954b243e1d4e3663fcb42d42b974d9cf53cf9da04e370a78cc5f3f",
+          "bytes": 7069,
+          "durationSeconds": 0.719819
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "1956673a070bede54b3653fc127e5b16e4d465bc8372003d308f63cd60061c36",
+          "ttsFingerprint": "2a9d12c1cedb87eec6f9fbcc73165b3d976cd447f783be863952d0d417b1e450"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 80
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.8,
+          "gapSeconds": 0.8,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "脚跟点地",
+        "ref": {
+          "path": "packages/h-chair-seated-heel-dig/voice/zh/phase.peak.m4a",
+          "sha256": "e064378a601a0fe892dbcb17072f8510aada3eaa82362d332d494b5bd87fb86a",
+          "bytes": 8799,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "eb2349e11d6c8f93e5a189ffe741e3e0f6d5e61b88ee465c478970b749e2b40f",
+          "ttsFingerprint": "25744f572a6de94374f3a8e7c1250f9fd05201f34c7676b0d733e1b2e00c84c2"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.1,
+          "leadMs": 30,
+          "tailMs": 102
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.6,
+          "gapSeconds": 1.533,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "收脚",
+        "ref": {
+          "path": "packages/h-chair-seated-heel-dig/voice/zh/phase.end.m4a",
+          "sha256": "ef6dfa9fab130c1543ea074875db8555915af9c1908ab26a1196c258a0abc065",
+          "bytes": 6681,
+          "durationSeconds": 0.673379
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "64aa60570bf107b891172ad1f45da04cbd36c2a63f04ea05d9c0a73f35276497",
+          "ttsFingerprint": "1e16c9ae84aefd3d91dc201acb8728d87847a9a9286a745462b6fe95ed4f9645"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 83
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.133,
+          "gapSeconds": 4.867,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Chair-Seated Alternating Heel Dig",
+        "ref": {
+          "path": "packages/h-chair-seated-heel-dig/voice/en/name.m4a",
+          "sha256": "c5a273dacaf01a2ce14fe1b023bcf7d2087a30ac38caeccd96ad981a6132b531",
+          "bytes": 15840,
+          "durationSeconds": 1.811156
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "4d3067b6118b1add9c0e20bb043d15bb045d034274a602c679aaac444c9bc6d5",
+          "ttsFingerprint": "d6b59a5d3d280fb55b78f4d53c09f6a1f762792fa535bb363a537c7132004143"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 81
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Straighten your leg forward, toes up, heel taps the floor",
+        "ref": {
+          "path": "packages/h-chair-seated-heel-dig/voice/en/primaryCue.m4a",
+          "sha256": "e35e57bcd3589c4e7a7c469d5de57c91d0d7fb9ac8fa84f3e8c271f7b5a7e11f",
+          "bytes": 27941,
+          "durationSeconds": 3.250794
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "ec2b7aa4870fc1f06f06e3d594c2d398e5da026de5531239b024bae703ef0ebd",
+          "ttsFingerprint": "b638f9bf731512a7be22ce2b249194de51d82fb60becd518e196c038059830cc"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.1,
+          "leadMs": 30,
+          "tailMs": 81
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Reach out",
+        "ref": {
+          "path": "packages/h-chair-seated-heel-dig/voice/en/phase.start.m4a",
+          "sha256": "d3cefb4855288a17db913f3f6406917786c8fe0a6297a5d3f2b2f87f1f7f829d",
+          "bytes": 7405,
+          "durationSeconds": 0.766259
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "83807ab44b6a8f0f493ac30324ba838975231bc88d36f7f5c1b449a55e3a64b4",
+          "ttsFingerprint": "4bf9e53013d4114f26f7df3f3aba2f90b95c447271543f53576909361c4ea79c"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -15.9,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 86
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.8,
+          "gapSeconds": 0.8,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "Heel taps",
+        "ref": {
+          "path": "packages/h-chair-seated-heel-dig/voice/en/phase.peak.m4a",
+          "sha256": "9b2023b3b14a635584ee376869f15662bca74cdcdc135ef761974e26e90b59bd",
+          "bytes": 8209,
+          "durationSeconds": 0.859138
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "f78f500986fb3a1b87ce62fdc1b4da10da9e1124552f1734b6a5a6ad28260617",
+          "ttsFingerprint": "01bae9d96a34bf5b97ff65d9ead9c5540d4ddd5b3e4339b12d742cc2cad46f38"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 79
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.6,
+          "gapSeconds": 1.533,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Foot in",
+        "ref": {
+          "path": "packages/h-chair-seated-heel-dig/voice/en/phase.end.m4a",
+          "sha256": "d2a96eaa53b9ac3289487fee970623ec9a1ae09d16b7b4d9a4ee47f72f7ef339",
+          "bytes": 6063,
+          "durationSeconds": 0.603719
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "c6a580f4415e492d24750f77164c6194f8fd1e4dd314977e80fd2db38d6730b2",
+          "ttsFingerprint": "8ace4f3adb5a5d3ef63b31436f3814812cdf81c452b70270ede6ba3fe186e6a2"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 10,
+          "tailMs": 84
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.133,
+          "gapSeconds": 4.867,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": []
+  },
+  "status": "technical-passed"
+}

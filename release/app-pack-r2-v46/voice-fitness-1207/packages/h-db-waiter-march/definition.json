@@ -1,0 +1,144 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-waiter-march",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-waiter-march.json",
+    "sha256": "4d9a578ee110f05918041e352f6254896224aace202314c1ecdba28f9173d138",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b4-hark/recipes/h-db-waiter-march.json",
+    "sha256": "94cecf99c0654b58a875ff993061adfccabcfa197fe9b471250a3c26827de3c1",
+    "spec": "drill-anim/specs/h-db-waiter-march.js",
+    "specSha256Lf": "153cfd3fe7530fe6ef70f600cee1f7f867e599ae05dc5868910fe35a6c863362"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "单手过头托哑铃原地踏步",
+      "en": "Single-Arm Overhead Dumbbell March"
+    },
+    "purpose": {
+      "zh": "练肩膀和腰两侧，一只手举着重量踏步，身子也不歪",
+      "en": "Works your shoulders and the sides of your waist: one arm holds a weight overhead and your body stays straight as you march."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "哑铃举在肩膀正上方，胳膊伸直，原地慢慢提膝",
+          "en": "Dumbbell straight over your shoulder, arm locked, march in place"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "膝盖抬到胯那么高，小腿垂直地面，两腿轮流。",
+          "en": "Lift each knee to hip height with the shin hanging straight down, legs taking turns."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "上身别往没拿铃的那边歪，从头顶到脚一条竖线。",
+          "en": "Don't lean away from the weight; stay one vertical line from head to feet."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "举铃的手肘弯了，或者哑铃跑到头前面、后面",
+        "en": "Bending the elbow, or letting the dumbbell drift in front of or behind your head."
+      },
+      {
+        "zh": "身体往一边歪着踏步",
+        "en": "Leaning to one side as you march."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "先用轻哑铃，胳膊举不直了就放下歇会儿",
+        "en": "Start light; if the arm won't stay straight, put the weight down and rest."
+      },
+      {
+        "zh": "肩膀举着卡疼，就改成拎在体侧踏步",
+        "en": "If your shoulder pinches overhead, hold the dumbbell at your side instead."
+      }
+    ],
+    "tags": {
+      "category": "stability",
+      "activeMuscles": [
+        "deltoids",
+        "obliques"
+      ],
+      "synergistMuscles": [
+        "triceps",
+        "abs",
+        "hip-flexors"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 30,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "timer"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "单手过头托哑铃原地踏步",
+      "en": "Single-Arm Overhead Dumbbell March"
+    },
+    "primaryCue": {
+      "zh": "哑铃举在肩膀正上方，胳膊伸直，原地慢慢提膝",
+      "en": "Dumbbell straight over your shoulder, arm locked, march in place"
+    },
+    "phase.start": {
+      "zh": "举铃提膝",
+      "en": "Lift the knee"
+    },
+    "phase.peak": {
+      "zh": "膝到胯高",
+      "en": "Knee to hip"
+    },
+    "phase.end": {
+      "zh": "脚轻落地",
+      "en": "Step down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.7,
+      "peak": 2.0,
+      "end": 3.033,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

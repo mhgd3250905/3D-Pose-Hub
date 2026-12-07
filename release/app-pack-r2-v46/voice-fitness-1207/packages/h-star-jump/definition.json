@@ -1,0 +1,151 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-star-jump",
+  "text": {
+    "path": "catalog/production/v3-text/h-star-jump.json",
+    "sha256": "6a6af5d2b4a74a5bf28ec0aaf34922cb7615f7f11a4946aaa66bc8f4246cb6d8",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-star-jump.json",
+    "sha256": "4b7f5c67307e5c555ca4d432c3b1c34fb5b7c905b364ed95970440e198559cd6",
+    "spec": "drill-anim/specs/h-star-jump.js",
+    "specSha256Lf": "ff95fd7f0e8cd1658d6e5bea6a23c32c36767f46a716f6d7b3247213c2240aad"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "星形跳",
+      "en": "Star Jump"
+    },
+    "purpose": {
+      "zh": "从半蹲用力向上跳，空中双臂双腿同时张开成一个大大的 X，落地前收回，屈膝轻轻落回半蹲；练腿部爆发力，也能很快把心率提上来",
+      "en": "From a half squat, jump up hard and open your arms and legs into a big X in the air, bring them back in before you land, and sink softly back into the half squat. Builds leg power and gets your heart rate up fast."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "跳起来，手脚张开成 X",
+          "en": "Jump up and open into an X"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚与胯同宽，屈膝半蹲，上身微微前倾，双臂垂在腿两边。",
+          "en": "Feet hip-width apart, bend into a half squat with your chest leaning slightly forward and your arms hanging beside your legs."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "脚用力蹬地向上跳，空中双臂斜向上伸直、双腿伸直向两边打开；落地前手脚收回，前脚掌先着地，膝盖弯曲回到半蹲。",
+          "en": "Drive through your feet and jump up, reaching your arms straight up and out and opening your straight legs to the sides; bring them back in before landing, land on the balls of your feet and bend your knees back into the half squat."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "落地时膝盖伸直，重重砸地",
+        "en": "Landing with straight knees and a heavy thud."
+      },
+      {
+        "zh": "落地时膝盖往里扣",
+        "en": "Letting your knees cave in when you land."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "先不跳：站着把双手双脚向两边打开再收回，熟练后再加上跳",
+        "en": "Start without the jump: from standing, open your arms and legs out to the sides and bring them back, then add the jump once that feels easy."
+      },
+      {
+        "zh": "膝盖或脚踝不舒服就换不跳的做法；在防滑的地面上练",
+        "en": "If your knees or ankles feel uncomfortable, switch to the no-jump version; train on a non-slip floor."
+      }
+    ],
+    "tags": {
+      "category": "cardio",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes",
+        "calves"
+      ],
+      "synergistMuscles": [
+        "deltoids",
+        "hip-abductors"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": false,
+    "startingSide": null,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_cycle",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "星形跳",
+      "en": "Star Jump"
+    },
+    "primaryCue": {
+      "zh": "跳起来，手脚张开成 X",
+      "en": "Jump up and open into an X"
+    },
+    "phase.start": {
+      "zh": "屈膝半蹲",
+      "en": "Half squat"
+    },
+    "phase.peak": {
+      "zh": "空中张开成 X",
+      "en": "Open into an X"
+    },
+    "phase.end": {
+      "zh": "落地回半蹲",
+      "en": "Land in the squat"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 4.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.733,
+      "peak": 0.833,
+      "end": 0.933,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

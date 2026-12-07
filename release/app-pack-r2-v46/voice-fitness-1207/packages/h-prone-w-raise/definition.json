@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-prone-w-raise",
+  "text": {
+    "path": "catalog/production/v3-text/h-prone-w-raise.json",
+    "sha256": "b544e97cc8b679a8cf0b1f85614e4e7b254371bbd4151d930dec5bdad94a38d1",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-prone-w-raise.json",
+    "sha256": "9d8d9a84b78887cd68ef8cb287847e46958ce78ee2bb5ce792b7c8ef99d10f00",
+    "spec": "drill-anim/specs/h-prone-w-raise.js",
+    "specSha256Lf": "6f47c3b75c052cf2700062de438026c8602e4cfb3d150ec8cf8913532685c6bf"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "俯卧 W 字上提",
+      "en": "Prone W Raise"
+    },
+    "purpose": {
+      "zh": "趴着把手臂摆成 W，肩胛骨往后往下收，把手臂和胸口微微抬起，练上背和肩膀后侧",
+      "en": "Lie face down with your arms in a W, draw your shoulder blades back and down and lift your arms and chest slightly. Works your upper back and the backs of your shoulders."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "肩胛往后往下收，手臂和胸口微微抬起",
+          "en": "Shoulder blades back and down, lift arms and chest slightly"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "手肘弯约 90 度，大臂离身体约 45 度，手比手肘稍高。",
+          "en": "Elbows bent about 90 degrees, upper arms about 45 degrees from your body, hands a little higher than elbows."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "顶端停 1 到 2 秒再慢慢放下，下巴微收，眼睛看垫子。",
+          "en": "Hold at the top for 1 to 2 seconds, then lower slowly. Tuck your chin and look at the mat."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "耸肩，肩膀往耳朵靠",
+        "en": "Shrugging your shoulders up toward your ears."
+      },
+      {
+        "zh": "仰头，靠腰往上撅",
+        "en": "Throwing your head back and arching your lower back to lift."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腰不舒服就只抬手臂，胸口贴着垫子",
+        "en": "If your lower back complains, lift only your arms and keep your chest on the mat."
+      },
+      {
+        "zh": "肩膀前面夹着疼就先停，别硬抬",
+        "en": "If the front of your shoulder pinches, stop. Don't force it."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "traps",
+        "upper-back"
+      ],
+      "synergistMuscles": [
+        "deltoids",
+        "lower-back"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "prone",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 10,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "俯卧 W 字上提",
+      "en": "Prone W Raise"
+    },
+    "primaryCue": {
+      "zh": "肩胛往后往下收，手臂和胸口微微抬起",
+      "en": "Shoulder blades back and down, lift arms and chest slightly"
+    },
+    "phase.start": {
+      "zh": "肩胛后收",
+      "en": "Blades back"
+    },
+    "phase.peak": {
+      "zh": "抬起停住",
+      "en": "Lift and hold"
+    },
+    "phase.end": {
+      "zh": "放回垫上",
+      "en": "Lower down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.633,
+      "peak": 1.3,
+      "end": 3.333,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

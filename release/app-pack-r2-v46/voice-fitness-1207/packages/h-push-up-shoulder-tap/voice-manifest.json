@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-push-up-shoulder-tap",
+  "definitionSha256": "051c7390975a7bb0e63d4c57455cf15598093f4d2db4e6aaf0bf9e8e1d2e5403",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.733,
+    "peak": 3.1,
+    "end": 3.5,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "俯卧撑接交替触肩",
+        "ref": {
+          "path": "packages/h-push-up-shoulder-tap/voice/zh/name.m4a",
+          "sha256": "8f6d46d864bdd0588697146570d81e031fc292fd4acb71ab206b75128cfbb11e",
+          "bytes": 15250,
+          "durationSeconds": 1.718277
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "7e2c275e3ffd7f8b99ef4e2738817f8009366af2984062585dd74d5677118bd6",
+          "ttsFingerprint": "c7f9bae1cec59daeaf65f2f1acb1948575c7a9b147ccc7b153aef5f7abb8bbf3"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 78
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "宽脚撑平做俯卧撑，推起后单手轻拍另一侧肩",
+        "ref": {
+          "path": "packages/h-push-up-shoulder-tap/voice/zh/primaryCue.m4a",
+          "sha256": "c29dd6157aba0f5b33e348b89cea44819b23d04a307463f748244233ca07e8e9",
+          "bytes": 35388,
+          "durationSeconds": 4.202812
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "51cc8dc0ec87778c1ce0734d491c8df27e8317e2e9d07fddfceb4e504bf86838",
+          "ttsFingerprint": "eb0771a27ea291140edf406d613b3afb074fcf27b8ca6d60f88ac1f01a5f2838"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 103
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "宽脚直臂撑",
+        "ref": {
+          "path": "packages/h-push-up-shoulder-tap/voice/zh/phase.start.m4a",
+          "sha256": "09730092b67232d9c7f0783254fdb376bba388bfc6f6e10535add71776588e66",
+          "bytes": 10702,
+          "durationSeconds": 1.160998
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "92a264ced931ec0fabd1c9d5236e153c1815f7b522e4e1242fd2113eeeea2fdf",
+          "ttsFingerprint": "29aaa3725b6daedff7630e58d831de85c3a9621d696e1028b7db2292fc5f3040"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.0,
+          "leadMs": 40,
+          "tailMs": 71
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.733,
+          "gapSeconds": 2.367,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "推起交替触肩",
+        "ref": {
+          "path": "packages/h-push-up-shoulder-tap/voice/zh/phase.peak.m4a",
+          "sha256": "55d1c42e29a31a071368027239b88cde34abf21699cafad72271cd1796c76b2d",
+          "bytes": 11727,
+          "durationSeconds": 1.300317
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "fa0614b47547b76fbf08b23580da800999c8be366cfad5109f6081adf11b2cda",
+          "ttsFingerprint": "700dd582db1e39f4abca3e626de06eaf93708627b019872a0661c256ced0b90a"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 80
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.1,
+          "gapSeconds": 0.4,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "落掌回位",
+        "ref": {
+          "path": "packages/h-push-up-shoulder-tap/voice/zh/phase.end.m4a",
+          "sha256": "80f3a69f171610e199ac3a21254ee708f0168aed276651b3168012c84e4572f9",
+          "bytes": 8757,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "695130c1a8ee0716681730c4981b3f9a6dcff5f299825105f8d7648eef7d470a",
+          "ttsFingerprint": "5f0836a3df83fa92fd465f08e5a7f8820befc183c514ef13966030992d1f545e"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.1,
+          "leadMs": 40,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.5,
+          "gapSeconds": 4.5,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Push-Up to Shoulder Tap",
+        "ref": {
+          "path": "packages/h-push-up-shoulder-tap/voice/en/name.m4a",
+          "sha256": "0109a58361cbe57ad4565ade66b5c29abf0ec55d37b2cf825fbd63a1e41ba240",
+          "bytes": 11496,
+          "durationSeconds": 1.253878
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "fe378fb993084359b9deb488a8e58421a6eb000f8ca80dfe22f6a3fcac450c62",
+          "ttsFingerprint": "9708573e12824ea7f45cbb2185f84a1a1bfa05393825e0a5dec072e54b332547"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -1.7,
+          "leadMs": 40,
+          "tailMs": 74
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Set wide feet, do a push-up, then tap your opposite shoulder without swaying",
+        "ref": {
+          "path": "packages/h-push-up-shoulder-tap/voice/en/primaryCue.m4a",
+          "sha256": "673adf04be047b81e80a0eb91b12475b8de0ee780fa4c4e0873df8043f0456d4",
+          "bytes": 36268,
+          "durationSeconds": 4.272472
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "51c2c28b65d0e95f5fe214cca8c164637c817550dd1c60e540d4b3e4803b64fb",
+          "ttsFingerprint": "b9af06b92e4cf32eeb44f528c029a3d84917240bc0e0b4b0a1349837e12a2165"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 72
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Wide plank",
+        "ref": {
+          "path": "packages/h-push-up-shoulder-tap/voice/en/phase.start.m4a",
+          "sha256": "de66f94dd5d9c53add35dc20982b4fb5c348546769422055901a42d694aba2fe",
+          "bytes": 7827,
+          "durationSeconds": 0.812698
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "714ae4afaaf12e6b3b50c114aaa38c02afa97030da68de6b9462b4b3f7613a64",
+          "ttsFingerprint": "7453f0d4a7dd79b5925b77f6d4e9cadba5551ed4dd988cd25c4420757d79cb7c"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.6,
+          "truePeak": -1.9,
+          "leadMs": 40,
+          "tailMs": 73
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.733,
+          "gapSeconds": 2.367,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "Press and tap",
+        "ref": {
+          "path": "packages/h-push-up-shoulder-tap/voice/en/phase.peak.m4a",
+          "sha256": "65a711f617efca504f82521c406bee60481f7fdb90b345da5ef8994faf1ecac3",
+          "bytes": 8689,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "4bc05177bd499c139af4127c843a1a9f240fa1c8e70870d101c74dadc086206a",
+          "ttsFingerprint": "1ef5231f14077762c409520e24495600f19148a0499933ff2ed2d506bf96d06c"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 79
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.1,
+          "gapSeconds": 0.4,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "Plant hand back",
+        "ref": {
+          "path": "packages/h-push-up-shoulder-tap/voice/en/phase.end.m4a",
+          "sha256": "740bfc11bab4a3ec7f333dcfd096c262b4f76cdb1f90ab4073716d658c55f4a0",
+          "bytes": 9085,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "0084b5dde2667e21add6be9a6196314c8f542365c92c460bf785b283e7231dd1",
+          "ttsFingerprint": "b63269cfbc613ef503076c8ecafef66bb59c90755584f63d1a8ef79ea9a0148d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.0,
+          "leadMs": 40,
+          "tailMs": 85
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.5,
+          "gapSeconds": 4.5,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-push-up-shoulder-tap/voice/zh/phase.peak.m4a",
+      "packages/h-push-up-shoulder-tap/voice/en/phase.peak.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

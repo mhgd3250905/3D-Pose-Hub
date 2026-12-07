@@ -1,0 +1,156 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-reverse-lunge-twist",
+  "text": {
+    "path": "catalog/production/v3-text/h-reverse-lunge-twist.json",
+    "sha256": "c445f39b5e24dcbf5a925e388aa800f065259ae256242d4ec8c525af8138787f",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b8/recipes/h-reverse-lunge-twist.json",
+    "sha256": "cd6b0e28e611163edfb7721e9121422775c2fbea0c53270f408242f3ff73e024",
+    "spec": "drill-anim/specs/h-reverse-lunge-twist.js",
+    "specSha256Lf": "95f79c6621659e01f05ea7b25922b1c5f504793694d0a300eaaed8a9cffda2af"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "后撤弓步转体",
+      "en": "Reverse Lunge with Twist"
+    },
+    "purpose": {
+      "zh": "后撤弓步蹲低时上身转向前腿，练腿和屁股，也让上背转开",
+      "en": "Turning your chest over the front leg at the bottom of a reverse lunge works your legs and butt and opens your upper back."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "后撤一步蹲低，上身转向前腿那一边",
+          "en": "Step back into a low lunge and turn your chest toward the front leg"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "转的时候只转胸口，胯一直朝正前方。",
+          "en": "Only your chest turns; your hips keep facing forward."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "前腿小腿竖直，后膝悬在地面上方；两条腿各做一次算 1 次。",
+          "en": "Front shin vertical, back knee just above the floor; one rep on each leg counts as 1."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "转身时前膝往里倒",
+        "en": "Front knee caving in as you turn."
+      },
+      {
+        "zh": "胯跟着一起转，身子歪了",
+        "en": "Hips twisting along so you lose balance."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "站不稳就先不转身，只做后撤弓步",
+        "en": "If you wobble, skip the twist and just do the reverse lunge."
+      },
+      {
+        "zh": "膝盖不舒服就蹲浅点，后膝离地远一点",
+        "en": "If your knees complain, don't drop as low; keep the back knee higher off the floor."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "obliques",
+        "hamstrings"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 6,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "后撤弓步转体",
+      "en": "Reverse Lunge with Twist"
+    },
+    "primaryCue": {
+      "zh": "后撤一步蹲低，上身转向前腿那一边",
+      "en": "Step back into a low lunge and turn your chest toward the front leg"
+    },
+    "phase.start": {
+      "zh": "后撤蹲低",
+      "en": "Step back"
+    },
+    "phase.peak": {
+      "zh": "转向前腿",
+      "en": "Turn"
+    },
+    "phase.end": {
+      "zh": "收脚站直",
+      "en": "Step in"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.7,
+      "peak": 1.9,
+      "end": 4.167,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

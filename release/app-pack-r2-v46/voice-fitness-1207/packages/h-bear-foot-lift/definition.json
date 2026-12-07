@@ -1,0 +1,163 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-bear-foot-lift",
+  "text": {
+    "path": "catalog/production/v3-text/h-bear-foot-lift.json",
+    "sha256": "d2b7ab07cbc80e8015aa6f6b1c68912a81c1df78f77135eade92d6e51d668d19",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b12/recipes/h-bear-foot-lift.json",
+    "sha256": "33f1d15702c48589239d4c1acff8931faaa7e4bf5df8601ce9e5e116cf7696cf",
+    "spec": "drill-anim/specs/h-bear-foot-lift.js",
+    "specSha256Lf": "7c63c921d282014e4e00e468cabf06825719f4881e80a2a0edc3420934422091"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "熊式交替抬脚",
+      "en": "Bear Hold Alternating Foot Lift"
+    },
+    "purpose": {
+      "zh": "膝盖悬空撑住，再轮流抬脚，练肚子和肩膀把身体撑稳的力气",
+      "en": "Hover your knees in a bear hold and lift one foot at a time to build belly and shoulder strength."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "膝盖离地一拳，屁股不动，轮流抬起一只脚",
+          "en": "Knees hover, hips still, lift one foot at a time"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "手在肩膀正下方，膝盖在胯正下方，背像桌面一样平。",
+          "en": "Hands under shoulders, knees under hips, back flat like a tabletop."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "脚只抬离垫子一点，两边各抬一次算 1 次。",
+          "en": "Lift the foot just off the mat. One lift on each side counts as one."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "一抬脚屁股就往一边歪",
+        "en": "Hips tipping to one side as the foot lifts."
+      },
+      {
+        "zh": "膝盖落到垫子上歇着",
+        "en": "Letting the knees rest on the mat."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "手腕压着疼就握拳撑，或者撑在小哑铃上",
+        "en": "If your wrists hurt, make fists or hold small dumbbells to support."
+      },
+      {
+        "zh": "膝盖悬不住就先轻轻点地做",
+        "en": "If you can't keep the knees up, let them lightly touch the mat."
+      }
+    ],
+    "tags": {
+      "category": "stability",
+      "activeMuscles": [
+        "abs",
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "quadriceps",
+        "obliques",
+        "serratus"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "quadruped",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 0.8
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 0.8
+        },
+        {
+          "id": "rest",
+          "seconds": 0.4
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "熊式交替抬脚",
+      "en": "Bear Hold Alternating Foot Lift"
+    },
+    "primaryCue": {
+      "zh": "膝盖离地一拳，屁股不动，轮流抬起一只脚",
+      "en": "Knees hover, hips still, lift one foot at a time"
+    },
+    "phase.start": {
+      "zh": "抬脚",
+      "en": "Lift foot"
+    },
+    "phase.peak": {
+      "zh": "悬住",
+      "en": "Hover"
+    },
+    "phase.end": {
+      "zh": "落脚",
+      "en": "Foot down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 5.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.833,
+      "peak": 1.4,
+      "end": 1.833,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

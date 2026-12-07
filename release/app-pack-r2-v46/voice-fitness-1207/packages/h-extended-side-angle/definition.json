@@ -1,0 +1,145 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-extended-side-angle",
+  "text": {
+    "path": "catalog/production/v3-text/h-extended-side-angle.json",
+    "sha256": "891ca5b0e90b790117ec05182fb58ee326e8ea527170e303e5a657cf68ce3681",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-extended-side-angle.json",
+    "sha256": "54189a1eb219d95273a07c06d4e7062535a4258ae7fea0d8d4047d8bc99b7f4e",
+    "spec": "drill-anim/specs/h-extended-side-angle.js",
+    "specSha256Lf": "a446d071cc547d875319a309633d66a53e6a6acadc0f7640005e1d4603a677d2"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "侧角伸展式",
+      "en": "Extended Side Angle"
+    },
+    "purpose": {
+      "zh": "在宽弓步里把上身向前腿一侧倾斜、前臂轻搭大腿，上方手臂经耳侧拉成一条长斜线，同时练大腿耐力和拉开体侧",
+      "en": "Hold a wide lunge with your torso angled over the front thigh and top arm reaching past your ear to build leg strength and lengthen your side body."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "前臂轻搭前大腿，上臂经耳侧斜上伸直，胸口打开",
+          "en": "Rest your front forearm on your thigh, reach your top arm past your ear, chest open"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "前膝屈到直角对准脚尖，后腿蹬直、后脚横扣踩实，前臂轻放腿上别压膝盖。",
+          "en": "Bend your front knee to a right angle over your toes, straighten your back leg, and keep your forearm on mid-thigh off the knee."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "从后脚跟到上方指尖拉成一条斜线，胸口朝侧面打开、别扣向地面，视线看向上方手臂。",
+          "en": "Form one long diagonal from your back heel to your top fingertips, keep your chest open to the side, and look toward your raised arm."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "胸口往下扣向地面，或者把全身重量死压在前侧手臂和膝盖上",
+        "en": "Letting your chest collapse toward the floor or dumping your weight onto your front arm and knee."
+      },
+      {
+        "zh": "后腿膝盖打弯，或者前膝盖往内侧塌",
+        "en": "Letting your back knee bend or your front knee cave inward."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "前臂只轻轻搭在大腿中段，不要压在膝盖关节上；前膝不舒服就减小下蹲深度",
+        "en": "Rest your forearm lightly on mid-thigh rather than the knee joint; bend less deeply if your front knee feels sore."
+      },
+      {
+        "zh": "抬头看上方手臂觉得脖子紧时，改为平看侧面或微看前脚方向",
+        "en": "If looking up toward your top arm strains your neck, look straight to the side or gently down toward your front foot."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "quadriceps",
+        "obliques",
+        "adductors"
+      ],
+      "synergistMuscles": [
+        "glutes",
+        "lats",
+        "deltoids"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 30,
+      "restSeconds": 15
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "static-hold r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "侧角伸展式",
+      "en": "Extended Side Angle"
+    },
+    "primaryCue": {
+      "zh": "前臂轻搭前大腿，上臂经耳侧斜上伸直，胸口打开",
+      "en": "Rest your front forearm on your thigh, reach your top arm past your ear, chest open"
+    },
+    "phase.start": {
+      "zh": "大步站稳",
+      "en": "Set a wide lunge"
+    },
+    "phase.peak": {
+      "zh": "侧倾伸展",
+      "en": "Angle torso, reach long"
+    },
+    "phase.end": {
+      "zh": "起身上站",
+      "en": "Rise back to stand"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.8,
+      "peak": 1.7,
+      "end": 5.0,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-lunge-to-half-split-flow",
+  "definitionSha256": "285772fdb8868252b448f563db654a2175461c071ad2db8cab89956a462f1f48",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 1.5,
+    "peak": 2.5,
+    "end": 5.267,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "低弓步↔半劈叉往返",
+        "ref": {
+          "path": "packages/h-lunge-to-half-split-flow/voice/zh/name.m4a",
+          "sha256": "68763b1887afc1db25855c018ac94b5ca831be23f5c3164b36b746973db3fa0f",
+          "bytes": 25178,
+          "durationSeconds": 2.948934
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "379953fdc254cca3470857f3fb076aebe50037972aef67ddecae278bdae9343c",
+          "ttsFingerprint": "e8922781d867191f121a3da2994fd20a2628c868f1c5796f71ff159fe3c54e14"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 99
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "胯往前送，再后坐伸直前腿，来回慢做",
+        "ref": {
+          "path": "packages/h-lunge-to-half-split-flow/voice/zh/primaryCue.m4a",
+          "sha256": "cae6dad7b4b1046f77ddd6edca58d11af1e08e685b639d15b624c660ad178d8c",
+          "bytes": 30299,
+          "durationSeconds": 3.552653
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "95ecfc68c625126c689ec251c7c72ebd197eceed86cc1bc34535d0758e1a59fd",
+          "ttsFingerprint": "500f4450f4c37bb7369492786046eb27d701814200e8119a83d0a1942938dfa2"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 83
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "低弓步",
+        "ref": {
+          "path": "packages/h-lunge-to-half-split-flow/voice/zh/phase.start.m4a",
+          "sha256": "cc1211f70ac79571dd4f4539ddc2c687e91738eab1ce6d8f14d0ee843e155b90",
+          "bytes": 6908,
+          "durationSeconds": 0.719819
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "445608052ab99d9831453424c30682e60f2568c018e31a61375a763fa801874a",
+          "ttsFingerprint": "36e6c69b4d6a327afe2c73f15efb60e29d3bcc626a32e6ef7a87fe6d0e93abcf"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.8,
+          "leadMs": 30,
+          "tailMs": 90
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.5,
+          "gapSeconds": 1.0,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "后坐半劈叉",
+        "ref": {
+          "path": "packages/h-lunge-to-half-split-flow/voice/zh/phase.peak.m4a",
+          "sha256": "dec48ffa16e50be6252b37a8f49039e1d9fcb253918cfdcdc60688f42d1b27a7",
+          "bytes": 10321,
+          "durationSeconds": 1.137778
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "e1f2bc5300848e12fc7cf823b6f1adf5dc5484845a3aab7ba1198a35fe0636fa",
+          "ttsFingerprint": "96ace6ac025f0579cb2ff2d377e897f67f8b792c895d65f3b8fd228b5257a428"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 98
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.5,
+          "gapSeconds": 2.767,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "回到低弓步",
+        "ref": {
+          "path": "packages/h-lunge-to-half-split-flow/voice/zh/phase.end.m4a",
+          "sha256": "8a29326356d310d7d3f5141841ae74114faf301dafd3baf6e582198525972c80",
+          "bytes": 9817,
+          "durationSeconds": 1.068118
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "d3f4475c75a39e863b6ed5521fc4b3cd488bb9e79bfeacd8ea956246cb198822",
+          "ttsFingerprint": "5f7b80ddf713d4cb7fec13808d4a3ca4697fc625cb4775e509e35178952195bd"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -4.0,
+          "leadMs": 30,
+          "tailMs": 98
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 5.267,
+          "gapSeconds": 1.733,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Low Lunge to Half Split Flow",
+        "ref": {
+          "path": "packages/h-lunge-to-half-split-flow/voice/en/name.m4a",
+          "sha256": "3b35d239fd25f699338112758b4a956a24bfc714b1acfebdf4d9027b549ba094",
+          "bytes": 14650,
+          "durationSeconds": 1.718277
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "7a7c956493e305e8b9bf6eb88b0ba3ef19f330265dace1e33412b728c0d328a2",
+          "ttsFingerprint": "78384f2bca34986cd3a4fe816990d722d680ae05b6f47efa668b2db8c2298768"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 98
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Send your hips forward, then sit back and straighten the front leg",
+        "ref": {
+          "path": "packages/h-lunge-to-half-split-flow/voice/en/primaryCue.m4a",
+          "sha256": "434da7b7f5aa3619ad3730daff2cd4204e1d1a91be5bf39fa17fa41a905f1424",
+          "bytes": 28233,
+          "durationSeconds": 3.297234
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "52695a5beeefc73b5990281ca20154ba070e181d1195d623e3e24cb6ca427227",
+          "ttsFingerprint": "77ae18c428fe9da15f4a548df760e90b9b0766125f29a1f31be25b8896f69151"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 67
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Low lunge",
+        "ref": {
+          "path": "packages/h-lunge-to-half-split-flow/voice/en/phase.start.m4a",
+          "sha256": "edeeff230d5a3b045f5b9af3008a74146fbb8ca5aa1ef498a9448035d4464ecd",
+          "bytes": 8035,
+          "durationSeconds": 0.835918
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "624db8bebcba61df7f33af53cc02fc6e457cf15107300f88f83504d9fbaa81ce",
+          "ttsFingerprint": "a7c5955f9c3d85afb06fcb8e69fd02886937a0161c52309149b4ed7f2baa4765"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 76
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.5,
+          "gapSeconds": 1.0,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "Sit back to half split",
+        "ref": {
+          "path": "packages/h-lunge-to-half-split-flow/voice/en/phase.peak.m4a",
+          "sha256": "b34e806d54ce4938b1e78d3dd89c4a3317117b798a50c8cd7d1e734f845bed82",
+          "bytes": 12251,
+          "durationSeconds": 1.369977
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "6c28749154be1ac01a29997f250007bcf10bb010d529888b9a881bc30528b6ac",
+          "ttsFingerprint": "a24518bfc81a7d6a5f26704eb48dbe84d5bf1c5b88adc5cd2f67c890615eb164"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 90
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.5,
+          "gapSeconds": 2.767,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Back to the low lunge",
+        "ref": {
+          "path": "packages/h-lunge-to-half-split-flow/voice/en/phase.end.m4a",
+          "sha256": "fb6fb1f2d0be327b80c0de3656e36db24828cf3e473f9c5f98830dd656c06dc8",
+          "bytes": 11512,
+          "durationSeconds": 1.277098
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "1b9230257937420681fcb838d05b65dbe41fdad764d3194051e163999566f593",
+          "ttsFingerprint": "efad66781e3429710b18b82fa1334d640995f922d87b6a09f31a4bf5d77f97df"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 87
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 5.267,
+          "gapSeconds": 1.733,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": []
+  },
+  "status": "technical-passed"
+}

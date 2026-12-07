@@ -1,0 +1,319 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "t-supported-db-wrist-lever",
+  "definitionSha256": "723da40106612e14072fed3d8995058e64f70e8f2f50928ac1da0e3740899fc1",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.7,
+    "peak": 2.0,
+    "end": 3.533,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "单头哑铃前压抬起",
+        "ref": {
+          "path": "packages/t-supported-db-wrist-lever/voice/zh/name.m4a",
+          "sha256": "251dcbd15f4228203395de94ef7eb1ae321d05141260d7089bab2b2dbab32813",
+          "bytes": 15537,
+          "durationSeconds": 1.764717
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "ffd8cba800110c2422628cab57fd84749a49ef6a1424230ec71e1cc33e300f68",
+          "ttsFingerprint": "8f20a130b751780ad965b99ea9de8d5bb5cf6a4641f5fe10d25bcf6f34d8e617"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -3.8,
+          "leadMs": 40,
+          "tailMs": 95
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "小臂不动，只用手腕把铃头往前压再抬起",
+        "ref": {
+          "path": "packages/t-supported-db-wrist-lever/voice/zh/primaryCue.m4a",
+          "sha256": "d981d247260f309f0fc082b999ec877f155d32af6dd9ab9779a8f852fda12a6f",
+          "bytes": 30508,
+          "durationSeconds": 3.599093
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "f88d5ff768360676bac0cda563044380e510fe945f4ff8a7fa1f320232113e7e",
+          "ttsFingerprint": "278444cb60432e261eb715b4829ea050cc1cdcdf80b700f0111545e98a285a23"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 99
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "往前压",
+        "ref": {
+          "path": "packages/t-supported-db-wrist-lever/voice/zh/phase.start.m4a",
+          "sha256": "a57ce3b541dadfead48130ead2dd39957b649ac116f2fb96a6933c558a11cd79",
+          "bytes": 7467,
+          "durationSeconds": 0.789478
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "86071fffb1654fc0e7d934b2de184292d961536d9446bb2eaae1b9ce96cdbafe",
+          "ttsFingerprint": "23d6f80ed9c66c6afc3ab7764f2d2407a51993661928e0221c0b8b809712d715"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -3.1,
+          "leadMs": 40,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.7,
+          "gapSeconds": 1.3,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "停在下面",
+        "ref": {
+          "path": "packages/t-supported-db-wrist-lever/voice/zh/phase.peak.m4a",
+          "sha256": "76cb5a6c4cec751e3d563e6864e19fab1dc3ade73bd25ce77b582e8d5fb212fb",
+          "bytes": 8919,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "8b47f2f8d9078b0322bfd9a48905b580e9849edeb97ac5a6edbb459c31296aec",
+          "ttsFingerprint": "bd27832cacf3a404c32feeb735a730f88d55c5cc17f7f825756f5149c08d4a09"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.9,
+          "leadMs": 40,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.0,
+          "gapSeconds": 1.533,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "抬到竖直",
+        "ref": {
+          "path": "packages/t-supported-db-wrist-lever/voice/zh/phase.end.m4a",
+          "sha256": "2d2cf2001caee425e6de4a5845cccbbce04035dd2cde302eada76c303d495940",
+          "bytes": 9370,
+          "durationSeconds": 0.998458
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "fca8c32f4a2964067896be055703e3e40a73601a8fe6732498f19a82ac5f20f8",
+          "ttsFingerprint": "77d7cf600dd8859ddbb5d9ec87da011855036fff68daaa768615ae49fe5c7fbf"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.9,
+          "leadMs": 40,
+          "tailMs": 88
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.533,
+          "gapSeconds": 0.967,
+          "fit": "schedule-early"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Single-Head Dumbbell Wrist Lever",
+        "ref": {
+          "path": "packages/t-supported-db-wrist-lever/voice/en/name.m4a",
+          "sha256": "3d45ebb6ecfc08775863b72b6d372e4e5fe1cf81d14129a96021b479651c865d",
+          "bytes": 15353,
+          "durationSeconds": 1.718277
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "5cb278e5fe15501bee2ac761f778c225702cb0459b31f3b5ae93e137ed33cf38",
+          "ttsFingerprint": "62caec5dc3a61c733f4f00c2a5bb7224963f5ca31e76c92210216de97d0972af"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 88
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Keep your forearm still and tip the head forward and up with your wrist",
+        "ref": {
+          "path": "packages/t-supported-db-wrist-lever/voice/en/primaryCue.m4a",
+          "sha256": "d53857462fc8937c4b0df0bcc33f4a439c9f256182db7def3677af15aa722688",
+          "bytes": 28075,
+          "durationSeconds": 3.274014
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "427dc7ae877b0f50a2fa79f34fbd58660266cdd99138352757716768cd96975b",
+          "ttsFingerprint": "e6a12cd1fb7999be601299edc802fc037d2a5ba124397fac705ee22e8e095727"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 74
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Tip forward",
+        "ref": {
+          "path": "packages/t-supported-db-wrist-lever/voice/en/phase.start.m4a",
+          "sha256": "c37c4dea8f5158ecc501d4f089a731b0925d0bbf2991a854d4ee14d2ae451adf",
+          "bytes": 7791,
+          "durationSeconds": 0.812698
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "23bcfda79eb746a601be94c1037424c8bb4902389d212dc9795c29a5064efb91",
+          "ttsFingerprint": "9766e1075acd000894fcff2aad0fa9e15382fb19b7e86aad519e10f965d47214"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 73
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.7,
+          "gapSeconds": 1.3,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "Pause low",
+        "ref": {
+          "path": "packages/t-supported-db-wrist-lever/voice/en/phase.peak.m4a",
+          "sha256": "980d1bf016e609e2689012ef34552cf3e3cb9b547cfaa43ffbcad517d46a04ee",
+          "bytes": 7649,
+          "durationSeconds": 0.789478
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "f8355bd8220459e4bee0c5e7ebf6a9f19b7cbd31546203594e70645d848ef7a0",
+          "ttsFingerprint": "907c09606a177859738ea526986291f7dc0d935236f6d1f372fb6c48c5d28cc5"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.0,
+          "gapSeconds": 1.533,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Lift upright",
+        "ref": {
+          "path": "packages/t-supported-db-wrist-lever/voice/en/phase.end.m4a",
+          "sha256": "86eea6c62b0e8a3ed03c0ab0d6c4cab0d7702d0c5c68e833b5dd5c685309bc1d",
+          "bytes": 8631,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "d7daafaaad7fbcba82b209d0fa9b238cc5ca8a321ce0261c0c6ba12bafd5f935",
+          "ttsFingerprint": "b557a97dbf03818d63a10915565d69e3f0c637e0dc8673053413a4642f864eb9"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.533,
+          "gapSeconds": 0.967,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/t-supported-db-wrist-lever/voice/zh/phase.end.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

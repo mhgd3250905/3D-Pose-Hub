@@ -1,0 +1,142 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-tree-pose",
+  "text": {
+    "path": "catalog/production/v3-text/h-tree-pose.json",
+    "sha256": "4432ffd50b83551042b7a09aacfaea04084d3f362c73038dc27bb0ba98bb012c",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-tree-pose.json",
+    "sha256": "1288f81fab535b39f52f2e0b4cb7abd3a63b70974f30782ea0d8448e35d81f20",
+    "spec": "drill-anim/specs/h-tree-pose.js",
+    "specSha256Lf": "28b95a942de4cdc940521314edd78f74664eb45817e2ddcc2cca5e8b9466f938"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "树式",
+      "en": "Tree Pose"
+    },
+    "purpose": {
+      "zh": "单腿站稳，另一只脚掌贴在支撑腿小腿内侧、膝盖向外打开，双手上举保持，练单腿平衡和脚踝力量，同时开胯",
+      "en": "Balance on one leg with the other sole resting on the inside of your standing calf and that knee opening out to the side, arms reaching overhead. Builds one-leg balance and ankle strength while opening your hips."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "支撑腿伸直，脚掌贴小腿，膝盖向外打开",
+          "en": "Standing leg straight, sole on your calf, knee opens out"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "一只脚踩稳站直；另一只脚掌贴在支撑腿小腿内侧，脚尖朝下，避开膝盖；两边胯保持一样高。",
+          "en": "Stand tall on one foot; rest the other sole on the inside of your standing calf, toes pointing down, staying clear of the knee; keep both sides of your hips level."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "双手向上举过头顶、手臂伸直、掌心相对；眼睛盯住前方一个点。一侧做完再换另一侧。",
+          "en": "Reach both arms straight up overhead, palms facing each other; fix your eyes on one spot ahead. Finish one side before switching."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "脚掌压在支撑腿的膝盖上",
+        "en": "Pressing your foot into the side of your standing knee."
+      },
+      {
+        "zh": "抬腿那边的胯往上提，或者身体歪向一边",
+        "en": "Hitching the lifted-leg side of your hips up or leaning to one side."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "站不稳时，脚尖点地、脚跟贴住支撑腿脚踝，或者一手扶墙",
+        "en": "If you wobble, keep your toes on the floor with the heel against your standing ankle, or rest one hand on a wall."
+      },
+      {
+        "zh": "支撑腿膝盖别锁死，微微放松一点",
+        "en": "Don't lock your standing knee; keep it just a little soft."
+      }
+    ],
+    "tags": {
+      "category": "balance",
+      "activeMuscles": [
+        "abductors",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "calves",
+        "abs",
+        "adductors"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 30,
+      "restSeconds": 10
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "timer"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "树式",
+      "en": "Tree Pose"
+    },
+    "primaryCue": {
+      "zh": "支撑腿伸直，脚掌贴小腿，膝盖向外打开",
+      "en": "Standing leg straight, sole on your calf, knee opens out"
+    },
+    "phase.start": {
+      "zh": "单腿站稳",
+      "en": "Balance on one leg"
+    },
+    "phase.peak": {
+      "zh": "脚贴小腿开膝",
+      "en": "Sole to calf, knee out"
+    },
+    "phase.end": {
+      "zh": "保持平衡",
+      "en": "Hold steady"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 4.0,
+      "end": 8,
+      "method": "flat pulse (hold): 0 / mid / end (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

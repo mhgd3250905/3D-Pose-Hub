@@ -1,0 +1,154 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-jump-lunge",
+  "text": {
+    "path": "catalog/production/v3-text/h-jump-lunge.json",
+    "sha256": "c2a62a5c2a29b9ee61e2c6263d937d81110a66eca9f6939d03adf6d8b5e4dab6",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-jump-lunge.json",
+    "sha256": "3020f222ce10acd7b8e49e52f19b8581220c5359020e5d74d5c953a70c25b705",
+    "spec": "drill-anim/specs/h-jump-lunge.js",
+    "specSha256Lf": "00a9a56892f5b541b040947a8a86edd109d2e0b5a3cb0f2df9eb121ccb07f483"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "弓步跳",
+      "en": "Jump Lunge"
+    },
+    "purpose": {
+      "zh": "弓步蹲到底后向上跳起，在空中换腿，用另一侧弓步落地缓冲，练大腿前侧、臀部和小腿的爆发力",
+      "en": "Sink into a lunge, jump up, switch legs in the air and land softly in a lunge on the other side. Builds explosive strength in your thighs, glutes and calves."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "弓步蹲下，向上跳起空中换腿，另一侧弓步落地",
+          "en": "Lunge down, jump, switch legs in the air, land in the other lunge"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "蹲到前膝约 90 度，后膝接近地面但不碰地，上身保持直立。",
+          "en": "Lower until your front knee is about 90 degrees and your back knee hovers just above the floor; keep your chest up."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "前脚掌先着地再顺势蹲下缓冲；左脚在前一次、右脚在前一次算 1 下，双手叉腰。",
+          "en": "Land on the balls of your feet and sink straight into the next lunge; left in front then right in front counts as one. Hands on your hips."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "落地膝盖绷直，咚地砸在地上",
+        "en": "Landing stiff-legged with a thud."
+      },
+      {
+        "zh": "前膝往里扣，或者上身往前趴",
+        "en": "Front knee caving in, or your chest dropping forward."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "想降低难度就不跳，后撤步交替弓步",
+        "en": "To make it easier, skip the jump and do alternating reverse lunges."
+      },
+      {
+        "zh": "找块不滑的地面，穿好运动鞋，每次落地都轻一点",
+        "en": "Use a non-slip floor, wear trainers and keep every landing soft."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes",
+        "calves"
+      ],
+      "synergistMuscles": [
+        "hamstrings",
+        "adductors",
+        "abs"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 0.5
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "弓步跳",
+      "en": "Jump Lunge"
+    },
+    "primaryCue": {
+      "zh": "弓步蹲下，向上跳起空中换腿，另一侧弓步落地",
+      "en": "Lunge down, jump, switch legs in the air, land in the other lunge"
+    },
+    "phase.start": {
+      "zh": "弓步蹲下",
+      "en": "Lunge down"
+    },
+    "phase.peak": {
+      "zh": "跳起换腿",
+      "en": "Jump and switch"
+    },
+    "phase.end": {
+      "zh": "另一侧落地",
+      "en": "Land on the other side"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 0.0,
+      "end": 0.4,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-chair-lateral-leg-swing",
+  "text": {
+    "path": "catalog/production/v3-text/h-chair-lateral-leg-swing.json",
+    "sha256": "d3c6f25fc9b19980de833ccaa98697275b9f3776460f6f34ffea9c779c0ee264",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b8-anti/recipes/h-chair-lateral-leg-swing.json",
+    "sha256": "012c1705a61163dff5f37896b4c636fa00591acb1c3721356b02d2288e18adca",
+    "spec": "drill-anim/specs/h-chair-lateral-leg-swing.js",
+    "specSha256Lf": "8334e59097d2cc6ba30c7f99109ef6ef5648c8ed6ece114d845be8ae01196c34"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "扶椅左右摆腿",
+      "en": "Chair-Supported Lateral Leg Swing"
+    },
+    "purpose": {
+      "zh": "让胯两侧和大腿内侧活动开，练腿前热身正合适",
+      "en": "Loosens the outer hips and inner thighs; a good warm-up before leg work."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "摆动腿伸直，像钟摆一样往外甩再往里扫",
+          "en": "Keep the swinging leg straight, like a pendulum out and across"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "一只手扶椅背，另一只手叉腰，站着那只脚整个脚掌踩实。",
+          "en": "One hand on the chair back, the other on your hip; standing foot flat on the floor."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "往里扫时从站着那条腿前面过，别踢到小腿；外甩一次加里扫一次算 1 次。",
+          "en": "Sweep across in front of the standing leg without clipping your shin; out plus across counts as one."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "上身跟着腿往两边歪，好让腿甩得更高",
+        "en": "Torso tipping side to side so the leg can swing higher."
+      },
+      {
+        "zh": "摆动腿膝盖弯了，变成踢小腿",
+        "en": "Bending the swinging knee so it turns into a kick."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "站不稳时两只手都扶椅背，腿甩低一点",
+        "en": "If you feel unsteady, hold the chair with both hands and swing lower."
+      },
+      {
+        "zh": "胯外侧有夹痛感时往外少甩一点",
+        "en": "If the outside of your hip pinches, swing out less."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "abductors",
+        "adductors"
+      ],
+      "synergistMuscles": [
+        "glutes"
+      ],
+      "equipment": [
+        "chair"
+      ],
+      "position": "standing",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 10,
+      "restSeconds": 20
+    },
+    "training": {
+      "kind": "rep_cycle",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "back",
+          "seconds": 1.3
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "扶椅左右摆腿",
+      "en": "Chair-Supported Lateral Leg Swing"
+    },
+    "primaryCue": {
+      "zh": "摆动腿伸直，像钟摆一样往外甩再往里扫",
+      "en": "Keep the swinging leg straight, like a pendulum out and across"
+    },
+    "phase.start": {
+      "zh": "往外甩",
+      "en": "Swing out"
+    },
+    "phase.peak": {
+      "zh": "往里扫",
+      "en": "Sweep across"
+    },
+    "phase.end": {
+      "zh": "腿回中间",
+      "en": "Leg to center"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.633,
+      "peak": 1.5,
+      "end": 2.333,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

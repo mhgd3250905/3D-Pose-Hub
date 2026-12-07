@@ -1,0 +1,144 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-standing-split",
+  "text": {
+    "path": "catalog/production/v3-text/h-standing-split.json",
+    "sha256": "1530c6219cd01f596f318a9a8fb854a2dc9c38e1514e663d0390e4c1fda43a73",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-standing-split.json",
+    "sha256": "4d04bd2cc400c140d378aea1613129968a1abf2b34c7889a4d0c75922de95ab0",
+    "spec": "drill-anim/specs/h-standing-split.js",
+    "specSha256Lf": "b9e30ce3969782817735488613dbb2e74c9ff3a93ae9af0f1027e34de273be17"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "站立劈叉（扶砖）",
+      "en": "Standing Split (Hands on Blocks)"
+    },
+    "purpose": {
+      "zh": "单腿站直，上身从胯部向下折、双手扶在瑜伽砖上，另一条腿伸直向后上方抬高，拉伸支撑腿的腿后侧和抬起腿的大腿前侧，同时练单腿平衡、开胯",
+      "en": "Standing on one straight leg, fold down from your hips with your hands on yoga blocks and lift the other leg straight up behind you. Stretches the back of your standing leg and the front of your lifted thigh, and trains one-leg balance while opening your hips."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "支撑腿伸直，后腿向上抬高，胯朝下",
+          "en": "Standing leg straight, back leg lifts high, hips face the floor"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "两块瑜伽砖放在脚的两侧稍前方；单腿站稳、膝盖伸直，上身从胯部向下折，双手扶在砖上，手臂伸直。",
+          "en": "Set two yoga blocks either side of your foot, a little in front; stand on one leg with the knee straight, fold down from your hips and rest your hands on the blocks, arms straight."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "另一条腿伸直向后上方抬高，脚尖朝后；两边胯都朝着地面，别往外翻开；保持呼吸。一侧做完再换另一侧。",
+          "en": "Lift the other leg straight up behind you, toes pointing back; keep both sides of your hips facing the floor rather than turning open, and keep breathing. Finish one side before switching."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "抬腿那边的胯往外翻开，身体转向一边",
+        "en": "Turning the lifted-leg side of your hips open so your body twists."
+      },
+      {
+        "zh": "支撑腿膝盖弯下去",
+        "en": "Letting your standing knee bend."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腿后侧太紧就把砖竖高，或者支撑腿膝盖微微弯一点",
+        "en": "If the back of your leg is tight, stand the blocks taller or soften your standing knee a little."
+      },
+      {
+        "zh": "头晕或站不稳，就把抬起的脚放回地面，再慢慢站起来",
+        "en": "If you feel dizzy or unsteady, put the lifted foot down, then come up slowly."
+      }
+    ],
+    "tags": {
+      "category": "stretch",
+      "activeMuscles": [
+        "hamstrings",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "hip-flexors",
+        "calves",
+        "abductors"
+      ],
+      "equipment": [
+        "block"
+      ],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 20,
+      "restSeconds": 15
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "timer"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "站立劈叉（扶砖）",
+      "en": "Standing Split (Hands on Blocks)"
+    },
+    "primaryCue": {
+      "zh": "支撑腿伸直，后腿向上抬高，胯朝下",
+      "en": "Standing leg straight, back leg lifts high, hips face the floor"
+    },
+    "phase.start": {
+      "zh": "单腿站稳扶砖",
+      "en": "Hands on blocks"
+    },
+    "phase.peak": {
+      "zh": "后腿抬高",
+      "en": "Back leg lifts"
+    },
+    "phase.end": {
+      "zh": "保持胯朝下",
+      "en": "Hold, hips down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 4.0,
+      "end": 8,
+      "method": "flat pulse (hold): 0 / mid / end (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

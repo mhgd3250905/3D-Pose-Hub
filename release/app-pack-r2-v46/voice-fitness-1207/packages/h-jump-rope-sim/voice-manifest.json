@@ -1,0 +1,322 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-jump-rope-sim",
+  "definitionSha256": "0652f93e583854e73c0b6de59ca1b45460d5042e21315974018f70b4ff5765fd",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.333,
+    "peak": 0.4,
+    "end": 0.467,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "模拟跳绳（无绳）",
+        "ref": {
+          "path": "packages/h-jump-rope-sim/voice/zh/name.m4a",
+          "sha256": "ce4101b944f9dc46528c2c64c2354ed4f7371792909d8b71e68499205901a766",
+          "bytes": 12657,
+          "durationSeconds": 1.416417
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "bc27d777b9d89e5c9d53477ff0fa988afc5cbffc0f021c524cbd7dd414b8afeb",
+          "ttsFingerprint": "d7e5214a7721d2b4b60dd9572c2a99f474567a6f478e52e6627408fcb90b51b8"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.7,
+          "leadMs": 40,
+          "tailMs": 86
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "前脚掌轻轻小跳，手腕在胯旁画小圈",
+        "ref": {
+          "path": "packages/h-jump-rope-sim/voice/zh/primaryCue.m4a",
+          "sha256": "48a4bd28357baf1e8e1b6d93f2eeba054dfb278c3bb33c46a2a3d9ae3d0a2781",
+          "bytes": 28767,
+          "durationSeconds": 3.366893
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "86d63994c9f7bf6002cea88792dfdc06ab68b3b344ab9996b7f6fcecb33a1ca3",
+          "ttsFingerprint": "ec515cf7ca2e6908c2280399172c6cabc36d406f44d25b75848cbcff0a5b4a69"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 77
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "并脚站好",
+        "ref": {
+          "path": "packages/h-jump-rope-sim/voice/zh/phase.start.m4a",
+          "sha256": "26e102d9bf3f6f3f56cbfb23d1a90470403821bb4ffe4fd9e07a98318ac3032c",
+          "bytes": 9343,
+          "durationSeconds": 0.998458
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "08a76d94f9e8dc85be55fa62b575e51af9ffa28bc417619a86c281adeab51cd0",
+          "ttsFingerprint": "e54f707c5e871935675f33ae52c9799015e8fe27fc8c30d642c5e919f4e44898"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.5,
+          "leadMs": 30,
+          "tailMs": 88
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.333,
+          "gapSeconds": 0.067,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "前脚掌小跳",
+        "ref": {
+          "path": "packages/h-jump-rope-sim/voice/zh/phase.peak.m4a",
+          "sha256": "1d276caf28b15b4bcadcd0577ec330335be1ced01ae5f1ccc93453806b38f044",
+          "bytes": 10808,
+          "durationSeconds": 1.184218
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "48d26a921aba67850c88659415456e2c03b54465a9a5a26ea86a46af157159da",
+          "ttsFingerprint": "69ee103d155bbf7ce4620d6450c03fcea3e48b0d7c38a3c259fb53b678dde32b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 94
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.4,
+          "gapSeconds": 0.067,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "落地膝微弯",
+        "ref": {
+          "path": "packages/h-jump-rope-sim/voice/zh/phase.end.m4a",
+          "sha256": "055fa238b77029ac8183aac550d91743c1699cd6a80366e31ea4b4a94efe651f",
+          "bytes": 10109,
+          "durationSeconds": 1.091338
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "5fd35c32ef97144435d4524dbbb80163dad0425a4e3d88eab5e8f8af6d8a8da2",
+          "ttsFingerprint": "f47e0ba86bc6560d45468990636cca775d45474ad46d77eeade444831dddc669"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -3.1,
+          "leadMs": 40,
+          "tailMs": 71
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.467,
+          "gapSeconds": 5.533,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Imaginary Jump Rope",
+        "ref": {
+          "path": "packages/h-jump-rope-sim/voice/en/name.m4a",
+          "sha256": "ba729a57f101fc669e9c45938a9be7bde21a96915204bfc012f9a078236597ac",
+          "bytes": 11838,
+          "durationSeconds": 1.300317
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "0a4cca11386294809ef04abaa619798790f903171274e8ac172f336f47219343",
+          "ttsFingerprint": "22b9878516a3dade01e47ae250e5141566c496531c6b3e60c6cbf6218919f41b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.0,
+          "leadMs": 40,
+          "tailMs": 70
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Small hops on the balls of your feet, wrists circle by your hips",
+        "ref": {
+          "path": "packages/h-jump-rope-sim/voice/en/primaryCue.m4a",
+          "sha256": "6f5978d230073d803030f1c309edaee18373df65c60a3eb3d13ef096e6df44ea",
+          "bytes": 28619,
+          "durationSeconds": 3.343673
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "11e71872820536d9dd6d3c598b9610000d2733e9ece274044f274e993ce83286",
+          "ttsFingerprint": "51e8d87151d7f1b15bb205ca3bd1005292b57cddb805d7dfffc2ee9723907fd4"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 94
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Feet together",
+        "ref": {
+          "path": "packages/h-jump-rope-sim/voice/en/phase.start.m4a",
+          "sha256": "466bfcaab239ea98e5b9dab67a201d922d799e68dd7f5f521b124f7c87648a4e",
+          "bytes": 8426,
+          "durationSeconds": 0.882358
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "040e2fa6247bf7ebe47203fbfa4d476db301ca176c00d25508f5ad824d6fccad",
+          "ttsFingerprint": "1f912088ac47d48505f4f3217dac5e4666001e9cb3bb7041e067d1acaae013d7"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 20,
+          "tailMs": 82
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.333,
+          "gapSeconds": 0.067,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Small hop",
+        "ref": {
+          "path": "packages/h-jump-rope-sim/voice/en/phase.peak.m4a",
+          "sha256": "8b406fe22562fe78539bf074c327d9eba4cae5f58bfe30f4c86f19abb7e34fa6",
+          "bytes": 7647,
+          "durationSeconds": 0.789478
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "2e98d5d71e28b545fef7eb9a75173af4256f538b056cdaa249529a6fe464d082",
+          "ttsFingerprint": "56a5ed0483bcd7188ffdce42b1b1576ba807a9574c261eba796db72294cef4a3"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -3.3,
+          "leadMs": 40,
+          "tailMs": 69
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.4,
+          "gapSeconds": 0.067,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "Soft landing",
+        "ref": {
+          "path": "packages/h-jump-rope-sim/voice/en/phase.end.m4a",
+          "sha256": "41372ff8746414ebf0b2a689f2aade93b3b3148ec8842f7bce70d968df2b6ec4",
+          "bytes": 8767,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "776c6a301196c1261e1ca83376ff62f4bbf5fe025cb376ff839f7f54ac5393d0",
+          "ttsFingerprint": "55ecced54f4013c39d115e399db36217f59a54880ba5ee2e2b68be1333f8b99b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.1,
+          "leadMs": 30,
+          "tailMs": 102
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.467,
+          "gapSeconds": 5.533,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-jump-rope-sim/voice/zh/phase.start.m4a",
+      "packages/h-jump-rope-sim/voice/zh/phase.peak.m4a",
+      "packages/h-jump-rope-sim/voice/en/phase.start.m4a",
+      "packages/h-jump-rope-sim/voice/en/phase.peak.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

@@ -1,0 +1,158 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-lateral-lunge-knee-drive",
+  "text": {
+    "path": "catalog/production/v3-text/h-lateral-lunge-knee-drive.json",
+    "sha256": "0a3a7502c17539a29a8259f4268474afa8a5c6cffe0ff117381241f86220ff2c",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-lateral-lunge-knee-drive.json",
+    "sha256": "2d4055d92441b5cd6198a8b850fa393098fefaf750c02e040ed055fbc0bc90a6",
+    "spec": "drill-anim/specs/h-lateral-lunge-knee-drive.js",
+    "specSha256Lf": "431142d6a958fc34b7452b337e392ab9596cdc5048a932bccd3b238d9b8680c7"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "侧弓步接提膝",
+      "en": "Lateral Lunge to Knee Drive"
+    },
+    "purpose": {
+      "zh": "一只脚向侧面跨一大步、屁股往后坐成侧弓步，再蹬回中间，这条腿不落地直接把膝盖向前抬到胯的高度、单脚站稳；练大腿、臀部和大腿内侧，同时开胯、练单腿平衡",
+      "en": "Step one foot wide to the side and sit your hips back into a side lunge, then push back to the middle and, without setting that foot down, drive the same knee up in front to hip height and balance on one foot. Works your thighs, glutes and inner thighs while opening up your hips and training single-leg balance."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "侧弓步坐稳，蹬回中间提膝单脚站",
+          "en": "Sit into a side lunge, push back and drive the knee up"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚并拢站直，双臂向前平举到肩膀高度，挺胸。",
+          "en": "Stand tall with your feet close together, raise your arms in front to shoulder height and lift your chest."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "一只脚向侧面跨出一大步、脚尖朝前，屁股往后坐，这条腿屈膝、膝盖对着脚尖，另一条腿伸直、整个脚掌踩地；蹬地回到中间，这只脚不落地，直接把膝盖向前抬到胯的高度，单脚站稳约 1 秒，再放到另一只脚旁边。一侧做完所有组再换另一侧。",
+          "en": "Step one foot wide to the side with your toes pointing forward, sit your hips back and bend that knee over your toes while the other leg stays straight with the whole foot on the floor. Push off back to the middle and, without setting that foot down, drive the knee up in front to hip height; balance on one foot for about a second, then set the foot down beside the other one. Finish all sets on one side before switching."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "弓步那条腿膝盖往里扣，或者往前冲得超过脚尖很多",
+        "en": "Letting the lunging knee cave in or drift far past your toes."
+      },
+      {
+        "zh": "提膝时上身往后仰，单脚站着晃来晃去",
+        "en": "Leaning back or wobbling on one foot as you drive the knee up."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "站不稳就扶着椅背或墙做，膝盖抬低一点",
+        "en": "If you feel unsteady, hold a chair back or a wall and drive the knee lower."
+      },
+      {
+        "zh": "膝盖或大腿内侧不舒服就跨小一点、坐浅一点",
+        "en": "If your knee or inner thigh feels uncomfortable, take a smaller step and sit less deep."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes",
+        "adductors"
+      ],
+      "synergistMuscles": [
+        "hip-flexors",
+        "abs",
+        "calves"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.4
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 0.6
+        }
+      ],
+      "perSide": "each-side-separately",
+      "sideSwitchSeconds": 10,
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "侧弓步接提膝",
+      "en": "Lateral Lunge to Knee Drive"
+    },
+    "primaryCue": {
+      "zh": "侧弓步坐稳，蹬回中间提膝单脚站",
+      "en": "Sit into a side lunge, push back and drive the knee up"
+    },
+    "phase.start": {
+      "zh": "并脚站好",
+      "en": "Feet together"
+    },
+    "phase.peak": {
+      "zh": "侧弓步坐稳",
+      "en": "Side lunge"
+    },
+    "phase.end": {
+      "zh": "提膝单脚站",
+      "en": "Knee up, one foot"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.133,
+      "peak": 1.8,
+      "end": 2.4,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-wall-elbow-abduction-hold",
+  "text": {
+    "path": "catalog/production/v3-text/h-wall-elbow-abduction-hold.json",
+    "sha256": "d827b1f3bda429d1031a680c16a52cb76eb337427c1724f2e4175c1b4b6edf1e",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-wall-elbow-abduction-hold.json",
+    "sha256": "26f9d183bfc79c5d55727feebb106311e09cfd97ffd80591440586bdc610a2bd",
+    "spec": "drill-anim/specs/h-wall-elbow-abduction-hold.js",
+    "specSha256Lf": "818d2c52bb9a4680751d9cc78a2fa92ab8771c18437c34261a8712157797ac12"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "侧墙屈肘外推静撑",
+      "en": "Standing Wall Elbow Abduction Hold"
+    },
+    "purpose": {
+      "zh": "侧身站在墙边，靠墙那只手屈肘成直角，用上臂外侧和手肘把墙往外推、手臂却不动，每次撑 20 秒；只靠一面墙就能练肩膀外侧",
+      "en": "Stand side-on to a wall with the near elbow bent to a right angle and press the outside of your upper arm and elbow into the wall without letting the arm move, 20 seconds each time. Works the outside of your shoulder with nothing but a wall."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手臂不动，往墙外使劲推",
+          "en": "Arm stays still, press out into the wall"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "侧身站在墙边，靠墙那只脚的外侧离墙约一拳远，双脚与胯同宽；靠墙那只手屈肘成直角，前臂朝前、拇指朝上，上臂贴在身侧。",
+          "en": "Stand side-on to a wall, the outside of your near foot about a fist from it, feet hip-width apart. Bend the near elbow to a right angle with the forearm pointing forward and the thumb up, upper arm close to your side."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "先让上臂外侧和手肘轻轻贴上墙，再用力往外推，像要把手臂往旁边抬起来，但手臂和身体都不动，撑 20 秒，再慢慢松劲；一侧做完全部组再换另一侧。",
+          "en": "Let the outside of your upper arm and elbow touch the wall, then press out hard as if lifting the arm out to the side, but keep the arm and your body still for 20 seconds, then ease off slowly. Finish all sets on one side before switching."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "上身往墙那边歪，用身体的重量去压墙",
+        "en": "Leaning your upper body toward the wall and pushing with your body weight."
+      },
+      {
+        "zh": "推的时候耸肩，或者手臂往前后挪、手肘离开墙",
+        "en": "Shrugging as you press, or letting the arm drift forward or back so the elbow leaves the wall."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "全程照常喘气，用中等力气推就够了",
+        "en": "Keep breathing normally the whole time; moderate effort is enough."
+      },
+      {
+        "zh": "推的时候肩膀疼就停下，下次少用点力或者把手肘往下放一点",
+        "en": "If your shoulder hurts while you press, stop, then next time press with less effort or let the elbow sit a little lower."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "rotator-cuff",
+        "upper-traps"
+      ],
+      "equipment": [
+        "wall"
+      ],
+      "position": "standing",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 3,
+      "seconds": 20,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "static-hold r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "侧墙屈肘外推静撑",
+      "en": "Standing Wall Elbow Abduction Hold"
+    },
+    "primaryCue": {
+      "zh": "手臂不动，往墙外使劲推",
+      "en": "Arm stays still, press out into the wall"
+    },
+    "phase.start": {
+      "zh": "上臂贴墙",
+      "en": "Arm to the wall"
+    },
+    "phase.peak": {
+      "zh": "往外推墙",
+      "en": "Press out"
+    },
+    "phase.end": {
+      "zh": "松劲离墙",
+      "en": "Ease off"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.333,
+      "peak": 1.0,
+      "end": 5.433,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

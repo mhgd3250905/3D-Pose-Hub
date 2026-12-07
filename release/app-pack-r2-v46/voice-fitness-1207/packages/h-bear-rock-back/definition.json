@@ -1,0 +1,156 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-bear-rock-back",
+  "text": {
+    "path": "catalog/production/v3-text/h-bear-rock-back.json",
+    "sha256": "2456aa774900f4d025f6afd3bdb8c2abe069c88ecb6c04907431d70de5bbd227",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b12/recipes/h-bear-rock-back.json",
+    "sha256": "a1919c941a85e2d80ee3fc3f67f8df281b67a91ac1aa69a9aa5572b67c6121cb",
+    "spec": "drill-anim/specs/h-bear-rock-back.js",
+    "specSha256Lf": "3b1ed9caf82f1af4a755224dcdec14d7f315777387906da1043a778ba3c1163a"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "熊式悬膝前后摇",
+      "en": "Bear Hover Rock Back"
+    },
+    "purpose": {
+      "zh": "膝盖悬空，身体前后摇，练肚子和肩膀，也让胯活动开",
+      "en": "Rocking back and forth with knees hovering works your belly and shoulders and loosens your hips."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "膝盖悬空，屁股往脚后跟方向坐",
+          "en": "Knees hover, sit your butt back toward your heels"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "膝盖离地的高度不变，只是身体前后挪。",
+          "en": "Knees stay the same height off the mat; only your body moves forward and back."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "背一直平着，往后坐时别拱腰。",
+          "en": "Back stays flat; don't round it as you rock back."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "往后坐时腰拱起来",
+        "en": "Rounding the lower back as you rock back."
+      },
+      {
+        "zh": "膝盖跟着往上翘或落地",
+        "en": "Knees popping up or dropping to the mat."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "手腕压着疼就握拳撑",
+        "en": "If your wrists hurt, support on your fists."
+      },
+      {
+        "zh": "膝盖悬不住就先跪着做前后摇",
+        "en": "If you can't hover the knees, rock back on your knees first."
+      }
+    ],
+    "tags": {
+      "category": "stability",
+      "activeMuscles": [
+        "abs",
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "quadriceps",
+        "serratus",
+        "triceps"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "quadruped",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "熊式悬膝前后摇",
+      "en": "Bear Hover Rock Back"
+    },
+    "primaryCue": {
+      "zh": "膝盖悬空，屁股往脚后跟方向坐",
+      "en": "Knees hover, sit your butt back toward your heels"
+    },
+    "phase.start": {
+      "zh": "往后坐",
+      "en": "Rock back"
+    },
+    "phase.peak": {
+      "zh": "悬住",
+      "en": "Hover"
+    },
+    "phase.end": {
+      "zh": "往前移",
+      "en": "Rock forward"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 5.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.0,
+      "peak": 2.0,
+      "end": 3.767,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

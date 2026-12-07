@@ -1,0 +1,142 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-dancer-pose",
+  "text": {
+    "path": "catalog/production/v3-text/h-dancer-pose.json",
+    "sha256": "1055389b1c9d7da67eca23e0afa3bf66b739a734419ffad87af050e4160e3216",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-dancer-pose.json",
+    "sha256": "f40fc782e548da5db1debb104c735d296c62d0281998fab28d2c7824fc4645bf",
+    "spec": "drill-anim/specs/h-dancer-pose.js",
+    "specSha256Lf": "eaa253eee4ee4264bb5c1c1ff3782d4fb28f3d84365f6d78243d6a534858182e"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "舞王式",
+      "en": "Dancer's Pose"
+    },
+    "purpose": {
+      "zh": "单腿站稳，另一条腿屈膝向后，同一侧手扶住脚踝内侧，脚向后上方蹬手，另一只手臂向前上方伸直，练单腿平衡，拉开大腿前侧和胯前侧，打开胸口",
+      "en": "Balance on one leg, bend the other knee behind you and hold the inside of that ankle with the same-side hand, pressing the foot back and up into your hand while the other arm reaches forward and up. Builds one-leg balance and stretches the front of your thigh and hip while opening your chest."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "同一侧手扶住脚踝内侧，脚往后上方蹬手",
+          "en": "Hold your inner ankle with the same-side hand and press the foot back into it"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "支撑腿伸直踩稳，上身微微前倾，另一只手臂向前上方伸直。",
+          "en": "Keep the standing leg straight and steady, lean your chest slightly forward and reach the other arm forward and up."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "抬起的膝盖朝下，胯摆正朝前，别往外翻；一侧做完再换另一侧。",
+          "en": "Point the lifted knee down and keep your hips square, not twisting open. Finish one side before switching."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "支撑腿膝盖弯了，或者身体往一边歪",
+        "en": "Bending the standing knee or leaning off to one side."
+      },
+      {
+        "zh": "抬起的膝盖往外打开，胯跟着翻开",
+        "en": "Letting the lifted knee swing out and your hips twist open."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "站不稳时，前面的手扶墙或椅背",
+        "en": "If you wobble, rest your front hand on a wall or the back of a chair."
+      },
+      {
+        "zh": "大腿前侧太紧时，脚先别蹬太高，找到平衡再慢慢往后上方蹬",
+        "en": "If the front of your thigh is tight, keep the foot lower at first and press it back and up gradually once you are steady."
+      }
+    ],
+    "tags": {
+      "category": "balance",
+      "activeMuscles": [
+        "quadriceps",
+        "hip-flexors"
+      ],
+      "synergistMuscles": [
+        "glutes",
+        "abductors",
+        "calves"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 20,
+      "restSeconds": 15
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "timer"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "舞王式",
+      "en": "Dancer's Pose"
+    },
+    "primaryCue": {
+      "zh": "同一侧手扶住脚踝内侧，脚往后上方蹬手",
+      "en": "Hold your inner ankle with the same-side hand and press the foot back into it"
+    },
+    "phase.start": {
+      "zh": "单腿站稳",
+      "en": "Balance on one leg"
+    },
+    "phase.peak": {
+      "zh": "脚向后蹬手",
+      "en": "Foot presses into hand"
+    },
+    "phase.end": {
+      "zh": "保持平衡",
+      "en": "Hold steady"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 4.0,
+      "end": 8,
+      "method": "flat pulse (hold): 0 / mid / end (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

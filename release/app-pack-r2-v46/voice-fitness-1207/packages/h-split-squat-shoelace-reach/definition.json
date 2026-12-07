@@ -1,0 +1,176 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-split-squat-shoelace-reach",
+  "text": {
+    "path": "catalog/production/v3-text/h-split-squat-shoelace-reach.json",
+    "sha256": "fda96dc39a99794c089ebd21afe28a7dc35732640f0b4496fc7a22b2e286063e",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-yao/recipes/h-split-squat-shoelace-reach.json",
+    "sha256": "8e1e0501af8388f50eb2183d4af301a368f43edc5512864421a2fb677edca822",
+    "spec": "drill-anim/specs/h-split-squat-shoelace-reach.js",
+    "specSha256Lf": "d83abaf054b5cb155bcf0624fb19c16a927543c6c0027433445cf8f4512c1e49"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "分腿蹲俯身够鞋带",
+      "en": "Split Squat with Shoelace Reach"
+    },
+    "purpose": {
+      "zh": "前后分腿下蹲，同时上身前俯、双手够到前脚鞋带，像系鞋带一样；练前腿的臀部和大腿，找出两条腿力量哪边弱，把两边练平衡",
+      "en": "Lower into a split squat while folding forward to reach the laces of your front shoe, as if tying it. Builds the glutes and thigh of your front leg and shows which leg is weaker so you can even them out."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "前脚全脚掌踩实，后膝沉到接近地面，双手够前脚鞋带",
+          "en": "Front foot flat, back knee near the floor, hands to your laces"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "前后分腿站，一只脚在前全脚掌着地，另一只脚在后、前脚掌着地、脚跟抬起，双手自然垂下。",
+          "en": "Stand in a split stance, front foot flat and back foot on the ball with the heel up, arms hanging."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "双膝弯曲，后膝沉到接近地面，同时上身前俯，胸口从前腿大腿内侧落下，双手够到前脚鞋带，像系鞋带一样；停一会儿，前脚蹬地起身回到分腿站。一侧做完全部次数再换另一侧。",
+          "en": "Bend both knees until the back knee is near the floor while your chest folds forward along the inside of your front thigh and both hands reach your front laces, as if tying them. Pause, then press through the front foot to rise back to the split stance. Finish all reps on one side before switching."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "往下沉、够鞋带时吸气，蹬地起身时呼气。",
+          "en": "Breathe in as you sink and reach for the laces, breathe out as you push up."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "前脚脚跟离地，重心压到脚尖",
+        "en": "Letting the front heel lift so your weight tips onto your toes."
+      },
+      {
+        "zh": "前膝往里扣",
+        "en": "Letting the front knee cave inward."
+      },
+      {
+        "zh": "后膝砸到地面",
+        "en": "Dropping the back knee onto the floor."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "够不到鞋带时，手够到小腿或脚踝就行",
+        "en": "If you can't reach your laces, reach to your shin or ankle."
+      },
+      {
+        "zh": "站不稳时，在身边放一把椅子随时扶一下",
+        "en": "If you feel unsteady, keep a chair beside you to touch for balance."
+      },
+      {
+        "zh": "前膝不舒服时，后膝少沉一点，只蹲到不疼的位置",
+        "en": "If your front knee bothers you, sink the back knee less and stay in a range that feels fine."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glutes",
+        "quadriceps"
+      ],
+      "synergistMuscles": [
+        "hamstrings",
+        "adductors",
+        "lower-back"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.7
+        },
+        {
+          "id": "hold",
+          "seconds": 0.8
+        },
+        {
+          "id": "back",
+          "seconds": 1.8
+        },
+        {
+          "id": "rest",
+          "seconds": 0.7
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "分腿蹲俯身够鞋带",
+      "en": "Split Squat with Shoelace Reach"
+    },
+    "primaryCue": {
+      "zh": "前脚全脚掌踩实，后膝沉到接近地面，双手够前脚鞋带",
+      "en": "Front foot flat, back knee near the floor, hands to your laces"
+    },
+    "phase.start": {
+      "zh": "分腿站",
+      "en": "Split stance"
+    },
+    "phase.peak": {
+      "zh": "手够鞋带",
+      "en": "Hands to laces"
+    },
+    "phase.end": {
+      "zh": "前脚蹬起",
+      "en": "Press up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.9,
+      "peak": 2.0,
+      "end": 3.733,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

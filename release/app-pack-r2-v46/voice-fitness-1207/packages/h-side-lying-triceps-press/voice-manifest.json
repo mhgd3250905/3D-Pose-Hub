@@ -1,0 +1,319 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-side-lying-triceps-press",
+  "definitionSha256": "8e86e76fc80b7fff69af5d8ccccf9d9b0e2c0494410e3a07faeff4c2de2df04b",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.9,
+    "peak": 1.8,
+    "end": 3.133,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "侧卧单臂三头撑起",
+        "ref": {
+          "path": "packages/h-side-lying-triceps-press/voice/zh/name.m4a",
+          "sha256": "34fd35b248a4870035809dceda564b7f9b38a8e8dcefe8fcf9f995b79bdb1479",
+          "bytes": 16614,
+          "durationSeconds": 1.880816
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "316dae1f51c9ff490a35493cdf0694f4c9e312eab78886280a7a8bb5cbb5bc0d",
+          "ttsFingerprint": "bac26077ab24e50f40193138a815e1111a418bbafe12e331ff02c3508727d47f"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 81
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "侧卧下臂抱腰，上手按胸前推直手肘撑起上身",
+        "ref": {
+          "path": "packages/h-side-lying-triceps-press/voice/zh/primaryCue.m4a",
+          "sha256": "3992a38117324eb161f89146e20816188c32096130165a2f00f6ebf383a0d1bf",
+          "bytes": 36348,
+          "durationSeconds": 4.295692
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "a7bf170e988cf6ab4b19d511afef35146cda9e89ec431346a3a8a90e66293391",
+          "ttsFingerprint": "b945d16f089d7fe905cd2a0e9408df061273614a109a4e325f023ba21b7946de"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 86
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "推掌撑起",
+        "ref": {
+          "path": "packages/h-side-lying-triceps-press/voice/zh/phase.start.m4a",
+          "sha256": "5d4c42d8cf779a13a9fe5291eb66350c124f12edd43076b64d57b649b8ade4e5",
+          "bytes": 9540,
+          "durationSeconds": 1.021678
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "526401410b39024b3cc1253167807c93d5e294ccf766af93cb6a14ec98152ab6",
+          "ttsFingerprint": "f49f6d91c967cd075081cdb004375d3a139d27dcfc8b46aa78fa990584e038a4"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 82
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.9,
+          "gapSeconds": 0.9,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "顶端停稳",
+        "ref": {
+          "path": "packages/h-side-lying-triceps-press/voice/zh/phase.peak.m4a",
+          "sha256": "9e37e83ede35de21f49091d70a1b9899f608ecf49c416bc3c298d471d13103f5",
+          "bytes": 8770,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "d9e7302e0939d7cb227f02d9d027b0c3af26dd3e1c77a15bbd2b21571d61951d",
+          "ttsFingerprint": "3474e5cd04eb65d27c9c04efe6bd7704a124c4212ab9f8d19ccead3aabb25eb8"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -3.4,
+          "leadMs": 30,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.8,
+          "gapSeconds": 1.333,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "屈肘落回",
+        "ref": {
+          "path": "packages/h-side-lying-triceps-press/voice/zh/phase.end.m4a",
+          "sha256": "a5549ba25a2b272f3a2b68ff0e6cf612c35083dacb043ce440d0c6b8d5db137d",
+          "bytes": 9230,
+          "durationSeconds": 0.998458
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "913fa9ef38fe06f822f79abf0019f5747d78d0cfe279f14f561a805f56b05534",
+          "ttsFingerprint": "87fa0f1266663eee4bec1b7706ae08ca6aa6c929df3a6e7b6775d3895a89d229"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 98
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.133,
+          "gapSeconds": 4.867,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Side-Lying Single-Arm Triceps Press",
+        "ref": {
+          "path": "packages/h-side-lying-triceps-press/voice/en/name.m4a",
+          "sha256": "80b2e58ca718348464ac25f517787a3b7734ccc95dc0eac7d907fe49f188e30f",
+          "bytes": 19063,
+          "durationSeconds": 2.182676
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "268275fab8221c4867222cd430463ed289c72e6c470a81ef328610786f8a3b42",
+          "ttsFingerprint": "c180785fcae4ed741c1b181281d2496389d674b82d1ecb3954b10b6146212a1d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 83
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Bottom arm around ribs, press through the top palm to lift",
+        "ref": {
+          "path": "packages/h-side-lying-triceps-press/voice/en/primaryCue.m4a",
+          "sha256": "41effcac4eef6b1c7f3eaae56d9432b48a8deac7ea1406671ddf5ac504ff9fc3",
+          "bytes": 25964,
+          "durationSeconds": 3.041814
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "b9a1856f1345feb1f0c83e6acbc41af0b02fe0dd20d63c46c2ec5860d1bbf92e",
+          "ttsFingerprint": "f0b57505ef26694e86f858b9b6ad2eef85351b9dcb3bfb7eca40b68a503d43f4"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 82
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Press up",
+        "ref": {
+          "path": "packages/h-side-lying-triceps-press/voice/en/phase.start.m4a",
+          "sha256": "68e83d75cd6290ea59393fffde26fca7a8f2f5fe7102f043733a2682bf66d346",
+          "bytes": 6526,
+          "durationSeconds": 0.650159
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "5dba4b98101ae341137cffc1e24d283d0cb64ae06bc8cd4d118dca4609877848",
+          "ttsFingerprint": "fc20fc9627e1afa00064b2086f1e45fdd77de91eaa5ce394c7150659cec910c0"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.1,
+          "leadMs": 40,
+          "tailMs": 60
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.9,
+          "gapSeconds": 0.9,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "Hold at top",
+        "ref": {
+          "path": "packages/h-side-lying-triceps-press/voice/en/phase.peak.m4a",
+          "sha256": "cc6951f78404e26b609013269d96bbb7a44f238ed9119a8ddf0bf22b74f4b6fc",
+          "bytes": 8062,
+          "durationSeconds": 0.859138
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "840c4c3345b1d9c05cf8188751888602ee39ccf883c4f66d0783abfb02fa746a",
+          "ttsFingerprint": "5f818d9eef53ba6f6a8ac617442650933b3e4f5b2dc76a644ba3ce0c70f67392"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.8,
+          "gapSeconds": 1.333,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Bend and return",
+        "ref": {
+          "path": "packages/h-side-lying-triceps-press/voice/en/phase.end.m4a",
+          "sha256": "41fea54fa6a389aa27e022cabc3fe575af0768b25df9fd0f44e43b2956967b0b",
+          "bytes": 9160,
+          "durationSeconds": 0.998458
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "5fb9bf76d5a41f00847cee8ee0d933dae54463adb94657318423d65346b34747",
+          "ttsFingerprint": "0f441b3d3d49766f304c16759656736c36c11be08fed20cdb7403b1ccf415f57"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 88
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.133,
+          "gapSeconds": 4.867,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-side-lying-triceps-press/voice/zh/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

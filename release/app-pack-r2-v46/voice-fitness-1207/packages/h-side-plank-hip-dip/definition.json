@@ -1,0 +1,158 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-side-plank-hip-dip",
+  "text": {
+    "path": "catalog/production/v3-text/h-side-plank-hip-dip.json",
+    "sha256": "c24601283828690997638e1cf11acf0029233a241f8bcc576c33b9f6be67da12",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-side-plank-hip-dip.json",
+    "sha256": "77c2e7478e9f1ec4014b481d7f9a31e2ec5255e739371c063abb7aad470d07e0",
+    "spec": "drill-anim/specs/h-side-plank-hip-dip.js",
+    "specSha256Lf": "f19eeb420bf1d120d24700941577d6f4885caea4d0759f9afddc54ca8ad15722"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "屈膝侧平板臀部下沉上抬",
+      "en": "Bent-Knee Side Plank Hip Dip"
+    },
+    "purpose": {
+      "zh": "屈膝侧撑，屁股往下沉再抬回来，练侧腰和屁股外侧",
+      "en": "In a bent-knee side plank, lower your hips toward the mat and lift them back up, working the sides of your waist and your outer hips."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手肘在肩膀正下方，屁股慢慢往下沉，再抬回一条线",
+          "en": "Elbow under your shoulder, lower your hips slowly, then lift back into a straight line"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "下面这条腿的膝盖和小腿贴着垫子，两条腿叠在一起不分开。",
+          "en": "Keep your bottom knee and shin on the mat, with both legs stacked together."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "抬回来靠侧腰发力，肩膀到膝盖一条线就停；一侧做完所有组，再换另一侧。",
+          "en": "Lift with the side of your waist and stop when your shoulder and knee are in one line; finish all sets on one side, then switch."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "屁股一下子砸下去，不是慢慢沉",
+        "en": "Dropping your hips fast instead of lowering with control."
+      },
+      {
+        "zh": "身子往前翻或往后倒，不再叠着",
+        "en": "Rolling forward or back so your body is no longer stacked."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "肩膀前面夹着疼就先停，别硬撑",
+        "en": "If the front of your shoulder pinches, stop. Don't push through it."
+      },
+      {
+        "zh": "手肘压在地上硌得疼，就在下面垫条毛巾",
+        "en": "If your elbow digs into the floor, put a folded towel under it."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "obliques"
+      ],
+      "synergistMuscles": [
+        "abs",
+        "abductors",
+        "deltoids"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "side-lying",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "perSide": "each-side-separately",
+      "sideSwitchSeconds": 10,
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "屈膝侧平板臀部下沉上抬",
+      "en": "Bent-Knee Side Plank Hip Dip"
+    },
+    "primaryCue": {
+      "zh": "手肘在肩膀正下方，屁股慢慢往下沉，再抬回一条线",
+      "en": "Elbow under your shoulder, lower your hips slowly, then lift back into a straight line"
+    },
+    "phase.start": {
+      "zh": "下沉",
+      "en": "Lower"
+    },
+    "phase.peak": {
+      "zh": "沉到底",
+      "en": "Bottom"
+    },
+    "phase.end": {
+      "zh": "抬回",
+      "en": "Lift"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.9,
+      "peak": 1.8,
+      "end": 2.833,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

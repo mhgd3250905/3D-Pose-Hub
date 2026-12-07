@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-typewriter-pushup",
+  "text": {
+    "path": "catalog/production/v3-text/h-typewriter-pushup.json",
+    "sha256": "10539294043f5defe2e26636b7e8fb2be1229c575ed904fc11aeebdb876c6cca",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b9-anti/recipes/h-typewriter-pushup.json",
+    "sha256": "bfb7a9c81254659b2c5afe4380ac46ba60b675dc64a1960ffb78e7393c745839",
+    "spec": "drill-anim/specs/h-typewriter-pushup.js",
+    "specSha256Lf": "2587a0ba294437d9bc73d048c8a8cce6dd3e45327744d25beca8004c2be42f5f"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "打字机俯卧撑",
+      "en": "Typewriter Push-Up"
+    },
+    "purpose": {
+      "zh": "宽距俯卧撑在最低处左右平移，轮流把重量压到一只手上，练胸和手臂后面",
+      "en": "A wide push-up that shifts side to side at the bottom, loading one arm at a time for chest and triceps."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "胸口贴近地面，平着移到一只手上方再移到另一边",
+          "en": "Chest near the floor, glide over one hand, then the other"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双手比肩宽很多，移到哪边哪边手肘弯，另一只胳膊伸直。",
+          "en": "Hands very wide; the side you shift toward bends, the other arm goes straight."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "移到一只手上方，再移到另一只手上方，回到中间推起来算 1 次。",
+          "en": "Shift over one hand, then the other; back to the middle and press up, that's one."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "平移时身子升高了，变成先推起再挪",
+        "en": "Rising up as you shift, so it becomes a push-up and then a shuffle."
+      },
+      {
+        "zh": "屁股翘起来或者腰塌下去",
+        "en": "Hips piking up or the lower back sagging."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "做不满就膝盖跪地做",
+        "en": "If you can't finish, do it from your knees."
+      },
+      {
+        "zh": "肩膀前面疼时双手收窄一点、移得小一点",
+        "en": "If the front of your shoulder hurts, bring your hands in and shift less."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "chest",
+        "triceps"
+      ],
+      "synergistMuscles": [
+        "deltoids",
+        "abs"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "plank",
+      "difficulty": 3
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 6,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 3.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "打字机俯卧撑",
+      "en": "Typewriter Push-Up"
+    },
+    "primaryCue": {
+      "zh": "胸口贴近地面，平着移到一只手上方再移到另一边",
+      "en": "Chest near the floor, glide over one hand, then the other"
+    },
+    "phase.start": {
+      "zh": "俯身到底",
+      "en": "Drop low"
+    },
+    "phase.peak": {
+      "zh": "左右平移",
+      "en": "Slide across"
+    },
+    "phase.end": {
+      "zh": "推地撑起",
+      "en": "Press up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.5,
+      "peak": 1.067,
+      "end": 5.4,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

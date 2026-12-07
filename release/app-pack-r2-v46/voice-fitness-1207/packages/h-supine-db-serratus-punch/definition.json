@@ -1,0 +1,165 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-supine-db-serratus-punch",
+  "text": {
+    "path": "catalog/production/v3-text/h-supine-db-serratus-punch.json",
+    "sha256": "1f61a2fc42370e3061795ed5fd01418f6e1fd258224feb239ae698bbfa8a006d",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-supine-db-serratus-punch.json",
+    "sha256": "446b1c7b53c5be5a64d8a3582f214b54138d6e04c154b319d8334bf434bc99d5",
+    "spec": "drill-anim/specs/h-supine-db-serratus-punch.js",
+    "specSha256Lf": "7687fc4518f12a43a367acfee0afcd9ea560f98f1851c67d0b694fa51bb3126a"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "仰卧哑铃单臂肩胛上推",
+      "en": "Supine Dumbbell Single-Arm Serratus Punch"
+    },
+    "purpose": {
+      "zh": "仰卧开链练前锯肌：手肘锁直不弯，只靠单侧肩胛把哑铃往上送三到四厘米，稳住肩胛贴肋发力",
+      "en": "Supine open-chain serratus drill: keep your elbow locked straight and push the dumbbell up three to four centimeters using only one shoulder blade."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "仰卧直臂举哑铃，肘不弯，只推这一侧肩胛离垫",
+          "en": "Lie back with one straight arm up, push only that shoulder blade off the mat"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "屈膝双脚平踩垫子，一手握轻哑铃直臂举在肩正上方，另一侧手臂放松平放体侧，后脑勺和上背自然贴垫。",
+          "en": "Bend your knees with both feet flat on the mat, hold a light dumbbell straight above one shoulder, rest the other arm flat beside you, and keep your head and upper back on the mat."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "本动作是仰卧开链、肘锁直、只动肩胛：推起时手肘全程伸直，把哑铃竖直向上送出三到四厘米，顶点停稳后再把肩胛放回垫面。",
+          "en": "This is a supine open-chain drill with a locked elbow moving only the scapula: press the dumbbell straight up three to four centimeters, pause briefly, and lower the shoulder blade back to the mat."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "肋骨和另一侧肩胛稳贴垫子，先做完一侧规定次数，再换到另一只手继续。",
+          "en": "Keep your ribs and opposite shoulder blade grounded on the mat; finish all reps on one side before switching hands."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "上推时屈肘或靠弯手腕凑高度，变成了卧推而不是肩胛移动",
+        "en": "Bending the elbow or flexing the wrist to fake height instead of moving the shoulder blade."
+      },
+      {
+        "zh": "为了举更高顺势耸肩靠近耳朵，或者转胸借腰把另一侧背带离垫子",
+        "en": "Shrugging the shoulder toward your ear or rolling your chest off the mat to reach higher."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "选轻重量哑铃即可，重了容易耸肩或压弯手肘；肩前侧发紧时推低一点",
+        "en": "Use a light dumbbell so you do not shrug or bend the elbow; reduce range if the front of your shoulder feels tight."
+      },
+      {
+        "zh": "哑铃全程稳稳悬在肩正上方，握紧手柄，不要偏到脸上方",
+        "en": "Keep a firm grip with the dumbbell stacked directly over your shoulder, not over your face."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "serratus"
+      ],
+      "synergistMuscles": [
+        "chest",
+        "deltoids"
+      ],
+      "equipment": [
+        "dumbbell",
+        "mat"
+      ],
+      "position": "supine",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 12,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.8
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "仰卧哑铃单臂肩胛上推",
+      "en": "Supine Dumbbell Single-Arm Serratus Punch"
+    },
+    "primaryCue": {
+      "zh": "仰卧直臂举哑铃，肘不弯，只推这一侧肩胛离垫",
+      "en": "Lie back with one straight arm up, push only that shoulder blade off the mat"
+    },
+    "phase.start": {
+      "zh": "肩胛贴垫",
+      "en": "Scapula flat"
+    },
+    "phase.peak": {
+      "zh": "肩胛上推",
+      "en": "Punch scapula up"
+    },
+    "phase.end": {
+      "zh": "控回贴垫",
+      "en": "Lower to mat"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.6,
+      "peak": 1.3,
+      "end": 3.033,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

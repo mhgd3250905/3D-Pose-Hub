@@ -1,0 +1,151 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-shoulder-cars",
+  "text": {
+    "path": "catalog/production/v3-text/h-shoulder-cars.json",
+    "sha256": "0c6486383ba6f2fdf4a5c358b2407eafbc01e1b3572f9b940d5fec9f20b977c7",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b4-anti/recipes/h-shoulder-cars.json",
+    "sha256": "fc97c1b79dbfe9cef422c6f96711fb6e74bda619cabf6e768de334503fd20127",
+    "spec": "drill-anim/specs/h-shoulder-cars.js",
+    "specSha256Lf": "99a40b428fa59cc9789833f89047ea2cabc37f40a865a6c51b884cb29b5195c3"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "站姿直臂肩部画圈",
+      "en": "Standing Straight-Arm Shoulder Circle"
+    },
+    "purpose": {
+      "zh": "把肩膀能转的范围走一遍大圈，让举手、往后够更顺",
+      "en": "Takes your shoulder around its full circle so reaching up and back feels freer."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "胳膊伸直，从前面举过头顶，再往身后画一个最大的圈",
+          "en": "Straight arm up in front, overhead, then around behind you in your biggest circle"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "另一只手叉腰，胸口一直朝前，身体别跟着转。",
+          "en": "Rest the other hand on your hip; your chest faces forward and your body doesn't turn with the arm."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "举过头顶时掌心翻向外；往前画一圈、反着画一圈，各算 1 次。",
+          "en": "Turn your palm outward as the arm passes overhead. One circle forward and one circle in reverse each count as one."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "胳膊往后画时身体跟着扭，腰往后仰",
+        "en": "Twisting your body or arching back as the arm goes behind."
+      },
+      {
+        "zh": "手肘弯了，圈画小了",
+        "en": "Bending the elbow so the circle shrinks."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "肩膀转到某个位置卡着疼时，那一段画小一点绕开",
+        "en": "If one part of the circle pinches your shoulder, make that part smaller and go around it."
+      },
+      {
+        "zh": "胳膊举不过头顶时，能举多高画多高，别耸肩硬抬",
+        "en": "If you can't get your arm overhead, circle as high as you can without shrugging."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "deltoids",
+        "rotator-cuff"
+      ],
+      "synergistMuscles": [
+        "scapular",
+        "serratus"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 4,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_cycle",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 3.0
+        },
+        {
+          "id": "back",
+          "seconds": 3.0
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "站姿直臂肩部画圈",
+      "en": "Standing Straight-Arm Shoulder Circle"
+    },
+    "primaryCue": {
+      "zh": "胳膊伸直，从前面举过头顶，再往身后画一个最大的圈",
+      "en": "Straight arm up in front, overhead, then around behind you in your biggest circle"
+    },
+    "phase.start": {
+      "zh": "往前举高",
+      "en": "Raise in front"
+    },
+    "phase.peak": {
+      "zh": "翻掌向外",
+      "en": "Turn the palm out"
+    },
+    "phase.end": {
+      "zh": "绕到身后",
+      "en": "Circle behind"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 16.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 2.833,
+      "peak": 8.4,
+      "end": 12.033,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

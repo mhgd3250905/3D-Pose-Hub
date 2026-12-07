@@ -1,0 +1,319 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-kneeling-forearm-wiper",
+  "definitionSha256": "edf0c42974d622c511af8f11a0788cf063162551ec31ddf4e91cb7ffe4d28656",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.933,
+    "peak": 2.0,
+    "end": 3.5,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "跪撑前臂左右摆",
+        "ref": {
+          "path": "packages/h-kneeling-forearm-wiper/voice/zh/name.m4a",
+          "sha256": "e037852a8b9c58854178608cd7731ec362450bc988f5a7dedf6ca45c64f0a9b1",
+          "bytes": 13264,
+          "durationSeconds": 1.486077
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "b1764a9841a5b95412b1908ef41940a327fb40b25473275d0ea791c61b93cbf1",
+          "ttsFingerprint": "48ecf4c4d61144deef14d41a738db297dd0bc639f0aaae7aa82d1382b16b81db"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -3.5,
+          "leadMs": 40,
+          "tailMs": 86
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "手肘在肩膀正下方不动，只有前臂左右摆",
+        "ref": {
+          "path": "packages/h-kneeling-forearm-wiper/voice/zh/primaryCue.m4a",
+          "sha256": "5736789241c9635efb0f6f71a3b8bea3b5bb8d504f63028363a3f5023ccf9869",
+          "bytes": 30311,
+          "durationSeconds": 3.552653
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "7947fd76fdc49871cb8e97b9704b189e71799dfaa5d5149690e2a594733580b5",
+          "ttsFingerprint": "d36144bbfd5714c1b4c49cdd1935487e6377e234375a902ce98333b8982e149c"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 83
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "前臂朝前",
+        "ref": {
+          "path": "packages/h-kneeling-forearm-wiper/voice/zh/phase.start.m4a",
+          "sha256": "6156cc0c210592faffaca163edf0529dbef2d190af33f2fbe5c00d36a14a3b5a",
+          "bytes": 9943,
+          "durationSeconds": 1.091338
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "1108da653759e2b6f1f41204cfa8202059dd9e89feddd656523e6e764415e2c9",
+          "ttsFingerprint": "c1bbfbc0ab4afe3db5c076fb426b517a83ddca4ec9522cd3e34b3996d6afd5e3"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 101
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.933,
+          "gapSeconds": 1.067,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "摆到一侧",
+        "ref": {
+          "path": "packages/h-kneeling-forearm-wiper/voice/zh/phase.peak.m4a",
+          "sha256": "407119f17e3cff92afc02b25e80222dad9ef656e2e30923992fd43a78c0c93a9",
+          "bytes": 8562,
+          "durationSeconds": 0.905578
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "a07f449bd27bbf67eaca8ed442fc4c3c4d37f237eafa35e21781a27f1824c6dc",
+          "ttsFingerprint": "f241d437b667ca39ee3e855261fed462e681b351be0c2b207518076c96bd5a9b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 86
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.0,
+          "gapSeconds": 1.5,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "回到中间",
+        "ref": {
+          "path": "packages/h-kneeling-forearm-wiper/voice/zh/phase.end.m4a",
+          "sha256": "56403e8d8eeb4773b15b6821c92e5d7368801385ce6d829d2da5412f5be5cc50",
+          "bytes": 8753,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "e47c2a7dac8d706b0fd8c458e9109165ce57a71190028ff0b2bf4ea3ecd59461",
+          "ttsFingerprint": "0f7bda5b40cd33e58ab805bb2aa510f104832bf9d21d8aa42167abffd12b277e"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.5,
+          "gapSeconds": 4.5,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Kneeling Forearm Wiper",
+        "ref": {
+          "path": "packages/h-kneeling-forearm-wiper/voice/en/name.m4a",
+          "sha256": "5b8fbcfbe3131b348d4d8bba4fc44f6e9fccbf3c7418f4e84e6d311f96dd353c",
+          "bytes": 12057,
+          "durationSeconds": 1.323537
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "de61d2a5c8f3b7cd88964206dea2d5db587b1711e4535954d0af1ba56e584bfc",
+          "ttsFingerprint": "d5ad6f54d1ebf65c8c8d59a3231424d8b7c8aa8c789206b5433b967a24feefc9"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.7,
+          "leadMs": 40,
+          "tailMs": 74
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Elbows stay under your shoulders, only the forearms sweep",
+        "ref": {
+          "path": "packages/h-kneeling-forearm-wiper/voice/en/primaryCue.m4a",
+          "sha256": "8e654b9418a61ee6da390eb2a34b5e00b6e449a7c44d488e0455074340c7e5b0",
+          "bytes": 24028,
+          "durationSeconds": 2.786395
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "660553a99bc013ccebe74b89091fa7edefe1f9ddca2da4632cfd3b16b00c252d",
+          "ttsFingerprint": "51743114aa96161afa5a9124ecdf4b0d7f90b38ef2bea45e6ea3cdee7918815a"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.0,
+          "leadMs": 40,
+          "tailMs": 76
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Forearms forward",
+        "ref": {
+          "path": "packages/h-kneeling-forearm-wiper/voice/en/phase.start.m4a",
+          "sha256": "8e02f99dee1c0c5f07396a67785a285d734e0a251060990276c690dc4e673d7e",
+          "bytes": 9748,
+          "durationSeconds": 1.044898
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "0bb2eb38f0cbf76aa954a8f1b7a8496aa4c326218a3aafebec3297e94b70de85",
+          "ttsFingerprint": "8f9b2b70333abe759d066e5cee50c103b8f716d25fece7cfeb805c70151df344"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.1,
+          "leadMs": 30,
+          "tailMs": 75
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.933,
+          "gapSeconds": 1.067,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "Swept to a side",
+        "ref": {
+          "path": "packages/h-kneeling-forearm-wiper/voice/en/phase.peak.m4a",
+          "sha256": "f4ab468d9667123ed8797bd4934c1a60409956991b712721ec64937109ac35c5",
+          "bytes": 10332,
+          "durationSeconds": 1.114558
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "c188f4f11ea277ab2b7120688a88efc04b7233a096acd3bf9fffdf3c9ace4d3c",
+          "ttsFingerprint": "877bbf3cfbf836dae330ae8cf62ab73bec414a7ecdc785dbf5d7130a4969f7d0"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 65
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.0,
+          "gapSeconds": 1.5,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Back to middle",
+        "ref": {
+          "path": "packages/h-kneeling-forearm-wiper/voice/en/phase.end.m4a",
+          "sha256": "b4f29858eefb3f2198a0ca5192987d426266edd541afe4f1b9365fb5b87ae718",
+          "bytes": 7972,
+          "durationSeconds": 0.835918
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "5ddb29871501fb57c0726e641ecfb010bc5b185a4a132cb7be033fb523f9bc69",
+          "ttsFingerprint": "1b8bf3d5dacb56179aeff57a3f5e144172ecc26c153183b4c18a3be811705187"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.1,
+          "leadMs": 40,
+          "tailMs": 96
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.5,
+          "gapSeconds": 4.5,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-kneeling-forearm-wiper/voice/zh/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

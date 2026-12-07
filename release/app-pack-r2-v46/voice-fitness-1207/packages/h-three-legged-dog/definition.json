@@ -1,0 +1,163 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-three-legged-dog",
+  "text": {
+    "path": "catalog/production/v3-text/h-three-legged-dog.json",
+    "sha256": "149167bd15d41c8584741615f5fe82a0f8778ad19f81bff63f173647ea94ce05",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-three-legged-dog.json",
+    "sha256": "653a7934f3956976f4fac84acb19b109421ae265a3c92da3f98562635604a993",
+    "spec": "drill-anim/specs/h-three-legged-dog.js",
+    "specSha256Lf": "44e57f5f533f45f20160ed369ef12c8743a6107d7b88fedf012556cabef6aee0"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "三腿下犬式",
+      "en": "Three-Legged Downward Dog"
+    },
+    "purpose": {
+      "zh": "在下犬式里把一条腿伸直往后上方抬，练肩膀和屁股的力量，同时拉开支撑腿的腿后侧",
+      "en": "From downward dog, lift one straight leg up and back. It strengthens your shoulders and glutes and stretches the back of your standing leg."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "一条腿伸直往后上方抬，停两秒再放下",
+          "en": "Lift one straight leg up and back, hold for two seconds, then lower it"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "下犬式：双手与肩同宽撑垫，手臂伸直，屁股往上推，两腿伸直，脚跟往垫子沉。",
+          "en": "Downward dog: hands shoulder-width on the mat, arms straight, hips pushed up, legs straight, heels sinking toward the mat."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "抬起的腿大致和后背连成一条线，能力够再抬高一点；两边髋保持一样高、朝着垫子，双手和撑地的脚不动。同一侧做完再换另一侧。",
+          "en": "Let the lifted leg line up roughly with your back, and go a little higher if you can. Keep both hips level and facing the mat, hands and standing foot still. Finish one side before switching to the other."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "抬腿时髋往一边翻开，身体歪了",
+        "en": "Twisting your hip open to the side as the leg goes up."
+      },
+      {
+        "zh": "抬起的腿膝盖弯着，或者手臂弯下去",
+        "en": "Bending the lifted knee or letting your arms bend."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腿后面太紧时，撑地那条腿的膝盖可以微微弯",
+        "en": "If the back of your leg is too tight, soften the knee of your standing leg a little."
+      },
+      {
+        "zh": "手腕或肩膀不舒服就放下腿，先回到下犬式休息",
+        "en": "If your wrists or shoulders feel uncomfortable, lower the leg and rest in downward dog."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glute-max",
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "hamstrings",
+        "triceps",
+        "abs",
+        "calves"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "other",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 5,
+      "restSeconds": 20
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 2.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.0
+        },
+        {
+          "id": "rest",
+          "seconds": 0.5
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "三腿下犬式",
+      "en": "Three-Legged Downward Dog"
+    },
+    "primaryCue": {
+      "zh": "一条腿伸直往后上方抬，停两秒再放下",
+      "en": "Lift one straight leg up and back, hold for two seconds, then lower it"
+    },
+    "phase.start": {
+      "zh": "下犬式",
+      "en": "Downward dog"
+    },
+    "phase.peak": {
+      "zh": "腿抬到最高",
+      "en": "Leg up high"
+    },
+    "phase.end": {
+      "zh": "放回垫子",
+      "en": "Back to the mat"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.833,
+      "peak": 1.5,
+      "end": 4.033,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

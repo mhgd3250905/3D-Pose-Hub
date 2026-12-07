@@ -1,0 +1,140 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "t-kneeling-fingertip-plank",
+  "text": {
+    "path": "catalog/production/v3-text/t-kneeling-fingertip-plank.json",
+    "sha256": "29d8b72d5a76f482c66125c1b77d4e80be2841721952ceda8e5fc050e6707c6b",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b3/recipes/t-kneeling-fingertip-plank.json",
+    "sha256": "6b0b9636e8eedda127a7fa83a927c2d2db485ec3a8ce74c03121b6abc23f3f91",
+    "spec": "drill-anim/specs/t-kneeling-fingertip-plank.js",
+    "specSha256Lf": "1be3b3e5107f2934b92e801c314267b80b4c9d4e9b243354514e40e8ff19e3d5"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "跪姿指尖平板",
+      "en": "Kneeling Fingertip Plank"
+    },
+    "purpose": {
+      "zh": "跪着用五个指肚撑住身体，练手指和前臂的力量",
+      "en": "Holding a kneeling plank on your fingertips builds finger and forearm strength."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手掌整个抬离地面，只用五个指肚撑住",
+          "en": "Lift your whole palm and hold on five finger pads"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "五指张开，指关节微微弯，拇指也撑地。",
+          "en": "Spread your fingers, knuckles slightly bent, thumb pad down too."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "膝盖、胯、肩一条线，手臂伸直在肩膀正下方。",
+          "en": "Knees, hips and shoulders in one line; straight arms under your shoulders."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "手指塌下去，掌心又贴回地面",
+        "en": "Fingers collapsing so your palm drops to the floor."
+      },
+      {
+        "zh": "屁股往后坐，重量没压到手上",
+        "en": "Sitting back so little weight is on your hands."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "手指撑着疼就把膝盖往前挪，让手上轻一点",
+        "en": "If your fingers hurt, walk your knees forward so less weight is on your hands."
+      },
+      {
+        "zh": "手指关节疼或发麻就停，换成手掌撑",
+        "en": "Stop if your finger joints ache or tingle. Switch to a flat-palm plank."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "forearms"
+      ],
+      "synergistMuscles": [
+        "abs",
+        "triceps"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "kneeling",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "time",
+      "sets": 3,
+      "seconds": 15,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "跪姿指尖平板",
+      "en": "Kneeling Fingertip Plank"
+    },
+    "primaryCue": {
+      "zh": "手掌整个抬离地面，只用五个指肚撑住",
+      "en": "Lift your whole palm and hold on five finger pads"
+    },
+    "phase.start": {
+      "zh": "抬起掌心",
+      "en": "Palms up"
+    },
+    "phase.peak": {
+      "zh": "指尖撑住",
+      "en": "On fingertips"
+    },
+    "phase.end": {
+      "zh": "手掌放平",
+      "en": "Palms flat"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 9.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.7,
+      "peak": 3.0,
+      "end": 7.033,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

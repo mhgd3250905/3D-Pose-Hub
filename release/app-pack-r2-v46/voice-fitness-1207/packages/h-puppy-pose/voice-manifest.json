@@ -1,0 +1,321 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-puppy-pose",
+  "definitionSha256": "7abe4aad1dcabc28b288bfd343f3e31db6a50e5d3cceb24cf88ac770b65dd4af",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.8,
+    "peak": 1.7,
+    "end": 5.0,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "小狗伸展式",
+        "ref": {
+          "path": "packages/h-puppy-pose/voice/zh/name.m4a",
+          "sha256": "92d38fa6228291633d05cf370c1170b9b5dd29b678ebbc25f693117949f3dd98",
+          "bytes": 11051,
+          "durationSeconds": 1.207438
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "9e2754d256d7323b0b5f2301b262edc172eaa6206422595012edf8e0db483f81",
+          "ttsFingerprint": "1442d67f1aeb5fbe76eabfc122645a96a2d755eac8d180429cef3ac94296cdc0"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.5,
+          "leadMs": 30,
+          "tailMs": 77
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "屁股留在膝盖正上方，双臂伸直往前够，胸口往地面沉",
+        "ref": {
+          "path": "packages/h-puppy-pose/voice/zh/primaryCue.m4a",
+          "sha256": "218d526b7fe7e5ecdb0cf43c6df39c8e0dd65bb5a77f207df795342670bf97a0",
+          "bytes": 41672,
+          "durationSeconds": 4.94585
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "2fba8c405c2b4c697c046607b45f536e721987267299068b269d1286582f2130",
+          "ttsFingerprint": "220ac9341f87ca22d165ae886e3ef98eb593b59d92c8f7b10b387e749bb1d06c"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.1,
+          "leadMs": 40,
+          "tailMs": 86
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "四足跪好",
+        "ref": {
+          "path": "packages/h-puppy-pose/voice/zh/phase.start.m4a",
+          "sha256": "976d773e3c906d5a62f9583ef79b7a1a2857e85104d42e65801bc3136c70cedc",
+          "bytes": 9530,
+          "durationSeconds": 1.021678
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "130e5804acb276049de341c59b95c30b981fe5a06372711666ca7f835a412233",
+          "ttsFingerprint": "f286b23499e2746fcae981c87333561eaa237dedef047f4bae5eb3a6591ab5e6"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.8,
+          "gapSeconds": 0.9,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "胸口下沉",
+        "ref": {
+          "path": "packages/h-puppy-pose/voice/zh/phase.peak.m4a",
+          "sha256": "20ffbe96787f7358e1936f78a714f2fd1f87b6bd67ac701517a3869c81c7055b",
+          "bytes": 9923,
+          "durationSeconds": 1.091338
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "663564295ce6ca1703d9d667b2c4583fb446b2ff51423487013abd2869735273",
+          "ttsFingerprint": "4a1fe5a8f85d59ac9be680cedb1f9c473a080c1124f59adaef01a679962c7777"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 101
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.7,
+          "gapSeconds": 3.3,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "轻轻抬起",
+        "ref": {
+          "path": "packages/h-puppy-pose/voice/zh/phase.end.m4a",
+          "sha256": "5ff5a09bf35f237b819b3779be19915fa0ca3ae18be2e70dc9ae211f07838de9",
+          "bytes": 9708,
+          "durationSeconds": 1.044898
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "0f697eaf70fdbb0cf12d1ae9b085d01fdd7377e7573714eb431195178436cd5b",
+          "ttsFingerprint": "1b1c549f5dff8c80f23d220ba63fe4c2c39d98c5f8986ea26a0b20722eff23b3"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 75
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 5.0,
+          "gapSeconds": 1.0,
+          "fit": "schedule-early"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Extended Puppy Pose",
+        "ref": {
+          "path": "packages/h-puppy-pose/voice/en/name.m4a",
+          "sha256": "6fdc34c9bf3103232b623091afd997043672452908f5f6a027d6f3d574d219ba",
+          "bytes": 12994,
+          "durationSeconds": 1.439637
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "6871405872c99b9d39262d90521034a9231aff8a8967576d4b010cb47ba0b697",
+          "ttsFingerprint": "38156db9c477eaec716b38b5859b5d1bef6f4124d6c438e029dde22e1da090bc"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 90
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Keep your hips over your knees, reach forward, and melt your chest down",
+        "ref": {
+          "path": "packages/h-puppy-pose/voice/en/primaryCue.m4a",
+          "sha256": "e508ecb58185f8c759bdeadb8d8a7e877c104a4bae97554a75094dbec30f65a1",
+          "bytes": 30997,
+          "durationSeconds": 3.668753
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "c7b541581940d24263f6dfcc87f16d6187081889ad710afc75bab065f5e7bdc0",
+          "ttsFingerprint": "78488608b7e75503b6d22b6ca070e16bbf6c70e64813bb51572c16aee0a4801e"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -1.8,
+          "leadMs": 40,
+          "tailMs": 89
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Kneel and reach",
+        "ref": {
+          "path": "packages/h-puppy-pose/voice/en/phase.start.m4a",
+          "sha256": "5409b33d151d819ad21e8c91e6bee85c939ab553c362b22af727f282477abfc8",
+          "bytes": 9557,
+          "durationSeconds": 1.021678
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "0f68d6588b9bb13ee90e4f94e88fca85092af6118a6666bbdc88470e486a8f4c",
+          "ttsFingerprint": "cf54de7a8d01a5295a6aa4fd808731432f1f836e60ac2b2f05b8689a70d4bbe4"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -3.2,
+          "leadMs": 40,
+          "tailMs": 72
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.8,
+          "gapSeconds": 0.9,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Melt chest down",
+        "ref": {
+          "path": "packages/h-puppy-pose/voice/en/phase.peak.m4a",
+          "sha256": "f6cda09b6003e7124754a709e78acddb434ec1ce82511de752bba5b34c315da2",
+          "bytes": 9780,
+          "durationSeconds": 1.068118
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "46ca2a0b732c38e3e0e0a745ffc40ad5800fd44ffd674a9c4444b09aee3b755f",
+          "ttsFingerprint": "709db4575640a4d29405e0292788c9a38a4b416c14b9ba142e6c4ce8303c0475"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 98
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.7,
+          "gapSeconds": 3.3,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Lift gently",
+        "ref": {
+          "path": "packages/h-puppy-pose/voice/en/phase.end.m4a",
+          "sha256": "20b298e72232143ba041d7fa6853f4f9c471d443fda7552680857ca05a24181f",
+          "bytes": 8406,
+          "durationSeconds": 0.882358
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "5acae8afb1bd53543b259e211f616ba342d2603df9e60aac13cde9c6d2ea5bad",
+          "ttsFingerprint": "2ec5f8494caf21129f6e4cc97eb21005ec70138abaeb1ce48ec8d978c473da00"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.1,
+          "leadMs": 40,
+          "tailMs": 72
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 5.0,
+          "gapSeconds": 1.0,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-puppy-pose/voice/zh/phase.start.m4a",
+      "packages/h-puppy-pose/voice/zh/phase.end.m4a",
+      "packages/h-puppy-pose/voice/en/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

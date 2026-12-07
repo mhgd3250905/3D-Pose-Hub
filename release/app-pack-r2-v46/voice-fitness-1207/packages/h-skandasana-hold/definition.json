@@ -1,0 +1,142 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-skandasana-hold",
+  "text": {
+    "path": "catalog/production/v3-text/h-skandasana-hold.json",
+    "sha256": "6baf591f204345277b2c96b8cecad2ce02fe6e21f4a1a50959d7cb7581bb116c",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b10/recipes/h-skandasana-hold.json",
+    "sha256": "0b624139a8a6634b96040d32f801ed7a0f86b22e4c9daec1fce7f6d45b15471d",
+    "spec": "drill-anim/specs/h-skandasana-hold.js",
+    "specSha256Lf": "9e64ab3c410fcbe467d0e70f26e191204e152e39eec754fea9511802f8b29a4b"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "侧弓步深蹲停留",
+      "en": "Skandasana Side Lunge Hold"
+    },
+    "purpose": {
+      "zh": "在侧弓步最低处停住，把大腿内侧拉开，顺便练大腿和屁股的力量",
+      "en": "Holding the bottom of a side lunge opens the inner thigh and builds leg and butt strength."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "坐到一侧脚上，另一条腿伸直、脚尖朝天",
+          "en": "Sit over one foot, other leg straight, toes up"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "蹲的那只脚后跟踩实，膝盖对着脚尖。",
+          "en": "Keep the bent leg's heel flat and its knee over your toes."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "两手往前伸，上身微微往前，帮你找平衡。",
+          "en": "Reach both arms forward and lean your chest slightly forward for balance."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "蹲的那只脚后跟抬起来，重心跑到脚尖",
+        "en": "The bent leg's heel lifts and your weight rolls onto the toes."
+      },
+      {
+        "zh": "伸直那条腿的膝盖弯了",
+        "en": "The straight leg's knee bends."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "大腿内侧扯得发疼就别蹲那么低",
+        "en": "If the inner thigh pulls painfully, don't sit as low."
+      },
+      {
+        "zh": "蹲着那侧膝盖疼就站高一点，或者扶着椅背做",
+        "en": "If the bent knee hurts, stay higher or hold a chair back."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "adductors",
+        "quadriceps",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "hamstrings",
+        "abs"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 30,
+      "restSeconds": 15
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "侧弓步深蹲停留",
+      "en": "Skandasana Side Lunge Hold"
+    },
+    "primaryCue": {
+      "zh": "坐到一侧脚上，另一条腿伸直、脚尖朝天",
+      "en": "Sit over one foot, other leg straight, toes up"
+    },
+    "phase.start": {
+      "zh": "坐到一侧",
+      "en": "Sink into one leg"
+    },
+    "phase.peak": {
+      "zh": "停在最低",
+      "en": "Hold low"
+    },
+    "phase.end": {
+      "zh": "站起来",
+      "en": "Stand up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 12.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.1,
+      "peak": 3.2,
+      "end": 4.767,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-chair-heels-reverse-plank",
+  "text": {
+    "path": "catalog/production/v3-text/h-chair-heels-reverse-plank.json",
+    "sha256": "46e9d0f970d1143f158b83bbe87ecededd4d4041587314b0befc34310ff0f64f",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-yao/recipes/h-chair-heels-reverse-plank.json",
+    "sha256": "b889fa1be42685bf574402b8846e2a9ada8bee90a1067d4acdddbdac614c824f",
+    "spec": "drill-anim/specs/h-chair-heels-reverse-plank.js",
+    "specSha256Lf": "8a02b75f605e62d9b40428333434279025c069b6b75c2d942f0f2563b40a6f9a"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "脚跟搭椅反向平板",
+      "en": "Heels-on-Chair Reverse Plank"
+    },
+    "purpose": {
+      "zh": "坐在地上、脚跟搭椅子，双手在身后撑地把胯顶起，让肩、胯、脚跟成一条直线停住，再放下；练臀部、大腿后侧、肩膀后侧和手臂后侧，打开肩膀前侧",
+      "en": "Sit on the floor with your heels on a chair, press through your hands behind you and lift your hips until shoulders, hips and heels make one line, hold, then lower. Builds your glutes, the backs of your thighs, the backs of your shoulders and arms, and opens the front of the shoulders."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "推地顶胯，肩、胯、脚跟一条线",
+          "en": "Press the floor, hips up, shoulders, hips and heels in one line"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "坐在地上面对椅子，双手撑在臀部两侧稍后、指尖朝脚，双腿伸直，两只脚跟搭在椅面前部。",
+          "en": "Sit on the floor facing a chair, hands on the floor just behind your hips with fingers toward your feet, legs straight, both heels on the front of the seat."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "用 1.5 秒推地把胯顶起，到肩、胯、脚跟成一条直线，手臂伸直、手在肩下方；停 2 秒，再用 1.5 秒放低到臀部快碰到地面。",
+          "en": "Over 1.5 seconds press the floor and lift your hips until shoulders, hips and heels make one line, arms straight with hands under your shoulders. Hold 2 seconds, then take 1.5 seconds to lower until your seat is just above the floor."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "推地顶胯时呼气，放低时吸气，停住时也别憋气。",
+          "en": "Breathe out as you press up, breathe in as you lower, and keep breathing at the top."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "胯顶不到一条线，身体从中间塌下去",
+        "en": "Not lifting the hips all the way, so the body sags in the middle."
+      },
+      {
+        "zh": "耸肩、头往后仰",
+        "en": "Shrugging your shoulders and letting your head drop back."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "先确认椅子稳、不会滑开，椅脚最好抵住墙",
+        "en": "Make sure the chair is steady and cannot slide; brace it against a wall."
+      },
+      {
+        "zh": "手腕不舒服时，手指可以朝外放，或者握拳撑地",
+        "en": "If your wrists are uncomfortable, turn your fingers outward or press on your fists."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "synergistMuscles": [
+        "triceps",
+        "deltoids",
+        "erectors"
+      ],
+      "equipment": [
+        "chair"
+      ],
+      "position": "supine",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 2.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "脚跟搭椅反向平板",
+      "en": "Heels-on-Chair Reverse Plank"
+    },
+    "primaryCue": {
+      "zh": "推地顶胯，肩、胯、脚跟一条线",
+      "en": "Press the floor, hips up, shoulders, hips and heels in one line"
+    },
+    "phase.start": {
+      "zh": "坐地脚搭椅",
+      "en": "Heels on chair"
+    },
+    "phase.peak": {
+      "zh": "胯顶成直线",
+      "en": "Hips up, one line"
+    },
+    "phase.end": {
+      "zh": "放低到地",
+      "en": "Lower down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.0,
+      "peak": 2.0,
+      "end": 4.767,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

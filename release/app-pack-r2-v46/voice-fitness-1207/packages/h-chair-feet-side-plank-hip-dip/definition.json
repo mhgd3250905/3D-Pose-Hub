@@ -1,0 +1,171 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-chair-feet-side-plank-hip-dip",
+  "text": {
+    "path": "catalog/production/v3-text/h-chair-feet-side-plank-hip-dip.json",
+    "sha256": "d8f51d9b52862c402cf0c16bdfb15545217b68de7418ef95f52e9f759be0746e",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-yao/recipes/h-chair-feet-side-plank-hip-dip.json",
+    "sha256": "7531061a18cb048b19d25c9723aa8f6ad3d6054e2c93796bf1b57b915f99836d",
+    "spec": "drill-anim/specs/h-chair-feet-side-plank-hip-dip.js",
+    "specSha256Lf": "aaa91747edc921e5f34d71ec8a8729150c5f72c5a43cb71134b8fefea22af97e"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "双脚搭椅侧桥上顶",
+      "en": "Feet-on-Chair Side Plank Hip Dip"
+    },
+    "purpose": {
+      "zh": "侧身用一只手撑地、手臂伸直，双脚搭在椅子上，让胯慢慢往下沉，再顶回头、胯、脚一条直线；脚垫高后撑地手臂负担更大，练腰侧和肩膀的支撑力",
+      "en": "Prop yourself up sideways on one straight arm with both feet up on a chair, let your hips sink slowly, then lift them back into one line from head to feet. With the feet raised, the supporting arm carries more weight, so your side and shoulder work harder."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "撑地手臂伸直，手腕在肩膀正下方",
+          "en": "Support arm straight, wrist right under the shoulder"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "侧躺在椅子前，下面那只手的手掌撑地、手臂伸直，手腕在肩膀正下方；双腿伸直叠在一起，下面那只脚的外侧搭在椅面上；上面的手叉在胯上。",
+          "en": "Lie on your side in front of a chair. Press the bottom palm into the floor with the arm straight and the wrist right under the shoulder. Stack your straight legs and rest the outer edge of the bottom foot on the seat. Put your top hand on your hip."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "先把胯顶起来，让头、胯、脚成一条直线；再用 2 秒左右让胯慢慢往下沉，接着用腰侧和肩膀的力量把胯顶回直线，撑地手臂一直伸直。一侧做完全部组再换另一侧。",
+          "en": "First lift your hips so your head, hips and feet form one line. Then take about 2 seconds to let your hips sink, and use your side and shoulder to lift them back into the line, keeping the support arm straight throughout. Finish all sets on one side before switching."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "胯往下沉时吸气，顶回直线时呼气。",
+          "en": "Breathe in as the hips sink and breathe out as you lift them back into line."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "下沉时一下子掉下去，没有慢慢往下放",
+        "en": "Dropping the hips in one go instead of letting them sink slowly."
+      },
+      {
+        "zh": "撑地的手肘弯下去，或者手掌跑到肩膀前面、后面",
+        "en": "Letting the support elbow bend, or letting the hand drift in front of or behind the shoulder."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "椅子要稳、不会滑动，可以靠墙放；脚搭的位置离椅子边缘留一点距离",
+        "en": "Use a steady chair that cannot slide, ideally against a wall, and keep your feet a little in from the edge of the seat."
+      },
+      {
+        "zh": "撑地的手腕或肩膀不舒服就先把脚放回地上做，或者换成前臂撑",
+        "en": "If the supporting wrist or shoulder feels uncomfortable, do it with your feet on the floor first, or prop on your forearm instead."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "obliques"
+      ],
+      "synergistMuscles": [
+        "abs",
+        "deltoids",
+        "glutes"
+      ],
+      "equipment": [
+        "chair",
+        "mat"
+      ],
+      "position": "side-lying",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.2
+        },
+        {
+          "id": "hold",
+          "seconds": 0.4
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        },
+        {
+          "id": "rest",
+          "seconds": 0.8
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3",
+      "sideSwitchSeconds": 10
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "双脚搭椅侧桥上顶",
+      "en": "Feet-on-Chair Side Plank Hip Dip"
+    },
+    "primaryCue": {
+      "zh": "撑地手臂伸直，手腕在肩膀正下方",
+      "en": "Support arm straight, wrist right under the shoulder"
+    },
+    "phase.start": {
+      "zh": "身体成一线",
+      "en": "Body in a line"
+    },
+    "phase.peak": {
+      "zh": "胯沉到低处",
+      "en": "Hips low"
+    },
+    "phase.end": {
+      "zh": "胯顶回直线",
+      "en": "Hips back up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 5.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.133,
+      "peak": 2.6,
+      "end": 3.633,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

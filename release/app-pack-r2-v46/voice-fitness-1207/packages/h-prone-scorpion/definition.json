@@ -1,0 +1,167 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-prone-scorpion",
+  "text": {
+    "path": "catalog/production/v3-text/h-prone-scorpion.json",
+    "sha256": "9d989fc9e43dc1794de0231f2898023c7f8474de868050b5772b90f04cef1a4d",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b2/recipes/h-prone-scorpion.json",
+    "sha256": "9d573d02db1910bdf76815a468fe1e366ee703c52b6d1a0f9357716c744c9d8d",
+    "spec": "drill-anim/specs/h-prone-scorpion.js",
+    "specSha256Lf": "7cd5c0c63e7be59f04687493d5e06aa5f470e65aa31ab349bc61681c41dd94cf"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "俯卧蝎子摆腿",
+      "en": "Prone Scorpion"
+    },
+    "purpose": {
+      "zh": "让胯和腰活动开，腿往对面翻、肩膀压着不动",
+      "en": "Loosens your hips and lower back: the leg crosses over while your shoulders stay pinned."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "弯膝抬脚跟，把腿翻到另一边，脚尖点垫",
+          "en": "Heel leads, swing the bent leg over to the other side"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "趴好，两手往两边伸成 T 字，手掌按住垫子。",
+          "en": "Lie face down, arms out in a T, palms pressed into the mat."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "两个肩膀像钉在垫子上，腿翻到对面时也不离地。",
+          "en": "Both shoulders stay pinned to the mat while the leg crosses over."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "一条腿翻完换另一条，两条腿各翻一回才记 1 次。",
+          "en": "One leg crosses, then the other; one turn for each leg counts as one."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "肩膀跟着腿一起翻起来，离开垫子",
+        "en": "Shoulders peeling off the mat as the leg goes over."
+      },
+      {
+        "zh": "甩着腿或伸直膝盖去够，腰被拧得太狠",
+        "en": "Flinging the leg or straightening the knee to reach, twisting your lower back too far."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "脚尖够不到对面垫子也没关系，翻到腰有拉扯感就停",
+        "en": "If your foot can't reach the far side, stop where your lower back feels the stretch."
+      },
+      {
+        "zh": "腰拧着疼时，腿翻低一点，脚不用落地",
+        "en": "If your lower back hurts as you twist, keep the leg lower; the foot doesn't need to land."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "obliques",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "hip-flexors",
+        "lower-back",
+        "abs"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "prone",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 6,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "俯卧蝎子摆腿",
+      "en": "Prone Scorpion"
+    },
+    "primaryCue": {
+      "zh": "弯膝抬脚跟，把腿翻到另一边，脚尖点垫",
+      "en": "Heel leads, swing the bent leg over to the other side"
+    },
+    "phase.start": {
+      "zh": "腿翻到对面",
+      "en": "Swing it over"
+    },
+    "phase.peak": {
+      "zh": "脚尖点垫",
+      "en": "Toes down"
+    },
+    "phase.end": {
+      "zh": "翻回趴平",
+      "en": "Roll back flat"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 11.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.933,
+      "peak": 2.267,
+      "end": 4.267,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-bent-press",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-bent-press.json",
+    "sha256": "1c8b02f9f46519f527b933468beea76f7e20019b80ead2df73c91de8c05497be",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-db-bent-press.json",
+    "sha256": "625d3346af5b60ad3dbad928ea7baf97727cb85a18b54d95df29f67d028f2e7e",
+    "spec": "drill-anim/specs/h-db-bent-press.js",
+    "specSha256Lf": "d57583101eed17b196e355901dbac02092f82af24f8c0027685f7de285060839"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "哑铃侧弯推举",
+      "en": "Dumbbell Bent Press"
+    },
+    "purpose": {
+      "zh": "一手把哑铃托在肩上，哑铃停在原处，身体往另一侧前下方钻下去，让手臂自己撑直，再托着哑铃站起来；练肩膀、手臂后侧和腰侧的力量",
+      "en": "Hold a dumbbell on one shoulder, keep it where it is and drop your body down and away under it until the arm is straight, then stand back up with the dumbbell overhead. Builds strength in your shoulder, the back of your arm and the side of your waist."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "哑铃别往上推，是身体往下钻",
+          "en": "Don't press the dumbbell up, drop your body under it"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "两脚比肩宽一点，脚尖都转向空手那一侧；同一侧的手把哑铃托在肩前，掌心朝里，手肘在哑铃正下方。",
+          "en": "Feet a little wider than your shoulders, toes turned toward your free hand. Hold the dumbbell at the front of the same-side shoulder, palm facing in, elbow right under the bell."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "屁股往持铃一侧的后方推，上身向另一侧前下方折下去，哑铃不动，手臂跟着身体往下慢慢伸直；手臂伸直、上身快到水平时停 1 秒，手臂保持竖直站起来，再屈肘把哑铃放回肩上。持铃一侧的腿伸直，另一侧膝盖微弯，空手垂向前脚、不扶腿；一侧做完再换另一侧。",
+          "en": "Push your hips back toward the dumbbell side and fold your chest down and forward toward the other side. The dumbbell stays put while your arm straightens as your body goes down. When the arm is straight and your chest is almost level with the floor, pause for 1 second, stand up with the arm still pointing straight up, then bend the elbow and bring the dumbbell back to your shoulder. The leg on the dumbbell side stays straight, the other knee bends a little, and the free hand hangs toward the front foot without touching your leg. Finish one side, then switch."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "用手臂把哑铃推上去，而不是身体往下钻",
+        "en": "Pressing the dumbbell up with your arm instead of dropping your body under it."
+      },
+      {
+        "zh": "举铃的手臂往前或往后倒，哑铃不在肩膀正上方",
+        "en": "Letting the arm tip forward or back so the dumbbell is no longer right over your shoulder."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "先空手或拿一瓶水把路线练熟，再换哑铃",
+        "en": "Learn the path empty-handed or with a water bottle before you pick up a dumbbell."
+      },
+      {
+        "zh": "哑铃在头顶发晃或者腰侧不舒服，就先停下，下次下得浅一点、换轻一点的哑铃",
+        "en": "If the dumbbell wobbles overhead or the side of your waist feels uncomfortable, stop, then next time go less deep and use a lighter dumbbell."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "deltoids",
+        "obliques",
+        "triceps"
+      ],
+      "synergistMuscles": [
+        "glutes",
+        "hamstrings",
+        "abs"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 5,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 3.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 3.4
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "哑铃侧弯推举",
+      "en": "Dumbbell Bent Press"
+    },
+    "primaryCue": {
+      "zh": "哑铃别往上推，是身体往下钻",
+      "en": "Don't press the dumbbell up, drop your body under it"
+    },
+    "phase.start": {
+      "zh": "托铃在肩",
+      "en": "Bell on shoulder"
+    },
+    "phase.peak": {
+      "zh": "钻到铃下",
+      "en": "Drop under"
+    },
+    "phase.end": {
+      "zh": "托铃站起",
+      "en": "Stand up tall"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.3,
+      "peak": 3.3,
+      "end": 5.333,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-cross-legged-sit-to-stand",
+  "text": {
+    "path": "catalog/production/v3-text/h-cross-legged-sit-to-stand.json",
+    "sha256": "79c08fe2be0620714ad46a2359cd799e8f73d13edf8e448ec5ddf9823336e4c3",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b5-hark/recipes/h-cross-legged-sit-to-stand.json",
+    "sha256": "a349dfe28ef51ed99b9130a418ae27f65d5d1dc46df181c2a6250bfa3f16a3a5",
+    "spec": "drill-anim/specs/h-cross-legged-sit-to-stand.js",
+    "specSha256Lf": "8c06e5ece5638a0a3a135605a169872fe556387f384b1c56a104b949eb9ccdc4"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "盘腿坐到站起（不扶手）",
+      "en": "Cross-Legged Sit to Stand (No Hands)"
+    },
+    "purpose": {
+      "zh": "练腿和屁股的力气和身体协调，不用手也能从地上站起来",
+      "en": "Builds leg and glute strength and coordination so you can get up off the floor without your hands."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "上身前倾，重心压到脚上，手不碰地直接站起",
+          "en": "Lean forward, get your weight over your feet, and stand without your hands"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "盘腿坐好，两臂往前平举，整个过程手都举着。",
+          "en": "Sit cross-legged with both arms reaching forward, and keep them there the whole time."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "坐回垫子时先蹲低，屁股轻轻落到垫子上再盘回腿。",
+          "en": "To sit back down, squat low first and let your hips touch down softly before the legs fold."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "手撑地或撑腿借力",
+        "en": "Pushing off the floor or your legs with your hands."
+      },
+      {
+        "zh": "重心还在屁股上就硬站",
+        "en": "Trying to stand before your weight is over your feet."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "站不起来就先扶着椅子练，或者一只手轻撑地",
+        "en": "If you can't get up yet, hold a chair or touch one hand to the floor."
+      },
+      {
+        "zh": "膝盖拧着疼就别盘腿，改成两脚平放蹲起",
+        "en": "If your knees feel twisted, uncross the legs and stand up from a flat-footed squat."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "hip-flexors",
+        "adductors",
+        "abs",
+        "calves"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "seated",
+      "difficulty": 3
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 5,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 3.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "盘腿坐到站起（不扶手）",
+      "en": "Cross-Legged Sit to Stand (No Hands)"
+    },
+    "primaryCue": {
+      "zh": "上身前倾，重心压到脚上，手不碰地直接站起",
+      "en": "Lean forward, get your weight over your feet, and stand without your hands"
+    },
+    "phase.start": {
+      "zh": "前倾站起",
+      "en": "Lean and rise"
+    },
+    "phase.peak": {
+      "zh": "站直",
+      "en": "Stand tall"
+    },
+    "phase.end": {
+      "zh": "蹲低坐回",
+      "en": "Squat and sit"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 12.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 3.0,
+      "peak": 5.433,
+      "end": 8.133,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

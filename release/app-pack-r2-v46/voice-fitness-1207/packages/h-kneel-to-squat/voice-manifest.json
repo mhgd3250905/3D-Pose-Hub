@@ -1,0 +1,317 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-kneel-to-squat",
+  "definitionSha256": "923d3e51e719b915c236ba7c67be82d6b8c8fec8b97273516cbd2f54a99f24d7",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 1.7,
+    "peak": 4.4,
+    "end": 7.433,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "跪立到深蹲往返",
+        "ref": {
+          "path": "packages/h-kneel-to-squat/voice/zh/name.m4a",
+          "sha256": "24c9e07e836136f108f09960c641b5fec07564806db16bf99f3307e8545ccc3a",
+          "bytes": 12759,
+          "durationSeconds": 1.416417
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "d0c2d31496e0453e5189c0846251e1549fbf26fa5612495e530632c3cc941b39",
+          "ttsFingerprint": "233e6bfad57b37fddc39b55af73790c06914aaad5bc1875d0b36c52be77dd9ea"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.9,
+          "leadMs": 40,
+          "tailMs": 76
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "一只脚往前迈踩实，另一只脚跟上蹲到底",
+        "ref": {
+          "path": "packages/h-kneel-to-squat/voice/zh/primaryCue.m4a",
+          "sha256": "2ae8bd0e8a2f8d65b4566340b387ee7f3b81f1a1b9f205df45c021d61b57ec1e",
+          "bytes": 29527,
+          "durationSeconds": 3.482993
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "a6c9c2e877f78f1fdc260754cadf446e652c86301f5f8e2f152635e0d51352d3",
+          "ttsFingerprint": "fd3e136da3444b1b4a0c36bc629aaba0ba871b7b6163746e533eefb63f1cc071"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 103
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "迈步蹲起",
+        "ref": {
+          "path": "packages/h-kneel-to-squat/voice/zh/phase.start.m4a",
+          "sha256": "52a7eec81e8ba0d61f3a469ea533d2e4f094062db87cb2a72512279e8aef948d",
+          "bytes": 8770,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "dd88fe34b158ef63ac499a37ca4ac9c9e10de777008dd5b010162add762208e0",
+          "ttsFingerprint": "f14910e332b9fc4a8760ed7e1859f69d40cac46d7f3cc47ede5aee033a28c7b4"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.7,
+          "gapSeconds": 2.7,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "深蹲",
+        "ref": {
+          "path": "packages/h-kneel-to-squat/voice/zh/phase.peak.m4a",
+          "sha256": "ca2b330fd632a12bc3d4b795bd1bf0b72ee14ac2fc979ddfb695bf20962637f4",
+          "bytes": 6502,
+          "durationSeconds": 0.650159
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "4e2a5090f196e7f9d4c5db81a260cdc3cecc928e4920ca3775547a421fe1aeb1",
+          "ttsFingerprint": "e065c6e5ef495171258b7089b5d93861efaee70d76fbcb10083359413a537619"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 80
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 4.4,
+          "gapSeconds": 3.033,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "跪回",
+        "ref": {
+          "path": "packages/h-kneel-to-squat/voice/zh/phase.end.m4a",
+          "sha256": "e2314a5e8affaccc81b2a792bf5973e67ec4318ff9d9f9bd00f5128f06eba357",
+          "bytes": 6119,
+          "durationSeconds": 0.603719
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "8c689d90aa08ba32c72d121d66a1858592f208410d10348d964dfe11939b29f4",
+          "ttsFingerprint": "6cba4e41711631224efa590584638fd3e7f8c7d084462626c1d2a0cabb553e01"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 84
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 7.433,
+          "gapSeconds": 2.567,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Kneel to Squat",
+        "ref": {
+          "path": "packages/h-kneel-to-squat/voice/en/name.m4a",
+          "sha256": "7f6ec1536fc74d18826f196ae7eec57b67a61f5d025d3dcd4c04143d9c09d884",
+          "bytes": 9180,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "ae7febd716ede82c3e3638dbe6eeb3db2415cc891bfb99203e5173b486e42fc9",
+          "ttsFingerprint": "e7d1b5a0908e0191264130bc700c586b62c4720b63f8f514e95b1f2337c85c8c"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 75
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Step one foot forward, then bring the other up into a full squat",
+        "ref": {
+          "path": "packages/h-kneel-to-squat/voice/en/primaryCue.m4a",
+          "sha256": "e88686a7ca75f449c345d202c49f08d2d0374b6829fb6090602f868fa0bf5496",
+          "bytes": 29198,
+          "durationSeconds": 3.413333
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "8630ef0953b7ced178ba58f0082b5408214884f4fee51d1191767c3a670efb6f",
+          "ttsFingerprint": "999cc63014b3a10d587379ca42a916d71bd4d4a283cd1dd1da284c5570b37092"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 73
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Step up",
+        "ref": {
+          "path": "packages/h-kneel-to-squat/voice/en/phase.start.m4a",
+          "sha256": "bfbac681737356e264d693b6180e9707d41913f90ce12d33911d5e4a43c67949",
+          "bytes": 6895,
+          "durationSeconds": 0.696599
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "e2ad6ee14f196b82f63a5cdaa82b257014086cefdd0e945a64ae5b09c22b1e5d",
+          "ttsFingerprint": "1e13a3957071df7ce0780feff32d5ffaad6e770ce52040be526d6a21421b263b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 77
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.7,
+          "gapSeconds": 2.7,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "Deep squat",
+        "ref": {
+          "path": "packages/h-kneel-to-squat/voice/en/phase.peak.m4a",
+          "sha256": "dab740d4b4a56ff3c1893f80d70bc55c53a69f938a9e18d7de32c9d2146b7974",
+          "bytes": 7858,
+          "durationSeconds": 0.812698
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "52fc77185a48eb1f10f000c8caafcee70608a00c0c1a213eefc4f913b7010681",
+          "ttsFingerprint": "0b8b321bcde688350c7138e48258fdec7da3caa58bc00abbccee0b25db78c269"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 83
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 4.4,
+          "gapSeconds": 3.033,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Kneel down",
+        "ref": {
+          "path": "packages/h-kneel-to-squat/voice/en/phase.end.m4a",
+          "sha256": "70597b4c8b9401d57231955d956c7323fb04ae0bac831cdc80b6c696c6c89676",
+          "bytes": 7672,
+          "durationSeconds": 0.812698
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "75c09dde7fc479cdc07b4ee6f34916ff09fdcad4b949bfe8c76728d9b23a3327",
+          "ttsFingerprint": "2b43b2a0636859ae2fcd491c5e6e2815db3d6d9e5f2c550c8b94c2bf60efa07e"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.6,
+          "leadMs": 40,
+          "tailMs": 103
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 7.433,
+          "gapSeconds": 2.567,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": []
+  },
+  "status": "technical-passed"
+}

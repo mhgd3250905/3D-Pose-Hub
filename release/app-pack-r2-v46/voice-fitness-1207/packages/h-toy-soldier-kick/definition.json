@@ -1,0 +1,152 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-toy-soldier-kick",
+  "text": {
+    "path": "catalog/production/v3-text/h-toy-soldier-kick.json",
+    "sha256": "2fd566a9ab18382ad12ee506efbaef4052ee37ac30ad9b8b1dbe8dbc6a71dd52",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b4-anti/recipes/h-toy-soldier-kick.json",
+    "sha256": "8bcb68640f9ff37d04604d0eed969df5493b48f9816e71f981fd1f0b977ed3c5",
+    "spec": "drill-anim/specs/h-toy-soldier-kick.js",
+    "specSha256Lf": "b5baa401b23c426e7e6e7c1842935dbb40df77d505279b83c14bcf57f4ebd4bb"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "直腿前踢碰手",
+      "en": "Toy Soldier Kick"
+    },
+    "purpose": {
+      "zh": "让大腿后面和胯活动开，跑跳前热身用",
+      "en": "Loosens the backs of your thighs and your hips before running or jumping."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "腿伸直往前踢，脚尖去碰另一边伸出的手",
+          "en": "Kick a straight leg up toward the opposite outstretched hand"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "站着的那只脚整个脚掌踩地，上身挺直，别弯腰去凑脚尖。",
+          "en": "Keep the standing foot flat and your chest tall; don't bend over to meet your toes."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "两条腿轮流踢，一边踢一次合起来算 1 次；够不到手就踢到哪儿算哪儿。",
+          "en": "Kick with each leg in turn; one kick per leg makes one rep. If you can't reach your hand, kick as high as is comfortable."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "为了踢高弯腰驼背，上身往前扑",
+        "en": "Rounding your back and lunging forward to kick higher."
+      },
+      {
+        "zh": "踢的那条腿膝盖弯了",
+        "en": "Bending the kicking knee."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "大腿后面拉得发紧时，踢低一点，别甩着硬踢",
+        "en": "If the back of your thigh pulls tight, kick lower and don't fling the leg."
+      },
+      {
+        "zh": "单腿站不稳时，站在墙边，一只手扶墙",
+        "en": "If balance is shaky, stand next to a wall and touch it with one hand."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "hamstrings",
+        "hip-flexors"
+      ],
+      "synergistMuscles": [
+        "quadriceps",
+        "abs"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "直腿前踢碰手",
+      "en": "Toy Soldier Kick"
+    },
+    "primaryCue": {
+      "zh": "腿伸直往前踢，脚尖去碰另一边伸出的手",
+      "en": "Kick a straight leg up toward the opposite outstretched hand"
+    },
+    "phase.start": {
+      "zh": "抬腿前踢",
+      "en": "Kick up"
+    },
+    "phase.peak": {
+      "zh": "脚碰到手",
+      "en": "Touch your hand"
+    },
+    "phase.end": {
+      "zh": "落脚站稳",
+      "en": "Step down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.633,
+      "peak": 1.3,
+      "end": 1.933,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

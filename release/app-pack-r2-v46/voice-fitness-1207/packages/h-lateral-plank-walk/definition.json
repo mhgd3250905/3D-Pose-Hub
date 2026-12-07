@@ -1,0 +1,152 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-lateral-plank-walk",
+  "text": {
+    "path": "catalog/production/v3-text/h-lateral-plank-walk.json",
+    "sha256": "31adedc69e0d091923b96ab7225edd3b8ba8c6c4445d9b268d69347f376919ee",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b5/recipes/h-lateral-plank-walk.json",
+    "sha256": "24f038e1b04422e2b9576e3b0d3d75c7d20d25f5c8a3e455d0ab60671f8e2027",
+    "spec": "drill-anim/specs/h-lateral-plank-walk.js",
+    "specSha256Lf": "c230fa2b53a781e36df50f476f8dabf2ee8d5864c954057dbad0c0ccfcc7d763"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "直臂平板横向行走",
+      "en": "Lateral Plank Walk"
+    },
+    "purpose": {
+      "zh": "撑着平板横着走，练肩膀和肚子撑稳身体的力量",
+      "en": "Walking sideways in a plank builds shoulder and belly strength to hold your body steady."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "同一侧的手和脚一起往旁边迈",
+          "en": "Step the hand and foot on one side out together"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "另一边手脚跟上同样距离，手脚都走一步算 1 次。",
+          "en": "The other hand and foot follow the same distance; one full step counts as 1."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "往一边走 5 步，再往回走 5 步。",
+          "en": "Walk 5 steps one way, then 5 steps back."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "屁股左右晃或往上撅",
+        "en": "Hips swaying or piking up."
+      },
+      {
+        "zh": "手肘弯了",
+        "en": "Bending your elbows."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "手腕撑不住就改成跪姿平板横着走",
+        "en": "If your wrists tire, walk sideways from a kneeling plank."
+      },
+      {
+        "zh": "身边留出一两米空地，别撞到东西",
+        "en": "Clear a couple of metres of floor so you don't bump into anything."
+      }
+    ],
+    "tags": {
+      "category": "stability",
+      "activeMuscles": [
+        "deltoids",
+        "abs"
+      ],
+      "synergistMuscles": [
+        "triceps",
+        "serratus",
+        "glutes"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "plank",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_cycle",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "back",
+          "seconds": 1.3
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "直臂平板横向行走",
+      "en": "Lateral Plank Walk"
+    },
+    "primaryCue": {
+      "zh": "同一侧的手和脚一起往旁边迈",
+      "en": "Step the hand and foot on one side out together"
+    },
+    "phase.start": {
+      "zh": "手脚迈出",
+      "en": "Step out"
+    },
+    "phase.peak": {
+      "zh": "另一边跟上",
+      "en": "Follow"
+    },
+    "phase.end": {
+      "zh": "平板撑稳",
+      "en": "Plank set"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.133,
+      "peak": 0.267,
+      "end": 0.4,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

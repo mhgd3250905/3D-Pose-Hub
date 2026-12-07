@@ -1,0 +1,164 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-b-stance-bridge",
+  "text": {
+    "path": "catalog/production/v3-text/h-b-stance-bridge.json",
+    "sha256": "d4964d637b457edab296858999bf0f5a85ca3c2515d4aa915395d4e35841dcda",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-b-stance-bridge.json",
+    "sha256": "fba6a03d29cc48e67b3b733a8b68a87308ff015131fab168b638ff479759e8a6",
+    "spec": "drill-anim/specs/h-b-stance-bridge.js",
+    "specSha256Lf": "a09f1fcf959eae29a9540b3d1bd8a1dfb99e07a7abc1430d067be863848e3bb6"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "错步臀桥",
+      "en": "B-Stance Glute Bridge"
+    },
+    "purpose": {
+      "zh": "仰卧用一只脚全脚掌发力、另一只脚前移半步脚跟轻点辅助抬胯，比双腿臀桥更偏重单侧屁股和大腿后面，又比悬空单腿臀桥更易上手",
+      "en": "Lying on your back with one flat working foot and the other heel staggered half a step ahead for light balance, loading one glute and hamstring more than a two-leg bridge without lifting a leg in the air."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "一只脚全掌踩实，另一只脚跟前点，夹臀顶胯",
+          "en": "Plant one foot flat, tap the other heel ahead, drive your hips up"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "仰卧在垫上，双臂伸直平放身侧、手掌朝下贴垫，发力那一侧全脚掌踩稳在膝盖正下方，另一只脚往前挪半步、脚尖勾起只用脚跟轻轻点垫。",
+          "en": "Lie on your back with straight arms and palms flat at your sides; plant your working foot flat under your knee and step the other foot half a step forward with toes lifted so only the heel touches lightly."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "重心主要压在全掌踩地的发力脚上，夹紧同一侧屁股把胯顶到肩膀、胯、膝盖连成一条斜线，两边胯骨保持水平，停稳后再放回垫面。",
+          "en": "Drive mainly through your flat working foot, squeeze that glute to lift until shoulders, hips, and knee form one straight line with level hips, pause cleanly, then lower back to the mat."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "一侧做满次数后，交换两只脚的位置换另一侧重复。",
+          "en": "Finish all reps on one side, then swap your foot positions to work the other side."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "把大部分重心压到前面点地的辅助脚上，做成普通双脚臀桥",
+        "en": "Pushing hard through the forward assist heel instead of letting the flat foot do most of the work."
+      },
+      {
+        "zh": "顶太高把腰往上拱，或者辅助那一侧的胯往下掉、两边不齐",
+        "en": "Arching your lower back past the straight line or letting the assist-side hip drop."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "下背发紧时顶到肩胯膝成一条线就停，别继续往上挺肚子",
+        "en": "Stop right at the shoulder-hip-knee straight line if your lower back tightens instead of pushing your belly higher."
+      },
+      {
+        "zh": "重量放在上背和发力脚掌上，后脑勺轻贴垫面、脖子别往下死顶",
+        "en": "Keep your weight on your upper back and working foot with the back of your head resting lightly, not pressing your neck into the mat."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "hamstrings",
+        "abs"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "supine",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.3
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "错步臀桥",
+      "en": "B-Stance Glute Bridge"
+    },
+    "primaryCue": {
+      "zh": "一只脚全掌踩实，另一只脚跟前点，夹臀顶胯",
+      "en": "Plant one foot flat, tap the other heel ahead, drive your hips up"
+    },
+    "phase.start": {
+      "zh": "单脚顶胯",
+      "en": "Drive hips up"
+    },
+    "phase.peak": {
+      "zh": "肩胯膝成线",
+      "en": "Hold in line"
+    },
+    "phase.end": {
+      "zh": "落回垫面",
+      "en": "Lower down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.7,
+      "peak": 1.5,
+      "end": 3.167,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

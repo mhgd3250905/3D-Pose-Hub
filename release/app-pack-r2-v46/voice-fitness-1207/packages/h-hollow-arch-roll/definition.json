@@ -1,0 +1,158 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-hollow-arch-roll",
+  "text": {
+    "path": "catalog/production/v3-text/h-hollow-arch-roll.json",
+    "sha256": "a5e0d7ff27ed74f1e19af6f2d154e3df8eb1b3eed786a4e4f3c5f9f2a734fd1a",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b4/recipes/h-hollow-arch-roll.json",
+    "sha256": "0bcddfda03ee2065425afc647dfc80d821954afa61292eee108e128245d7053a",
+    "spec": "drill-anim/specs/h-hollow-arch-roll.js",
+    "specSha256Lf": "9cc52e3a3745cd311106825f0a4608c635d58bdac0caa22fd0382b02cae8b9df"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "空心拱背侧滚",
+      "en": "Hollow to Arch Roll"
+    },
+    "purpose": {
+      "zh": "仰着空心、翻身成拱背再翻回，前后两面的腹背一起练",
+      "en": "Rolling from a hollow hold to an arch and back works both your belly and back."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "全身绷成一块，整个人一起翻到趴着",
+          "en": "Stay tight as one piece and roll over onto your belly"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "仰着腰贴地、手脚离地成空心；趴着胸口和大腿离地成拱背。",
+          "en": "Face up, low back pressed down, arms and legs off the floor; face down, chest and thighs lift into an arch."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "翻过去再翻回来算一边，两边都翻完算 1 次；手脚全程不拖地。",
+          "en": "Over and back counts as one side; both sides done makes one rep. Arms and legs never drag."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "先转肩膀再拖着腿过去，身体拧成麻花",
+        "en": "Turning your shoulders first and dragging your legs, twisting your body."
+      },
+      {
+        "zh": "仰着时腰拱起离地",
+        "en": "Lower back arching off the floor when face up."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "空心撑不住就弯着膝盖、手放胸前做",
+        "en": "If you can't keep the hollow, bend your knees and keep your arms by your chest."
+      },
+      {
+        "zh": "趴着拱背时腰挤得慌，就胸口和腿抬低一点",
+        "en": "If your lower back feels squeezed in the arch, lift your chest and legs lower."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "abs",
+        "erectors"
+      ],
+      "synergistMuscles": [
+        "obliques",
+        "glutes"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "supine",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 5,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "空心拱背侧滚",
+      "en": "Hollow to Arch Roll"
+    },
+    "primaryCue": {
+      "zh": "全身绷成一块，整个人一起翻到趴着",
+      "en": "Stay tight as one piece and roll over onto your belly"
+    },
+    "phase.start": {
+      "zh": "整个翻过去",
+      "en": "Roll over"
+    },
+    "phase.peak": {
+      "zh": "拱背",
+      "en": "Arch"
+    },
+    "phase.end": {
+      "zh": "翻成空心",
+      "en": "Roll to hollow"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 12.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 0.0,
+      "end": 2.267,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

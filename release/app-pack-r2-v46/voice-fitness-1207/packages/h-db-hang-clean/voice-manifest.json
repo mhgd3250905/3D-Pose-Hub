@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-db-hang-clean",
+  "definitionSha256": "3ae593a1071bbc6cf110a76d690513a9608cbfb6504ae4fcad716395e0423db2",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 1.333,
+    "peak": 1.6,
+    "end": 3.133,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "双哑铃悬垂翻",
+        "ref": {
+          "path": "packages/h-db-hang-clean/voice/zh/name.m4a",
+          "sha256": "2427c658ce71b9375bdde252c091b1fff2db11e8c40fbe829f589f04e467c78e",
+          "bytes": 12790,
+          "durationSeconds": 1.416417
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "3410c657b512a01aea68ed0b1202e4737859fbac0352102386e1536cdde045a5",
+          "ttsFingerprint": "f162449185c4af3b66e477c3edf76986679b809950d43def2954c73e2b5d3ac3"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 86
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "屁股往前一顶，顺势翻肘把哑铃接到肩前",
+        "ref": {
+          "path": "packages/h-db-hang-clean/voice/zh/primaryCue.m4a",
+          "sha256": "51a64da0b2fbe85ced0511d9ed122ba2e0fa5727b74ea0b36bd058e8b4376730",
+          "bytes": 31833,
+          "durationSeconds": 3.761633
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "274457a1212501363e3b1d21d5ee7a5a24c9c605876de38c62b40051492c9703",
+          "ttsFingerprint": "34148472129157ad7052c8db3fd88af3f792f22c586e403b470f90a33a913ac3"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -1.9,
+          "leadMs": 40,
+          "tailMs": 102
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "屁股后坐",
+        "ref": {
+          "path": "packages/h-db-hang-clean/voice/zh/phase.start.m4a",
+          "sha256": "3161f48f6daf7f55d718f2a1b80cb56ac1ca9aec6f7125cedeaaf6998fa7a7bc",
+          "bytes": 8510,
+          "durationSeconds": 0.905578
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "3283eaa74f06689b48480c366bc66071f86670f4050e84c1485001bc09ccbe0e",
+          "ttsFingerprint": "9edcac4b445539822fddc90d192bd09be460ac95cbf93e73ec350a2e91eabfee"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.8,
+          "leadMs": 40,
+          "tailMs": 96
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.333,
+          "gapSeconds": 0.267,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "接到肩前",
+        "ref": {
+          "path": "packages/h-db-hang-clean/voice/zh/phase.peak.m4a",
+          "sha256": "3dd1737b3ce2fecf58d733b4a415a8c1db74cf829177180b879e9acb94113040",
+          "bytes": 9214,
+          "durationSeconds": 0.998458
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "f957aab99d2d9e2c1e2901461f1593b3c3310e42f8bfe717208aa069045c981b",
+          "ttsFingerprint": "fca26c775b25b1a7fef0534b18ab36feaa7e4b77604a62cf350f49ff7107e099"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -1.9,
+          "leadMs": 30,
+          "tailMs": 88
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.6,
+          "gapSeconds": 1.533,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "放回大腿",
+        "ref": {
+          "path": "packages/h-db-hang-clean/voice/zh/phase.end.m4a",
+          "sha256": "a73934e20e937306497b6ad665eb22a123540ef08a66372955fcec82bcfdd6e7",
+          "bytes": 8903,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "862b3dbef344a7536e22db72487acd84b9a1a040453a90dc8181547b1ddb3eaa",
+          "ttsFingerprint": "a397789dfa852e07337bd6e92e1b60f30dd11a31eb2d289046efcc0db898e75f"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 72
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.133,
+          "gapSeconds": 4.867,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Dumbbell Hang Clean",
+        "ref": {
+          "path": "packages/h-db-hang-clean/voice/en/name.m4a",
+          "sha256": "2d63a43c8c7896b173e464ae7fa7f9ad384264905aa0d7437488a48645c894e8",
+          "bytes": 10132,
+          "durationSeconds": 1.091338
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "4c689ba9a215c7ce70c1627e1ede23ede273d20df4ccd6e234169779a7609377",
+          "ttsFingerprint": "9ba3ba05484c76550863287753208192bae1c4e73d8dd002a1f7346490a10519"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 81
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Snap your hips forward and flip your elbows to catch the dumbbells at your shoulders",
+        "ref": {
+          "path": "packages/h-db-hang-clean/voice/en/primaryCue.m4a",
+          "sha256": "8401ec8a51dc4c00979e58a639eb6287a526560f03e9222d934cbb39350580fd",
+          "bytes": 34000,
+          "durationSeconds": 3.924172
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "015aef43a556c3718586812f2ca42f4ba56c153dddd037eb5a4539886b35f77d",
+          "ttsFingerprint": "caeedab952d444c3cd691c0cc31631641b077717634b13e30bd187f31517c58c"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.1,
+          "leadMs": 40,
+          "tailMs": 84
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Sit back",
+        "ref": {
+          "path": "packages/h-db-hang-clean/voice/en/phase.start.m4a",
+          "sha256": "74d7d69704f7f15e88706b918e57c7f1d5045953eff7036cfebd109aba699bb4",
+          "bytes": 7422,
+          "durationSeconds": 0.766259
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "4318d68cc7ef18e8878b3e0c380dd8594b5bd9025ca57445561c17e47bc8d381",
+          "ttsFingerprint": "f850283f0af567abdfe62731a187e8d6f5b8a8dd5bfe1094354dfb23e2bc2ee6"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 66
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.333,
+          "gapSeconds": 0.267,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Catch at the shoulders",
+        "ref": {
+          "path": "packages/h-db-hang-clean/voice/en/phase.peak.m4a",
+          "sha256": "902c9e265c820fd37b9b1d31891153de4304f2fbc9a56a9bc399dcf710815da9",
+          "bytes": 10822,
+          "durationSeconds": 1.184218
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "bb49a286926da66e79a1fb9b101df44395c4453985c926bf3ea5e51ac660cd0d",
+          "ttsFingerprint": "b77a245e7d992e3db143cdfa41a61dd1cf29076c46a10294ba19f5fdb88f39a8"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 74
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.6,
+          "gapSeconds": 1.533,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Back to the thighs",
+        "ref": {
+          "path": "packages/h-db-hang-clean/voice/en/phase.end.m4a",
+          "sha256": "67c8ca3947b7254fd062a5d07114441c960064bd7f742c94e683cd2f28b3f844",
+          "bytes": 9771,
+          "durationSeconds": 1.068118
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "9a2c0f381900839758dddd625b0887dddf750a5f3adfc106a8aa649724e8047f",
+          "ttsFingerprint": "f2540f3292e05db14bef1ea08cee8fb4f1d5073f3bd2560ac09056b89cebc5b2"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 78
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.133,
+          "gapSeconds": 4.867,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-db-hang-clean/voice/zh/phase.start.m4a",
+      "packages/h-db-hang-clean/voice/en/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

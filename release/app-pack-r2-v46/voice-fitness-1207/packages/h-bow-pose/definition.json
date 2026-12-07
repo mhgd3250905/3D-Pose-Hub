@@ -1,0 +1,142 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-bow-pose",
+  "text": {
+    "path": "catalog/production/v3-text/h-bow-pose.json",
+    "sha256": "d6a7e68c474597074f106edfca486ca46e067276193eae05c39720cd4d0465c0",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-bow-pose.json",
+    "sha256": "c242937f32be37be37d2856ecda839741bf1d2680429fb4e7dfe1f6c7836064c",
+    "spec": "drill-anim/specs/h-bow-pose.js",
+    "specSha256Lf": "7ea1120f29afbd8198856d39414b62fa355d12478e753a42870ddb626880988d"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "弓式",
+      "en": "Bow Pose"
+    },
+    "purpose": {
+      "zh": "俯卧，双手向后扶住两侧脚踝，脚往后上方蹬手，把胸口和大腿同时抬离垫面，练背部和臀部力量，同时拉开胸口、肩膀前侧和大腿前侧",
+      "en": "Lie face down, reach back to hold both ankles and press your feet back and up into your hands so your chest and thighs lift off the mat together. Builds back and glute strength while stretching the chest, the front of the shoulders and the front of the thighs."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "脚往后上方蹬手，胸口和大腿一起抬起来",
+          "en": "Press your feet back into your hands, chest and thighs lift together"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "俯卧，双膝弯曲、膝盖大约与胯同宽，双手向后伸，从外侧扶住两侧脚踝，手臂伸直。",
+          "en": "Lie face down, bend your knees about hip-width apart, reach back and hold the outside of each ankle, arms straight."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "靠脚往后蹬的力量把身体拉起来，肚子贴住垫子，肩膀往后打开，眼睛看前下方；呼吸别停。",
+          "en": "Let the push of your feet lift you, belly stays on the mat, shoulders open back, eyes looking forward and down; keep breathing."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "靠手臂硬拉、耸肩，脚没有往后蹬",
+        "en": "Pulling with your arms and shrugging instead of pressing your feet back."
+      },
+      {
+        "zh": "膝盖向两边分得太开，或者憋着气",
+        "en": "Letting your knees splay wide, or holding your breath."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "先做半弓式：一次只扶一侧脚踝，另一只手在前面撑地，两边轮流",
+        "en": "Start with half bow: hold one ankle at a time with the other hand on the floor in front, then swap."
+      },
+      {
+        "zh": "腰部有挤压感就少抬一点，或者先不做",
+        "en": "If your lower back feels pinched, lift less or skip it for now."
+      }
+    ],
+    "tags": {
+      "category": "stretch",
+      "activeMuscles": [
+        "erectors",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "hamstrings",
+        "deltoids"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "prone",
+      "difficulty": 3
+    },
+    "unilateral": false,
+    "startingSide": null,
+    "defaultDose": {
+      "mode": "time",
+      "sets": 3,
+      "seconds": 20,
+      "restSeconds": 20
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "source": "timer"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "弓式",
+      "en": "Bow Pose"
+    },
+    "primaryCue": {
+      "zh": "脚往后上方蹬手，胸口和大腿一起抬起来",
+      "en": "Press your feet back into your hands, chest and thighs lift together"
+    },
+    "phase.start": {
+      "zh": "俯卧扶脚踝",
+      "en": "Hold your ankles"
+    },
+    "phase.peak": {
+      "zh": "脚蹬手抬身",
+      "en": "Feet press, body lifts"
+    },
+    "phase.end": {
+      "zh": "保持呼吸",
+      "en": "Hold and breathe"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 4.0,
+      "end": 8,
+      "method": "flat pulse (hold): 0 / mid / end (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

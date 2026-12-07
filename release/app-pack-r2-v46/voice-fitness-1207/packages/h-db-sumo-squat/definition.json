@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-sumo-squat",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-sumo-squat.json",
+    "sha256": "8741cf9e9afd273f25b5b0ac6fd90114e5f929fd156af9dddeef3a4df63d7da4",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b18/recipes/h-db-sumo-squat.json",
+    "sha256": "2169b823ed3a9f479c88bbbcd81042c44e80d2fc5a849178aebbbc35e72e0fa0",
+    "spec": "drill-anim/specs/h-db-sumo-squat.js",
+    "specSha256Lf": "e7bceb033cdc9f31d10648991bfca5200b64c83360480364ca74abc476de7e48"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "哑铃相扑深蹲",
+      "en": "Dumbbell Sumo Squat"
+    },
+    "purpose": {
+      "zh": "宽站距捧着哑铃往下蹲，练大腿前面、大腿内侧和屁股，也顺便开胯",
+      "en": "A wide-stance squat holding one dumbbell, working the fronts and insides of your thighs and your butt while opening your hips."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "脚站宽、脚尖朝外，膝盖顺着脚尖往下蹲",
+          "en": "Wide stance, toes out, knees follow your toes as you squat"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "两手托住一只哑铃上头那片，让它竖着垂在两腿中间。",
+          "en": "Cup the top end of one dumbbell in both hands so it hangs straight down between your legs."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "蹲到大腿差不多和地面平，上身挺着，只稍微往前倾。",
+          "en": "Sit down until your thighs are about level with the floor, chest up with just a slight lean."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "膝盖往里倒，没对着脚尖",
+        "en": "Knees caving in instead of pointing over your toes."
+      },
+      {
+        "zh": "上身趴下去，重心跑到脚尖、脚后跟抬起来",
+        "en": "Folding forward so your weight drifts to your toes and your heels lift."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "大腿内侧拉得发紧就站窄一点、蹲浅一点",
+        "en": "If your inner thighs pull hard, stand a bit narrower and squat less deep."
+      },
+      {
+        "zh": "膝盖疼就蹲到不疼的深度",
+        "en": "If your knees hurt, only squat as deep as stays pain-free."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "adductors",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "abs"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 12,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 0.4
+        },
+        {
+          "id": "back",
+          "seconds": 1.4
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "哑铃相扑深蹲",
+      "en": "Dumbbell Sumo Squat"
+    },
+    "primaryCue": {
+      "zh": "脚站宽、脚尖朝外，膝盖顺着脚尖往下蹲",
+      "en": "Wide stance, toes out, knees follow your toes as you squat"
+    },
+    "phase.start": {
+      "zh": "蹲下",
+      "en": "Squat down"
+    },
+    "phase.peak": {
+      "zh": "停一下",
+      "en": "Pause"
+    },
+    "phase.end": {
+      "zh": "站起",
+      "en": "Stand up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.8,
+      "peak": 1.8,
+      "end": 2.967,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

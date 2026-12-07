@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-prone-straight-leg-abduction",
+  "definitionSha256": "2e1cf46030e2240981595fe3ec5e204719a464ba447f6c99ca9e4ee76256d885",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.5,
+    "peak": 1.4,
+    "end": 3.0,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "俯卧直腿外展",
+        "ref": {
+          "path": "packages/h-prone-straight-leg-abduction/voice/zh/name.m4a",
+          "sha256": "aa9e2b78ad061436c6f319c3c3bf7fc336129ecda8094e9f821495626b3d534a",
+          "bytes": 12400,
+          "durationSeconds": 1.369977
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "e2a60220b6a61bdba9956dfe463b391611c44e2c00b9e8bd6221e136d74ebc64",
+          "ttsFingerprint": "e7024a27ea2c1406529824d192c357072098cd148cf6c02bb28092b79f09ff86"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 90
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "额头垫手背，一条腿微离垫直腿外划，胯贴稳",
+        "ref": {
+          "path": "packages/h-prone-straight-leg-abduction/voice/zh/primaryCue.m4a",
+          "sha256": "e68d739fdb809b4cfcd032fc9f4c0ce21cdbfd08e309294ecaff20587cc0f45e",
+          "bytes": 34454,
+          "durationSeconds": 4.063492
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "c3da1d829224eac690584a88aad524de59d7bc517042b2eb04aa9a084d65e0ed",
+          "ttsFingerprint": "62d397b8ac4cd0f3713762d2fdb48d23124a8a35af1f195e3f882bdb50399b15"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 93
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "微抬外划",
+        "ref": {
+          "path": "packages/h-prone-straight-leg-abduction/voice/zh/phase.start.m4a",
+          "sha256": "1655358eef1996e4e45ced431e3b5ddb7dc801426b27b46212042625e3ff660e",
+          "bytes": 8945,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "86c1600e70aa47b5d0c42355ed83174c593b6054e73c9179ed789d4acfa31ce5",
+          "ttsFingerprint": "f96ef6de81c74eb2bc18c783ee4448ad0926aa27c400a4062605fe90ac63a9a1"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -3.0,
+          "leadMs": 40,
+          "tailMs": 72
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.5,
+          "gapSeconds": 0.9,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "停稳一秒",
+        "ref": {
+          "path": "packages/h-prone-straight-leg-abduction/voice/zh/phase.peak.m4a",
+          "sha256": "3d2dcaeb13922ad28d2c3a4d28a24f70da56d17f48d79af94efa3b695be98f2e",
+          "bytes": 8914,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "f0ba95ce5765ff83f745734bc28bc55e536edae7cdc41c75ff878bf5ba286975",
+          "ttsFingerprint": "3c51c75a6ead0f4c81e5b5235c76061607bc0fdecb3def795c8781a6ec54aade"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -4.1,
+          "leadMs": 40,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.4,
+          "gapSeconds": 1.6,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "悬空收回",
+        "ref": {
+          "path": "packages/h-prone-straight-leg-abduction/voice/zh/phase.end.m4a",
+          "sha256": "8b21b031381b3284156e429008b9effc22281af9735736eab63e56d240baf7ea",
+          "bytes": 9927,
+          "durationSeconds": 1.068118
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "15c816c7eb98f89647dfd2fb6610aa50eebfe4fd6eedccf54e88e609507d026f",
+          "ttsFingerprint": "d0093e003a353669c0a1d66f685426b5e993d77bf7011ebca8e77eb3992bc416"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 88
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.0,
+          "gapSeconds": 5.0,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Prone Straight-Leg Abduction",
+        "ref": {
+          "path": "packages/h-prone-straight-leg-abduction/voice/en/name.m4a",
+          "sha256": "1ab53b389a4ecb80ce10c18b1d15277f29aee73e4bde6f591ae653709af5c41a",
+          "bytes": 12760,
+          "durationSeconds": 1.416417
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "429dfbb61f2079d9881a3c049d6513c29495d600dd45ae9b944a53d38dceef98",
+          "ttsFingerprint": "2ac16e675914b6db17c1b93f2a171478e07f2b678aa61d75661d7accc97051e9"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 76
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Forehead on hands, hover one straight leg and sweep out with hips flat",
+        "ref": {
+          "path": "packages/h-prone-straight-leg-abduction/voice/en/primaryCue.m4a",
+          "sha256": "b7049d8ad11e701e432f479f6d34ebb7dd409619ce32707474516f1aefc4515b",
+          "bytes": 32266,
+          "durationSeconds": 3.808073
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "f7537c996c2f6490bd18a0a4fc386618c7ad5b9b3f3553dee0b595d237b64194",
+          "ttsFingerprint": "5c6a0ee20951b15730433b50cd1bcb9a777ed76441e42b2942a09fe98a236e70"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 20,
+          "tailMs": 88
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Lift and sweep",
+        "ref": {
+          "path": "packages/h-prone-straight-leg-abduction/voice/en/phase.start.m4a",
+          "sha256": "8813b37b266b759f97417022b6c915be65064e077f994350a67a6992f640a46c",
+          "bytes": 8534,
+          "durationSeconds": 0.905578
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "f7c9dd4e2df5d49631280d9faab000fde69f7a22f66d4affea9c96d8442b39e9",
+          "ttsFingerprint": "139766d80dd93a96ae8b0fc16eb3152cd472a6113ab2487446845bcf961a8b78"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 56
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.5,
+          "gapSeconds": 0.9,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Hold out",
+        "ref": {
+          "path": "packages/h-prone-straight-leg-abduction/voice/en/phase.peak.m4a",
+          "sha256": "ea549ad4ad3cec2828c342c8fb8bf17c4a2c5860012709a7b9f251e1f8a6587a",
+          "bytes": 6895,
+          "durationSeconds": 0.719819
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "7e3c203cc72085d96b25bd36055dfdcf57c9e002ed57177b9959bf53f057a7e1",
+          "ttsFingerprint": "f44cb4fde1aa73b46e014034bff99f05ae714e5298010bec1407c469140eddaf"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 90
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.4,
+          "gapSeconds": 1.6,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Return and lower",
+        "ref": {
+          "path": "packages/h-prone-straight-leg-abduction/voice/en/phase.end.m4a",
+          "sha256": "494b1ea11cdca68cf482e8ba45f156afa71a0612a075ae14c8c6d15ae517ffce",
+          "bytes": 9999,
+          "durationSeconds": 1.091338
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "9cedaaa8113ab0e99955502f06d9d9021fd123dec1be7ba7b1c3c4b0fb9a7fc8",
+          "ttsFingerprint": "907673134243f176debf94d989acba23bc5b664b88ec548ab1c6b878fec45119"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.6,
+          "leadMs": 40,
+          "tailMs": 91
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.0,
+          "gapSeconds": 5.0,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-prone-straight-leg-abduction/voice/zh/phase.start.m4a",
+      "packages/h-prone-straight-leg-abduction/voice/en/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

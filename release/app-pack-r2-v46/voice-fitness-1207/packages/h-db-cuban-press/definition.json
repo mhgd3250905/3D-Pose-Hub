@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-cuban-press",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-cuban-press.json",
+    "sha256": "141414e17379e7d460ed8255ab5b592c27a5b7dbea0e36651e6054de233bd870",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b5-hark/recipes/h-db-cuban-press.json",
+    "sha256": "515418b2ff8f4974839b7b8c77dff125c8028fced8499df2c868625bb225705e",
+    "spec": "drill-anim/specs/h-db-cuban-press.js",
+    "specSha256Lf": "c79a8903f8a9eaf6410bf1e49b700ecde3eba2d2d8199444b3ce9a67829ffffa"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "哑铃古巴推举",
+      "en": "Dumbbell Cuban Press"
+    },
+    "purpose": {
+      "zh": "练肩膀后面和上背，让胳膊往外转、往上举更顺",
+      "en": "Works the back of your shoulders and upper back so turning the arms out and reaching overhead feel smoother."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手肘提到肩高，小臂往上转直，再推过头顶",
+          "en": "Elbows to shoulder height, turn the forearms up, then press overhead"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "提肘时大臂和地面平行，手肘弯成直角，哑铃垂在手肘下面。",
+          "en": "As you lift, upper arms level, elbows bent to a right angle, dumbbells hanging below them."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "转小臂时大臂不动，转到小臂竖直、掌心朝前。",
+          "en": "Upper arms stay put while the forearms turn up until they're vertical, palms forward."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "提肘时肩膀往上顶到耳朵边",
+        "en": "Hiking your shoulders up to your ears as you lift."
+      },
+      {
+        "zh": "转小臂时手肘往下掉",
+        "en": "Elbows dropping as the forearms turn."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "用很轻的哑铃，矿泉水瓶也行",
+        "en": "Use very light dumbbells; water bottles work too."
+      },
+      {
+        "zh": "转小臂时肩膀里面疼，就只转到一半",
+        "en": "If your shoulder hurts inside as you turn, only turn halfway."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "deltoids",
+        "rotator-cuff"
+      ],
+      "synergistMuscles": [
+        "upper-back",
+        "triceps"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 3.0
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 2.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "哑铃古巴推举",
+      "en": "Dumbbell Cuban Press"
+    },
+    "primaryCue": {
+      "zh": "手肘提到肩高，小臂往上转直，再推过头顶",
+      "en": "Elbows to shoulder height, turn the forearms up, then press overhead"
+    },
+    "phase.start": {
+      "zh": "提肘转臂",
+      "en": "Lift and turn"
+    },
+    "phase.peak": {
+      "zh": "推过头顶",
+      "en": "Press overhead"
+    },
+    "phase.end": {
+      "zh": "原路放回",
+      "en": "Reverse it"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.4,
+      "peak": 5.0,
+      "end": 7.4,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

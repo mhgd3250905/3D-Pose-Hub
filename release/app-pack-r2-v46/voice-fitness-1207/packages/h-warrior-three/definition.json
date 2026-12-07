@@ -1,0 +1,144 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-warrior-three",
+  "text": {
+    "path": "catalog/production/v3-text/h-warrior-three.json",
+    "sha256": "4f991bc077b1663c26b1684f2d55af235b792e11766221a80948c3e2ca98bde7",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-warrior-three.json",
+    "sha256": "c4996b0009feda20ba768aa4da527730fc85f5f02cc552dca43b93544f896c59",
+    "spec": "drill-anim/specs/h-warrior-three.js",
+    "specSha256Lf": "41cc83ea1ec2f33ca520b07cff34b8988f863a2b83e0e874218d726145f14bf4"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "战士三式",
+      "en": "Warrior III"
+    },
+    "purpose": {
+      "zh": "单腿站立前倾，让上身、双臂与后抬腿拉成水平直线，重点练屁股、大腿后侧和单腿平衡",
+      "en": "Balance on one leg with your torso, straight arms, and lifted back leg in one level line to build glute, hamstring, and balance strength."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "单腿微屈站定，上身和后腿拉成水平，双臂向前拉直",
+          "en": "Balance on one soft knee, tip level with your back leg, reach straight ahead"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "支撑脚全掌抓实垫子，膝盖保持微微弯曲不锁死，上身向前平倾的同时把后腿笔直向后抬起。",
+          "en": "Root your standing foot flat with a soft unlocked knee as you tip forward and lift your straight back leg behind you."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "两边胯骨保持水平朝向地面不外翻、后脚尖朝下，双臂经耳侧向前拉直，目光柔看下方垫面。",
+          "en": "Keep both hip bones level toward the floor with your back toes pointing down, reach both arms straight past your ears, and gaze down."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "抬起那侧的胯往上外翻，脚尖转朝侧面",
+        "en": "Rolling your lifted hip open to the side so your back toes turn outward."
+      },
+      {
+        "zh": "支撑腿膝盖死锁顶直，或者上身拱背塌腰、手臂垂低",
+        "en": "Locking out your standing knee, rounding your back, or letting your arms droop below your ears."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "单腿站不稳时，先用双手轻扶椅背降低平衡难度，找好水平再慢慢松手",
+        "en": "If balancing on one leg feels wobbly, rest your hands lightly on the back of a chair first until you feel steady."
+      },
+      {
+        "zh": "大腿后侧发紧或下背吃力时，把前倾角度改浅一点、后腿抬低一些",
+        "en": "If your hamstrings pull tightly or your lower back feels strained, lean less deeply and keep your back leg lower."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glutes",
+        "hamstrings",
+        "erectors"
+      ],
+      "synergistMuscles": [
+        "quadriceps",
+        "deltoids"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 20,
+      "restSeconds": 15
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "static-hold r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "战士三式",
+      "en": "Warrior III"
+    },
+    "primaryCue": {
+      "zh": "单腿微屈站定，上身和后腿拉成水平，双臂向前拉直",
+      "en": "Balance on one soft knee, tip level with your back leg, reach straight ahead"
+    },
+    "phase.start": {
+      "zh": "平行站直",
+      "en": "Stand tall"
+    },
+    "phase.peak": {
+      "zh": "单腿平倾拉直",
+      "en": "Level T-balance"
+    },
+    "phase.end": {
+      "zh": "慢收落脚",
+      "en": "Lower back to stand"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.833,
+      "peak": 1.8,
+      "end": 4.933,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

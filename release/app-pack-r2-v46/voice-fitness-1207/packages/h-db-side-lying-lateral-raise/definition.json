@@ -1,0 +1,161 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-side-lying-lateral-raise",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-side-lying-lateral-raise.json",
+    "sha256": "7db167e73bf29e4e70b4043ff0b377e089ee54c852fabc8459f50352fc22e715",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-db-side-lying-lateral-raise.json",
+    "sha256": "147757beca8715bd26d1114080adbf98c6c04a87411da211ce38ab6937c88741",
+    "spec": "drill-anim/specs/h-db-side-lying-lateral-raise.js",
+    "specSha256Lf": "b4f16059ac13b1ed52af552b64ecdf57eae7bb6eeae8a6b0d5353b73244da7c0"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "侧卧哑铃侧平举",
+      "en": "Side-Lying Dumbbell Lateral Raise"
+    },
+    "purpose": {
+      "zh": "侧躺着把哑铃从大腿前举到朝向天花板，练肩膀外侧；身子躺稳了，想借力甩也甩不起来",
+      "en": "Lie on your side and raise a dumbbell from the front of your thigh until it points at the ceiling. It works the outside of your shoulder, and lying still means you can't swing the weight up."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手臂伸直，把哑铃举到正对天花板",
+          "en": "Keep your arm straight and raise the dumbbell until it points at the ceiling"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "侧躺在垫上，下面的手臂伸过头顶当枕头，两膝微弯叠在一起；上面的手握哑铃放在大腿前。",
+          "en": "Lie on your side on the mat, bottom arm stretched past your head as a pillow, knees slightly bent and stacked. Hold the dumbbell in front of your thigh with your top hand."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "手肘可以微微弯，但别越弯越多；手臂垂直地面后，慢慢放回大腿前。一侧做完再换另一侧。",
+          "en": "A soft elbow is fine, but don't let it bend more. Once your arm is vertical, lower it slowly to the front of your thigh. Finish one side before switching."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "上身往后翻，借身体的劲把哑铃甩上去",
+        "en": "Rolling your body back to swing the dumbbell up."
+      },
+      {
+        "zh": "手肘越弯越多，变成大臂贴身转前臂",
+        "en": "Bending your elbow more and more until you're just turning your forearm with the upper arm at your side."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "用比站着侧平举更轻的哑铃，侧卧举起来更吃力",
+        "en": "Use a lighter dumbbell than for a standing lateral raise, as lying on your side makes it harder."
+      },
+      {
+        "zh": "举高时肩膀前面夹着疼，就只举到一半，或者先空手做",
+        "en": "If the front of your shoulder pinches as you raise it, go only halfway or try it with no weight first."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "upper-back"
+      ],
+      "equipment": [
+        "dumbbell",
+        "mat"
+      ],
+      "position": "side-lying",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 0.4
+        },
+        {
+          "id": "back",
+          "seconds": 1.3
+        },
+        {
+          "id": "rest",
+          "seconds": 0.6
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3",
+      "sideSwitchSeconds": 10
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "侧卧哑铃侧平举",
+      "en": "Side-Lying Dumbbell Lateral Raise"
+    },
+    "primaryCue": {
+      "zh": "手臂伸直，把哑铃举到正对天花板",
+      "en": "Keep your arm straight and raise the dumbbell until it points at the ceiling"
+    },
+    "phase.start": {
+      "zh": "哑铃在大腿前",
+      "en": "Dumbbell by the thigh"
+    },
+    "phase.peak": {
+      "zh": "手臂朝天",
+      "en": "Arm to the ceiling"
+    },
+    "phase.end": {
+      "zh": "手臂贴近大腿",
+      "en": "Arm by the thigh"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 7.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.7,
+      "peak": 1.5,
+      "end": 2.567,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

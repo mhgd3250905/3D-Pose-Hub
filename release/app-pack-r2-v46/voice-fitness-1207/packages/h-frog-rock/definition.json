@@ -1,0 +1,157 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-frog-rock",
+  "text": {
+    "path": "catalog/production/v3-text/h-frog-rock.json",
+    "sha256": "0d4fe3e0a46e10523a1beb20e8677ccfaa5d71bf0837f5667b93ed9ccf858e70",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b8-anti/recipes/h-frog-rock.json",
+    "sha256": "a95a03974ef93852f7922abeaa75c857d8f522bba7b26eec1f217fa6745babab",
+    "spec": "drill-anim/specs/h-frog-rock.js",
+    "specSha256Lf": "6245551510121ad87bdae1eb06970a1c810b290c2df0a5b8c3d9fa5e01d451d7"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "青蛙式前后摇",
+      "en": "Frog Rock"
+    },
+    "purpose": {
+      "zh": "前后摇着拉开大腿内侧和大腿根，比一直趴着不动的青蛙式更容易上手",
+      "en": "A rocking stretch for your inner thighs and groin; easier to settle into than holding the frog still."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "小臂撑稳，屁股平平地往后坐",
+          "en": "Forearms planted, glide your hips straight back"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "两膝分得比肩宽很多，小腿往后平行，脚尖朝外，脚内侧贴垫。",
+          "en": "Knees much wider than your shoulders, shins parallel behind you, toes out, inner edges of your feet on the mat."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "坐到大腿内侧绷住就停片刻，再往前移回开始的位置。",
+          "en": "Sit back until your inner thighs feel the stretch, pause, then glide forward to where you started."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "往后坐时腰往下塌，肚子往垫子掉",
+        "en": "Letting your lower back sag and your belly drop toward the mat as you sit back."
+      },
+      {
+        "zh": "两只脚往中间收，膝盖跟着并拢，大腿内侧就拉不到了",
+        "en": "Feet drifting in and knees closing up, so your inner thighs lose the stretch."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "膝盖压着地面疼时，两膝下各垫一条折好的毛巾",
+        "en": "If your knees ache on the floor, put a folded towel under each one."
+      },
+      {
+        "zh": "大腿根有刺痛就少坐一点，膝盖收窄一些",
+        "en": "If you feel a sharp pull in your groin, sit back less and bring your knees a little closer."
+      }
+    ],
+    "tags": {
+      "category": "stretch",
+      "activeMuscles": [
+        "adductors"
+      ],
+      "synergistMuscles": [
+        "glutes"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "quadruped",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.8
+        },
+        {
+          "id": "hold",
+          "seconds": 1.4
+        },
+        {
+          "id": "back",
+          "seconds": 2.2
+        },
+        {
+          "id": "rest",
+          "seconds": 0.6
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "青蛙式前后摇",
+      "en": "Frog Rock"
+    },
+    "primaryCue": {
+      "zh": "小臂撑稳，屁股平平地往后坐",
+      "en": "Forearms planted, glide your hips straight back"
+    },
+    "phase.start": {
+      "zh": "屁股后坐",
+      "en": "Hips back"
+    },
+    "phase.peak": {
+      "zh": "拉开停住",
+      "en": "Feel the stretch"
+    },
+    "phase.end": {
+      "zh": "往前移回",
+      "en": "Glide forward"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.9,
+      "peak": 2.067,
+      "end": 4.6,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

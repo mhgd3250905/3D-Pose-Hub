@@ -1,0 +1,156 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-towel-isometric-press",
+  "text": {
+    "path": "catalog/production/v3-text/h-towel-isometric-press.json",
+    "sha256": "69130adb8452c8b06b1f63309a2e5a4276e33a7ddce1f7ff0054de10c40d926e",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-towel-isometric-press.json",
+    "sha256": "7752f5ff9f083406c7efdc292e7bc39e9ef17a2f138dcc6f38e38f44b6419f45",
+    "spec": "drill-anim/specs/h-towel-isometric-press.js",
+    "specSha256Lf": "51bc38dbd33d3702503daa6845337f4235a681e837301456b2bee824322e1db8"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "坐椅压毛巾静力推举",
+      "en": "Seated Towel Isometric Press"
+    },
+    "purpose": {
+      "zh": "坐在结实的椅子上，一条长毛巾横穿椅面压在两条大腿下面，双手各握一端提到肩前，用力往上推毛巾、手却不动，每次撑 6 到 8 秒；只用一条毛巾就能练肩膀和手臂后侧",
+      "en": "Sit tall on a sturdy chair with a long towel across the seat under both thighs. Hold one end in each hand at the front of your shoulders and push up hard against the towel without letting your hands move, 6 to 8 seconds each time. Works your shoulders and the backs of your arms with nothing but a towel."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手不动，往上使劲推",
+          "en": "Hands stay put, push up hard"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "坐在结实的椅子上，背挺直，双脚踩平、与胯同宽；一条长毛巾横铺在椅面上、压在两条大腿下面，双手各握住一端。",
+          "en": "Sit tall on a sturdy chair, feet flat and about hip-width apart, with a long towel laid across the seat under both thighs and one end in each hand."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "把双手提到肩前，掌心朝前，手肘在手的正下方；先把毛巾拉直，再用力往上推，手和手肘都不动，撑 6 到 8 秒；松劲，手放回大腿上歇 2 秒，再做下一次。",
+          "en": "Bring your hands up to the front of your shoulders, palms facing forward, elbows right under your hands. Take the slack out of the towel first, then push up as hard as you can without letting your hands or elbows move, for 6 to 8 seconds. Ease off, rest your hands on your thighs for 2 seconds, and start the next one."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "憋着气使劲，脸憋得通红",
+        "en": "Holding your breath and straining until your face goes red."
+      },
+      {
+        "zh": "推的时候耸肩、上身往后仰，或者屁股离开椅面",
+        "en": "Shrugging, leaning back, or letting your hips lift off the seat as you push."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "全程照常喘气；血压偏高的人用中等力气推就够了",
+        "en": "Keep breathing normally the whole time; if your blood pressure runs high, push with moderate effort only."
+      },
+      {
+        "zh": "推的时候肩膀疼就停下，把手放低一点或者少用点力",
+        "en": "If your shoulders hurt while you push, stop, then lower your hands a little or push with less effort."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "deltoids",
+        "triceps"
+      ],
+      "synergistMuscles": [
+        "upper-back",
+        "abs"
+      ],
+      "equipment": [
+        "chair",
+        "towel"
+      ],
+      "position": "seated",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 5,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 6.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "坐椅压毛巾静力推举",
+      "en": "Seated Towel Isometric Press"
+    },
+    "primaryCue": {
+      "zh": "手不动，往上使劲推",
+      "en": "Hands stay put, push up hard"
+    },
+    "phase.start": {
+      "zh": "提到肩前",
+      "en": "Hands to shoulders"
+    },
+    "phase.peak": {
+      "zh": "往上推住",
+      "en": "Push up hard"
+    },
+    "phase.end": {
+      "zh": "放回大腿",
+      "en": "Hands to thighs"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.333,
+      "peak": 2.0,
+      "end": 8.533,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

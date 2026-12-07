@@ -1,0 +1,161 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-hang-clean",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-hang-clean.json",
+    "sha256": "43cb100c77f4b0bb297fc4c067ebb6b67486b1da05bf90eaa7ea9ba489e2a66e",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-db-hang-clean.json",
+    "sha256": "ddbb0f8bc6afd6da788cad9af5f451accbcf552c2d7e0df1fb885e631d8999aa",
+    "spec": "drill-anim/specs/h-db-hang-clean.js",
+    "specSha256Lf": "ebb888ea784a3653013bdd5553b234da3b2d1ee99fd45b784465325d0df48e0e"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "双哑铃悬垂翻",
+      "en": "Dumbbell Hang Clean"
+    },
+    "purpose": {
+      "zh": "靠屁股和腿往上一冲，把两只哑铃从膝盖上方一口气翻到肩前，练全身爆发力和手脚配合",
+      "en": "Use a fast drive from your hips and legs to bring two dumbbells from just above your knees up to your shoulders in one move, building full-body power and coordination."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "屁股往前一顶，顺势翻肘把哑铃接到肩前",
+          "en": "Snap your hips forward and flip your elbows to catch the dumbbells at your shoulders"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚与髋同宽，哑铃垂在大腿前；膝盖微弯、屁股往后坐、背挺平，让哑铃滑到膝盖上方。",
+          "en": "Feet hip-width, dumbbells hanging in front of your thighs. Soften your knees, sit your hips back with a flat back and let the dumbbells slide to just above your knees."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "快速站直时哑铃贴着身体往上走，手肘先往上往外，再迅速转到前面；接住时膝盖微弯缓一下，站稳后把哑铃放回大腿前。",
+          "en": "As you stand up fast, keep the dumbbells close and lead with your elbows up and out, then whip them to the front. Bend your knees a little as you catch, stand tall, then lower the dumbbells back to your thighs."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "光靠胳膊往上拉，屁股和腿没出力",
+        "en": "Pulling with your arms instead of driving with your hips and legs."
+      },
+      {
+        "zh": "接哑铃时腿绷得笔直硬接，腰往后仰",
+        "en": "Catching on locked knees and leaning back."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "先用轻哑铃把顺序练顺：下放、往上冲、翻肘、接住，再慢慢加重",
+        "en": "Start with light dumbbells and practise the order until it feels smooth: lower, drive up, flip the elbows, catch. Then go heavier."
+      },
+      {
+        "zh": "腰背发紧或接哑铃时手腕不舒服，就停下来换更轻的哑铃",
+        "en": "If your lower back tightens or your wrists feel uncomfortable in the catch, stop and use lighter dumbbells."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glutes",
+        "hamstrings",
+        "quadriceps"
+      ],
+      "synergistMuscles": [
+        "upper-back",
+        "deltoids",
+        "abs"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 0.6
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        },
+        {
+          "id": "rest",
+          "seconds": 0.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "双哑铃悬垂翻",
+      "en": "Dumbbell Hang Clean"
+    },
+    "primaryCue": {
+      "zh": "屁股往前一顶，顺势翻肘把哑铃接到肩前",
+      "en": "Snap your hips forward and flip your elbows to catch the dumbbells at your shoulders"
+    },
+    "phase.start": {
+      "zh": "屁股后坐",
+      "en": "Sit back"
+    },
+    "phase.peak": {
+      "zh": "接到肩前",
+      "en": "Catch at the shoulders"
+    },
+    "phase.end": {
+      "zh": "放回大腿",
+      "en": "Back to the thighs"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.333,
+      "peak": 1.6,
+      "end": 3.133,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

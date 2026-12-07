@@ -1,0 +1,153 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-wall-leg-swing-fb",
+  "text": {
+    "path": "catalog/production/v3-text/h-wall-leg-swing-fb.json",
+    "sha256": "f76a7eb7d83287915c3e8ea425aa1c4826bfe361817fe3e7b4307b1aabe16227",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b1/recipes/h-wall-leg-swing-fb.json",
+    "sha256": "e4c580156e2a705b36bab56725b0e1733fef10b48d07f753a662e0f8f92d6dd2",
+    "spec": "drill-anim/specs/h-wall-leg-swing-fb.js",
+    "specSha256Lf": "42af3baebc158c1168f346aac8c34c4df9bcd7e2bce5b9e090d730722bd57440"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "扶墙前后摆腿",
+      "en": "Wall-Supported Front-to-Back Leg Swing"
+    },
+    "purpose": {
+      "zh": "扶墙让腿前后摆，把胯前后都活动开，适合热身",
+      "en": "Swinging your leg front to back loosens up your hips; a good warm-up."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "像钟摆一样让腿前后自然摆",
+          "en": "Let your leg swing forward and back like a pendulum"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "侧身站，一只手扶墙，支撑腿站直。",
+          "en": "Stand side-on, one hand on the wall, standing leg straight."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "腿往后摆时上身别跟着往前栽。",
+          "en": "As the leg swings back, don't let your upper body tip forward."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "用腰甩腿，上身前后晃",
+        "en": "Throwing the leg from your lower back so your upper body rocks."
+      },
+      {
+        "zh": "支撑腿膝盖弯了",
+        "en": "Bending the standing knee."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "胯前面扯得疼就摆小一点",
+        "en": "If the front of your hip pulls hard, make the swing smaller."
+      },
+      {
+        "zh": "站不稳就离墙近一点，手扶牢了再摆",
+        "en": "If you wobble, stand closer to the wall and hold on firmly before you swing."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "hip-flexors",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "hamstrings",
+        "abs"
+      ],
+      "equipment": [
+        "wall"
+      ],
+      "position": "standing",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 10,
+      "restSeconds": 15
+    },
+    "training": {
+      "kind": "rep_cycle",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "扶墙前后摆腿",
+      "en": "Wall-Supported Front-to-Back Leg Swing"
+    },
+    "primaryCue": {
+      "zh": "像钟摆一样让腿前后自然摆",
+      "en": "Let your leg swing forward and back like a pendulum"
+    },
+    "phase.start": {
+      "zh": "往前摆",
+      "en": "Swing forward"
+    },
+    "phase.peak": {
+      "zh": "往后摆",
+      "en": "Swing back"
+    },
+    "phase.end": {
+      "zh": "回到中间",
+      "en": "Center"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.6,
+      "peak": 3.0,
+      "end": 3.533,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

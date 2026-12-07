@@ -1,0 +1,159 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-sphinx-pushup",
+  "text": {
+    "path": "catalog/production/v3-text/h-sphinx-pushup.json",
+    "sha256": "765abed0a9dd14f1907dafdd28901563ce897e513b0c5a78df3835466ddede9a",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-sphinx-pushup.json",
+    "sha256": "e6c2c56aa8ded985da5994c719309ea0ac913de43c3f5314c9d0040406d68ee2",
+    "spec": "drill-anim/specs/h-sphinx-pushup.js",
+    "specSha256Lf": "d7b587a9508a9cc5101a2b50abaa46594e0f79cddf19444865ca64e6204ad71d"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "前臂撑起臂屈伸",
+      "en": "Sphinx Push-Up"
+    },
+    "purpose": {
+      "zh": "从前臂平板用手掌把自己撑起来，主要练手臂后侧，同时让腹部一直绷住",
+      "en": "Press up from a forearm plank with your palms. It mainly works the backs of your arms while your belly stays braced the whole time."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手掌压地，把手肘推直，前臂离开垫子",
+          "en": "Press your palms down and straighten your elbows, forearms off the mat"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "先做前臂平板：手肘在肩膀下面，双手手掌平放在手肘前方，脚尖撑地，从头到脚一条直线。",
+          "en": "Start in a forearm plank: elbows under your shoulders, palms flat on the mat in front of your elbows, toes tucked, body straight from head to heels."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "手掌不挪位置，用掌根把地面往下压，手肘慢慢推直；到顶后再弯手肘，把前臂轻轻放回垫子。",
+          "en": "Keep your hands where they are and push down through the heels of your hands until your elbows are straight, then bend your elbows and lower your forearms softly back to the mat."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "屁股翘高或塌腰",
+        "en": "Hips piking up or sagging."
+      },
+      {
+        "zh": "撑起时手掌往前挪",
+        "en": "Sliding your hands forward as you press."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "撑不起来就先双膝着地做",
+        "en": "If you can't press up yet, do it with your knees on the mat."
+      },
+      {
+        "zh": "手腕或手肘疼就停下",
+        "en": "Stop if your wrists or elbows hurt."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "triceps"
+      ],
+      "synergistMuscles": [
+        "chest",
+        "deltoids",
+        "abs"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "plank",
+      "difficulty": 3
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 0.4
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        },
+        {
+          "id": "rest",
+          "seconds": 0.7
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "前臂撑起臂屈伸",
+      "en": "Sphinx Push-Up"
+    },
+    "primaryCue": {
+      "zh": "手掌压地，把手肘推直，前臂离开垫子",
+      "en": "Press your palms down and straighten your elbows, forearms off the mat"
+    },
+    "phase.start": {
+      "zh": "掌根压地",
+      "en": "Press down"
+    },
+    "phase.peak": {
+      "zh": "手臂伸直",
+      "en": "Arms straight"
+    },
+    "phase.end": {
+      "zh": "前臂放回",
+      "en": "Forearms down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 7.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.8,
+      "peak": 1.6,
+      "end": 2.633,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

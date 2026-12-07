@@ -1,0 +1,165 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-reverse-lunge-knee-drive",
+  "text": {
+    "path": "catalog/production/v3-text/h-reverse-lunge-knee-drive.json",
+    "sha256": "cdc8970ddf8946575c5fb2aa9c7d2f69e66e4cef16d826ca80362a163560f6ea",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b5-anti/recipes/h-reverse-lunge-knee-drive.json",
+    "sha256": "5c99978bdb5a1e98faa9b7c18c8ac443bd620fe64fc3d1f45d764637b653e9cf",
+    "spec": "drill-anim/specs/h-reverse-lunge-knee-drive.js",
+    "specSha256Lf": "2c61e1ec0fbb43591d0c3fa3095cda8fbf91736a940b89bbe7c7e5a9a305814f"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "后撤弓步接提膝",
+      "en": "Reverse Lunge to Knee Drive"
+    },
+    "purpose": {
+      "zh": "练大腿前面和屁股，蹲完还能单腿站得住",
+      "en": "Builds your thighs and butt, then teaches you to stand tall on one leg."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "前脚跟踩实站起来，后腿顺势把膝盖抬到胯高",
+          "en": "Push through your front heel to stand and drive the back knee up to hip height"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "往后退一大步，后膝停在离地一拳的地方，别砸地。",
+          "en": "Take a big step back and stop your back knee a fist above the floor."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "提膝时站着的那条腿完全伸直，整个脚掌贴地，别踮脚蹦。",
+          "en": "At the top, the standing leg is fully straight and the whole foot stays down. No hopping."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "两条腿轮流往后退，两边都做完一遍记 1 次。",
+          "en": "Legs take turns stepping back; once both have gone, that counts as one."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "提膝时支撑腿还弯着，或者脚跟踮起来",
+        "en": "Standing leg still bent at the top, or the heel popping up."
+      },
+      {
+        "zh": "蹲下去时前膝往里倒，前脚跟离地",
+        "en": "Front knee caving in and front heel lifting at the bottom."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "单腿站着晃得厉害时，后撤步迈小一点，或一只手扶椅背",
+        "en": "If you wobble on one leg, take a shorter step back or hold a chair back."
+      },
+      {
+        "zh": "膝盖前面发紧时蹲浅一点，后膝不用贴近地面",
+        "en": "If the front of your knee feels tight, don't sink as low."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "hip-flexors",
+        "abs",
+        "calves"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.2
+        },
+        {
+          "id": "hold",
+          "seconds": 0.6
+        },
+        {
+          "id": "back",
+          "seconds": 0.8
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "后撤弓步接提膝",
+      "en": "Reverse Lunge to Knee Drive"
+    },
+    "primaryCue": {
+      "zh": "前脚跟踩实站起来，后腿顺势把膝盖抬到胯高",
+      "en": "Push through your front heel to stand and drive the back knee up to hip height"
+    },
+    "phase.start": {
+      "zh": "往后撤步",
+      "en": "Step back"
+    },
+    "phase.peak": {
+      "zh": "站直提膝",
+      "en": "Drive the knee"
+    },
+    "phase.end": {
+      "zh": "落脚站好",
+      "en": "Step down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.833,
+      "peak": 1.5,
+      "end": 2.267,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

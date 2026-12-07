@@ -1,0 +1,149 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-standing-arm-circles",
+  "text": {
+    "path": "catalog/production/v3-text/h-standing-arm-circles.json",
+    "sha256": "52fe4749fc5b4751ddfb46b16494a0bbdfa19dd3579ce8ea95d50b4901a38aa0",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b15/recipes/h-standing-arm-circles.json",
+    "sha256": "1875875fa9c8f3d44a287c26da4bacaf82ff3ba07dcec79e526faeb5536bdfc2",
+    "spec": "drill-anim/specs/h-standing-arm-circles.js",
+    "specSha256Lf": "94dfe818e1224642e732398289eb2797638865d43cb9b0907a681d14bede0d92"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "站姿直臂绕环",
+      "en": "Standing Arm Circles"
+    },
+    "purpose": {
+      "zh": "双臂侧平举画圈，让肩膀活动开，热身常用",
+      "en": "Draw circles with arms held out to the sides to warm up and loosen your shoulders."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "双臂侧平举，指尖往前画圈",
+          "en": "Arms out to the sides, draw circles with your fingertips"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "胳膊一直伸直、和肩一样高，圈从小画到大。",
+          "en": "Arms stay straight at shoulder height; start with small circles and grow them."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "画一圈算 1 次，前半组往前画，后半组往后画。",
+          "en": "Each circle counts as one. First half of the set circles forward, second half backward."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "耸肩，肩膀贴到耳朵",
+        "en": "Shrugging the shoulders toward the ears."
+      },
+      {
+        "zh": "胳膊越画越往下掉",
+        "en": "Arms drifting lower as you circle."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "肩膀画圈时咔哒响还疼，就把圈画小",
+        "en": "If a shoulder clicks with pain, make the circles smaller."
+      },
+      {
+        "zh": "胳膊举累了就放下甩一甩再接着画",
+        "en": "If your arms tire, drop them, shake out, and pick up again."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "upper-back",
+        "scapular",
+        "rotator-cuff"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 10,
+      "restSeconds": 20
+    },
+    "training": {
+      "kind": "rep_cycle",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "站姿直臂绕环",
+      "en": "Standing Arm Circles"
+    },
+    "primaryCue": {
+      "zh": "双臂侧平举，指尖往前画圈",
+      "en": "Arms out to the sides, draw circles with your fingertips"
+    },
+    "phase.start": {
+      "zh": "画圈",
+      "en": "Circle"
+    },
+    "phase.peak": {
+      "zh": "画大",
+      "en": "Go bigger"
+    },
+    "phase.end": {
+      "zh": "画完一圈",
+      "en": "Finish circle"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 12.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.933,
+      "peak": 2.6,
+      "end": 5.433,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "t-supported-db-pronation",
+  "text": {
+    "path": "catalog/production/v3-text/t-supported-db-pronation.json",
+    "sha256": "61b7448d98965176ceef375c237329fadd99cb605a4690efe62f12279325470c",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/wrist-db-r1/recipes/t-supported-db-pronation.json",
+    "sha256": "338dab62cb30b3d7620b33dfa0c6dcc0ee6bc9762f5dc612b5045e9f19b1be86",
+    "spec": "drill-anim/specs/t-supported-db-pronation.js",
+    "specSha256Lf": "7beeea51a23d8ababc1d314edafa34ba551b2d65c3c952e02d27aad57227ce88"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "单头哑铃向内转",
+      "en": "Single-Head Dumbbell Inward Turn"
+    },
+    "purpose": {
+      "zh": "练小臂往里转的力量，拿着一头重的东西往里翻时手更有劲",
+      "en": "Builds the strength to turn your forearm inward, so your hand stays strong when it turns an end-heavy object in."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "小臂贴住凳面，只把铃头往里转倒",
+          "en": "Keep your forearm on the stool and turn the dumbbell head inward"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "坐在长凳上，练的那只小臂平放在身旁的矮凳上，手腕伸出凳沿；握住单头哑铃没有铃片的那一端（可拆卸哑铃只装一头铃片），拇指朝上，哑铃竖直立着。",
+          "en": "Sit on a bench with your working forearm flat on a low stool beside you, wrist just past the edge. Hold the bare end of a single-head dumbbell (an adjustable dumbbell with plates on one end only), thumb up, dumbbell standing straight up."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "小臂像拧门把手一样往里转，铃头朝身体中间倒到接近水平，再转回竖直，一去一回算一次；手腕别往前后勾。",
+          "en": "Turn your forearm in like a doorknob until the head tips toward your middle and nearly level, then turn it back upright. Down and back is one rep. Keep the wrist from bending forward or back."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "整条胳膊跟着往里歪，手肘从凳面抬起来。",
+        "en": "Leaning the whole arm in and lifting the elbow off the stool."
+      },
+      {
+        "zh": "铃头一倒就砸下去，手接不住。",
+        "en": "Letting the head drop the moment it tips, so your hand cannot catch it."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "手腕发紧时把铃片换轻，或握得离铃片近一点。",
+        "en": "If your wrist feels tight, use a lighter plate or grip closer to it."
+      },
+      {
+        "zh": "铃头转到接近水平就够，别再往下压。",
+        "en": "Stop once the head is nearly level; do not push it lower."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "forearms"
+      ],
+      "synergistMuscles": [],
+      "equipment": [
+        "bench",
+        "dumbbell"
+      ],
+      "position": "seated",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 2.0
+        }
+      ],
+      "perSide": "each-side-separately",
+      "sideSwitchSeconds": 10,
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "单头哑铃向内转",
+      "en": "Single-Head Dumbbell Inward Turn"
+    },
+    "primaryCue": {
+      "zh": "小臂贴住凳面，只把铃头往里转倒",
+      "en": "Keep your forearm on the stool and turn the dumbbell head inward"
+    },
+    "phase.start": {
+      "zh": "往里转",
+      "en": "Turn inward"
+    },
+    "phase.peak": {
+      "zh": "停在接近平",
+      "en": "Pause near level"
+    },
+    "phase.end": {
+      "zh": "转回竖直",
+      "en": "Turn upright"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 4.5,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.7,
+      "peak": 2.0,
+      "end": 3.533,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

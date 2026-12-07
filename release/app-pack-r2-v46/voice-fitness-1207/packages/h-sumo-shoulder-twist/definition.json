@@ -1,0 +1,156 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-sumo-shoulder-twist",
+  "text": {
+    "path": "catalog/production/v3-text/h-sumo-shoulder-twist.json",
+    "sha256": "1374b59a632108ac4180cf83f17b362996834ec75d0771747ac7a1db29fa6921",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b9-anti/recipes/h-sumo-shoulder-twist.json",
+    "sha256": "213db9b6b438cacc290acb505bbdeeeeda5e7697faf6dbbb7197ae97e1a663a8",
+    "spec": "drill-anim/specs/h-sumo-shoulder-twist.js",
+    "specSha256Lf": "823ea29e9dd975465ad1cf700e7bdf6c38596f78fe9a73f00f32890ff45f09d0"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "马步压肩扭转",
+      "en": "Sumo Squat Shoulder Twist"
+    },
+    "purpose": {
+      "zh": "马步开胯，同时让上背左右转开，练腿前热身很好用",
+      "en": "Opens the hips in a wide squat while turning the upper back side to side; a great warm-up."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手撑大腿，一侧肩膀往前下压，上背转过去",
+          "en": "Hands on thighs, press one shoulder forward and turn your upper back"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚比肩宽很多、脚尖朝外，蹲到大腿接近水平，扭的时候屁股高度不变。",
+          "en": "Feet very wide, toes out, sink until thighs are nearly level; hips stay at the same height as you turn."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "两边肩膀轮流压，这边压完那边也压一回，才算 1 次。",
+          "en": "Shoulders take turns; one press on each side makes one."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "一扭身子屁股就站高了",
+        "en": "Standing up out of the squat every time you twist."
+      },
+      {
+        "zh": "膝盖往里倒，没对着脚尖",
+        "en": "Knees caving in instead of tracking over the toes."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "大腿内侧拉得太紧时站高一点、两脚收窄一点",
+        "en": "If your inner thighs feel too tight, stand a bit higher and bring your feet in."
+      },
+      {
+        "zh": "膝盖不舒服时蹲浅一些，手撑的位置往上挪",
+        "en": "If your knees complain, squat shallower and move your hands higher up your thighs."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "adductors",
+        "obliques"
+      ],
+      "synergistMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 0.8
+        },
+        {
+          "id": "back",
+          "seconds": 1.0
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "马步压肩扭转",
+      "en": "Sumo Squat Shoulder Twist"
+    },
+    "primaryCue": {
+      "zh": "手撑大腿，一侧肩膀往前下压，上背转过去",
+      "en": "Hands on thighs, press one shoulder forward and turn your upper back"
+    },
+    "phase.start": {
+      "zh": "压肩转身",
+      "en": "Press and turn"
+    },
+    "phase.peak": {
+      "zh": "转到有感觉",
+      "en": "Feel the twist"
+    },
+    "phase.end": {
+      "zh": "转回正面",
+      "en": "Face forward"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.5,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.833,
+      "peak": 1.5,
+      "end": 2.667,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

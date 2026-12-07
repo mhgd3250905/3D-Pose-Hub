@@ -1,0 +1,160 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-z-press",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-z-press.json",
+    "sha256": "9f114deda8fd47822567f6f69d55c9c0caff942169f620395b06b2e62f9e2175",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-db-z-press.json",
+    "sha256": "ae10f25e49d292a867df1ba88f6c8cbab9130c4e186d854bfc48accaf0347388",
+    "spec": "drill-anim/specs/h-db-z-press.js",
+    "specSha256Lf": "520a6398ae2d26bbb3709639736d210569267b1214ff44144255ec7fbb50e03c"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "坐地哑铃推举",
+      "en": "Dumbbell Z Press"
+    },
+    "purpose": {
+      "zh": "坐在地上、两腿伸直、背后不靠东西，把哑铃推过头顶，练肩膀和手臂后侧，腰腹得自己把上身撑直",
+      "en": "Sit on the floor with your legs straight and nothing behind you, and press the dumbbells overhead. It works your shoulders and triceps while your stomach and back muscles hold you upright."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "上身坐直不后仰，把哑铃推到头顶正上方",
+          "en": "Sit tall without leaning back and press the dumbbells right over your head"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "坐在垫上，两腿向前伸直并拢、脚尖朝上；哑铃架在肩前，掌心相对。",
+          "en": "Sit on the mat with your legs straight out and together, toes up; dumbbells at the front of your shoulders, palms facing each other."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "推到手臂伸直、哑铃在肩膀正上方，再慢慢放回肩前；整组上身都不往后靠。",
+          "en": "Press until your arms are straight with the dumbbells over your shoulders, then lower them slowly to your shoulders. Stay upright for the whole set."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "推的时候上身往后仰，肚子往前挺",
+        "en": "Leaning back and pushing your belly forward as you press."
+      },
+      {
+        "zh": "膝盖弯起来，或者两腿岔得很开来借力坐稳",
+        "en": "Bending your knees or spreading your legs wide to prop yourself up."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "大腿后面太紧、腿伸直就坐不直时，改成屈膝盘坐再推",
+        "en": "If tight hamstrings stop you sitting tall with straight legs, sit cross-legged and press from there."
+      },
+      {
+        "zh": "手臂举过头顶时肩膀发紧，就换轻一点的哑铃，推到手臂快伸直为止",
+        "en": "If your shoulders feel tight overhead, use lighter dumbbells and stop just short of straight arms."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "deltoids",
+        "triceps"
+      ],
+      "synergistMuscles": [
+        "abs",
+        "upper-back"
+      ],
+      "equipment": [
+        "dumbbell",
+        "mat"
+      ],
+      "position": "seated",
+      "difficulty": 3
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 0.4
+        },
+        {
+          "id": "back",
+          "seconds": 1.3
+        },
+        {
+          "id": "rest",
+          "seconds": 0.6
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "坐地哑铃推举",
+      "en": "Dumbbell Z Press"
+    },
+    "primaryCue": {
+      "zh": "上身坐直不后仰，把哑铃推到头顶正上方",
+      "en": "Sit tall without leaning back and press the dumbbells right over your head"
+    },
+    "phase.start": {
+      "zh": "坐直架肩",
+      "en": "Sit tall, rack"
+    },
+    "phase.peak": {
+      "zh": "推过头顶",
+      "en": "Press overhead"
+    },
+    "phase.end": {
+      "zh": "放回肩前",
+      "en": "Back to shoulders"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 7.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.7,
+      "peak": 1.5,
+      "end": 2.567,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

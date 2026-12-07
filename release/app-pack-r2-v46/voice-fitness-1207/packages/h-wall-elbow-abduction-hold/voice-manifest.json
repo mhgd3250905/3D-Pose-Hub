@@ -1,0 +1,322 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-wall-elbow-abduction-hold",
+  "definitionSha256": "f5f7a5625e760c9463ce7f101c8f56ab7c0afb1316d9b3f5f4f789c7fed200c2",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.333,
+    "peak": 1.0,
+    "end": 5.433,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "侧墙屈肘外推静撑",
+        "ref": {
+          "path": "packages/h-wall-elbow-abduction-hold/voice/zh/name.m4a",
+          "sha256": "2e4812f381875e2fbc8ecc9fbb5a321e43b329173b46caeb686fd054667c9687",
+          "bytes": 16007,
+          "durationSeconds": 1.811156
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "20a76c5cad148ac31c66cf9f64aaa476e8a7d86429c7f61ae3625c22856e0c4c",
+          "ttsFingerprint": "860f7017ea981d0165126c10ddfb47375184227d1b54e5d0eddfab4a7c35de07"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 91
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "手臂不动，往墙外使劲推",
+        "ref": {
+          "path": "packages/h-wall-elbow-abduction-hold/voice/zh/primaryCue.m4a",
+          "sha256": "b22d022dd7a30e2a9e512a4f28fa378d386eac1eae61f8b5f51d0e4589c4cb96",
+          "bytes": 20041,
+          "durationSeconds": 2.298776
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "b96456ec66cf34832412c6cebe1784058e057956bd281f5d95c055a2e0dc474f",
+          "ttsFingerprint": "d52b331180ea1ee9332fda89798a15eb688763ce714fe34761422c75ab63c9e4"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 89
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "上臂贴墙",
+        "ref": {
+          "path": "packages/h-wall-elbow-abduction-hold/voice/zh/phase.start.m4a",
+          "sha256": "7cf9ead8e10cf66ad7f1cefc3d2128f0b06be30b4fe71d28a1c1df2763088694",
+          "bytes": 10070,
+          "durationSeconds": 1.091338
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "c9b3ebc3c367629c6ab056d54d21c185e4bbc1449bbd98ebd143611842f4fe24",
+          "ttsFingerprint": "08f9e47eeac866c5e583db90efdad855024613dc46f50209a4a4f93be779423e"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 81
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.333,
+          "gapSeconds": 0.667,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "往外推墙",
+        "ref": {
+          "path": "packages/h-wall-elbow-abduction-hold/voice/zh/phase.peak.m4a",
+          "sha256": "b4da9e2492d7183e8472fd09effdf2cf18fa17e908e88886d89d1f0be9aa2340",
+          "bytes": 9537,
+          "durationSeconds": 1.021678
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "5f9adc20fe93a780906b7058cc1ea22e4202f6c2722da2a2503ebb0c1d65fecf",
+          "ttsFingerprint": "0b2f8d5d3cd10655af4fcae899c6d4e7a548bc3418b6d411225fcfbdafbdcd20"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -15.9,
+          "truePeak": -2.6,
+          "leadMs": 40,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.0,
+          "gapSeconds": 4.433,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "松劲离墙",
+        "ref": {
+          "path": "packages/h-wall-elbow-abduction-hold/voice/zh/phase.end.m4a",
+          "sha256": "bdf7d34bf60aee251b14267fe3a74f77227741259c0a175cf05855da50d6d4a2",
+          "bytes": 9601,
+          "durationSeconds": 1.044898
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "2ef4a0f55a2d41bced023ac9f9084282a3f38d2ec7eccb1a85b062a4fda987a4",
+          "ttsFingerprint": "a335e6f7589490d6ed9d4504b277890ec95d986db4484be2e6e9644de5a65f50"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -3.0,
+          "leadMs": 40,
+          "tailMs": 95
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 5.433,
+          "gapSeconds": 0.567,
+          "fit": "schedule-early"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Standing Wall Elbow Abduction Hold",
+        "ref": {
+          "path": "packages/h-wall-elbow-abduction-hold/voice/en/name.m4a",
+          "sha256": "06d5787beca771d511e93319c62238c51908eea2d11930deee6573a15b2648f7",
+          "bytes": 17199,
+          "durationSeconds": 1.950476
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "7baffb2a76969863811f31c1628f75d9432e22ce489f8235487014947b214d0a",
+          "ttsFingerprint": "2e210bee8258eab9ae20c8e9a867171d1fd9d17b44bf54345b810ca8cfa0235f"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -1.8,
+          "leadMs": 40,
+          "tailMs": 70
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Arm stays still, press out into the wall",
+        "ref": {
+          "path": "packages/h-wall-elbow-abduction-hold/voice/en/primaryCue.m4a",
+          "sha256": "b40b58d1b64db8691d769cacc430c974d0a2e79a9067964407a149b2c42d9941",
+          "bytes": 19297,
+          "durationSeconds": 2.229116
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "9761f624fb39437d9424d93cdd53aa2c692b51e040a2747d7926747a6d9cc367",
+          "ttsFingerprint": "f27ee3c5efdcd24c8f694bdb61674f94bc9bd8de1e9a9abe9bf350b8d2545620"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 99
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Arm to the wall",
+        "ref": {
+          "path": "packages/h-wall-elbow-abduction-hold/voice/en/phase.start.m4a",
+          "sha256": "32af4f2db5f4077af9f2ccfd2d348ec5b487f7cd1913df43146c5414416c76ed",
+          "bytes": 8747,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "1eebdcf45c41de8dd447b126f7d8d702e39da6547deccd78beb4aa3fd1c97259",
+          "ttsFingerprint": "38de0e21bd58cdca57a1eeeecb0e19e83b453f268e1a3464e81f2f8c4a87ed4b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.333,
+          "gapSeconds": 0.667,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Press out",
+        "ref": {
+          "path": "packages/h-wall-elbow-abduction-hold/voice/en/phase.peak.m4a",
+          "sha256": "3da7a6e1b575b0ede9287b833b47c4986ebc7fa883fe2cb4ee9bbc2d25b10742",
+          "bytes": 7060,
+          "durationSeconds": 0.719819
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "5421c6fb764d7363c6968e08f0dbb1da551f8679c2e5d56f73f29f0eae66af87",
+          "ttsFingerprint": "2bf252bb75c980e5a2d5fd9939f27654048afe13f861ad876207f07554dade7b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.1,
+          "leadMs": 30,
+          "tailMs": 70
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.0,
+          "gapSeconds": 4.433,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Ease off",
+        "ref": {
+          "path": "packages/h-wall-elbow-abduction-hold/voice/en/phase.end.m4a",
+          "sha256": "407a5f259d35b274921c1d91da256628c0e3c5aef7b7b8c0bd0f653be0487ab7",
+          "bytes": 6685,
+          "durationSeconds": 0.673379
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "8afcc750a7eb04cfdde8f2b5ca1fb95903b782006623afa5e5ac463926edd06f",
+          "ttsFingerprint": "83840539c0e994a10ff8aaa40550e433a924fcb3daddb32448eb8a46db326af9"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -1.6,
+          "leadMs": 40,
+          "tailMs": 63
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 5.433,
+          "gapSeconds": 0.567,
+          "fit": "schedule-early"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-wall-elbow-abduction-hold/voice/zh/phase.start.m4a",
+      "packages/h-wall-elbow-abduction-hold/voice/zh/phase.end.m4a",
+      "packages/h-wall-elbow-abduction-hold/voice/en/phase.start.m4a",
+      "packages/h-wall-elbow-abduction-hold/voice/en/phase.end.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

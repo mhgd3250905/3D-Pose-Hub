@@ -1,0 +1,160 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-overhead-squat",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-overhead-squat.json",
+    "sha256": "65d572757c70925f9f1666c4fa608dd3a925ba79f9e4cb3a5db12ae08d994c06",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-db-overhead-squat.json",
+    "sha256": "a1052e76745975928741e8b07068c991fcc5bbbe49d6136063a1296ea58afde1",
+    "spec": "drill-anim/specs/h-db-overhead-squat.js",
+    "specSha256Lf": "319fdd8429eed25967fba932e7b413a414432c0f8a68709bdc7eb9ee7b9efacb"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "哑铃过头深蹲",
+      "en": "Dumbbell Overhead Squat"
+    },
+    "purpose": {
+      "zh": "两只哑铃一直举在头顶，胸口挺着蹲下再站起，练腿和屁股，肩膀和上背也得把重量稳稳托住",
+      "en": "Hold two dumbbells locked overhead while you squat down and stand up with your chest tall. It works your legs and glutes, while your shoulders and upper back keep the weight steady."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手臂锁在头顶，胸口挺着往下蹲",
+          "en": "Keep your arms locked overhead and your chest up as you squat"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚与肩同宽、脚尖略朝外，两手把哑铃推到头顶、手臂伸直，掌心朝前。",
+          "en": "Feet shoulder-width, toes turned out a little. Press the dumbbells overhead to straight arms, palms facing forward."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "屁股往后往下坐到大腿差不多水平，膝盖对着脚尖、脚后跟踩实；哑铃一直在头顶别往前掉，再站起来把膝盖伸直。",
+          "en": "Sit your hips back and down until your thighs are about level, knees over your toes and heels down. Keep the dumbbells overhead without letting them drift forward, then stand up until your knees are straight."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "蹲下时手臂往前倒，哑铃跑到头前面",
+        "en": "Letting your arms tip forward so the dumbbells drift in front of your head."
+      },
+      {
+        "zh": "手肘弯下来，或者蹲的时候脚后跟抬起来",
+        "en": "Bending your elbows, or lifting your heels as you squat."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "举着两只哑铃蹲不稳时，先只举一只哑铃，或者空手双臂上举来蹲",
+        "en": "If two dumbbells overhead feel unsteady, hold just one, or squat with empty arms raised overhead."
+      },
+      {
+        "zh": "手臂举过头顶时肩膀发紧，就换更轻的哑铃，只蹲到半蹲",
+        "en": "If your shoulders feel tight overhead, use lighter dumbbells and squat only halfway."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glute-max",
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "upper-back",
+        "abs"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.6
+        },
+        {
+          "id": "hold",
+          "seconds": 0.3
+        },
+        {
+          "id": "back",
+          "seconds": 1.3
+        },
+        {
+          "id": "rest",
+          "seconds": 0.3
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "哑铃过头深蹲",
+      "en": "Dumbbell Overhead Squat"
+    },
+    "primaryCue": {
+      "zh": "手臂锁在头顶，胸口挺着往下蹲",
+      "en": "Keep your arms locked overhead and your chest up as you squat"
+    },
+    "phase.start": {
+      "zh": "举过头顶",
+      "en": "Arms overhead"
+    },
+    "phase.peak": {
+      "zh": "大腿蹲到水平",
+      "en": "Thighs level"
+    },
+    "phase.end": {
+      "zh": "站直",
+      "en": "Stand tall"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.933,
+      "peak": 2.0,
+      "end": 2.967,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

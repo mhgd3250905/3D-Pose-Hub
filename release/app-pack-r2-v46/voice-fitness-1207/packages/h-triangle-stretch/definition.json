@@ -1,0 +1,140 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-triangle-stretch",
+  "text": {
+    "path": "catalog/production/v3-text/h-triangle-stretch.json",
+    "sha256": "8ca3011435c2215909f5366999f5f42f2d426360c0d7a3c30ec960681d555835",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-triangle-stretch.json",
+    "sha256": "a2611c24c2915abe174fc6c3cd03632f1767ed40ae24d052eb37f63055963cb9",
+    "spec": "drill-anim/specs/h-triangle-stretch.js",
+    "specSha256Lf": "e1788fc48970393009e2a2899c4c76afd5ef6a89e49cc3e37f167f5ee1b1016d"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "站姿三角式拉伸",
+      "en": "Standing Triangle Stretch"
+    },
+    "purpose": {
+      "zh": "拉开大腿后侧、大腿内侧和侧腰，顺带开胯",
+      "en": "Stretches the back and inside of your thighs and the side of your waist, and opens up your hips."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "上身往前脚那边侧倒，手轻轻搭在小腿上",
+          "en": "Tip sideways over your front leg and rest your hand on your shin"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "两脚分开约一条腿长，前脚尖转向正侧面，后脚尖稍微往里扣；两条腿都伸直。",
+          "en": "Step your feet about a leg length apart, turn the front toes straight out to the side and the back toes in a little; keep both legs straight."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "另一只手伸直指向天花板，两条胳膊连成一条竖线，胸口朝前；一侧做完再换另一侧。",
+          "en": "Reach the other arm straight up so both arms make one vertical line, chest facing forward. Finish one side before switching."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "为了手够得低，把前腿膝盖弯了",
+        "en": "Bending the front knee to reach lower."
+      },
+      {
+        "zh": "胸口往地上转，上身往前栽",
+        "en": "Rolling your chest toward the floor and folding forward."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "大腿后面拉得太紧时，手搭高一点，放在大腿上也行",
+        "en": "If the back of your thigh pulls too hard, rest your hand higher, even on your thigh."
+      },
+      {
+        "zh": "站不稳时，后脚跟贴着墙根站",
+        "en": "If you wobble, set your back heel against the wall."
+      }
+    ],
+    "tags": {
+      "category": "stretch",
+      "activeMuscles": [
+        "hamstrings",
+        "obliques"
+      ],
+      "synergistMuscles": [
+        "adductors"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 30,
+      "restSeconds": 15
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "timer"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "站姿三角式拉伸",
+      "en": "Standing Triangle Stretch"
+    },
+    "primaryCue": {
+      "zh": "上身往前脚那边侧倒，手轻轻搭在小腿上",
+      "en": "Tip sideways over your front leg and rest your hand on your shin"
+    },
+    "phase.start": {
+      "zh": "张开双臂",
+      "en": "Arms wide"
+    },
+    "phase.peak": {
+      "zh": "侧倒够小腿",
+      "en": "Tip to the shin"
+    },
+    "phase.end": {
+      "zh": "两臂连一线",
+      "en": "Arms in one line"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.4,
+      "peak": 3.0,
+      "end": 8.233,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

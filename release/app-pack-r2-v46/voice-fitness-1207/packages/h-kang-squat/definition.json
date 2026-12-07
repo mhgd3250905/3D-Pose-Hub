@@ -1,0 +1,158 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-kang-squat",
+  "text": {
+    "path": "catalog/production/v3-text/h-kang-squat.json",
+    "sha256": "a7ab2329e2d2af44c655a2f9ae1e1b5fec1f5ad3cc065ee9d67591dc247f7420",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-kang-squat.json",
+    "sha256": "ae7da9e70cc5b58c2642f45c50b402a22d0232ce503c6c8d6dea1685b4515eac",
+    "spec": "drill-anim/specs/h-kang-squat.js",
+    "specSha256Lf": "4022a7e74085c28ccd88116c674a85e6f7cfcfcd496e121122e5cdcb698d3fe0"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "康式深蹲",
+      "en": "Kang Squat"
+    },
+    "purpose": {
+      "zh": "先像早安式一样俯身，再保持背平沉到深蹲底，一下里练屁股、大腿前后侧，学会俯身和下蹲连起来做",
+      "en": "Hinge forward like a good morning, then keep your back flat as you sink into the bottom of a squat. One rep works your butt and the fronts and backs of your thighs, and teaches you to link a hinge and a squat."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "先俯身到背平，再沉屁股蹲下",
+          "en": "Lean forward with a flat back, then sink into a squat"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚与胯同宽，脚尖稍微朝外；双臂伸直，在胸前平举。",
+          "en": "Stand with your feet hip-width apart, toes turned out a little. Raise both arms straight out in front at shoulder height."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "膝盖微弯，屁股往后推，背平着俯身到上身接近水平；先别抬上身，屁股往下沉到深蹲底，胸口再抬到斜 45 度；按原路回到俯身，再站直。",
+          "en": "Soften your knees, push your hips back and tip forward with a flat back until your chest is close to level. Without lifting your chest yet, sink your hips down into the bottom of a squat, then let your chest rise to about 45 degrees. Retrace the path back to the hinge, then stand tall."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "俯身时弓背，或者一俯身就蹲下去了",
+        "en": "Rounding your back as you hinge, or squatting before you have hinged."
+      },
+      {
+        "zh": "从深蹲底起来时直接站起，跳过了俯身那一步",
+        "en": "Standing straight up out of the squat and skipping the hinge on the way back."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "大腿后面太紧时，俯身到一半就往下蹲，背平比俯得低更要紧",
+        "en": "If the backs of your thighs are tight, only hinge halfway before you sink. A flat back matters more than going low."
+      },
+      {
+        "zh": "膝盖不舒服就蹲浅一点，脚后跟一直踩实",
+        "en": "If your knees complain, squat less deep, and keep your heels down the whole time."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glutes",
+        "hamstrings",
+        "quadriceps"
+      ],
+      "synergistMuscles": [
+        "lower-back",
+        "adductors"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.2
+        },
+        {
+          "id": "hold",
+          "seconds": 0.3
+        },
+        {
+          "id": "back",
+          "seconds": 2.0
+        },
+        {
+          "id": "rest",
+          "seconds": 0.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "康式深蹲",
+      "en": "Kang Squat"
+    },
+    "primaryCue": {
+      "zh": "先俯身到背平，再沉屁股蹲下",
+      "en": "Lean forward with a flat back, then sink into a squat"
+    },
+    "phase.start": {
+      "zh": "俯身背平",
+      "en": "Lean forward, back flat"
+    },
+    "phase.peak": {
+      "zh": "沉到深蹲底",
+      "en": "Sink into the squat"
+    },
+    "phase.end": {
+      "zh": "俯身后站直",
+      "en": "Lean, then stand tall"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.8,
+      "peak": 2.5,
+      "end": 3.833,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

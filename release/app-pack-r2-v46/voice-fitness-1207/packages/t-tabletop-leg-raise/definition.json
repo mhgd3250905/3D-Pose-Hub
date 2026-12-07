@@ -1,0 +1,159 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "t-tabletop-leg-raise",
+  "text": {
+    "path": "catalog/production/v3-text/t-tabletop-leg-raise.json",
+    "sha256": "0a3c5d6470f652ab2e9a2bba9871dfa9a83490fc3bf6a145f6b0411f8e6ac122",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b1/recipes/t-tabletop-leg-raise.json",
+    "sha256": "1caa5b189a36b5f71d388a6523c7182225f0e2236885c8003eab02424bab4abc",
+    "spec": "drill-anim/specs/t-tabletop-leg-raise.js",
+    "specSha256Lf": "0b8c6058474b84282fcc7229a1e03f720b9e6499c8b59352c38c7c801280cde5"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "桌面后撑单腿上举",
+      "en": "Tabletop Leg Raise"
+    },
+    "purpose": {
+      "zh": "撑成桌面再轮流举腿，练屁股、手臂后面和腿抬起的力量",
+      "en": "Holding a reverse tabletop while raising each leg works your butt, the backs of your arms and your leg lift."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "屁股顶在桌面高度，一条腿伸直往上举",
+          "en": "Keep your hips table-high and raise one straight leg"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "先把膝盖收到胯上方，再蹬直指向天花板，左右各一次算 1 次。",
+          "en": "Draw the knee over your hip, then straighten the leg to the ceiling; one each side counts as 1."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "手放在屁股后面，手指朝脚，手臂伸直。",
+          "en": "Hands behind your hips, fingers toward your feet, arms straight."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "抬腿时屁股往下掉",
+        "en": "Hips dropping as the leg goes up."
+      },
+      {
+        "zh": "身子往抬腿那边歪",
+        "en": "Tipping toward the lifting leg."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "手腕撑着疼就把手指稍微朝外转",
+        "en": "If your wrists hurt, turn your fingers slightly outward."
+      },
+      {
+        "zh": "腿伸不直就弯着膝盖往上举",
+        "en": "If you can't straighten the leg, raise it with the knee bent."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glutes",
+        "hip-flexors"
+      ],
+      "synergistMuscles": [
+        "hamstrings",
+        "triceps",
+        "abs"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "seated",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 6,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.8
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "桌面后撑单腿上举",
+      "en": "Tabletop Leg Raise"
+    },
+    "primaryCue": {
+      "zh": "屁股顶在桌面高度，一条腿伸直往上举",
+      "en": "Keep your hips table-high and raise one straight leg"
+    },
+    "phase.start": {
+      "zh": "收膝蹬直",
+      "en": "Kick up"
+    },
+    "phase.peak": {
+      "zh": "腿指天",
+      "en": "Leg high"
+    },
+    "phase.end": {
+      "zh": "脚放回",
+      "en": "Foot down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.633,
+      "peak": 1.3,
+      "end": 4.633,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

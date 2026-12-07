@@ -1,0 +1,149 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-lateral-line-hop",
+  "text": {
+    "path": "catalog/production/v3-text/h-lateral-line-hop.json",
+    "sha256": "4adaf82f1172321e2a79c5ae991946d159d2cc397dc742631ac52361b41f41dc",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-lateral-line-hop.json",
+    "sha256": "933f50d439f90e2d666145bcc26ee305caf61a5d74def259369886a5cedcbf6c",
+    "spec": "drill-anim/specs/h-lateral-line-hop.js",
+    "specSha256Lf": "1dc28299eb2aae8e8fbf0f9f53c66aeb914d5319fa693c5362415d521e5ea676"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "双脚左右跳线",
+      "en": "Lateral Line Hop"
+    },
+    "purpose": {
+      "zh": "想象地上有一条线，双脚并拢，用前脚掌左右小跳越过这条线，落地轻、膝盖微弯；让脚踝更稳，左右移动更灵活",
+      "en": "Picture a line on the floor and, with your feet together, make small quick hops side to side over it on the balls of your feet, landing lightly with soft knees. Makes your ankles steadier and your side-to-side moves quicker."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "双脚并拢，左右小跳过线",
+          "en": "Feet together, hop side to side over the line"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "想象脚边地上有一条线，双脚并拢站在线的右边，膝盖微弯，双手放在腰前。",
+          "en": "Picture a line on the floor beside you; stand with your feet together on its right side, knees soft, hands in front of your waist."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "用前脚掌向左跳过线约 25～30 厘米，轻轻落地，再跳回右边；上身一直朝前，左右各跳一下算 1 次。",
+          "en": "Hop on the balls of your feet about 25 to 30 cm to the left over the line, land lightly, then hop back to the right. Keep your chest facing forward; one hop left and one hop right count as 1 rep."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "落地太重，脚跟砸地",
+        "en": "Landing heavily on your heels."
+      },
+      {
+        "zh": "上身跟着左右歪，或者两只脚分开了",
+        "en": "Letting your upper body tip side to side, or letting your feet come apart."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "先跳小一点、慢一点，稳了再加快",
+        "en": "Start with smaller, slower hops and speed up once you feel steady."
+      },
+      {
+        "zh": "脚踝不舒服就先停下；在防滑的地面上练",
+        "en": "If your ankles feel uncomfortable, stop for now; train on a non-slip floor."
+      }
+    ],
+    "tags": {
+      "category": "cardio",
+      "activeMuscles": [
+        "calves"
+      ],
+      "synergistMuscles": [
+        "quadriceps",
+        "hip-abductors"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "startingSide": null,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 20,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_cycle",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 0.75
+        },
+        {
+          "id": "back",
+          "seconds": 0.75
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "双脚左右跳线",
+      "en": "Lateral Line Hop"
+    },
+    "primaryCue": {
+      "zh": "双脚并拢，左右小跳过线",
+      "en": "Feet together, hop side to side over the line"
+    },
+    "phase.start": {
+      "zh": "并脚站在线右边",
+      "en": "Feet together, right side"
+    },
+    "phase.peak": {
+      "zh": "跳到左边",
+      "en": "Hop left"
+    },
+    "phase.end": {
+      "zh": "跳回右边",
+      "en": "Hop back right"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 3.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.3,
+      "peak": 0.367,
+      "end": 0.467,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

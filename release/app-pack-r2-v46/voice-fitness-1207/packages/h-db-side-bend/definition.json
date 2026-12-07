@@ -1,0 +1,164 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-side-bend",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-side-bend.json",
+    "sha256": "13c329837f51a23bb0fc5732166919bccaa7d5ce37f6cb117f6f28cff3c046f7",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b9-hark/recipes/h-db-side-bend.json",
+    "sha256": "428063300531de0da6faa45cc4eba954d98e9e013baa5e5be5a7e59b82d84e45",
+    "spec": "drill-anim/specs/h-db-side-bend.js",
+    "specSha256Lf": "f7f550fc86b1fbb507ffe125b3ef50c266aed931092ede438bc6f9dad8c310d5"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "单手哑铃站姿侧屈",
+      "en": "Standing One-Dumbbell Side Bend"
+    },
+    "purpose": {
+      "zh": "练腰两侧，身子往旁边弯得下去、也拉得回来",
+      "en": "Works the sides of your waist so you can bend sideways and pull yourself back up."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "胯不动，上身往哑铃那边弯，靠另一侧腰拉回来",
+          "en": "Hips still, bend toward the dumbbell and pull up with the other side of your waist"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "哑铃贴着大腿外侧往下滑，弯到另一侧腰有点拉就够。",
+          "en": "Slide the dumbbell down the outside of your thigh until the other side feels a stretch."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "像夹在两块玻璃中间弯，别往前趴、别往后仰。",
+          "en": "Bend like you're between two panes of glass: no leaning forward or back."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "一只手拿哑铃做完这一侧，再换到另一只手。",
+          "en": "Do every rep with the dumbbell in one hand, then move it to the other hand."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "弯的时候胯往另一边顶出去",
+        "en": "Pushing the hips out the other way as you bend."
+      },
+      {
+        "zh": "身子往前趴，或者顺势扭过去",
+        "en": "Leaning forward or twisting as you go down."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腰侧弯着发紧时弯小一点，换轻一点的哑铃",
+        "en": "If your side feels pinched, bend less and use a lighter dumbbell."
+      },
+      {
+        "zh": "只拿一只哑铃，另一只手放在腰上或头后",
+        "en": "Hold only one dumbbell. Rest the other hand on your waist or behind your head."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "obliques"
+      ],
+      "synergistMuscles": [
+        "abs",
+        "forearms"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "position": "standing",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 12,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "单手哑铃站姿侧屈",
+      "en": "Standing One-Dumbbell Side Bend"
+    },
+    "primaryCue": {
+      "zh": "胯不动，上身往哑铃那边弯，靠另一侧腰拉回来",
+      "en": "Hips still, bend toward the dumbbell and pull up with the other side of your waist"
+    },
+    "phase.start": {
+      "zh": "往侧边弯",
+      "en": "Bend sideways"
+    },
+    "phase.peak": {
+      "zh": "腰侧拉开",
+      "en": "Feel the side"
+    },
+    "phase.end": {
+      "zh": "拉回站直",
+      "en": "Stand tall"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.0,
+      "peak": 2.0,
+      "end": 3.367,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

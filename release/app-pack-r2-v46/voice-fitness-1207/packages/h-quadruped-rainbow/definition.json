@@ -1,0 +1,161 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-quadruped-rainbow",
+  "text": {
+    "path": "catalog/production/v3-text/h-quadruped-rainbow.json",
+    "sha256": "ec90c2e077a91cb256524228cb974f425edfdcc8df3b0b36a3595e5aabbac710",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-quadruped-rainbow.json",
+    "sha256": "12fe2af44a6199c721fbed1632342b595be2a169ab5334603e789f38ebd94f7f",
+    "spec": "drill-anim/specs/h-quadruped-rainbow.js",
+    "specSha256Lf": "523a39203501a85e3879149c5f76f2d89d5608b8a76520c210a4d7d8c87173b4"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "四足直腿画彩虹",
+      "en": "Quadruped Straight-Leg Rainbow"
+    },
+    "purpose": {
+      "zh": "跪撑，一条腿伸直，从身后正中往外侧画一道弧再画回来，练屁股侧面和后面，让胯更稳",
+      "en": "From hands and knees, sweep one straight leg in an arc from behind you out to the side and back. It works the side and back of your glutes and keeps your hips steady."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "腿伸直往旁边画弧，最高到胯的高度",
+          "en": "Sweep the straight leg out in an arc, no higher than your hips"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "跪撑：手在肩膀正下方，膝盖在胯下方，背放平；一条腿往后伸直，脚尖点在身后正中。",
+          "en": "Start on hands and knees: hands under your shoulders, knees under your hips, back flat. Stretch one leg straight back with the toes touching down behind the middle of your body."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "整条腿伸直，从身后正中往同一侧的外面画弧，最高到胯的高度，脚尖在外侧点一下地，再沿原路画回正中点地；胯放平不翻，腰不塌。同一侧做完再换另一侧。",
+          "en": "Keep the whole leg straight. Sweep it from behind you out to the same side, no higher than your hips, tap the toes down out to the side, then trace the same arc back to the middle. Keep your hips level and your lower back from sagging. Finish one side before switching to the other."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "腿抬得比胯还高，腰跟着塌下去",
+        "en": "Lifting the leg higher than your hips so your lower back sags."
+      },
+      {
+        "zh": "腿往外画时胯跟着翻起来，身子往一边歪",
+        "en": "Letting your hips roll open and your body lean to one side as the leg sweeps out."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "胯外面卡着不舒服就把弧画小一点，膝盖下面垫软",
+        "en": "If the outside of your hip pinches, make the arc smaller and pad your knees."
+      },
+      {
+        "zh": "手腕不舒服就撑在拳头上",
+        "en": "If your wrists complain, press on your fists."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "hip-abductors",
+        "glute-max"
+      ],
+      "synergistMuscles": [
+        "abs",
+        "obliques"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "quadruped",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.4
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        },
+        {
+          "id": "rest",
+          "seconds": 0.6
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "四足直腿画彩虹",
+      "en": "Quadruped Straight-Leg Rainbow"
+    },
+    "primaryCue": {
+      "zh": "腿伸直往旁边画弧，最高到胯的高度",
+      "en": "Sweep the straight leg out in an arc, no higher than your hips"
+    },
+    "phase.start": {
+      "zh": "脚尖点在身后正中",
+      "en": "Toes behind the middle"
+    },
+    "phase.peak": {
+      "zh": "外侧点地",
+      "en": "Tap out to the side"
+    },
+    "phase.end": {
+      "zh": "画回正中",
+      "en": "Back to the middle"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.8,
+      "peak": 1.8,
+      "end": 2.967,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

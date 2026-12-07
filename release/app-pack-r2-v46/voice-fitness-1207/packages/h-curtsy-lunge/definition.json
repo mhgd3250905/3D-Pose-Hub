@@ -1,0 +1,157 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-curtsy-lunge",
+  "text": {
+    "path": "catalog/production/v3-text/h-curtsy-lunge.json",
+    "sha256": "39ee80915991970c61b6e256f852cdcaa5c4df8dee2f226728c658ad6fb03b8b",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-curtsy-lunge.json",
+    "sha256": "cfc834b8d57b2599c76904c4a07d5e4af0136724c84b6787ef46f64536bbf77a",
+    "spec": "drill-anim/specs/h-curtsy-lunge.js",
+    "specSha256Lf": "b55313a89bd96ffc555a9119b479b9bb6bf904e53716896f16b7474fdc815b5d"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "交叉后撤弓步",
+      "en": "Curtsy Lunge"
+    },
+    "purpose": {
+      "zh": "徒手将一只脚斜向后交叉撤到另一只脚后外侧下蹲、左右交替，比普通直向后撤弓步更能练到臀部外侧与大腿前侧",
+      "en": "Bodyweight alternating curtsy lunge stepping one foot diagonally back behind the standing leg, working the outer glutes more than a straight reverse lunge alongside the quads."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "斜后交叉撤步下蹲，前膝对脚尖，胸口朝前",
+          "en": "Step diagonally back behind, front knee over toes, chest square"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚与胯同宽站直，双手自然收在胸前保持平衡；一只脚先向后迈出并斜向交叉到另一只脚后外侧，用前脚掌轻点地面，前脚全脚掌踩牢不动。",
+          "en": "Stand tall hip-width apart with hands held naturally in front of your chest; step one foot back and diagonally across behind your standing leg onto the ball of your rear foot while keeping your front foot flat."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "顺势屈膝垂直下蹲，前膝始终对准前脚脚尖不往里扣，后膝悬在地面上方、胸口和肩膀保持朝正前方；前脚掌蹬地站起收回并拢，再换另一侧斜向后撤重复。",
+          "en": "Bend both knees to drop straight down with your front knee tracking over your front toes, rear knee hovering above the floor, and chest square forward; drive through the planted front foot to stand back to center, then switch sides."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "下蹲时前膝跟着后腿往内侧扣，或者前脚跟翘起离地",
+        "en": "Letting your front knee cave inward toward the crossing leg or lifting your front heel."
+      },
+      {
+        "zh": "后脚撤得太斜把整个胯和胸口拧向侧面，或者后膝直接砸到地面",
+        "en": "Twisting your hips and chest sideways from over-crossing, or dropping your back knee onto the floor."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "前膝发紧时减小后脚交叉的横跨距离，始终让前膝顺着前脚脚尖方向弯曲",
+        "en": "Step slightly less far across if your front knee feels tight, keeping the front knee aligned over your front toes."
+      },
+      {
+        "zh": "下蹲时脚跟踩实地面、起身平稳换边，平衡感不足时可在身旁扶稳椅背辅助",
+        "en": "Keep your front heel planted through each rep and rest one hand on a chair back beside you if you need extra balance."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glutes",
+        "quadriceps"
+      ],
+      "synergistMuscles": [
+        "hamstrings",
+        "adductors",
+        "abs"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "交叉后撤弓步",
+      "en": "Curtsy Lunge"
+    },
+    "primaryCue": {
+      "zh": "斜后交叉撤步下蹲，前膝对脚尖，胸口朝前",
+      "en": "Step diagonally back behind, front knee over toes, chest square"
+    },
+    "phase.start": {
+      "zh": "交叉后撤",
+      "en": "Step behind"
+    },
+    "phase.peak": {
+      "zh": "蹲稳停住",
+      "en": "Hold low"
+    },
+    "phase.end": {
+      "zh": "蹬起换边",
+      "en": "Stand and switch"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.9,
+      "peak": 1.9,
+      "end": 2.967,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

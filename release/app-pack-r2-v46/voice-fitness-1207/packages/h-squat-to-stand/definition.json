@@ -1,0 +1,154 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-squat-to-stand",
+  "text": {
+    "path": "catalog/production/v3-text/h-squat-to-stand.json",
+    "sha256": "2fc1e6aa5ae70a98c51431d1e9a5aad809bf97c375e96207e5825705b5518279",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b2/recipes/h-squat-to-stand.json",
+    "sha256": "571ed965faa28cc8dd2613649005860c8f3ba23a231095a2b8cfa7bb6bbd8b7e",
+    "spec": "drill-anim/specs/h-squat-to-stand.js",
+    "specSha256Lf": "7a8334474d6f6eb9abe0dbb0690331baab2069738a06d34ed6111248d6bd38cb"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "抓脚尖深蹲到体前屈",
+      "en": "Toe-Grab Squat to Stand"
+    },
+    "purpose": {
+      "zh": "让胯、大腿内侧和大腿后面活动开，练稳稳蹲到底",
+      "en": "Loosens your hips, inner thighs and hamstrings, and teaches you to sink into a deep, steady squat."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手指勾住鞋尖不松手，屁股往下蹲到底",
+          "en": "Keep your fingers hooked on your toes and sink all the way down"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "蹲到最低时脚后跟踩实，胸口往上抬，手肘在膝盖里面把膝盖往外撑。",
+          "en": "At the bottom, heels down, chest up, elbows inside the knees pushing them out."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "手还勾着鞋尖，屁股往天花板抬，膝盖能伸多直伸多直。",
+          "en": "Hands still on your toes, lift your hips toward the ceiling and straighten your knees as far as they go."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "蹲的时候脚跟抬起来，人往前栽",
+        "en": "Heels coming up so you tip forward onto your toes."
+      },
+      {
+        "zh": "膝盖往里倒，跟脚尖不在一个方向",
+        "en": "Knees caving in instead of following your toes."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "大腿后面紧，膝盖弯着点也行，别硬伸直",
+        "en": "If your hamstrings are tight, keep a bend in the knees. Don't force them straight."
+      },
+      {
+        "zh": "起身头晕时，先在蹲位多待一会儿再起",
+        "en": "If you get dizzy standing up, stay in the squat a moment before you rise."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "hamstrings",
+        "adductors"
+      ],
+      "synergistMuscles": [
+        "glutes",
+        "quadriceps",
+        "calves"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 2.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "抓脚尖深蹲到体前屈",
+      "en": "Toe-Grab Squat to Stand"
+    },
+    "primaryCue": {
+      "zh": "手指勾住鞋尖不松手，屁股往下蹲到底",
+      "en": "Keep your fingers hooked on your toes and sink all the way down"
+    },
+    "phase.start": {
+      "zh": "抓脚下蹲",
+      "en": "Sink down"
+    },
+    "phase.peak": {
+      "zh": "蹲在最低",
+      "en": "Sit deep"
+    },
+    "phase.end": {
+      "zh": "抬臀伸腿",
+      "en": "Hips up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 12.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.2,
+      "peak": 2.5,
+      "end": 4.533,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

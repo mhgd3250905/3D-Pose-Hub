@@ -1,0 +1,157 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-side-lying-neck-lift",
+  "text": {
+    "path": "catalog/production/v3-text/h-side-lying-neck-lift.json",
+    "sha256": "3decba3ad188472362ef8fa22c06330624354640d3dff391383481e794cc34bc",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b2/recipes/h-side-lying-neck-lift.json",
+    "sha256": "4b1f914165cf6da54d9f982060b13b263602c9b83fe358ae4b37864d527c6a23",
+    "spec": "drill-anim/specs/h-side-lying-neck-lift.js",
+    "specSha256Lf": "89effbd8f1bdb5d076c4a9010615a76c4fc9db69e48dfce34e7ec2c7ea45b1fd"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "侧卧侧抬头",
+      "en": "Side-Lying Neck Lift"
+    },
+    "purpose": {
+      "zh": "练脖子侧面的力气，让脖子撑得住头",
+      "en": "Strengthens the sides of your neck so it holds your head up better."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "耳朵往上面的肩膀靠，头抬到跟身体一条线",
+          "en": "Tip your top ear toward your shoulder until your head lines up with your body"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "侧躺，头枕在卷好的毛巾上，从头到脚一条直线。",
+          "en": "Lie on your side, head on a rolled towel, one straight line from head to feet."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "脸一直朝前，头只往上侧抬，不往前低也不往后仰。",
+          "en": "Face stays forward; the head tips straight up, not forward or back."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "头往前低或往后仰，不是直直往上抬",
+        "en": "Dipping the chin or tipping the head back instead of lifting straight up."
+      },
+      {
+        "zh": "耸起上面的肩膀去够耳朵",
+        "en": "Shrugging the top shoulder up to meet the ear."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "脖子发紧就抬低一点，抬到一半也行",
+        "en": "If your neck feels tight, lift only halfway."
+      },
+      {
+        "zh": "手发麻或头晕时，躺平歇一会儿",
+        "en": "If your arm tingles or you feel dizzy, lie flat and rest."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "neck"
+      ],
+      "synergistMuscles": [
+        "upper-back"
+      ],
+      "equipment": [
+        "mat",
+        "towel"
+      ],
+      "position": "side-lying",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "perSide": "each-side-separately",
+      "sideSwitchSeconds": 10,
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "侧卧侧抬头",
+      "en": "Side-Lying Neck Lift"
+    },
+    "primaryCue": {
+      "zh": "耳朵往上面的肩膀靠，头抬到跟身体一条线",
+      "en": "Tip your top ear toward your shoulder until your head lines up with your body"
+    },
+    "phase.start": {
+      "zh": "侧着抬头",
+      "en": "Lift your head"
+    },
+    "phase.peak": {
+      "zh": "停在上面",
+      "en": "Hold it up"
+    },
+    "phase.end": {
+      "zh": "轻轻放回",
+      "en": "Ease it down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 7.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.2,
+      "peak": 2.5,
+      "end": 5.533,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

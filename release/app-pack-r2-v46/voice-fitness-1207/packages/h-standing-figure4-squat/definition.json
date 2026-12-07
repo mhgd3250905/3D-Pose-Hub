@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-standing-figure4-squat",
+  "text": {
+    "path": "catalog/production/v3-text/h-standing-figure4-squat.json",
+    "sha256": "98339945f668c66ccce12e07c9ce50b5a363bc88725373bea1b78cf7541a5b5a",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b4/recipes/h-standing-figure4-squat.json",
+    "sha256": "f571ebe260c74e260b1138b6ce9d0ddb91026dc2b0984ce5ccd05c0eae50179e",
+    "spec": "drill-anim/specs/h-standing-figure4-squat.js",
+    "specSha256Lf": "e4ef9021d25db3765989245f22581090b85c2716934c27591f55744252f524de"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "站姿4字单腿蹲",
+      "en": "Standing Figure-4 Squat"
+    },
+    "purpose": {
+      "zh": "一条腿搭成 4 字、另一条腿下蹲，练屁股和大腿，同时开胯",
+      "en": "Squatting on one leg with the other crossed in a figure-4 works your butt and thigh while opening the hip."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "像要坐椅子一样屁股往后，用站着的那条腿往下蹲",
+          "en": "Sit back as if onto a chair and squat on the standing leg"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "一只脚的外脚踝搭在另一条腿膝盖上方，膝盖往外打开。",
+          "en": "Rest one outer ankle just above the other knee and let that knee open out."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "两手往前伸，背挺平，上身跟着往前倾。",
+          "en": "Reach both arms forward, keep your back flat and let your upper body lean forward."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "站着那条腿的膝盖往里倒",
+        "en": "Standing knee caving inward."
+      },
+      {
+        "zh": "弓着背往下够，屁股没往后坐",
+        "en": "Rounding your back to reach instead of sitting back."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "单脚站不稳就一只手扶墙或椅背",
+        "en": "If you wobble, hold a wall or chair back with one hand."
+      },
+      {
+        "zh": "搭着那侧膝盖疼就别往下压，蹲浅一点",
+        "en": "If the crossed knee hurts, don't press it down; squat shallower."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glutes",
+        "quadriceps"
+      ],
+      "synergistMuscles": [
+        "hip-rotators",
+        "abs"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 6,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "站姿4字单腿蹲",
+      "en": "Standing Figure-4 Squat"
+    },
+    "primaryCue": {
+      "zh": "像要坐椅子一样屁股往后，用站着的那条腿往下蹲",
+      "en": "Sit back as if onto a chair and squat on the standing leg"
+    },
+    "phase.start": {
+      "zh": "往后坐",
+      "en": "Sit back"
+    },
+    "phase.peak": {
+      "zh": "蹲低不动",
+      "en": "Stay low"
+    },
+    "phase.end": {
+      "zh": "站直",
+      "en": "Stand tall"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.8,
+      "peak": 3.8,
+      "end": 6.833,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

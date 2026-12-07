@@ -1,0 +1,142 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-upward-dog",
+  "text": {
+    "path": "catalog/production/v3-text/h-upward-dog.json",
+    "sha256": "fc71944b3b294780176608ddf4a3bd679ffaf34d40a7284f748799c3346cac1e",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-upward-dog.json",
+    "sha256": "1c97b31f0c7b49f3d35bc11ca6bc92763ccb1fd521b2004baf24d394cb1f20ce",
+    "spec": "drill-anim/specs/h-upward-dog.js",
+    "specSha256Lf": "447a73627c173a02249f74f0bc94580ca9a83bf0af69810586c8038b8e10ddd8"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "上犬式",
+      "en": "Upward-Facing Dog"
+    },
+    "purpose": {
+      "zh": "俯卧双手撑直推起上身，大腿和膝盖一并离地、只留手掌和脚背着地，打开胸口和肚子前面，顺带练手臂和腰背支撑",
+      "en": "Press up from your belly to straight arms while lifting your thighs and knees off the mat, resting only on your palms and the tops of your feet to open your chest and front body."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "双臂撑直把胸口送出来，大腿和膝盖离开垫子",
+          "en": "Press your arms straight, open your chest forward, and lift your thighs and knees off the mat"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双手压在肩膀正下方，肩膀往下沉、离耳朵远点，脚背平贴垫面。",
+          "en": "Plant your hands right under your shoulders, drop your shoulders away from your ears, and press the tops of your feet flat."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "屁股和腿轻轻绷住，下巴别使劲往上抬，眼睛平看前方。",
+          "en": "Keep your glutes and legs lightly firm, don't jut your chin up, and look straight ahead."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "肩膀耸到耳朵边，脖子缩在两肩中间",
+        "en": "Shrugging your shoulders up to your ears so your neck sinks between them."
+      },
+      {
+        "zh": "大腿和膝盖贴在垫子上、手肘没伸直，做成眼镜蛇式",
+        "en": "Leaving your thighs and knees on the mat with bent elbows like Cobra Pose."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腰后面挤得难受时，先回落把大腿贴地改练眼镜蛇式，别硬撑",
+        "en": "If your lower back feels pinched, lower your thighs to the mat and switch to Cobra instead of pushing through."
+      },
+      {
+        "zh": "手腕压着不舒服时，五指张开压实地面，或者缩短每次停留时间",
+        "en": "If your wrists feel sore, spread your fingers wide into the floor or shorten your hold."
+      }
+    ],
+    "tags": {
+      "category": "stretch",
+      "activeMuscles": [
+        "chest",
+        "abs",
+        "erectors"
+      ],
+      "synergistMuscles": [
+        "deltoids",
+        "triceps"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "prone",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 30,
+      "restSeconds": 15
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "source": "static-hold r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "上犬式",
+      "en": "Upward-Facing Dog"
+    },
+    "primaryCue": {
+      "zh": "双臂撑直把胸口送出来，大腿和膝盖离开垫子",
+      "en": "Press your arms straight, open your chest forward, and lift your thighs and knees off the mat"
+    },
+    "phase.start": {
+      "zh": "俯卧撑好",
+      "en": "Set hands prone"
+    },
+    "phase.peak": {
+      "zh": "推直提膝",
+      "en": "Press up, thighs off"
+    },
+    "phase.end": {
+      "zh": "慢慢落垫",
+      "en": "Lower gently"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.8,
+      "peak": 1.7,
+      "end": 5.0,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

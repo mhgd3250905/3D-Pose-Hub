@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-forearm-plank-rock",
+  "text": {
+    "path": "catalog/production/v3-text/h-forearm-plank-rock.json",
+    "sha256": "bc410c128fb1f8e7177f520cac64c049fe53f64527b0aa26b5f561969efd293f",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b6-anti/recipes/h-forearm-plank-rock.json",
+    "sha256": "73af07bb65751d671b9e8ce8d2af02fa9a72f239bb26f6a269d6dbf802ca33b5",
+    "spec": "drill-anim/specs/h-forearm-plank-rock.js",
+    "specSha256Lf": "d8bf9f2de2c3c768b562872141361e470fe140e068a98746ba22c90ae9e6f5f5"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "前臂平板前后摆",
+      "en": "Forearm Plank Rock"
+    },
+    "purpose": {
+      "zh": "前臂撑着身体往前往后挪，练肚子和肩膀扛得住",
+      "en": "Rocking forward and back in a forearm plank trains your abs and shoulders to hold you steady."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "身体绷成一块板，脚尖蹬着往前挪过手肘，再往后推",
+          "en": "Body stiff as a board, push off your toes to slide forward past your elbows, then back"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "手肘在肩膀正下方，头到脚后跟一条直线。",
+          "en": "Elbows under your shoulders, one straight line from head to heels."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "只靠肩膀前后推，屁股别撅高、腰别塌；往前再往后算 1 次。",
+          "en": "Move from your shoulders only; hips don't pike or sag. Forward and back is one rep."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "往前挪时腰往下塌",
+        "en": "Lower back sagging as you shift forward."
+      },
+      {
+        "zh": "屁股撅起来，身体像个小山",
+        "en": "Hips piking up into a tent."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腰发酸时，前后挪的距离小一点，或者膝盖跪着做",
+        "en": "If your lower back aches, rock a shorter distance or do it from your knees."
+      },
+      {
+        "zh": "手肘压在硬地上疼，就垫条毛巾",
+        "en": "If your elbows hurt on a hard floor, pad them with a towel."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "abs",
+        "serratus"
+      ],
+      "synergistMuscles": [
+        "deltoids",
+        "quadriceps"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "plank",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.8
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "前臂平板前后摆",
+      "en": "Forearm Plank Rock"
+    },
+    "primaryCue": {
+      "zh": "身体绷成一块板，脚尖蹬着往前挪过手肘，再往后推",
+      "en": "Body stiff as a board, push off your toes to slide forward past your elbows, then back"
+    },
+    "phase.start": {
+      "zh": "往前挪",
+      "en": "Rock forward"
+    },
+    "phase.peak": {
+      "zh": "过肘停住",
+      "en": "Past the elbows"
+    },
+    "phase.end": {
+      "zh": "推回原位",
+      "en": "Push back"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 2.0,
+      "end": 4.033,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

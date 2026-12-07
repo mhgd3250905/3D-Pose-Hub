@@ -1,0 +1,158 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-half-kneeling-overhead-reach",
+  "text": {
+    "path": "catalog/production/v3-text/h-half-kneeling-overhead-reach.json",
+    "sha256": "c12b991f96c6a573b8d9751ea0e32dd2869787fe4173d99363dfe133fc2b0b9e",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b11-hark/recipes/h-half-kneeling-overhead-reach.json",
+    "sha256": "8e29d2d211e8639c74dda22cd3ab6ef5436481bcf7402aa44059ece23310066a",
+    "spec": "drill-anim/specs/h-half-kneeling-overhead-reach.js",
+    "specSha256Lf": "71b44203cbf28dba22a51809d85b245ceb2bbcf4cc711dc669597faf94651294"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "半跪双臂上举",
+      "en": "Half-Kneeling Overhead Reach"
+    },
+    "purpose": {
+      "zh": "半跪着拉长胯前面，同时练举手过头腰不往前顶",
+      "en": "Half kneeling stretches the front of your hip while you practise reaching overhead without arching."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "跪着那条腿的屁股夹紧，两臂伸直举过头",
+          "en": "Squeeze the butt on the kneeling side and reach both arms overhead"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "前脚整个踩地、前膝弯成直角；后膝、小腿和脚背贴垫子。",
+          "en": "Front foot flat with the knee at a right angle; back knee, shin and foot on the mat."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "一侧做完全部次数，再换另一条腿跪下、另一只脚在前。",
+          "en": "Do all your reps on one side, then kneel on the other knee."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "举手时腰往前顶，胯前面反倒没拉到",
+        "en": "Arching your back as you reach, so the front of the hip never stretches."
+      },
+      {
+        "zh": "上身往前倾，或者往一边歪",
+        "en": "Leaning forward or tipping to one side."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "跪着的膝盖疼就垫条毛巾",
+        "en": "Pad the kneeling knee with a towel if it hurts."
+      },
+      {
+        "zh": "晃得厉害就把两脚左右再分开点",
+        "en": "If you wobble, widen your feet side to side."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "deltoids",
+        "abs"
+      ],
+      "synergistMuscles": [
+        "glutes",
+        "hip-flexors"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "half-kneeling",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "perSide": "each-side-separately",
+      "sideSwitchSeconds": 10,
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "半跪双臂上举",
+      "en": "Half-Kneeling Overhead Reach"
+    },
+    "primaryCue": {
+      "zh": "跪着那条腿的屁股夹紧，两臂伸直举过头",
+      "en": "Squeeze the butt on the kneeling side and reach both arms overhead"
+    },
+    "phase.start": {
+      "zh": "两臂上举",
+      "en": "Reach up"
+    },
+    "phase.peak": {
+      "zh": "举到头顶",
+      "en": "Arms overhead"
+    },
+    "phase.end": {
+      "zh": "手臂放下",
+      "en": "Arms down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.666666666666666,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.7,
+      "peak": 1.5,
+      "end": 3.133,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

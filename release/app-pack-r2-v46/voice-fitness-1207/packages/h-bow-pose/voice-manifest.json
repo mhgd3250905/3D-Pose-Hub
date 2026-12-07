@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-bow-pose",
+  "definitionSha256": "c99ec3e93d5b3326c65c7d0230056809801141d51ced23c115a090a7134c6215",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.0,
+    "peak": 4.0,
+    "end": 8,
+    "method": "flat pulse (hold): 0 / mid / end (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "弓式",
+        "ref": {
+          "path": "packages/h-bow-pose/voice/zh/name.m4a",
+          "sha256": "be8f64f537fde66dc3e7281b294501d8d84fd7083c238740218557585365da2b",
+          "bytes": 6272,
+          "durationSeconds": 0.650159
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "c598b64c3f10e4c665c04208065a854c8ff04d4fc7a98c1aed4fb283497ff54e",
+          "ttsFingerprint": "c19054d812a67a93d6bc137ebfd3176dea2988f882e153799dad0bc67033da7f"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -3.5,
+          "leadMs": 40,
+          "tailMs": 100
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "脚往后上方蹬手，胸口和大腿一起抬起来",
+        "ref": {
+          "path": "packages/h-bow-pose/voice/zh/primaryCue.m4a",
+          "sha256": "3a1c877313c23ab8f35a0dc861e864c1a1c8a73a9fe0b536e1cb1e3df2acf718",
+          "bytes": 30486,
+          "durationSeconds": 3.599093
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "b51db1fb0e2066513efb86cfac3daa0008d78b49d3288cd4e2d6de6b14bf2d98",
+          "ttsFingerprint": "19eeee253106b928105a7f073ae4df0fbacf3b0f52fc0afd6269470cff8c1e4f"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 99
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "俯卧扶脚踝",
+        "ref": {
+          "path": "packages/h-bow-pose/voice/zh/phase.start.m4a",
+          "sha256": "90fe511f3e0848e37e3bdb8fac900b986246cde8ef5f6d114386dfa98887a59e",
+          "bytes": 10888,
+          "durationSeconds": 1.184218
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "a6f071bdb5c7ae1035d504837d1f18354cabfa609f13562f453c7f801def27e1",
+          "ttsFingerprint": "854a9c4bf12ef647744482f1a7aab4797fd867311a66b1c5575ab37ec49914ed"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 74
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.0,
+          "gapSeconds": 4.0,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "脚蹬手抬身",
+        "ref": {
+          "path": "packages/h-bow-pose/voice/zh/phase.peak.m4a",
+          "sha256": "18bc51020d2012e2b47bccff8ca9de4a9805a2b992908196194f818486ed9b83",
+          "bytes": 10680,
+          "durationSeconds": 1.160998
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "47b260c4224fa5c3533b991eb0d028c82f66d7f5f5e75ab10df266a0e547d682",
+          "ttsFingerprint": "58e12ccfe6abf243384f31889c27253ba404a052416f8daf11864182c24242fc"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.5,
+          "leadMs": 30,
+          "tailMs": 81
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 4.0,
+          "gapSeconds": 4.0,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "保持呼吸",
+        "ref": {
+          "path": "packages/h-bow-pose/voice/zh/phase.end.m4a",
+          "sha256": "f74cc90b6ea3c116301289c8d7b33e1b2aed548526a22db644bb6f8c882ce9a8",
+          "bytes": 8729,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "bb735224520090c769a3d4595c07e410b5d5b58b14a9feb49c7222b6ad7047be",
+          "ttsFingerprint": "8933130b44a59112dacc8e3d127a4226adfab002c76d245e2789fa1a6be11a5b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 79
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 8,
+          "gapSeconds": 0.0,
+          "fit": "schedule-early"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Bow Pose",
+        "ref": {
+          "path": "packages/h-bow-pose/voice/en/name.m4a",
+          "sha256": "a7fc21d3c047fa546eb4175648144a158493d5a9f92559767fde14a1662150ae",
+          "bytes": 8000,
+          "durationSeconds": 0.835918
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "ef839c16599c723ac126f8f4e8f7101e6798bbf626134b454448319c923cbf5c",
+          "ttsFingerprint": "68b6a7be017b65c6a87daf0af7f1c5de9dd3e82cd3ab96f530b564961ba511ee"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 86
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Press your feet back into your hands, chest and thighs lift together",
+        "ref": {
+          "path": "packages/h-bow-pose/voice/en/primaryCue.m4a",
+          "sha256": "bd527b340994dd71035d5c2cb6c20648c33e03738f660475c24c577db8e3ce30",
+          "bytes": 30707,
+          "durationSeconds": 3.575873
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "c20d7a4be3cefc8cfb574ed090f1afd4b9b7221f6ef040130cbb2b117e69dd90",
+          "ttsFingerprint": "b3dc210e7d76d592c68f1134c6ca783c3647f9a9943fb2fc91c6a881d39466a1"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 86
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Hold your ankles",
+        "ref": {
+          "path": "packages/h-bow-pose/voice/en/phase.start.m4a",
+          "sha256": "92e2faca543ae9cc5a52b8cc645eb7334806c161b3228adc5e6c0aa4567e75dc",
+          "bytes": 9859,
+          "durationSeconds": 1.068118
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "eb5ba8531243da4da0495fcbf1784263699da1b0593e84fbbc136277d04aaa28",
+          "ttsFingerprint": "982e4333b826f93799078a68151ce3114b9d41ebe686a6a94d88c1a0daa5ad49"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 98
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.0,
+          "gapSeconds": 4.0,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "Feet press, body lifts",
+        "ref": {
+          "path": "packages/h-bow-pose/voice/en/phase.peak.m4a",
+          "sha256": "2585d1a0dc444d7de86a13caf01753ae451aebf344b14cf150cd148368c5d8a0",
+          "bytes": 15287,
+          "durationSeconds": 1.741497
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "6436498193f88a2684dcebf2b3c992bf01549ea8c80368c47848179a685429ed",
+          "ttsFingerprint": "f258957cabbbc566db4ad5918c6b6f08f577cdc1f88ceaa2eb201a2b1b99bcaa"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.0,
+          "leadMs": 10,
+          "tailMs": 91
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 4.0,
+          "gapSeconds": 4.0,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Hold and breathe",
+        "ref": {
+          "path": "packages/h-bow-pose/voice/en/phase.end.m4a",
+          "sha256": "8741019224f906cc950cfeddc4f149196fbb9e63934eba64f04ef4e486f846f9",
+          "bytes": 8185,
+          "durationSeconds": 0.859138
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "0a832d7366ce9d2cbdd0f18476d3b1daf82014735cf99e8f6901fa5940a6899c",
+          "ttsFingerprint": "edb9f5db007078863ce5e746260ce6eeb8b8e1711a5757ecc8513e1bd77bc87e"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.9,
+          "leadMs": 40,
+          "tailMs": 69
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 8,
+          "gapSeconds": 0.0,
+          "fit": "schedule-early"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-bow-pose/voice/zh/phase.end.m4a",
+      "packages/h-bow-pose/voice/en/phase.end.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

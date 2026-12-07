@@ -1,0 +1,164 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-rock-to-stand",
+  "text": {
+    "path": "catalog/production/v3-text/h-rock-to-stand.json",
+    "sha256": "51fce98245e5ef0ca66f2259f3b81a6be707d3402ea592b9158a42b16dbfe3bb",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-rock-to-stand.json",
+    "sha256": "351b0bf25fb72ddcab2edae2150ecb363d3fd41dcfe896da6b3689c5a3a79090",
+    "spec": "drill-anim/specs/h-rock-to-stand.js",
+    "specSha256Lf": "aa5680298fd2752ed7da9aad0209684ec4510913923b992356d255f614c33e82"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "滚背起立",
+      "en": "Rock to Stand"
+    },
+    "purpose": {
+      "zh": "从站立下蹲坐垫、团身后滚到肩胛再借势前滚踩实双脚直接站起，全程不扶地，练腿部发力、髋踝灵活和收腹配合",
+      "en": "Squat down to sit, roll back onto your shoulder blades, then rock forward onto planted feet and stand straight up with no hands to build leg drive, hip mobility, and abs coordination."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "下蹲坐垫滚到肩胛，前滚踩实不扶地直接站起",
+          "en": "Squat to sit, roll to your shoulder blades, rock forward and stand with no hands"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "站在垫子中间、双脚与髋略宽，顺畅下蹲坐到垫上，团身圆背向后滚到肩胛着垫、膝盖靠近胸口、双臂朝前伸直。",
+          "en": "Stand near the middle of the mat, squat down onto your seat, tuck into a round back and roll onto your shoulder blades with knees close to your chest and arms reaching forward."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "后滚时收紧下巴，头和脖子不着垫；借势向前滚回，双脚踩回原位全掌踩实，双手前伸不撑地也不抱腿，直接蹬直双腿站起。",
+          "en": "Keep your chin tucked so your head stays off the mat; rock forward onto flat feet without touching the floor or grabbing your legs, then drive straight up to standing."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "站直后双膝伸直停稳，再下蹲坐垫开始下一次，全程动作连贯顺滑。",
+          "en": "Finish tall with straight knees before squatting back down into the next rep."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "后滚太深把后脑勺或脖子压到垫子上，而不是只滚到肩胛",
+        "en": "Rolling too far back onto your neck or head instead of stopping at the shoulder blades."
+      },
+      {
+        "zh": "前滚站起时手撑垫子借力，或者拉着小腿往上扯",
+        "en": "Pushing off the mat with your hands or pulling on your shins to get up."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "在较厚的瑜伽垫或软垫上练习，下背僵硬时先把团身圆背滚顺再练起立",
+        "en": "Use a cushioned mat, and practice smooth rounded back rolls first if your lower back feels stiff."
+      },
+      {
+        "zh": "脚踝偏紧不好不扶地站起时，双脚略微站宽并把双臂更积极往前送重心",
+        "en": "If tight ankles make standing up hard, set your feet slightly wider and reach your arms firmly forward."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes",
+        "abs"
+      ],
+      "synergistMuscles": [
+        "hip-flexors",
+        "calves"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 6,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 0.3
+        },
+        {
+          "id": "back",
+          "seconds": 2.2
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "滚背起立",
+      "en": "Rock to Stand"
+    },
+    "primaryCue": {
+      "zh": "下蹲坐垫滚到肩胛，前滚踩实不扶地直接站起",
+      "en": "Squat to sit, roll to your shoulder blades, rock forward and stand with no hands"
+    },
+    "phase.start": {
+      "zh": "下蹲坐垫",
+      "en": "Squat to mat"
+    },
+    "phase.peak": {
+      "zh": "滚到肩胛",
+      "en": "Roll to blades"
+    },
+    "phase.end": {
+      "zh": "前滚站直",
+      "en": "Rock and stand"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.833,
+      "peak": 2.867,
+      "end": 3.967,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-tall-kneeling-hip-hinge",
+  "text": {
+    "path": "catalog/production/v3-text/h-tall-kneeling-hip-hinge.json",
+    "sha256": "907e5fac45fac5edce6f10edfdc82fbddfff584aaba506c7f4530ec661bb7179",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b2/recipes/h-tall-kneeling-hip-hinge.json",
+    "sha256": "8e8c5694a3b32ef67fa80bf26a042ca2810da5a828f024f88c964b45c9aa9818",
+    "spec": "drill-anim/specs/h-tall-kneeling-hip-hinge.js",
+    "specSha256Lf": "ec4f49bca815f14f288f6bf35e97aa628ac96d96f1f2177142e3f3e0ca5055f4"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "跪立前倾挺髋",
+      "en": "Tall-Kneeling Hip Drive"
+    },
+    "purpose": {
+      "zh": "练屁股和大腿后面，学会用屁股带着上身前倾、起身",
+      "en": "Works your glutes and hamstrings and teaches you to lean and rise by moving at the hips."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "屁股往后推，上身跟着往前倒，背是一块平板",
+          "en": "Push your hips back and let your flat back tip forward"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "膝盖和胯同宽跪好，脚背贴垫，从头到膝盖一条直线。",
+          "en": "Kneel with knees hip-width, insteps on the mat, one straight line from head to knees."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "夹紧屁股把胯往前送，送到跪直为止，腰不往后仰。",
+          "en": "Squeeze your glutes to bring your hips forward until you're kneeling tall, without leaning back."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "弓着背往前够，背不平",
+        "en": "Rounding your back to reach forward."
+      },
+      {
+        "zh": "屁股坐到脚后跟上",
+        "en": "Sitting back onto your heels."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "膝盖跪着硌，就垫条毛巾或叠两层垫子",
+        "en": "If your knees feel the floor, kneel on a folded towel or a doubled mat."
+      },
+      {
+        "zh": "前倾时腰酸，就倒得少一点，倒到屁股有感觉就够",
+        "en": "If your lower back aches as you lean, tip less and stop where your glutes feel it."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "synergistMuscles": [
+        "lower-back",
+        "abs"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "kneeling",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "跪立前倾挺髋",
+      "en": "Tall-Kneeling Hip Drive"
+    },
+    "primaryCue": {
+      "zh": "屁股往后推，上身跟着往前倒，背是一块平板",
+      "en": "Push your hips back and let your flat back tip forward"
+    },
+    "phase.start": {
+      "zh": "屁股后推",
+      "en": "Hips back"
+    },
+    "phase.peak": {
+      "zh": "前倾停住",
+      "en": "Hold the lean"
+    },
+    "phase.end": {
+      "zh": "夹臀跪直",
+      "en": "Squeeze up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 9.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.2,
+      "peak": 2.5,
+      "end": 4.033,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

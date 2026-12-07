@@ -1,0 +1,317 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-db-curl-to-press",
+  "definitionSha256": "c2bd0cd72a5049a700c0fc4c9a1b036d34b1cb400b80ec58818221fe5f7d32af",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.7,
+    "peak": 2.3,
+    "end": 4.0,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "哑铃弯举接推举",
+        "ref": {
+          "path": "packages/h-db-curl-to-press/voice/zh/name.m4a",
+          "sha256": "b6d4d329ba8b9e1bfe1bd0ca53cbefaa64b86b433e60d6550da3bf74d8f2b544",
+          "bytes": 13385,
+          "durationSeconds": 1.509297
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "8203d7f829588128169e27fa1763af5bb599f2de0be443392cc465e4ea5ed3d9",
+          "ttsFingerprint": "81708723e64e86cfafafea1e9fa4f3835c43eaec499d7a03107060471bafa2c9"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 99
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "哑铃弯到肩前，转腕接着推过头顶",
+        "ref": {
+          "path": "packages/h-db-curl-to-press/voice/zh/primaryCue.m4a",
+          "sha256": "be3ae6d92bfe5a94cbb186d486cde957c6a82589499dff3fea68479ca3cf465d",
+          "bytes": 25394,
+          "durationSeconds": 2.972154
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "d48c5a63cf175a959adf3eee835c4b9830d8f56d5b006cdc3eee7cf2de92eb51",
+          "ttsFingerprint": "8785a363ab4240e89fcd2c1f6053d35b7f5a299b5369ddefe990aabf89c89e41"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.5,
+          "leadMs": 30,
+          "tailMs": 102
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "弯到肩前",
+        "ref": {
+          "path": "packages/h-db-curl-to-press/voice/zh/phase.start.m4a",
+          "sha256": "29bf61e55df5f05dc40a80aa36bdd9699b16edcbc3db4d8b00bad6e7bb6b575e",
+          "bytes": 9285,
+          "durationSeconds": 0.998458
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "3f99090b79380112c546f014819c587f24883d1078ec58350c289c4bc9076e74",
+          "ttsFingerprint": "f066dd8d22c001f11bc3ec93785ae821b94159ec7811716520e7df399045412d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.5,
+          "leadMs": 30,
+          "tailMs": 88
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.7,
+          "gapSeconds": 1.6,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "推过头顶",
+        "ref": {
+          "path": "packages/h-db-curl-to-press/voice/zh/phase.peak.m4a",
+          "sha256": "73fd47c2e4b97a2763532c5786dc85828b14b23e4c5756fef140baf7bb548a89",
+          "bytes": 8601,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "444c140b58f1b19303f915da8178270b2e5b485133587385e0c2a02adc663a55",
+          "ttsFingerprint": "afc735390fbcb36ac2d418eef3e40d4d452e1ec570bf19074dd8ad91008e7d0e"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.3,
+          "gapSeconds": 1.7,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "放回两侧",
+        "ref": {
+          "path": "packages/h-db-curl-to-press/voice/zh/phase.end.m4a",
+          "sha256": "a1d5d2684cc81e060cbde9c2c32f91261fe31c430b3a497bb658d363775ddf9b",
+          "bytes": 8899,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "b35aa164782e8443bba6ca5f9e3acfa2efc5ceeeddc3c0c12eb93db9ab9c84a9",
+          "ttsFingerprint": "ffd0a5f9b215dcc3745a90f30907af97ee0c531a6253892b3857d01ecea9137a"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.5,
+          "leadMs": 30,
+          "tailMs": 82
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 4.0,
+          "gapSeconds": 6.0,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Dumbbell Curl to Press",
+        "ref": {
+          "path": "packages/h-db-curl-to-press/voice/en/name.m4a",
+          "sha256": "d333df2bd3797b892a9bd26383bd86d6537953fc247976fe928708925fe7dfcd",
+          "bytes": 11888,
+          "durationSeconds": 1.300317
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "a62d222b41aab92b87a219556a378df0d6c2891c8a8af9e857f03fdd9022fef6",
+          "ttsFingerprint": "54a4454c289c6d7e78cfa92f7974506e4a82a2e9bda5d29346a659574483edf4"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 80
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Curl to your shoulders, turn your wrists and press overhead",
+        "ref": {
+          "path": "packages/h-db-curl-to-press/voice/en/primaryCue.m4a",
+          "sha256": "781e5ca4e9f175ea2d1557985c57f1f1a1618026e9903b1c2429880897e44c74",
+          "bytes": 25366,
+          "durationSeconds": 2.972154
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "15c93c02f19f6583606207ae90ec4678608c7021c2efcc1b89ad1277ecab070a",
+          "ttsFingerprint": "fb78eb37dfc30517fbc6df896caadb4fba384aa7b14e1cd0c7a92cd457ab267d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 82
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Curl up",
+        "ref": {
+          "path": "packages/h-db-curl-to-press/voice/en/phase.start.m4a",
+          "sha256": "ec64bd4981b9c3cf7a2bb7148556b8aef3160e29a7859cc3134985d56891a8e0",
+          "bytes": 6162,
+          "durationSeconds": 0.626939
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "7f57610f793cf97c3cc5e497325b182ebac0f9bbaf22167ba1fb3d697f8c45b1",
+          "ttsFingerprint": "83e4496fd806b705dcb65d7a4e6d07d6e35f2d4c826eafd4eefeeb196b2f16de"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 77
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.7,
+          "gapSeconds": 1.6,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "Press overhead",
+        "ref": {
+          "path": "packages/h-db-curl-to-press/voice/en/phase.peak.m4a",
+          "sha256": "d7aeb503b979f22c70c0a9f13e71a2bb89dab832b5a4ea8a434e2f1054dc3453",
+          "bytes": 8612,
+          "durationSeconds": 0.905578
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "12b4211935c9cf3fc34ae04dda7a9ab716305fa3da42f323e4575acebb2147ed",
+          "ttsFingerprint": "de0fc0e462b961527d2a04e8c7df86d6414aa5fc94d2b8bdcb2a19a9183f1b0b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 86
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.3,
+          "gapSeconds": 1.7,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Back to your sides",
+        "ref": {
+          "path": "packages/h-db-curl-to-press/voice/en/phase.end.m4a",
+          "sha256": "25d02408f22b4105f56e213d10fb6d6eaa733648023ce6100d466400c7148ac8",
+          "bytes": 10662,
+          "durationSeconds": 1.160998
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "118e9c603338745a56da0c4220032fa8e8a5ce797d9f444ca2076579ae42f06c",
+          "ttsFingerprint": "cfee289324dab320b960559e2a150f58367917a46d155150b8bfcb6c9b9b599d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 91
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 4.0,
+          "gapSeconds": 6.0,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": []
+  },
+  "status": "technical-passed"
+}

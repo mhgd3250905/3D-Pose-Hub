@@ -1,0 +1,169 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-horse-stance-side-bend",
+  "text": {
+    "path": "catalog/production/v3-text/h-horse-stance-side-bend.json",
+    "sha256": "d952b3cf679f948c58b7534b1b7da97d26cf5f69d3828943b526995001a1994d",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b13/recipes/h-horse-stance-side-bend.json",
+    "sha256": "1cbb21738313ccfdcec8418678ebe1053fa7295281d2e0ff2a82739136b90df3",
+    "spec": "drill-anim/specs/h-horse-stance-side-bend.js",
+    "specSha256Lf": "3a755f90fb8ea383f1ba5d9256adfb4b8a5f9525b0af61e4efb46c856eb94072"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "马步单臂过头侧屈",
+      "en": "Horse Stance Overhead Side Bend"
+    },
+    "purpose": {
+      "zh": "蹲住马步，一只手举过头往另一边侧弯，拉开侧腰，腿也一直在练",
+      "en": "Hold a horse stance and reach one arm overhead into a side bend to open the side of your waist while your legs keep working."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "一只手举过头，往另一边侧弯，腿蹲住不动",
+          "en": "One arm overhead, bend to the other side, legs stay low"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "胸口一直朝前，像夹在两块玻璃中间往侧面弯。",
+          "en": "Chest keeps facing forward, like bending sideways between two panes of glass."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "另一只手顺着大腿外侧往下放，别撑在腿上。",
+          "en": "The other hand slides down beside the outer thigh without leaning on it."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "两边各弯一次算 1 次。",
+          "en": "One bend to each side counts as one."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "侧弯时胸口往前扣",
+        "en": "Chest folding forward instead of bending sideways."
+      },
+      {
+        "zh": "腿站起来了，或下面那只手撑在大腿上借力",
+        "en": "Standing up out of the squat, or leaning on your thigh with the lower hand."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腰侧面扯得疼就弯小一点",
+        "en": "If the side of your waist pulls painfully, bend less."
+      },
+      {
+        "zh": "侧弯时膝盖疼，就把两脚收窄一点、蹲高一点",
+        "en": "If your knees hurt as you bend sideways, bring your feet in a little and stand a bit taller."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "obliques",
+        "quadriceps"
+      ],
+      "synergistMuscles": [
+        "glutes",
+        "adductors",
+        "lats"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 6,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        },
+        {
+          "id": "rest",
+          "seconds": 0.2
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "马步单臂过头侧屈",
+      "en": "Horse Stance Overhead Side Bend"
+    },
+    "primaryCue": {
+      "zh": "一只手举过头，往另一边侧弯，腿蹲住不动",
+      "en": "One arm overhead, bend to the other side, legs stay low"
+    },
+    "phase.start": {
+      "zh": "举手侧弯",
+      "en": "Reach and bend"
+    },
+    "phase.peak": {
+      "zh": "停住",
+      "en": "Hold"
+    },
+    "phase.end": {
+      "zh": "回正",
+      "en": "Center"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 12.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 3.0,
+      "peak": 3.8,
+      "end": 5.333,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

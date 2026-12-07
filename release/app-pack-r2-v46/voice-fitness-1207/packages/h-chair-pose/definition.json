@@ -1,0 +1,142 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-chair-pose",
+  "text": {
+    "path": "catalog/production/v3-text/h-chair-pose.json",
+    "sha256": "e49b079bf70ff06b07de9856f11dc7d55b18ac392d70b23454ebe145939d40f9",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-chair-pose.json",
+    "sha256": "7dd0bbf2ba4c5fc3107f4361c9815e96f20e24e2f5ee3bcc9a0b29195766c1a6",
+    "spec": "drill-anim/specs/h-chair-pose.js",
+    "specSha256Lf": "90825ab17e289684ff0bd31d5487565b95be1ee641a36c756ff8b1cb68b62f7b"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "幻椅式",
+      "en": "Chair Pose"
+    },
+    "purpose": {
+      "zh": "双脚踩稳向后下方坐落，上身挺直微前倾、双臂经耳侧斜上伸直停留，重点练大腿前侧、屁股和背部耐力",
+      "en": "Sit your hips back and down with a long forward-angled spine and straight overhead arms to build thigh, glute, and upper-back endurance."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "臀部往后坐，背挺直微前倾，双臂经耳侧斜上伸直",
+          "en": "Sit your hips back, keep your spine long, and reach both arms straight overhead"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚与胯同宽平行踩实，重心压在脚掌中后段，屈膝坐下但膝盖别过度超过脚尖。",
+          "en": "Plant your feet hip-width apart, shift your weight toward your heels, and bend your knees without pushing them far past your toes."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "上身保持一条直线前倾约三四十度，双臂贴耳侧拉直、掌心相对，肩膀远离耳朵。",
+          "en": "Angle your long straight torso forward about thirty-five degrees, extend both arms past your ears with palms facing in, and drop your shoulders."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "膝盖往前冲太远、脚后跟翘起来，或者两膝盖往内扣",
+        "en": "Pushing your knees far forward so your heels lift, or letting your knees cave inward."
+      },
+      {
+        "zh": "下背拱起圆背，或者手臂掉在胸前没贴耳侧伸直",
+        "en": "Rounding your lower back or letting your arms droop low instead of reaching straight past your ears."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "膝盖前面发酸刺痛时，臀部往后多坐一点、站高些，别硬蹲太深",
+        "en": "If the front of your knees feels sore, sit your hips farther back and stay higher instead of dropping deep."
+      },
+      {
+        "zh": "肩膀发紧举不到耳侧时，双臂稍微打开宽一点，保持背挺直不耸肩",
+        "en": "If your shoulders feel tight overhead, widen your arms slightly while keeping your back long and shoulders down."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes",
+        "erectors"
+      ],
+      "synergistMuscles": [
+        "deltoids",
+        "abs"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "time",
+      "sets": 3,
+      "seconds": 30,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "source": "static-hold r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "幻椅式",
+      "en": "Chair Pose"
+    },
+    "primaryCue": {
+      "zh": "臀部往后坐，背挺直微前倾，双臂经耳侧斜上伸直",
+      "en": "Sit your hips back, keep your spine long, and reach both arms straight overhead"
+    },
+    "phase.start": {
+      "zh": "平行站稳",
+      "en": "Stand hip-width"
+    },
+    "phase.peak": {
+      "zh": "后坐举臂",
+      "en": "Sit back, arms overhead"
+    },
+    "phase.end": {
+      "zh": "起身回站",
+      "en": "Stand back up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.8,
+      "peak": 1.7,
+      "end": 5.0,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

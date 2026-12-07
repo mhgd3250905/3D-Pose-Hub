@@ -1,0 +1,159 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-chair-seated-overhead-reach",
+  "text": {
+    "path": "catalog/production/v3-text/h-chair-seated-overhead-reach.json",
+    "sha256": "6bab17329cd5999f1579e74df3accb78f2928ec4d4705d1d98f92a6fd617da15",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b14/recipes/h-chair-seated-overhead-reach.json",
+    "sha256": "7dec7951a82d332e9b604e8c4b36a1c5208061f2e5e463a28f34317addc911c9",
+    "spec": "drill-anim/specs/h-chair-seated-overhead-reach.js",
+    "specSha256Lf": "a2a4deadfd987c9ffe1a238c956d48cd30625a7e82ba0c2aa324d0a4a2375d46"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "坐椅双臂上举",
+      "en": "Seated Chair Overhead Reach"
+    },
+    "purpose": {
+      "zh": "坐着把双臂反复举过头，让肩膀和上背活动开，久坐后伸展一下",
+      "en": "Seated, reach both arms overhead to loosen your shoulders and upper back after long sitting."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "坐直，双臂伸直举过头，掌心相对",
+          "en": "Sit tall, straight arms overhead, palms facing"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "坐在椅子前半段，两脚踩实，背离开椅背。",
+          "en": "Sit on the front half of the chair, feet flat, back off the backrest."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "像被人从指尖往上拎，身子别往后倒。",
+          "en": "As if someone lifts you by the fingertips; keep your body from tipping back."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "举手时上身往后仰、腰往前挺",
+        "en": "Leaning back and arching the lower back as the arms rise."
+      },
+      {
+        "zh": "手一举高，肩膀就跟着顶到耳朵",
+        "en": "Shoulders riding up to the ears as the arms go up."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "肩膀举到顶上夹着疼，就举到不疼的高度",
+        "en": "If the shoulder pinches overhead, raise only to where it doesn't."
+      },
+      {
+        "zh": "用带轮子的转椅容易滑，换成固定的椅子",
+        "en": "Rolling office chairs slide; use a chair without wheels."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "deltoids",
+        "upper-back"
+      ],
+      "synergistMuscles": [
+        "scapular",
+        "traps"
+      ],
+      "equipment": [
+        "chair"
+      ],
+      "position": "seated",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 10,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 0.8
+        },
+        {
+          "id": "back",
+          "seconds": 1.0
+        },
+        {
+          "id": "rest",
+          "seconds": 0.2
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "坐椅双臂上举",
+      "en": "Seated Chair Overhead Reach"
+    },
+    "primaryCue": {
+      "zh": "坐直，双臂伸直举过头，掌心相对",
+      "en": "Sit tall, straight arms overhead, palms facing"
+    },
+    "phase.start": {
+      "zh": "举过头",
+      "en": "Reach up"
+    },
+    "phase.peak": {
+      "zh": "够高",
+      "en": "Reach tall"
+    },
+    "phase.end": {
+      "zh": "回到前面",
+      "en": "Arms forward"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 9.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.933,
+      "peak": 2.6,
+      "end": 3.933,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

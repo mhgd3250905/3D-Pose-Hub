@@ -1,0 +1,144 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-warrior-one",
+  "text": {
+    "path": "catalog/production/v3-text/h-warrior-one.json",
+    "sha256": "02921b2d058b67aeaf1092650b5ad64926e1d06c191e5fb27296e2eed5a5ccee",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-warrior-one.json",
+    "sha256": "bfe33943a4a7b357d4c25de353740876e28dc03318f758566e6bc514c585d292",
+    "spec": "drill-anim/specs/h-warrior-one.js",
+    "specSha256Lf": "66280021feb8cca437d85b656ad6329b83f6493528866f2841b6dfb862de22c1"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "战士一式",
+      "en": "Warrior I"
+    },
+    "purpose": {
+      "zh": "前后大步弓步站稳、胯和胸口朝正前方，双臂经耳侧高举伸直停留，练臀腿耐力并拉开大腿前侧",
+      "en": "Hold a square-hip lunge with your back heel grounded and straight arms overhead to build leg strength and open your front hip."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "前膝屈成直角，后腿蹬直全掌踩实，双臂经耳侧举直",
+          "en": "Bend your front knee to ninety degrees, ground your back heel, reach both arms overhead"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "前脚朝正前方，后脚外转约四十五度整只脚踩稳，胯和胸口朝向正前，前膝在脚踝正上方。",
+          "en": "Point your front foot straight ahead, turn your back foot out about forty-five degrees with the whole sole flat, and square your hips forward."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "双臂经耳侧向上伸直、掌心相对，肩膀放松往下沉，眼睛平看前方或微微向上。",
+          "en": "Reach both arms straight up past your ears with palms facing each other, drop your shoulders, and look forward or slightly up."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "后脚跟抬离垫子，或者后腿膝盖打弯没蹬直",
+        "en": "Letting your back heel lift off the mat or your back knee bend."
+      },
+      {
+        "zh": "胯歪向侧面、腰往下塌，或者耸肩夹住耳朵",
+        "en": "Letting your hips open sideways, overarching your lower back, or shrugging your shoulders toward your ears."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "后脚跟踩不实或小腿太紧时，把前后步距收小一点，让两脚左右分开与胯同宽",
+        "en": "If your back heel lifts or your calf feels tight, shorten your stance slightly and widen your feet to hip width."
+      },
+      {
+        "zh": "前膝盖或下背发紧时，减小屈膝深度并轻轻收紧腹部护腰",
+        "en": "If your front knee or lower back feels strained, bend less deeply and lightly brace your abs."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes",
+        "hip-flexors"
+      ],
+      "synergistMuscles": [
+        "deltoids",
+        "abs"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 30,
+      "restSeconds": 15
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "static-hold r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "战士一式",
+      "en": "Warrior I"
+    },
+    "primaryCue": {
+      "zh": "前膝屈成直角，后腿蹬直全掌踩实，双臂经耳侧举直",
+      "en": "Bend your front knee to ninety degrees, ground your back heel, reach both arms overhead"
+    },
+    "phase.start": {
+      "zh": "大步前后站",
+      "en": "Step into a split stance"
+    },
+    "phase.peak": {
+      "zh": "屈膝高举",
+      "en": "Lunge deep, arms up"
+    },
+    "phase.end": {
+      "zh": "蹬腿回站",
+      "en": "Press back to stand"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.8,
+      "peak": 1.7,
+      "end": 5.0,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

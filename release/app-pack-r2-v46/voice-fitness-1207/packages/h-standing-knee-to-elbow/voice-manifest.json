@@ -1,0 +1,317 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-standing-knee-to-elbow",
+  "definitionSha256": "46c6a6e274184f587265cd214065fb4973106daf201f20dcc2b273cba319be14",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.9,
+    "peak": 2.2,
+    "end": 3.367,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "站姿提膝碰肘",
+        "ref": {
+          "path": "packages/h-standing-knee-to-elbow/voice/zh/name.m4a",
+          "sha256": "d3680ba44ef161194a51badfe204391b6123034d7b5b355007dfaa9f4f86d747",
+          "bytes": 12137,
+          "durationSeconds": 1.346757
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "5fc4e0a290c3d92d092d9db14459eef20959ae78bdd5f02f76ad81117aaf4279",
+          "ttsFingerprint": "7b818a770d61aba4842f95486abfbe1c8a9e2a3291a8774df80e1f422e9af9b3"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.0,
+          "leadMs": 40,
+          "tailMs": 87
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "膝盖抬到腰高，转胸口让另一边手肘去碰它",
+        "ref": {
+          "path": "packages/h-standing-knee-to-elbow/voice/zh/primaryCue.m4a",
+          "sha256": "efa299708a798fe7f8fe5f5615a58575ed11a3bae5390265aa766a779aeec5e5",
+          "bytes": 32712,
+          "durationSeconds": 3.854512
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "cea8522c4cd48bfa2f45f24cbf4b5e40dcdcc27c7e63c6789117b939a8ebaf0e",
+          "ttsFingerprint": "fdb023260dc025a8e0ae664b4985e716aafd9e8e1bc9582def844729bad8e3d7"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 95
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "抬膝转身",
+        "ref": {
+          "path": "packages/h-standing-knee-to-elbow/voice/zh/phase.start.m4a",
+          "sha256": "9416862c06c8821c394aa3ce0addf8492f31711aaf76d58412f37cb0016d05cb",
+          "bytes": 9356,
+          "durationSeconds": 0.998458
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "4b4a11af3d007f93fc7ffd6e6ed4aeb3b28531d3cc7d10bf36a7459bddd4190f",
+          "ttsFingerprint": "7f4d3192e1f4f43b8ddbf1d297b9721a1ef745328aba17a450764ccddbf4b574"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 88
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.9,
+          "gapSeconds": 1.3,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "肘碰膝盖",
+        "ref": {
+          "path": "packages/h-standing-knee-to-elbow/voice/zh/phase.peak.m4a",
+          "sha256": "63d6d22f3e87bb5ce30dcc1d6ae8fee3bff7c89dfb363ab1b383756ae40bd565",
+          "bytes": 8995,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "495b06ba8f46f9e5f24ccb316999810c8c9419547f65b4e5ab8f58a922049720",
+          "ttsFingerprint": "2468c8f0cbd43d3535a6542f8e22ae4e0475aa44a59f0753ad6f4885d2b92477"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 85
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.2,
+          "gapSeconds": 1.167,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "落脚站好",
+        "ref": {
+          "path": "packages/h-standing-knee-to-elbow/voice/zh/phase.end.m4a",
+          "sha256": "7c483884e65ce2b0f81678211d82ba3c705fa4fb98e8e4cbb9880098b63aee73",
+          "bytes": 9108,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "7591987a73ede7b40eaf6550b7d329df9ae6d5f1b698c8e0cd9cff8e35a81dd8",
+          "ttsFingerprint": "05a9deeac102fd5a06a5441c90c2e0d9fdaf5705859e9c36753bc87de12f6b44"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.6,
+          "leadMs": 40,
+          "tailMs": 75
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.367,
+          "gapSeconds": 5.633,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Standing Knee to Elbow",
+        "ref": {
+          "path": "packages/h-standing-knee-to-elbow/voice/en/name.m4a",
+          "sha256": "01a3363fca943939377e535ec68a4af8c9fe953b8275d163611bda9134c1f035",
+          "bytes": 11403,
+          "durationSeconds": 1.253878
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "6eb4bc62c7ed46b4e244bc111709724b70572c98396df90a1887a8e79a0e4ac3",
+          "ttsFingerprint": "91792e71479f1180a49a7edf42fe127f5c00c06fc812668156eb0874d72ccc41"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 84
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Lift your knee to waist height and turn your chest so the other elbow meets it",
+        "ref": {
+          "path": "packages/h-standing-knee-to-elbow/voice/en/primaryCue.m4a",
+          "sha256": "3d4de6fb8853ca403d9d76d7fc2ec4123c31c672c0da4763f6cd3f22710abaef",
+          "bytes": 31550,
+          "durationSeconds": 3.715193
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "8113f885639249f573be504658fc35114f9268db80208206ae57f1bda0fa0931",
+          "ttsFingerprint": "871f20aa4cd66089cb9c533e139263b2a0d19b5f8dd25d504d09c39b7581a662"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 85
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Knee up, turn",
+        "ref": {
+          "path": "packages/h-standing-knee-to-elbow/voice/en/phase.start.m4a",
+          "sha256": "24fa7f9925f540e7c93f7acebf688cc11906ccc9cc1291b6d9c6d528e41ce8d9",
+          "bytes": 10217,
+          "durationSeconds": 1.114558
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "604f342b0f3f205323132c4ee3b255c142ecfc1cade848b10b846c2429e33aee",
+          "ttsFingerprint": "ea67b11ae6cdd06c96cb6e343b9eba90c6538a0269affa16e1bf07b9b118e3b2"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -1.3,
+          "leadMs": 40,
+          "tailMs": 85
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.9,
+          "gapSeconds": 1.3,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "Elbow to knee",
+        "ref": {
+          "path": "packages/h-standing-knee-to-elbow/voice/en/phase.peak.m4a",
+          "sha256": "457fdd419742d2d07cc2d29a8f6350f5479ebf9124620653984929ff2cfa0319",
+          "bytes": 8063,
+          "durationSeconds": 0.859138
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "b50a9d387744751a14c5d59b72a339e4789272014c0b5123649c606cfcfaf54c",
+          "ttsFingerprint": "718f36f01732424f9da0996ef149d016344a732098e4c7b7712463a8e4fd0a19"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.2,
+          "gapSeconds": 1.167,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Step down",
+        "ref": {
+          "path": "packages/h-standing-knee-to-elbow/voice/en/phase.end.m4a",
+          "sha256": "d83e8fa4c1fb4884adad2a89164cb47d29e70a21a0bce03cc4e3d0a9e756720f",
+          "bytes": 8218,
+          "durationSeconds": 0.882358
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "08672054ebf4fe031c839b68ebb136cc786cf36c15ef19318d4467ef4208e0ed",
+          "ttsFingerprint": "2187221d3b29397c27f1d3436332f3f57f3643de6a0dbe7e0f985916c2fe0c79"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.367,
+          "gapSeconds": 5.633,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": []
+  },
+  "status": "technical-passed"
+}

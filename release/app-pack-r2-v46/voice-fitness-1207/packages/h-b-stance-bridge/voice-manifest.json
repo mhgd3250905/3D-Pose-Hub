@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-b-stance-bridge",
+  "definitionSha256": "a0b8ce7c5d6882b0e0177fb298ef3483bf99efbf89492430881bccadd5fc6cdf",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.7,
+    "peak": 1.5,
+    "end": 3.167,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "错步臀桥",
+        "ref": {
+          "path": "packages/h-b-stance-bridge/voice/zh/name.m4a",
+          "sha256": "647b6a06017134379c5e19bbecdc24da210efd620f5ab9c806c0a7c43793034b",
+          "bytes": 8966,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "d8af247660ee007507e427e7309a5e2dd0274fb3b716c358a827f9467d5086a7",
+          "ttsFingerprint": "2aceeab62687c662dac188f0cf0e2e785baed036684a13297540f7d230a1f7b7"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 72
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "一只脚全掌踩实，另一只脚跟前点，夹臀顶胯",
+        "ref": {
+          "path": "packages/h-b-stance-bridge/voice/zh/primaryCue.m4a",
+          "sha256": "411a4097c5529d9a729f0b82a7f475fcb92f75ab177a30757e0972460d602d06",
+          "bytes": 34103,
+          "durationSeconds": 4.017052
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "8a3cba065e199818a656adda37c3c7b60c1a06bd8debb8c667cbe3e96a72f729",
+          "ttsFingerprint": "0e7473e5cfe47a1c2efec4321d4cd931296ffab32ec5c170a9aaa6e31ef26ae8"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 77
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "单脚顶胯",
+        "ref": {
+          "path": "packages/h-b-stance-bridge/voice/zh/phase.start.m4a",
+          "sha256": "13cb3031752810c39120d5f90eee18aeb8d50cac5e89042bcc893df7ee507794",
+          "bytes": 8984,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "86cec61643e9e90ea0300e568dcbfa681d0bff69b958b66f5326f2bd79a902b0",
+          "ttsFingerprint": "4af6443fcbf683b2c9be0994b71a21bd2cc836eebec7e83b51efeeb8ce3a6d46"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 82
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.7,
+          "gapSeconds": 0.8,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "肩胯膝成线",
+        "ref": {
+          "path": "packages/h-b-stance-bridge/voice/zh/phase.peak.m4a",
+          "sha256": "84b8bd32d0a6fbd064fa4b259fb4ed6a4fa6047ed53b9539d11439f629755c91",
+          "bytes": 11061,
+          "durationSeconds": 1.207438
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "e779962c926855363ced7ecb32a7f83f78e8093e1207792753b1faac5f16f647",
+          "ttsFingerprint": "39c7b6b8f93b02e38d89e7e48735128fcd151a3d109820890b198c41d1f2e699"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.5,
+          "leadMs": 30,
+          "tailMs": 87
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.5,
+          "gapSeconds": 1.667,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "落回垫面",
+        "ref": {
+          "path": "packages/h-b-stance-bridge/voice/zh/phase.end.m4a",
+          "sha256": "5f3c91f7acf5ae9afffb67fb908946da5ad81c59b12564769eed536c463c2615",
+          "bytes": 8924,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "2e7b5f0350184d3f95d25e42e7da43baaa853de1dbe9ec20e39184b503f84712",
+          "ttsFingerprint": "621ab3e4edbb308a86fdc5913ae6f8e1f557aae652cee15f33fd576da22228cc"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -5.1,
+          "leadMs": 40,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.167,
+          "gapSeconds": 4.833,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "B-Stance Glute Bridge",
+        "ref": {
+          "path": "packages/h-b-stance-bridge/voice/en/name.m4a",
+          "sha256": "c95b9228f26a0a304d34eade5472402963a4f0506ad3669f5a562721e750e963",
+          "bytes": 11964,
+          "durationSeconds": 1.323537
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "bfe3e52671c2a54bbf5ce5e455353b1e1e0600e8d7eb037af600447fee11c4d9",
+          "ttsFingerprint": "1f02ac7f9803daf5ab1570f1b252dbb4f32280e7f8915a3b34b11a59a922170d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 74
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Plant one foot flat, tap the other heel ahead, drive your hips up",
+        "ref": {
+          "path": "packages/h-b-stance-bridge/voice/en/primaryCue.m4a",
+          "sha256": "160892e2cb765e119b6558c150df143303a45e6d23501166e69702c8a7d2d6d9",
+          "bytes": 30799,
+          "durationSeconds": 3.575873
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "08eab5b1094933f427d492b9cff0c724bb17fdfa9989fa64a637f8ad3957e222",
+          "ttsFingerprint": "8eeaf07d58401697e15fe661b4370104966c6bbfb77f29648ebc799f11d71f8a"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -1.7,
+          "leadMs": 30,
+          "tailMs": 76
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Drive hips up",
+        "ref": {
+          "path": "packages/h-b-stance-bridge/voice/en/phase.start.m4a",
+          "sha256": "290ab580c81ac9648ee90100b3c88ceb7cfb02ca6473c070d6da1dd980bcda80",
+          "bytes": 7989,
+          "durationSeconds": 0.859138
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "5e437b4f7c6f84e6be65ee3a0a8e6eac58d19dafcc18aeb1e8a0fa59666685a1",
+          "ttsFingerprint": "57f029131f73f2216647c45a99962749663ad6159260abd653e26dd15b7b45fb"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.0,
+          "leadMs": 40,
+          "tailMs": 79
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.7,
+          "gapSeconds": 0.8,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Hold in line",
+        "ref": {
+          "path": "packages/h-b-stance-bridge/voice/en/phase.peak.m4a",
+          "sha256": "fa3faf637a5017af2fae625b8e1abcba8a054894f33e93e06f3db0e33dfa71da",
+          "bytes": 8411,
+          "durationSeconds": 0.882358
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "9c24c9b3e137760de681029ce6f80a138da7d1f7510e6913411cd1c2289ef89b",
+          "ttsFingerprint": "24936bef522ef16b4606c5eee13baf9f99c87343d5adfdddda299b61d40ddf75"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 92
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.5,
+          "gapSeconds": 1.667,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Lower down",
+        "ref": {
+          "path": "packages/h-b-stance-bridge/voice/en/phase.end.m4a",
+          "sha256": "743b57762c740a64a7ed58f3d16d31c3c208b29ce111002365a29055311e452b",
+          "bytes": 7974,
+          "durationSeconds": 0.835918
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "6504a3da80f5261ad23ad0371ba34ed256d1a99f87d7a9c93e3863865ed873d7",
+          "ttsFingerprint": "4a55a66e66824cadab591e477898cf7a9bad653a2afb460a6081e656c2c205d4"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 96
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.167,
+          "gapSeconds": 4.833,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-b-stance-bridge/voice/zh/phase.start.m4a",
+      "packages/h-b-stance-bridge/voice/en/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

@@ -1,0 +1,142 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-revolved-chair",
+  "text": {
+    "path": "catalog/production/v3-text/h-revolved-chair.json",
+    "sha256": "d5cd5876df13e7510355c9afe738d5373a96b966d2bc8510c58fc3f32aaa3a05",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-revolved-chair.json",
+    "sha256": "d54ed77cee888e9f0575426fb3b7d7cd2bafce3c6b21593269c50a27cb83cc5b",
+    "spec": "drill-anim/specs/h-revolved-chair.js",
+    "specSha256Lf": "2829c284efac81f9b65576c5ddea70f68f957d086979cd004ae33a60b67c4387"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "扭转椅子式",
+      "en": "Revolved Chair Pose"
+    },
+    "purpose": {
+      "zh": "双膝并拢坐低成椅子式，上身转向一侧，练大腿前侧和屁股的力量，同时活动上背的转动",
+      "en": "Sit low in chair pose with your knees together and turn your chest to one side. It strengthens your thighs and glutes and works upper-back rotation."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "坐低转身，下方手扶另一侧大腿外侧",
+          "en": "Sit low, turn, and rest the lower hand on the outside of the other thigh"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚并拢、膝盖并在一起，屈膝往后坐，像坐在椅子上；上身往前倾，背保持长。",
+          "en": "Feet and knees together, bend your knees and sit back as if onto a chair. Lean your chest forward and keep your back long."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "胸口转向一侧，上方手臂向上伸直；两个膝盖对齐，不要一前一后。同一侧做完再换另一侧。",
+          "en": "Turn your chest to one side and reach the top arm straight up. Keep your knees level, not one ahead of the other. Finish one side before switching to the other."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "转身时两个膝盖一前一后错开",
+        "en": "Letting one knee slide ahead of the other as you turn."
+      },
+      {
+        "zh": "为了转得多弓着背、耸着肩",
+        "en": "Rounding your back and shrugging to turn further."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "膝盖不舒服时站高一点，不用坐那么低",
+        "en": "If your knees feel uncomfortable, sit a little higher."
+      },
+      {
+        "zh": "站不稳时双脚稍微分开一点再转",
+        "en": "If you wobble, set your feet a little apart before you turn."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glute-max"
+      ],
+      "synergistMuscles": [
+        "obliques",
+        "upper-back",
+        "abs"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 20,
+      "restSeconds": 15
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "timer"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "扭转椅子式",
+      "en": "Revolved Chair Pose"
+    },
+    "primaryCue": {
+      "zh": "坐低转身，下方手扶另一侧大腿外侧",
+      "en": "Sit low, turn, and rest the lower hand on the outside of the other thigh"
+    },
+    "phase.start": {
+      "zh": "坐成椅子",
+      "en": "Sit into chair"
+    },
+    "phase.peak": {
+      "zh": "转身伸臂",
+      "en": "Turn and reach up"
+    },
+    "phase.end": {
+      "zh": "稳住保持",
+      "en": "Hold steady"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 4.0,
+      "end": 8,
+      "method": "flat pulse (hold): 0 / mid / end (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

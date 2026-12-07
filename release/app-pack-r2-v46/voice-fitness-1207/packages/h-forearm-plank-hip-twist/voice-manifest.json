@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-forearm-plank-hip-twist",
+  "definitionSha256": "9b28a76dfe9778a43d6310a7402708dc681ba20ad47f7c045fdbf478a76a4647",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.5,
+    "peak": 1.5,
+    "end": 2.267,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "前臂平板左右转髋",
+        "ref": {
+          "path": "packages/h-forearm-plank-hip-twist/voice/zh/name.m4a",
+          "sha256": "ffee09794e3d8271ea1e350155ce00b178a511e09c3e238e4fa088bdddd2ae0c",
+          "bytes": 16442,
+          "durationSeconds": 1.880816
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "c6a0bba5f7440901c6305a5931628bcc16f00cc5f7e43d397098ea70de2ddba2",
+          "ttsFingerprint": "7ac05a00e1d576a5fc87dc4a616d16bce9169501216f3b13c506be9d6ecc8c7d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 101
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "肩膀和手肘不动，只转胯，让一边胯往垫子靠",
+        "ref": {
+          "path": "packages/h-forearm-plank-hip-twist/voice/zh/primaryCue.m4a",
+          "sha256": "1e4ea99f96e15a37298cea9522d42aeb4da1f5dccf0663be0dadda3e740c568f",
+          "bytes": 32399,
+          "durationSeconds": 3.808073
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "ff7c3b7780c6ba686792a9d0ae1126b5e3d4d5bad102cbc290f2a80a2b7733c3",
+          "ttsFingerprint": "526343b69fa4e1b452e1e2faedb126dccaa4f0f061c2794cc6e16980ce61cdbc"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 88
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "胯往下转",
+        "ref": {
+          "path": "packages/h-forearm-plank-hip-twist/voice/zh/phase.start.m4a",
+          "sha256": "110b627d1e95a7fbb510511789dbcb2f9a3105f5b4d13534d85ef4fecb57da55",
+          "bytes": 8727,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "91bdff7673ec647eb53bd8feb6c2ec7510a67297ec455c7422de8505fa68f949",
+          "ttsFingerprint": "c3dd8b221a8ab0aecb0ec8b23548ef3cecf61c5c568f91bfa21a57b051cb1a8c"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.7,
+          "leadMs": 40,
+          "tailMs": 79
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.5,
+          "gapSeconds": 1.0,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "离垫两指",
+        "ref": {
+          "path": "packages/h-forearm-plank-hip-twist/voice/zh/phase.peak.m4a",
+          "sha256": "563c8e202df8e6aedf110256a20f507462f1a0bf786d8b1be9e271f4ca509fcd",
+          "bytes": 9080,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "c27b1657ba71394ffe4f35d4992268e42715de1145a8f0b3e23584af1ee3e98f",
+          "ttsFingerprint": "93130b1751dd1ba660757f13dfcef24b021ef074cfe364e5bef6dee46b14f9fc"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -3.6,
+          "leadMs": 40,
+          "tailMs": 95
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.5,
+          "gapSeconds": 0.767,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "转回中间",
+        "ref": {
+          "path": "packages/h-forearm-plank-hip-twist/voice/zh/phase.end.m4a",
+          "sha256": "e67dfcb6b006340abb7cee317245c1c3bb52632a795f318b3c85966abde326ac",
+          "bytes": 9154,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "97ac5d04f3314e3f4955f97ee01037d30f126bf9cfe9b97a45fb4ea9aa433164",
+          "ttsFingerprint": "cb8d3eb3b08615ea1f41f792174cbf18b01e512c5c4eaac70d73095ce94ec948"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.5,
+          "leadMs": 30,
+          "tailMs": 85
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.267,
+          "gapSeconds": 3.733,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Forearm Plank Hip Twist",
+        "ref": {
+          "path": "packages/h-forearm-plank-hip-twist/voice/en/name.m4a",
+          "sha256": "49fc53b03b2ff8ab7a11d1e2ae0972d035628fb298626e6798b9ef31284f8afc",
+          "bytes": 13579,
+          "durationSeconds": 1.509297
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "0cdf5e5c15cd5cd49cf09d0f9042672a68188575b6754cd7504b3f15679d5f3a",
+          "ttsFingerprint": "558c113d06b73e979e7bcb2467c12d8826b2cd936961f4866109088f03ed3f33"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 20,
+          "tailMs": 79
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Shoulders and elbows stay put; turn only your hips so one hip drops toward the mat",
+        "ref": {
+          "path": "packages/h-forearm-plank-hip-twist/voice/en/primaryCue.m4a",
+          "sha256": "9129620351a77e4fa0787a277838cc44e892a8f2f798886e201d67ebc39e8881",
+          "bytes": 37093,
+          "durationSeconds": 4.342132
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "b92f7f79ee1f0b77dfb7349cf07163af3900b2ccd093ab6cf5335d7bc4e99898",
+          "ttsFingerprint": "7b8f2e7a8d39c8743225fcc96ed79b6ef30436e7e6dfe8df4d6492829da516f2"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 82
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Twist the hips",
+        "ref": {
+          "path": "packages/h-forearm-plank-hip-twist/voice/en/phase.start.m4a",
+          "sha256": "0784017c2536022c246ca89bece7e36ba7dd7884922a0660ba701c97aa85fb62",
+          "bytes": 9009,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "ee6d9f6034114febeffdef2a34ab6632920b6429fb54bfad7d96cc40ca2fb20c",
+          "ttsFingerprint": "a362c315b572d317373e5187f266119356068f5bca422f6cf2a0a56d0b8cb70a"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.0,
+          "leadMs": 40,
+          "tailMs": 82
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.5,
+          "gapSeconds": 1.0,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "Just above the mat",
+        "ref": {
+          "path": "packages/h-forearm-plank-hip-twist/voice/en/phase.peak.m4a",
+          "sha256": "a983985eb870368c21336f5a679839216d00823aa7e4f3a12380a37e4af558b7",
+          "bytes": 10153,
+          "durationSeconds": 1.091338
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "e03223f3a440a9e8eb2938618f78777f7377eb77ca93a7c5ab840ee446701547",
+          "ttsFingerprint": "ecc285cdf249aaece0cdef2f379051248e5734f3c9578d192848ae4615bb8628"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.1,
+          "leadMs": 30,
+          "tailMs": 61
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.5,
+          "gapSeconds": 0.767,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "Back to center",
+        "ref": {
+          "path": "packages/h-forearm-plank-hip-twist/voice/en/phase.end.m4a",
+          "sha256": "f0b787df727fc6f0cad676d62f7045937a1c84c38d40810223668eff40b359bc",
+          "bytes": 8503,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "5d0d20e751d5bf4a0544617023f53543e5780e54adf437305ad82996409711ab",
+          "ttsFingerprint": "2e23aebb5fe2941a9845857cfa81e8f14d4e576f08a11c8aa36717ff91ed119e"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 79
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.267,
+          "gapSeconds": 3.733,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-forearm-plank-hip-twist/voice/zh/phase.peak.m4a",
+      "packages/h-forearm-plank-hip-twist/voice/en/phase.peak.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

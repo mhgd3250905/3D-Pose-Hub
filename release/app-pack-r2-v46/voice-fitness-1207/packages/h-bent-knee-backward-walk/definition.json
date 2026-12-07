@@ -1,0 +1,160 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-bent-knee-backward-walk",
+  "text": {
+    "path": "catalog/production/v3-text/h-bent-knee-backward-walk.json",
+    "sha256": "c26ae24c3bba5aacfdf51d27a0cadf75742c5dd0b0fab8662b953c782842745f",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-yao/recipes/h-bent-knee-backward-walk.json",
+    "sha256": "7ea7bb95543e15245c0d4ad0c02a4231ab621b43325aab8bfb49a43f84d7469b",
+    "spec": "drill-anim/specs/h-bent-knee-backward-walk.js",
+    "specSha256Lf": "3a93f0f52fec5a32438bc3c65072c07db3756ce728b546b086a6adaddb2008c9"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "屈膝倒走",
+      "en": "Bent-Knee Backward Walk"
+    },
+    "purpose": {
+      "zh": "保持膝盖弯曲的高位半蹲向后小步走，前脚掌先落地、支撑腿膝盖向前送，练大腿前侧和臀部，也让膝盖习惯弯着、向前用力",
+      "en": "Stay in a high half squat with soft knees and take small steps backward, landing on the balls of your feet with the standing knee pushed forward. Builds the fronts of your thighs and your glutes and gets your knees used to working while bent forward."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "一直保持屈膝半蹲，往后伸的脚前脚掌先着地",
+          "en": "Stay in a bent-knee half squat and land each reaching foot on the ball first"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚与胯同宽，膝盖微屈向前送，上身略向前倾，双臂屈肘放在体侧；身后留出几步的空地。",
+          "en": "Stand with your feet hip-width, knees softly bent and pushed forward, upper body leaning slightly forward, elbows bent at your sides. Clear a few steps of space behind you."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "一只脚向后迈一小步，前脚掌先落地再放下脚跟，重心跟着移过去；支撑腿一直弯着，膝盖可以超过脚尖。两脚轮流向后走 4 步，再向前走回原处。两只脚各迈一步算 1 次。",
+          "en": "Step one foot back a short way, land on the ball and lower the heel as your weight moves onto it. Keep the standing leg bent; the knee may travel past your toes. Take turns for 4 steps back, then walk forward to where you started. One step with each foot counts as one rep."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "走的时候自然呼吸，别憋气。",
+          "en": "Breathe naturally as you walk; don't hold your breath."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "迈步时站直，胯一高一低地起伏",
+        "en": "Straightening up between steps so your hips bob up and down."
+      },
+      {
+        "zh": "脚跟先着地，或者拖着脚往后蹭",
+        "en": "Landing heel first or dragging your feet backward."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "先回头确认身后没有东西，在平整、不滑的地面上走",
+        "en": "Check that nothing is behind you and walk on a flat, non-slip floor."
+      },
+      {
+        "zh": "膝盖前侧不舒服时，站高一点、步子再小一点",
+        "en": "If the front of your knee feels uncomfortable, stand a little taller and take smaller steps."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "calves",
+        "abs"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 4,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "back",
+          "seconds": 0.8
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "屈膝倒走",
+      "en": "Bent-Knee Backward Walk"
+    },
+    "primaryCue": {
+      "zh": "一直保持屈膝半蹲，往后伸的脚前脚掌先着地",
+      "en": "Stay in a bent-knee half squat and land each reaching foot on the ball first"
+    },
+    "phase.start": {
+      "zh": "屈膝站好",
+      "en": "Knees bent"
+    },
+    "phase.peak": {
+      "zh": "前脚掌着地",
+      "en": "Ball of the foot down"
+    },
+    "phase.end": {
+      "zh": "重心移到后脚",
+      "en": "Weight on the back foot"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 9.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.4,
+      "peak": 0.533,
+      "end": 0.7,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

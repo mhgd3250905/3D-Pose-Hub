@@ -1,0 +1,144 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-reverse-warrior",
+  "text": {
+    "path": "catalog/production/v3-text/h-reverse-warrior.json",
+    "sha256": "9fa8c8dab1c30851094590de3a3a8c6f49e8aa232f3ec91345f7626032036d84",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-reverse-warrior.json",
+    "sha256": "a672861b294dde77e353ef99845937eb5b319b4afc05d966b59410e408acb43c",
+    "spec": "drill-anim/specs/h-reverse-warrior.js",
+    "specSha256Lf": "78afb79f21d3958644e10eacf157115afa67a2acc3176f577b6bb9b3d5f2f89c"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "反战士式",
+      "en": "Reverse Warrior"
+    },
+    "purpose": {
+      "zh": "在弓步深蹲基础上向后侧弯打开前侧腰肋和腋下，同时练大腿耐力与胸口侧向延展",
+      "en": "Side-bend back from a Warrior II lunge to open your front ribs and waist while building leg endurance."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "前膝屈成直角，上身向后侧弯，前臂经耳侧举高",
+          "en": "Bend your front knee, lean back, reach your front arm overhead"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "由战士二式站位进入，前膝保持约九十度在脚踝上方、后腿蹬直，胸口始终朝向侧面打开。",
+          "en": "Start in a Warrior II stance with your front knee stacked over your ankle, back leg straight, and chest open to the side."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "前侧手臂经耳侧向上向后拉直，后侧手轻轻搭在后大腿外侧，别压在膝盖上，抬头看上方手掌。",
+          "en": "Reach your front arm up and back past your ear, rest your back hand lightly on your outer back thigh off the knee, and look up."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "向后侧弯时前腿跟着蹬直，或者前膝往里扣",
+        "en": "Straightening your front leg or letting your front knee cave inward as you bend back."
+      },
+      {
+        "zh": "后侧手重重压在后膝盖上，或者胸口扭向地面没朝侧面打开",
+        "en": "Pressing your back hand onto your back knee or letting your chest twist down instead of staying open sideways."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腰后面发紧或挤痛时，把上身向上拉长后再轻轻侧弯，别硬往后折腰",
+        "en": "If your lower back feels pinched, lengthen up tall first and use a gentler side bend instead of collapsing backward."
+      },
+      {
+        "zh": "抬头看手时脖子发酸，就把视线改成平看前方或微微看侧面",
+        "en": "If looking up strains your neck, keep your gaze level to the side or gently forward."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "quadriceps",
+        "obliques",
+        "lats"
+      ],
+      "synergistMuscles": [
+        "glutes",
+        "adductors"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 30,
+      "restSeconds": 15
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "static-hold r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "反战士式",
+      "en": "Reverse Warrior"
+    },
+    "primaryCue": {
+      "zh": "前膝屈成直角，上身向后侧弯，前臂经耳侧举高",
+      "en": "Bend your front knee, lean back, reach your front arm overhead"
+    },
+    "phase.start": {
+      "zh": "大步分腿站",
+      "en": "Wide stance"
+    },
+    "phase.peak": {
+      "zh": "屈膝后侧弯",
+      "en": "Lunge and arch back"
+    },
+    "phase.end": {
+      "zh": "回正站直",
+      "en": "Return to stand"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.8,
+      "peak": 1.7,
+      "end": 5.0,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

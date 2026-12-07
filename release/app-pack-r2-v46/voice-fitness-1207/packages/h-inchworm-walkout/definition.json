@@ -1,0 +1,154 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-inchworm-walkout",
+  "text": {
+    "path": "catalog/production/v3-text/h-inchworm-walkout.json",
+    "sha256": "fa444702647582c0a3797e83355f90dfe30c2c4b11001be83ad4bdd4cb85a962",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-inchworm-walkout.json",
+    "sha256": "0a3ef3607bc3628c823ad41506fac29b593fe56714449d3d9c350c056498787e",
+    "spec": "drill-anim/specs/h-inchworm-walkout.js",
+    "specSha256Lf": "b2cd1743885e9eed4ee7979928a9de36e699d839f45d0443f789a03096968d1e"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "毛毛虫手走",
+      "en": "Inchworm Walkout"
+    },
+    "purpose": {
+      "zh": "从站立前屈双掌撑地出发，双脚定在原地、双手交替前走到高平板再走回起身，一次活动大腿后侧、肩膀并练到腹部与全身支撑",
+      "en": "Fold forward from standing to plant both hands on the floor, walk your hands out step-by-step into a high plank, and walk back to standing to stretch the hamstrings while working your abs and shoulders."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "站立前屈手撑地，脚不动手走到平板再走回起身",
+          "en": "Fold to the floor, walk hands out to a high plank, walk back and stand"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚与胯同宽站直，屈胯前屈、膝盖自然微弯让双手平掌落在脚前地面，双脚前脚掌定在原地不滑动。",
+          "en": "Stand tall hip-width apart, fold forward with soft knees to plant both palms flat ahead of your feet, and keep the balls of your feet anchored in place."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "双手左右交替一步步向前走，脚跟顺势抬起直到双手落到肩膀正下方、头肩胯脚跟连成一条斜线的高平板，停稳一秒后双手再交替走回脚前，顺势站直完成一次。",
+          "en": "Walk your hands forward step-by-step as your heels lift until your palms stack under your shoulders in a straight-line high plank, hold one second, then walk your hands back toward your feet and stand tall."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "走到高平板时腰往下塌或屁股翘太高，双手停在肩膀太前方",
+        "en": "Letting your hips sag or pike up in the high plank, or walking your hands far past your shoulders."
+      },
+      {
+        "zh": "前屈手走时把膝盖屈得太深变成趴地爬行，或者走回时急着甩背起身",
+        "en": "Bending your knees deeply into a bear crawl instead of keeping legs long, or jerking your back upright on the return."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "大腿后侧偏紧时前屈让膝盖多微弯一点，手掌稳贴地面后再交替向前走",
+        "en": "Bend your knees slightly more on the forward fold if your hamstrings feel tight, planting both palms firmly before walking out."
+      },
+      {
+        "zh": "手腕发紧或下背发酸时缩短高平板停留时间，保持腹部收紧不塌腰",
+        "en": "Keep your abs braced without sagging in the plank and shorten the pause if your wrists or lower back feel strained."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "abs",
+        "shoulders"
+      ],
+      "synergistMuscles": [
+        "hamstrings",
+        "chest",
+        "triceps"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 3.5
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 3.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "毛毛虫手走",
+      "en": "Inchworm Walkout"
+    },
+    "primaryCue": {
+      "zh": "站立前屈手撑地，脚不动手走到平板再走回起身",
+      "en": "Fold to the floor, walk hands out to a high plank, walk back and stand"
+    },
+    "phase.start": {
+      "zh": "前屈手走",
+      "en": "Fold and walk out"
+    },
+    "phase.peak": {
+      "zh": "平板停稳",
+      "en": "Hold high plank"
+    },
+    "phase.end": {
+      "zh": "走回站直",
+      "en": "Walk back and stand"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 2.367,
+      "peak": 3.567,
+      "end": 5.367,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

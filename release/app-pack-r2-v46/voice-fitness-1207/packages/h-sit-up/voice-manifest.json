@@ -1,0 +1,317 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-sit-up",
+  "definitionSha256": "8a0387847622b804b7b8d2ecb49563dbc696cd456c73b0068c28facdfe0dfefb",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.9,
+    "peak": 1.9,
+    "end": 3.167,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "仰卧起坐（屈膝）",
+        "ref": {
+          "path": "packages/h-sit-up/voice/zh/name.m4a",
+          "sha256": "cffc7abfb1098c710a98d98587c5489d8eb2358d3884087daa197dd562691e9a",
+          "bytes": 13160,
+          "durationSeconds": 1.462857
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "193870579aa1614b5fec215cf911e099204d7ff6fb336c1a5d928a4c4bd36a9f",
+          "ttsFingerprint": "0fed03506310841fe36362943f95dae3e8b1cdeca2c0a1cf9d497d25799741a5"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 73
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "双手交叉抱胸，先卷起上背，再一路坐直",
+        "ref": {
+          "path": "packages/h-sit-up/voice/zh/primaryCue.m4a",
+          "sha256": "90a0423be895ee109690a8dce86c812b331d409c370c287bf7232a49ae50ef34",
+          "bytes": 31514,
+          "durationSeconds": 3.715193
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "c5537a7a8ba23c434f3fd16d898c90e631848cb318860c1325db214c8d1fa8e5",
+          "ttsFingerprint": "e50dd667324c318d4ea9d76411bad5b202124f559c07769c3a825cdf83d3c8d2"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 95
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "卷起",
+        "ref": {
+          "path": "packages/h-sit-up/voice/zh/phase.start.m4a",
+          "sha256": "876b7c4b2995601646e0dda838114068ee028289a46c4f15daa342bea54667c9",
+          "bytes": 6895,
+          "durationSeconds": 0.696599
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "4ab3e98a82bb3797fe912c7d15049b5a030510ce36e608938f8c90c775769803",
+          "ttsFingerprint": "ea5cb7abe2caa3169dda9432a992e188f3da2106b9e86905be1110399825cd8a"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 87
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.9,
+          "gapSeconds": 1.0,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "坐直",
+        "ref": {
+          "path": "packages/h-sit-up/voice/zh/phase.peak.m4a",
+          "sha256": "1e864815b8e5aa5bff39bf533f06f90ca5fd6a3dcadd2535c29793149389cd37",
+          "bytes": 6271,
+          "durationSeconds": 0.650159
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "3c4cc3ba7f20142c31c79f5c5117952b942fda31646d0e3aaa978bb74bb9d381",
+          "ttsFingerprint": "6e6dd267b08544c7fedeb0d78737b99aa791ed2b35761f9dfef4b668a799cecb"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -3.4,
+          "leadMs": 40,
+          "tailMs": 100
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.9,
+          "gapSeconds": 1.267,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "慢慢躺回",
+        "ref": {
+          "path": "packages/h-sit-up/voice/zh/phase.end.m4a",
+          "sha256": "0510a13e954907c7cb96a38ec58e0665a52f4358c4ac489c2b85d58561170481",
+          "bytes": 9222,
+          "durationSeconds": 0.998458
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "0cd6aa764a0a6f817d100cd9f7951c3688808c2392bc1e9270bc9a6f4f9dfdda",
+          "ttsFingerprint": "218643d758bc062664275311d239543ffd0c2d820115b782adf3633bcc7f1717"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 98
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.167,
+          "gapSeconds": 4.833,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Bent-Knee Sit-Up",
+        "ref": {
+          "path": "packages/h-sit-up/voice/en/name.m4a",
+          "sha256": "8d2a61e7e3c42da627ac83e1403167800b5cc147f703d6be0006cb7887630beb",
+          "bytes": 7972,
+          "durationSeconds": 0.835918
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "3acdd7fc936a03ffb79bd6c2dd749ea2fa2ca5e0656315f41c11abccedf19315",
+          "ttsFingerprint": "0c018908883c41151c60a2a137ec05f93d0b931f1dfa3289d9c8e1f5284b7e49"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 66
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Arms crossed on your chest, curl up, then sit all the way up",
+        "ref": {
+          "path": "packages/h-sit-up/voice/en/primaryCue.m4a",
+          "sha256": "87acfbab7d14299898c0a67e425345e84a3fb9d619430ec8d8bde1e2e6699879",
+          "bytes": 29418,
+          "durationSeconds": 3.436553
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "1c92463c282f21ee29ed769963a6a5d8020991b95e78aaecb8c048b878013037",
+          "ttsFingerprint": "b588b44667fe2d5d7f494320cf45cfac11970905fd651ed1fd3a8ec286ecfc27"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 77
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Curl up",
+        "ref": {
+          "path": "packages/h-sit-up/voice/en/phase.start.m4a",
+          "sha256": "ec64bd4981b9c3cf7a2bb7148556b8aef3160e29a7859cc3134985d56891a8e0",
+          "bytes": 6162,
+          "durationSeconds": 0.626939
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "7f57610f793cf97c3cc5e497325b182ebac0f9bbaf22167ba1fb3d697f8c45b1",
+          "ttsFingerprint": "83e4496fd806b705dcb65d7a4e6d07d6e35f2d4c826eafd4eefeeb196b2f16de"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 77
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.9,
+          "gapSeconds": 1.0,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "Sit tall",
+        "ref": {
+          "path": "packages/h-sit-up/voice/en/phase.peak.m4a",
+          "sha256": "a420c1e96c74d026bd1f0b0eb48c299a1bfaf51ba3ef8120cac403d0562dd1c5",
+          "bytes": 7609,
+          "durationSeconds": 0.812698
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "59fae203488d6352bd8493541260e2f2f243fef8a0f20839ad712e65669ca81c",
+          "ttsFingerprint": "103f161dcbb22a09b535e603e06f670cbf909eba695d2bb56cacd54a2b8dd1aa"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.6,
+          "leadMs": 40,
+          "tailMs": 93
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.9,
+          "gapSeconds": 1.267,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Roll down",
+        "ref": {
+          "path": "packages/h-sit-up/voice/en/phase.end.m4a",
+          "sha256": "a81a042603b2b33d00b407f4c07ae32f717877e36d135be69860a5009ee84707",
+          "bytes": 7467,
+          "durationSeconds": 0.766259
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "b1e42e5cb28b74734abfff3ff08979a437467e8d3d1768336f4ad798779147b2",
+          "ttsFingerprint": "b1f3e3c7a97081f1b3b6957e911b06bf2aa5746a8af95bbe62072bc002d75deb"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 76
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.167,
+          "gapSeconds": 4.833,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": []
+  },
+  "status": "technical-passed"
+}

@@ -1,0 +1,164 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-kneeling-feet-out-sit-back",
+  "text": {
+    "path": "catalog/production/v3-text/h-kneeling-feet-out-sit-back.json",
+    "sha256": "539e84e81c80b0af98cc121b768702de4f897d9cbdc19f1798ac0bc0de22ed57",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-yao/recipes/h-kneeling-feet-out-sit-back.json",
+    "sha256": "6103b8a7bb38ab29f310d34498151e1c1ba3295c3d56ae6ccd1d4b51aa3dfdc3",
+    "spec": "drill-anim/specs/h-kneeling-feet-out-sit-back.js",
+    "specSha256Lf": "a3db751f92afc2f79fdf075f73a539780ece2f99bc5c4489f9a80494f989ab10"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "跪姿分脚后坐",
+      "en": "Kneeling Feet-Out Sit-Back"
+    },
+    "purpose": {
+      "zh": "跪着两膝分得比胯宽，两只脚背连同小腿下段搭在瑜伽砖上、脚在胯两侧外面，臀部向后、向下坐再起来；让大腿在向内转的位置上反复受力，练胯向内转的活动范围，也练臀部和大腿前侧",
+      "en": "Kneeling with your knees wider than your hips and the tops of your feet and lower shins resting on yoga blocks outside your hips, sit your hips back and down, then rise again. It loads your thighs while they are turned inward, building how far your hips turn in and working your glutes and the fronts of your thighs."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "上身一直立直，臀部往后坐向两脚之间",
+          "en": "Keep your upper body tall and sit back toward the space between your feet"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "在垫子上跪立，两膝分开、明显比胯宽；身后两侧各平放一块瑜伽砖（也可用一摞书），两只脚背连同小腿下段搭在砖上，小腿稍微向外分，双手抱在胸前。",
+          "en": "Kneel tall on a mat with your knees clearly wider than your hips. Lay a yoga block flat behind you on each side (a stack of books works too) and rest the tops of your feet and lower shins on them, shins angled slightly out. Cross your arms over your chest."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "上身保持立直，臀部慢慢向后、向下坐，坐到自己舒服能停住的深度，停 1 到 2 秒，再夹紧臀部把胯向前顶起，回到跪立。做得轻松以后，可以坐得再深一点。",
+          "en": "Keeping your upper body tall, sit your hips back and down as deep as feels comfortable and pause 1 to 2 seconds, then squeeze your glutes and drive your hips forward to tall kneeling. Once it feels easy, sit a little deeper."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "往后坐时吸气，夹紧臀部顶回跪立时呼气。",
+          "en": "Breathe in as you sit back and breathe out as you squeeze your glutes and rise to kneeling."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "坐下时上身往前趴，或者一屁股往下砸",
+        "en": "Folding your chest forward as you sit, or dropping down hard."
+      },
+      {
+        "zh": "两只脚往里收、压到屁股下面，膝盖被扭着",
+        "en": "Letting your feet tuck in under your seat so your knees get twisted."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "膝盖内侧或前侧不舒服时，坐得浅一点",
+        "en": "If the inside or front of your knees feels uncomfortable, sit less deep."
+      },
+      {
+        "zh": "脚背压着疼时，在砖上垫一条折叠毛巾",
+        "en": "If the tops of your feet hurt, lay a folded towel over the blocks."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "glutes",
+        "quadriceps"
+      ],
+      "synergistMuscles": [
+        "adductors",
+        "abs"
+      ],
+      "equipment": [
+        "mat",
+        "block"
+      ],
+      "position": "kneeling",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 4,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "跪姿分脚后坐",
+      "en": "Kneeling Feet-Out Sit-Back"
+    },
+    "primaryCue": {
+      "zh": "上身一直立直，臀部往后坐向两脚之间",
+      "en": "Keep your upper body tall and sit back toward the space between your feet"
+    },
+    "phase.start": {
+      "zh": "跪立",
+      "en": "Tall kneeling"
+    },
+    "phase.peak": {
+      "zh": "往后坐",
+      "en": "Sitting back"
+    },
+    "phase.end": {
+      "zh": "顶回跪立",
+      "en": "Back to tall kneeling"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.0,
+      "peak": 2.2,
+      "end": 4.167,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

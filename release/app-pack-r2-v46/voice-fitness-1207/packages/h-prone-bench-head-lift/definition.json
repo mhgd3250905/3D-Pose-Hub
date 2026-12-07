@@ -1,0 +1,169 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-prone-bench-head-lift",
+  "text": {
+    "path": "catalog/production/v3-text/h-prone-bench-head-lift.json",
+    "sha256": "10cb6cab4f211b106fc0560605b00753b8aef5da4bd62a9eb018329593a2c381",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-yao-sk/recipes/h-prone-bench-head-lift.json",
+    "sha256": "4aa2906c6d801db5fe3d13649f6fd114855eb285c27abd4d6025d2700f5b08ce",
+    "spec": "drill-anim/specs/h-prone-bench-head-lift.js",
+    "specSha256Lf": "d15be60e975794d08e1100286033611821fa3a67628c7483ed1fcd66b5a726ad"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "俯卧凳沿悬头抬头",
+      "en": "Prone Bench Head Lift"
+    },
+    "purpose": {
+      "zh": "趴在长凳上，头和脖子伸出凳头，让头往下沉、再用脖子后面的力气把头抬回到和后背一条线；专练脖子后面，常低头看手机、伏案的人可以多练",
+      "en": "Lie face down on a bench with your head and neck past the end. Let your head sink, then use the back of your neck to lift it back level with your back. It strengthens the back of your neck, handy if you spend hours looking down at a phone or desk."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "低头时下巴找胸口，抬头抬到和背一条线",
+          "en": "Chin toward your chest, then lift level with your back"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "找一张平凳或结实的沙发边，趴上去，胸口上沿刚好卡在凳子头上，脖子和头伸出凳外。两腿伸直放在凳上，两只手在凳子两边自然垂下，指尖快碰到地面。",
+          "en": "Lie face down on a flat bench or the edge of a sturdy sofa, with the top of your chest right at the end so your neck and head are off the edge. Legs long on the bench, arms hanging down on either side, fingertips just above the floor."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "让头一点点往下沉，下巴靠向胸口，沉到底稍停；再用脖子后面的力气把头抬起来，抬到后脑勺和后背在一条线上就停，别再往上仰。",
+          "en": "Let your head sink little by little, chin toward your chest, and pause at the bottom. Then use the back of your neck to lift your head until the back of your head is in line with your back. Stop there; don't tip it further up."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "头往下沉时吸气，抬头时呼气，别憋气。",
+          "en": "Breathe in as your head sinks and breathe out as you lift it; don't hold your breath."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "抬过头，仰着脖子、眼睛去看前面",
+        "en": "Lifting too far, craning the neck to look ahead."
+      },
+      {
+        "zh": "头一下掉下去，再借着往回弹的劲甩上来",
+        "en": "Letting the head drop and bouncing it back up."
+      },
+      {
+        "zh": "肩膀跟着耸到耳朵边，用肩膀帮着抬",
+        "en": "Shrugging the shoulders up to help lift the head."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "脖子疼或发麻时，头只沉一半、抬一半，还不舒服就停",
+        "en": "If your neck hurts or tingles, lift through half the range; stop if it still bothers you."
+      },
+      {
+        "zh": "头晕时先停，双手扶地、慢慢从凳子上下来",
+        "en": "If you feel dizzy, stop, put your hands on the floor and get off the bench carefully."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "neck"
+      ],
+      "synergistMuscles": [
+        "upper-back"
+      ],
+      "equipment": [
+        "bench"
+      ],
+      "position": "prone",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.0
+        },
+        {
+          "id": "rest",
+          "seconds": 0.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "俯卧凳沿悬头抬头",
+      "en": "Prone Bench Head Lift"
+    },
+    "primaryCue": {
+      "zh": "低头时下巴找胸口，抬头抬到和背一条线",
+      "en": "Chin toward your chest, then lift level with your back"
+    },
+    "phase.start": {
+      "zh": "让头往下沉",
+      "en": "Let it sink"
+    },
+    "phase.peak": {
+      "zh": "下巴靠胸口",
+      "en": "Chin to chest"
+    },
+    "phase.end": {
+      "zh": "抬到一条线",
+      "en": "Lift level"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.1,
+      "peak": 2.4,
+      "end": 3.333,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

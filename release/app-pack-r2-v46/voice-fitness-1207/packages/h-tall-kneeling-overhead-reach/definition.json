@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-tall-kneeling-overhead-reach",
+  "text": {
+    "path": "catalog/production/v3-text/h-tall-kneeling-overhead-reach.json",
+    "sha256": "e5bcbfb336e17cb7c7258411fcf625915ad2a0ac3077e24f0f4e6223790048b3",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b11-hark/recipes/h-tall-kneeling-overhead-reach.json",
+    "sha256": "44b0c6ce0f2b7c10abb03c69019ccd06a2d551bf8ac28b078fc55682d80865ed",
+    "spec": "drill-anim/specs/h-tall-kneeling-overhead-reach.js",
+    "specSha256Lf": "9b41963da781d31031caccf54b3a195d161d60c1bf3a5ef259d6e99551d48770"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "跪立双臂上举",
+      "en": "Tall-Kneeling Overhead Reach"
+    },
+    "purpose": {
+      "zh": "跪着把腿和屁股锁住，专练举手过头时腰不往前顶",
+      "en": "Kneeling takes your legs out of it so you practise reaching overhead without arching your back."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "跪直夹紧屁股，两臂伸直举过头顶",
+          "en": "Kneel tall, squeeze your butt and reach both arms overhead"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "先平举到肩高，再接着往上举，手臂贴到耳朵边。",
+          "en": "Raise to shoulder height first, then on up beside your ears."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "从膝盖到头顶一条直线，屁股别往脚跟坐。",
+          "en": "Knees to head in one line; don't sit back toward your heels."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "手举高了，肋骨跟着往前翻、腰塌下去",
+        "en": "Ribs flaring and lower back sagging as the arms go up."
+      },
+      {
+        "zh": "屁股往后坐，人跪不直",
+        "en": "Hips drifting back so you're not kneeling tall."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "膝盖跪着疼就多垫一层垫子或叠条毛巾",
+        "en": "If your knees hurt, put a folded towel or extra mat under them."
+      },
+      {
+        "zh": "手臂贴不到耳朵边，就举到能举的高度，别挺腰去凑",
+        "en": "If your arms won't reach your ears, stop where they go. Don't arch your back to get there."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "deltoids",
+        "abs"
+      ],
+      "synergistMuscles": [
+        "glutes",
+        "upper-back"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "kneeling",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 10,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "跪立双臂上举",
+      "en": "Tall-Kneeling Overhead Reach"
+    },
+    "primaryCue": {
+      "zh": "跪直夹紧屁股，两臂伸直举过头顶",
+      "en": "Kneel tall, squeeze your butt and reach both arms overhead"
+    },
+    "phase.start": {
+      "zh": "向前平举",
+      "en": "Raise forward"
+    },
+    "phase.peak": {
+      "zh": "举过头顶",
+      "en": "Overhead"
+    },
+    "phase.end": {
+      "zh": "两臂放下",
+      "en": "Arms down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.8,
+      "peak": 2.4,
+      "end": 4.133,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

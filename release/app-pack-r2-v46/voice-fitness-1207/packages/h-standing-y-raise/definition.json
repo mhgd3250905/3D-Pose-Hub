@@ -1,0 +1,157 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-standing-y-raise",
+  "text": {
+    "path": "catalog/production/v3-text/h-standing-y-raise.json",
+    "sha256": "10ef3c1003555c3d2c0bb131bd795094f2e41c14e7dd4bd22823b7095e359a4e",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b14/recipes/h-standing-y-raise.json",
+    "sha256": "afdfa6145432a93b306bc55acaff96dd7851e19123d0b1d9cc8194d88814d527",
+    "spec": "drill-anim/specs/h-standing-y-raise.js",
+    "specSha256Lf": "6b1e7812e1c2f71b6111790a4e55424cd842be5a5a725032938c8cf8b826d21f"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "站姿 Y 字上举",
+      "en": "Standing Y Raise"
+    },
+    "purpose": {
+      "zh": "站着把直臂举成 Y 字，练上背和肩膀，让圆肩、驼背的人站得更挺",
+      "en": "Raise straight arms into a Y while standing to work your upper back and shoulders and help you stand taller."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "直臂从身体两侧经前面举成 Y 字",
+          "en": "Raise straight arms up the front into a Y"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "两手比肩宽，掌心朝里相对，肩膀往下放。",
+          "en": "Hands wider than shoulders, palms facing in, shoulders down."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "肋骨往里收，举到顶上腰别往前挺。",
+          "en": "Draw your ribs in; don't arch your lower back at the top."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "举手时耸肩",
+        "en": "Shrugging as the arms rise."
+      },
+      {
+        "zh": "两手并得太窄，举成了 I 字",
+        "en": "Hands too close together, making an I instead of a Y."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "肩膀举到顶上夹着疼，就举到不疼的高度",
+        "en": "If the shoulder pinches overhead, raise only to where it doesn't."
+      },
+      {
+        "zh": "想加量就拿两瓶水，别一上来用重哑铃",
+        "en": "To add load, hold water bottles before trying heavy dumbbells."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "upper-back",
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "traps",
+        "scapular"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 12,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 0.8
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        },
+        {
+          "id": "rest",
+          "seconds": 0.2
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "站姿 Y 字上举",
+      "en": "Standing Y Raise"
+    },
+    "primaryCue": {
+      "zh": "直臂从身体两侧经前面举成 Y 字",
+      "en": "Raise straight arms up the front into a Y"
+    },
+    "phase.start": {
+      "zh": "举成Y",
+      "en": "Raise to Y"
+    },
+    "phase.peak": {
+      "zh": "够高",
+      "en": "Reach tall"
+    },
+    "phase.end": {
+      "zh": "放回体侧",
+      "en": "Arms down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.8,
+      "peak": 1.6,
+      "end": 3.033,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

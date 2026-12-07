@@ -1,0 +1,165 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-kneeling-forearm-plank-towel-reach",
+  "text": {
+    "path": "catalog/production/v3-text/h-kneeling-forearm-plank-towel-reach.json",
+    "sha256": "472cf22a5318227feb8037531c413aea9bc392e70733a4883b11a168a0a19c4a",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-r14j/recipes/h-kneeling-forearm-plank-towel-reach.json",
+    "sha256": "1b6eabcb778ea2a391034e994509792235139cb9e25abb777a3ad014a04ba2eb",
+    "spec": "drill-anim/specs/h-kneeling-forearm-plank-towel-reach.js",
+    "specSha256Lf": "3b3ff953c2a06d6b026e6db304a9187976759fff5326e2152c08fdc4f843d3ee"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "跪姿前臂撑滑巾前伸",
+      "en": "Kneeling Forearm Plank Towel Reach"
+    },
+    "purpose": {
+      "zh": "练习一只手往前伸时，腰和胯不往下掉。",
+      "en": "Practise keeping your hips and lower back steady as one hand reaches forward."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "双膝和一侧前臂撑稳，另一只手把毛巾往前推。",
+          "en": "Keep both knees and one forearm planted as the other palm slides the towel forward."
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双膝放在地上，左肘在左肩下方。右掌贴住折好的毛巾，肩、胯和膝排成斜直线。",
+          "en": "Set both knees down and the left elbow under the left shoulder. Put your right palm on a folded towel and line up your shoulders, hips, and knees."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "右掌沿地面往前推毛巾。胸口和胯朝下，腰别塌，眼睛看地面。",
+          "en": "Slide the towel forward with your right palm. Keep your chest and hips facing the floor and look down without letting the lower back sag."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "伸到腰和胯能保持原位的位置停一下，再把毛巾拉回。做完同一侧再换另一侧。",
+          "en": "Pause where you can keep the shape, then slide back. Finish your sets on one side before switching."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "伸手时腰往下掉，或胯转向一边。",
+        "en": "Letting your lower back sag or rotating your hips as you reach."
+      },
+      {
+        "zh": "把撑地的小臂抬起来，或伸手时把掌心抬离毛巾。",
+        "en": "Lifting the supporting forearm or taking your palm off the towel."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "滑远时一旦腰往下掉，就把毛巾推短一点。",
+        "en": "Use a shorter slide if your lower back starts to sag."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "abs",
+        "obliques"
+      ],
+      "synergistMuscles": [
+        "deltoids",
+        "serratus"
+      ],
+      "equipment": [
+        "towel"
+      ],
+      "position": "kneeling",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 6,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2
+        },
+        {
+          "id": "hold",
+          "seconds": 1
+        },
+        {
+          "id": "back",
+          "seconds": 2
+        },
+        {
+          "id": "rest",
+          "seconds": 1
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "跪姿前臂撑滑巾前伸",
+      "en": "Kneeling Forearm Plank Towel Reach"
+    },
+    "primaryCue": {
+      "zh": "双膝和一侧前臂撑稳，另一只手把毛巾往前推。",
+      "en": "Keep both knees and one forearm planted as the other palm slides the towel forward."
+    },
+    "phase.start": {
+      "zh": "往前推毛巾",
+      "en": "Slide the towel forward"
+    },
+    "phase.peak": {
+      "zh": "伸远停一下",
+      "en": "Pause at the reach"
+    },
+    "phase.end": {
+      "zh": "拉回毛巾",
+      "en": "Slide the towel back"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.7,
+      "peak": 2.0,
+      "end": 4.033,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

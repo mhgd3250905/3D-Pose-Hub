@@ -1,0 +1,152 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-downdog-calf-pedal",
+  "text": {
+    "path": "catalog/production/v3-text/h-downdog-calf-pedal.json",
+    "sha256": "2a1dcdfd5fa68ad3273674bdfa556895bf4c56881fe7786524d34b66db2414dd",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-downdog-calf-pedal.json",
+    "sha256": "ea9771d6fada47aa91bbe12c6debd176ef8d6f7f8942e0c8898fe25b2f246c64",
+    "spec": "drill-anim/specs/h-downdog-calf-pedal.js",
+    "specSha256Lf": "d10b47f8131ada98696e77a96ed0085c94dd38630c86fa416b408f4e4db02e63"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "下犬交替踩脚跟",
+      "en": "Downward Dog Calf Pedal"
+    },
+    "purpose": {
+      "zh": "在下犬式里双手双脚撑住不动，两条腿轮流一边屈膝、一边伸直把脚跟往地面压；动态拉伸小腿和大腿后侧，常用来热身",
+      "en": "Hold a downward dog with your hands and feet planted, and take turns bending one knee while straightening the other leg and pressing that heel toward the floor. A moving stretch for your calves and the backs of your thighs, great as a warm-up."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "一腿弯一腿直，脚跟往下压",
+          "en": "One knee bends, the other heel presses down"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "从下犬式开始：双手撑地与肩同宽，双脚与胯同宽，屁股推到最高，背和手臂成一条直线。",
+          "en": "Start in a downward dog: hands shoulder-width apart, feet hip-width apart, hips pushed up high, back and arms in one long line."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "一侧膝盖弯曲、脚跟抬起，另一条腿伸直、脚跟往地面压，感觉小腿后面被拉开；两边轮流换，手脚始终不挪位置。",
+          "en": "Bend one knee and lift that heel while you straighten the other leg and press its heel toward the floor, feeling the back of your calf open up. Keep switching sides without moving your hands or feet."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "屁股跟着往下掉，背弯成弓形",
+        "en": "Letting your hips drop and your back round."
+      },
+      {
+        "zh": "手或脚跟着动，换腿时整个身体晃",
+        "en": "Shifting your hands or feet, so your whole body rocks as you switch."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腿后面太紧就两边都多弯一点膝盖，脚跟不用碰到地面",
+        "en": "If the backs of your legs are tight, keep both knees a little more bent; your heels don't need to reach the floor."
+      },
+      {
+        "zh": "手腕撑着不舒服就把手指张开，或者先停下休息",
+        "en": "If your wrists feel uncomfortable, spread your fingers wide or take a break."
+      }
+    ],
+    "tags": {
+      "category": "stretch",
+      "activeMuscles": [
+        "calves",
+        "hamstrings"
+      ],
+      "synergistMuscles": [
+        "deltoids",
+        "abs"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "other",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "startingSide": null,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 20,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_cycle",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "下犬交替踩脚跟",
+      "en": "Downward Dog Calf Pedal"
+    },
+    "primaryCue": {
+      "zh": "一腿弯一腿直，脚跟往下压",
+      "en": "One knee bends, the other heel presses down"
+    },
+    "phase.start": {
+      "zh": "下犬撑稳",
+      "en": "Downward dog"
+    },
+    "phase.peak": {
+      "zh": "一腿屈一腿压",
+      "en": "One bends, one presses"
+    },
+    "phase.end": {
+      "zh": "换另一侧",
+      "en": "Switch sides"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 0.0,
+      "end": 0.6,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

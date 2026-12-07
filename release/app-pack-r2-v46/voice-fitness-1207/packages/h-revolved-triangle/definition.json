@@ -1,0 +1,144 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-revolved-triangle",
+  "text": {
+    "path": "catalog/production/v3-text/h-revolved-triangle.json",
+    "sha256": "2086d01537a2d0771bbc321c0ffd5978c13bb962d89eb697fdbea02f52576ec0",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-revolved-triangle.json",
+    "sha256": "2d418cdc41260a196c7ba8b164345eda7d9fff3c9ec074bc8f40d875e7c927bc",
+    "spec": "drill-anim/specs/h-revolved-triangle.js",
+    "specSha256Lf": "21b17452bc07b6a754d454dfb08ccdce29ebfd21def6113a61f55db7e8a4a2cf"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "扭转三角式（扶砖）",
+      "en": "Revolved Triangle (Block)"
+    },
+    "purpose": {
+      "zh": "前后分腿、两腿伸直，上身前折并向前腿方向转过去，另一侧手扶在前脚外侧的瑜伽砖上、同一侧手臂伸直指天，拉伸腿后侧、开胯，同时活动上背的转动",
+      "en": "Split stance with both legs straight, fold forward and turn your chest toward the front leg, the other-side hand on a yoga block outside the front foot and the same-side arm reaching straight up. Stretches the backs of your legs, opens your hips and works upper-back rotation."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "两腿伸直，胸口转向前腿，上方手臂指天",
+          "en": "Both legs straight, chest turns toward the front leg, top arm to the ceiling"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "前后分腿约一条腿长，前脚尖朝前，后脚尖稍向外，两只脚全掌踩地；两膝伸直。",
+          "en": "Step your feet about one leg length apart, front toes forward and back toes turned out a little, both feet flat; straighten both knees."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "上身向前折，另一侧手放在前脚外侧的瑜伽砖上、手臂伸直；同一侧手臂伸直向上，胸口转开。一侧做完再换另一侧。",
+          "en": "Fold forward and place the other-side hand on a yoga block outside your front foot, arm straight; reach the same-side arm straight up and turn your chest open. Finish one side before switching."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "前腿膝盖弯了，或者后脚跟抬起来",
+        "en": "Bending the front knee or lifting the back heel."
+      },
+      {
+        "zh": "只转头和手臂，胸口还朝着地面",
+        "en": "Turning only your head and arm while your chest still faces the floor."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "够不到砖就把砖竖高，或者手扶在椅子座面上；前腿后侧很紧时膝盖微弯",
+        "en": "If you can't reach the block, stand it on its tall side or rest your hand on a chair seat; if the back of your front leg is very tight, soften the knee a little."
+      },
+      {
+        "zh": "只转到舒服的位置，起身时先把手收回、再慢慢站起来",
+        "en": "Only twist as far as feels comfortable; to come out, bring your arm down first, then rise slowly."
+      }
+    ],
+    "tags": {
+      "category": "stretch",
+      "activeMuscles": [
+        "hamstrings",
+        "obliques"
+      ],
+      "synergistMuscles": [
+        "glutes",
+        "upper-back",
+        "calves"
+      ],
+      "equipment": [
+        "block"
+      ],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 30,
+      "restSeconds": 15
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "timer"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "扭转三角式（扶砖）",
+      "en": "Revolved Triangle (Block)"
+    },
+    "primaryCue": {
+      "zh": "两腿伸直，胸口转向前腿，上方手臂指天",
+      "en": "Both legs straight, chest turns toward the front leg, top arm to the ceiling"
+    },
+    "phase.start": {
+      "zh": "分腿站稳",
+      "en": "Split stance"
+    },
+    "phase.peak": {
+      "zh": "前折转身",
+      "en": "Fold and twist"
+    },
+    "phase.end": {
+      "zh": "保持转开",
+      "en": "Hold the twist"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 4.0,
+      "end": 8,
+      "method": "flat pulse (hold): 0 / mid / end (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

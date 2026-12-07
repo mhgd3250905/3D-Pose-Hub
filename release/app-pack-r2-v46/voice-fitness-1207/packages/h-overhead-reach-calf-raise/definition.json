@@ -1,0 +1,153 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-overhead-reach-calf-raise",
+  "text": {
+    "path": "catalog/production/v3-text/h-overhead-reach-calf-raise.json",
+    "sha256": "c2c88d391bcb1776a30dc55ebadf6db0d171b74d5707399bf734d8f62e6ebed0",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b15/recipes/h-overhead-reach-calf-raise.json",
+    "sha256": "b2d8f7bf1a8022c8bf96f52a6238cf829283adbcaee36a3555ea2ea8994903a0",
+    "spec": "drill-anim/specs/h-overhead-reach-calf-raise.js",
+    "specSha256Lf": "424e8e42e4f269d0c8bef8740a5eea2042c8ba153abbd05587ae59ea7659bcce"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "双臂上举提踵",
+      "en": "Overhead Reach Calf Raise"
+    },
+    "purpose": {
+      "zh": "双臂举过头再踮脚，练小腿，也练全身站直、站稳的能力",
+      "en": "Calf raises with arms overhead train your calves and your ability to stand tall and balanced."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "双臂举过头，脚后跟踮高，整个人往上长",
+          "en": "Arms overhead, rise high on your toes, grow tall"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "两脚和胯一样宽，膝盖伸直但别锁死。",
+          "en": "Feet hip-width apart, knees straight but not locked."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "踮起时大脚趾那边压地，脚踝别往外歪。",
+          "en": "Press through the big-toe side as you rise; don't let the ankles roll out."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "踮脚时身子往前倒",
+        "en": "Tipping forward as you rise."
+      },
+      {
+        "zh": "脚踝往外翻，压在小脚趾那边",
+        "en": "Ankles rolling out onto the little-toe side."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "站不稳就先把手放在胸前做",
+        "en": "If you wobble, keep your hands at your chest first."
+      },
+      {
+        "zh": "举手时肩膀夹着疼，就举到不疼的高度",
+        "en": "If your shoulders pinch, raise the arms only to where it doesn't."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "calves"
+      ],
+      "synergistMuscles": [
+        "deltoids",
+        "upper-back",
+        "abs"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 12,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "双臂上举提踵",
+      "en": "Overhead Reach Calf Raise"
+    },
+    "primaryCue": {
+      "zh": "双臂举过头，脚后跟踮高，整个人往上长",
+      "en": "Arms overhead, rise high on your toes, grow tall"
+    },
+    "phase.start": {
+      "zh": "踮脚",
+      "en": "Heels up"
+    },
+    "phase.peak": {
+      "zh": "踮住",
+      "en": "Hold high"
+    },
+    "phase.end": {
+      "zh": "落脚跟",
+      "en": "Heels down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 11.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 2.0,
+      "peak": 2.8,
+      "end": 4.533,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

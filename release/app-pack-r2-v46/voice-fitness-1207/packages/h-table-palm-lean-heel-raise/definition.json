@@ -1,0 +1,163 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-table-palm-lean-heel-raise",
+  "text": {
+    "path": "catalog/production/v3-text/h-table-palm-lean-heel-raise.json",
+    "sha256": "10a30f3c70dc28a96dc2998971c7d9a0ac7439e84133bec85a5ef408e8d75a48",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-yao/recipes/h-table-palm-lean-heel-raise.json",
+    "sha256": "6753f562e8d558242870a4b4909b55114f476f906249e8f7d7b803262d100846",
+    "spec": "drill-anim/specs/h-table-palm-lean-heel-raise.js",
+    "specSha256Lf": "84ad2e5dd9e690a7d88e54d594f52cbac1cea157d38957e8c337311880fdf8d4"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "扶桌压掌踮脚前倾",
+      "en": "Table Palm Press with Heel Raise"
+    },
+    "purpose": {
+      "zh": "双掌平按在桌沿，踮起脚尖的同时把体重往前压到手掌上，再落回；让手腕慢慢适应往后弯着承重，同时练小腿",
+      "en": "With both palms flat on the edge of a desk, rise onto your toes and lean your weight forward onto your palms, then come back. Gets your wrists used to bearing weight while bent back and works your calves."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "踮脚往前压，手掌整个贴住桌面",
+          "en": "Rise up and lean forward, whole palms flat on the desk"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "站在桌前约一步远，身体前倾，双臂伸直，双掌平按在桌沿、指尖朝前，与肩同宽。",
+          "en": "Stand about a step back from a desk, lean forward with straight arms, palms flat on the edge of the desk, fingers forward, shoulder-width apart."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "用 1.5 秒踮起脚尖，同时把体重往前压到手掌上；停 1 秒，再用 2 秒落下脚跟、把重心收回。手臂一直伸直。",
+          "en": "Over 1.5 seconds rise onto your toes and lean your weight onto your palms. Pause 1 second, then take 2 seconds to lower your heels and bring the weight back. Keep your arms straight."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "踮脚往前压时呼气，落下脚跟时吸气。",
+          "en": "Breathe out as you rise onto your toes and lean in, breathe in as the heels come down."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "手掌根抬起，只用手指撑在桌上",
+        "en": "Letting the heels of your hands lift so only your fingers hold the desk."
+      },
+      {
+        "zh": "弯肘、塌腰，用身体往下沉代替往前压",
+        "en": "Bending your elbows and sagging in the middle instead of leaning forward."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "先确认桌子稳、不会滑动",
+        "en": "Make sure the desk is steady and will not slide."
+      },
+      {
+        "zh": "手腕有刺痛时，往前压少一点，或者先只踮脚不前压",
+        "en": "If your wrists feel sharp, lean forward less, or just rise onto your toes without leaning."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "forearms",
+        "calves"
+      ],
+      "synergistMuscles": [
+        "deltoids",
+        "triceps"
+      ],
+      "equipment": [
+        "table"
+      ],
+      "position": "standing",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 2.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "扶桌压掌踮脚前倾",
+      "en": "Table Palm Press with Heel Raise"
+    },
+    "primaryCue": {
+      "zh": "踮脚往前压，手掌整个贴住桌面",
+      "en": "Rise up and lean forward, whole palms flat on the desk"
+    },
+    "phase.start": {
+      "zh": "双掌按桌",
+      "en": "Palms on desk"
+    },
+    "phase.peak": {
+      "zh": "踮脚前压",
+      "en": "Toes up, lean"
+    },
+    "phase.end": {
+      "zh": "落脚收回",
+      "en": "Heels down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.0,
+      "peak": 2.0,
+      "end": 4.033,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

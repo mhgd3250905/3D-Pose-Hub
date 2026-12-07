@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-chair-seated-thoracic-extension-reach",
+  "text": {
+    "path": "catalog/production/v3-text/h-chair-seated-thoracic-extension-reach.json",
+    "sha256": "98ff2f20bdec71ae155f10932e18a0f914a6317c5c5dd3821a15ac5532bad8ad",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-chair-seated-thoracic-extension-reach.json",
+    "sha256": "17baa96870d5b7f08ed0d83775c4391e29bf038b7808ad777c28b89bcd5f2576",
+    "spec": "drill-anim/specs/h-chair-seated-thoracic-extension-reach.js",
+    "specSha256Lf": "7911ea4e12be75d0be091bad695371c8aacefa4e989b1a9efd427152a6fc4200"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "坐椅持物胸椎后仰",
+      "en": "Seated Chair Thoracic Extension Reach"
+    },
+    "purpose": {
+      "zh": "坐在椅面前半、双手合握一只哑铃或一本厚书直臂举起，用上背后仰打开胸口和肩前侧，同时让胯和下背保持安稳不乱晃",
+      "en": "Sitting on the front half of a chair holding a dumbbell or thick book with straight arms, extending the upper back to open the chest and shoulders while keeping the hips and lower back grounded."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "坐椅前半握住两端，直臂上抬，上背后仰开胸",
+          "en": "Sit forward holding both ends, arms straight, open your upper back"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "坐在稳固椅子的前半段，臀部贴实椅面，双脚平踩地面、膝盖约九十度；双手合握一只哑铃两端（或一本厚书两侧），双臂伸直举到身体前上方约四十五度。",
+          "en": "Sit on the front half of a sturdy chair with your glutes planted, feet flat on the floor, and knees near ninety degrees; hold both ends of a dumbbell (or the sides of a thick book) with straight arms raised forward and up around forty-five degrees."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "保持胯和双腿不动、臀部不离椅面，用三秒把上背顺畅向后仰、胸口朝斜上方打开，双臂随上身一起向后移，视线跟着胸口微抬；在顶峰停一秒，再用两秒回到坐直位。",
+          "en": "Keep your hips, legs, and feet completely still with glutes on the seat; spend three seconds opening your upper back and lifting your chest upward as your straight arms travel back with your torso, hold one second, then take two seconds to return upright."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "上背没打开却把腰往前顶塌，或者臀部往椅面后挪借力",
+        "en": "Collapsing and overarching the lower back instead of extending the upper back, or shifting your hips back on the seat."
+      },
+      {
+        "zh": "后仰时把双肘弯下来、耸肩夹脖子，或者把头过度往后甩",
+        "en": "Bending the elbows, shrugging the shoulders toward the ears, or throwing the head far back."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "重物选轻重量哑铃或厚书即可，后仰集中在胸口和上背，下背发紧时收小后仰角度、别硬塌腰",
+        "en": "Use a light dumbbell or thick book and focus the opening in your upper back; ease back the range if your lower back tightens instead of overarching."
+      },
+      {
+        "zh": "椅子放稳不滑动，臀部全程坐稳在椅面前半，脖子跟着上背自然延展不后折",
+        "en": "Keep the chair steady, keep your glutes planted on the front half of the seat, and let your neck follow your upper back comfortably without craning."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "upper-back"
+      ],
+      "synergistMuscles": [
+        "shoulders",
+        "abs"
+      ],
+      "equipment": [
+        "chair",
+        "dumbbell"
+      ],
+      "position": "seated",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 3.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 2.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "坐椅持物胸椎后仰",
+      "en": "Seated Chair Thoracic Extension Reach"
+    },
+    "primaryCue": {
+      "zh": "坐椅前半握住两端，直臂上抬，上背后仰开胸",
+      "en": "Sit forward holding both ends, arms straight, open your upper back"
+    },
+    "phase.start": {
+      "zh": "上背打开",
+      "en": "Open upper back"
+    },
+    "phase.peak": {
+      "zh": "停稳一秒",
+      "en": "Hold open"
+    },
+    "phase.end": {
+      "zh": "坐回挺直",
+      "en": "Return upright"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.1,
+      "peak": 3.0,
+      "end": 4.967,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

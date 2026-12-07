@@ -1,0 +1,322 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-band-squat-to-row",
+  "definitionSha256": "3d98ca257727cf3616f18aedfcb405a3aff6cc2ac8711bebe036241187ab0b9c",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.667,
+    "peak": 1.467,
+    "end": 2.167,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "弹力带深蹲接划船",
+        "ref": {
+          "path": "packages/h-band-squat-to-row/voice/zh/name.m4a",
+          "sha256": "149262b1f20b2bc4edf7c905365289c9d297f462a64b8e9d80c007d5eef14711",
+          "bytes": 15461,
+          "durationSeconds": 1.741497
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "37af48354b7803587f727683885649a1ab6afb40051ee623ee1c43938f5ce0b5",
+          "ttsFingerprint": "8b966110dd6079a3440114aa2ad3dfc01962bbaaf3ac05e7f10f493fc2138180"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 81
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "蹲下伸臂，起身拉到肋旁",
+        "ref": {
+          "path": "packages/h-band-squat-to-row/voice/zh/primaryCue.m4a",
+          "sha256": "4ba9a362fa57764a22bad8eb37ea2d009f43d90fc803d627a352979e2f0b40aa",
+          "bytes": 20223,
+          "durationSeconds": 2.321995
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "296812c3bcba8d45387cb266a18a2c9fc3dc8fa7001b6716eeedabb6259fd085",
+          "ttsFingerprint": "e3ee2069c6c9c819fc26254e2065fd3174bd978386cdf9acc87507db6f800b5d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 82
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "伸臂蹲下",
+        "ref": {
+          "path": "packages/h-band-squat-to-row/voice/zh/phase.start.m4a",
+          "sha256": "1ef3e465c690405f44d55e64fee5b10bdcf3a639c6d5b28b75a2796406751ff7",
+          "bytes": 9512,
+          "durationSeconds": 1.021678
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "688cc4ce7517deb5c5333c5b6fdbc8532821fbe20f3ba4f0b887a45c6735a70a",
+          "ttsFingerprint": "9a5f6fb8e9c3135361cc174bcd071cbdf5286bb1f60014d936b2dfe7b015b167"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.6,
+          "leadMs": 30,
+          "tailMs": 82
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.667,
+          "gapSeconds": 0.8,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "起身拉到肋旁",
+        "ref": {
+          "path": "packages/h-band-squat-to-row/voice/zh/phase.peak.m4a",
+          "sha256": "7a97398dc8829782285b9eb2cff66869e07e5944dc2e7f49ee78a2063a43e561",
+          "bytes": 11975,
+          "durationSeconds": 1.323537
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "a8872b4dc9017d68e4aba6d1e979f4f1c693c47e93be5810dcfdeece9121bde1",
+          "ttsFingerprint": "ab590dbced79d1e601430571d454b18a70f032fa32352cc4065916cd89524b5a"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -3.3,
+          "leadMs": 40,
+          "tailMs": 74
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.467,
+          "gapSeconds": 0.7,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "慢慢伸回",
+        "ref": {
+          "path": "packages/h-band-squat-to-row/voice/zh/phase.end.m4a",
+          "sha256": "0a2c96f47d716dc42536d4697285999aee6f211b9f00507a7aaabfc85f83d1e8",
+          "bytes": 9611,
+          "durationSeconds": 1.044898
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "af2dbfc41dedb7613c6365169d16ac2fea119bd2df427e7dba84836c6697bde4",
+          "ttsFingerprint": "12f5a212606a0d842bdee734520d77cc034788e770d7af55e61fc71143413b94"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.8,
+          "leadMs": 40,
+          "tailMs": 95
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.167,
+          "gapSeconds": 7.833,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Band Squat to Row",
+        "ref": {
+          "path": "packages/h-band-squat-to-row/voice/en/name.m4a",
+          "sha256": "621e5e8b74aa9d480db6b8222694716ee7b2e8d3be54409d228b83be58698501",
+          "bytes": 10139,
+          "durationSeconds": 1.091338
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "cd8892ec2dc574305d5031d2b3c50b2c268ffb8ba258bcab877c88793dfeca2e",
+          "ttsFingerprint": "700748bcd4316b39335b7856d8e70235b2a3c7e5de0694cec7b1c900a7d27e15"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 71
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Squat with long arms, row as you stand",
+        "ref": {
+          "path": "packages/h-band-squat-to-row/voice/en/primaryCue.m4a",
+          "sha256": "f9425b24f45db6ddebc5dced5e5a6ca4e762d33a36395733a17a5cc72f726b0e",
+          "bytes": 20249,
+          "durationSeconds": 2.321995
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "5273ef5fea42ddc4116246cd1bf8ca31a55a9a9eedfe885fc44339d4a6c3fef9",
+          "ttsFingerprint": "e7ad49cf00ecacaecd3e40f641ccefe2a4c9a337b40d4e795d74d77a944a29e9"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 72
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Squat, arms long",
+        "ref": {
+          "path": "packages/h-band-squat-to-row/voice/en/phase.start.m4a",
+          "sha256": "e855b21e63462a3ec2a9de4ec159fd69657ac15ee2b6e87f99c0b51f5450cc66",
+          "bytes": 13197,
+          "durationSeconds": 1.462857
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "d714ba75a304f64810a58093d9d24969b17cc6098af2dce70e98a7ba3561d141",
+          "ttsFingerprint": "3022ea23f2c48f2db82e67ba91f4b73b1f2de386eb731082fb9a732930e8e496"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.0,
+          "leadMs": 40,
+          "tailMs": 83
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.667,
+          "gapSeconds": 0.8,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Stand and row",
+        "ref": {
+          "path": "packages/h-band-squat-to-row/voice/en/phase.peak.m4a",
+          "sha256": "7b7a5aecd4c07ed7f51b00d4fc6d17f56e1a4c7af570a8b3b98131c0e21ca484",
+          "bytes": 9054,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "f9cd55c386e13d55c781bd985a096d4c079d09f928dde4acf014cebd74b1e6da",
+          "ttsFingerprint": "fc3f2c945b71efd76f6d3c0c9ec1dae9c421299ebb07e2818a3f0177fe0f63f4"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 95
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.467,
+          "gapSeconds": 0.7,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.end": {
+        "text": "Arms back out",
+        "ref": {
+          "path": "packages/h-band-squat-to-row/voice/en/phase.end.m4a",
+          "sha256": "0d8e0082280a429fe54246216b328c298964f56e3cfdc14906cdfa09b3249ab2",
+          "bytes": 9084,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "aa6d4eb1f4769bd96a3c28b9f7692d7a998075299df9ddf173a2fdf3fca75d3f",
+          "ttsFingerprint": "95502bb1d7d9f8538bf6d2a1cea6f8606ac7f314f3fcb346325c025299542c63"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 75
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 2.167,
+          "gapSeconds": 7.833,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-band-squat-to-row/voice/zh/phase.start.m4a",
+      "packages/h-band-squat-to-row/voice/zh/phase.peak.m4a",
+      "packages/h-band-squat-to-row/voice/en/phase.start.m4a",
+      "packages/h-band-squat-to-row/voice/en/phase.peak.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

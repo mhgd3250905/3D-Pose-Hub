@@ -1,0 +1,162 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-table-heel-loaded-hinge",
+  "text": {
+    "path": "catalog/production/v3-text/h-table-heel-loaded-hinge.json",
+    "sha256": "d1e534e07e59e22dddba95b7f0c05f63cf4647c21b684c7ebd1fcbf05ef09425",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-r14j/recipes/h-table-heel-loaded-hinge.json",
+    "sha256": "4cf771870b199ca4897a69e392bd64fee1872039a120e3286bec732b17cdc783",
+    "spec": "drill-anim/specs/h-table-heel-loaded-hinge.js",
+    "specSha256Lf": "f11600200c410492338b11de8f0faf424b6cb775314dcb14cae940f6cddc285b"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "单脚搭桌持铃俯身",
+      "en": "Heel-on-Table Dumbbell Fold"
+    },
+    "purpose": {
+      "zh": "练大腿后侧和臀部的力量。",
+      "en": "Build strength in the backs of your thighs and your glutes."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "背放平，胯往后推，握铃的手臂自然下垂。",
+          "en": "Keep your back flat, send your hips back, and let the dumbbell hang."
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "面对约半米高的稳桌，把一只脚跟搭在桌面，脚尖朝上。搭桌腿伸直，站着的腿膝盖微弯。",
+          "en": "Face a sturdy table roughly half a metre high. Set one heel on the top with toes up. Keep that leg straight and the standing knee slightly bent."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "搭桌腿同一侧的手握一只哑铃，另一只手扶胯。往前倾约四十五度，让铃沿支撑腿前方下放。",
+          "en": "Hold one dumbbell in the hand on the raised leg’s side and put the other hand on your hip. Lean forward about 45 degrees, lowering the weight in front of the standing leg."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "到底停一秒，再回到站直。做完同一侧，再换另一侧。",
+          "en": "Pause for one second at the bottom, then return to standing. Finish one side before switching."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "低头弓背，或弯手肘把铃往上提。",
+        "en": "Rounding your back or bending your elbow to lift the weight."
+      },
+      {
+        "zh": "搭桌腿弯起来，或哑铃碰到抬起的大腿。",
+        "en": "Bending the raised knee or letting the dumbbell hit the raised thigh."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "桌面放稳，脚跟放不稳时就少往前倾一点。",
+        "en": "Use a stable table and lean less far forward if your heel starts to slip."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "hamstrings",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "erectors",
+        "core"
+      ],
+      "equipment": [
+        "table",
+        "dumbbell"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 3
+        },
+        {
+          "id": "hold",
+          "seconds": 1
+        },
+        {
+          "id": "back",
+          "seconds": 2
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "单脚搭桌持铃俯身",
+      "en": "Heel-on-Table Dumbbell Fold"
+    },
+    "primaryCue": {
+      "zh": "背放平，胯往后推，握铃的手臂自然下垂。",
+      "en": "Keep your back flat, send your hips back, and let the dumbbell hang."
+    },
+    "phase.start": {
+      "zh": "胯往后推",
+      "en": "Send your hips back"
+    },
+    "phase.peak": {
+      "zh": "底部停住",
+      "en": "Pause at the bottom"
+    },
+    "phase.end": {
+      "zh": "回到站直",
+      "en": "Return to standing"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.0,
+      "peak": 3.0,
+      "end": 5.033,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

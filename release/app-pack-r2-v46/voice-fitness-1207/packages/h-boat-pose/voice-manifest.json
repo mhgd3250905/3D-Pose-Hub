@@ -1,0 +1,321 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-boat-pose",
+  "definitionSha256": "6351854a24526dc914cccc066c382b463b06067772ea647d4400aeacfbdc0c36",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.8,
+    "peak": 1.7,
+    "end": 5.0,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "屈膝船式",
+        "ref": {
+          "path": "packages/h-boat-pose/voice/zh/name.m4a",
+          "sha256": "831a106b41a8329305963e9b500328eadfc6765cb648f5220845552a3c5a225c",
+          "bytes": 9724,
+          "durationSeconds": 1.044898
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "ffb9687281a32937ec500685747428053b3df0165bfc284c54d328b9b14a1b69",
+          "ttsFingerprint": "2b2e37280aa6462ee01dda98f71333a1521bc6a2dd3961baff78e219a8fb7b70"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -3.1,
+          "leadMs": 30,
+          "tailMs": 85
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "背挺直后倾，小腿抬平，双臂平伸掌心相对",
+        "ref": {
+          "path": "packages/h-boat-pose/voice/zh/primaryCue.m4a",
+          "sha256": "eab06f04e64108d226bc05022a63a5579f1e8cfa8d05aeebb4032be313f70206",
+          "bytes": 35532,
+          "durationSeconds": 4.202812
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "19b8a1fa52b9aeb39a8e795fd3ff4c0e37750ce808461d32bf9e00c1cd968792",
+          "ttsFingerprint": "104914e79047bf55856a5603f2c857a3413e66547d2b003b7f9d1d07dd8f88cf"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 83
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "坐稳屈膝",
+        "ref": {
+          "path": "packages/h-boat-pose/voice/zh/phase.start.m4a",
+          "sha256": "b2e5a01cb7c85735595e201a927b994eb2289c573670b9cca440c8dc60ee043f",
+          "bytes": 8995,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "26e99eca92da0d5fdebe61cda6d791e2c7377cc78ad173779e257937ffb86626",
+          "ttsFingerprint": "1d666d19e9f5b739ea8bacdf27bc0869bd957a979163c616b39ae80c0ae3f0e0"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 82
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.8,
+          "gapSeconds": 0.9,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "后倾抬腿",
+        "ref": {
+          "path": "packages/h-boat-pose/voice/zh/phase.peak.m4a",
+          "sha256": "90971a5d462884b7f353965b434f61bf663a72cd0f2091f14888b6612cb96917",
+          "bytes": 9546,
+          "durationSeconds": 1.021678
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "ff06260953826b4605a865b307d86a175b88e3536edc8a5a3904d0e87922e5a8",
+          "ttsFingerprint": "e400b2938a559dcd61cd6cebbc1230f98871ff4b20c1d69c8ddf4460468ebd4a"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 72
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.7,
+          "gapSeconds": 3.3,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "放脚回坐",
+        "ref": {
+          "path": "packages/h-boat-pose/voice/zh/phase.end.m4a",
+          "sha256": "d8aea52e12d3083928e6a566c7c8992fe12192bd5f5118c4f202972eb5fbc949",
+          "bytes": 8949,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "1d7cb9674cc18b5dc9dd9def5ea475a729b4fec54a16400f078b53a69cb9b4d2",
+          "ttsFingerprint": "859c3b5371b773e11a453f7916b01f199963ca9dec1624ef3b658e7dd767609d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 82
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 5.0,
+          "gapSeconds": 1.0,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Bent-Knee Boat Pose",
+        "ref": {
+          "path": "packages/h-boat-pose/voice/en/name.m4a",
+          "sha256": "8b7b8f1706c8c69a5db58852bf3e47504229cfa776533aad4eaaf8696fb2b134",
+          "bytes": 10375,
+          "durationSeconds": 1.137778
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "14fad7814d2916340cbeba58fb23323cf091835b8dc24a6dc4c26d75e8239291",
+          "ttsFingerprint": "f244a8bf47e1b495ced0777544803bc8e6768231ff4216e69f80fd10e502403c"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.1,
+          "leadMs": 30,
+          "tailMs": 78
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Lean back with a straight spine, lift your shins parallel to the floor, arms forward",
+        "ref": {
+          "path": "packages/h-boat-pose/voice/en/primaryCue.m4a",
+          "sha256": "718faa9c76567f1aa7cdccec961d88b62c1473074ff36ca979fddb68fb0b3eda",
+          "bytes": 38782,
+          "durationSeconds": 4.574331
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "2669bb2d637207bf6fa9da9e4c78a218732cdc1e9ddd267bdeb04bb4679d500a",
+          "ttsFingerprint": "a859fd6a7b6e6d632bbda92d77b6ce3780ede29d7f472ac4a18ba3cf93076750"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 74
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Sit tall, knees bent",
+        "ref": {
+          "path": "packages/h-boat-pose/voice/en/phase.start.m4a",
+          "sha256": "d7fe0e056f8c80a39da8d5e0055b3f57e4f8cd98b8bb9959ad8de12962bbdd61",
+          "bytes": 13645,
+          "durationSeconds": 1.555737
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "643f617337b19fa88277b5a6f6a4d5356220fb81fd23685df97f8623be1b0f84",
+          "ttsFingerprint": "b34a08b1ae1ca1ab773e6df59469206948c0915c62f9e8b5949739a1d40cc619"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.1,
+          "leadMs": 30,
+          "tailMs": 86
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.8,
+          "gapSeconds": 0.9,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Lean back, shins level",
+        "ref": {
+          "path": "packages/h-boat-pose/voice/en/phase.peak.m4a",
+          "sha256": "4efad000d6c4d51aab0b916d2fd7b1d991edbc5e8cbfce8b6622ac91fda92ca1",
+          "bytes": 14145,
+          "durationSeconds": 1.602177
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "c7d4e4225f198095d70ddf78756c325721c7eed0f0a1bfcf955c0486e30f40a1",
+          "ttsFingerprint": "cda82dda56135bc27b609740a43a69fc8ed89804bd62061f6494b602d98d9608"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 102
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.7,
+          "gapSeconds": 3.3,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Lower feet, sit up",
+        "ref": {
+          "path": "packages/h-boat-pose/voice/en/phase.end.m4a",
+          "sha256": "de1099c328c53c4a9cf06c92ccfa194f9567e217b83e6bb89d5f670024a38a89",
+          "bytes": 12446,
+          "durationSeconds": 1.393197
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "d4cf81fee7baca23b2c66995959314cade5f3a13d995ac75d3381d1e2ee1c790",
+          "ttsFingerprint": "a3fccd7ff79c16d4c1013d4234c4896c629664e4acfa220f0b62c8dd597160cd"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -1.6,
+          "leadMs": 40,
+          "tailMs": 83
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 5.0,
+          "gapSeconds": 1.0,
+          "fit": "schedule-early"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-boat-pose/voice/zh/phase.start.m4a",
+      "packages/h-boat-pose/voice/en/phase.start.m4a",
+      "packages/h-boat-pose/voice/en/phase.end.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

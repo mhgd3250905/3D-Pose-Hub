@@ -1,0 +1,158 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-supine-band-march",
+  "text": {
+    "path": "catalog/production/v3-text/h-supine-band-march.json",
+    "sha256": "a3741cf256f18276b31b1138a302afae52d93acb33f127e87d0ae7c5f7997aa0",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b9-hark/recipes/h-supine-band-march.json",
+    "sha256": "a7bb547f4905bbeb4de6c28803bd9c0db4eb82d0595d553389ac86ec1de0e8b2",
+    "spec": "drill-anim/specs/h-supine-band-march.js",
+    "specSha256Lf": "ea02e3b813dcae440c4dbefcd643302f77d8b1ee8cb5992930095763d2420b5f"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "仰卧套脚弹力带交替提膝",
+      "en": "Supine Mini-Band March"
+    },
+    "purpose": {
+      "zh": "练肚子和大腿根前面，躺着腰贴地就能练",
+      "en": "Trains your abs and the front of your hips with your back flat on the floor."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "腰贴住地，一条腿把膝盖往胸口提",
+          "en": "Keep your back on the floor and lift one knee toward your chest"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "弹力带套在两只脚的脚心，另一只脚踩实地，别被带子拽起来。",
+          "en": "Band round both arches; the other foot stays planted, don't let the band lift it."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "两条腿轮着提，两边都提过一回才记 1 次。",
+          "en": "Take turns with each knee; one lift on each side counts as one."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "提膝时腰拱起来，腰下面能塞进一只手",
+        "en": "Back arching off the floor as the knee comes up."
+      },
+      {
+        "zh": "膝盖甩上去，带子一松脚又砸回地上",
+        "en": "Swinging the knee up and letting the foot slap back down."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腰发酸时膝盖提低一点，或先不套带子练",
+        "en": "If your lower back gets achy, lift the knee lower or try it without the band."
+      },
+      {
+        "zh": "带子太紧拽得腿发抖，就换根轻一点的",
+        "en": "If the band is so tight your legs shake, switch to a lighter one."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "abs",
+        "hip-flexors"
+      ],
+      "synergistMuscles": [
+        "obliques"
+      ],
+      "equipment": [
+        "mini-band",
+        "mat"
+      ],
+      "position": "supine",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 0.6
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "仰卧套脚弹力带交替提膝",
+      "en": "Supine Mini-Band March"
+    },
+    "primaryCue": {
+      "zh": "腰贴住地，一条腿把膝盖往胸口提",
+      "en": "Keep your back on the floor and lift one knee toward your chest"
+    },
+    "phase.start": {
+      "zh": "腰贴住地",
+      "en": "Back flat"
+    },
+    "phase.peak": {
+      "zh": "膝盖提起",
+      "en": "Knee up"
+    },
+    "phase.end": {
+      "zh": "脚踩回地",
+      "en": "Foot down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.7,
+      "peak": 1.5,
+      "end": 2.733,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

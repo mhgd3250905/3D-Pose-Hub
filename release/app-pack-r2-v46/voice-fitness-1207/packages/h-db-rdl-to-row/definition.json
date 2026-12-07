@@ -1,0 +1,163 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-rdl-to-row",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-rdl-to-row.json",
+    "sha256": "33a5ea121af7a20b2c0aad4dfdd965668361e92fc23d494fe215bc4d06410310",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-db-rdl-to-row.json",
+    "sha256": "c5024b6cc30154dbc690623ce9963336e4f9492be782e802bf84a10e183a800d",
+    "spec": "drill-anim/specs/h-db-rdl-to-row.js",
+    "specSha256Lf": "9c96c5fd5ab8434060ee01f1d615de0b724b086c1902ede9d2bbf872df16badb"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "哑铃硬拉接俯身划船",
+      "en": "Dumbbell RDL to Row"
+    },
+    "purpose": {
+      "zh": "双手各握一只哑铃站直，屁股往后推、背保持平直，俯身让哑铃沿腿前方滑到膝盖下方；停在这个位置把哑铃划到肋旁，慢慢放回后再起身站直；一个动作同时练大腿后侧、臀部和后背",
+      "en": "Stand tall with a dumbbell in each hand. Push your hips back with a flat back and lean forward until the dumbbells slide down past your knees. Hold that lean, row the dumbbells to your ribs, lower them slowly, then stand back up. Works the backs of your thighs, your glutes and your upper back in one move."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "背平俯身，再把哑铃拉到肋旁",
+          "en": "Lean forward with a flat back, then row"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚与胯同宽站直，双手各握一只哑铃垂在大腿前，掌心朝向身体，膝盖微微弯曲。",
+          "en": "Stand with your feet hip-width apart, a dumbbell in each hand hanging in front of your thighs, palms facing you, knees slightly bent."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "屁股往后推，背保持平直，俯身让哑铃沿腿前方滑到膝盖下方；在这里停住，屈肘把哑铃拉到肋旁，手肘贴着身体，掌心慢慢转向里；再把手臂慢慢放直，然后推胯向前站直。",
+          "en": "Push your hips back and keep your back flat as you lean forward, letting the dumbbells slide down the front of your legs to just below your knees. Hold there and bend your elbows to pull the dumbbells to your ribs, elbows close to your body, palms turning in. Lower your arms slowly until they are straight, then drive your hips forward to stand tall."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "俯身时弓背、低头",
+        "en": "Rounding your back or dropping your head as you lean forward."
+      },
+      {
+        "zh": "划船时上身跟着抬起来借力",
+        "en": "Lifting your chest to help the row instead of holding the lean."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腰背不舒服就俯身浅一点，换轻一点的哑铃",
+        "en": "If your lower back feels uncomfortable, lean forward less and use lighter dumbbells."
+      },
+      {
+        "zh": "起身时用胯往前推，不要用腰往后仰",
+        "en": "Stand up by driving your hips forward, not by leaning back."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "hamstrings",
+        "glutes",
+        "lats",
+        "upper-back"
+      ],
+      "synergistMuscles": [
+        "lower-back",
+        "biceps",
+        "forearms"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "startingSide": null,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.25
+        },
+        {
+          "id": "hold",
+          "seconds": 0.4
+        },
+        {
+          "id": "back",
+          "seconds": 1.9
+        },
+        {
+          "id": "rest",
+          "seconds": 0.45
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "哑铃硬拉接俯身划船",
+      "en": "Dumbbell RDL to Row"
+    },
+    "primaryCue": {
+      "zh": "背平俯身，再把哑铃拉到肋旁",
+      "en": "Lean forward with a flat back, then row"
+    },
+    "phase.start": {
+      "zh": "背平俯身",
+      "en": "Lean forward"
+    },
+    "phase.peak": {
+      "zh": "拉到肋旁",
+      "en": "Row to ribs"
+    },
+    "phase.end": {
+      "zh": "放回起身",
+      "en": "Lower and stand"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.7,
+      "peak": 1.567,
+      "end": 4.333,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

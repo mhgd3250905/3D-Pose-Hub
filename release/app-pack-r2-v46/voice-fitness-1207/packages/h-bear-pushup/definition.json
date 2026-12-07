@@ -1,0 +1,156 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-bear-pushup",
+  "text": {
+    "path": "catalog/production/v3-text/h-bear-pushup.json",
+    "sha256": "37e5390ebc33ca9933eabe2bd6a14cce856b20a89c13a5ef9f01a2e14f449050",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-bear-pushup.json",
+    "sha256": "6a3d165e9f8f3c2efa88c351c949c5fe0a0dffa83002447c7c8cad08dd32b958",
+    "spec": "drill-anim/specs/h-bear-pushup.js",
+    "specSha256Lf": "acb4abdb326599d8ae653f8b2b69e134ccfec5a840c1df687ee4ef21af31610a"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "熊式俯卧撑",
+      "en": "Bear Push-Up"
+    },
+    "purpose": {
+      "zh": "在双膝悬空的熊式姿下做弯肘俯卧撑，集中练肩膀前侧、手臂后侧和腹部发力",
+      "en": "Do bent-knee bear push-ups with hovering knees to build shoulder, triceps, and midsection pressing strength."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "双膝悬空离垫，弯肘让头落向两手前方再推起",
+          "en": "Hover your knees, bend your elbows, lower your head ahead of your hands"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "四点支撑双手放肩下、脚趾回勾踩垫，双膝抬离垫面约三厘米，背部保持平直。",
+          "en": "Set hands under shoulders and tuck your toes, float both knees about three centimeters off the mat with a flat back."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "手肘向后外侧自然弯曲，让头与胸口落向两手前方并留出离垫空隙，再发力撑回手臂伸直。",
+          "en": "Bend your elbows back at an angle to lower your head ahead of your hands with clear mat space, then press back to straight arms."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "下放时膝盖掉到垫子上，或者屁股越撅越高变成倒 V 腿伸直",
+        "en": "Letting your knees drop to the mat or straightening your legs up into a pike."
+      },
+      {
+        "zh": "手肘向两侧猛外撇，或者头部撞向垫子没控住距离",
+        "en": "Flaring your elbows wide to the sides or dropping your head too close to the mat."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "手腕发紧酸痛时先活动手腕，或把双手改撑在俯卧撑架上",
+        "en": "Warm up your wrists first, or grip push-up handles if your wrists feel sore."
+      },
+      {
+        "zh": "肩膀发沉撑不起来时，减小下放深度或把双膝轻轻着垫退阶练习",
+        "en": "If your shoulders fatigue, lower less deeply or rest your knees lightly on the mat to regress."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "deltoids",
+        "triceps",
+        "chest"
+      ],
+      "synergistMuscles": [
+        "abs",
+        "quadriceps"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "quadruped",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "熊式俯卧撑",
+      "en": "Bear Push-Up"
+    },
+    "primaryCue": {
+      "zh": "双膝悬空离垫，弯肘让头落向两手前方再推起",
+      "en": "Hover your knees, bend your elbows, lower your head ahead of your hands"
+    },
+    "phase.start": {
+      "zh": "悬膝熊式",
+      "en": "Bear hold"
+    },
+    "phase.peak": {
+      "zh": "弯肘前落",
+      "en": "Lower ahead"
+    },
+    "phase.end": {
+      "zh": "撑回直臂",
+      "en": "Press back up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.667,
+      "peak": 1.467,
+      "end": 2.333,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

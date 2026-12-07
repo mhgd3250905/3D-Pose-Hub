@@ -1,0 +1,152 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-butt-kicks",
+  "text": {
+    "path": "catalog/production/v3-text/h-butt-kicks.json",
+    "sha256": "58fa56f6b85c12ecee7ad58bf498c46737d55af913f8caf47f676bd3c85cab3c",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-butt-kicks.json",
+    "sha256": "73e5fced5aed7fba1302d4ed4135a67c0900abd6dad5ff5abb98ca4d1e71b794",
+    "spec": "drill-anim/specs/h-butt-kicks.js",
+    "specSha256Lf": "34c4f5e693509c98254b3a8cf526bef17970000e22ab5ea8f66dc8ec053b1fc1"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "后踢腿跑",
+      "en": "Butt Kicks"
+    },
+    "purpose": {
+      "zh": "原地小跑，把脚跟往屁股踢，用来热身、让心跳起来，顺带活动大腿前面",
+      "en": "Jog on the spot kicking your heels toward your butt to warm up, raise your heart rate and loosen the front of your thighs."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "脚跟往屁股踢，大腿保持朝下",
+          "en": "Kick your heels toward your butt, thighs pointing down"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "原地小跑，前脚掌轻轻落地，上身直立，手肘弯着前后自然摆。",
+          "en": "Jog on the spot landing lightly on the balls of your feet, chest up, elbows bent and arms swinging naturally."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "两条腿轮流踢，左右各踢一次算 1 次。",
+          "en": "Kick with each leg in turn; one kick on each side counts as 1."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "踢的时候大腿往前抬，变成了高抬腿",
+        "en": "Lifting the thigh forward so it turns into high knees."
+      },
+      {
+        "zh": "上身往前弯，脚后跟砰砰地砸地",
+        "en": "Leaning forward and landing heavily on your heels."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "跑不动就改成原地走：一只脚踩地，另一只脚跟往后勾",
+        "en": "Too much? Walk it instead: one foot on the floor while the other heel curls back."
+      },
+      {
+        "zh": "大腿前面或膝盖发紧，就踢低一点，不用碰到屁股",
+        "en": "If the front of your thigh or your knee feels tight, kick lower; you don't need to touch your butt."
+      }
+    ],
+    "tags": {
+      "category": "cardio",
+      "activeMuscles": [
+        "hamstrings",
+        "calves"
+      ],
+      "synergistMuscles": [
+        "quadriceps",
+        "glute-max"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 15,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 0.7
+        },
+        {
+          "id": "back",
+          "seconds": 0.8
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "后踢腿跑",
+      "en": "Butt Kicks"
+    },
+    "primaryCue": {
+      "zh": "脚跟往屁股踢，大腿保持朝下",
+      "en": "Kick your heels toward your butt, thighs pointing down"
+    },
+    "phase.start": {
+      "zh": "脚跟后踢",
+      "en": "Heel kicks back"
+    },
+    "phase.peak": {
+      "zh": "踢向屁股",
+      "en": "Toward the butt"
+    },
+    "phase.end": {
+      "zh": "落地换脚",
+      "en": "Land, other foot"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 5.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.033,
+      "peak": 0.2,
+      "end": 0.367,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

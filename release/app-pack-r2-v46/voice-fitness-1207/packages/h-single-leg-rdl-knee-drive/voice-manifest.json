@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-single-leg-rdl-knee-drive",
+  "definitionSha256": "d1b0eaf98358ea5ec0efdc87374c60747461b42d5a20603a5c9ac25c6734ac5a",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.833,
+    "peak": 1.7,
+    "end": 4.433,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "单腿前倾接提膝",
+        "ref": {
+          "path": "packages/h-single-leg-rdl-knee-drive/voice/zh/name.m4a",
+          "sha256": "bc3f0f66e9fd04c0028d95041433da3199d5abf6fd1b9b7fe6b88100653d1133",
+          "bytes": 14245,
+          "durationSeconds": 1.602177
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "7d412776fca0949f3808fd2bbdb0cd292700b35f17a4585f89c1aecb45e7b886",
+          "ttsFingerprint": "9ede94b61e355db0a2cc316ceeea7415c68afdf3f9085d9225c007afeaf18ef0"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.7,
+          "leadMs": 40,
+          "tailMs": 82
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "前倾时后腿伸直，起身直接提膝单脚站",
+        "ref": {
+          "path": "packages/h-single-leg-rdl-knee-drive/voice/zh/primaryCue.m4a",
+          "sha256": "59c9e85051efa844d819cd79f640e9558fb074cc40fc1c985f73e3609d7c2e10",
+          "bytes": 29892,
+          "durationSeconds": 3.506213
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "50120a35db39a8c65a9410a13fddffe8718819b46e63dada203b563c7f8cefb3",
+          "ttsFingerprint": "c533a79de8fee03f5675ea4b0078fde1cd8b292c61cdd604d4ee58130784412c"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 96
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "单脚站好",
+        "ref": {
+          "path": "packages/h-single-leg-rdl-knee-drive/voice/zh/phase.start.m4a",
+          "sha256": "586f1d37f83429c93fc4c7001036af13c38da5b2bf6a1635b0e4d11ae9498a1f",
+          "bytes": 9176,
+          "durationSeconds": 0.975238
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "6d60c2a144b2dd8f60f8e3a835dae491f2de511db6e1557f44fbca7f3d34fa44",
+          "ttsFingerprint": "b91317d862a111977f7f663e268dc9c89024110e2e9d20cb8cfd75242df5feb3"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 85
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.833,
+          "gapSeconds": 0.867,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "前倾、后腿伸直",
+        "ref": {
+          "path": "packages/h-single-leg-rdl-knee-drive/voice/zh/phase.peak.m4a",
+          "sha256": "02f1884d3774f4dd40beb2c0926ceddb9ba72e1b48da0f0431a073e16f7544b0",
+          "bytes": 15465,
+          "durationSeconds": 1.741497
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "1caa3b8fbb3399d86ffe4d7088921a4a6007a7da619850c2fc236eb67e2708d7",
+          "ttsFingerprint": "e80facda89934b652b2fcd1e64b62d7efa29fcab35402b219d2edcb66ca14a50"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 71
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.7,
+          "gapSeconds": 2.733,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "提膝单脚站",
+        "ref": {
+          "path": "packages/h-single-leg-rdl-knee-drive/voice/zh/phase.end.m4a",
+          "sha256": "45fc6b2cb25fdd9a310d7e994a47f3b15b35de3961688a2e1b840b12f1c98d0a",
+          "bytes": 10290,
+          "durationSeconds": 1.114558
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "69e9362d0261965bfeb1fbb3ec1fca63e7eb439c095cf0fa089d93be286ed880",
+          "ttsFingerprint": "216713befa6ea8791611d18536dc565294cb9d9c26fbb2ecb21c8313d8b453bb"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 85
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 4.433,
+          "gapSeconds": 5.567,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Single-Leg RDL to Knee Drive",
+        "ref": {
+          "path": "packages/h-single-leg-rdl-knee-drive/voice/en/name.m4a",
+          "sha256": "953a525a8e5939e4e444636427100407609ead1ff5fd0b18bce90503e388733e",
+          "bytes": 17062,
+          "durationSeconds": 1.927256
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "b4f14c1787ef93e2b253612d2c6dd5a27af2bd3c10cabe37a634d17d82ab56f6",
+          "ttsFingerprint": "2184b4ed7d3ae917a161747adedb365f3f85448e1bd2d9e5fb25630b2aafab46"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.2,
+          "leadMs": 30,
+          "tailMs": 87
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Reach the leg back, stand up and drive the knee",
+        "ref": {
+          "path": "packages/h-single-leg-rdl-knee-drive/voice/en/primaryCue.m4a",
+          "sha256": "14b054a2ef4c3ab4955034522f7592ad61c9184fe053f8b12c4235a4c49357f2",
+          "bytes": 21618,
+          "durationSeconds": 2.507755
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "c92b59973b9e3d5c756766f5ad61b757f65f0c4ef6e3782037d1d86109739585",
+          "ttsFingerprint": "79d1c2e791b3e5582811f761b01cba369d11dad6d95d3f517dfbb9fea3ac1845"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -3.7,
+          "leadMs": 40,
+          "tailMs": 98
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Stand on one foot",
+        "ref": {
+          "path": "packages/h-single-leg-rdl-knee-drive/voice/en/phase.start.m4a",
+          "sha256": "58571dcc214c2559edfd1f6283e5d86afc22aa23c676e3b237aa93cf232e96b2",
+          "bytes": 11412,
+          "durationSeconds": 1.253878
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "6a022d1121a87148ce4484ba75729d4415b53e038260f99292bc8545d927ac5c",
+          "ttsFingerprint": "d4dc22d79ce130487b268dbd5c075f273d88b2cd9b3970af0f263f306ea7381b"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 74
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.833,
+          "gapSeconds": 0.867,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Tip forward, leg back",
+        "ref": {
+          "path": "packages/h-single-leg-rdl-knee-drive/voice/en/phase.peak.m4a",
+          "sha256": "aaba826495cac15d3b0e649e7d6b5f50f56215a4ba1d163b7187e57e87ea2741",
+          "bytes": 13839,
+          "durationSeconds": 1.555737
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "8e764a551f1e216812b75056ae29f410770e4a863cbab5cb8ac07cfa4b6fa8e4",
+          "ttsFingerprint": "ebe45d143b1f97b48c93d1cc4933ba035240cf2b1a1cd528ea3d451cce4cae8f"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 66
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.7,
+          "gapSeconds": 2.733,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Knee up, one foot",
+        "ref": {
+          "path": "packages/h-single-leg-rdl-knee-drive/voice/en/phase.end.m4a",
+          "sha256": "42174d52d6e023cf71d70202bcc2e3a44da1bcf8c9a7df6b9e30ddf4d6181987",
+          "bytes": 12411,
+          "durationSeconds": 1.393197
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "4ab2b77789a1fb2ac343fff24bbd810d153dd8ed3d4561877dce22dd521cdc3d",
+          "ttsFingerprint": "e5be7d3156bd682a6caefd735268a19e761bd80eef98cf16596ed890c9cb3837"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.0,
+          "leadMs": 40,
+          "tailMs": 93
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 4.433,
+          "gapSeconds": 5.567,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-single-leg-rdl-knee-drive/voice/zh/phase.start.m4a",
+      "packages/h-single-leg-rdl-knee-drive/voice/en/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

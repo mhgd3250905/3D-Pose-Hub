@@ -1,0 +1,162 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-squat-curl",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-squat-curl.json",
+    "sha256": "7aec74a7099737bb1a1485a87c4174bbfc6de10df66f11644cfb7fa1957f8b33",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-db-squat-curl.json",
+    "sha256": "da1f0dabded395ca4e38107af2307b78099ceade9f2f6c6bf04d17a05028bc8a",
+    "spec": "drill-anim/specs/h-db-squat-curl.js",
+    "specSha256Lf": "77812c481ad2ea903e6c4ff15a971202e8d2749f555f5d67af986515ef586324"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "哑铃深蹲接弯举",
+      "en": "Dumbbell Squat to Curl"
+    },
+    "purpose": {
+      "zh": "双手各握一只哑铃垂在身体两侧，先深蹲到大腿接近水平，站直后接一次双臂弯举，再放回两侧进入下一次；一个动作同时练大腿、臀部和手臂前侧",
+      "en": "With a dumbbell hanging at each side, squat until your thighs are about level, stand up tall, then curl both dumbbells once and lower them back to your sides before the next squat. Works your thighs, glutes and the front of your arms in one move."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "蹲下站直，再弯举一次",
+          "en": "Squat, stand tall, then curl once"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚与肩同宽、脚尖微微朝外，两手各握一只哑铃垂在身体两侧，掌心朝里，手臂伸直。",
+          "en": "Stand with your feet shoulder-width apart and toes turned slightly out, a dumbbell in each hand hanging at your sides, palms facing in, arms straight."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "屁股往后坐，蹲到大腿接近水平，哑铃垂在膝盖外侧；站直后大臂贴住身体，转掌心朝前把哑铃弯到肩前，再慢慢放回身体两侧。",
+          "en": "Sit your hips back and squat until your thighs are about level, the dumbbells hanging outside your knees. Once you are standing tall, keep your upper arms by your sides, turn your palms forward and curl the dumbbells up to your shoulders, then lower them slowly back to your sides."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "还没站直就开始弯举，腿和手臂混在一起甩",
+        "en": "Starting the curl before you are fully standing, so the legs and arms swing together."
+      },
+      {
+        "zh": "弯举时身体往后仰，手肘往前跑",
+        "en": "Leaning back and letting your elbows drift forward as you curl."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "膝盖不舒服就蹲浅一点",
+        "en": "If your knees feel uncomfortable, squat less deep."
+      },
+      {
+        "zh": "弯举时手肘或手腕不舒服，就停下来换更轻的哑铃",
+        "en": "If your elbows or wrists feel uncomfortable as you curl, stop and use lighter dumbbells."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes",
+        "biceps"
+      ],
+      "synergistMuscles": [
+        "hamstrings",
+        "forearms",
+        "abs"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "startingSide": null,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 3.1
+        },
+        {
+          "id": "hold",
+          "seconds": 0.2
+        },
+        {
+          "id": "back",
+          "seconds": 1.05
+        },
+        {
+          "id": "rest",
+          "seconds": 0.65
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "哑铃深蹲接弯举",
+      "en": "Dumbbell Squat to Curl"
+    },
+    "primaryCue": {
+      "zh": "蹲下站直，再弯举一次",
+      "en": "Squat, stand tall, then curl once"
+    },
+    "phase.start": {
+      "zh": "蹲到大腿平",
+      "en": "Squat down"
+    },
+    "phase.peak": {
+      "zh": "站直弯举",
+      "en": "Stand and curl"
+    },
+    "phase.end": {
+      "zh": "放回两侧",
+      "en": "Back to your sides"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.633,
+      "peak": 1.367,
+      "end": 2.0,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

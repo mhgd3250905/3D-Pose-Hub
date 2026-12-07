@@ -1,0 +1,160 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-squat-press",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-squat-press.json",
+    "sha256": "2b9369ed5015ddbfb3d0036fbc54a58b604f5748f7d14ef788a8b1a6e850b47a",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-db-squat-press.json",
+    "sha256": "1891c6e68c65adfc167be4bfb40d6dc6dbf5f6ac42c3f77ff462de9621c55c4a",
+    "spec": "drill-anim/specs/h-db-squat-press.js",
+    "specSha256Lf": "f334585d80521a7903a4e34cca813cfb9a037d7c49ac6250533ec4f4d61b69ed"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "哑铃深蹲推举",
+      "en": "Dumbbell Squat to Press"
+    },
+    "purpose": {
+      "zh": "一下练全身：蹲下练腿和屁股，站起来顺势把哑铃推过头顶练肩膀",
+      "en": "A full-body move: squat to work your legs and glutes, then stand and press the dumbbells overhead for your shoulders."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "站直的劲顺上去，把哑铃推到头顶正上方",
+          "en": "Ride the stand straight into pressing the dumbbells right over your head"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚与肩同宽、脚尖略朝外，哑铃架在肩前，掌心相对。",
+          "en": "Feet shoulder-width, toes turned out a little, dumbbells resting at the front of your shoulders, palms facing each other."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "屁股往后坐到大腿差不多水平，膝盖对着脚尖、脚后跟踩实；推完把哑铃放回肩前再蹲。",
+          "en": "Sit back until your thighs are about level, knees over your toes and heels down; after the press, bring the dumbbells back to your shoulders before the next squat."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "蹲下时脚后跟抬起来，膝盖往里倒",
+        "en": "Heels lifting and knees caving in as you squat."
+      },
+      {
+        "zh": "推的时候腰往后折，肚子往前挺",
+        "en": "Arching your lower back and pushing your belly forward as you press."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "肩膀举过头顶发紧时，换更轻的哑铃，推到耳朵高就行",
+        "en": "If your shoulders feel tight overhead, use lighter dumbbells and press only to ear height."
+      },
+      {
+        "zh": "膝盖蹲深了疼，就只蹲到半蹲",
+        "en": "If your knees hurt in the deep part, squat only halfway."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glute-max",
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "triceps",
+        "abs"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 3.0
+        },
+        {
+          "id": "hold",
+          "seconds": 0.3
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        },
+        {
+          "id": "rest",
+          "seconds": 0.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "哑铃深蹲推举",
+      "en": "Dumbbell Squat to Press"
+    },
+    "primaryCue": {
+      "zh": "站直的劲顺上去，把哑铃推到头顶正上方",
+      "en": "Ride the stand straight into pressing the dumbbells right over your head"
+    },
+    "phase.start": {
+      "zh": "蹲下",
+      "en": "Squat"
+    },
+    "phase.peak": {
+      "zh": "推过头顶",
+      "en": "Press overhead"
+    },
+    "phase.end": {
+      "zh": "放回肩前",
+      "en": "Back to shoulders"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 12.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.9,
+      "peak": 1.9,
+      "end": 2.833,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-pyramid-pose",
+  "text": {
+    "path": "catalog/production/v3-text/h-pyramid-pose.json",
+    "sha256": "ac47724b5e1b9216f7607ad36196f4c48c88f342b9bdd7a942589397aa0c17af",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-pyramid-pose.json",
+    "sha256": "31d3e9ab53d2af0ce7789eecb4d951eeda8d5db980317773ed092b0c35289b37",
+    "spec": "drill-anim/specs/h-pyramid-pose.js",
+    "specSha256Lf": "6cf69b0735147ce6827c1dac71990180c731ac5a4153b3156f88c986682b55d4"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "加强侧伸展式（金字塔式）",
+      "en": "Pyramid Pose"
+    },
+    "purpose": {
+      "zh": "前后分腿站、双腿伸直，从胯部向前腿折叠，拉开前腿大腿后侧和小腿",
+      "en": "Stand in a long split stance with both legs straight and fold from your hips over the front leg to stretch the back of your front thigh and calf."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "双腿伸直，从胯部折叠，上身压向前腿",
+          "en": "Legs straight, fold from your hips over the front leg"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "两脚前后分开约一条腿长，两只脚都踩实，后脚尖向外转约 30 度；双手叉腰，胯摆正朝前。",
+          "en": "Step your feet about a leg length apart front to back, both feet flat, back toes turned out about 30 degrees; hands on your hips, hips square to the front."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "背部保持平直，头和后背连成一线，上身折到大约与地面平行；一侧做完再换另一侧。",
+          "en": "Keep your back flat with your head in line, folding until your chest is about level with the floor. Finish one side before switching."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "为了压得更低，把前腿膝盖弯了",
+        "en": "Bending the front knee to fold lower."
+      },
+      {
+        "zh": "弓背低头，或者胯歪向一边",
+        "en": "Rounding your back and dropping your head, or letting your hips twist."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腿后侧太紧时，双手扶椅子或瑜伽砖，前膝也可以微微弯一点",
+        "en": "If the back of your leg is too tight, rest your hands on a chair or yoga blocks, and soften the front knee a little."
+      },
+      {
+        "zh": "站不稳时，把两脚左右再分开一点，像站在两条铁轨上",
+        "en": "If you wobble, widen your feet side to side a little, like standing on two rails."
+      }
+    ],
+    "tags": {
+      "category": "stretch",
+      "activeMuscles": [
+        "hamstrings",
+        "calves"
+      ],
+      "synergistMuscles": [
+        "glutes",
+        "lower-back"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 30,
+      "restSeconds": 15
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "timer"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "加强侧伸展式（金字塔式）",
+      "en": "Pyramid Pose"
+    },
+    "primaryCue": {
+      "zh": "双腿伸直，从胯部折叠，上身压向前腿",
+      "en": "Legs straight, fold from your hips over the front leg"
+    },
+    "phase.start": {
+      "zh": "分腿站稳",
+      "en": "Split stance"
+    },
+    "phase.peak": {
+      "zh": "从髋折叠",
+      "en": "Fold from the hips"
+    },
+    "phase.end": {
+      "zh": "背平保持",
+      "en": "Flat back, hold"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 4.0,
+      "end": 8,
+      "method": "flat pulse (hold): 0 / mid / end (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

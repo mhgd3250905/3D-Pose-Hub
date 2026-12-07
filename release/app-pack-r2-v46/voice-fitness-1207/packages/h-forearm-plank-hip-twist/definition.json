@@ -1,0 +1,158 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-forearm-plank-hip-twist",
+  "text": {
+    "path": "catalog/production/v3-text/h-forearm-plank-hip-twist.json",
+    "sha256": "cafb95cbf002fdad3c5be508db92c8502c4e163d8e47ab4e0a790b30bbf4f901",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b6-anti/recipes/h-forearm-plank-hip-twist.json",
+    "sha256": "eb3fea1a77258b56fcf6d578c63f908e16c44693058eb1854e276153a1f517fc",
+    "spec": "drill-anim/specs/h-forearm-plank-hip-twist.js",
+    "specSha256Lf": "37f670639a0537dba30fa3593084dd5f0ab8be67090cf6fd464d71c2b44845df"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "前臂平板左右转髋",
+      "en": "Forearm Plank Hip Twist"
+    },
+    "purpose": {
+      "zh": "前臂撑住，胯左右转，练腰两侧",
+      "en": "Twisting your hips side to side in a forearm plank works the sides of your waist."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "肩膀和手肘不动，只转胯，让一边胯往垫子靠",
+          "en": "Shoulders and elbows stay put; turn only your hips so one hip drops toward the mat"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "两脚并拢，眼睛一直看两手中间，头别跟着歪。",
+          "en": "Feet together, eyes between your hands; your head doesn't tilt."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "胯停在离垫子两指高，别砸地；两边各转过一次，记 1 次。",
+          "en": "Stop each hip two fingers above the mat, don't drop onto it. A turn to each side makes one rep."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "肩膀跟着胯一起翻，变成侧撑",
+        "en": "Shoulders rolling with the hips into a side plank."
+      },
+      {
+        "zh": "胯砸到垫子上借力",
+        "en": "Dropping your hip onto the mat."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腰扭着不舒服时，转小一点",
+        "en": "If twisting bothers your lower back, turn less."
+      },
+      {
+        "zh": "做不满就膝盖跪着转",
+        "en": "If you can't finish the set, do it from your knees."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "obliques",
+        "abs"
+      ],
+      "synergistMuscles": [
+        "deltoids",
+        "serratus"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "plank",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.4
+        },
+        {
+          "id": "hold",
+          "seconds": 0.4
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "前臂平板左右转髋",
+      "en": "Forearm Plank Hip Twist"
+    },
+    "primaryCue": {
+      "zh": "肩膀和手肘不动，只转胯，让一边胯往垫子靠",
+      "en": "Shoulders and elbows stay put; turn only your hips so one hip drops toward the mat"
+    },
+    "phase.start": {
+      "zh": "胯往下转",
+      "en": "Twist the hips"
+    },
+    "phase.peak": {
+      "zh": "离垫两指",
+      "en": "Just above the mat"
+    },
+    "phase.end": {
+      "zh": "转回中间",
+      "en": "Back to center"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.5,
+      "peak": 1.5,
+      "end": 2.267,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

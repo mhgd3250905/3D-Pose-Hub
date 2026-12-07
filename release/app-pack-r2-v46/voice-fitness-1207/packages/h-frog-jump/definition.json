@@ -1,0 +1,154 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-frog-jump",
+  "text": {
+    "path": "catalog/production/v3-text/h-frog-jump.json",
+    "sha256": "b16e6929071ced4175083c9300205b7851cd17a2414c93693f4777364a8e2475",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-frog-jump.json",
+    "sha256": "917891f51e3bf382e72e76b55056373f1c1319b75053984c88b4db527e6b6a78",
+    "spec": "drill-anim/specs/h-frog-jump.js",
+    "specSha256Lf": "c884bcca786673145bed329131c930699f73d8a7d428e6b3306117584cc06db9"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "原地青蛙跳",
+      "en": "Frog Jump"
+    },
+    "purpose": {
+      "zh": "蹲到底手点地再往上跳，练大腿、屁股和小腿的爆发力，也让心跳快起来",
+      "en": "Squat all the way down to touch the floor, then jump up. It builds power in your thighs, glutes and calves and gets your heart rate up."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "蹲到底手指点地，再往上跳直身体",
+          "en": "Squat to touch the floor, then jump up tall"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚比肩稍宽、脚尖朝外，屁股往下坐到底，双手在两脚之间用指尖点地，背尽量平。",
+          "en": "Feet a little wider than your shoulders, toes turned out. Sit your hips all the way down and touch the floor between your feet with your fingertips, back as flat as you can."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "前脚掌蹬地跳起，双臂往上甩，空中把身体伸直；落地时前脚掌先着地，屈膝蹲回到底，在原地接着跳。",
+          "en": "Push off the balls of your feet and swing your arms up, stretching your body straight in the air. Land on the balls of your feet, bend your knees back down to the bottom and jump again on the same spot."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "落地时膝盖往里扣",
+        "en": "Knees caving in as you land."
+      },
+      {
+        "zh": "落地腿是直的，砰地砸下去",
+        "en": "Landing stiff-legged with a thud."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "不想跳就先练退阶：深蹲手点地后站起来，踮一下脚",
+        "en": "To skip the jump, squat down to touch the floor, then stand up and rise onto your toes."
+      },
+      {
+        "zh": "在结实、不滑的地上跳；膝盖或脚踝疼就停下",
+        "en": "Jump on firm, non-slip ground, and stop if your knees or ankles hurt."
+      }
+    ],
+    "tags": {
+      "category": "cardio",
+      "activeMuscles": [
+        "quadriceps",
+        "glute-max",
+        "calves"
+      ],
+      "synergistMuscles": [
+        "adductors",
+        "hamstrings"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.4
+        },
+        {
+          "id": "back",
+          "seconds": 0.9
+        },
+        {
+          "id": "rest",
+          "seconds": 0.7
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "原地青蛙跳",
+      "en": "Frog Jump"
+    },
+    "primaryCue": {
+      "zh": "蹲到底手指点地，再往上跳直身体",
+      "en": "Squat to touch the floor, then jump up tall"
+    },
+    "phase.start": {
+      "zh": "蹲到底点地",
+      "en": "Squat and touch"
+    },
+    "phase.peak": {
+      "zh": "跳起伸直",
+      "en": "Jump up tall"
+    },
+    "phase.end": {
+      "zh": "落地蹲回",
+      "en": "Land and sink"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 1.133,
+      "end": 1.333,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-side-lying-oblique-v-up",
+  "text": {
+    "path": "catalog/production/v3-text/h-side-lying-oblique-v-up.json",
+    "sha256": "96d1431bf517f102891b0d5bc8635b98784dd92458401a85f7ba4e30c020ea0a",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b5-hark/recipes/h-side-lying-oblique-v-up.json",
+    "sha256": "cf964f62bf6ed1f81ad9c49ffa16508fe14e3893d29cf4b019acbcec17baa15a",
+    "spec": "drill-anim/specs/h-side-lying-oblique-v-up.js",
+    "specSha256Lf": "3b692067b8a2f7718d0f518fc8df6efac76ca9e0f89b8b155a39faeaf08a7fcf"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "侧卧 V 字起",
+      "en": "Side-Lying Oblique V-Up"
+    },
+    "purpose": {
+      "zh": "练腰两侧，侧躺着把上身和双腿一起抬起来",
+      "en": "Works the sides of your waist by lifting your upper body and both legs together while lying on your side."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "上身和并拢的双腿一起抬，身体折成一个 V",
+          "en": "Lift your upper body and both legs together into a V"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "侧躺成一条直线，下面的手平放在胸前垫子上扶着，上面的手顺着身体往脚的方向伸。",
+          "en": "Lie on your side in one line, bottom hand flat on the mat in front of your chest, top hand reaching along your body toward your feet."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "两条腿像粘在一起，抬起放下都不分开。",
+          "en": "Keep your legs glued together the whole way."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "只抬腿或只抬上身，没有两头一起起",
+        "en": "Lifting only the legs or only the upper body."
+      },
+      {
+        "zh": "两条腿抬着抬着分开了",
+        "en": "Legs drifting apart as they rise."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "抬不高没关系，离开垫子一点就够",
+        "en": "It's fine if you only lift a little off the mat."
+      },
+      {
+        "zh": "腰侧抽筋或腰疼，就只抬腿、上身躺着",
+        "en": "If your side cramps or your back hurts, lift only the legs and keep your upper body down."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "obliques"
+      ],
+      "synergistMuscles": [
+        "abductors",
+        "abs"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "side-lying",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "perSide": "each-side-separately",
+      "sideSwitchSeconds": 10,
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "侧卧 V 字起",
+      "en": "Side-Lying Oblique V-Up"
+    },
+    "primaryCue": {
+      "zh": "上身和并拢的双腿一起抬，身体折成一个 V",
+      "en": "Lift your upper body and both legs together into a V"
+    },
+    "phase.start": {
+      "zh": "两头一起抬",
+      "en": "Lift both ends"
+    },
+    "phase.peak": {
+      "zh": "折成 V 字",
+      "en": "Make a V"
+    },
+    "phase.end": {
+      "zh": "轻轻放平",
+      "en": "Lower softly"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.9,
+      "peak": 1.9,
+      "end": 3.267,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-farmer-walk",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-farmer-walk.json",
+    "sha256": "fc21b4e40eb6f9d1edb20e5879e884d1da56a8712a7aa33cf5413bc605c39f3c",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b8-hark/recipes/h-db-farmer-walk.json",
+    "sha256": "d0ef906b800d5e0335716e83cc40b4a4f2e49351e3c668082218ec7e91de0ef8",
+    "spec": "drill-anim/specs/h-db-farmer-walk.js",
+    "specSha256Lf": "b138b4cac11ed309fd4123771d32ebf0524951acb0c7dbac480347bad24cbbc5"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "双哑铃原地农夫走",
+      "en": "Dumbbell Farmer Walk (in Place)"
+    },
+    "purpose": {
+      "zh": "练握力和上背，拎着重东西也能站得直、走得稳",
+      "en": "Builds grip and upper back so you stay tall carrying something heavy."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "肩膀往后往下放，两只哑铃垂在身体两侧别晃",
+          "en": "Shoulders back and down, dumbbells hanging still at your sides"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "原地小步走，每只脚抬起一拳高，踩回原来的位置。",
+          "en": "March in place with short steps, each foot about a fist high, landing on the same spot."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "上身像头顶有根绳往上拎，别往哪边歪。",
+          "en": "Stand tall like a string pulls your head up; don't lean to either side."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "走起来身子左右晃，哑铃跟着甩",
+        "en": "Rocking side to side so the dumbbells swing."
+      },
+      {
+        "zh": "身子往后靠，腰往后折",
+        "en": "Leaning back and bending at the waist."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "手快握不住时先把哑铃放到地上，换轻一点的再走",
+        "en": "If your grip gives out, set the dumbbells on the floor and go lighter."
+      },
+      {
+        "zh": "腰发酸时换轻哑铃，每组少走几秒",
+        "en": "If your lower back gets sore, use lighter dumbbells and shorten each set."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "forearms",
+        "upper-back"
+      ],
+      "synergistMuscles": [
+        "abs",
+        "glutes",
+        "calves"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "time",
+      "sets": 3,
+      "seconds": 30,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "source": "timer"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "双哑铃原地农夫走",
+      "en": "Dumbbell Farmer Walk (in Place)"
+    },
+    "primaryCue": {
+      "zh": "肩膀往后往下放，两只哑铃垂在身体两侧别晃",
+      "en": "Shoulders back and down, dumbbells hanging still at your sides"
+    },
+    "phase.start": {
+      "zh": "拎起哑铃",
+      "en": "Pick them up"
+    },
+    "phase.peak": {
+      "zh": "原地小步走",
+      "en": "March in place"
+    },
+    "phase.end": {
+      "zh": "放下哑铃",
+      "en": "Set them down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.167,
+      "peak": 0.433,
+      "end": 0.7,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

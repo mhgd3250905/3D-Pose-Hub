@@ -1,0 +1,167 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-table-assisted-cossack-squat",
+  "text": {
+    "path": "catalog/production/v3-text/h-table-assisted-cossack-squat.json",
+    "sha256": "a6753cf253c7ec4e14a9b0a1da33ea6636038e7c93c1ecce4706614581db4b73",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-r14j/recipes/h-table-assisted-cossack-squat.json",
+    "sha256": "27a26b6f94bed71826706de30ac83ee47e6de900beee191ea179db17f6bba36b",
+    "spec": "drill-anim/specs/h-table-assisted-cossack-squat.js",
+    "specSha256Lf": "ea6fac55f6127e4448f634a8a0077241d7acce960f9c5f89393005e8caf2f0b9"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "扶桌哥萨克蹲",
+      "en": "Table-Assisted Cossack Squat"
+    },
+    "purpose": {
+      "zh": "扶桌向两边蹲，练大腿内侧和臀部的力量。",
+      "en": "Build strength in your inner thighs and glutes as you squat side to side with table support."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "双掌撑桌，往一边蹲，另一条腿伸直、脚尖朝上。",
+          "en": "Press into the table, squat to one side, and straighten the other leg with toes up."
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚分开站，脚尖略向外。两手平撑稳桌，借一点力保持平衡。",
+          "en": "Take a wide stance with toes angled out. Rest both palms flat on a sturdy table to help you balance."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "胯移向弯腿那一边，屈膝腿整脚踩地，膝盖跟脚尖朝一个方向。伸直腿的脚跟留在地上。",
+          "en": "Move your hips toward the bending leg. Keep that foot flat and its knee pointing with its toes. Keep the straight leg’s heel down."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "回到中间再蹲另一边。左右各蹲一次算一轮。",
+          "en": "Return to the middle before squatting to the other side. One squat on each side makes one rep."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "屈膝那条腿抬起脚跟，或膝盖往里倒。",
+        "en": "Lifting the heel of the bending leg or letting its knee fall inward."
+      },
+      {
+        "zh": "在底部直接换边，或用手把身体拉过去。",
+        "en": "Switching sides at the bottom or pulling yourself across with your arms."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "桌子放稳。脚跟快抬起来时就蹲浅一点。",
+        "en": "Use a stable table. Go less deep if the heel of the bending leg starts to lift."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "adductors",
+        "quadriceps",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "hamstrings",
+        "core"
+      ],
+      "equipment": [
+        "table"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 6,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.8
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        },
+        {
+          "id": "rest",
+          "seconds": 0.2
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "扶桌哥萨克蹲",
+      "en": "Table-Assisted Cossack Squat"
+    },
+    "primaryCue": {
+      "zh": "双掌撑桌，往一边蹲，另一条腿伸直、脚尖朝上。",
+      "en": "Press into the table, squat to one side, and straighten the other leg with toes up."
+    },
+    "phase.start": {
+      "zh": "向一边蹲",
+      "en": "Squat to one side"
+    },
+    "phase.peak": {
+      "zh": "一腿伸直",
+      "en": "Keep one leg straight"
+    },
+    "phase.end": {
+      "zh": "回到中间",
+      "en": "Return to centre"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.5,
+      "peak": 1.5,
+      "end": 3.067,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

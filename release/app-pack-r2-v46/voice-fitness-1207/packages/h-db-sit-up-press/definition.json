@@ -1,0 +1,161 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-sit-up-press",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-sit-up-press.json",
+    "sha256": "b735602c7efb240c65234e1b0aa9b47cbf26844bba8a6529b0a55e899a8de99e",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-db-sit-up-press.json",
+    "sha256": "dac3107b31700739a0788ca9cb47cc99bddaf8870db6ce1e723e6c22b0509ea9",
+    "spec": "drill-anim/specs/h-db-sit-up-press.js",
+    "specSha256Lf": "617433c395d158fb413b16d1ea90d4e9587ab6efa965e1661342a8a9f2005f4b"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "哑铃仰卧起坐接推举",
+      "en": "Dumbbell Sit-Up to Overhead Press"
+    },
+    "purpose": {
+      "zh": "屈膝躺在垫子上，双手各握一只哑铃放在肩前，卷起坐到上身接近竖直，坐稳后把两只哑铃推过头顶，再收回肩前、慢慢躺回；一个动作练肚子、肩膀和手臂后侧",
+      "en": "Lie on a mat with your knees bent and a dumbbell in each hand at the front of your shoulders. Curl up until your upper body is nearly upright, press both dumbbells overhead once you are steady, bring them back to your shoulders and roll down slowly. Works your abs, shoulders and the backs of your arms in one move."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "坐起来坐稳，再把哑铃推过头顶",
+          "en": "Sit all the way up, then press overhead"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "屈膝躺好，双脚踩实垫子、与胯同宽，双手各握一只哑铃放在肩前，掌心相对，手肘朝前下方。",
+          "en": "Lie on your back with your knees bent and feet flat on the mat about hip-width apart, a dumbbell in each hand at the front of your shoulders, palms facing each other, elbows pointing forward and down."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "先卷起上背，再一路坐到上身接近竖直，脚掌一直贴住垫子；坐稳后双臂把哑铃推过头顶，手肘伸直；再屈肘把哑铃收回肩前，背一节一节慢慢躺回垫子上。",
+          "en": "Curl your upper back up first, then keep going until your upper body is nearly upright, feet flat on the mat the whole time. Once you are steady, press the dumbbells overhead until your elbows are straight, bend your elbows to bring them back to your shoulders, and roll your back down onto the mat slowly, bit by bit."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "还没坐稳就往上推，或者借推的劲把自己甩起来",
+        "en": "Pressing before you are steady at the top, or using the press to throw yourself up."
+      },
+      {
+        "zh": "坐起来时脚离开垫子，躺回时一下子砸下去",
+        "en": "Letting your feet lift off the mat as you come up, or dropping back down instead of lowering slowly."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腰不舒服就换更轻的哑铃，或者先只做仰卧起坐",
+        "en": "If your lower back feels uncomfortable, use lighter dumbbells or do plain sit-ups first."
+      },
+      {
+        "zh": "哑铃举过头顶时肩膀发紧，就换轻一点的哑铃，推到手臂快伸直为止",
+        "en": "If your shoulders feel tight overhead, use lighter dumbbells and stop just short of straight arms."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "abs",
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "triceps",
+        "hip-flexors",
+        "obliques"
+      ],
+      "equipment": [
+        "dumbbell",
+        "mat"
+      ],
+      "position": "supine",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.9
+        },
+        {
+          "id": "hold",
+          "seconds": 0.4
+        },
+        {
+          "id": "back",
+          "seconds": 3.1
+        },
+        {
+          "id": "rest",
+          "seconds": 0.4
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "哑铃仰卧起坐接推举",
+      "en": "Dumbbell Sit-Up to Overhead Press"
+    },
+    "primaryCue": {
+      "zh": "坐起来坐稳，再把哑铃推过头顶",
+      "en": "Sit all the way up, then press overhead"
+    },
+    "phase.start": {
+      "zh": "卷起坐直",
+      "en": "Curl up, sit tall"
+    },
+    "phase.peak": {
+      "zh": "推过头顶",
+      "en": "Press overhead"
+    },
+    "phase.end": {
+      "zh": "收回慢慢躺下",
+      "en": "Back down slowly"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 7.5,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.967,
+      "peak": 1.9,
+      "end": 6.0,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

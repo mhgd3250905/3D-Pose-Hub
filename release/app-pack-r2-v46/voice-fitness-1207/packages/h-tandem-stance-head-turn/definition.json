@@ -1,0 +1,145 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-tandem-stance-head-turn",
+  "text": {
+    "path": "catalog/production/v3-text/h-tandem-stance-head-turn.json",
+    "sha256": "303f969108c4315c196b98f06e06cf042ac1cd612511bcf1e3fb85db264bb38d",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-r14j/recipes/h-tandem-stance-head-turn.json",
+    "sha256": "f313c351911bf12ccb6c69c56b25c287e0e26a301c4fdd04732ed271e77aed01",
+    "spec": "drill-anim/specs/h-tandem-stance-head-turn.js",
+    "specSha256Lf": "c3644b2dcb5faf6e3bf3ff75a46d93a5ee3998a6be045954bd25cbeb152df910"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "脚跟贴脚尖站姿转头",
+      "en": "Tandem Stance Head Turns"
+    },
+    "purpose": {
+      "zh": "练习两脚排成一条线时，转头也能站稳。",
+      "en": "Practise staying balanced as you turn your head with your feet in a line."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "两脚前后踩实，只转头，胸口朝前。",
+          "en": "Keep both feet planted in a line and turn only your head."
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "右脚放在前面，脚跟靠近左脚脚尖，两只脚都朝前。双臂可以自然张开一点。",
+          "en": "Put your right foot in front, heel close to your left toes. Point both feet forward and let your arms open slightly."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "眼睛平视，先向右看，回中间，再向左看。肩和胯始终朝前。",
+          "en": "Keep your eyes level. Look right, come back to centre, then look left. Keep your shoulders and hips facing forward."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "做完右脚在前的两组，再换左脚在前。",
+          "en": "Finish both sets with your right foot forward, then practise with your left foot forward."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "转头时肩或胯跟着转。",
+        "en": "Letting your shoulders or hips turn with your head."
+      },
+      {
+        "zh": "前脚脚跟抬起，或后脚脚尖翘起来。",
+        "en": "Lifting your front heel or the toes of your back foot."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "容易晃时，两脚左右稍微分开一点。",
+        "en": "If you feel wobbly, leave a little space between your feet side to side."
+      }
+    ],
+    "tags": {
+      "category": "balance",
+      "activeMuscles": [
+        "calves",
+        "neck"
+      ],
+      "synergistMuscles": [
+        "abductors",
+        "core"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 20,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "fitness-r14 tandem stance timer"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "脚跟贴脚尖站姿转头",
+      "en": "Tandem Stance Head Turns"
+    },
+    "primaryCue": {
+      "zh": "两脚前后踩实，只转头，胸口朝前。",
+      "en": "Keep both feet planted in a line and turn only your head."
+    },
+    "phase.start": {
+      "zh": "两脚踩实",
+      "en": "Both feet planted"
+    },
+    "phase.peak": {
+      "zh": "头转向一边",
+      "en": "Turn your head"
+    },
+    "phase.end": {
+      "zh": "头回到中间",
+      "en": "Face forward again"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 4.0,
+      "end": 8,
+      "method": "flat pulse (hold): 0 / mid / end (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

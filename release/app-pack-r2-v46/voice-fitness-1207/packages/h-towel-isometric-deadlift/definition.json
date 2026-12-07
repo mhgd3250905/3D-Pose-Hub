@@ -1,0 +1,163 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-towel-isometric-deadlift",
+  "text": {
+    "path": "catalog/production/v3-text/h-towel-isometric-deadlift.json",
+    "sha256": "3ace5621ad37cd396bab1f4fd97625a4234419da2166154689af12a8fddd8e73",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-anti/recipes/h-towel-isometric-deadlift.json",
+    "sha256": "4280bb66e4e7681c3a5529511eaa8067fbefa327b01ba4c0ca31024dc2468638",
+    "spec": "drill-anim/specs/h-towel-isometric-deadlift.js",
+    "specSha256Lf": "a66da4789e961ac6afc0ed504ff75d123907c9366888ad06cc33cf298010b921"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "踩毛巾静力硬拉",
+      "en": "Foot-Anchored Towel Isometric Deadlift"
+    },
+    "purpose": {
+      "zh": "双脚踩住长毛巾中段屈膝屈胯平背硬拉，不用杠铃和哑铃就能练臀部、大腿后侧、下背和握力",
+      "en": "Stand on the middle of a long towel and pull against it in a flat-back deadlift hinge to build glute, hamstring, lower-back, and grip strength with no weights."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "脚踩毛巾中段平背拉直，脚蹬地顶胯用力拉住",
+          "en": "Step on the towel, pull it taut with a flat back, drive through your feet and pull"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚与胯同宽踩牢长毛巾中段，屈膝把屁股往后送，背部挺平、眼睛看脚前地面，双手掌心朝后在小腿中段高度握紧毛巾两端，双臂伸直。",
+          "en": "Stand hip-width on the middle of a long towel, bend your knees and hinge your hips back with a flat back, eyes slightly ahead on the floor, gripping both ends overhand at mid-shin height with straight arms."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "先把毛巾从松弛拉成绷直直线，再脚底用力往下蹬地、胯往前发力，像要把自己拉站起来但身体稳稳不动，全程正常呼吸别憋气。",
+          "en": "Pull the slack out of the towel into a straight taut line first, then push the floor away with your feet and drive your hips forward as if standing up without moving, breathing normally throughout."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "每次拉满一轮后松劲站直放松，再重新屈膝屈胯握紧毛巾做下一次。",
+          "en": "Release tension and stand tall to reset after each isometric pull, then hinge back down for the next rep."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "拉毛巾时腰背弓起变圆，或者弯着胳膊用手臂硬往上拽",
+        "en": "Rounding your lower back or bending your elbows to yank the towel with your arms."
+      },
+      {
+        "zh": "发力时憋气不喘气，或者两脚没踩牢让毛巾从脚底滑脱",
+        "en": "Holding your breath during the pull or letting the towel slip from under your feet."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "选用结实不易撕裂的长毛巾，双脚踩稳中段后再逐步加大脚蹬地与拉毛巾的力道",
+        "en": "Use a sturdy long towel that will not tear, plant both feet firmly on the middle, and ramp your pulling effort up gradually."
+      },
+      {
+        "zh": "腰部发紧或头晕憋气时立刻松劲站直休息，有血压偏高情况时发力全程保持顺畅呼气",
+        "en": "Release and stand up right away if your lower back tightens or you feel lightheaded, and keep breathing steadily if you have high blood pressure."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "synergistMuscles": [
+        "lower-back",
+        "forearms"
+      ],
+      "equipment": [
+        "towel"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 5,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 6.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "踩毛巾静力硬拉",
+      "en": "Foot-Anchored Towel Isometric Deadlift"
+    },
+    "primaryCue": {
+      "zh": "脚踩毛巾中段平背拉直，脚蹬地顶胯用力拉住",
+      "en": "Step on the towel, pull it taut with a flat back, drive through your feet and pull"
+    },
+    "phase.start": {
+      "zh": "拉直毛巾",
+      "en": "Pull taut"
+    },
+    "phase.peak": {
+      "zh": "蹬地硬拉",
+      "en": "Drive and hold"
+    },
+    "phase.end": {
+      "zh": "松劲站直",
+      "en": "Release and stand"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.467,
+      "peak": 2.067,
+      "end": 4.867,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

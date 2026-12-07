@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-bridge-knee-open",
+  "text": {
+    "path": "catalog/production/v3-text/h-bridge-knee-open.json",
+    "sha256": "d4e56a4e064d339707fce5e6f1637686c90923907d89f9fc3397937c7b82b7e4",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b6-anti/recipes/h-bridge-knee-open.json",
+    "sha256": "14b05d871ab07f29d6bbf07c937c36872b8a738c1df0d72528dadbf6482238ce",
+    "spec": "drill-anim/specs/h-bridge-knee-open.js",
+    "specSha256Lf": "fcb2565a21c35405dc93a9a991be14402418a7c114408206f05f806d1ad177d1"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "臀桥开合膝",
+      "en": "Glute Bridge with Knee Opens"
+    },
+    "purpose": {
+      "zh": "臀桥顶住再开合膝盖，屁股后面和侧面一起练",
+      "en": "Opening your knees at the top of a bridge works the back and sides of your butt together."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "胯顶起来不掉，两个膝盖往外打开再并拢两次",
+          "en": "Keep your hips up and open your knees out and back in twice"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "屈膝躺平，两脚和胯一样宽踩实，手掌贴地放在身体两边。",
+          "en": "Lie with knees bent, feet hip-width and flat, palms down by your sides."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "顶起后肩膀、胯、膝盖一条线；开合时脚掌别挪，开合两次再放下算 1 次。",
+          "en": "At the top, shoulders, hips and knees line up, and your feet stay put. Two opens, then down, counts as one."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "开膝盖时胯往下掉",
+        "en": "Hips sinking as the knees open."
+      },
+      {
+        "zh": "脚掌跟着往外滑或翻起来",
+        "en": "Feet sliding or rolling as the knees open."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "大腿后面抽筋时，脚往屁股挪近一点",
+        "en": "If the backs of your thighs cramp, walk your feet closer to your butt."
+      },
+      {
+        "zh": "腰酸时胯别顶太高，先夹紧屁股再起",
+        "en": "If your lower back aches, don't push your hips as high; squeeze your butt to lift."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glutes",
+        "abductors"
+      ],
+      "synergistMuscles": [
+        "hamstrings",
+        "abs"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "supine",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.0
+        },
+        {
+          "id": "hold",
+          "seconds": 3.6
+        },
+        {
+          "id": "back",
+          "seconds": 1.4
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "臀桥开合膝",
+      "en": "Glute Bridge with Knee Opens"
+    },
+    "primaryCue": {
+      "zh": "胯顶起来不掉，两个膝盖往外打开再并拢两次",
+      "en": "Keep your hips up and open your knees out and back in twice"
+    },
+    "phase.start": {
+      "zh": "顶起胯",
+      "en": "Lift your hips"
+    },
+    "phase.peak": {
+      "zh": "膝盖开合",
+      "en": "Open the knees"
+    },
+    "phase.end": {
+      "zh": "放下胯",
+      "en": "Hips down"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.8,
+      "peak": 2.4,
+      "end": 3.267,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-glute-bridge",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-glute-bridge.json",
+    "sha256": "02c957e44328ba3be7472f106e516d678c926d86e9b34b2a5faf785a289fedc8",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b18/recipes/h-db-glute-bridge.json",
+    "sha256": "d9905d6629414d050e291e50bdbbeb26fe0c92c0f5ab6d9caf2a6cc0538de0f4",
+    "spec": "drill-anim/specs/h-db-glute-bridge.js",
+    "specSha256Lf": "f19a33009eeaf9b7cdb709948ed71dfa30cd1d30468968b7fc013a7ed041c9e9"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "哑铃臀桥",
+      "en": "Dumbbell Glute Bridge"
+    },
+    "purpose": {
+      "zh": "给臀桥加点重量，把屁股练得更有劲",
+      "en": "Adds weight to the glute bridge to build a stronger butt."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "脚后跟踩实，夹紧屁股把哑铃往上顶",
+          "en": "Drive through your heels and squeeze your butt to push the dumbbell up"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "哑铃横放在胯前面，两只手按住铃杆别让它滚。",
+          "en": "Lay the dumbbell across the front of your hips and hold the handle so it can't roll."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "顶上去时肩膀、胯、膝盖一条线，上背一直贴着垫子。",
+          "en": "At the top your shoulders, hips and knees make one line; your upper back stays on the mat."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "顶得太高，靠拱腰往上顶，屁股反而没用上",
+        "en": "Pushing too high by arching your lower back, so your butt barely works."
+      },
+      {
+        "zh": "脚尖发力，脚后跟抬起来",
+        "en": "Pushing through your toes so your heels lift."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "哑铃压着胯骨硌得疼，就垫块毛巾",
+        "en": "If the dumbbell digs into your hip bones, put a towel under it."
+      },
+      {
+        "zh": "做完腰发酸就换轻一点的哑铃，顶到一条线就够",
+        "en": "If your lower back aches afterward, go lighter and stop at a straight line."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "hamstrings",
+        "abs"
+      ],
+      "equipment": [
+        "dumbbell",
+        "mat"
+      ],
+      "position": "supine",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 12,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.8
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "哑铃臀桥",
+      "en": "Dumbbell Glute Bridge"
+    },
+    "primaryCue": {
+      "zh": "脚后跟踩实，夹紧屁股把哑铃往上顶",
+      "en": "Drive through your heels and squeeze your butt to push the dumbbell up"
+    },
+    "phase.start": {
+      "zh": "顶起来",
+      "en": "Drive up"
+    },
+    "phase.peak": {
+      "zh": "夹屁股",
+      "en": "Squeeze"
+    },
+    "phase.end": {
+      "zh": "落回垫子",
+      "en": "Back to mat"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.7,
+      "peak": 1.5,
+      "end": 3.167,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

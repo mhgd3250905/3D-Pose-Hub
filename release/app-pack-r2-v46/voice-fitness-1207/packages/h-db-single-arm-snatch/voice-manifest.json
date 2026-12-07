@@ -1,0 +1,320 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "h-db-single-arm-snatch",
+  "definitionSha256": "8ee2ece0b15b94fe090cfcf44ce2a0327e2897f697c77252d6b1fb7f699d5c80",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 1.467,
+    "peak": 1.8,
+    "end": 3.167,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "单臂哑铃抓举",
+        "ref": {
+          "path": "packages/h-db-single-arm-snatch/voice/zh/name.m4a",
+          "sha256": "ab9676113e1561c4de3eb3d07ecce3410b88e2a0a3b449132c92b510b62286f4",
+          "bytes": 12021,
+          "durationSeconds": 1.323537
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "6e72526f30a474cc634a61631245dfd258b5c67e3c1ea01cca5c05609a2c3d4b",
+          "ttsFingerprint": "7702aaac25dad37bce6e2233ec017d21d0fb347d9fc241115fa622d12eeb8160"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -4.1,
+          "leadMs": 40,
+          "tailMs": 84
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "屁股往前一顶，哑铃贴着身体拉上去",
+        "ref": {
+          "path": "packages/h-db-single-arm-snatch/voice/zh/primaryCue.m4a",
+          "sha256": "96c6e6f08ff672ca821d8e4dbf02c21f28d1b093d7935e712cd45e4483f5f202",
+          "bytes": 25913,
+          "durationSeconds": 3.041814
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "f93ad32d4621583b94e32f7b8aeb720f52e117482376749176845c0a1550de87",
+          "ttsFingerprint": "17477714982c62407a9eb1ae0d1610659c29daee979d05ed773c4b24f8371cc3"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 92
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "屁股后坐",
+        "ref": {
+          "path": "packages/h-db-single-arm-snatch/voice/zh/phase.start.m4a",
+          "sha256": "3161f48f6daf7f55d718f2a1b80cb56ac1ca9aec6f7125cedeaaf6998fa7a7bc",
+          "bytes": 8510,
+          "durationSeconds": 0.905578
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "3283eaa74f06689b48480c366bc66071f86670f4050e84c1485001bc09ccbe0e",
+          "ttsFingerprint": "9edcac4b445539822fddc90d192bd09be460ac95cbf93e73ec350a2e91eabfee"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.8,
+          "leadMs": 40,
+          "tailMs": 96
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.467,
+          "gapSeconds": 0.333,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "推到头顶",
+        "ref": {
+          "path": "packages/h-db-single-arm-snatch/voice/zh/phase.peak.m4a",
+          "sha256": "a0658c89482d95ca85e3e9e833d2ce94bcc69c0e8355d75ede371ebf51a30786",
+          "bytes": 8784,
+          "durationSeconds": 0.952018
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "ff2a0a59b7071fa3bd5962a54a29a94f5927d4ca32c3f364a89501506afd9dbd",
+          "ttsFingerprint": "8f27a9ab594ab41372056f24bebc7fd84dec21654a61ccc57cecbcc82f6e5131"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.5,
+          "leadMs": 40,
+          "tailMs": 102
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.8,
+          "gapSeconds": 1.367,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "放回肩前",
+        "ref": {
+          "path": "packages/h-db-single-arm-snatch/voice/zh/phase.end.m4a",
+          "sha256": "68e86f7a105cc7db1e662179f3be1890627fb79c8b7f8d7052fbed44492455c3",
+          "bytes": 9619,
+          "durationSeconds": 1.044898
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "9d0b77afa546b4145d933b0e46b7533c694a258f948443b9f1e7e6307fa391b7",
+          "ttsFingerprint": "8e29b51035673f60872ccb51a402c407bfffca8587e737e667434d90252dfd75"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 85
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.167,
+          "gapSeconds": 4.833,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Single-Arm Dumbbell Snatch",
+        "ref": {
+          "path": "packages/h-db-single-arm-snatch/voice/en/name.m4a",
+          "sha256": "60fafdadbd2854c786080c790555698ec8c05a3565271e99b9564239593751ab",
+          "bytes": 13750,
+          "durationSeconds": 1.532517
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "7a568e89b94f78ae1058bfcd806e067f619537ad4e5ef25a13459b559244e3ec",
+          "ttsFingerprint": "4571ae08174a842ca1c98e6c2ea4f85319559402ba4c8b1749f3cdb5e8d16591"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 83
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Snap your hips forward and pull the dumbbell up close to your body",
+        "ref": {
+          "path": "packages/h-db-single-arm-snatch/voice/en/primaryCue.m4a",
+          "sha256": "fbb7645a5aa6a3ca24971545fbf40abfc7ab5dd6aa4cac2bd4c314853c7db8a6",
+          "bytes": 26032,
+          "durationSeconds": 3.018594
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "f6ff8c3b3acd8dacd36fc417e9675290c65ad4606705413800eb4e922cdd0ff2",
+          "ttsFingerprint": "80aac8c938778c55c0eaffe0beacbe65fe674af540517d114c6aa604e4a33786"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.1,
+          "leadMs": 30,
+          "tailMs": 89
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Sit back",
+        "ref": {
+          "path": "packages/h-db-single-arm-snatch/voice/en/phase.start.m4a",
+          "sha256": "74d7d69704f7f15e88706b918e57c7f1d5045953eff7036cfebd109aba699bb4",
+          "bytes": 7422,
+          "durationSeconds": 0.766259
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "4318d68cc7ef18e8878b3e0c380dd8594b5bd9025ca57445561c17e47bc8d381",
+          "ttsFingerprint": "f850283f0af567abdfe62731a187e8d6f5b8a8dd5bfe1094354dfb23e2bc2ee6"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 66
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.467,
+          "gapSeconds": 0.333,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "Punch overhead",
+        "ref": {
+          "path": "packages/h-db-single-arm-snatch/voice/en/phase.peak.m4a",
+          "sha256": "25594257790b485e0247448db8a7aadb0472712f25fc07080998bc8aeb5f64d9",
+          "bytes": 8357,
+          "durationSeconds": 0.882358
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "8f877299b3e776c0aa33bb0e3177fb78b81c0a4beb27cb807b6b3dcefffba2b4",
+          "ttsFingerprint": "29c342ef6bb47a6a48f5faf3b6bec8bf4183152d3dd0274edcf92bd9b35fdedc"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 72
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.8,
+          "gapSeconds": 1.367,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Back to shoulder",
+        "ref": {
+          "path": "packages/h-db-single-arm-snatch/voice/en/phase.end.m4a",
+          "sha256": "2f5d1d818ed56b00401cca3e676b3236c40c18eb09edacbda41b9445b65a4e2f",
+          "bytes": 8652,
+          "durationSeconds": 0.928798
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "1ddc73ae9660abef163899c31f5ad616d01a93fbabaa0ca5062ffae5835ed3b2",
+          "ttsFingerprint": "5fce1f9070918919852936dfb97758da2eeefa1a16b93ab99d46d16e0cdf27a9"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 40,
+          "tailMs": 89
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 3.167,
+          "gapSeconds": 4.833,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/h-db-single-arm-snatch/voice/zh/phase.start.m4a",
+      "packages/h-db-single-arm-snatch/voice/en/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

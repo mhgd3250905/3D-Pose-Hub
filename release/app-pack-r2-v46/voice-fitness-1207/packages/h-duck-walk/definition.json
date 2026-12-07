@@ -1,0 +1,152 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-duck-walk",
+  "text": {
+    "path": "catalog/production/v3-text/h-duck-walk.json",
+    "sha256": "31206bd0fe586dccbf722492af56265c148044ba116c650a2158b1ab40d0b0d6",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b4-anti/recipes/h-duck-walk.json",
+    "sha256": "d51f47b444c6b7fa4a20fe34030135ee565b9fca8b470b99dbb029535c34dc9d",
+    "spec": "drill-anim/specs/h-duck-walk.js",
+    "specSha256Lf": "5f10127c120756e1d75d97f1d9f5a7a78bd5df36158d1e15653d0bd230990276"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "深蹲鸭子步",
+      "en": "Duck Walk"
+    },
+    "purpose": {
+      "zh": "蹲到底往前往后走，练大腿、屁股和蹲着的平衡",
+      "en": "Walking in a deep squat builds your thighs, butt and balance at the bottom."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "蹲到底不起身，抬脚往前迈一小步再踩实",
+          "en": "Stay low in a deep squat and take small steps, planting each foot"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "脚后跟尽量踩平，两手往前平伸帮你找平衡。",
+          "en": "Keep your heels as flat as you can and reach both arms forward for balance."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "往前走四步再往后退四步；两只脚各迈出一步，算 1 次。",
+          "en": "Four steps forward, four steps back; a step with each foot makes one rep."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "走着走着屁股抬高，变成半蹲",
+        "en": "Hips creeping up into a half squat as you go."
+      },
+      {
+        "zh": "脚尖蹭着地拖过去",
+        "en": "Dragging your toes along the floor."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "膝盖蹲到底发疼时，蹲高一点走，或者换成普通深蹲",
+        "en": "If your knees hurt at the bottom, walk a little higher or do regular squats instead."
+      },
+      {
+        "zh": "脚后跟踩不平、人往后倒时，先练蹲到底停住，再来走",
+        "en": "If your heels lift or you tip backward, practice sitting in a deep squat before walking it."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "calves",
+        "abs"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.8
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "深蹲鸭子步",
+      "en": "Duck Walk"
+    },
+    "primaryCue": {
+      "zh": "蹲到底不起身，抬脚往前迈一小步再踩实",
+      "en": "Stay low in a deep squat and take small steps, planting each foot"
+    },
+    "phase.start": {
+      "zh": "抬脚迈步",
+      "en": "Step forward"
+    },
+    "phase.peak": {
+      "zh": "脚掌踩实",
+      "en": "Plant the foot"
+    },
+    "phase.end": {
+      "zh": "重心跟上",
+      "en": "Shift your weight"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.367,
+      "peak": 0.533,
+      "end": 0.667,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

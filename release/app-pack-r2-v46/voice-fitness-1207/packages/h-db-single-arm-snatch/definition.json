@@ -1,0 +1,163 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-single-arm-snatch",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-single-arm-snatch.json",
+    "sha256": "db91e4fd131d582d8bb0717b38e048ee3a317a220fcb73c605c58d1e2284cde3",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-db-single-arm-snatch.json",
+    "sha256": "bb75edd48ae311bdebddce3326045f206ec9d26cfcad7d88426575a0a12cd6dd",
+    "spec": "drill-anim/specs/h-db-single-arm-snatch.js",
+    "specSha256Lf": "28ff91b718e66d0d23329e40d2df43ab30b51310087926eb7c5e64219d78b3c8"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "单臂哑铃抓举",
+      "en": "Single-Arm Dumbbell Snatch"
+    },
+    "purpose": {
+      "zh": "一只手把哑铃从两脚中间一口气送到头顶，靠屁股和腿发力，练全身爆发力，心跳也跟着上来",
+      "en": "Drive one dumbbell from between your feet to overhead in one move, powered by your hips and legs, to build full-body power and get your heart rate up."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "屁股往前一顶，哑铃贴着身体拉上去",
+          "en": "Snap your hips forward and pull the dumbbell up close to your body"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚与胯同宽，屁股往后坐、背挺平，让哑铃垂到两脚中间。",
+          "en": "Feet hip-width. Sit your hips back with a flat back and let the dumbbell hang between your feet."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "哑铃过胸口时手腕翻过来，顺势推到头顶、手臂伸直；先放回肩前再放下。一侧做完再换另一侧。",
+          "en": "As it passes your chest, flip your wrist under and punch it overhead to a straight arm; lower it to your shoulder first, then down. Finish one side before switching."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "光靠胳膊往上抡，屁股和腿没出力",
+        "en": "Muscling it up with your arm instead of driving with your hips and legs."
+      },
+      {
+        "zh": "哑铃往前甩出一个大弧，离身体太远",
+        "en": "Swinging the dumbbell out in a big arc away from your body."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "先用轻哑铃把动作练顺，再慢慢加重",
+        "en": "Start with a light dumbbell until the move feels smooth, then go heavier."
+      },
+      {
+        "zh": "举过头顶时肩膀发紧，就先练单臂哑铃推举",
+        "en": "If your shoulder feels tight overhead, practise single-arm dumbbell presses first."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glutes",
+        "hamstrings",
+        "deltoids"
+      ],
+      "synergistMuscles": [
+        "quadriceps",
+        "upper-back",
+        "abs"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 0.8
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        },
+        {
+          "id": "rest",
+          "seconds": 0.4
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "单臂哑铃抓举",
+      "en": "Single-Arm Dumbbell Snatch"
+    },
+    "primaryCue": {
+      "zh": "屁股往前一顶，哑铃贴着身体拉上去",
+      "en": "Snap your hips forward and pull the dumbbell up close to your body"
+    },
+    "phase.start": {
+      "zh": "屁股后坐",
+      "en": "Sit back"
+    },
+    "phase.peak": {
+      "zh": "推到头顶",
+      "en": "Punch overhead"
+    },
+    "phase.end": {
+      "zh": "放回肩前",
+      "en": "Back to shoulder"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.467,
+      "peak": 1.8,
+      "end": 3.167,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

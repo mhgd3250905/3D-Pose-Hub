@@ -1,0 +1,145 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-revolved-side-angle",
+  "text": {
+    "path": "catalog/production/v3-text/h-revolved-side-angle.json",
+    "sha256": "2ffd2a6f77c219c42da33dbe89795216a2853c3aded292c10e6bee35fbaef989",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-revolved-side-angle.json",
+    "sha256": "dbd4866f3914156472088c4b27e512178179942c683e0ed93cca651d31a6f698",
+    "spec": "drill-anim/specs/h-revolved-side-angle.js",
+    "specSha256Lf": "e783d04dceba8f2c73f80650675332ffe2d726fe1ed5254d6a96812a453b78cf"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "扭转侧角式（扶砖）",
+      "en": "Revolved Side Angle (Block)"
+    },
+    "purpose": {
+      "zh": "在前后分腿的弓步里，上身转向前腿，另一侧手扶前脚外侧的砖，练大腿和屁股撑住的力量，同时活动上背的转动",
+      "en": "In a long lunge, turn your chest toward the front leg with the other hand on a block outside the front foot. It builds strength in your thighs and glutes and works upper-back rotation."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "另一侧手扶前脚外侧的砖，胸口转向前腿",
+          "en": "Other hand on the block outside the front foot, chest turns to the front leg"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "前后分腿，前膝弯到约 90 度、膝盖在脚踝上方；后腿伸直，后脚跟抬起，用脚尖撑地。",
+          "en": "Step into a long lunge: front knee bent to about 90 degrees over the ankle, back leg straight, back heel up and toes on the floor."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "上身往前倾到前大腿上方，另一侧手越过前腿，手臂伸直扶在砖上，上方手臂伸直指向天花板。同一侧做完再换另一侧。",
+          "en": "Lean your chest over the front thigh, bring the other hand across the front leg onto the block with a straight arm, and reach the top arm to the ceiling. Finish one side before switching to the other."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "前膝往里倒，或者冲过脚尖",
+        "en": "Letting the front knee fall inward or drift past the toes."
+      },
+      {
+        "zh": "后腿弯了、膝盖落地，身子往下塌",
+        "en": "Bending the back leg or dropping that knee so your body sinks."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "够不到砖就把砖竖起来，或者把手扶在前大腿外侧",
+        "en": "If you cannot reach the block, stand it up taller or rest your hand on the outside of the front thigh."
+      },
+      {
+        "zh": "站不稳时把后膝放到垫子上再转身",
+        "en": "If you wobble, lower the back knee to the mat before you turn."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glute-max"
+      ],
+      "synergistMuscles": [
+        "obliques",
+        "upper-back",
+        "adductors"
+      ],
+      "equipment": [
+        "block",
+        "mat"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "time",
+      "sets": 2,
+      "seconds": 20,
+      "restSeconds": 20
+    },
+    "training": {
+      "kind": "hold",
+      "leadSeconds": 1,
+      "perSide": "each-side-separately",
+      "source": "timer"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "扭转侧角式（扶砖）",
+      "en": "Revolved Side Angle (Block)"
+    },
+    "primaryCue": {
+      "zh": "另一侧手扶前脚外侧的砖，胸口转向前腿",
+      "en": "Other hand on the block outside the front foot, chest turns to the front leg"
+    },
+    "phase.start": {
+      "zh": "前后分腿",
+      "en": "Long lunge"
+    },
+    "phase.peak": {
+      "zh": "转身扶砖",
+      "en": "Turn, hand on the block"
+    },
+    "phase.end": {
+      "zh": "稳住保持",
+      "en": "Hold steady"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.0,
+      "peak": 4.0,
+      "end": 8,
+      "method": "flat pulse (hold): 0 / mid / end (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

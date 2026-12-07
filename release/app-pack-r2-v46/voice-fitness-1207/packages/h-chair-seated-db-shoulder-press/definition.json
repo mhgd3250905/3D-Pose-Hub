@@ -1,0 +1,156 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-chair-seated-db-shoulder-press",
+  "text": {
+    "path": "catalog/production/v3-text/h-chair-seated-db-shoulder-press.json",
+    "sha256": "f2abd03dd006baa6be9308edfeedde35fac43ff470872534c6d0d72248d60086",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b10-anti/recipes/h-chair-seated-db-shoulder-press.json",
+    "sha256": "85624075b83f22148136b4d89bad804fe4e4c16a2a34ac9a11c8911e8b89cd8a",
+    "spec": "drill-anim/specs/h-chair-seated-db-shoulder-press.js",
+    "specSha256Lf": "0cd724d84b71c4b424b9bfafe14b51043fba72a4076846597720c9de0cf8dddc"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "坐椅哑铃推举",
+      "en": "Chair-Seated Dumbbell Shoulder Press"
+    },
+    "purpose": {
+      "zh": "坐着把哑铃往头顶推，练肩膀和大臂后面",
+      "en": "Press dumbbells overhead from a chair to build your shoulders and the backs of your arms."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "哑铃从耳朵旁边往上推，推到胳膊伸直",
+          "en": "Press from beside your ears until your arms are straight"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "坐直，两脚踩平，背别离开椅背太远。",
+          "en": "Sit tall with feet flat and your back close to the backrest."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "手肘在手腕正下方，往下放到哑铃和耳朵一样高。",
+          "en": "Elbows stay under your wrists; lower until the dumbbells are level with your ears."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "往上推时挺肚子、腰往后仰",
+        "en": "Pushing your belly out and leaning back as you press."
+      },
+      {
+        "zh": "手肘往两边张得太开，手腕往后折",
+        "en": "Flaring the elbows wide and bending the wrists back."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "举过头时肩膀夹着疼，就只推到额头高度",
+        "en": "If your shoulders pinch overhead, press only to forehead height."
+      },
+      {
+        "zh": "先用轻哑铃，推的时候腰往后仰就再减重",
+        "en": "Start light, and go lighter if your back starts to arch as you press."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "deltoids",
+        "triceps"
+      ],
+      "synergistMuscles": [
+        "upper-back",
+        "abs"
+      ],
+      "equipment": [
+        "dumbbell",
+        "chair"
+      ],
+      "position": "seated",
+      "difficulty": 1
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 10,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 2.0
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "坐椅哑铃推举",
+      "en": "Chair-Seated Dumbbell Shoulder Press"
+    },
+    "primaryCue": {
+      "zh": "哑铃从耳朵旁边往上推，推到胳膊伸直",
+      "en": "Press from beside your ears until your arms are straight"
+    },
+    "phase.start": {
+      "zh": "往上推",
+      "en": "Press up"
+    },
+    "phase.peak": {
+      "zh": "伸直",
+      "en": "Arms straight"
+    },
+    "phase.end": {
+      "zh": "放到耳边",
+      "en": "To ear height"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.9,
+      "peak": 2.1,
+      "end": 3.733,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

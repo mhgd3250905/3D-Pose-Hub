@@ -1,0 +1,162 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-lunge-to-half-split-flow",
+  "text": {
+    "path": "catalog/production/v3-text/h-lunge-to-half-split-flow.json",
+    "sha256": "36561640a31333d639af7dc6e110f9ae72a03cdb2e9ce0ab9a0982ed1e4e0ecd",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14-qua/recipes/h-lunge-to-half-split-flow.json",
+    "sha256": "fd74c06a150ba6ff79630759170a0ba059819ea4b34bf7da70b57f1ea0e4595f",
+    "spec": "drill-anim/specs/h-lunge-to-half-split-flow.js",
+    "specSha256Lf": "db4dce272d4c7398c137ed00f16b619f3ab546a565a06441a9d69a2ab69fddf4"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "低弓步↔半劈叉往返",
+      "en": "Low Lunge to Half Split Flow"
+    },
+    "purpose": {
+      "zh": "后膝跪垫、双手扶砖，在低弓步和半劈叉两个位置之间慢慢来回，交替拉开后腿的胯前侧和前腿的大腿后侧",
+      "en": "With the back knee on the mat and your hands on blocks, move slowly between a low lunge and a half split to stretch the front of the back hip and the back of the front thigh in turn."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "胯往前送，再后坐伸直前腿，来回慢做",
+          "en": "Send your hips forward, then sit back and straighten the front leg"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "后膝跪在垫上，小腿和脚背贴垫；前脚踩在前面，两块瑜伽砖竖放在前脚两旁，双手平掌放在砖上。",
+          "en": "Kneel on the back knee with the shin and top of the foot on the mat, front foot planted ahead. Stand two yoga blocks on end either side of the front foot and rest your palms flat on them."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "胯往前下送到前膝弯曲、后腿胯前侧有拉伸感，停 2 秒；再往后坐到胯在后膝正上方，前腿伸直、勾脚尖、脚跟着垫，上身顺势前倾，停 2 秒。同一侧做完再换另一侧。",
+          "en": "Ease your hips forward and down until the front knee bends and you feel the front of the back hip stretch, and stay for 2 seconds. Then sit back until your hips are right over the back knee, straighten the front leg with the toes pulled up and the heel on the mat, let your chest tip forward, and stay for 2 seconds. Finish one side before switching to the other."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "后坐时前膝还弯着，或者胯没坐到后膝正上方",
+        "en": "Sitting back with the front knee still bent, or stopping before the hips are over the back knee."
+      },
+      {
+        "zh": "往前送时塌腰、耸肩，用手撑着把身体往前推",
+        "en": "Sagging the lower back and shrugging as you go forward, pushing yourself along with your hands."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "后膝硌得疼，就在膝盖下面多垫一层垫子或毛巾",
+        "en": "If the back knee feels sore, put an extra mat or a folded towel under it."
+      },
+      {
+        "zh": "大腿后面拉得太紧时，前膝可以微弯，或者把砖放高一点",
+        "en": "If the back of the thigh pulls too hard, keep a slight bend in the front knee or set the blocks higher."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "hamstrings",
+        "hip-flexors"
+      ],
+      "synergistMuscles": [
+        "quadriceps",
+        "calves"
+      ],
+      "equipment": [
+        "block",
+        "mat"
+      ],
+      "position": "half-kneeling",
+      "difficulty": 1
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 6,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 2.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        },
+        {
+          "id": "rest",
+          "seconds": 2.0
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "低弓步↔半劈叉往返",
+      "en": "Low Lunge to Half Split Flow"
+    },
+    "primaryCue": {
+      "zh": "胯往前送，再后坐伸直前腿，来回慢做",
+      "en": "Send your hips forward, then sit back and straighten the front leg"
+    },
+    "phase.start": {
+      "zh": "低弓步",
+      "en": "Low lunge"
+    },
+    "phase.peak": {
+      "zh": "后坐半劈叉",
+      "en": "Sit back to half split"
+    },
+    "phase.end": {
+      "zh": "回到低弓步",
+      "en": "Back to the low lunge"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 7.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.5,
+      "peak": 2.5,
+      "end": 5.267,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

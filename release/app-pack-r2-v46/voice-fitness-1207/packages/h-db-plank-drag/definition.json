@@ -1,0 +1,164 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-plank-drag",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-plank-drag.json",
+    "sha256": "394cca1fe1103bd748e8b0a2ecef3a5824b27340689c37a3d27579292f3fda51",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-db-plank-drag.json",
+    "sha256": "685cc1653b90df2eded7f0034a03ba7128c75d09132bd1bc7052bcad2754e717",
+    "spec": "drill-anim/specs/h-db-plank-drag.js",
+    "specSha256Lf": "10e7eff1968ac0f09b6eaa986f0857a8aef8ba47ae979015d385195b7a3c9b19"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "哑铃平板拖拽",
+      "en": "Dumbbell Plank Drag"
+    },
+    "purpose": {
+      "zh": "直臂平板撑稳，一只手把地上的哑铃从身下拖到另一侧再拖回，练肚子和侧腰抗转，肩膀也要撑得住",
+      "en": "Hold a high plank and use one hand to drag a dumbbell under your body to the other side and back, training your abs and obliques to resist twisting while your shoulders hold you up."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "屁股不转不塌，同一只手把哑铃拖过去再拖回",
+          "en": "Hips stay square and level as one hand drags the weight across and back"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "撑地的手在肩膀正下方，手臂伸直，两脚比平时稍宽。",
+          "en": "Keep your support hand under your shoulder with the arm straight, feet a little wider than usual."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "哑铃贴着垫子从胸口下面滑过去，拖过去再拖回算 1 下；一侧做完所有组，再换另一只手。",
+          "en": "Slide the dumbbell along the mat under your chest; across and back counts as one. Finish all sets with one hand, then switch."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "拖的时候屁股跟着转，一边高一边低",
+        "en": "Hips turning with the drag so one side rises."
+      },
+      {
+        "zh": "屁股塌下去或撅得太高",
+        "en": "Hips sagging or piking up."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "手腕不舒服就先停，撑地的手可以垫条毛巾",
+        "en": "If your wrist bothers you, stop; you can put a towel under your support hand."
+      },
+      {
+        "zh": "想轻一点就两膝跪地做，或者换更轻的哑铃",
+        "en": "For an easier version, do it from your knees or use a lighter dumbbell."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "obliques",
+        "abs"
+      ],
+      "synergistMuscles": [
+        "deltoids",
+        "serratus",
+        "chest"
+      ],
+      "equipment": [
+        "dumbbell",
+        "mat"
+      ],
+      "position": "plank",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_cycle",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.2
+        },
+        {
+          "id": "hold",
+          "seconds": 0.3
+        },
+        {
+          "id": "back",
+          "seconds": 1.2
+        },
+        {
+          "id": "rest",
+          "seconds": 0.3
+        }
+      ],
+      "perSide": "each-side-separately",
+      "sideSwitchSeconds": 10,
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "哑铃平板拖拽",
+      "en": "Dumbbell Plank Drag"
+    },
+    "primaryCue": {
+      "zh": "屁股不转不塌，同一只手把哑铃拖过去再拖回",
+      "en": "Hips stay square and level as one hand drags the weight across and back"
+    },
+    "phase.start": {
+      "zh": "拖过去",
+      "en": "Drag across"
+    },
+    "phase.peak": {
+      "zh": "到另一侧",
+      "en": "Other side"
+    },
+    "phase.end": {
+      "zh": "拖回来",
+      "en": "Drag back"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.4,
+      "peak": 0.833,
+      "end": 1.2,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

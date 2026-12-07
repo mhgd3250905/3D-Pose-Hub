@@ -1,0 +1,166 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-pistol-box-squat",
+  "text": {
+    "path": "catalog/production/v3-text/h-pistol-box-squat.json",
+    "sha256": "de9b991e52bcca7a1bc01a70aa6875663902c2aca1dc74c081e3498fdddf12f6",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fix-r1/recipes/h-pistol-box-squat.json",
+    "sha256": "440c0e01040ecf7d961c784b7f8254ae6d0cd8763cdf97ed23e713035021ecf3",
+    "spec": "drill-anim/specs/h-pistol-box-squat-r3.js",
+    "specSha256Lf": "1a314a3a98eb039be797c70597fdf478a5022557bdccb927cda74aff2e3290d9"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "单腿坐椅站起",
+      "en": "Single-Leg Box Squat to Chair"
+    },
+    "purpose": {
+      "zh": "练单腿蹲起的力量，椅子帮你定深度、也能接住你",
+      "en": "Builds one-leg squat strength, with a chair that shows you how low to go and catches you."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "单腿站，屁股往后找椅子，碰到就站起来",
+          "en": "On one leg, reach your hips back to the chair, touch, and stand up"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "另一条腿伸在前面别落地，支撑腿膝盖对着脚尖。",
+          "en": "Keep the other leg out in front off the floor; standing knee tracks over your toes."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "屁股轻轻点到椅面就起，别整个坐实了再起。",
+          "en": "Just tap the seat and rise; don't settle all the way down first."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "一条腿做完这一侧的次数，再换另一条腿站。",
+          "en": "Finish all your reps on one leg, then stand on the other."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "最后一段撑不住，一屁股砸在椅子上",
+        "en": "Losing it near the bottom and dropping onto the chair."
+      },
+      {
+        "zh": "起身时前面那只脚落地帮忙蹬",
+        "en": "Putting the free foot down to push off."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "单腿站不起来就换高一点的椅子，或垫个靠垫",
+        "en": "If you can't stand up on one leg, use a higher chair or add a cushion."
+      },
+      {
+        "zh": "椅子靠墙放稳，别让它往后滑",
+        "en": "Set the chair against a wall so it can't slide back."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "synergistMuscles": [
+        "abductors",
+        "adductors",
+        "calves"
+      ],
+      "equipment": [
+        "chair"
+      ],
+      "position": "standing",
+      "difficulty": 3
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 5,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.5
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "单腿坐椅站起",
+      "en": "Single-Leg Box Squat to Chair"
+    },
+    "primaryCue": {
+      "zh": "单腿站，屁股往后找椅子，碰到就站起来",
+      "en": "On one leg, reach your hips back to the chair, touch, and stand up"
+    },
+    "phase.start": {
+      "zh": "屁股找椅",
+      "en": "Sit back"
+    },
+    "phase.peak": {
+      "zh": "轻点椅面",
+      "en": "Tap the seat"
+    },
+    "phase.end": {
+      "zh": "单腿站起",
+      "en": "Stand up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 4.5,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.833,
+      "peak": 2.5,
+      "end": 3.767,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

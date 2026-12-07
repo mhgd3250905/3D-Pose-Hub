@@ -1,0 +1,159 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-db-suitcase-deadlift",
+  "text": {
+    "path": "catalog/production/v3-text/h-db-suitcase-deadlift.json",
+    "sha256": "1cceccb68123e1013bace2e7b8c7f36a56b1d8693caaab21431f4af51c123cb9",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-r14/recipes/h-db-suitcase-deadlift.json",
+    "sha256": "a2315aff946cfa122f0e630a9f5e07f05b5cc9758abf03d5fb8bd146a760b795",
+    "spec": "drill-anim/specs/h-db-suitcase-deadlift.js",
+    "specSha256Lf": "6495e4dad66e414659df9d46a2d3c359a8bed6841cda436ac2947185409d49e3"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "单手哑铃侧提硬拉",
+      "en": "Single-Arm Suitcase Deadlift"
+    },
+    "purpose": {
+      "zh": "一只手把放在脚边的哑铃提起来，练屁股、大腿和侧腰，单手提重东西时身子不歪",
+      "en": "Lift a dumbbell from beside your foot with one hand, working your butt, thighs and the sides of your waist so you stay upright carrying weight on one side."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "屁股往后坐、背放平，单手提铃站直不歪",
+          "en": "Hips back, flat back, stand up tall without leaning"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "哑铃放在一只脚外侧，把手顺着脚的方向，胳膊伸直垂在身旁去抓。",
+          "en": "Set the dumbbell just outside one foot, handle pointing the same way as your foot, and reach straight down to grab it."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "站直后原路放回去，哑铃轻轻碰地就起；一只手做完所有组，再换另一只手。",
+          "en": "Lower it the same way until it just taps the floor; finish all sets with one hand, then switch to the other."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "身子往哑铃那边歪，肩膀一高一低",
+        "en": "Leaning toward the dumbbell so one shoulder drops."
+      },
+      {
+        "zh": "弯腰驼背去够哑铃",
+        "en": "Rounding your back to reach the weight."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腰不舒服时换轻一点的哑铃，或者把哑铃垫高再提",
+        "en": "If your low back bothers you, go lighter or lift the dumbbell from a raised spot."
+      },
+      {
+        "zh": "膝盖疼时别蹲那么深，同样把哑铃垫高",
+        "en": "If your knees hurt, don't squat as deep and raise the dumbbell the same way."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "glutes",
+        "quadriceps",
+        "obliques"
+      ],
+      "synergistMuscles": [
+        "hamstrings",
+        "forearms",
+        "lower-back"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_updown",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 0.5
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "perSide": "each-side-separately",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "单手哑铃侧提硬拉",
+      "en": "Single-Arm Suitcase Deadlift"
+    },
+    "primaryCue": {
+      "zh": "屁股往后坐、背放平，单手提铃站直不歪",
+      "en": "Hips back, flat back, stand up tall without leaning"
+    },
+    "phase.start": {
+      "zh": "下放",
+      "en": "Lower down"
+    },
+    "phase.peak": {
+      "zh": "轻碰地",
+      "en": "Tap the floor"
+    },
+    "phase.end": {
+      "zh": "提起站直",
+      "en": "Stand up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.933,
+      "peak": 2.0,
+      "end": 3.067,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

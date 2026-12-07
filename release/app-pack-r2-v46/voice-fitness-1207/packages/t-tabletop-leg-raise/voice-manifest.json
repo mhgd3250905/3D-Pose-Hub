@@ -1,0 +1,319 @@
+{
+  "format": "pose-hub-voice@3",
+  "actionId": "t-tabletop-leg-raise",
+  "definitionSha256": "ce7be2ca2732933b3b72e350fdacbd7e22dc00b12d22d925b6763996aad65e83",
+  "standard": {
+    "lufsTarget": -16,
+    "lufsTolerance": 1,
+    "truePeakMaxDbtp": -1,
+    "codec": "aac",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitrateKbps": 64,
+    "process": "hiplab v4.1"
+  },
+  "voiceProfile": {
+    "zh": {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+6%"
+    },
+    "en": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+4%"
+    }
+  },
+  "common": "voice/common/manifest.json",
+  "contentReview": "passed",
+  "manualListening": "pending",
+  "cuePoints": {
+    "start": 0.633,
+    "peak": 1.3,
+    "end": 4.633,
+    "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+    "sampled": false
+  },
+  "lines": {
+    "zh": {
+      "name": {
+        "text": "桌面后撑单腿上举",
+        "ref": {
+          "path": "packages/t-tabletop-leg-raise/voice/zh/name.m4a",
+          "sha256": "4922c7b95c9855d6a2236fe51765f8e8b296e50c2da74a9eddbaeb9fcb271024",
+          "bytes": 16852,
+          "durationSeconds": 1.927256
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "f91d9f655e5a4cbc68d0717b3d7463e00556cfb12b490958e73b7185e51b4928",
+          "ttsFingerprint": "1b2a0561b42b6dace16016528ff95b9df6f42f0e0c892ee440fd0d45b4fd1fb7"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 97
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "屁股顶在桌面高度，一条腿伸直往上举",
+        "ref": {
+          "path": "packages/t-tabletop-leg-raise/voice/zh/primaryCue.m4a",
+          "sha256": "c4c77396e81e7a26d7b20bcb484a8c3cd9bdc9e32cc2cc766dfe86a5680dc049",
+          "bytes": 29626,
+          "durationSeconds": 3.482993
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "1727b5d8239dfd5eff45409d98683f839ff075eaa0eaa85afeccbed06687910c",
+          "ttsFingerprint": "3422a742e790eb8cbf8f26d29fb8e0b35d2e81d53b0c881821a65415c492d5fa"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.6,
+          "leadMs": 40,
+          "tailMs": 83
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "收膝蹬直",
+        "ref": {
+          "path": "packages/t-tabletop-leg-raise/voice/zh/phase.start.m4a",
+          "sha256": "b71ab5fae18225227a4cfceb12301aaf44c2c55ed6e34254e429ef59e7276040",
+          "bytes": 9665,
+          "durationSeconds": 1.044898
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "09e6eaa1c6e5a89868bcaa5aa7237bdd42a8031c5c5577d1c120c7333aeb0ed5",
+          "ttsFingerprint": "c3e5a166e31f2f9636ebdfb68efc2cafc9c1305f3936d417e30b9b4a0d4f5be3"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 30,
+          "tailMs": 95
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.633,
+          "gapSeconds": 0.667,
+          "fit": "schedule-early"
+        }
+      },
+      "phase.peak": {
+        "text": "腿指天",
+        "ref": {
+          "path": "packages/t-tabletop-leg-raise/voice/zh/phase.peak.m4a",
+          "sha256": "8f8921a0dce8145e6c959c11a5aef06f58d53a7d88b493caa9039dd1c88185ab",
+          "bytes": 7833,
+          "durationSeconds": 0.812698
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "3eea0578b92c0565493f3b056a9d07d2ef4ee5ff8c8c5eb8c9091548098b0d81",
+          "ttsFingerprint": "6b023d307054d17c5f1978c9b9ca65f2a340b3b1504a743c281b47afeaa78769"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.3,
+          "leadMs": 30,
+          "tailMs": 93
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.3,
+          "gapSeconds": 3.333,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "脚放回",
+        "ref": {
+          "path": "packages/t-tabletop-leg-raise/voice/zh/phase.end.m4a",
+          "sha256": "a656851c6f2eea1250e24e2c2eeaf78fbfc898a3eb2a4d168336b4f8b9a25825",
+          "bytes": 7899,
+          "durationSeconds": 0.812698
+        },
+        "provenance": {
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "rate": "+6%",
+          "rawSha256": "ac2e4b1dd94ebe7eed3dc9e1610c1acc0480c539c2b31a7a572eba0e4cc71c48",
+          "ttsFingerprint": "8d6cab468bd1272d690f7d21ebf1284ea03aadd47223a3d4e558c6d0c9bd726a"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.3,
+          "leadMs": 40,
+          "tailMs": 83
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 4.633,
+          "gapSeconds": 5.367,
+          "fit": "fits"
+        }
+      }
+    },
+    "en": {
+      "name": {
+        "text": "Tabletop Leg Raise",
+        "ref": {
+          "path": "packages/t-tabletop-leg-raise/voice/en/name.m4a",
+          "sha256": "486484c23aa0c8ed85be96cae4029a03f792b1713aabd2f6ca4b030749e27ea4",
+          "bytes": 11670,
+          "durationSeconds": 1.300317
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "12fe67320ac693298f50069c0a43e181a2b866004719df48ab9647cf8d00d667",
+          "ttsFingerprint": "402e0ef3165b4151075f2851e422a5f127d3777524dafeb695340e32760f344d"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -1.9,
+          "leadMs": 30,
+          "tailMs": 80
+        },
+        "role": "intro"
+      },
+      "primaryCue": {
+        "text": "Keep your hips table-high and raise one straight leg",
+        "ref": {
+          "path": "packages/t-tabletop-leg-raise/voice/en/primaryCue.m4a",
+          "sha256": "72d78348325ac907d229cdcda35c1936f3c2865380f3ec018eb5604984e183a7",
+          "bytes": 22134,
+          "durationSeconds": 2.554195
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "24cb44e492e8c1cfc7b6e9d94f86619ae4851152360d1574cdcd4a425515568b",
+          "ttsFingerprint": "a92a72fea1dcf5c33e099e0074cdb64d78273ba525feccb2c6f7c9f6b1faec84"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.0,
+          "truePeak": -2.2,
+          "leadMs": 40,
+          "tailMs": 64
+        },
+        "role": "intro"
+      },
+      "phase.start": {
+        "text": "Kick up",
+        "ref": {
+          "path": "packages/t-tabletop-leg-raise/voice/en/phase.start.m4a",
+          "sha256": "aed5f1298007c6a86173e203819c6efd48f4baa04e1a294bc0e62b22104ed94b",
+          "bytes": 6178,
+          "durationSeconds": 0.626939
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "eca51bc5c8c24642a613d4f7938a1493186a14e39a3d6741243cd7652c60674e",
+          "ttsFingerprint": "fd29f236a9bcabafd43a018fd1e052db873c7012495ead8628f94d35cd51cd02"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.3,
+          "truePeak": -2.1,
+          "leadMs": 40,
+          "tailMs": 67
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 0.633,
+          "gapSeconds": 0.667,
+          "fit": "fits"
+        }
+      },
+      "phase.peak": {
+        "text": "Leg high",
+        "ref": {
+          "path": "packages/t-tabletop-leg-raise/voice/en/phase.peak.m4a",
+          "sha256": "aac6034cbc24f9c97d0791cc3c4200e6ad63a18dbe8e3b793dbc63a11194a238",
+          "bytes": 7072,
+          "durationSeconds": 0.719819
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "7e5b832215c3ca1dfaf0138fe8c4a3609fbd30cbe6db8146ab5ba287e7bf9874",
+          "ttsFingerprint": "ba069424c1b3432d6a3ccbc26cc8740b9ac5a584d0f58c26ec24e0f7843d061c"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.2,
+          "truePeak": -2.7,
+          "leadMs": 40,
+          "tailMs": 80
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 1.3,
+          "gapSeconds": 3.333,
+          "fit": "fits"
+        }
+      },
+      "phase.end": {
+        "text": "Foot down",
+        "ref": {
+          "path": "packages/t-tabletop-leg-raise/voice/en/phase.end.m4a",
+          "sha256": "1c141d5564800b4fd4c75388b3f03ba8a31c295a5c91a62b8c6f4679735aa870",
+          "bytes": 7386,
+          "durationSeconds": 0.766259
+        },
+        "provenance": {
+          "voice": "en-US-JennyNeural",
+          "rate": "+4%",
+          "rawSha256": "50043a8e1bb2f8cab5e7a869abcaa671b0bbdf75ec972de28877588c63d15cad",
+          "ttsFingerprint": "5bbfb84a6152a65d0d6e9bf435d98024abea79ad855a0f778e4c1b29a9616b94"
+        },
+        "audit": {
+          "status": "passed",
+          "fails": [],
+          "lufs": -16.1,
+          "truePeak": -2.4,
+          "leadMs": 10,
+          "tailMs": 86
+        },
+        "role": "phase",
+        "schedule": {
+          "at": 4.633,
+          "gapSeconds": 5.367,
+          "fit": "fits"
+        }
+      }
+    }
+  },
+  "summary": {
+    "clips": 10,
+    "auditFailed": [],
+    "scheduleEarly": [
+      "packages/t-tabletop-leg-raise/voice/zh/phase.start.m4a"
+    ]
+  },
+  "status": "technical-passed"
+}

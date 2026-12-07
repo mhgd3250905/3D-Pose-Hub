@@ -1,0 +1,156 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-bear-to-pike",
+  "text": {
+    "path": "catalog/production/v3-text/h-bear-to-pike.json",
+    "sha256": "88699a6c4c2f5d97e5f02221251cf44d0cf449dac004daccb20e83c9256aa482",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b13/recipes/h-bear-to-pike.json",
+    "sha256": "4526f42904e2cc40b31d7890993404a0c1c8300117211037c26c50c24e0f06c5",
+    "spec": "drill-anim/specs/h-bear-to-pike.js",
+    "specSha256Lf": "b896da325c94a9075e3f17c0befa3ce0713cdcc129c245a5c6299eefab4b00a3"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "熊式到折刀往返",
+      "en": "Bear to Pike"
+    },
+    "purpose": {
+      "zh": "从熊式把屁股推高成倒 V，练肩膀和肚子，也拉开大腿后侧和小腿",
+      "en": "Pushing from a bear hold up into an inverted V works shoulders and belly and stretches hamstrings and calves."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "手推地，屁股往天花板顶，腿伸直成倒 V",
+          "en": "Push the floor away, hips to the ceiling, legs straight"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "起始膝盖悬在离地一拳高，手在肩膀正下方。",
+          "en": "Start with knees hovering a fist off the mat, hands under your shoulders."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "顶上去时头在两臂之间，脚后跟往地上踩。",
+          "en": "At the top your head sits between your arms and your heels reach for the floor."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "顶上去时手肘弯了，或者背弓着没把胸口往腿那边送",
+        "en": "Bending the elbows, or rounding the back instead of pressing the chest toward the legs."
+      },
+      {
+        "zh": "落回熊式时膝盖砸到垫子上",
+        "en": "Knees banging onto the mat on the way back to the bear hold."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "手腕压着疼就握拳撑或撑在小哑铃上",
+        "en": "If your wrists hurt, use fists or small dumbbells."
+      },
+      {
+        "zh": "大腿后面太紧伸不直，就让膝盖微微弯着",
+        "en": "If tight hamstrings stop you straightening, keep a slight knee bend."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "deltoids",
+        "abs"
+      ],
+      "synergistMuscles": [
+        "triceps",
+        "serratus",
+        "quadriceps"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "quadruped",
+      "difficulty": 2
+    },
+    "unilateral": false,
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 60
+    },
+    "training": {
+      "kind": "rep_hold",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 1.5
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "熊式到折刀往返",
+      "en": "Bear to Pike"
+    },
+    "primaryCue": {
+      "zh": "手推地，屁股往天花板顶，腿伸直成倒 V",
+      "en": "Push the floor away, hips to the ceiling, legs straight"
+    },
+    "phase.start": {
+      "zh": "推成倒V",
+      "en": "Push to pike"
+    },
+    "phase.peak": {
+      "zh": "顶住",
+      "en": "Hold"
+    },
+    "phase.end": {
+      "zh": "回熊式",
+      "en": "Back to bear"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 6.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.2,
+      "peak": 2.5,
+      "end": 4.533,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

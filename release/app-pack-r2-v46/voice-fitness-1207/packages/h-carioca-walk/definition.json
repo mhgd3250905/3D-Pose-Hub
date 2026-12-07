@@ -1,0 +1,149 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-carioca-walk",
+  "text": {
+    "path": "catalog/production/v3-text/h-carioca-walk.json",
+    "sha256": "f9489947b623f6ee893ab5e81fea936886f074ffcff6224a01510074eefdc534",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b5-anti/recipes/h-carioca-walk.json",
+    "sha256": "482001fcae9ed2faaf0f9fd7760ce2f716722bfae25c0ef4bcc698f42d02d73d",
+    "spec": "drill-anim/specs/h-carioca-walk.js",
+    "specSha256Lf": "5f533a31e64bda6dfd9a509c4f3c36c9bc7282636f4f9edbad14c07b847dba77"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "慢速交叉步横移",
+      "en": "Slow Carioca Walk"
+    },
+    "purpose": {
+      "zh": "交叉步横着走，让脚踝、膝盖和胯配合更灵活",
+      "en": "Crossover side-stepping gets your ankles, knees and hips moving together."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "胸口朝前，后腿一次从前面、一次从后面交叉着横走",
+          "en": "Chest faces forward as the trailing leg crosses in front, then behind, as you move sideways"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "膝盖一直微微弯着，脚踩实了再迈下一步，不跳。",
+          "en": "Keep your knees soft and plant each foot before the next step; no hopping."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "往一边横走四步，再往另一边走四步回到原地，算 1 次。",
+          "en": "Four steps to one side, then four steps the other way back to the start, counts as one rep."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "胸口跟着胯一起转，变成侧着身走",
+        "en": "Chest turning with the hips so you walk side-on."
+      },
+      {
+        "zh": "腿伸得笔直，交叉时绊脚",
+        "en": "Locked knees that make you trip on the cross."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "交叉时总绊脚，就把步子迈小一点",
+        "en": "If you keep catching your feet, take smaller steps."
+      },
+      {
+        "zh": "地方不够宽时，每边只走两步就往回走",
+        "en": "If you're short on room, take just two steps each way."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "hip-rotators",
+        "adductors"
+      ],
+      "synergistMuscles": [
+        "abductors",
+        "calves",
+        "obliques"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "left",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 2,
+      "reps": 4,
+      "restSeconds": 30
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 4.0
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "慢速交叉步横移",
+      "en": "Slow Carioca Walk"
+    },
+    "primaryCue": {
+      "zh": "胸口朝前，后腿一次从前面、一次从后面交叉着横走",
+      "en": "Chest faces forward as the trailing leg crosses in front, then behind, as you move sideways"
+    },
+    "phase.start": {
+      "zh": "前面交叉",
+      "en": "Cross in front"
+    },
+    "phase.peak": {
+      "zh": "后面交叉",
+      "en": "Cross behind"
+    },
+    "phase.end": {
+      "zh": "横走回来",
+      "en": "Step back across"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 9.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.5,
+      "peak": 1.967,
+      "end": 2.0,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

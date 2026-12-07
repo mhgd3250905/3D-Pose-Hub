@@ -1,0 +1,165 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-supine-alternating-leg-lower",
+  "text": {
+    "path": "catalog/production/v3-text/h-supine-alternating-leg-lower.json",
+    "sha256": "a4bc59e5a57d2aef281a70626200e9fb498e29dbf7f98f3ce1cdf7920281de86",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-b11-anti/recipes/h-supine-alternating-leg-lower.json",
+    "sha256": "769f435367d6fb9ca3d8be9b35adf98e4c1e210f5102120fb22bde665a5129cb",
+    "spec": "drill-anim/specs/h-supine-alternating-leg-lower.js",
+    "specSha256Lf": "ef20c80d5ec26302459dc0b5b7400e77a4197fc814120ed3086e66fbe53ac7d1"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "仰卧交替直腿下放",
+      "en": "Supine Alternating Leg Lower"
+    },
+    "purpose": {
+      "zh": "躺着两腿竖起，轮流放一条腿下去，练肚子把腰按在垫子上",
+      "en": "With both legs up, lower one at a time, training your belly to keep your lower back pressed to the mat."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "腰贴住垫子，一条直腿往下放，另一条竖着不动",
+          "en": "Lower back on the mat; lower one straight leg while the other stays up"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "两手手心朝下放在屁股旁边，按住垫子帮忙。",
+          "en": "Palms down beside your hips, pressing the mat to help."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "腿放到离地一拳左右，腰一离垫就别再往下了。",
+          "en": "Lower to about a fist above the floor, and stop sooner if your back starts to lift."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "左右腿各放一次，算 1 次。",
+          "en": "Lowering each leg once counts as one rep."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "腿往下走时腰拱起来离开垫子",
+        "en": "Lower back arching off the mat as the leg goes down."
+      },
+      {
+        "zh": "膝盖弯了，或者上面那条腿跟着往下掉",
+        "en": "Bending the knees, or letting the top leg drift down too."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "腰贴不住垫子，就少放一点，或者膝盖弯着做",
+        "en": "If your back won't stay down, lower less or bend your knees."
+      },
+      {
+        "zh": "腰后面发酸就先停",
+        "en": "If your lower back aches, stop for now."
+      }
+    ],
+    "tags": {
+      "category": "strength",
+      "activeMuscles": [
+        "abs",
+        "hip-flexors"
+      ],
+      "synergistMuscles": [
+        "quadriceps"
+      ],
+      "equipment": [
+        "mat"
+      ],
+      "position": "supine",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        },
+        {
+          "id": "rest",
+          "seconds": 0.3
+        }
+      ],
+      "perSide": "alternate",
+      "repUnit": "left+right",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "仰卧交替直腿下放",
+      "en": "Supine Alternating Leg Lower"
+    },
+    "primaryCue": {
+      "zh": "腰贴住垫子，一条直腿往下放，另一条竖着不动",
+      "en": "Lower back on the mat; lower one straight leg while the other stays up"
+    },
+    "phase.start": {
+      "zh": "放一条腿",
+      "en": "Lower one leg"
+    },
+    "phase.peak": {
+      "zh": "离地一拳",
+      "en": "Fist above floor"
+    },
+    "phase.end": {
+      "zh": "抬回竖直",
+      "en": "Leg up"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 8.5,
+    "fps": 30,
+    "cuePoints": {
+      "start": 1.0,
+      "peak": 2.067,
+      "end": 3.267,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}

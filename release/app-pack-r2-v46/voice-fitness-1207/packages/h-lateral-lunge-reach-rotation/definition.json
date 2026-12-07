@@ -1,0 +1,168 @@
+{
+  "format": "pose-hub-action-definition@3",
+  "id": "h-lateral-lunge-reach-rotation",
+  "text": {
+    "path": "catalog/production/v3-text/h-lateral-lunge-reach-rotation.json",
+    "sha256": "a063a3b6423980f45cae22849e0bd8f14362f228423387b67ef39805d79252ca",
+    "reviewStatus": "ai-reviewed-r3-needs-user-review"
+  },
+  "recipe": {
+    "path": "catalog/production/fitness-yao/recipes/h-lateral-lunge-reach-rotation.json",
+    "sha256": "4d87382048740f655f8ab35dcd38abca6bf1233b5b590526cbbe89ff8dd7abf1",
+    "spec": "drill-anim/specs/h-lateral-lunge-reach-rotation.js",
+    "specSha256Lf": "472e579d29e26fc494cae6b696616860ce84146c8d07df392682e62d44844362"
+  },
+  "productionModel": "training-human-v3-armfix@0.1.0-r2 / v5-toon",
+  "definition": {
+    "name": {
+      "zh": "侧弓步撑地转体举臂",
+      "en": "Lateral Lunge with Reach and Rotation"
+    },
+    "purpose": {
+      "zh": "双脚大步分开，重心压到一侧成深侧弓步，同一侧手撑地、另一只手举向天花板把胸口转开；练大腿内侧、臀部和大腿前侧，同时活动胯和上背的转动",
+      "en": "Feet wide, sink into a deep side lunge, put the same-side hand on the floor and reach the other arm to the ceiling as your chest turns open. Builds your inner thighs, glutes and quads while moving your hips and upper back through a turn."
+    },
+    "cues": [
+      {
+        "id": "cue1",
+        "primary": true,
+        "text": {
+          "zh": "双脚大步分开，蹲那侧膝盖对着脚尖，另一腿伸直贴地",
+          "en": "Feet wide, bent knee over your toes, the other leg straight"
+        }
+      },
+      {
+        "id": "cue2",
+        "primary": false,
+        "text": {
+          "zh": "双脚左右分开约两倍半肩宽，脚尖朝前、稍微向外，双手自然垂下。",
+          "en": "Stand with your feet about two and a half shoulder widths apart, toes forward and turned out a little, arms hanging."
+        }
+      },
+      {
+        "id": "cue3",
+        "primary": false,
+        "text": {
+          "zh": "重心横着移到一侧，那侧膝盖弯到大腿接近水平，另一条腿伸直，脚跟和足弓内侧贴地；上身前倾，同一侧的手撑到那只脚内侧的地面，另一只手向上举向天花板，胸口跟着转开，两条手臂成一条线，停约 1 秒，再转回、手离地，蹬回中间换另一侧。两侧各算 1 次。",
+          "en": "Shift your weight sideways until that thigh is close to level and the other leg is straight with the heel and the inside of the arch on the floor. Lean your chest forward, put the same-side hand on the floor inside that foot, and reach the other arm up to the ceiling as your chest turns open so both arms make one line. Pause about 1 second, turn back, lift the hand and push back to the middle, then do the other side. Each side counts as one rep."
+        }
+      },
+      {
+        "id": "cue4",
+        "primary": false,
+        "text": {
+          "zh": "蹲向一侧、手撑地时吸气，转开胸口举臂时呼气。",
+          "en": "Breathe in as you shift into the lunge and plant the hand, breathe out as you turn the chest and reach up."
+        }
+      }
+    ],
+    "commonErrors": [
+      {
+        "zh": "蹲那侧膝盖往里扣，或者脚跟离地",
+        "en": "Letting the bent knee cave in or the heel come off the floor."
+      },
+      {
+        "zh": "伸直那条腿的脚掌外翻，足弓内侧离地",
+        "en": "Rolling the straight leg's foot onto its outer edge so the arch lifts."
+      },
+      {
+        "zh": "只抬手臂不转胸口，举起的手臂往前倒",
+        "en": "Lifting only the arm without turning the chest, so the raised arm drifts forward."
+      }
+    ],
+    "cautions": [
+      {
+        "zh": "手撑不到地面时，手先撑在那条腿的小腿或一块砖上",
+        "en": "If your hand can't reach the floor, rest it on that shin or on a block."
+      },
+      {
+        "zh": "膝盖在深蹲位不舒服时，少蹲一点，只做到不疼的位置",
+        "en": "If the deep bend bothers your knee, lunge less deeply and stay in a range that feels fine."
+      }
+    ],
+    "tags": {
+      "category": "mobility",
+      "activeMuscles": [
+        "adductors",
+        "glutes",
+        "quadriceps"
+      ],
+      "synergistMuscles": [
+        "obliques",
+        "hamstrings"
+      ],
+      "equipment": [],
+      "position": "standing",
+      "difficulty": 2
+    },
+    "unilateral": true,
+    "startingSide": "right",
+    "defaultDose": {
+      "mode": "reps",
+      "sets": 3,
+      "reps": 8,
+      "restSeconds": 45
+    },
+    "training": {
+      "kind": "rep_alternate",
+      "leadSeconds": 1,
+      "phases": [
+        {
+          "id": "go",
+          "seconds": 2.0
+        },
+        {
+          "id": "hold",
+          "seconds": 1.0
+        },
+        {
+          "id": "back",
+          "seconds": 1.5
+        }
+      ],
+      "perSide": "alternate",
+      "source": "real-tempo r3"
+    }
+  },
+  "voiceScript": {
+    "name": {
+      "zh": "侧弓步撑地转体举臂",
+      "en": "Lateral Lunge with Reach and Rotation"
+    },
+    "primaryCue": {
+      "zh": "双脚大步分开，蹲那侧膝盖对着脚尖，另一腿伸直贴地",
+      "en": "Feet wide, bent knee over your toes, the other leg straight"
+    },
+    "phase.start": {
+      "zh": "双脚大步分开",
+      "en": "Feet wide"
+    },
+    "phase.peak": {
+      "zh": "撑地举臂",
+      "en": "Hand down, arm up"
+    },
+    "phase.end": {
+      "zh": "蹬回中间",
+      "en": "Back to the middle"
+    }
+  },
+  "rhythm": {
+    "durationSeconds": 10.0,
+    "fps": 30,
+    "cuePoints": {
+      "start": 0.8,
+      "peak": 1.8,
+      "end": 4.533,
+      "method": "masters highlight pulse (25 % rise / plateau reached / 50 % fall) (computed from spec pulse track)",
+      "sampled": false
+    },
+    "binding": {
+      "phase.start": "start",
+      "phase.peak": "peak",
+      "phase.end": "end"
+    }
+  },
+  "review": {
+    "editorial": "passed"
+  }
+}
