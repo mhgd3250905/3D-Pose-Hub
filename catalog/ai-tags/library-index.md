@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 633 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 293 个设计候选。
+本表按稳定 ID 收录 634 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 294 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -469,7 +469,7 @@
 | [抱膝跳](actions/h-tuck-jump.json)<br>Tuck Jump | [双语说明](../production/v3-text/h-tuck-jump.json) | 设计候选 | 下肢、全身 | 徒手 | 居家、健身房、户外 | 原地半蹲起跳，空中双膝快速提向胸口，落地前脚掌着地屈膝缓冲，练腿部爆发力和心肺。 |
 | [低冲击开合踏步+大绕环](actions/t-step-jack-arm-circles.json)<br>Step Jack with Arm Circles | [双语说明](../production/v3-text/t-step-jack-arm-circles.json) | r2-v44 已收录 | 全身 | 徒手 | 居家、健身房 | 双脚轮流侧踏，双臂先上举再绕环，全程留一只脚着地。 |
 
-## 活动度（99）
+## 活动度（100）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -496,6 +496,7 @@
 | [跪姿分脚后坐](actions/h-kneeling-feet-out-sit-back.json)<br>Kneeling Feet-Out Sit-Back | [双语说明](../production/v3-text/h-kneeling-feet-out-sit-back.json) | 设计候选 | 下肢 | 瑜伽垫、瑜伽砖 | 居家、酒店 | 跪姿两膝分得比胯宽，脚背和小腿下段搭在瑜伽砖上，臀部向后坐再顶起，练胯向内转的活动范围和大腿前侧。 |
 | [跪撑前臂左右摆](actions/h-kneeling-forearm-wiper.json)<br>Kneeling Forearm Wiper | [双语说明](../production/v3-text/h-kneeling-forearm-wiper.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、酒店 | 跪姿前臂撑，上臂竖直、肘在肩下不动，两条前臂贴地像雨刷一样一起左右摆，肩膀向内转、向外转；适合热身或久坐后活动肩膀。 |
 | [跪姿穿针](actions/h-kneeling-thread-needle.json)<br>Kneeling Thread the Needle | [双语说明](../production/v3-text/h-kneeling-thread-needle.json) | r2-v44 已收录 | 上肢、核心 | 瑜伽垫 | 居家、健身房、酒店 | 跪撑转上背、放松肩胛，适合久坐驼背后在垫子上活动胸椎。 |
+| [侧弓步撑地转体举臂](actions/h-lateral-lunge-reach-rotation.json)<br>Lateral Lunge with Reach and Rotation | [双语说明](../production/v3-text/h-lateral-lunge-reach-rotation.json) | 设计候选 | 下肢、核心 | 徒手 | 居家、健身房、酒店、户外 | 大步分开做深侧弓步，同一侧手撑地、另一只手举向天花板转开胸口，左右交替；练大腿内侧、臀部和大腿前侧，活动胯和上背。 |
 | [低弓步↔半劈叉往返](actions/h-lunge-to-half-split-flow.json)<br>Low Lunge to Half Split Flow | [双语说明](../production/v3-text/h-lunge-to-half-split-flow.json) | 设计候选 | 下肢 | 瑜伽垫、瑜伽砖 | 居家、健身房、酒店 | 后膝跪垫、双手扶砖，胯前送成低弓步停 2 秒，再后坐到后膝上方、前腿伸直勾脚尖停 2 秒，来回慢做。 |
 | [侧卧开书式](actions/h-open-book.json)<br>Side-Lying Open Book | [双语说明](../production/v3-text/h-open-book.json) | r2-v44 已收录 | 上肢、核心 | 瑜伽垫 | 居家、健身房、酒店 | 侧躺开书活动胸椎、打开胸口，适合久坐后热身或放松，膝不承重。 |
 | [鸽子式后腿主动抬起](actions/h-pigeon-back-leg-lift.json)<br>Pigeon Back-Leg Lift | [双语说明](../production/v3-text/h-pigeon-back-leg-lift.json) | 设计候选 | 下肢 | 瑜伽垫、瑜伽砖 | 居家、健身房、酒店 | 鸽子式双手扶砖坐高，后脚背贴垫不动，夹紧后腿一侧屁股把后膝和大腿抬离垫 3–5 厘米，停 2 秒轻放，一侧做完换边。 |
