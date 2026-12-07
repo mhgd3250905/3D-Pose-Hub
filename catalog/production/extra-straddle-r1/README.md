@@ -29,7 +29,7 @@ python tools/action-package-v3/text.py --ids n-passive-middle-split,n-seated-str
 | 原 ID | 库内处理依据 |
 | --- | --- |
 | `n-passive-straddle-forward-fold`（5C） | 分腿坐、上身随重量前倾、手臂贴地，胸部距地约 3 毫米。线上已收录相同坐姿和拉伸方向的[坐姿分腿体前屈](../v3-text/n-straddle-fold.json)。深幅前趴留作该动作的画面变式。 |
-| `t-standing-straddle-hands-floor-limited`（5D） | 直接继承[站姿分腿俯身撑地](../../ai-tags/release-text/t-standing-straddle-hands-floor.json)的制作源，调窄站距（1.24 米至 0.69 米），用于展示受限幅度。 |
+| `t-standing-straddle-hands-floor-limited`（5D） | 直接继承[站姿分腿俯身撑地](../v3-text/t-standing-straddle-hands-floor.json)的制作源，调窄站距（1.24 米至 0.69 米），用于展示受限幅度。 |
 | `t-quadruped-straddle-hands-floor-limited`（5E） | 双掌和双脚内侧四点支撑，膝盖伸直，胯在地面上方小幅下沉。原稿将它用于 EP.02 受限对照，原文明确训练剂量尚未定稿；归到教学示范。 |
 
 EP.02 的剪辑最终使用 5E 与 5B。动作库按训练目的与支撑方式选定此次两项设计。用户画面验收及 App 媒体发布由各自记录管理。
