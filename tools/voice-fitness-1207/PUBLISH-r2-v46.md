@@ -308,7 +308,7 @@ SDK 名字离线包 $P\sdk-voice-names\（<n> 个 m4a + manifest.json，未上�
   - verify local / absent 3492；R2 已有不同对象 → upload 退出 1 不覆盖；上传前 prepare 被拒；503 退避后全传、每个 PUT 带 `If-None-Match: *`、`catalog.json` 最后；续传不重传；readback / online 3492；local-preflight 八份日志通过、缺 1776c55 那份 → 退出 1。
   - prepare 回滚文件 = 快照原字节（dev r2-v45、beta r2-v44）；先 beta / 切 stable 被拒；dev apply + verdict 通过；beta 直接 r2-v44 → r2-v46，失败日志 verdict → 退出 3、beta 自动写回 r2-v44 原字节、dev 保持 r2-v46；stable / af-plans 从未写；指针 PUT 3 次全带 `If-Match`；路径断言全部用 `Path` 比较（Windows 安全）。
 - 真 SDK 本地预检（沙箱 Flutter，`p46_preflight_test.dart` 原样，对上面 build 出的包、基线为假 r2-v45，本地模式、录音全量）：**0.8.0（036b5fcd）、1.0.5（5dcb0555）、1776c55 三版都 `All tests passed`**：588 解析、248 项补语音、3488 条录音字节 / SHA 全对、pending 0、讲解缺片 0、旧动作讲解句 662 不变、新动作讲解句 504、AI 目录 0 问题；1776c55 离线名字：`hitsBefore` 486 → `hitsAfter` 486（回退 0），新名字 496 条未内置。`local-preflight` 解析这三份真日志只报「日志数不足 8」。
-- 仓库校验：`text.py` 641 条 0 失败、`--tempo` 0（dead-bug 改字后重跑）；`validate.py --strict` / `index.py --check` 见 A 步（沙箱结果附在派卡消息）。
+- 仓库校验（本分支）：`text.py` 641 条 0 失败、`--tempo` 0（dead-bug 改字后重跑）；`validate.py --strict` 642 / 642 OK（7 个补讲解动作的 `catalog/ai-tags/actions/<id>.json` 的 `source.textSha256Lf` 已随 v3-text 更新——文字只加了 voiceGuide，标签依据的训练文字核对与 96263447 相同）；`index.py --check` OK。
 - 沙箱验不了的：真 r2-v45 产物（`$P45`）与 r2-v45 卡写入的 dev 指针、真 R2 客户端、候选 / 线上模式 SDK 预检、其余五版 SDK、真机播放与人工试听。
 
 ## 附：本分支 `tools/voice-fitness-1207/`
