@@ -1,0 +1,208 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-kneeling-forearm-wiper",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-kneeling-forearm-wiper.js",
+  "catalog/production/fitness-yao/README.md"
+ ],
+ "name": {
+  "zh": "跪撑前臂左右摆",
+  "en": "Kneeling Forearm Wiper"
+ },
+ "purpose": {
+  "zh": "双膝跪地、前臂撑地，手肘不动，两条前臂贴着地面像雨刷一样一起左右摆；肩膀跟着向内转、向外转，活动肩膀的转动范围，也练肩膀后侧的力量",
+  "en": "Kneel with your forearms on the floor. Keeping the elbows still, sweep both forearms across the floor together like windscreen wipers, so your shoulders turn in and out. Moves your shoulders through their turning range and works the muscles at the back of the shoulders."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手肘在肩膀正下方不动，只有前臂左右摆",
+    "en": "Elbows stay under your shoulders, only the forearms sweep"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双膝跪在垫子上，身体从头到膝盖成一条斜线；上臂竖直，手肘在肩膀正下方，两条前臂平放在地上、手朝前，手心朝下。",
+    "en": "Kneel on the mat with your body in one slanted line from head to knees. Keep your upper arms vertical with the elbows right under your shoulders, forearms flat on the floor, hands pointing forward and palms down."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "手肘位置不变，两条前臂贴着地面一起慢慢摆向身体一侧：同一侧的手往外、另一侧的手往里；摆到自己舒服的位置停一下，再经过中间摆向另一侧。前臂轻轻压着地面摆。",
+    "en": "Keeping your elbows in place, slowly sweep both forearms across the floor to one side: the hand on that side moves out and the other hand moves in. Pause where it still feels comfortable, then sweep through the middle to the other side, pressing the forearms lightly into the floor."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "前臂摆动时自然呼吸，别憋气。",
+    "en": "Breathe naturally while the forearms swing; don't hold your breath."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "前臂摆的时候手肘跟着在地上滑动",
+   "en": "Letting the elbows slide across the floor as the forearms sweep."
+  },
+  {
+   "zh": "肩膀耸到耳朵边，或者胸口往下塌",
+   "en": "Shrugging the shoulders up to your ears or letting your chest sag toward the floor."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "只摆到舒服的位置，肩膀有夹住或刺痛感就把摆动范围缩小",
+   "en": "Only sweep as far as feels comfortable; if a shoulder pinches or feels sharp, make the sweep smaller."
+  },
+  {
+   "zh": "膝盖跪着不舒服可以在膝盖下多垫一层毛巾",
+   "en": "If kneeling bothers your knees, put an extra folded towel under them."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "rotator-cuff"
+  ],
+  "synergistMuscles": [
+   "scapular"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "kneeling",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 10,
+  "restSeconds": 30
+ },
+ "doseRange": {
+  "sets": [
+   1,
+   3
+  ],
+  "reps": [
+   8,
+   16
+  ],
+  "restSeconds": [
+   20,
+   45
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "前臂朝前",
+   "en": "Forearms forward"
+  },
+  "peak": {
+   "zh": "摆到一侧",
+   "en": "Swept to a side"
+  },
+  "end": {
+   "zh": "回到中间",
+   "en": "Back to middle"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.6
+   },
+   {
+    "id": "hold",
+    "seconds": 0.4
+   },
+   {
+    "id": "back",
+    "seconds": 1.6
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-yao": {
+   "changes": [
+    "r2 修复（Hark wt-f1，2026-12-07，hark-sk 第 1 轮互审不过后重做）：原版趴平、上臂平放在肩外侧，前臂画弧只是屈肘，不对；改成跪姿前臂撑，id 由 h-prone-forearm-wiper 改为 h-kneeling-forearm-wiper（旧 id 文件已删）。",
+    "身体（骨盆、胯、腿、脚）同 h-kneeling-forearm-plank-towel-reach 的跪姿平板（头朝 −X、脸朝地、身体左侧 +Z）；双肘钉在 V5 肩关节正下方地面高 0.050 m 处，上臂竖直；无求解：手腕在以肘为圆心、前臂水平投影长为半径的圆上走，两臂同向转 ±38°（前臂朝头为 0°），一侧肩膀向内转、另一侧向外转；一圈 8 s：中间 0.4、向左 1.6、停 0.4、经中间向右 3.2、停 0.4、回中间 1.6、0.4",
+    "检测（check-b3 测量副本，30 fps 每 3 帧取 1 帧，80 帧）：上臂偏离竖直 0.0°，肘 94.9°（全程不变），膝 137.9°；双肘漂移 0.1 mm，膝 / 脚漂移 0 mm；前臂离地最近 −0.9 / −0.8 mm（左 / 右，容差 −2 mm），手 +0.6 / +1.4 mm，大腿 +1.8 mm，头 ≥ 224 mm；手腕限位告警 0 帧、求解警告 0 帧；胶囊自检最近 +82.6 mm（shinR|thighL，无穿插）；首尾帧关节差 0 mm",
+    "rep_alternate（摆到一侧算 1 次，左右交替；2 组 × 10 次，休 30 s）；器械 mat",
+    "coverFrame 66（摆到身体左侧）"
+   ],
+   "flags": [
+    "跟谁区分：h-kneeling-forearm-plank-towel-reach 跪姿前臂撑滑巾前伸——同一跪撑姿势，那条一只手推毛巾前伸、练腹部；本条两前臂以肘为轴左右摆、肩膀向内转 / 向外转",
+    "与 t-kneeling-scap-pushup 跪姿肩胛俯卧撑区分：那条手掌撑地、肩胛前后推；本条前臂撑地、前臂左右摆",
+    "与 n-windshield 仰卧雨刷式、n-chair-wiper 坐椅雨刷区分：那两条是腿 / 膝左右倒；本条是前臂摆",
+    "查重（2026-12-07，all-ids-current.tsv + 全部远端分支 specs 文件名 1817 个）：跪姿前臂摆 / 雨刷 / wiper 无同类",
+    "画面里没有铺垫子（沿用 h-kneeling-forearm-plank-towel-reach 的无垫地面），文案仍写跪在垫子上；allowContact 为膝、前臂、手、脚—地面"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.6,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "手肘在肩膀下面不动",
+    "en": "Elbows stay under your shoulders",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "肩膀离耳朵远一点",
+    "en": "Shoulders away from ears",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

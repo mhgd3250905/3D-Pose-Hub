@@ -1,0 +1,206 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-bent-knee-backward-walk",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-bent-knee-backward-walk.js",
+  "catalog/production/fitness-yao/README.md"
+ ],
+ "name": {
+  "zh": "屈膝倒走",
+  "en": "Bent-Knee Backward Walk"
+ },
+ "purpose": {
+  "zh": "保持膝盖弯曲的高位半蹲向后小步走，前脚掌先落地、支撑腿膝盖向前送，练大腿前侧和臀部，也让膝盖习惯弯着、向前用力",
+  "en": "Stay in a high half squat with soft knees and take small steps backward, landing on the balls of your feet with the standing knee pushed forward. Builds the fronts of your thighs and your glutes and gets your knees used to working while bent forward."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "一直保持屈膝半蹲，往后伸的脚前脚掌先着地",
+    "en": "Stay in a bent-knee half squat and land each reaching foot on the ball first"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双脚与胯同宽，膝盖微屈向前送，上身略向前倾，双臂屈肘放在体侧；身后留出几步的空地。",
+    "en": "Stand with your feet hip-width, knees softly bent and pushed forward, upper body leaning slightly forward, elbows bent at your sides. Clear a few steps of space behind you."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "一只脚向后迈一小步，前脚掌先落地再放下脚跟，重心跟着移过去；支撑腿一直弯着，膝盖可以超过脚尖。两脚轮流向后走 4 步，再向前走回原处。两只脚各迈一步算 1 次。",
+    "en": "Step one foot back a short way, land on the ball and lower the heel as your weight moves onto it. Keep the standing leg bent; the knee may travel past your toes. Take turns for 4 steps back, then walk forward to where you started. One step with each foot counts as one rep."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "走的时候自然呼吸，别憋气。",
+    "en": "Breathe naturally as you walk; don't hold your breath."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "迈步时站直，胯一高一低地起伏",
+   "en": "Straightening up between steps so your hips bob up and down."
+  },
+  {
+   "zh": "脚跟先着地，或者拖着脚往后蹭",
+   "en": "Landing heel first or dragging your feet backward."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "先回头确认身后没有东西，在平整、不滑的地面上走",
+   "en": "Check that nothing is behind you and walk on a flat, non-slip floor."
+  },
+  {
+   "zh": "膝盖前侧不舒服时，站高一点、步子再小一点",
+   "en": "If the front of your knee feels uncomfortable, stand a little taller and take smaller steps."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "calves",
+   "abs"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 4,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   6,
+   16
+  ],
+  "restSeconds": [
+   30,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "屈膝站好",
+   "en": "Knees bent"
+  },
+  "peak": {
+   "zh": "前脚掌着地",
+   "en": "Ball of the foot down"
+  },
+  "end": {
+   "zh": "重心移到后脚",
+   "en": "Weight on the back foot"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "back",
+    "seconds": 0.8
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-yao": {
+   "changes": [
+    "fitness-yao（Hark，2026-12-07，来源 B站「刀刻特Yao」，candidates-yao-w2 #1）新写：高位半蹲（骨盆高度全程 0.800 m 不起伏，膝 89.7–129.4°）向后小步走，前脚掌先落地再放脚跟；闭式、无求解；一圈 9 s：静 0.3、向后 4 步、停到 4.5 s、向前 4 步走回",
+    "rep_alternate（左右各一步算 1 次；4 组 × 10 次，休 45 s）；器械无"
+   ],
+   "flags": [
+    "与 h-duck-walk 深蹲鸭子步区分：那条深蹲到底向前走；本条高位半蹲、向后走，前脚掌先着地",
+    "与 h-db-reverse-lunge 哑铃后撤步弓步蹲区分：那条一步一蹲、后膝下到接近地面再回原位；本条一直屈膝连续往后走，不下蹲",
+    "检测：采样 90 帧（stride 3）求解警告 0 帧；每段落地期脚踝漂移 0.0 mm，脚—地面最低 0.0 mm；自检最近 +84.6 mm（shinL|thighR）；首尾帧关节差 0.0 mm"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "胯一直压低，迈步别站直",
+    "en": "Hips stay low between steps",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "前脚掌先着地，脚别拖地",
+    "en": "Ball of the foot first, no dragging",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}
