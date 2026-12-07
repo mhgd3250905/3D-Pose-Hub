@@ -72,7 +72,16 @@ def frc(path):
 
 
 def load(path):
-    return json.loads(Path(path).read_bytes())
+    """JSON from disk. Tolerates a UTF-8 BOM and files written by Windows Python without encoding= (cp936 / GBK
+    bytes in free-text fields such as a skin label); hashes are always taken from the raw bytes elsewhere."""
+    raw = Path(path).read_bytes()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        raw = raw[3:]
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        text = raw.decode("gb18030", errors="replace")
+    return json.loads(text)
 
 
 def dump(value) -> bytes:

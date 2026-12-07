@@ -39,7 +39,7 @@ dev 一起切的依据：r2-v41、r2-v42、r2-v43、r2-v44 四次发布都是 de
 ## 退出码速查
 | 工具 | 0 | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|
-| `build_pack.py scan / build` | 通过 | 缺成片 / 不全 / 核对不过（列出），不写 | — | — | 某些动作只有 App 四件套、没有 V5 成片包（深浅两版核不了）：停下回报 | — |
+| `build_pack.py compose / scan / build` | 通过 | 缺成片 / 不全 / 核对不过（列出），不写 | — | — | 某些动作只有 App 四件套、没有 V5 成片包（深浅两版核不了）：停下回报 | — |
 | `verify_pack.py` | 通过 | 核对不过 | — | — | — | — |
 | `publish_pack.py` | 通过 | 核对不过，本步没写线上 | 拒绝（顺序 / 已做过 / 用法） | 回读或 SDK 预检不过，**已自动回滚该渠道**：停下回报 | apply：该渠道已是新内容（续跑，直接做预检） | **回滚本身失败：立刻停下回报** |
 
@@ -62,7 +62,7 @@ $T0  = "tools/pack-fitness-1207"
 $PB  = "$T0/build_pack.py"; $PV = "$T0/verify_pack.py"; $PP = "$T0/publish_pack.py"
 $SRC = "96263447b0246667080fce9082ba4aace132822f"
 $NL  = [Environment]::NewLine
-$ROOTS = @('--r1', $R1, '--r2', $R2, '--yao', $YAO, '--inventory', $INV)
+$ROOTS = @('--r1', $R1, '--r2', $R2, '--yao', $YAO, '--inventory', $INV, '--composed', "$W\compose")
 Remove-Item Env:P45_TEST, Env:P45_ORIGIN, Env:P45_TEST_PRESET -ErrorAction SilentlyContinue
 cd $H
 git status --porcelain --untracked-files=no      # 必须没有输出，否则停下回报
@@ -90,6 +90,7 @@ ffmpeg -hide_banner -decoders | Select-String -Pattern 'libvpx-vp9'
 python -m py_compile $TR; echo $LASTEXITCODE
 Select-String -Path $TR -Pattern '^\s*BUCKET\s*=|^class R2'
 python $T0/test_pack.py                           # 约 5–15 分钟；最后一行 {"passed": 49, "total": 49, "failed": []}；退出码 0
+python $T0/test_compose.py                        # 约 1–3 分钟；最后一行 compose self-test 10/10；退出码 0
 python tools/action-package-v3/text.py            # 最后一行 "failed": 0
 python tools/action-package-v3/text.py --tempo    # 最后一行 "tempoHits": 0
 python tools/ai-tags/validate.py --strict         # 最后两行 library actions: 642 … missing: 0 / OK
@@ -104,10 +105,18 @@ python tools/ai-tags/index.py --check             # Action index matches its def
 ```powershell
 New-Item -ItemType Directory -Force $W | Out-Null
 if (Test-Path "$W\channels-before.json") { python $PV snapshot "$W\channels-before.json" --check-only } else { python $PV snapshot "$W\channels-before.json" }
+# B1 补组 V5 成片包（只读成片目录：用 junction 指向 masters，在 $W\compose 下写包；不渲染）
+python $PB compose @ROOTS --jobs 2; echo $LASTEXITCODE
+# B2 扫描
 python $PB scan @ROOTS --report "$W\scan.json"; echo $LASTEXITCODE
 ```
+- **B1 compose**（2026-12-07 16:50 加：今天 R1 / R2 / YAO 以及 fitness-yao、fitness-r14 等新片只有 `<id>\masters\<id>\` + `<id>.{light,dark}.rgb-alpha.mp4`，没有 `packages\<id>\package.json`；compose 用 `tools/action-package-v3/compose.py --profile tools/v5/profile-v5.json` 从现成母帧组 V5 包，同 r2-v44 以前的成片包做法）：
+  - 每条独立（一条失败不影响别的），只压视频与静图，不做 3D 渲染；回报总耗时。
+  - **`0`**：最后一行 `"ok": true`、`noMasters` 0、`byStatus` 只有 `composed`（续跑时含 `kept`）。`composeFrom` 预计 `R1` 21、`R2` 21、`YAO` 1 左右、`inventory` 若干（回报原样）。
+  - `1`：看最后一行 `failedIds` / `noMastersIds` / `firstFailure`。有 `failedIds`：按续跑规则**原命令再跑一次**（已成功的保留、半截的自动挪到 `*.failed-N`）；第二次仍有失败就停，回报 `$W\compose\compose.json` 里失败条目的 `log` 原文。有 `noMastersIds`：停下回报 `compose.json` 里 `noMasters` 整段。
+  - 只在 `$W\compose` 下写；`F:\PoseHub-v3\runs\` 下一个文件都不改（junction 只读指向）。
 - snapshot 最后一行必须 `"ok": true`、`packs` 三个渠道 + af-plans/dev 依次 `r2-v44 / r2-v44 / r2-v44 / r2-v40`、`gap` = `{"r2-v45": 404, "r2-v46": 404}`、`prevCatalog` = 7233960 / `aebb8ff6…`。不是：停下回报（线上已变就不能用写死的切换前原字节）。
-- scan 只读（对每个文件算 SHA，约 5–20 分钟）：
+- scan（B2）只读（对每个文件算 SHA，约 5–20 分钟），B1 退出码 0 之后才跑：
   - **必须 `0`**：最后一行 `"ok": true`、`resolved` 248、`missing` 0、`layoutMismatch` 0、`testMode` false；`byFrom` 预计 `R1` 21、`R2` 21、`YAO` 1、`inventory` 205 左右（回报原样，数字不同不算错，但 R1 + R2 + YAO 合计应 = 43）。
   - `1`：停下，回报最后一行的 `missingIds` 与 `$W\scan.json` 里 `missing` 整段原文。**不要补渲、不要改成片。**
   - `4`：停下，回报 `$W\scan.json` 里 `layoutMismatch` 整段（这些动作只有 App 四件套、没有深浅两版的 V5 成片包）。
@@ -282,7 +291,7 @@ stable 5a66b746…(r2-v44) 未动；af-plans/dev c6fd815e… 未动；af-plans/b
 | 中断在 | 怎么续 |
 |---|---|
 | 0 / A | 从 0 步重跑 |
-| B | snapshot：`channels-before.json` 已存在时自动只读核对（不要删它）；scan 只读，可重跑 |
+| B | snapshot：`channels-before.json` 已存在时自动只读核对（不要删它）；compose 原命令重跑（有效包保留，半截挪开重组）；scan 只读，可重跑 |
 | C | 只读，可重跑 |
 | D | 同一条 build 命令重跑（同一提交；已导出且一致的沿用；`$P\build-state.json` 记住第一次的 published_at）；verify 只读。**F 开始后禁止重跑 build** |
 | E / G 的预检 | 只读，可重跑 |

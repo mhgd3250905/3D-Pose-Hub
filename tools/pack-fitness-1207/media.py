@@ -186,9 +186,127 @@ def check_package(root, pkg_dir, aid, hash_files=True):
     return info, probs
 
 
+# ---------------------------------------------------------------- masters-only renders -> V5 package
+def find_masters(directory, aid, up=True, depth=0):
+    """Return the dir X holding X/masters/<aid>/layer-manifest.json for aid at / around `directory`, else None.
+    up=True walks up (an inventory path may name masters/<id>/layer-manifest.json or <id>/<id>.light.rgb-alpha.mp4);
+    depth>0 also walks down that many levels (a priority run dir holds <run>/<id>/masters/<id>/)."""
+    d0 = norm(directory)
+    d = d0.parent if d0.is_file() else d0
+    for _ in range(6 if up else 1):
+        for c in (d, d / aid):
+            if (c / "masters" / aid / "layer-manifest.json").is_file():
+                return c
+        if d.parent == d:
+            break
+        d = d.parent
+    if depth and d0.is_dir():
+        base = len(d0.parts)
+        for cur, dirs, _files in os.walk(d0):
+            cur = Path(cur)
+            dirs[:] = [x for x in dirs if x not in ("node_modules", "__pycache__", "packages") and not x.startswith("vite")]
+            if (cur / "masters" / aid / "layer-manifest.json").is_file():
+                return cur
+            if len(cur.parts) - base >= depth:
+                dirs[:] = []
+    return None
+
+
+def link_dir(link, target):
+    """Read-only link to an existing render dir (NTFS junction on Windows, symlink elsewhere); never copies or writes
+    into the target."""
+    link.parent.mkdir(parents=True, exist_ok=True)
+    if link.exists() or link.is_symlink():
+        return
+    if os.name == "nt":
+        r = subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(target)], capture_output=True, text=True,
+                           creationflags=HIDDEN)
+        if r.returncode != 0:
+            raise RuntimeError(f"mklink /J {link} -> {target}: {(r.stdout + r.stderr).strip()}")
+    else:
+        os.symlink(target, link, target_is_directory=True)
+
+
+def plan_compose(ids, roots, inventory):
+    """Which ids need a package composed from masters, and from where.
+    Priority ids (SPECIAL / R1 / R2): masters there are today's renders and always win over older inventory copies, so a
+    priority dir holding masters but no package is composed. Other ids: composed only when no inventory path leads to a
+    V5 package. Returns (plan{id: {'from', 'masters'}}, have{id: label}, none[{id, tried}])."""
+    inv, _ = parse_inventory(inventory, ids)
+    plan, have, none = {}, {}, []
+    for aid in ids:
+        if aid in SPECIAL:
+            key, sub = SPECIAL[aid]
+            prio = [(key, norm(roots[key]) / sub if sub else norm(roots[key]))]
+        else:
+            prio = [("R1", norm(roots["R1"])), ("R2", norm(roots["R2"]))]
+        tried, done = [], False
+        for label, d in prio:
+            tried.append(str(d))
+            if not d.exists():
+                continue
+            if find_package(d, aid, up=False) or find_package(d / aid, aid, up=False):
+                have[aid] = label
+                done = True
+                break
+            m = find_masters(d, aid, up=False, depth=3)
+            if m:
+                plan[aid] = {"from": label, "masters": str(m / "masters" / aid)}
+                done = True
+                break
+        if done:
+            continue
+        paths = [norm(p) for p in inv.get(aid, [])]
+        if any(p.exists() and find_package(p, aid, up=True) for p in paths):
+            have[aid] = "inventory"
+            continue
+        for p in paths:
+            tried.append(str(p))
+            m = find_masters(p, aid, up=True) if p.exists() else None
+            if m:
+                plan[aid] = {"from": "inventory", "masters": str(m / "masters" / aid)}
+                break
+        else:
+            none.append({"id": aid, "reason": "既没有 V5 成片包，也找不到母帧（masters/<id>/layer-manifest.json）", "tried": tried})
+    return plan, have, none
+
+
+def compose_one(work, aid, item, repo, profile):
+    """<work>/<id>/masters/<id> -> junction to the render's masters; compose.py writes <work>/<id>/packages/<id>/.
+    Idempotent: a valid package there is kept; a half-written one is moved aside and composed again."""
+    root = norm(work) / aid
+    pkg = root / "packages" / aid
+    if (pkg / "package.json").is_file():
+        try:
+            if load(pkg / "package.json").get("actionId") == aid:
+                return {"id": aid, "status": "kept", "from": item["from"]}
+        except Exception:  # noqa: BLE001
+            pass
+    if pkg.exists():
+        n = 1
+        while (root / "packages" / f"{aid}.failed-{n}").exists():
+            n += 1
+        pkg.rename(root / "packages" / f"{aid}.failed-{n}")
+    link_dir(root / "masters" / aid, Path(item["masters"]))
+    root.joinpath("origin.json").write_bytes(
+        (json.dumps({"id": aid, "from": item["from"], "masters": item["masters"]}, ensure_ascii=False) + "\n").encode("utf-8"))
+    env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+    cmd = [os.environ.get("P45_PYTHON") or __import__("sys").executable, str(Path(repo) / "tools/action-package-v3/compose.py"),
+           "--root", str(root), "--id", aid, "--profile", str(profile)]
+    if os.environ.get("P45_TEST") == "1" and os.environ.get("P45_COMPOSE"):
+        cmd = [__import__("sys").executable, os.environ["P45_COMPOSE"], "--root", str(root), "--id", aid]
+    r = subprocess.run(cmd, capture_output=True, env=env, creationflags=HIDDEN)
+    out = (r.stdout + r.stderr).decode("utf-8", errors="replace").strip().splitlines()
+    if r.returncode != 0 or not (pkg / "package.json").is_file():
+        return {"id": aid, "status": "failed", "from": item["from"], "exit": r.returncode, "log": out[-12:]}
+    return {"id": aid, "status": "composed", "from": item["from"]}
+
+
 # ---------------------------------------------------------------- resolution
-def resolve(ids, roots, inventory, hash_files=True):
-    """roots = {'R1': dir, 'R2': dir, 'YAO': dir}. Returns (sources{id: info}, missing[{id, reason}], mismatch[...], notes)."""
+def resolve(ids, roots, inventory, hash_files=True, composed=None):
+    """roots = {'R1': dir, 'R2': dir, 'YAO': dir}. Returns (sources{id: info}, missing[{id, reason}], mismatch[...], notes).
+    composed: the work dir `build_pack.py compose` wrote V5 packages into (from masters-only renders); a package there
+    wins, since compose only writes one when no priority dir / inventory copy held a package for that id."""
     inv, unparsed = parse_inventory(inventory, ids)
     sources, missing, mismatch, notes = {}, [], [], []
     if unparsed:
@@ -201,6 +319,11 @@ def resolve(ids, roots, inventory, hash_files=True):
         else:
             order = [("R1", norm(roots["R1"]), False), ("R2", norm(roots["R2"]), False)]
             order += [("inventory", norm(p), True) for p in inv.get(aid, [])]
+        if composed:
+            cd = norm(composed) / aid
+            origin = (cd / "origin.json")
+            label = load(origin).get("from", "inventory") if origin.is_file() else "inventory"
+            order = [(label, cd, False)] + order
         hit = app_only = None
         for label, d, up in order:
             tried.append(str(d))

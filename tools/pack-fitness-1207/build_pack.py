@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """fitness-1207 pack r2-v45 = immutable r2-v44 (340 actions, byte-for-byte) + the 248 actions main 96263447 added.
 
+  python build_pack.py compose --r1 <dir> --r2 <dir> --yao <dir> --inventory <txt> --composed <work dir> [--jobs 2]
   python build_pack.py scan  --r1 <dir> --r2 <dir> --yao <dir> --inventory <txt> --report <json>
   python build_pack.py build --r1 ... --r2 ... --yao ... --inventory ... --out <pack dir> --source-commit <40> [--check-only]
 
@@ -309,7 +310,7 @@ def emit(code, **kw):
 def do_scan(args, hash_files=True):
     ids = C.new_action_ids()
     require(len(ids) == C.NEW_COUNT, f"main 新增动作数 {len(ids)} ≠ {C.NEW_COUNT}")
-    sources, missing, mismatch, notes = M.resolve(ids, roots_of(args), args.inventory, hash_files)
+    sources, missing, mismatch, notes = M.resolve(ids, roots_of(args), args.inventory, hash_files, composed=args.composed)
     by_from = {}
     for s in sources.values():
         by_from[s["from"]] = by_from.get(s["from"], 0) + 1
@@ -318,9 +319,44 @@ def do_scan(args, hash_files=True):
     return ids, sources, missing, mismatch, notes, summary
 
 
+def do_compose(a):
+    """Masters-only renders (<run>/<id>/masters/<id>/ + <id>.{light,dark}.rgb-alpha.mp4, no packages/<id>/) -> V5
+    packages under --composed, via tools/action-package-v3/compose.py with the V5 profile. No 3D render; the render
+    dirs are only read (a junction / symlink points at their masters)."""
+    require(a.composed, "--composed")
+    ids = C.new_action_ids()
+    require(len(ids) == C.NEW_COUNT, f"main 新增动作数 {len(ids)} ≠ {C.NEW_COUNT}")
+    repo = Path(__file__).resolve().parents[2]
+    profile = repo / "tools/v5/profile-v5.json"
+    require(profile.is_file(), f"缺 {profile}")
+    plan, have, none = M.plan_compose(ids, roots_of(a), a.inventory)
+    work = Path(a.composed)
+    work.mkdir(parents=True, exist_ok=True)
+    results = []
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=max(1, a.jobs)) as ex:
+        futs = [ex.submit(M.compose_one, work, aid, plan[aid], repo, profile) for aid in sorted(plan)]
+        for f in futs:
+            try:
+                results.append(f.result())
+            except Exception as e:  # noqa: BLE001
+                results.append({"id": "?", "status": "failed", "log": [repr(e)]})
+    failed = [r for r in results if r["status"] == "failed"]
+    by = {}
+    for r in results:
+        by[r["status"]] = by.get(r["status"], 0) + 1
+    summary = {"ids": len(ids), "havePackage": len(have), "toCompose": len(plan), "noMasters": len(none),
+               "byStatus": by, "composeFrom": {k: sum(1 for v in plan.values() if v["from"] == k) for k in ("R1", "R2", "YAO", "inventory")}}
+    (work / "compose.json").write_bytes(dump({"summary": summary, "results": results, "noMasters": none,
+                                              "plan": plan, "have": have}))
+    emit(1 if failed or none else 0, **summary, failedIds=[r["id"] for r in failed][:60],
+         noMastersIds=[n["id"] for n in none][:60], firstFailure=failed[0] if failed else None)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("scan", "build"))
+    ap.add_argument("command", choices=("compose", "scan", "build"))
+    ap.add_argument("--composed", help="work dir of `compose` (packages made from masters-only renders)")
     ap.add_argument("--r1", required=True)
     ap.add_argument("--r2", required=True)
     ap.add_argument("--yao", required=True)
@@ -333,6 +369,11 @@ def main():
     ap.add_argument("--threads", type=int, default=2, help="x264 threads per encode")
     ap.add_argument("--jobs", type=int, default=1, help="actions exported in parallel")
     a = ap.parse_args()
+    if a.command == "compose":
+        try:
+            do_compose(a)
+        except ValueError as e:
+            emit(1, error=str(e))
     try:
         ids, sources, missing, mismatch, notes, summary = do_scan(a)
     except ValueError as e:
