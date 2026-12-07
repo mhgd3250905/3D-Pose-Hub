@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 634 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 294 个设计候选。
+本表按稳定 ID 收录 635 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 295 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -469,7 +469,7 @@
 | [抱膝跳](actions/h-tuck-jump.json)<br>Tuck Jump | [双语说明](../production/v3-text/h-tuck-jump.json) | 设计候选 | 下肢、全身 | 徒手 | 居家、健身房、户外 | 原地半蹲起跳，空中双膝快速提向胸口，落地前脚掌着地屈膝缓冲，练腿部爆发力和心肺。 |
 | [低冲击开合踏步+大绕环](actions/t-step-jack-arm-circles.json)<br>Step Jack with Arm Circles | [双语说明](../production/v3-text/t-step-jack-arm-circles.json) | r2-v44 已收录 | 全身 | 徒手 | 居家、健身房 | 双脚轮流侧踏，双臂先上举再绕环，全程留一只脚着地。 |
 
-## 活动度（100）
+## 活动度（101）
 
 | 动作 | 说明入口 | 状态 | 部位 | 器材 | 场景 | 动作说明 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -527,6 +527,7 @@
 | [仰卧屈膝单腿外倒](actions/h-supine-bent-knee-fallout.json)<br>Supine Bent-Knee Fallout | [双语说明](../production/v3-text/h-supine-bent-knee-fallout.json) | 设计候选 | 下肢、核心 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧屈膝左右轮流外倒开胯，练腹部稳住骨盆，入门热身或放松用。 |
 | [仰卧脚跟滑](actions/h-supine-heel-slide.json)<br>Lying Heel Slide | [双语说明](../production/v3-text/h-supine-heel-slide.json) | r2-v44 已收录 | 下肢 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧滑脚跟温和活动髋膝、练骨盆稳住，适合恢复期或新手热身。 |
 | [仰卧直臂上举过头](actions/h-supine-overhead-arm-raise.json)<br>Supine Overhead Arm Raise | [双语说明](../production/v3-text/h-supine-overhead-arm-raise.json) | 设计候选 | 上肢 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧屈膝把直臂举过头再放回，活动肩膀上举，热身用。 |
+| [背手扶桌下蹲前倾](actions/h-table-hands-behind-squat-lean.json)<br>Hands-Behind Table Squat and Lean | [双语说明](../production/v3-text/h-table-hands-behind-squat-lean.json) | 设计候选 | 上肢、下肢 | 桌子/台面 | 居家、办公室、酒店 | 背对桌子、双手在身后按住桌沿，屈膝下蹲同时上身前倾，手臂在身后抬起；练肩膀前侧和胸口往后打开，也练大腿前侧。 |
 | [扶桌压掌踮脚前倾](actions/h-table-palm-lean-heel-raise.json)<br>Table Palm Press with Heel Raise | [双语说明](../production/v3-text/h-table-palm-lean-heel-raise.json) | 设计候选 | 上肢、下肢 | 桌子/台面 | 居家、办公室、酒店 | 双掌按桌沿，踮脚同时把体重往前压到手掌上；让手腕适应往后弯着承重，顺带练小腿，办公室也能做。 |
 | [跪立双臂上举](actions/h-tall-kneeling-overhead-reach.json)<br>Tall-Kneeling Overhead Reach | [双语说明](../production/v3-text/h-tall-kneeling-overhead-reach.json) | 设计候选 | 上肢、核心 | 徒手 | 居家、健身房、酒店 | 跪直夹紧屁股，双臂先平举再举过头顶停一下，练举手时腰不往前顶。 |
 | [毛巾过头侧屈](actions/h-towel-overhead-side-bend.json)<br>Towel Overhead Side Bend | [双语说明](../production/v3-text/h-towel-overhead-side-bend.json) | 设计候选 | 核心、上肢 | 毛巾 | 居家、办公室、健身房、酒店、户外 | 双手拉直毛巾举过头，左右轮流侧弯并停一下，拉开身体两侧。 |
