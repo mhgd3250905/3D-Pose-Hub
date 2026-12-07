@@ -10,6 +10,8 @@ Breaking 科普 EP.06 的 3 个新动作素材（开哥 2026-12-07；动作由 H
 
 共用构造器 `drill-anim/specs/_ep06-serratus.mjs`（基于 `_floor-pushup-r1.mjs` = h-standard-pushup、`t-kneeling-scap-pushup.js`，两者未改）。N4（前锯肌高亮）未做：V5 没有前锯肌分区。
 
+**r2（2026-12-07 开哥「不够体现把背部拱起来」）**：N1 顶端改为拱背——肩胛前伸 8.5 cm（v1 5 cm）+ 躯干在骨盆处整体上旋 32°（hub `chest.body`，骨盆位置/朝向不动），求解器的腰弯 `c0` 再把胸廓向手压回 → V5 segmentedSpine 画成「腰→胸椎上鼓、到肩回落」的弧；上背离地 515 → 598 mm（+8.3 cm），停顿 1.0 s 内再顶推 +3 mm（`press` 轨，0.5 cm 前伸）；头颈额外后仰 38°（`v5r2.head`，随 plus 轨），视线落在手前方地面；`free` 轨在 plus 期间放开 `c0`（避免过渡段骨盆前倾）。N3 推开端加 `arch` 轨（前伸 +4 cm、躯干 −32°、头 −22°），上背 520 → 589 mm（+6.9 cm），肘 175.5°；再加大肘会 <175°。N2 与塌肩端未改。样帧 `ep06-samples-v2.png`（沙箱）。
+
 ## 模型 / 参数
 - 外观：V5 = `tools/v5/runtime/model/coach-v3r3-wristfix.glb` + toon r6（`tools/v5/runtime/toon-r6.js`），profile `tools/v5/profile-v5.json`（id v5，skin v5-toon），光头、无特效、硬边地面投影；配方 model `training-human-v3-armfix 0.1.0-r2`，双手 `support`，带瑜伽垫。
 - spec `v5: { scapulaShift: true, segmentedSpine: true, segmentedSpineAnchor: 'chest' }`：

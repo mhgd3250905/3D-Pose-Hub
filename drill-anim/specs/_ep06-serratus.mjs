@@ -26,17 +26,35 @@ export const TOP = { px: 0.38964, py: 0.41770 };
 
 const pin = (axis, value) => ({ type: 'joint', joint: 'pelvis', axis, value, weight: 0 });
 
-export function pushupPlus({ id, name, nameEn, shift, note }) {
+// r2 (2026-12-07, 开哥「不够体现把背部拱起来」): optional `arch` for the correct version only (N2 passes none, so N2 is unchanged):
+//   bodyDeg  - extra trunk rotation at the pelvis (hub chest.body, world Z; negative = trunk end up): the spine leaves the pelvis rising, the
+//              solver's waist bend c0 then flexes the chest back down onto the locked arms -> V5 segmentedSpine draws lumbar / thoracic /
+//              chest as a convex arc (dome between the blades) instead of one straight tilt; the pelvis position and orientation stay;
+//   press    - extra blade protraction (m) ramped in over the 1.0 s hold (`press` track): continued push, a few mm, no dead frames;
+//   headDeg  - per-frame extra neck/head extension (v5r2.head flex, negative = chin up) scaled by the plus track: the hub head is rigid
+//              with the chest, so the flexed chest would drop the face; this keeps the gaze on the floor ahead of the hands.
+const cosE = u => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, u)))) / 2;
+export function trackAt(keys, t, dur) {
+  let v = keys[0][1];
+  for (let i = 0; i < keys.length; i++) {
+    const [ta, va] = keys[i], [tb, vb] = keys[i + 1] || [dur, keys[0][1]];
+    if (t >= ta && t < tb) return va + (vb - va) * cosE((t - ta) / Math.max(tb - ta, 1e-6));
+    if (t >= tb) v = vb;
+  }
+  return v;
+}
+export function pushupPlus({ id, name, nameEn, shift, note, arch = null }) {
   const s = floorPushup({ id, name, nameEn, reps: 1 });
   s.timeline = {
     duration: T.dur,
     tracks: {
       down: [[0, 0], [T.downStart, 0], [T.bottom, 1], [T.upStart, 1], [T.top, 0]],
       plus: [[0, 0], [T.plusStart, 0], [T.plusFull, 1], [T.holdEnd, 1], [T.back, 0]],
+      ...(arch?.press ? { press: [[0, 0], [T.plusFull, 0], [T.holdEnd, 1], [T.back, 0]] } : {}),
     },
   };
   const b = s.pose.base;
-  b.chest = { waist: [[[0, 0, 1], 0]] };
+  b.chest = arch ? { body: [[[0, 0, 1], 0]], waist: [[[0, 0, 1], 0]] } : { waist: [[[0, 0, 1], 0]] };
   b.shoulders = { shift: [0, 0, 0] };
   const P = b.pelvis;
   b.constraints = [...b.constraints, pin([1, 0, 0], TOP.px), pin([0, 1, 0], TOP.py)];
@@ -47,13 +65,29 @@ export function pushupPlus({ id, name, nameEn, shift, note }) {
     // shoulderCenter-over-hands (index 6) off at the top: the shoulders move with the blades
     constraints: [{}, {}, {}, {}, {}, {}, { weight: 0 }, { weight: 40 }, { weight: 40 }],
     solve: { reg: { px: 1, py: 1, h0: 0.01, c0: 0.01 } },
+    ...(arch ? { chest: { body: [[[0, 0, 1], arch.bodyDeg]] } } : {}),
   };
+  // arch: the waist bend must be free for the whole ramp, else (c0 reg blends 1000 -> 0.01 linearly with `plus`) the trunk rotation is
+  // traded for a pelvis tilt mid-transition. `free` frees c0 in the first 0.15 s of the plus (the trunk rotation is still ~0 there) and
+  // re-locks it in the last 0.15 s of the return (with the pelvis pins off and c0 free the top has a second solution); `plus` no longer
+  // touches the c0 reg.
+  if (arch) {
+    delete s.pose.deltas.plus.solve.reg.c0;
+    s.pose.deltas.free = { solve: { reg: { c0: 0.01 } } };
+    s.timeline.tracks.free = [[0, 0], [T.plusStart, 0], [T.plusStart + 0.15, 1], [T.back - 0.15, 1], [T.back, 0]];
+  }
+  // continued push during the hold: a few mm of extra blade protraction only (press = metres of shift at the end of the hold)
+  if (arch?.press) s.pose.deltas.press = { shoulders: { shift: [0, 0, arch.press] } };
+  if (arch?.headDeg) {
+    const n = Math.round(T.dur * 30), keys = s.timeline.tracks.plus;
+    s.v5r2 = { fps: 30, head: Array.from({ length: n }, (_, f) => [+(arch.headDeg * Math.min(1, trackAt(keys, f / 30, T.dur))).toFixed(3), 0, 0]) };
+  }
   s.v5 = { scapulaShift: true, segmentedSpine: true, segmentedSpineAnchor: 'chest' };
   s.highlight = { groups: [], side: 'both' };
   s.camera = { ...s.camera, at: T.top };
   s.keyFrames = [0, T.bottom, T.top, (T.plusFull + T.holdEnd) / 2];
   s.stillAt = (T.plusFull + T.holdEnd) / 2;
-  s.ep06 = { note, shift, timeline: T, pelvisPin: TOP };
+  s.ep06 = { note, shift, timeline: T, pelvisPin: TOP, ...(arch ? { arch } : {}) };
   s.qa = { ...s.qa, straight: [...s.qa.straight, { j: 'elbow.left', min: 172, when: 'params.plus>0' }, { j: 'elbow.right', min: 172, when: 'params.plus>0' }] };
   void P;
   return s;
@@ -62,15 +96,22 @@ export function pushupPlus({ id, name, nameEn, shift, note }) {
 // N3 kneeling (6 s, 2 reps of 3 s from the push-away end: hold 0.5, sink 1.0, hold 0.5, push 1.0).
 export const TK = { dur: 6, rep: 3 };
 export const TOPK = { px: 0.43651, py: 0.29371 };
-export function plusKneel({ id, name, nameEn, shiftPlus }) {
+// r2 arch (N3): `arch` = { shift (extra m of protraction), bodyDeg, headDeg } on a separate `arch` track that is 1 only at the push-away
+// end (0 at the middle of each move and over the sink end), so the sink end stays as r1.
+export function plusKneel({ id, name, nameEn, shiftPlus, arch = null }) {
   const s = structuredClone(kneel);
   s.id = id; s.name = name; s.nameEn = nameEn;
   // scap +1 = push away (shiftPlus), -1 = sink (-shiftPlus); same signed-track method as t-kneeling-scap-pushup
   const keys = [];
   for (let r = 0; r < 2; r++) { const t0 = r * TK.rep; keys.push([t0, 1], [t0 + 0.5, 1], [t0 + 1.5, -1], [t0 + 2.0, -1]); }
   s.timeline = { duration: TK.dur, tracks: { scap: keys } };
+  if (arch) {
+    const ak = [];
+    for (let r = 0; r < 2; r++) { const t0 = r * TK.rep; ak.push([t0, 1], [t0 + 0.5, 1], [t0 + 1.0, 0], [t0 + 2.5, 0]); }
+    s.timeline.tracks.arch = ak;
+  }
   const b = s.pose.base;
-  b.chest = { waist: [[[0, 0, 1], 0]] };
+  b.chest = arch ? { body: [[[0, 0, 1], 0]], waist: [[[0, 0, 1], 0]] } : { waist: [[[0, 0, 1], 0]] };
   b.shoulders = { shift: [0, 0, 0] };
   // pelvis fixed exactly (base pelvis = the neutral solve, not a solver var); h0 keeps the knees on the mat, c0 (thoracic, via V5
   // segmentedSpine) keeps both elbows at the 178 deg reach. Arms weighted 100 (elbow angle is very sensitive near straight: 1 mm of
@@ -80,10 +121,17 @@ export function plusKneel({ id, name, nameEn, shiftPlus }) {
   b.constraints = b.constraints.map(c => c.type === 'reach' ? { ...c, weight: 100 } : c);
   b.solve = { vars: ['h0', 'c0'], reg: { h0: 0.001, c0: 0.01 }, iters: 80 };
   s.pose.deltas = { scap: { shoulders: { shift: shiftPlus } } };
+  if (arch) {
+    s.pose.deltas.arch = { shoulders: { shift: [0, 0, arch.shift] }, chest: { body: [[[0, 0, 1], arch.bodyDeg]] } };
+    if (arch.headDeg) {
+      const n = Math.round(TK.dur * 30), ak = s.timeline.tracks.arch;
+      s.v5r2 = { fps: 30, head: Array.from({ length: n }, (_, f) => [+(arch.headDeg * trackAt(ak, f / 30, TK.dur)).toFixed(3), 0, 0]) };
+    }
+  }
   s.v5 = { scapulaShift: true, segmentedSpine: true, segmentedSpineAnchor: 'chest' };
   s.highlight = { groups: [], side: 'both' };
   s.keyFrames = [0.25, 1.75]; s.stillAt = 0.25;
-  s.ep06 = { shiftPlus, pelvisPin: TOPK, constraintsBeforePins: nC };
+  s.ep06 = { shiftPlus, pelvisPin: TOPK, constraintsBeforePins: nC, ...(arch ? { arch } : {}) };
   delete s.thomasSupplement;
   return s;
 }
