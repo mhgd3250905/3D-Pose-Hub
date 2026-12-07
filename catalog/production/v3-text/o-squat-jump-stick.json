@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "o-squat-jump-stick",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/o-squat-jump-stick.js"
   ],
@@ -10,49 +10,53 @@
     "en": "Squat Jump with Stick Landing"
   },
   "purpose": {
-    "zh": "练习双脚向上蹬地，以及落地时用髋和膝一起缓冲。",
-    "en": "Practice pushing off with both legs and absorbing the landing through the hips and knees."
+    "zh": "练往上跳的爆发力，也练落地接得住",
+    "en": "Builds jumping power and a steady landing."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "双脚约与髋同宽，下蹲时把手臂摆到身后。",
-        "en": "Stand with feet about hip-width apart. Swing your arms back as you squat."
+        "zh": "落地屈膝坐胯接住，停稳再站起来",
+        "en": "Land soft into a squat, stick it, then stand"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "双脚同时蹬地，双手向前上方摆起。",
-        "en": "Push off with both feet as your arms swing forward and up."
+        "zh": "两脚跟胯一样宽，往下蹲时手臂往后摆，蹬地时往上甩。",
+        "en": "Feet hip-width. Swing your arms back as you dip and up as you jump."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "落回原位，屈髋屈膝接住身体，停稳后再站起。",
-        "en": "Land in the same spot, bend your hips and knees, and hold steady before standing."
+        "zh": "落回原地，脚掌先着地，声音越轻越好。",
+        "en": "Land on the same spot, balls of your feet first, as quietly as you can."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "脚一落地就弹起，跳过了站稳的过程。",
-      "en": "Rebounding immediately instead of holding the landing."
+      "zh": "一落地就又弹起来，没停稳",
+      "en": "Bouncing straight up again without sticking the landing."
     },
     {
-      "zh": "双膝落地时往里靠。",
-      "en": "Letting the knees collapse inward on landing."
+      "zh": "落地时膝盖往里扣",
+      "en": "Knees caving in as you land."
     }
   ],
   "cautions": [
     {
-      "zh": "选择稳固、防滑的地面，先从能安静落稳的小跳开始。",
-      "en": "Use a firm, nonslip surface and start with a small jump you can land quietly."
+      "zh": "在结实、不滑的地上跳，先从小跳开始",
+      "en": "Jump on firm, non-slip ground and start with small jumps."
+    },
+    {
+      "zh": "膝盖或脚踝疼就改成徒手深蹲，不跳",
+      "en": "If your knees or ankles hurt, do plain squats without the jump."
     }
   ],
   "tags": {
@@ -64,7 +68,7 @@
     ],
     "synergistMuscles": [
       "hamstrings",
-      "core"
+      "abs"
     ],
     "equipment": [],
     "position": "standing",
@@ -74,44 +78,92 @@
   "alternative": "h-squat",
   "phases": {
     "start": {
-      "zh": "下蹲，手往后摆",
-      "en": "Dip and swing back"
+      "zh": "蹲下起跳",
+      "en": "Dip and jump"
     },
     "peak": {
-      "zh": "双脚蹬地跳起",
-      "en": "Push off and rise"
+      "zh": "落地站稳",
+      "en": "Stick it"
     },
     "end": {
-      "zh": "落稳，再站直",
-      "en": "Land softly, hold, then stand"
+      "zh": "站直",
+      "en": "Stand"
     }
   },
   "defaultDose": {
     "mode": "reps",
-    "sets": 2,
+    "sets": 3,
     "reps": 5,
     "restSeconds": 60
   },
   "training": {
-    "kind": "rep_updown",
+    "kind": "rep_hold",
     "leadSeconds": 1,
     "phases": [
       {
         "id": "go",
-        "seconds": 1.97
+        "seconds": 1.5
       },
       {
         "id": "hold",
-        "seconds": 0.57
+        "seconds": 1.0
       },
       {
         "id": "back",
-        "seconds": 0.73
+        "seconds": 1.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 3.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "halfway",
+        "zh": "落地膝盖对着脚尖",
+        "en": "Land with knees over toes",
+        "from": [
+          "commonErrors[1]"
+        ]
       },
       {
-        "id": "rest",
-        "seconds": 0.73
+        "afterRep": 4,
+        "key": "p.last_rep"
       }
-    ]
+    ],
+    "before": [],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "draft 旧稿按 STYLE r3 整条重写；剂量 2×5→3×5 休 60；节奏 起跳 1.5 / 落地停稳 1.0 / 站直 1.0 = 3.5 s，停稳 ≥0.8 s → rep_hold；补 voiceGuide",
+        "tags 肌群 core→abs（meta-r1 口径）"
+      ],
+      "flags": [],
+      "by": "qua C 组 2026-12-05"
+    }
   }
 }

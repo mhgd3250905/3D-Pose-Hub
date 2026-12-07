@@ -1,129 +1,180 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "t-supine-head-rotation",
-  "reviewStatus": "draft-ai-needs-user-review",
-  "sources": [
-    "drill-anim/specs/t-supine-head-rotation.js",
-    "tools/extra-neck-roller-r1/standards/t-supine-head-rotation.json"
-  ],
-  "name": {
-    "zh": "仰卧缓慢转头",
-    "en": "Supine Slow Head Rotation"
+ "format": "pose-hub-action-text@1",
+ "id": "t-supine-head-rotation",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/t-supine-head-rotation.js",
+  "tools/extra-neck-roller-r1/standards/t-supine-head-rotation.json"
+ ],
+ "name": {
+  "zh": "仰卧左右转头",
+  "en": "Supine Head Turns"
+ },
+ "purpose": {
+  "zh": "躺着让垫子托住头，在舒服的范围里左右转头",
+  "en": "With the mat holding your head, turn it side to side within a comfortable range."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "后脑贴着垫子，头往一边转再转向另一边",
+    "en": "Head resting on the mat, turn to one side, then the other"
+   }
   },
-  "purpose": {
-    "zh": "后脑贴着垫子，在舒服的范围里左右转头。",
-    "en": "Practice turning the head from side to side within a comfortable range while the back of the head rests on the mat."
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "仰躺弯膝，头放在垫子上，需要就垫条叠好的毛巾。",
+    "en": "Lie on your back, knees bent, head on the mat or a folded towel."
+   }
   },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "后脑贴垫，慢慢左右转头",
-        "en": "Head on the mat, turn slowly side to side"
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "仰卧屈膝，头放在垫子上，必要时垫一条叠好的毛巾。",
-        "en": "Lie on your back, knees bent, head on the mat; add a folded towel if needed."
-      }
-    },
-    {
-      "id": "cue3",
-      "primary": false,
-      "text": {
-        "zh": "先向右转，再慢慢回中间，下一次向左转。转向一侧并回到中间算一次。",
-        "en": "Turn right and return to center, then turn left on the next repetition. One turn out and back counts as one rep."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "慢慢回到中间，再转向另一侧。",
-        "en": "Come back to the middle slowly, then turn to the other side."
-      }
-    }
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "两边各转一次算 1 下，转到舒服的地方就停。",
+    "en": "Turning to each side once counts as one. Stop where it's comfortable."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "转得太快或硬转",
+   "en": "Turning fast or forcing the range."
+  },
+  {
+   "zh": "头抬离垫子",
+   "en": "Lifting your head off the mat."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "转到哪边疼就往那边转小一点",
+   "en": "If one side hurts, turn less that way."
+  },
+  {
+   "zh": "头晕就停下躺一会儿",
+   "en": "If you feel dizzy, stop and lie still for a bit."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "neck"
   ],
-  "commonErrors": [
-    {
-      "zh": "转得太快或太用力",
-      "en": "Turning fast or forcing the range."
-    },
-    {
-      "zh": "头抬离垫子",
-      "en": "Lifting the head off the mat."
-    },
-    {
-      "zh": "疼痛加重还继续",
-      "en": "Carrying on when the pain gets worse."
-    }
+  "position": "supine",
+  "difficulty": 1,
+  "synergistMuscles": [],
+  "equipment": [
+   "mat"
+  ]
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 6,
+  "restSeconds": 15
+ },
+ "phases": {
+  "start": {
+   "zh": "头在中间",
+   "en": "Head centered"
+  },
+  "peak": {
+   "zh": "转向一边",
+   "en": "Turn aside"
+  },
+  "end": {
+   "zh": "转向另一边",
+   "en": "Other side"
+  }
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.5
+   },
+   {
+    "id": "back",
+    "seconds": 2.5
+   }
   ],
-  "cautions": [
-    {
-      "zh": "动作保持轻柔。如果出现疼痛、手臂麻木或头晕，停下。",
-      "en": "Keep the movement gentle. Stop if you feel pain, arm numbness or dizziness."
-    }
-  ],
-  "tags": {
-    "category": "mobility",
-    "activeMuscles": [
-      "neck"
-    ],
-    "position": "supine",
-    "difficulty": 1,
-    "synergistMuscles": [],
-    "equipment": [
-      "mat"
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+    "audit-r1 D（2026-12-05）：改名：「仰卧缓慢转头」→「仰卧左右转头」（名字里不带快慢）",
+    "audit-r1 D（2026-12-05）：左右各转一次算 1 下 → 按口径用 rep_cycle，unilateral false；一圈 5.0 s（每边转出转回 2.5 s，一下含两次转头）",
+    "audit-r1 D（2026-12-05）：剂量 1×6 休息 0 → 2×6 休息 15 s"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 全库口径：颈部新名开哥接受（2026-12-05 全库审核 r2），去掉待确认 flag"
+   ],
+   "flags": [],
+   "by": "qua H 组 2026-12-05 r2 全库口径"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 5.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "后脑一直贴着垫子",
+    "en": "Back of your head stays down",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
     ]
-  },
-  "unilateral": true,
-  "defaultDose": {
-    "mode": "reps",
-    "sets": 1,
-    "reps": 6,
-    "restSeconds": 0
-  },
-  "phases": {
-    "start": {
-      "zh": "头在中间",
-      "en": "Head in the middle"
-    },
-    "peak": {
-      "zh": "转向一侧停住",
-      "en": "Turn and pause"
-    },
-    "end": {
-      "zh": "回到中间",
-      "en": "Back to the middle"
-    }
-  },
-  "training": {
-    "kind": "rep_alternate",
-    "leadSeconds": 1,
-    "phases": [
-      {
-        "id": "go",
-        "seconds": 2.5
-      },
-      {
-        "id": "hold",
-        "seconds": 2
-      },
-      {
-        "id": "back",
-        "seconds": 2.5
-      },
-      {
-        "id": "rest",
-        "seconds": 1
-      }
-    ],
-    "perSide": "alternate",
-    "repUnit": "per-side"
-  },
-  "startingSide": "right"
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "转到舒服的地方就够，不硬转",
+    "en": "Comfortable range only, no forcing",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.15"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
 }

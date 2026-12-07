@@ -1,0 +1,189 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-standing-y-raise",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-standing-y-raise.js",
+  "catalog/production/fitness-b14/README.md"
+ ],
+ "name": {
+  "zh": "站姿 Y 字上举",
+  "en": "Standing Y Raise"
+ },
+ "purpose": {
+  "zh": "站着把直臂举成 Y 字，练上背和肩膀，让圆肩、驼背的人站得更挺",
+  "en": "Raise straight arms into a Y while standing to work your upper back and shoulders and help you stand taller."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "直臂从身体两侧经前面举成 Y 字",
+    "en": "Raise straight arms up the front into a Y"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "两手比肩宽，掌心朝里相对，肩膀往下放。",
+    "en": "Hands wider than shoulders, palms facing in, shoulders down."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "肋骨往里收，举到顶上腰别往前挺。",
+    "en": "Draw your ribs in; don't arch your lower back at the top."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "举手时耸肩",
+   "en": "Shrugging as the arms rise."
+  },
+  {
+   "zh": "两手并得太窄，举成了 I 字",
+   "en": "Hands too close together, making an I instead of a Y."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "肩膀举到顶上夹着疼，就举到不疼的高度",
+   "en": "If the shoulder pinches overhead, raise only to where it doesn't."
+  },
+  {
+   "zh": "想加量就拿两瓶水，别一上来用重哑铃",
+   "en": "To add load, hold water bottles before trying heavy dumbbells."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "upper-back",
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "traps",
+   "scapular"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 12,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "举成Y",
+   "en": "Raise to Y"
+  },
+  "peak": {
+   "zh": "够高",
+   "en": "Reach tall"
+  },
+  "end": {
+   "zh": "放回体侧",
+   "en": "Arms down"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.8
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   },
+   {
+    "id": "rest",
+    "seconds": 0.2
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：窄站 + 直臂体侧经前方举到 Y（157° 屈/36° 外展，掌心相对）（b14 spec）",
+    "顶点停 0.8 s → rep_hold，1.2+0.8+1.2+0.2=3.4 s；徒手活动 2×12，休息 30 s"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：commonErrors 3→2 条；删 腰往前挺、肚子往前顶",
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：单条决定：拇指朝向按动画写——spec 掌心一路朝里（相对）举到 Y，cue2「大拇指朝后上方」→「掌心朝里相对」（cue2 只显示不念）"
+   ],
+   "flags": [],
+   "r2By": "qua audit-r1 第二轮 G 组 2026-12-05"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.4,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "肩膀往下放，别耸",
+    "en": "Shoulders down, no shrug",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "两手比肩宽，举成 Y",
+    "en": "Hands wide, make a Y",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 11,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

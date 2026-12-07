@@ -1,0 +1,217 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-wall-elbow-abduction-hold",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-wall-elbow-abduction-hold.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "侧墙屈肘外推静撑",
+  "en": "Standing Wall Elbow Abduction Hold"
+ },
+ "purpose": {
+  "zh": "侧身站在墙边，靠墙那只手屈肘成直角，用上臂外侧和手肘把墙往外推、手臂却不动，每次撑 20 秒；只靠一面墙就能练肩膀外侧",
+  "en": "Stand side-on to a wall with the near elbow bent to a right angle and press the outside of your upper arm and elbow into the wall without letting the arm move, 20 seconds each time. Works the outside of your shoulder with nothing but a wall."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手臂不动，往墙外使劲推",
+    "en": "Arm stays still, press out into the wall"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "侧身站在墙边，靠墙那只脚的外侧离墙约一拳远，双脚与胯同宽；靠墙那只手屈肘成直角，前臂朝前、拇指朝上，上臂贴在身侧。",
+    "en": "Stand side-on to a wall, the outside of your near foot about a fist from it, feet hip-width apart. Bend the near elbow to a right angle with the forearm pointing forward and the thumb up, upper arm close to your side."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "先让上臂外侧和手肘轻轻贴上墙，再用力往外推，像要把手臂往旁边抬起来，但手臂和身体都不动，撑 20 秒，再慢慢松劲；一侧做完全部组再换另一侧。",
+    "en": "Let the outside of your upper arm and elbow touch the wall, then press out hard as if lifting the arm out to the side, but keep the arm and your body still for 20 seconds, then ease off slowly. Finish all sets on one side before switching."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "上身往墙那边歪，用身体的重量去压墙",
+   "en": "Leaning your upper body toward the wall and pushing with your body weight."
+  },
+  {
+   "zh": "推的时候耸肩，或者手臂往前后挪、手肘离开墙",
+   "en": "Shrugging as you press, or letting the arm drift forward or back so the elbow leaves the wall."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "全程照常喘气，用中等力气推就够了",
+   "en": "Keep breathing normally the whole time; moderate effort is enough."
+  },
+  {
+   "zh": "推的时候肩膀疼就停下，下次少用点力或者把手肘往下放一点",
+   "en": "If your shoulder hurts while you press, stop, then next time press with less effort or let the elbow sit a little lower."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "rotator-cuff",
+   "upper-traps"
+  ],
+  "equipment": [
+   "wall"
+  ],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "defaultDose": {
+  "mode": "time",
+  "sets": 3,
+  "seconds": 20,
+  "restSeconds": 30
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "seconds": [
+   15,
+   30
+  ],
+  "restSeconds": [
+   20,
+   45
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "上臂贴墙",
+   "en": "Arm to the wall"
+  },
+  "peak": {
+   "zh": "往外推墙",
+   "en": "Press out"
+  },
+  "end": {
+   "zh": "松劲离墙",
+   "en": "Ease off"
+  }
+ },
+ "training": {
+  "kind": "hold",
+  "leadSeconds": 1,
+  "perSide": "each-side-separately",
+  "source": "static-hold r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 r14j（Hark hark-wallabd，2026-12-06）新写：站姿与双腿取 rotator-cuff-C-r2 的站立底子（双脚与胯同宽踩地、腿约 174°、骨盆水平，全组静止）；右手（离墙一侧）放松垂在身侧（h-shoulder-height-band-external-rotation 的空闲手，左右镜像）；靠墙左臂闭式摆位、无求解：上臂在额状面向外 4.6°→7.0°（略向前 4°），只由进度 press 驱动，前臂朝前水平、拇指朝上（掌心朝里）、肘 89.9–90.0°；墙面在 x = 0.2570 m（左脚外缘离墙约 73 mm）；贴墙期（1.0–4.9 s）肘外侧（前臂近端）离墙 0.7–0.7 mm、上臂外侧 5.9 mm（负 = 穿入墙面），离墙期 11.1 mm；身体其他部位离墙 ≥ 34 mm（torso f30）；一次 6 s：贴上 1.0、推住 3.9、松开 1.0、停 0.1（首尾都是上臂离墙约 1 cm）",
+    "hold（计时；每侧 3 组 × 20 s，休 30 s；一侧做完全部组再换边）；startingSide=left（动画左侧靠墙）；难度 1；器械 wall",
+    "coverFrame 90（3.0 s，推住）"
+   ],
+   "flags": [
+    "最接近：h-wall-hip-press-hold 侧墙单腿顶膝静撑——同样侧身靠墙做静力外推，但那条是抬起的膝盖顶墙、练胯侧；本条是屈肘的上臂和手肘顶墙、练肩膀外侧",
+    "与 h-db-lateral 哑铃侧平举、h-chair-seated-db-lateral-raise 坐椅哑铃侧平举区分：那两条拿哑铃把手臂真抬起来（动态）；本条不用器械，手臂贴墙不动，只往外使劲（静力）",
+    "与 h-towel-isometric-press 坐椅压毛巾静力推举区分：同为静力，但那条坐着往上推毛巾、练肩膀前侧和手臂后侧；本条站着往旁边推墙",
+    "偏离研究表：研究表剂量写「每侧 3×3 次（每次 20 s）· 休 30 s」，hold 计时一组只有一次静撑，按 hark-wallabd 定为每侧 3 组 × 20 s、组间休 30 s（总静撑次数由 9 次减为 3 次）；需审",
+    "偏离研究表：研究表 allowContact 写「推墙一侧上臂外侧/肘|wall、footL|floor、footR|floor」；自检只查身体胶囊对，库里靠墙动作都写 []，按现成写法留空；上臂贴墙另用网格最外点到墙面的距离测（见 changes）",
+    "保持期只用肌肉高亮脉冲（track press，左侧三角肌）表示发力，手臂不动；首尾一致",
+    "双脚全组钉住（脚钉点漂移 0 mm）；自检最近 +59.7 mm（forearmL|torso，f0）；逐帧 181 帧求解警告 0 帧；首尾帧关节差 0 mm",
+    "墙板用默认材质（rimK 未改）；预览沙盒用 r39/check-w.mjs（check-b3 的测量副本，只多记录各部位网格最外 X 用于测墙距）；数值检测用仓库 check-b3.mjs"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "hold",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "set": [
+   {
+    "at": 0,
+    "key": "p.go"
+   },
+   {
+    "at": 3,
+    "role": "posture",
+    "zh": "上臂贴在身侧，手肘弯成直角，前臂朝前",
+    "en": "Upper arm by your side, elbow at a right angle, forearm forward",
+    "from": [
+     "cue2"
+    ]
+   },
+   {
+    "at": 9,
+    "role": "halfway",
+    "zh": "身体站直别靠向墙，肩膀放松不耸",
+    "en": "Stand tall without leaning on the wall, shoulders relaxed",
+    "from": [
+     "commonErrors[0]",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "at": 14,
+    "role": "safety",
+    "zh": "照常喘气，别憋气",
+    "en": "Keep breathing, no breath holding",
+    "from": [
+     "cautions[0]"
+    ]
+   },
+   {
+    "at": 17,
+    "key": "n.3"
+   },
+   {
+    "at": 18,
+    "key": "n.2"
+   },
+   {
+    "at": 19,
+    "key": "n.1"
+   }
+  ],
+  "afterSet": {
+   "moreSetsSameSide": [
+    "p.rest",
+    "sec.30"
+   ],
+   "sideDone": [
+    "p.release",
+    "p.switch_right"
+   ],
+   "allDone": [
+    "p.release",
+    "p.nice"
+   ]
+  },
+  "sides": {
+   "order": [
+    "left",
+    "right"
+   ],
+   "perSide": "each-side-separately",
+   "note": "先做左侧靠墙全部组，再转身换右侧靠墙；站着换边，不设准备时间"
+  }
+ }
+}

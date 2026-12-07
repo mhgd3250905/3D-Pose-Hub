@@ -1,0 +1,204 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-fish-pose",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-fish-pose.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "鱼式（肘撑版）",
+  "en": "Fish Pose (Forearm-Supported)"
+ },
+ "purpose": {
+  "zh": "仰卧，双手压在臀下、双肘撑地，把胸口向上抬起、头轻轻后仰，打开胸口和肩膀前侧，适合久坐含胸后做",
+  "en": "Lie on your back with your hands under your buttocks and your elbows on the floor, lift your chest and let your head tip back gently. Opens the chest and the front of the shoulders, a good counter to slouching."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "双肘压地，胸口向上抬",
+    "en": "Press your elbows down, lift your chest"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "仰卧，双腿伸直并拢；双手掌心向下压在臀部下面，双肘贴近身体、撑在肩膀后方。",
+    "en": "Lie on your back, legs straight and together; slide your hands palms down under your buttocks, elbows close to your body and behind your shoulders."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "胸口是最高点，头轻轻向后仰，头不着地，后脖子不用力；呼吸别停。",
+    "en": "Your chest is the highest point, let your head tip back gently without touching the floor, no strain in your neck; keep breathing."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "手肘向两边张开，胸口抬不起来",
+   "en": "Letting your elbows splay out so your chest can't lift."
+  },
+  {
+   "zh": "用脖子使劲往后甩头",
+   "en": "Forcing your head back with your neck."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "颈部不适就不后仰，下巴微收、只抬胸口",
+   "en": "If your neck feels uncomfortable, don't tip your head back; tuck your chin a little and just lift your chest."
+  },
+  {
+   "zh": "觉得吃力时，在上背下面垫一个毛巾卷，躺在上面打开胸口",
+   "en": "If it feels hard, put a rolled towel under your upper back and rest on it to open your chest."
+  }
+ ],
+ "tags": {
+  "category": "stretch",
+  "activeMuscles": [
+   "chest",
+   "erectors"
+  ],
+  "synergistMuscles": [
+   "deltoids",
+   "triceps"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "startingSide": null,
+ "defaultDose": {
+  "mode": "time",
+  "sets": 3,
+  "seconds": 20,
+  "restSeconds": 15
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   3
+  ],
+  "restSeconds": [
+   15,
+   30
+  ],
+  "seconds": [
+   15,
+   30
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "仰卧手压臀下",
+   "en": "Hands under your buttocks"
+  },
+  "peak": {
+   "zh": "肘撑抬胸",
+   "en": "Elbows press, chest lifts"
+  },
+  "end": {
+   "zh": "保持呼吸",
+   "en": "Hold and breathe"
+  }
+ },
+ "training": {
+  "kind": "hold",
+  "leadSeconds": 1,
+  "source": "timer"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第八批新写（Hark 2026-12-06）：仰卧，双腿伸直并拢（膝 178°，两踝相距 12 cm），脚尖微绷；双手掌心向下压在臀部下方（骨盆比平躺抬高约 2 cm，躯干最低离垫 17 mm），双肘撑垫、位于肩后约 17 cm，肘约 114°；骨盆头侧抬起 35°、腰段后伸 30°，胸口为最高点（肩关节离垫约 0.23 m）；头随胸口后仰并用 V5 头部后仰 25°，头不着地（头最低离垫约 127 mm）；8 s 单一静止姿势循环",
+    "后弯/开胸类静态保持：3 组 × 20 秒，休 15 秒；左右同时，不分边；难度 2",
+    "coverFrame 60（2.0 s，静止保持）"
+   ],
+   "flags": [
+    "偏离派单（需开哥确认）：派单写「头向后仰、头顶轻触垫面」，本条头不着地。原因：本模型头颈与胸廓刚性相连（engine.js「head/neck are rigid with the chest」），V5 头部后仰上限 30°，胸口抬起时头顶够不到垫面；按派单退阶写法「头不着地、只抬胸」示范，文案与口播统一写「头轻轻后仰、头不着地」，退阶写下巴微收、毛巾卷",
+    "与 h-supine-cactus-chest 仰卧仙人掌开胸区分：那条背部贴垫、屈膝踩地、手臂在头两侧滑动；本条腿伸直、双肘撑地把胸口抬离垫面",
+    "与 t-reverse-plank-hold 反向平板区分：反向平板手撑地、臀部抬离地面、全身成一条斜线；本条臀部压在手上留在垫面，只抬胸口",
+    "与 h-sphinx 狮身人面式区分：狮身人面式俯卧、前臂在身前撑地；本条仰卧、肘在身后撑地",
+    "allowContact 登记 shinL|shinR、footL|footR（双腿并拢的真实接触，同 h-superman）；前臂与躯干最近 +13.6 mm，未登记"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "hold",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "set": [
+   {
+    "at": 0,
+    "key": "p.go"
+   },
+   {
+    "at": 3,
+    "role": "posture",
+    "zh": "双肘压地，胸口往上抬",
+    "en": "Elbows press down, chest lifts",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "at": 9,
+    "role": "halfway",
+    "zh": "头轻轻后仰，脖子别用力",
+    "en": "Head tips back gently, neck relaxed",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "at": 14,
+    "role": "safety",
+    "zh": "脖子不舒服就不后仰",
+    "en": "Neck uneasy? Keep your head neutral",
+    "from": [
+     "cautions[0]"
+    ]
+   },
+   {
+    "at": 17,
+    "key": "n.3"
+   },
+   {
+    "at": 18,
+    "key": "n.2"
+   },
+   {
+    "at": 19,
+    "key": "n.1"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.release",
+    "p.rest",
+    "sec.15"
+   ],
+   "allDone": [
+    "p.release",
+    "p.nice"
+   ]
+  }
+ }
+}

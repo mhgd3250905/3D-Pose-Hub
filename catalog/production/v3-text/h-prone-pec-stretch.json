@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-prone-pec-stretch",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-prone-pec-stretch.js"
   ],
@@ -10,49 +10,53 @@
     "en": "Prone Single-Arm Chest Stretch"
   },
   "purpose": {
-    "zh": "用垫子托住张开的手臂，拉伸一侧胸口和肩膀前面。",
-    "en": "Stretch one side of your chest and the front of your shoulder with your arm supported by the floor."
+    "zh": "趴着把一侧胸口往上翻，拉开胸口和肩膀前面",
+    "en": "Lying face down, roll one side of your chest open to stretch your chest and the front of your shoulder."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "右手贴地，左掌轻推，把左肩慢慢转向上方。",
-        "en": "Keep your right palm down and gently lift your left shoulder by pressing with your left palm."
+        "zh": "伸开的手贴着地，另一只手轻推，身子往上翻",
+        "en": "Outstretched hand stays down, other hand pushes, roll your body open"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "俯卧，右臂向旁边打开到肩高附近，右肘留一点弯。左掌放在左胸旁。",
-        "en": "Lie face down. Reach your right arm out near shoulder height with a soft elbow. Place your left palm beside your chest."
+        "zh": "趴下，一条胳膊往旁边伸到差不多肩高，手肘微弯；另一只手撑在胸口旁边。",
+        "en": "Lie face down. Reach one arm out to the side at about shoulder height with a soft elbow; put the other hand beside your chest."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "右胸有轻微拉感就停住。两腿放长，缓缓呼吸，回到俯卧后换边。",
-        "en": "Pause when you feel a gentle stretch in your right chest. Keep your legs long, breathe, and roll back before switching sides."
+        "zh": "伸开那边的胸口有拉扯感就停在那，两腿放长，一侧做完再换另一侧。",
+        "en": "Stop where you feel a stretch across that side of your chest, legs long. Finish one side before the other."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "右手跟着身体拖动，胸口也一起滑走。",
-      "en": "Letting the right hand slide as you turn."
+      "zh": "伸开的手跟着身子在地上拖走",
+      "en": "Letting the outstretched hand slide along the floor as you roll."
     },
     {
-      "zh": "左手猛推地面，把身体一下子翻过去。",
-      "en": "Pushing hard with the left hand and rolling over abruptly."
+      "zh": "另一只手猛推，一下子翻过头",
+      "en": "Shoving hard with the other hand and rolling too far."
     }
   ],
   "cautions": [
     {
-      "zh": "从很小的转身开始。如果肩关节前面有夹痛，缓缓转回并停止。",
-      "en": "Begin with a small turn. If the front of your shoulder pinches, roll back slowly and stop."
+      "zh": "肩膀前面夹着时，手臂放低一点再翻",
+      "en": "If the front of your shoulder pinches, bring your arm down a little before you roll."
+    },
+    {
+      "zh": "刚开始只翻一点点，有拉扯感就够",
+      "en": "Start with only a small roll; a gentle stretch is enough."
     }
   ],
   "tags": {
@@ -80,22 +84,115 @@
   },
   "phases": {
     "start": {
-      "zh": "手臂侧伸",
+      "zh": "胳膊侧伸",
       "en": "Reach to the side"
     },
     "peak": {
-      "zh": "胸口轻转",
-      "en": "Gently turn your chest"
+      "zh": "胸口翻开",
+      "en": "Roll your chest open"
     },
     "end": {
-      "zh": "缓缓转回",
-      "en": "Roll back slowly"
+      "zh": "翻回趴下",
+      "en": "Roll back down"
     }
   },
   "training": {
     "kind": "hold",
     "leadSeconds": 1,
     "perSide": "each-side-separately",
-    "sideSwitchSeconds": 8
+    "sideSwitchSeconds": 10
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 4,
+        "role": "posture",
+        "zh": "伸开的手贴住地面，别跟着拖",
+        "en": "Outstretched hand stays planted on the floor",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 12,
+        "role": "halfway",
+        "zh": "翻到胸口有拉扯感就够了",
+        "en": "Roll only until you feel the stretch",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "at": 20,
+        "role": "safety",
+        "zh": "肩膀前面夹着，就把手臂放低",
+        "en": "Shoulder pinching? Bring your arm down a little",
+        "from": [
+          "cautions[0]"
+        ]
+      },
+      {
+        "at": 27,
+        "key": "n.3"
+      },
+      {
+        "at": 28,
+        "key": "n.2"
+      },
+      {
+        "at": 29,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSetsSameSide": [
+        "p.release",
+        "p.rest",
+        "sec.15"
+      ],
+      "sideDone": [
+        "p.release",
+        "p.switch_left"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    },
+    "sides": {
+      "order": [
+        "right",
+        "left"
+      ],
+      "perSide": "each-side-separately",
+      "note": "一侧全部组做完再换边"
+    }
+  },
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
+        "cues 去掉写死的「右手/左掌/右胸」（STYLE §4），改「伸开的手/另一只手」",
+        "sideSwitchSeconds 8 → 10（要翻身重摆姿势，STYLE §6）",
+        "新增 voiceGuide（计时，3 句讲解）",
+        "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）"
+      ],
+      "flags": [],
+      "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）"
+    }
   }
 }

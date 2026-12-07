@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-archer-pushup",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-archer-pushup-r2.js"
   ],
@@ -10,31 +10,43 @@
     "en": "Archer Push-Up"
   },
   "purpose": {
-    "zh": "把重量移向屈肘侧，另一只手伸向外侧辅助支撑。",
-    "en": "Shift the load toward one bent arm while the other arm provides support."
+    "zh": "练胸和大臂后面，重量大半压在一只手上，是单手俯卧撑的前一步",
+    "en": "Builds your chest and the backs of your arms by loading mostly one hand, a step toward one-arm push-ups."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "胸口移向一只手，另一条手臂伸长。",
-        "en": "Move the chest toward one hand and keep the assisting arm long."
+        "zh": "身子往一只手那边沉，另一条胳膊伸直撑着",
+        "en": "Sink toward one hand, other arm straight"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "一侧屈肘，另一侧手臂接近伸直；推回中间后换侧。",
-        "en": "Bend the working elbow and keep the assisting arm long. Press to the center and switch sides."
+        "zh": "两手比肩宽很多，沉的那边手肘贴着身体往后弯。",
+        "en": "Hands much wider than your shoulders; the working elbow bends back close to your body."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "推回中间再往另一边沉，两边各一次算 1 次。",
+        "en": "Press back to the middle, then sink to the other side. One each side counts as 1."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "两边手肘同时弯成相同角度，身体留在中间。",
-      "en": "Bending both elbows equally and staying in the center."
+      "zh": "两边手肘一起弯，身子停在中间，成了普通宽距俯卧撑",
+      "en": "Bending both elbows equally and staying in the middle, so it turns into a wide push-up."
+    },
+    {
+      "zh": "塌腰，屁股先往下掉",
+      "en": "Hips sagging before your chest moves."
     }
   ],
   "tags": {
@@ -57,16 +69,16 @@
   "alternative": "h-wide-pushup",
   "phases": {
     "start": {
-      "zh": "控制下放",
-      "en": "Lower with control"
+      "zh": "往一边沉",
+      "en": "Sink to one side"
     },
     "peak": {
-      "zh": "到达低位",
-      "en": "Reach the bottom"
+      "zh": "撑住",
+      "en": "Hold"
     },
     "end": {
-      "zh": "推回起点",
-      "en": "Press back up"
+      "zh": "推回中间",
+      "en": "Press to center"
     }
   },
   "defaultDose": {
@@ -81,22 +93,90 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 1.4
+        "seconds": 1.5
       },
       {
         "id": "hold",
-        "seconds": 0.45
+        "seconds": 0.5
       },
       {
         "id": "back",
-        "seconds": 1.35
+        "seconds": 1.3
       },
       {
         "id": "rest",
-        "seconds": 0.8
+        "seconds": 0.7
       }
     ],
-    "perSide": "alternate"
+    "perSide": "alternate",
+    "repUnit": "left+right",
+    "source": "real-tempo r3"
   },
-  "startingSide": "left"
+  "startingSide": "left",
+  "cautions": [
+    {
+      "zh": "做不满就跪着做，或者只往一边沉一半",
+      "en": "Can't finish? Do it on your knees, or only sink halfway."
+    },
+    {
+      "zh": "肩膀前面夹着疼就沉浅一点",
+      "en": "If the front of your shoulder pinches, don't sink as low."
+    }
+  ],
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "repSeconds": 8.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "沉的那边手肘贴着身体，别往外张",
+        "en": "Working elbow stays close, not flared",
+        "from": [
+          "cue2"
+        ]
+      },
+      {
+        "afterRep": 4,
+        "role": "halfway",
+        "zh": "肚子绷住，屁股别往下掉",
+        "en": "Brace so your hips don't sag",
+        "from": [
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "draft 按 r3 规范补齐：purpose/cues/常见错误改教练口吻（原句是书面描述）；补 cautions（退阶+肩膀）",
+        "training 补 repUnit left+right、source real-tempo r3，相位四舍五入到 0.1 s（每侧 4.0 s 不变）",
+        "新增 voiceGuide（script-only，需新录）",
+        "ai-tags 难度 4→3（STYLE §5b）"
+      ],
+      "flags": [],
+      "by": "Hark 2026-12-05 全库审核 A"
+    }
+  }
 }

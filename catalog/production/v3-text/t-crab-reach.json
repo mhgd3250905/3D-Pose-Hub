@@ -1,133 +1,192 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "t-crab-reach",
-  "reviewStatus": "draft-ai-needs-user-review",
-  "sources": [
-    "drill-anim/specs/t-crab-reach.js"
-  ],
-  "name": {
-    "zh": "蟹式单手过头伸展",
-    "en": "Crab Reach"
+ "format": "pose-hub-action-text@1",
+ "id": "t-crab-reach",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/t-crab-reach.js"
+ ],
+ "name": {
+  "zh": "蟹式单手过头伸展",
+  "en": "Crab Reach"
+ },
+ "purpose": {
+  "zh": "撑住桌面把一只手划过头顶，打开肩膀前面和胯前面",
+  "en": "Hold a reverse tabletop and sweep one arm overhead to open the front of your shoulder and hip."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "屁股顶高，一只手从身边划过头顶",
+    "en": "Hips high, sweep one arm up and over your head"
+   }
   },
-  "purpose": {
-    "zh": "用一只手撑稳身体，另一只手从身侧伸过头，活动肩膀并练习后撑换手。",
-    "en": "Support the body on one hand while the other sweeps overhead to work on shoulder mobility and hand changes in reverse support."
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "坐地弯膝，两手撑在屁股后面、手指朝脚，屁股顶到桌面高。",
+    "en": "Sit with knees bent, hands behind your hips with fingers toward your feet, and lift your hips table-high."
+   }
   },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "推髋，一只手经头上方伸展",
-        "en": "Push the hips up, reach one arm over the head"
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "坐姿屈膝，双手撑在髋后、手指朝脚，把髋推高成桌面式。",
-        "en": "Sit with knees bent, hands behind the hips with the fingers toward the feet; push the hips up into a tabletop."
-      }
-    },
-    {
-      "id": "cue3",
-      "primary": false,
-      "text": {
-        "zh": "一只手离地，手臂伸直经头上方往后伸，胸口朝天打开。",
-        "en": "Lift one hand and sweep the straight arm up and over the head, chest opening to the ceiling."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "手伸过头后停一停，原路收回撑稳，再换左手。左右各做一次算一下。",
-        "en": "Pause at the reach, replant your hand, then repeat with the left. A reach on each side makes one rep."
-      }
-    }
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "胸口朝天打开，眼睛跟着手走；手撑回原位再换另一只，两边各伸一次算 1 次。",
+    "en": "Open your chest to the ceiling and follow your hand with your eyes. Plant it before the other hand goes; one reach each side counts as 1."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "抬手时屁股往下掉",
+   "en": "Hips dropping as the hand lifts."
+  },
+  {
+   "zh": "撑地那只胳膊弯了，人往下塌",
+   "en": "Support arm bending so you sink."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "撑地的手腕疼就把手指稍微朝外转",
+   "en": "If your support wrist hurts, turn your fingers slightly out."
+  },
+  {
+   "zh": "肩膀前面夹着疼就别往后甩那么远，划到头顶上方就够",
+   "en": "If the front of your shoulder pinches, stop the reach above your head instead of going further back."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "deltoids",
+   "glutes"
   ],
-  "commonErrors": [
-    {
-      "zh": "髋往下掉",
-      "en": "Letting the hips drop."
-    },
-    {
-      "zh": "撑地的手臂弯曲",
-      "en": "Bending the supporting arm."
-    },
-    {
-      "zh": "头用力往后甩",
-      "en": "Throwing the head back."
-    }
+  "position": "other",
+  "difficulty": 2,
+  "synergistMuscles": [
+   "triceps",
+   "abs"
   ],
-  "cautions": [
-    {
-      "zh": "手腕或肩膀前侧疼就停下",
-      "en": "Stop if your wrist or the front of your shoulder hurts."
-    }
+  "equipment": [
+   "mat"
+  ]
+ },
+ "unilateral": true,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 6,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "屁股顶高",
+   "en": "Hips up"
+  },
+  "peak": {
+   "zh": "手划过头顶",
+   "en": "Arm overhead"
+  },
+  "end": {
+   "zh": "手撑回原位",
+   "en": "Hand back down"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
   ],
-  "tags": {
-    "category": "mobility",
-    "activeMuscles": [
-      "deltoids",
-      "glutes"
-    ],
-    "position": "other",
-    "difficulty": 2,
-    "synergistMuscles": [
-      "triceps",
-      "core"
-    ],
-    "equipment": [
-      "mat"
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "startingSide": "right",
+ "alternative": "h-tabletop",
+ "review": {
+  "r3": {
+   "changes": [
+    "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+    "audit-r1 D（2026-12-05）：节奏：一侧一下 3.5 s（划 1.5 / 停 0.5 / 回 1.5），一左一右 7.0 s 计 1 下（原 phases 6 s 一侧含 rest）"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 全库口径：肌群 core→abs（去重）"
+   ],
+   "flags": [],
+   "by": "qua H 组 2026-12-05 r2 全库口径"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 7.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 1,
+    "role": "form",
+    "zh": "屁股一直顶在桌面高",
+    "en": "Hips stay table-high the whole time",
+    "from": [
+     "commonErrors[0]",
+     "cue1"
     ]
-  },
-  "unilateral": true,
-  "defaultDose": {
-    "mode": "reps",
-    "sets": 2,
-    "reps": 6,
-    "restSeconds": 30
-  },
-  "phases": {
-    "start": {
-      "zh": "桌面式",
-      "en": "Tabletop"
-    },
-    "peak": {
-      "zh": "单手过头伸展",
-      "en": "Reach over"
-    },
-    "end": {
-      "zh": "放回换边",
-      "en": "Return and switch"
-    }
-  },
-  "training": {
-    "kind": "rep_alternate",
-    "perSide": "alternate",
-    "repUnit": "left+right",
-    "leadSeconds": 1,
-    "phases": [
-      {
-        "id": "go",
-        "seconds": 1.5
-      },
-      {
-        "id": "hold",
-        "seconds": 1
-      },
-      {
-        "id": "back",
-        "seconds": 1.5
-      },
-      {
-        "id": "rest",
-        "seconds": 2
-      }
+   },
+   {
+    "afterRep": 3,
+    "role": "halfway",
+    "zh": "撑地的胳膊伸直，人别往下塌",
+    "en": "Support arm straight, don't sink",
+    "from": [
+     "commonErrors[1]"
     ]
-  },
-  "startingSide": "right",
-  "alternative": "h-tabletop"
+   },
+   {
+    "afterRep": 5,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
 }

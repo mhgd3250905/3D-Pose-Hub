@@ -1,0 +1,82 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-curtsy-lunge",
+  "nameZh": "交叉后撤弓步",
+  "nameEn": "Curtsy Lunge",
+  "spec": "drill-anim/specs/h-curtsy-lunge.js",
+  "specSha256Lf": "b55313a89bd96ffc555a9119b479b9bb6bf904e53716896f16b7474fdc815b5d",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.17,
+    "k": 0.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.5,
+      0.16,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "at": 2.1
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets + preview mp4); V5 production render left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14（antigravity/fitness-r14-anti）：徒手交叉后撤弓步，一只脚斜向后交叉到另一只脚后方前脚掌着地下蹲（前膝对准脚尖不内扣、胸口朝前、双手胸前自然平衡），起身回正换另一侧左右各一下闭环（8s 240 帧闭环，alternating，徒手，难度 2）",
+    "plans": "站立位起步，第一下右脚先向后撤再斜向交叉至左脚后外侧前脚掌着地下蹲（左脚全程钉地漂移 0.0 mm、前膝直对脚尖），起身复位后第二下左脚镜像交叉后撤至右脚后外侧，全程双腿交替无穿模、胸口朝正前方。",
+    "selectedSpec": "drill-anim/specs/h-curtsy-lunge.js",
+    "relatedPublishedAction": "h-reverse-lunge"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

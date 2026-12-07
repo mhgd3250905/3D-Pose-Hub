@@ -1,0 +1,82 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-high-knees",
+  "nameZh": "原地高抬腿跑",
+  "nameEn": "High Knees",
+  "spec": "drill-anim/specs/h-high-knees.js",
+  "specSha256Lf": "168991b9f8478d820464d5f886edf0adf51baceab569ecfea47cdda8aac8e7cc",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fr14q.mjs": "8d053f4a94ff812d41a8157cc9dd11e964707d917763ad6e26e9de059712f131",
+    "drill-anim/specs/_fr14q2.mjs": "d745111a92d2ebd79eab3649ed8a6f165266b72fd807400acb0477b58669ce12",
+    "drill-anim/specs/_fr14q2-run.mjs": "0f4726fc5fdf0297a78ea4ef57c0a1e557de64f9fff21e0117ae5360380b3c5f"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.75,
+      0.12,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "pelvis"
+    ],
+    "at": 0.65
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14 第二批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 03:37 派单）：抱膝跳、后踢腿跑、原地高抬腿跑；沙箱预览（拼图 + 低清 mp4），成片交渲染机：原地高抬腿跑（徒手，原地跑；r14 第二批）",
+    "plans": "原地快跑：前脚掌着地，摆动腿膝盖抬到髋高（大腿约水平、小腿垂在膝下），换脚时短暂腾空；上身直立，手臂屈肘约 90° 前后摆、与脚交替；右膝先抬，一左一右 1.0 s，5 对 5 s，周期首尾相接；与 h-march-in-place 区分：跑动节奏、膝到髋高、有腾空",
+    "selectedSpec": "drill-anim/specs/h-high-knees.js",
+    "relatedPublishedAction": "h-march-in-place"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

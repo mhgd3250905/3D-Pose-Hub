@@ -1,0 +1,198 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-curtsy-lunge",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-curtsy-lunge.js"
+  ],
+  "name": {
+    "zh": "交叉后撤弓步",
+    "en": "Curtsy Lunge"
+  },
+  "purpose": {
+    "zh": "徒手将一只脚斜向后交叉撤到另一只脚后外侧下蹲、左右交替，比普通直向后撤弓步更能练到臀部外侧与大腿前侧",
+    "en": "Bodyweight alternating curtsy lunge stepping one foot diagonally back behind the standing leg, working the outer glutes more than a straight reverse lunge alongside the quads."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "斜后交叉撤步下蹲，前膝对脚尖，胸口朝前",
+        "en": "Step diagonally back behind, front knee over toes, chest square"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双脚与胯同宽站直，双手自然收在胸前保持平衡；一只脚先向后迈出并斜向交叉到另一只脚后外侧，用前脚掌轻点地面，前脚全脚掌踩牢不动。",
+        "en": "Stand tall hip-width apart with hands held naturally in front of your chest; step one foot back and diagonally across behind your standing leg onto the ball of your rear foot while keeping your front foot flat."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "顺势屈膝垂直下蹲，前膝始终对准前脚脚尖不往里扣，后膝悬在地面上方、胸口和肩膀保持朝正前方；前脚掌蹬地站起收回并拢，再换另一侧斜向后撤重复。",
+        "en": "Bend both knees to drop straight down with your front knee tracking over your front toes, rear knee hovering above the floor, and chest square forward; drive through the planted front foot to stand back to center, then switch sides."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "下蹲时前膝跟着后腿往内侧扣，或者前脚跟翘起离地",
+      "en": "Letting your front knee cave inward toward the crossing leg or lifting your front heel."
+    },
+    {
+      "zh": "后脚撤得太斜把整个胯和胸口拧向侧面，或者后膝直接砸到地面",
+      "en": "Twisting your hips and chest sideways from over-crossing, or dropping your back knee onto the floor."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "前膝发紧时减小后脚交叉的横跨距离，始终让前膝顺着前脚脚尖方向弯曲",
+      "en": "Step slightly less far across if your front knee feels tight, keeping the front knee aligned over your front toes."
+    },
+    {
+      "zh": "下蹲时脚跟踩实地面、起身平稳换边，平衡感不足时可在身旁扶稳椅背辅助",
+      "en": "Keep your front heel planted through each rep and rest one hand on a chair back beside you if you need extra balance."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "glutes",
+      "quadriceps"
+    ],
+    "synergistMuscles": [
+      "hamstrings",
+      "adductors",
+      "abs"
+    ],
+    "equipment": [],
+    "position": "standing",
+    "difficulty": 2
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 8,
+    "restSeconds": 60
+  },
+  "doseRange": {
+    "sets": [
+      2,
+      4
+    ],
+    "reps": [
+      6,
+      12
+    ],
+    "restSeconds": [
+      45,
+      90
+    ]
+  },
+  "coverFrame": 63,
+  "phases": {
+    "start": {
+      "zh": "交叉后撤",
+      "en": "Step behind"
+    },
+    "peak": {
+      "zh": "蹲稳停住",
+      "en": "Hold low"
+    },
+    "end": {
+      "zh": "蹬起换边",
+      "en": "Stand and switch"
+    }
+  },
+  "training": {
+    "kind": "rep_alternate",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.5
+      },
+      {
+        "id": "hold",
+        "seconds": 0.5
+      },
+      {
+        "id": "back",
+        "seconds": 1.5
+      }
+    ],
+    "perSide": "alternate",
+    "repUnit": "left+right",
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "antigravity/fitness-r14-anti 第二十八批 1/1（换题）：按 STYLE r3 + §8 + §9 与 12-05 标准编写交叉后撤弓步",
+        "徒手左右交替动作（unilateral: true, startingSide: right, perSide: alternate, repUnit: left+right），每侧 3×8 休 60 s，仅写 tags.difficulty: 2，equipment: []，coverFrame 63",
+        "节奏定为 rep_alternate：单侧单下 3.5 s（交叉后撤下蹲 1.5 s / 底位停 0.5 s / 蹬起回正 1.5 s），口播用「同一侧/另一侧」与「胯」、全文件零禁词"
+      ],
+      "flags": [
+        "已与普通后撤弓步及侧弓步明确区分：h-reverse-lunge（后撤步弓步蹲）为纯矢状面直线正后方撤步；h-lateral-step-lunge（侧跨步弓步蹲）为横向迈步、单膝屈蹲而另一条腿保持伸直侧重内侧；本动作 h-curtsy-lunge（交叉后撤弓步）为一只脚斜向后交叉到另一只脚后外侧前脚掌着地下蹲，前膝对准脚尖不内扣、胸口朝正前，更强化臀部外侧，左右交替各一下闭环；allowContact 仅登记 ['footL|floor', 'footR|floor']。"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 7.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "前膝对准脚尖，别往里扣",
+        "en": "Front knee over toes, no cave-in",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "胸口朝正前，前脚跟踩实",
+        "en": "Chest square forward, heel flat",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

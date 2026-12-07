@@ -1,0 +1,83 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-prone-straight-leg-abduction",
+  "nameZh": "俯卧直腿外展",
+  "nameEn": "Prone Straight-Leg Abduction",
+  "spec": "drill-anim/specs/h-prone-straight-leg-abduction.js",
+  "specSha256Lf": "9425622a6fac1c24fe1d241f7fa4c079410afe6afd0a582ac0d4fa4c4df19cfc",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 0.92,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.85,
+      0.62,
+      0.72
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftAnkle",
+      "rightAnkle",
+      "leftToe",
+      "rightToe"
+    ],
+    "at": 1.9
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets + preview mp4); V5 production render left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14（antigravity/fitness-r14-anti）：俯卧在垫上、额头垫在叠放的手背上（底座同 h-prone-frog-heel-lift），双腿伸直并拢、脚尖朝下；右工作腿保持伸直先离垫约 3 cm、贴着垫面上方往外划开约 30° 悬空不蹭垫、停 1 秒、再悬空收回并落回垫面，非工作腿伸直贴垫、骨盆全程平贴不翻（8s 240 帧闭环，unilateral，mat，难度 1）",
+    "plans": "沿用 h-prone-frog-heel-lift 俯卧手背垫额头底座，骨盆与躯干全程锁平无翻动；右腿在髋坐标系先抬离垫面约 3 cm 再绕竖直轴水平外展 30° 并停留 1 秒后原路悬空收回落垫，全程保持双膝伸直且扫动不蹭垫。",
+    "selectedSpec": "drill-anim/specs/h-prone-straight-leg-abduction.js",
+    "relatedPublishedAction": "t-side-lying-straight-leg-abduction"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

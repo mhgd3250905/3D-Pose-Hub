@@ -34,16 +34,16 @@
    "id": "cue3",
    "primary": false,
    "text": {
-    "zh": "膝盖不用抬太高，先把重心挪到站着那条腿再抬。",
-    "en": "Knee only a little high. Shift onto your standing leg first, then lift."
+    "zh": "膝盖不用抬太高，先把重心挪到站着那条腿再抬；左右各抬一次记 1 下。",
+    "en": "Knee only a little high. Shift onto your standing leg first, then lift; one lift each side counts as one."
    }
   },
   {
    "id": "cue4",
    "primary": false,
    "text": {
-    "zh": "两边各抬一次算 1 下，下一组换手提。",
-    "en": "One lift each side counts as one. Switch hands next set."
+    "zh": "一只手提着做完所有组，再换另一只手做一样的组数和次数。",
+    "en": "Finish all sets with the weight in one hand, then match the sets and reps with the other hand."
    }
   }
  ],
@@ -61,6 +61,10 @@
   {
    "zh": "腰或肩膀疼就停，换个轻点的哑铃",
    "en": "If your back or shoulder hurts, stop and use a lighter dumbbell."
+  },
+  {
+   "zh": "站不稳就把膝盖抬低一点，空着的手扶墙",
+   "en": "If you wobble, lift your knee lower and touch a wall with your free hand."
   }
  ],
  "tags": {
@@ -70,7 +74,7 @@
    "abductors"
   ],
   "synergistMuscles": [
-   "core",
+   "abs",
    "forearms",
    "hip-flexors"
   ],
@@ -84,7 +88,7 @@
  "startingSide": "right",
  "defaultDose": {
   "mode": "reps",
-  "sets": 3,
+  "sets": 2,
   "reps": 10,
   "restSeconds": 30
  },
@@ -119,7 +123,7 @@
     "seconds": 1.0
    }
   ],
-  "perSide": "alternate",
+  "perSide": "each-side-separately",
   "repUnit": "left+right",
   "source": "real-tempo r3"
  },
@@ -170,6 +174,21 @@
    ],
    "flags": [],
    "by": "开哥 2026-11-14 23:45（SF 测试反馈）"
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：tags.synergistMuscles core→abs",
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：cautions 1→2 条；新写 「站不稳就把膝盖抬低一点，空着的手扶墙」",
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：单条决定：改成左右手各走一次、每侧计时、两侧量一致——defaultDose 3 组×每侧 30 s 休 30；training hold / each-side-separately（站着原地换手，不加 sideSwitchSeconds）；cue4 改写；voiceGuide 改计时版"
+   ],
+   "flags": [],
+   "r2By": "qua audit-r1 第二轮 G 组 2026-12-05"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "计时 3×30 s → 每手 2 组 × 10 次（左右各抬一次记 1 下，rep_alternate 一下 5.0 s），休息 30 s；语音改报数 + 两句要领（沿用原句）"
+   ]
   }
  },
  "voiceGuide": {
@@ -201,11 +220,12 @@
    },
    {
     "afterRep": 5,
-    "role": "halfway",
+    "role": "form",
     "zh": "身子别往哑铃那边歪",
     "en": "Don't lean toward the weight",
     "from": [
-     "commonErrors[0]"
+     "commonErrors[0]",
+     "cue2"
     ]
    },
    {
@@ -223,7 +243,18 @@
    ],
    "allDone": [
     "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
    ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边"
   }
  }
 }

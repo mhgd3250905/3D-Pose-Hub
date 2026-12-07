@@ -1,162 +1,183 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "h-supine-straddle-upper-back-shift",
-  "reviewStatus": "draft-ai-needs-user-review",
-  "sources": [
-    "drill-anim/specs/h-supine-straddle-upper-back-shift-r2.js"
-  ],
-  "name": {
-    "zh": "仰卧分腿上背慢移重",
-    "en": "Supine Straddle Upper-Back Shift"
+ "format": "pose-hub-action-text@1",
+ "id": "h-supine-straddle-upper-back-shift",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-supine-straddle-upper-back-shift-r2.js"
+ ],
+ "name": {
+  "zh": "仰卧分腿上背左右挪",
+  "en": "Supine Straddle Upper-Back Shift"
+ },
+ "purpose": {
+  "zh": "两腿大开举着，在上背上从一边肩膀挪到另一边，给风车打基础",
+  "en": "With legs wide and lifted, shift from one shoulder across your upper back to the other; groundwork for windmills."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "两腿分开伸直举着，只用上背左右挪",
+    "en": "Legs wide and straight in the air, shift side to side on your upper back"
+   }
   },
-  "purpose": {
-    "zh": "练双腿大幅打开时从一侧肩背移到另一侧，为风车打基础。",
-    "en": "Practice shifting across the backs of your shoulders with the legs wide to prepare for windmills."
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "手肘弯着收在肋骨边，下巴微收，头和脖子不压地。",
+    "en": "Elbows bent by your ribs, chin slightly tucked, head and neck off the floor."
+   }
   },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "大幅分腿伸直，只在上背两侧移，头颈离地。",
-        "en": "Keep straight legs wide. Shift across the backs of your shoulders with your head and neck clear."
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "双肘屈起贴近肋骨，下巴轻收。腿一直抬高并张开，别靠甩动换边。",
-        "en": "Fold the elbows near your ribs and tuck your chin gently. Keep your legs raised and wide without swinging them."
-      }
-    },
-    {
-      "id": "cue3",
-      "primary": false,
-      "text": {
-        "zh": "从一边肩背移到两块肩胛骨之间，再移向另一边。两边各一次算一轮。",
-        "en": "Move from one rear shoulder through the middle of the upper back to the other. Both sides count as one rep."
-      }
-    }
-  ],
-  "commonErrors": [
-    {
-      "zh": "靠头颈顶地，或翻到侧腰。",
-      "en": "Pressing the head or neck into the floor, or rolling down onto the waist."
-    },
-    {
-      "zh": "把手往外撑，或靠屈膝和甩腿把身子翻过去。",
-      "en": "Splaying the arms to push, bending the knees or throwing the legs to make the roll."
-    }
-  ],
-  "cautions": [
-    {
-      "zh": "只移到头和后颈都能离地的位置。脖子或肩膀疼就停。",
-      "en": "Shift only as far as you can keep your head and neck clear. Stop if your neck or shoulder hurts."
-    }
-  ],
-  "tags": {
-    "category": "stability",
-    "activeMuscles": [
-      "abs",
-      "obliques"
-    ],
-    "synergistMuscles": [
-      "adductors",
-      "hip-flexors"
-    ],
-    "equipment": [],
-    "position": "supine",
-    "difficulty": 3
-  },
-  "unilateral": true,
-  "startingSide": "left",
-  "alternative": "t-supine-straddle-open-close",
-  "phases": {
-    "start": {
-      "zh": "分腿往左移",
-      "en": "Shift left"
-    },
-    "peak": {
-      "zh": "经过中间",
-      "en": "Pass through center"
-    },
-    "end": {
-      "zh": "分腿往右移",
-      "en": "Shift right"
-    }
-  },
-  "defaultDose": {
-    "mode": "reps",
-    "sets": 2,
-    "reps": 4,
-    "restSeconds": 45
-  },
-  "training": {
-    "kind": "rep_alternate",
-    "leadSeconds": 1,
-    "perSide": "alternate",
-    "repUnit": "left+right",
-    "phases": [
-      {
-        "id": "go",
-        "seconds": 2.5
-      },
-      {
-        "id": "back",
-        "seconds": 2.5
-      }
-    ],
-    "source": "10-second source animation; one left and right shift per counted rep"
-  },
-  "review": {
-    "r2": {
-      "changes": [
-        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：1 句自写讲解，取自 cue1、cue2，其余为共用词（报数/最后一次/休息/换边）"
-      ],
-      "flags": []
-    }
-  },
-  "voiceGuide": {
-    "format": "pose-hub-voice-guide@1",
-    "status": "script-only",
-    "mode": "reps",
-    "speechRate": {
-      "zhCharsPerSecond": 4,
-      "enWordsPerSecond": 2.5
-    },
-    "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 10.0,
-    "repUnit": "left+right",
-    "phaseCues": "none",
-    "count": {
-      "key": "n.{rep}",
-      "at": "rep-end"
-    },
-    "reminders": [
-      {
-        "afterRep": 1,
-        "role": "form",
-        "zh": "腿一直分开伸直，头和脖子离地",
-        "en": "Legs wide and straight, head and neck off the floor",
-        "from": [
-          "cue1",
-          "cue2"
-        ]
-      },
-      {
-        "afterRep": 3,
-        "key": "p.last_rep"
-      }
-    ],
-    "afterSet": {
-      "moreSets": [
-        "p.rest",
-        "sec.45"
-      ],
-      "allDone": [
-        "p.nice"
-      ]
-    }
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "从一边肩膀后面挪到两片肩胛骨中间，再到另一边，两边各到一回算 1 次。",
+    "en": "Move from behind one shoulder, through the middle of your upper back, to the other; reaching each side once counts as one."
+   }
   }
+ ],
+ "commonErrors": [
+  {
+   "zh": "用头和脖子顶地帮忙，或者翻到侧腰上",
+   "en": "Pushing with your head and neck, or rolling onto the side of your waist."
+  },
+  {
+   "zh": "甩腿或者弯膝盖把身子带过去",
+   "en": "Throwing the legs or bending the knees to get across."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "先能把两腿分开举稳了再练，只挪到头和后颈还能离地的位置",
+   "en": "Only try this once you can hold your legs up wide, and only shift as far as your head and neck stay off the floor."
+  },
+  {
+   "zh": "脖子或肩膀疼就停下，先练小一点的挪动",
+   "en": "If your neck or shoulder hurts, stop and practise a smaller shift."
+  }
+ ],
+ "tags": {
+  "category": "stability",
+  "activeMuscles": [
+   "abs",
+   "obliques"
+  ],
+  "synergistMuscles": [
+   "adductors",
+   "hip-flexors"
+  ],
+  "equipment": [],
+  "position": "supine",
+  "difficulty": 3
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "alternative": null,
+ "phases": {
+  "start": {
+   "zh": "挪向一边",
+   "en": "Shift one way"
+  },
+  "peak": {
+   "zh": "经过中间",
+   "en": "Through the middle"
+  },
+  "end": {
+   "zh": "挪到另一边",
+   "en": "Shift across"
+  }
+ },
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 4,
+  "restSeconds": 45
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.5
+   },
+   {
+    "id": "back",
+    "seconds": 2.5
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r2": {
+   "changes": [
+    "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：1 句自写讲解，取自 cue1、cue2，其余为共用词（报数/最后一次/休息/换边）"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "旧稿按 STYLE r3 整条重写：教练口吻、主提示去句号、常见错误/注意事项各 2 条（cautions[0] 写清前提：两腿分开能举稳再练）",
+    "节奏一侧 5.0 s（挪过去 2.5 / 挪过中间 2.5），一左一右 10 s 计 1 次：大幅移动整个上背、需经过中间，属「难或大幅度」4–6 s 档；source 改 real-tempo r3",
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：单条决定：中文名按 findings 建议改「仰卧分腿上背左右挪」（去「慢移重」），英文名保留；需重录名称语音"
+   ],
+   "flags": [],
+   "by": "qua 审核 r1 B 组 2026-12-05",
+   "r2By": "qua audit-r1 第二轮 G 组 2026-12-05"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "ai-tags alternatives 去掉 t-supine-straddle-open-close",
+    "text alternative t-supine-straddle-open-close → null（与进退阶重复）"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 10.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 1,
+    "role": "form",
+    "zh": "腿一直分开伸直，头和脖子不压地",
+    "en": "Legs wide and straight, head and neck off the floor",
+    "from": [
+     "cue1",
+     "cue2"
+    ]
+   },
+   {
+    "afterRep": 3,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
 }

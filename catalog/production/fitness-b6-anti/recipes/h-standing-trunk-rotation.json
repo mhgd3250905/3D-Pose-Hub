@@ -1,0 +1,81 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-standing-trunk-rotation",
+  "nameZh": "站姿平举转体",
+  "nameEn": "Standing Trunk Rotation",
+  "spec": "drill-anim/specs/h-standing-trunk-rotation.js",
+  "specSha256Lf": "24f3c1218753a4f3e806043d76e62a58f1b5c17cf2c7c106fd4de8c3a5b47d6e",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "tools/fitness-b6-anti/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.1,
+      0.24,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 2.5
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作补全 · 第六批（antigravity/fitness-b6-anti，hark-mhgd 定单，8 项）：站姿双臂前平举掌心相向一拳距，下肢锁死正朝前，胸带双臂和头一起右转45°停1s回正再左转45°（2-1-2）",
+    "plans": "微屈膝宽站、两臂前平举掌心对距一拳→下肢不动胸带臂向右转45°停1s→回正→左转45°停1s→回正，头随胸转。",
+    "selectedSpec": "drill-anim/specs/h-standing-trunk-rotation.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

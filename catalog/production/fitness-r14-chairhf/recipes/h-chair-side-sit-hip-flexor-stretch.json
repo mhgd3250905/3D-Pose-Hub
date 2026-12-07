@@ -1,0 +1,79 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-chair-side-sit-hip-flexor-stretch",
+  "nameZh": "侧坐椅边胯前拉伸",
+  "nameEn": "Side-Seated Hip Flexor Stretch",
+  "spec": "drill-anim/specs/h-chair-side-sit-hip-flexor-stretch-r2.js",
+  "specSha256Lf": "d69e7b3d5367311925805daef746770845df5df4cf4140fc4fd954baaaff8d51",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/h-chair-side-sit-hip-flexor-stretch.js": "4303e88043cd856a83b68b0a68112f57f4c5815635193e08d9bc21ff3a8e7abe"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.15,
+      0.48
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.18,
+    "k": 1,
+    "drift": 0,
+    "at": 2.5,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "Sit sideways on one thigh with a hand on the chair back. Keep the opposite knee suspended as the rear toes brace against the floor and the hips shift forward."
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-chair-side-sit-hip-flexor-stretch-r2.js",
+    "relatedPublishedAction": "vr-chair-lunge-side",
+    "renderer": "tools/v5/render-masters-v5.mjs"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

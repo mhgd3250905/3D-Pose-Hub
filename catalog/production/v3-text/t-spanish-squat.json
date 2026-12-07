@@ -1,115 +1,196 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "t-spanish-squat",
-  "reviewStatus": "draft-ai-needs-user-review",
-  "sources": [
-    "drill-anim/specs/t-spanish-squat.js"
-  ],
-  "name": {
-    "zh": "西班牙深蹲",
-    "en": "Spanish Squat"
+ "format": "pose-hub-action-text@1",
+ "id": "t-spanish-squat",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/t-spanish-squat.js"
+ ],
+ "name": {
+  "zh": "西班牙深蹲",
+  "en": "Spanish Squat"
+ },
+ "purpose": {
+  "zh": "弹力带拉住膝盖后面往后坐，蹲住练大腿前面",
+  "en": "Sit back against a band behind your knees and hold the squat to build the fronts of your thighs."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "弹力带拉住膝后，屁股往后坐，小腿竖直",
+    "en": "Band behind your knees, sit back, shins upright"
+   }
   },
-  "purpose": {
-    "zh": "借膝后的弹力带往后坐，保持蹲姿练大腿前面。",
-    "en": "Sit back against a band behind the knees and hold the squat to train the fronts of the thighs."
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "粗弹力带一头固定在身前膝盖高度的结实处，套在两膝后面，往后退到绷紧。",
+    "en": "Anchor a heavy band to something solid at knee height in front, loop it behind both knees and step back until it's tight."
+   }
   },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "弹力带拉住膝后，屁股往后坐",
-        "en": "Band behind the knees, sit the hips back"
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "粗弹力带一端固定在前方，套在两膝后面，往后退到弹力带绷紧。",
-        "en": "Anchor a heavy band in front, loop it behind both knees, step back until it is tight."
-      }
-    },
-    {
-      "id": "cue3",
-      "primary": false,
-      "text": {
-        "zh": "身体后靠拉住弹力带，小腿保持接近竖直，屁股往后往下坐。",
-        "en": "Lean back into the band, keep the shins nearly vertical, sit back and down."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "坐到大腿接近水平停住，双手向前伸保持平衡。",
-        "en": "Hold with the thighs near level, arms forward for balance."
-      }
-    }
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "坐到大腿差不多跟地面平，两手往前伸着找平衡。",
+    "en": "Sit until your thighs are about level, arms reaching forward for balance."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "膝盖往前顶，小腿歪出去",
+   "en": "Knees pushing forward so your shins tip."
+  },
+  {
+   "zh": "弯腰驼背往下坐",
+   "en": "Rounding your back to sit down."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "弹力带要系牢，别松脱弹回来",
+   "en": "Tie the band down firmly so it can't snap back."
+  },
+  {
+   "zh": "膝盖刺疼就蹲高点，还疼就站直歇会儿",
+   "en": "If your knees hurt sharply, sit higher; if it still hurts, stand up and rest."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps"
   ],
-  "commonErrors": [
-    {
-      "zh": "膝盖往前顶",
-      "en": "Pushing the knees forward."
-    },
-    {
-      "zh": "弹力带不够紧",
-      "en": "Not enough band tension."
-    },
-    {
-      "zh": "弯腰驼背",
-      "en": "Rounding the back."
-    }
+  "position": "standing",
+  "difficulty": 2,
+  "synergistMuscles": [
+   "glutes",
+   "abs"
   ],
-  "cautions": [
-    {
-      "zh": "蹲到能稳住的位置。膝盖刺痛就站起并停止。",
-      "en": "Squat only as far as you can hold steadily. Stand up and stop if you feel sharp knee pain."
-    },
-    {
-      "zh": "弹力带要固定牢，防止松脱弹回",
-      "en": "Anchor the band securely so it cannot snap back."
-    }
-  ],
-  "tags": {
-    "category": "strength",
-    "activeMuscles": [
-      "quadriceps"
-    ],
-    "position": "standing",
-    "difficulty": 2,
-    "synergistMuscles": [
-      "glutes",
-      "core"
-    ],
-    "equipment": [
-      "resistance-band"
+  "equipment": [
+   "band",
+   "door-anchor"
+  ]
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "time",
+  "sets": 3,
+  "seconds": 30,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "往后靠",
+   "en": "Lean back"
+  },
+  "peak": {
+   "zh": "坐住",
+   "en": "Sit and hold"
+  },
+  "end": {
+   "zh": "站直",
+   "en": "Stand tall"
+  }
+ },
+ "training": {
+  "kind": "hold",
+  "leadSeconds": 1
+ },
+ "alternative": "w-wall-sit",
+ "review": {
+  "r3": {
+   "changes": [
+    "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+    "audit-r1 D（2026-12-05）：cautions 去掉「防止」功效说法；补 voiceGuide"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 全库口径：肌群 core→abs（去重）",
+    "r2 全库口径：器械改正式 id：resistance-band→band"
+   ],
+   "flags": [],
+   "by": "qua H 组 2026-12-05 r2 全库口径"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "cue2 写清弹力带怎么套 / 固定在哪",
+    "器械加 door-anchor"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "hold",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "set": [
+   {
+    "at": 0,
+    "key": "p.go"
+   },
+   {
+    "at": 4,
+    "role": "posture",
+    "zh": "身子往后靠，把带子拉紧",
+    "en": "Lean back into the band",
+    "from": [
+     "cue2"
     ]
-  },
-  "unilateral": false,
-  "defaultDose": {
-    "mode": "time",
-    "sets": 3,
-    "seconds": 30,
-    "restSeconds": 45
-  },
-  "phases": {
-    "start": {
-      "zh": "站直",
-      "en": "Stand tall"
-    },
-    "peak": {
-      "zh": "后坐保持",
-      "en": "Sit back and hold"
-    },
-    "end": {
-      "zh": "站起",
-      "en": "Stand up"
-    }
-  },
-  "training": {
-    "kind": "hold",
-    "leadSeconds": 2
-  },
-  "alternative": "w-wall-sit"
+   },
+   {
+    "at": 12,
+    "role": "halfway",
+    "zh": "小腿竖直，膝盖不往前跑",
+    "en": "Shins upright, knees not drifting forward",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "at": 20,
+    "role": "posture",
+    "zh": "背挺平，两手往前伸",
+    "en": "Back flat, arms reaching forward",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "at": 27,
+    "key": "n.3"
+   },
+   {
+    "at": 28,
+    "key": "n.2"
+   },
+   {
+    "at": 29,
+    "key": "n.1"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.release",
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.release",
+    "p.nice"
+   ]
+  }
+ }
 }

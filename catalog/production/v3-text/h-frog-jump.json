@@ -1,0 +1,197 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-frog-jump",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-frog-jump.js"
+ ],
+ "name": {
+  "zh": "原地青蛙跳",
+  "en": "Frog Jump"
+ },
+ "purpose": {
+  "zh": "蹲到底手点地再往上跳，练大腿、屁股和小腿的爆发力，也让心跳快起来",
+  "en": "Squat all the way down to touch the floor, then jump up. It builds power in your thighs, glutes and calves and gets your heart rate up."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "蹲到底手指点地，再往上跳直身体",
+    "en": "Squat to touch the floor, then jump up tall"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双脚比肩稍宽、脚尖朝外，屁股往下坐到底，双手在两脚之间用指尖点地，背尽量平。",
+    "en": "Feet a little wider than your shoulders, toes turned out. Sit your hips all the way down and touch the floor between your feet with your fingertips, back as flat as you can."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "前脚掌蹬地跳起，双臂往上甩，空中把身体伸直；落地时前脚掌先着地，屈膝蹲回到底，在原地接着跳。",
+    "en": "Push off the balls of your feet and swing your arms up, stretching your body straight in the air. Land on the balls of your feet, bend your knees back down to the bottom and jump again on the same spot."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "落地时膝盖往里扣",
+   "en": "Knees caving in as you land."
+  },
+  {
+   "zh": "落地腿是直的，砰地砸下去",
+   "en": "Landing stiff-legged with a thud."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "不想跳就先练退阶：深蹲手点地后站起来，踮一下脚",
+   "en": "To skip the jump, squat down to touch the floor, then stand up and rise onto your toes."
+  },
+  {
+   "zh": "在结实、不滑的地上跳；膝盖或脚踝疼就停下",
+   "en": "Jump on firm, non-slip ground, and stop if your knees or ankles hurt."
+  }
+ ],
+ "tags": {
+  "category": "cardio",
+  "activeMuscles": [
+   "quadriceps",
+   "glute-max",
+   "calves"
+  ],
+  "synergistMuscles": [
+   "adductors",
+   "hamstrings"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 3
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 45
+ },
+ "doseRange": {
+  "sets": [
+   3,
+   3
+  ],
+  "restSeconds": [
+   45,
+   45
+  ],
+  "reps": [
+   4,
+   12
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "蹲到底点地",
+   "en": "Squat and touch"
+  },
+  "peak": {
+   "zh": "跳起伸直",
+   "en": "Jump up tall"
+  },
+  "end": {
+   "zh": "落地蹲回",
+   "en": "Land and sink"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.4
+   },
+   {
+    "id": "back",
+    "seconds": 0.9
+   },
+   {
+    "id": "rest",
+    "seconds": 0.7
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第七批（qua，2026-12-06）新动作，mhgd 07:29 派单：双脚略宽于肩、脚尖外开，深蹲到底双手指尖点地（手在两脚之间），向上跳起、双臂上摆，空中身体伸直，落地屈膝缓冲回到深蹲手点地，原地不前移",
+    "查重：mhgd 已查无青蛙跳；库内 grep「深蹲跳 / jump squat」只有 o-squat-jump-stick（深蹲跳后站稳）。判断不同动作：那条是双脚与胯同宽、半蹲（膝约 120°）手臂后摆起跳、落地站稳停住；本条宽站脚尖外开、蹲到底（膝约 50°）手指点地、每次落地都蹲回到底再接着跳——下蹲深度、起跳姿势和落地方式都不同，不只是多了手点地，照做",
+    "双侧同时，3 组 × 8 次，休 45 秒；一下 3.0 s（蹲底起跳腾空 1.4 / 落地蹲回 0.9 / 底部 0.7），在 3–4 s 常规内；难度 3（封顶），cautions 退阶「不跳，深蹲手点地后起身踮脚」",
+    "演示 2 次 × 3.0 s：底部膝约 50°、上身前倾约 50°、指尖点在两脚之间；腾空 0.55 s、骨盆最高升约 24 cm、空中双腿伸直、双臂过头；前脚掌着地模型同 h-tuck-jump"
+   ],
+   "flags": [
+    "与 o-squat-jump-stick（深蹲跳后站稳：与胯同宽半蹲起跳，落地站稳停住）区分：本条宽站蹲到底、手指点地，落地蹲回到底连续跳",
+    "与 h-pop-squat（开合深蹲跳：并脚与宽距深蹲之间跳开跳合，手不点地；hark/fitness-r14 线）区分：本条双脚位置不变，原地向上跳，底部手点地",
+    "与 h-tuck-jump（抱膝跳：空中双膝提向胸口）区分：本条空中身体伸直、双臂过头，不收腿"
+   ],
+   "by": "qua 2026-12-06"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "膝盖对着脚尖",
+    "en": "Knees over toes",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "前脚掌先轻轻落地",
+    "en": "Land softly on your toes",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

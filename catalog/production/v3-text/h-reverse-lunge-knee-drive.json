@@ -1,0 +1,205 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-reverse-lunge-knee-drive",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-reverse-lunge-knee-drive.js"
+ ],
+ "name": {
+  "zh": "后撤弓步接提膝",
+  "en": "Reverse Lunge to Knee Drive"
+ },
+ "purpose": {
+  "zh": "练大腿前面和屁股，蹲完还能单腿站得住",
+  "en": "Builds your thighs and butt, then teaches you to stand tall on one leg."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "前脚跟踩实站起来，后腿顺势把膝盖抬到胯高",
+    "en": "Push through your front heel to stand and drive the back knee up to hip height"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "往后退一大步，后膝停在离地一拳的地方，别砸地。",
+    "en": "Take a big step back and stop your back knee a fist above the floor."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "提膝时站着的那条腿完全伸直，整个脚掌贴地，别踮脚蹦。",
+    "en": "At the top, the standing leg is fully straight and the whole foot stays down. No hopping."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "两条腿轮流往后退，两边都做完一遍记 1 次。",
+    "en": "Legs take turns stepping back; once both have gone, that counts as one."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "提膝时支撑腿还弯着，或者脚跟踮起来",
+   "en": "Standing leg still bent at the top, or the heel popping up."
+  },
+  {
+   "zh": "蹲下去时前膝往里倒，前脚跟离地",
+   "en": "Front knee caving in and front heel lifting at the bottom."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "单腿站着晃得厉害时，后撤步迈小一点，或一只手扶椅背",
+   "en": "If you wobble on one leg, take a shorter step back or hold a chair back."
+  },
+  {
+   "zh": "膝盖前面发紧时蹲浅一点，后膝不用贴近地面",
+   "en": "If the front of your knee feels tight, don't sink as low."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "hip-flexors",
+   "abs",
+   "calves"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "往后撤步",
+   "en": "Step back"
+  },
+  "peak": {
+   "zh": "站直提膝",
+   "en": "Drive the knee"
+  },
+  "end": {
+   "zh": "落脚站好",
+   "en": "Step down"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.6
+   },
+   {
+    "id": "back",
+    "seconds": 0.8
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 样板（qua，2026-12-05）：Anti 草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写（名称保留）",
+    "单侧轮流：unilateral true、startingSide right（spec 0–4 s 右腿后撤并提膝）、rep_alternate、repUnit left+right、剂量每侧 8 次",
+    "节奏按真实带练：一侧一下 3.6 s（后撤蹲下再站起提膝 2.2 / 提膝顶点 0.6 / 落脚 0.8），不照动画 4 s；一左一右计 1 次 = 7.2 s",
+    "肌群改用库内常用码 quadriceps/glutes/core；器械去掉 mat（站姿不需要垫子）；tags.scenes 移到 ai-tags",
+    "voiceGuide 2 句要领 + p.last_rep，phaseCues none，before p.right_first",
+    "mhgd 审改（qua，2026-12-05）：cue4 去掉写死的「右腿」（STYLE §4）"
+   ],
+   "flags": [
+    "repSeconds 7.2（左右各一下算 1 次）；若批量口径要求「每次 3–4 s」指计数的一次而非一侧，需改成 perSide each-side-separately",
+    "difficulty 2 只写在 v3-text 与 ai-tags（同值），未登记 candidates/index"
+   ]
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径：tags.synergistMuscles: core→abs（全库口径，去重）"
+   ],
+   "flags": [],
+   "by": "Hark audit-r1-f r2 2026-12-05"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 7.2,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "后膝停在离地一拳高，别砸地",
+    "en": "Back knee stops a fist above the floor",
+    "from": [
+     "cue2"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "提膝那一刻，支撑腿伸直、脚掌贴地",
+    "en": "Standing leg straight, whole foot on the floor",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

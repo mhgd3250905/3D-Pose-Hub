@@ -1,0 +1,205 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-side-lying-triceps-press",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-side-lying-triceps-press.js"
+  ],
+  "name": {
+    "zh": "侧卧单臂三头撑起",
+    "en": "Side-Lying Single-Arm Triceps Press"
+  },
+  "purpose": {
+    "zh": "侧卧在垫上、下臂环抱腰肋，单靠上方一手撑地伸肘把上身推离垫面，集中练单侧上臂后侧力量，居家徒手就能做",
+    "en": "Lying on one side with the bottom arm wrapped around your ribs, pressing through the top palm to straighten the elbow and lift your torso off the mat for isolated unilateral triceps strength."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "侧卧下臂抱腰，上手按胸前推直手肘撑起上身",
+        "en": "Bottom arm around ribs, press through the top palm to lift"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "侧卧在垫上，双膝微弯叠放稳住身体，贴地一侧手臂自然环抱在腰肋前方，上方手掌平按在胸前垫面、指尖朝前。",
+        "en": "Lie on your side with knees softly bent and stacked to keep your hips steady, wrap your bottom arm around your lower ribs, and plant your top palm flat in front of your chest with fingers forward."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "靠上方手臂伸直手肘用力推地，把贴地一侧的肩膀和肋骨稳稳撑离垫面，顶端短暂停顿让上臂后侧发力收紧，再屈肘把上身放回垫面；双腿和贴地一侧胯部全程保持平稳。",
+        "en": "Drive through your top palm to straighten the elbow and press your bottom shoulder and ribs off the mat, pause briefly at the top feeling the back of your arm work, then bend the elbow to return to the mat while keeping your legs and bottom hip grounded."
+      }
+    },
+    {
+      "id": "cue4",
+      "primary": false,
+      "text": {
+        "zh": "一侧做满次数后，翻身换另一侧手臂重复。",
+        "en": "Finish all reps on one side, then roll over and repeat with the other arm."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "撑起时耸肩缩颈，或靠甩头、扭腰代替手臂发力推地",
+      "en": "Shrugging your shoulder toward your ear or swinging your head and torso instead of pressing through the arm."
+    },
+    {
+      "zh": "上方手掌放得离胸太远，导致手肘难以发力或撑起高度太小",
+      "en": "Planting the top palm too far away from your chest, limiting leverage and lifting height."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "整掌压实垫面，手腕发紧时可在掌下垫折起的毛巾减小弯折角",
+      "en": "Spread weight evenly across the palm; place a folded towel under the heel of your hand if your wrist feels tight."
+    },
+    {
+      "zh": "发力集中在上方上臂后侧，下臂只轻抱腰肋不要借力撑垫",
+      "en": "Keep the effort in the back of your top arm and let your bottom arm rest lightly across your ribs without pushing."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "triceps"
+    ],
+    "synergistMuscles": [
+      "shoulders",
+      "abs"
+    ],
+    "equipment": [
+      "mat"
+    ],
+    "position": "side-lying",
+    "difficulty": 2
+  },
+  "unilateral": true,
+  "startingSide": "right",
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 10,
+    "restSeconds": 30
+  },
+  "doseRange": {
+    "sets": [
+      2,
+      4
+    ],
+    "reps": [
+      6,
+      15
+    ],
+    "restSeconds": [
+      20,
+      45
+    ]
+  },
+  "coverFrame": 63,
+  "phases": {
+    "start": {
+      "zh": "推掌撑起",
+      "en": "Press up"
+    },
+    "peak": {
+      "zh": "顶端停稳",
+      "en": "Hold at top"
+    },
+    "end": {
+      "zh": "屈肘落回",
+      "en": "Bend and return"
+    }
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "perSide": "each-side-separately",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.4
+      },
+      {
+        "id": "hold",
+        "seconds": 0.6
+      },
+      {
+        "id": "back",
+        "seconds": 2.0
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "antigravity/fitness-r14-anti 第三十批 1/1：按 STYLE r3 + §8 + §9 与 12-05 标准编写侧卧单臂三头撑起",
+        "单侧动作 startingSide right（左侧卧垫上、双膝微屈 132° 叠放、左臂低抱腰肋，右掌平按胸前由 89° 推伸至 168.8° 撑起上身至约 40° 侧倾），每侧 3×10 休 30 s，仅写 tags.difficulty: 2，器械正式 id mat，coverFrame 63",
+        "节奏定为 rep_hold：单次 4.0 s（推起 1.4 s / 顶端停顿 0.6 s / 回落 2.0 s），全文件零禁词、零英文弱词"
+      ],
+      "flags": [
+        "已与相近三头动作明确区分：h-wall-triceps-extension 为站姿双臂扶墙屈伸，h-chair-dip 为双臂椅子反撑，triceps-A 为俯卧双臂窄距俯卧撑；本动作 h-side-lying-triceps-press 为侧卧垫上单臂孤立推起上身，纯徒手无需椅墙或哑铃。"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 3,
+        "role": "form",
+        "zh": "手掌压稳胸前，肘顺势伸直",
+        "en": "Flat palm in front, straighten cleanly",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 6,
+        "role": "halfway",
+        "zh": "沉肩别缩颈，发力在上臂后侧",
+        "en": "Keep shoulder down, work the triceps",
+        "from": [
+          "commonErrors[0]",
+          "cautions[1]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-table-inverted-curl",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-table-inverted-curl.js"
+  ],
+  "name": {
+    "zh": "桌沿反握徒手弯举",
+    "en": "Table Inverted Bodyweight Curl"
+  },
+  "purpose": {
+    "zh": "仰卧在结实的桌子下反握桌沿，上臂不动只屈肘把额头拉向双手，用自身体重集中练手臂前侧和握力",
+    "en": "Lie under a sturdy table with an underhand grip and flex only your elbows to curl your forehead toward your hands for bodyweight biceps and grip strength."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "反握桌沿上臂不动，只屈肘把额头拉向双手",
+        "en": "Underhand grip on the table edge, keep upper arms still and curl your forehead toward your hands"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "仰卧在稳固桌沿下方，双手掌心朝自己反握桌沿，四指扣在桌下、拇指压在桌沿上方，双臂伸直；屈膝双脚全掌踩实地面，肩到膝成一条斜线。",
+        "en": "Lie beneath a sturdy table edge with palms facing you, four fingers hooked underneath and thumbs on top, arms straight, knees bent with flat feet, and a straight line from shoulders to knees."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "上臂始终指向桌沿不动，只靠屈肘把额头拉向双手方向，头和脸与桌沿桌面留出安全空隙，顶点停稳后再伸直手臂放回。",
+        "en": "Keep your upper arms pointing toward the table edge and bend only your elbows to draw your forehead toward your hands with clear space under the tabletop, pause cleanly, then extend back to straight arms."
+      }
+    },
+    {
+      "id": "cue4",
+      "primary": false,
+      "text": {
+        "zh": "全程收紧臀部和腹部，胯不下沉，双脚稳踩地面不滑动。",
+        "en": "Keep your glutes and abs tight so your hips never sag and your feet stay planted flat."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "拉起时手肘往身后拉、把胸口往桌沿凑，做成划船而不是只屈肘弯举",
+      "en": "Pulling your elbows behind your back toward your chest like a row instead of curling with fixed upper arms."
+    },
+    {
+      "zh": "拉起或下放时臀部往下掉，或者拉得太近让额头撞到桌沿",
+      "en": "Letting your hips sag toward the floor or pulling so close that your forehead bumps the table edge."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "只用结实稳重、不会翻倒滑动的木桌或餐桌，开始前先试拉确认桌体稳固",
+      "en": "Use only a heavy, stable table that will not tip or slide, and test it gently before starting."
+    },
+    {
+      "zh": "手腕发紧或手臂前侧力竭时及时下放落地，拉到顶始终留出额头与桌沿的空隙",
+      "en": "Stop and rest when your grip or arms tire, and always leave clear space between your forehead and the table."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "biceps",
+      "forearms"
+    ],
+    "synergistMuscles": [
+      "abs",
+      "glutes"
+    ],
+    "equipment": [
+      "table"
+    ],
+    "position": "supine",
+    "difficulty": 2
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 8,
+    "restSeconds": 60
+  },
+  "doseRange": {
+    "sets": [
+      2,
+      4
+    ],
+    "reps": [
+      5,
+      12
+    ],
+    "restSeconds": [
+      45,
+      90
+    ]
+  },
+  "coverFrame": 54,
+  "phases": {
+    "start": {
+      "zh": "直臂反握",
+      "en": "Straight hang"
+    },
+    "peak": {
+      "zh": "屈肘拉近",
+      "en": "Curl to hands"
+    },
+    "end": {
+      "zh": "伸直放回",
+      "en": "Lower straight"
+    }
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.2
+      },
+      {
+        "id": "hold",
+        "seconds": 1.0
+      },
+      {
+        "id": "back",
+        "seconds": 1.8
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "antigravity/fitness-r14-anti 第十九批 1/1（candidates-r14g #6）：按 STYLE r3 + §8 + §9 与 12-05 标准编写桌沿反握徒手弯举",
+        "复用 h-straight-leg-table-inverted-row 桌子道具，改为反握桌沿+屈膝踩地肩到膝直线，3×8 休 60 s，难度 2（tags.difficulty: 2），器械 table",
+        "节奏定为 rep_hold：单次 4.0 s（屈肘 1.2 s / 顶点停 1.0 s / 伸直放回 1.8 s），口播不含同侧/对侧与节奏词/弱词"
+      ],
+      "flags": [
+        "已与现有桌沿及弯举类动作明确区分：h-straight-leg-table-inverted-row（正握直腿、肘往身后拉胸向桌沿）、h-db-curl（站姿持哑铃开链弯举）、h-towel-isometric-curl（毛巾等长静力弯举）、h-band-biceps-curl（弹力带弯举）；本动作为反握桌沿、屈膝踩地、上臂指向桌沿不动仅屈肘把额头拉向双手的徒手闭链弯举。"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "上臂指向桌沿，只屈手肘",
+        "en": "Keep upper arms still, bend elbows only",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "夹紧臀部，胯别往下掉",
+        "en": "Squeeze your glutes, hips stay up",
+        "from": [
+          "cue4",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 7,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  }
+}

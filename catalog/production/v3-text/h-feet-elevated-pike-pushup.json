@@ -1,173 +1,187 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "h-feet-elevated-pike-pushup",
-  "reviewStatus": "draft-ai-needs-user-review",
-  "sources": [
-    "drill-anim/specs/h-feet-elevated-pike-pushup.js"
-  ],
-  "name": {
-    "zh": "脚垫高派克俯卧撑",
-    "en": "Feet-Elevated Pike Push-Up"
+ "format": "pose-hub-action-text@1",
+ "id": "h-feet-elevated-pike-pushup",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-feet-elevated-pike-pushup.js"
+ ],
+ "name": {
+  "zh": "脚垫高派克俯卧撑",
+  "en": "Feet-Elevated Pike Push-Up"
+ },
+ "purpose": {
+  "zh": "把脚垫高，练肩膀往头顶推的力量，为倒立推打基础",
+  "en": "Feet up on a chair to build overhead pushing strength in your shoulders, a base for handstand push-ups."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "屁股高高翘着，头往两手前面的地上点",
+    "en": "Hips high, lower your head to a spot in front of your hands"
+   }
   },
-  "purpose": {
-    "zh": "把脚垫高，练肩膀向上推的劲。",
-    "en": "Elevate your feet to build shoulder strength for overhead pressing."
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "两只前脚掌踩在椅面上，两手和肩一样宽，身体折成倒 V。",
+    "en": "Balls of both feet on the chair seat, hands shoulder-width apart, body in an upside-down V."
+   }
   },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "胯抬高，弯肘让头靠近两手前方，再推起。",
-        "en": "Keep your hips high. Lower your head in front of your hands, then press up."
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "双脚前掌踩稳椅面，两手与肩同宽，身体成倒 V 字。",
-        "en": "Plant both forefeet on the seat. Set your hands shoulder-width apart and make an upside-down V."
-      }
-    },
-    {
-      "id": "cue3",
-      "primary": false,
-      "text": {
-        "zh": "用两手撑住重量，头在离地处停一下，再把手臂撑直。",
-        "en": "Keep the weight on your hands. Stop your head above the floor, then press your arms straight."
-      }
-    }
-  ],
-  "commonErrors": [
-    {
-      "zh": "胯掉下来，动作变成普通俯卧撑。",
-      "en": "Dropping your hips into a standard push-up."
-    },
-    {
-      "zh": "下得太快，头撞到地面。",
-      "en": "Dropping too quickly and hitting the floor with your head."
-    }
-  ],
-  "cautions": [
-    {
-      "zh": "用靠墙固定、不会滑动的椅子。手腕或肩膀痛就停。",
-      "en": "Use a stable chair secured against a wall. Stop if your wrist or shoulder hurts."
-    }
-  ],
-  "tags": {
-    "category": "strength",
-    "activeMuscles": [
-      "deltoids",
-      "triceps"
-    ],
-    "synergistMuscles": [
-      "chest",
-      "core"
-    ],
-    "equipment": [
-      "chair"
-    ],
-    "position": "other",
-    "difficulty": 3
-  },
-  "unilateral": false,
-  "alternative": "h-pike-pushup",
-  "phases": {
-    "start": {
-      "zh": "弯肘下降",
-      "en": "Bend and lower"
-    },
-    "peak": {
-      "zh": "头离地停住",
-      "en": "Pause above the floor"
-    },
-    "end": {
-      "zh": "撑回高位",
-      "en": "Press back up"
-    }
-  },
-  "defaultDose": {
-    "mode": "reps",
-    "sets": 2,
-    "reps": 5,
-    "restSeconds": 60
-  },
-  "training": {
-    "kind": "rep_updown",
-    "leadSeconds": 1,
-    "phases": [
-      {
-        "id": "go",
-        "seconds": 1.5
-      },
-      {
-        "id": "hold",
-        "seconds": 0.3
-      },
-      {
-        "id": "back",
-        "seconds": 1.2
-      }
-    ],
-    "source": "real-tempo r3"
-  },
-  "review": {
-    "r2": {
-      "changes": [
-        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、cue1、cue3，其余为共用词（报数/最后一次/休息/换边）"
-      ],
-      "flags": []
-    }
-  },
-  "voiceGuide": {
-    "format": "pose-hub-voice-guide@1",
-    "status": "script-only",
-    "mode": "reps",
-    "speechRate": {
-      "zhCharsPerSecond": 4,
-      "enWordsPerSecond": 2.5
-    },
-    "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 3.0,
-    "phaseCues": "none",
-    "count": {
-      "key": "n.{rep}",
-      "at": "rep-end"
-    },
-    "reminders": [
-      {
-        "afterRep": 1,
-        "role": "form",
-        "zh": "胯一直抬高着",
-        "en": "Hips stay pointed up",
-        "from": [
-          "cue1",
-          "commonErrors[0]"
-        ]
-      },
-      {
-        "afterRep": 3,
-        "role": "halfway",
-        "zh": "重量压在两只手上",
-        "en": "Weight stays on your hands",
-        "from": [
-          "cue3"
-        ]
-      },
-      {
-        "afterRep": 4,
-        "key": "p.last_rep"
-      }
-    ],
-    "afterSet": {
-      "moreSets": [
-        "p.rest",
-        "sec.60"
-      ],
-      "allDone": [
-        "p.nice"
-      ]
-    }
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "头快碰到地就把胳膊撑直，重量一直压在两手上。",
+    "en": "Just before your head touches, press your arms straight. Keep your weight on your hands."
+   }
   }
+ ],
+ "commonErrors": [
+  {
+   "zh": "屁股掉下来，变成普通俯卧撑",
+   "en": "Dropping your hips so it turns into a normal push-up."
+  },
+  {
+   "zh": "手肘往两边张得太开",
+   "en": "Flaring your elbows wide out to the sides."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "做不满就把脚放回地上，做普通派克俯卧撑",
+   "en": "Can't finish? Put your feet back on the floor and do regular pike push-ups."
+  },
+  {
+   "zh": "椅子靠墙放稳，头下垫块软垫",
+   "en": "Push the chair against a wall and put a soft pad under your head."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "deltoids",
+   "triceps"
+  ],
+  "synergistMuscles": [
+   "chest",
+   "abs"
+  ],
+  "equipment": [
+   "chair"
+  ],
+  "position": "other",
+  "difficulty": 3
+ },
+ "unilateral": false,
+ "alternative": "h-pike-pushup",
+ "phases": {
+  "start": {
+   "zh": "头往下点",
+   "en": "Lower your head"
+  },
+  "peak": {
+   "zh": "头快碰地",
+   "en": "Near the floor"
+  },
+  "end": {
+   "zh": "胳膊撑直",
+   "en": "Press straight"
+  }
+ },
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 5,
+  "restSeconds": 60
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.6
+   },
+   {
+    "id": "hold",
+    "seconds": 0.4
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 1,
+    "role": "form",
+    "zh": "屁股一直高高翘着",
+    "en": "Keep your hips up high",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 3,
+    "role": "halfway",
+    "zh": "手肘别往两边张开",
+    "en": "Elbows in, not flared out",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ },
+ "review": {
+  "r2": {
+   "changes": [
+    "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、cue1、cue3，其余为共用词（报数/最后一次/休息/换边）"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
+    "节奏 3.0 → 3.5 s（1.6/0.4/1.5）",
+    "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）",
+    "r2 口径：tags.synergistMuscles: core→abs（全库口径，去重）"
+   ],
+   "flags": [],
+   "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）; Hark audit-r1-f r2 2026-12-05"
+  }
+ }
 }

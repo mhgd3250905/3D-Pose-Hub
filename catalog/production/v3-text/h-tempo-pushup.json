@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-tempo-pushup",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-tempo-pushup.js"
   ],
@@ -10,31 +10,43 @@
     "en": "Slow Tempo Push-Up"
   },
   "purpose": {
-    "zh": "放慢整个动作，下放约四秒，再用约三秒推起。",
-    "en": "Lower for about four seconds and press up over about three seconds."
+    "zh": "下放放慢的俯卧撑，同样的次数让胸口和手臂后面更累",
+    "en": "A push-up with a slow way down, so the same reps work your chest and triceps harder."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "胸口匀速下降，接近垫面也别突然加速。",
-        "en": "Lower at an even pace all the way toward the mat."
+        "zh": "身体一条直线，胸口慢慢往地上放",
+        "en": "Body in one line, lower your chest slowly"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "接近底部时继续控制，再顺畅地推起。",
-        "en": "Keep control near the bottom, then press up smoothly."
+        "zh": "下放时心里数四下，快到地也别一下掉下去。",
+        "en": "Count four on the way down; don't drop the last bit."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "胸口离地一拳停一下，再推起来。",
+        "en": "Pause a fist above the floor, then push up."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "前半程慢，最后一段突然掉下去。",
-      "en": "Dropping through the last part of the descent."
+      "zh": "前半段慢，最后一段直接掉下去",
+      "en": "Going slow at first, then dropping the last part."
+    },
+    {
+      "zh": "屁股塌下去或者撅起来",
+      "en": "Hips sagging or piking up."
     }
   ],
   "tags": {
@@ -51,28 +63,28 @@
       "mat"
     ],
     "position": "prone",
-    "difficulty": 2
+    "difficulty": 3
   },
   "unilateral": false,
   "alternative": "h-standard-pushup",
   "phases": {
     "start": {
-      "zh": "控制下放",
-      "en": "Lower with control"
+      "zh": "慢慢下放",
+      "en": "Lower slowly"
     },
     "peak": {
-      "zh": "到达低位",
-      "en": "Reach the bottom"
+      "zh": "离地一拳",
+      "en": "Fist above floor"
     },
     "end": {
-      "zh": "推回起点",
-      "en": "Press back up"
+      "zh": "推起来",
+      "en": "Push up"
     }
   },
   "defaultDose": {
     "mode": "reps",
-    "sets": 2,
-    "reps": 4,
+    "sets": 3,
+    "reps": 6,
     "restSeconds": 60
   },
   "training": {
@@ -81,20 +93,89 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 4
+        "seconds": 4.0
       },
       {
         "id": "hold",
-        "seconds": 0.25
+        "seconds": 0.5
       },
       {
         "id": "back",
-        "seconds": 3
+        "seconds": 1.5
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "cautions": [
+    {
+      "zh": "做不满就膝盖跪地做，下放照样慢",
+      "en": "Can't finish? Do them from your knees, still lowering slowly."
+    },
+    {
+      "zh": "手腕不舒服就双手撑在结实的矮台面上做",
+      "en": "If your wrists complain, put your hands on a sturdy low surface."
+    }
+  ],
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "身体一条直线，屁股别塌",
+        "en": "Body in one line, hips don't sag",
+        "from": [
+          "cue1",
+          "commonErrors[1]"
+        ]
       },
       {
-        "id": "rest",
-        "seconds": 0.75
+        "afterRep": 4,
+        "role": "halfway",
+        "zh": "快到地的那段也别一下掉",
+        "en": "No dropping near the floor",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "key": "p.last_rep"
       }
-    ]
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "旧稿按 STYLE r3 整条重写：教练口吻、主提示去句号、常见错误/注意事项各 2 条、补 voiceGuide；文案不写动画秒数，用「心里数四下」说真实慢放做法",
+        "节奏 8.0 s → 6.0 s（慢放 4.0 / 底停 0.5 / 推起 1.5）：本动作就是慢放练法，超出 3–4 s 是动作本身要求；剂量 2×4 → 3×6 休息 60",
+        "难度 v3 2 / ai-tags 3 不一致 → 两边 3（标准俯卧撑全身支撑 + 慢放），cautions[0] 写退阶"
+      ],
+      "flags": [],
+      "by": "qua 审核 r1 B 组 2026-12-05"
+    }
   }
 }

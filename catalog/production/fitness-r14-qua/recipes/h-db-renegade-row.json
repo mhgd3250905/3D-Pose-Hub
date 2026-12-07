@@ -1,0 +1,83 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-renegade-row",
+  "nameZh": "哑铃俯撑划船",
+  "nameEn": "Dumbbell Renegade Row",
+  "spec": "drill-anim/specs/h-db-renegade-row.js",
+  "specSha256Lf": "2c152691c1c63e0258c2a9cadd24269a3621126e4c9da09c29d9a5d59932845b",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fr14q.mjs": "8d053f4a94ff812d41a8157cc9dd11e964707d917763ad6e26e9de059712f131",
+    "drill-anim/specs/_fr14q2.mjs": "d745111a92d2ebd79eab3649ed8a6f165266b72fd807400acb0477b58669ce12"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.5,
+      0.35,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder"
+    ],
+    "at": 1.5
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14 第三批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 04:34 派单）：哑铃俯撑划船、单臂哑铃抓举；沙箱预览（拼图 + 低清 mp4），成片交渲染机：哑铃俯撑划船（两只哑铃立在垫上，双手各握一只；r14 第三批）",
+    "plans": "高位平板：双手各握一只立在垫上的哑铃（六角片平面着垫、握把沿身体方向、掌心相对），哑铃在肩正下方，双脚略宽于髋（踝距约 32 cm），头到脚跟一条直线；一侧把哑铃沿身体划向肋旁/髋前（肘贴身向后走、前臂基本竖直），顶端停 0.4 s，再放回原位；另一侧同样做；髋与躯干全程不转、不塌腰，支撑臂伸直（肘 175.5°）；右侧先做，每侧 3 s（静 0.3、上拉 1.0、顶 0.4、下放 1.0、静 0.3），左右各一次 6 s，首尾帧相同；哑铃沿用 h-db-squat-press 双手握铃做法",
+    "selectedSpec": "drill-anim/specs/h-db-renegade-row.js",
+    "relatedPublishedAction": "h-plank-alternating-arm-reach"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

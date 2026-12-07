@@ -6,59 +6,67 @@
     "drill-anim/specs/h-stair-single-leg-full-range-calf-raise-r2.js"
   ],
   "purpose": {
-    "zh": "在台阶上练单腿小腿力量，脚跟能在台阶上下完整移动。",
-    "en": "Build single-leg calf strength through a larger heel travel on a step."
+    "zh": "站在台阶边单腿踮脚，脚跟上下走满，练小腿",
+    "en": "Single-leg calf raises on a step edge, the heel moving all the way up and down, to build your calves."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "前脚掌踩实，抬高脚跟时膝盖保持伸直",
-        "en": "Plant the ball of your foot and keep the knee straight as the heel rises"
+        "zh": "前脚掌踩住台阶边，腿伸直踮到最高",
+        "en": "Ball of your foot on the step edge, leg straight, rise up high"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "扶牢楼梯扶手，另一只脚离开踏面。",
-        "en": "Hold the stair rail and keep the other foot off the step."
+        "zh": "一只手扶牢扶手，另一只脚抬离台阶。",
+        "en": "Hold the rail firmly and lift the other foot off the step."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "让脚跟在舒服的范围内经过踏面下方。",
-        "en": "Let the heel pass below the step within a comfortable range."
+        "zh": "脚跟往下沉到台阶下面，沉到小腿有拉感就够。",
+        "en": "Let the heel sink below the step until your calf stretches, no further."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "脚向外滚或用扶手把身体拽起来。",
-      "en": "Rolling onto the outside of the foot or pulling yourself up with the rail."
+      "zh": "脚往外侧翻，重量压在小脚趾那边",
+      "en": "Foot rolling out so your weight sits on the little toe."
+    },
+    {
+      "zh": "用手拽扶手把自己拉上去",
+      "en": "Pulling yourself up with the rail."
     }
   ],
   "cautions": [
     {
-      "zh": "用带防滑踏面和牢固扶手的低台阶。",
-      "en": "Use a low, non-slip step with a secure rail."
+      "zh": "选最下面一级、防滑、扶手牢的台阶",
+      "en": "Use the bottom stair, non-slip, with a solid rail."
+    },
+    {
+      "zh": "跟腱扯着疼，脚跟就别往下沉那么多",
+      "en": "If your Achilles hurts, don't let the heel sink as far."
     }
   ],
   "phases": {
     "start": {
-      "zh": "脚跟抬高",
-      "en": "Raise the heel"
+      "zh": "踮到最高",
+      "en": "Rise up"
     },
     "peak": {
-      "zh": "前脚掌踩实",
-      "en": "Keep forefoot planted"
+      "zh": "停在最高",
+      "en": "Top"
     },
     "end": {
-      "zh": "脚跟下落",
-      "en": "Return the heel"
+      "zh": "脚跟下沉",
+      "en": "Heel down"
     }
   },
   "name": {
@@ -100,11 +108,11 @@
       },
       {
         "id": "back",
-        "seconds": 2
+        "seconds": 2.0
       }
     ],
-    "source": "real-tempo r3",
-    "perSide": "each-side-separately"
+    "perSide": "each-side-separately",
+    "source": "real-tempo r3"
   },
   "voiceGuide": {
     "format": "pose-hub-voice-guide@1",
@@ -123,6 +131,24 @@
     },
     "reminders": [
       {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "腿伸直，膝盖别弯",
+        "en": "Leg straight, knee stays straight",
+        "from": [
+          "cue1"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "脚别往外翻，压住大脚趾",
+        "en": "Don't roll out, press the big toe",
+        "from": [
+          "commonErrors[0]"
+        ]
+      },
+      {
         "afterRep": 9,
         "key": "p.last_rep"
       }
@@ -139,6 +165,9 @@
         "p.switch_left"
       ]
     },
+    "before": [
+      "p.right_first"
+    ],
     "sides": {
       "order": [
         "right",
@@ -151,6 +180,14 @@
     "r3": {
       "changes": [
         "姿势要点与画面待用户统一审样，训练以实际剂量和节奏执行。"
+      ],
+      "flags": []
+    },
+    "audit-r1": {
+      "changes": [
+        "audit-r1（qua A 组 2026-12-05）：按 STYLE r3 §8/§9 重写文字与 voiceGuide",
+        "节奏按真实带练：rep_updown [('go', 1.5), ('hold', 0.5), ('back', 2)] → rep_updown [('go', 1.5), ('hold', 0.5), ('back', 2.0)]",
+        "r3 稿仍是书面腔（「在舒服的范围内经过踏面下方」等）：按 §9 教练口吻重写全部文字；commonErrors、cautions 补到各 2 条；voiceGuide 补 2 句讲解（需重录名称外全部语音）"
       ],
       "flags": []
     }

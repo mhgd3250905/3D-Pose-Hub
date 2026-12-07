@@ -1,163 +1,199 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "h-straight-leg-table-inverted-row",
-  "reviewStatus": "draft-ai-needs-user-review",
-  "sources": [
-    "drill-anim/specs/h-straight-leg-table-inverted-row.js"
-  ],
-  "name": {
-    "zh": "桌沿直腿反向划船",
-    "en": "Straight-Leg Table Inverted Row"
+ "format": "pose-hub-action-text@1",
+ "id": "h-straight-leg-table-inverted-row",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-straight-leg-table-inverted-row.js"
+ ],
+ "name": {
+  "zh": "桌沿直腿反向划船",
+  "en": "Straight-Leg Table Inverted Row"
+ },
+ "purpose": {
+  "zh": "躺在结实的桌子下面把自己拉上去，练背和手臂",
+  "en": "Lie under a sturdy table and pull yourself up to it to work your back and arms."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "身子像块木板，胸口往桌沿拉",
+    "en": "Body stiff as a board, pull your chest to the table edge"
+   }
   },
-  "purpose": {
-    "zh": "脚跟着地、双腿伸直做水平拉，练背和手臂。",
-    "en": "Row with your legs straight and heels planted to train your back and arms."
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "两手正握桌沿，腿伸直、脚后跟踩地，肩到脚跟一条线。",
+    "en": "Grip the edge overhand, legs straight, heels on the floor, one line from shoulders to heels."
+   }
   },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "脚跟踩地，肩到脚跟成一直线。",
-        "en": "Plant both heels and keep one line from shoulders to heels."
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "双手正握能承重的桌沿，胸口朝桌沿拉近，再沿原路放低。",
-        "en": "Grip the load-bearing edge overhand, draw your chest toward it and retrace the same path."
-      }
-    }
-  ],
-  "commonErrors": [
-    {
-      "zh": "屈膝借力，或把髋垂下再甩起。",
-      "en": "Bending the knees for help or letting the hips sag and jerk upward."
-    }
-  ],
-  "cautions": [
-    {
-      "zh": "先检查桌子承重且固定，桌沿不能滑动或翻倒。",
-      "en": "Use a load-bearing table with an edge that cannot slide or tip."
-    }
-  ],
-  "tags": {
-    "category": "strength",
-    "activeMuscles": [
-      "lats",
-      "scapular"
-    ],
-    "synergistMuscles": [
-      "biceps",
-      "forearms"
-    ],
-    "equipment": [
-      "stable-table"
-    ],
-    "position": "supine",
-    "difficulty": 3
-  },
-  "unilateral": false,
-  "phases": {
-    "start": {
-      "zh": "脚跟着地",
-      "en": "Plant both heels"
-    },
-    "peak": {
-      "zh": "胸近桌沿",
-      "en": "Chest nears the edge"
-    },
-    "end": {
-      "zh": "沿原路放低",
-      "en": "Retrace the path"
-    }
-  },
-  "defaultDose": {
-    "mode": "reps",
-    "sets": 2,
-    "reps": 5,
-    "restSeconds": 75
-  },
-  "training": {
-    "kind": "rep_updown",
-    "phases": [
-      {
-        "id": "go",
-        "seconds": 1.4
-      },
-      {
-        "id": "hold",
-        "seconds": 0.4
-      },
-      {
-        "id": "back",
-        "seconds": 2
-      },
-      {
-        "id": "rest",
-        "seconds": 0.7
-      }
-    ],
-    "source": "third-batch draft movement standard"
-  },
-  "review": {
-    "r2": {
-      "changes": [
-        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
-      ],
-      "flags": [
-        "休息 75 秒没有共用词 sec.75（未合成），voiceGuide 休息只念 p.rest 不报秒数；要报数需补 sec.75 音频"
-      ]
-    }
-  },
-  "voiceGuide": {
-    "format": "pose-hub-voice-guide@1",
-    "status": "script-only",
-    "mode": "reps",
-    "speechRate": {
-      "zhCharsPerSecond": 4,
-      "enWordsPerSecond": 2.5
-    },
-    "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 4.5,
-    "phaseCues": "none",
-    "count": {
-      "key": "n.{rep}",
-      "at": "rep-end"
-    },
-    "reminders": [
-      {
-        "afterRep": 1,
-        "role": "form",
-        "zh": "肩到脚跟一条直线",
-        "en": "One line from shoulders to heels",
-        "from": [
-          "cue1"
-        ]
-      },
-      {
-        "afterRep": 3,
-        "role": "halfway",
-        "zh": "膝盖别弯，胯别往下掉",
-        "en": "Knees straight, hips don't sag",
-        "from": [
-          "commonErrors[0]"
-        ]
-      },
-      {
-        "afterRep": 4,
-        "key": "p.last_rep"
-      }
-    ],
-    "afterSet": {
-      "moreSets": [
-        "p.rest"
-      ],
-      "allDone": [
-        "p.nice"
-      ]
-    }
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "胸口快碰桌沿时把肩胛骨往中间夹，再慢慢放低。",
+    "en": "Squeeze your shoulder blades together as your chest nears the edge, then lower slowly."
+   }
   }
+ ],
+ "commonErrors": [
+  {
+   "zh": "弯膝盖借劲，或者屁股先掉下去再往上甩",
+   "en": "Bending the knees, or dropping the hips and swinging up."
+  },
+  {
+   "zh": "只用胳膊拽，肩膀往耳朵那边缩",
+   "en": "Yanking with your arms while your shoulders creep toward your ears."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "先确认桌子够结实，不会滑也不会翻",
+   "en": "Make sure the table is solid and can't slide or tip."
+  },
+  {
+   "zh": "拉不上去就把膝盖弯起来、脚踩地做",
+   "en": "If you can't pull up, bend your knees and plant your feet."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "lats",
+   "scapular"
+  ],
+  "synergistMuscles": [
+   "biceps",
+   "forearms"
+  ],
+  "equipment": [
+   "table"
+  ],
+  "position": "supine",
+  "difficulty": 3
+ },
+ "unilateral": false,
+ "phases": {
+  "start": {
+   "zh": "胸口拉上",
+   "en": "Pull up"
+  },
+  "peak": {
+   "zh": "胸近桌沿",
+   "en": "Chest to edge"
+  },
+  "end": {
+   "zh": "慢慢放低",
+   "en": "Lower"
+  }
+ },
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 6,
+  "restSeconds": 60
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 2.0
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r2": {
+   "changes": [
+    "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
+   ],
+   "flags": []
+  },
+  "r3": {
+   "changes": [
+    "audit-r1（qua A 组 2026-12-05）：draft 旧稿按 STYLE r3（§8 讲解不是指挥、§9 教练口吻）整条重写：主提示 ≤24 字无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide；单侧不写死左右",
+    "剂量 {'mode': 'reps', 'sets': 2, 'reps': 5, 'restSeconds': 75} → {'mode': 'reps', 'sets': 2, 'reps': 6, 'restSeconds': 60}",
+    "节奏按真实带练：rep_updown [('go', 1.4), ('hold', 0.4), ('back', 2), ('rest', 0.7)] → rep_updown [('go', 1.5), ('hold', 0.5), ('back', 2.0)]",
+    "休息 75 s 无共用词 sec.75：改 60 s（有 sec.60），r2 flag 结束；每组 5 → 6 次"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：tags.equipment 别名改正式 id：stable-table→table"
+   ],
+   "flags": [],
+   "r2By": "qua audit-r1 第二轮 G 组 2026-12-05"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "ai-tags alternatives 去掉 h-self-resisted-row"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "肩到脚跟一条线，屁股别掉",
+    "en": "Shoulders to heels in one line",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "肩胛骨往中间夹",
+    "en": "Squeeze your shoulder blades together",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
 }

@@ -1,0 +1,90 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-towel-isometric-press",
+  "nameZh": "坐椅压毛巾静力推举",
+  "nameEn": "Seated Towel Isometric Press",
+  "spec": "drill-anim/specs/h-towel-isometric-press.js",
+  "specSha256Lf": "51bc38dbd33d3702503daa6845337f4235a681e837301456b2bee824322e1db8",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.16,
+    "k": 0.88,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.42,
+      0.16,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "at": 5
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (closed form, no solver; CPU check stride 1 + low-res stride-3 preview); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "开哥 2026-12-06 Pose-Hub 健身动作 r14 第二路（Hark hark-r40）",
+    "plans": "仰卧屈膝、双脚踩垫，双手各握一只哑铃放在肩前（掌心相对）；(1) 先卷上背再起身，坐到上身接近竖直，脚不离垫 (2) 坐稳后双臂把哑铃推过头顶，肘 ≥172° (3) 屈肘收回肩前 (4) 背一节一节慢慢躺回；一次 7.5 s，首尾帧相同；身体与双脚取 h-sit-up 写法，双臂肩前→过头推举与 hub elbowTwist 沿用 h-db-z-press（qua/fitness-r14）",
+    "selectedSpec": "drill-anim/specs/h-db-sit-up-press.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

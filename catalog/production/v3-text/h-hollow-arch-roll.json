@@ -1,0 +1,204 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-hollow-arch-roll",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-hollow-arch-roll.js",
+  "drill-anim/specs/t-hollow-rock.js",
+  "drill-anim/specs/h-superman.js",
+  "catalog/production/fitness-b4/README.md"
+ ],
+ "name": {
+  "zh": "空心拱背侧滚",
+  "en": "Hollow to Arch Roll"
+ },
+ "purpose": {
+  "zh": "仰着空心、翻身成拱背再翻回，前后两面的腹背一起练",
+  "en": "Rolling from a hollow hold to an arch and back works both your belly and back."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "全身绷成一块，整个人一起翻到趴着",
+    "en": "Stay tight as one piece and roll over onto your belly"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "仰着腰贴地、手脚离地成空心；趴着胸口和大腿离地成拱背。",
+    "en": "Face up, low back pressed down, arms and legs off the floor; face down, chest and thighs lift into an arch."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "翻过去再翻回来算一边，两边都翻完算 1 次；手脚全程不拖地。",
+    "en": "Over and back counts as one side; both sides done makes one rep. Arms and legs never drag."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "先转肩膀再拖着腿过去，身体拧成麻花",
+   "en": "Turning your shoulders first and dragging your legs, twisting your body."
+  },
+  {
+   "zh": "仰着时腰拱起离地",
+   "en": "Lower back arching off the floor when face up."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "空心撑不住就弯着膝盖、手放胸前做",
+   "en": "If you can't keep the hollow, bend your knees and keep your arms by your chest."
+  },
+  {
+   "zh": "趴着拱背时腰挤得慌，就胸口和腿抬低一点",
+   "en": "If your lower back feels squeezed in the arch, lift your chest and legs lower."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "abs",
+   "erectors"
+  ],
+  "synergistMuscles": [
+   "obliques",
+   "glutes"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 3
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 5,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "整个翻过去",
+   "en": "Roll over"
+  },
+  "peak": {
+   "zh": "拱背",
+   "en": "Arch"
+  },
+  "end": {
+   "zh": "翻成空心",
+   "en": "Roll to hollow"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：b4 spec 空心→向左滚成拱背→滚回→空心→向右；左右各一次算 1 次",
+    "rep_alternate 一侧 1.5+1.0+1.5=4.0 s，算 1 次 8.0 s；3×5，休息 60 s",
+    "qua 审稿 1049：cue3 计数说明不写死左右（STYLE §4），改「翻过去再翻回来算一边，两边都翻完算 1 次；手脚全程不拖地。」",
+    "ai-tags 已建（catalog/ai-tags/actions/h-hollow-arch-roll.json），difficulty 3 与 tags.difficulty 同步"
+   ],
+   "flags": [
+    "动画先往左滚，startingSide 写 left；真实练法也有一路滚过去不滚回的版本，本条按动画「翻过去再翻回」写"
+   ]
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径：注意事项 1→2（补拱背腰挤的退法）（未改念的句子）"
+   ],
+   "flags": [],
+   "by": "Hark audit-r1-f r2 2026-12-05"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 8.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 1,
+    "role": "form",
+    "zh": "肩膀和腿一起翻，身子别拧",
+    "en": "Shoulders and legs turn together, no twisting",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 3,
+    "role": "halfway",
+    "zh": "仰着时腰贴住地面",
+    "en": "Face up, low back stays down",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  },
+  "sides": {
+   "order": [
+    "left",
+    "right"
+   ],
+   "perSide": "alternate",
+   "note": "左右轮流，一左一右算 1 次"
+  }
+ }
+}

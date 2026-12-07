@@ -1,0 +1,81 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-wide-leg-fold-twist",
+  "nameZh": "宽距前屈扭转（扶砖）",
+  "nameEn": "Wide-Leg Forward Fold Twist (Block)",
+  "spec": "drill-anim/specs/h-wide-leg-fold-twist.js",
+  "specSha256Lf": "c4025c662006ad5aed47356fd45c069bcfad91060c9e0c111d8b891680d00a18",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fr14q.mjs": "8d053f4a94ff812d41a8157cc9dd11e964707d917763ad6e26e9de059712f131",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.75,
+      0.2,
+      0.8
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftAnkle",
+      "rightAnkle"
+    ],
+    "at": 2.0
+  },
+  "cameraScale": 1.1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14 第十批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 11:21 派单）：宽距前屈扭转（扶砖）、扭转椅子式；沙箱预览（拼图 + 低清 mp4），成片交渲染机：宽距前屈扭转（扶砖；瑜伽砖，单侧计时拉伸；r14 第十批）",
+    "plans": "宽距站（两踝相距约 1.2 m），脚尖朝前略内扣，两膝全程伸直（177°，≥172°）；折髋前屈，一手（右）伸直扶在两脚中间平放的瑜伽砖上（15 × 23 × 10 cm），另一臂（左）伸直指天，胸口转向上方手；8 s 单一静止姿势循环，首尾帧相同（同 h-revolved-triangle 静止保持做法）；演示右手扶砖，另一侧为镜像",
+    "selectedSpec": "drill-anim/specs/h-wide-leg-fold-twist.js",
+    "relatedPublishedAction": "t-standing-straddle-hands-floor"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

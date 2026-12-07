@@ -1,0 +1,83 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-rock-to-stand",
+  "nameZh": "滚背起立",
+  "nameEn": "Rock to Stand",
+  "spec": "drill-anim/specs/h-rock-to-stand.js",
+  "specSha256Lf": "aa5680298fd2752ed7da9aad0209684ec4510913923b992356d255f614c33e82",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "tools/fitness-r14-anti/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 0.94,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.92,
+      0.24,
+      0.36
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "at": 3.0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets + preview mp4); V5 production render left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14（antigravity/fitness-r14-anti）：站在垫子中间（站立膝 ≥172°），下蹲坐垫、团身向后滚至肩胛着垫（头不着垫、膝靠近胸、双臂前伸），借势前滚踩实双脚直接站起，手不撑地不抱腿，双脚落回起点闭环（6.0 s 1 次闭环，bilateral，3×6 休 45 s，难度 2）",
+    "plans": "沿用 h-rolling-like-a-ball 的无滑移凸背滚动高度表与团身脊柱弧度，衔接深蹲坐起与直立起止位；全程双臂前伸（不撑地、不抱腿），按 v5r2.head 动态收下巴确保滚背最深时肩胛着垫而头部离垫，滚回踩实原脚位站直闭环。",
+    "selectedSpec": "drill-anim/specs/h-rock-to-stand.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

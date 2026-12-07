@@ -1,0 +1,87 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-supine-overhead-arm-raise",
+  "nameZh": "仰卧直臂上举过头",
+  "spec": "drill-anim/specs/h-supine-overhead-arm-raise.js",
+  "specSha256Lf": "b3a805a521c33483929082c96feb352e0eff2534a9ceca5ccedaef8f4daf7617",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.3,
+      0.5,
+      1
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "drift": 0,
+    "at": 3.2,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        -0.1,
+        0,
+        0
+      ],
+      "size": [
+        2.0,
+        0.78,
+        0.006
+      ]
+    }
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "fitness-b16-draft",
+    "method": "A supported supine torso stays still while the left palm and flexed right knee oppose each other. The left foot remains planted."
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "source": {
+    "brief": "开哥 2026-12-04 Pose-Hub 健身动作第十六批 Hark 份"
+  }
+}

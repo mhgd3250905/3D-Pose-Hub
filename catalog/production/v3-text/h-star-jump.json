@@ -1,0 +1,177 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-star-jump",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-star-jump.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "星形跳",
+  "en": "Star Jump"
+ },
+ "purpose": {
+  "zh": "从半蹲用力向上跳，空中双臂双腿同时张开成一个大大的 X，落地前收回，屈膝轻轻落回半蹲；练腿部爆发力，也能很快把心率提上来",
+  "en": "From a half squat, jump up hard and open your arms and legs into a big X in the air, bring them back in before you land, and sink softly back into the half squat. Builds leg power and gets your heart rate up fast."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "跳起来，手脚张开成 X",
+    "en": "Jump up and open into an X"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双脚与胯同宽，屈膝半蹲，上身微微前倾，双臂垂在腿两边。",
+    "en": "Feet hip-width apart, bend into a half squat with your chest leaning slightly forward and your arms hanging beside your legs."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "脚用力蹬地向上跳，空中双臂斜向上伸直、双腿伸直向两边打开；落地前手脚收回，前脚掌先着地，膝盖弯曲回到半蹲。",
+    "en": "Drive through your feet and jump up, reaching your arms straight up and out and opening your straight legs to the sides; bring them back in before landing, land on the balls of your feet and bend your knees back into the half squat."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "落地时膝盖伸直，重重砸地",
+   "en": "Landing with straight knees and a heavy thud."
+  },
+  {
+   "zh": "落地时膝盖往里扣",
+   "en": "Letting your knees cave in when you land."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "先不跳：站着把双手双脚向两边打开再收回，熟练后再加上跳",
+   "en": "Start without the jump: from standing, open your arms and legs out to the sides and bring them back, then add the jump once that feels easy."
+  },
+  {
+   "zh": "膝盖或脚踝不舒服就换不跳的做法；在防滑的地面上练",
+   "en": "If your knees or ankles feel uncomfortable, switch to the no-jump version; train on a non-slip floor."
+  }
+ ],
+ "tags": {
+  "category": "cardio",
+  "activeMuscles": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "synergistMuscles": [
+   "deltoids",
+   "hip-abductors"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 3
+ },
+ "unilateral": false,
+ "startingSide": null,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 45
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   6,
+   12
+  ],
+  "restSeconds": [
+   30,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "屈膝半蹲",
+   "en": "Half squat"
+  },
+  "peak": {
+   "zh": "空中张开成 X",
+   "en": "Open into an X"
+  },
+  "end": {
+   "zh": "落地回半蹲",
+   "en": "Land in the squat"
+  }
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第十三批新写（Hark 2026-12-06）：h-jumping-jack 的跳跃构造（地面脚 + 抛物线离地 + 膝 reach 约束，求解骨盆高度），加 t-squat-jump 的半蹲前倾与骨盆后移；半蹲膝 100°、上身前倾 28°；蹬地 0.40–0.65 s 踮脚伸膝，腾空 0.65–1.00 s（脚离地最高约 15 cm 加踮脚），0.82 s 空中 X：双腿伸直外展、两脚相距约 68 cm，双臂外展 140°（斜上约 50°），膝 177.0°、肘 174.9°；0.98 s 前手脚收回，1.00 s 前脚掌落地，1.35 s 回半蹲；一下 2 s，4 s 两下",
+    "rep_cycle（真实节奏 1.0 + 1.0 = 2.0 s 一下）；3 组 × 8 下，休 45 s；难度 3；退阶（不跳、站姿开合）只写在 cautions，不画",
+    "coverFrame 25（0.84 s，空中 X 形）"
+   ],
+   "flags": [
+    "与 h-jumping-jack 标准开合跳区分：那条直立小幅连续跳、双手在头顶合拢；本条每下从半蹲爆发起跳、空中手脚同时全幅张开成 X 再落回半蹲",
+    "与 h-squat-jump / o-squat-jump-stick / t-squat-jump 深蹲跳区分：那几条空中手脚不打开（stick 版落地定住）；本条空中张开成 X",
+    "与 h-pop-squat 深蹲开合跳区分：那条落地时双脚跳开成宽距深蹲；本条起跳落地都是与胯同宽，只在空中张开",
+    "与 h-frog-jump 青蛙跳区分：那条向前跳、深蹲触地；本条原地向上跳",
+    "双臂全程伸直（肘 173.4–174.9°），半蹲时垂在腿两边；手与大腿最近 +77.7 mm 自检；脚最低 −0.1 mm；allowContact 为空",
+    "近景标签「近景（双脚）」：空中 X 帧双脚分开，近景框只拍到左脚"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 2.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

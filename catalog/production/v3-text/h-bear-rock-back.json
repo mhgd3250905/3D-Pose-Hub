@@ -1,0 +1,187 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-bear-rock-back",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-bear-rock-back.js",
+  "catalog/production/fitness-b12/README.md"
+ ],
+ "name": {
+  "zh": "熊式悬膝前后摇",
+  "en": "Bear Hover Rock Back"
+ },
+ "purpose": {
+  "zh": "膝盖悬空，身体前后摇，练肚子和肩膀，也让胯活动开",
+  "en": "Rocking back and forth with knees hovering works your belly and shoulders and loosens your hips."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "膝盖悬空，屁股往脚后跟方向坐",
+    "en": "Knees hover, sit your butt back toward your heels"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "膝盖离地的高度不变，只是身体前后挪。",
+    "en": "Knees stay the same height off the mat; only your body moves forward and back."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "背一直平着，往后坐时别拱腰。",
+    "en": "Back stays flat; don't round it as you rock back."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "往后坐时腰拱起来",
+   "en": "Rounding the lower back as you rock back."
+  },
+  {
+   "zh": "膝盖跟着往上翘或落地",
+   "en": "Knees popping up or dropping to the mat."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "手腕压着疼就握拳撑",
+   "en": "If your wrists hurt, support on your fists."
+  },
+  {
+   "zh": "膝盖悬不住就先跪着做前后摇",
+   "en": "If you can't hover the knees, rock back on your knees first."
+  }
+ ],
+ "tags": {
+  "category": "stability",
+  "activeMuscles": [
+   "abs",
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "quadriceps",
+   "serratus",
+   "triceps"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "quadruped",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "往后坐",
+   "en": "Rock back"
+  },
+  "peak": {
+   "zh": "悬住",
+   "en": "Hover"
+  },
+  "end": {
+   "zh": "往前移",
+   "en": "Rock forward"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：熊式悬膝底座，膝中点钉住，肩后移 15 cm（b12 spec）",
+    "后坐停约 1 s → rep_hold，1.5+1.0+1.5=4.0 s；3×10，休息 45 s"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径：常见错误 3→2：删去「往前时肩膀冲过手太多」（与其他条重复或较弱）"
+   ],
+   "flags": [],
+   "by": "Hark 2026-12-05 全库审核 r2（全库口径）"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "膝盖高度不变，只动身子",
+    "en": "Knee height stays the same",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "往后坐时背是平的",
+    "en": "Back stays flat going back",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

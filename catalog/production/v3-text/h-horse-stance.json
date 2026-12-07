@@ -1,0 +1,190 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-horse-stance",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-horse-stance.js",
+  "catalog/production/fitness-b1/README.md"
+ ],
+ "name": {
+  "zh": "马步静蹲",
+  "en": "Horse Stance Hold"
+ },
+ "purpose": {
+  "zh": "两脚宽站蹲成马步不动，练大腿前面和屁股的耐力",
+  "en": "A wide-stance squat held still to build endurance in your thighs and butt."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "两脚宽站，屁股往下坐，大腿接近水平",
+    "en": "Wide stance, sit straight down until your thighs are nearly level"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "膝盖往外撑，对着脚尖的方向。",
+    "en": "Push your knees out so they point over your toes."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "上身立直，两手平举在胸前帮你站稳。",
+    "en": "Keep your chest tall; reach your arms forward at shoulder height for balance."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "膝盖往里扣",
+   "en": "Knees caving in."
+  },
+  {
+   "zh": "上身往前趴、屁股往后撅，脚后跟跟着翘起来",
+   "en": "Leaning forward with your butt out until your heels pop up."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "膝盖疼就蹲高一点，不用非到水平",
+   "en": "If your knees hurt, sit higher; you don't have to reach level."
+  },
+  {
+   "zh": "大腿抖得厉害就站直歇几秒",
+   "en": "If your thighs shake hard, stand up and rest a few seconds."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "adductors",
+   "abs"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "time",
+  "sets": 3,
+  "seconds": 30,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "蹲成马步",
+   "en": "Sit down"
+  },
+  "peak": {
+   "zh": "不动",
+   "en": "Stay low"
+  },
+  "end": {
+   "zh": "站直",
+   "en": "Stand tall"
+  }
+ },
+ "training": {
+  "kind": "hold",
+  "leadSeconds": 1,
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：b1 spec 马步下蹲—保持—起身；真实做法是静止保持 → time 3×30 s，休息 30 s，kind hold",
+    "qua 审稿 1049：撞句去重：commonErrors[2] 改「蹲久了重心往前跑，脚后跟翘起来」",
+    "ai-tags 已建（catalog/ai-tags/actions/h-horse-stance.json），difficulty 2 与 tags.difficulty 同步"
+   ],
+   "flags": [
+    "动画含下蹲与起身演示，训练按静止保持 30 秒计时"
+   ]
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径：tags.synergistMuscles: core→abs（全库口径，去重）；常见错 3→2（脚跟翘起并入前趴）（未改念的句子）"
+   ],
+   "flags": [],
+   "by": "Hark audit-r1-f r2 2026-12-05"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "hold",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "set": [
+   {
+    "at": 0,
+    "key": "p.go"
+   },
+   {
+    "at": 4,
+    "role": "posture",
+    "zh": "膝盖往外撑，对着脚尖",
+    "en": "Knees pushed out over your toes",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "at": 12,
+    "role": "halfway",
+    "zh": "上身立直，屁股别往后撅",
+    "en": "Chest tall, butt not sticking out",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "at": 20,
+    "role": "posture",
+    "zh": "脚后跟整个踩在地上",
+    "en": "Whole heel pressed into the floor",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "at": 27,
+    "key": "n.3"
+   },
+   {
+    "at": 28,
+    "key": "n.2"
+   },
+   {
+    "at": 29,
+    "key": "n.1"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.release",
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.release",
+    "p.nice"
+   ]
+  }
+ }
+}

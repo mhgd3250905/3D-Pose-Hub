@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-anchored-nordic-eccentric-pause",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-anchored-nordic-eccentric-pause.js"
   ],
@@ -10,37 +10,53 @@
     "en": "Anchored Nordic Low Pause"
   },
   "purpose": {
-    "zh": "固定脚踝，练大腿后侧让身体从膝盖处缓缓前倾。",
-    "en": "Anchor the ankles and train the backs of your thighs as your body tips forward from the knees."
+    "zh": "练大腿后面，从膝盖往前倒时让大腿后面一直拉着身体，是北欧挺的进阶",
+    "en": "Builds the backs of your thighs as they hold you while you tip forward from the knees, a step up in the Nordic curl."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "慢慢前倒和低位停留时，从膝盖到头保持一条线。",
-        "en": "Keep a line from knees to head as you lower and briefly hover."
+        "zh": "膝盖到头一条直线，像块木板往前倒",
+        "en": "Knees to head in one line, tip forward like a plank"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "低位短暂停留，双手接触缓冲垫，再用手协助恢复跪姿。",
-        "en": "Briefly hover low, catch yourself on the pad and use your hands to assist the return."
+        "zh": "脚踝塞在沙发或床底卡牢，跪在软垫上，双手放胸前。",
+        "en": "Hook your ankles under a sofa or bed, kneel on a pad, hands in front of your chest."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "倒到快撑不住时在低处悬停一下，再用双手接住地面、推回跪姿。",
+        "en": "Near your limit, hover low for a moment, then catch the floor with your hands and push back to kneeling."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "屁股先往后坐，或让膝盖离垫。",
-      "en": "Sitting the hips back first or lifting either knee off the pad."
+      "zh": "屁股先往后坐，身子折成两截",
+      "en": "Sitting your butt back so your body folds in half."
+    },
+    {
+      "zh": "倒一半就泄劲，直接摔向地面",
+      "en": "Giving up halfway and dropping straight to the floor."
     }
   ],
   "cautions": [
     {
-      "zh": "固定脚踝支点，在胸口前方另放一块稳固防滑的缓冲垫来接双手。",
-      "en": "Secure the ankle anchor and set a separate non-slip catch pad in front of your chest for both hands."
+      "zh": "倒不了多远就先做普通北欧挺，只倒到撑得住的地方",
+      "en": "Start with the regular Nordic curl and only tip as far as you can hold."
+    },
+    {
+      "zh": "胸前放块软垫，双手接地时更踏实",
+      "en": "Put a soft pad in front of your chest so your hands have somewhere to land."
     }
   ],
   "tags": {
@@ -53,7 +69,7 @@
     ],
     "equipment": [
       "mat",
-      "sofa-bed-anchor"
+      "heavy-furniture"
     ],
     "position": "kneeling",
     "difficulty": 3
@@ -61,16 +77,16 @@
   "unilateral": false,
   "phases": {
     "start": {
-      "zh": "跪姿固定脚踝",
-      "en": "Start with ankles anchored"
+      "zh": "往前倒",
+      "en": "Tip forward"
     },
     "peak": {
-      "zh": "低位悬停",
+      "zh": "低处悬停",
       "en": "Hover low"
     },
     "end": {
-      "zh": "双手辅助回跪",
-      "en": "Assist the return"
+      "zh": "手撑回跪",
+      "en": "Push back up"
     }
   },
   "defaultDose": {
@@ -80,34 +96,27 @@
     "restSeconds": 90
   },
   "training": {
-    "kind": "rep_updown",
+    "kind": "rep_hold",
+    "leadSeconds": 1,
     "phases": [
       {
         "id": "go",
-        "seconds": 4.45
+        "seconds": 3.5
       },
       {
         "id": "hold",
-        "seconds": 0.8
+        "seconds": 1.0
       },
       {
         "id": "back",
-        "seconds": 2.6
+        "seconds": 1.5
       },
       {
         "id": "rest",
-        "seconds": 0.7
+        "seconds": 0.5
       }
     ],
-    "source": "third-batch draft movement standard"
-  },
-  "review": {
-    "r2": {
-      "changes": [
-        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：1 句自写讲解，取自 commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
-      ],
-      "flags": []
-    }
+    "source": "real-tempo r3"
   },
   "voiceGuide": {
     "format": "pose-hub-voice-guide@1",
@@ -118,7 +127,7 @@
       "enWordsPerSecond": 2.5
     },
     "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 8.55,
+    "repSeconds": 6.5,
     "phaseCues": "none",
     "count": {
       "key": "n.{rep}",
@@ -129,7 +138,7 @@
         "afterRep": 1,
         "role": "form",
         "zh": "膝盖到头一条线，屁股别往后坐",
-        "en": "Knees to head in one line, hips stay forward",
+        "en": "Knees to head in one line, butt stays forward",
         "from": [
           "cue1",
           "commonErrors[0]"
@@ -148,6 +157,25 @@
       "allDone": [
         "p.nice"
       ]
+    }
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：1 句自写讲解，取自 commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": []
+    },
+    "audit-r1": {
+      "changes": [
+        "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
+        "节奏 8.6 s（动画切分）→ 6.5 s 真实带练（往前倒 3.5 / 悬停 1.0 / 手撑回 1.5 / 0.5），低处停 1 s 改 rep_hold",
+        "voiceGuide 讲解句更新出处",
+        "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）",
+        "r2 口径：器械改正式 id：sofa-bed-anchor→heavy-furniture"
+      ],
+      "flags": [],
+      "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）；Hark 2026-12-05 全库审核 r2（全库口径）"
     }
   }
 }

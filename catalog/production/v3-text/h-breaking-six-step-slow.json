@@ -1,173 +1,192 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "h-breaking-six-step-slow",
-  "reviewStatus": "draft-ai-needs-user-review",
-  "sources": [
-    "drill-anim/specs/h-breaking-six-step-slow-r5.js",
-    "drill-anim/specs/h-breaking-six-step-slow-r4.js",
-    "drill-anim/specs/h-breaking-six-step-slow-r3.js",
-    "drill-anim/specs/h-breaking-six-step-slow-r2.js",
-    "https://biblioteca.danza.co/?biblioteca_pdf=10830#page=43",
-    "https://www.youtube.com/watch?v=GDQA0SRcBAo"
-  ],
-  "name": {
-    "zh": "Breaking 六步慢练",
-    "en": "Slow Breaking Six-Step"
+ "format": "pose-hub-action-text@1",
+ "id": "h-breaking-six-step-slow",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-breaking-six-step-slow-r5.js",
+  "drill-anim/specs/h-breaking-six-step-slow-r4.js",
+  "drill-anim/specs/h-breaking-six-step-slow-r3.js",
+  "drill-anim/specs/h-breaking-six-step-slow-r2.js",
+  "https://biblioteca.danza.co/?biblioteca_pdf=10830#page=43",
+  "https://www.youtube.com/watch?v=GDQA0SRcBAo"
+ ],
+ "name": {
+  "zh": "Breaking 六步慢练",
+  "en": "Slow Breaking Six-Step"
+ },
+ "purpose": {
+  "zh": "把 Breaking 六步的路线走熟，练手撑地时脚一步步绕圈换重心",
+  "en": "Learn the Breaking six-step route and get used to shifting weight between hands and feet as you circle."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手撑地，脚一步一步绕一圈，踩实了再走下一步",
+    "en": "Hands down, circle your feet one step at a time"
+   }
   },
-  "purpose": {
-    "zh": "熟悉 Breaking 六步的顺序，练习低位绕步时的手脚换重。",
-    "en": "Learn the Breaking six-step pattern and practise transferring weight between your hands and feet while staying low."
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "从俯撑开始，一只脚从身下绕到另一侧，另一只脚收进来，进入开膝低蹲。",
+    "en": "From a push-up position, swing one foot under you to the other side, bring the other foot in, and drop into an open-knee crouch."
+   }
   },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "从双掌前撑开始。数六拍，依次换右、左、右、左、右、左脚。",
-        "en": "Start in front support on both palms. Count six steps, alternating right, left, right, left, right, left."
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "右脚先向对侧绕，左脚收进来，右脚再收回。双掌撑地，进入开膝低蹲。",
-        "en": "Circle the right foot across, step in with the left, then bring the right foot in. Keep both palms down in the open-knee crouch."
-      }
-    },
-    {
-      "id": "cue3",
-      "primary": false,
-      "text": {
-        "zh": "右掌保持撑地。左手贴近地面绕过鞋尖再落掌，左脚穿向另一侧，随后依次撤右脚、左脚，回到前撑。",
-        "en": "Keep the right palm planted. Move the left hand low around the shoe and replant it. Thread the left foot across, then step back right foot first to return to front support."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "每次只换一只脚。踩稳再换重，熟悉路线后再加快。",
-        "en": "Move one foot at a time. Set it down before shifting your weight, then build speed as the pattern becomes familiar."
-      }
-    }
-  ],
-  "commonErrors": [
-    {
-      "zh": "落脚还没踩稳就甩髋，或换掌时把手抬到肩高。",
-      "en": "Throwing the hips before the next foot is set, or lifting the hand to shoulder height while shifting the palm."
-    }
-  ],
-  "cautions": [
-    {
-      "zh": "留出手脚能绕步的空间，在平整防滑的地面练。",
-      "en": "Clear enough space to step around your hands and practise on a flat, nonslip floor."
-    }
-  ],
-  "tags": {
-    "category": "stability",
-    "activeMuscles": [
-      "deltoids",
-      "obliques",
-      "quadriceps"
-    ],
-    "synergistMuscles": [
-      "forearms",
-      "triceps",
-      "glute-max",
-      "calves"
-    ],
-    "equipment": [],
-    "position": "prone",
-    "difficulty": 3
-  },
-  "phases": {
-    "start": {
-      "zh": "双掌前撑",
-      "en": "Set up in front support"
-    },
-    "peak": {
-      "zh": "双掌撑地，开膝低蹲",
-      "en": "Crouch with both palms down"
-    },
-    "end": {
-      "zh": "回到前撑",
-      "en": "Return to front support"
-    }
-  },
-  "unilateral": false,
-  "defaultDose": {
-    "mode": "reps",
-    "sets": 2,
-    "reps": 4,
-    "restSeconds": 30
-  },
-  "training": {
-    "kind": "rep_cycle",
-    "leadSeconds": 0.6,
-    "phases": [
-      {
-        "id": "go",
-        "seconds": 4.5
-      },
-      {
-        "id": "back",
-        "seconds": 4.5
-      },
-      {
-        "id": "rest",
-        "seconds": 1.0
-      }
-    ],
-    "source": "spec-timeline: six-count loop"
-  },
-  "review": {
-    "r2": {
-      "changes": [
-        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：1 句自写讲解，取自 commonErrors[0]、cue4，其余为共用词（报数/最后一次/休息/换边）"
-      ],
-      "flags": []
-    }
-  },
-  "voiceGuide": {
-    "format": "pose-hub-voice-guide@1",
-    "status": "script-only",
-    "mode": "reps",
-    "speechRate": {
-      "zhCharsPerSecond": 4,
-      "enWordsPerSecond": 2.5
-    },
-    "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 10.0,
-    "phaseCues": "none",
-    "count": {
-      "key": "n.{rep}",
-      "at": "rep-end"
-    },
-    "reminders": [
-      {
-        "afterRep": 1,
-        "role": "form",
-        "zh": "每次只挪一只脚，踩实了再换重心",
-        "en": "Move one foot at a time and set it before shifting weight",
-        "from": [
-          "cue4",
-          "commonErrors[0]"
-        ]
-      },
-      {
-        "afterRep": 3,
-        "key": "p.last_rep"
-      }
-    ],
-    "afterSet": {
-      "moreSets": [
-        "p.rest",
-        "sec.30"
-      ],
-      "allDone": [
-        "p.nice"
-      ]
-    }
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "一只手让开让脚穿过去，继续同一个方向走完一圈回到俯撑，六步算 1 次。",
+    "en": "Lift a hand to let the foot pass and keep circling the same way back to the push-up position. Six steps make 1 rep."
+   }
   }
+ ],
+ "commonErrors": [
+  {
+   "zh": "脚还没踩实就甩胯，重心一下子砸过去",
+   "en": "Throwing your hips before the foot is planted, so your weight crashes over."
+  },
+  {
+   "zh": "换手时把手抬得老高，身体跟着晃",
+   "en": "Lifting the hand way up when you move it, so your whole body wobbles."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "路线不熟时每一步都停下想一想，熟了再走顺",
+   "en": "If the route is new, stop and think at each step; smooth it out once you know it."
+  },
+  {
+   "zh": "手腕撑得发酸就站起来甩甩手再接着走",
+   "en": "If your wrists get tired, stand up, shake them out, and carry on."
+  }
+ ],
+ "tags": {
+  "category": "stability",
+  "activeMuscles": [
+   "deltoids",
+   "obliques",
+   "quadriceps"
+  ],
+  "synergistMuscles": [
+   "forearms",
+   "triceps",
+   "glute-max",
+   "calves"
+  ],
+  "equipment": [],
+  "position": "prone",
+  "difficulty": 3
+ },
+ "phases": {
+  "start": {
+   "zh": "俯撑起步",
+   "en": "Start in push-up"
+  },
+  "peak": {
+   "zh": "开膝低蹲",
+   "en": "Open-knee crouch"
+  },
+  "end": {
+   "zh": "退回俯撑",
+   "en": "Step back out"
+  }
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 4,
+  "restSeconds": 30
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 4.6
+   },
+   {
+    "id": "back",
+    "seconds": 4.6
+   },
+   {
+    "id": "rest",
+    "seconds": 0.8
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 10.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 1,
+    "role": "form",
+    "zh": "每次只挪一只脚，踩实了再换重心",
+    "en": "One foot at a time, plant it before you shift",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 3,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ },
+ "review": {
+  "r2": {
+   "changes": [
+    "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：1 句自写讲解，取自 commonErrors[0]、cue4，其余为共用词（报数/最后一次/休息/换边）"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
+    "cues 去掉写死的「右、左、右…」顺序，改「一只脚/另一只脚」",
+    "节奏 10 s（动画六拍）→ 6.0 s 真实慢练（一下含六步，2.8/2.8/0.4）",
+    "按指示留在健身库，只重写文本",
+    "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）"
+   ],
+   "flags": [],
+   "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "training.phases {'go': 5.6, 'back': 5.6, 'rest': 0.8} → 一下 12.0 s（voiceGuide.repSeconds 同步）",
+    "要领 3：六步是同方向绕一圈回到俯撑，不是原路退回（qua P2）",
+    "rc v6：training.phases {'go': 5.6, 'back': 5.6, 'rest': 0.8} → {'go': 4.6, 'back': 4.6, 'rest': 0.8}，一下 12.0 → 10.0 s，对齐演示循环 10 s（约 1.67 s 一步）；voiceGuide.repSeconds 同步"
+   ]
+  }
+ }
 }

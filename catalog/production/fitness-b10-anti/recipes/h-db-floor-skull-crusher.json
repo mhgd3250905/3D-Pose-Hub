@@ -1,0 +1,85 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-floor-skull-crusher",
+  "nameZh": "仰卧哑铃臂屈伸",
+  "nameEn": "Dumbbell Floor Skull Crusher",
+  "spec": "drill-anim/specs/h-db-floor-skull-crusher.js",
+  "specSha256Lf": "c4ee789beb218438dcdd690eb5532aa390ffe8668904b1d04a19db11df3dce92",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/grip.mjs": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "dumbbell-grasp",
+    "right": "dumbbell-grasp"
+  },
+  "camera": {
+    "pad": 0.16,
+    "k": 0.88,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.65,
+      0.55,
+      0.85
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 2.5
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作补全 · 第十批（antigravity/fitness-b10-anti，全批 6 项）：屈膝仰卧，双手各握哑铃，上臂垂直地面不动，只屈伸肘，哑铃落到额头两侧，顶端伸直 >= 172 度（6s）",
+    "plans": "屈膝仰卧在垫面、双脚踩实，双手对握哑铃垂直举在肩上方，固定大臂竖直不动只屈肘把哑铃放低到额头两侧，再伸直推回起点。",
+    "selectedSpec": "drill-anim/specs/h-db-floor-skull-crusher.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

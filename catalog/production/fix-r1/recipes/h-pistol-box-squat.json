@@ -1,0 +1,87 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-pistol-box-squat",
+  "nameZh": "单腿坐椅站起",
+  "nameEn": "Single-Leg Box Squat to Chair",
+  "spec": "drill-anim/specs/h-pistol-box-squat-r3.js",
+  "specSha256Lf": "1a314a3a98eb039be797c70597fdf478a5022557bdccb927cda74aff2e3290d9",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.055,
+      0.045
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.215,
+    "k": 1,
+    "drift": 0,
+    "at": 2.75,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "The right leg supports the 3-second descent, 1-second light chair touch and 1-second rise. The raised left heel stays clearly separated from the floor throughout the side view."
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-pistol-box-squat-r2.js",
+    "relatedPublishedAction": "h-doorframe-assisted-pistol-squat",
+    "renderer": "tools/v5/render-masters-v5.mjs"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixR1": {
+    "branch": "qua/fix-r1",
+    "date": "2026-12-05",
+    "baseRecipe": "catalog/production/fitness-b3/recipes/h-pistol-box-squat.json",
+    "from": "drill-anim/specs/h-pistol-box-squat-r2.js",
+    "to": "drill-anim/specs/h-pistol-box-squat-r3.js",
+    "why": "按文本审核结论改 spec：r2 一下 5 s、椅面坐停 1 s，文本是「轻点椅面就起、别坐实」，节奏 4.5 s（下 2.5 / 轻点 0.5 / 起 1.5）；r3 时序照文本，姿势不变。高亮去掉 hip-abductors（文本/ai-tags 列为协同），留股四头 + 臀大肌（右侧）。机位 at 3→2.75（新的最低点）。",
+    "reviewed": false
+  }
+}

@@ -1,0 +1,196 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-crab-toe-touch",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-crab-toe-touch.js",
+  "drill-anim/specs/h-tabletop-r4.js",
+  "catalog/production/fitness-b7/README.md"
+ ],
+ "name": {
+  "zh": "蟹式抬腿手摸脚",
+  "en": "Crab Toe Touch"
+ },
+ "purpose": {
+  "zh": "后撑桌面踢腿、另一边的手去摸，练屁股、肚子和手臂后面",
+  "en": "From a reverse tabletop you kick a leg up and reach the other hand to it, working your butt, belly and the backs of your arms."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "一条腿往天花板踢，另一边的手去够它",
+    "en": "Kick one leg up and reach the opposite hand to it"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "屁股一直撑在桌面高度，左右各摸一次算 1 次。",
+    "en": "Keep your hips at table height; one touch each side counts as 1."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "够的那只手离地，胸口跟着往上卷一点。",
+    "en": "The reaching hand leaves the floor and your chest curls up a little."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "手去够时屁股坐到地上",
+   "en": "Hips dropping to the floor as you reach."
+  },
+  {
+   "zh": "腿弯着往上抬",
+   "en": "Lifting the leg bent."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "一只手撑不住就只踢腿、不伸手",
+   "en": "If one hand can't hold you, kick the leg without the reach."
+  },
+  {
+   "zh": "腿踢不直就摸到膝盖就行",
+   "en": "If your leg won't straighten, touch your knee instead."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "glutes",
+   "abs"
+  ],
+  "synergistMuscles": [
+   "triceps",
+   "hip-flexors",
+   "obliques"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "seated",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 6,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "踢腿伸手",
+   "en": "Kick and reach"
+  },
+  "peak": {
+   "zh": "摸到脚",
+   "en": "Touch"
+  },
+  "end": {
+   "zh": "手脚放回",
+   "en": "Back down"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.3
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：b7 spec 后撑桌面，右腿踢起+左手摸，再换边；原名「蟹式对侧手摸脚」含「对侧」术语，改「蟹式抬腿手摸脚」",
+    "rep_alternate 一侧 1.2+0.5+1.3=3.0 s，算 1 次 6.0 s；每侧 3×6，休息 45 s",
+    "ai-tags 已建（catalog/ai-tags/actions/h-crab-toe-touch.json），difficulty 2 与 tags.difficulty 同步"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "手摸脚时屁股别坐地上",
+    "en": "Hips stay up as you reach",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "踢的那条腿伸直往上",
+    "en": "Kicking leg stays straight",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "alternate",
+   "note": "左右轮流，一左一右算 1 次"
+  }
+ }
+}

@@ -41,18 +41,22 @@
  ],
  "commonErrors": [
   {
-   "zh": "耸肩",
-   "en": "Shrugging your shoulder."
+   "zh": "肩膀跟着耸起来",
+   "en": "Shoulder creeping up toward your ear."
   },
   {
-   "zh": "硬掰",
-   "en": "Forcing the stretch."
+   "zh": "手腕弯到刺疼还往下弯",
+   "en": "Bending the wrist into sharp pain and still pushing."
   }
  ],
  "cautions": [
   {
-   "zh": "手背到小臂扯着刺疼就少按一点",
-   "en": "If the back of your forearm gets a sharp pull, press less."
+   "zh": "手背到小臂扯着刺疼，手腕就少弯一点",
+   "en": "If the back of your forearm gets a sharp pull, bend the wrist less."
+  },
+  {
+   "zh": "手指发麻就松开手腕，甩一甩再来",
+   "en": "If your fingers tingle, let the wrist go and shake it out."
   }
  ],
  "tags": {
@@ -97,7 +101,7 @@
    },
    {
     "id": "hold",
-    "seconds": 3.0
+    "seconds": 5.0
    },
    {
     "id": "back",
@@ -156,6 +160,23 @@
    ],
    "flags": [],
    "by": "开哥 2026-11-14 23:45（SF 测试反馈）"
+  },
+  "audit-r1": {
+   "changes": [
+    "cautions[0]「少按一点」与 cue2「不用另一只手压」矛盾，改为「手腕少弯一点」",
+    "一下 6 s（顶点停 3 s 的动态拉伸），按 mhgd 口径理由：一下含拉伸停留",
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：cautions 1→2 条；新写 「手指发麻就松开手腕，甩一甩再来」"
+   ],
+   "flags": [],
+   "by": "qua audit-r1 A 组 2026-12-05",
+   "r2By": "qua audit-r1 第二轮 G 组 2026-12-05"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "training.phases {'hold': 5.0} → 一下 8.0 s（voiceGuide.repSeconds 同步）",
+    "常见错误写具体"
+   ]
   }
  },
  "voiceGuide": {
@@ -167,7 +188,7 @@
    "enWordsPerSecond": 2.5
   },
   "sharedVocabulary": "catalog/voice-v2/script.json#common",
-  "repSeconds": 6.0,
+  "repSeconds": 8.0,
   "phaseCues": "none",
   "count": {
    "key": "n.{rep}",

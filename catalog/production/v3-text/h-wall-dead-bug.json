@@ -1,0 +1,131 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-wall-dead-bug",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-wall-dead-bug.js"
+  ],
+  "name": {
+    "zh": "推墙死虫",
+    "en": "Wall Press Dead Bug"
+  },
+  "purpose": {
+    "zh": "练肚子，让伸腿时腰也能贴住垫子。",
+    "en": "Trains your abs to keep your lower back on the mat as you extend a leg."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双手推墙，腰贴垫",
+        "en": "Press both palms into the wall and keep your lower back on the mat"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "头顶朝墙仰躺，留出伸直双臂的距离，让双掌平贴墙面。",
+        "en": "Lie face up with your head toward the wall, far enough away to press both palms flat against it with straight arms."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "胯和膝盖弯成直角。伸一条腿，脚跟悬在垫面上方约 10 厘米。",
+        "en": "Start with hips and knees at right angles. Extend one leg until its heel is about 10 cm above the mat."
+      }
+    },
+    {
+      "id": "cue4",
+      "primary": false,
+      "text": {
+        "zh": "伸腿时停一秒，再把腿收回。每伸收一条腿算一次，左右轮流。",
+        "en": "Pause for one second with the leg extended. Count each extension and return as one rep and alternate legs."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "伸腿太低，腰从垫子上翘起。",
+      "en": "Reaching too low and arching the lower back off the mat."
+    },
+    {
+      "zh": "手肘弯了，手掌沿墙面滑动。",
+      "en": "Bending the elbows and letting the palms slide on the wall."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "腰离开垫面时就把脚跟抬高一点。",
+      "en": "Aim your heel higher if your lower back lifts off the mat."
+    }
+  ],
+  "tags": {
+    "category": "stability",
+    "activeMuscles": [
+      "abs"
+    ],
+    "synergistMuscles": [
+      "hip-flexors"
+    ],
+    "equipment": [
+      "wall",
+      "mat"
+    ],
+    "position": "supine",
+    "difficulty": 2
+  },
+  "unilateral": false,
+  "startingSide": "left",
+  "defaultDose": {
+    "mode": "reps",
+    "sets": 3,
+    "reps": 10,
+    "restSeconds": 45
+  },
+  "phases": {
+    "start": {
+      "zh": "伸出一腿",
+      "en": "Reach one leg"
+    },
+    "peak": {
+      "zh": "脚跟悬空",
+      "en": "Heel floats"
+    },
+    "end": {
+      "zh": "收起腿",
+      "en": "Bend the leg"
+    }
+  },
+  "training": {
+    "kind": "rep_hold",
+    "leadSeconds": 1,
+    "perSide": "alternate",
+    "phases": [
+      {
+        "id": "go",
+        "seconds": 1.5
+      },
+      {
+        "id": "hold",
+        "seconds": 1
+      },
+      {
+        "id": "back",
+        "seconds": 1.5
+      }
+    ],
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "左右轮流，单腿伸出并收起算一次，每组共十次。"
+      ],
+      "flags": []
+    }
+  }
+}

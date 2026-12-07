@@ -1,0 +1,202 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-burpee",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-burpee.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "波比跳",
+  "en": "Burpee"
+ },
+ "purpose": {
+  "zh": "蹲下撑地、双脚跳成平板、跳回再向上跳，一口气练全身，心跳很快提上来",
+  "en": "Squat and plant your hands, jump your feet back to a plank, jump them in and leap up. A full-body move that gets your heart rate up fast."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "蹲下撑地，双脚跳成平板，跳回后向上跳",
+    "en": "Squat, hands down, jump back to a plank, jump in, then jump up"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "平板时手在肩膀正下方，屁股不塌也不撅；这一版不做俯卧撑。",
+    "en": "In the plank, hands under shoulders, hips neither sagging nor piking. No push-up in this version."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "向上跳时双手举过头，落地膝盖微弯接住，接着做下一个。",
+    "en": "Reach both arms overhead as you jump, land with soft knees and flow into the next one."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "跳成平板时腰塌下去",
+   "en": "Lower back sagging when you land in the plank."
+  },
+  {
+   "zh": "落地膝盖绷直，咚地砸下来",
+   "en": "Landing stiff-legged with a thud."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "想低冲击就走着做：一只脚一只脚往后撤再收回，最后踮脚伸手，不跳",
+   "en": "For low impact, step it out: step back one foot at a time, step in, then rise onto your toes and reach without jumping."
+  },
+  {
+   "zh": "手腕不舒服就先停，可以撑在矮凳或台阶上做",
+   "en": "If your wrists bother you, stop; you can put your hands on a low step instead."
+  }
+ ],
+ "tags": {
+  "category": "cardio",
+  "activeMuscles": [
+   "quadriceps",
+   "glutes",
+   "abs"
+  ],
+  "synergistMuscles": [
+   "deltoids",
+   "triceps",
+   "calves",
+   "chest"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 3
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 60
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   5,
+   12
+  ],
+  "restSeconds": [
+   45,
+   90
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "蹲下撑地",
+   "en": "Squat, hands down"
+  },
+  "peak": {
+   "zh": "跳成平板",
+   "en": "Jump back"
+  },
+  "end": {
+   "zh": "跳回起跳",
+   "en": "Jump in, jump up"
+  }
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.4
+   },
+   {
+    "id": "hold",
+    "seconds": 0.3
+   },
+   {
+    "id": "back",
+    "seconds": 1.6
+   },
+   {
+    "id": "rest",
+    "seconds": 0.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-r14 第三批新写（Hark 2026-12-06）：站立→蹲下双手撑地→双脚同时向后跳成直臂高平板（不含俯卧撑）→双脚跳回→向上跳起双手过头→屈膝落地缓冲→站立，循环",
+    "真实节奏 1.4+0.3+1.6+0.5=3.8 s（动画一下 5.0 s 为演示，含 0.45 s 站立），rep_cycle；3×8，休息 60 s；doseRange 2–4 组 × 5–12 次；难度 3",
+    "coverFrame 51（1.7 s，高平板）"
+   ],
+   "flags": [
+    "与 h-step-back-squat-thrust 逐脚后撤立卧撑（走步、不跳）同一骨架，本条双脚跳成平板、跳回并向上跳起，强度和冲击都更高，保留为独立动作；文案低冲击退阶即逐脚后撤做法",
+    "不含俯卧撑；高平板肘 178°、膝 175°，腾空最高点膝 172–173°、双手过头肘 172–173°，离地约 10 cm"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.8,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "平板时腰别塌",
+    "en": "Plank with a flat back",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "落地膝盖微弯",
+    "en": "Soft knees on landing",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

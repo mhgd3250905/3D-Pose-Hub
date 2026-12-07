@@ -1,0 +1,189 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-forearm-plank-knee-tap",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-forearm-plank-knee-tap.js"
+ ],
+ "name": {
+  "zh": "前臂平板交替点膝",
+  "en": "Forearm Plank Knee Taps"
+ },
+ "purpose": {
+  "zh": "平板里轮流弯一条腿点地，练肚子撑得住不晃",
+  "en": "Tapping one knee down at a time in a forearm plank trains your abs to stay steady."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "屁股和肩膀不动，一边膝盖弯下来轻点垫子再蹬直",
+    "en": "Hips and shoulders stay still; bend one knee to tap the mat and straighten it"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "另一条腿一直伸直蹬住，手肘压在肩膀正下方。",
+    "en": "The other leg stays straight and pushing; elbows right under your shoulders."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "点到就走，别两腿一起跪下；两个膝盖轮流点，都点过一次是 1 次。",
+    "en": "Just a light tap; don't kneel on both legs. Knees take turns, and both tapping once is one rep."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "点膝时屁股往上撅或往下塌",
+   "en": "Hips popping up or sagging as you tap."
+  },
+  {
+   "zh": "膝盖重重砸在垫子上",
+   "en": "Banging the knee into the mat."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "膝盖碰垫子疼时，垫子折两层",
+   "en": "If your knee hurts touching down, fold the mat double."
+  },
+  {
+   "zh": "腰撑不住往下塌时，先练普通前臂平板",
+   "en": "If your lower back sags and you can't hold it, practice a regular forearm plank first."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "abs"
+  ],
+  "synergistMuscles": [
+   "quadriceps",
+   "deltoids",
+   "hip-flexors"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "plank",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "弯膝点垫",
+   "en": "Tap the knee"
+  },
+  "peak": {
+   "zh": "轻轻一点",
+   "en": "Light touch"
+  },
+  "end": {
+   "zh": "腿再蹬直",
+   "en": "Straighten the leg"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.3
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 C（qua，2026-12-05）",
+    "草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写（名称保留）",
+    "rep_alternate、left+right、剂量每侧 10 次；startingSide right（spec 0–3 s 右膝先点）",
+    "节奏按真实带练：一侧一下 2.2 s（弯膝 1.0 / 点地 0.3 / 蹬直 0.9），小幅动作；一左一右 = 4.4 s",
+    "主动肌只留 abs（大腿前面是带着用力），quadriceps 移到协同",
+    "mhgd 审改（qua，2026-12-05）：轮流动作一侧 2.2 s 不足 3 s，phases 按原比例放大到 3.0 s（1.0/0.3/0.9 → 1.3/0.5/1.2），一左一右 repSeconds 6.0"
+   ],
+   "flags": []
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "屁股别撅也别塌，跟肩膀一样高",
+    "en": "Hips level with your shoulders",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "膝盖轻轻点到，别砸垫子",
+    "en": "Tap lightly, don't bang the knee",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

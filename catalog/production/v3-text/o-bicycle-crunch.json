@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "o-bicycle-crunch",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/o-bicycle-crunch.js",
     "https://www.acefitness.org/resources/everyone/exercise-library/241/supine-bicycle-crunches/"
@@ -11,49 +11,53 @@
     "en": "Bicycle Crunch"
   },
   "purpose": {
-    "zh": "练腹部带动胸口左右转动，同时让双腿轮流伸出、收回。",
-    "en": "Train the abdominal muscles to rotate the rib cage while the legs pedal alternately."
+    "zh": "肩膀卷起来左右转，练肚子和侧腰",
+    "en": "Curl up and twist side to side to build your abs and the sides of your waist."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "右肩转向左膝，右腿伸远，再换另一侧。",
-        "en": "Turn your right shoulder toward your left knee, reach your right leg out, then alternate."
+        "zh": "肩膀卷起来，转向收回来的那个膝盖",
+        "en": "Shoulders curled up, turn toward the knee that comes in"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "肩膀始终卷起，手指轻放耳侧。胸口带着肩膀转。",
-        "en": "Keep your shoulders curled up and your fingertips light beside your ears. Rotate through your chest."
+        "zh": "手指轻搭耳边，靠胸口转，别光甩手肘。",
+        "en": "Fingertips light by your ears. Turn from your chest, don't just swing your elbow."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "腰背贴垫，双脚一直悬空。左、右两边各完成一次算一组交替，计 1 次。",
-        "en": "Keep your lower back against the mat and both feet off the floor. Count one rep after completing both sides."
+        "zh": "两边各转一次算 1 下，两只脚一直不落地。",
+        "en": "One turn to each side counts as one. Feet stay off the floor."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "只有肘尖在摆，肩膀始终平躺。",
-      "en": "Swinging the elbows while keeping the shoulders flat."
+      "zh": "两手抱头往前拽脖子",
+      "en": "Pulling on your head with your hands."
     },
     {
-      "zh": "伸腿时腰弓起，或用双手拉头。",
-      "en": "Arching the lower back as the leg extends or pulling on the head."
+      "zh": "腿伸出去时后腰拱起来",
+      "en": "Lower back arching as your leg reaches out."
     }
   ],
   "cautions": [
     {
-      "zh": "伸腿到能维持腰背贴垫的位置。",
-      "en": "Extend each leg only as far as you can keep your lower back on the mat."
+      "zh": "后腰贴不住地，就把腿往高处伸",
+      "en": "If your lower back lifts, reach your legs higher."
+    },
+    {
+      "zh": "脖子酸就收点下巴，手只是扶着头",
+      "en": "If your neck gets sore, tuck your chin a little. Your hands just cradle your head."
     }
   ],
   "tags": {
@@ -75,23 +79,23 @@
   "alternative": "h-crunch",
   "phases": {
     "start": {
-      "zh": "右肩转向左膝",
-      "en": "Rotate toward your left knee"
+      "zh": "转向膝盖",
+      "en": "Turn to the knee"
     },
     "peak": {
-      "zh": "保持卷肩换腿",
-      "en": "Change legs"
+      "zh": "腿伸远",
+      "en": "Leg long"
     },
     "end": {
-      "zh": "左肩转向右膝",
-      "en": "Rotate toward your right knee"
+      "zh": "换一边",
+      "en": "Other side"
     }
   },
   "defaultDose": {
     "mode": "reps",
-    "sets": 2,
-    "reps": 8,
-    "restSeconds": 30
+    "sets": 3,
+    "reps": 10,
+    "restSeconds": 45
   },
   "training": {
     "kind": "rep_alternate",
@@ -99,16 +103,16 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 1
+        "seconds": 1.0
       },
       {
         "id": "back",
-        "seconds": 1
+        "seconds": 1.0
       }
     ],
     "perSide": "alternate",
     "repUnit": "left+right",
-    "source": "full-body-gaps-r1 authored cycle"
+    "source": "real-tempo r3"
   },
   "voiceGuide": {
     "format": "pose-hub-voice-guide@1",
@@ -119,8 +123,7 @@
       "enWordsPerSecond": 2.5
     },
     "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 4,
-    "repUnit": "left+right",
+    "repSeconds": 4.0,
     "phaseCues": "none",
     "count": {
       "key": "n.{rep}",
@@ -130,26 +133,47 @@
       {
         "afterRep": 2,
         "role": "form",
-        "zh": "手指轻放耳侧",
-        "en": "Keep fingertips light by your ears",
+        "zh": "手只扶着头，别拽脖子",
+        "en": "Hands cradle your head, don't pull",
         "from": [
-          "cue2"
+          "cue2",
+          "commonErrors[0]"
         ]
       },
       {
-        "afterRep": 7,
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "后腰贴着地，腿可以伸高点",
+        "en": "Don't let your waist arch up",
+        "from": [
+          "commonErrors[1]",
+          "cautions[0]"
+        ]
+      },
+      {
+        "afterRep": 9,
         "key": "p.last_rep"
       }
     ],
+    "before": [],
     "afterSet": {
       "moreSets": [
         "p.rest",
-        "sec.30"
+        "sec.45"
       ],
       "allDone": [
         "p.nice"
       ]
     }
   },
-  "startingSide": "left"
+  "startingSide": "left",
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "draft 旧稿按 STYLE r3 整条重写：主提示去掉写死的「右肩/左膝」，计数说明换口语；剂量 2×8 休 30→3×每侧 10 休 45；节奏一侧 2 s（每对 4 s，与 spec 一致）"
+      ],
+      "flags": [],
+      "by": "qua C 组 2026-12-05"
+    }
+  }
 }

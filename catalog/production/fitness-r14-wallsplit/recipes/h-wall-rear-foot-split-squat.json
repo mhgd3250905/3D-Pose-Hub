@@ -1,0 +1,76 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-wall-rear-foot-split-squat",
+  "nameZh": "后脚背抵墙分腿蹲",
+  "spec": "drill-anim/specs/h-wall-rear-foot-split-squat.js",
+  "specSha256Lf": "150aa806cde11c0b76efdcdd213212120d8084ac94a7a8c1ff35a7599d8ac1d4",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.19,
+      0.52
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.15,
+    "fitTimeline": true,
+    "at": 3.5,
+    "k": 1,
+    "drift": 0,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "Keep the whole front foot planted and the top of the rear foot against the wall, with its toes pointing down. Lower for three seconds, hold for one second, then rise for two seconds. Finish this set before switching sides."
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-wall-rear-foot-split-squat.js",
+    "relatedPublishedAction": "h-bulgarian"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

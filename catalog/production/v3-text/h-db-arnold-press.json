@@ -1,0 +1,189 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-arnold-press",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-arnold-press.js"
+ ],
+ "name": {
+  "zh": "站姿双哑铃阿诺德推举",
+  "en": "Standing Dumbbell Arnold Press"
+ },
+ "purpose": {
+  "zh": "练肩膀前面和侧面，推的时候转手腕，整个肩膀都练到",
+  "en": "Builds the front and sides of your shoulders; turning the wrists as you press works the whole shoulder."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "往上推的同时转手腕，到头顶时掌心朝前",
+    "en": "Turn your wrists as you press, palms facing forward overhead"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "哑铃从下巴前起，掌心朝着自己，手肘在胸前。",
+    "en": "Start with the dumbbells in front of your chin, palms toward you, elbows in front of your chest."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "推到胳膊伸直、哑铃在头顶，下放时原路把掌心转回来。",
+    "en": "Press until your arms are straight overhead, and turn the palms back as you lower the same way."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "推的时候腰往后仰，肋骨往外顶",
+   "en": "Arching your lower back and flaring your ribs as you press."
+  },
+  {
+   "zh": "先推直再转手腕，两件事分开做",
+   "en": "Pressing first and turning after, instead of together."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "肩膀推到上面卡着疼时，只推到头两侧就行，不用伸直",
+   "en": "If your shoulder pinches near the top, stop at head height instead of straightening."
+  },
+  {
+   "zh": "先用轻哑铃，推的时候腰往后仰就再减重",
+   "en": "Start light, and go lighter if your back starts to arch as you press."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "deltoids"
+  ],
+  "synergistMuscles": [
+   "triceps",
+   "upper-back",
+   "abs"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "转腕上推",
+   "en": "Turn and press"
+  },
+  "peak": {
+   "zh": "推到头顶",
+   "en": "Reach overhead"
+  },
+  "end": {
+   "zh": "原路放下",
+   "en": "Lower the same way"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.5
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 2.0
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 带器械样板（qua，2026-12-05）：草稿按 STYLE r3 + §8 + §9 改教练口吻；cues 4 条并为 3 条（发包只取前 3）",
+    "节奏按真实带练：一下 4.0 s（转腕上推 1.5 / 顶点 0.5 / 慢放 2.0），不照动画 5 s；顶点 <0.8 s 用 rep_updown；剂量 3 组 × 10 次，休息 60 秒",
+    "肌群：deltoids 主动，triceps/upper-back/core 协同（草稿 trapezius 不在库内常用码，改 upper-back）",
+    "去掉草稿里的「腹部收紧」空话和「肩膀不舒服就停下」套话，改具体退法（只推到头两侧）"
+   ],
+   "flags": [
+    "coverFrame 取头顶伸直的顶点帧 84（2.8 s），未用 spec stillAt 1.6 s（转腕途中）；若想要封面突出「转腕」特征可改回 48"
+   ]
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径：肌群 core→abs（去重）",
+    "r2 口径：常见错误 3→2：删去「耸肩，肩膀快碰到耳朵」（与其他条重复或较弱）"
+   ],
+   "flags": [],
+   "by": "Hark 2026-12-05 全库审核 r2（全库口径）"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "边推边转手腕，别分两段",
+    "en": "Turn while you press, not after",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "腰别往后仰，肋骨收住",
+    "en": "Ribs down, no arching your back",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

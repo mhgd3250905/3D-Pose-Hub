@@ -1,196 +1,207 @@
 {
-  "format": "pose-hub-action-text@1",
-  "id": "h-half-kneeling-single-arm-band-pulldown",
-  "reviewStatus": "draft-ai-needs-user-review",
-  "sources": [
-    "drill-anim/specs/h-half-kneeling-single-arm-band-pulldown-r2.js"
-  ],
-  "name": {
-    "zh": "半跪单臂屈肘弹力带下拉",
-    "en": "Half-Kneeling Single-Arm Band Pulldown"
+ "format": "pose-hub-action-text@1",
+ "id": "h-half-kneeling-single-arm-band-pulldown",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-half-kneeling-single-arm-band-pulldown-r2.js"
+ ],
+ "name": {
+  "zh": "半跪单臂屈肘弹力带下拉",
+  "en": "Half-Kneeling Single-Arm Band Pulldown"
+ },
+ "purpose": {
+  "zh": "练后背两侧和胳膊的拉力，一次只练一边，哪边弱一下就知道",
+  "en": "Trains the sides of your back and your arm one side at a time, so you can feel if one side is weaker."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手肘贴着肋骨往下拉，胸口一直朝前",
+    "en": "Pull your elbow down along your ribs, chest facing forward"
+   }
   },
-  "purpose": {
-    "zh": "半跪时用一只手把弹力带拉下来，练后背和手臂。",
-    "en": "Use one arm to pull down a band from a half-kneel to train your back and arm."
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "面对关好的门半跪：拉带那只手同侧的脚在前踩实，另一侧膝盖跪地，空手叉腰。",
+    "en": "Half-kneel facing the closed door: foot on the pulling side forward, other knee down, free hand on your hip."
+   }
   },
-  "cues": [
-    {
-      "id": "cue1",
-      "primary": true,
-      "text": {
-        "zh": "右肘贴近肋骨往下拉，胸口保持朝前。",
-        "en": "Pull your right elbow down close to your ribs and keep your chest facing forward."
-      }
-    },
-    {
-      "id": "cue2",
-      "primary": false,
-      "text": {
-        "zh": "面向关牢的门，右脚踩实，左膝跪地。右手握带，左手叉腰。",
-        "en": "Face the closed door with your right foot planted and left knee down. Hold the band in your right hand and rest your left hand on your hip."
-      }
-    },
-    {
-      "id": "cue3",
-      "primary": false,
-      "text": {
-        "zh": "拉到右肘在肩下方、略靠后，右手停在右肩前下方。",
-        "en": "Finish with your right elbow below and slightly behind the shoulder. Keep the hand in front of and below that shoulder."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "慢慢把手送回高处。做完一组再换手和腿。",
-        "en": "Slowly return your hand to the high position. Switch arms and legs after the set."
-      }
-    }
-  ],
-  "commonErrors": [
-    {
-      "zh": "拉时后仰、转身借力，或放手让弹力带猛弹回去。",
-      "en": "Leaning back, turning to pull harder, or letting the band snap back."
-    }
-  ],
-  "cautions": [
-    {
-      "zh": "使用专用门锚，把门关牢。肩或肘疼就停。",
-      "en": "Use a dedicated door anchor and secure the door closed. Stop if your shoulder or elbow hurts."
-    }
-  ],
-  "tags": {
-    "category": "strength",
-    "activeMuscles": [
-      "lats",
-      "biceps"
-    ],
-    "synergistMuscles": [
-      "upper-back",
-      "forearms",
-      "core"
-    ],
-    "equipment": [
-      "band",
-      "door-anchor"
-    ],
-    "position": "half-kneeling",
-    "difficulty": 2
-  },
-  "unilateral": true,
-  "startingSide": "right",
-  "alternative": "lats-B",
-  "phases": {
-    "start": {
-      "zh": "弯肘下拉",
-      "en": "Pull your elbow down"
-    },
-    "peak": {
-      "zh": "肘到肋旁",
-      "en": "Elbow beside ribs"
-    },
-    "end": {
-      "zh": "慢慢送回",
-      "en": "Slowly reach back up"
-    }
-  },
-  "defaultDose": {
-    "mode": "reps",
-    "sets": 2,
-    "reps": 8,
-    "restSeconds": 45
-  },
-  "training": {
-    "kind": "rep_updown",
-    "perSide": "each-side-separately",
-    "leadSeconds": 1,
-    "phases": [
-      {
-        "id": "go",
-        "seconds": 1.3
-      },
-      {
-        "id": "hold",
-        "seconds": 0.4
-      },
-      {
-        "id": "back",
-        "seconds": 1.4
-      }
-    ],
-    "source": "real-tempo r3"
-  },
-  "review": {
-    "r2": {
-      "changes": [
-        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
-      ],
-      "flags": [
-        "cues 写死了「右肘/右脚/左膝」，STYLE §4 要求单侧动作不写死左右；本次只补 voiceGuide（讲解句没写左右），cues 未改，待开哥定"
-      ]
-    }
-  },
-  "voiceGuide": {
-    "format": "pose-hub-voice-guide@1",
-    "status": "script-only",
-    "mode": "reps",
-    "speechRate": {
-      "zhCharsPerSecond": 4,
-      "enWordsPerSecond": 2.5
-    },
-    "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 3.1,
-    "phaseCues": "none",
-    "count": {
-      "key": "n.{rep}",
-      "at": "rep-end"
-    },
-    "reminders": [
-      {
-        "afterRep": 2,
-        "role": "form",
-        "zh": "手肘贴着肋骨拉",
-        "en": "Elbow close to your ribs",
-        "from": [
-          "cue1"
-        ]
-      },
-      {
-        "afterRep": 5,
-        "role": "halfway",
-        "zh": "上身别后仰转身",
-        "en": "Don't lean back or twist",
-        "from": [
-          "commonErrors[0]"
-        ]
-      },
-      {
-        "afterRep": 7,
-        "key": "p.last_rep"
-      }
-    ],
-    "before": [
-      "p.right_first"
-    ],
-    "afterSet": {
-      "moreSets": [
-        "p.rest",
-        "sec.45"
-      ],
-      "allDone": [
-        "p.nice"
-      ],
-      "sideDone": [
-        "p.switch_left"
-      ]
-    },
-    "sides": {
-      "order": [
-        "right",
-        "left"
-      ],
-      "perSide": "each-side-separately",
-      "note": "一侧全部组做完再换边"
-    }
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "拉到手肘在肩膀下方稍靠后，再顺着原路把手送回高处；一侧做完再换另一侧。",
+    "en": "Pull until your elbow is just below and behind your shoulder, then let your hand travel back up. Finish one side before switching."
+   }
   }
+ ],
+ "commonErrors": [
+  {
+   "zh": "身子往后仰、转身去借力",
+   "en": "Leaning back or twisting to help the pull."
+  },
+  {
+   "zh": "一松劲让弹力带把手猛地弹回去",
+   "en": "Letting the band snap your hand back up."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "拉不动就往门那边挪近一点，让弹力带松一些",
+   "en": "Too hard? Move closer to the door so the band is looser."
+  },
+  {
+   "zh": "门锚卡在门缝里，门关紧了再拉",
+   "en": "Wedge the door anchor in the gap and shut the door before you pull."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "lats",
+   "biceps"
+  ],
+  "synergistMuscles": [
+   "upper-back",
+   "forearms",
+   "abs"
+  ],
+  "equipment": [
+   "band",
+   "door-anchor"
+  ],
+  "position": "half-kneeling",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "alternative": "lats-B",
+ "phases": {
+  "start": {
+   "zh": "手肘往下拉",
+   "en": "Pull down"
+  },
+  "peak": {
+   "zh": "肘到肋旁",
+   "en": "Elbow at ribs"
+  },
+  "end": {
+   "zh": "手送回高处",
+   "en": "Reach back up"
+  }
+ },
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 8,
+  "restSeconds": 45
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.3
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.7
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "手肘贴着肋骨往下拉",
+    "en": "Elbow slides along your ribs",
+    "from": [
+     "cue1"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "上身别往后仰，也别转",
+    "en": "No leaning back or twisting",
+    "from": [
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "before": [
+   "p.right_first"
+  ],
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边"
+  }
+ },
+ "review": {
+  "r2": {
+   "changes": [
+    "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
+   ],
+   "flags": [
+    "cues 写死了「右肘/右脚/左膝」，STYLE §4 要求单侧动作不写死左右；本次只补 voiceGuide（讲解句没写左右），cues 未改，待开哥定"
+   ]
+  },
+  "audit-r1": {
+   "changes": [
+    "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
+    "cues 去掉写死的「右肘/右脚/左膝/右手」（STYLE §4），改「拉带那侧/另一侧」；解决 r2 flag",
+    "节奏 3.1 → 3.5 s（1.3/0.5/1.7）",
+    "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）",
+    "r2 口径：tags.synergistMuscles: core→abs（全库口径，去重）"
+   ],
+   "flags": [],
+   "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）; Hark audit-r1-f r2 2026-12-05"
+  }
+ }
 }

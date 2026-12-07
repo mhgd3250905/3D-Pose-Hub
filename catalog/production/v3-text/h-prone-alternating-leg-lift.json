@@ -1,0 +1,201 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-prone-alternating-leg-lift",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-prone-alternating-leg-lift.js",
+  "catalog/production/fitness-b17/README.md"
+ ],
+ "name": {
+  "zh": "俯卧交替直腿后抬",
+  "en": "Prone Alternating Leg Lift"
+ },
+ "purpose": {
+  "zh": "趴着轮流把腿往后抬，练屁股和大腿后面",
+  "en": "Lift one straight leg at a time while lying face down to work your butt and the backs of your thighs."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "夹紧屁股，把伸直的腿往天花板抬",
+    "en": "Squeeze your butt and lift the straight leg toward the ceiling"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "两边胯骨一直贴着垫子，抬多高看屁股能带多高，别靠扭身子。",
+    "en": "Both hip bones stay on the mat; lift as high as your butt can take it, don't twist to get higher."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "额头悬在垫子上方，眼睛看地，手心朝下放在身体两边。",
+    "en": "Forehead just above the mat, eyes down, palms down by your sides."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "两条腿各抬一次，合起来算 1 次。",
+    "en": "Each leg lifts once; together that counts as one rep."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "为了抬高，一边胯骨翘离垫子，或者腰拱起、头仰起来",
+   "en": "Peeling a hip bone off the mat, or arching your back and lifting your head, to get the leg higher."
+  },
+  {
+   "zh": "膝盖弯着往上踢",
+   "en": "Bending the knee and kicking up."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "腰后面发紧发酸，就抬低一点，抬离地一拳就够",
+   "en": "If your lower back tightens, lift lower; a fist off the floor is enough."
+  },
+  {
+   "zh": "胯骨硌得疼就在肚子下面垫个薄枕头",
+   "en": "If your hip bones dig in, put a thin pillow under your belly."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "synergistMuscles": [
+   "lower-back"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "prone",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "抬腿",
+   "en": "Lift leg"
+  },
+  "peak": {
+   "zh": "夹屁股",
+   "en": "Squeeze"
+  },
+  "end": {
+   "zh": "放回垫子",
+   "en": "Down to mat"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：俯卧双腿并拢，一条直腿后抬约 12°、骨盆不离垫，停后放回再换另一条（b17 spec）",
+    "左右轮流 → rep_alternate，一侧 1.0+1.0+1.5=3.5 s，一左一右算 1 次（repSeconds 7.0）；每侧 3×10，休息 30 s；动画先抬右腿 → startingSide right",
+    "qua 审稿 1049：cue4 计数说明不写死左右（STYLE §4），改「两条腿各抬一次，合起来算 1 次。」"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径：常见错 3→2（拱腰仰头并入胯骨翘起）；注意事项 1→2（未改念的句子）"
+   ],
+   "flags": [],
+   "by": "Hark audit-r1-f r2 2026-12-05"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 7.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "两边胯骨贴着垫子，别为了抬高扭身子",
+    "en": "Both hip bones on the mat, no twisting to get higher",
+    "from": [
+     "cue2",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "腿伸直，用屁股带着腿往上走",
+    "en": "Straight leg, let your butt do the lifting",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

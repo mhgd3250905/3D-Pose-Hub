@@ -1,0 +1,204 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-db-single-leg-rdl",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-db-single-leg-rdl.js",
+  "catalog/production/fitness-b10-anti/README.md"
+ ],
+ "name": {
+  "zh": "哑铃单腿罗马尼亚硬拉",
+  "en": "Single-Leg Dumbbell RDL"
+ },
+ "purpose": {
+  "zh": "单脚站着往前倒、后腿往后抬，练屁股和大腿后面，也练站稳",
+  "en": "Tip forward on one leg as the other lifts behind, working your butt and hamstrings and your balance."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "屁股往后推，上身和后腿像跷跷板一起倒下",
+    "en": "Push your hips back; chest and back leg tip together like a seesaw"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "支撑腿膝盖微弯，哑铃拿在另一边手里，自然垂着。",
+    "en": "Support knee softly bent; hold the dumbbell in the opposite hand and let it hang."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "倒到上身和后腿差不多平，两边胯骨一直朝地面。",
+    "en": "Go until your chest and back leg are nearly level, both hip bones facing the floor."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "后腿那边的胯往上翻，身子跟着转开",
+   "en": "The back-leg hip flipping open so your body turns."
+  },
+  {
+   "zh": "弯腰驼背去够低",
+   "en": "Rounding your back to reach lower."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "站不稳就一只手扶墙或椅背做",
+   "en": "If you lose balance, hold a wall or chair back with your free hand."
+  },
+  {
+   "zh": "大腿后面拉得发疼就倒浅一点",
+   "en": "If the back of your thigh pulls painfully, tip less far."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "hamstrings",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "lower-back",
+   "abductors"
+  ],
+  "equipment": [
+   "dumbbell"
+  ],
+  "position": "standing",
+  "difficulty": 3
+ },
+ "unilateral": true,
+ "startingSide": "left",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "往前倒",
+   "en": "Tip forward"
+  },
+  "peak": {
+   "zh": "身子放平",
+   "en": "Level out"
+  },
+  "end": {
+   "zh": "站直",
+   "en": "Stand tall"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1：按 STYLE r3/§9 重写 b10-anti 草稿（原稿 2.5+3.5 照动画、方位词写死「左膝」）",
+    "单侧示范：左腿支撑、右手持铃、右腿后抬 → unilateral，startingSide left（指支撑腿），一侧做完再换；站姿换脚换手不写 sideSwitchSeconds",
+    "真实节奏 2.0+0.5+1.5=4.0 s，rep_updown；每侧 3×8，休息 60 s；入门者难站稳 → difficulty 3，退阶写进 cautions",
+    "中文名「单手哑铃单腿罗马尼亚硬拉」去「单手」改「哑铃单腿罗马尼亚硬拉」"
+   ],
+   "flags": [
+    "startingSide left 指支撑腿（动画左脚站、右腿后抬），App 侧边约定需确认"
+   ]
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径：常见错误 3→2：删去「支撑腿膝盖绷得死直」（与其他条重复或较弱）"
+   ],
+   "flags": [],
+   "by": "Hark 2026-12-05 全库审核 r2（全库口径）"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "胯骨朝地，身子别转开",
+    "en": "Hip bones face the floor",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "支撑腿膝盖微弯，背别驼",
+    "en": "Soft support knee, flat back",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_right"
+   ]
+  },
+  "sides": {
+   "order": [
+    "left",
+    "right"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边"
+  }
+ }
+}

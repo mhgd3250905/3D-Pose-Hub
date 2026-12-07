@@ -1,0 +1,184 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-wall-hspu-negative",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-wall-hspu-negative.js"
+ ],
+ "name": {
+  "zh": "靠墙倒立屈臂下放",
+  "en": "Wall Handstand Push-Up Negative"
+ },
+ "purpose": {
+  "zh": "面墙倒立，把头一点点放到垫子上，练肩膀和手臂后侧的推力，为倒立撑打底",
+  "en": "Lower yourself from a chest-to-wall handstand until your head nears the mat, building shoulder and triceps strength for handstand push-ups."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手肘往两边略往后弯，头一点点落向垫子",
+    "en": "Bend your elbows out and a little back as your head sinks toward the mat"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "胸口朝墙倒立：双手与肩同宽、手指朝房间，脚尖轻贴墙，两腿并拢伸直。",
+    "en": "Get into a chest-to-wall handstand: hands shoulder-width, fingers pointing into the room, toes lightly on the wall, legs straight and together."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "头落在双手前面一点，和两只手成三角形；到底就屈膝下墙，重新上墙再做下一次。",
+    "en": "Bring your head to a spot just in front of your hands so they make a triangle. At the bottom, bend your knees, come off the wall and walk back up for the next rep."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "越往下越快，最后一下砸到头",
+   "en": "Speeding up near the bottom and dropping onto your head."
+  },
+  {
+   "zh": "手肘直直往两边张开，肩膀没处使劲",
+   "en": "Flaring your elbows straight out to the sides."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "肩膀或手腕疼时就停下，先练靠墙倒立保持",
+   "en": "If your shoulders or wrists hurt, stop and go back to the wall handstand hold."
+  },
+  {
+   "zh": "先学会侧翻或走下墙退出再练，头下面多垫一块软垫",
+   "en": "Learn to cartwheel or walk off the wall before you start, and put extra padding under your head."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "deltoids",
+   "triceps"
+  ],
+  "synergistMuscles": [
+   "scapular",
+   "serratus",
+   "abs"
+  ],
+  "equipment": [
+   "wall",
+   "mat"
+  ],
+  "position": "other",
+  "difficulty": 3
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 4,
+  "restSeconds": 90
+ },
+ "doseRange": {
+  "sets": [
+   3,
+   3
+  ],
+  "restSeconds": [
+   90,
+   90
+  ],
+  "reps": [
+   2,
+   6
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "倒立撑直",
+   "en": "Stack up"
+  },
+  "peak": {
+   "zh": "头近垫子",
+   "en": "Head near the mat"
+  },
+  "end": {
+   "zh": "屈膝下墙",
+   "en": "Knees down"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 3.0
+   },
+   {
+    "id": "back",
+    "seconds": 3.0
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14（qua，2026-12-06）新动作，mhgd 派单：面墙倒立、慢速屈肘下放到头接近地面、屈膝落下复位",
+    "节奏：复合一下 6 s（慢放 3 s + 屈膝下墙、重新上墙 3 s），超过 3–4 s 常规是因为每次都要下墙复位；剂量 3 组 × 4 次，休 90 秒，难度 3",
+    "演示循环回到顶端只是复位示意（动画未画下墙—上墙全过程），要领 cue3 写明真实做法"
+   ],
+   "flags": [
+    "演示循环里从底部回到顶端看起来像推起，真实做法是屈膝下墙、重新上墙（cue3 已写）；是否要补画下墙—上墙全过程请审核定"
+   ],
+   "by": "qua 2026-12-06"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 1,
+    "role": "form",
+    "zh": "手肘往两边略往后弯，别直直张开",
+    "en": "Elbows bend out and a little back, not straight out",
+    "from": [
+     "cue1",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 3,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.90"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

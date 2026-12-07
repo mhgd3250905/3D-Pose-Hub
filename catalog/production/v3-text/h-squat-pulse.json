@@ -1,0 +1,175 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-squat-pulse",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-squat-pulse.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "深蹲脉冲",
+  "en": "Squat Pulse"
+ },
+ "purpose": {
+  "zh": "蹲到大腿约与地面平行后不站起来，在低位小幅上下起伏，让大腿前侧和臀部一直用力，做完最后一下再站起",
+  "en": "Squat until your thighs are about level with the floor, then stay low and pulse up and down a little without standing up, so your quads and glutes keep working. Stand up after the last rep."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "蹲在低位小幅起伏，中间不站起来",
+    "en": "Stay low and pulse, no standing up in between"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "双脚略比胯宽、脚尖稍向外，屁股向后坐，蹲到大腿约与地面平行，双臂向前伸平帮助平衡。",
+    "en": "Feet a little wider than your hips, toes slightly out; sit your hips back until your thighs are about level, arms reaching forward for balance."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "每次只起来约一拳高再沉回去，脚后跟踩实，膝盖对着脚尖；做完最后一下再慢慢站起来。",
+    "en": "Rise only about a fist's height and sink back, heels down, knees over your toes; after the last rep, stand up slowly."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "起伏太大，每下都快站直了",
+   "en": "Moving too far, nearly standing up each rep."
+  },
+  {
+   "zh": "膝盖往里扣，或者脚后跟离地",
+   "en": "Knees caving in or heels lifting."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "蹲不到那么低，就在半蹲的位置起伏",
+   "en": "Can't get that low? Pulse from a half squat."
+  },
+  {
+   "zh": "膝盖不舒服就把起伏做小一点，或者停下",
+   "en": "If your knees feel uncomfortable, make the pulses smaller or stop."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "adductors",
+   "hamstrings"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "startingSide": null,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 15,
+  "restSeconds": 30
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   10,
+   20
+  ],
+  "restSeconds": [
+   30,
+   45
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "蹲到低位",
+   "en": "Sit low"
+  },
+  "peak": {
+   "zh": "小幅上起",
+   "en": "Pulse up"
+  },
+  "end": {
+   "zh": "沉回低位",
+   "en": "Sink back"
+  }
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 0.8
+   },
+   {
+    "id": "back",
+    "seconds": 0.8
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第九批新写（Hark 2026-12-06）：h-squat 站距（双脚中心相距 30 cm、脚尖外开 10°，脚跟全程踩实、0 mm 滑移），蹲到大腿约平行（底部膝 66°、上身前倾 38°），在底部区间小幅起伏：骨盆上起 10 cm 再沉回（顶点膝 80.5°），双臂伸直前举（肘 173°）；动画循环只在底部区间，不含站起",
+    "一下 = 一次起伏（0.8+0.8 s），rep_cycle；3 组 × 15 下，休 30 s；难度 2；最后站起写在文案 cue3",
+    "coverFrame 0（0.0 s，底部大腿约平行）"
+   ],
+   "flags": [
+    "无伸直相位：循环全程在底部区间（同 w-wall-sit、h-horse-stance 与鱼式肘撑无伸直相位的先例），膝 ≥172° 一项不适用；做完最后一下站起只写在文案，不在动画里",
+    "与 w-wall-sit 靠墙静蹲区分：静蹲背靠墙、静止计时；本条不靠墙、在低位持续上下起伏计次",
+    "与 h-squat 徒手深蹲区分：深蹲每下站直；本条蹲下后不站起，只在底部小幅起伏",
+    "与 h-pop-squat 开合深蹲跳、h-horse-stance 马步静蹲、h-deep-squat-heel-raise 全蹲位提踵区分：本条不跳、不静止、脚跟不抬，站距不变",
+    "无身体接触，allowContact 为空"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 1.6,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 14,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

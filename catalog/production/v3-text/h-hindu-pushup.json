@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-hindu-pushup",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-hindu-pushup.js"
   ],
@@ -10,31 +10,43 @@
     "en": "Hindu Push-Up"
   },
   "purpose": {
-    "zh": "从臀高的倒 V 字开始，让胸口向前画弧，抬胸后再把臀部向后上方送回。",
-    "en": "From an inverted V, sweep the chest forward in an arc, lift the chest and send the hips up and back."
+    "zh": "练胸、肩膀和大臂后面，胸口贴地往前画一道弧，顺带拉开肩膀和腰",
+    "en": "Works your chest, shoulders and the backs of your arms as your chest swoops forward, opening your shoulders and back along the way."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "臀部抬高，弯肘让胸口贴近垫面向前。",
-        "en": "Start with the hips high and sweep the chest low and forward."
+        "zh": "屁股翘高，胸口贴着地面往前一滑再抬起",
+        "en": "Hips high, swoop your chest low and forward, then up"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "推直双臂抬胸，然后向后抬髋，回到起始位置。",
-        "en": "Straighten the arms as the chest rises, then send the hips back and up."
+        "zh": "从屁股翘高的倒 V 开始，手肘弯下去，胸口擦着地面往前钻。",
+        "en": "Start in an upside-down V with your hips high. Bend your elbows and let your chest skim forward along the floor."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "钻出去后胳膊撑直、胸口抬起，再把屁股往后上方推回倒 V。",
+        "en": "Once through, straighten your arms and lift your chest, then push your hips up and back into the V."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "只把头向前探，胸口没有沿弧线移动。",
-      "en": "Reaching with the chin while the chest stays in place."
+      "zh": "只是头往前伸，胸口没跟着走弧线",
+      "en": "Poking your head forward while your chest stays put."
+    },
+    {
+      "zh": "钻出去时腰塌得太狠，屁股砸到地上",
+      "en": "Sagging so hard at the front that your hips drop to the floor."
     }
   ],
   "tags": {
@@ -63,16 +75,16 @@
   },
   "phases": {
     "start": {
-      "zh": "臀部抬高",
-      "en": "Lift the hips"
+      "zh": "胸口往前钻",
+      "en": "Swoop forward"
     },
     "peak": {
-      "zh": "向前抬胸",
-      "en": "Sweep forward and up"
+      "zh": "撑直抬胸",
+      "en": "Lift your chest"
     },
     "end": {
-      "zh": "向后抬髋",
-      "en": "Send the hips back"
+      "zh": "屁股推回",
+      "en": "Hips up and back"
     }
   },
   "training": {
@@ -81,21 +93,89 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 3.5
+        "seconds": 2.0
       },
       {
         "id": "hold",
-        "seconds": 0.65
+        "seconds": 0.5
       },
       {
         "id": "back",
-        "seconds": 2.75
-      },
-      {
-        "id": "rest",
-        "seconds": 1.1
+        "seconds": 2.0
       }
     ],
-    "source": "draft training cadence"
+    "source": "real-tempo r3"
+  },
+  "cautions": [
+    {
+      "zh": "做不满就跪着做，或者只做前半段",
+      "en": "Can't finish? Do it from your knees, or only do the first half."
+    },
+    {
+      "zh": "抬胸时腰后面发紧就抬低一点，胳膊别锁死",
+      "en": "If your lower back feels tight when you lift your chest, lift less and keep a soft bend in your arms."
+    }
+  ],
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 4.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "胸口贴着地面走弧线，别光伸头",
+        "en": "Chest skims the floor, not just your head",
+        "from": [
+          "cue2",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 4,
+        "role": "form",
+        "zh": "屁股别砸地，腰别塌太狠",
+        "en": "Don't let your hips drop to the floor",
+        "from": [
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
+        "节奏 8.0 s（草稿动画）→ 4.5 s 真实带练（2.0/0.5/2.0）",
+        "补 cautions 与 voiceGuide（2 句讲解）",
+        "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）"
+      ],
+      "flags": [],
+      "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）"
+    }
   }
 }

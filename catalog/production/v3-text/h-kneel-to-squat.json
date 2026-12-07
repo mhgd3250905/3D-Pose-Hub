@@ -1,0 +1,201 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-kneel-to-squat",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-kneel-to-squat.js",
+  "catalog/production/fitness-b4/README.md"
+ ],
+ "name": {
+  "zh": "跪立到深蹲往返",
+  "en": "Kneel to Squat"
+ },
+ "purpose": {
+  "zh": "从跪着一脚一脚站成深蹲再跪回，练腿的力量和蹲起的灵活",
+  "en": "Stepping from kneeling up into a deep squat and back builds leg strength and an easy deep squat."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "一只脚往前迈踩实，另一只脚跟上蹲到底",
+    "en": "Step one foot forward, then bring the other up into a full squat"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "蹲着时两只脚后跟都踩地，手往前伸帮你平衡。",
+    "en": "In the squat both heels stay down; reach your arms forward for balance."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "跪回也一只脚一只脚来，膝盖轻轻放到垫子上。",
+    "en": "Go back to kneeling one foot at a time, setting each knee down softly."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "两只脚轮流先迈：这次左脚先，下次就右脚先。",
+    "en": "Alternate your lead foot: left first this rep, right first the next."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "膝盖重重砸在地上",
+   "en": "Dropping your knees hard onto the floor."
+  },
+  {
+   "zh": "蹲着时脚后跟抬起来",
+   "en": "Heels lifting in the squat."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "跪着膝盖硌得疼就加厚垫子或垫条毛巾",
+   "en": "If kneeling hurts your knees, add a thicker mat or a folded towel."
+  },
+  {
+   "zh": "起不来就一只手扶椅子借点力",
+   "en": "If you can't get up, hold a chair with one hand for help."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "hip-flexors",
+   "calves",
+   "abs"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "kneeling",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "迈步蹲起",
+   "en": "Step up"
+  },
+  "peak": {
+   "zh": "深蹲",
+   "en": "Deep squat"
+  },
+  "end": {
+   "zh": "跪回",
+   "en": "Kneel down"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 3.0
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 2.5
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：b4 spec 跪立→右脚前跨半跪→左脚跟上全蹲→逐脚跪回；一个来回算 1 次",
+    "rep_updown 3.0+0.5+2.5=6.0 s（大范围动作）；3×8，休息 60 s",
+    "ai-tags 已建（catalog/ai-tags/actions/h-kneel-to-squat.json），difficulty 2 与 tags.difficulty 同步"
+   ],
+   "flags": [
+    "动画每次都是右脚先迈；真实练法常每次换脚领先，文案未写死方向，App 是否需要换脚提示请开哥定"
+   ]
+  },
+  "-1": "release/fitness-meta-r1（Hark）：按开哥默认口径「跪立到深蹲每次提醒换脚」，加 cue4（两脚轮流先迈），第 2、5 次的两句提醒都写上换脚（STYLE 限每组 2 句自写提醒，未逐次加）",
+  "audit-r1": {
+   "changes": [
+    "r2 口径：tags.synergistMuscles: core→abs（全库口径，去重）；常见错 3→2（手撑地借力改成注意事项里的扶椅退阶）；注意事项 1→2（未改念的句子）"
+   ],
+   "flags": [],
+   "by": "Hark audit-r1-f r2 2026-12-05"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 6.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "两只脚轮流先迈，膝盖轻轻放到垫子上",
+    "en": "Lead with alternate feet each rep; set your knees down softly",
+    "from": [
+     "cue4",
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "这次换另一只脚先迈，两边脚跟都踩地",
+    "en": "Lead with the other foot this time; both heels down",
+    "from": [
+     "cue4",
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

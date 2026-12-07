@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-prone-y-back-extension-hold",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-prone-y-back-extension-hold.js"
   ],
@@ -10,37 +10,53 @@
     "en": "Prone Y Back Extension Hold"
   },
   "purpose": {
-    "zh": "趴着同时抬胸和伸成 Y 字的双臂，练背部和肩胛。",
-    "en": "Raise your chest and Y-shaped arms together to train your back and shoulder blade muscles."
+    "zh": "趴着把胸口和 Y 字的双手一起抬起来，练后背和肩胛骨",
+    "en": "Lying face down, lift your chest and Y-shaped arms together to work your back and shoulder blades."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "腿还贴地，胸口和双手一起轻抬。",
-        "en": "Keep your legs down and lift your chest and both hands together."
+        "zh": "腿贴着地，胸口和两手一起轻轻抬起",
+        "en": "Legs down, lift your chest and both hands together"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "双臂斜向头顶，身后腰部别用力折弯；最高点停两秒。",
-        "en": "Reach diagonally overhead without cranking up through the lower back. Hold the upper position for two seconds."
+        "zh": "两手斜着往头顶伸成 Y 字，拇指朝上，眼睛看地面。",
+        "en": "Reach your arms diagonally overhead in a Y, thumbs up, eyes on the floor."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "抬到最高停两秒，腰别为了抬高硬折。",
+        "en": "Stay at the top for two seconds; don't crank your lower back to get higher."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "抬腿、猛仰头，或为了抬得更高而折腰。",
-      "en": "Lifting the legs, throwing the head back or forcing a deeper arch."
+      "zh": "腿也跟着抬起来，或者猛仰头",
+      "en": "Lifting your legs too, or throwing your head back."
+    },
+    {
+      "zh": "肩膀耸到耳朵边，手臂往下垂",
+      "en": "Shrugging your shoulders to your ears and letting your arms droop."
     }
   ],
   "cautions": [
     {
-      "zh": "腰或肩不舒服时先减小抬胸高度。",
-      "en": "Use a smaller chest lift if your lower back or shoulders feel uncomfortable."
+      "zh": "抬不高就先只抬两手，胸口留在地上",
+      "en": "Can't lift much yet? Lift only your arms and leave your chest on the floor."
+    },
+    {
+      "zh": "腰后面发紧就抬低一点",
+      "en": "If your lower back tightens, don't lift as high."
     }
   ],
   "tags": {
@@ -59,7 +75,7 @@
   "unilateral": false,
   "phases": {
     "start": {
-      "zh": "趴好伸展双臂",
+      "zh": "伸成Y字",
       "en": "Reach into a Y"
     },
     "peak": {
@@ -67,47 +83,38 @@
       "en": "Lift chest and hands"
     },
     "end": {
-      "zh": "胸手一起放低",
-      "en": "Lower chest and hands"
+      "zh": "一起放回",
+      "en": "Lower together"
     }
   },
   "defaultDose": {
     "mode": "reps",
     "sets": 2,
     "reps": 5,
-    "restSeconds": 50
+    "restSeconds": 45
   },
   "training": {
-    "kind": "rep_updown",
+    "kind": "rep_hold",
+    "leadSeconds": 1,
     "phases": [
       {
         "id": "go",
-        "seconds": 1.15
+        "seconds": 1.0
       },
       {
         "id": "hold",
-        "seconds": 2
+        "seconds": 2.0
       },
       {
         "id": "back",
-        "seconds": 1.55
+        "seconds": 1.5
       },
       {
         "id": "rest",
-        "seconds": 1.25
+        "seconds": 0.5
       }
     ],
-    "source": "third-batch draft movement standard"
-  },
-  "review": {
-    "r2": {
-      "changes": [
-        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、cue1、cue2，其余为共用词（报数/最后一次/休息/换边）"
-      ],
-      "flags": [
-        "休息 50 秒没有共用词 sec.50（未合成），voiceGuide 休息只念 p.rest 不报秒数；要报数需补 sec.50 音频"
-      ]
-    }
+    "source": "real-tempo r3"
   },
   "voiceGuide": {
     "format": "pose-hub-voice-guide@1",
@@ -118,7 +125,7 @@
       "enWordsPerSecond": 2.5
     },
     "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 5.95,
+    "repSeconds": 5.0,
     "phaseCues": "none",
     "count": {
       "key": "n.{rep}",
@@ -129,7 +136,7 @@
         "afterRep": 1,
         "role": "form",
         "zh": "腿贴着地，胸口和手一起抬",
-        "en": "Legs stay down, chest and hands lift together",
+        "en": "Legs down, chest and hands rise together",
         "from": [
           "cue1",
           "commonErrors[0]"
@@ -138,11 +145,10 @@
       {
         "afterRep": 3,
         "role": "halfway",
-        "zh": "手斜着往头顶伸，腰别硬折",
-        "en": "Reach diagonally overhead, don't crank your lower back",
+        "zh": "肩膀离耳朵远点，手别往下垂",
+        "en": "Shoulders away from ears, arms reaching long",
         "from": [
-          "cue2",
-          "commonErrors[0]"
+          "commonErrors[1]"
         ]
       },
       {
@@ -152,11 +158,32 @@
     ],
     "afterSet": {
       "moreSets": [
-        "p.rest"
+        "p.rest",
+        "sec.45"
       ],
       "allDone": [
         "p.nice"
       ]
+    }
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：2 句自写讲解，取自 commonErrors[0]、cue1、cue2，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": [
+        "休息 50 秒没有共用词 sec.50（未合成），voiceGuide 休息只念 p.rest 不报秒数；要报数需补 sec.50 音频"
+      ]
+    },
+    "audit-r1": {
+      "changes": [
+        "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
+        "节奏 5.95 → 5.0 s（抬 1.0 / 顶上停 2.0 / 放 1.5 / 0.5），停 2 s 改 rep_hold",
+        "休息 50 → 45 秒，用现成共用词 sec.45（原无 sec.50 语音）；解决 r2 flag",
+        "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）"
+      ],
+      "flags": [],
+      "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）"
     }
   }
 }

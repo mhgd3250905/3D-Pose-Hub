@@ -1,0 +1,212 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-chair-seated-heel-dig",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-chair-seated-heel-dig.js",
+  "catalog/production/fitness-b17/README.md"
+ ],
+ "name": {
+  "zh": "坐椅交替伸腿脚跟点地",
+  "en": "Chair-Seated Alternating Heel Dig"
+ },
+ "purpose": {
+  "zh": "坐着就能练大腿前面和小腿前面，久坐时让腿动起来",
+  "en": "Works the front of your thighs and shins from a chair, a quick way to get your legs moving when you sit a lot."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "腿伸直往前送，勾脚尖让脚跟轻轻点地",
+    "en": "Straighten your leg forward, toes up, heel taps the floor"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "坐到椅子前半截，背挺直，两手自然垂在椅子两边。",
+    "en": "Sit on the front half of the chair, back tall, arms hanging by the seat."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "脚先离地一点再往前送，最后脚跟竖着落下去，别在地上拖。",
+    "en": "Lift the foot a little before it travels out, then set the heel straight down; no dragging along the floor."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "左右各点一次，算做了 1 次。",
+    "en": "One tap on each side counts as one rep."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "膝盖没伸直就点地，大腿前面没出力",
+   "en": "Tapping before the knee is straight, so the front of the thigh barely works."
+  },
+  {
+   "zh": "身子往后靠着椅背借力",
+   "en": "Leaning back into the chair to help the leg out."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "膝盖伸直时膝盖前面疼，就别伸那么直",
+   "en": "If the front of your knee hurts when it straightens, don't straighten it all the way."
+  },
+  {
+   "zh": "坐稳的椅子，别用带轮子的转椅",
+   "en": "Use a steady chair without wheels."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "quadriceps",
+   "tibialis"
+  ],
+  "synergistMuscles": [
+   "hip-flexors"
+  ],
+  "equipment": [
+   "chair"
+  ],
+  "position": "seated",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 10,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "伸腿",
+   "en": "Reach out"
+  },
+  "peak": {
+   "zh": "脚跟点地",
+   "en": "Heel taps"
+  },
+  "end": {
+   "zh": "收脚",
+   "en": "Foot in"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.8
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   },
+   {
+    "id": "rest",
+    "seconds": 0.3
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：坐椅前半截，一条腿抬离地面前送、勾脚 25°、脚跟竖直点地后收回，再换另一条（b17 spec）",
+    "左右轮流 → rep_alternate，一侧 1.2+0.8+1.2+0.3=3.5 s，一左一右算 1 次（repSeconds 7.0）；轻松动作 2 组每侧 10 次，休息 30 s；动画先动右腿 → startingSide right"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径：常见错误 3→2：删去「脚尖没勾起来，整只脚拍在地上」（与其他条重复或较弱），引导句出处序号顺移（句子不变）",
+    "r2 口径：注意事项 1→2：补「坐稳的椅子，别用带轮子的转椅」（不进语音）"
+   ],
+   "flags": [],
+   "by": "Hark 2026-12-05 全库审核 r2（全库口径）"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "ai-tags alternatives 去掉 o-chair-knee-extension",
+    "ai-tags alternatives 加 h-chair-seated-toe-raise"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 7.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "膝盖伸直了，脚尖勾起来，再让脚跟点地",
+    "en": "Straighten the knee and pull your toes up before the heel taps",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "背挺直坐在前半截，别往椅背上靠",
+    "en": "Sit tall on the front of the seat, not against the backrest",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

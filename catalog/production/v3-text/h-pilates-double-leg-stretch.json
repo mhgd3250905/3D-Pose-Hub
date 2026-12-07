@@ -1,0 +1,203 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-pilates-double-leg-stretch",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-pilates-double-leg-stretch.js"
+ ],
+ "name": {
+  "zh": "普拉提双腿伸展",
+  "en": "Pilates Double Leg Stretch"
+ },
+ "purpose": {
+  "zh": "头肩卷起不放，手脚一起伸远再收回团身，练腹部的力量和手脚配合",
+  "en": "Keep your head and shoulders curled up while you reach your arms and legs long and pull back into a tuck. It builds ab strength and arm-leg coordination."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手往头后上方、腿往前斜上方同时伸直",
+    "en": "Reach arms back overhead and legs forward on a diagonal at the same time"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "仰卧，头和肩卷离垫子，屈膝把膝盖收向胸口，双手扶在小腿上。",
+    "en": "Lie on your back, curl your head and shoulders off the mat, draw your knees toward your chest and hold your shins."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "双臂从身体两侧画一个大圈回到小腿，膝盖同时收回来；腰一直贴着垫子，头肩一直卷着。",
+    "en": "Sweep your arms in a wide circle round your sides back to your shins as your knees come back in. Keep your lower back on the mat and your head and shoulders curled up."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "腿伸出去时腰拱起来离开垫子",
+   "en": "Arching your lower back off the mat as your legs reach out."
+  },
+  {
+   "zh": "手伸过头时头和肩落回垫子",
+   "en": "Dropping your head and shoulders to the mat as your arms go overhead."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "腰拱起来时就把腿伸得高一点",
+   "en": "If your lower back arches, reach your legs out higher."
+  },
+  {
+   "zh": "脖子酸就把头放回垫子，只做手脚的动作",
+   "en": "If your neck gets tired, rest your head on the mat and keep moving your arms and legs."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "abs"
+  ],
+  "synergistMuscles": [
+   "hip-flexors",
+   "obliques",
+   "deltoids"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "supine",
+  "difficulty": 3
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 8,
+  "restSeconds": 30
+ },
+ "doseRange": {
+  "sets": [
+   3,
+   3
+  ],
+  "restSeconds": [
+   30,
+   30
+  ],
+  "reps": [
+   4,
+   12
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "团身扶小腿",
+   "en": "Tuck, hands on shins"
+  },
+  "peak": {
+   "zh": "手脚伸远",
+   "en": "Arms and legs long"
+  },
+  "end": {
+   "zh": "画圈收回",
+   "en": "Circle back in"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 0.4
+   },
+   {
+    "id": "back",
+    "seconds": 1.6
+   },
+   {
+    "id": "rest",
+    "seconds": 1.0
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第十一批（qua，2026-12-06）新动作，mhgd 12:26 派单（开工前中英多关键词查重无冲突）：仰卧头肩卷起、屈膝团身双手扶小腿；双臂向头后斜上方、双腿向前斜上方约 45° 同时伸直（膝、肘 ≥172°），双臂从体侧画弧回到小腿、收膝；腰背贴垫",
+    "双侧同时做，3 组 × 8 次，休 30 秒；doseRange 次数 [4, 12]；一下 4.0 s（伸 1.0 / 停 0.4 / 画弧收回 1.6 / 团身 1.0），在 3–4 s 常规内；难度 3（派单 2–3，头肩全程卷起加手脚配合，取 3），cautions 退阶「腿伸高一点 / 头放回垫子」",
+    "演示 2 次 × 4.0 s；仰卧坐标与腿同 o-bicycle-crunch（chest 卷起 40° 固定），团身时膝稍分开（髋外展 16°，伸直时 2°）让大腿从腹部两旁收进来；手扶在小腿外侧中段"
+   ],
+   "flags": [
+    "与 w-dead-bug（死虫式：头放在垫上，另一侧手脚交替伸）区分：本条头肩全程卷起，双手双腿同时伸出再画弧收回",
+    "与 abs-A（空心体支撑：手脚伸直静止保持）区分：本条在团身和伸展之间来回，双臂画圈",
+    "与 o-bicycle-crunch（仰卧自行车卷腹：左右交替蹬腿转体）区分：本条双腿同时伸缩、不转体；派单提到的 h-bicycle-crunch、h-seated-knee-tuck 本分支库内没有，前者对应 o-bicycle-crunch，后者（坐姿收腹）库内无同 id",
+    "手扶小腿为真实接触，登记 allowContact handL|shinL、handR|shinR"
+   ],
+   "by": "qua 2026-12-06"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "腰一直贴着垫子",
+    "en": "Keep your lower back on the mat",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "头和肩一直卷着",
+    "en": "Keep your head and shoulders curled up",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 7,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

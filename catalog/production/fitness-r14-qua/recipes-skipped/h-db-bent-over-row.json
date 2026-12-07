@@ -1,0 +1,80 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-bent-over-row",
+  "nameZh": "双哑铃俯身划船",
+  "nameEn": "Bent-Over Dumbbell Row",
+  "spec": "drill-anim/specs/h-db-bent-over-row-r2.js",
+  "specSha256Lf": "c492d0c518f53f69093023fffe88aa795281fdb0cbfd2edcd43e76a319096ca0",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/h-db-bent-over-row.js": "6c4f758e7c18b2dbd82f5cb2298e7a14aaf24ed90929930e2fc7f92a6e89293d"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.85,
+      0.15,
+      0.5
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis"
+    ],
+    "at": 2.0
+  },
+  "cameraScale": 1.2,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14 第一批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 派单）：站姿三角式拉伸、靠墙倒立屈臂下放、双哑铃俯身划船（重试）、哑铃深蹲推举（重试）；沙箱预览（拼图 + 低清 mp4），成片交渲染机：双哑铃俯身划船（双手各一只哑铃；12-04 b8 V5 肘夹 0.752 跳过，r14 重试）",
+    "plans": "双脚与髋同宽，膝盖微屈，屈髋俯身到躯干约前倾 45°，背部平直，头颈与躯干成一线；双手各握一只哑铃，手臂在肩下自然伸直；(1) 把两只哑铃拉向下肋，肘部贴近身体向后走 (2) 顶端停 0.4 s (3) 下放到手臂伸直；躯干、髋、膝全程不动；一次 5 s，循环 2 次 10 s；身体与手臂路径同 qua/fitness-b8-hark @c0978b01，r14 打开 hub elbowTwist 补偿（CAL.ETW，h-band-bent-over-row 同法）；哑铃沿用 b5–b8 双手握铃做法",
+    "selectedSpec": "drill-anim/specs/h-db-bent-over-row-r2.js",
+    "relatedPublishedAction": "h-db-row"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

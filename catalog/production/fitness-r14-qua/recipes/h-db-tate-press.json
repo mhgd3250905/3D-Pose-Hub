@@ -1,0 +1,81 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-tate-press",
+  "nameZh": "哑铃泰特推举",
+  "nameEn": "Dumbbell Tate Press",
+  "spec": "drill-anim/specs/h-db-tate-press.js",
+  "specSha256Lf": "6661eb9864a5d5e69e7837b30e103977cd734551b63cc7660fd9d34709b01822",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.16,
+    "k": 0.88,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.65,
+      0.55,
+      0.85
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 1.85
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14 第四批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 05:39 派单）：哑铃泰特推举、坐地哑铃推举；沙箱预览（拼图 + 低清 mp4），成片交渲染机：哑铃泰特推举（仰卧屈膝，双手各一只哑铃；r14 第四批）",
+    "plans": "仰卧屈膝、双脚踩垫；双手各握一只哑铃伸直在胸上方（肘 ≥172°），掌心朝脚、两只哑铃两头相对成一线；屈肘时肘向外张，前臂向内倒，哑铃内侧一头向下、向内落到下胸口轻碰（不穿入），上臂不放到垫面；再伸肘推回；不落向额头（区别于 h-db-floor-skull-crusher）、肘不贴身下放（区别于 h-db-floor-press）；一次 3.5 s（顶 0.3、下放 1.4、轻碰 0.3、推回 1.2、顶 0.3），2 次 7 s，首尾帧相同；身体沿用 h-db-floor-skull-crusher 仰卧屈膝，哑铃沿用 h-db-squat-press 双手握铃做法",
+    "selectedSpec": "drill-anim/specs/h-db-tate-press.js",
+    "relatedPublishedAction": "h-db-floor-skull-crusher"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

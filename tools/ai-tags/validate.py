@@ -17,6 +17,24 @@ CANDIDATE_FAMILIES = (
     'full-body-gaps-r2-batch4', 'flare-drills-r1', 'flare-drills-r2',
     'extra-neck-roller-r1', 'extra-straddle-r1', 'extra-bboy-r1', 'full-body-gaps-r3',
     'full-body-gaps-r3-anti',
+    # fitness-meta-r1 (103 actions)
+    'fitness-b1', 'fitness-b2', 'fitness-b3', 'fitness-b4', 'fitness-b4-anti', 'fitness-b4-hark',
+    'fitness-b5', 'fitness-b5-anti', 'fitness-b5-hark', 'fitness-b6', 'fitness-b6-anti',
+    'fitness-b6-hark', 'fitness-b7', 'fitness-b7-hark', 'fitness-b8', 'fitness-b8-anti',
+    'fitness-b8-hark', 'fitness-b9-anti', 'fitness-b9-hark', 'fitness-b10', 'fitness-b10-anti',
+    'fitness-b10-hark', 'fitness-b11-anti', 'fitness-b11-hark', 'fitness-b12', 'fitness-b13',
+    'fitness-b14', 'fitness-b15', 'fitness-b16', 'fitness-b17', 'fitness-b18',
+    # fitness-r14 (qua line, branch qua/fitness-r14)
+    'fitness-r14-qua',
+    # fitness-r14 (Hark batch 1, 2026-12-06)
+    'fitness-r14',
+    # fitness-r14
+    'fitness-r14-anti',
+    'fitness-r14-r14j',
+    'fitness-r14-walldb',
+    'fitness-r14-wallslide',
+    'fitness-r14-wallsplit',
+    'fitness-r14-chairhf',
 )
 CAUTION_WORDS = {'knee': ['膝'], 'lumbar': ['腰', '下背'], 'shoulder': ['肩'], 'wrist': ['手腕', '腕'], 'neck': ['脖子', '颈'], 'ankle': ['脚踝', '踝'], 'hip': ['髋']}
 ORDER = {'none': 0, 'low': 1, 'moderate': 2}

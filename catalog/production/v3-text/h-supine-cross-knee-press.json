@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-supine-cross-knee-press",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-supine-cross-knee-press.js",
     "https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/core-strength/art-20546851"
@@ -11,49 +11,53 @@
     "en": "Supine Cross-Knee Press"
   },
   "purpose": {
-    "zh": "用手和膝互相顶住，练习一侧用力时腰和髋仍留在原处。",
-    "en": "Practise keeping the trunk and hips still against pressure between the opposite hand and knee."
+    "zh": "手和另一侧膝盖互相顶，练肚子把身子稳住不转",
+    "en": "Press one hand into the opposite knee to train your belly to keep your body from twisting."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "左掌抵右膝，手和膝互相顶住。",
-        "en": "Press your left palm and right knee into each other."
+        "zh": "一只手顶住另一侧膝盖，膝盖往回顶手",
+        "en": "One hand presses the opposite knee, the knee presses back"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "仰卧屈膝，左脚踩垫，抬右膝。左手放到右膝靠身体的一侧，肩背保持贴垫。",
-        "en": "Lie on your back with both knees bent. Keep the left foot down, lift the right knee and place the left palm on its near side. Rest your shoulders on the mat."
+        "zh": "仰躺屈膝，抬起一条腿，膝盖在胯的正上方，另一只脚踩地。",
+        "en": "Lie on your back, knees bent; lift one leg with the knee over your hip, other foot down."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "手和膝留在原位，轻轻用力，照常呼吸。松开后放下右脚，再换另一侧。",
-        "en": "Apply gentle pressure without moving the hand or knee and breathe normally. Release, lower the right foot, and repeat on the other side."
+        "zh": "手和膝盖都不动，只是互相使劲，像在推一扇推不开的门。",
+        "en": "Neither hand nor knee moves; they just push into each other, like a door that won't open."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "手刚碰到膝盖就把头肩卷起，或两边髋跟着转。",
-      "en": "Curling the shoulders up or rolling the hips as the hand meets the knee."
+      "zh": "一使劲头和肩膀就卷起来",
+      "en": "Head and shoulders curling up as you push."
     },
     {
-      "zh": "每次用力都把膝盖推远，屏住呼吸。",
-      "en": "Pushing the knee away or holding your breath."
+      "zh": "憋着气推，或者把膝盖推远了",
+      "en": "Holding your breath, or shoving the knee away."
     }
   ],
   "cautions": [
     {
-      "zh": "手掌轻贴膝盖靠身体的一面，从轻力开始。",
-      "en": "Start with light pressure against the side of the knee facing your body."
+      "zh": "先用三四分力，腰不舒服就再轻一点",
+      "en": "Start at about a third of your strength; go lighter if your lower back complains."
+    },
+    {
+      "zh": "手掌顶在膝盖靠身体的那面，别压膝盖骨",
+      "en": "Press on the side of the knee nearest you, not on the kneecap."
     }
   ],
   "tags": {
@@ -73,16 +77,16 @@
   },
   "phases": {
     "start": {
-      "zh": "抬膝放好手",
-      "en": "Bring hand to knee"
+      "zh": "抬膝放手",
+      "en": "Set hand and knee"
     },
     "peak": {
       "zh": "手膝对推",
-      "en": "Press hand and knee together"
+      "en": "Press together"
     },
     "end": {
       "zh": "松手放脚",
-      "en": "Release and lower"
+      "en": "Release"
     }
   },
   "unilateral": true,
@@ -117,10 +121,11 @@
       {
         "at": 3,
         "role": "posture",
-        "zh": "两边肩膀贴垫",
-        "en": "Rest both shoulders on the mat",
+        "zh": "手膝对着使劲，都别动",
+        "en": "Push hard, but nothing moves",
         "from": [
-          "cue2"
+          "cue3",
+          "commonErrors[1]"
         ]
       },
       {
@@ -156,7 +161,17 @@
         "left"
       ],
       "perSide": "each-side-separately",
-      "note": "先练右侧，再换左侧。"
+      "note": "一侧全部组做完再换边"
+    }
+  },
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "旧稿按 STYLE r3 整条重写：教练口吻、去掉写死的左掌/右膝（单侧用「一只手」「另一侧」）、常见错误/注意事项各 2 条",
+        "voiceGuide 10 秒组只放得下 1 句（3 秒处，约 3 秒长，最后 3 秒倒数）；原句「两边肩膀贴垫」改成讲对推要领"
+      ],
+      "flags": [],
+      "by": "qua 审核 r1 B 组 2026-12-05"
     }
   }
 }

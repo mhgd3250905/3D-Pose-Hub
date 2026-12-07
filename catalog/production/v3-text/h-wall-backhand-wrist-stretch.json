@@ -1,0 +1,186 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "h-wall-backhand-wrist-stretch",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/h-wall-backhand-wrist-stretch.js"
+  ],
+  "name": {
+    "zh": "手背撑墙腕伸拉伸",
+    "en": "Wall Backhand Wrist Stretch"
+  },
+  "purpose": {
+    "zh": "面墙站立双手背平贴墙面、伸直手肘向前轻压，拉伸双侧手腕背侧和小臂上侧",
+    "en": "Stand facing a wall with the backs of both hands flat against it and straight arms to stretch the backs of your wrists and forearms."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "双手背贴墙手指朝下，伸直手肘向墙前压",
+        "en": "Backs of hands flat on the wall, fingers down, lean forward with straight elbows"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "面墙站离墙约一臂远，双脚前后分开、膝盖微屈；双臂在肩高向前伸直，手腕向下弯，把双手背平贴在墙面上、手指朝下。",
+        "en": "Stand about an arm's length from a wall in a soft-knee split stance; reach both arms straight out at shoulder height, flex your wrists down, and place the backs of both hands flat on the wall with fingers pointing down."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "手肘全程伸直、双手背贴牢墙面不滑动，身体向墙前压让手腕弯得更多，肩膀放沉别耸起，停稳后再退回放松。",
+        "en": "Keep both elbows straight and the backs of your hands planted on the wall without slipping as you lean forward to deepen the wrist bend with shoulders relaxed, pause, then ease back."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "前压时手肘弯掉或手背离开墙面向上滑，拉伸感跑掉",
+      "en": "Bending your elbows or letting the backs of your hands peel off and slide up the wall."
+    },
+    {
+      "zh": "肩膀跟着耸向耳朵，或者一下压得太猛让手腕发紧刺痛",
+      "en": "Shrugging your shoulders toward your ears or leaning in too aggressively into sharp wrist discomfort."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "手腕背侧或手指发麻刺痛时马上往后退半步减轻压力，不硬顶",
+      "en": "Ease back right away if you feel sharp wrist pain or tingling in your fingers."
+    },
+    {
+      "zh": "刚开始觉得太紧就把手背贴在略低于肩高的墙面，双脚离墙稍近一点循序渐进",
+      "en": "If the stretch feels intense at first, place your hands slightly lower than shoulder height and stand a touch closer to the wall."
+    }
+  ],
+  "tags": {
+    "category": "stretch",
+    "activeMuscles": [
+      "forearms"
+    ],
+    "synergistMuscles": [],
+    "equipment": [
+      "wall"
+    ],
+    "position": "standing",
+    "difficulty": 1
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "time",
+    "sets": 3,
+    "seconds": 15,
+    "restSeconds": 30
+  },
+  "doseRange": {
+    "sets": [
+      2,
+      4
+    ],
+    "seconds": [
+      10,
+      30
+    ],
+    "restSeconds": [
+      15,
+      45
+    ]
+  },
+  "coverFrame": 90,
+  "phases": {
+    "start": {
+      "zh": "手背贴墙",
+      "en": "Backs of hands flat"
+    },
+    "peak": {
+      "zh": "前压保持",
+      "en": "Press and hold"
+    },
+    "end": {
+      "zh": "退回放松",
+      "en": "Ease back"
+    }
+  },
+  "training": {
+    "kind": "hold",
+    "leadSeconds": 1,
+    "source": "static-hold r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "antigravity/fitness-r14-anti 第二十三批 1/1（B 站动作单）：按 STYLE r3 + §8 + §9 与 12-05 标准编写手背撑墙腕伸拉伸",
+        "双侧站姿面墙静态拉伸：3 组 × 15 s（可按需每组重复 3 次，组间休 30 s，doseRange 10–30 s），仅写 tags.difficulty: 1，器械正式 id wall，coverFrame 90",
+        "节奏定为 hold，口播与全文件零禁词、无多余术语"
+      ],
+      "flags": [
+        "已与库内腕部拉伸与撑手背动作明确区分：h-standing-wrist-extensor-stretch（不靠墙、站姿单侧垂腕拉伸）、t-quadruped-backhand-press（跪撑在地面垫上手背撑地挤压热身）、h-wall-wrist-flexor-stretch（单侧掌心贴墙、手指朝上拉伸前臂掌侧）；本动作为站姿面墙、双臂肩高前伸直臂（肘 ≥170°）、双手背平贴墙面手指朝下、身体向墙前压加深屈腕拉伸，allowContact 仅登记 ['handL|wall', 'handR|wall', 'footL|floor', 'footR|floor']。"
+      ]
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 4,
+        "role": "posture",
+        "zh": "手背贴平墙面，手肘伸直",
+        "en": "Backs of hands flat, elbows straight",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 8,
+        "role": "halfway",
+        "zh": "身体向前轻压，肩膀放沉",
+        "en": "Lean forward gently, shoulders down",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "at": 12,
+        "key": "n.3"
+      },
+      {
+        "at": 13,
+        "key": "n.2"
+      },
+      {
+        "at": 14,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.release",
+        "p.rest",
+        "sec.30"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    }
+  }
+}

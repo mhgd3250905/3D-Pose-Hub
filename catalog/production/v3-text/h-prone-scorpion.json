@@ -1,0 +1,205 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-prone-scorpion",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-prone-scorpion.js"
+ ],
+ "name": {
+  "zh": "俯卧蝎子摆腿",
+  "en": "Prone Scorpion"
+ },
+ "purpose": {
+  "zh": "让胯和腰活动开，腿往对面翻、肩膀压着不动",
+  "en": "Loosens your hips and lower back: the leg crosses over while your shoulders stay pinned."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "弯膝抬脚跟，把腿翻到另一边，脚尖点垫",
+    "en": "Heel leads, swing the bent leg over to the other side"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "趴好，两手往两边伸成 T 字，手掌按住垫子。",
+    "en": "Lie face down, arms out in a T, palms pressed into the mat."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "两个肩膀像钉在垫子上，腿翻到对面时也不离地。",
+    "en": "Both shoulders stay pinned to the mat while the leg crosses over."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "一条腿翻完换另一条，两条腿各翻一回才记 1 次。",
+    "en": "One leg crosses, then the other; one turn for each leg counts as one."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "肩膀跟着腿一起翻起来，离开垫子",
+   "en": "Shoulders peeling off the mat as the leg goes over."
+  },
+  {
+   "zh": "甩着腿或伸直膝盖去够，腰被拧得太狠",
+   "en": "Flinging the leg or straightening the knee to reach, twisting your lower back too far."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "脚尖够不到对面垫子也没关系，翻到腰有拉扯感就停",
+   "en": "If your foot can't reach the far side, stop where your lower back feels the stretch."
+  },
+  {
+   "zh": "腰拧着疼时，腿翻低一点，脚不用落地",
+   "en": "If your lower back hurts as you twist, keep the leg lower; the foot doesn't need to land."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "obliques",
+   "glutes"
+  ],
+  "synergistMuscles": [
+   "hip-flexors",
+   "lower-back",
+   "abs"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "prone",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 2,
+  "reps": 6,
+  "restSeconds": 30
+ },
+ "phases": {
+  "start": {
+   "zh": "腿翻到对面",
+   "en": "Swing it over"
+  },
+  "peak": {
+   "zh": "脚尖点垫",
+   "en": "Toes down"
+  },
+  "end": {
+   "zh": "翻回趴平",
+   "en": "Roll back flat"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 2.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.5
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "fitness-meta-r1 批次 A（qua，2026-12-05）：qua b2 草稿书面腔重，按 STYLE r3 + §8 + §9 全部重写",
+    "单侧轮流：rep_alternate、perSide alternate、repUnit left+right、startingSide right（spec 0–5.5 s 右腿先翻），剂量每侧 6 次",
+    "节奏按真实带练：一侧一下 4.5 s（翻过去 2.0 / 脚尖点垫 1.0 / 翻回 1.5），一左一右计 1 次 = 9.0 s；草稿 2-1-2 + 动画间隔不沿用",
+    "休息 45 → 30 秒（活动类 2 组）；草稿 cue4「过去 2 秒、停 1 秒」念节奏的句子删掉，换成计数说明",
+    "voiceGuide 2 句要领 + p.last_rep，phaseCues none，before p.right_first",
+    "一侧 4.5 s 落在「大幅 4–6 s」区间；repSeconds 9.0 是左右各一下；cue 不写死左右（STYLE §4）",
+    "ai-tags 已建（difficulty 同值、textSha 钉住）"
+   ],
+   "flags": []
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径：常见错 3→2（甩腿并入伸直腿去够）（未改念的句子）"
+   ],
+   "flags": [],
+   "by": "Hark audit-r1-f r2 2026-12-05"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 9.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "腿往对面翻时，两个肩膀贴着垫子",
+    "en": "Shoulders stay pinned while the leg crosses",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 4,
+    "role": "halfway",
+    "zh": "膝盖弯着走，别伸直腿去够",
+    "en": "Keep the knee bent, don't reach with a straight leg",
+    "from": [
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

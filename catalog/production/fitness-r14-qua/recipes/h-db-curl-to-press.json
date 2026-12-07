@@ -1,0 +1,81 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-curl-to-press",
+  "nameZh": "哑铃弯举接推举",
+  "nameEn": "Dumbbell Curl to Press",
+  "spec": "drill-anim/specs/h-db-curl-to-press.js",
+  "specSha256Lf": "1f12f542c2eb798e16db8a19d2091381a99c0f2003ba2c30e8e79db26876e91e",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.6,
+      0.12,
+      0.8
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 2.45
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14 第九批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 09:44 派单）：哑铃弯举接推举、单杠屈臂悬垂、三腿下犬式；沙箱预览（拼图 + 低清 mp4），成片交渲染机：哑铃弯举接推举（站姿，双手各一只哑铃；r14 第九批）",
+    "plans": "站直，双脚约与髋同宽到肩宽，双手各握一只哑铃垂在体侧（肘 ≥172°、掌心朝内，锤式握）；(1) 锤式弯举到肩前（架铃位：掌心相对、肘在身前）(2) 转腕向上推到头顶锁肘（肘 ≥172°），掌心转向前约 60° (3) 原路放回肩前（掌心相对）(4) 伸肘放回体侧到手臂伸直（肘 ≥172°）；身体不动、不借腿；一次 5.0 s（静 0.25、弯举 0.95、架铃 0.15、推起 0.95、顶 0.3、放回 0.95、架铃 0.15、放下 1.05、静 0.25），2 次 10 s，首尾帧相同；站姿取 h-db-squat-press 站立，推举段手臂路径与 hub elbowTwist 补偿沿用 h-db-squat-press 第 2 轮，双手握铃同 h-db-squat-press",
+    "selectedSpec": "drill-anim/specs/h-db-curl-to-press.js",
+    "relatedPublishedAction": "h-db-squat-press"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

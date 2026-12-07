@@ -1,0 +1,174 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-jump-rope-sim",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-jump-rope-sim.js",
+  "catalog/production/fitness-r14/README.md"
+ ],
+ "name": {
+  "zh": "模拟跳绳（无绳）",
+  "en": "Imaginary Jump Rope"
+ },
+ "purpose": {
+  "zh": "不用绳子，双脚并拢用前脚掌连续小跳，双手在胯旁画小圈模拟甩绳，让心跳快起来，练小腿弹性和节奏感",
+  "en": "No rope needed: small, steady hops on the balls of your feet with your feet together while your wrists circle by your hips as if turning a rope. Gets your heart rate up and builds springy calves and rhythm."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "前脚掌轻轻小跳，手腕在胯旁画小圈",
+    "en": "Small hops on the balls of your feet, wrists circle by your hips"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "站直，双脚并拢；大臂贴住身体两侧，手肘弯约 90 度，双手放在胯旁稍前，像握着绳柄。",
+    "en": "Stand tall with your feet together; upper arms by your sides, elbows bent about 90 degrees, hands just in front of your hips as if holding the handles."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "每次只离地几厘米，落地膝盖微弯、脚跟不砸地；手腕转一圈跳一下，跳两下算 1 次。",
+    "en": "Leave the floor just a few centimetres, land with soft knees and quiet heels; one wrist circle per hop, two hops is 1 rep."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "跳得太高，落地脚跟砸地咚咚响",
+   "en": "Jumping too high and landing hard on your heels."
+  },
+  {
+   "zh": "甩整条手臂，大臂离开身体",
+   "en": "Swinging your whole arms so your upper arms leave your sides."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "跳不动就不跳，原地踮脚，手腕照样画圈",
+   "en": "Too much? Skip the hop: rise onto your toes on the spot and keep circling your wrists."
+  },
+  {
+   "zh": "穿运动鞋，在不滑的地面上做，身边留出空间",
+   "en": "Wear trainers, use a non-slip floor and leave room around you."
+  }
+ ],
+ "tags": {
+  "category": "cardio",
+  "activeMuscles": [
+   "calves"
+  ],
+  "synergistMuscles": [
+   "quadriceps",
+   "forearms"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "startingSide": null,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 15,
+  "restSeconds": 30
+ },
+ "doseRange": {
+  "sets": [
+   2,
+   4
+  ],
+  "reps": [
+   10,
+   30
+  ],
+  "restSeconds": [
+   20,
+   45
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "并脚站好",
+   "en": "Feet together"
+  },
+  "peak": {
+   "zh": "前脚掌小跳",
+   "en": "Small hop"
+  },
+  "end": {
+   "zh": "落地膝微弯",
+   "en": "Soft landing"
+  }
+ },
+ "training": {
+  "kind": "rep_cycle",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 0.75
+   },
+   {
+    "id": "back",
+    "seconds": 0.75
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第九批新写（Hark 2026-12-06）：双脚并拢（两踝相距 14 cm），前脚掌连续小跳，离地最高约 4.4 cm；落地屈膝缓冲到约 160°，蹬离与腾空时膝 176–177°；大臂贴身，肘 91–109°，手腕在胯旁稍前画半径 2.5 cm 的小圈（向前甩绳方向），每跳一圈、腾空中点手腕在圈的最低点；不画绳子",
+    "一下 = 两跳（每跳 0.75 s，一下 1.5 s），rep_cycle；3 组 × 15 下（每组 30 跳），休 30 s；难度 1",
+    "coverFrame 12（0.4 s，腾空最高）"
+   ],
+   "flags": [
+    "偏离派单：派单写「3×30 下」且按一跳计次；text.py 要求一下 1.5–8 s（不改检查工具），一跳 0.75 s 不够，故一下=两跳、剂量改 3×15 下（每组仍 30 跳）。每跳 0.75 s 比真实跳绳（约 0.5 s 一跳）慢，按初学者基础跳节奏示范。如开哥要一跳一计，需在 text.py 登记例外",
+    "与 h-jumping-jack 标准开合跳区分：开合跳双脚跳开跳合、手臂从两侧举过头；本条双脚始终并拢、原地小跳，手只在胯旁画小圈",
+    "与 h-high-knees 高抬腿、h-butt-kicks 后踢腿区分：那两条左右脚交替跑、抬膝或后踢；本条双脚同时起跳、同时落地",
+    "与提踵类（h-calf-raise 扶墙提踵、h-db-calf-raise 等）区分：提踵脚尖不离地、慢起慢落；本条双脚离地连续小跳（提踵/原地踮脚写进退阶）",
+    "不画绳子道具（派单要求）；无身体接触，allowContact 为空"
+   ]
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 1.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 14,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

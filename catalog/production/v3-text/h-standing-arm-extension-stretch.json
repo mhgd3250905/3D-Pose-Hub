@@ -51,8 +51,12 @@
  ],
  "cautions": [
   {
-   "zh": "肩膀前面扯着疼就两手握松点，抬低点",
-   "en": "If the fronts of your shoulders pull too hard, loosen your grip and lift lower."
+   "zh": "肩膀前面扯着疼就抬低一点，手臂别硬往后掰",
+   "en": "If the fronts of your shoulders pull too hard, lift lower and don't force the arms back."
+  },
+  {
+   "zh": "站不稳就两脚分开一点，膝盖别锁死",
+   "en": "If you feel unsteady, widen your feet and keep your knees soft."
   }
  ],
  "tags": {
@@ -99,7 +103,7 @@
    },
    {
     "id": "hold",
-    "seconds": 3.0
+    "seconds": 5.0
    },
    {
     "id": "back",
@@ -156,6 +160,22 @@
    ],
    "flags": [],
    "by": "开哥 2026-11-14 23:45（SF 测试反馈）"
+  },
+  "audit-r1": {
+   "changes": [
+    "cautions[0]「两手握松点」与动画不符（spec 注明两手不接触不交握），改为抬低、不硬掰",
+    "一下 6 s（抬 1.5/停 3/放 1.5）：动态拉伸顶点停 3 s，按 mhgd 口径 4.5–6 s 理由：一下含拉伸停留",
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：cautions 1→2 条；新写 「站不稳就两脚分开一点，膝盖别锁死」"
+   ],
+   "flags": [],
+   "by": "qua audit-r1 A 组 2026-12-05",
+   "r2By": "qua audit-r1 第二轮 G 组 2026-12-05"
+  },
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "training.phases {'hold': 5.0} → 一下 8.0 s（voiceGuide.repSeconds 同步）"
+   ]
   }
  },
  "voiceGuide": {
@@ -167,7 +187,7 @@
    "enWordsPerSecond": 2.5
   },
   "sharedVocabulary": "catalog/voice-v2/script.json#common",
-  "repSeconds": 6.0,
+  "repSeconds": 8.0,
   "phaseCues": "none",
   "count": {
    "key": "n.{rep}",

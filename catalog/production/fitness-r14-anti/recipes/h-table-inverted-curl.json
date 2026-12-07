@@ -1,0 +1,126 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-table-inverted-curl",
+  "nameZh": "桌沿反握徒手弯举",
+  "nameEn": "Table Inverted Bodyweight Curl",
+  "spec": "drill-anim/specs/h-table-inverted-curl.js",
+  "specSha256Lf": "4ee8db6f0111ab8ff5e3add220da361961ef7d81465e347f6915e69083d23899",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/h-straight-leg-table-inverted-row.js": "1bd5cbe2ff3ff472a5aa7c9549136a1f976ccdaab6f6735b33ea76e60c9fea46",
+    "tools/action-completion-v3-r2/fixed-bar-grip-r1.mjs": "2781e8605b9d2fcc44bb253924bfa091e56cc0c9b45a81156e0644f2537b8f02"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "bar-grasp",
+    "right": "bar-grasp"
+  },
+  "camera": {
+    "pad": 0.2,
+    "k": 0.96,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.95,
+      0.14,
+      0.65
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
+    ],
+    "at": 1.8
+  },
+  "cameraScale": 1.0,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "fixedBarGrip": {
+    "profile": "fixed-bar-grip-r1",
+    "note": "Supinated (underhand) grip on the rounded leading edge of the braced table, bent knees with feet planted flat.",
+    "bars": {
+      "left": {
+        "bar": [
+          0.221,
+          0.77,
+          -0.02
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "palm": [
+          0,
+          0.96,
+          0.28
+        ]
+      },
+      "right": {
+        "bar": [
+          -0.221,
+          0.77,
+          -0.02
+        ],
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "palm": [
+          0,
+          0.96,
+          0.28
+        ]
+      }
+    }
+  },
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets + preview mp4); V5 production render left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14（antigravity/fitness-r14-anti）：仰卧在结实桌子下，双手掌心朝自己反握桌沿（四指在桌下、拇指在上），伸直位肘 ≥172°，屈膝双脚踩地、肩到膝成直线，上臂指向桌沿不动仅屈肘把额头拉向双手停 1 s 后慢放回（8s 2 下闭环，bilateral，3×8 休 60 s，难度 2）",
+    "plans": "复用 h-straight-leg-table-inverted-row 桌子道具，改为反握固定握柄与屈膝踩地双圆交点直体线（肩-髋-膝近似 180°），上臂始终朝向桌沿仅屈肘弯举，顶点额头与桌面/桌沿留足 ≥5 cm 安全净空。",
+    "selectedSpec": "drill-anim/specs/h-table-inverted-curl.js",
+    "relatedPublishedAction": "h-straight-leg-table-inverted-row"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

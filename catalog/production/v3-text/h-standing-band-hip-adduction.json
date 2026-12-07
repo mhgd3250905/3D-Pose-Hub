@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-standing-band-hip-adduction",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-standing-band-hip-adduction.js"
   ],
@@ -10,45 +10,53 @@
     "en": "Low-Anchor Standing Band Hip Adduction"
   },
   "purpose": {
-    "zh": "用弹力带练大腿内侧，同时练单腿站稳。",
-    "en": "Train the inner thigh against a band while balancing on one leg."
+    "zh": "用弹力带练大腿内侧，顺便练单腿站稳",
+    "en": "Works your inner thigh against a band and your one-leg balance."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "左脚站稳，右腿从身体外侧往里带，脚尖大致朝前。",
-        "en": "Plant your left foot. Draw your right leg in from the side, keeping your toes roughly forward."
+        "zh": "绑带的腿从外侧往里并，从站着那只脚前面划过",
+        "en": "Sweep the banded leg in, crossing in front of your standing foot"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "门关牢，把弹力带接在门铰侧低位和右脚踝绑带上。",
-        "en": "Close the door securely. Connect the band to a low hinge-side door anchor and the right ankle cuff."
+        "zh": "门关牢，带子一头扣在门铰那边的低位门锚上，一头扣在脚踝绑带上。",
+        "en": "Shut the door, clip one end to a low anchor on the hinge side and the other to your ankle strap."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "两边胯一样高，右脚从左脚前方经过，再慢慢放回。做完换边。",
-        "en": "Keep your hips level. Pass your right foot in front of your left, then return slowly. Switch sides after the set."
+        "zh": "上身站直别歪，脚尖一直朝前，腿慢慢回到外侧。",
+        "en": "Stand tall without leaning, toes forward, and let the leg drift back out slowly."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "身体侧倒借力、支撑脚转动，或脚尖跟着转出去。",
-      "en": "Leaning, swiveling the planted foot, or letting the moving toes turn outward."
+      "zh": "身子往一边歪着借劲",
+      "en": "Leaning sideways to help."
+    },
+    {
+      "zh": "站着的脚跟着转，或者动的那只脚尖转向外",
+      "en": "Standing foot swiveling, or the moving toes turning out."
     }
   ],
   "cautions": [
     {
-      "zh": "用专用门锚，扣好脚踝绑带，先拉一下确认门和带子固定。",
-      "en": "Use a purpose-made door anchor. Fasten the cuff and gently test the setup before starting."
+      "zh": "用专门的门锚，扣好绑带，开始前先轻拉试一下",
+      "en": "Use a proper door anchor, fasten the strap and give it a test tug first."
+    },
+    {
+      "zh": "单脚晃得厉害，就一只手扶着门框做",
+      "en": "If you wobble a lot, hold the door frame with one hand."
     }
   ],
   "tags": {
@@ -57,7 +65,7 @@
       "adductors"
     ],
     "synergistMuscles": [
-      "core",
+      "abs",
       "hip-abductors"
     ],
     "equipment": [
@@ -73,16 +81,16 @@
   "alternative": "h-band-standing-adduction",
   "phases": {
     "start": {
-      "zh": "腿往里带",
-      "en": "Draw your leg in"
+      "zh": "腿往里并",
+      "en": "Sweep in"
     },
     "peak": {
-      "zh": "胯保持水平",
-      "en": "Keep the hips level"
+      "zh": "划过前面",
+      "en": "Cross over"
     },
     "end": {
-      "zh": "慢慢放回",
-      "en": "Return slowly"
+      "zh": "慢慢回到外侧",
+      "en": "Ease out"
     }
   },
   "defaultDose": {
@@ -93,7 +101,6 @@
   },
   "training": {
     "kind": "rep_hold",
-    "perSide": "each-side-separately",
     "leadSeconds": 1,
     "phases": [
       {
@@ -106,13 +113,11 @@
       },
       {
         "id": "back",
-        "seconds": 1.2
-      },
-      {
-        "id": "rest",
-        "seconds": 0.8
+        "seconds": 1.5
       }
     ],
+    "perSide": "each-side-separately",
+    "sideSwitchSeconds": 10,
     "source": "real-tempo r3"
   },
   "review": {
@@ -123,6 +128,14 @@
       "flags": [
         "cue2 用的是弹力带配套的脚踝绑带；ai-tags 里 ankle-strap 记为必需并加了「弹力带直接打环套脚踝」的替代（词表 ankle-strap 定义是健身房绳索配件），是否要另设家用脚踝绑带 id 请开哥定"
       ]
+    },
+    "r3": {
+      "changes": [
+        "audit-r1（qua A 组 2026-12-05）：draft 旧稿按 STYLE r3（§8 讲解不是指挥、§9 教练口吻）整条重写：主提示 ≤24 字无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide；单侧不写死左右",
+        "节奏按真实带练：rep_hold [('go', 1.2), ('hold', 0.8), ('back', 1.2), ('rest', 0.8)] → rep_hold [('go', 1.2), ('hold', 0.8), ('back', 1.5)]",
+        "站着换脚踝绑带要转身：按 STYLE §6「绑带换到另一只脚并转身」算重新摆姿势，加 sideSwitchSeconds 10"
+      ],
+      "flags": []
     }
   },
   "voiceGuide": {
@@ -134,7 +147,7 @@
       "enWordsPerSecond": 2.5
     },
     "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 4.0,
+    "repSeconds": 3.5,
     "phaseCues": "none",
     "count": {
       "key": "n.{rep}",
@@ -144,30 +157,27 @@
       {
         "afterRep": 2,
         "role": "form",
-        "zh": "两边胯一样高，身体别侧倒",
-        "en": "Hips level, don't lean to the side",
+        "zh": "脚尖一直朝前",
+        "en": "Toes keep pointing forward",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "上身站直，别往一边歪",
+        "en": "Upright body, no sideways tilt",
         "from": [
           "cue3",
           "commonErrors[0]"
         ]
       },
       {
-        "afterRep": 5,
-        "role": "halfway",
-        "zh": "支撑脚别转，动的脚尖朝前",
-        "en": "Planted foot still, moving toes point forward",
-        "from": [
-          "commonErrors[0]",
-          "cue1"
-        ]
-      },
-      {
         "afterRep": 9,
         "key": "p.last_rep"
       }
-    ],
-    "before": [
-      "p.right_first"
     ],
     "afterSet": {
       "moreSets": [
@@ -181,13 +191,15 @@
         "p.switch_left"
       ]
     },
+    "before": [
+      "p.right_first"
+    ],
     "sides": {
       "order": [
         "right",
         "left"
       ],
-      "perSide": "each-side-separately",
-      "note": "一侧全部组做完再换边"
+      "perSide": "each-side-separately"
     }
   }
 }

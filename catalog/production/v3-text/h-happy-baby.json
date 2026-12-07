@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-happy-baby",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-happy-baby.js"
   ],
@@ -10,49 +10,53 @@
     "en": "Happy Baby Pose with Ankle Hold"
   },
   "purpose": {
-    "zh": "双腿屈膝向两侧打开，拉伸大腿内侧和臀部。",
-    "en": "Gently opens the hips and stretches the inner thighs and buttocks with both knees bent."
+    "zh": "仰躺抱住双脚，把膝盖往两边打开，拉开大腿内侧和屁股",
+    "en": "Lying on your back, hold your feet and let your knees open wide to stretch your inner thighs and butt."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "双手扶住脚踝上方，把双膝分向两侧腋旁。",
-        "en": "Hold just above your ankles and open your knees toward your armpits."
+        "zh": "手抓脚踝上方，膝盖往两边腋下方向打开",
+        "en": "Hold above your ankles and open your knees toward your armpits"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "仰卧，后脑垫一层折好的薄毛巾，弯起双腿，让脚底朝上。",
-        "en": "Lie on your back with a thin folded towel under your head. Bend both legs and turn your soles toward the ceiling."
+        "zh": "仰躺，头下垫块薄毛巾，弯腿让脚底朝天花板。",
+        "en": "Lie on your back with a thin towel under your head, bend your legs and point your soles at the ceiling."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "脚踝放在膝盖上方，腰背贴垫，在舒服的位置停留。",
-        "en": "Keep each ankle above its knee and let your back rest on the mat. Hold where the stretch feels gentle."
+        "zh": "小腿竖直，脚踝在膝盖正上方，腰背整片贴着垫子。",
+        "en": "Shins vertical, ankles right above your knees, your whole back resting on the mat."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "抬起头肩去够脚踝。",
-      "en": "Lifting the head and shoulders to reach the ankles."
+      "zh": "抬起头和肩膀去够脚",
+      "en": "Lifting your head and shoulders to reach your feet."
     },
     {
-      "zh": "把双脚并拢，让小腿倒向中间。",
-      "en": "Drawing the feet together and tipping the shins inward."
+      "zh": "两只脚往中间并，小腿倒向一起",
+      "en": "Letting your feet drift together so your shins tip inward."
     }
   ],
   "cautions": [
     {
-      "zh": "双手扶在能轻松够到的小腿外侧。膝盖或大腿根有刺痛，就缓缓放下双腿。",
-      "en": "Hold the outsides of the lower legs where you can reach comfortably. Lower both legs slowly if you feel sharp pain in the knees or groin."
+      "zh": "够不到脚踝就抓小腿，或用毛巾套住脚底",
+      "en": "Can't reach your ankles? Hold your shins, or loop a towel around your feet."
+    },
+    {
+      "zh": "腰离开垫子时膝盖少往下拉一点",
+      "en": "If your lower back lifts off the mat, don't pull your knees down as far."
     }
   ],
   "tags": {
@@ -79,11 +83,11 @@
   },
   "phases": {
     "start": {
-      "zh": "双脚朝上",
-      "en": "Turn the soles up"
+      "zh": "脚底朝上",
+      "en": "Soles up"
     },
     "peak": {
-      "zh": "双膝打开",
+      "zh": "膝盖打开",
       "en": "Open the knees"
     },
     "end": {
@@ -94,5 +98,84 @@
   "training": {
     "kind": "hold",
     "leadSeconds": 1
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 4,
+        "role": "posture",
+        "zh": "头和肩膀放在垫上，别抬头去够脚",
+        "en": "Head and shoulders stay on the mat",
+        "from": [
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 12,
+        "role": "halfway",
+        "zh": "小腿竖着，脚踝在膝盖正上方",
+        "en": "Shins straight up, ankles over your knees",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "at": 20,
+        "role": "form",
+        "zh": "腰背贴着垫子，膝盖别硬往下拉",
+        "en": "Back flat on the mat, don't yank your knees down",
+        "from": [
+          "cautions[1]"
+        ]
+      },
+      {
+        "at": 27,
+        "key": "n.3"
+      },
+      {
+        "at": 28,
+        "key": "n.2"
+      },
+      {
+        "at": 29,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.release",
+        "p.rest",
+        "sec.15"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
+        "剂量 2 组×30 秒、休息 15 秒不变（静态拉伸 30 s）",
+        "新增 voiceGuide（计时，3 句讲解）",
+        "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）"
+      ],
+      "flags": [],
+      "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）"
+    }
   }
 }

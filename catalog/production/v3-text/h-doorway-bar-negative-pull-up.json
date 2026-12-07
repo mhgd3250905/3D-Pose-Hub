@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-doorway-bar-negative-pull-up",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-doorway-bar-negative-pull-up-r2.js"
   ],
@@ -10,37 +10,53 @@
     "en": "Doorway Bar Eccentric Pull-Up"
   },
   "purpose": {
-    "zh": "用椅子到达高位，练习把自己从杠上放低。",
-    "en": "Use the chair to reach the high position and practise lowering yourself from the bar."
+    "zh": "练后背和手臂的拉力，从杠上一点点放下来，是做出第一个引体向上的前一步",
+    "en": "Builds pulling strength in your back and arms by lowering yourself from the bar bit by bit, a step toward your first pull-up."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "下巴过杠后，身体不摆，双肘逐渐伸直。",
-        "en": "Start above the bar and straighten both elbows without swinging."
+        "zh": "从下巴过杠的高处开始，用三四秒把自己放下来",
+        "en": "Start with your chin over the bar and take three or four seconds to lower down"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "踩稳椅子到高位，双脚离椅慢放。先用一脚踩回椅面，再依次落地，双脚站稳后松手。",
-        "en": "Use the chair to reach the top and clear it as you lower. Step back to the seat with one foot, then step to the floor and release once both feet are stable."
+        "zh": "踩着椅子上到高处，下巴过杠，双手握紧，脚再离开椅子。",
+        "en": "Step up on the chair to get your chin over the bar, grip hard, then take your feet off."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "手臂伸直后一只脚先踩回椅子，两脚站稳再松手。",
+        "en": "Once your arms are straight, put one foot back on the chair and let go only when both feet are steady."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "耸肩摆腿或突然松手掉下。",
-      "en": "Shrugging, kicking or dropping suddenly from the bar."
+      "zh": "脚一离开椅子就直接掉下去",
+      "en": "Dropping as soon as your feet leave the chair."
+    },
+    {
+      "zh": "身体前后荡，肩膀耸到耳朵边",
+      "en": "Swinging your body or shrugging your shoulders up to your ears."
     }
   ],
   "cautions": [
     {
-      "zh": "单杠须牢固安装，椅子应无轮且稳固。",
-      "en": "Use a securely mounted bar and a stable chair without wheels."
+      "zh": "放得太快就先练弯着胳膊在杠上吊住",
+      "en": "If you drop too fast, start by just hanging from the bar with bent arms."
+    },
+    {
+      "zh": "单杠要卡牢，椅子用不带轮子的",
+      "en": "Make sure the bar is locked in place and the chair has no wheels."
     }
   ],
   "tags": {
@@ -63,16 +79,16 @@
   "unilateral": false,
   "phases": {
     "start": {
-      "zh": "踩椅到高位",
-      "en": "Reach the high position"
+      "zh": "踩椅上杠",
+      "en": "Step up"
     },
     "peak": {
       "zh": "下巴过杠",
-      "en": "Chin above the bar"
+      "en": "Chin over bar"
     },
     "end": {
-      "zh": "伸肘踩回椅",
-      "en": "Extend and regain footing"
+      "zh": "伸直踩回",
+      "en": "Lower to the chair"
     }
   },
   "defaultDose": {
@@ -83,10 +99,11 @@
   },
   "training": {
     "kind": "rep_updown",
+    "leadSeconds": 1,
     "phases": [
       {
         "id": "go",
-        "seconds": 2
+        "seconds": 1.5
       },
       {
         "id": "hold",
@@ -94,22 +111,14 @@
       },
       {
         "id": "back",
-        "seconds": 4
+        "seconds": 4.0
       },
       {
         "id": "rest",
-        "seconds": 1
+        "seconds": 1.0
       }
     ],
-    "source": "third-batch draft movement standard"
-  },
-  "review": {
-    "r2": {
-      "changes": [
-        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：1 句自写讲解，取自 commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
-      ],
-      "flags": []
-    }
+    "source": "real-tempo r3"
   },
   "voiceGuide": {
     "format": "pose-hub-voice-guide@1",
@@ -120,7 +129,7 @@
       "enWordsPerSecond": 2.5
     },
     "sharedVocabulary": "catalog/voice-v2/script.json#common",
-    "repSeconds": 7.5,
+    "repSeconds": 7.0,
     "phaseCues": "none",
     "count": {
       "key": "n.{rep}",
@@ -130,11 +139,10 @@
       {
         "afterRep": 1,
         "role": "form",
-        "zh": "身体别摆，肩膀别耸到耳朵边",
-        "en": "No swinging, keep your shoulders away from your ears",
+        "zh": "身体别荡，肩膀离耳朵远点",
+        "en": "No swinging, shoulders away from your ears",
         "from": [
-          "cue1",
-          "commonErrors[0]"
+          "commonErrors[1]"
         ]
       },
       {
@@ -150,6 +158,24 @@
       "allDone": [
         "p.nice"
       ]
+    }
+  },
+  "review": {
+    "r2": {
+      "changes": [
+        "补 voiceGuide（pose-hub-voice-guide@1，script-only，phaseCues none）：1 句自写讲解，取自 commonErrors[0]、cue1，其余为共用词（报数/最后一次/休息/换边）"
+      ],
+      "flags": []
+    },
+    "audit-r1": {
+      "changes": [
+        "draft 按 r3 整条重写：purpose/cues/常见错误/注意事项改教练口吻；主提示去句号、≤24 字；常见错误 2 条、注意事项 2 条（含退阶）",
+        "节奏 7.5 → 7.0 s（上杠 1.5 / 顶上 0.5 / 放下 4.0 / 踩回 1.0）",
+        "难度：ai-tags 4→3（封顶 3，STYLE §5b）",
+        "reviewStatus draft→ai-reviewed-r3-needs-user-review；需重新合成语音（主提示/voiceGuide 已改）"
+      ],
+      "flags": [],
+      "by": "Hark 2026-12-05 全库审核 r2（合并 A/B）"
     }
   }
 }

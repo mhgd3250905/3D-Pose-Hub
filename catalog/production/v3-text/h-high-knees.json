@@ -1,0 +1,198 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-high-knees",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-high-knees.js"
+ ],
+ "name": {
+  "zh": "原地高抬腿跑",
+  "en": "High Knees"
+ },
+ "purpose": {
+  "zh": "原地快跑，把膝盖抬到胯那么高，练大腿前面和胯前，让心跳很快上来",
+  "en": "Run on the spot driving your knees up to hip height to work the front of your thighs and hips and get your heart rate up fast."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "膝盖抬到和胯一样高，前脚掌着地",
+    "en": "Drive your knees up to hip height, land on the balls of your feet"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "上身挺直别往后仰，手肘弯着，跟腿交替前后摆。",
+    "en": "Stay tall without leaning back; elbows bent, arms swinging opposite your legs."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "两边膝盖都抬过一次，算 1 次。",
+    "en": "One knee lift on each side counts as 1."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "膝盖只抬到一半，变成原地小碎步",
+   "en": "Knees only halfway up, turning it into small shuffling steps."
+  },
+  {
+   "zh": "上身往后仰，靠甩腰把腿抬上去",
+   "en": "Leaning back and swinging your hips to get the knee up."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "跑不动就改成原地高抬腿走，不腾空，一条腿一条腿抬",
+   "en": "Too much? Walk it instead: no hopping, one knee up at a time."
+  },
+  {
+   "zh": "落地要轻，膝盖或脚踝不舒服就放慢、抬低一点",
+   "en": "Land softly; if your knees or ankles complain, slow down and lift lower."
+  }
+ ],
+ "tags": {
+  "category": "cardio",
+  "activeMuscles": [
+   "hip-flexors",
+   "quadriceps"
+  ],
+  "synergistMuscles": [
+   "calves",
+   "abs"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 15,
+  "restSeconds": 30
+ },
+ "doseRange": {
+  "sets": [
+   3,
+   3
+  ],
+  "restSeconds": [
+   30,
+   30
+  ],
+  "reps": [
+   7,
+   22
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "提膝到胯",
+   "en": "Knee to hip"
+  },
+  "peak": {
+   "zh": "大腿抬平",
+   "en": "Thigh level"
+  },
+  "end": {
+   "zh": "落地换脚",
+   "en": "Land, other knee"
+  }
+ },
+ "training": {
+  "kind": "rep_alternate",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 0.7
+   },
+   {
+    "id": "back",
+    "seconds": 0.8
+   }
+  ],
+  "perSide": "alternate",
+  "repUnit": "left+right",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第二批（qua，2026-12-06）新动作，mhgd 03:37 派单：原地快速交替抬膝至髋高、前脚掌着地、手臂配合摆动",
+    "轮流计次按 h-march-in-place 写法：一左一右算 1 次，每侧 15 次 × 3 组，休 30 秒；一侧一下 1.5 s（0.7 / 0.8）；难度 2",
+    "演示右膝先抬（startingSide right），一左一右 1.0 s × 5 对；与后踢腿跑共用原地跑步周期",
+    "计次 vs 计时：按 mhgd 对 h-butt-kicks 的决定（保留计次、同 h-march-in-place 口径）一并处理，不另设 flag"
+   ],
+   "flags": [
+    "与 h-march-in-place（原地踏步摆臂）近似：本条是跑动节奏、膝抬到髋高、换脚有短暂腾空，按 mhgd 定保留"
+   ],
+   "by": "qua 2026-12-06"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.0,
+  "repUnit": "left+right",
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "膝盖抬到胯那么高",
+    "en": "Knees to hip height",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 8,
+    "role": "halfway",
+    "zh": "上身别往后仰",
+    "en": "Don't lean back",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 14,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.30"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

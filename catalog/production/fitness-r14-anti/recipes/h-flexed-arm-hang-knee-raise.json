@@ -1,0 +1,128 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-flexed-arm-hang-knee-raise",
+  "nameZh": "单杠屈臂悬垂抬膝",
+  "nameEn": "Flexed-Arm Hang Knee Raise",
+  "spec": "drill-anim/specs/h-flexed-arm-hang-knee-raise.js",
+  "specSha256Lf": "5e7ab8b237330575529b71fa8647d7b1fc6b1aedb0a7d77f0519ded18452cb01",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/h-doorway-bar-negative-pull-up-r2.js": "011ef09ff154ae89a4b3b565a0f3860afe7d98c2de6e79bcc3944fe5bf626335",
+    "drill-anim/specs/_r3-doorway-head-clearance-r2.mjs": "16bef359e163a4ae84aef7e2033507b62dc69e44af0579ab338538b7a20d8ec0",
+    "tools/action-completion-v3-r2/fixed-bar-grip-r1.mjs": "2781e8605b9d2fcc44bb253924bfa091e56cc0c9b45a81156e0644f2537b8f02"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "bar-grasp",
+    "right": "bar-grasp"
+  },
+  "camera": {
+    "pad": 0.32,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.65,
+      0.14,
+      1.0
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftElbow",
+      "rightElbow",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
+    ],
+    "at": 1.833
+  },
+  "cameraScale": 1.05,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets + preview mp4); V5 production render left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14（antigravity/fitness-r14-anti）：反手握单杠、下巴全程高过杠（≥3 cm）、屈肘夹紧静止挂住，双膝向胸口抬到大腿水平停 1 s 后慢放回（8s 2 下闭环，bilateral，3×5 休 90 s，难度 3）",
+    "plans": "复用 qua/fitness-r14 h-flexed-arm-hang 的反手固定握杠与屈臂悬垂底座，固定双肘与骨盆零前后晃动，双腿按精确二连杆轨迹由自然下垂抬至大腿严格水平（90°）、膝胸留足净空并停 1.0 s 后控放回垂位。",
+    "selectedSpec": "drill-anim/specs/h-flexed-arm-hang-knee-raise.js",
+    "relatedPublishedAction": "h-doorway-bar-full-chin-up"
+  },
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "fixedBarGrip": {
+    "profile": "fixed-bar-grip-r1",
+    "note": "Supinated (underhand) grip on doorway pull-up bar, elbows tucked static, chin held >= 3 cm above bar top throughout knee raise.",
+    "bars": {
+      "left": {
+        "bar": [
+          0.213,
+          1.86,
+          0.02
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "palm": [
+          0,
+          -0.13917,
+          0.99027
+        ]
+      },
+      "right": {
+        "bar": [
+          -0.213,
+          1.86,
+          0.02
+        ],
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "palm": [
+          0,
+          -0.13917,
+          0.99027
+        ]
+      }
+    }
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

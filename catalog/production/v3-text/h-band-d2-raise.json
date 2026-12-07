@@ -1,0 +1,221 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-band-d2-raise",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-band-d2-raise.js"
+ ],
+ "name": {
+  "zh": "弹力带单臂斜上拉",
+  "en": "Band D2 Diagonal Raise"
+ },
+ "purpose": {
+  "zh": "一只手握弹力带，从另一侧胯前沿斜线拉到同一侧肩膀外上方，练肩膀前侧、外侧和肩后的力量",
+  "en": "Pull a band with one hand on a diagonal, from in front of the opposite hip up and out past the same shoulder, to strengthen the front, side and back of your shoulder."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "沿斜线经过胸前，把手拉到肩膀外上方",
+    "en": "Pull on a diagonal across your chest, up and out past your shoulder"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "两脚与肩同宽站好，弹力带一端踩在一只脚下；另一侧的手握住另一端，放在踩带那只脚这边的胯前，手臂接近伸直、掌心朝身体。",
+    "en": "Stand with your feet shoulder-width apart and one end of the band under one foot. Hold the other end in the opposite hand, in front of the hip on the band side, arm nearly straight and palm facing you."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "拉到顶时手肘伸直、拇指朝后上方，再沿原路慢慢放回；脚不动，上身不往后仰。同一侧做完再换另一侧。",
+    "en": "At the top, keep your elbow straight with your thumb pointing up and back, then lower slowly along the same line. Keep your feet still and do not lean back. Finish one side before switching to the other."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "耸肩，用脖子使劲把手往上拽",
+   "en": "Shrugging and hauling your hand up with your neck."
+  },
+  {
+   "zh": "放回时让带子把手一下弹回去",
+   "en": "Letting the band snap your hand back down."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "先检查弹力带有没有裂口，脚踩稳了再开始",
+   "en": "Check the band for nicks or tears and stand firmly on it before you start."
+  },
+  {
+   "zh": "肩膀不舒服就拉得低一点，或换轻一点的带子",
+   "en": "If your shoulder feels uncomfortable, stop lower or use a lighter band."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "deltoids",
+   "rotator-cuff"
+  ],
+  "synergistMuscles": [
+   "upper-traps",
+   "serratus",
+   "scapular"
+  ],
+  "equipment": [
+   "band"
+  ],
+  "position": "standing",
+  "difficulty": 1
+ },
+ "unilateral": true,
+ "startingSide": "right",
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 10,
+  "restSeconds": 45
+ },
+ "doseRange": {
+  "sets": [
+   3,
+   3
+  ],
+  "restSeconds": [
+   45,
+   45
+  ],
+  "reps": [
+   5,
+   15
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "胯前握带",
+   "en": "Fist by the hip"
+  },
+  "peak": {
+   "zh": "拉到肩外上方",
+   "en": "Up and out"
+  },
+  "end": {
+   "zh": "沿原路放回",
+   "en": "Lower back down"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.4
+   },
+   {
+    "id": "back",
+    "seconds": 1.3
+   },
+   {
+    "id": "rest",
+    "seconds": 0.6
+   }
+  ],
+  "perSide": "each-side-separately",
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "fitness-r14": {
+   "changes": [
+    "fitness-r14 第十三批（qua，2026-12-06）新动作，mhgd 14:51 派单（开工前中英多关键词查重三个分支无冲突）：站姿两脚与肩同宽，弹力带一端踩在一只脚下，另一侧手握另一端从踩带脚这边的胯前沿斜线经胸前拉到同一侧肩膀外上方约 45°（肘 ≥172°、拇指朝后上），再控制放回",
+    "单侧先做完一侧再换（each-side-separately），每侧 3 组 × 10 次，休 45 秒；doseRange 次数 [5, 15]；一下 3.5 s（拉 1.2 / 停 0.4 / 放 1.3 / 0.6），在 3–4 s 常规内；难度 1（站姿、轻弹力带、单关节路径，动作学一遍就会）；器械 band（vocabulary 正式 id）",
+    "演示右手、带子踩在左脚下（startingSide right），文字不写死左右，口播与 flags 用「同一侧 / 另一侧」；站姿取 h-db-single-arm-snatch 站立，右臂世界坐标三关键方向 slerp（胯前 → 胸前平举 → 外上 45°），起始胸口略转向踩带脚一侧、随上拉转正"
+   ],
+   "flags": [
+    "与 obliques-C（绳索高位伐木：双手握绳从高往低斜拉、带动躯干转体）区分：本条单手、弹力带从低往高斜拉，练肩，躯干只随手臂略转",
+    "与 h-band-overhead-pull-apart（弹力带过头拉开：双手握带在头顶上方向两侧拉开）区分：本条单手、带子踩在脚下、从另一侧胯前斜拉到肩外上方",
+    "与 rotator-cuff-B（弹力带夹肘向外转：肘夹体侧、前臂水平向外转）区分：本条手臂接近伸直、整条胳膊沿斜线上举",
+    "与 deltoids-A / deltoids-B / deltoids-C（直臂侧平板沉髋 / 哑铃半程土耳其起立 / 地雷杆半跪单臂推举）均非同一动作；与 h-standing-y-raise（站姿双臂 Y 字上举，徒手）区分：本条单手、对抗弹力带、从身前斜线起拉",
+    "演示起始胸口转向踩带脚一侧约 30°、起始肘约 166°（接近伸直，让大臂不压进胸口），随上拉转正、肘伸到 ≥172°；起始位大臂贴胸为蒙皮挤压（只记录）"
+   ],
+   "by": "qua 2026-12-06"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.5,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "手肘伸直，拇指朝后上方",
+    "en": "Elbow straight, thumb up and back",
+    "from": [
+     "cue1",
+     "cue3"
+    ]
+   },
+   {
+    "afterRep": 5,
+    "role": "halfway",
+    "zh": "带子一路绷着别松",
+    "en": "Keep the band taut",
+    "from": [
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [
+   "p.right_first"
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
+   ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边；带子换到另一只脚下踩住，不写 sideSwitchSeconds"
+  }
+ }
+}

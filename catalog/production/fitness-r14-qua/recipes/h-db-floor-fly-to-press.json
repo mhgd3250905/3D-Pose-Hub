@@ -1,0 +1,81 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-floor-fly-to-press",
+  "nameZh": "哑铃地板飞鸟接推",
+  "nameEn": "Dumbbell Floor Fly to Press",
+  "spec": "drill-anim/specs/h-db-floor-fly-to-press.js",
+  "specSha256Lf": "129bc63b697b3c6b934da1183e656ad1b6f9193994b8001dafa8ddb8088d1db5",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.16,
+    "k": 0.88,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.6,
+      0.8,
+      0.6
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 2.0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14 第十五批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 16:58 派单）：低弓步↔半劈叉往返（第一路）、哑铃地板飞鸟接推（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机：哑铃地板飞鸟接推（两只哑铃 + 瑜伽垫，仰卧屈膝，双侧复合；r14 第十五批）",
+    "plans": "仰卧屈膝、双脚踩垫；双手各握一只哑铃举在胸口上方，掌心相对（握把顺着身体）、手臂接近伸直（肘 ≥172°）；(1) 飞鸟：手肘微屈（约 160°）向两侧张开，到大臂轻触垫子停 0.3 s（掌心转为朝上偏内）(2) 大臂留在垫上并稍收向身体（约 65°），屈肘把哑铃收到胸口两侧、前臂竖直，前臂转到掌心朝脚（地板卧推底部）(3) 从胸口两侧推回起始位，掌心转回相对、肘伸直；一次 5.0 s（顶 0.3、张开 1.6、触垫 0.3、收到胸侧 0.9、底部 0.2、推起 1.3、顶 0.4），2 次 10 s，首尾帧相同；区别于 h-db-floor-fly（只张合不推）、h-db-floor-press（只推不飞鸟）；身体沿用 h-db-tate-press 仰卧屈膝，哑铃握持沿用 h-db-tate-press 双手握铃；手臂在胸坐标三关键位（顶 / 飞鸟底 / 推举底）之间 slerp 上臂、前臂与掌心方向",
+    "selectedSpec": "drill-anim/specs/h-db-floor-fly-to-press.js",
+    "relatedPublishedAction": "h-db-floor-fly"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}

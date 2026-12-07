@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "h-diamond-pushup",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/h-diamond-pushup-r2.js"
   ],
@@ -10,31 +10,53 @@
     "en": "Diamond Push-Up"
   },
   "purpose": {
-    "zh": "双手在胸前靠拢，用窄支撑面完成推起。",
-    "en": "Press from a narrow base with the hands close under the chest."
+    "zh": "两手在胸口下面靠拢做俯卧撑，重点练大臂后面和胸口",
+    "en": "Hands close together under your chest puts the work on the backs of your arms and your chest."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "两手靠近胸前，肘尖朝后。",
-        "en": "Bring your hands close beneath the chest and point the elbows back."
+        "zh": "两手靠拢在胸口下面，手肘贴着身体往下放",
+        "en": "Hands together under your chest, elbows hug your sides as you lower"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "胸口朝手的位置下放，弯肘时手肘沿身体两侧向后。",
-        "en": "Lower your chest toward the hands and let the elbows travel back alongside the torso."
+        "zh": "拇指和食指快碰上，胸口落到手背上方。",
+        "en": "Thumbs and index fingers nearly touching; lower your chest to just above your hands."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "从头到脚跟一条直线，推起来时用大臂后面把地推开。",
+        "en": "One line from head to heels; push the floor away with the backs of your arms."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "手掌靠拢后，手肘仍向两侧平着张开。",
-      "en": "Pointing the elbows straight sideways with the hands close together."
+      "zh": "两手靠拢了，手肘还往两边平着张开",
+      "en": "Hands together but elbows flaring straight out."
+    },
+    {
+      "zh": "屁股撅高或腰往下塌",
+      "en": "Hips piking up or sagging."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "做不满就跪着做，或手撑在凳子上",
+      "en": "Can't finish? Drop to your knees or put your hands on a bench."
+    },
+    {
+      "zh": "手腕或手肘疼就把两手分开一点",
+      "en": "If your wrists or elbows hurt, move your hands a bit wider."
     }
   ],
   "tags": {
@@ -57,16 +79,16 @@
   "alternative": "triceps-A",
   "phases": {
     "start": {
-      "zh": "控制下放",
-      "en": "Lower with control"
+      "zh": "往下放",
+      "en": "Lower"
     },
     "peak": {
-      "zh": "到达低位",
-      "en": "Reach the bottom"
+      "zh": "停一下",
+      "en": "Pause"
     },
     "end": {
-      "zh": "推回起点",
-      "en": "Press back up"
+      "zh": "撑起来",
+      "en": "Push up"
     }
   },
   "defaultDose": {
@@ -81,20 +103,81 @@
     "phases": [
       {
         "id": "go",
-        "seconds": 1.55
+        "seconds": 1.5
       },
       {
         "id": "hold",
-        "seconds": 0.2
+        "seconds": 0.5
       },
       {
         "id": "back",
-        "seconds": 1.2
+        "seconds": 1.0
       },
       {
         "id": "rest",
-        "seconds": 1.05
+        "seconds": 0.5
       }
-    ]
+    ],
+    "source": "real-tempo r3"
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 3.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "手肘贴着身体，别往外张",
+        "en": "Elbows hug your sides",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 4,
+        "role": "form",
+        "zh": "从头到脚跟一条直线",
+        "en": "Head to heels in one line",
+        "from": [
+          "cue3",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
+  },
+  "review": {
+    "audit-r1": {
+      "changes": [
+        "口径示范（草稿→r3 标准）：书面腔改教练口语、主提示去句号、常见错补到 2 条、补 cautions、节奏按真实带练 [1.55, 0.2, 1.2, 1.05]→[1.5, 0.5, 1.0, 0.5]（source real-tempo r3）、补 voiceGuide（2 句讲解+最后一次，需新合成语音）；reviewStatus draft→ai-reviewed-r3"
+      ],
+      "flags": [],
+      "by": "Hark audit-r1-b 2026-12-05"
+    }
   }
 }

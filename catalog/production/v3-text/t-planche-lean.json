@@ -1,0 +1,184 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "t-planche-lean",
+ "reviewStatus": "draft-ai-needs-user-review",
+ "sources": [
+  "catalog/production/thomas-supplement-r1/brief-2026-11-19 (托马斯动作库补充-制作说明 item 3)",
+  "drill-anim/specs/t-planche-lean.js",
+  "tools/thomas-sup/standards/t-planche-lean.md"
+ ],
+ "name": {
+  "zh": "俄挺前倾入门",
+  "en": "Beginner Planche Lean"
+ },
+ "purpose": {
+  "zh": "练肩前侧和手腕，团身俄挺前的一级（初级前倾）",
+  "en": "Trains the front of your shoulders and wrists; the step before the tuck planche (beginner lean)."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手臂锁直，肩膀往前移过手腕",
+    "en": "Arms locked, shift your shoulders past your wrists"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "脚尖踩住垫子往前滚，整个人一起往前走，先过手腕一个拳头左右就够了。",
+    "en": "Roll forward over your toes and move as one piece; about a fist past your wrists is plenty to start."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "肩胛骨把地推开、往下压，别让肩膀往耳朵那边耸。",
+    "en": "Push the floor away and press your shoulders down, away from your ears."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "屁股微微往里收，从头到脚跟一条线，手指往外转一点手腕更舒服。",
+    "en": "Tuck your tailbone a little, head to heels in one line; turning your fingers out eases your wrists."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "屈肘了",
+   "en": "Bending your elbows."
+  },
+  {
+   "zh": "肩胛骨夹紧，没把地面推开",
+   "en": "Squeezing your shoulder blades instead of pushing the floor away."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "手腕吃不住就少往前一点，从过手腕 5 厘米开始",
+   "en": "If your wrists can't take it, lean less and start about 5 cm past your wrists."
+  },
+  {
+   "zh": "屁股微微收，别塌腰也别撅屁股",
+   "en": "Tuck your tailbone a little; don't sag or pike."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "deltoids",
+   "chest"
+  ],
+  "synergistMuscles": [
+   "forearms",
+   "core",
+   "triceps"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "plank",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "time",
+  "sets": 3,
+  "seconds": 10,
+  "restSeconds": 60
+ },
+ "phases": {
+  "start": {
+   "zh": "肩往前送",
+   "en": "Lean forward"
+  },
+  "peak": {
+   "zh": "就停这里",
+   "en": "Stay there"
+  },
+  "end": {
+   "zh": "身体退回",
+   "en": "Lean back"
+  }
+ },
+ "training": {
+  "kind": "hold",
+  "leadSeconds": 1
+ },
+ "thomasSupplement": {
+  "version": "r2",
+  "item": "3",
+  "thomasAngle": "10 / 14 移重",
+  "camera": "正侧面（清楚显示肩超过手腕多少）",
+  "doseBrief": "3–4 组 × 10–15 秒，休 60–120 秒",
+  "status": "draft-awaiting-user-review",
+  "note": "defaultDose takes the low end of the brief range; the range is in doseBrief. r2 animation is the beginner lean: shoulders about 11 cm past the wrists, held about 4 s, arms locked, shoulder blades pushed apart and down.",
+  "standard": "tools/thomas-sup/standards/t-planche-lean.md"
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "hold",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "set": [
+   {
+    "at": 0,
+    "key": "p.go"
+   },
+   {
+    "at": 3,
+    "role": "posture",
+    "zh": "手臂锁直，把地推开，肩往下压",
+    "en": "Arms locked, push the floor, shoulders down",
+    "from": [
+     "cue1",
+     "cue3",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "at": 7,
+    "key": "n.3"
+   },
+   {
+    "at": 8,
+    "key": "n.2"
+   },
+   {
+    "at": 9,
+    "key": "n.1"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.release",
+    "p.rest",
+    "sec.60"
+   ],
+   "allDone": [
+    "p.release",
+    "p.nice"
+   ]
+  }
+ },
+ "review": {
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "卡片改 2 错误 + 2 注意：保留错误 「屈肘了」、「肩胛骨夹紧，没把地面推开」；「塌腰或撅臀」改写进注意事项「屁股微微收，别塌腰也别撅屁股」",
+    "改名 俄挺前倾 / Planche Lean → 俄挺前倾入门 / Beginner Planche Lean",
+    "defaultDose {'mode': 'time', 'sets': 3, 'seconds': 10, 'restSeconds': 90} → {'mode': 'time', 'sets': 3, 'seconds': 10, 'restSeconds': 60}"
+   ]
+  }
+ }
+}

@@ -1,7 +1,7 @@
 {
   "format": "pose-hub-action-text@1",
   "id": "t-roll-chest-opener",
-  "reviewStatus": "draft-ai-needs-user-review",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
   "sources": [
     "drill-anim/specs/t-roll-chest-opener-r2.js",
     "tools/extra-neck-roller-r1/standards/t-roll-chest-opener.json"
@@ -11,69 +11,57 @@
     "en": "Foam Roller Chest Opener"
   },
   "purpose": {
-    "zh": "沿长轴仰卧，缓缓打开双臂，伸展胸前和肩膀前侧。",
-    "en": "Lie lengthwise on a long roller and open both arms to stretch the chest and front of the shoulders."
+    "zh": "顺着泡沫轴躺好，两臂往两边打开，拉开胸口和肩膀前面",
+    "en": "Lie along a foam roller with your arms open to stretch your chest and the fronts of your shoulders."
   },
   "cues": [
     {
       "id": "cue1",
       "primary": true,
       "text": {
-        "zh": "纵躺在泡沫轴上，双臂从 W 慢慢滑到仙人掌位，呼吸保持",
-        "en": "Lie along the roller, slide the arms from a W into a goal-post shape, breathe and hold"
+        "zh": "顺着轴躺好，两臂摆成仙人掌往地上沉",
+        "en": "Lie along the roller, arms in a goal-post shape sinking toward the floor"
       }
     },
     {
       "id": "cue2",
       "primary": false,
       "text": {
-        "zh": "坐在泡沫轴一端，慢慢躺下，让泡沫轴从尾骨一直托到后脑，头放在轴上不悬空。",
-        "en": "Sit at one end of the roller and lie back so it supports you from the tailbone to the back of the head; the head rests on it, not hanging off."
+        "zh": "从尾骨到后脑都躺在轴上，弯膝踩地，两脚跟胯一样宽。",
+        "en": "Roller under you from tailbone to the back of your head, knees bent, feet hip-width."
       }
     },
     {
       "id": "cue3",
       "primary": false,
       "text": {
-        "zh": "屈膝，双脚踩地与髋同宽，帮身体保持平衡。",
-        "en": "Bend the knees with the feet flat and hip-width apart for balance."
-      }
-    },
-    {
-      "id": "cue4",
-      "primary": false,
-      "text": {
-        "zh": "双臂向两侧打开，屈肘成低位 W，手背朝地；慢慢往上滑到仙人掌位，让肩前侧往地面沉。",
-        "en": "Open the arms out to the sides, elbows bent in a low W, backs of the hands toward the floor; slide them slowly up into a goal-post shape and let the fronts of the shoulders sink toward the floor."
+        "zh": "手肘弯着、手背朝地，两臂从低处往上滑到肩膀前面有拉的位置。",
+        "en": "Elbows bent, backs of the hands down. Slide your arms up until the fronts of your shoulders stretch."
       }
     }
   ],
   "commonErrors": [
     {
-      "zh": "用力把手臂往下压",
-      "en": "Forcing the arms down."
+      "zh": "使劲把手往地上压",
+      "en": "Forcing your arms down."
     },
     {
-      "zh": "拱腰、肋骨外翻",
-      "en": "Arching the lower back and flaring the ribs."
-    },
-    {
-      "zh": "头悬在泡沫轴外",
-      "en": "Letting the head hang off the end."
+      "zh": "腰拱起来，肋骨往上翻",
+      "en": "Arching your lower back so your ribs pop up."
     }
   ],
   "cautions": [
     {
-      "zh": "压力以能自然呼吸为准。出现刺痛或发麻时停下。",
-      "en": "Use pressure that lets you breathe comfortably. Stop if you feel sharp pain or numbness."
+      "zh": "选够长的轴，头和屁股都要托住",
+      "en": "Use a roller long enough to hold both your head and hips."
     },
     {
-      "zh": "选能同时托住头和骨盆的长轴；手臂只打开到肩前舒服的位置。",
-      "en": "Use a roller long enough to support both head and pelvis. Open the arms only as far as the shoulders remain comfortable."
+      "zh": "手发麻就把手臂往下挪一点",
+      "en": "If your hands tingle, move your arms a little lower."
     }
   ],
   "tags": {
-    "category": "mobility",
+    "category": "stretch",
     "activeMuscles": [
       "chest",
       "deltoids"
@@ -89,26 +77,103 @@
   "unilateral": false,
   "defaultDose": {
     "mode": "time",
-    "sets": 1,
+    "sets": 2,
     "seconds": 30,
     "restSeconds": 15
   },
   "phases": {
     "start": {
-      "zh": "低位 W",
-      "en": "Low W"
+      "zh": "两臂打开",
+      "en": "Arms open"
     },
     "peak": {
       "zh": "仙人掌位",
-      "en": "Goal post"
+      "en": "Goal-post arms"
     },
     "end": {
-      "zh": "滑回 W",
-      "en": "Back to the W"
+      "zh": "胸口打开",
+      "en": "Chest open"
     }
   },
   "training": {
     "kind": "hold",
     "leadSeconds": 1
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "audit-r1 D（2026-12-05）：旧稿按 STYLE r3 整条重写（教练口吻、主提示无句号、常见错误 2 条、注意事项 2 条、补 voiceGuide、节奏 real-tempo r3、单侧不写死左右），reviewStatus 改 r3",
+        "audit-r1 D（2026-12-05）：category mobility → stretch（静止打开胸口，按静态拉伸 2×30 s）",
+        "audit-r1 D（2026-12-05）：补 voiceGuide"
+      ],
+      "flags": []
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 4,
+        "role": "posture",
+        "zh": "两臂自己往下沉，别使劲压",
+        "en": "Let your arms sink, no forcing",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "at": 12,
+        "role": "halfway",
+        "zh": "肋骨往下收，腰贴着轴",
+        "en": "Ribs down, lower back on the roller",
+        "from": [
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "at": 20,
+        "role": "safety",
+        "zh": "手发麻就把手臂往下挪一点",
+        "en": "Hands tingling? Slide your arms down a bit",
+        "from": [
+          "cautions[1]"
+        ]
+      },
+      {
+        "at": 27,
+        "key": "n.3"
+      },
+      {
+        "at": 28,
+        "key": "n.2"
+      },
+      {
+        "at": 29,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.release",
+        "p.rest",
+        "sec.15"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    }
   }
 }

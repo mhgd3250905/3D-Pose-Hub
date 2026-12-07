@@ -1,0 +1,186 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "h-sumo-squat-calf-raise",
+ "reviewStatus": "ai-reviewed-r3-needs-user-review",
+ "sources": [
+  "drill-anim/specs/h-sumo-squat-calf-raise.js",
+  "catalog/production/fitness-b12/README.md"
+ ],
+ "name": {
+  "zh": "马步提踵",
+  "en": "Horse Stance Calf Raise"
+ },
+ "purpose": {
+  "zh": "蹲在马步里踮脚，大腿和小腿一起练",
+  "en": "Calf raises while holding a wide horse stance, working thighs and calves together."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "蹲住马步不起身，只把脚后跟踮起来",
+    "en": "Stay in the horse stance, lift only your heels"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "两脚比肩宽一倍，脚尖朝外，膝盖对着脚尖。",
+    "en": "Feet about twice shoulder width, toes out, knees over your toes."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "踮起时大脚趾那边压地，脚踝别往外歪。",
+    "en": "Press through the big-toe side as you rise; don't let the ankles roll out."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "一踮脚人就站起来了",
+   "en": "Standing up every time the heels lift."
+  },
+  {
+   "zh": "膝盖往里倒",
+   "en": "Knees falling inward."
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "膝盖疼就蹲浅一点",
+   "en": "If your knees hurt, don't squat as deep."
+  },
+  {
+   "zh": "站不稳就一只手扶墙做",
+   "en": "If you wobble, rest one hand on a wall."
+  }
+ ],
+ "tags": {
+  "category": "strength",
+  "activeMuscles": [
+   "calves",
+   "quadriceps"
+  ],
+  "synergistMuscles": [
+   "glutes",
+   "adductors"
+  ],
+  "equipment": [],
+  "position": "standing",
+  "difficulty": 2
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 3,
+  "reps": 12,
+  "restSeconds": 45
+ },
+ "phases": {
+  "start": {
+   "zh": "踮脚",
+   "en": "Heels up"
+  },
+  "peak": {
+   "zh": "踮住",
+   "en": "Hold high"
+  },
+  "end": {
+   "zh": "落脚跟",
+   "en": "Heels down"
+  }
+ },
+ "training": {
+  "kind": "rep_hold",
+  "leadSeconds": 1,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 1.0
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   }
+  ],
+  "source": "real-tempo r3"
+ },
+ "review": {
+  "r3": {
+   "changes": [
+    "meta-r1 新写：马步底座（h-horse-stance），在马步里提踵 26°（b12 spec）",
+    "计数单位是提踵：顶点停约 1 s → rep_hold，1.0+1.0+1.0=3.0 s；3×12，休息 45 s；整组蹲着，下蹲/起身不计次"
+   ],
+   "flags": [
+    "英文名用 Horse Stance Calf Raise（与中文「马步」一致），id 里的 sumo 未改"
+   ]
+  },
+  "audit-r1": {
+   "changes": [
+    "r2 口径（全库审核第二轮 G 组 2026-12-05）：commonErrors 3→2 条；删 脚踝往外翻，压在小脚趾那边"
+   ],
+   "flags": [],
+   "r2By": "qua audit-r1 第二轮 G 组 2026-12-05"
+  }
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 3.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 2,
+    "role": "form",
+    "zh": "蹲着别起身",
+    "en": "Stay low in the squat",
+    "from": [
+     "cue1",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "halfway",
+    "zh": "膝盖对着脚尖",
+    "en": "Knees over your toes",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 11,
+    "key": "p.last_rep"
+   }
+  ],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.45"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ }
+}

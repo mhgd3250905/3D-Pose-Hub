@@ -1,0 +1,214 @@
+{
+ "format": "pose-hub-action-text@1",
+ "id": "t-quadruped-backhand-press",
+ "reviewStatus": "draft-ai-needs-user-review",
+ "sources": [
+  "Flare 练前热身（开哥实战版）r1 2026-11-25（hark-mhgd 19:49 派单，开哥定稿 5 个动作，19:51 放行样片）：跪姿手背撑地挤压（单向）",
+  "drill-anim/specs/t-quadruped-backhand-press.js",
+  "tools/flare-warmup-r1/standards/t-quadruped-backhand-press.md"
+ ],
+ "name": {
+  "zh": "跪姿手背撑地挤压",
+  "en": "Quadruped Back-of-Hand Press"
+ },
+ "purpose": {
+  "zh": "跪姿、手背撑地、手腕屈着，轻轻往地面压再放松，热身手腕伸肌和手背一侧",
+  "en": "Kneeling with the backs of the hands on the mat and wrists bent, press gently into the floor and release to warm up the back of the wrist."
+ },
+ "cues": [
+  {
+   "id": "cue1",
+   "primary": true,
+   "text": {
+    "zh": "手背贴地，轻轻往下压再放松",
+    "en": "Backs of the hands down, press gently, release"
+   }
+  },
+  {
+   "id": "cue2",
+   "primary": false,
+   "text": {
+    "zh": "跪姿，双手手背着地、手腕弯着，手指朝向膝盖，手臂伸直。",
+    "en": "Kneel with the backs of your hands on the mat, wrists bent, fingers pointing at your knees, arms straight."
+   }
+  },
+  {
+   "id": "cue3",
+   "primary": false,
+   "text": {
+    "zh": "手腕几乎不动，往地面方向施压、肩胛推地，停一下再放松，算 1 次。",
+    "en": "Wrists barely move: press toward the floor, push the shoulder blades away, pause, release. That's one."
+   }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "不前后左右移重心，力度由轻到中等。",
+    "en": "Don't shift forward, back or sideways; light to moderate pressure."
+   }
+  }
+ ],
+ "commonErrors": [
+  {
+   "zh": "身体往前或往后移重心",
+   "en": "Shifting the weight forward or back"
+  },
+  {
+   "zh": "压得太猛",
+   "en": "Pressing too hard"
+  }
+ ],
+ "cautions": [
+  {
+   "zh": "手背或手腕刺疼就少压一点，还疼就停",
+   "en": "If the back of your hand or wrist hurts sharply, press less. Stop if it still hurts."
+  },
+  {
+   "zh": "手臂一直伸直，靠身体重量往下压",
+   "en": "Keep your arms straight and let your body weight do the pressing."
+  }
+ ],
+ "tags": {
+  "category": "mobility",
+  "activeMuscles": [
+   "forearms"
+  ],
+  "synergistMuscles": [
+   "serratus"
+  ],
+  "equipment": [
+   "mat"
+  ],
+  "position": "kneeling",
+  "difficulty": 1
+ },
+ "unilateral": false,
+ "defaultDose": {
+  "mode": "reps",
+  "sets": 1,
+  "reps": 10,
+  "restSeconds": 20
+ },
+ "doseRange": {
+  "sets": [
+   1,
+   2
+  ],
+  "reps": [
+   6,
+   15
+  ],
+  "restSeconds": [
+   0,
+   60
+  ]
+ },
+ "phases": {
+  "start": {
+   "zh": "手背贴地",
+   "en": "Backs of hands down"
+  },
+  "peak": {
+   "zh": "手背往下压",
+   "en": "Press"
+  },
+  "end": {
+   "zh": "手腕放松",
+   "en": "Release"
+  }
+ },
+ "training": {
+  "kind": "rep_updown",
+  "leadSeconds": 2,
+  "phases": [
+   {
+    "id": "go",
+    "seconds": 1.2
+   },
+   {
+    "id": "hold",
+    "seconds": 0.8
+   },
+   {
+    "id": "back",
+    "seconds": 1.2
+   },
+   {
+    "id": "rest",
+    "seconds": 0.8
+   }
+  ],
+  "source": "warmup r1 animation tempo (4 s per press: 1.2 s press, 0.8 s hold, 1.2 s release, 0.8 s); 开哥：轻压后放松算 1 次，共 10 次"
+ },
+ "flareWarmup": {
+  "version": "r1",
+  "item": "跪姿手背撑地挤压（单向）",
+  "status": "draft-awaiting-user-review",
+  "doseStatus": "开哥定稿剂量（文字为 AI 草稿，未审）",
+  "camera": "侧前方 + 手部特写（看得到手背贴地、屈腕、手指朝膝）",
+  "doseBrief": "开哥：10 次",
+  "note": "Animation r1: the press is drawn as a scapular push (shoulder blades push the floor away, chest rises ~1.5 cm over the same spot) so the weight does not shift; wrists flexed ~94 deg and still. 8 s loop = 2 presses.",
+  "standard": "tools/flare-warmup-r1/standards/t-quadruped-backhand-press.md"
+ },
+ "voiceGuide": {
+  "format": "pose-hub-voice-guide@1",
+  "status": "script-only",
+  "mode": "reps",
+  "speechRate": {
+   "zhCharsPerSecond": 4,
+   "enWordsPerSecond": 2.5
+  },
+  "sharedVocabulary": "catalog/voice-v2/script.json#common",
+  "repSeconds": 4.0,
+  "phaseCues": "none",
+  "count": {
+   "key": "n.{rep}",
+   "at": "rep-end"
+  },
+  "reminders": [
+   {
+    "afterRep": 3,
+    "role": "form",
+    "zh": "手腕不动，往地面压，别往前移",
+    "en": "Wrists still, press down, don't lean forward",
+    "from": [
+     "cue3",
+     "commonErrors[0]"
+    ]
+   },
+   {
+    "afterRep": 6,
+    "role": "form",
+    "zh": "手臂伸直，力度轻一点",
+    "en": "Arms straight, keep it gentle",
+    "from": [
+     "cue2",
+     "commonErrors[1]"
+    ]
+   },
+   {
+    "afterRep": 9,
+    "key": "p.last_rep"
+   }
+  ],
+  "before": [],
+  "afterSet": {
+   "moreSets": [
+    "p.rest",
+    "sec.20"
+   ],
+   "allDone": [
+    "p.nice"
+   ]
+  }
+ },
+ "review": {
+  "userFixR1": {
+   "source": "tools/audit-r1/user-review/{qua,hark}.md（mhgd 定夺 2026-12-05）",
+   "changes": [
+    "卡片改 2 错误 + 2 注意：保留错误 「身体往前或往后移重心」、「压得太猛」；「弯手肘」改写进注意事项「手臂一直伸直，靠身体重量往下压」"
+   ]
+  }
+ }
+}
