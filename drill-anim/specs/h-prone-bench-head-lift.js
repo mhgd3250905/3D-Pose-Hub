@@ -13,11 +13,12 @@ import { proneBody } from '../lib/neck-relief-floor-r1.mjs';
 import { bodyX, add, nrm } from './_fb3h-body.mjs';
 
 const DUR = 8, REP = 4;
-export const CAL = { BH: 0.44, EDGE: 0.0, BL: 1.2, FLEX0: 0, FLEX1: 45, WRIST: [0.05, 0.19, 0.215], FING: [0.55, -1, 0.05] };
+export const CAL = { BH: 0.44, EDGE: 0.0, BL: 1.2, FLEX0: 0, FLEX1: 45, WRIST: [0.05, 0.19, 0.215], FING: [0.55, -1, 0.05], ANK_UP: 0.003 };
 // 0 = head in line with the back, 1 = head sunk; top hold 0-0.4, sink 0.4-2.4, bottom stop 2.4-2.8, lift 2.8-3.8, top 3.8-4.0
 export const sink = keys([[0, 0], [0.4, 0], [2.4, 1], [2.8, 1], [3.8, 0]], REP);
 const DY = CAL.BH - 0.006;                                  // proneBody lies on a 6 mm mat; here on the bench pad
 const body = proneBody({});
+for (const sd of ['left', 'right']) body.feet[sd] = { ...body.feet[sd], ankle: r4([body.feet[sd].ankle[0], body.feet[sd].ankle[1] + CAL.ANK_UP, body.feet[sd].ankle[2]]) };
 body.pelvis = r4([body.pelvis[0], body.pelvis[1] + DY, body.pelvis[2]]);
 const X = bodyX(body.pelvis, body.hips, body.chest.waist.map(([ax, d]) => [ax, d]));
 const zs = side => side === 'left' ? -1 : 1;
@@ -28,8 +29,10 @@ function hand(side) {
     normal: r4([0, 0, -z]), pole: r4(add(S, [-0.35, -0.15, z * 0.25])) };
 }
 body.hands = { left: hand('left'), right: hand('right') };
-// feet as proneBody (t-prone-t-w): legs long and flat; the solver's 'ankle limited to leg length' note is the same as t-prone-t-w's
-// (12 mm higher ankles, as in h-prone-y-back-extension-hold, bent the knees to 163 deg and lifted the legs off the bench)
+// feet as proneBody (t-prone-t-w), with the rest-frame ankle target raised ANK_UP = 3 mm toward the hip (2026-12-07 r2): the t-prone-t-w
+// target sat 2-3 mm beyond the real leg length, so every frame carried the hub's 'ankle limited to leg length' note. At +3 mm the legs
+// stay long (knee 177.7 deg), thighs +2.7 mm / shins +0.5 mm over the bench, and the solver reports 0 notes on all 240 frames
+// (+2 mm still noted; +4 mm bent the knee to 173.9 deg; +12 mm, as in h-prone-y-back-extension-hold, bent it to 163 deg)
 const P = build(DUR, body, { sink });
 export const probe = { X, body, DY };
 export default {

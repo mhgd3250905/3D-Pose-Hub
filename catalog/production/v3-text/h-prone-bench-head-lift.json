@@ -38,6 +38,14 @@
     "zh": "让头一点点往下沉，下巴靠向胸口，沉到底稍停；再用脖子后面的力气把头抬起来，抬到后脑勺和后背在一条线上就停，别再往上仰。",
     "en": "Let your head sink little by little, chin toward your chest, and pause at the bottom. Then use the back of your neck to lift your head until the back of your head is in line with your back. Stop there; don't tip it further up."
    }
+  },
+  {
+   "id": "cue4",
+   "primary": false,
+   "text": {
+    "zh": "头往下沉时吸气，抬头时呼气，别憋气。",
+    "en": "Breathe in as your head sinks and breathe out as you lift it; don't hold your breath."
+   }
   }
  ],
  "commonErrors": [
@@ -148,7 +156,7 @@
     "与 t-supine-chin-tuck-head-lift（仰卧收下巴抬头，练脖子前面）、t-quadruped-neck-control（四点跪颈部控制，头有地心引力但幅度小、无凳）、h-side-lying-neck-lift（侧卧侧抬头）、t-standing-neck-isometric（站姿手抵头静力）区分：本条俯卧、头悬空在凳外，整颗头的重量由脖子后面上下抬放；UP 视频的仰卧沙发边版≈t-supine-chin-tuck-head-lift，未做",
     "查重关键词（悬头 / 俯卧抬头 / 凳沿 / 颈后侧 / 颈伸；prone neck extension / head hang / bench neck）：ids.tsv（origin/main + 13 个 fitness-r14* 远端分支 1593 个 id）与 mhgd 已占 12 个 id 均无同动作",
     "原视频是沙发扶手/沙发边，这里用平凳；居家可用结实的沙发边或床边代替（ai-tags substitutes 未列，因词表无 sofa/bed，写 requiredEquipment bench）——请开哥定是否改成床边",
-    "检测（neck-relief r1 check.mjs，stride 1，240 帧）：肘 129.4° 全程不变、膝 179.9°；躯干最低 442 mm（凳面 440 mm，+2 mm 贴凳）、腿 446–460 mm、脚 441.7 mm，手指尖最低 37 mm（不碰地）；头最低 408 mm（沉到底）；求解提示「脚踝按真实腿长限制」、胶囊自检 shinR|thighL 约 48.5 mm 与已发布 t-prone-t-w 同一俯卧腿型（同 fitness-r14 h-prone-w-raise 记录，测量伪影）；把脚踝抬 12 mm 去提示会让膝弯到 163°、腿离开凳面，故保留原腿型",
+    "检测（neck-relief r1 check.mjs，stride 1，240 帧）：肘 129.4° 全程不变、膝 177.7°；躯干最低 442 mm（凳面 440 mm，+2 mm 贴凳）、腿 446–462 mm、脚 441.6 mm，手指尖最低 37 mm（不碰地）；头最低 408 mm（沉到底）；r2：脚踝目标向胯方向收 3 mm，求解告警 240 帧全 0（原 t-prone-t-w 腿型每帧报「脚踝按真实腿长限制」）；胶囊自检 shinR|thighL 约 48.7 mm 为两腿并拢的胶囊重叠",
     "bench 道具没有 QA 盒，身体–凳面距离按凳面高度 440 mm 与各部位最低点相减得出"
    ]
   }
