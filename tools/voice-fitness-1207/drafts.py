@@ -39,7 +39,7 @@ DRAFTS = {
     {"afterSet": {"moreSets": ["p.rest", "sec.60"], "allDone": ["p.nice"]}}),
  'h-wall-dead-bug': reps(4.0, [
     L(afterRep=2, role="form", zh="手臂伸直，手掌压着墙不滑", en="Arms straight, palms fixed on the wall", **{"from": ["cue1", "commonErrors[1]"]}),
-    L(afterRep=5, role="halfway", zh="腰一翘起来，脚跟就抬高点", en="Back arching? Aim the heel higher", **{"from": ["commonErrors[0]", "cautions[0]"]}),
+    L(afterRep=5, role="halfway", zh="腰翘起来，脚就抬高点", en="Back arching? Lift the heel higher", **{"from": ["commonErrors[0]", "cautions[0]"]}),
     {"afterRep": 9, "key": "p.last_rep"}],
     {"afterSet": {"moreSets": ["p.rest", "sec.45"], "allDone": ["p.nice"]}}),
  'h-wall-rear-foot-split-squat': reps(6.0, [
