@@ -23,7 +23,7 @@ import {spawn,spawnSync,execFileSync} from 'node:child_process';import {fileURLT
 const SELF=fileURLToPath(import.meta.url),HERE=path.dirname(SELF),ROOT=path.resolve(HERE,'../..');
 const LIB=JSON.parse(fs.readFileSync(path.join(HERE,'clips.json'),'utf8'));
 const BASE='96263447b0246667080fce9082ba4aace132822f';   // origin/main this branch starts from
-const RENDER='0e88c3301f35a4943ce9787014dbe9668480ab1f';   // content commit (clips, specs, recipes, tools)
+const RENDER='d3f1950ba6dbaded654f19fffa8fe20276c7e013';   // content commit (clips, specs, recipes, tools)
 const RENDER_EXCLUDE=['tools/vid-ep06-serratus/produce.mjs','tools/vid-ep06-serratus/RENDER-CARD.md','tools/vid-ep06-serratus/README.md','tools/vid-ep06-serratus/SELFCHECK.md','tools/vid-ep06-serratus/selfcheck.json','deliver/ep06-serratus'];
 // paths this branch adds (all new; preflight checks none of them exists in BASE)
 const ADDED=['tools/vid-ep06-serratus','catalog/production/vid-ep06-serratus','drill-anim/specs/_ep06-serratus.mjs','drill-anim/specs/vid-ep06-pushup-plus.js',

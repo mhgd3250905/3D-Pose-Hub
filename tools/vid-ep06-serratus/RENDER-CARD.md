@@ -22,7 +22,7 @@ git rev-parse origin/hark/vid-ep06-serratus
 ```
 - `git status` 有输出（未提交改动）→ 停下，贴出来。
 - 两个 `rev-parse` 必须完全相同，且等于派单消息里的 40 位 SHA；不同就停下。
-- 渲染内容提交（`produce.mjs` 里的 `RENDER`）= `0e88c33`；HEAD 是它之后只加了本卡 / 改了 `produce.mjs` 的提交，正常。基线 = main `9626344`（预检逐字节比对）。
+- 渲染内容提交（`produce.mjs` 里的 `RENDER`）= `d3f1950ba6dbaded654f19fffa8fe20276c7e013`；HEAD 是它之后只加了本卡 / 改了 `produce.mjs` 的提交，正常。基线 = main `9626344`（预检逐字节比对）。
 - python 要带 numpy + Pillow（不叫 `python` 时先 `$env:PYTHON="<python.exe 路径>"`）；PATH 上要有 `ffmpeg`；需要 Vite（脚本按 `drill-anim/config.json` 的端口自己起、结束自己关；端口被别的工作树占用会拒绝并提示换端口）。
 
 ## 第二步：渲染 + 关键点 + 合成 + 交付（一条命令）
