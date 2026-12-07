@@ -1,0 +1,291 @@
+{
+ "format": "pose-hub-vid-library@1",
+ "library": "vid-ep06-serratus",
+ "brief": "Breaking 科普 EP.06「俯卧撑+」素材（2026-12-07，开哥）：N1 俯卧撑+、N2 顶端塌肩错误对比（与 N1 逐帧对齐，只差顶端肩胛/上背）、N3 跪姿肩胛推（入门）；side + q34 两机位；V5 coach-v3r3-wristfix + toon r6，v5.scapulaShift + v5.segmentedSpine。只在 Pose-Hub 本地建档，不进 pack。",
+ "spec": {
+  "video": "720x1440 30fps H.264 yuv420p；上半 720x720 = RGB（直通色，未预乘），下半 720x720 = alpha 灰度（白=不透明）；透明底",
+  "loop": "6 秒 = 180 帧一整节可循环（第 180 帧 = 第 0 帧）；片段取母帧 [1, 181)（同 r2–r5）",
+  "look": "V5 日漫平涂 + 粗描边（coach-v3r3-wristfix + toon r6），光头，同一太阳光与硬边地面投影；瑜伽垫进渲染",
+  "cameras": {
+   "side": "正侧 [0, 0.05, 1]（人物左侧；地面动作坐标：头朝 -X、俯身朝地、左手 +Z）",
+   "q34": "斜前 3/4 [-0.62, 0.38, 0.69]（人物左前方、略俯，看得到上背）"
+  },
+  "cropGroup": "N1/N2 同机位一组（ep06-pair-side / ep06-pair-q34）：组内所有母帧 alpha 并集外扩 → 两版取景、比例逐帧一致"
+ },
+ "renders": [
+  {
+   "id": "vid-ep06-pushup-plus-side",
+   "kind": "hub",
+   "nameZh": "EP.06 N1 俯卧撑+（正侧）",
+   "spec": "drill-anim/specs/vid-ep06-pushup-plus.js",
+   "baseRecipe": "catalog/production/pushup-library-r1/recipes/h-standard-pushup.json",
+   "camera": {
+    "dir": [
+     0,
+     0.05,
+     1
+    ],
+    "fit": [
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis"
+    ],
+    "pad": 0.32,
+    "k": 1,
+    "at": 0.0
+   },
+   "why": "EP.06 N1 俯卧撑+；正侧机位；fit 只用 N1/N2 逐帧相同的关节（手掌/脚尖/骨盆），两版机位完全一致"
+  },
+  {
+   "id": "vid-ep06-pushup-plus-q34",
+   "kind": "hub",
+   "nameZh": "EP.06 N1 俯卧撑+（斜前 3/4）",
+   "spec": "drill-anim/specs/vid-ep06-pushup-plus.js",
+   "baseRecipe": "catalog/production/pushup-library-r1/recipes/h-standard-pushup.json",
+   "camera": {
+    "dir": [
+     -0.62,
+     0.38,
+     0.69
+    ],
+    "fit": [
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis"
+    ],
+    "pad": 0.32,
+    "k": 1,
+    "at": 0.0
+   },
+   "why": "EP.06 N1 俯卧撑+；斜前 3/4机位；fit 只用 N1/N2 逐帧相同的关节（手掌/脚尖/骨盆），两版机位完全一致"
+  },
+  {
+   "id": "vid-ep06-pushup-sag-side",
+   "kind": "hub",
+   "nameZh": "EP.06 N2 俯卧撑顶端塌肩（错误）（正侧）",
+   "spec": "drill-anim/specs/vid-ep06-pushup-sag.js",
+   "baseRecipe": "catalog/production/pushup-library-r1/recipes/h-standard-pushup.json",
+   "camera": {
+    "dir": [
+     0,
+     0.05,
+     1
+    ],
+    "fit": [
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis"
+    ],
+    "pad": 0.32,
+    "k": 1,
+    "at": 0.0
+   },
+   "why": "EP.06 N2 俯卧撑顶端塌肩（错误）；正侧机位；fit 只用 N1/N2 逐帧相同的关节（手掌/脚尖/骨盆），两版机位完全一致"
+  },
+  {
+   "id": "vid-ep06-pushup-sag-q34",
+   "kind": "hub",
+   "nameZh": "EP.06 N2 俯卧撑顶端塌肩（错误）（斜前 3/4）",
+   "spec": "drill-anim/specs/vid-ep06-pushup-sag.js",
+   "baseRecipe": "catalog/production/pushup-library-r1/recipes/h-standard-pushup.json",
+   "camera": {
+    "dir": [
+     -0.62,
+     0.38,
+     0.69
+    ],
+    "fit": [
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis"
+    ],
+    "pad": 0.32,
+    "k": 1,
+    "at": 0.0
+   },
+   "why": "EP.06 N2 俯卧撑顶端塌肩（错误）；斜前 3/4机位；fit 只用 N1/N2 逐帧相同的关节（手掌/脚尖/骨盆），两版机位完全一致"
+  },
+  {
+   "id": "vid-ep06-plus-kneel-side",
+   "kind": "hub",
+   "nameZh": "EP.06 N3 跪姿俯卧撑+（入门）（正侧）",
+   "spec": "drill-anim/specs/vid-ep06-plus-kneel.js",
+   "baseRecipe": "catalog/production/thomas-supplement-r1/recipes/t-kneeling-scap-pushup.json",
+   "camera": {
+    "dir": [
+     0,
+     0.05,
+     1
+    ],
+    "fit": [
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee"
+    ],
+    "pad": 0.32,
+    "k": 1,
+    "at": 0.0
+   },
+   "why": "EP.06 N3 跪姿俯卧撑+（入门）；正侧机位；fit 只用 N1/N2 逐帧相同的关节（手掌/脚尖/骨盆），两版机位完全一致"
+  },
+  {
+   "id": "vid-ep06-plus-kneel-q34",
+   "kind": "hub",
+   "nameZh": "EP.06 N3 跪姿俯卧撑+（入门）（斜前 3/4）",
+   "spec": "drill-anim/specs/vid-ep06-plus-kneel.js",
+   "baseRecipe": "catalog/production/thomas-supplement-r1/recipes/t-kneeling-scap-pushup.json",
+   "camera": {
+    "dir": [
+     -0.62,
+     0.38,
+     0.69
+    ],
+    "fit": [
+     "leftPalm",
+     "rightPalm",
+     "leftToe",
+     "rightToe",
+     "pelvis",
+     "leftKnee",
+     "rightKnee"
+    ],
+    "pad": 0.32,
+    "k": 1,
+    "at": 0.0
+   },
+   "why": "EP.06 N3 跪姿俯卧撑+（入门）；斜前 3/4机位；fit 只用 N1/N2 逐帧相同的关节（手掌/脚尖/骨盆），两版机位完全一致"
+  }
+ ],
+ "clips": [
+  {
+   "id": "vid-ep06-pushup-plus-side",
+   "render": "vid-ep06-pushup-plus-side",
+   "frames": [
+    1,
+    181
+   ],
+   "every": 1,
+   "repeat": 1,
+   "loop": true,
+   "category": "H",
+   "technique": "serratus",
+   "parts": [
+    "前锯肌",
+    "肩胛"
+   ],
+   "cropGroup": "ep06-pair-side",
+   "pair": "ep06-pair",
+   "note": "N1 俯卧撑+"
+  },
+  {
+   "id": "vid-ep06-pushup-plus-q34",
+   "render": "vid-ep06-pushup-plus-q34",
+   "frames": [
+    1,
+    181
+   ],
+   "every": 1,
+   "repeat": 1,
+   "loop": true,
+   "category": "H",
+   "technique": "serratus",
+   "parts": [
+    "前锯肌",
+    "肩胛"
+   ],
+   "cropGroup": "ep06-pair-q34",
+   "pair": "ep06-pair",
+   "note": "N1 俯卧撑+"
+  },
+  {
+   "id": "vid-ep06-pushup-sag-side",
+   "render": "vid-ep06-pushup-sag-side",
+   "frames": [
+    1,
+    181
+   ],
+   "every": 1,
+   "repeat": 1,
+   "loop": true,
+   "category": "H",
+   "technique": "serratus",
+   "parts": [
+    "前锯肌",
+    "肩胛"
+   ],
+   "cropGroup": "ep06-pair-side",
+   "pair": "ep06-pair",
+   "note": "N2 俯卧撑顶端塌肩（错误）"
+  },
+  {
+   "id": "vid-ep06-pushup-sag-q34",
+   "render": "vid-ep06-pushup-sag-q34",
+   "frames": [
+    1,
+    181
+   ],
+   "every": 1,
+   "repeat": 1,
+   "loop": true,
+   "category": "H",
+   "technique": "serratus",
+   "parts": [
+    "前锯肌",
+    "肩胛"
+   ],
+   "cropGroup": "ep06-pair-q34",
+   "pair": "ep06-pair",
+   "note": "N2 俯卧撑顶端塌肩（错误）"
+  },
+  {
+   "id": "vid-ep06-plus-kneel-side",
+   "render": "vid-ep06-plus-kneel-side",
+   "frames": [
+    1,
+    181
+   ],
+   "every": 1,
+   "repeat": 1,
+   "loop": true,
+   "category": "H",
+   "technique": "serratus",
+   "parts": [
+    "前锯肌",
+    "肩胛"
+   ],
+   "cropGroup": "ep06-kneel-side",
+   "note": "N3 跪姿俯卧撑+（入门）"
+  },
+  {
+   "id": "vid-ep06-plus-kneel-q34",
+   "render": "vid-ep06-plus-kneel-q34",
+   "frames": [
+    1,
+    181
+   ],
+   "every": 1,
+   "repeat": 1,
+   "loop": true,
+   "category": "H",
+   "technique": "serratus",
+   "parts": [
+    "前锯肌",
+    "肩胛"
+   ],
+   "cropGroup": "ep06-kneel-q34",
+   "note": "N3 跪姿俯卧撑+（入门）"
+  }
+ ]
+}

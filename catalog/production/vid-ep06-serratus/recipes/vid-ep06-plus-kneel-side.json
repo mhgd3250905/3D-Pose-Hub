@@ -1,0 +1,97 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "vid-ep06-plus-kneel-side",
+  "nameZh": "EP.06 N3 跪姿俯卧撑+（入门）（正侧）",
+  "spec": "drill-anim/specs/vid-ep06-plus-kneel.js",
+  "specSha256Lf": "a301005eb648d563827dbd2163e8750ed42bb0dd5ff5267681299497e6c35d18",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0,
+      0.05,
+      1
+    ],
+    "fit": [
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.32,
+    "k": 1,
+    "at": 0.0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.496,
+        0,
+        0
+      ],
+      "size": [
+        1.568,
+        0.87,
+        0.006
+      ],
+      "yaw": 0,
+      "source": "h-kneeling-pushup recipe"
+    }
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "vid-ep06-sample",
+    "method": "EP.06 video clip; base recipe skeleton (model / support hands / corrections / mat) unchanged."
+  },
+  "source": {
+    "registry": "tools/vid-ep06-serratus/clips.json",
+    "usage": "video-library"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "vidDepsSha256Lf": {
+    "drill-anim/specs/_ep06-serratus.mjs": "3e0cc7e4c72cd2967e2e4dbc68e38a3e03fb78c2fee88c4fbd8084da45509e32",
+    "drill-anim/specs/_floor-pushup-r1.mjs": "7635ecc61f85b4b191df790fd1a30108108327e864efb00219b90d45ac032a1d",
+    "drill-anim/specs/t-kneeling-scap-pushup.js": "b056c3612aa46ba52eff144e8eab174c4c664a1c334ff3dff7111b2e13e5c0b9",
+    "drill-anim/specs/h-kneeling-pushup-gc2.js": "74471a9d77eddca775a37ac15023bb6d5903e1b5748a88a3575a13faa4fb252b"
+  },
+  "vid": {
+    "library": "vid-ep06-serratus",
+    "render": "vid-ep06-plus-kneel-side",
+    "baseRecipe": "catalog/production/thomas-supplement-r1/recipes/t-kneeling-scap-pushup.json",
+    "baseRecipeSha256Lf": "ada5dd57b8324a8a461a5c85d00f2be43d1cfb6744e06a13e3291e7016999eb8",
+    "why": "EP.06 N3 跪姿俯卧撑+（入门）；正侧机位；fit 只用 N1/N2 逐帧相同的关节（手掌/脚尖/骨盆），两版机位完全一致"
+  }
+}
