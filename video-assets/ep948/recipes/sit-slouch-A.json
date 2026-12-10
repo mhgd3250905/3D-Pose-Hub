@@ -1,0 +1,43 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "sit-slouch-A",
+  "nameZh": "久坐塌腰 A 全景(q34)",
+  "nameEn": "Sit-Slouch A (3/4 full)",
+  "spec": "video-assets/ep948/specs/sit-slouch-A.js",
+  "specSha256Lf": "4a491fc3ba016e20d81062888e0626421a13840f7403d7255f161997aad4ccb3",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "video-assets/ep948/specs/sit-slouch-pose.mjs": "c002d491b60f1d31787bdf4fe420ba04aa926242eaa9800bd6efd81027f734db"
+  },
+  "model": { "profile": "training-human-v3-armfix", "version": "0.1.0-r2" },
+  "hands": { "left": "native", "right": "native" },
+  "camera": {
+    "dir": [-1, 0.22, 0.7],
+    "at": 5.0,
+    "pad": 0.14,
+    "k": 0.95,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "fit": ["head", "leftToe", "rightToe", "pelvis", "leftKnee", "rightKnee", "leftPalm", "rightPalm"]
+  },
+  "cameraScale": 1.15,
+  "output": { "groundShadow": false, "cameraMotion": false, "wholeCycleContentRect": true, "fps": 30, "exerciseMat": false },
+  "jointCorrections": [
+    { "profile": "upper-arm-contour-r3", "version": "0.1.0-r3" },
+    { "profile": "ankle-join-r5", "version": "0.1.0-r5" }
+  ],
+  "source": {
+    "brief": "EP.948 第3镜 @cause：久坐塌腰 sit-slouch-A/B 新动作（库内无现成动作）。站→坐下→靠回椅背→坐定→慢慢塌腰。",
+    "selectedSpec": "video-assets/ep948/specs/sit-slouch-A.js",
+    "originalRecipe": null
+  },
+  "_note": "V6 生产配方脚手架（新动作，production model = V6 per docs/BODY-ROUTING.md）。本机 headless WebGL 着色器编译失败，V6 未能在本地出片；正式出片请在 GPU 渲染机上用 tools/v6/render-masters-v6.mjs --recipe 本文件。",
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false
+}
