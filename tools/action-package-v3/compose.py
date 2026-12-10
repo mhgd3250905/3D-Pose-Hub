@@ -153,12 +153,18 @@ def main(argv=None):
         rest, peak_effort = min(f['pulse'] for f in loop), max(f['pulse'] for f in loop)
         if peak_effort <= rest:
             raise ValueError(f'Effort cue for {args.id} needs a varying pulse')
+        cue_motion = {}
+        advance = 0.0
+        for frame in loop:
+            effort = (frame['pulse'] - rest) / (peak_effort - rest)
+            advance = max(advance, effort) if effort > 0 else 0.0
+            cue_motion[frame['frame']] = (effort, advance)
         pkg_cue = {
             'source': cue_path.relative_to(REPO).as_posix(),
             'sourceSha256': sha(cue_path),
             'composeSha256': sha(Path(__file__).resolve()),
             'arrowRendererSha256': sha(HERE / 'effort_arrows.py'),
-            'clock': 'normalized master effort pulse',
+            'clock': 'normalized effort pulse with inward travel held during release',
         }
     pkg = {'format': 'pose-hub-action-package-v3@1', 'actionId': args.id, 'profile': {'id': profile['id'], 'sha256': profile['sha256']},
            'masters': ref(root, mdir / 'layer-manifest.json'), 'recipe': manifest['recipe'], 'productionModel': manifest['productionModel'],
@@ -179,8 +185,8 @@ def main(argv=None):
             if highlight and 'mask' in files:
                 im = blend_highlight(im, Image.open(root / files['mask']['path']), skin['highlightColor'], hl['blendBrightness'])
         if cue and highlight:
-            effort = (by_frame[frame]['pulse'] - rest) / (peak_effort - rest)
-            im = draw_arrows(im, cue['arrows'], fill, outline, effort)
+            effort, advance = cue_motion[frame]
+            im = draw_arrows(im, cue['arrows'], fill, outline, effort, advance)
         return im.crop(crop).resize((size, size), Image.Resampling.LANCZOS)
 
     def encode(cmd, frames_iter):

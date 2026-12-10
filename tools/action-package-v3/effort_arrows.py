@@ -1,33 +1,44 @@
-"""Composite a two-sided effort cue into a rendered action package."""
-from math import hypot
+"""Draw the approved effort directions as tapered, anti-aliased arrows."""
+from math import ceil, floor, hypot
 
 from PIL import Image, ImageDraw
 
 
-def draw_arrows(image, arrows, fill, outline, effort):
+def draw_arrows(image, arrows, fill, outline, effort, advance=1.0):
     if effort <= 0:
         return image
+
     width, height = image.size
-    layer = Image.new("RGBA", image.size)
-    draw = ImageDraw.Draw(layer)
-    color = (*fill, round(245 * effort))
-    border = (*outline, round(255 * effort))
+    output = image.copy()
+    alpha = round(255 * effort)
     for arrow in arrows:
         x0, y0 = arrow["tail"]
         x1, y1 = arrow["tip"]
-        start = (x0 * width, y0 * height)
-        end = (x1 * width, y1 * height)
-        length = hypot(end[0] - start[0], end[1] - start[1])
-        ux, uy = (end[0] - start[0]) / length, (end[1] - start[1]) / length
-        shaft, head, cap = .0065 * width, .014 * width, .018 * width
-        offset = (1 - effort) * .012 * width
+        vx, vy = (x1 - x0) * width, (y1 - y0) * height
+        length = hypot(vx, vy)
+        ux, uy = vx / length, vy / length
+        head = min(.028 * width, .30 * length)
+        offset = (1 - advance) * .025 * width
+        tip_x, tip_y = x1 * width - offset * ux, y1 * height - offset * uy
 
-        def point(along, across):
-            return (end[0] + (along - offset) * ux - across * uy,
-                    end[1] + (along - offset) * uy + across * ux)
-
-        silhouette = [point(-length, -shaft), point(-cap, -shaft), point(-cap, -head),
-                      point(0, 0), point(-cap, head), point(-cap, shaft),
-                      point(-length, shaft)]
-        draw.polygon(silhouette, fill=color, outline=border, width=max(1, round(.0023 * width)))
-    return Image.alpha_composite(image, layer)
+        # Build one tapered edge from the tail to the tip, then mirror it.
+        edge = [
+            (-length, .0007), (-length * .97, .0024), (-length * .64, .0038),
+            (-head * 1.08, .0056), (-head * 1.08, .0114),
+            (-head, .0134), (-head * .92, .0131), (0, 0),
+        ]
+        profile = edge + [(along, -across) for along, across in reversed(edge[:-1])]
+        points = [(tip_x + a * ux - b * width * uy, tip_y + a * uy + b * width * ux)
+                  for a, b in profile]
+        left = floor(min(x for x, _ in points)) - 2
+        top = floor(min(y for _, y in points)) - 2
+        right = ceil(max(x for x, _ in points)) + 2
+        bottom = ceil(max(y for _, y in points)) + 2
+        size = (right - left, bottom - top)
+        scale = 3
+        tile = Image.new("RGBA", (scale * size[0], scale * size[1]))
+        path = [((x - left) * scale, (y - top) * scale) for x, y in points]
+        ImageDraw.Draw(tile).polygon(path, fill=(*fill, alpha), outline=(*outline, alpha),
+                                     width=max(1, round(.0014 * width * scale)))
+        output.alpha_composite(tile.resize(size, Image.Resampling.LANCZOS), dest=(left, top))
+    return output
