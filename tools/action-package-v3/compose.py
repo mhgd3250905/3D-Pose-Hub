@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageColor
 
-from effort_arrows import draw_arrows
+from effort_arrows import arrow_motion, draw_arrows
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -138,7 +138,6 @@ def main(argv=None):
     peak, peak_rule = peak_frame(manifest, overrides)
     loop = [f for f in manifest['frames'] if not f['endpoint']]
     by_frame = {f['frame']: f for f in loop}
-    phases = {'start': loop[0]['frame'], 'peak': peak, 'end': loop[-1]['frame']}
     crop = tuple(frame_rec['crop'])
     hl = d['highlight']
     recipe_file = REPO / manifest['recipe']['path']
@@ -150,22 +149,22 @@ def main(argv=None):
             raise ValueError(f'Effort cue identity differs from {args.id}')
         fill = ImageColor.getrgb(cue['fill'])
         outline = ImageColor.getrgb(cue['outline'])
-        rest, peak_effort = min(f['pulse'] for f in loop), max(f['pulse'] for f in loop)
-        if peak_effort <= rest:
-            raise ValueError(f'Effort cue for {args.id} needs a varying pulse')
-        cue_motion = {}
-        advance = 0.0
-        for frame in loop:
-            effort = (frame['pulse'] - rest) / (peak_effort - rest)
-            advance = max(advance, effort) if effort > 0 else 0.0
-            cue_motion[frame['frame']] = (effort, advance)
+        motion = cue.get('motion', {})
+        cue_motion = arrow_motion(loop, motion.get('repeatSeconds'))
+        travel = motion.get('travelFraction', .025)
+        if motion.get('repeatSeconds') and peak_rule != 'override':
+            presses = [frame for frame, (effort, advance) in cue_motion.items()
+                       if effort >= 1 - 1e-6 and advance >= 1 - 1e-6]
+            peak = min(presses, key=lambda frame: abs(frame - peak))
+            peak_rule = 'full inward arrow position nearest the middle of the hold'
         pkg_cue = {
             'source': cue_path.relative_to(REPO).as_posix(),
             'sourceSha256': sha(cue_path),
             'composeSha256': sha(Path(__file__).resolve()),
             'arrowRendererSha256': sha(HERE / 'effort_arrows.py'),
-            'clock': 'normalized effort pulse with inward travel held during release',
+            'clock': 'master effort pulse and optional repeated arrow travel during the hold',
         }
+    phases = {'start': loop[0]['frame'], 'peak': peak, 'end': loop[-1]['frame']}
     pkg = {'format': 'pose-hub-action-package-v3@1', 'actionId': args.id, 'profile': {'id': profile['id'], 'sha256': profile['sha256']},
            'masters': ref(root, mdir / 'layer-manifest.json'), 'recipe': manifest['recipe'], 'productionModel': manifest['productionModel'],
            'authoringModel': manifest['authoringModel'], 'fps': manifest['fps'], 'durationSeconds': manifest['durationSeconds'],
@@ -186,7 +185,7 @@ def main(argv=None):
                 im = blend_highlight(im, Image.open(root / files['mask']['path']), skin['highlightColor'], hl['blendBrightness'])
         if cue and highlight:
             effort, advance = cue_motion[frame]
-            im = draw_arrows(im, cue['arrows'], fill, outline, effort, advance)
+            im = draw_arrows(im, cue['arrows'], fill, outline, effort, advance, travel)
         return im.crop(crop).resize((size, size), Image.Resampling.LANCZOS)
 
     def encode(cmd, frames_iter):

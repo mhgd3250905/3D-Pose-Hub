@@ -4,7 +4,40 @@ from math import ceil, floor, hypot
 from PIL import Image, ImageDraw
 
 
-def draw_arrows(image, arrows, fill, outline, effort, advance=1.0):
+def squeeze_cycle(cycles):
+    phase = cycles % 1.0
+    if phase <= .15 or phase >= .90:
+        return 1.0
+    if phase < .65:
+        t = (.65 - phase) / .50
+    else:
+        t = (phase - .65) / .25
+    return t * t * (3 - 2 * t)
+
+
+def arrow_motion(frames, repeat_seconds=None):
+    rest = min(frame["pulse"] for frame in frames)
+    peak = max(frame["pulse"] for frame in frames)
+    if peak <= rest:
+        raise ValueError("Effort arrows need a varying pulse")
+    positions = {}
+    advance = 0.0
+    hold_start = None
+    for frame in frames:
+        effort = (frame["pulse"] - rest) / (peak - rest)
+        if effort <= 0:
+            advance, hold_start = 0.0, None
+        elif repeat_seconds and effort >= 1 - 1e-6:
+            if hold_start is None:
+                hold_start = frame["time"]
+            advance = squeeze_cycle((frame["time"] - hold_start) / repeat_seconds)
+        elif hold_start is None:
+            advance = max(advance, effort)
+        positions[frame["frame"]] = (effort, advance)
+    return positions
+
+
+def draw_arrows(image, arrows, fill, outline, effort, advance=1.0, travel=.025):
     if effort <= 0:
         return image
 
@@ -18,7 +51,7 @@ def draw_arrows(image, arrows, fill, outline, effort, advance=1.0):
         length = hypot(vx, vy)
         ux, uy = vx / length, vy / length
         head = min(.028 * width, .30 * length)
-        offset = (1 - advance) * .025 * width
+        offset = (1 - advance) * travel * width
         tip_x, tip_y = x1 * width - offset * ux, y1 * height - offset * uy
 
         # Build one tapered edge from the tail to the tip, then mirror it.
