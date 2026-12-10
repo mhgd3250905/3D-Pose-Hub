@@ -1,6 +1,6 @@
 # Pose-Hub 动作库总表
 
-本表按稳定 ID 收录 644 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 304 个设计候选。
+本表按稳定 ID 收录 644 个动作。公开 r2-v44 有 339 项训练、1 项展示，另有 2 项本机成片已验收，302 个设计候选。
 点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。
 
 兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。
@@ -316,9 +316,9 @@
 | [坐椅徒手伸膝](actions/o-chair-knee-extension.json)<br>Chair-Seated Unloaded Knee Extension | [双语说明](../production/v3-text/o-chair-knee-extension.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 坐在椅子上不加重量练大腿前侧，工位、年长者或膝盖恢复期入门可选。 |
 | [双腿地面臀桥](actions/o-floor-glute-bridge.json)<br>Floor Glute Bridge | [双语说明](../production/v3-text/o-floor-glute-bridge.json) | 设计候选 | 下肢、核心 | 瑜伽垫 | 居家、健身房、酒店 | 仰卧屈膝、双脚踩稳，抬髋到肩髋膝成线后落下，用双腿一起练伸髋。 |
 | [坐椅提踵](actions/o-seated-calf-raise.json)<br>Chair-Seated Heel Raise | [双语说明](../production/v3-text/o-seated-calf-raise.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 坐着踮脚活动小腿和脚踝，工位久坐腿发沉时做。 |
-| [坐姿夹臀保持](actions/o-seated-glute-squeeze.json)<br>Seated Glute Squeeze | [双语说明](../production/v3-text/o-seated-glute-squeeze.json) | 设计候选 | 下肢 | 椅子/凳子 | 办公室、居家、酒店 | 坐在椅上、双脚着地，双侧臀大肌同时收紧保持。 |
+| [坐姿夹臀保持](actions/o-seated-glute-squeeze.json)<br>Seated Glute Squeeze | [双语说明](../production/v3-text/o-seated-glute-squeeze.json) | [本机成片已验收](../production/office-glute-squeezes/README.md) | 下肢 | 椅子/凳子 | 办公室、居家、酒店 | 坐在椅上、双脚着地，双侧臀大肌同时收紧保持。 |
 | [深蹲跳后站稳](actions/o-squat-jump-stick.json)<br>Squat Jump with Stick Landing | [双语说明](../production/v3-text/o-squat-jump-stick.json) | 设计候选 | 下肢 | 徒手 | 居家、健身房、户外 | 双脚下蹲蓄力后跳起，用髋和膝缓冲双脚落地，站稳后再起身。 |
-| [站姿夹臀保持](actions/o-standing-glute-squeeze.json)<br>Standing Glute Squeeze | [双语说明](../production/v3-text/o-standing-glute-squeeze.json) | 设计候选 | 下肢 | 徒手 | 办公室、居家、酒店 | 双脚站稳、膝盖微松，两侧臀大肌同时收紧保持。 |
+| [站姿夹臀保持](actions/o-standing-glute-squeeze.json)<br>Standing Glute Squeeze | [双语说明](../production/v3-text/o-standing-glute-squeeze.json) | [本机成片已验收](../production/office-glute-squeezes/README.md) | 下肢 | 徒手 | 办公室、居家、酒店 | 双脚站稳、膝盖微松，两侧臀大肌同时收紧保持。 |
 | [扶椅站姿徒手屈膝](actions/o-supported-knee-curl.json)<br>Chair-Supported Standing Knee Curl | [双语说明](../production/v3-text/o-supported-knee-curl.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅站着不加重量练大腿后侧，工位或入门可选。 |
 | [扶椅浅蹲](actions/o-supported-mini-squat.json)<br>Chair-Supported Mini Squat | [双语说明](../production/v3-text/o-supported-mini-squat.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 两手扶住椅背，屁股向后坐一点再站直，适合从小幅度深蹲练起。 |
 | [扶椅单腿前倾](actions/o-supported-single-leg-rdl.json)<br>Chair-Supported Single-Leg Deadlift | [双语说明](../production/v3-text/o-supported-single-leg-rdl.json) | r2-v44 已收录 | 下肢 | 椅子/凳子 | 居家、办公室、健身房、酒店 | 扶椅单腿髋铰链，练臀和大腿后侧，单腿硬拉的入门版。 |

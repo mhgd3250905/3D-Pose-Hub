@@ -70,9 +70,11 @@ def library_sources(errs):
     if set(supplemental) != published - local.keys() or set(supplemental) != set(manifest['supplementalTextIds']):
         errs.append('supplemental text must match published IDs without a local definition')
     candidates = set()
+    reviewed_families = {}
     for family in CANDIDATE_FAMILIES:
         root = os.path.join(ROOT, 'catalog', 'production', family)
-        groups = load(os.path.join(root, 'family.json'))['groups']
+        family_record = load(os.path.join(root, 'family.json'))
+        groups = family_record['groups']
         new_ids = [i for group in groups for i in group['newIds']]
         reused_ids = [i for group in groups for i in group.get('reusedIds', [])]
         family_ids = new_ids + reused_ids
@@ -82,6 +84,8 @@ def library_sources(errs):
         if set(reused_ids) - candidates:
             errs.append(f'{family}: reused IDs must already belong to an earlier candidate family')
         candidates.update(new_ids)
+        if family_record.get('reviewed') is True:
+            reviewed_families.update((action_id, family) for action_id in new_ids)
     if candidates - published != local.keys() - published:
         errs.append('local-only text IDs must match the registered production candidate families')
     paths = {**local, **supplemental}
@@ -94,7 +98,7 @@ def library_sources(errs):
                 errs.append(f'{action_id}: showcase entries cannot supply training or a default dose')
         elif not all((definition.get('purpose') or {}).get(k) for k in ('zh', 'en')) or not definition.get('cues') or not definition.get('defaultDose') or not definition.get('training'):
             errs.append(f'{action_id}: training entry missing description, cues, dose or rhythm')
-    return paths, published, showcase
+    return paths, published, showcase, reviewed_families
 
 
 def enums(voc):
@@ -262,7 +266,7 @@ def main():
     schema = load(os.path.join(TAGS, 'ai-tags.schema.json'))
     schema_sync(voc, schema, errs)
     E = enums(voc)
-    sources, published, showcase = library_sources(errs)
+    sources, published, showcase, _ = library_sources(errs)
     ids = set(sources)
     files = sorted(glob.glob(os.path.join(TAGS, 'actions', '*.json')))
     tagged = set()
