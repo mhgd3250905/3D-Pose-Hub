@@ -10,11 +10,16 @@ const slouchAt = t => { const u = Math.min(1, Math.max(0, (t - SETTLE) / (DURATI
 const pitchAxis = [1, 0, 0];
 
 function thighHand(side, sign) {
-  // Palm touch and forearm roll follow the V5-checked thigh-rest contact in n-seated-squeeze-lfx1.
+  // 坐定：手掌平放中段大腿（沿用 o-seated-glute-squeeze 的 V5 接触）。
+  // 塌腰时：手顺大腿滑向膝盖、手指下压搭在大腿上（手掌随之抬起，手腕不再别着）；肘从「外上」转到「外后」，
+  // 上臂自然垂在体侧、前臂顺着大腿斜下去。touch 的 clear 量的是整只手的最小间隙，所以手指一压低，掌根就自动抬起来。
+  const s = slouchAt;
   return {
-    mode: 'free', frame: 'world', palmAt: [sign * 0.14, 0.615, 0.24],
-    finger: [sign * 0.06, -0.25, 0.96], normal: [0, -1, 0],
-    pole: [sign * 0.65, 0.85, 0.15], elbowTwist: sign * 55, relax: 1,
+    mode: 'free', frame: 'world',
+    palmAt: [sign * 0.14, 0.615, t => 0.24 + 0.07 * s(t)],
+    finger: [sign * 0.06, t => -0.25 - 0.15 * s(t), t => 0.96 - 0.05 * s(t)], normal: [0, -1, 0],
+    pole: [sign * 0.65, t => 0.85 - 0.80 * s(t), t => 0.15 - 0.98 * s(t)],
+    elbowTwist: sign * 55, relax: 1,
     touch: { solve: 'bisect', clear: 0.006, toward: `${side}Knee` },
   };
 }
