@@ -2,12 +2,12 @@
 
 ## 当前线上
 
-2026-12-03 回读时，普通渠道均为 `r2-v44`，收录 339 项训练动作和 1 项 Air Flare 展示。三个公开指针的原始字节均与 [r2-v44 发布回执](../release/app-pack-r2-v44/publication.json) 一致。独立 AF 计划 dev 使用 `r2-v40`，其语义范围和计划按独立指针核对。
+2026-12-10 回读。stable 为 `r2-v44`，收录 339 项训练和 1 项 Air Flare 展示。dev 与 beta 为 `r2-v46`，收录 587 项训练和 1 项 Air Flare 展示。已核对 r2-v46 目录指纹，新增的 248 个 ID 来自主线 `96263447`。独立 AF 计划 dev 使用 `r2-v40`，以其独立指针为准。[r2-v44 发布回执](../release/app-pack-r2-v44/publication.json) · [r2-v46 公开目录](https://media.uuugk.win/pack/r2-v46/catalog.json)
 
 | 公开指针 | 目录包 | published_at（UTC+08:00） | 计划 |
 | --- | --- | --- | --- |
-| [dev](https://media.uuugk.win/pack/channels/dev.json) | `r2-v44` | 2026-12-03T18:47:36+08:00 | `flare-plans-r5` |
-| [beta](https://media.uuugk.win/pack/channels/beta.json) | `r2-v44` | 2026-12-03T18:48:17+08:00 | `flare-plans-r5` |
+| [dev](https://media.uuugk.win/pack/channels/dev.json) | `r2-v46` | 2026-12-08T05:22:24+08:00 | `flare-plans-r5` |
+| [beta](https://media.uuugk.win/pack/channels/beta.json) | `r2-v46` | 2026-12-08T05:22:24+08:00 | `flare-plans-r5` |
 | [stable](https://media.uuugk.win/pack/channels/stable.json) | `r2-v44` | 2026-12-03T18:49:03+08:00 | `flare-plans-r5` |
 | [AF 计划 dev](https://media.uuugk.win/pack/channels/af-plans/dev.json) | `r2-v40` | 2026-11-30T18:07:41+08:00 | `af-plans-r1` |
 

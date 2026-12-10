@@ -1,10 +1,12 @@
 # Pose-Hub · 动作库
 
+从[项目内容总导航](docs/project-map.md)进入运动展示动作、Pomme Breaking、人体建模和视频素材。
+
 **查动作先看[动作库总表](catalog/ai-tags/library-index.md)**。按稳定 ID 可查发布状态、AI 标签和单动作中英文说明。总表同时收录线上动作与本地设计候选，App 通过已发布 pack 取素材。[版本与渠道台账](docs/version-ledger.md) · [App 接入](docs/consumers.md)
 
 剪辑用的透明视频和关键点从[视频素材库](catalog/vid-library/README.md)查找。
 
-制作健身演示时按 V5 路由，为动作选用配方指定的人体、手型和镜头。空中托马斯等经审核的 breaking 动作有独立的 AF 形变路由。[人体路由](docs/BODY-ROUTING.md) · [动作配方与外观](docs/model-version-routing.md)
+新健身演示使用 V6，健身旧片按各自清单复现。配方固定动作、手型和镜头。经审核的 breaking 动作按各自的 AF 形变路由制作。[人体路由](docs/BODY-ROUTING.md) · [动作配方与外观](docs/model-version-routing.md)
 
 已做好规格但未接入 App 的动作登记在[备用动作](docs/backlog-actions.md)。
 
