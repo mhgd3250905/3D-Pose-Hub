@@ -1,0 +1,70 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "sit-slouch-b",
+  "nameZh": "久坐塌腰·侧面近景",
+  "nameEn": "Seated Slouch (side close-up)",
+  "spec": "video-assets/ep948/specs/sit-slouch-b.js",
+  "specSha256Lf": "0ac077e6a082bc57495f24c0bc4a698908b66854cc3f95d459fca1edf3327eda",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -1.0,
+      0.10,
+      0.10
+    ],
+    "at": 2.8,
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "fit": [
+      "pelvis",
+      "waist",
+      "leftHip",
+      "rightHip",
+      "leftShoulder",
+      "rightShoulder"
+    ]
+  },
+  "cameraScale": 1.0,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "source": {
+    "brief": "EP.948 @hook2：久坐塌腰的侧面近景（与 @hook sit-slouch 同一动作，只换机位；塌腰 5.5 s，取前 2.2 s + 后 3.0 s 共 156 帧用作 b0/b2）。",
+    "selectedSpec": "video-assets/ep948/specs/sit-slouch-b.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "_note": "EP.948 @hook2 draft. Same seated action as the @hook sit-slouch draft (o-seated-glute-squeeze base); side close-up camera only framing hips and waist. Slouch stretched to 5.5 s (episode timing); the shot uses the front 2.2 s and back 3.0 s of it. Model/look unchanged (V5-toon)."
+}
