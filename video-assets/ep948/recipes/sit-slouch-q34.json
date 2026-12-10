@@ -1,0 +1,72 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "sit-slouch",
+  "nameZh": "久坐塌腰",
+  "nameEn": "Seated Slouch",
+  "spec": "video-assets/ep948/specs/sit-slouch.js",
+  "specSha256Lf": "426c6be100fc0ce5dc244902cebd94b4e443e3a17606c00790b8ce44adaaabc3",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -1.0,
+      0.16,
+      0.48
+    ],
+    "at": 2.6,
+    "pad": 0.19,
+    "k": 0.96,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "fit": [
+      "head",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm"
+    ]
+  },
+  "cameraScale": 1.2,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "source": {
+    "brief": "EP.948 @hook：舞者久坐，腰和肩膀慢慢塌下去（坐定 1.2 s + 塌腰 3.0 s，共 4 s 120 帧）。",
+    "selectedSpec": "video-assets/ep948/specs/sit-slouch.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "_note": "EP.948 @hook draft. Seated pose, chair, hand and foot placement copied from o-seated-glute-squeeze; only the torso timeline is new. Camera = q34 from the person's right-front (person faces screen-right, same facing as this episode's side shots); model/look unchanged (V5-toon)."
+}
