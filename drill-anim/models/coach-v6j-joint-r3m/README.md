@@ -9,11 +9,11 @@ Pose Studio（pose.uuugk.win 的编辑器）在 2026-12-03 到 12-07 做的「�
 
 | 项 | 值 |
 |---|---|
-| 来源仓库 | pose-studio，分支 `model-joint-r1` @ `66cfbf8`（`site/` 自 `814f239` 起没变） |
-| 预览部署 | Cloudflare Pages joint 分支 **c887cb34**（https://joint.pose-studio.pages.dev/） |
+| 来源仓库 | pose-studio `main` @ `055da45`（2026-12-10 生产版；上一版是 model-joint-r1 @ `66cfbf8`） |
+| 部署 | 生产 **ae74e1ae**（https://pose.uuugk.win/，2026-12-10）；上一版 joint 预览 c887cb34 |
 | 打包日期 | 2026-12-07 |
 | three.js | r170（需要 `MeshoptDecoder`，glb 用了 `EXT_meshopt_compression` + `KHR_mesh_quantization`） |
-| 校验 | 本目录 17 个模型/运行时文件的 md5 与 c887cb34 部署清单逐个相同；sha256 见 `manifest.json` |
+| 校验 | 本目录 17 个模型/运行时文件的 md5 与生产 ae74e1ae 部署清单（来源仓库 `deploy/md5/ae74e1ae-r4-prod.MD5SUMS`）逐个相同；sha256 见 `manifest.json` |
 
 和 V5 相比，新模型改的是关节处的形状和蒙皮，让大角度时「圆润、不尖折、不糖纸拧」：
 
@@ -83,3 +83,9 @@ const jf = installJointFix({ bones, renderer, skinned, json: gltf.parser.json })
 
 - 冻结：不在这里改文件。模型有新版本就另建 `coach-v6j-joint-<新轮次>/`，`manifest.json` 写新的 sha256。
 - 不影响现有渲染：没有任何 loader、spec、指针引用本目录。
+
+
+## 2026-12-10 更新（r4）
+
+- 模型 glb、rig、其余运行时文件不变；只换了 4 个运行时文件：`jointfix.js`（胸背顶起/下沉 IK 联动、肩胛锁骨弧滑移）、`rom.js`（新增默认「防反折」档，原普通档改名「严格医学」）、`toon-r6.js` 和 `ssoutline.js`（平涂/水彩/油画/水粉四种画风）。
+- 目录名仍是 coach-v6j-joint-r3m，内容已对齐 r4 生产版。详见来源仓库 `docs/CHANGELOG.md` #44。
