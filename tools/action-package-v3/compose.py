@@ -22,9 +22,12 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageColor
+
+from effort_arrows import draw_arrows
 
 HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
 
 
 def sha(path: Path) -> str:
@@ -138,12 +141,34 @@ def main(argv=None):
     phases = {'start': loop[0]['frame'], 'peak': peak, 'end': loop[-1]['frame']}
     crop = tuple(frame_rec['crop'])
     hl = d['highlight']
+    recipe_file = REPO / manifest['recipe']['path']
+    cue_path = recipe_file.parent.parent / 'effort-arrows' / f'{args.id}.json'
+    cue = None
+    if cue_path.is_file():
+        cue = load_json(cue_path)
+        if cue['format'] != 'pose-hub-effort-arrows@1' or cue['actionId'] != args.id:
+            raise ValueError(f'Effort cue identity differs from {args.id}')
+        fill = ImageColor.getrgb(cue['fill'])
+        outline = ImageColor.getrgb(cue['outline'])
+        rest, peak_effort = min(f['pulse'] for f in loop), max(f['pulse'] for f in loop)
+        if peak_effort <= rest:
+            raise ValueError(f'Effort cue for {args.id} needs a varying pulse')
+        pkg_cue = {
+            'source': cue_path.relative_to(REPO).as_posix(),
+            'sourceSha256': sha(cue_path),
+            'composeSha256': sha(Path(__file__).resolve()),
+            'arrowRendererSha256': sha(HERE / 'effort_arrows.py'),
+            'clock': 'normalized master effort pulse',
+        }
     pkg = {'format': 'pose-hub-action-package-v3@1', 'actionId': args.id, 'profile': {'id': profile['id'], 'sha256': profile['sha256']},
            'masters': ref(root, mdir / 'layer-manifest.json'), 'recipe': manifest['recipe'], 'productionModel': manifest['productionModel'],
            'authoringModel': manifest['authoringModel'], 'fps': manifest['fps'], 'durationSeconds': manifest['durationSeconds'],
            'loopFrames': manifest['loopFrames'], 'framesUsed': len(loop), 'framing': ref(root, out / 'framing.json'),
            'keyframes': phases, 'peakRule': peak_rule, 'skins': {},
            'flags': {**manifest['flags'], 'sampledOnly': not manifest['complete']}}
+
+    if cue:
+        pkg['effortArrows'] = pkg_cue
 
     def fg(skin, frame, size, highlight=True):
         files = by_frame[frame]['files']
@@ -153,6 +178,9 @@ def main(argv=None):
             im = Image.open(root / files[f'{skin["id"]}/body']['path']).convert('RGBA')
             if highlight and 'mask' in files:
                 im = blend_highlight(im, Image.open(root / files['mask']['path']), skin['highlightColor'], hl['blendBrightness'])
+        if cue and highlight:
+            effort = (by_frame[frame]['pulse'] - rest) / (peak_effort - rest)
+            im = draw_arrows(im, cue['arrows'], fill, outline, effort)
         return im.crop(crop).resize((size, size), Image.Resampling.LANCZOS)
 
     def encode(cmd, frames_iter):
@@ -197,7 +225,7 @@ def main(argv=None):
             entry['themes'][theme] = t
         pkg['skins'][skin['id']] = entry
         print(json.dumps({'event': 'skin-done', 'id': args.id, 'skin': skin['id']}), flush=True)
-    (out / 'package.json').write_text(json.dumps(pkg, indent=2, ensure_ascii=False) + '\n')
+    (out / 'package.json').write_text(json.dumps(pkg, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(json.dumps({'event': 'done', 'id': args.id, 'package': str(out / 'package.json')}))
 
 

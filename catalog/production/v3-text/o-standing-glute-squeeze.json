@@ -1,0 +1,156 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "o-standing-glute-squeeze",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/o-standing-glute-squeeze.js"
+  ],
+  "name": {
+    "zh": "站姿夹臀保持",
+    "en": "Standing Glute Squeeze"
+  },
+  "purpose": {
+    "zh": "双脚站稳，用两边臀部发力，让臀部在原地也能练到。",
+    "en": "Practice squeezing both glutes while standing in place."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "两边臀部一起夹紧，身体站稳",
+        "en": "Squeeze both glutes while standing still"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双脚分开和胯一样宽，脚掌踩实，膝盖留一点弯。",
+        "en": "Stand with feet hip-width apart, soles flat and knees slightly bent."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "肋骨在胯上方，两手轻搭腰侧。",
+        "en": "Stack your ribs over your hips and rest your hands at your waist."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "把胯往前顶，或把腰往后仰。",
+      "en": "Thrusting your hips forward or arching your lower back."
+    },
+    {
+      "zh": "把膝盖锁死，或把重量移到一只脚。",
+      "en": "Locking your knees or shifting your weight onto one foot."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "夹紧时照常呼吸。",
+      "en": "Keep breathing while you squeeze."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "glutes"
+    ],
+    "synergistMuscles": [],
+    "equipment": [],
+    "position": "standing",
+    "difficulty": 1
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "time",
+    "sets": 2,
+    "seconds": 6,
+    "restSeconds": 10
+  },
+  "doseRange": {
+    "sets": [
+      1,
+      3
+    ],
+    "seconds": [
+      5,
+      10
+    ],
+    "restSeconds": [
+      10,
+      20
+    ]
+  },
+  "phases": {
+    "start": {
+      "zh": "收紧臀部",
+      "en": "Squeeze your glutes"
+    },
+    "peak": {
+      "zh": "稳住呼吸",
+      "en": "Keep breathing"
+    },
+    "end": {
+      "zh": "放松臀部",
+      "en": "Relax your glutes"
+    }
+  },
+  "training": {
+    "kind": "hold",
+    "leadSeconds": 1,
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "按参考图制作工位旁可做的双侧臀部静态保持，App 按时间引导。"
+      ],
+      "flags": []
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 3,
+        "key": "n.3"
+      },
+      {
+        "at": 4,
+        "key": "n.2"
+      },
+      {
+        "at": 5,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSetsSameSide": [
+        "p.release",
+        "p.rest",
+        "sec.10"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    }
+  },
+  "coverFrame": 138
+}

@@ -41,6 +41,7 @@ CANDIDATE_FAMILIES = (
     'fitness-yao-sk',
     # wrist-db-r1 (手腕单头哑铃 4 项)
     'wrist-db-r1',
+    'office-glute-squeezes',
 )
 CAUTION_WORDS = {'knee': ['膝'], 'lumbar': ['腰', '下背'], 'shoulder': ['肩'], 'wrist': ['手腕', '腕'], 'neck': ['脖子', '颈'], 'ankle': ['脚踝', '踝'], 'hip': ['髋']}
 ORDER = {'none': 0, 'low': 1, 'moderate': 2}
