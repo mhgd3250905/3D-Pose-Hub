@@ -1,0 +1,43 @@
+{
+  "format": "pose-hub-package-profile@1",
+  "id": "v6",
+  "_doc": "PoseHub V6 fitness render profile. One toon skin and straight-alpha body masters, with the established app-package derivative sizes.",
+  "model": null,
+  "skins": [
+    "v6-toon"
+  ],
+  "masters": {
+    "size": 1080,
+    "fps": 30,
+    "layers": [
+      "body"
+    ]
+  },
+  "derivatives": {
+    "videoSize": 720,
+    "codec": "libx264",
+    "crf": 18,
+    "pixelFormat": "yuv420p",
+    "themes": {
+      "dark": "#101013",
+      "light": "#f3f2ef"
+    },
+    "highlight": {
+      "source": "body-highlight",
+      "blendBrightness": 0.45
+    },
+    "coverSize": 720,
+    "thumbnailSize": 240,
+    "keyframeSize": 720,
+    "transparentCoverSize": 1080,
+    "keyframes": [
+      "start",
+      "peak",
+      "end"
+    ],
+    "framing": {
+      "policy": "union-of-all-skins-all-frames-body-alpha",
+      "padding": 0.08
+    }
+  }
+}

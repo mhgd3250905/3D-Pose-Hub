@@ -36,7 +36,7 @@
 
 ## 4. 人物模型版本
 
-- 健身演示的公开成片由 V5 生产，breaking 动画按审核范围使用 AF 形变。新设计的可执行 recipe 另行固定人体、手型与动作修订，见[人体路由](docs/BODY-ROUTING.md)。
+- 2026-12-10 起，新健身动作以 V6 为制作基准，由[健身人体指针](drill-anim/models/current-fitness-production.json)指定模型与渲染入口。复现已定稿的 V5 动作时使用原配方和渲染清单。经审核的 breaking 动画使用 AF 形变。每份动作 recipe 仍固定解算人体、手型与动作修订，见[人体路由](docs/BODY-ROUTING.md)。
 - 2026-11-10 确认的原头和眼窝平滑外观用于对应 recipe 的本地预览。运行 `node tools/preview-current-model.mjs --recipe <配方.json> [--out <新目录>]`，按 `drill-anim/models/current-approved-look.json` 核对指纹。新的外观试验另建版本，经用户看样确认后更新指针。[确认记录](docs/body-v3/approved-look-20261110-r1.md)
 
 - 有动作 recipe 的美化、预览和重渲，先运行 `node tools/model-version.mjs --recipe <仓库内配方.json>`，按 recipe 的人体、动作修订及左右手模式加载。下述 `current-production.json` 全局默认仅表示保留的默认配置，不能覆盖后续 recipe 显式采用的 armfix/native/固定握持版本。缺少配方或版本门禁工具时先定位正确源码工作树，禁止静默回退旧默认。

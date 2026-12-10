@@ -13,6 +13,12 @@
 
 [App pack 发布索引](../release/README.md) · [动作库总表](../catalog/ai-tags/library-index.md)
 
+## 2026-12-10 新健身动作制作基准 V6
+
+开哥批准将 Pose Studio 的关节 r3 人体正式定名为 **V6**，作为后续新健身动作的制作基准。来源为 Pose Studio `cb7ad2d`，Pose-Hub 导入提交为 `3b3b12b0`。已有 V5 成片、批次和公开 pack 按原清单复现，经审核的 breaking 动作继续使用 AF 路由。[健身人体指针](../drill-anim/models/current-fitness-production.json) · [制作入口](BODY-ROUTING.md#新健身动作的-v6-入口)
+
+主线接入以配方解算的肩胛位置为准，V6 继续使用自身腕部和关节形变。俯卧撑重放 241 帧，四个腕踝骨点与解算器一致。六个触地样本中的手部网格最低点相对 V5 最大抬高 0.28 mm。深蹲和直臂俯卧撑按第 0、57、69、120、239、240 帧在实际入口抽帧并合成。两款各核对 22 个姿态关节、透明母帧、深浅 MP4 和透明 WebM。
+
 ## 2026-12-03 手腕哑铃下摆命名与中文语音 r2-v44
 
 单项改名为「手腕哑铃下摆」，替换同名中文音频 1 条。开哥试听确认实际读音，保留 Whisper 转写「手外哑铃下摆」的误识别证据。目录仍有 340 项。改名提交为 `059a9ec9e4069cc492cccbae346dd4d59ec1971b`，公开目录 SHA-256 为 `aebb8ff664054fe9e0247d76cdb070ab7dcfa9866be0f8be6b1bb843284a8317`。[发布卡](../release/app-pack-r2-v44/PUBLISH.md) · [发布回执](../release/app-pack-r2-v44/publication.json) · [公开目录](https://media.uuugk.win/pack/r2-v44/catalog.json)
