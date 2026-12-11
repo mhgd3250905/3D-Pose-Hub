@@ -4,16 +4,17 @@ PoseHub 的核心是运动展示动作库。Pomme Breaking、人体建模和视�
 
 | 我想找 | 先打开 | 目前采用的版本或材料 |
 | --- | --- | --- |
-| 运动动作、文案、配方或成片 | [动作库总表](../catalog/ai-tags/library-index.md) | 本机 644 个稳定 ID，线上 stable 340 项，dev 与 beta 588 项 |
+| 运动动作、文案、配方或成片 | [动作库总表](../catalog/ai-tags/library-index.md) | 源码总表 644 个稳定 ID。线上 stable、beta、dev 均为 r2-v46，各 588 项 |
 | 托马斯、AF、2000 | [Pomme Breaking](#二pomme-breaking) | 托马斯训练配方、AF 公开展示、2000 r29 定稿与后续候选 |
 | 当前用哪个人体，旧片怎么复现 | [人体路由](BODY-ROUTING.md) | 新健身演示 V6，既有批次依原清单，已审核 breaking 用 AF 专用人体 |
-| 剪辑片段、Blender 道具、栏目成片 | [视频素材](#四视频素材) | 按实际母版、可复用片段和项目回执查版本 |
+| 剪辑片段、Blender 道具、栏目成片 | [视频素材](#四视频素材) | EP948 中英正式版、本机 Blender 索引和可复用摆件源 |
+| 接手一个分支或工作区 | [分支盘点与接手地图](#五分支盘点与接手地图) | 按分支、SHA、工作树状态和已有记录定位 |
 
-2026-12-10 回读。本机 `main` 为 `c4c0445b`，含 V6 和两条夹臀动作。GitHub `main` 为 `96263447`。App 按渠道包使用交付媒体。[版本与渠道台账](version-ledger.md)
+2026-12-12 核对。本轮源码集成点为 `dbb184423978a033ce63567df2b631b4bd017747`，保留远端 `6f27c2e9` 和本机 `c4c0445b` 的历史，并纳入原地图与 EP948 可复用摆件。线上渠道按已发布包使用，当前三个普通渠道均回读为 `r2-v46`。 [版本与渠道台账](version-ledger.md)
 
 ## 一、运动展示动作库
 
-这是主线。先按稳定 ID 查动作总表，再进入配方、双语说明和对应交付。当前总表的 644 个 ID 包含 stable 的 339 项训练和 1 项展示、2 项本机成片已验收，以及相对 stable 快照的 302 个候选。候选中的 248 项已经进入 dev 与 beta 的 `r2-v46`，按实时渠道查使用范围。
+按稳定 ID 查动作总表，再进入配方、双语说明和对应交付。644 个 ID 中有 588 个与已发布的 `r2-v46` 目录相同，包括 587 项训练和 1 项 Air Flare 展示。另有 54 个设计候选和 2 个本地验收的夹臀动作。生成的动作总表保留 r2-v44 发布快照的状态列，使用线上素材时以台账的渠道回读为准。
 
 | 环节 | 入口 |
 | --- | --- |
@@ -55,23 +56,29 @@ V6 收口见 `codex/posehub-v6-production`，冻结来源见 `origin/codex/pose-
 | 想要的素材 | 入口 |
 | --- | --- |
 | **剪辑用 Blender 道具和人物** | [E 盘「世间万物」总索引](<E:/AII-3D/3D-Pose-Hub/世间万物/README.md>)。塞百问、汉堡王麦芬厚涂版和短发卫衣男手绘版均有源文件、包和素材标记 |
+| **EP948《久坐的危害》** | [中英文 1080×1920、60 fps 正式版](<F:/PoseHub-v3/deliveries/ep948-final-1080p60-20261212/>)。[日系手绘摆件 v1.1.0](../breaking-sci/assets/indie-studio/README.md)含可编辑源、接触面、配色和十件 GLB。[科普视频技能安装包 v1.1.0](<F:/PoseHub-v3/deliveries/vertical-science-video-v1.1.0.zip>)供本机 PoseHub 会话复用 |
 | **可复用透明动作片段** | [视频素材库](../catalog/vid-library/README.md)已登记「世界最伟大拉伸」两机位和关键点。更多片段先按[健身透明素材批次台账](<F:/PoseHub-v3/deliveries/fitness-standard-alpha-20261205/delivery-index.md>)和单项交付索引选版本 |
 | **Pomme 专项画面** | [AF r8b 两视角剪辑](<F:/PoseHub-v3/runs/2026-12-02_vid-library-r8b/clips/>)有技术核对，按片段验收范围使用 |
 | **栏目成片及专用素材** | [AI 舞者素材](https://github.com/mhgd3250905/3D-Pose-Hub/tree/bc4dd952/breaking-sci/ai-dancer/media-r3)有 8 段。[EP.05 手腕](<F:/PoseHub-v3/runs/20261206_ep05-revisions-c5e396e5/>)有中英栏目修订，17 段剪辑的独立索引在 `codex/vid-ep05-wrist@fd841453`。[EP.947 本机母版](<E:/AII-3D/3D-Pose-Hub-video/ep947-20261210-141500/output/v5render/cause.rgb-alpha.mp4>)有 333 帧。EP.06 目前查到渲染卡，成片待确认 |
 
 `F:/PoseHub-v3/runs` 用于按批次生产与复现，`deliveries` 用于按交付找素材。试样可参照 `trial`、`qa` 和任务卡。剪辑拿片时，以交付清单、选定版本和验收记录为准。
 
-## 五、分支与后续整理顺序
+## 五、分支盘点与接手地图
 
-[分支台账](../output/content-inventory-20261210/git-branches.csv)列了 338 个不同分支名。快照覆盖 121 个本机分支和 291 个远端分支，其中 74 个同名，10 个同名分支的两端提交不同。表内记录提交、相对各自 `main` 的关系及关联工作树。[独立检出工作树](../output/content-inventory-20261210/detached-worktrees.csv) · [统计摘要](../output/content-inventory-20261210/summary.json)
+12 月 12 日盘点合计 345 个不同分支名，含 127 个本机分支、295 个远端分支。77 个分支同名，其中 10 个两端的提交不同。对照源码集成点，本机 82 个、远端 159 个分支的提交已在这条历史中。其余提交按分支、审核与素材记录追查。历史包含关系仅说明提交血缘。
 
-分支的合入关系只说明提交是否被主线包含。独有的验收文件、素材路径、历史复现和未提交改动要另外核对。E 盘原工作区 `codex/default-human-polish-20261110` 带未提交改动，先沿用原位置。表中的失效工作树登记可供复核路径，上述 CSV 均为本机只读盘点快照。
+原有 218 条工作树登记逐个核对。162 个状态干净，22 个含改动，34 个登记的目录已不存在。表中保留独立检出的 SHA、状态计数和本机路径。盘点覆盖日期为 2026-12-12，继续工作前先核对对应分支和工作区的实时状态。
 
-| 顺序 | 要整理的事 | 收口条件 |
-| --- | --- | --- |
-| **1. 运动展示优先** | 以总表为动作入口。把 248 条补渲及渠道条目按稳定 ID 对齐，先核两条带警告的修订。两条夹臀保留本机验收与渠道状态 | 每条有选用 spec、人体版本、母版或成片、审核与渠道记录 |
-| **2. Breaking 各自定版** | 托马斯保持训练索引，AF 固定展示轨道与形变。2000 将 r29 定稿与 r34 待评审明确列开 | 每项有当前可用版、下一候选和实际验片位置 |
-| **3. 人体集中管理** | V6 用于新健身动作，作者模型和 AF 形变依各自入口。模型实验把改进、退步和看片范围连到资产版本 | 每个模型有来源、指纹、适用范围与样片记录 |
-| **4. 视频按用途归位** | Blender 道具在原目录登记；通用剪辑经验片登记视频库；栏目成片按集保留 | 每项可找到源文件、选定交付和复用说明 |
+[分支台账 CSV](<F:/PoseHub-v3/deliveries/posehub-repository-closeout-20261212/git-branches.csv>) · [工作树台账 CSV](<F:/PoseHub-v3/deliveries/posehub-repository-closeout-20261212/git-worktrees.csv>) · [盘点统计 JSON](<F:/PoseHub-v3/deliveries/posehub-repository-closeout-20261212/branch-inventory-summary.json>)
 
-日常有新内容时，在所属入口补一条记录即可。涉及开放链接、正式发布或删减分支时，再按实测回执逐批审阅。
+| 接手内容 | 当前入口和处理记录 |
+| --- | --- |
+| Git 主线与 V6 | 远端 `main@6f27c2e9` 与本机 V6 `c4c0445b` 从 `96263447` 分叉。本轮合入 `codex/posehub-content-map@f4f92d0b7`，保留双方提交历史，V6 只用于新健身动作 |
+| 动作库与渠道 | [V6 路由](BODY-ROUTING.md)、[动作库总表](../catalog/ai-tags/library-index.md)、[渠道台账](version-ledger.md)。两条夹臀有 r5 本机验收，人工试听和公开发布状态各自登记 |
+| EP948 素材源 | `codex/ep948-indie-stage-assets-20261211` 的两笔摆件提交已纳入 [原生漫画摆件目录](../breaking-sci/assets/indie-studio/README.md)。旧印刷风试制和旧初剪各自留作历史。扶椅后踢的试改工作区还有草稿，通过同一成片来源检查后再单独入库 |
+| 旧 App 打包草稿 | 原工作区 `codex/default-human-polish-20261110` 的 7 份 App 打包源属于 2026-10-22 的 `v0.3.0` 本地试制，依赖当期快照。[历史源归档](<F:/PoseHub-v3/deliveries/posehub-repository-closeout-20261212/posehub-app-v0.3.0-local-tooling.zip>)包含源文件、指纹和当时忽略 `/release/` 的改动。主线的 [`release/` 发布入口](../release/README.md)继续跟踪正式 R2 回执 |
+| 剪辑 Blender 素材 | [世间万物总索引](<E:/AII-3D/3D-Pose-Hub/世间万物/README.md>)保管塞百问、汉堡王麦芬、短发卫衣男。202 个本机文件已有 [路径、大小和 SHA-256 台账](<F:/PoseHub-v3/deliveries/posehub-repository-closeout-20261212/local-blender-asset-index.csv>)。复用时按选用素材索引找源文件 |
+| 发布准备与角色交接 | `codex/voice-fitness-1207-r2v46` 保存发布准备过程，线上状态取已发布指针与回执。Hark 的 `docs/hark-handoff` 与 `sk/handoff-20261207` 为各自角色交接资料 |
+| 其他工作树 | 先查表中的 SHA、路径、工作树状态以及对应的任务和验收。含本地改动的工作区从原路径接手。目录缺失的登记仍可按保留的提交定位历史 |
+
+后续制作在所属入口补版本、验收和交付记录。动作库以稳定 ID 查规格和配方，Breaking 按托马斯、AF、2000 的各自验收范围查版本，视频素材按栏目成片和可复用模型的登记路径查源。Git 主线、渠道、素材源和本次本机盘点的时间以各自记录为准。
