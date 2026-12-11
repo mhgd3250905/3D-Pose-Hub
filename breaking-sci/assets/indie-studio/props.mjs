@@ -3,19 +3,19 @@
  * All materials can be provided by the caller's Pose Studio indie paint hook.
  */
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 
 export const PALETTES = Object.freeze({
   cyclorama: Object.freeze({ surface: '#2b2c32' }),
-  clock: Object.freeze({ shell: '#665c55', stand: '#454148', rim: '#8c8072', face: '#b8ab98', ink: '#514b49' }),
-  mat: Object.freeze({ textile: '#657368', edge: '#526458', seam: '#859083' }),
-  'rolled-towel': Object.freeze({ cloth: '#b3a596', weave: '#9d8f83', stripe: '#86756f', fold: '#706366' }),
-  'dark-chair': Object.freeze({ frame: '#4b545d', seat: '#686469' }),
-  'wood-chair': Object.freeze({ frame: '#987e66', seat: '#b09c81' }),
-  speaker: Object.freeze({ shell: '#454955', grille: '#555c6a', nickel: '#80838a', cone: '#4e5161', centre: '#717583' }),
-  'floor-lamp': Object.freeze({ metal: '#565256', linen: '#8a7969', trim: '#75665e', diffuser: '#c6aa83' }),
-  'floor-timer': Object.freeze({ body: '#6b817c', edge: '#455a59', face: '#b8afa0', ticks: '#5a6767', marker: '#b18b64' }),
-  'training-bag': Object.freeze({ shell: '#657668', caps: '#516254', strap: '#464c48', zip: '#8c9181', lining: '#8b7968' }),
+  clock: Object.freeze({ shell: '#d15f4a', stand: '#9a513d', rim: '#e7a25b', face: '#ffe5a8', ink: '#345658', minute: '#b94c49' }),
+  mat: Object.freeze({ textile: '#58a3a0', edge: '#315e72', seam: '#bdd7bd' }),
+  'rolled-towel': Object.freeze({ cloth: '#f3c886', weave: '#d69a64', stripe: '#a94c67', fold: '#995b63' }),
+  'dark-chair': Object.freeze({ frame: '#386664', seat: '#9eb485' }),
+  'wood-chair': Object.freeze({ frame: '#ad7245', seat: '#dfaa62' }),
+  speaker: Object.freeze({ shell: '#317a88', grille: '#51899b', nickel: '#e4aa5b', cone: '#415983', centre: '#d88854' }),
+  'floor-lamp': Object.freeze({ metal: '#815870', linen: '#ecc373', trim: '#c47859', diffuser: '#fce3a3' }),
+  'floor-timer': Object.freeze({ body: '#a1b960', edge: '#648651', face: '#fff0b8', ticks: '#36666a', marker: '#d76e4d' }),
+  'training-bag': Object.freeze({ shell: '#ae86be', caps: '#7d629f', strap: '#624f79', zip: '#d3a966', lining: '#e7a6a0' }),
 });
 
 export const PROP_IDS = Object.freeze(Object.keys(PALETTES));
@@ -174,7 +174,7 @@ function makeClock(T, root, paint) {
   }
   const minute = groupAt(T, 'clock-minute', dial, -.053);
   const hour = groupAt(T, 'clock-hour', dial, -.058);
-  box(T, minute, 'minute-pointer', [.008, .202, .011], [0, .083, 0], ink);
+  box(T, minute, 'minute-pointer', [.008, .202, .011], [0, .083, 0], paint('minute'));
   box(T, hour, 'hour-pointer', [.008, .129, .017], [0, .051, 0], ink);
   minute.rotation.x = .52;
   hour.rotation.x = -1.05;
