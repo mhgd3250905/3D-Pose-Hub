@@ -2,16 +2,22 @@
 
 ## 当前线上
 
-2026-12-03 回读时，普通渠道均为 `r2-v44`，收录 339 项训练动作和 1 项 Air Flare 展示。三个公开指针的原始字节均与 [r2-v44 发布回执](../release/app-pack-r2-v44/publication.json) 一致。独立 AF 计划 dev 使用 `r2-v40`，其语义范围和计划按独立指针核对。
+2026-12-10 回读。stable 为 `r2-v44`，收录 339 项训练和 1 项 Air Flare 展示。dev 与 beta 为 `r2-v46`，收录 587 项训练和 1 项 Air Flare 展示。已核对 r2-v46 目录指纹，新增的 248 个 ID 来自主线 `96263447`。独立 AF 计划 dev 使用 `r2-v40`，以其独立指针为准。[r2-v44 发布回执](../release/app-pack-r2-v44/publication.json) · [r2-v46 公开目录](https://media.uuugk.win/pack/r2-v46/catalog.json)
 
 | 公开指针 | 目录包 | published_at（UTC+08:00） | 计划 |
 | --- | --- | --- | --- |
-| [dev](https://media.uuugk.win/pack/channels/dev.json) | `r2-v44` | 2026-12-03T18:47:36+08:00 | `flare-plans-r5` |
-| [beta](https://media.uuugk.win/pack/channels/beta.json) | `r2-v44` | 2026-12-03T18:48:17+08:00 | `flare-plans-r5` |
+| [dev](https://media.uuugk.win/pack/channels/dev.json) | `r2-v46` | 2026-12-08T05:22:24+08:00 | `flare-plans-r5` |
+| [beta](https://media.uuugk.win/pack/channels/beta.json) | `r2-v46` | 2026-12-08T05:22:24+08:00 | `flare-plans-r5` |
 | [stable](https://media.uuugk.win/pack/channels/stable.json) | `r2-v44` | 2026-12-03T18:49:03+08:00 | `flare-plans-r5` |
 | [AF 计划 dev](https://media.uuugk.win/pack/channels/af-plans/dev.json) | `r2-v40` | 2026-11-30T18:07:41+08:00 | `af-plans-r1` |
 
 [App pack 发布索引](../release/README.md) · [动作库总表](../catalog/ai-tags/library-index.md)
+
+## 2026-12-10 新健身动作制作基准 V6
+
+开哥批准将 Pose Studio 的关节 r3 人体正式定名为 **V6**，作为后续新健身动作的制作基准。来源为 Pose Studio `cb7ad2d`，Pose-Hub 导入提交为 `3b3b12b0`。已有 V5 成片、批次和公开 pack 按原清单复现，经审核的 breaking 动作继续使用 AF 路由。[健身人体指针](../drill-anim/models/current-fitness-production.json) · [制作入口](BODY-ROUTING.md#新健身动作的-v6-入口)
+
+主线接入以配方解算的肩胛位置为准，V6 继续使用自身腕部和关节形变。俯卧撑重放 241 帧，四个腕踝骨点与解算器一致。六个触地样本中的手部网格最低点相对 V5 最大抬高 0.28 mm。深蹲和直臂俯卧撑按第 0、57、69、120、239、240 帧在实际入口抽帧并合成。两款各核对 22 个姿态关节、透明母帧、深浅 MP4 和透明 WebM。
 
 ## 2026-12-03 手腕哑铃下摆命名与中文语音 r2-v44
 

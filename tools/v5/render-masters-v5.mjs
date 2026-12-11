@@ -64,26 +64,33 @@ export function loadV5Profile(p){
   return {profile:{...data,sha256:sha(bytes),file},skin:{...skin,sha256:sha(sb)}};
 }
 
-export async function run(opts){
+export async function run(opts, body = null){
   const recipeFile=path.resolve(opts.recipe),approved=await checkRecipe(recipeFile);
-  const {profile,skin}=loadV5Profile(opts.profile);
+  const {profile,skin}=body ?? loadV5Profile(opts.profile);
   const loaded=await loadRecipe(recipeFile,{model:undefined});
   const {prepared,source,adapter}=loaded,id=prepared.recipe.id;
   fail(key(adapter)===key(approved.approved.baseModel),'Recipe model differs from the approved base');
   fail(/^[a-z0-9][a-z0-9_-]*$/i.test(id),'Unsafe action id');
-  const cfr=resolveCrotchFix({id,recipe:prepared.recipe,source,cli:opts.crotchfix}),cf=loadCrotchFix(cfr.version);
+  const version=body?.id ?? 'v5';
+  const toePitchAt=body?.prepare(source, prepared.recipe);
+  const cfr=body ? {version:false,by:'V6 native shape corrections'} : resolveCrotchFix({id,recipe:prepared.recipe,source,cli:opts.crotchfix});
+  const cf=loadCrotchFix(cfr.version);
   const fps=profile.masters.fps,size=Number(opts.size??profile.masters.size);
   fail(Number.isInteger(size)&&size>=128&&size<=2160,'Bad size');
   const plan=framePlan(source.timeline.duration,fps,opts.frames??'all');
   const root=path.resolve(opts.root),out=path.join(root,'masters',id);
   fail(!fs.existsSync(out),'Output exists for '+id+'; use a new --root (outputs are immutable)');
   fail(freeGiB()>=1.25,'Low free memory at start');
-  const hashes=sourceHashes();
+  const renderHashes=()=>({...sourceHashes(),...body?.sourceHashes()});
+  const hashes=renderHashes();
+  const bodyInfo=body
+    ? {entry:body.entry,look:skin.look,model:body.model,poseDriver:'coach-v3r3-wristfix',crotchFix:{version:false,by:cfr.by}}
+    : {entry:relative(SELF),look:skin.look,model:'tools/v5/runtime/'+MODEL,wristTwistShareOnV5:0,crotchFix:cf?{version:cf.version,by:cfr.by,module:'tools/v5/runtime/'+CROTCHFIX_MODULE,patch:cf.patchFile,patchSha256:hashes[cf.patchFile]}:{version:false,by:cfr.by}};
   const report={format:'pose-hub-package-masters@1',actionId:id,started:new Date().toISOString(),
     recipe:{path:relative(recipeFile),sha256:prepared.recipeSha256},
-    authoringModel:key(prepared.recipe.model),productionModel:'coach-v3r3-wristfix@v5-toon (pose solved on '+key(adapter)+')',
+    authoringModel:key(prepared.recipe.model),productionModel:body?.productionModel ?? 'coach-v3r3-wristfix@v5-toon (pose solved on '+key(adapter)+')',
     profile:{id:profile.id,sha256:profile.sha256},sourceSha256:loaded.pinned.sha256,rendererSha256:hashes,
-    v5:{entry:relative(SELF),look:skin.look,model:'tools/v5/runtime/'+MODEL,wristTwistShareOnV5:0,crotchFix:cf?{version:cf.version,by:cfr.by,module:'tools/v5/runtime/'+CROTCHFIX_MODULE,patch:cf.patchFile,patchSha256:hashes[cf.patchFile]}:{version:false,by:cfr.by}},
+    [version]:bodyInfo,
     modelVersion:approved.version,handSelection:prepared.handSetup,
     size,fps,durationSeconds:source.timeline.duration,loopFrames:plan.loopFrames,complete:plan.complete,qaEndpointFrame:plan.endpoint,
     skins:[{id:skin.id,sha256:skin.sha256,status:skin.status}],layers:['body'],alphaMode:'straight',camera:'fixed (recipe camera, fitTimeline)',
@@ -103,6 +110,7 @@ export async function run(opts){
     const page=scene.page;
     const mods=Object.fromEntries(MODULES.map(m=>[m,fs.readFileSync(path.join(RT,m),'utf8')]));
     const glb=fs.readFileSync(path.join(RT,MODEL)).toString('base64');
+    if(body) Object.assign(mods, body.modules);
     if(cf)mods[CROTCHFIX_MODULE]=cf.module;const cfPatch=cf?cf.patch:null;
     const spine = source.v5?.segmentedSpine === true ? {
       segmentedSpine: true,
@@ -112,7 +120,7 @@ export async function run(opts){
         tracks: { segmentedSpine: source.timeline.tracks.segmentedSpine },
       } : null,
     } : {};
-    report.v5.setup=await page.evaluate(async ({mods,glb,scapulaShift,headFlexDeg,noShadow,grip,grip2,hubGrasp,spine,cfPatch,CF_MODULE})=>{
+    bodyInfo.setup=await page.evaluate(async ({mods,glb,v6,scapulaShift,headFlexDeg,noShadow,grip,grip2,hubGrasp,spine,cfPatch,CF_MODULE})=>{
       const src=await (await fetch('/src/viewer.js')).text(),v=src.match(/three\.js\?v=(\w+)/)[1],O=location.origin;
       const map={'three':O+'/node_modules/.vite/deps/three.js?v='+v,'three/addons/loaders/GLTFLoader.js':O+'/node_modules/.vite/deps/three_addons_loaders_GLTFLoader__js.js?v='+v,
         'three/addons/GLTFLoader.js':O+'/node_modules/.vite/deps/three_addons_loaders_GLTFLoader__js.js?v='+v};
@@ -121,7 +129,12 @@ export async function run(opts){
       for(const [name,code] of Object.entries(mods)){
         const fixed=code.replace(/(from\s*|import\s*\(\s*)(['"])([^'"]+)\2/g,(m,pre,q,spec)=>{
           if(map[spec])return pre+q+map[spec]+q;
-          const rel=spec.replace(/^\.\//,'');if(url[rel])return pre+q+url[rel]+q;
+          const parts=name.split('/').slice(0,-1);
+          for(const item of spec.split('/')){
+            if(item==='..') parts.pop();
+            else if(item!=='.') parts.push(item);
+          }
+          const rel=parts.join('/');if(url[rel])return pre+q+url[rel]+q;
           throw Error('V5 module '+name+' imports unknown '+spec);});
         url[name]=URL.createObjectURL(new Blob([fixed],{type:'text/javascript'}));
       }
@@ -129,14 +142,20 @@ export async function run(opts){
       const m=await import(url['v5-hub.js']);
       const setup=await m.installV5({glb:bin,scapulaShift,headFlexDeg,groundShadow:!noShadow,grip,grip2,hubGraspHands:hubGrasp,...spine});
       if(cfPatch){const c=await import(url[CF_MODULE]);setup.crotchFix=c.applyCrotchFixV5({root:window.__v5.root,patch:cfPatch});}
+      if(v6){
+        const {installV6}=await import(url['v6/v6-hub.js']);
+        const data=Uint8Array.from(atob(v6.glb),c=>c.charCodeAt(0)).buffer;
+        return installV6({glb:data,rig:v6.rig});
+      }
       return setup;
-    },{mods,glb,scapulaShift:source.v5?.scapulaShift===true,headFlexDeg:v5HeadFlex(source),noShadow:source.v5?.groundShadow===false,grip:v5Grip(source),grip2:v5Grip2(source),hubGrasp:v5HubGrasp(source),spine,cfPatch,CF_MODULE:CROTCHFIX_MODULE});
-    fail(!cf||report.v5.setup.crotchFix?.vertices>0,'crotchfix not applied');
-    fail(report.v5.setup.hair==='none'&&report.v5.setup.wristSides.length===2,'V5 setup incomplete');
+    },{mods,glb,v6:body?.assets,scapulaShift:source.v5?.scapulaShift===true,headFlexDeg:v5HeadFlex(source),noShadow:source.v5?.groundShadow===false,grip:v5Grip(source),grip2:v5Grip2(source),hubGrasp:v5HubGrasp(source),spine,cfPatch,CF_MODULE:CROTCHFIX_MODULE});
+    fail(!cf||bodyInfo.setup.crotchFix?.vertices>0,'crotchfix not applied');
+    fail(bodyInfo.setup.hair==='none'&&bodyInfo.setup.wristSides.length===2,version+' setup incomplete');
+    if(body) fail(bodyInfo.setup.joints.length===22&&bodyInfo.setup.outline==='ss','V6 rig or outline setup incomplete');
     const win=VIEW_WINDOW[id];
     if(win){
       fail(win.w>=1080&&Number.isFinite(win.x)&&Number.isFinite(win.y),'Bad view window for '+id);
-      report.v5.viewWindow={...win,unit:'px of the recipe camera 1080 view',view:await page.evaluate(([s,w])=>{const c=flareInspector.viewer.camera,k=s/1080;
+      bodyInfo.viewWindow={...win,unit:'px of the recipe camera 1080 view',view:await page.evaluate(([s,w])=>{const c=flareInspector.viewer.camera,k=s/1080;
         c.setViewOffset(s,s,w.x*k,w.y*k,w.w*k,w.w*k);c.updateProjectionMatrix();return {...c.view};},[size,win])};
       report.camera+=`; view window x${win.x} y${win.y} w${win.w}`;
     }
@@ -146,12 +165,17 @@ export async function run(opts){
       const time=frame/fps,staged=await stageAt(page,source,time,warm);warm=staged.x;
       const record={frame,time,endpoint:frame===plan.endpoint,pulse:staged.pulse,warn:staged.warn??null,files:{}};
       const mg=SHADOW_MARGIN_PX*size/1080;
-      const r=await page.evaluate(([size,mg,solved])=>{const d=window.__v5.pose(solved);const ext=window.__v5.extent(size,mg);const url=window.__v5.render();
+      const r=await page.evaluate(([size,mg,solved,toePitch])=>{const d=window.__v5.pose(solved,toePitch);const ext=window.__v5.extent(size,mg);const url=window.__v5.render();
         // the border lines (and the lines 3 px in) of the frame just rendered, only for the sides the shadow reaches
         const border={};for(const k of Object.keys(ext.edgeSpan))border[k]=[window.__v5.borderAlpha(k,0),window.__v5.borderAlpha(k,3)];
-        return {d,ext,border,edge:window.__v5.edge,url,view:(c=>c.view&&c.view.enabled?{...c.view}:null)(flareInspector.viewer.camera),contextLost:flareInspector.viewer.renderer.getContext().isContextLost()};},[size,mg,spine.segmentedSpine ? {x:staged.x,time} : null]);
+        return {d,ext,border,edge:window.__v5.edge,url,view:(c=>c.view&&c.view.enabled?{...c.view}:null)(flareInspector.viewer.camera),contextLost:flareInspector.viewer.renderer.getContext().isContextLost()};},[size,mg,spine.segmentedSpine ? {x:staged.x,time} : null,toePitchAt?.(time)??null]);
       fail(!r.contextLost,'WebGL context lost');
-      fail(JSON.stringify(r.view)===JSON.stringify(report.v5.viewWindow?.view??null),'Camera view window changed at frame '+frame);
+      if(body){
+        fail(Object.keys(r.d.q).length===22,'V6 pose is missing joints at frame '+frame);
+        fail(Object.keys(r.d.contact??{}).length===4&&Object.values(r.d.contact).every(mm=>Number.isFinite(mm)&&mm<=0.01),
+          'V6 changed recipe wrist or ankle anchors at frame '+frame);
+      }
+      fail(JSON.stringify(r.view)===JSON.stringify(bodyInfo.viewWindow?.view??null),'Camera view window changed at frame '+frame);
       // shadow guard: the whole ground shadow (analytic: every sampled caster vertex projected along the V5 sun onto the shadow
       // plane) must lie inside the master canvas with a margin, and casters + shadow inside the V5 sun's shadow frustum.
       // One exception (2026-11-17, erectors-A): on a side the shadow reaches, it may leave the canvas where it lies on an opaque prop
@@ -169,31 +193,32 @@ export async function run(opts){
       fail(r.ext.shadowPoints===0||inside||(Object.keys(shadowEdge).length>0&&Object.values(shadowEdge).every(sideOk)),
         `Ground shadow reaches the master canvas edge at frame ${frame}: ${JSON.stringify(sh)} ${JSON.stringify(shadowEdge)}`);
       fail(r.ext.lightHalfNeeded<=r.ext.lightHalf-SHADOW_FRUSTUM_MARGIN_M,`Shadow casters leave the V5 sun shadow frustum at frame ${frame}: needs ±${r.ext.lightHalfNeeded} m of ±${r.ext.lightHalf}`);
-      fail(r.ext.otherShadowLights===0||report.v5.setup.mutedShadowLights.length===r.ext.otherShadowLights,'Unexpected extra shadow light');
+      fail(r.ext.otherShadowLights===0||bodyInfo.setup.mutedShadowLights.length===r.ext.otherShadowLights,'Unexpected extra shadow light');
       fail(!report.pageErrors.length,'Browser/shader errors: '+report.pageErrors.join(';'));
       const dir=path.join(out,skin.id,'body');fs.mkdirSync(dir,{recursive:true});
       const bytes=Buffer.from(r.url.split(',')[1],'base64');
       fail(bytes.length>24&&bytes.readUInt32BE(16)===size&&bytes.readUInt32BE(20)===size,'Wrong image size');
       const file=path.join(dir,`m-${String(frame).padStart(4,'0')}.png`);fs.writeFileSync(file,bytes,{flag:'wx'});
       record.files[skin.id+'/body']={path:path.relative(root,file).replaceAll('\\','/'),sha256:sha(bytes),bytes:bytes.length};
-      record.v5={posErr:r.d.posErr,posErrBone:r.d.posErrBone,spineErrBefore:+r.d.spine.e0.toFixed(5),spineErrAfter:+r.d.spine.e.toFixed(5),
+      record[version]={...(body?{contact:r.d.contact}:{}),posErr:r.d.posErr,posErrBone:r.d.posErrBone,spineErrBefore:+r.d.spine.e0.toFixed(5),spineErrAfter:+r.d.spine.e.toFixed(5),
         shadowBox:sh,...(Object.keys(shadowEdge).length?{shadowEdge}:{}),bodyBox:r.ext.body,lightHalfNeeded:r.ext.lightHalfNeeded,lightHalf:r.ext.lightHalf,edgeAlpha:r.edge};
       report.frames.push(record);poses.push({frame,...r.d});
       console.log(JSON.stringify({event:'frame',id,frame,ms:Date.now()-started}));
     }
     report.renderSeconds=(Date.now()-started)/1000;
     fail(sha(fs.readFileSync(recipeFile))===prepared.recipeSha256,'Recipe changed during render');
-    fail(JSON.stringify(sourceHashes())===JSON.stringify(hashes),'Renderer source changed during render');
-    const mx=k=>Math.max(...report.frames.map(f=>f.v5[k]));
-    report.v5.summary={maxPosErr:mx('posErr'),maxSpineErrBefore:mx('spineErrBefore'),maxSpineErrAfter:mx('spineErrAfter'),
+    fail(JSON.stringify(renderHashes())===JSON.stringify(hashes),'Renderer source changed during render');
+    const mx=k=>Math.max(...report.frames.map(f=>f[version][k]));
+    bodyInfo.summary={maxPosErr:mx('posErr'),maxSpineErrBefore:mx('spineErrBefore'),maxSpineErrAfter:mx('spineErrAfter'),
       maxAngleDiffDeg:Math.max(...poses.flatMap(p=>Object.keys(p.angHub).map(k=>Math.abs(p.angHub[k]-p.angV5[k])))),
       wristWraps:poses.at(-1).wrist.wraps,wristSeeks:poses.at(-1).wrist.seeks,
-      shadow:{box:[Math.min(...report.frames.map(f=>f.v5.shadowBox[0])),Math.min(...report.frames.map(f=>f.v5.shadowBox[1])),Math.max(...report.frames.map(f=>f.v5.shadowBox[2])),Math.max(...report.frames.map(f=>f.v5.shadowBox[3]))],
-        minEdgeGapPx:+Math.min(...report.frames.map(f=>Math.min(f.v5.shadowBox[0],f.v5.shadowBox[1],size-f.v5.shadowBox[2],size-f.v5.shadowBox[3]))).toFixed(1),
-        ...(report.frames.some(f=>f.v5.shadowEdge)?{edgeUnderOpaquePropFrames:report.frames.filter(f=>f.v5.shadowEdge).length}:{}),
-        maxLightHalfNeeded:mx('lightHalfNeeded'),lightHalf:report.frames[0].v5.lightHalf,mutedShadowLights:report.v5.setup.mutedShadowLights,
-        edgeAlphaFrames:report.frames.filter(f=>Object.values(f.v5.edgeAlpha).some(e=>e[0]>0)).length}};
-    fs.writeFileSync(path.join(out,'v5-pose.json'),JSON.stringify({format:'pose-hub-v5-pose@1',actionId:id,fps,bones:Object.keys(poses[0].q),frames:poses}));
+      shadow:{box:[Math.min(...report.frames.map(f=>f[version].shadowBox[0])),Math.min(...report.frames.map(f=>f[version].shadowBox[1])),Math.max(...report.frames.map(f=>f[version].shadowBox[2])),Math.max(...report.frames.map(f=>f[version].shadowBox[3]))],
+        minEdgeGapPx:+Math.min(...report.frames.map(f=>Math.min(f[version].shadowBox[0],f[version].shadowBox[1],size-f[version].shadowBox[2],size-f[version].shadowBox[3]))).toFixed(1),
+        ...(report.frames.some(f=>f[version].shadowEdge)?{edgeUnderOpaquePropFrames:report.frames.filter(f=>f[version].shadowEdge).length}:{}),
+        maxLightHalfNeeded:mx('lightHalfNeeded'),lightHalf:report.frames[0][version].lightHalf,mutedShadowLights:bodyInfo.setup.mutedShadowLights,
+        edgeAlphaFrames:report.frames.filter(f=>Object.values(f[version].edgeAlpha).some(e=>e[0]>0)).length}};
+    if(body) bodyInfo.summary.maxAnchorDeltaMm=Math.max(...poses.flatMap(p=>Object.values(p.contact)));
+    fs.writeFileSync(path.join(out,version+'-pose.json'),JSON.stringify({format:'pose-hub-'+version+'-pose@1',actionId:id,fps,bones:Object.keys(poses[0].q),frames:poses}));
     report.finished=new Date().toISOString();
     fs.writeFileSync(path.join(out,'layer-manifest.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
     return report;

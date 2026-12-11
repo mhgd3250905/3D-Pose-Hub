@@ -28,7 +28,7 @@ def cell(value):
 
 def render():
     errors = []
-    sources, published, showcase = library_sources(errors)
+    sources, published, showcase, reviewed_families = library_sources(errors)
     if errors:
         raise ValueError('\n'.join(errors))
     snapshot = load(PUBLISHED)
@@ -45,7 +45,15 @@ def render():
         definition = load(source)
         tag = load(Path(TAGS, 'actions', action_id + '.json'))
         is_showcase = action_id in showcase
-        status = '公开展示' if is_showcase else f'{pack} 已收录' if action_id in published else '设计候选'
+        if is_showcase:
+            status = '公开展示'
+        elif action_id in published:
+            status = f'{pack} 已收录'
+        elif action_id in reviewed_families:
+            family = reviewed_families[action_id]
+            status = f'[本机成片已验收](../production/{family}/README.md)'
+        else:
+            status = '设计候选'
         text_link = Path(source).relative_to(ROOT).as_posix()
         text_link = text_link.removeprefix('catalog/ai-tags/') if text_link.startswith('catalog/ai-tags/release-text/') else '../' + text_link.removeprefix('catalog/')
         text = '发布说明' if is_showcase else '双语说明'
@@ -61,10 +69,15 @@ def render():
         category = 'showcase' if is_showcase else tag['trainingType'][0]
         groups[category].append('| ' + ' | '.join(fields) + ' |')
 
+    local_reviewed = reviewed_families.keys() - published
+    local_candidates = sources.keys() - published - local_reviewed
+    local_status = f'另有 {len(local_candidates)} 个设计候选。'
+    if local_reviewed:
+        local_status = f'另有 {len(local_reviewed)} 项本机成片已验收，{len(local_candidates)} 个设计候选。'
     lines = [
         '# Pose-Hub 动作库总表',
         '',
-        f'本表按稳定 ID 收录 {len(sources)} 个动作。公开 {pack} 有 {len(published) - len(showcase)} 项训练、{len(showcase)} 项展示，另有 {len(set(sources) - published)} 个设计候选。',
+        f'本表按稳定 ID 收录 {len(sources)} 个动作。公开 {pack} 有 {len(published) - len(showcase)} 项训练、{len(showcase)} 项展示，{local_status}',
         '点击动作名看详细标签，点击双语说明看动作要领、剂量和执行节奏。标签是供选动作使用的草稿，分渠道的发布状态和复现出处见版本台账。',
         '',
         '兼有本地文案与公开条目时，本表展示本地制作文案。两种语义要分别查源。例如本地 `s-9090` 是静态前倾拉伸，r2-v40 同 ID 是「90/90 坐姿换髋」。',

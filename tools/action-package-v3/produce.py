@@ -10,7 +10,8 @@ Per action: render masters, compose the render package, build definition.json fr
 and write packages/<id>/action.json. An action without text ends as 'needs-text'; any failure is logged
 and the batch moves on (production-log.jsonl). Use --no-voice for render-only runs.
 Each finished stage is skipped on re-run, so an interrupted batch resumes
-with the same command. One render at a time (pass --heavy to wrap each render in
+with the same command. For new V6 fitness batches use --profile v6 and supply
+an explicit --recipes selection. One render at a time (pass --heavy to wrap each render in
 /workspace/bin/heavy on the Hark sandbox). Needs the app dev server (npm run dev -- --port 8830).
 """
 from __future__ import annotations
@@ -24,11 +25,13 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import text as T  # noqa: E402
 REPO = HERE.parent.parent
+FITNESS_PRODUCTION = REPO / 'drill-anim/models/current-fitness-production.json'
 DEFAULT_SETS = ['catalog/production/remaining219-r1/recipes/*.json', 'catalog/production/remaining32-r4/groups/*/*.json']
 
 
@@ -59,23 +62,44 @@ for _k in ('NO_PROXY', 'no_proxy'):
     VENV[_k] = ','.join(x for x in ['127.0.0.1', 'localhost', os.environ.get(_k, '')] if x)
 
 
-def ensure_dev_server(port=8830):
-    """Start the vite dev server for the run if nothing answers on the port; returns the process to stop (or None)."""
-    import socket, subprocess, time
+def ensure_dev_server(port=8830, *, host='127.0.0.1', app_dir=REPO, start=True):
+    """Reuse a listening server or start Vite using its cross-platform Node entry."""
+    import socket
+
     def up():
-        with socket.socket() as s:
-            s.settimeout(1)
-            return s.connect_ex(('127.0.0.1', port)) == 0
+        try:
+            with socket.create_connection((host, port), timeout=1):
+                return True
+        except OSError:
+            return False
+
     if up():
         return None
-    proc = subprocess.Popen([str(REPO / 'node_modules/.bin/vite'), '--host', '127.0.0.1', '--port', str(port), '--strictPort'],
-                            cwd=REPO, env=VENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if not start:
+        raise SystemExit(f'configured app server is unavailable at {host}:{port}')
+    proc = subprocess.Popen(['node', str(app_dir / 'node_modules/vite/bin/vite.js'),
+                             '--host', host, '--port', str(port), '--strictPort'],
+                            cwd=app_dir, env=VENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     for _ in range(60):
+        if proc.poll() is not None:
+            raise SystemExit(f'dev server exited with status {proc.returncode} on port {port}')
         if up():
             return proc
         time.sleep(1)
     proc.kill()
     raise SystemExit(f'dev server did not start on port {port}')
+
+
+def ensure_v6_dev_server():
+    config_path = REPO / 'drill-anim/config.json'
+    config = json.loads(config_path.read_text('utf-8'))
+    url = urlsplit(os.environ.get('APP_URL') or config['app_url'])
+    if not url.hostname or url.scheme not in ('http', 'https'):
+        raise SystemExit(f'invalid app_url in {config_path}')
+    app_dir = (config_path.parent / (os.environ.get('APP_DIR') or config['app_dir'])).resolve()
+    local = url.hostname in ('127.0.0.1', 'localhost', '::1')
+    return ensure_dev_server(url.port or (443 if url.scheme == 'https' else 80),
+                             host=url.hostname, app_dir=app_dir, start=local and url.scheme == 'http')
 
 
 HEAVY = [False]
@@ -127,12 +151,30 @@ def saved_action_state(pdir: Path) -> str:
     return 'complete'
 
 
+def v6_production():
+    pointer = json.loads(FITNESS_PRODUCTION.read_text('utf-8'))
+    if pointer.get('id') != 'v6':
+        raise ValueError(f'V6 is not registered in {FITNESS_PRODUCTION}')
+    renderer, profile = (REPO / pointer[name] for name in ('renderer', 'profile'))
+    profile_bytes = profile.read_bytes()
+    if json.loads(profile_bytes).get('id') != 'v6':
+        raise ValueError(f'V6 profile ID mismatch in {profile}')
+    return renderer, profile, {'id': 'v6', 'sha256': hashlib.sha256(profile_bytes).hexdigest()}
+
+
+def check_resume_profile(path, expected, *, required=False):
+    if required or path.exists():
+        saved = json.loads(path.read_text('utf-8'))
+        if not isinstance(saved, dict) or saved.get('profile') != expected:
+            raise ValueError(f'{path} does not match the selected production profile')
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--root', type=Path, required=True)
     ap.add_argument('--profile', default='default')
     ap.add_argument('--model')
-    ap.add_argument('--recipes', nargs='+', default=DEFAULT_SETS)
+    ap.add_argument('--recipes', nargs='+')
     ap.add_argument('--ids')
     ap.add_argument('--skins')
     ap.add_argument('--dry-run', action='store_true')
@@ -141,9 +183,27 @@ def main(argv=None):
     ap.add_argument('--verify-size', type=int, help='small verification render (marks output sampled)')
     ap.add_argument('--verify-frames', help='e.g. 0,60,120; default all frames')
     args = ap.parse_args(argv)
-    HEAVY[0] = args.heavy
+    args.renderer = HERE / 'render-masters.mjs'
+    args.compose_profile = args.profile
+    args.resume_profile = None
     root = args.root.resolve()
+    if args.profile == 'v6':
+        if not args.recipes:
+            ap.error('--profile v6 requires explicit --recipes')
+        if args.model or args.skins:
+            ap.error('--profile v6 selects a fixed model and skin')
+        try:
+            args.renderer, args.compose_profile, args.resume_profile = v6_production()
+            index_path = root / 'index.json'
+            if index_path.exists() and json.loads(index_path.read_text('utf-8')).get('profile') != args.profile:
+                ap.error(f'{index_path} is from another production profile; select a new --root')
+        except (OSError, KeyError, ValueError) as error:
+            ap.error(str(error))
+    HEAVY[0] = args.heavy
+    args.recipes = args.recipes or DEFAULT_SETS
     items = collect(args.recipes)
+    if args.profile == 'v6' and not items:
+        ap.error('--recipes selected no action recipes')
     if args.ids:
         want = args.ids.split(',')
         missing = [w for w in want if w not in dict(items)]
@@ -151,10 +211,13 @@ def main(argv=None):
             raise SystemExit('no recipe for: ' + ','.join(missing))
         items = [x for x in items if x[0] in want]
     log = root / 'production-log.jsonl'
-    root.mkdir(parents=True, exist_ok=True)
+    if not args.dry_run or args.profile != 'v6':
+        root.mkdir(parents=True, exist_ok=True)
     print(json.dumps({'event': 'plan', 'actions': len(items), 'root': str(root)}), flush=True)
     results = []
-    server = None if args.dry_run else ensure_dev_server()
+    server = None
+    if not args.dry_run:
+        server = ensure_v6_dev_server() if args.profile == 'v6' else ensure_dev_server()
     try:
         return _run(args, root, items, log, results)
     finally:
@@ -168,6 +231,9 @@ def _run(args, root, items, log, results):
         masters = root / 'masters' / aid / 'layer-manifest.json'
         t0 = time.time()
         try:
+            if args.resume_profile:
+                check_resume_profile(masters, args.resume_profile)
+                check_resume_profile(pkg, args.resume_profile)
             state = saved_action_state(pkg.parent) if not args.no_voice and (pkg.parent / 'action.json').exists() else 'packaged' if pkg.exists() else 'mastered' if masters.exists() else 'todo'
             if state == 'complete' and not args.dry_run:
                 results.append({'id': aid, 'state': 'complete', 'seconds': 0}); continue
@@ -179,17 +245,23 @@ def _run(args, root, items, log, results):
                 if state == 'todo':
                     if (root / 'masters' / aid).exists():
                         raise RuntimeError(f'incomplete masters for {aid} (failure.json?); inspect, then move that folder away')
-                    cmd = ['node', str(HERE / 'render-masters.mjs'), '--recipe', str(recipe), '--root', str(root), '--profile', args.profile]
-                    if args.model: cmd += ['--model', args.model]
-                    if args.skins: cmd += ['--skins', args.skins]
+                    cmd = ['node', str(args.renderer), '--recipe', str(recipe), '--root', str(root)]
+                    if not args.resume_profile:
+                        cmd += ['--profile', args.profile]
+                        if args.model: cmd += ['--model', args.model]
+                        if args.skins: cmd += ['--skins', args.skins]
                     if args.verify_size: cmd += ['--size', str(args.verify_size)]
                     if args.verify_frames: cmd += ['--frames', args.verify_frames]
                     if args.heavy: cmd = ['/workspace/bin/heavy', '--'] + cmd
                     subprocess.run(cmd, check=True, cwd=REPO, env=VENV)
+                    if args.resume_profile:
+                        check_resume_profile(masters, args.resume_profile, required=True)
                 if state != 'packaged':
-                    cmd = [sys.executable, str(HERE / 'compose.py'), '--root', str(root), '--id', aid, '--profile', args.profile]
+                    cmd = [sys.executable, str(HERE / 'compose.py'), '--root', str(root), '--id', aid, '--profile', str(args.compose_profile)]
                     if args.verify_size or args.verify_frames: cmd += ['--allow-partial', '--sizes-from-masters']
                     subprocess.run(cmd, check=True, cwd=REPO, env=VENV)
+                    if args.resume_profile:
+                        check_resume_profile(pkg, args.resume_profile, required=True)
                 row = {'id': aid, 'state': 'packaged', 'seconds': round(time.time() - t0, 1)}
                 # definition + voice: derived from the action text, the masters' timing and the pinned voice standard
                 if not args.no_voice:
@@ -221,6 +293,10 @@ def _run(args, root, items, log, results):
         if pkg.exists():
             try:
                 p = json.loads(pkg.read_text('utf-8'))
+                if args.resume_profile:
+                    if p.get('profile') != args.resume_profile:
+                        continue
+                    check_resume_profile(root / 'masters' / aid / 'layer-manifest.json', args.resume_profile)
                 row = {'id': aid, 'package': f'packages/{aid}/package.json', 'skins': list(p['skins']), 'flags': p['flags']}
             except (OSError, ValueError, KeyError, TypeError):
                 continue  # a broken package must not prevent indexing the other actions

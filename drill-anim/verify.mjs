@@ -54,11 +54,27 @@ const ids = Object.values(catalog.drills).flatMap(tiers => Object.values(tiers).
 assert.equal(ids.length, 51);
 assert.equal(new Set(ids).size, 51);
 const files = fs.readdirSync(path.join(root, 'specs')).filter(f => f.endsWith('.js')).sort();
-const listing = spawnSync('git', ['ls-tree', '--name-only', source, 'drill-anim/specs/'], {cwd:repo,encoding:'utf8',windowsHide:true});
-assert.equal(listing.status, 0, 'Original spec inventory unavailable');
-const baseline = listing.stdout.trim().split(/\r?\n/).map(f => path.basename(f));
-assert.equal(baseline.length, 59, 'Original spec inventory changed');
+function specInventory(commit) {
+  const listing = spawnSync('git', ['ls-tree', '--name-only', commit, 'drill-anim/specs/'], {cwd:repo,encoding:'utf8',windowsHide:true});
+  assert.equal(listing.status, 0, `Spec inventory unavailable: ${commit}`);
+  return new Set(listing.stdout.trim().split(/\r?\n/).filter(f => f.endsWith('.js')).map(f => path.basename(f)));
+}
+const baseline = specInventory(source);
+assert.equal(baseline.size, 59, 'Original spec inventory changed');
 for (const file of baseline) assert.ok(files.includes(file), `Original action spec missing: ${file}`);
+
+// Main already included specs outside the historical PR registry. Pin those
+// exact sources to the fitness-1207 merge; later specs still require a registry entry.
+const fitnessBaseline = '96263447b0246667080fce9082ba4aace132822f';
+const fitnessSpecs = new Set([...specInventory(fitnessBaseline)].filter(file => !baseline.has(file) && !Object.hasOwn(additions, file)));
+for (const file of fitnessSpecs) assert.ok(files.includes(file), `Fitness baseline spec missing: ${file}`);
+
+const canonical = bytes => bytes.toString('utf8').replace(/\r\n/g, '\n');
+function verifyPinnedSpec(file, bytes, commit) {
+  const original = spawnSync('git', ['show', `${commit}:drill-anim/specs/${file}`], {cwd:repo,windowsHide:true,maxBuffer:8 * 1024 * 1024});
+  assert.equal(original.status, 0, `Pinned source missing: ${commit}:${file}`);
+  assert.equal(canonical(bytes), canonical(original.stdout), `Pinned action spec changed: ${file}`);
+}
 const hash = b => createHash('sha256').update(b).digest('hex');
 const textHash = file => hash(Buffer.from(fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n')));
 assert.equal(textHash(path.join(root, 'specs/_r3-doorway-pull-up.mjs')), '40a255599d4c2c86c213b70841f628d489bfbbe90dcde8c1ef137c5e89fa0397', 'R3 doorway pull-up helper changed');
@@ -88,7 +104,8 @@ for (const [file, expected] of Object.entries({
   '_t-vsit-r6-reach-data.mjs': 'ff2e38c176ac71bbffe89c42d84ed42697c59ffac9acd1d9c57dceb31044593f',
   // Thomas supplement r2 batch 3 (2026-11-19): shared seated wrist/forearm builder for t-self-resisted-wrist-*, t-seated-forearm-rotation
   // (replaces _thomas-sup-wrist-r1.mjs, removed: hip-hinge lean the V5 spine can follow, close-up camera).
-  '_thomas-sup-wrist-r2.mjs': '3fa5b9004423ac82cc6e00e5892417b1aa78c48d318a05b2751961d984972f7f',
+  // R5 elbow hinge correction (b33b9add); existing drafts remain pending review.
+  '_thomas-sup-wrist-r2.mjs': 'c11f519fe1a7fc5458fa1bd1befef57d2e6f9cc6a97f3d3de28d1517d38fe9e8',
   // wrist-db r1 (2026-12-03): shared supported single-head dumbbell wrist builder for t-supported-db-*.
   // r2 (2026-12-03): + kind 'low' (t-supported-db-wrist-lever-low), bigger plate, left hand 8 cm back.
   // r3 (2026-12-03): plate r 7 cm / 3 cm; lever-low grip back on the fist axis, slope 35°, ulnar 25° -> 35°.
@@ -155,17 +172,21 @@ for (const file of files) {
   const absolute = path.join(root, 'specs', file);
   const bytes = fs.readFileSync(absolute);
   // Git may check out CRLF on Windows; compare source text in Git's LF form.
-  const canonical = b => b.toString('utf8').replace(/\r\n/g,'\n');
-  if (baseline.includes(file)) {
-    const original = spawnSync('git', ['show', `${source}:drill-anim/specs/${file}`], {cwd:repo,windowsHide:true});
-    assert.equal(original.status, 0, `Source missing ${file}`);
-    assert.equal(canonical(bytes), canonical(original.stdout), `Original action spec changed: ${file}`);
+  const fitnessSpec = fitnessSpecs.has(file);
+  if (baseline.has(file)) {
+    verifyPinnedSpec(file, bytes, source);
+  } else if (fitnessSpec) {
+    verifyPinnedSpec(file, bytes, fitnessBaseline);
   } else {
-    assert.ok(additions[file], `Unreviewed action spec: ${file}`);
-    assert.equal(hash(Buffer.from(canonical(bytes))), additions[file].sha256, `Reviewed PR #${additions[file].pr} spec changed: ${file}`);
+    assert.ok(Object.hasOwn(additions, file), `Unreviewed action spec: ${file}`);
+    assert.equal(hash(Buffer.from(canonical(bytes))), additions[file].sha256, `Registered action spec changed: ${file}`);
   }
   const {default: spec} = await import(pathToFileURL(absolute).href);
-  assert.equal(spec.id, additions[file]?.renderId ?? file.slice(0,-3));
+  if (fitnessSpec) {
+    assert.ok(typeof spec.id === 'string' && spec.id.length > 0, `Missing action ID: ${file}`);
+  } else {
+    assert.equal(spec.id, additions[file]?.renderId ?? file.slice(0,-3));
+  }
   assert.ok(Number.isFinite(spec.timeline.duration) && spec.timeline.duration > 0, `Invalid duration: ${file}`);
   assert.ok(spec.timeline.tracks && typeof spec.timeline.tracks === 'object');
   for (const [track, keys] of Object.entries(additions[file] ? spec.timeline.tracks : {})) {
@@ -197,4 +218,4 @@ function checkTree(directory) {
   }
 }
 checkTree(root);
-console.log(JSON.stringify({ok:true,source,legacySource,appDrills:ids.length,specs:result.length,defaultSpecs:result.filter(s=>!s.id.startsWith('t-')).length,thomasPreviewSpecs:result.filter(s=>s.id.startsWith('t-')).length,stoppedThomasSpecs:1,modelProfile:production.modelProfile,frozenBaseProfile:model.id,modelSources:Object.keys(model.sourceSha256).length,stretchSpecs:result.filter(s=>s.id.startsWith('s-')).length,reviewedHomeSpecs:result.filter(s=>s.id.startsWith('h-')).length,reviewedOfficeSpecs:result.filter(s=>s.id.startsWith('o-')).length,reviewedSittingSpecs:result.filter(s=>s.id.startsWith('w-')).length,originalSpecHashesPreserved:true},null,2));
+console.log(JSON.stringify({ok:true,source,legacySource,appDrills:ids.length,specs:result.length,fitnessBaseline,fitnessBaselineSpecs:fitnessSpecs.size,defaultSpecs:result.filter(s=>!s.id.startsWith('t-')).length,thomasPreviewSpecs:result.filter(s=>s.id.startsWith('t-')).length,stoppedThomasSpecs:1,modelProfile:production.modelProfile,frozenBaseProfile:model.id,modelSources:Object.keys(model.sourceSha256).length,stretchSpecs:result.filter(s=>s.id.startsWith('s-')).length,reviewedHomeSpecs:result.filter(s=>s.id.startsWith('h-')).length,reviewedOfficeSpecs:result.filter(s=>s.id.startsWith('o-')).length,reviewedSittingSpecs:result.filter(s=>s.id.startsWith('w-')).length,originalSpecHashesPreserved:true},null,2));

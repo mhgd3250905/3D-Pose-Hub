@@ -2,7 +2,7 @@
 
 ## 人体与配方
 
-先按动作 ID 在[动作总表](../catalog/ai-tags/library-index.md)核对来源。健身演示的交付成片沿用 V5，显式动作 recipe 固定设计阶段的人体、手型和镜头。经审核的 breaking 动作有独立的 AF 形变路由。[人体路由](../docs/BODY-ROUTING.md) · [配方版本](../docs/model-version-routing.md) · [版本台账](../docs/version-ledger.md)
+先按动作 ID 在[动作总表](../catalog/ai-tags/library-index.md)核对来源。新健身动作按[现行 V6 指针](models/current-fitness-production.json)制作，先用 `node tools/v6/render-masters-v6.mjs` 抽帧看样。复现 V5 成片时按原配方、手型和渲染清单出图。经审核的 breaking 动作采用 AF 形变路由。[人体路由与命令](../docs/BODY-ROUTING.md) · [配方版本](../docs/model-version-routing.md) · [版本台账](../docs/version-ledger.md)
 
 2026-10-29 的首批 32 个模板和后续 219 项迁移使用 `training-human-v3-armfix / 0.1.0-r2`。当时的关节、支点、镜头与远端关键帧要求留在[批次手册](../docs/remaining219-template-handoff-20261029-r1.md)和[远端交接](../docs/remaining219-remote-agent-20261029-r1.md)。
 

@@ -4,6 +4,8 @@
 
 五皮肤修复候选通过独立入口 `tools/skin-coverage-r1/render-masters.mjs` 做新目录抽帧核验，动作配方沿用本流程。旧批次按各自固定清单复现，当前修复证据见 [皮肤修复记录](../../docs/body-v3/skin-coverage-r1-20261110.md)。
 
+新健身动作使用 [V6 制作入口](../../docs/BODY-ROUTING.md#新健身动作的-v6-入口)，批量制作指定 `--profile v6 --recipes <配方文件或目录>`。下文的 `profiles/default.json` 与默认 249 条配方供沿用该流程的历史批次复现。
+
 ## 流程
 
 ```
@@ -24,7 +26,7 @@ produce.py = 批量串行执行上面两步 + definition.json + 双语语音 + a
 - 所有输出不可覆盖；状态标志保持 `fullCycleValidated/userAccepted/releaseEligible=false`，由人工验收后再改。
 - 续跑核对已有动作包和语音技术状态；语音审计失败不会因为存在 `action.json` 被计为完成，也不自动重做或覆盖失败语音。`failed`、`needs-text`、`voice-audit-failed` 均返回非零退出码，批次仍继续处理其他动作。`--no-voice` 只处理渲染包。
 
-## 本机（RTX 4080）正式生产
+## 本机既有 V3 批次复现
 
 ```bash
 npm run dev -- --host 127.0.0.1 --port 8830 --strictPort   # 另一个终端

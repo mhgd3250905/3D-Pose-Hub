@@ -1,0 +1,159 @@
+{
+  "format": "pose-hub-action-text@1",
+  "id": "o-seated-glute-squeeze",
+  "reviewStatus": "ai-reviewed-r3-needs-user-review",
+  "sources": [
+    "drill-anim/specs/o-seated-glute-squeeze-r2.js"
+  ],
+  "name": {
+    "zh": "坐姿夹臀保持",
+    "en": "Seated Glute Squeeze"
+  },
+  "purpose": {
+    "zh": "坐着收紧两边臀部，练习在工位上给臀部发力。",
+    "en": "Practice squeezing both glutes while seated at your desk."
+  },
+  "cues": [
+    {
+      "id": "cue1",
+      "primary": true,
+      "text": {
+        "zh": "两边臀部一起夹紧，坐稳",
+        "en": "Squeeze both glutes while staying seated"
+      }
+    },
+    {
+      "id": "cue2",
+      "primary": false,
+      "text": {
+        "zh": "双脚踩实，手放在大腿上，上身坐直。",
+        "en": "Plant both feet, rest your hands on your thighs, and sit tall."
+      }
+    },
+    {
+      "id": "cue3",
+      "primary": false,
+      "text": {
+        "zh": "屁股贴着椅面，肩膀和下巴放松。",
+        "en": "Keep your seat in contact with the chair and relax your shoulders and jaw."
+      }
+    }
+  ],
+  "commonErrors": [
+    {
+      "zh": "把自己抬离椅面。",
+      "en": "Lifting yourself off the seat."
+    },
+    {
+      "zh": "膝盖用力往里夹，或者弓着背。",
+      "en": "Pressing your knees together or rounding your back."
+    }
+  ],
+  "cautions": [
+    {
+      "zh": "夹紧时照常呼吸。",
+      "en": "Keep breathing while you squeeze."
+    }
+  ],
+  "tags": {
+    "category": "strength",
+    "activeMuscles": [
+      "glutes"
+    ],
+    "synergistMuscles": [],
+    "equipment": [
+      "chair"
+    ],
+    "position": "seated",
+    "difficulty": 1
+  },
+  "unilateral": false,
+  "defaultDose": {
+    "mode": "time",
+    "sets": 2,
+    "seconds": 6,
+    "restSeconds": 10
+  },
+  "doseRange": {
+    "sets": [
+      1,
+      3
+    ],
+    "seconds": [
+      5,
+      10
+    ],
+    "restSeconds": [
+      10,
+      20
+    ]
+  },
+  "phases": {
+    "start": {
+      "zh": "收紧臀部",
+      "en": "Squeeze your glutes"
+    },
+    "peak": {
+      "zh": "稳住呼吸",
+      "en": "Keep breathing"
+    },
+    "end": {
+      "zh": "放松臀部",
+      "en": "Relax your glutes"
+    }
+  },
+  "training": {
+    "kind": "hold",
+    "leadSeconds": 1,
+    "source": "real-tempo r3"
+  },
+  "review": {
+    "r3": {
+      "changes": [
+        "按参考图制作工位旁可做的双侧臀部静态保持，App 按时间引导。",
+        "从偏正面的三分之四视角展示坐姿。左右臀侧各用一支朝中线的箭头标明收紧方向。"
+      ],
+      "flags": []
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "hold",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "set": [
+      {
+        "at": 0,
+        "key": "p.go"
+      },
+      {
+        "at": 3,
+        "key": "n.3"
+      },
+      {
+        "at": 4,
+        "key": "n.2"
+      },
+      {
+        "at": 5,
+        "key": "n.1"
+      }
+    ],
+    "afterSet": {
+      "moreSetsSameSide": [
+        "p.release",
+        "p.rest",
+        "sec.10"
+      ],
+      "allDone": [
+        "p.release",
+        "p.nice"
+      ]
+    }
+  },
+  "coverFrame": 138
+}

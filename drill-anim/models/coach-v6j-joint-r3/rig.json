@@ -1,0 +1,32 @@
+{
+  "skeleton": "coach-v6j 关节 r3：V5 的 20 关节（骨名、静止位、逆绑定矩阵与 V5 同）+ 新增 leftToe/rightToe 前脚掌 2 关节，共 22 个可摆关节",
+  "coords": "+Z 面朝前，+X 模型左侧，+Y 向上，米；静止 = T 字站姿，关节局部旋转为单位四元数",
+  "quatOrder": "[x,y,z,w]",
+  "euler": "XYZ（three.js），度",
+  "mirror": "右侧 = 左侧镜像：q_right <-> (x,-y,-z,w)",
+  "parent": {
+    "spineLower": "pelvis",
+    "spineUpper": "spineLower",
+    "torso": "spineUpper",
+    "neck": "torso",
+    "head": "neck",
+    "leftScapula": "torso",
+    "leftUpperArm": "leftScapula",
+    "leftForearm": "leftUpperArm",
+    "leftHand": "leftForearm",
+    "rightScapula": "torso",
+    "rightUpperArm": "rightScapula",
+    "rightForearm": "rightUpperArm",
+    "rightHand": "rightForearm",
+    "leftThigh": "pelvis",
+    "leftShin": "leftThigh",
+    "leftPatella": "leftShin",
+    "leftFoot": "leftShin",
+    "rightThigh": "pelvis",
+    "rightShin": "rightThigh",
+    "rightPatella": "rightShin",
+    "rightFoot": "rightShin",
+    "leftToe": "leftFoot",
+    "rightToe": "rightFoot"
+  }
+}

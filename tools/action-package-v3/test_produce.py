@@ -138,5 +138,87 @@ class ProductionResumeTests(unittest.TestCase):
                     self.assertEqual([self.snapshot(pdir) for pdir in (bad, good)], before)
 
 
+class V6ProductionTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.renderer = produce.REPO / 'tools/v6/render-masters-v6.mjs'
+        self.profile = produce.REPO / 'tools/v6/profile-v6.json'
+        self.identity = {'id': 'v6', 'sha256': 'd' * 64}
+
+    def run_v6(self, items, *args):
+        argv = ['--profile', 'v6', '--root', str(self.root), '--recipes', 'selected', '--no-voice', *args]
+        with patch.object(produce, 'v6_production', return_value=(self.renderer, self.profile, self.identity)), \
+                patch.object(produce, 'collect', return_value=items), \
+                patch.object(produce, 'ensure_v6_dev_server', return_value=None), \
+                contextlib.redirect_stdout(io.StringIO()):
+            return produce.main(argv)
+
+    def test_v6_requires_explicit_recipe_selection(self):
+        with patch.object(produce, 'collect') as collect, contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit) as error:
+                produce.main(['--profile', 'v6', '--root', str(self.root), '--dry-run'])
+        self.assertEqual(error.exception.code, 2)
+        collect.assert_not_called()
+
+    def test_v6_rejects_legacy_index_without_overwrite(self):
+        index = self.root / 'index.json'
+        original = '{"profile":"v5","actions":[]}'
+        index.write_text(original, 'utf-8')
+        with contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit) as error:
+                self.run_v6([], '--dry-run')
+        self.assertEqual(error.exception.code, 2)
+        self.assertEqual(index.read_text('utf-8'), original)
+
+    def test_dispatch_and_mixed_profile_resume(self):
+        legacy = self.root / 'packages' / 'legacy'
+        legacy.mkdir(parents=True)
+        old_package = {'profile': {'id': 'v5', 'sha256': 'c'*64}, 'skins': {'v5-toon': {}}, 'flags': {}}
+        (legacy / 'package.json').write_text(json.dumps(old_package), 'utf-8')
+        recipe = produce.REPO / 'catalog/v6-sample.json'
+        items = [('legacy', recipe), ('v6-sample', recipe)]
+        commands = []
+
+        def dispatch(cmd, **kwargs):
+            commands.append(cmd)
+            if cmd[1] == str(self.renderer):
+                mdir = self.root / 'masters' / 'v6-sample'
+                mdir.mkdir(parents=True)
+                (mdir / 'layer-manifest.json').write_text(json.dumps({'profile': self.identity}), 'utf-8')
+            else:
+                pdir = self.root / 'packages' / 'v6-sample'
+                pdir.mkdir(parents=True)
+                package = {'profile': self.identity, 'skins': {'v6-toon': {}}, 'flags': {'sampledOnly': True}}
+                (pdir / 'package.json').write_text(json.dumps(package), 'utf-8')
+
+        with patch.object(produce.subprocess, 'run', side_effect=dispatch):
+            code = self.run_v6(items, '--verify-size', '256', '--verify-frames', '0,30')
+        self.assertEqual(code, 1)
+        self.assertEqual(commands, [
+            ['node', str(self.renderer), '--recipe', str(recipe), '--root', str(self.root),
+             '--size', '256', '--frames', '0,30'],
+            [produce.sys.executable, str(produce.HERE / 'compose.py'), '--root', str(self.root),
+             '--id', 'v6-sample', '--profile', str(self.profile), '--allow-partial', '--sizes-from-masters'],
+        ])
+        index = json.loads((self.root / 'index.json').read_text('utf-8'))
+        self.assertEqual(index['profile'], 'v6')
+        self.assertEqual([row['id'] for row in index['actions']], ['v6-sample'])
+        self.assertEqual(json.loads((legacy / 'package.json').read_text('utf-8')), old_package)
+
+    def test_dev_server_reuses_configured_host_or_launches_vite_with_node(self):
+        with patch('socket.create_connection') as socket, patch.object(produce.subprocess, 'Popen') as launch:
+            self.assertIsNone(produce.ensure_dev_server(8867, app_dir=self.root))
+            launch.assert_not_called()
+            socket.side_effect = [OSError('not listening'), socket.return_value]
+            launch.return_value.poll.return_value = None
+            self.assertIs(produce.ensure_dev_server(8867, app_dir=self.root), launch.return_value)
+            self.assertEqual(launch.call_args.args[0], [
+                'node', str(self.root / 'node_modules/vite/bin/vite.js'),
+                '--host', '127.0.0.1', '--port', '8867', '--strictPort',
+            ])
+
+
 if __name__ == '__main__':
     unittest.main()
