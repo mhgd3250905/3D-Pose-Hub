@@ -2,6 +2,10 @@
 
 在线版本见[版本与渠道台账](../docs/version-ledger.md)。下表提供固定发布时的包、归档提交及回执。
 
+## 2026-12-11
+
+`r2-v46` 已切为 stable，三个普通渠道指向同一份 588 项目录。发布时间、源码、目录指纹和计划均有回执。[发布卡](app-pack-r2-v46/PUBLISH.md) · [stable 原指针](app-pack-r2-v46/stable-pointer.json) · [公开目录](https://media.uuugk.win/pack/r2-v46/catalog.json)
+
 ## 2026-12-03
 
 | 版本 | 发布内容 | 目录 SHA-256 | R2 新增 | main 归档提交 | 归档入口 |

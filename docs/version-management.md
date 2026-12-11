@@ -11,7 +11,7 @@
 | 历史兼容目录 | [catalog.json](../catalog/catalog.json)、[Schema](../catalog/catalog.schema.json) | `version` 与 `formatVersion` | 兼容 0.3.0 读者，生成规则见[目录说明](../catalog/README.md) |
 | 兼容目录人工裁定 | [overrides.json](../catalog/review/overrides.json)、[taxonomy.json](../catalog/taxonomy.json) | 随该目录版本和 Git 提交 | 更正先入裁定数据，再重建对应目录 |
 | 动作规格 | `drill-anim/specs/`、动作 recipe 与[候选表](../drill-anim/data/home-pr-candidates.json) | 原规格、修订及 LF SHA-256 | 一项稳定 ID 可有多个规格修订 |
-| 人物模型 | [AF 与健身 V5 路由](BODY-ROUTING.md)、[配方版本](model-version-routing.md) | 模型、手型、版本和源指纹 | 历史 v2plus 流程读取固定的全局配置，已发布素材复现按原来源 |
+| 人物模型 | [V6、AF 与既有 V5 路由](BODY-ROUTING.md)、[配方版本](model-version-routing.md) | 模型、手型、版本和源指纹 | 历史 v2plus 流程读取固定的全局配置，已发布素材复现按原来源 |
 | 独立动作模型修订 | 新修订目录的 `manifest.json`、限定的 spec / loader 及候选登记表 | 各自的 profile、`version`、固定源 SHA-256 和 `scope` | 仅用于明确列出的动作；保留失败版与旧版，不自动升级全局生产配方；用户确认范围另由台账引用原确认记录 |
 | 历史 App 媒体 ZIP | [media/manifest.json](../media/manifest.json)、`media/releases/<版本>.md` | 独立媒体版本、ZIP SHA-256 | `published` 条目及 ZIP 固定，内容变化另发版本 |
 | 制作素材云端归档 | [同步规则](material-cloud-sync.md) | 动作 id、变体与内容指纹 | 不是 App 发布版本；上传校验与制作 QA 分开记录，后续同步由用户请求触发 |
@@ -19,6 +19,8 @@
 `catalog 0.2.0` 和 `media 0.2.0` 不是同一次发布。App 自身版本、SDK 版本和 lock 的媒体版本也不能互相替代。当前汇总见台账，不在不同入口各维护一份版本数字。
 
 ## 人体制作版本与生产默认
+
+新健身演示按[现行人体路由](BODY-ROUTING.md)采用 V6。已有成片和续跑批次按各自固定清单取用。
 
 有显式 recipe 的 v3 动作按 [人体版本路由](model-version-routing.md) 记录人体、手型及动作修订。已批准外观和独立皮肤修复分别由 [批准指针](../drill-anim/models/current-approved-look.json) 和 [修复指针](../drill-anim/models/current-skin-coverage.json) 固定。技术验证、视觉确认、制作与发布各自登记。
 

@@ -2,16 +2,24 @@
 
 ## 当前线上
 
-2026-12-10 回读。stable 为 `r2-v44`，收录 339 项训练和 1 项 Air Flare 展示。dev 与 beta 为 `r2-v46`，收录 587 项训练和 1 项 Air Flare 展示。已核对 r2-v46 目录指纹，新增的 248 个 ID 来自主线 `96263447`。独立 AF 计划 dev 使用 `r2-v40`，以其独立指针为准。[r2-v44 发布回执](../release/app-pack-r2-v44/publication.json) · [r2-v46 公开目录](https://media.uuugk.win/pack/r2-v46/catalog.json)
+2026-12-12 匿名回读。stable、dev、beta 均指向 `r2-v46`，目录有 587 项训练和 1 项 Air Flare 展示。从 `r2-v44` 增加的 248 个 ID 固定到素材源码 `96263447`。三条指针、目录和普通计划均核对过，独立 AF 计划 dev 继续指向 `r2-v40`。[r2-v46 发布卡](../release/app-pack-r2-v46/PUBLISH.md) · [原始目录](https://media.uuugk.win/pack/r2-v46/catalog.json)
 
 | 公开指针 | 目录包 | published_at（UTC+08:00） | 计划 |
 | --- | --- | --- | --- |
 | [dev](https://media.uuugk.win/pack/channels/dev.json) | `r2-v46` | 2026-12-08T05:22:24+08:00 | `flare-plans-r5` |
 | [beta](https://media.uuugk.win/pack/channels/beta.json) | `r2-v46` | 2026-12-08T05:22:24+08:00 | `flare-plans-r5` |
-| [stable](https://media.uuugk.win/pack/channels/stable.json) | `r2-v44` | 2026-12-03T18:49:03+08:00 | `flare-plans-r5` |
+| [stable](https://media.uuugk.win/pack/channels/stable.json) | `r2-v46` | 2026-12-11T10:57:04+08:00 | `flare-plans-r5` |
 | [AF 计划 dev](https://media.uuugk.win/pack/channels/af-plans/dev.json) | `r2-v40` | 2026-11-30T18:07:41+08:00 | `af-plans-r1` |
 
 [App pack 发布索引](../release/README.md) · [动作库总表](../catalog/ai-tags/library-index.md)
+
+## 2026-12-12 主线与接手地图收束
+
+合并基线为远端 `6f27c2e9fbf14252bbcfd0ef547d80306b0bd9e2`。源码集成点 `dbb184423978a033ce63567df2b631b4bd017747` 保留本机 V6、两条夹臀动作、原项目地图及远端提交历史，并引入 EP948 已审摆件的 10 件 GLB 和着色源。接手地图 `022c2971f611547a21c3415b552d6e4bd2e8a79b` 登记 345 个不同分支名、218 条原有工作树和三组本机旧稿的存放位置。[分支盘点与接手地图](project-map.md#五分支盘点与接手地图)
+
+集成源码已通过 `node drill-anim/verify.mjs`、`python -B drill-anim/test_portability.py` 和 `python -B tools/action-package-v3/test_produce.py`。已逐项核对 V6 的 23 个固定源和摆件的 10 个模型指纹。基线到地图提交的 18 个提交共涉及 80 个文件，收束预检时隔离工作树状态干净。V6 应用范围、夹臀本机成片和线上素材包分别按各自记录接续。
+
+动作总表读取经匿名回读核验的 `r2-v46` 摘要，更新 248 项的发布标记。总表共 644 个 ID，其中 588 个已收录、54 个设计候选、2 个本机成片已验收。 更新后的摘要通过 `python -B tools/ai-tags/validate.py --strict` 与 `python -B tools/ai-tags/index.py --check`，逐项校对 644 个 ID 的文字与标签。[动作库总表](../catalog/ai-tags/library-index.md)
 
 ## 2026-12-10 新健身动作制作基准 V6
 
