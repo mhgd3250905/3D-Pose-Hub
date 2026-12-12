@@ -1,0 +1,132 @@
+--- /workspace/work/psr1/ref/tools/voice-fitness-1207/p46_preflight_test.dart	2026-12-08 01:05:40.563724954 +0000
++++ p46_preflight_test.kit.dart	2026-12-08 01:10:53.565473551 +0000
+@@ -10,6 +10,13 @@
+ //   (offline action names, fix/voice-queue-countdown 1776c55), the test also checks that every name the SDK bundles
+ //   for r2-v45 still matches r2-v46 (same sha256 key, bundled file present) and counts the new names not yet bundled.
+ // Prints one line `P46_PREFLIGHT {json}`; the test fails when problems is not empty.
++//
++// tools/publish-speedup example: the r2-v46 test wired to preflight_kit.dart (copy both files into test/).
++//   PREFLIGHT_TIMEOUT_MIN (default 90) replaces the hard-coded 30-minute Timeout;
++//   PREFLIGHT_TIER full | sample | catalog replaces P46_VOICE (still honoured when PREFLIGHT_TIER is unset);
++//   sample = 1 seeded clip per new action + 64 seeded extras (tiers.py computes the same set: sampleDigest);
++//   clip downloads run PREFLIGHT_CONCURRENCY (default 8) at a time.
++// Every check on the catalogue itself (parse, field diff, descriptors, guide clips, offline names) is unchanged.
+ import 'dart:convert';
+ import 'dart:io';
+ import 'dart:typed_data';
+@@ -19,6 +26,8 @@
+ import 'package:ugk_coach/ugk_coach.dart' as coach;
+ import 'package:ugk_trainer_runtime/ugk_trainer_runtime.dart';
+ 
++import 'preflight_kit.dart';
++
+ const _prev = 'r2-v45';
+ const _pack = 'r2-v46';
+ const _total = 588;
+@@ -122,7 +131,7 @@
+   final mode = env['P46_MODE'] ?? 'local';
+   final baseDir = env['P46_BASE_DIR']!;
+   final dir = env['P46_PACK_DIR'] ?? '';
+-  final voiceAll = (env['P46_VOICE'] ?? 'all') == 'all';
++  final kit = PreflightSettings.fromEnv(env, legacyVoiceKey: 'P46_VOICE', defaultSeed: _pack);
+   final channel = PoseHubCatalogChannel.values.byName(env['P46_CHANNEL'] ?? 'dev');
+ 
+   test('r2-v46 fitness-1207 voice pack preflight', () async {
+@@ -207,7 +216,9 @@
+         if (ai.problems.isNotEmpty) p('AI catalog problems ${ai.problems.take(5).toList()}');
+       }
+       var untouched = 0, nonVoice = 0, voiceActions = 0, files = 0, checked = 0, ok = 0, bad = 0, pending = 0;
+-      var guideMissing = 0, index = 0;
++      var guideMissing = 0;
++      final clipsByAction = <String, List<String>>{};
++      final clipInfo = <String, ClipCheck>{};
+       for (final a in loaded.allActions) {
+         final old = baseRaw[a.id];
+         if (old == null) {
+@@ -240,8 +251,7 @@
+               if (c.clipId != null) c.clipId!,
+         };
+         final byLang = <String, Set<String>>{'zh': {}, 'en': {}};
+-        final check = voiceAll || index % 10 == 0;
+-        index++;
++        final mine = clipsByAction.putIfAbsent(a.id, () => <String>[]);
+         for (final f in (voice['files'] as List)) {
+           final m = f as Map;
+           final lang = m['language'], clip = m['clipId'], path = m['path'] as String? ?? '';
+@@ -255,20 +265,8 @@
+             continue;
+           }
+           if (!byLang[lang]!.add(clip)) p('${a.id} $lang/$clip 重复');
+-          if (!check) continue;
+-          checked++;
+-          try {
+-            final b = mode == 'local' ? await File('$dir/$path').readAsBytes() : await _download('$baseUrl$path');
+-            if (b.length == m['bytes'] && sha256.convert(b).toString() == m['sha256']) {
+-              ok++;
+-            } else {
+-              bad++;
+-              p('${a.id} $path 字节 / SHA 不对');
+-            }
+-          } catch (e) {
+-            bad++;
+-            p('${a.id} $path 读不到：$e');
+-          }
++          mine.add(path);
++          clipInfo[path] = ClipCheck(a.id, path, m['bytes'] as int, m['sha256'] as String);
+         }
+         for (final lang in byLang.keys) {
+           final want = {..._baseClips, ...guideClips};
+@@ -278,6 +276,21 @@
+           if (missing.isNotEmpty || extra.isNotEmpty) p('${a.id} $lang 缺 $missing 多 $extra');
+         }
+       }
++      // byte-check the clips this tier selects, kit.concurrency at a time
++      final selected = selectForTier(kit, clipsByAction);
++      final checks = [for (final path in selected.toList()..sort()) clipInfo[path]!];
++      checked = checks.length;
++      final results = await checkClips(checks, kit.concurrency,
++          (path) async => mode == 'local' ? await File('$dir/$path').readAsBytes() : await _download('$baseUrl$path'));
++      for (final r in results) {
++        if (r.ok) {
++          ok++;
++        } else {
++          bad++;
++          p(r.problem!);
++        }
++      }
++      result['sampleDigest'] = sampleDigest(selected);
+       // offline action names bundled by the SDK (1776c55 and later)
+       final nameManifest = File('assets/catalog_voice_names/manifest.json');
+       if (nameManifest.existsSync()) {
+@@ -326,9 +339,12 @@
+         'newVoiceActions': voiceActions,
+         'untouchedFieldDiff': untouched,
+         'nonVoiceFieldDiff': nonVoice,
+-        'newVoiceFiles': voiceAll ? files : checked,
++        'newVoiceFiles': kit.tier == PreflightTier.full ? files : checked,
+         'newVoiceFilesOk': ok,
+-        'voiceChecked': voiceAll ? 'all' : 'sample',
++        'voiceChecked': kit.tier == PreflightTier.full ? 'all' : kit.tier.name,
++        'voiceCheckedCount': checked,
++        'voiceCheckedOk': ok,
++        ...kit.toJson(),
+         'voiceDescriptors': files,
+         'badVoiceFiles': bad,
+         'pendingVoice': pending,
+@@ -341,7 +357,8 @@
+       if (ids.join(',') != baseRaw.keys.join(',')) p('动作顺序与 $_prev 不同');
+       if (voiceActions != _new || pendingIds.length != _new) p('补语音动作 $voiceActions / pending $_prev ${pendingIds.length}');
+       if (files != _clips) p('新录音描述 $files ≠ $_clips');
+-      if (ok != (voiceAll ? files : checked)) p('录音核对 $ok');
++      if (ok != checked) p('录音核对 $ok / $checked');
++      if (kit.tier == PreflightTier.full && checked != files) p('全量档只核了 $checked / $files');
+       if (result['guideSentences'] != result['baseGuideSentences']) p('原有动作讲解句数变了');
+       final pendingNow = ((catTop['mediaDistribution'] as Map)['pendingVoiceIds'] as List);
+       if (pendingNow.isNotEmpty) p('pendingVoiceIds 不空');
+@@ -351,5 +368,5 @@
+     // ignore: avoid_print
+     print('P46_PREFLIGHT ${jsonEncode(result)}');
+     expect(problems, isEmpty);
+-  }, timeout: const Timeout(Duration(minutes: 30)));
++  }, timeout: Timeout(kit.timeout));
+ }

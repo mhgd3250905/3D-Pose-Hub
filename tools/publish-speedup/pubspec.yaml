@@ -1,0 +1,10 @@
+# Only for running test/preflight_kit_test.dart in this folder (dart pub get && dart test).
+# In a release the kit is copied into the SDK's packages/ugk_trainer_runtime/test/, which already depends on crypto.
+name: publish_speedup_kit
+publish_to: none
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+dependencies:
+  crypto: ^3.0.0
+dev_dependencies:
+  test: ^1.24.0
