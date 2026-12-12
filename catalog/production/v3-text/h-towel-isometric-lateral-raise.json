@@ -129,5 +129,56 @@
       ],
       "flags": []
     }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 10.5,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 1,
+        "role": "form",
+        "zh": "手留在原地不往上走，劲往两边使，肩膀离耳朵远一点",
+        "en": "Hands stay put while you press outward, shoulders away from your ears",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 3,
+        "role": "halfway",
+        "zh": "身子坐正别往一边歪，肩膀发紧就少使点劲",
+        "en": "Sit square without leaning, and ease off if your shoulders strain",
+        "from": [
+          "commonErrors[0]",
+          "cautions[0]"
+        ]
+      },
+      {
+        "afterRep": 4,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
   }
 }
