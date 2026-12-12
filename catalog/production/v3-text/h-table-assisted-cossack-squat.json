@@ -134,5 +134,60 @@
       ],
       "flags": []
     }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 8.0,
+    "repUnit": "left+right",
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 1,
+        "role": "form",
+        "zh": "蹲那侧整只脚贴着地，膝盖对着脚尖",
+        "en": "Bent-side foot stays flat, knee follows the toes",
+        "from": [
+          "cue3",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 3,
+        "role": "halfway",
+        "zh": "桌子只用来扶稳，别靠手把身体拉向另一侧",
+        "en": "The table is for balance, not for pulling yourself across",
+        "from": [
+          "cue2",
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "key": "p.last_rep"
+      }
+    ],
+    "before": [
+      "p.right_first"
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.45"
+      ],
+      "allDone": [
+        "p.nice"
+      ]
+    }
   }
 }

@@ -128,7 +128,8 @@
    }
   ],
   "perSide": "each-side-separately",
-  "source": "flare2 r2 animation tempo (4 s per rep: 1.1 s up, 0.7 s top, 1.4 s down, 0.8 s pause); 表：剂量未写，草稿每侧 10 次"
+  "source": "flare2 r2 animation tempo (4 s per rep: 1.1 s up, 0.7 s top, 1.4 s down, 0.8 s pause); 表：剂量未写，草稿每侧 10 次",
+  "sideSwitchSeconds": 10
  },
  "flare2": {
   "version": "r2",
@@ -190,7 +191,18 @@
    ],
    "allDone": [
     "p.nice"
+   ],
+   "sideDone": [
+    "p.switch_left"
    ]
+  },
+  "sides": {
+   "order": [
+    "right",
+    "left"
+   ],
+   "perSide": "each-side-separately",
+   "note": "一侧全部组做完再换边，预留 10 秒重新摆位"
   }
  },
  "review": {
@@ -200,5 +212,19 @@
     "卡片改 2 错误 + 2 注意：保留错误 「脚尖朝天」、「身体往后翻」；「甩腿借力」改写进注意事项「腿稳稳地抬、稳稳地放，别甩上去」"
    ]
   }
+ },
+ "doseRange": {
+  "sets": [
+   1,
+   1
+  ],
+  "reps": [
+   5,
+   15
+  ],
+  "restSeconds": [
+   15,
+   15
+  ]
  }
 }

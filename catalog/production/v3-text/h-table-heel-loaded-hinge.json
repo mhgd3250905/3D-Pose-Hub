@@ -120,7 +120,8 @@
       }
     ],
     "perSide": "each-side-separately",
-    "source": "real-tempo r3"
+    "source": "real-tempo r3",
+    "sideSwitchSeconds": 10
   },
   "review": {
     "r3": {
@@ -128,6 +129,67 @@
         "每侧 3 组，每组 10 次，组间休 60 秒。同一侧做完再换另一侧。"
       ],
       "flags": []
+    }
+  },
+  "voiceGuide": {
+    "format": "pose-hub-voice-guide@1",
+    "status": "script-only",
+    "mode": "reps",
+    "speechRate": {
+      "zhCharsPerSecond": 4,
+      "enWordsPerSecond": 2.5
+    },
+    "sharedVocabulary": "catalog/voice-v2/script.json#common",
+    "repSeconds": 6.0,
+    "phaseCues": "none",
+    "count": {
+      "key": "n.{rep}",
+      "at": "rep-end"
+    },
+    "reminders": [
+      {
+        "afterRep": 2,
+        "role": "form",
+        "zh": "背拉长放平，屁股往身后够，别低头弓背",
+        "en": "Keep your back long and let your hips reach behind you",
+        "from": [
+          "cue1",
+          "commonErrors[0]"
+        ]
+      },
+      {
+        "afterRep": 5,
+        "role": "halfway",
+        "zh": "搭桌那条腿一直伸直，哑铃别碰到大腿",
+        "en": "Raised leg stays straight and the dumbbell clears that thigh",
+        "from": [
+          "commonErrors[1]"
+        ]
+      },
+      {
+        "afterRep": 9,
+        "key": "p.last_rep"
+      }
+    ],
+    "afterSet": {
+      "moreSets": [
+        "p.rest",
+        "sec.60"
+      ],
+      "allDone": [
+        "p.nice"
+      ],
+      "sideDone": [
+        "p.switch_right"
+      ]
+    },
+    "sides": {
+      "order": [
+        "left",
+        "right"
+      ],
+      "perSide": "each-side-separately",
+      "note": "一侧全部组做完再换边，预留 10 秒重新摆位"
     }
   }
 }

@@ -42,8 +42,8 @@
    "id": "cue4",
    "primary": false,
    "text": {
-    "zh": "一只手提着做完所有组，再换另一只手做一样的组数和次数。",
-    "en": "Finish all sets with the weight in one hand, then match the sets and reps with the other hand."
+    "zh": "每只手提铃做相同的组数和次数，提示换边时换手。",
+    "en": "Do the same sets and reps with the weight in each hand. Switch hands when prompted."
    }
   }
  ],
@@ -107,9 +107,21 @@
   }
  },
  "training": {
-  "kind": "rep_alternate",
+  "kind": "rep_cycle",
   "leadSeconds": 1,
   "phases": [
+   {
+    "id": "go",
+    "seconds": 1.0
+   },
+   {
+    "id": "hold",
+    "seconds": 0.5
+   },
+   {
+    "id": "back",
+    "seconds": 1.0
+   },
    {
     "id": "go",
     "seconds": 1.0
@@ -124,7 +136,6 @@
    }
   ],
   "perSide": "each-side-separately",
-  "repUnit": "left+right",
   "source": "real-tempo r3"
  },
  "review": {
@@ -201,7 +212,6 @@
   },
   "sharedVocabulary": "catalog/voice-v2/script.json#common",
   "repSeconds": 5.0,
-  "repUnit": "left+right",
   "phaseCues": "none",
   "count": {
    "key": "n.{rep}",
@@ -254,7 +264,7 @@
     "left"
    ],
    "perSide": "each-side-separately",
-   "note": "一侧全部组做完再换边"
+   "note": "按持铃手分侧，右手完成全部组后换左手。双腿各抬一次合计 1 次。"
   }
  }
 }
