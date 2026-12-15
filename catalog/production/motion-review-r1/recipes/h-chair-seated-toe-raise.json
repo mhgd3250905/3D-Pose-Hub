@@ -1,0 +1,81 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-chair-seated-toe-raise",
+  "nameZh": "坐椅勾脚尖",
+  "spec": "drill-anim/specs/h-chair-seated-toe-raise-r2.js",
+  "specSha256Lf": "870d0d6f029ae2b58a5db13c0f23ba7532ad3435c86a68d3ccd9086b070cd982",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.12,
+      0.45
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "at": 1.7,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "drift": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Seat the V6 rig on the existing chair, with relaxed arms beside the cushion and measured heel contact."
+  },
+  "source": {
+    "brief": "开哥 2026-12-04 Pose-Hub 健身动作第十六批 Hark 份"
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-chair-seated-toe-raise.js": "11ef5f94c36ddc8289ed7dd53143ea188c28db9de618bdf10f824ad04e98cd24",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-b16/recipes/h-chair-seated-toe-raise.json",
+    "from": "drill-anim/specs/h-chair-seated-toe-raise.js",
+    "to": "drill-anim/specs/h-chair-seated-toe-raise-r2.js",
+    "why": "修正臀部穿入椅垫和膝盖远离脚踝的问题。按 R3 鞋跟轮廓支撑，双脚同时勾起 30° 再放平，保留两次勾脚和原有的 0.8 秒停顿。"
+  }
+}

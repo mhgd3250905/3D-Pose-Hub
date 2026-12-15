@@ -1,0 +1,115 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-long-lever-copenhagen-hold",
+  "nameZh": "长力臂哥本哈根侧撑",
+  "spec": "drill-anim/specs/h-long-lever-copenhagen-hold-r4.js",
+  "specSha256Lf": "14d2fe419020ed7cf021e3896e54cc8877a008b15f2cd5acfe22b06f9f3baa85",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/h-long-lever-copenhagen-hold-r2.js": "c73e0da8c850f7f7c4f09483c467a98ad6f88ccb899e21d3d38f35094495f669",
+    "drill-anim/specs/h-long-lever-copenhagen-hold-r3.js": "d8fa9ecbadaa6f3cd03543c7c72cb8644ec55db507c2d581062ba183a6804494",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      1.02,
+      0.25,
+      0.72
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "leftElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "rightPalm"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "drift": 0,
+    "at": 4,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.12,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "用右脚踝支撑长杠杆，伸直双腿，肩带骨盆上抬 6.5 厘米。前臂贴地，下脚始终悬空。"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-long-lever-copenhagen-hold-r4.js",
+    "revisionOf": "drill-anim/specs/h-long-lever-copenhagen-hold-r2.js",
+    "originalSpec": "drill-anim/specs/h-long-lever-copenhagen-hold-r3.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/h-long-lever-copenhagen-hold-r2.js",
+        "sha256Lf": "c73e0da8c850f7f7c4f09483c467a98ad6f88ccb899e21d3d38f35094495f669"
+      },
+      {
+        "path": "drill-anim/specs/h-long-lever-copenhagen-hold-r3.js",
+        "sha256Lf": "d8fa9ecbadaa6f3cd03543c7c72cb8644ec55db507c2d581062ba183a6804494"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "specId": "h-long-lever-copenhagen-hold-r4",
+  "sampledOnly": true,
+  "supersedesRecipe": "catalog/production/full-body-gaps-r2/recipes/h-long-lever-copenhagen-hold.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/full-body-gaps-r2/recipes/h-long-lever-copenhagen-hold.json",
+    "from": "drill-anim/specs/h-long-lever-copenhagen-hold-r3.js",
+    "to": "drill-anim/specs/h-long-lever-copenhagen-hold-r4.js",
+    "why": "用右脚踝支撑长杠杆，伸直双腿，肩带骨盆上抬 6.5 厘米。前臂贴地，下脚始终悬空。"
+  }
+}

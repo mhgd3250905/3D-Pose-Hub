@@ -1,0 +1,178 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-rdl",
+  "nameZh": "哑铃罗马尼亚硬拉",
+  "spec": "drill-anim/specs/h-db-rdl-r2.js",
+  "specSha256Lf": "a283ff8d77385622e0975f343dd7cbd1613f43e849ceb77adb90db3b9303b985",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "dumbbell-grasp",
+    "right": "dumbbell-grasp"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.25,
+      -0.2
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "at": 2.3,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "屈髋后移，双臂自然垂下，哑铃沿腿降到膝下。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-db-rdl-r2.js",
+    "originalSpec": "drill-anim/specs/h-db-rdl-vision1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-db-rdl-vision1.js",
+        "sha256Lf": "9394fa1653bda46d6f9bcfd03d2664f5701a7253e5c23d53f8c25df33410e294"
+      },
+      {
+        "path": "drill-anim/specs/h-db-rdl-kn1.js",
+        "sha256Lf": "1f3243855e31f2c168fcdcc57c2d8578eb1500aab70c88bece419b94db7373fe"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_dumbbell-hinge-pair-r1.mjs",
+        "sha256Lf": "0f442ea6f22bb5705ed3875d78b93295253735a609749a04170175090215ed74"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/specs/_fb3h-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "kneeFix": {
+    "r1": {
+      "from": "drill-anim/specs/h-db-rdl.js",
+      "to": "drill-anim/specs/h-db-rdl-kn1.js",
+      "date": "2026-11-06",
+      "branch": "codex/knee-fix-r1",
+      "note": "knee fix r1 (2026-11-06) of h-db-rdl.js: pelvis height rescaled to the v3 leg (kn-lib g); per-frame pelvis-y correction kn1y (hinge: knees soft ~17 deg, held through the lowering)"
+    }
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-db-rdl.json",
+    "from": "drill-anim/specs/h-db-rdl-kn1.js",
+    "to": "drill-anim/specs/h-db-rdl-lfx1.js",
+    "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+    "audit": "tools/legacy-fix-r2/b2 (probe.mjs + measure.py, crotchfix r2)",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/h-db-rdl-kn1.js",
+        "to": "drill-anim/specs/h-db-rdl-lfx1.js",
+        "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "visionFixR1": {
+    "from": "drill-anim/specs/h-db-rdl-lfx1.js",
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-db-rdl.json",
+    "reason": "Keep the fixed dumbbells close to the front of the thighs and shins through the hinge."
+  },
+  "specId": "h-db-rdl-r2",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-db-rdl-vision1.js": "9394fa1653bda46d6f9bcfd03d2664f5701a7253e5c23d53f8c25df33410e294",
+    "drill-anim/specs/h-db-rdl-kn1.js": "1f3243855e31f2c168fcdcc57c2d8578eb1500aab70c88bece419b94db7373fe",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_dumbbell-hinge-pair-r1.mjs": "0f442ea6f22bb5705ed3875d78b93295253735a609749a04170175090215ed74",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "supersedesRecipe": "catalog/production/vision-fix-r1/recipes/h-db-rdl.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/vision-fix-r1/recipes/h-db-rdl.json",
+    "from": "drill-anim/specs/h-db-rdl-vision1.js",
+    "to": "drill-anim/specs/h-db-rdl-r2.js",
+    "why": "屈髋后移，双臂自然垂下，哑铃沿腿降到膝下。"
+  }
+}

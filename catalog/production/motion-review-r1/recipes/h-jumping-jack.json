@@ -1,0 +1,83 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-jumping-jack",
+  "nameZh": "标准开合跳",
+  "spec": "drill-anim/specs/h-jumping-jack-r2.js",
+  "specSha256Lf": "9bcfe2e5fca6fbfcdadabd7ff0a0d833fc7e0a6155c9aa73da6e624c04035775",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/h-jumping-jack.js": "d27bb2ce07a4a291cdb3cd8596a5ffc638ca355562332c6a1a6e13ad6a709223",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      0.2,
+      0.12,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 0.68,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.05,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "落地时膝盖顺着脚尖弯，前脚掌先接触地面，空中按抛物线起落，保持 8 秒 5 次开合。"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/home-essentials-r2/recipes/h-jumping-jack.json",
+    "selectedSpec": "drill-anim/specs/h-jumping-jack-r2.js",
+    "trainingDefinition": "catalog/production/v3-text/h-jumping-jack.json"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/home-essentials-r2/recipes/h-jumping-jack.json",
+    "from": "drill-anim/specs/h-jumping-jack.js",
+    "to": "drill-anim/specs/h-jumping-jack-r2.js",
+    "why": "落地时膝盖顺着脚尖弯，前脚掌先接触地面，空中按抛物线起落，保持 8 秒 5 次开合。"
+  },
+  "sampledOnly": true
+}

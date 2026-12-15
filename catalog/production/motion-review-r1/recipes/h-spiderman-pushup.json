@@ -1,0 +1,162 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-spiderman-pushup",
+  "nameZh": "蜘蛛侠俯卧撑",
+  "spec": "drill-anim/specs/h-spiderman-pushup-r3.js",
+  "specSha256Lf": "10f2577b61fdb263fce5badd04863605d1314732f037ed95c2a9aba9ce33439b",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -0.47,
+      0.52,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftShoulder",
+      "rightShoulder",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.14,
+    "k": 1,
+    "drift": 0,
+    "at": 1.95,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.07,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.52,
+        0,
+        0
+      ],
+      "size": [
+        1.95,
+        0.94,
+        0.006
+      ]
+    }
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "左右屈膝时脚随小腿转向，支撑脚前掌固定，膝靠近同侧肘。"
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-spiderman-pushup-r3.js",
+    "originalSpec": "drill-anim/specs/h-spiderman-pushup-r2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/_pushup-advanced-r1.mjs",
+        "sha256Lf": "d68f6ca9f9bbd794aa7b0adaf975bc88d88937fab2e9381d5fa2fd5f4ce3c1ab"
+      },
+      {
+        "path": "drill-anim/specs/h-spiderman-pushup.js",
+        "sha256Lf": "83b9f784cde1ad8dbc079cd01526c03c97ca00e892767d681058bcc78936515f"
+      },
+      {
+        "path": "drill-anim/specs/_pushup-supported-leg-r2.mjs",
+        "sha256Lf": "f76e82c02494c250cea80f657d45c06c64033b9ccdef5651fdff0a501b4d0d17"
+      },
+      {
+        "path": "drill-anim/specs/h-spiderman-pushup-r2.js",
+        "sha256Lf": "c33a75f21f40c4b194a1d9b450dda50c8c4b53d9bd61ab3d1881bbb19e1822a6"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/t-plyo-pushup-r2.js",
+        "sha256Lf": "d91833e83b7daba43e8c28c26343739698a3ed72777e62e8b7dbb4156400b1d2"
+      },
+      {
+        "path": "drill-anim/specs/t-plyo-pushup.js",
+        "sha256Lf": "82a011e9643f913ddaaa4ecdaf962e3d697b392fc0c26f086c677f3d2f73a46a"
+      },
+      {
+        "path": "drill-anim/lib/neck-relief-r1.mjs",
+        "sha256Lf": "c3e70b436e2c38d7effa468d2d3c412155eaa6e78607e836b08c4e4249f9ac30"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r2.mjs",
+        "sha256Lf": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_pushup-advanced-r1.mjs": "d68f6ca9f9bbd794aa7b0adaf975bc88d88937fab2e9381d5fa2fd5f4ce3c1ab",
+    "drill-anim/specs/h-spiderman-pushup.js": "83b9f784cde1ad8dbc079cd01526c03c97ca00e892767d681058bcc78936515f",
+    "drill-anim/specs/_pushup-supported-leg-r2.mjs": "f76e82c02494c250cea80f657d45c06c64033b9ccdef5651fdff0a501b4d0d17",
+    "drill-anim/specs/h-spiderman-pushup-r2.js": "c33a75f21f40c4b194a1d9b450dda50c8c4b53d9bd61ab3d1881bbb19e1822a6",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/t-plyo-pushup-r2.js": "d91833e83b7daba43e8c28c26343739698a3ed72777e62e8b7dbb4156400b1d2",
+    "drill-anim/specs/t-plyo-pushup.js": "82a011e9643f913ddaaa4ecdaf962e3d697b392fc0c26f086c677f3d2f73a46a",
+    "drill-anim/lib/neck-relief-r1.mjs": "c3e70b436e2c38d7effa468d2d3c412155eaa6e78607e836b08c4e4249f9ac30",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "specId": "h-spiderman-pushup-r3",
+  "supersedesRecipe": "catalog/production/pushup-library-r1/recipes/h-spiderman-pushup.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/pushup-library-r1/recipes/h-spiderman-pushup.json",
+    "from": "drill-anim/specs/h-spiderman-pushup-r2.js",
+    "to": "drill-anim/specs/h-spiderman-pushup-r3.js",
+    "why": "左右屈膝时脚随小腿转向，支撑脚前掌固定，膝靠近同侧肘。"
+  }
+}

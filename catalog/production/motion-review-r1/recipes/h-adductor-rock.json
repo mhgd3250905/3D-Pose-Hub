@@ -1,0 +1,130 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-adductor-rock",
+  "nameZh": "四足单腿侧伸后摇",
+  "spec": "drill-anim/specs/h-adductor-rock-r3.js",
+  "specSha256Lf": "7e7b5dd400eb73191823215e880339efdf1bdf2699757e4ea327e43ec64145b8",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -0.85,
+      0.3,
+      0.75
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "rightAnkle"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "at": 2.4,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        -0.4,
+        0,
+        0.275
+      ],
+      "size": [
+        1.6,
+        1.2,
+        0.006
+      ]
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Fit the rock and foot contacts to the armfix skeleton with a V6 forefoot hinge.",
+    "cameraChanges": "drift->0 (static); k 0.8->0.9"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-adductor-rock-r2.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "groundContactFix": {
+    "r1": {
+      "from": "drill-anim/specs/h-adductor-rock-gc1.js",
+      "to": "drill-anim/specs/h-adductor-rock-gc1.js",
+      "date": "2026-11-03",
+      "branch": "fix/ground-contact-r1"
+    }
+  },
+  "poseFix1108": {
+    "branch": "codex/pose-fix-1108-r1",
+    "date": "2026-11-08",
+    "from": "drill-anim/specs/h-adductor-rock-gc1.js",
+    "to": "drill-anim/specs/h-adductor-rock-r2.js",
+    "why": "2026-11-08 用户审核：侧伸腿膝盖弯曲 -> 右脚移到摇摆弧心 x=-0.515、外伸到 z=0.822，膝 142°→175–177°，脚掌平放、脚尖朝前、全程不动",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review"
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-adductor-rock-r2.js": "f8d54e4716b819e5607859c292ba35111ef5010a1d430c361f54b570f3fecda6",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "reviewed": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-adductor-rock.json",
+    "from": "drill-anim/specs/h-adductor-rock-r2.js",
+    "to": "drill-anim/specs/h-adductor-rock-r3.js",
+    "why": "保留两次后摇及双脚方向，左膝贴垫、前掌回勾。按实际骨长和手掌支点重算躯干角度，右膝朝前保持接近伸直，扩大垫面覆盖右脚。"
+  }
+}

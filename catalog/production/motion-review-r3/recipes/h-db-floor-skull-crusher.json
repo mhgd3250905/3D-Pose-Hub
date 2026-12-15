@@ -1,0 +1,144 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-floor-skull-crusher",
+  "nameZh": "仰卧哑铃臂屈伸",
+  "nameEn": "Dumbbell Floor Skull Crusher",
+  "spec": "drill-anim/specs/h-db-floor-skull-crusher-r4.js",
+  "specSha256Lf": "103a427af8f434746b52943a4cccf6e7246f458e726d446351457b96e6698ad8",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/grip.mjs": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9",
+    "drill-anim/specs/h-db-floor-skull-crusher-r3.js": "cd6107d5463a864ffdf8dd946ee134e1e63de5c56bc8914a45d3a545906dd71e",
+    "drill-anim/specs/h-db-floor-skull-crusher-r2.js": "ebeec124d662dd6d2184bbccd559c4eccccc5754b2a422a0cbe016798ded2e3d",
+    "drill-anim/specs/h-db-floor-skull-crusher.js": "c4ee789beb218438dcdd690eb5532aa390ffe8668904b1d04a19db11df3dce92",
+    "drill-anim/specs/h-db-floor-fly-lfx1.js": "09fe8b3c330b263c1945f9ce138df3346f9ddfc034a5b4780972a3e70c06fff8",
+    "drill-anim/specs/h-db-floor-fly-rr1.js": "3325787383b77cef8851d66e7966d658f49a29ce2e616d9ee36dc3fdbe02863d"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "dumbbell-grasp",
+    "right": "dumbbell-grasp"
+  },
+  "camera": {
+    "pad": 0.16,
+    "k": 0.88,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.65,
+      0.55,
+      0.85
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 2.5
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "校正骨盆与胸廓初始角度，消除仰卧循环接缝，保留手臂轨迹和握持"
+  },
+  "source": {
+    "brief": "健身动作补全 · 第十批（antigravity/fitness-b10-anti，全批 6 项）：屈膝仰卧，双手各握哑铃，上臂垂直地面不动，只屈伸肘，哑铃落到额头两侧，顶端伸直 >= 172 度（6s）",
+    "plans": "屈膝仰卧在垫面、双脚踩实，双手对握哑铃垂直举在肩上方，固定大臂竖直不动只屈肘把哑铃放低到额头两侧，再伸直推回起点。",
+    "selectedSpec": "drill-anim/specs/h-db-floor-skull-crusher-r4.js",
+    "originalSpec": "drill-anim/specs/h-db-floor-skull-crusher.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/grip.mjs",
+        "sha256Lf": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9"
+      },
+      {
+        "path": "drill-anim/specs/h-db-floor-skull-crusher-r3.js",
+        "sha256Lf": "cd6107d5463a864ffdf8dd946ee134e1e63de5c56bc8914a45d3a545906dd71e"
+      },
+      {
+        "path": "drill-anim/specs/h-db-floor-skull-crusher-r2.js",
+        "sha256Lf": "ebeec124d662dd6d2184bbccd559c4eccccc5754b2a422a0cbe016798ded2e3d"
+      },
+      {
+        "path": "drill-anim/specs/h-db-floor-skull-crusher.js",
+        "sha256Lf": "c4ee789beb218438dcdd690eb5532aa390ffe8668904b1d04a19db11df3dce92"
+      },
+      {
+        "path": "drill-anim/specs/h-db-floor-fly-lfx1.js",
+        "sha256Lf": "09fe8b3c330b263c1945f9ce138df3346f9ddfc034a5b4780972a3e70c06fff8"
+      },
+      {
+        "path": "drill-anim/specs/h-db-floor-fly-rr1.js",
+        "sha256Lf": "3325787383b77cef8851d66e7966d658f49a29ce2e616d9ee36dc3fdbe02863d"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-db-floor-skull-crusher-r4",
+  "supersedesRecipe": "catalog/production/fitness-b10-anti/recipes/h-db-floor-skull-crusher.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-b10-anti/recipes/h-db-floor-skull-crusher.json",
+    "from": "drill-anim/specs/h-db-floor-skull-crusher.js",
+    "to": "drill-anim/specs/h-db-floor-skull-crusher-r4.js",
+    "why": "校正骨盆与胸廓初始角度，消除仰卧循环接缝，保留手臂轨迹和握持"
+  }
+}

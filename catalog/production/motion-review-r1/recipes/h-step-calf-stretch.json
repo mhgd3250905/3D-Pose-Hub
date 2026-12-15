@@ -1,0 +1,109 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-step-calf-stretch",
+  "nameZh": "扶稳台阶直膝小腿拉伸",
+  "spec": "drill-anim/specs/h-step-calf-stretch-r2.js",
+  "specSha256Lf": "39e473bf461a5a5a066e8e74f4fb7486aa06d3c34adf4db9f686b348874ab2bb",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      0.75,
+      0.33,
+      -1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "leftAnkle",
+      "rightAnkle"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "drift": 0,
+    "at": 5,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "保留前掌台沿支点和双掌扶墙，伸直双膝并对齐肘轴，减少腕扭。"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "provenance": {
+    "sourceBranch": "drill/full-body-gaps-r1",
+    "snapshot": "ee52a667e5eebb0d76a456bd5564469f4a335bd4",
+    "recipe": "catalog/production/home-essentials-r4/recipes/h-step-calf-stretch.json",
+    "recipeSha256Lf": "6a0da2ed941ec936a69d6118c03e2211fbb44d6c763006e9861caf202ee73fc8",
+    "spec": "drill-anim/specs/h-step-calf-stretch.js",
+    "specSha256Lf": "689b50254cc8bff3288f01ff7ee9746353e03028139169a176b6a74627f54760",
+    "text": "catalog/production/v3-text/h-step-calf-stretch.json",
+    "textSha256Lf": "7e7d12ca3a2d93ba34e48a0f04527936090448ed512b37705317d7063166e5a3"
+  },
+  "specId": "h-step-calf-stretch-r2",
+  "sampledOnly": true,
+  "supersedesRecipe": "catalog/production/home-essentials-r4/recipes/h-step-calf-stretch.json",
+  "source": {
+    "originalSpec": "drill-anim/specs/h-step-calf-stretch.js",
+    "selectedSpec": "drill-anim/specs/h-step-calf-stretch-r2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      }
+    ]
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/home-essentials-r4/recipes/h-step-calf-stretch.json",
+    "from": "drill-anim/specs/h-step-calf-stretch.js",
+    "to": "drill-anim/specs/h-step-calf-stretch-r2.js",
+    "why": "保留前掌台沿支点和双掌扶墙，伸直双膝并对齐肘轴，减少腕扭。"
+  }
+}

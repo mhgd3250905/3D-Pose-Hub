@@ -1,0 +1,115 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-wall-palm-lift",
+  "nameZh": "墙面指端接触掌根抬起诊断",
+  "spec": "drill-anim/specs/h-wall-palm-lift-r2.js",
+  "specSha256Lf": "dfa3558b08851026bbd1caffa5705150adc2f6172300e8c7121afcf907055434",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.12,
+      -0.35
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "rightElbow"
+    ],
+    "pad": 0.17,
+    "k": 0.9,
+    "at": 3.5,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "按 R3 中指指腹旋转，抬掌根时保持指尖贴墙"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-wall-palm-lift-r2.js",
+    "originalSpec": "drill-anim/specs/h-wall-palm-lift-rr5-kn1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-wall-palm-lift-rr5-kn1.js",
+        "sha256Lf": "33b0b839c8c25c41e2226e39b35d0c5a69d2116acb8a00d68590ba4c8f3473d1"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "kneeFix": {
+    "r1": {
+      "from": "drill-anim/specs/h-wall-palm-lift-rr5.js",
+      "to": "drill-anim/specs/h-wall-palm-lift-rr5-kn1.js",
+      "date": "2026-11-06",
+      "branch": "codex/knee-fix-r1",
+      "note": "knee fix r1 (2026-11-06) of h-wall-palm-lift-rr5.js: pelvis height rescaled to the v3 leg (kn-lib g); per-frame pelvis-y correction kn1y (standing leg straight ~5 deg)"
+    }
+  },
+  "specId": "h-wall-palm-lift-r2",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-wall-palm-lift-rr5-kn1.js": "33b0b839c8c25c41e2226e39b35d0c5a69d2116acb8a00d68590ba4c8f3473d1"
+  },
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/h-wall-palm-lift.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-wall-palm-lift.json",
+    "from": "drill-anim/specs/h-wall-palm-lift-rr5-kn1.js",
+    "to": "drill-anim/specs/h-wall-palm-lift-r2.js",
+    "why": "按 R3 中指指腹旋转，抬掌根时保持指尖贴墙"
+  }
+}

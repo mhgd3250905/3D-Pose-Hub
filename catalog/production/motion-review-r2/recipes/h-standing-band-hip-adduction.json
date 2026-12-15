@@ -1,0 +1,122 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "camera": {
+    "dir": [
+      0.39,
+      0.14,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftAnkle",
+      "rightAnkle",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.2,
+    "k": 0.86,
+    "drift": 0,
+    "at": 2,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "id": "h-standing-band-hip-adduction",
+  "nameZh": "低位门锚站姿弹力带髋内收",
+  "spec": "drill-anim/specs/h-standing-band-hip-adduction-r3.js",
+  "specSha256Lf": "35baab52c525c22cdeeb418040501c8f805298651911fe3ff418ecd0c1cf0417",
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-band-standing-adduction-et1-kn1.js": "c9f4e4c51286a41d5b2d61bc7ee0a88e3d5019cefa7e9de5e2a4ba3b443302fb",
+    "drill-anim/specs/h-standing-band-hip-adduction.js": "bf021ce781510fec611f981e2f30e1039ab4ec81f5987bed40d0a5cb16a93b51",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "支撑脚踩稳，髋部留出空间，右腿从左脚前方划过且不穿腿"
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-standing-band-hip-adduction-r3.js",
+    "relatedRecipe": "catalog/production/remaining219-r1/recipes/h-band-standing-adduction.json",
+    "relatedRecipeSha256Lf": "e23c5320ca23e57071c14675a3994118df91d122ed934605f759448717994d4e",
+    "relatedPublishedSpec": "drill-anim/specs/h-band-standing-adduction-et1-kn1.js",
+    "originalSpec": "drill-anim/specs/h-standing-band-hip-adduction.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-band-standing-adduction-et1-kn1.js",
+        "sha256Lf": "c9f4e4c51286a41d5b2d61bc7ee0a88e3d5019cefa7e9de5e2a4ba3b443302fb"
+      },
+      {
+        "path": "drill-anim/specs/h-standing-band-hip-adduction.js",
+        "sha256Lf": "bf021ce781510fec611f981e2f30e1039ab4ec81f5987bed40d0a5cb16a93b51"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-standing-band-hip-adduction-r3",
+  "sampledOnly": true,
+  "supersedesRecipe": "catalog/production/full-body-gaps-r2-batch2/recipes/h-standing-band-hip-adduction.json",
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/full-body-gaps-r2-batch2/recipes/h-standing-band-hip-adduction.json",
+    "from": "drill-anim/specs/h-standing-band-hip-adduction.js",
+    "to": "drill-anim/specs/h-standing-band-hip-adduction-r3.js",
+    "why": "支撑脚踩稳，髋部留出空间，右腿从左脚前方划过且不穿腿"
+  }
+}

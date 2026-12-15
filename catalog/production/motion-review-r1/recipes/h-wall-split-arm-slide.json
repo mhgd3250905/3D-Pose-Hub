@@ -1,0 +1,111 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-wall-split-arm-slide",
+  "nameZh": "贴墙一臂上滑一臂下压",
+  "spec": "drill-anim/specs/h-wall-split-arm-slide-r2.js",
+  "specSha256Lf": "6c419310ca33379565678253aca5984ba8a3836ffa31657db49d9050f43e4041",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.8,
+      0.22,
+      -0.6
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 3.0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "drift": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "上下手沿墙反向滑至伸臂，双掌保持贴墙，校正肘腕朝向"
+  },
+  "source": {
+    "brief": "开哥 2026-12-07 Pose-Hub 健身动作 fitness-yao（B站「刀刻特Yao」，Hark）",
+    "plans": "背靠墙站直，一手掌贴墙放在头上方（肘约 90°），另一手掌贴墙放在胯后侧、指尖朝下；上手沿墙向上滑到手臂伸长，下手同时沿墙向下、向后压，肩打开，停 1 s，再慢慢回位；一组做完换手（candidates-yao-w1 #3，云上超人）",
+    "selectedSpec": "drill-anim/specs/h-wall-split-arm-slide-r2.js",
+    "originalSpec": "drill-anim/specs/h-wall-split-arm-slide.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-wall-split-arm-slide.js",
+        "sha256Lf": "5da796a45feafcbbc799f9a25f3a23b2b7685d0db734827220e3cef9099f7f49"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedDumbbellsHidden": [
+    "left"
+  ],
+  "nameEn": "Wall Split Arm Slide",
+  "specId": "h-wall-split-arm-slide-r2",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-wall-split-arm-slide.js": "5da796a45feafcbbc799f9a25f3a23b2b7685d0db734827220e3cef9099f7f49",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "supersedesRecipe": "catalog/production/fitness-yao/recipes/h-wall-split-arm-slide.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-yao/recipes/h-wall-split-arm-slide.json",
+    "from": "drill-anim/specs/h-wall-split-arm-slide.js",
+    "to": "drill-anim/specs/h-wall-split-arm-slide-r2.js",
+    "why": "上下手沿墙反向滑至伸臂，双掌保持贴墙，校正肘腕朝向"
+  }
+}

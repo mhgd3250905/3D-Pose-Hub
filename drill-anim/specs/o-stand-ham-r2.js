@@ -1,0 +1,16 @@
+import original from './o-stand-ham-kn1.js';
+const s=structuredClone(original);
+s.id='o-stand-ham-r2';
+s.revisionOf=original.id;
+s.alignBendPlanes=true;
+const b=s.pose.base;
+b.hands.left.palmAt[1]=.844;
+b.feet.right.at[1]=.241;
+const T=s.timeline.tracks;
+T.k1=T.k1.map(([t,v])=>[t,v+.020,'linear']);
+s.props[0].at[0]=.415;
+b.hands.left.palmAt[0]=.365;
+b.hands.right.elbowTwist=60.5;
+b.hands.left.elbowTwist=8.3;
+T.k2=T.stretch.map(([t,u])=>[t,-.023-.014*u,'linear']);
+export default s;

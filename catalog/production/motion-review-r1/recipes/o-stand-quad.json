@@ -1,0 +1,186 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "o-stand-quad",
+  "nameZh": "扶椅站姿股四头肌拉伸",
+  "spec": "drill-anim/specs/o-stand-quad-r2.js",
+  "specSha256Lf": "ec6138bb03c20289ccf0844843cc13cbc0375c137ac45e6d7a1b6a52536a36f8",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.22,
+      0.85
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftWrist"
+    ],
+    "pad": 0.18,
+    "k": 1.1,
+    "at": 3.8,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "手随脚一起后拉，保持抓握和两膝并排，减小踝关节折角"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/o-stand-quad-r2.js",
+    "originalSpec": "drill-anim/specs/o-stand-quad-vision1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/o-stand-quad-vision1.js",
+        "sha256Lf": "716ce1ffb99432258f7f455e614ccf96c7bebe3f0d96402f5d7d716cb5059c9e"
+      },
+      {
+        "path": "drill-anim/specs/o-stand-quad-lfx1.js",
+        "sha256Lf": "184799dc7acc46c0db77dd6f7c2fb29010fb3baca317761d370101da55936e9c"
+      },
+      {
+        "path": "drill-anim/specs/o-stand-quad-r1.js",
+        "sha256Lf": "4d3428a1d88586a1d38cf2b31f7dd6a18aaf9efb2f409695e8b3997ab03aaccb"
+      },
+      {
+        "path": "drill-anim/specs/o-stand-quad.js",
+        "sha256Lf": "95a4eead342c558dabcac458a0e14cb64dd64a7fc872d552a91b87eaf507ab49"
+      },
+      {
+        "path": "drill-anim/lib/arm-orient-r2.mjs",
+        "sha256Lf": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "elbowTwistFix": {
+    "branch": "codex/elbow-twist-r1",
+    "date": "2026-11-10",
+    "from": "drill-anim/specs/o-stand-quad.js",
+    "to": "drill-anim/specs/o-stand-quad-r1.js",
+    "supersedes": "drill-anim/specs/o-stand-quad.js",
+    "why": "2026-11-10 ROM 修复（tools/rom-spec/ROM.md r1.1）：左臂 upperArmTwist +15：前臂总扭转 foreTot 左 141°→128°（限 140），htw 40° 不变。肘部最小截面比 左 0.95→0.94；R5 左 0.80→0.81；翻面 4→3；跨肩扭转 |23|°→8°；腕截面 1.00 不变；右侧未动；关节/手掌漂移 0 mm，求解警告不增，近身计数不增（密集 81 帧）；配方指向 o-stand-quad-r1，supersedes o-stand-quad，reviewed=false",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review",
+    "elbowTwistFix": "r2",
+    "romFix": "r1.1"
+  },
+  "legacyFixR1": {
+    "branch": "codex/legacy-fix-r1",
+    "date": "2026-11-21",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/o-stand-quad.json",
+    "from": "drill-anim/specs/o-stand-quad-r1.js",
+    "to": "drill-anim/specs/o-stand-quad-lfx1.js",
+    "why": "Wrist screen b5: right hand holding the foot bent back 150 deg (fingers backward along the shoe). Open palm now on the outside of the ankle, continuing the forearm (text cue0 hold the ankle), wrist near neutral",
+    "audit": "tools/legacy-audit-r1 (FINDINGS-LIVE @45a1c48)",
+    "reviewed": false
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/legacy-fix-r1/recipes/o-stand-quad.json",
+    "from": "drill-anim/specs/o-stand-quad-lfx1.js",
+    "to": "drill-anim/specs/o-stand-quad-lfx2.js",
+    "why": "b2 2b（hark-sk：按 h-half-kneeling lfx1 方案 b）：右脚跖屈 -152°（脚尖-胫 42–56°），右手 V5 v5.grip 握脚背（hk lfx1 左手-脚偏移镜像）。lfx1 手插胫 29 mm / 鞋 13–30 mm → 握脚 -3.9 mm（裹握），腕背伸 -9..21°、腕偏 ≤9°；胫 -30 mm 为脚踝处裹握计入胫区（与已过线的 hk lfx1 同值）。渲染器 v5r2（hands 不用，裆部补丁默认 r2）。",
+    "audit": "tools/legacy-fix-r2/b2 (probe2.mjs + measure.py, crotchfix r2)",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/o-stand-quad-lfx1.js",
+        "to": "drill-anim/specs/o-stand-quad-lfx2.js",
+        "why": "b2 2b（hark-sk：按 h-half-kneeling lfx1 方案 b）：右脚跖屈 -152°（脚尖-胫 42–56°），右手 V5 v5.grip 握脚背（hk lfx1 左手-脚偏移镜像）。lfx1 手插胫 29 mm / 鞋 13–30 mm → 握脚 -3.9 mm（裹握），腕背伸 -9..21°、腕偏 ≤9°；胫 -30 mm 为脚踝处裹握计入胫区（与已过线的 hk lfx1 同值）。渲染器 v5r2（hands 不用，裆部补丁默认 r2）。",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "visionFixR1": {
+    "from": "drill-anim/specs/o-stand-quad-lfx2.js",
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/o-stand-quad.json",
+    "reason": "Four-legged chair and aligned sagittal knees; retain the r2-v24 instep grasp."
+  },
+  "specId": "o-stand-quad-r2",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/o-stand-quad-vision1.js": "716ce1ffb99432258f7f455e614ccf96c7bebe3f0d96402f5d7d716cb5059c9e",
+    "drill-anim/specs/o-stand-quad-lfx1.js": "184799dc7acc46c0db77dd6f7c2fb29010fb3baca317761d370101da55936e9c",
+    "drill-anim/specs/o-stand-quad-r1.js": "4d3428a1d88586a1d38cf2b31f7dd6a18aaf9efb2f409695e8b3997ab03aaccb",
+    "drill-anim/specs/o-stand-quad.js": "95a4eead342c558dabcac458a0e14cb64dd64a7fc872d552a91b87eaf507ab49",
+    "drill-anim/lib/arm-orient-r2.mjs": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+  },
+  "supersedesRecipe": "catalog/production/vision-fix-r1/recipes/o-stand-quad.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/vision-fix-r1/recipes/o-stand-quad.json",
+    "from": "drill-anim/specs/o-stand-quad-vision1.js",
+    "to": "drill-anim/specs/o-stand-quad-r2.js",
+    "why": "手随脚一起后拉，保持抓握和两膝并排，减小踝关节折角"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-straight-arm-hang-native",
+  "nameZh": "单杠直臂悬垂保持",
+  "spec": "drill-anim/specs/h-straight-arm-hang-native-lfx3.js",
+  "specSha256Lf": "838cff088f677cbffff95e1c70129bae345a361ba15cb9d157aec17cadacba2f",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "bar-grasp",
+    "right": "bar-grasp"
+  },
+  "camera": {
+    "dir": [
+      0.15,
+      0.08,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm",
+      "pelvis"
+    ],
+    "pad": 0.4,
+    "k": 1.05,
+    "at": 0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Keep the original V5 bar grasp and eight-second hold. Align the trunk under the bar with relaxed legs and share the wrist rotation along each forearm."
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-straight-arm-hang-native-lfx3.js",
+    "priorRecipeSpec": "h-straight-arm-hang-native-lfx2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-straight-arm-hang-native-lfx2.js",
+        "sha256Lf": "9db658d57a12f66b5f8edeb5d7f24c068d21afd14bd1b7555e767353d77ef1cc"
+      },
+      {
+        "path": "drill-anim/specs/h-straight-arm-hang-native.js",
+        "sha256Lf": "ec25922f2b717f5987d29512f4ed8cb3b50e40cd28a9cccfbe873689e7a4a7e7"
+      },
+      {
+        "path": "drill-anim/specs/h-fixed-bar-vertical-pull-rr7.js",
+        "sha256Lf": "7fe5a262204328b00ea16ccfa005d9734868b0b4028ec177050816803b7a699c"
+      },
+      {
+        "path": "docs/diagnostics/122/attempt-2.mjs",
+        "sha256Lf": "b78e4f6b8e9846a6255c9e6247393439bdf6e11746f00fe7edb07edb10282387"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/grip.mjs",
+        "sha256Lf": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9"
+      },
+      {
+        "path": "drill-anim/models/grip-native-r1/pose.mjs",
+        "sha256Lf": "789f9cffddc6f646ed0e35820d5ce696fb1800713cb379b08009d2e8d89e60dd"
+      },
+      {
+        "path": "drill-anim/models/grip-native-r1/fit.json",
+        "sha256Lf": "4d02f6f81fb67667844d7b8ab7cc818a5f7ea74ec7f4bcb7ac8490776240d82f"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "fixedBarGrip": {
+    "profile": "fixed-bar-grip-r1",
+    "note": "legacy-fix-r2 b3 (2026-11-23): explicit bars = the drawn pull-up bar (y 2.15, z 0.02, axis X), fists at x +-0.19 (shoulder-width grip; recovered source grip was +-0.33854 and 24 deg off the bar axis), palm side from the recovered source grip.",
+    "bars": {
+      "left": {
+        "bar": [
+          0.19,
+          2.15,
+          0.02
+        ],
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "palm": [
+          0.0,
+          0.33513,
+          -0.94217
+        ]
+      },
+      "right": {
+        "bar": [
+          -0.19,
+          2.15,
+          0.02
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "palm": [
+          0.0,
+          0.33513,
+          -0.94217
+        ]
+      }
+    }
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-straight-arm-hang-native-lfx2.js": "9db658d57a12f66b5f8edeb5d7f24c068d21afd14bd1b7555e767353d77ef1cc",
+    "drill-anim/specs/h-straight-arm-hang-native.js": "ec25922f2b717f5987d29512f4ed8cb3b50e40cd28a9cccfbe873689e7a4a7e7",
+    "drill-anim/specs/h-fixed-bar-vertical-pull-rr7.js": "7fe5a262204328b00ea16ccfa005d9734868b0b4028ec177050816803b7a699c",
+    "docs/diagnostics/122/attempt-2.mjs": "b78e4f6b8e9846a6255c9e6247393439bdf6e11746f00fe7edb07edb10282387",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/grip.mjs": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9",
+    "drill-anim/models/grip-native-r1/pose.mjs": "789f9cffddc6f646ed0e35820d5ce696fb1800713cb379b08009d2e8d89e60dd",
+    "drill-anim/models/grip-native-r1/fit.json": "4d02f6f81fb67667844d7b8ab7cc818a5f7ea74ec7f4bcb7ac8490776240d82f"
+  },
+  "specId": "h-straight-arm-hang-native-lfx3",
+  "supersedesRecipe": "catalog/production/legacy-fix-r2/recipes/h-straight-arm-hang-native.json",
+  "reviewed": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-straight-arm-hang-native.json",
+    "from": "drill-anim/specs/h-straight-arm-hang-native-lfx2.js",
+    "to": "drill-anim/specs/h-straight-arm-hang-native-lfx3.js",
+    "why": "保留原 V5 握杠手型、38 厘米握距和 8 秒静止悬垂。双肘伸直，胯和双脚回到杠下，双膝放松，前臂分担握杠时的转动。"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-close-stance-forward-fold-native",
+  "nameZh": "并脚微屈膝无扶体前屈",
+  "spec": "drill-anim/specs/h-close-stance-forward-fold-native-r2.js",
+  "specSha256Lf": "ea1a203aabd2991b9d3b5d5f9a4b0156680062f9860956bee43aaf1159c9ef52",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.3,
+      0.7
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.16,
+    "k": 0.9,
+    "at": 3,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static); k 0.85->0.9"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-close-stance-forward-fold-native-r2.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "kneeFix": {
+    "r1": {
+      "from": "drill-anim/specs/h-close-stance-forward-fold-native.js",
+      "to": "drill-anim/specs/h-close-stance-forward-fold-native-kn1.js",
+      "date": "2026-11-06",
+      "branch": "codex/knee-fix-r1",
+      "note": "knee fix r1 (2026-11-06) of h-close-stance-forward-fold-native.js: pelvis height rescaled to the v3 leg (kn-lib g); per-frame pelvis-y correction kn1y (hinge: knees soft ~17 deg, held through the lowering)"
+    }
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-close-stance-forward-fold-native-kn1.js": "b40bd73f3ae1778ad0563ce6e079248cfa0ab3cb8875177348a5f8226a10d2b2",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "tools/fitness-r14-qua/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+  },
+  "reviewed": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-close-stance-forward-fold-native.json",
+    "from": "drill-anim/specs/h-close-stance-forward-fold-native-kn1.js",
+    "to": "drill-anim/specs/h-close-stance-forward-fold-native-r2.js",
+    "why": "依据实际肩高让手臂垂下，微屈膝保持，呼气段自然低头。"
+  }
+}

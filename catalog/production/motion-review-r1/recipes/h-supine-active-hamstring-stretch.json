@@ -1,0 +1,118 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-supine-active-hamstring-stretch",
+  "nameZh": "仰卧抱腿伸膝拉伸",
+  "spec": "drill-anim/specs/h-supine-active-hamstring-stretch-r2.js",
+  "specSha256Lf": "1e9456ddc571a876caacd09f174f4456b6a5cbf915e9151de85eab818c66a5e3",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/h-supine-active-hamstring-stretch.js": "e4d238161c76551daf250b8a89cb4bba31bc3f0eb9842f19ab077ce5a9da035a"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "assist",
+    "right": "assist"
+  },
+  "camera": {
+    "dir": [
+      0.17,
+      0.38,
+      -1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "rightKnee",
+      "rightAnkle",
+      "pelvis",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.14,
+    "k": 1,
+    "drift": 0,
+    "at": 4,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.02,
+        0,
+        0
+      ],
+      "size": [
+        1.85,
+        0.72,
+        0.006
+      ]
+    }
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "双手固定大腿，伸膝时脚掌跟随小腿，消除脚部反转。"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-supine-active-hamstring-stretch-r2",
+  "sampledOnly": true,
+  "supersedesRecipe": "catalog/production/full-body-gaps-r1/recipes/h-supine-active-hamstring-stretch.json",
+  "source": {
+    "originalSpec": "drill-anim/specs/h-supine-active-hamstring-stretch.js",
+    "selectedSpec": "drill-anim/specs/h-supine-active-hamstring-stretch-r2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/h-supine-active-hamstring-stretch.js",
+        "sha256Lf": "e4d238161c76551daf250b8a89cb4bba31bc3f0eb9842f19ab077ce5a9da035a"
+      }
+    ]
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/full-body-gaps-r1/recipes/h-supine-active-hamstring-stretch.json",
+    "from": "drill-anim/specs/h-supine-active-hamstring-stretch.js",
+    "to": "drill-anim/specs/h-supine-active-hamstring-stretch-r2.js",
+    "why": "双手固定大腿，伸膝时脚掌跟随小腿，消除脚部反转。"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "s-9090",
+  "nameZh": "90/90 坐姿拉胯",
+  "spec": "drill-anim/specs/s-9090-stretch-r8.js",
+  "specSha256Lf": "da9fa0992a5e57e0735d3dd7201e7d440b58fe1db58552e2627fb4edb9d49d0a",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.55,
+      0.7,
+      0.8
+    ],
+    "fit": [
+      "head",
+      "leftKnee",
+      "rightKnee",
+      "pelvis",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.32,
+    "k": 1.15,
+    "at": 0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.198,
+        0,
+        0.077
+      ],
+      "size": [
+        1.6,
+        1.2,
+        0.006
+      ],
+      "yaw": 35.4
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "单侧前倾拉伸。按 armfix-r2 腿长重设双踝和膝盖位置，校正腿部旋转及双侧坐姿，保留原胸部方向、前倾节奏和右掌朝向，左掌顺应腿面倾斜以减小折腕，双手随新腿面平缓移动，扩大垫面覆盖双脚。"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/fix-r1/recipes/s-9090.json",
+    "selectedSpec": "drill-anim/specs/s-9090-stretch-r8.js",
+    "trainingDefinition": "catalog/production/v3-text/s-9090.json"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "nameEn": "90/90 Hip Stretch",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/s-9090-r7.js": "5b0c65b3a360b99c28cbf1d68511be2c58537f2d67795e178163b02767c409d0",
+    "drill-anim/specs/s-9090-r6.js": "5ef665720c407d4122a33b049276e4745b3e832ad2c54b8fc3fe558a4b2bad84",
+    "drill-anim/specs/s-9090-r5.js": "5f64ad9f344c7fe0de534b4749cb7b64f81aafe7a766ca6361d586f25a6d8d62",
+    "drill-anim/specs/s-9090-r4-sc1-et1.js": "51a6ae0f55df087a8e91540b00bb923b31caf3cb65f8254434311cc432d78f32",
+    "drill-anim/specs/s-9090-r4-sc1.js": "a5a73849d3362cd677e8ad245964a736da6b14f8df1bd47d4d8a200ed688511d",
+    "drill-anim/specs/s-9090-r4.js": "3420c53f00535d35bfe9a209a38a37038e2eb3122f8c69711dfdf6b87af82c14",
+    "drill-anim/specs/s-9090-r3.js": "a787f597a5ba6071b2bb095e16016170f7563c689c73aa3875c32ea1938ef5ec",
+    "drill-anim/specs/s-9090-r2.js": "81d8d8629e9c90559dd715465ad4002e6bc7d3baa6a5e261eb3ad97a55f4aa2e",
+    "drill-anim/specs/s-9090.js": "78e9d75e8aaefecab5db9ae8921085d426cc50baac5f6ade796854f8a92e7f62",
+    "drill-anim/specs/_9090-feet.mjs": "3e9d1a0bc673d7b1e35e37a3e45d1aac5b7e2c910152b61bdf443358ef88af12",
+    "drill-anim/lib/foot-orient.mjs": "eb7b0452b75ef7701a2baf359908272bd3139a04ef56eacfffc4084b732ce431",
+    "drill-anim/lib/arm-orient-r2.mjs": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51",
+    "drill-anim/specs/_draft-native8-r1.mjs": "41ee05e3d6dda7708f851e4cd5a204634f2aa03e47e4873bbeceb65fb2730851"
+  }
+}

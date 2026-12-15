@@ -1,0 +1,86 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-spanish-squat",
+  "nameZh": "西班牙深蹲",
+  "spec": "drill-anim/specs/t-spanish-squat-r2.js",
+  "specSha256Lf": "1ebc0ea0691d43e42a249a4ca6e10f9397ca166dff6f5fc387e30f99d9e16a5a",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/neck-relief-r1.mjs": "c3e70b436e2c38d7effa468d2d3c412155eaa6e78607e836b08c4e4249f9ac30",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/t-spanish-squat.js": "ccf4b65d4c0d78c3706d8a87a43666fd5b738277dac19cf1b5d8f2d2cfa95641",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 0.85,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      1,
+      0.2,
+      0.55
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "at": 4.5
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "design-only",
+    "method": "调整坐胯轨迹，让小腿接近竖直，手臂前伸，弹力带贴着小腿上部绕过膝后。"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/extra-bboy-r1/recipes/t-spanish-squat.json",
+    "selectedSpec": "drill-anim/specs/t-spanish-squat-r2.js",
+    "trainingDefinition": "catalog/production/v3-text/t-spanish-squat.json"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/extra-bboy-r1/recipes/t-spanish-squat.json",
+    "from": "drill-anim/specs/t-spanish-squat.js",
+    "to": "drill-anim/specs/t-spanish-squat-r2.js",
+    "why": "调整坐胯轨迹，让小腿接近竖直，手臂前伸，弹力带贴着小腿上部绕过膝后。"
+  }
+}

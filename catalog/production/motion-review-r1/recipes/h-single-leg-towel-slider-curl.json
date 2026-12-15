@@ -1,0 +1,83 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-single-leg-towel-slider-curl",
+  "nameZh": "单腿毛巾滑行腿弯举",
+  "spec": "drill-anim/specs/h-single-leg-towel-slider-curl-r3.js",
+  "specSha256Lf": "0281d54d7152496319a65422d961736dc3837561da7e1b1d12ed3d2c1edbc722",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-single-leg-towel-slider-curl-r2.js": "2e6fa7084dbedf34021c9b58227a6168d90587fc61627917f4b3dd8e78243597",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      0.14,
+      0.32,
+      1
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "drift": 0,
+    "at": 0.35,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.12,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "保留右脚跟滑巾、左膝悬空和 8 秒节拍，固定上背和后脑，双臂展开贴地。重分配小臂扭转，微调右膝弯曲轴及鞋跟与毛巾的贴合。"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "source": {
+    "baseRecipe": "catalog/production/full-body-gaps-r2/recipes/h-single-leg-towel-slider-curl.json",
+    "selectedSpec": "drill-anim/specs/h-single-leg-towel-slider-curl-r3.js",
+    "trainingDefinition": "catalog/production/v3-text/h-single-leg-towel-slider-curl.json"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/full-body-gaps-r2/recipes/h-single-leg-towel-slider-curl.json",
+    "from": "drill-anim/specs/h-single-leg-towel-slider-curl-r2.js",
+    "to": "drill-anim/specs/h-single-leg-towel-slider-curl-r3.js",
+    "why": "保留右脚跟滑巾、左膝悬空和 8 秒节拍，固定上背和后脑，双臂展开贴地。重分配小臂扭转，微调右膝弯曲轴及鞋跟与毛巾的贴合。"
+  },
+  "sampledOnly": true
+}

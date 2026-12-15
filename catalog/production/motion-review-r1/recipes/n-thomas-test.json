@@ -1,0 +1,169 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "n-thomas-test",
+  "nameZh": "仰卧单膝抱胸",
+  "spec": "drill-anim/specs/n-thomas-test-lfx8.js",
+  "specSha256Lf": "0040ad86da919393afcd8e512845dc6a1da99d649b21cd1d6f60c8a703ebd308",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.1,
+      0.35,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.12,
+    "k": 0.9,
+    "at": 2.5,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.096,
+        0,
+        0.145
+      ],
+      "size": [
+        1.641,
+        1.087,
+        0.006
+      ],
+      "yaw": -25.7,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static); k 0.8->0.9"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/n-thomas-test-r3-sc1.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/n-thomas-test-r3.js",
+        "to": "drill-anim/specs/n-thomas-test-r3-sc1.js",
+        "why": "self-collision: hand targets pushed out of the body (hand-push r1)"
+      }
+    ]
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/n-thomas-test.json",
+    "from": "drill-anim/specs/n-thomas-test-r3-sc1.js",
+    "to": "drill-anim/specs/n-thomas-test-lfx6.js",
+    "why": "b2 补修第 2 轮：右手在 t=2.6667/6.6667 s 再加一条 palmAt 偏移（offset.py 离开左手方向 ×1.2，其余键为 0）。沙箱 probe2 + measure：合拢手贴左胫，左手 -2.7..8.3 mm、右手 5.8..7.9 mm（入 ≤5、接触 ≤10），两手相叠入 4.2 mm（原 5.3），腕偏 26–27°（修前原值 22–26°）。过线。数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+    "audit": "tools/legacy-fix-r2/b2 (probe2.mjs + measure.py, crotchfix r2)",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/n-thomas-test-r3-sc1.js",
+        "to": "drill-anim/specs/n-thomas-test-lfx3.js",
+        "why": "b2 2b（hark-sk：身体抓握走 render-masters-v5r2 + v5r2.hands，裆部补丁默认 r2，画风同 V5）：lfx1 双手钩指抱左胫，钩指入胫 17–28 mm；lfx2（双手）、lfx3（左手）两轮 lfx-offset 外移：右手 -4.1 mm 过线，左手 -7.7 mm 仍超判线 5 mm——未过线，列入做不到（第 2 轮已用完）。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/n-thomas-test-lfx3.js",
+        "to": "drill-anim/specs/n-thomas-test-lfx4.js",
+        "why": "b2 补修（hark-sk 新口径 2026-11-23：不用钩指，改合拢手）：在 r3-sc1 上 v5r2.hands 'together'（四指伸直并拢、微弯顺胫骨，拇指贴边），双手平贴左胫前侧；不加偏移。沙箱：左手到左胫 -2.5..17 mm、右手 7..15 mm（未全贴上，偏移见 lfx5）。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/n-thomas-test-lfx4.js",
+        "to": "drill-anim/specs/n-thomas-test-lfx5.js",
+        "why": "b2 补修第 1 轮：双手 palmAt 加性偏移（offset.py，hips 系，沿胫法向到 2 mm 外）。沙箱：左手到左胫 -2.7..8.3 mm、右手 4.8..7.9 mm，过线；但 f80/f200 右手叠在左手上入 5.3 mm。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/n-thomas-test-lfx5.js",
+        "to": "drill-anim/specs/n-thomas-test-lfx6.js",
+        "why": "b2 补修第 2 轮：右手在 t=2.6667/6.6667 s 再加一条 palmAt 偏移（offset.py 离开左手方向 ×1.2，其余键为 0）。沙箱 probe2 + measure：合拢手贴左胫，左手 -2.7..8.3 mm、右手 5.8..7.9 mm（入 ≤5、接触 ≤10），两手相叠入 4.2 mm（原 5.3），腕偏 26–27°（修前原值 22–26°）。过线。数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/n-thomas-test-lfx6.js": "540981fce814e0587651ef1a641134569d33b8ddb31305804393b37d6fbc3ee7",
+    "drill-anim/specs/n-thomas-test-lfx5.js": "bb47f433941bea9ef59d5c2d2cd3ba404b103916fffb8098cfb7a4aa2ec4cb98",
+    "drill-anim/specs/n-thomas-test-lfx4.js": "7aa17893d459669f9d738714fc9ac728377bdfb34bce8fbc55b5e56fa9c1f804",
+    "drill-anim/specs/n-thomas-test-r3-sc1.js": "49d3cff57e7cd6968a876177191b6d43f8906a096cef677defdfe940f06f0785",
+    "drill-anim/specs/n-thomas-test-r3.js": "20cab75f58cc02b5b646ce27a9bc04cc1316fae0dda42d2bc68c3ebb2b29c3ab",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/palm-offset-sc1.mjs": "98191d7808a23897f235b067e1793af19e603c99c9ea89de16653fa22610b761",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/lfx-offset-r1.mjs": "5314bb7265edad578eba989884446b54a41e9901e1ac8a418937c4b3483f5f1f",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "reviewed": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/n-thomas-test.json",
+    "from": "drill-anim/specs/n-thomas-test-lfx6.js",
+    "to": "drill-anim/specs/n-thomas-test-lfx8.js",
+    "why": "重新按 R3 的臂长和手掌形状放置双腕，让两肘自然弯曲，双手随左膝靠近胸前。保持原有两次抱膝和停顿，右脚跟和后脑勺靠垫，骨盆不随膝盖抬起。"
+  }
+}

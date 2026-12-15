@@ -1,0 +1,162 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "glute-max-A",
+  "nameZh": "单腿臀桥",
+  "spec": "drill-anim/specs/glute-max-A-r5.js",
+  "specSha256Lf": "8ee63350455d4788ca342f83e7507535efcf9eba6971213a61ed610d805836da",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.05,
+      0.13,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightAnkle",
+      "leftPalm"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "at": 2.1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.083,
+        0,
+        -0.001
+      ],
+      "size": [
+        1.4,
+        1.745,
+        0.006
+      ],
+      "yaw": 82.9,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Keep the original right-leg arc and 1.6 s holds. Stabilize both shoulders and palms on the mat, reduce the left ankle angle and preserve r4 elbow volume with V6-specific forearm roll."
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/glute-max-A-r4.js",
+    "priorRecipeSpec": "glute-max-A-r4.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/glute-max-A-r4.js",
+        "sha256Lf": "05131ab42c7182d8b4867bc9c00dd69ce14454eb816dce48825e5e734dfa6c0e"
+      },
+      {
+        "path": "drill-anim/specs/glute-max-A-r3.js",
+        "sha256Lf": "a617c426245312968a62479ba334364429ca07c2b4c76c27e30b96e513eff0b9"
+      },
+      {
+        "path": "drill-anim/specs/glute-max-A-r2-gc1-et1.js",
+        "sha256Lf": "c56f4e30f9eb74a4192d56f409be221573f490a5b565d220dc5f0d267de93caf"
+      },
+      {
+        "path": "drill-anim/specs/glute-max-A-r2-gc1.js",
+        "sha256Lf": "56da7afa6fd54990165678338b5ad3408d7a26252130df89e8125e34b8abaab8"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "groundContactFix": {
+    "r1m2": {
+      "from": "drill-anim/specs/glute-max-A-r2.js",
+      "to": "drill-anim/specs/glute-max-A-r2-gc1.js",
+      "date": "2026-11-04",
+      "branch": "fix/ground-contact-r1"
+    }
+  },
+  "poseFixR1": {
+    "branch": "fix/gc-overlap-limb-r1",
+    "base": "fix/ground-contact-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/glute-max-A-r2-gc1.js",
+        "to": "drill-anim/specs/glute-max-A-r2-gc1-et1.js",
+        "why": "forearm twist: constant elbowTwist split (pose-fix r8 et, on gc spec)"
+      }
+    ]
+  },
+  "poseFix1108": {
+    "branch": "codex/pose-fix-1108-r1",
+    "date": "2026-11-08",
+    "from": "drill-anim/specs/glute-max-A-r2-gc1-et1.js",
+    "to": "drill-anim/specs/glute-max-A-r4.js",
+    "why": "2026-11-08 用户复审：两侧肘部仍拧成糖纸状（r3 只用 elbowTwist ±120 对齐手与前臂，跨肘扭转 129–134°） -> 改在肩部转上臂 upperArmTwist ±60（肘窝朝上偏内），elbowTwist ±15，肘保持近纯铰链；肘部最小截面宽 L 39.6/R 39.7 mm（0.50/0.50）→ L 77.8/R 78.1 mm（0.98/0.98），跨肘扭转 →17–22°；手掌/肘位置不变，0 求解警告，无地面/自穿模",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review"
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/glute-max-A-r4.js": "05131ab42c7182d8b4867bc9c00dd69ce14454eb816dce48825e5e734dfa6c0e",
+    "drill-anim/specs/glute-max-A-r3.js": "a617c426245312968a62479ba334364429ca07c2b4c76c27e30b96e513eff0b9",
+    "drill-anim/specs/glute-max-A-r2-gc1-et1.js": "c56f4e30f9eb74a4192d56f409be221573f490a5b565d220dc5f0d267de93caf",
+    "drill-anim/specs/glute-max-A-r2-gc1.js": "56da7afa6fd54990165678338b5ad3408d7a26252130df89e8125e34b8abaab8"
+  },
+  "specId": "glute-max-A-r5",
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/glute-max-A.json",
+  "reviewed": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/glute-max-A.json",
+    "from": "drill-anim/specs/glute-max-A-r4.js",
+    "to": "drill-anim/specs/glute-max-A-r5.js",
+    "why": "右腿随胯抬起，保留每次顶髋停 1.6 秒的原节奏。让头、双肩和双掌贴稳垫面，左脚收近 9 厘米。保留 r4 上臂角度并按 V6 实测校准前臂轴转，避免肘部扭细。"
+  }
+}

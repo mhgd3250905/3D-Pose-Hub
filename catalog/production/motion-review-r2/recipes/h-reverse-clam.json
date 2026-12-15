@@ -1,0 +1,149 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-reverse-clam",
+  "nameZh": "侧卧反向蚌式",
+  "spec": "drill-anim/specs/h-reverse-clam-r4.js",
+  "specSha256Lf": "c09690982b05ff3c544fe39a56ccc10911e2da57076c0fb9cd2071b84ed9b84f",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.75,
+      0.8,
+      0.85
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "leftElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "rightKnee",
+      "leftKnee",
+      "rightElbow",
+      "rightAnkle"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "at": 1.8,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        -0.381,
+        0,
+        0.11
+      ],
+      "size": [
+        1.769,
+        0.728,
+        0.006
+      ],
+      "yaw": -8.8,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "稳定髋膝连线，上脚单独抬起，扶髋手改贴在髋外侧。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-reverse-clam-r4.js",
+    "originalSpec": "drill-anim/specs/h-reverse-clam-r2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-reverse-clam-r2.js",
+        "sha256Lf": "6e06c76df67281092de9a2adca75f84c29501af77786b202e802319b322a4bd7"
+      },
+      {
+        "path": "drill-anim/specs/h-reverse-clam.js",
+        "sha256Lf": "d6dc4d1b87390a988f617381cb2bc8fe5d6cac45d353ba9fae84e550aef97db2"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/specs/_fb3h-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-reverse-clam-r4",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-reverse-clam-r2.js": "6e06c76df67281092de9a2adca75f84c29501af77786b202e802319b322a4bd7",
+    "drill-anim/specs/h-reverse-clam.js": "d6dc4d1b87390a988f617381cb2bc8fe5d6cac45d353ba9fae84e550aef97db2",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/h-reverse-clam.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-reverse-clam.json",
+    "from": "drill-anim/specs/h-reverse-clam-r2.js",
+    "to": "drill-anim/specs/h-reverse-clam-r4.js",
+    "why": "稳定髋膝连线，上脚单独抬起，扶髋手改贴在髋外侧。"
+  }
+}

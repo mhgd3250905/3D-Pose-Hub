@@ -1,0 +1,11 @@
+import original from './h-wall-wrist-flexor-stretch-kn1.js';
+const s=structuredClone(original);
+s.id='h-wall-wrist-flexor-stretch-r2';
+s.revisionOf=original.id;
+s.alignBendPlanes=true;
+const {right}=s.pose.base.hands;
+right.wrist=[-.23,1.502,.464];
+s.props[0].at[2]=.4932;
+s.pose.base.hands.left.elbowTwist=-48.3;
+right.elbowTwist=-29;
+export default s;

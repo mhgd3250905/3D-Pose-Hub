@@ -1,0 +1,100 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-knee-wall-dorsiflexion-native",
+  "nameZh": "膝碰墙背屈（前脚跟不离地）",
+  "spec": "drill-anim/specs/h-knee-wall-dorsiflexion-native-r2.js",
+  "specSha256Lf": "162e075b9c0993fea1e5dcb67b6562e3d1abebb1bb033e600059f246c5f27899",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.35,
+      -0.65
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.16,
+    "k": 0.9,
+    "at": 2.5,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "以 V6 腿长从固定前脚反推左膝和骨盆，纠正起始即穿墙的问题。左膝沿脚尖方向前送，墙面按膝部蒙皮校准，保留原节拍和双脚落地。后脚略向后移，双臂自然下垂。"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-knee-wall-dorsiflexion-native.json",
+    "selectedSpec": "drill-anim/specs/h-knee-wall-dorsiflexion-native-r2.js",
+    "trainingDefinition": "catalog/production/v3-text/h-knee-wall-dorsiflexion-native.json"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-knee-wall-dorsiflexion-native.js": "c3926f24707ba0db8dff07f5a30b8fca7a2ff2982b18ab4ae0221d7865cd0e62",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-knee-wall-dorsiflexion-native.json",
+    "from": "drill-anim/specs/h-knee-wall-dorsiflexion-native.js",
+    "to": "drill-anim/specs/h-knee-wall-dorsiflexion-native-r2.js",
+    "why": "以 V6 腿长从固定前脚反推左膝和骨盆，纠正起始即穿墙的问题。左膝沿脚尖方向前送，墙面按膝部蒙皮校准，保留原节拍和双脚落地。后脚略向后移，双臂自然下垂。"
+  },
+  "reviewed": false
+}

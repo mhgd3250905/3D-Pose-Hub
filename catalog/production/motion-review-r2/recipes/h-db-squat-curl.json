@@ -1,0 +1,109 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-squat-curl",
+  "nameZh": "哑铃深蹲接弯举",
+  "nameEn": "Dumbbell Squat to Curl",
+  "spec": "drill-anim/specs/h-db-squat-curl-r3.js",
+  "specSha256Lf": "e3dfc1d3042877e72c615ebd2c16ab181a22cd90e81a38ae9961f1a7e03b94e0",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.6,
+      0.12,
+      0.8
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 3.45
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (closed form, no solver; CPU check stride 1 + low-res stride-3 preview); V5 mp4 left to the render machine."
+  },
+  "source": {
+    "brief": "开哥 2026-12-06 Pose-Hub 健身动作 r14 第十五批（Hark 第 28 批）Hark 份：哑铃深蹲接弯举",
+    "plans": "双脚约肩宽、脚尖微外开，双手各握一只哑铃垂在体侧（掌心朝里、肘 ≥172°）；(1) 深蹲到大腿约水平，手臂竖直下垂、哑铃在膝外侧 (2) 起身站直（膝 ≥172°）(3) 双臂弯举到肩前，掌心转朝前/朝上 (4) 慢放回体侧；一次 5.0 s，2 次 10 s，首尾帧相同；身体与双脚取 h-db-squat-press 写法，双手握铃与 hub elbowTwist 沿用 h-db-curl-to-press（均 qua/fitness-r14）",
+    "selectedSpec": "drill-anim/specs/h-db-squat-curl-r3.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-db-squat-curl.js": "77812c481ad2ea903e6c4ff15a971202e8d2749f555f5d67af986515ef586324",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_db-squat-axis-r1.mjs": "5528fe9df0b9e14d866e55a3c791436187bd2e0c47c79d5819dc81724ec5556c",
+    "drill-anim/specs/h-db-squat-curl-r2.js": "6930be8d4b48f72f995ee2e8e837f825dba7079026968dbbb725ca78a48e8551"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-r14/recipes/h-db-squat-curl.json",
+    "from": "drill-anim/specs/h-db-squat-curl.js",
+    "to": "drill-anim/specs/h-db-squat-curl-r2.js",
+    "why": "下蹲时膝盖顺脚尖，站直后弯举，转掌与前臂一起完成。"
+  },
+  "motionReviewR2": {
+    "baseRecipe": "catalog/production/motion-review-r1/recipes/h-db-squat-curl.json",
+    "from": "drill-anim/specs/h-db-squat-curl-r2.js",
+    "to": "drill-anim/specs/h-db-squat-curl-r3.js",
+    "why": "站直后才弯举，哑铃先离开大腿前侧再转掌，回程反向绕开腿侧。"
+  }
+}

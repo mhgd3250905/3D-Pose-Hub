@@ -1,0 +1,128 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-typewriter-pushup",
+  "nameZh": "打字机俯卧撑",
+  "nameEn": "Typewriter Push-Up",
+  "spec": "drill-anim/specs/h-typewriter-pushup-r2.js",
+  "specSha256Lf": "59ffb54b8e3c9ee4c0f8a2a0b724535138f82e2bc5c80d2e0b7e26cdb328f35d",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-typewriter-pushup.js": "2587a0ba294437d9bc73d048c8a8cce6dd3e45327744d25beca8004c2be42f5f",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.16,
+    "k": 0.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.95,
+      0.72,
+      0.45
+    ],
+    "fit": [
+      "head",
+      "leftShoulder",
+      "rightShoulder",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
+    ],
+    "at": 2.2
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Keep the six-second left-right push-up and pauses. Carry the chest across at constant low height while rolling on fixed forefeet and extending the unloaded arm."
+  },
+  "source": {
+    "brief": "健身动作补全 · 第九批（antigravity/fitness-b9-anti，全批 9 项）：宽手距高平板屈肘降至低位后，贴着低位水平从左手侧平移滑到右手侧再回中推起（6s）",
+    "plans": "宽手距指尖微朝外高平板起势，先对称降到低位，贴着低水平面把胸口平移滑向左侧、再整段横移滑到右侧，回中推回直臂。",
+    "selectedSpec": "drill-anim/specs/h-typewriter-pushup-r2.js",
+    "originalSpec": "drill-anim/specs/h-typewriter-pushup.js",
+    "priorRecipeSpec": "h-typewriter-pushup.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-typewriter-pushup.js",
+        "sha256Lf": "2587a0ba294437d9bc73d048c8a8cce6dd3e45327744d25beca8004c2be42f5f"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r3.mjs",
+        "sha256Lf": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r2.mjs",
+        "sha256Lf": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-typewriter-pushup-r2",
+  "supersedesRecipe": "catalog/production/fitness-b9-anti/recipes/h-typewriter-pushup.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-b9-anti/recipes/h-typewriter-pushup.json",
+    "from": "drill-anim/specs/h-typewriter-pushup.js",
+    "to": "drill-anim/specs/h-typewriter-pushup-r2.js",
+    "why": "保留 6 秒内左移、右移、回中推起的顺序和停留。降低胸口并保持横移高度，双掌和前脚掌固定，移向一侧时另一臂伸直。"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-straight-arm-side-plank-switch",
+  "nameZh": "直臂侧桥转换",
+  "spec": "drill-anim/specs/t-straight-arm-side-plank-switch-r3.js",
+  "specSha256Lf": "53cd459f41d3413ebe3768b243ccfd85651c23f5da9c13dec7b08072695756fd",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "tools/flare2-moves-r3/v5/v5r2-ext.js": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6",
+    "drill-anim/specs/t-straight-arm-side-plank-switch-vision-r1.js": "02dc1353fc45bba38f09b6e3abcefb85d09176449957fecd89e6bf7033619f10",
+    "drill-anim/specs/t-straight-arm-side-plank-switch.js": "a123d41c172af5064a198019b1f85bf9aa2e35f528d1b10fd12863dfe7f25596",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.16,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.5,
+      0.35,
+      0.8
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder"
+    ],
+    "at": 2.8
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "保留先左掌支撑再右掌支撑的 12 秒循环，每侧停 1 秒。双肘始终伸直，胸胯同步转向，双脚从前掌滚到鞋侧。支撑掌固定，上举手腕随直臂逐步伸展。"
+  },
+  "source": {
+    "brief": "Flare 2.0 练后 专项补强 + Flare2 2026-11-21 (hark-mhgd；Google 表 1aCseEk4vslsG-QKb-zsZwg30amvoYh5tMxzy6p9n8vA) Flare2：直臂侧桥转换",
+    "plans": "Flare2 练后专项补强：直臂平板 → 锁肘整体转成直臂侧桥（上手指天）→ 回平板 → 换另一侧；不做俯卧撑；草稿每侧 6 次、左右交替"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "visionFixR1": {
+    "baseRecipe": "catalog/production/flare2-moves-r3/recipes/t-straight-arm-side-plank-switch.json",
+    "from": "drill-anim/specs/t-straight-arm-side-plank-switch.js",
+    "reason": "Roll off the supporting fingertips into a relaxed wrist and a softly curled free hand on the alternating swing."
+  },
+  "specId": "t-straight-arm-side-plank-switch-r3",
+  "supersedesRecipe": "catalog/production/vision-fix-r1/recipes/t-straight-arm-side-plank-switch.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/vision-fix-r1/recipes/t-straight-arm-side-plank-switch.json",
+    "to": "drill-anim/specs/t-straight-arm-side-plank-switch-r3.js",
+    "why": "保留先左掌支撑再右掌支撑的 12 秒循环，每侧停 1 秒。双肘始终伸直，胸胯同步转向，双脚从前掌滚到鞋侧。支撑掌固定，上举手腕随直臂逐步伸展。",
+    "from": "drill-anim/specs/t-straight-arm-side-plank-switch-vision-r1.js"
+  }
+}

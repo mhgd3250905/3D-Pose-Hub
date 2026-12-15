@@ -1,0 +1,111 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-dolphin-pose",
+  "nameZh": "海豚式",
+  "spec": "drill-anim/specs/h-dolphin-pose-r2.js",
+  "specSha256Lf": "9c070dbcadcced0ef83d1ba32123ac13c01209854ae4e2102f37028a992512a8",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.25,
+      0.15,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "at": 2
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "保持前臂平行撑地与倒 V 体位，重新对齐腕、肘和膝部。"
+  },
+  "source": {
+    "brief": "开哥 2026-12-06 Pose-Hub 健身动作 r14 第十一批 Hark 份",
+    "originalSpec": "drill-anim/specs/h-dolphin-pose.js",
+    "selectedSpec": "drill-anim/specs/h-dolphin-pose-r2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-dolphin-pose.js",
+        "sha256Lf": "f7b9e93cb005ca0f4851e194f51a5644e6cbe90b587814861df1fe79625905bc"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-dolphin-pose-r2",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-dolphin-pose.js": "f7b9e93cb005ca0f4851e194f51a5644e6cbe90b587814861df1fe79625905bc",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "supersedesRecipe": "catalog/production/fitness-r14/recipes/h-dolphin-pose.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-r14/recipes/h-dolphin-pose.json",
+    "from": "drill-anim/specs/h-dolphin-pose.js",
+    "to": "drill-anim/specs/h-dolphin-pose-r2.js",
+    "why": "保持前臂平行撑地与倒 V 体位，重新对齐腕、肘和膝部。"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-kneeling-feet-out-sit-back",
+  "nameZh": "跪姿分脚后坐",
+  "spec": "drill-anim/specs/h-kneeling-feet-out-sit-back-r2.js",
+  "specSha256Lf": "6dab1c074366d6eee5f06fd06658df87f396f037542ef879f90680dc14a24078",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.6,
+      0.35,
+      0.85
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 2.8,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "drift": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "size": [
+        1.83,
+        0.68,
+        0.006
+      ],
+      "at": [
+        -0.15,
+        0,
+        0
+      ]
+    }
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "按 V6 膝部轮廓重算膝高和踝位，双膝分宽、双脚略分向外，收小后坐深度以保持大腿与小腿朝向协调。保持抱胸和原有节奏，错开双腕位置以免交叉前臂互穿，校正前臂旋转，恢复跪姿用垫。"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/fitness-yao/recipes/h-kneeling-feet-out-sit-back.json",
+    "selectedSpec": "drill-anim/specs/h-kneeling-feet-out-sit-back-r2.js",
+    "trainingDefinition": "catalog/production/v3-text/h-kneeling-feet-out-sit-back.json",
+    "plans": "两膝分开比胯宽，小腿稍向外分，两只脚背和小腿下端各搭在一块平放的瑜伽砖上。上身保持挺直，双手抱胸，向后下坐、停住后回到跪立。"
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedDumbbellsHidden": [
+    "left"
+  ],
+  "nameEn": "Kneeling Feet-Out Sit-Back",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-kneeling-feet-out-sit-back.js": "a3db751f92afc2f79fdf075f73a539780ece2f99bc5c4489f9a80494f989ab10",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/neck-relief-floor-r1.mjs": "6e8614d4de1a0c95979a8ec8e9ac96e7a46583914da074e694bfc25fe44f5e3b",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  }
+}

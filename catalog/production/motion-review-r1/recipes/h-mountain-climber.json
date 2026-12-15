@@ -1,0 +1,150 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-mountain-climber",
+  "nameZh": "慢速登山跑",
+  "spec": "drill-anim/specs/h-mountain-climber-r9.js",
+  "specSha256Lf": "a5f29e24c3248f41b37788930a8fa6339ba525ef0f4c431889ee57ef2c31ab03",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -0.18,
+      0.25,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "shoulderCenter",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.14,
+    "k": 0.65,
+    "drift": 0,
+    "at": 1.9,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.8,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Anchor both palms and support forefoot on V6. Drive knee arcs, shin orientation and toe release from the original eight-second cycle."
+  },
+  "source": {
+    "inventory": "catalog/production/remaining-actions-v3-20261028-r1.json",
+    "preparationReview": "tools/action-completion-v3/home-review.json",
+    "originalSpec": "drill-anim/specs/h-mountain-climber.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-mountain-climber-r8.js",
+        "sha256Lf": "6263b037ead1b2b08ddabae045400b94e2ecde7db0d5d2cc1307410eea08338a"
+      },
+      {
+        "path": "drill-anim/specs/h-mountain-climber-r7.js",
+        "sha256Lf": "8a18f017b801de37e8ad7f569a9120cca79efb8b5dbd1117237794ac91c5accc"
+      },
+      {
+        "path": "drill-anim/specs/h-mountain-climber-r6.js",
+        "sha256Lf": "ae36457a8d057191d9570117d52d03fc6af7a8aa7cff8ceab8634f16cd81b702"
+      },
+      {
+        "path": "drill-anim/specs/h-mountain-climber-r3.js",
+        "sha256Lf": "e5559c828b71db3cb9a80432d586e96fb0a1df703c0dfc2b674cd53aaaa87659"
+      },
+      {
+        "path": "drill-anim/specs/h-mountain-climber.js",
+        "sha256Lf": "dca08d3c817624ce616586bc376e43d89dc583233c4ef8970bea4a5cff2f1a0d"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ],
+    "priorRecipeSpec": "h-mountain-climber-r8.js"
+  },
+  "reviewed": false,
+  "releaseEligible": false,
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "supersedesRecipe": "catalog/production/remaining32-r4/groups/home/h-mountain-climber.json",
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "specId": "h-mountain-climber-r9",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-mountain-climber-r8.js": "6263b037ead1b2b08ddabae045400b94e2ecde7db0d5d2cc1307410eea08338a",
+    "drill-anim/specs/h-mountain-climber-r7.js": "8a18f017b801de37e8ad7f569a9120cca79efb8b5dbd1117237794ac91c5accc",
+    "drill-anim/specs/h-mountain-climber-r6.js": "ae36457a8d057191d9570117d52d03fc6af7a8aa7cff8ceab8634f16cd81b702",
+    "drill-anim/specs/h-mountain-climber-r3.js": "e5559c828b71db3cb9a80432d586e96fb0a1df703c0dfc2b674cd53aaaa87659",
+    "drill-anim/specs/h-mountain-climber.js": "dca08d3c817624ce616586bc376e43d89dc583233c4ef8970bea4a5cff2f1a0d",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining32-r4/groups/home/h-mountain-climber.json",
+    "from": "drill-anim/specs/h-mountain-climber-r8.js",
+    "to": "drill-anim/specs/h-mountain-climber-r9.js",
+    "why": "V6 前掌回勾支撑，双掌固定，膝盖前送时绕开地面，脚随小腿转动并逐渐松开脚趾。沿用 8 秒左右交替节拍。"
+  }
+}

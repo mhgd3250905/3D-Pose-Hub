@@ -1,0 +1,88 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-table-palm-lean-heel-raise",
+  "nameZh": "扶桌压掌踮脚前倾",
+  "spec": "drill-anim/specs/h-table-palm-lean-heel-raise-r2.js",
+  "specSha256Lf": "063febd8fd658330151171e89f141dc8a4bf8eeb07e15e4a4c86a73aa8909874",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.22,
+      0.35
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftAnkle",
+      "rightAnkle"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 2.5,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "drift": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Align both V6 palms with the original tabletop and solve the forward press from nearly straight arms and legs. Rotate the heels over fixed forefeet, keeping the original 1.5 s press, 1 s pause and 2 s return."
+  },
+  "source": {
+    "brief": "开哥 2026-12-07 Pose-Hub 健身动作 fitness-yao（B站「刀刻特Yao」，Hark）",
+    "plans": "站在桌前一步远，身体前倾，双臂伸直，双掌平按桌沿、指尖朝前；踮起脚尖，同时把体重向前压到双掌上（腕被压到更深的后伸位），停 1 s，再落脚跟、重心回收；双手全程不离桌（candidates-yao-w1 #6，云上压）",
+    "selectedSpec": "drill-anim/specs/h-table-palm-lean-heel-raise.js"
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedDumbbellsHidden": [
+    "left"
+  ],
+  "nameEn": "Table Palm Press with Heel Raise",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-table-palm-lean-heel-raise.js": "84ad2e5dd9e690a7d88e54d594f52cbac1cea157d38957e8c337311880fdf8d4",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-yao/recipes/h-table-palm-lean-heel-raise.json",
+    "from": "drill-anim/specs/h-table-palm-lean-heel-raise.js",
+    "to": "drill-anim/specs/h-table-palm-lean-heel-raise-r2.js",
+    "why": "保留桌面高度与双掌间距，校正掌根、拇指和小指侧接触。前掌固定，双臂伸直，踮脚时身体向前压，停 1 秒再回落。"
+  }
+}

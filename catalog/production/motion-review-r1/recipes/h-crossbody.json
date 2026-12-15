@@ -1,0 +1,344 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-crossbody",
+  "nameZh": "交叉臂肩后侧拉伸",
+  "spec": "drill-anim/specs/h-crossbody-r11.js",
+  "specSha256Lf": "58ed3544bdfd3eb0e740111e0965e33a6b6a4942df8e2634639bf89627ae4c44",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "assist",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      -0.6,
+      0.25,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "rightPalm",
+      "rightElbow",
+      "leftElbow",
+      "rightShoulder",
+      "shoulderCenter",
+      "leftPalm",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.14,
+    "k": 0.85,
+    "drift": 0,
+    "at": 3.8,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "保留放手起点和呼吸节奏，扩大右臂横收幅度，左肘绕开躯干，左掌落在右肘上方。"
+  },
+  "source": {
+    "inventory": "catalog/production/remaining-actions-v3-20261028-r1.json",
+    "preparationReview": "tools/action-completion-v3/home-review.json",
+    "originalSpec": "drill-anim/specs/h-crossbody-r10.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-crossbody-r10.js",
+        "sha256Lf": "5351fbe46bf9d579dbf3205d00b2c7cfb871dbc37760bb90ecf3fb0319f19f34"
+      },
+      {
+        "path": "drill-anim/specs/h-crossbody-r9-mv2.js",
+        "sha256Lf": "3fbaa3fe19d1331a34efafff57beb786039ffc9bd1be4fe3a2160fdb398abd79"
+      },
+      {
+        "path": "drill-anim/specs/h-crossbody-r9-mv1.js",
+        "sha256Lf": "7c4ace2db16caaf24db134e0ef83f18e8b684f46b4135bfabc503ca3b6d25548"
+      },
+      {
+        "path": "drill-anim/specs/h-crossbody-r3.js",
+        "sha256Lf": "6d3fa39666bb8847b8d4f665e145ca2c44b3144e061f95f0659d56004505025a"
+      },
+      {
+        "path": "drill-anim/specs/h-crossbody.js",
+        "sha256Lf": "f85038ce2b357f36f9cc281202f3c12522aba7bd31220a01b7750bd1f5c3868c"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/arm-orient-r2.mjs",
+        "sha256Lf": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51"
+      }
+    ],
+    "priorRecipeSpec": "h-crossbody-r5.js",
+    "selectedSpec": "drill-anim/specs/h-crossbody-r11.js"
+  },
+  "reviewPlan": {
+    "status": "source-ready-awaiting-preview",
+    "durationSeconds": 8,
+    "previewTimesSeconds": [
+      0,
+      0.2,
+      1.4,
+      2,
+      3.8,
+      4,
+      6,
+      7.8,
+      8
+    ],
+    "coverTimeSeconds": 3.8,
+    "primaryView": "Preserve the source frontal three-quarter view; a posterior highlight-driven view was previously withdrawn.",
+    "additionalViews": [
+      "opposite",
+      "side"
+    ],
+    "checks": [
+      "Left assisting hand contacts the right upper arm, not the elbow joint or chest interior.",
+      "Right shoulder and cross-body arm line stay visible.",
+      "Verify intended posterior deltoid/infraspinatus highlight because source groups is empty and panels is explicit.",
+      "Inspect actual wrist and ankle quaternion paths at every frame, not only endpoint directions: shortest consecutive rotation, total turn, hand/sole facing, left/right consistency and loop seam."
+    ],
+    "fullCycleRequired": true,
+    "contentBounds": "union of visible body and necessary props over all output frames; one rectangle for the whole clip",
+    "groundShadow": false,
+    "groundProps": "Keep necessary support mat/wall/cushion as explicit props; exclude shadow/stage helpers.",
+    "rotationEvidence": {
+      "status": "descriptor-only-not-joint-acceptance",
+      "sampleRate": 30,
+      "samples": 241,
+      "channels": {
+        "hands.left.finger": {
+          "frame": "chest",
+          "maxStepDegrees": 0.4627389297666268,
+          "endpointDegrees": 8.537736462515939e-07,
+          "zeroVectorFrames": [],
+          "stepsOver30Degrees": []
+        },
+        "hands.left.normal": {
+          "frame": "chest",
+          "maxStepDegrees": 0.3819858450153818,
+          "endpointDegrees": 0,
+          "zeroVectorFrames": [],
+          "stepsOver30Degrees": []
+        },
+        "feet.left.heading": {
+          "minDegrees": 6,
+          "maxDegrees": 6,
+          "maxRawStepDegrees": 0,
+          "endpointRawDifference": 0,
+          "rawStepsOver90Degrees": []
+        },
+        "feet.left.pitch": {
+          "minDegrees": 0,
+          "maxDegrees": 0,
+          "maxRawStepDegrees": 0,
+          "endpointRawDifference": 0,
+          "rawStepsOver90Degrees": []
+        },
+        "hands.right.finger": {
+          "frame": "chest",
+          "maxStepDegrees": 0.4627389297666268,
+          "endpointDegrees": 8.537736462515939e-07,
+          "zeroVectorFrames": [],
+          "stepsOver30Degrees": []
+        },
+        "hands.right.normal": {
+          "frame": "chest",
+          "maxStepDegrees": 0,
+          "endpointDegrees": 0,
+          "zeroVectorFrames": [],
+          "stepsOver30Degrees": []
+        },
+        "feet.right.heading": {
+          "minDegrees": -6,
+          "maxDegrees": -6,
+          "maxRawStepDegrees": 0,
+          "endpointRawDifference": 0,
+          "rawStepsOver90Degrees": []
+        },
+        "feet.right.pitch": {
+          "minDegrees": 0,
+          "maxDegrees": 0,
+          "maxRawStepDegrees": 0,
+          "endpointRawDifference": 0,
+          "rawStepsOver90Degrees": []
+        }
+      },
+      "initialRotationLists": [
+        {
+          "path": "pose.hips.rot",
+          "value": [
+            [
+              [
+                1,
+                0,
+                0
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "path": "pose.chest.waist",
+          "value": [
+            [
+              [
+                1,
+                0,
+                0
+              ],
+              0
+            ]
+          ]
+        }
+      ],
+      "limits": [
+        "This checks authored descriptor vectors and raw foot angles. It does not measure actual wrist/ankle bone quaternions, IK pole branch changes or skinned twists.",
+        "Large raw Euler angles or identical endpoint orientations alone do not establish a defect. Root GPU capture must inspect actual continuous rotations."
+      ]
+    },
+    "phase": "low-resolution-template-preview",
+    "fullResolutionProduction": "deferred-until-per-action-user-acceptance",
+    "previewGroup": "later-group"
+  },
+  "risks": [
+    "Assisting hand/upper-arm contact is pending.",
+    "Source highlight uses panels deltRear/infraspinatus with empty groups; verify the intended regions on the new body.",
+    "Current body retains v3 legs/trunk; changing the runtime label alone does not retarget old absolute coordinates.",
+    "Support, relaxed, assist and non-dumbbell native grips require their own rendered checks; fixed dumbbell acceptance does not apply."
+  ],
+  "reviewed": false,
+  "releaseEligible": false,
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "supersedesRecipe": "catalog/production/remaining32-r4/groups/home/h-crossbody.json",
+  "templateReview": {
+    "status": "pending-current-corrections-review",
+    "scope": "New body corrective combination must be replayed; historical motion/camera approval remains bound to its original evidence."
+  },
+  "finalization": {
+    "stage": "corrected-source-awaiting-full-preview",
+    "baselineVersion": "remaining32-template-optimizations-20261029-r1",
+    "knownIssuesResolved": false,
+    "userReviewed": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/h-crossbody-r9.js",
+        "to": "drill-anim/specs/h-crossbody-r9-mv1.js",
+        "why": "user mark 4.2s looks static: arm adduction 13->33 deg, assist hand follows"
+      },
+      {
+        "from": "drill-anim/specs/h-crossbody-r9-mv1.js",
+        "to": "drill-anim/specs/h-crossbody-r9-mv2.js",
+        "why": "option C: left hand hangs in the 1 s rest, catches the right upper arm as it crosses (pose-fix r2)"
+      },
+      {
+        "from": "drill-anim/specs/h-crossbody-r9-mv2.js",
+        "to": "drill-anim/specs/h-crossbody-r9-mv2.js",
+        "why": "sha refresh"
+      },
+      {
+        "from": "drill-anim/specs/h-crossbody-r9-mv2.js",
+        "to": "drill-anim/specs/h-crossbody-r9-mv2.js",
+        "why": "sha refresh (palm-back try reverted)"
+      }
+    ],
+    "wristTwist": {
+      "from": "hands-native-r5 (wrap +-180, uncapped)",
+      "to": "hands-native-r6 (continuous, cap 40 deg)"
+    }
+  },
+  "wristTwistRuntime": {
+    "version": "r6",
+    "capDeg": 40.0
+  },
+  "elbowTwistFix": {
+    "branch": "codex/elbow-twist-r1",
+    "date": "2026-11-10",
+    "from": "drill-anim/specs/h-crossbody-r9-mv2.js",
+    "to": "drill-anim/specs/h-crossbody-r10.js",
+    "supersedes": "drill-anim/specs/h-crossbody-r9-mv2.js",
+    "why": "2026-11-10 ROM 修复（tools/rom-spec/ROM.md r1.1）：左臂 upperArmTwist -30、elbowTwist -60：前臂总扭转 foreTot 308°→26°（限 140），手对前臂扭转 htw 180°→124°（仍超 75，明显减小）。肘部最小截面比 左 0.80→0.90；R5 0.38 不变；翻面 106→102；跨肩扭转 53°→23°；腕截面 0.87 不变；关节/手掌漂移 0 mm，求解警告不增（密集 81 帧）。近身计数 左 517→563、右 442→459（+9%，横抱手臂贴胸，列待验收）；配方指向 h-crossbody-r10，supersedes h-crossbody-r9-mv2，reviewed=false",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review",
+    "elbowTwistFix": "r2",
+    "romFix": "r1.1"
+  },
+  "specId": "h-crossbody-r11",
+  "userAccepted": false,
+  "fullCycleValidated": false,
+  "sampledOnly": true,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-crossbody-r10.js": "5351fbe46bf9d579dbf3205d00b2c7cfb871dbc37760bb90ecf3fb0319f19f34",
+    "drill-anim/specs/h-crossbody-r9-mv2.js": "3fbaa3fe19d1331a34efafff57beb786039ffc9bd1be4fe3a2160fdb398abd79",
+    "drill-anim/specs/h-crossbody-r9-mv1.js": "7c4ace2db16caaf24db134e0ef83f18e8b684f46b4135bfabc503ca3b6d25548",
+    "drill-anim/specs/h-crossbody-r3.js": "6d3fa39666bb8847b8d4f665e145ca2c44b3144e061f95f0659d56004505025a",
+    "drill-anim/specs/h-crossbody.js": "f85038ce2b357f36f9cc281202f3c12522aba7bd31220a01b7750bd1f5c3868c",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/arm-orient-r2.mjs": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining32-r4/groups/home/h-crossbody.json",
+    "from": "drill-anim/specs/h-crossbody-r10.js",
+    "to": "drill-anim/specs/h-crossbody-r11.js",
+    "why": "保留放手起点和呼吸节奏，扩大右臂横收幅度，左肘绕开躯干，左掌落在右肘上方。"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-kneeling-fist-plank",
+  "nameZh": "跪姿拳面支撑",
+  "spec": "drill-anim/specs/t-kneeling-fist-plank-r2.js",
+  "specSha256Lf": "63f95fe72246b15bfdc7434a881c1e691f9d137407eb21b3781197b0b693aee1",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/t-kneeling-fist-plank.js": "7da5e45d05335296e31f32a32aefb12e3eae176243700bb63303e7479765c351",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "tools/motion-review/finger-pivots-r1/v5r2-ext.js": "2d5cef5029962d98120e3d949a696b31250cb0e0a9e1f66b964bb42cec18fd62"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.3,
+      0.22,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "at": 4.0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Preserve the V5 floorFist pose. Use local finger pivots, seat the index and middle knuckles on the mat, and align each wrist with its forearm for the eight-second hold."
+  },
+  "source": {
+    "brief": "Flare 2.0 练后 专项补强 + Flare2 2026-11-21 (hark-mhgd；Google 表 1aCseEk4vslsG-QKb-zsZwg30amvoYh5tMxzy6p9n8vA) 练后专项补强：跪姿拳面支撑",
+    "plans": "练后专项补强：跪姿平板、双拳撑地，重心压在食指和中指指根关节，手腕绝对直，锁肘，静态保持；草稿 20 秒",
+    "selectedSpec": "drill-anim/specs/t-kneeling-fist-plank-r2.js",
+    "priorRecipeSpec": "t-kneeling-fist-plank.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/t-kneeling-fist-plank.js",
+        "sha256Lf": "7da5e45d05335296e31f32a32aefb12e3eae176243700bb63303e7479765c351"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r3.mjs",
+        "sha256Lf": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r2.mjs",
+        "sha256Lf": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "tools/motion-review/finger-pivots-r1/v5r2-ext.js",
+        "sha256Lf": "2d5cef5029962d98120e3d949a696b31250cb0e0a9e1f66b964bb42cec18fd62"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "t-kneeling-fist-plank-r2",
+  "supersedesRecipe": "catalog/production/flare2-moves-r3/recipes/t-kneeling-fist-plank.json",
+  "motionReviewR1": {
+    "fingerPlayer": "tools/motion-review/finger-pivots-r1/v5r2-ext.js",
+    "baseRecipe": "catalog/production/flare2-moves-r3/recipes/t-kneeling-fist-plank.json",
+    "from": "drill-anim/specs/t-kneeling-fist-plank.js",
+    "to": "drill-anim/specs/t-kneeling-fist-plank-r2.js",
+    "why": "保留 V5 原拳形、双肘伸直和 8 秒静止。按指根位置计算各指节转动，食指和中指指根同时落垫，手背与前臂保持一线，双膝和鞋尖稳住支撑。"
+  }
+}

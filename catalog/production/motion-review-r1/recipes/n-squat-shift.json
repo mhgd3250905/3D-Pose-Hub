@@ -1,0 +1,162 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "n-squat-shift",
+  "nameZh": "低位蹲姿左右移重心",
+  "spec": "drill-anim/specs/n-squat-shift-lfx3.js",
+  "specSha256Lf": "75dedde2e5d5a44131d23dfb5da082b3b016e6d75ae4b9dc2f1cf53649af7b6b",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.35,
+      0.3,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.2,
+    "k": 0.9,
+    "at": 2.2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Maintain the original 30 cm side shift, 76 cm stance and low height. Track the loaded knee over the foot, allow the other leg to lengthen with a soft knee and hold the palms together at chest height."
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/n-squat-shift-r2.js",
+    "priorRecipeSpec": "n-squat-shift-lfx2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/n-squat-shift-lfx2.js",
+        "sha256Lf": "27303f5107f6d912f42755a3ad4a40087013a8347ea7991c038f4564a2362c10"
+      },
+      {
+        "path": "drill-anim/specs/n-squat-shift-lfx1.js",
+        "sha256Lf": "8ede6d90e30b99fb43c4983fb69095d0419b273a6e6cddc86a179e502d0e31e7"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/lfx-offset-r1.mjs",
+        "sha256Lf": "5314bb7265edad578eba989884446b54a41e9901e1ac8a418937c4b3483f5f1f"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "legacyFixR1": {
+    "branch": "codex/legacy-fix-r1",
+    "date": "2026-11-21",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/n-squat-shift.json",
+    "from": "drill-anim/specs/n-squat-shift-r2.js",
+    "to": "drill-anim/specs/n-squat-shift-lfx1.js",
+    "why": "loaded-side knee only: pole blended by load to a world point 2 m out along the foot heading +6 deg (toes 36 deg unchanged) + thigh roll 30 deg / shin roll 15 deg at full load, so the loaded knee bends in the foot plane over the 2nd-3rd toe; lengthening leg, centre squat, feet, pelvis path, timing, camera unchanged (same fault family as h-squat batch 1)",
+    "audit": "tools/legacy-audit-r1 (REPORT @6ac5b21, batch 3)",
+    "reviewed": false
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/legacy-fix-r1/recipes/n-squat-shift.json",
+    "from": "drill-anim/specs/n-squat-shift-lfx1.js",
+    "to": "drill-anim/specs/n-squat-shift-lfx2.js",
+    "why": "第 3 批 b3b：在 legacy-fix-r1 的 lfx1 上双掌各移半个间隙；合十间隙 60.3 → 2.0 mm",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；见 tools/legacy-fix-r2/b3/RESULTS-b3.md §3b",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/n-squat-shift-lfx1.js",
+        "to": "drill-anim/specs/n-squat-shift-lfx2.js",
+        "why": "第 3 批 b3b：在 legacy-fix-r1 的 lfx1 上双掌各移半个间隙；合十间隙 60.3 → 2.0 mm",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/n-squat-shift-lfx2.js": "27303f5107f6d912f42755a3ad4a40087013a8347ea7991c038f4564a2362c10",
+    "drill-anim/specs/n-squat-shift-lfx1.js": "8ede6d90e30b99fb43c4983fb69095d0419b273a6e6cddc86a179e502d0e31e7",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/lfx-offset-r1.mjs": "5314bb7265edad578eba989884446b54a41e9901e1ac8a418937c4b3483f5f1f",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "specId": "n-squat-shift-lfx3",
+  "supersedesRecipe": "catalog/production/legacy-fix-r2/recipes/n-squat-shift.json",
+  "reviewed": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/n-squat-shift.json",
+    "from": "drill-anim/specs/n-squat-shift-lfx2.js",
+    "to": "drill-anim/specs/n-squat-shift-lfx3.js",
+    "why": "保留低位、76 厘米站距和左右共 30 厘米的移动幅度。两侧各停一秒，承重膝向脚尖，另一侧膝盖仍弯曲。双掌在胸前合十，手肘自然向下。"
+  }
+}

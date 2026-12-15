@@ -1,0 +1,112 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-seated-reachback",
+  "nameZh": "坐姿后撑滑臀",
+  "spec": "drill-anim/specs/h-seated-reachback-r2.js",
+  "specSha256Lf": "5b535d5483da2c79d489c2ea29edb5ba0d3d94cdeefb4fe37ca80425f8f84f06",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.35,
+      0.35
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftElbow"
+    ],
+    "pad": 0.12,
+    "k": 0.9,
+    "at": 4,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0,
+        0,
+        0.2
+      ],
+      "size": [
+        0.82,
+        1.6,
+        0.006
+      ]
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Keep the published eight-second illustration of a timed stretch. Slide 150 mm without lifting the hips or moving the supporting hands, then gently open the chest during the 2.2-second pause. Turn the fingers back, align wrists and knees, and support both soles on a wider mat."
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-seated-reachback-r2.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/h-seated-reachback.js": "d6b1b9a4aa56b8203e034593af23aa9972b06df600fcc54adc50597420edcc54",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-seated-reachback.json",
+    "from": "drill-anim/specs/h-seated-reachback.js",
+    "to": "drill-anim/specs/h-seated-reachback-r2.js",
+    "why": "保留八秒计时拉伸示范，双手在身后撑地，臀部贴垫前移 15 厘米。适当分开双脚，使膝部沿脚尖方向弯曲，让出腹部空间。双臂伸直，停留 2.2 秒时随呼气轻轻挺胸。"
+  },
+  "reviewed": false
+}

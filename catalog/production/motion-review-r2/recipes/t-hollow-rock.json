@@ -1,0 +1,132 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-hollow-rock",
+  "nameZh": "空心体摇摆",
+  "spec": "drill-anim/specs/t-hollow-rock-r6.js",
+  "specSha256Lf": "31667b1a37e8fcf7e63a733125c9dfd0e828c74ba9bd34c50f22f863536264e6",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.3,
+      0.2
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.13,
+    "k": 1,
+    "at": 0.5,
+    "drift": 0,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "fitTimeline": true
+  },
+  "cameraScale": 1.12,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "tools/neck-relief-r1/v5/render-masters-v5r2.mjs": "e64111771adcd8653f546dfce2eab96f7326d54531ee41ab36b44ea05d538ba1",
+    "tools/v5/runtime/v5-hub.js": "1f51df6628aeed65f930bd2eb88f1c63d2166530ecf4c181d12939213a72e198",
+    "drill-anim/specs/t-hollow-rock-r3.js": "66c6dd9d03cfebf7a843a9d67b6ff7c169994387a7b2109ce1956c80be4d9bdb",
+    "tools/v5/runtime/hollow-garment-fit-r1.js": "83a3e2968af14ce302902d543786fb7038fa2195c769fe3e95971fe5e8602cd0",
+    "drill-anim/specs/t-hollow-rock-r4.js": "bc3485e79ea43846879793ec7760fea5fcc6ac232724f85397f15dabe9bc1220"
+  },
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "按原腰部衣物和人体网格调整骨盆高度，让腰背和臀部连续滚动，保持弧形。"
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/t-hollow-rock-r6.js",
+    "comparisonSpec": "drill-anim/specs/abs-A-r3.js",
+    "authoredVariant": "pelvis-to-lower-back rocking arc with separate thoracic curl and lower shoulder-blade clearance",
+    "previousSpec": "drill-anim/specs/t-hollow-rock-r3.js",
+    "renderer": "tools/neck-relief-r1/v5/render-masters-v5r2.mjs",
+    "garmentFit": "tools/v5/runtime/hollow-garment-fit-r1.js",
+    "originalSpec": "drill-anim/specs/t-hollow-rock-r4.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "tools/neck-relief-r1/v5/render-masters-v5r2.mjs",
+        "sha256Lf": "e64111771adcd8653f546dfce2eab96f7326d54531ee41ab36b44ea05d538ba1"
+      },
+      {
+        "path": "tools/v5/runtime/v5-hub.js",
+        "sha256Lf": "1f51df6628aeed65f930bd2eb88f1c63d2166530ecf4c181d12939213a72e198"
+      },
+      {
+        "path": "drill-anim/specs/t-hollow-rock-r3.js",
+        "sha256Lf": "66c6dd9d03cfebf7a843a9d67b6ff7c169994387a7b2109ce1956c80be4d9bdb"
+      },
+      {
+        "path": "tools/v5/runtime/hollow-garment-fit-r1.js",
+        "sha256Lf": "83a3e2968af14ce302902d543786fb7038fa2195c769fe3e95971fe5e8602cd0"
+      },
+      {
+        "path": "drill-anim/specs/t-hollow-rock-r4.js",
+        "sha256Lf": "bc3485e79ea43846879793ec7760fea5fcc6ac232724f85397f15dabe9bc1220"
+      }
+    ]
+  },
+  "specId": "t-hollow-rock-r6",
+  "sampledOnly": true,
+  "supersedesRecipe": "catalog/production/full-body-gaps-r2-batch4/recipes/t-hollow-rock.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/full-body-gaps-r2-batch4/recipes/t-hollow-rock.json",
+    "from": "drill-anim/specs/t-hollow-rock-r4.js",
+    "to": "drill-anim/specs/t-hollow-rock-r6.js",
+    "why": "按原腰部衣物和人体网格调整骨盆高度，让腰背和臀部连续滚动，保持弧形。"
+  }
+}

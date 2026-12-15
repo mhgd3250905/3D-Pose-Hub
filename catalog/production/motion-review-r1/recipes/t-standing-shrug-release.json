@@ -1,0 +1,117 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-standing-shrug-release",
+  "nameZh": "耸肩-沉肩放松",
+  "spec": "drill-anim/specs/t-standing-shrug-release-r2.js",
+  "specSha256Lf": "6d8e8fa812cf49080c0d263da75f2152a80c17ebb3ab8a6e715128fe6b6f3071",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/neck-relief-r1.mjs": "c3e70b436e2c38d7effa468d2d3c412155eaa6e78607e836b08c4e4249f9ac30",
+    "tools/extra-neck-roller-r1/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b",
+    "drill-anim/specs/t-standing-shrug-release.js": "b4cb792d5cced5c3edf3e658c7efddf91add25f7c3ad81afa29e6f8d0688f12a",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.35,
+      0.12,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "at": 4
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "把肩胛位移纳入手臂求解，保留耸肩和下沉幅度，双臂自然伸直。"
+  },
+  "source": {
+    "repositoryCommit": "13f8d91df2c5bdaa2f099fe3a6543f40867e4b0a",
+    "originalRecipe": "catalog/production/neck-relief-r1/recipes/t-standing-shrug-release.json",
+    "selectedSpec": "drill-anim/specs/t-standing-shrug-release-r2.js",
+    "movementStandard": "tools/extra-neck-roller-r1/standards/t-standing-shrug-release.json",
+    "renderer": "tools/extra-neck-roller-r1/v5/render-masters-v5r2.mjs",
+    "originalSpec": "drill-anim/specs/t-standing-shrug-release.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/lib/flare2-r2.mjs",
+        "sha256Lf": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+      },
+      {
+        "path": "drill-anim/lib/neck-relief-r1.mjs",
+        "sha256Lf": "c3e70b436e2c38d7effa468d2d3c412155eaa6e78607e836b08c4e4249f9ac30"
+      },
+      {
+        "path": "tools/extra-neck-roller-r1/v5/v5r2-ext.js",
+        "sha256Lf": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+      },
+      {
+        "path": "drill-anim/specs/t-standing-shrug-release.js",
+        "sha256Lf": "b4cb792d5cced5c3edf3e658c7efddf91add25f7c3ad81afa29e6f8d0688f12a"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "t-standing-shrug-release-r2",
+  "supersedesRecipe": "catalog/production/extra-neck-roller-r1/recipes/t-standing-shrug-release.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/extra-neck-roller-r1/recipes/t-standing-shrug-release.json",
+    "from": "drill-anim/specs/t-standing-shrug-release.js",
+    "to": "drill-anim/specs/t-standing-shrug-release-r2.js",
+    "why": "把肩胛位移纳入手臂求解，保留耸肩和下沉幅度，双臂自然伸直。"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-jump-lunge",
+  "nameZh": "弓步跳",
+  "spec": "drill-anim/specs/h-jump-lunge-r2.js",
+  "specSha256Lf": "e7649a6e00b541f203813bbd30903066df46980034eda2d378810c49a16294bc",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.15,
+      0.6
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.05,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Keep four alternating jumps in six seconds. Exchange legs in flight, land both V6 forefeet together, bend through the knees, and keep both palms at the waist."
+  },
+  "source": {
+    "brief": "开哥 2026-12-06 Pose-Hub 健身动作 r14 第五批 Hark 份",
+    "priorRecipeSpec": "h-jump-lunge.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-jump-lunge.js",
+        "sha256Lf": "00a9a56892f5b541b040947a8a86edd109d2e0b5a3cb0f2df9eb121ccb07f483"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "sampledOnly": true,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-jump-lunge.js": "00a9a56892f5b541b040947a8a86edd109d2e0b5a3cb0f2df9eb121ccb07f483",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "specId": "h-jump-lunge-r2",
+  "supersedesRecipe": "catalog/production/fitness-r14/recipes/h-jump-lunge.json",
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-r14/recipes/h-jump-lunge.json",
+    "from": "drill-anim/specs/h-jump-lunge.js",
+    "to": "drill-anim/specs/h-jump-lunge-r2.js",
+    "why": "修正换腿时后脚提前触地和拖滑，让双脚同时以前掌落地，前脚跟顺势放下。减缓膝角突变，蹲底后膝靠近地面，双手贴近腰侧。"
+  }
+}

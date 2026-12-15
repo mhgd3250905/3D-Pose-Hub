@@ -1,0 +1,106 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "native"
+  },
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "id": "h-split-stance-single-arm-band-row",
+  "nameZh": "分腿站姿单臂弹力带划船",
+  "spec": "drill-anim/specs/h-split-stance-single-arm-band-row-r2.js",
+  "specSha256Lf": "a4cba8910828a140615c2575b2236aa6db63998e7b10847254928d43e3e96fb3",
+  "camera": {
+    "dir": [
+      -1,
+      0.16,
+      1
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftToe",
+      "rightToe",
+      "rightPalm",
+      "rightElbow"
+    ],
+    "pad": 0.22,
+    "k": 0.92,
+    "at": 1.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.05,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/h-split-stance-single-arm-band-row.js": "b9eb57a8cadfd08d5d88891dfcf41efe83d79087c7783c71f95a380995499766"
+  },
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "分腿站稳，划船时肘部后拉，握带角度由前臂承担"
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-split-stance-single-arm-band-row-r2.js",
+    "relatedRecipe": "catalog/production/legacy-fix-r2/recipes/h-band-row.json",
+    "relatedRecipeSha256Lf": "1b487bd6ef9e436ee8385e8e188436cbbe5e6156d73db70cae0fc83a99e2ee30",
+    "doorAnchorReference": "catalog/production/full-body-gaps-r2/recipes/h-half-kneeling-single-arm-band-pulldown.json",
+    "originalSpec": "drill-anim/specs/h-split-stance-single-arm-band-row.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/h-split-stance-single-arm-band-row.js",
+        "sha256Lf": "b9eb57a8cadfd08d5d88891dfcf41efe83d79087c7783c71f95a380995499766"
+      }
+    ]
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-split-stance-single-arm-band-row-r2",
+  "sampledOnly": true,
+  "supersedesRecipe": "catalog/production/full-body-gaps-r2-batch2/recipes/h-split-stance-single-arm-band-row.json",
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/full-body-gaps-r2-batch2/recipes/h-split-stance-single-arm-band-row.json",
+    "from": "drill-anim/specs/h-split-stance-single-arm-band-row.js",
+    "to": "drill-anim/specs/h-split-stance-single-arm-band-row-r2.js",
+    "why": "分腿站稳，划船时肘部后拉，握带角度由前臂承担"
+  }
+}

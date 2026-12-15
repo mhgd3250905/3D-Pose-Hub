@@ -1,0 +1,150 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "o-seated-twist",
+  "nameZh": "坐姿扶椅扭转",
+  "spec": "drill-anim/specs/o-seated-twist-r2.js",
+  "specSha256Lf": "b9c57ac814c98509ae12ac7942ec9ff01f39f029d991899630ef9ea5e87da729",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.55,
+      0.22,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "rightWrist"
+    ],
+    "pad": 0.2,
+    "k": 1.15,
+    "at": 3.8,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "手掌分别扶椅背和对侧膝，头随胸口转动，骨盆保持稳定。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/o-seated-twist-r2.js",
+    "originalSpec": "drill-anim/specs/o-seated-twist-lfx1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/o-seated-twist-lfx1.js",
+        "sha256Lf": "833bfa5bc01da61147f49fcb9f32db9c53f662f494e7e7930ebf54561d88fe9b"
+      },
+      {
+        "path": "drill-anim/specs/o-seated-twist-sc1.js",
+        "sha256Lf": "c348812cd9b1756df69dc86aa8da9c000e760718b82ccd03fc3708375b96af71"
+      },
+      {
+        "path": "drill-anim/specs/o-seated-twist.js",
+        "sha256Lf": "e4f0c990b184f7999dcfa73c6d505a6486048bcea10fabb81810e5038cdebd6b"
+      },
+      {
+        "path": "drill-anim/lib/palm-offset-sc1.mjs",
+        "sha256Lf": "98191d7808a23897f235b067e1793af19e603c99c9ea89de16653fa22610b761"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "wristTwist": {
+      "from": "hands-native-r5 (wrap +-180, uncapped)",
+      "to": "hands-native-r6 (continuous, cap 40 deg)"
+    },
+    "spec": [
+      {
+        "from": "drill-anim/specs/o-seated-twist.js",
+        "to": "drill-anim/specs/o-seated-twist-sc1.js",
+        "why": "self-collision: hand targets pushed out of the body (hand-push r1)"
+      }
+    ]
+  },
+  "wristTwistRuntime": {
+    "version": "r6",
+    "capDeg": 40
+  },
+  "legacyFixR1": {
+    "branch": "codex/legacy-fix-r1",
+    "date": "2026-11-22",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/o-seated-twist.json",
+    "from": "drill-anim/specs/o-seated-twist-sc1.js",
+    "to": "drill-anim/specs/o-seated-twist-lfx1.js",
+    "why": "Wrist screen b5 / b5t (hark-sk): right hand placed by its wrist instead of palmAt; hold re-set to the palm flat on the outer side of the backrest right edge (fingers down), arm hanging back with the elbow bent out/back; own track reachR holds the hand still on the chair while the trunk keeps turning. Right wrist ext 172-176 / dev -51..-54 deg at f100-f114 -> 4-22 / -37..6 over the clip (rest pose unchanged); hand-backrest 4.3 mm over the hold (sc1 -2.6..16), no crossing; elbow 64+ mm below the shoulder (sc1 up to 137 above), always behind the shoulder-wrist line (no flip); analyze no findings",
+    "audit": "tools/legacy-fix-r1/audit-cf2.mjs --crotchfix r2 + tools/legacy-audit-r1/analyze.py",
+    "reviewed": false
+  },
+  "specId": "o-seated-twist-r2",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/o-seated-twist-lfx1.js": "833bfa5bc01da61147f49fcb9f32db9c53f662f494e7e7930ebf54561d88fe9b",
+    "drill-anim/specs/o-seated-twist-sc1.js": "c348812cd9b1756df69dc86aa8da9c000e760718b82ccd03fc3708375b96af71",
+    "drill-anim/specs/o-seated-twist.js": "e4f0c990b184f7999dcfa73c6d505a6486048bcea10fabb81810e5038cdebd6b",
+    "drill-anim/lib/palm-offset-sc1.mjs": "98191d7808a23897f235b067e1793af19e603c99c9ea89de16653fa22610b761"
+  },
+  "supersedesRecipe": "catalog/production/legacy-fix-r1/recipes/o-seated-twist.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r1/recipes/o-seated-twist.json",
+    "from": "drill-anim/specs/o-seated-twist-lfx1.js",
+    "to": "drill-anim/specs/o-seated-twist-r2.js",
+    "why": "手掌分别扶椅背和对侧膝，头随胸口转动，骨盆保持稳定。"
+  }
+}

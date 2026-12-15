@@ -1,0 +1,260 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-tuck-planche",
+  "nameZh": "团身俄挺",
+  "spec": "drill-anim/specs/t-tuck-planche-r7.js",
+  "specId": "t-tuck-planche-r6",
+  "specSha256Lf": "583c99e37fdc3b2f2e9527e613005870e33adf9275d32e7504f3820b88e9444a",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.18,
+      0.15
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftElbow",
+      "rightElbow",
+      "leftWrist",
+      "rightWrist",
+      "leftAnkle",
+      "rightAnkle"
+    ],
+    "pad": 0.28,
+    "k": 1,
+    "drift": 0,
+    "at": 4,
+    "frontSweepDegrees": 0,
+    "frontSweepPeriod": 24,
+    "fitTimeline": true,
+    "orbitDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "adaptation": {
+    "status": "retargeted-awaiting-gpu-review",
+    "runtimeInputConversion": "Remove old nativeHands.version descriptor; retain only supported twistShare; explicitly select current model and per-side hand pose.",
+    "sourcePoseRetargeted": true,
+    "cameraAccepted": false,
+    "supportAccepted": false,
+    "knownSemanticBlocker": false,
+    "method": "居中骨盆，锁肘前倾并把双膝收在胸口下方，保持足尖离地",
+    "specificRisk": "Known semantic blocker: t-tuck-planche-r3 reuses t-tuck-planche.js final static export, with timeline.up=0 and foot-pin conditions params.up<0.001. A true airborne hold must be authored and visually reviewed as a separate revision.",
+    "implemented": [
+      "Current armfix hip pivots and thigh/shin lengths in new body-aware helper",
+      "Original floor anchors retained; arm reach solver reconciles current body",
+      "Full forearm axial share avoids half-share wrap discontinuity",
+      "Fixed camera and latest explicit support/relaxed hand recipes",
+      "True static airborne raised-phase hold; up=1; feet are free and must visibly clear ground",
+      "After attempt01, raise tucked ankle target 60 mm and reduce plantar flexion10 degrees to make shoe clearance unambiguous"
+    ]
+  },
+  "source": {
+    "baseRecipe": "catalog/production/remaining32-r4/groups/thomas/t-tuck-planche.json",
+    "selectedSpec": "drill-anim/specs/t-tuck-planche-r7.js",
+    "trainingDefinition": "catalog/production/v3-text/t-tuck-planche.json"
+  },
+  "reviewPlan": {
+    "intent": "Intended product: a genuine static tuck-planche hold with knees tucked and feet off the floor.",
+    "previewOnly": true,
+    "userApprovalRequiredPerAction": true,
+    "productionDeferred": true,
+    "previewTimesSeconds": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "cameraReason": "Side-biased view makes forward shoulder lean, straight arms, tucked knees and foot clearance directly visible.",
+    "diagnosticViews": [
+      "main fixed camera",
+      "opposite-side view",
+      "side view",
+      "both wrist and ankle close-ups"
+    ],
+    "points": [
+      "Current source is not yet the intended hold: up is constant zero and the base is the old final/landing frame.",
+      "Do not approve or produce a hold while inherited foot-pin conditions remain active.",
+      "Create a new revision when this group starts; keep both palm pins and original elbow threshold.",
+      "Check shoulder position relative to wrist, chest/knee clearance and both ankle directions."
+    ],
+    "continuousOrientation": [
+      "Inspect actual local/world hand and foot quaternions across the entire sampled path and across the loop seam.",
+      "Use quaternion sign continuity and incremental shortest-arc angles; equal start/end directions do not exclude a 180/360-degree twist inside the cycle.",
+      "Compare palm/sole normals and finger/toe directions against forearm/shin direction on both sides.",
+      "Flag abrupt Euler/axis-angle branch changes for actual skeleton and image review; do not declare a defect from Euler magnitude alone.",
+      "Inspect visible wrist and ankle deformation through intermediate frames; quaternion continuity alone does not certify a natural shape."
+    ],
+    "sourceOrientationAudit": {
+      "kind": "source-descriptor-only",
+      "fps": 30,
+      "samples": 241,
+      "actualSkeletonEvaluated": false,
+      "actualMeshEvaluated": false,
+      "channels": {
+        "leftFoot": {
+          "maxComposedAdjacentDegrees": 3.4150945850063755e-06,
+          "atFrame": 1,
+          "cumulativeShortestArcDegrees": 0.0008196227004015308,
+          "endpointDifferenceDegrees": 3.4150945850063755e-06,
+          "rawAngleChannels": []
+        },
+        "leftHand": {
+          "modes": [
+            "floor"
+          ],
+          "fingerChanged": false,
+          "normalChanged": false,
+          "note": "Floor wrist pose is supplied by the active hand adapter; source finger/normal checks cannot certify its wrist rotation."
+        },
+        "rightFoot": {
+          "maxComposedAdjacentDegrees": 3.4150945850063755e-06,
+          "atFrame": 1,
+          "cumulativeShortestArcDegrees": 0.0008196227004015308,
+          "endpointDifferenceDegrees": 3.4150945850063755e-06,
+          "rawAngleChannels": []
+        },
+        "rightHand": {
+          "modes": [
+            "floor"
+          ],
+          "fingerChanged": false,
+          "normalChanged": false,
+          "note": "Floor wrist pose is supplied by the active hand adapter; source finger/normal checks cannot certify its wrist rotation."
+        }
+      },
+      "limits": [
+        "Composed source foot rotations are inspected before IK and model transforms. Actual wrist and ankle quaternions and visible deformation still need rendering.",
+        "A large Euler value or cumulative path is only a review lead, not a defect verdict."
+      ]
+    },
+    "qaUnchanged": {
+      "pins": [
+        {
+          "c": "handR",
+          "when": "always"
+        },
+        {
+          "c": "handL",
+          "when": "always"
+        },
+        {
+          "c": "footR",
+          "when": "params.up<0.001"
+        },
+        {
+          "c": "footL",
+          "when": "params.up<0.001"
+        }
+      ],
+      "straight": [
+        {
+          "j": "elbow.right",
+          "min": 176
+        },
+        {
+          "j": "elbow.left",
+          "min": 176
+        }
+      ],
+      "allowContact": [
+        "forearmR|thighR",
+        "forearmL|thighL",
+        "handR|thighR",
+        "handL|thighL",
+        "upperarmR|thighR",
+        "upperarmL|thighL",
+        "thighL|thighR",
+        "shinL|shinR",
+        "footL|footR",
+        "torso|thighL",
+        "torso|thighR"
+      ],
+      "hipFlexMax": 150
+    },
+    "propPolicy": "The existing thin support mat remains an explicit prop. Its visible extent belongs to the fixed whole-cycle content rectangle; no separate ground-shadow layer."
+  },
+  "risks": [
+    "Known semantic blocker: t-tuck-planche-r3 reuses t-tuck-planche.js final static export, with timeline.up=0 and foot-pin conditions params.up<0.001. A true airborne hold must be authored and visually reviewed as a separate revision.",
+    "armfix-r2 does not migrate old r5 contact calibration or P4/P5 appearance corrections automatically.",
+    "The saved support shape is an unreviewed legacy-mesh candidate; accepted dumbbell/wrist-r4 geometry is not a support-hand approval.",
+    "No new preview or full-cycle visual approval was performed while preparing this recipe."
+  ],
+  "reviewed": false,
+  "releaseEligible": false,
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "supersedesRecipe": "catalog/production/remaining32-r2/groups/thomas/t-tuck-planche.json",
+  "templateReview": {
+    "status": "pending-current-corrections-review",
+    "scope": "New body corrective combination must be replayed; historical motion/camera approval remains bound to its original evidence."
+  },
+  "finalization": {
+    "stage": "awaiting-corrected-preview",
+    "baselineVersion": "remaining32-template-optimizations-20261029-r1",
+    "knownIssuesResolved": false,
+    "userReviewed": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/t-tuck-planche-r6.js": "55fcc6c79c294ec32ba935b15a2058139774cbf03106eb66af1be0da251c6c4b",
+    "drill-anim/specs/_thomas-armfix-r1.mjs": "468a68bea0a4d99e4088eb25ce045b64e0b5d6530882f84022a5ddb7e8936b77"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining32-r4/groups/thomas/t-tuck-planche.json",
+    "from": "drill-anim/specs/t-tuck-planche-r6.js",
+    "to": "drill-anim/specs/t-tuck-planche-r7.js",
+    "why": "居中骨盆，锁肘前倾并把双膝收在胸口下方，保持足尖离地"
+  },
+  "userAccepted": false,
+  "fullCycleValidated": false,
+  "sampledOnly": true
+}

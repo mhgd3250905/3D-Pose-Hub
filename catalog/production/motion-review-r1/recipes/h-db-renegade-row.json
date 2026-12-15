@@ -1,0 +1,89 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-renegade-row",
+  "nameZh": "哑铃俯撑划船",
+  "nameEn": "Dumbbell Renegade Row",
+  "spec": "drill-anim/specs/h-db-renegade-row-r2.js",
+  "specSha256Lf": "7e126d0c4ffaffe236496dc82df7e8a02e4fc32ce33ba7f0fc43e870d5e5bbae",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fr14q.mjs": "8d053f4a94ff812d41a8157cc9dd11e964707d917763ad6e26e9de059712f131",
+    "drill-anim/specs/_fr14q2.mjs": "d745111a92d2ebd79eab3649ed8a6f165266b72fd807400acb0477b58669ce12",
+    "drill-anim/specs/h-db-renegade-row.js": "2c152691c1c63e0258c2a9cadd24269a3621126e4c9da09c29d9a5d59932845b"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.5,
+      0.35,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder"
+    ],
+    "at": 1.5
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "保持双哑铃、支撑点和交替划船轨迹，按实际屈肘平面重新分配前臂旋转，消除负重腕部扭转。"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/fitness-r14-qua/recipes/h-db-renegade-row.json",
+    "selectedSpec": "drill-anim/specs/h-db-renegade-row-r2.js",
+    "trainingDefinition": "catalog/production/v3-text/h-db-renegade-row.json"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-r14-qua/recipes/h-db-renegade-row.json",
+    "from": "drill-anim/specs/h-db-renegade-row.js",
+    "to": "drill-anim/specs/h-db-renegade-row-r2.js",
+    "why": "保持双哑铃、支撑点和交替划船轨迹，按实际屈肘平面重新分配前臂旋转，消除负重腕部扭转。"
+  }
+}

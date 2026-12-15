@@ -1,0 +1,117 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "s-lizard",
+  "nameZh": "蜥蜴式低弓步",
+  "spec": "drill-anim/specs/s-lizard-gc2.js",
+  "specSha256Lf": "35db740cc187967db1ac71aeeb61d43fd4d8c1b54a2f5ea6317c9161d86152e5",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.85,
+      0.25,
+      0.55
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm"
+    ],
+    "pad": 0.14,
+    "k": 1,
+    "at": 3.8,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.023,
+        0,
+        -0.026
+      ],
+      "size": [
+        1.636,
+        0.84,
+        0.006
+      ],
+      "yaw": 83.5,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "R3 leg alignment and contact on two blocks."
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/s-lizard-gc2.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "groundContactFix": {
+    "r1m2": {
+      "from": "drill-anim/specs/s-lizard.js",
+      "to": "drill-anim/specs/s-lizard-gc1.js",
+      "date": "2026-11-04",
+      "branch": "fix/ground-contact-r1"
+    }
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/s-lizard-gc1.js": "f6d34e73ed9e758d67953e0fd3a07e53a948c3d33f0f226c2ef74fe1f90dea23"
+  },
+  "reviewed": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/s-lizard.json",
+    "from": "drill-anim/specs/s-lizard-gc1.js",
+    "to": "drill-anim/specs/s-lizard-gc2.js",
+    "why": "双手落到瑜伽砖，前脚踩在双手外侧，前膝朝向与大腿和小腿一致，后膝、脚背贴垫。"
+  }
+}

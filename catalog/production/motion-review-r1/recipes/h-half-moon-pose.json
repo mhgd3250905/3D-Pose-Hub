@@ -1,0 +1,84 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-half-moon-pose",
+  "nameZh": "半月式",
+  "spec": "drill-anim/specs/h-half-moon-pose-r2.js",
+  "specSha256Lf": "2fa1661e14eba5387a298b975f43b4cd70ba8db21ad31354ce449709c723d184",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      0.12,
+      0.12,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftAnkle",
+      "rightAnkle"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.05,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "保留左腿支撑与右腿伸展的方向和八秒静止姿势。调整双膝弯曲轴与上举手臂旋转，支撑脚贴地，移动瑜伽砖使其承托左掌。静态脊柱按节段分担旋转。"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/fitness-r14/recipes/h-half-moon-pose.json",
+    "selectedSpec": "drill-anim/specs/h-half-moon-pose-r2.js",
+    "trainingDefinition": "catalog/production/v3-text/h-half-moon-pose.json"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "sampledOnly": true,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-half-moon-pose.js": "c6202fef93799e480b171ba0b5226dbbb06917c3173caaa1574be34a0395cec1",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-r14/recipes/h-half-moon-pose.json",
+    "from": "drill-anim/specs/h-half-moon-pose.js",
+    "to": "drill-anim/specs/h-half-moon-pose-r2.js",
+    "why": "保留左腿支撑与右腿伸展的方向和八秒静止姿势。调整双膝弯曲轴与上举手臂旋转，支撑脚贴地，移动瑜伽砖使其承托左掌。静态脊柱按节段分担旋转。"
+  }
+}

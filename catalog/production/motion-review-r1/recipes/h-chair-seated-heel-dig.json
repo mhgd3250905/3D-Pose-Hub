@@ -1,0 +1,82 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-chair-seated-heel-dig",
+  "nameZh": "坐椅交替伸腿脚跟点地",
+  "spec": "drill-anim/specs/h-chair-seated-heel-dig-r2.js",
+  "specSha256Lf": "e2f684a068f52a12792b03d42317d2603ccd0d7a0ddf9763b4634cba043d2525",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.15,
+      0.5
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "at": 2,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "drift": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Seat the V6 rig on the existing chair, with relaxed arms beside the cushion and measured heel contact."
+  },
+  "source": {
+    "brief": "开哥 2026-12-04 Pose-Hub 健身动作第十七批 Hark 份"
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-chair-seated-heel-dig.js": "b32da3613ea42b2750c0cfaf76b302c1151f18d04495ba90ed41b4b9ccb85a7c",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-b17/recipes/h-chair-seated-heel-dig.json",
+    "from": "drill-anim/specs/h-chair-seated-heel-dig.js",
+    "to": "drill-anim/specs/h-chair-seated-heel-dig-r2.js",
+    "why": "坐到椅面前缘，双臂自然垂在两侧。脚先抬起再往前送，脚尖随胫骨上勾，末段脚跟垂直落下。保持右先左后、每侧四秒和原椅高。"
+  }
+}

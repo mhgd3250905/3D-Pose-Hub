@@ -1,0 +1,81 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-wall-handstand-hold",
+  "nameZh": "面墙靠墙倒立",
+  "spec": "drill-anim/specs/t-wall-handstand-hold-r2.js",
+  "specSha256Lf": "4528457abfef07bb61459db6e6e82b4fd38dd673e98568d5eddceb9ef3b3e0f3",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      1,
+      0.12,
+      0.35
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder"
+    ],
+    "at": 4
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "flare2-moves-r1-draft",
+    "method": "顶肩时锁定手掌，脚尖贴墙，肩胛上提时按实际臂长求解"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/flare2-moves-r1/recipes/t-wall-handstand-hold.json",
+    "selectedSpec": "drill-anim/specs/t-wall-handstand-hold-r2.js",
+    "trainingDefinition": "catalog/production/v3-text/t-wall-handstand-hold.json"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/t-wall-handstand-hold.js": "460053a45d8d3dac8cf34dae3a878b629529ae085448a694076f1aebd0b38686",
+    "drill-anim/specs/_thomas-armfix-r1.mjs": "468a68bea0a4d99e4088eb25ce045b64e0b5d6530882f84022a5ddb7e8936b77"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/flare2-moves-r1/recipes/t-wall-handstand-hold.json",
+    "from": "drill-anim/specs/t-wall-handstand-hold.js",
+    "to": "drill-anim/specs/t-wall-handstand-hold-r2.js",
+    "why": "顶肩时锁定手掌，脚尖贴墙，肩胛上提时按实际臂长求解"
+  }
+}

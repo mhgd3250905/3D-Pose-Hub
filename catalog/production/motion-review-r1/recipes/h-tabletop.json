@@ -1,0 +1,193 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-tabletop",
+  "nameZh": "桌面式后撑抬髋",
+  "spec": "drill-anim/specs/h-tabletop-r5.js",
+  "specSha256Lf": "50ff8f44614bc0ad2966573232022ab08926b1320043d434f9b811c074462ff5",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -0.35,
+      0.3,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.12,
+    "k": 0.9,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.45,
+        0,
+        0
+      ],
+      "size": [
+        1.83,
+        0.61,
+        0.006
+      ]
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "两次抬髋，高位肩、髋、膝接近一线。稳定脚跟和双手，手指朝脚，减少手腕扭转。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-tabletop-r5.js",
+    "originalSpec": "drill-anim/specs/h-tabletop-r4.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-tabletop-r4.js",
+        "sha256Lf": "59ba3c757aa779bdf635adc79a38c1b02134c5dea71af4c6a7383ec57b8a996f"
+      },
+      {
+        "path": "drill-anim/specs/h-tabletop-r3.js",
+        "sha256Lf": "e46c08be6650fca865cd5f94224b34690d2089d843e59f842b363e7b97b732aa"
+      },
+      {
+        "path": "drill-anim/specs/h-tabletop-et1.js",
+        "sha256Lf": "f20aa4d324c20f8118e19984d4924dfdf94c50604d434064d7891f06ffc3a492"
+      },
+      {
+        "path": "drill-anim/specs/h-tabletop.js",
+        "sha256Lf": "fbcff0358759e70471c4589272aff4b45f4099896795a303e184e69314f56f71"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/arm-orient-r2.mjs",
+        "sha256Lf": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51"
+      },
+      {
+        "path": "drill-anim/specs/_fb3h-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "wristTwist": {
+      "from": "hands-native-r5 (wrap +-180, uncapped)",
+      "to": "hands-native-r6 (continuous, cap 40 deg)"
+    },
+    "spec": [
+      {
+        "from": "drill-anim/specs/h-tabletop.js",
+        "to": "drill-anim/specs/h-tabletop-et1.js",
+        "why": "forearm twist: constant elbowTwist split (pose-fix r2 et)"
+      }
+    ]
+  },
+  "wristTwistRuntime": {
+    "version": "r6",
+    "capDeg": 40
+  },
+  "elbowTwistFix": {
+    "branch": "codex/elbow-twist-r1",
+    "date": "2026-11-10",
+    "from": "drill-anim/specs/h-tabletop-et1.js",
+    "to": "drill-anim/specs/h-tabletop-r4.js",
+    "supersedes": "drill-anim/specs/h-tabletop-r3.js",
+    "why": "2026-11-10 ROM 修复（tools/rom-spec/ROM.md r1.1）：在 r3 基础上上臂外旋 60°（左 upperArmTwist +60/右 -60）：前臂总扭转 foreTot 189°/190°→129°/129°（限 140）；htw 138°/162° 不变（上臂滚转改不了手对前臂扭转，仍超 75，待定）。肘部最小截面比 左 0.87→1.00/右 0.93→0.97；R5 0.49→0.47；翻面 左 44→25/右 29→15；跨肩扭转 左 |42|°→18°/右 62°→2°；腕截面 1.03/0.93 不变；关节/手掌漂移 0 mm，求解警告不增，近身计数 0（密集 81 帧）；配方指向 h-tabletop-r4，supersedes h-tabletop-r3，reviewed=false",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review",
+    "elbowTwistFix": "r2",
+    "romFix": "r1.1"
+  },
+  "specId": "h-tabletop-r5",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-tabletop-r4.js": "59ba3c757aa779bdf635adc79a38c1b02134c5dea71af4c6a7383ec57b8a996f",
+    "drill-anim/specs/h-tabletop-r3.js": "e46c08be6650fca865cd5f94224b34690d2089d843e59f842b363e7b97b732aa",
+    "drill-anim/specs/h-tabletop-et1.js": "f20aa4d324c20f8118e19984d4924dfdf94c50604d434064d7891f06ffc3a492",
+    "drill-anim/specs/h-tabletop.js": "fbcff0358759e70471c4589272aff4b45f4099896795a303e184e69314f56f71",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/arm-orient-r2.mjs": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/h-tabletop.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-tabletop.json",
+    "from": "drill-anim/specs/h-tabletop-r4.js",
+    "to": "drill-anim/specs/h-tabletop-r5.js",
+    "why": "两次抬髋，高位肩、髋、膝接近一线。稳定脚跟和双手，手指朝脚，减少手腕扭转。"
+  }
+}

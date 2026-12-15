@@ -1,0 +1,89 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-bear-to-pike",
+  "nameZh": "熊式到折刀往返",
+  "spec": "drill-anim/specs/h-bear-to-pike-r2.js",
+  "specSha256Lf": "fa130aa9acaa2c407a397619a54d91ccf315356d543c3bdb00afe4557921858d",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/h-bear-to-pike.js": "b896da325c94a9075e3f17c0befa3ce0713cdcc129c245a5c6299eefab4b00a3",
+    "drill-anim/specs/_draft-native8-r1.mjs": "41ee05e3d6dda7708f851e4cd5a204634f2aa03e47e4873bbeceb65fb2730851",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/h-bear-plank-r3.js": "f8a4deaa6ecd3d6b8351120d1fa5615fe3b12fbfa3ba0b847cbf5bcf5fd43a95",
+    "drill-anim/specs/h-bear-plank-r4.js": "4a09d54fb820d778be6e7b0a1838b4ab5c32410e16029b11ee5879642122e541",
+    "drill-anim/specs/h-bear-plank-r5.js": "23efc1b17bb62e6417eadabaeb1dfacb6b0d6e89846b157981aa43932a4b03ff"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      0.25,
+      0.2,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "shoulderCenter"
+    ],
+    "pad": 0.1,
+    "k": 1,
+    "at": 3.0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "drift": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "fitness-b13-draft",
+    "method": "从双膝悬空约八厘米推到倒 V，双脚前掌不滑，髋部持续向上，耳朵位于双臂之间。"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/fitness-b13/recipes/h-bear-to-pike.json",
+    "selectedSpec": "drill-anim/specs/h-bear-to-pike-r2.js",
+    "trainingDefinition": "catalog/production/v3-text/h-bear-to-pike.json"
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-b13/recipes/h-bear-to-pike.json",
+    "from": "drill-anim/specs/h-bear-to-pike.js",
+    "to": "drill-anim/specs/h-bear-to-pike-r2.js",
+    "why": "从双膝悬空约八厘米推到倒 V，双脚前掌不滑，髋部持续向上，耳朵位于双臂之间。"
+  }
+}

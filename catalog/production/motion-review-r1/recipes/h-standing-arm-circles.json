@@ -1,0 +1,116 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-standing-arm-circles",
+  "nameZh": "站姿直臂绕环",
+  "spec": "drill-anim/specs/h-standing-arm-circles-r2.js",
+  "specSha256Lf": "9ab95c2d2e7e78cac9fd87ef3e78e69ff23d49496df34f7577b6379d92bc97c5",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.2,
+      0.55
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.1,
+    "k": 1,
+    "at": 3.35,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "drift": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "向前、向后各画三圈，保留渐变半径，校正肩高平举时肘腕的方向。"
+  },
+  "source": {
+    "brief": "开哥 2026-12-04 Pose-Hub 健身动作第十五批 Hark 份",
+    "originalSpec": "drill-anim/specs/h-standing-arm-circles.js",
+    "selectedSpec": "drill-anim/specs/h-standing-arm-circles-r2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-standing-arm-circles.js",
+        "sha256Lf": "94dfe818e1224642e732398289eb2797638865d43cb9b0907a681d14bede0d92"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb11h-raise.mjs",
+        "sha256Lf": "5f7f18bffc2d1a6db24b4d7e5ec08fb5bca6dde685688f2eeec846b81d6b27bb"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/specs/_fb3h-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-standing-arm-circles-r2",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-standing-arm-circles.js": "94dfe818e1224642e732398289eb2797638865d43cb9b0907a681d14bede0d92",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb11h-raise.mjs": "5f7f18bffc2d1a6db24b4d7e5ec08fb5bca6dde685688f2eeec846b81d6b27bb",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "supersedesRecipe": "catalog/production/fitness-b15/recipes/h-standing-arm-circles.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-b15/recipes/h-standing-arm-circles.json",
+    "from": "drill-anim/specs/h-standing-arm-circles.js",
+    "to": "drill-anim/specs/h-standing-arm-circles-r2.js",
+    "why": "向前、向后各画三圈，保留渐变半径，校正肩高平举时肘腕的方向。"
+  }
+}

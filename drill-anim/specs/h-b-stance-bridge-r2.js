@@ -1,0 +1,30 @@
+import original from './h-b-stance-bridge.js';
+const s=structuredClone(original);
+s.id='h-b-stance-bridge-r2';
+s.revisionOf=original.id;
+s.alignBendPlanes=true;
+const p=s.pose.base;
+s.solveShoulders=true;
+s.v5={...s.v5,scapulaShift:true};
+p.shoulders={shift:[0,0,0]};
+p.feet.right.at=[.294,.115];
+p.feet.left.at=[.534,-.115];
+p.feet.left.floor=p.feet.right.floor=.002;
+p.feet.right.poleLow=[-.143,.55,.6];
+// Keep the shoulder blades grounded while the upper trunk rolls against the mat.
+p.constraints=p.constraints.filter(c=>c.type==='reach');
+p.constraints.push({type:'joint',joint:'shoulderCenter',axis:[0,1,0],value:.104,weight:10});
+p.solve.reg={px:.001,py:.001};
+p.hips.rot[0][1]=-8;
+p.chest.waist[0][1]=13;
+s.pose.deltas.lift={feet:{right:{poleLow:[-.0714,.55,.6]}},hips:{rot:[[[0,0,1],40]]},chest:{waist:[[[0,0,1],-29.2]]},shoulders:{shift:[0,0,-.0305]},constraints:[{},{},{value:.1305}]};
+for(const [side,g] of [['left',1],['right',-1]]){
+ const h=p.hands[side];
+ h.upperArmTwist=0;
+ h.elbowTwist=g*6.5;
+ delete h.poleUp;
+ h.pole=[-.22,-.05,-g*.65];
+}
+export default s;
+
+

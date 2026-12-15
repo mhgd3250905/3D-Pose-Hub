@@ -1,0 +1,113 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-supine-knee-to-opposite-shoulder",
+  "nameZh": "仰卧屈膝斜抱臀部拉伸",
+  "spec": "drill-anim/specs/h-supine-knee-to-opposite-shoulder-r2.js",
+  "specSha256Lf": "81640b869abe008a60b1e90aa9c8ba49912b251ab30f558a109d6b19e4698da2",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "assist",
+    "right": "assist"
+  },
+  "camera": {
+    "dir": [
+      -0.46,
+      0.85,
+      -0.82
+    ],
+    "fit": [
+      "head",
+      "rightKnee",
+      "leftKnee",
+      "rightToe",
+      "leftToe",
+      "leftPalm",
+      "rightPalm",
+      "pelvis"
+    ],
+    "pad": 0.13,
+    "k": 1,
+    "drift": 0,
+    "at": 5,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        -0.08,
+        0,
+        0
+      ],
+      "size": [
+        1.9,
+        0.79,
+        0.006
+      ]
+    }
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "消除斜抱膝时右脚相对小腿的翻转，按上段小腿的实际宽度调整双掌，保持两肩靠垫。"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-supine-knee-to-opposite-shoulder-r2",
+  "sampledOnly": true,
+  "supersedesRecipe": "catalog/production/home-essentials-r3/recipes/h-supine-knee-to-opposite-shoulder.json",
+  "source": {
+    "originalSpec": "drill-anim/specs/h-supine-knee-to-opposite-shoulder.js",
+    "selectedSpec": "drill-anim/specs/h-supine-knee-to-opposite-shoulder-r2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      }
+    ]
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/home-essentials-r3/recipes/h-supine-knee-to-opposite-shoulder.json",
+    "from": "drill-anim/specs/h-supine-knee-to-opposite-shoulder.js",
+    "to": "drill-anim/specs/h-supine-knee-to-opposite-shoulder-r2.js",
+    "why": "消除斜抱膝时右脚相对小腿的翻转，按上段小腿的实际宽度调整双掌，保持两肩靠垫。"
+  }
+}

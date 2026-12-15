@@ -1,0 +1,352 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-straddle-hold",
+  "nameZh": "分腿支撑",
+  "spec": "drill-anim/specs/t-straddle-hold-r11.js",
+  "specId": "t-straddle-hold-r11",
+  "specSha256Lf": "9b67c047d3460f6e89f22369190f287a4a2d92bbb36cb15816d62f27e61ba9c5",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      0.3,
+      0.2,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftElbow",
+      "rightElbow",
+      "leftWrist",
+      "rightWrist",
+      "leftAnkle",
+      "rightAnkle"
+    ],
+    "pad": 0.18,
+    "k": 1,
+    "drift": 0,
+    "at": 3.5,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "双手在腿间贴地，先坐实再直臂下压抬臀。肩胛下沉，双腿分开，膝盖与脚尖方向一致。"
+  },
+  "source": {
+    "inventory": "catalog/production/remaining-actions-v3-20261028-r1.json",
+    "priorReview": "tools/action-completion-v3/thomas-review.json",
+    "priorReviewScope": "historical source preparation, not current model or visual approval",
+    "originalSpec": "drill-anim/specs/t-straddle-hold-r10b-sc1.js",
+    "originalSourceCommit": "56a479df170ec53d124ebc12fae7e77b7928a64a",
+    "files": [
+      {
+        "path": "drill-anim/specs/_thomas-pr106-armfix-r1.mjs",
+        "sha256Lf": "a722cc2ac8347fc8a879cc5c730bdca3452f52e6f71fb808d4b380dfa974e1a7"
+      },
+      {
+        "path": "drill-anim/specs/t-straddle-hold-r4.js",
+        "sha256Lf": "b062208430dd124ca3cfb0f53570e0737f725e0b9e3ed82b3d5a3cdca3ac8c85"
+      },
+      {
+        "path": "drill-anim/specs/_thomas-reachable-r1.mjs",
+        "sha256Lf": "c446e23f9269609908c5eb38ef37e012e37d501f9a27689602a14cc498269f51"
+      },
+      {
+        "path": "drill-anim/specs/_t-straddle-hold-r6-reach-data.mjs",
+        "sha256Lf": "f3d1f51d4d3be1509b84eea61bbe6e61aa9609426c33d92d4b4bc8ce96f808d5"
+      },
+      {
+        "path": "drill-anim/specs/t-straddle-hold-r6.js",
+        "sha256Lf": "d81a1c979d9bf5c1ff1646384294b8adc297515fe17bc928c7b383bc79116964"
+      },
+      {
+        "path": "drill-anim/specs/t-straddle-hold-r10b.js",
+        "sha256Lf": "92c72b9a5ccde278734398d2bcac074b6a40863cc4f267fb1e0fc89fa3fdf589"
+      },
+      {
+        "path": "drill-anim/specs/_t-straddle-hold-r10b-sc1-reach-data.mjs",
+        "sha256Lf": "ef5136192fffb5be746ee9dfb87b12e3fba68b6aa4db40016ed3dcfcf252b82e"
+      },
+      {
+        "path": "drill-anim/specs/t-straddle-hold-r10b-sc1.js",
+        "sha256Lf": "4f28689f52f10a10dc5f1d8836321bb851a67df3426a8d7e576a57b698dcad81"
+      }
+    ],
+    "selectedSpec": "drill-anim/specs/t-straddle-hold-r11.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/t-straddle-hold-r10b-sc1.js",
+        "sha256Lf": "4f28689f52f10a10dc5f1d8836321bb851a67df3426a8d7e576a57b698dcad81"
+      },
+      {
+        "path": "drill-anim/specs/t-straddle-hold-r10b.js",
+        "sha256Lf": "92c72b9a5ccde278734398d2bcac074b6a40863cc4f267fb1e0fc89fa3fdf589"
+      },
+      {
+        "path": "drill-anim/specs/_thomas-pr106-armfix-r1.mjs",
+        "sha256Lf": "a722cc2ac8347fc8a879cc5c730bdca3452f52e6f71fb808d4b380dfa974e1a7"
+      },
+      {
+        "path": "drill-anim/specs/_t-straddle-hold-r10b-sc1-reach-data.mjs",
+        "sha256Lf": "ef5136192fffb5be746ee9dfb87b12e3fba68b6aa4db40016ed3dcfcf252b82e"
+      },
+      {
+        "path": "drill-anim/specs/_thomas-reachable-r1.mjs",
+        "sha256Lf": "c446e23f9269609908c5eb38ef37e012e37d501f9a27689602a14cc498269f51"
+      },
+      {
+        "path": "drill-anim/specs/_floor-support-r3.mjs",
+        "sha256Lf": "e6692ddb745dc9bb6306e64900f8115328cd1b29b96035c162831dc7f411d336"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "reviewPlan": {
+    "intent": "Press from sitting to wide straddle support, hold, then sit down again.",
+    "previewOnly": true,
+    "userApprovalRequiredPerAction": true,
+    "productionDeferred": true,
+    "previewTimesSeconds": [
+      0,
+      0.3,
+      0.7,
+      1.2,
+      1.7,
+      3.5,
+      6.5,
+      7,
+      7.5,
+      8
+    ],
+    "cameraReason": "Front three-quarter view shows the lift from the floor and both support palms; side diagnostics distinguish hip contact from hovering.",
+    "diagnosticViews": [
+      "main fixed camera",
+      "opposite-side view",
+      "side view",
+      "both wrist and ankle close-ups"
+    ],
+    "points": [
+      "Show hip and heel contact at sitting and clear lift during support.",
+      "Palms remain fixed for lift, hold and descent.",
+      "Source elbow and knee QA remains 176 degrees.",
+      "Review lift/descent separately: static hold inspection cannot certify the transitions."
+    ],
+    "continuousOrientation": [
+      "Inspect actual local/world hand and foot quaternions across the entire sampled path and across the loop seam.",
+      "Use quaternion sign continuity and incremental shortest-arc angles; equal start/end directions do not exclude a 180/360-degree twist inside the cycle.",
+      "Compare palm/sole normals and finger/toe directions against forearm/shin direction on both sides.",
+      "Flag abrupt Euler/axis-angle branch changes for actual skeleton and image review; do not declare a defect from Euler magnitude alone.",
+      "Inspect visible wrist and ankle deformation through intermediate frames; quaternion continuity alone does not certify a natural shape."
+    ],
+    "sourceOrientationAudit": {
+      "kind": "source-descriptor-only",
+      "fps": 30,
+      "samples": 241,
+      "actualSkeletonEvaluated": false,
+      "actualMeshEvaluated": false,
+      "channels": {
+        "leftFoot": {
+          "maxComposedAdjacentDegrees": 1.902034371174942,
+          "atFrame": 38,
+          "cumulativeShortestArcDegrees": 76.89778468070598,
+          "endpointDifferenceDegrees": 2.9575586669421963e-06,
+          "rawAngleChannels": []
+        },
+        "leftHand": {
+          "modes": [
+            "floor"
+          ],
+          "fingerChanged": false,
+          "normalChanged": false,
+          "note": "Floor wrist pose is supplied by the active hand adapter; source finger/normal checks cannot certify its wrist rotation."
+        },
+        "rightFoot": {
+          "maxComposedAdjacentDegrees": 1.902034371174942,
+          "atFrame": 38,
+          "cumulativeShortestArcDegrees": 76.89778468070598,
+          "endpointDifferenceDegrees": 2.9575586669421963e-06,
+          "rawAngleChannels": []
+        },
+        "rightHand": {
+          "modes": [
+            "floor"
+          ],
+          "fingerChanged": false,
+          "normalChanged": false,
+          "note": "Floor wrist pose is supplied by the active hand adapter; source finger/normal checks cannot certify its wrist rotation."
+        }
+      },
+      "limits": [
+        "Composed source foot rotations are inspected before IK and model transforms. Actual wrist and ankle quaternions and visible deformation still need rendering.",
+        "A large Euler value or cumulative path is only a review lead, not a defect verdict."
+      ]
+    },
+    "qaUnchanged": {
+      "pins": [
+        {
+          "c": "handR",
+          "when": "always"
+        },
+        {
+          "c": "handL",
+          "when": "always"
+        }
+      ],
+      "straight": [
+        {
+          "j": "elbow.right",
+          "min": 176
+        },
+        {
+          "j": "elbow.left",
+          "min": 176
+        },
+        {
+          "j": "knee.right",
+          "min": 176
+        },
+        {
+          "j": "knee.left",
+          "min": 176
+        }
+      ],
+      "allowContact": [
+        "forearmR|thighR",
+        "forearmL|thighL",
+        "handR|thighR",
+        "handL|thighL",
+        "upperarmR|thighR",
+        "upperarmL|thighL"
+      ]
+    },
+    "propPolicy": "The existing thin support mat remains an explicit prop. Its visible extent belongs to the fixed whole-cycle content rectangle; no separate ground-shadow layer."
+  },
+  "risks": [
+    "Source pelvis target rises from 0.134 to 0.209 m while shoulders depress 45 mm and the solver may change c0. Actual new-body contact and torso shape must be checked, especially where source allows arm/thigh contact.",
+    "armfix-r2 does not migrate old r5 contact calibration or P4/P5 appearance corrections automatically.",
+    "The saved support shape is an unreviewed legacy-mesh candidate; accepted dumbbell/wrist-r4 geometry is not a support-hand approval.",
+    "No new preview or full-cycle visual approval was performed while preparing this recipe."
+  ],
+  "reviewed": false,
+  "releaseEligible": false,
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "supersedesRecipe": "catalog/production/remaining32-r4/groups/thomas/t-straddle-hold.json",
+  "templateReview": {
+    "status": "pending-current-corrections-review",
+    "scope": "New body corrective combination must be replayed; historical motion/camera approval remains bound to its original evidence."
+  },
+  "finalization": {
+    "stage": "awaiting-corrected-preview",
+    "baselineVersion": "remaining32-template-optimizations-20261029-r1",
+    "knownIssuesResolved": false,
+    "userReviewed": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "elbow-dqs-r1",
+      "version": "0.1.0-r1"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "elbowVolumeRevision": {
+    "reason": "User feedback: straight support elbow pinches. Reuse existing volume-preserving correction without changing pose, hands, camera or model.",
+    "priorRecipe": "catalog/production/remaining32-r3/groups/thomas/t-straddle-hold.json",
+    "priorRecipeSha256": "17827a185a0dc852bada8313210ba6402ea37a4fba87768f83b53e1fe5427cfd",
+    "status": "awaiting-matched-preview"
+  },
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/t-straddle-hold-r6.js",
+        "to": "drill-anim/specs/t-straddle-hold-r10b-sc1.js",
+        "why": "r10 support rewrite: hands 36 cm in front of the hips between the spread thighs (z 0.36, x +-0.12), pelvis z pinned, waist lean reaches them; re-baked reachable root"
+      }
+    ]
+  },
+  "userAccepted": false,
+  "fullCycleValidated": false,
+  "sampledOnly": true,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/t-straddle-hold-r10b-sc1.js": "4f28689f52f10a10dc5f1d8836321bb851a67df3426a8d7e576a57b698dcad81",
+    "drill-anim/specs/t-straddle-hold-r10b.js": "92c72b9a5ccde278734398d2bcac074b6a40863cc4f267fb1e0fc89fa3fdf589",
+    "drill-anim/specs/_thomas-pr106-armfix-r1.mjs": "a722cc2ac8347fc8a879cc5c730bdca3452f52e6f71fb808d4b380dfa974e1a7",
+    "drill-anim/specs/_t-straddle-hold-r10b-sc1-reach-data.mjs": "ef5136192fffb5be746ee9dfb87b12e3fba68b6aa4db40016ed3dcfcf252b82e",
+    "drill-anim/specs/_thomas-reachable-r1.mjs": "c446e23f9269609908c5eb38ef37e012e37d501f9a27689602a14cc498269f51",
+    "drill-anim/specs/_floor-support-r3.mjs": "e6692ddb745dc9bb6306e64900f8115328cd1b29b96035c162831dc7f411d336",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining32-r4/groups/thomas/t-straddle-hold.json",
+    "from": "drill-anim/specs/t-straddle-hold-r10b-sc1.js",
+    "to": "drill-anim/specs/t-straddle-hold-r11.js",
+    "why": "双手在腿间贴地，先坐实再直臂下压抬臀。肩胛下沉，双腿分开，膝盖与脚尖方向一致。"
+  }
+}

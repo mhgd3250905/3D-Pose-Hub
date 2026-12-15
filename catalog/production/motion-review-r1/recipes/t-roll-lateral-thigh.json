@@ -1,0 +1,130 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-roll-lateral-thigh",
+  "nameZh": "泡沫轴滚压大腿外侧",
+  "spec": "drill-anim/specs/t-roll-lateral-thigh-r3.js",
+  "specSha256Lf": "bd6df38bfc64b7b8d1cabb2719fa33337629d94ce50108e800a611be13e54053",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/neck-relief-r1.mjs": "c3e70b436e2c38d7effa468d2d3c412155eaa6e78607e836b08c4e4249f9ac30",
+    "drill-anim/lib/foam-roller-r1.mjs": "7b2eba4faf4997a093e169b655ab4c1509db9c154aa313049b5a35d654e603b1",
+    "tools/extra-neck-roller-r1/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b",
+    "drill-anim/specs/t-roll-lateral-thigh-r2.js": "3e09c54c0ce078fc5f1bf5f0c74e9cfc0ebf26b9a2582044e264e70bd1ee323f",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 0.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.18,
+      0.3,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee"
+    ],
+    "at": 3.0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "随大腿在轴上滚动重算肩髋位置，稳定左肘左掌和右脚支撑，校准腕扭和膝盖方向。"
+  },
+  "source": {
+    "repositoryCommit": "13f8d91df2c5bdaa2f099fe3a6543f40867e4b0a",
+    "originalRecipe": "catalog/production/neck-relief-r1/recipes/t-roll-lateral-thigh.json",
+    "originalSpec": "drill-anim/specs/t-roll-lateral-thigh-r2.js",
+    "originalSpecSha256Lf": "3ea6f11ffdd0fb0b2a89b8ea5de66f5877204e399d3c39ffda4a9292e82808b1",
+    "selectedSpec": "drill-anim/specs/t-roll-lateral-thigh-r3.js",
+    "movementStandard": "tools/extra-neck-roller-r1/standards/t-roll-lateral-thigh.json",
+    "renderer": "tools/extra-neck-roller-r1/v5/render-masters-v5r2.mjs",
+    "dependencies": [
+      {
+        "path": "drill-anim/lib/flare2-r2.mjs",
+        "sha256Lf": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+      },
+      {
+        "path": "drill-anim/lib/neck-relief-r1.mjs",
+        "sha256Lf": "c3e70b436e2c38d7effa468d2d3c412155eaa6e78607e836b08c4e4249f9ac30"
+      },
+      {
+        "path": "drill-anim/lib/foam-roller-r1.mjs",
+        "sha256Lf": "7b2eba4faf4997a093e169b655ab4c1509db9c154aa313049b5a35d654e603b1"
+      },
+      {
+        "path": "tools/extra-neck-roller-r1/v5/v5r2-ext.js",
+        "sha256Lf": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+      },
+      {
+        "path": "drill-anim/specs/t-roll-lateral-thigh-r2.js",
+        "sha256Lf": "3e09c54c0ce078fc5f1bf5f0c74e9cfc0ebf26b9a2582044e264e70bd1ee323f"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "t-roll-lateral-thigh-r3",
+  "supersedesRecipe": "catalog/production/extra-neck-roller-r1/recipes/t-roll-lateral-thigh.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/extra-neck-roller-r1/recipes/t-roll-lateral-thigh.json",
+    "from": "drill-anim/specs/t-roll-lateral-thigh-r2.js",
+    "to": "drill-anim/specs/t-roll-lateral-thigh-r3.js",
+    "why": "随大腿在轴上滚动重算肩髋位置，稳定左肘左掌和右脚支撑，校准腕扭和膝盖方向。"
+  }
+}

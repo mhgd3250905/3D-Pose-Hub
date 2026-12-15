@@ -1,0 +1,130 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-reverse-warrior",
+  "nameZh": "反战士式",
+  "nameEn": "Reverse Warrior",
+  "spec": "drill-anim/specs/h-reverse-warrior-r3.js",
+  "specSha256Lf": "17331ce152bb37911514c513c3c86096179e777e59705abf38535473d3384062",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "tools/fitness-r14-anti/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b",
+    "drill-anim/specs/h-reverse-warrior.js": "78afb79f21d3958644e10eacf157115afa67a2acc3176f577b6bb9b3d5f2f89c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 0.92,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.35,
+      0.22,
+      1.0
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "pelvis"
+    ],
+    "at": 3.0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "抬臂起落时避开前腿，保留后手搭腿与弓步。"
+  },
+  "source": {
+    "brief": "健身动作库 r14（antigravity/fitness-r14-anti）：由战士二式起（前膝约 90°、后腿 ≥172°），前侧手臂经耳侧向上向后伸、上身向后脚方向侧弯，后侧手轻搭后腿外侧（不压膝），胸口朝侧方打开；站→保持→回站闭环（6s，unilateral，startingSide: left）",
+    "plans": "大步战士二式站位，左脚朝正前、右脚微内扣横踩；屈左膝约 90° 在脚踝上方、右腿蹬直，上身向后脚方向侧弯且胸口朝侧方打开，左臂经耳侧向上向后伸直，右手轻搭右大腿外侧（不压膝），抬头看向左上方手掌停留后回站。",
+    "selectedSpec": "drill-anim/specs/h-reverse-warrior-r3.js",
+    "originalSpec": "drill-anim/specs/h-reverse-warrior.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r3.mjs",
+        "sha256Lf": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r2.mjs",
+        "sha256Lf": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+      },
+      {
+        "path": "tools/fitness-r14-anti/v5/v5r2-ext.js",
+        "sha256Lf": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+      },
+      {
+        "path": "drill-anim/specs/h-reverse-warrior.js",
+        "sha256Lf": "78afb79f21d3958644e10eacf157115afa67a2acc3176f577b6bb9b3d5f2f89c"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-reverse-warrior-r3",
+  "supersedesRecipe": "catalog/production/fitness-r14-anti/recipes/h-reverse-warrior.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-r14-anti/recipes/h-reverse-warrior.json",
+    "from": "drill-anim/specs/h-reverse-warrior.js",
+    "to": "drill-anim/specs/h-reverse-warrior-r3.js",
+    "why": "抬臂起落时避开前腿，保留后手搭腿与弓步。"
+  }
+}

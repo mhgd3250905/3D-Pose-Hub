@@ -1,0 +1,104 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-pseudo-planche-pushup-v2",
+  "nameZh": "伪俄挺俯卧撑（指尖朝外）",
+  "spec": "drill-anim/specs/t-pseudo-planche-pushup-v2-r2.js",
+  "specSha256Lf": "f4f2280a1b2cf942697aac419ea7ed39c1302dd24e6898e777db0cb65f849b6e",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "tools/flare2-moves-r3/v5/v5r2-ext.js": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6",
+    "drill-anim/specs/t-pseudo-planche-pushup-v2.js": "e07ddd850f89a6bdad4ea453fe54b339499e535550729bae6174b83ad9d85919",
+    "drill-anim/specs/t-pseudo-planche-pushup-r2.js": "f254017e214cef2b788435a4e2ae3bfb8f78d281c5059607df6add14d7f66169",
+    "drill-anim/specs/t-pseudo-planche-pushup.js": "84f50072d2a96488757822abc7631bc747663b1869386d28e8df6e9b17013c34",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0,
+      0.2,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder",
+      "leftElbow"
+    ],
+    "at": 2
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.45,
+        0,
+        0
+      ],
+      "size": [
+        1.93,
+        0.8,
+        0.006
+      ]
+    }
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Keep both four-second presses. Plant the palms with fingers turned 66 degrees out, roll the forearms with the tucked elbows, solve the shoulder drive and pivot the ankles around stationary toe pads."
+  },
+  "source": {
+    "brief": "Flare 2.0 练后 专项补强 + Flare2 2026-11-21 (hark-mhgd；Google 表 1aCseEk4vslsG-QKb-zsZwg30amvoYh5tMxzy6p9n8vA) Flare2：伪俄挺俯卧撑新版（指尖朝外 45–90°）",
+    "plans": "Flare2：伪俄挺俯卧撑新版，手放腰侧、指尖朝外 45–90°（绝不朝后），身体前倾使肩超过手，屈肘贴身下放再推起；r1 的 t-pseudo-planche-pushup（约 100° 略朝后）不动；草稿 6 次 × 3 组",
+    "selectedSpec": "drill-anim/specs/t-pseudo-planche-pushup-v2-r2.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "t-pseudo-planche-pushup-v2-r2",
+  "supersedesRecipe": "catalog/production/flare2-moves-r3/recipes/t-pseudo-planche-pushup-v2.json",
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/flare2-moves-r3/recipes/t-pseudo-planche-pushup-v2.json",
+    "from": "drill-anim/specs/t-pseudo-planche-pushup-v2.js",
+    "to": "drill-anim/specs/t-pseudo-planche-pushup-v2-r2.js",
+    "why": "保留八秒两次的节奏，肩先超过手腕再屈肘下放。指尖朝外约 66°，肘贴身向后，双掌和脚尖固定，垫面加宽容纳指尖。"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-supported-db-pronation",
+  "nameZh": "单头哑铃内旋",
+  "spec": "drill-anim/specs/t-supported-db-pronation-r4.js",
+  "specSha256Lf": "b1c75df85b0c4c612c2bb27b5369344682d7846177d7d847e3d8b5e2a802a0c1",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "dumbbell-grasp",
+    "right": "dumbbell-grasp"
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "保留右手单头哑铃与前臂支撑，移除空闲手旁的模板哑铃。"
+  },
+  "source": {
+    "brief": "开哥 2026-12-03 手腕单头哑铃演示动作 r1（参考开哥本人训练视频）",
+    "originalSpec": "drill-anim/specs/t-supported-db-pronation.js",
+    "selectedSpec": "drill-anim/specs/t-supported-db-pronation-r4.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/t-supported-db-pronation-r3.js",
+        "sha256Lf": "41470e0d1293cda816a68b27bb8f72dbb58c3ce6d897cd0edbfcba0d99c071b0"
+      },
+      {
+        "path": "drill-anim/specs/_supported-wrist-db-r3.mjs",
+        "sha256Lf": "13e81f141137cd164030ce26f5fcc901d2538b8c32080bf63bc68854b4ca0bf7"
+      },
+      {
+        "path": "drill-anim/specs/_wrist-db-r1.mjs",
+        "sha256Lf": "777fc03cc65d440607bc9f68258e21c57a951fe09d95ee17618dba3422796cbd"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/grip.mjs",
+        "sha256Lf": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "camera": {
+    "pad": 0.1,
+    "k": 1.0313,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.1776,
+      0.4063,
+      0.8963
+    ],
+    "fit": [
+      "pelvis",
+      "rightElbow",
+      "rightPalm"
+    ],
+    "at": 2.25,
+    "fov": 30
+  },
+  "specId": "t-supported-db-pronation-r4",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/t-supported-db-pronation-r3.js": "41470e0d1293cda816a68b27bb8f72dbb58c3ce6d897cd0edbfcba0d99c071b0",
+    "drill-anim/specs/_supported-wrist-db-r3.mjs": "13e81f141137cd164030ce26f5fcc901d2538b8c32080bf63bc68854b4ca0bf7",
+    "drill-anim/specs/_wrist-db-r1.mjs": "777fc03cc65d440607bc9f68258e21c57a951fe09d95ee17618dba3422796cbd",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/grip.mjs": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9"
+  },
+  "supersedesRecipe": "catalog/production/wrist-db-r1/recipes/t-supported-db-pronation.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/wrist-db-r1/recipes/t-supported-db-pronation.json",
+    "from": "drill-anim/specs/t-supported-db-pronation.js",
+    "to": "drill-anim/specs/t-supported-db-pronation-r4.js",
+    "why": "保留右手单头哑铃与前臂支撑，移除空闲手旁的模板哑铃。"
+  }
+}

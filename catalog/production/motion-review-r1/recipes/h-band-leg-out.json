@@ -1,0 +1,177 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-band-leg-out",
+  "nameZh": "仰卧弹力带单腿侧落",
+  "spec": "drill-anim/specs/h-band-leg-out-lfx3.js",
+  "specSha256Lf": "cfaa9057ef940cc603e4eebfcec3cdfcefacd581a76934ddc27b8152c8ccc226",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "fixed-grasp",
+    "right": "fixed-grasp"
+  },
+  "camera": {
+    "dir": [
+      -0.55,
+      1,
+      -0.35
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "rightAnkle"
+    ],
+    "pad": 0.12,
+    "k": 0.9,
+    "at": 4,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.05,
+        0,
+        0.06
+      ],
+      "size": [
+        1.9,
+        1.24,
+        0.006
+      ],
+      "yaw": 0,
+      "source": "motion-review-r1 V5 palm and heel support"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "V5 right native grip, split the two strands at the little-finger exit and wrap under the forefoot. Keep r3 wrist axes, bend-plane tracking, a long moving knee and a second small opening on the exhale."
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-band-leg-out-r3.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "wristTwist": {
+      "from": "hands-native-r5 (wrap +-180, uncapped)",
+      "to": "hands-native-r6 (continuous, cap 40 deg)"
+    },
+    "spec": [
+      {
+        "from": "drill-anim/specs/h-band-leg-out.js",
+        "to": "drill-anim/specs/h-band-leg-out-et1.js",
+        "why": "pose-fix r9: fixed hand-vs-forearm twist 90-120 deg -> constant forearm roll {\"left\": 60, \"right\": -100}"
+      },
+      {
+        "from": "drill-anim/specs/h-band-leg-out-et1.js",
+        "to": "drill-anim/specs/h-band-leg-out-et1-fa1.js",
+        "why": "foot-angle r3: right (band) foot externally rotated up to -59deg vs the solved shin as the leg falls out (single-axis foot rot track). Baked per-frame foot-follow tracks: right foot follows the real shin, neutral ankle; ankle/poles/timing unchanged"
+      }
+    ]
+  },
+  "wristTwistRuntime": {
+    "version": "r6",
+    "capDeg": 40
+  },
+  "elbowTwistFix": {
+    "branch": "codex/elbow-twist-r1",
+    "date": "2026-11-09",
+    "from": "drill-anim/specs/h-band-leg-out-et1-fa1.js",
+    "to": "drill-anim/specs/h-band-leg-out-r3.js",
+    "supersedes": "drill-anim/specs/h-band-leg-out-r2.js",
+    "why": "2026-11-09 朝向优先重做（用户看图：「核心问题是搞错了手臂的旋转方向」）：右手握带的拳头原本手指方向指回身体（与前臂反向约 150°）、掌心相对前臂扭 140°，et1 又加 elbowTwist -100 掩盖，肘部截面 0.49 且拳头陷进身体；r1 再把上臂转 135° 让肘窝朝地，三角肌折叠（肩截面 0.95→0.29）。r2：上臂不动（仰卧肘窝朝上偏内），撤掉 et1 的 elbowTwist -100，拳头逐帧沿自身前臂方向（腕伸直）重新定向为中立握再旋前 30°（掌心朝内偏脚）；肘部最小截面比 0.49→0.92，跨肘扭转 140°→26°，手对前臂 19°→27°，肩部截面 0.95 不变，拳头穿身接触代理 133→0；腕轨迹、肘极向、腿、脚端弹力带锚点、时间轴、机位不变，掌心点随拳头重新定向移动（带端挂手骨随手）",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review",
+    "elbowTwistFix": "r2"
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-band-leg-out.json",
+    "from": "drill-anim/specs/h-band-leg-out-r3.js",
+    "to": "drill-anim/specs/h-band-leg-out-lfx2.js",
+    "why": "r2 b4: 右手 V5 原生 grip 握带 + 带子从小指端出拳（--exit -0.058），带子离手 11.9–12.3 → 7.0–7.5 mm（拳内通道），穿入 0；左手不握拳保持 V5 开掌",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py (crotchfix r2); band/towel penetration by tools/legacy-fix-r2/b4/bandpen.py",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/h-band-leg-out-r3.js",
+        "to": "drill-anim/specs/h-band-leg-out-lfx2.js",
+        "why": "r2 b4: 右手 V5 原生 grip 握带 + 带子从小指端出拳（--exit -0.058），带子离手 11.9–12.3 → 7.0–7.5 mm（拳内通道），穿入 0；左手不握拳保持 V5 开掌",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-band-leg-out-lfx2.js": "d0db4d5ec9a815bcd23bf30e9435054df6f70f9e9467bea5c3fbc850a2cbdec4",
+    "drill-anim/specs/h-band-leg-out-r3.js": "fdd89dbcea4798c3882995a1c7f54163925a21df2c7cc3bde2341c8916834e69",
+    "drill-anim/specs/h-band-leg-out-et1-fa1.js": "f1797cfd242ace4b2791efcee7d193a7fe6dce8991fbc662fdda741a9b9d7db7",
+    "drill-anim/specs/h-band-leg-out-et1.js": "7fe3d47b2fdde97631f2c5d7dfb07cb8c83e09863278b6043703320fe6458212",
+    "drill-anim/specs/h-band-leg-out.js": "619802cda867facd7f7dd0a6b4eed82ab97f8f5b2ea38377cfdea7208fa19057",
+    "drill-anim/lib/foot-follow.mjs": "c88717866b1ab9abd84b3bbfc88674ef80e05eb241eeeb87d404497a37887263",
+    "drill-anim/lib/arm-orient-r2.mjs": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/grip.mjs": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-band-leg-out.json",
+    "from": "drill-anim/specs/h-band-leg-out-lfx2.js",
+    "to": "drill-anim/specs/h-band-leg-out-lfx3.js",
+    "why": "保留右手 V5 握带与小指侧出带，将原先重叠的两股带子并排穿过掌内，绕过右鞋前掌底部。右膝保持接近伸直，脚跟随小腿，外落先停在 55° 再放至 58°。左掌、左脚跟、后脑与骨盆贴垫，扩大垫面覆盖支撑手。"
+  },
+  "reviewed": false
+}

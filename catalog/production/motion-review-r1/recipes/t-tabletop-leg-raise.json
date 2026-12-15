@@ -1,0 +1,109 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-tabletop-leg-raise",
+  "nameZh": "桌面后撑单腿上举",
+  "spec": "drill-anim/specs/t-tabletop-leg-raise-r2.js",
+  "specSha256Lf": "c2351d80b4c3292cdc308bb8533e599aa135e90ff59b99769bdd0c77daaf4adf",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/t-tabletop-leg-raise.js": "0b8c6058474b84282fcc7229a1e03f720b9e6499c8b59352c38c7c801280cde5",
+    "drill-anim/specs/h-tabletop-r4.js": "59ba3c757aa779bdf635adc79a38c1b02134c5dea71af4c6a7383ec57b8a996f",
+    "drill-anim/specs/h-tabletop-r3.js": "e46c08be6650fca865cd5f94224b34690d2089d843e59f842b363e7b97b732aa",
+    "drill-anim/specs/h-tabletop-et1.js": "f20aa4d324c20f8118e19984d4924dfdf94c50604d434064d7891f06ffc3a492",
+    "drill-anim/specs/h-tabletop.js": "fbcff0358759e70471c4589272aff4b45f4099896795a303e184e69314f56f71",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/arm-orient-r2.mjs": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -0.35,
+      0.3,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.12,
+    "k": 0.9,
+    "at": 2.8,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "drift": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.422,
+        0,
+        0
+      ],
+      "size": [
+        1.4,
+        1.177,
+        0.006
+      ],
+      "yaw": 90
+    }
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "wristTwistRuntime": {
+    "version": "r6",
+    "capDeg": 40
+  },
+  "adaptation": {
+    "status": "source-designed",
+    "method": "双臂伸直、掌跟贴垫、手指朝脚，骨盆稳定在支撑膝高度。先屈膝到髋部正上方，再伸至接近垂直，停留一秒后沿原路径收腿落脚。"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/fitness-b1/recipes/t-tabletop-leg-raise.json",
+    "selectedSpec": "drill-anim/specs/t-tabletop-leg-raise-r2.js",
+    "trainingDefinition": "catalog/production/v3-text/t-tabletop-leg-raise.json"
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-b1/recipes/t-tabletop-leg-raise.json",
+    "from": "drill-anim/specs/t-tabletop-leg-raise.js",
+    "to": "drill-anim/specs/t-tabletop-leg-raise-r2.js",
+    "why": "双臂伸直、掌跟贴垫、手指朝脚，骨盆稳定在支撑膝高度。先屈膝到髋部正上方，再伸至接近垂直，停留一秒后沿原路径收腿落脚。"
+  }
+}

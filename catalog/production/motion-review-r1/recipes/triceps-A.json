@@ -1,0 +1,117 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "triceps-A",
+  "nameZh": "窄距俯卧撑（锁肘停顿）",
+  "spec": "drill-anim/specs/triceps-A-r3.js",
+  "specSha256Lf": "a5fbd1f940d9f4026ea769057e07c60e0dec2511b7f829b63c25734e1199e232",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.33,
+      0.8
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder"
+    ],
+    "pad": 0.12,
+    "k": 0.9,
+    "at": 3.3,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.484,
+        0,
+        0
+      ],
+      "size": [
+        1.751,
+        0.673,
+        0.006
+      ],
+      "yaw": 0,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "保留两次窄距俯卧撑和顶端停顿，手肘沿肋侧后弯，胸口降至离垫约 6.6 厘米，脚趾固定。",
+    "cameraChanges": "drift->0 (static); k 0.6->0.9"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/triceps-A.json",
+    "selectedSpec": "drill-anim/specs/triceps-A-r3.js",
+    "trainingDefinition": "catalog/production/v3-text/triceps-A.json"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/triceps-A-r2.js": "8f3dd2a00932d0ddda7f063b47829bec0f7d9f0ba1169398339e66d7cd399461",
+    "drill-anim/specs/triceps-A.js": "f19ae8dac8cc22d7bd0e72c48f6a0d18cdf97180ac47da10b9004dba0e4f0d73",
+    "drill-anim/specs/_draft-native8-r1.mjs": "41ee05e3d6dda7708f851e4cd5a204634f2aa03e47e4873bbeceb65fb2730851",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/triceps-A.json",
+    "from": "drill-anim/specs/triceps-A-r2.js",
+    "to": "drill-anim/specs/triceps-A-r3.js",
+    "why": "保留两次窄距俯卧撑和顶端停顿，手肘沿肋侧后弯，胸口降至离垫约 6.6 厘米，脚趾固定。"
+  },
+  "reviewed": false
+}

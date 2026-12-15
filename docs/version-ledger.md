@@ -1,5 +1,9 @@
 # Pose-Hub 版本对齐台账
 
+## 本地训练动作审核 · 2026-12-15
+
+[training-motion-audit-20261215-r1](production-snapshots/training-motion-audit-20261215-r1/README.md) 已完成 663 项训练和拉伸审核，654 项选用修订、9 项保留，另跳过 1 项舞蹈。[逐项选版](production-snapshots/training-motion-audit-20261215-r1/actions.csv) · [换模及口令复核](production-snapshots/training-motion-audit-20261215-r1/follow-up.csv)。仅保存本地版本，线上指针未变。
+
 ## 当前线上
 
 2026-12-12 匿名回读。stable、dev、beta 均指向 `r2-v46`，目录有 587 项训练和 1 项 Air Flare 展示。从 `r2-v44` 增加的 248 个 ID 固定到素材源码 `96263447`。三条指针、目录和普通计划均核对过，独立 AF 计划 dev 继续指向 `r2-v40`。[r2-v46 发布卡](../release/app-pack-r2-v46/PUBLISH.md) · [原始目录](https://media.uuugk.win/pack/r2-v46/catalog.json)

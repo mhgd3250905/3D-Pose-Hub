@@ -1,0 +1,182 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-hands-free-active-9090-transfer",
+  "nameZh": "90/90 髋主动转换",
+  "spec": "drill-anim/specs/h-hands-free-active-9090-transfer-r2.js",
+  "specSha256Lf": "9a39e0530afe8719549ce89299c021b000b8a155e616661e6a62bc18434d4a7e",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/arm-orient-r2.mjs": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51",
+    "drill-anim/lib/foot-orient.mjs": "eb7b0452b75ef7701a2baf359908272bd3139a04ef56eacfffc4084b732ce431",
+    "drill-anim/revisions/hark-4080-v1/s-9090-switch/spec.js": "d658fa8466d17ecfe21dba9430d513724f95f4e84272df1a87076996ca0bcff7",
+    "drill-anim/specs/_9090-feet.mjs": "3e9d1a0bc673d7b1e35e37a3e45d1aac5b7e2c910152b61bdf443358ef88af12",
+    "drill-anim/specs/s-9090-lfx1.js": "11b4117ffadc9e5a20b43ad4dbb0d84b489def588139c37671c093b90ca7c683",
+    "drill-anim/specs/s-9090-r2.js": "81d8d8629e9c90559dd715465ad4002e6bc7d3baa6a5e261eb3ad97a55f4aa2e",
+    "drill-anim/specs/s-9090-r3.js": "a787f597a5ba6071b2bb095e16016170f7563c689c73aa3875c32ea1938ef5ec",
+    "drill-anim/specs/s-9090-r4-sc1-et1.js": "51a6ae0f55df087a8e91540b00bb923b31caf3cb65f8254434311cc432d78f32",
+    "drill-anim/specs/s-9090-r4-sc1.js": "a5a73849d3362cd677e8ad245964a736da6b14f8df1bd47d4d8a200ed688511d",
+    "drill-anim/specs/s-9090-r4.js": "3420c53f00535d35bfe9a209a38a37038e2eb3122f8c69711dfdf6b87af82c14",
+    "drill-anim/specs/s-9090-r5.js": "5f64ad9f344c7fe0de534b4749cb7b64f81aafe7a766ca6361d586f25a6d8d62",
+    "drill-anim/specs/s-9090-r6.js": "5ef665720c407d4122a33b049276e4745b3e832ad2c54b8fc3fe558a4b2bad84",
+    "drill-anim/specs/s-9090-r7.js": "5b0c65b3a360b99c28cbf1d68511be2c58537f2d67795e178163b02767c409d0",
+    "drill-anim/specs/s-9090.js": "78e9d75e8aaefecab5db9ae8921085d426cc50baac5f6ade796854f8a92e7f62",
+    "drill-anim/specs/t-9090-hip-switch-planted.js": "8c124468c77b46f0eae8570ef2cd112aabd0015ae1e3bf62174efebd9e26c447",
+    "drill-anim/specs/h-hands-free-active-9090-transfer.js": "c8c57dfd72b687de0f07f34a10a0c254e4f3c1a35c8fe64ca661e39ddbc9b65a",
+    "drill-anim/specs/t-9090-hip-switch-planted-r2.js": "79693422db5098c89e33cc67c0bf5d56cfe450b2973ac800a338cc894b3bc836",
+    "drill-anim/specs/s-9090-wu2.js": "ece3197af337a4f54157426a8d44b0e23fa2f0f921ed968e3deb6a5892c5c90a",
+    "drill-anim/specs/s-9090-wu1.js": "b43ae0e93ed0409d129db470af61d3fe1cbf38d8e41e070aca12fffe11222477"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      0.36,
+      0.62,
+      1
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 5.5,
+    "drift": 0,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "fitTimeline": true
+  },
+  "cameraScale": 1.12,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "跟踪实际鞋跟着地点，双膝接近直角，髋转换时坐稳并保留双手前伸。"
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-hands-free-active-9090-transfer-r2.js",
+    "comparisonSpec": "drill-anim/specs/t-9090-hip-switch-planted.js",
+    "authoredVariant": "hands-free slow end-range transfer",
+    "originalSpec": "drill-anim/specs/h-hands-free-active-9090-transfer.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/lib/arm-orient-r2.mjs",
+        "sha256Lf": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51"
+      },
+      {
+        "path": "drill-anim/lib/foot-orient.mjs",
+        "sha256Lf": "eb7b0452b75ef7701a2baf359908272bd3139a04ef56eacfffc4084b732ce431"
+      },
+      {
+        "path": "drill-anim/revisions/hark-4080-v1/s-9090-switch/spec.js",
+        "sha256Lf": "d658fa8466d17ecfe21dba9430d513724f95f4e84272df1a87076996ca0bcff7"
+      },
+      {
+        "path": "drill-anim/specs/_9090-feet.mjs",
+        "sha256Lf": "3e9d1a0bc673d7b1e35e37a3e45d1aac5b7e2c910152b61bdf443358ef88af12"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-lfx1.js",
+        "sha256Lf": "11b4117ffadc9e5a20b43ad4dbb0d84b489def588139c37671c093b90ca7c683"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-r2.js",
+        "sha256Lf": "81d8d8629e9c90559dd715465ad4002e6bc7d3baa6a5e261eb3ad97a55f4aa2e"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-r3.js",
+        "sha256Lf": "a787f597a5ba6071b2bb095e16016170f7563c689c73aa3875c32ea1938ef5ec"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-r4-sc1-et1.js",
+        "sha256Lf": "51a6ae0f55df087a8e91540b00bb923b31caf3cb65f8254434311cc432d78f32"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-r4-sc1.js",
+        "sha256Lf": "a5a73849d3362cd677e8ad245964a736da6b14f8df1bd47d4d8a200ed688511d"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-r4.js",
+        "sha256Lf": "3420c53f00535d35bfe9a209a38a37038e2eb3122f8c69711dfdf6b87af82c14"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-r5.js",
+        "sha256Lf": "5f64ad9f344c7fe0de534b4749cb7b64f81aafe7a766ca6361d586f25a6d8d62"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-r6.js",
+        "sha256Lf": "5ef665720c407d4122a33b049276e4745b3e832ad2c54b8fc3fe558a4b2bad84"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-r7.js",
+        "sha256Lf": "5b0c65b3a360b99c28cbf1d68511be2c58537f2d67795e178163b02767c409d0"
+      },
+      {
+        "path": "drill-anim/specs/s-9090.js",
+        "sha256Lf": "78e9d75e8aaefecab5db9ae8921085d426cc50baac5f6ade796854f8a92e7f62"
+      },
+      {
+        "path": "drill-anim/specs/t-9090-hip-switch-planted.js",
+        "sha256Lf": "8c124468c77b46f0eae8570ef2cd112aabd0015ae1e3bf62174efebd9e26c447"
+      },
+      {
+        "path": "drill-anim/specs/h-hands-free-active-9090-transfer.js",
+        "sha256Lf": "c8c57dfd72b687de0f07f34a10a0c254e4f3c1a35c8fe64ca661e39ddbc9b65a"
+      },
+      {
+        "path": "drill-anim/specs/t-9090-hip-switch-planted-r2.js",
+        "sha256Lf": "79693422db5098c89e33cc67c0bf5d56cfe450b2973ac800a338cc894b3bc836"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-wu2.js",
+        "sha256Lf": "ece3197af337a4f54157426a8d44b0e23fa2f0f921ed968e3deb6a5892c5c90a"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-wu1.js",
+        "sha256Lf": "b43ae0e93ed0409d129db470af61d3fe1cbf38d8e41e070aca12fffe11222477"
+      }
+    ]
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-hands-free-active-9090-transfer-r2",
+  "sampledOnly": true,
+  "supersedesRecipe": "catalog/production/full-body-gaps-r2-batch3/recipes/h-hands-free-active-9090-transfer.json",
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/full-body-gaps-r2-batch3/recipes/h-hands-free-active-9090-transfer.json",
+    "from": "drill-anim/specs/h-hands-free-active-9090-transfer.js",
+    "to": "drill-anim/specs/h-hands-free-active-9090-transfer-r2.js",
+    "why": "跟踪实际鞋跟着地点，双膝接近直角，髋转换时坐稳并保留双手前伸。"
+  }
+}

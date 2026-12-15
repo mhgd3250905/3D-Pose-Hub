@@ -1,0 +1,117 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-bent-press",
+  "nameZh": "哑铃侧弯推举",
+  "spec": "drill-anim/specs/h-db-bent-press-r2.js",
+  "specSha256Lf": "0209f27cac16c4dd736ff054cd3d9a9b1c623a5146ce11df2cd8f514d40659c5",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.1,
+      0.15,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee",
+      "rightKnee",
+      "rightElbow"
+    ],
+    "pad": 0.14,
+    "k": 1,
+    "at": 3.8,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "drift": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "侧屈推举调整脚尖和膝盖朝向，保持持铃手腕中立。"
+  },
+  "source": {
+    "brief": "开哥 2026-12-06 Pose-Hub 健身动作 r14 第二路（Hark hark-r41）",
+    "plans": "双脚略宽于肩、脚尖朝左约 45°，右手持哑铃托在肩前、掌心朝内、肘在铃下；(1) 屁股向右后推，上身向左前下方折下去，哑铃停在原处，右臂随身体下降慢慢伸直到锁直 (2) 停 1 s (3) 手臂保持竖直锁直站起来 (4) 屈肘把哑铃收回肩上；一次 8 s，首尾帧相同；身体折叠取 h-db-windmill 的写法改成前下方折，持铃手世界坐标固定",
+    "selectedSpec": "drill-anim/specs/h-db-bent-press-r2.js",
+    "originalSpec": "drill-anim/specs/h-db-bent-press.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-db-bent-press.js",
+        "sha256Lf": "d57583101eed17b196e355901dbac02092f82af24f8c0027685f7de285060839"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb3h-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedDumbbellsHidden": [
+    "left"
+  ],
+  "nameEn": "Dumbbell Bent Press",
+  "specId": "h-db-bent-press-r2",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-db-bent-press.js": "d57583101eed17b196e355901dbac02092f82af24f8c0027685f7de285060839",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "supersedesRecipe": "catalog/production/fitness-r14/recipes/h-db-bent-press.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-r14/recipes/h-db-bent-press.json",
+    "from": "drill-anim/specs/h-db-bent-press.js",
+    "to": "drill-anim/specs/h-db-bent-press-r2.js",
+    "why": "侧屈推举调整脚尖和膝盖朝向，保持持铃手腕中立。"
+  }
+}

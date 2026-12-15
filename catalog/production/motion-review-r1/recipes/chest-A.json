@@ -1,0 +1,137 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "chest-A",
+  "nameZh": "俯卧撑转侧撑",
+  "spec": "drill-anim/specs/chest-A-r4.js",
+  "specSha256Lf": "9b2b219600e63805608fe7e47f142fb98881d9c53a22c64fbeec18a86ac1bb8f",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      0.5,
+      0.35,
+      0.8
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 2.85,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "保留原 8 秒节拍和左右顺序。掌根固定，胸胯一起转，双脚沿前掌滚到鞋侧。上举时逐步伸直手腕，消除手脚被骨长限制拉回的问题。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/chest-A-r4.js",
+    "priorRecipeSpec": "chest-A-r3.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/chest-A-r3.js",
+        "sha256Lf": "70b4d6627af44e1b054697c9c4cdc34cb0fd76b565198d71f52b2462fe5ce955"
+      },
+      {
+        "path": "drill-anim/specs/chest-A-r2.js",
+        "sha256Lf": "9748ed5a2163dc52a2acb7515a6382358242ff831fdd5925221fc24b4ba47236"
+      },
+      {
+        "path": "drill-anim/specs/_draft-native8-r1.mjs",
+        "sha256Lf": "41ee05e3d6dda7708f851e4cd5a204634f2aa03e47e4873bbeceb65fb2730851"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/chest-A.json",
+  "specId": "chest-A-r4",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/chest-A-r3.js": "70b4d6627af44e1b054697c9c4cdc34cb0fd76b565198d71f52b2462fe5ce955",
+    "drill-anim/specs/chest-A-r2.js": "9748ed5a2163dc52a2acb7515a6382358242ff831fdd5925221fc24b4ba47236",
+    "drill-anim/specs/_draft-native8-r1.mjs": "41ee05e3d6dda7708f851e4cd5a204634f2aa03e47e4873bbeceb65fb2730851",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "reviewed": false,
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "from": "drill-anim/specs/chest-A-r3.js",
+    "to": "drill-anim/specs/chest-A-r4.js",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/chest-A.json",
+    "why": "保留原 8 秒节拍和左右顺序。掌根固定，胸胯一起转，双脚沿前掌滚到鞋侧。上举时逐步伸直手腕，消除手脚被骨长限制拉回的问题。"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-bear-to-squat",
+  "nameZh": "熊式↔深蹲往返",
+  "nameEn": "Bear to Squat",
+  "spec": "drill-anim/specs/h-bear-to-squat-r3.js",
+  "specSha256Lf": "2989ae5bb6faceb16b8629f820395d750debb1965bf9411c75a35fc01bc81e4d",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-bear-to-squat.js": "77766a99567066cdc98546c4ba2fde08a5ce5c4d8eb2a5409e3be0736e051f49",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_fr14q.mjs": "8d053f4a94ff812d41a8157cc9dd11e964707d917763ad6e26e9de059712f131"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.9,
+      0.25,
+      0.45
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftWrist",
+      "rightWrist"
+    ],
+    "at": 3.1
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "保持熊式双膝悬空约 3 厘米、手掌留在垫内、脚趾根部固定及两次深蹲底停顿。后坐时提前打开膝盖，双手离垫时稍早抬胸，给腹部与大腿留出空间。"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/motion-review-r1/recipes/h-bear-to-squat.json",
+    "selectedSpec": "drill-anim/specs/h-bear-to-squat-r3.js",
+    "trainingDefinition": "catalog/production/v3-text/h-bear-to-squat.json"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-r14-qua/recipes/h-bear-to-squat.json",
+    "from": "drill-anim/specs/h-bear-to-squat.js",
+    "to": "drill-anim/specs/h-bear-to-squat-r2.js",
+    "why": "熊式双膝悬空约 3 厘米，双掌回到垫内肩膀下方，保持脚趾垫贴地，让脚跟绕 V6 前脚掌落下，髋部连续后移下坐，深蹲底双臂平举保持一秒。"
+  },
+  "motionReviewR2": {
+    "baseRecipe": "catalog/production/motion-review-r1/recipes/h-bear-to-squat.json",
+    "from": "drill-anim/specs/h-bear-to-squat-r2.js",
+    "to": "drill-anim/specs/h-bear-to-squat-r3.js",
+    "why": "保持熊式双膝悬空约 3 厘米、手掌留在垫内、脚趾根部固定及两次深蹲底停顿。后坐时提前打开膝盖，双手离垫时稍早抬胸，给腹部与大腿留出空间。"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-towel-isometric-row",
+  "nameZh": "坐姿毛巾套脚静力划船",
+  "nameEn": "Seated Foot-Anchored Towel Row Hold",
+  "spec": "drill-anim/specs/h-towel-isometric-row-r3.js",
+  "specSha256Lf": "f8d2f9fedb9bf1faf290f0eadfc027e5ca05e9e40a122207b8b8c091dd35c800",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/h-towel-isometric-row.js": "ec402e198e48fa5042b391f15c56af2b573056097379aa75c11f304c093bf971",
+    "tools/fitness-r14-qua/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b",
+    "drill-anim/specs/h-towel-isometric-row-r2.js": "ca8bf4472831c2124e7268535d4121b2e28db620abd66734e1f6ae2228f7c1f5"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.15,
+    "k": 0.94,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.85,
+      0.32,
+      0.45
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "at": 4
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "New spec authored in the sandbox (CPU solve + V5 low-res preview sheets + preview mp4); V5 production render left to the render machine."
+  },
+  "source": {
+    "brief": "健身动作库 r14（antigravity/fitness-r14-anti）：坐垫子、双腿并拢伸直膝微弯、脚跟钉地漂移 0，长毛巾中段套双脚前脚掌、双手各握一端，手肘往后拉到身体两侧、手停在下胸旁用力后划静力撑 6–8 s 后放松（6s 180 帧闭环，bilateral，towel + mat，难度 1）",
+    "plans": "长坐姿坐实垫面（双腿并拢微屈膝约 155°、脚跟钉地 0.0 mm 漂移），长毛巾中段绕双脚前脚掌并由双手闭拳（v5r2.hands）握紧两端停于下胸旁，手肘后拉至身侧伴肩胛后收下沉与轻微挺胸保持静力对抗，毛巾全程拉直贴脚不脱手。",
+    "selectedSpec": "drill-anim/specs/h-towel-isometric-row-r3.js",
+    "relatedPublishedAction": "h-band-row"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-r14-anti/recipes/h-towel-isometric-row.json",
+    "from": "drill-anim/specs/h-towel-isometric-row.js",
+    "to": "drill-anim/specs/h-towel-isometric-row-r2.js",
+    "why": "保留起拉和放松速度，拉紧后保持满六秒，头部和双手轨迹同步延长。"
+  },
+  "motionReviewR2": {
+    "baseRecipe": "catalog/production/motion-review-r1/recipes/h-towel-isometric-row.json",
+    "from": "drill-anim/specs/h-towel-isometric-row-r2.js",
+    "to": "drill-anim/specs/h-towel-isometric-row-r3.js",
+    "why": "双侧前臂分担握持时的旋转，维持毛巾端点，鞋跟贴垫。"
+  }
+}

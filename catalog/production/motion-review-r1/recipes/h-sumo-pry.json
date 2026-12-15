@@ -1,0 +1,100 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-sumo-pry",
+  "nameZh": "相扑深蹲肘推膝停留",
+  "spec": "drill-anim/specs/h-sumo-pry-r3.js",
+  "specSha256Lf": "a4596cc85ab3aa0c466c93866e8ad86caf092168bf999dfa90bf6bda45886246",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.55,
+      0.25,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.2,
+    "k": 0.9,
+    "at": 2.6,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "按本地训练口令让双掌合十、双肘贴近膝内侧再同步外撑。每轮下蹲 1.5 秒、停留 2.5 秒、站起 1.5 秒，两轮由 8 秒调整为 11 秒。"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/vision-fix-r1/recipes/h-sumo-pry.json",
+    "selectedSpec": "drill-anim/specs/h-sumo-pry-r3.js",
+    "trainingDefinition": "catalog/production/v3-text/h-sumo-pry.json"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-sumo-pry-vfix2.js": "d00d2cf1579c5e8bf23df085ed561f047ae90bd2356102defb913ce4c4691efa",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/vision-fix-r1/recipes/h-sumo-pry.json",
+    "from": "drill-anim/specs/h-sumo-pry-vfix2.js",
+    "to": "drill-anim/specs/h-sumo-pry-r3.js",
+    "why": "按本地训练口令让双掌合十、双肘贴近膝内侧再同步外撑。每轮下蹲 1.5 秒、停留 2.5 秒、站起 1.5 秒，两轮由 8 秒调整为 11 秒。"
+  },
+  "reviewed": false
+}

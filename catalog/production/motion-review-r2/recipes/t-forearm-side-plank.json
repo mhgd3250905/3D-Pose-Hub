@@ -1,0 +1,106 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-forearm-side-plank",
+  "nameZh": "前臂侧桥（直腿）",
+  "spec": "drill-anim/specs/t-forearm-side-plank-r3.js",
+  "specSha256Lf": "cffd115682921974d7c4ef790b5b715ea47a844150a4b4b06d4a7f93155373b8",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "tools/flare2-moves-r3/v5/v5r2-ext.js": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6",
+    "drill-anim/specs/t-forearm-side-plank.js": "d2b25444043a3004be7d7e3517a8d5a01211aefe349696514fbe1966e31677b0"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.18,
+      0.12,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis"
+    ],
+    "at": 4.0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "双腿伸直，脚部叠放，上臂向上伸直，按前臂厚度调整支撑高度。"
+  },
+  "source": {
+    "brief": "Flare 2.0 练后 专项补强 + Flare2 2026-11-21 (hark-mhgd；Google 表 1aCseEk4vslsG-QKb-zsZwg30amvoYh5tMxzy6p9n8vA) 练后专项补强：前臂侧桥（直腿）",
+    "plans": "练后专项补强：直腿前臂侧桥，肘在肩正下方、髋抬高、头到脚一条线，静态保持；草稿每侧 20 秒（动画左侧着地示范，App 镜像）；与 h-short-side-plank（屈膝短杠杆）不同",
+    "originalSpec": "drill-anim/specs/t-forearm-side-plank.js",
+    "selectedSpec": "drill-anim/specs/t-forearm-side-plank-r3.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/lib/flare2-r2.mjs",
+        "sha256Lf": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r3.mjs",
+        "sha256Lf": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074"
+      },
+      {
+        "path": "tools/flare2-moves-r3/v5/v5r2-ext.js",
+        "sha256Lf": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6"
+      },
+      {
+        "path": "drill-anim/specs/t-forearm-side-plank.js",
+        "sha256Lf": "d2b25444043a3004be7d7e3517a8d5a01211aefe349696514fbe1966e31677b0"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "t-forearm-side-plank-r3",
+  "supersedesRecipe": "catalog/production/flare2-moves-r3/recipes/t-forearm-side-plank.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/flare2-moves-r3/recipes/t-forearm-side-plank.json",
+    "from": "drill-anim/specs/t-forearm-side-plank.js",
+    "to": "drill-anim/specs/t-forearm-side-plank-r3.js",
+    "why": "双腿伸直，脚部叠放，上臂向上伸直，按前臂厚度调整支撑高度。"
+  }
+}

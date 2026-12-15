@@ -1,0 +1,141 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-kneeling-pushup",
+  "nameZh": "跪姿俯卧撑",
+  "spec": "drill-anim/specs/h-kneeling-pushup-gc3.js",
+  "specSha256Lf": "4ff4cd380694879fb022e423be157d6a47a9b8445a274454164cd592bfc06d40",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.3,
+      0.22,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.21,
+    "k": 0.9,
+    "at": 2.1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.496,
+        0,
+        0
+      ],
+      "size": [
+        1.568,
+        0.87,
+        0.006
+      ],
+      "yaw": 0,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Retain both original repetitions and pauses. Set the V6 palms, knees and flexed forefeet on the mat. Pivot a straight head-to-knee line, directing the elbows diagonally back to a deeper press and extending them on return."
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-kneeling-pushup-gc3.js",
+    "priorRecipeSpec": "h-kneeling-pushup-gc2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-kneeling-pushup-gc2.js",
+        "sha256Lf": "74471a9d77eddca775a37ac15023bb6d5903e1b5748a88a3575a13faa4fb252b"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-kneeling-pushup-gc2.js": "74471a9d77eddca775a37ac15023bb6d5903e1b5748a88a3575a13faa4fb252b",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "specId": "h-kneeling-pushup-gc3",
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/h-kneeling-pushup.json",
+  "reviewed": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-kneeling-pushup.json",
+    "from": "drill-anim/specs/h-kneeling-pushup-gc2.js",
+    "to": "drill-anim/specs/h-kneeling-pushup-gc3.js",
+    "why": "保留 8 秒两次及原停顿。双掌、膝盖和回勾的前掌稳稳贴垫，头、髋、膝在侧面保持同一直线。手肘斜向后弯曲，加深下放，推起至接近伸直。"
+  }
+}

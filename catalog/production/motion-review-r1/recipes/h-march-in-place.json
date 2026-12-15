@@ -1,0 +1,83 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-march-in-place",
+  "nameZh": "原地踏步摆臂",
+  "spec": "drill-anim/specs/h-march-in-place-r2.js",
+  "specSha256Lf": "0610f047570cd349e078ad09baf3213afb0219c57a79ce167c30764117dea701",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-march-in-place.js": "6cc602aafbc25a304b43ad4072649ddba20c04fe51fb4f5e6c349f247aa629dd",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      0.67,
+      0.12,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "pelvis"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 1.7,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.05,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "保留右腿先抬、反侧摆臂和原地交替支撑。减小肘部弯曲和手腕扭转，按训练稿每侧抬膝 0.7 秒、落脚 0.8 秒，首尾各站稳 1 秒。"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/home-essentials-r2/recipes/h-march-in-place.json",
+    "selectedSpec": "drill-anim/specs/h-march-in-place-r2.js",
+    "trainingDefinition": "catalog/production/v3-text/h-march-in-place.json"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/home-essentials-r2/recipes/h-march-in-place.json",
+    "from": "drill-anim/specs/h-march-in-place.js",
+    "to": "drill-anim/specs/h-march-in-place-r2.js",
+    "why": "保留右腿先抬、反侧摆臂和原地交替支撑。减小肘部弯曲和手腕扭转，按训练稿每侧抬膝 0.7 秒、落脚 0.8 秒，首尾各站稳 1 秒。"
+  },
+  "sampledOnly": true
+}

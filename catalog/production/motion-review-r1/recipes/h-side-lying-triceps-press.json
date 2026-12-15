@@ -1,0 +1,123 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-side-lying-triceps-press",
+  "nameZh": "侧卧单臂三头撑起",
+  "nameEn": "Side-Lying Single-Arm Triceps Press",
+  "spec": "drill-anim/specs/h-side-lying-triceps-press-r2.js",
+  "specSha256Lf": "5d118359dc4ccd57774d0b37a9ce16e98119eddb4a3451d374608de6a1500fb0",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "drill-anim/lib/neck-relief-floor-r1.mjs": "6e8614d4de1a0c95979a8ec8e9ac96e7a46583914da074e694bfc25fe44f5e3b",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "tools/fitness-r14-anti/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b",
+    "drill-anim/specs/h-side-lying-triceps-press.js": "7e670a7d9a7f7d45ff00b2a005663797335e37381b68bd675423a4aef2a203bb"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 0.94,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.12,
+      0.36,
+      1.0
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftAnkle",
+      "rightAnkle",
+      "leftToe",
+      "rightToe"
+    ],
+    "at": 2.1
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "下臂环抱腰肋并避开躯干，上掌固定，重排支撑肘的屈伸平面，保留两次推起。"
+  },
+  "source": {
+    "brief": "健身动作库 r14（antigravity/fitness-r14-anti）：侧卧在垫上、双膝微屈约 132° 叠放稳住骨盆，下臂（左臂）自然环抱胸前下肋侧，上方右手掌平按在胸前垫面；靠右臂伸肘推掌把上身侧向撑离垫面、顶端短停后有控制落回（8s 240 帧 2 次完整重复，unilateral，mat，难度 2）",
+    "plans": "沿用 _fb3h-body 侧卧坐标系，下臂固定在胸廓局部系内环抱肋侧，右掌固定按在胸前垫面、由 88° 屈肘推伸至约 165° 撑起上身，双踝全程贴垫零漂移。",
+    "selectedSpec": "drill-anim/specs/h-side-lying-triceps-press-r2.js",
+    "relatedPublishedAction": "h-wall-triceps-extension",
+    "originalSpec": "drill-anim/specs/h-side-lying-triceps-press.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r3.mjs",
+        "sha256Lf": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074"
+      },
+      {
+        "path": "drill-anim/lib/neck-relief-floor-r1.mjs",
+        "sha256Lf": "6e8614d4de1a0c95979a8ec8e9ac96e7a46583914da074e694bfc25fe44f5e3b"
+      },
+      {
+        "path": "drill-anim/specs/_fb3h-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "tools/fitness-r14-anti/v5/v5r2-ext.js",
+        "sha256Lf": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+      },
+      {
+        "path": "drill-anim/specs/h-side-lying-triceps-press.js",
+        "sha256Lf": "7e670a7d9a7f7d45ff00b2a005663797335e37381b68bd675423a4aef2a203bb"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-side-lying-triceps-press-r2",
+  "supersedesRecipe": "catalog/production/fitness-r14-anti/recipes/h-side-lying-triceps-press.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-r14-anti/recipes/h-side-lying-triceps-press.json",
+    "from": "drill-anim/specs/h-side-lying-triceps-press.js",
+    "to": "drill-anim/specs/h-side-lying-triceps-press-r2.js",
+    "why": "下臂环抱腰肋并避开躯干，上掌固定，重排支撑肘的屈伸平面，保留两次推起。"
+  }
+}

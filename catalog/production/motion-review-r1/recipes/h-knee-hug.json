@@ -1,0 +1,227 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-knee-hug",
+  "nameZh": "仰卧抱膝",
+  "spec": "drill-anim/specs/h-knee-hug-lfx6.js",
+  "specSha256Lf": "b2e29b53cc7e21cf6ba37954ed4b3880ba1f64e4929986397f5d83a87a110e26",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.1,
+      0.3,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.12,
+    "k": 0.9,
+    "at": 2.5,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        -0.267,
+        0,
+        0
+      ],
+      "size": [
+        1.4,
+        0.896,
+        0.006
+      ],
+      "yaw": 0,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "骨盆与肩背留在垫上，双手跟随膝盖，纠正手腕和膝踝方向。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-knee-hug-lfx6.js",
+    "originalSpec": "drill-anim/specs/h-knee-hug-lfx5.js",
+    "dependencies": [
+      {
+        "path": "tools/flare2-moves-r3/v5/v5r2-ext.js",
+        "sha256Lf": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6"
+      },
+      {
+        "path": "drill-anim/specs/h-knee-hug-lfx5.js",
+        "sha256Lf": "e4d793217e0d4fb84feaa94b582c3112f937d385384ad8f08d5e496a95f2aebb"
+      },
+      {
+        "path": "drill-anim/specs/h-knee-hug-lfx3.js",
+        "sha256Lf": "d9455a50a9a55f1b11b1006a295a93755761150ffff2886687fbbf5c9b0437d8"
+      },
+      {
+        "path": "drill-anim/specs/h-knee-hug-lfx2.js",
+        "sha256Lf": "cc5c047bcd4407319b122d276f1bde3af1e2f4099365211e2002bfe8e834dd28"
+      },
+      {
+        "path": "drill-anim/specs/h-knee-hug-lfx1.js",
+        "sha256Lf": "cfab3b76fa21aca9a189cf0d9d2035793d2beea7d8e4f83cfdabe191ec8b58f8"
+      },
+      {
+        "path": "drill-anim/specs/h-knee-hug-r3-sc1.js",
+        "sha256Lf": "beb22179a4c66f6bf23753d4921cf61044ee3bd5e80070dc456a61933023d103"
+      },
+      {
+        "path": "drill-anim/specs/h-knee-hug-r3.js",
+        "sha256Lf": "27fbbe1b73d554cacfc18e96bf06c4f44cdb9718ab183ab9c4beda17b3f79085"
+      },
+      {
+        "path": "drill-anim/specs/h-knee-hug-r2.js",
+        "sha256Lf": "73db57f4a968ef93b49cad8dfa07838791f5a2808ae6d1add6b36b3f12ae3e2a"
+      },
+      {
+        "path": "drill-anim/specs/h-knee-hug.js",
+        "sha256Lf": "18f0469f8776a6fcfe0056385f988836f78fd4ece72684facbeb7d6b3614973b"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/palm-offset-sc1.mjs",
+        "sha256Lf": "98191d7808a23897f235b067e1793af19e603c99c9ea89de16653fa22610b761"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r2.mjs",
+        "sha256Lf": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+      },
+      {
+        "path": "drill-anim/lib/lfx-offset-r1.mjs",
+        "sha256Lf": "5314bb7265edad578eba989884446b54a41e9901e1ac8a418937c4b3483f5f1f"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/h-knee-hug-r3.js",
+        "to": "drill-anim/specs/h-knee-hug-r3-sc1.js",
+        "why": "self-collision: hand targets pushed out of the body (hand-push r1)"
+      }
+    ]
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-knee-hug.json",
+    "from": "drill-anim/specs/h-knee-hug-r3-sc1.js",
+    "to": "drill-anim/specs/h-knee-hug-lfx5.js",
+    "why": "b4b ②（hark-sk 19:27）：lfx3 的 hook 手指（权重 1）在抱膝帧 f0/20/120/140 把食指到无名指指尖扣进小腿 24–25 mm（b4 特写确认）。lfx5：手指弯曲权重跟随 spec 自带 hug 轨（0=抱紧，1=放开）w = 0.45 + 0.55·hug，抱紧时指腹贴在胫骨面上、放开时照旧钩握；掌位（lfx2/lfx3 偏移）、姿态、时间轴、镜头不变。入胫 -25.2/-24.5 → -4.0/-1.5 mm（f0），抱膝四帧 ≤4.0 mm；放开帧离胫 2.0–8.2 mm（lfx3 -3.8..7.7）；腕偏 / 背伸不变。lfx4（全程 0.45）放开帧离胫 20–26 mm，不收。",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（crotchfix r2），特写 tools/legacy-fix-r2/b4/closeup.py",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/h-knee-hug-r3-sc1.js",
+        "to": "drill-anim/specs/h-knee-hug-lfx3.js",
+        "why": "b2 2b（hark-sk：身体抓握走 render-masters-v5r2 + v5r2.hands，裆部补丁默认 r2，画风同 V5）：lfx1 双手钩指；修前手插大腿 30 mm。两轮 lfx-offset（lfx2、lfx3）沿胫法向外移：放松帧（f40/80/160/200）手到胫 -3.8..+2.3 mm 过线；抱膝帧（f0/f120）量测仍读入胫 24 mm / 入大腿 46–51 mm，但手外移 32 mm 读数只从 34 降到 24、大腿读数反而变深，判断是膝全屈时大腿-小腿折叠处的最近顶点判号问题，目视未见穿模——未过线，列入做不到，待 hark-sk 目视定。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/h-knee-hug-lfx3.js",
+        "to": "drill-anim/specs/h-knee-hug-lfx5.js",
+        "why": "b4b ②（hark-sk 19:27）：lfx3 的 hook 手指（权重 1）在抱膝帧 f0/20/120/140 把食指到无名指指尖扣进小腿 24–25 mm（b4 特写确认）。lfx5：手指弯曲权重跟随 spec 自带 hug 轨（0=抱紧，1=放开）w = 0.45 + 0.55·hug，抱紧时指腹贴在胫骨面上、放开时照旧钩握；掌位（lfx2/lfx3 偏移）、姿态、时间轴、镜头不变。入胫 -25.2/-24.5 → -4.0/-1.5 mm（f0），抱膝四帧 ≤4.0 mm；放开帧离胫 2.0–8.2 mm（lfx3 -3.8..7.7）；腕偏 / 背伸不变。lfx4（全程 0.45）放开帧离胫 20–26 mm，不收。",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "specId": "h-knee-hug-lfx6",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "tools/flare2-moves-r3/v5/v5r2-ext.js": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6",
+    "drill-anim/specs/h-knee-hug-lfx5.js": "e4d793217e0d4fb84feaa94b582c3112f937d385384ad8f08d5e496a95f2aebb",
+    "drill-anim/specs/h-knee-hug-lfx3.js": "d9455a50a9a55f1b11b1006a295a93755761150ffff2886687fbbf5c9b0437d8",
+    "drill-anim/specs/h-knee-hug-lfx2.js": "cc5c047bcd4407319b122d276f1bde3af1e2f4099365211e2002bfe8e834dd28",
+    "drill-anim/specs/h-knee-hug-lfx1.js": "cfab3b76fa21aca9a189cf0d9d2035793d2beea7d8e4f83cfdabe191ec8b58f8",
+    "drill-anim/specs/h-knee-hug-r3-sc1.js": "beb22179a4c66f6bf23753d4921cf61044ee3bd5e80070dc456a61933023d103",
+    "drill-anim/specs/h-knee-hug-r3.js": "27fbbe1b73d554cacfc18e96bf06c4f44cdb9718ab183ab9c4beda17b3f79085",
+    "drill-anim/specs/h-knee-hug-r2.js": "73db57f4a968ef93b49cad8dfa07838791f5a2808ae6d1add6b36b3f12ae3e2a",
+    "drill-anim/specs/h-knee-hug.js": "18f0469f8776a6fcfe0056385f988836f78fd4ece72684facbeb7d6b3614973b",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/palm-offset-sc1.mjs": "98191d7808a23897f235b067e1793af19e603c99c9ea89de16653fa22610b761",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/lfx-offset-r1.mjs": "5314bb7265edad578eba989884446b54a41e9901e1ac8a418937c4b3483f5f1f",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "supersedesRecipe": "catalog/production/legacy-fix-r2/recipes/h-knee-hug.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-knee-hug.json",
+    "from": "drill-anim/specs/h-knee-hug-lfx5.js",
+    "to": "drill-anim/specs/h-knee-hug-lfx6.js",
+    "why": "骨盆与肩背留在垫上，双手跟随膝盖，纠正手腕和膝踝方向。"
+  }
+}

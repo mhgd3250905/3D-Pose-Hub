@@ -1,0 +1,127 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-wall-hip-press-hold",
+  "nameZh": "侧墙单腿顶膝静撑",
+  "nameEn": "Wall Hip Press Hold",
+  "spec": "drill-anim/specs/h-wall-hip-press-hold-r2.js",
+  "specSha256Lf": "35e4cb6e026db29aefc5482b7c758c3149eacebd8cb623342d0e642e6b60a381",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-wall-hip-press-hold.js": "7b43d26b6c6502f21df2d7b2beb005a41130be3bde71bcbd95adfc14217b7bf0",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "tools/fitness-r14-anti/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.2,
+    "k": 0.85,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.68,
+      0.16,
+      1.0
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "pelvis"
+    ],
+    "at": 3.0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Keep the original wall, mat and head and hand tracks. Keep both hips and shoulders level. Guide the outer left knee to the side wall and hold for four seconds with the palms at the sides of the hips."
+  },
+  "source": {
+    "brief": "健身动作库 r14（antigravity/fitness-r14-anti）：侧身贴墙站，靠墙腿屈膝 90° 抬起、膝外侧顶墙，支撑腿伸直站稳（≥172°），静撑；首段 1 s 从离墙约 1 cm 移到贴墙并回位闭环（6s，unilateral，startingSide: left，每侧 3×25 s 休 30 s，难度 1）",
+    "plans": "侧身靠左侧墙站直，右腿全程伸直踩稳，左腿屈膝 90° 抬至髋高；前 1 s 左膝外侧从离墙约 1 cm 平滑移至贴紧墙面，保持 4 s 等长外顶静撑，末 1 s 退回离墙约 1 cm 形成无缝闭环。",
+    "selectedSpec": "drill-anim/specs/h-wall-hip-press-hold.js",
+    "priorRecipeSpec": "h-wall-hip-press-hold.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-wall-hip-press-hold.js",
+        "sha256Lf": "7b43d26b6c6502f21df2d7b2beb005a41130be3bde71bcbd95adfc14217b7bf0"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r3.mjs",
+        "sha256Lf": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r2.mjs",
+        "sha256Lf": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "tools/fitness-r14-anti/v5/v5r2-ext.js",
+        "sha256Lf": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-wall-hip-press-hold-r2",
+  "supersedesRecipe": "catalog/production/fitness-r14-anti/recipes/h-wall-hip-press-hold.json",
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-r14-anti/recipes/h-wall-hip-press-hold.json",
+    "from": "drill-anim/specs/h-wall-hip-press-hold.js",
+    "to": "drill-anim/specs/h-wall-hip-press-hold-r2.js",
+    "why": "保留原墙、垫和六秒节奏。右脚全掌支撑，左膝外侧贴墙并保持四秒，左脚与墙分开。双手分别贴合胯侧，肩胯保持水平。"
+  }
+}

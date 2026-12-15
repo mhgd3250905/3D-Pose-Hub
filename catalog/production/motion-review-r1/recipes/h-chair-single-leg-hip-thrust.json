@@ -1,0 +1,169 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-chair-single-leg-hip-thrust",
+  "nameZh": "肩靠椅单腿臀推",
+  "spec": "drill-anim/specs/h-chair-single-leg-hip-thrust-r2.js",
+  "specSha256Lf": "f6e4f21a83773be5f1e91d3ec16d3f79088c59bf8286400e8b51703fe73a344f",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.3,
+      0.25,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.3,
+    "k": 1.05,
+    "at": 2.3,
+    "fov": 14,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Retain the chair, tucked right leg with the fa1 ankle and two-second hold. Shift 35 mm away from the backrest, place the hands together at chest height and keep the upper back against the seat."
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-chair-single-leg-hip-thrust-rr8-fa1.js",
+    "priorRecipeSpec": "h-chair-single-leg-hip-thrust-rr8-fa1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-chair-single-leg-hip-thrust-rr8-fa1.js",
+        "sha256Lf": "86908e42c475c29c41eb0dd9295c2cb361bb767c9301df76bbef29295ad6e525"
+      },
+      {
+        "path": "drill-anim/specs/h-chair-single-leg-hip-thrust-rr8.js",
+        "sha256Lf": "b929aad6f24cfb85648040381360656fd262b4ee6c2a4c74b83d6ea33f58fd38"
+      },
+      {
+        "path": "drill-anim/specs/h-chair-single-leg-hip-thrust-rr7.js",
+        "sha256Lf": "02b46a4e9fceffd2533fc7e8fb447db8b993df52eec21a4e33496ca7fdf09cd6"
+      },
+      {
+        "path": "drill-anim/specs/h-chair-single-leg-hip-thrust-rr6.js",
+        "sha256Lf": "1daeb7ada0b5c7bee3369449f7a4d65a7466e5f1d893bfcf71e04f4049367228"
+      },
+      {
+        "path": "drill-anim/specs/h-chair-single-leg-hip-thrust-rr5.js",
+        "sha256Lf": "9462288165c5d25eafd907560f1cac1d792e18645a8f41e69bc9177dacfdc496"
+      },
+      {
+        "path": "drill-anim/specs/h-chair-single-leg-hip-thrust-rr4.js",
+        "sha256Lf": "a3c3aa30d9726725a24a776206656fc9dff4e66c2c75322695621519a617bcb4"
+      },
+      {
+        "path": "drill-anim/specs/h-chair-single-leg-hip-thrust-rr3.js",
+        "sha256Lf": "0b7ec86a44d87d9c93aad7ba37320316daff5f94c93c1db7f5ba4a77d2d1e16c"
+      },
+      {
+        "path": "drill-anim/specs/h-chair-single-leg-hip-thrust-rr2.js",
+        "sha256Lf": "e63159b25d26150ae3a8bb46f17a1a60bd848fce96bbd686f331d1bd87110e63"
+      },
+      {
+        "path": "drill-anim/specs/w-chair-hip-thrust.js",
+        "sha256Lf": "85e0e27abe7f323f82858e8206540fa25c1b21c93007fb8a88d695934cdb199a"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "poseFixR1": {
+    "spec": [
+      {
+        "from": "drill-anim/specs/h-chair-single-leg-hip-thrust-rr8.js",
+        "to": "drill-anim/specs/h-chair-single-leg-hip-thrust-rr8-fa1.js",
+        "why": "foot-angle r2: raised right foot rot [[Z,-90]] (hips frame) pointed the toes along the shin = ~83deg plantar flexion vs the solved shin in every frame; +73deg world Z (the hips' pitch axis) -> PF 10, toe in/out -14 -> 0, inv 2 -> 2; ankle/pole/support leg unchanged"
+      }
+    ]
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-chair-single-leg-hip-thrust-rr8-fa1.js": "86908e42c475c29c41eb0dd9295c2cb361bb767c9301df76bbef29295ad6e525",
+    "drill-anim/specs/h-chair-single-leg-hip-thrust-rr8.js": "b929aad6f24cfb85648040381360656fd262b4ee6c2a4c74b83d6ea33f58fd38",
+    "drill-anim/specs/h-chair-single-leg-hip-thrust-rr7.js": "02b46a4e9fceffd2533fc7e8fb447db8b993df52eec21a4e33496ca7fdf09cd6",
+    "drill-anim/specs/h-chair-single-leg-hip-thrust-rr6.js": "1daeb7ada0b5c7bee3369449f7a4d65a7466e5f1d893bfcf71e04f4049367228",
+    "drill-anim/specs/h-chair-single-leg-hip-thrust-rr5.js": "9462288165c5d25eafd907560f1cac1d792e18645a8f41e69bc9177dacfdc496",
+    "drill-anim/specs/h-chair-single-leg-hip-thrust-rr4.js": "a3c3aa30d9726725a24a776206656fc9dff4e66c2c75322695621519a617bcb4",
+    "drill-anim/specs/h-chair-single-leg-hip-thrust-rr3.js": "0b7ec86a44d87d9c93aad7ba37320316daff5f94c93c1db7f5ba4a77d2d1e16c",
+    "drill-anim/specs/h-chair-single-leg-hip-thrust-rr2.js": "e63159b25d26150ae3a8bb46f17a1a60bd848fce96bbd686f331d1bd87110e63",
+    "drill-anim/specs/w-chair-hip-thrust.js": "85e0e27abe7f323f82858e8206540fa25c1b21c93007fb8a88d695934cdb199a",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+  },
+  "specId": "h-chair-single-leg-hip-thrust-r2",
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/h-chair-single-leg-hip-thrust.json",
+  "reviewed": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-chair-single-leg-hip-thrust.json",
+    "from": "drill-anim/specs/h-chair-single-leg-hip-thrust-rr8-fa1.js",
+    "to": "drill-anim/specs/h-chair-single-leg-hip-thrust-r2.js",
+    "why": "保留原椅、右腿收起时的踝角及顶点停 2 秒的节奏。站位远离椅背 3.5 厘米，双手在胸前轻合，让双臂避开椅背。上背贴着椅面边缘，顶起时两边胯骨一样高。"
+  }
+}

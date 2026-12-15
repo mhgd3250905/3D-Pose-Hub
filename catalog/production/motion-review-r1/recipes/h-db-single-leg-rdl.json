@@ -1,0 +1,90 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-single-leg-rdl",
+  "nameZh": "单手哑铃单腿罗马尼亚硬拉",
+  "nameEn": "Single-Arm Dumbbell Single-Leg RDL",
+  "spec": "drill-anim/specs/h-db-single-leg-rdl-r2.js",
+  "specSha256Lf": "a3e6a6b89b8a53766b89189ab80342b4c7c033cd75eccb5c8c19b03780d4abb2",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-db-single-leg-rdl.js": "3334184ec4ba54680829159e58b02050f8217a792286b892be0c43aef53b9516",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/lib/grip.mjs": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "tools/fitness-b10-anti/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.15,
+    "k": 0.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -1,
+      0.18,
+      0.35
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm",
+      "rightElbow"
+    ],
+    "at": 2.5
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "保留左脚站立、右手握哑铃和左手独立手指控制。左膝朝前微屈，髋部后移，躯干和右腿同步俯身至接近水平。右脚随小腿转动，握把保持水平，哑铃悬在右肩正下方。"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/fitness-b10-anti/recipes/h-db-single-leg-rdl.json",
+    "selectedSpec": "drill-anim/specs/h-db-single-leg-rdl-r2.js",
+    "trainingDefinition": "catalog/production/v3-text/h-db-single-leg-rdl.json"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-b10-anti/recipes/h-db-single-leg-rdl.json",
+    "from": "drill-anim/specs/h-db-single-leg-rdl.js",
+    "to": "drill-anim/specs/h-db-single-leg-rdl-r2.js",
+    "why": "保留左脚站立、右手握哑铃和左手独立手指控制。左膝朝前微屈，髋部后移，躯干和右腿同步俯身至接近水平。右脚随小腿转动，握把保持水平，哑铃悬在右肩正下方。"
+  }
+}

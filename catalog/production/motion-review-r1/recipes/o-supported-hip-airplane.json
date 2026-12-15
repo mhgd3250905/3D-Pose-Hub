@@ -1,0 +1,111 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "o-supported-hip-airplane",
+  "nameZh": "扶椅单腿髋飞机",
+  "spec": "drill-anim/specs/o-supported-hip-airplane-r2.js",
+  "specSha256Lf": "2d8dbb1367ab3eb0aa456820484c70ce4f5fef3047e5d5c4899d274f87ee9b6d",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.3,
+      0.22,
+      -1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "leftToe",
+      "pelvis",
+      "rightPalm",
+      "rightToe"
+    ],
+    "pad": 0.2,
+    "k": 0.9,
+    "at": 0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Preserve the stance, 20-degree hip and trunk rotation and original chair. Lift the right palm 7.4 mm onto the top edge of the backrest, guide its elbow towards the torso and reduce forearm twist at both wrists."
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/o-supported-hip-airplane-kn1.js",
+    "priorRecipeSpec": "o-supported-hip-airplane-kn1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/o-supported-hip-airplane-kn1.js",
+        "sha256Lf": "b2e69ffdcd71e5ef8fed4dafc47f32e4fad93e61eb54f1a4ae3baa0b11464c01"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "kneeFix": {
+    "r1": {
+      "from": "drill-anim/specs/o-supported-hip-airplane.js",
+      "to": "drill-anim/specs/o-supported-hip-airplane-kn1.js",
+      "date": "2026-11-06",
+      "branch": "codex/knee-fix-r1",
+      "note": "knee fix r1 (2026-11-06) of o-supported-hip-airplane.js: pelvis height rescaled to the v3 leg (kn-lib g); per-frame pelvis-y correction kn1y (support knee soft ~17 deg)"
+    }
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/o-supported-hip-airplane-kn1.js": "b2e69ffdcd71e5ef8fed4dafc47f32e4fad93e61eb54f1a4ae3baa0b11464c01"
+  },
+  "specId": "o-supported-hip-airplane-r2",
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/o-supported-hip-airplane.json",
+  "reviewed": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/o-supported-hip-airplane.json",
+    "from": "drill-anim/specs/o-supported-hip-airplane-kn1.js",
+    "to": "drill-anim/specs/o-supported-hip-airplane-r2.js",
+    "why": "保留站姿、椅子和髋与躯干一起转开 20° 的原节奏。右掌抬高 7.4 毫米贴住椅背上沿，右肘微收，减小腕部弯折和扭转。"
+  }
+}

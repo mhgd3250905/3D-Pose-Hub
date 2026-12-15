@@ -1,0 +1,229 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "deltoids-B",
+  "nameZh": "哑铃半程土耳其起立（至高桥）",
+  "spec": "drill-anim/specs/deltoids-B-lfx3.js",
+  "specSha256Lf": "bf496a636ca2b2edf48ec76f9218a45e99587c265f9be7e2751e5621aa20fca6",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.9,
+      0.55,
+      0.8
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.15,
+    "k": 1,
+    "at": 4,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "先用左肘和手掌支撑，再抬髋，右手哑铃保持在肩上方，目光跟随哑铃。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/deltoids-B-lfx3.js",
+    "originalSpec": "drill-anim/specs/deltoids-B-lfx2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/deltoids-B-lfx2.js",
+        "sha256Lf": "835b87035c74a25dc16ea4a32f2f39e018c91aa2757035d060122dd9512bbc1c"
+      },
+      {
+        "path": "drill-anim/specs/deltoids-B-lfx1.js",
+        "sha256Lf": "282a9785dd458b4738f9a8e18685eb46d7191c84e6573b916f367c832caed5e9"
+      },
+      {
+        "path": "drill-anim/specs/deltoids-B-r4.js",
+        "sha256Lf": "b36c14ec254342b988c4d97902c774168337362cb8f4f3975a8ef5c9eed45f83"
+      },
+      {
+        "path": "drill-anim/specs/deltoids-B-r3.js",
+        "sha256Lf": "37131bafe4824ff61273b1741aba57f7add344b903b942639a48f2e6fad66473"
+      },
+      {
+        "path": "drill-anim/specs/deltoids-B-r2-gc1-et1.js",
+        "sha256Lf": "9c10e3a3b2e9be59a5c0225b5e1e7d450393fde0c6d2f26b4d9142b528f5b75a"
+      },
+      {
+        "path": "drill-anim/specs/deltoids-B-r2-gc1.js",
+        "sha256Lf": "47c5ab4905d2f761b2b21033ddadf8fda6796504a7d93323be5cb500906569a9"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/arm-orient-r2.mjs",
+        "sha256Lf": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "tools/fitness-r14-qua/v5/v5r2-ext.js",
+        "sha256Lf": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "groundContactFix": {
+    "r1m2": {
+      "from": "drill-anim/specs/deltoids-B-r2.js",
+      "to": "drill-anim/specs/deltoids-B-r2-gc1.js",
+      "date": "2026-11-04",
+      "branch": "fix/ground-contact-r1"
+    }
+  },
+  "poseFixR1": {
+    "branch": "fix/gc-overlap-limb-r1",
+    "base": "fix/ground-contact-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/deltoids-B-r2-gc1.js",
+        "to": "drill-anim/specs/deltoids-B-r2-gc1-et1.js",
+        "why": "forearm twist: constant elbowTwist split (pose-fix r8 et, on gc spec)"
+      }
+    ]
+  },
+  "poseFix1108": {
+    "branch": "codex/pose-fix-1108-r1",
+    "date": "2026-11-08",
+    "from": "drill-anim/specs/deltoids-B-r2-gc1-et1.js",
+    "to": "drill-anim/specs/deltoids-B-r3.js",
+    "why": "2026-11-08 用户审核：半程土耳其起立身体来回晃 -> 去掉运行时求解器重写为标准半程 TGU（仰卧→肘撑→手撑→高桥→原路返回），离线逐帧烘焙：左腿伸直脚跟钉地、支撑臂不超伸、哑铃臂始终竖直锁定，骨盆首尾闭合无来回摆",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review"
+  },
+  "elbowTwistFix": {
+    "branch": "codex/elbow-twist-r1",
+    "date": "2026-11-10",
+    "from": "drill-anim/specs/deltoids-B-r3.js",
+    "to": "drill-anim/specs/deltoids-B-r4.js",
+    "supersedes": "drill-anim/specs/deltoids-B-r3.js",
+    "why": "2026-11-10 ROM 修复（tools/rom-spec/ROM.md r1.1）：在 r3 上左臂 upperArmTwist +15：前臂总扭转 foreTot 左 141°→126°（限 140），htw 22° 不变。肘部最小截面比 左 0.51→0.59（仍低，PR #38 r3 遗留，未完全解决）；R5 左 0.70→0.72；翻面 39→3；跨肩扭转 |2|°→12°；腕截面 1.00 不变；右侧未动；关节/手掌漂移 0 mm，求解警告不增，近身计数 0（密集 81 帧）。+30 时肘 0.68 但跨肩扭转增 24° 超判据；配方指向 deltoids-B-r4，supersedes deltoids-B-r3，reviewed=false",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review",
+    "elbowTwistFix": "r2",
+    "romFix": "r1.1"
+  },
+  "legacyFixR1": {
+    "branch": "codex/legacy-fix-r1",
+    "date": "2026-11-21",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/deltoids-B.json",
+    "from": "drill-anim/specs/deltoids-B-r4.js",
+    "to": "drill-anim/specs/deltoids-B-lfx1.js",
+    "why": "loaded right knee 12 cm inside the planted foot in the high bridge: planted foot hip-width (14 cm inward) + world knee pole so the shin stands over the foot",
+    "audit": "tools/legacy-audit-r1 (FINDINGS-LIVE @45a1c48)",
+    "reviewed": false
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/legacy-fix-r1/recipes/deltoids-B.json",
+    "from": "drill-anim/specs/deltoids-B-lfx1.js",
+    "to": "drill-anim/specs/deltoids-B-lfx2.js",
+    "why": "b2 2a 器械握持规则 grip1（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.grip right + 哑铃对准握槽。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+    "audit": "tools/legacy-fix-r2/b2 (probe.mjs + measure.py, crotchfix r2)",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/deltoids-B-lfx1.js",
+        "to": "drill-anim/specs/deltoids-B-lfx2.js",
+        "why": "b2 2a 器械握持规则 grip1（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.grip right + 哑铃对准握槽。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "specId": "deltoids-B-lfx3",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/deltoids-B-lfx2.js": "835b87035c74a25dc16ea4a32f2f39e018c91aa2757035d060122dd9512bbc1c",
+    "drill-anim/specs/deltoids-B-lfx1.js": "282a9785dd458b4738f9a8e18685eb46d7191c84e6573b916f367c832caed5e9",
+    "drill-anim/specs/deltoids-B-r4.js": "b36c14ec254342b988c4d97902c774168337362cb8f4f3975a8ef5c9eed45f83",
+    "drill-anim/specs/deltoids-B-r3.js": "37131bafe4824ff61273b1741aba57f7add344b903b942639a48f2e6fad66473",
+    "drill-anim/specs/deltoids-B-r2-gc1-et1.js": "9c10e3a3b2e9be59a5c0225b5e1e7d450393fde0c6d2f26b4d9142b528f5b75a",
+    "drill-anim/specs/deltoids-B-r2-gc1.js": "47c5ab4905d2f761b2b21033ddadf8fda6796504a7d93323be5cb500906569a9",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/arm-orient-r2.mjs": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "tools/fitness-r14-qua/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+  },
+  "supersedesRecipe": "catalog/production/legacy-fix-r2/recipes/deltoids-B.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/deltoids-B.json",
+    "from": "drill-anim/specs/deltoids-B-lfx2.js",
+    "to": "drill-anim/specs/deltoids-B-lfx3.js",
+    "why": "先用左肘和手掌支撑，再抬髋，右手哑铃保持在肩上方，目光跟随哑铃。"
+  }
+}

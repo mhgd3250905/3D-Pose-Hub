@@ -80,6 +80,17 @@ const textHash = file => hash(Buffer.from(fs.readFileSync(file, 'utf8').replace(
 assert.equal(textHash(path.join(root, 'specs/_r3-doorway-pull-up.mjs')), '40a255599d4c2c86c213b70841f628d489bfbbe90dcde8c1ef137c5e89fa0397', 'R3 doorway pull-up helper changed');
 assert.equal(textHash(path.join(root, 'specs/_r3-doorway-head-clearance-r2.mjs')), '16bef359e163a4ae84aef7e2033507b62dc69e44af0579ab338538b7a20d8ec0', 'R3 review helper changed: specs/_r3-doorway-head-clearance-r2.mjs');
 for (const [file, expected] of Object.entries({
+  '_supported-wrist-db-r2.mjs': '3499de92443e0dab3b07577bbb5398987dcd0e2fd96f22b137f93f582208e868',
+  '_floor-dumbbell-pair-r1.mjs': '4ffbb967628a9850b0c20e612b178dc2ebee4b5729e8b6f19ca2e49b810d23e4',
+  '_fixed-dumbbell-pair-r1.mjs': '84e869acdfdfd28000240845176294ed2188645a6d8d410d870d7c5084e78726',
+  '_dumbbell-hinge-pair-r1.mjs': '0f442ea6f22bb5705ed3875d78b93295253735a609749a04170175090215ed74',
+  '_chair-band-hip-r1.mjs': '41c1f18af4c0551d9da23c55e9cbb3b17fd6efc5d85095017872d798bc2e43b4',
+  '_supported-wrist-db-r3.mjs': '13e81f141137cd164030ce26f5fcc901d2538b8c32080bf63bc68854b4ca0bf7',
+  '_forefoot-hop-r1.mjs': '89f67e10b92ad19af9ca15fac880538e5ff8b74e48aa021bfe7f915d72802364',
+  '_db-squat-axis-r1.mjs': '5528fe9df0b9e14d866e55a3c791436187bd2e0c47c79d5819dc81724ec5556c',
+  '_floor-support-r3.mjs': 'e6692ddb745dc9bb6306e64900f8115328cd1b29b96035c162831dc7f411d336',
+  '_quad-knee-arc-r1.mjs': '981e17c5ddd715c73bc88c2241e48dfc188b34b880cb7d61e0d9ed1419c4fcdd',
+  '_quad-support-r3.mjs': '9f86ea295009ae8cbe2401492425f701151a809cf15529a84be145bd7b7b83e9',
   '_thomas.mjs': '5154ceb449ecaee9aaa8c370f8712bf9778229ac5bf2b77c2d8626dc2b2c6d9a',
   '_thomas-pr106.mjs': 'bb034087440df871aab2854180fcc9680d0b63119feedafeb2312c50e14e36fd',
   '_thomas-mirror.mjs': '478fa7a901007c40c9ed64d6dc0908e622cf60cef4d5f8018229385bc73c847d',

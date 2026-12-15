@@ -1,0 +1,173 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-reverse-fly",
+  "nameZh": "哑铃俯身飞鸟",
+  "spec": "drill-anim/specs/h-db-reverse-fly-r2.js",
+  "specSha256Lf": "49d896b00b0c853c9e8ab246eb67b7cc759992beae83a660ae1117c405de4c96",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "dumbbell-grasp",
+    "right": "dumbbell-grasp"
+  },
+  "camera": {
+    "dir": [
+      0.75,
+      0.55,
+      -1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.15,
+    "k": 0.9,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "向两侧打开至背部高度，肩胛向后收，肘部微弯。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-db-reverse-fly-r2.js",
+    "originalSpec": "drill-anim/specs/h-db-reverse-fly-lfx1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-db-reverse-fly-lfx1.js",
+        "sha256Lf": "c9927b291059f818b8fc64a9a34815a9c2620a92f32dad61559771529c37ecee"
+      },
+      {
+        "path": "drill-anim/specs/h-db-reverse-fly-kn1.js",
+        "sha256Lf": "66ceebe51520ab49222c5213769a5494ac6f6d1a4543900124169e46370d9b9b"
+      },
+      {
+        "path": "drill-anim/specs/_dumbbell-hinge-pair-r1.mjs",
+        "sha256Lf": "0f442ea6f22bb5705ed3875d78b93295253735a609749a04170175090215ed74"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb3h-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "kneeFix": {
+    "r1": {
+      "from": "drill-anim/specs/h-db-reverse-fly.js",
+      "to": "drill-anim/specs/h-db-reverse-fly-kn1.js",
+      "date": "2026-11-06",
+      "branch": "codex/knee-fix-r1",
+      "note": "knee fix r1 (2026-11-06) of h-db-reverse-fly.js: pelvis height rescaled to the v3 leg (kn-lib g); per-frame pelvis-y correction kn1y (hinge: knees soft ~17 deg, held through the lowering)"
+    }
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-db-reverse-fly.json",
+    "from": "drill-anim/specs/h-db-reverse-fly-kn1.js",
+    "to": "drill-anim/specs/h-db-reverse-fly-lfx1.js",
+    "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+    "audit": "tools/legacy-fix-r2/b2 (probe.mjs + measure.py, crotchfix r2)",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/h-db-reverse-fly-kn1.js",
+        "to": "drill-anim/specs/h-db-reverse-fly-lfx1.js",
+        "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "specId": "h-db-reverse-fly-r2",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-db-reverse-fly-lfx1.js": "c9927b291059f818b8fc64a9a34815a9c2620a92f32dad61559771529c37ecee",
+    "drill-anim/specs/h-db-reverse-fly-kn1.js": "66ceebe51520ab49222c5213769a5494ac6f6d1a4543900124169e46370d9b9b",
+    "drill-anim/specs/_dumbbell-hinge-pair-r1.mjs": "0f442ea6f22bb5705ed3875d78b93295253735a609749a04170175090215ed74",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "supersedesRecipe": "catalog/production/legacy-fix-r2/recipes/h-db-reverse-fly.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-db-reverse-fly.json",
+    "from": "drill-anim/specs/h-db-reverse-fly-lfx1.js",
+    "to": "drill-anim/specs/h-db-reverse-fly-r2.js",
+    "why": "向两侧打开至背部高度，肩胛向后收，肘部微弯。"
+  }
+}

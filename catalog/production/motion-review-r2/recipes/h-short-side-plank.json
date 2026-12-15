@@ -1,0 +1,135 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-short-side-plank",
+  "nameZh": "屈膝短杠杆侧平板",
+  "spec": "drill-anim/specs/h-short-side-plank-lfx3.js",
+  "specSha256Lf": "0e5ace34ef84d80b03ebff84044f6210bc72254f1ab5745b6bf6f8e90b7b987f",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      0.1,
+      1,
+      0.55
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "leftKnee",
+      "rightKnee",
+      "pelvis"
+    ],
+    "pad": 0.15,
+    "k": 0.85,
+    "at": 0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2; camera made static (drift 0) with original direction/fit.",
+    "cameraChanges": "k 0.45->0.85 (source framed only the torso on a square render); dir [0.18,0.12,1]->[0.1,1,0.55] (a03 tried [0.1,0.5,1], still hid the shins): the low square-on view looked straight down the floor forearm and hid the tucked shins, so the forearm plank read as a straight-arm palm plank. Pose unchanged: elbow y 0.023 m and palm on floor, knees 68 deg."
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-short-side-plank-lfx3.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "groundContactFix": {
+    "r1": {
+      "from": "drill-anim/specs/h-short-side-plank-rr2.js",
+      "to": "drill-anim/specs/h-short-side-plank-gc1.js",
+      "date": "2026-11-03",
+      "branch": "fix/ground-contact-r1"
+    }
+  },
+  "poseFixR1": {
+    "branch": "fix/gc-overlap-limb-r1",
+    "base": "fix/ground-contact-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/h-short-side-plank-gc1.js",
+        "to": "drill-anim/specs/h-short-side-plank-gc1-et1.js",
+        "why": "forearm twist: constant elbowTwist split (pose-fix r8 et, on gc spec)"
+      }
+    ]
+  },
+  "legacyFixR1": {
+    "branch": "codex/legacy-fix-r1",
+    "date": "2026-11-21",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-short-side-plank.json",
+    "from": "drill-anim/specs/h-short-side-plank-gc1-et1.js",
+    "to": "drill-anim/specs/h-short-side-plank-lfx1.js",
+    "why": "feet reversed + shins folded up: shins straight behind at knee height, feet plantar-flexed toes back, stacked",
+    "audit": "tools/legacy-audit-r1 (FINDINGS-LIVE @45a1c48)",
+    "reviewed": false
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r1/recipes/h-short-side-plank.json",
+    "from": "drill-anim/specs/h-short-side-plank-lfx1.js",
+    "to": "drill-anim/specs/h-short-side-plank-lfx2.js",
+    "why": "左肘移到肩下，微调骨盆高度和手掌位置。用当前骨长调整两腿的支撑高度，让小臂、小腿与下脚外缘贴垫，保留屈膝后收和八秒静止。"
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-short-side-plank-lfx1.js": "ab3b707317ad86e84a3b2f320b3a25c17b7f8be9b5819c943e48b4817060a976",
+    "drill-anim/specs/h-short-side-plank-lfx2.js": "1981fe0b9964a3db3e5b8eb2f59019352f5cc6479cc5c3264d38cb197e867110"
+  },
+  "reviewed": false,
+  "motionReviewR2": {
+    "baseRecipe": "catalog/production/motion-review-r1/recipes/h-short-side-plank.json",
+    "from": "drill-anim/specs/h-short-side-plank-lfx2.js",
+    "to": "drill-anim/specs/h-short-side-plank-lfx3.js",
+    "why": "上侧右手由悬空改为掌面轻靠髋部，右肘向身后回收，小臂和手指保持顺直。支撑侧、躯干、双腿与时长沿用 lfx2。"
+  }
+}

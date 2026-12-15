@@ -1,0 +1,153 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-wall-straddle",
+  "nameZh": "靠墙仰卧 V 字分腿",
+  "spec": "drill-anim/specs/h-wall-straddle-r2.js",
+  "specSha256Lf": "7adb60b27872e69b1c443f9cdf9bac06785879abe0dead13553df4518cca5440",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.8,
+      0.95,
+      0.22
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftAnkle",
+      "rightAnkle"
+    ],
+    "pad": 0.12,
+    "k": 0.9,
+    "at": 4.5,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        -0.256,
+        0,
+        0
+      ],
+      "size": [
+        1.4,
+        0.946,
+        0.006
+      ],
+      "yaw": 90,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "改用当前腿长和同平面圆弧。抬腿分开时稳定伸膝，让脚跟贴墙，手掌落垫避开墙面。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-wall-straddle-r2.js",
+    "originalSpec": "drill-anim/specs/h-wall-straddle-et1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-wall-straddle-et1.js",
+        "sha256Lf": "202085ddeb611f81e409faedb529f132e338811f42d8cf51a84bb19edcdd6476"
+      },
+      {
+        "path": "drill-anim/specs/h-wall-straddle.js",
+        "sha256Lf": "e2119b273d8fc552dbaa2adab7fa09d76103d78b861f46ed1a422f93e911cf28"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/h-wall-straddle.js",
+        "to": "drill-anim/specs/h-wall-straddle-et1.js",
+        "why": "pose-fix r9: fixed hand-vs-forearm twist 90-120 deg -> constant forearm roll {\"left\": 60, \"right\": -60}"
+      }
+    ]
+  },
+  "specId": "h-wall-straddle-r2",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-wall-straddle-et1.js": "202085ddeb611f81e409faedb529f132e338811f42d8cf51a84bb19edcdd6476",
+    "drill-anim/specs/h-wall-straddle.js": "e2119b273d8fc552dbaa2adab7fa09d76103d78b861f46ed1a422f93e911cf28",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/h-wall-straddle.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-wall-straddle.json",
+    "from": "drill-anim/specs/h-wall-straddle-et1.js",
+    "to": "drill-anim/specs/h-wall-straddle-r2.js",
+    "why": "改用当前腿长和同平面圆弧。抬腿分开时稳定伸膝，让脚跟贴墙，手掌落垫避开墙面。"
+  }
+}

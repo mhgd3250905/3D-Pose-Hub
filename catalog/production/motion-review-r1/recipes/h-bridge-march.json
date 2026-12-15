@@ -1,0 +1,116 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-bridge-march",
+  "nameZh": "臀桥交替踏步",
+  "spec": "drill-anim/specs/h-bridge-march-r4.js",
+  "specSha256Lf": "fd95cc9cc8ee6357ef289bf626c23a110ddd087be6ec9f2d42656e7a4e919dc8",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      0.3,
+      0.42,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftElbow"
+    ],
+    "pad": 0.12,
+    "k": 0.9,
+    "at": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        -0.22,
+        0,
+        0
+      ],
+      "size": [
+        1.83,
+        0.96,
+        0.006
+      ]
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "保留双臂约 20° 平放、掌心向下，调整肩头接垫和手腕扭转。垫宽改为 0.96 米以容纳双手。骨盆保持水平，右脚先抬，脚掌离垫约 9 厘米，左右交替两轮。"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-bridge-march.json",
+    "selectedSpec": "drill-anim/specs/h-bridge-march-r4.js",
+    "trainingDefinition": "catalog/production/v3-text/h-bridge-march.json"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-bridge-march-r3.js": "7eba75bf072d941a87f80a1407af0a542369f68115804924cb03851d0baa828d",
+    "drill-anim/specs/h-bridge-march-et1.js": "8e7777c59c71f589f50f2f9b076642e8f329cc84a8793b43472a49813c48f237",
+    "drill-anim/specs/h-bridge-march.js": "0bdb98cbd951c86c6f0ca93b04a164b2019ecec98c0cc8d45925543a92b8402c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/arm-orient-r2.mjs": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-bridge-march.json",
+    "from": "drill-anim/specs/h-bridge-march-r3.js",
+    "to": "drill-anim/specs/h-bridge-march-r4.js",
+    "why": "保留双臂约 20° 平放、掌心向下，调整肩头接垫和手腕扭转。垫宽改为 0.96 米以容纳双手。骨盆保持水平，右脚先抬，脚掌离垫约 9 厘米，左右交替两轮。"
+  },
+  "reviewed": false
+}

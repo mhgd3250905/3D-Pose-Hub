@@ -1,0 +1,159 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-suitcase-hold",
+  "nameZh": "单手哑铃静态提握抗侧屈",
+  "spec": "drill-anim/specs/h-suitcase-hold-r2.js",
+  "specSha256Lf": "b458af162ce2355c393a5733fbcecdc925d01da2e66bfae58b138f8b4c8c8bc7",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.65,
+      0.15,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "单手静态提铃时双肩水平，肘部自然伸展，握杆沿脚尖方向"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-suitcase-hold-r2.js",
+    "originalSpec": "drill-anim/specs/h-suitcase-hold-lfx1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-suitcase-hold-lfx1.js",
+        "sha256Lf": "307e4f10131961024a3326e7f5a92048d9c215f1392b743cd1790f268335a69f"
+      },
+      {
+        "path": "drill-anim/specs/h-suitcase-hold-kn1.js",
+        "sha256Lf": "9814ce3b375ae71ba1e31a9e7a4b7861f7b883f8c9097da7cb647c076f2c45af"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb3h-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "kneeFix": {
+    "r1": {
+      "from": "drill-anim/specs/h-suitcase-hold.js",
+      "to": "drill-anim/specs/h-suitcase-hold-kn1.js",
+      "date": "2026-11-06",
+      "branch": "codex/knee-fix-r1",
+      "note": "knee fix r1 (2026-11-06) of h-suitcase-hold.js: pelvis height rescaled to the v3 leg (kn-lib g); per-frame pelvis-y correction kn1y (standing leg straight ~5 deg)"
+    }
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-suitcase-hold.json",
+    "from": "drill-anim/specs/h-suitcase-hold-kn1.js",
+    "to": "drill-anim/specs/h-suitcase-hold-lfx1.js",
+    "why": "b2 2a 器械握持规则 grip1（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.grip right + 哑铃对准握槽。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+    "audit": "tools/legacy-fix-r2/b2 (probe.mjs + measure.py, crotchfix r2)",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/h-suitcase-hold-kn1.js",
+        "to": "drill-anim/specs/h-suitcase-hold-lfx1.js",
+        "why": "b2 2a 器械握持规则 grip1（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.grip right + 哑铃对准握槽。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "specId": "h-suitcase-hold-r2",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-suitcase-hold-lfx1.js": "307e4f10131961024a3326e7f5a92048d9c215f1392b743cd1790f268335a69f",
+    "drill-anim/specs/h-suitcase-hold-kn1.js": "9814ce3b375ae71ba1e31a9e7a4b7861f7b883f8c9097da7cb647c076f2c45af",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "supersedesRecipe": "catalog/production/legacy-fix-r2/recipes/h-suitcase-hold.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-suitcase-hold.json",
+    "from": "drill-anim/specs/h-suitcase-hold-lfx1.js",
+    "to": "drill-anim/specs/h-suitcase-hold-r2.js",
+    "why": "单手静态提铃时双肩水平，肘部自然伸展，握杆沿脚尖方向"
+  }
+}

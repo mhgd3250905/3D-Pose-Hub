@@ -1,0 +1,196 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-9090-hip-switch-planted",
+  "nameZh": "90/90 左右换髋（双脚不动）",
+  "spec": "drill-anim/specs/t-9090-hip-switch-planted-r2.js",
+  "specSha256Lf": "79693422db5098c89e33cc67c0bf5d56cfe450b2973ac800a338cc894b3bc836",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "tools/flare2-moves-r3/v5/v5r2-ext.js": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6",
+    "drill-anim/specs/t-9090-hip-switch-planted.js": "8c124468c77b46f0eae8570ef2cd112aabd0015ae1e3bf62174efebd9e26c447",
+    "drill-anim/specs/s-9090-lfx1.js": "11b4117ffadc9e5a20b43ad4dbb0d84b489def588139c37671c093b90ca7c683",
+    "drill-anim/revisions/hark-4080-v1/s-9090-switch/spec.js": "d658fa8466d17ecfe21dba9430d513724f95f4e84272df1a87076996ca0bcff7",
+    "drill-anim/specs/s-9090-r7.js": "5b0c65b3a360b99c28cbf1d68511be2c58537f2d67795e178163b02767c409d0",
+    "drill-anim/specs/s-9090-r6.js": "5ef665720c407d4122a33b049276e4745b3e832ad2c54b8fc3fe558a4b2bad84",
+    "drill-anim/specs/s-9090-r5.js": "5f64ad9f344c7fe0de534b4749cb7b64f81aafe7a766ca6361d586f25a6d8d62",
+    "drill-anim/specs/s-9090-r4-sc1-et1.js": "51a6ae0f55df087a8e91540b00bb923b31caf3cb65f8254434311cc432d78f32",
+    "drill-anim/specs/s-9090-r4-sc1.js": "a5a73849d3362cd677e8ad245964a736da6b14f8df1bd47d4d8a200ed688511d",
+    "drill-anim/specs/s-9090-r4.js": "3420c53f00535d35bfe9a209a38a37038e2eb3122f8c69711dfdf6b87af82c14",
+    "drill-anim/specs/s-9090-r3.js": "a787f597a5ba6071b2bb095e16016170f7563c689c73aa3875c32ea1938ef5ec",
+    "drill-anim/specs/s-9090-r2.js": "81d8d8629e9c90559dd715465ad4002e6bc7d3baa6a5e261eb3ad97a55f4aa2e",
+    "drill-anim/specs/s-9090.js": "78e9d75e8aaefecab5db9ae8921085d426cc50baac5f6ade796854f8a92e7f62",
+    "drill-anim/specs/_9090-feet.mjs": "3e9d1a0bc673d7b1e35e37a3e45d1aac5b7e2c910152b61bdf443358ef88af12",
+    "drill-anim/lib/foot-orient.mjs": "eb7b0452b75ef7701a2baf359908272bd3139a04ef56eacfffc4084b732ce431",
+    "drill-anim/lib/arm-orient-r2.mjs": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51",
+    "drill-anim/specs/s-9090-wu2.js": "ece3197af337a4f54157426a8d44b0e23fa2f0f921ed968e3deb6a5892c5c90a",
+    "drill-anim/specs/s-9090-wu1.js": "b43ae0e93ed0409d129db470af61d3fe1cbf38d8e41e070aca12fffe11222477"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.32,
+    "k": 1.15,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.55,
+      0.7,
+      0.8
+    ],
+    "fit": [
+      "head",
+      "leftKnee",
+      "rightKnee",
+      "pelvis",
+      "leftToe",
+      "rightToe"
+    ],
+    "at": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        1.5,
+        1.6,
+        0.006
+      ],
+      "yaw": 0,
+      "source": "s-9090-lfx1 / s-9090-switch spec props (hark-4080-v1)"
+    }
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Reuse the matching s-9090-wu2 seat correction, then lift the front knee pole slightly as its foot settles. Retain original ankle locations, forward arms, trunk orientation and switch timing."
+  },
+  "source": {
+    "brief": "Flare 练前热身（开哥实战版）r1 2026-11-25（hark-mhgd 19:49 派单，开哥 19:51 放行样片）练前热身：90/90 左右换髋（双脚不动；s-9090 的备选）",
+    "plans": "坐地，双腿 90/90；双脚着地不动，双膝同时倒向另一侧换成反向 90/90，一左一右算 1 次，共 10 次；上身直立（手位同 s-9090 换髋重做版：双手前伸）。现有 s-9090 的备选：双脚定点、臀部坐实",
+    "priorRecipeSpec": "t-9090-hip-switch-planted.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/lib/flare2-r2.mjs",
+        "sha256Lf": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r3.mjs",
+        "sha256Lf": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074"
+      },
+      {
+        "path": "tools/flare2-moves-r3/v5/v5r2-ext.js",
+        "sha256Lf": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6"
+      },
+      {
+        "path": "drill-anim/specs/t-9090-hip-switch-planted.js",
+        "sha256Lf": "8c124468c77b46f0eae8570ef2cd112aabd0015ae1e3bf62174efebd9e26c447"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-lfx1.js",
+        "sha256Lf": "11b4117ffadc9e5a20b43ad4dbb0d84b489def588139c37671c093b90ca7c683"
+      },
+      {
+        "path": "drill-anim/revisions/hark-4080-v1/s-9090-switch/spec.js",
+        "sha256Lf": "d658fa8466d17ecfe21dba9430d513724f95f4e84272df1a87076996ca0bcff7"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-r7.js",
+        "sha256Lf": "5b0c65b3a360b99c28cbf1d68511be2c58537f2d67795e178163b02767c409d0"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-r6.js",
+        "sha256Lf": "5ef665720c407d4122a33b049276e4745b3e832ad2c54b8fc3fe558a4b2bad84"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-r5.js",
+        "sha256Lf": "5f64ad9f344c7fe0de534b4749cb7b64f81aafe7a766ca6361d586f25a6d8d62"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-r4-sc1-et1.js",
+        "sha256Lf": "51a6ae0f55df087a8e91540b00bb923b31caf3cb65f8254434311cc432d78f32"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-r4-sc1.js",
+        "sha256Lf": "a5a73849d3362cd677e8ad245964a736da6b14f8df1bd47d4d8a200ed688511d"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-r4.js",
+        "sha256Lf": "3420c53f00535d35bfe9a209a38a37038e2eb3122f8c69711dfdf6b87af82c14"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-r3.js",
+        "sha256Lf": "a787f597a5ba6071b2bb095e16016170f7563c689c73aa3875c32ea1938ef5ec"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-r2.js",
+        "sha256Lf": "81d8d8629e9c90559dd715465ad4002e6bc7d3baa6a5e261eb3ad97a55f4aa2e"
+      },
+      {
+        "path": "drill-anim/specs/s-9090.js",
+        "sha256Lf": "78e9d75e8aaefecab5db9ae8921085d426cc50baac5f6ade796854f8a92e7f62"
+      },
+      {
+        "path": "drill-anim/specs/_9090-feet.mjs",
+        "sha256Lf": "3e9d1a0bc673d7b1e35e37a3e45d1aac5b7e2c910152b61bdf443358ef88af12"
+      },
+      {
+        "path": "drill-anim/lib/foot-orient.mjs",
+        "sha256Lf": "eb7b0452b75ef7701a2baf359908272bd3139a04ef56eacfffc4084b732ce431"
+      },
+      {
+        "path": "drill-anim/lib/arm-orient-r2.mjs",
+        "sha256Lf": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-wu2.js",
+        "sha256Lf": "ece3197af337a4f54157426a8d44b0e23fa2f0f921ed968e3deb6a5892c5c90a"
+      },
+      {
+        "path": "drill-anim/specs/s-9090-wu1.js",
+        "sha256Lf": "b43ae0e93ed0409d129db470af61d3fe1cbf38d8e41e070aca12fffe11222477"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "t-9090-hip-switch-planted-r2",
+  "supersedesRecipe": "catalog/production/flare-warmup-r1/recipes/t-9090-hip-switch-planted.json",
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/flare-warmup-r1/recipes/t-9090-hip-switch-planted.json",
+    "from": "drill-anim/specs/t-9090-hip-switch-planted.js",
+    "to": "drill-anim/specs/t-9090-hip-switch-planted-r2.js",
+    "why": "校正双膝翻过正中时臀部穿垫和前膝落垫的残余误差，保持双脚原地滚动、躯干直立和双手前伸。"
+  }
+}

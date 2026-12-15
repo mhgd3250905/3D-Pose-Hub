@@ -1,0 +1,110 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-wall-slide-lift-off",
+  "nameZh": "面墙上滑离墙",
+  "spec": "drill-anim/specs/h-wall-slide-lift-off-r3.js",
+  "specSha256Lf": "36dd7cb3e75a873a1059350c5d50d0d48fe61c52a9f09ed3d65f0c2b96d09865",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      0.43,
+      0.15,
+      1
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.15,
+    "k": 1,
+    "at": 2.1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.05,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "固定足底与躯干，校正两肘弯曲方向和前臂旋转，保留贴墙上滑、离墙与复位节奏。"
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-wall-slide-lift-off-r3.js",
+    "originalSpec": "drill-anim/specs/h-wall-slide-lift-off-r2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      }
+    ]
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "provenance": {
+    "sourceBranch": "drill/full-body-gaps-r1",
+    "snapshot": "ee52a667e5eebb0d76a456bd5564469f4a335bd4",
+    "recipe": "catalog/production/home-essentials-r4/recipes/h-wall-slide-lift-off.json",
+    "recipeSha256Lf": "30de38e459b00950c030d58f85e7981e0fffa466cb32104a50384d6a7cbd6f28",
+    "spec": "drill-anim/specs/h-wall-slide-lift-off-r2.js",
+    "specSha256Lf": "57f0315a2d2bc45d7a920932b98950425622963f40f50df2d00dae996b3a5fa9",
+    "text": "catalog/production/v3-text/h-wall-slide-lift-off.json",
+    "textSha256Lf": "53d5f662a0eee50c97debb3a54bcf6c55acb2cc04698942eaa8a6797a8719b50"
+  },
+  "specId": "h-wall-slide-lift-off-r3",
+  "sampledOnly": true,
+  "supersedesRecipe": "catalog/production/home-essentials-r4/recipes/h-wall-slide-lift-off.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/home-essentials-r4/recipes/h-wall-slide-lift-off.json",
+    "from": "drill-anim/specs/h-wall-slide-lift-off-r2.js",
+    "to": "drill-anim/specs/h-wall-slide-lift-off-r3.js",
+    "why": "固定足底与躯干，校正两肘弯曲方向和前臂旋转，保留贴墙上滑、离墙与复位节奏。"
+  }
+}

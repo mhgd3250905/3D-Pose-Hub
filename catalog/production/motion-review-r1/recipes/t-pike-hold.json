@@ -1,0 +1,88 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-pike-hold",
+  "nameZh": "地面派克支撑",
+  "spec": "drill-anim/specs/t-pike-hold-r2.js",
+  "specSha256Lf": "470ed35897cd3358dda406bf9fdcc5c855c8a9e8f49d89eb4e11ca1d862ffec0",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.2,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.05,
+      0.15,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder"
+    ],
+    "at": 4
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Preserve the eight-second shoulder push and hold. Solve shoulder elevation before arm reach and hinge the toes against the mat."
+  },
+  "source": {
+    "brief": "Flare 2.0 新动作清单 2026-11-20 (Google 表 1njBhCNMs-iliNbt3gKxDwCZnpQBxQoi-yPFRGQHmJwk) P2-2",
+    "plans": "1 个计划：阶段 11/15 初级（徒手）"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "t-pike-hold-r2",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/t-pike-hold.js": "80192277b71170f3d7614423723820d5ff82062bb67ccad9581c7f8edec5d466",
+    "drill-anim/specs/t-elevated-pike-hold-r2.js": "da4a0e1466211ec9a6ac380a6aad408c1bde344d120ac508d206510760fc1d9e",
+    "drill-anim/specs/t-elevated-pike-hold.js": "625f66f67da6691234af9c924ac7afd9c4aa076b39e492c4f526b2cbf2739715",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "supersedesRecipe": "catalog/production/flare2-moves-r1/recipes/t-pike-hold.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/flare2-moves-r1/recipes/t-pike-hold.json",
+    "from": "drill-anim/specs/t-pike-hold.js",
+    "to": "drill-anim/specs/t-pike-hold-r2.js",
+    "why": "保持 8 秒周期和直臂顶肩。让膝盖朝前微屈，前脚掌平贴垫面，双手与肩同宽，耳朵保持在两臂之间。"
+  }
+}

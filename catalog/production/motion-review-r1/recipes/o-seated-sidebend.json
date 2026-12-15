@@ -1,0 +1,149 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "o-seated-sidebend",
+  "nameZh": "坐椅单臂侧伸",
+  "spec": "drill-anim/specs/o-seated-sidebend-r4.js",
+  "specSha256Lf": "654aa1669753d90f5583c39fdc6bcaa51b4154f19f027fec4545382450c6cefb",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.25,
+      0.16,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.18,
+    "k": 0.9,
+    "at": 3.5,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "右臂上伸时保持手腕自然，两侧臀部坐实，膝踝随动。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/o-seated-sidebend-r4.js",
+    "originalSpec": "drill-anim/specs/o-seated-sidebend-r3.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/o-seated-sidebend-r3.js",
+        "sha256Lf": "2fbc8608ef444e2a22ab540ea334cbd949d9e90071a4a42c766d0510dea9c25a"
+      },
+      {
+        "path": "drill-anim/specs/o-seated-sidebend-rr2-et1.js",
+        "sha256Lf": "1fee6d8699b2dc997ff3fe8fe207aec619b74069e39549fe9271e5e6ec90851e"
+      },
+      {
+        "path": "drill-anim/specs/o-seated-sidebend-rr2.js",
+        "sha256Lf": "6449a6967b2d1d916bc850e82164015d030ecb836d8e163fe45a75cafa3db22a"
+      },
+      {
+        "path": "drill-anim/specs/o-seated-sidebend-rr1.js",
+        "sha256Lf": "d0dbfa3c0d8f8b29fe4bcf330b3a07914e33373e0e2b1663f507f55ce03f4ca7"
+      },
+      {
+        "path": "drill-anim/lib/arm-orient-r2.mjs",
+        "sha256Lf": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/o-seated-sidebend-rr2.js",
+        "to": "drill-anim/specs/o-seated-sidebend-rr2-et1.js",
+        "why": "forearm twist: constant elbowTwist split (pose-fix r2 et)"
+      }
+    ]
+  },
+  "elbowTwistFix": {
+    "branch": "codex/elbow-twist-r1",
+    "date": "2026-11-09",
+    "from": "drill-anim/specs/o-seated-sidebend-rr2-et1.js",
+    "to": "drill-anim/specs/o-seated-sidebend-r3.js",
+    "supersedes": "drill-anim/specs/o-seated-sidebend-r2.js",
+    "why": "2026-11-09 先定朝向、后调扭转重做（r1 肩部变差）：右臂上举，上臂不动（r1 转上臂 125°，R5 0.45→0.29），仅前臂滚转 elbowTwist -225。肘部最小截面比 右 0.36→0.89，跨肘扭转 180°→67°；肩部截面 0.30 不变、R5 0.45 不变、翻面 265→260、跨肩扭转 38° 不变；关节/手掌漂移 0 mm，求解警告不增；手对前臂扭转 25°→88°",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review",
+    "elbowTwistFix": "r2"
+  },
+  "specId": "o-seated-sidebend-r4",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/o-seated-sidebend-r3.js": "2fbc8608ef444e2a22ab540ea334cbd949d9e90071a4a42c766d0510dea9c25a",
+    "drill-anim/specs/o-seated-sidebend-rr2-et1.js": "1fee6d8699b2dc997ff3fe8fe207aec619b74069e39549fe9271e5e6ec90851e",
+    "drill-anim/specs/o-seated-sidebend-rr2.js": "6449a6967b2d1d916bc850e82164015d030ecb836d8e163fe45a75cafa3db22a",
+    "drill-anim/specs/o-seated-sidebend-rr1.js": "d0dbfa3c0d8f8b29fe4bcf330b3a07914e33373e0e2b1663f507f55ce03f4ca7",
+    "drill-anim/lib/arm-orient-r2.mjs": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51"
+  },
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/o-seated-sidebend.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/o-seated-sidebend.json",
+    "from": "drill-anim/specs/o-seated-sidebend-r3.js",
+    "to": "drill-anim/specs/o-seated-sidebend-r4.js",
+    "why": "右臂上伸时保持手腕自然，两侧臀部坐实，膝踝随动。"
+  }
+}

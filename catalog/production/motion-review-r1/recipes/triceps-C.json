@@ -1,0 +1,145 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "triceps-C",
+  "nameZh": "双杠臂屈伸",
+  "spec": "drill-anim/specs/triceps-C-lfx2.js",
+  "specSha256Lf": "26efc8ef4d404f60ae9a5d3ad681c4496c86afa469de5537b13766f3dc97c416",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "bar-grasp",
+    "right": "bar-grasp"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.3,
+      -0.45
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftElbow"
+    ],
+    "pad": 0.22,
+    "k": 1,
+    "at": 0.6,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "双拳按 V5 握持轴贴合 32 毫米双杠，计入顶端沉肩求解臂长。下放时肩前移至大臂近水平，屈膝随躯干稳定升降，保留 8 秒两次节奏。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/triceps-C-lfx2.js",
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/triceps-C.json",
+    "trainingDefinition": "catalog/production/v3-text/triceps-C.json"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedBarGrip": {
+    "profile": "fixed-bar-grip-r1",
+    "bars": {
+      "left": {
+        "bar": [
+          0.25,
+          1.15,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "palm": [
+          1,
+          0,
+          0
+        ]
+      },
+      "right": {
+        "bar": [
+          -0.25,
+          1.15,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "palm": [
+          -1,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/triceps-C-lfx1.js": "2a4f523cd19d002730d864a88edba9fc71e98f360ce7c27f3c4e7fb40d3a40c0",
+    "drill-anim/specs/triceps-C.js": "044f0caab99294418458b3e63048cd9061ed1f46e67863f4573c11c98bb3bcfb",
+    "drill-anim/specs/_thomas-armfix-r1.mjs": "468a68bea0a4d99e4088eb25ce045b64e0b5d6530882f84022a5ddb7e8936b77",
+    "tools/action-completion-v3-r2/fixed-bar-grip-r1.mjs": "2781e8605b9d2fcc44bb253924bfa091e56cc0c9b45a81156e0644f2537b8f02",
+    "drill-anim/lib/grip.mjs": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/triceps-C.json",
+    "from": "drill-anim/specs/triceps-C-lfx1.js",
+    "to": "drill-anim/specs/triceps-C-lfx2.js",
+    "why": "双拳按 V5 握持轴贴合 32 毫米双杠，计入顶端沉肩求解臂长。下放时肩前移至大臂近水平，屈膝随躯干稳定升降，保留 8 秒两次节奏。"
+  },
+  "reviewed": false
+}

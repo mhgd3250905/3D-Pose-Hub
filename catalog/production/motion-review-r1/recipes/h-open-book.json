@@ -1,0 +1,358 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-open-book",
+  "nameZh": "侧卧开书式",
+  "spec": "drill-anim/specs/h-open-book-r13.js",
+  "specSha256Lf": "60b74ba124ce938a46eda0d779ef0a09faed65fcfaef39b67321438a1afc736a",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      0.15,
+      0.65,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "rightKnee",
+      "leftKnee",
+      "rightElbow",
+      "shoulderCenter",
+      "leftElbow"
+    ],
+    "pad": 0.14,
+    "k": 0.75,
+    "drift": 0,
+    "at": 4,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "保留头枕、屈髋屈膝与开书轨迹。调整下肩的离地高度，手腕随手臂展开。"
+  },
+  "source": {
+    "inventory": "catalog/production/remaining-actions-v3-20261028-r1.json",
+    "preparationReview": "tools/action-completion-v3/home-review.json",
+    "originalSpec": "drill-anim/specs/h-open-book-r12.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-open-book-r12.js",
+        "sha256Lf": "2cb82994e3c15d6f934afbba049dc70834bc217dc75e860da62d4aa4ce5d4dfb"
+      },
+      {
+        "path": "drill-anim/specs/h-open-book-r9.js",
+        "sha256Lf": "b439ef7c362f8b75ea839e6007a4995a4547724f662375abb1f8e6fa79240609"
+      },
+      {
+        "path": "drill-anim/specs/h-open-book-r8-gc1.js",
+        "sha256Lf": "ef268e5a1f718ab73c1cbd753ea19479e782bf99e035134846c7cf320d081e58"
+      },
+      {
+        "path": "drill-anim/specs/h-open-book-r8.js",
+        "sha256Lf": "ccd85ac18c7318b7b7e51e1a3686a7381997485a7bf2792e7b953c56ee4a5f18"
+      },
+      {
+        "path": "drill-anim/specs/h-open-book-r3.js",
+        "sha256Lf": "947ffd50ec73df5da3a7bbbed2a9dd94d604046c421b49f82ea8bd668442abb9"
+      },
+      {
+        "path": "drill-anim/specs/h-open-book.js",
+        "sha256Lf": "ac1d44bde6425f51a26b003cb07244ec41baec83af299a5d55f1dbdd49a192cd"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/specs/h-open-book-r10.js",
+        "sha256Lf": "257b37784edbbf2cb0d518f1b5cf06b7941f2d998aeeeddd5f1408ae99f7209d"
+      },
+      {
+        "path": "drill-anim/specs/h-open-book-r11.js",
+        "sha256Lf": "6872b688a75c7c056200a9cc520b957c0413e3e6809ed6f74ad042d32ccef107"
+      }
+    ],
+    "priorRecipeSpec": "h-open-book-r3.js",
+    "selectedSpec": "drill-anim/specs/h-open-book-r13.js"
+  },
+  "reviewPlan": {
+    "status": "source-ready-awaiting-preview",
+    "durationSeconds": 8,
+    "previewTimesSeconds": [
+      0,
+      0.2,
+      0.4,
+      1.5,
+      2,
+      3.4,
+      4,
+      4.6,
+      6,
+      7.6,
+      8
+    ],
+    "coverTimeSeconds": 4,
+    "primaryView": "Lower the near-overhead source direction to show opening arm and fixed knee stack together.",
+    "additionalViews": [
+      "opposite",
+      "side"
+    ],
+    "checks": [
+      "Knees remain stacked during thoracic opening.",
+      "Head cushion supports the head without intersection.",
+      "Elevated side view shows the top arm arc, chest rotation and stationary lower body.",
+      "Inspect actual wrist and ankle quaternion paths at every frame, not only endpoint directions: shortest consecutive rotation, total turn, hand/sole facing, left/right consistency and loop seam."
+    ],
+    "fullCycleRequired": true,
+    "contentBounds": "union of visible body and necessary props over all output frames; one rectangle for the whole clip",
+    "groundShadow": false,
+    "groundProps": "Keep necessary support mat/wall/cushion as explicit props; exclude shadow/stage helpers.",
+    "rotationEvidence": {
+      "status": "historical-descriptor-only-r5; r6 actual full-cycle verification pending",
+      "sampleRate": 30,
+      "samples": 241,
+      "channels": {
+        "hands.left.finger": {
+          "frame": "hips",
+          "maxStepDegrees": 0,
+          "endpointDegrees": 0,
+          "zeroVectorFrames": [],
+          "stepsOver30Degrees": []
+        },
+        "hands.left.normal": {
+          "frame": "hips",
+          "maxStepDegrees": 0,
+          "endpointDegrees": 0,
+          "zeroVectorFrames": [],
+          "stepsOver30Degrees": []
+        },
+        "hands.right.finger": {
+          "frame": "chest",
+          "maxStepDegrees": 2.7278176609943157,
+          "endpointDegrees": 0,
+          "zeroVectorFrames": [],
+          "stepsOver30Degrees": []
+        },
+        "hands.right.normal": {
+          "frame": "chest",
+          "maxStepDegrees": 2.7278176609943157,
+          "endpointDegrees": 0,
+          "zeroVectorFrames": [],
+          "stepsOver30Degrees": []
+        }
+      },
+      "initialRotationLists": [
+        {
+          "path": "pose.hips.rot",
+          "value": [
+            [
+              [
+                0,
+                0,
+                1
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "path": "pose.chest.waist",
+          "value": [
+            [
+              [
+                0,
+                0,
+                1
+              ],
+              11
+            ],
+            [
+              [
+                1,
+                0,
+                0
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "path": "pose.feet.left.rot",
+          "value": [
+            [
+              [
+                0,
+                -1,
+                0
+              ],
+              12
+            ]
+          ]
+        },
+        {
+          "path": "pose.feet.right.rot",
+          "value": [
+            [
+              [
+                1,
+                0,
+                0
+              ],
+              7
+            ],
+            [
+              [
+                0,
+                -1,
+                0
+              ],
+              12
+            ]
+          ]
+        }
+      ],
+      "limits": [
+        "This checks authored descriptor vectors and raw foot angles. It does not measure actual wrist/ankle bone quaternions, IK pole branch changes or skinned twists.",
+        "Large raw Euler angles or identical endpoint orientations alone do not establish a defect. Root GPU capture must inspect actual continuous rotations."
+      ],
+      "sourceSpec": "drill-anim/specs/h-open-book-r5.js"
+    },
+    "phase": "low-resolution-template-preview",
+    "fullResolutionProduction": "deferred-until-per-action-user-acceptance",
+    "previewGroup": "later-group"
+  },
+  "risks": [
+    "Head cushion, stacked-leg contact and top-arm sweep need GPU surface inspection.",
+    "Other thoracic-rotation positions cover related mechanisms; retain this side-lying variant without calling it a newly invented mechanism.",
+    "Current body retains v3 legs/trunk; changing the runtime label alone does not retarget old absolute coordinates.",
+    "Support, relaxed, assist and non-dumbbell native grips require their own rendered checks; fixed dumbbell acceptance does not apply."
+  ],
+  "reviewed": false,
+  "releaseEligible": false,
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "supersedesRecipe": "catalog/production/remaining32-r4/groups/home/h-open-book.json",
+  "templateReview": {
+    "status": "pending-current-corrections-review",
+    "scope": "New body corrective combination must be replayed; historical motion/camera approval remains bound to its original evidence."
+  },
+  "finalization": {
+    "stage": "awaiting-r8-full-cycle-support-validation",
+    "baselineVersion": "remaining32-template-optimizations-20261029-r1",
+    "knownIssuesResolved": false,
+    "userReviewed": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "contactCorrection": {
+    "revision": "h-open-book-r8",
+    "status": "keyframe-support-candidate-awaiting-full-cycle-and-user",
+    "cpuEvidence": "F:/PoseHub-v2-production/template-finalization-20261029/planning/open-book-r8-final-support-cpu.json",
+    "gpuEvidence": "F:/PoseHub-v2-production/template-finalization-20261029/probes/open-book-r8-support-r1/visual-review.json",
+    "baselineMinYmm": -13.65169923992365,
+    "keyframeMinYmm": 0.31930532988438953,
+    "hipGroundClearanceMm": 0.5034098912302462,
+    "headPillowClearanceMm": [
+      1.2143862170953534,
+      1.531924344943425
+    ],
+    "priorCandidates": [
+      "h-open-book-r6: incomplete support",
+      "h-open-book-r7: rejected shared hip penetration"
+    ]
+  },
+  "groundContactFix": {
+    "r1m2": {
+      "from": "drill-anim/specs/h-open-book-r8.js",
+      "to": "drill-anim/specs/h-open-book-r8-gc1.js",
+      "date": "2026-11-04",
+      "branch": "fix/ground-contact-r1",
+      "note": "head pillow moved +82 mm along +X and lowered 2.9 mm (top 0.2191); body unchanged"
+    }
+  },
+  "v4Prep": {
+    "branch": "codex/v4-prep",
+    "date": "2026-11-12",
+    "from": "drill-anim/specs/h-open-book-r8-gc1.js",
+    "to": "drill-anim/specs/h-open-book-r12.js",
+    "why": "open-book-arm-r1：上侧手臂直臂扫掠，保持段手离地约 5 cm；沙箱四视角小图对比后用户 2026-11-12 15:59 选定 r12",
+    "reviewed": false
+  },
+  "specId": "h-open-book-r13",
+  "userAccepted": false,
+  "fullCycleValidated": false,
+  "sampledOnly": true,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-open-book-r12.js": "2cb82994e3c15d6f934afbba049dc70834bc217dc75e860da62d4aa4ce5d4dfb",
+    "drill-anim/specs/h-open-book-r9.js": "b439ef7c362f8b75ea839e6007a4995a4547724f662375abb1f8e6fa79240609",
+    "drill-anim/specs/h-open-book-r8-gc1.js": "ef268e5a1f718ab73c1cbd753ea19479e782bf99e035134846c7cf320d081e58",
+    "drill-anim/specs/h-open-book-r8.js": "ccd85ac18c7318b7b7e51e1a3686a7381997485a7bf2792e7b953c56ee4a5f18",
+    "drill-anim/specs/h-open-book-r3.js": "947ffd50ec73df5da3a7bbbed2a9dd94d604046c421b49f82ea8bd668442abb9",
+    "drill-anim/specs/h-open-book.js": "ac1d44bde6425f51a26b003cb07244ec41baec83af299a5d55f1dbdd49a192cd",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/h-open-book-r10.js": "257b37784edbbf2cb0d518f1b5cf06b7941f2d998aeeeddd5f1408ae99f7209d",
+    "drill-anim/specs/h-open-book-r11.js": "6872b688a75c7c056200a9cc520b957c0413e3e6809ed6f74ad042d32ccef107"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining32-r4/groups/home/h-open-book.json",
+    "from": "drill-anim/specs/h-open-book-r12.js",
+    "to": "drill-anim/specs/h-open-book-r13.js",
+    "why": "保留头枕、屈髋屈膝与开书轨迹。调整下肩的离地高度，手腕随手臂展开。"
+  }
+}

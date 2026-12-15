@@ -1,0 +1,105 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-supine-straddle-upper-back-shift",
+  "nameZh": "仰卧分腿上背慢移重",
+  "spec": "drill-anim/specs/h-supine-straddle-upper-back-shift-r3.js",
+  "specSha256Lf": "acc5ce555a599789a8c211a58be89f45fc8739e7fd4ac019016cde4547797dce",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/h-supine-straddle-upper-back-shift-r2.js": "0b4f8645b75dd6266d21289e77e2b9c37379fa12164c44cbc19efd6fb3734f0e"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      0.41,
+      1.035,
+      -0.95
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.17,
+    "k": 1,
+    "drift": 0,
+    "at": 2.5,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "保留上背左右移动和头部角度，调整垫面高度与手腕方向。"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-supine-straddle-upper-back-shift-r3.js",
+    "originalSpec": "drill-anim/specs/h-supine-straddle-upper-back-shift-r2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/h-supine-straddle-upper-back-shift-r2.js",
+        "sha256Lf": "0b4f8645b75dd6266d21289e77e2b9c37379fa12164c44cbc19efd6fb3734f0e"
+      }
+    ]
+  },
+  "specId": "h-supine-straddle-upper-back-shift-r3",
+  "sampledOnly": true,
+  "supersedesRecipe": "catalog/production/full-body-gaps-r2/recipes/h-supine-straddle-upper-back-shift.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/full-body-gaps-r2/recipes/h-supine-straddle-upper-back-shift.json",
+    "from": "drill-anim/specs/h-supine-straddle-upper-back-shift-r2.js",
+    "to": "drill-anim/specs/h-supine-straddle-upper-back-shift-r3.js",
+    "why": "保留上背左右移动和头部角度，调整垫面高度与手腕方向。"
+  }
+}

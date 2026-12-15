@@ -1,0 +1,129 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "hamstrings-C",
+  "nameZh": "GHD 北欧离心",
+  "spec": "drill-anim/specs/hamstrings-C-r2.js",
+  "specSha256Lf": "4191fcf874eb1f8cf6ea254415e84f81895758d1dc5fc180f7b177ca6f01af40",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.3,
+      0.2
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.3,
+    "k": 1,
+    "at": 3.4,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "按当前腿长校准踏板、滚轮和圆垫，膝盖定住后躯干与大腿一起向前倾"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/hamstrings-C-r2.js",
+    "originalSpec": "drill-anim/specs/hamstrings-C-r1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/hamstrings-C-r1.js",
+        "sha256Lf": "75769edb9e4f5d305e16e98245b0de04b2897b4e216e7ececbfa3845a29c66af"
+      },
+      {
+        "path": "drill-anim/specs/hamstrings-C.js",
+        "sha256Lf": "15e0a69e1eb3f89798288da8a17f38a22f15e70646471c0210b8709e8c771f83"
+      },
+      {
+        "path": "drill-anim/lib/arm-orient-r2.mjs",
+        "sha256Lf": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "elbowTwistFix": {
+    "branch": "codex/elbow-twist-r1",
+    "date": "2026-11-10",
+    "from": "drill-anim/specs/hamstrings-C.js",
+    "to": "drill-anim/specs/hamstrings-C-r1.js",
+    "supersedes": "drill-anim/specs/hamstrings-C.js",
+    "why": "2026-11-10 ROM 修复（tools/rom-spec/ROM.md r1.1）：upperArmTwist 左 +10 / 右 −10：前臂总扭转 foreTot 两侧 147°→138°（限 140），htw 15° 不变。肘部最小截面比 0.94 不变；R5 0.97→0.94（−0.03，在判据内）；翻面 0→2；跨肩扭转 |3|°→13°；腕截面 1.00 不变；关节/手掌漂移 0 mm，求解警告不增，近身计数 0（密集 81 帧）；配方指向 hamstrings-C-r1，supersedes hamstrings-C，reviewed=false",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review",
+    "elbowTwistFix": "r2",
+    "romFix": "r1.1"
+  },
+  "specId": "hamstrings-C-r2",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/hamstrings-C-r1.js": "75769edb9e4f5d305e16e98245b0de04b2897b4e216e7ececbfa3845a29c66af",
+    "drill-anim/specs/hamstrings-C.js": "15e0a69e1eb3f89798288da8a17f38a22f15e70646471c0210b8709e8c771f83",
+    "drill-anim/lib/arm-orient-r2.mjs": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51"
+  },
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/hamstrings-C.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/hamstrings-C.json",
+    "from": "drill-anim/specs/hamstrings-C-r1.js",
+    "to": "drill-anim/specs/hamstrings-C-r2.js",
+    "why": "按当前腿长校准踏板、滚轮和圆垫，膝盖定住后躯干与大腿一起向前倾"
+  }
+}

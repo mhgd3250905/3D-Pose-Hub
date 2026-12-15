@@ -1,0 +1,124 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-cross-legged-sit-to-stand",
+  "nameZh": "盘腿坐到站起（不扶手）",
+  "nameEn": "Cross-Legged Sit to Stand (No Hands)",
+  "spec": "drill-anim/specs/h-cross-legged-sit-to-stand-r2.js",
+  "specSha256Lf": "b593a3ac1ce799370c71e6821e6b45f8ca3df4e1486a241f400f547b7208e1a3",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/neck-relief-floor-r1.mjs": "6e8614d4de1a0c95979a8ec8e9ac96e7a46583914da074e694bfc25fe44f5e3b",
+    "drill-anim/specs/h-cross-legged-sit-to-stand.js": "8c06e5ece5638a0a3a135605a169872fe556387f384b1c56a104b949eb9ccdc4",
+    "drill-anim/specs/_fb11h-raise.mjs": "5f7f18bffc2d1a6db24b4d7e5ec08fb5bca6dde685688f2eeec846b81d6b27bb"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.55,
+      0.15,
+      0.83
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 3.0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "两脚前后错开，坐姿调整脚掌朝向，腿交叉时骨盆随站姿转动；双手始终平举，校准臀部和鞋底与垫面间距。"
+  },
+  "source": {
+    "brief": "健身动作 fitness-b5（Hark 分支 qua/fitness-b5-hark，用户 2026-12-04）：只出沙箱预览拼图，mp4 交渲染机：盘腿坐到站起（不扶手）",
+    "plans": "盘腿坐在垫上（小腿在体前交叉、两脚在对侧大腿下，右小腿在前），双臂全程向前平举（手不碰地、不碰腿）；身体前倾、交叉的双脚收回并翻到脚掌踩地（右脚在左脚前、偏左），重心移到脚上，直接站起（双脚仍交叉）；再原路坐回：屈膝成交叉深蹲、臀部坐回垫面、小腿收回盘腿；头随胸走（颈部中立）；一次 12 s：坐 1 s、臀部不离垫把脚收回翻到脚掌 1.2 s、臀部抬起到脚上方 1.2 s、站起 2.2 s、站 1 s，原路返回",
+    "selectedSpec": "drill-anim/specs/h-cross-legged-sit-to-stand-r2.js",
+    "relatedPublishedAction": "h-chair-sit-to-stand",
+    "originalSpec": "drill-anim/specs/h-cross-legged-sit-to-stand.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb3h-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/neck-relief-floor-r1.mjs",
+        "sha256Lf": "6e8614d4de1a0c95979a8ec8e9ac96e7a46583914da074e694bfc25fe44f5e3b"
+      },
+      {
+        "path": "drill-anim/specs/h-cross-legged-sit-to-stand.js",
+        "sha256Lf": "8c06e5ece5638a0a3a135605a169872fe556387f384b1c56a104b949eb9ccdc4"
+      },
+      {
+        "path": "drill-anim/specs/_fb11h-raise.mjs",
+        "sha256Lf": "5f7f18bffc2d1a6db24b4d7e5ec08fb5bca6dde685688f2eeec846b81d6b27bb"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-cross-legged-sit-to-stand-r2",
+  "supersedesRecipe": "catalog/production/fitness-b5-hark/recipes/h-cross-legged-sit-to-stand.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-b5-hark/recipes/h-cross-legged-sit-to-stand.json",
+    "from": "drill-anim/specs/h-cross-legged-sit-to-stand.js",
+    "to": "drill-anim/specs/h-cross-legged-sit-to-stand-r2.js",
+    "why": "两脚前后错开，坐姿调整脚掌朝向，腿交叉时骨盆随站姿转动；双手始终平举，校准臀部和鞋底与垫面间距。"
+  }
+}

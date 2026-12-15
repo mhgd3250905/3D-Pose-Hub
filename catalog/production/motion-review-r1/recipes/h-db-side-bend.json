@@ -1,0 +1,114 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-side-bend",
+  "nameZh": "单手哑铃站姿侧屈",
+  "nameEn": "Standing One-Dumbbell Side Bend",
+  "spec": "drill-anim/specs/h-db-side-bend-r2.js",
+  "specSha256Lf": "7e4193e3df32fd41416b4b738935e952b7d779a2436b59687ff427e341d1d946",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/h-db-side-bend.js": "f7f550fc86b1fbb507ffe125b3ef50c266aed931092ede438bc6f9dad8c310d5"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.25,
+      0.12,
+      0.97
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis"
+    ],
+    "at": 2.2
+  },
+  "cameraScale": 1.2,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "骨盆稳定，身体侧弯时让持铃手沿大腿外侧下滑。"
+  },
+  "source": {
+    "brief": "健身动作 fitness-b9（Hark 分支 qua/fitness-b9-hark，mhgd 2026-12-04）：单手哑铃站姿侧屈、扶砖金字塔式前屈、泡沫轴滚压小腿、俯身哑铃 Y 举、瑜伽砖深幅俯卧撑、仰卧套脚弹力带交替提膝、毛巾滑行后撤弓步；只出沙箱预览拼图，mp4 交渲染机：单手哑铃站姿侧屈（右手握一只哑铃）",
+    "plans": "站直，双脚与髋同宽，右手握一只哑铃垂在体侧（掌心朝大腿），左手臂放松贴在躯干左侧；髋部保持正对、不动，从腰部向哑铃一侧侧屈约 20°，哑铃沿右大腿外侧垂直下滑，停 0.4 s，再用左侧腰把身体拉回直立；躯干与头一体（颈中立），不转体、不前后倾；一次 5 s，循环 2 次 10 s，首尾帧相同；哑铃沿用 b8 h-db-farmer-walk 握铃做法（recipe 手 native + v5.grip 右手 + spec 哑铃），左手空手",
+    "selectedSpec": "drill-anim/specs/h-db-side-bend-r2.js",
+    "relatedPublishedAction": "o-stand-sidebend",
+    "originalSpec": "drill-anim/specs/h-db-side-bend.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb3h-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/specs/h-db-side-bend.js",
+        "sha256Lf": "f7f550fc86b1fbb507ffe125b3ef50c266aed931092ede438bc6f9dad8c310d5"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-db-side-bend-r2",
+  "supersedesRecipe": "catalog/production/fitness-b9-hark/recipes/h-db-side-bend.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-b9-hark/recipes/h-db-side-bend.json",
+    "from": "drill-anim/specs/h-db-side-bend.js",
+    "to": "drill-anim/specs/h-db-side-bend-r2.js",
+    "why": "骨盆稳定，身体侧弯时让持铃手沿大腿外侧下滑。"
+  }
+}

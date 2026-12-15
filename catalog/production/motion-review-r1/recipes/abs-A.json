@@ -1,0 +1,160 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "abs-A",
+  "nameZh": "空心体支撑",
+  "spec": "drill-anim/specs/abs-A-r4.js",
+  "specSha256Lf": "f03df029bcd1ce554d2bef9131e0154c56597be70db45bd9cc19837e02575396",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.15,
+      0.38,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee"
+    ],
+    "pad": 0.12,
+    "k": 0.9,
+    "at": 2.2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        -0.05,
+        0,
+        0
+      ],
+      "size": [
+        2.1,
+        0.61,
+        0.006
+      ]
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "保持腰背贴垫，双腿伸直，手臂向头顶延伸，休息时后脑和脚跟放回垫上。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/abs-A-r4.js",
+    "originalSpec": "drill-anim/specs/abs-A-r3.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/abs-A-r3.js",
+        "sha256Lf": "48281021dde5a6ac824f01e040f800425e57fabb89ebcfc0e845ac4d8ef1b02e"
+      },
+      {
+        "path": "drill-anim/specs/abs-A-r2.js",
+        "sha256Lf": "abe78a8e5971880e78309fb9e1ca19479c9c102e7827b868996a0de6edd4e3e6"
+      },
+      {
+        "path": "drill-anim/specs/abs-A.js",
+        "sha256Lf": "dba607622b89b25d5ce7075f0c28eaeeaae6c5b636cab8da479247163492a868"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb3h-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "elbowTwistFix": {
+    "boundaryDecision": "2026-11-10 用户 08:53 看图同意采用 r3（边界决定，密集 81 帧 r2→r3）：肘截面 .82→.97，foreTot 148→83；R5 .40/.39→.34/.33，翻面 358/355→430/398（超 +10 判据）。R5 降幅与翻面增幅列为 GPU 渲染重点观察项；仍为 reviewed=false，等待本机 GPU 渲染与用户最终验收",
+    "branch": "codex/elbow-twist-r1",
+    "date": "2026-11-08",
+    "from": "drill-anim/specs/abs-A-r2.js",
+    "to": "drill-anim/specs/abs-A-r3.js",
+    "why": "2026-11-08 全局肘部扫描：前臂相对未转动的上臂滚转，肘部皮肤拧成糖纸状 -> 改在肩部转上臂（左 upperArmTwist -65、elbowTwist +0（肘窝朝前偏外，上臂轴向总旋 -65°）；右 upperArmTwist +65、elbowTwist +0（肘窝朝前偏外，上臂轴向总旋 65°）），肘保持近纯铰链；肘部最小截面比 左 0.82→0.97/右 0.81→0.97，跨肘扭转 左 83°→19°/右 83°→19°；关节位置漂移 ≤0.0 mm，求解警告不增，地面/贴身接触代理指标不变差",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review",
+    "elbowTwistFix": "r1"
+  },
+  "specId": "abs-A-r4",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/abs-A-r3.js": "48281021dde5a6ac824f01e040f800425e57fabb89ebcfc0e845ac4d8ef1b02e",
+    "drill-anim/specs/abs-A-r2.js": "abe78a8e5971880e78309fb9e1ca19479c9c102e7827b868996a0de6edd4e3e6",
+    "drill-anim/specs/abs-A.js": "dba607622b89b25d5ce7075f0c28eaeeaae6c5b636cab8da479247163492a868",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/abs-A.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/abs-A.json",
+    "from": "drill-anim/specs/abs-A-r3.js",
+    "to": "drill-anim/specs/abs-A-r4.js",
+    "why": "保持腰背贴垫，双腿伸直，手臂向头顶延伸，休息时后脑和脚跟放回垫上。"
+  }
+}

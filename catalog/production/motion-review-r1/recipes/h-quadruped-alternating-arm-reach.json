@@ -1,0 +1,134 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-quadruped-alternating-arm-reach",
+  "nameZh": "四点支撑交替前伸臂",
+  "spec": "drill-anim/specs/h-quadruped-alternating-arm-reach-r2.js",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-quadruped-alternating-arm-reach.js": "13b47028dec46824ec4e99ee4c26fbe8d7c22653e72d58239427f4dc295360f5",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "tools/flare2-moves-r3/v5/v5r2-ext.js": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6",
+    "drill-anim/specs/_quad-support-r3.mjs": "9f86ea295009ae8cbe2401492425f701151a809cf15529a84be145bd7b7b83e9",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "specSha256Lf": "25a2a05863b9bc400c56804a73558fde70bac529666a9aa4e240f2c2a4c6a521",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -0.2,
+      0.4,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftWrist",
+      "rightWrist"
+    ],
+    "pad": 0.12,
+    "k": 0.9,
+    "at": 2.2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Kneel with stationary toes and knees. Sweep each arm about the shoulder and turn the thumb upward, keeping the other hand planted."
+  },
+  "source": {
+    "brief": "开哥 2026-12-04 Pose-Hub 健身动作第十七批 Hark 份",
+    "originalSpec": "drill-anim/specs/h-quadruped-alternating-arm-reach.js",
+    "priorRecipeSpec": "h-quadruped-alternating-arm-reach.js",
+    "selectedSpec": "drill-anim/specs/h-quadruped-alternating-arm-reach-r2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-quadruped-alternating-arm-reach.js",
+        "sha256Lf": "13b47028dec46824ec4e99ee4c26fbe8d7c22653e72d58239427f4dc295360f5"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r2.mjs",
+        "sha256Lf": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r3.mjs",
+        "sha256Lf": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074"
+      },
+      {
+        "path": "tools/flare2-moves-r3/v5/v5r2-ext.js",
+        "sha256Lf": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6"
+      },
+      {
+        "path": "drill-anim/specs/_quad-support-r3.mjs",
+        "sha256Lf": "9f86ea295009ae8cbe2401492425f701151a809cf15529a84be145bd7b7b83e9"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-quadruped-alternating-arm-reach-r2",
+  "supersedesRecipe": "catalog/production/fitness-b17/recipes/h-quadruped-alternating-arm-reach.json",
+  "reviewed": false,
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-b17/recipes/h-quadruped-alternating-arm-reach.json",
+    "from": "drill-anim/specs/h-quadruped-alternating-arm-reach.js",
+    "to": "drill-anim/specs/h-quadruped-alternating-arm-reach-r2.js",
+    "why": "原版膝盖陷入垫面，抬臂时屈肘明显，手腕过度扭转。固定双膝和前脚掌，保持支撑掌在肩下。沿肩关节向前抬臂，拇指向上，保留左后右的 8 秒节奏。"
+  }
+}

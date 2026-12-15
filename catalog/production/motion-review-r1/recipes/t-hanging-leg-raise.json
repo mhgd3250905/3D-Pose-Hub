@@ -1,0 +1,133 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-hanging-leg-raise",
+  "nameZh": "悬垂举腿",
+  "spec": "drill-anim/specs/t-hanging-leg-raise-lfx2.js",
+  "specSha256Lf": "615b66e1dce01334cbf88894591a4955d89cc589be511b70c5370a724957f655",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "bar-grasp",
+    "right": "bar-grasp"
+  },
+  "camera": {
+    "pad": 0.3,
+    "k": 1.05,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      1,
+      0.12,
+      -0.3
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm",
+      "pelvis"
+    ],
+    "at": 2.7
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "fixedBarGrip": {
+    "profile": "fixed-bar-grip-r1",
+    "note": "legacy-fix-r2 b3 (2026-11-23): explicit bars = the drawn pull-up bar (y 2.15, z 0.02, axis X), fists at x +-0.19 (shoulder-width grip; recovered source grip was +-0.33854 and 24 deg off the bar axis), palm side from the recovered source grip.",
+    "bars": {
+      "left": {
+        "bar": [
+          0.19,
+          2.15,
+          0.02
+        ],
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "palm": [
+          0.0,
+          0.33513,
+          -0.94217
+        ]
+      },
+      "right": {
+        "bar": [
+          -0.19,
+          2.15,
+          0.02
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "palm": [
+          0.0,
+          0.33513,
+          -0.94217
+        ]
+      }
+    }
+  },
+  "adaptation": {
+    "status": "source-designed",
+    "method": "保留原 V5 肩宽正握、95° 直腿高度、沉肩、停顿和 3 秒下放。沿肘弯曲平面校正上臂，左右前臂各自顺应握拳方向，减少手腕轴向扭转。"
+  },
+  "source": {
+    "brief": "托马斯动作库补充-制作说明 2026-11-19 item 8",
+    "thomasAngle": "9 后侧支撑 / 12 第一侧换腿",
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/t-hanging-leg-raise.json",
+    "selectedSpec": "drill-anim/specs/t-hanging-leg-raise-lfx2.js",
+    "trainingDefinition": "catalog/production/v3-text/t-hanging-leg-raise.json"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/t-hanging-leg-raise-lfx1.js": "c86dfb70ae8f49515eaae12a10a2b8013978c52844e70a76d4f4a53a2d17cbde",
+    "drill-anim/specs/t-hanging-leg-raise.js": "3145261c26431457437adac693c96407b29de9def385f706369f5108609ff5f5",
+    "drill-anim/specs/h-straight-arm-hang-native.js": "ec25922f2b717f5987d29512f4ed8cb3b50e40cd28a9cccfbe873689e7a4a7e7",
+    "drill-anim/specs/h-fixed-bar-vertical-pull-rr7.js": "7fe5a262204328b00ea16ccfa005d9734868b0b4028ec177050816803b7a699c",
+    "docs/diagnostics/122/attempt-2.mjs": "b78e4f6b8e9846a6255c9e6247393439bdf6e11746f00fe7edb07edb10282387",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/grip.mjs": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9",
+    "drill-anim/models/grip-native-r1/pose.mjs": "789f9cffddc6f646ed0e35820d5ce696fb1800713cb379b08009d2e8d89e60dd",
+    "drill-anim/specs/_thomas-armfix-r1.mjs": "468a68bea0a4d99e4088eb25ce045b64e0b5d6530882f84022a5ddb7e8936b77"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/t-hanging-leg-raise.json",
+    "from": "drill-anim/specs/t-hanging-leg-raise-lfx1.js",
+    "to": "drill-anim/specs/t-hanging-leg-raise-lfx2.js",
+    "why": "保留原 V5 肩宽正握、95° 直腿高度、沉肩、停顿和 3 秒下放。沿肘弯曲平面校正上臂，左右前臂各自顺应握拳方向，减少手腕轴向扭转。"
+  }
+}

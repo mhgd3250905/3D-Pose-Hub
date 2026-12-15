@@ -1,0 +1,88 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-kneeling-fingertip-plank",
+  "nameZh": "跪姿指尖平板",
+  "spec": "drill-anim/specs/t-kneeling-fingertip-plank-r2.js",
+  "specSha256Lf": "35f4f617d035896f3a34d7a983b4ded34ea7e7f8c11cb44906a01274e001b405",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.3,
+      0.22,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.14,
+    "k": 1,
+    "at": 4.5,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "drift": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "fitness-b3-draft",
+    "method": "按逐指接触重设两掌前移、上抬和手指屈曲，收紧踝角并保留三秒指尖支撑。"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/fitness-b3/recipes/t-kneeling-fingertip-plank.json",
+    "selectedSpec": "drill-anim/specs/t-kneeling-fingertip-plank-r2.js",
+    "trainingDefinition": "catalog/production/v3-text/t-kneeling-fingertip-plank.json"
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/t-kneeling-fingertip-plank.js": "1be3b3e5107f2934b92e801c314267b80b4c9d4e9b243354514e40e8ff19e3d5",
+    "tools/motion-review/finger-pivots-r1/v5r2-ext.js": "2d5cef5029962d98120e3d949a696b31250cb0e0a9e1f66b964bb42cec18fd62",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-b3/recipes/t-kneeling-fingertip-plank.json",
+    "from": "drill-anim/specs/t-kneeling-fingertip-plank.js",
+    "to": "drill-anim/specs/t-kneeling-fingertip-plank-r2.js",
+    "why": "按逐指接触重设两掌前移、上抬和手指屈曲，收紧踝角并保留三秒指尖支撑。",
+    "fingerPlayer": "tools/motion-review/finger-pivots-r1/v5r2-ext.js"
+  }
+}

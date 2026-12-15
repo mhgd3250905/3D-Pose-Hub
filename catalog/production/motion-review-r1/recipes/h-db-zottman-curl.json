@@ -1,0 +1,251 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-zottman-curl",
+  "nameZh": "站姿双哑铃佐特曼弯举",
+  "spec": "drill-anim/specs/h-db-zottman-curl-r6.js",
+  "specSha256Lf": "ca81feaf4da7f2de8ead5a45043092885a733a112a23450ed2679ac354668db4",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "dumbbell-grasp",
+    "right": "dumbbell-grasp"
+  },
+  "camera": {
+    "dir": [
+      0.55,
+      0.12,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftAnkle",
+      "rightAnkle",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.13,
+    "k": 0.9,
+    "drift": 0,
+    "at": 2,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.05,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30
+  },
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "保持肘位，屈臂到顶翻掌，反握回落再转回，避开大腿"
+  },
+  "reviewPlan": {
+    "previewSize": 480,
+    "previewFps": 12,
+    "requiresUserApproval": true,
+    "checks": [
+      "Full loop and clear teaching angle",
+      "Body and necessary props remain in view; fixed framing",
+      "Actual wrist and ankle rotation path including both sides and loop seam",
+      "Contact, penetration, floating, neutral posture",
+      "No ground shadow; one content rectangle for complete loop"
+    ]
+  },
+  "reviewed": false,
+  "releaseEligible": false,
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user",
+    "presets": "catalog/production/remaining32-r2/highlight-presets.json"
+  },
+  "reviewedScopeNote": "Motion/camera/hand template accepted; overall appearance and final production approval are still pending.",
+  "supersedesRecipe": "catalog/production/legacy-fix-r2/recipes/h-db-zottman-curl.json",
+  "priorTemplateApproval": {
+    "status": "accepted",
+    "date": "2026-10-29",
+    "reviewer": "user",
+    "scope": [
+      "motion",
+      "camera",
+      "framing",
+      "hand-setup",
+      "wrist-ankle-continuity"
+    ],
+    "appearanceSelection": "deferred-by-user",
+    "evidence": {
+      "capturePath": "F:\\PoseHub-v2-production\\remaining32-template-r2-20261028\\review-batch01\\h-db-zottman-curl\\attempt02-warm\\capture.json",
+      "captureSha256": "f4d0696831336c5aa6a0a9e1233141688f9678508c67dff70e0b7c74c2aab74d",
+      "previewRecipeSha256": "f4870f026b56b614bda19645df6a60fc290ae5fca2d82796eb146b67acebaa56",
+      "specSha256Lf": "c7a93a77c5c4400f5ca8d80e9942e4479ecfd2ba081a2f88dfafff9281ee85f3"
+    },
+    "userStatements": [
+      "这个颜色和材质留作一个参数吧 我以后选好了再换",
+      "其他没什么问题"
+    ],
+    "limits": [
+      "Acceptance applies to the reviewed model and motion recipe. A replacement model needs compatibility and preview checks.",
+      "Final high-resolution production and release remain deferred."
+    ]
+  },
+  "templateReview": {
+    "status": "pending-current-corrections-review",
+    "scope": "New body corrective combination must be replayed; historical motion/camera approval remains bound to its original evidence."
+  },
+  "finalization": {
+    "stage": "awaiting-composed-preview",
+    "baselineVersion": "remaining32-template-optimizations-20261029-r1",
+    "knownIssuesResolved": false,
+    "userReviewed": false
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "wristTwist": {
+      "from": "hands-native-r5 (wrap +-180, uncapped)",
+      "to": "hands-native-r6 (continuous, cap 40 deg)"
+    },
+    "spec": [
+      {
+        "from": "drill-anim/specs/h-db-zottman-curl-r5.js",
+        "to": "drill-anim/specs/h-db-zottman-curl-r5-ht1.js",
+        "why": "r6 手朝向轨迹：随时间的前臂转角（elbowTwist 表）抵消解算器前臂自转，手相对前臂拧转 ≤90°（旋前/旋后放到前臂，手相对前臂恒定）"
+      }
+    ]
+  },
+  "wristTwistRuntime": {
+    "version": "r6",
+    "capDeg": 40
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining32-r4/groups/gap/h-db-zottman-curl.json",
+    "from": "drill-anim/specs/h-db-zottman-curl-r5-ht1.js",
+    "to": "drill-anim/specs/h-db-zottman-curl-lfx1.js",
+    "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+    "audit": "tools/legacy-fix-r2/b2 (probe.mjs + measure.py, crotchfix r2)",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/h-db-zottman-curl-r5-ht1.js",
+        "to": "drill-anim/specs/h-db-zottman-curl-lfx1.js",
+        "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "specId": "h-db-zottman-curl-r6",
+  "userAccepted": false,
+  "fullCycleValidated": false,
+  "sampledOnly": true,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-db-zottman-curl-lfx1.js": "975dabaff6e28350989d4991304f0cfbf1451a4233dbf65c3f5e27199c4367fd",
+    "drill-anim/specs/h-db-zottman-curl-r5-ht1.js": "82e3202cec6f107b6e08a65f71c04edae6800c4e9ce5ff5c720502ed4fc5454d",
+    "drill-anim/specs/h-db-zottman-curl-r5.js": "c7a93a77c5c4400f5ca8d80e9942e4479ecfd2ba081a2f88dfafff9281ee85f3",
+    "drill-anim/specs/h-db-zottman-curl-r4.js": "7fc8fc5f4c2e8c7ff9329098a0cd7c0685f39e572b0006da3ad97ec7fadd6420",
+    "drill-anim/specs/h-db-zottman-curl-r2.js": "3b276a52792ca61415ff0c850f33101da7a95ea7762a0f50b1947c22ed593c8e",
+    "drill-anim/specs/h-db-zottman-curl.js": "5ae1057b3bb3a34a2c3a38de0ca046ccfc384def09b3178c1ef7c0c02de9624b",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/grip.mjs": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "source": {
+    "originalSpec": "drill-anim/specs/h-db-zottman-curl-lfx1.js",
+    "selectedSpec": "drill-anim/specs/h-db-zottman-curl-r6.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-db-zottman-curl-lfx1.js",
+        "sha256Lf": "975dabaff6e28350989d4991304f0cfbf1451a4233dbf65c3f5e27199c4367fd"
+      },
+      {
+        "path": "drill-anim/specs/h-db-zottman-curl-r5-ht1.js",
+        "sha256Lf": "82e3202cec6f107b6e08a65f71c04edae6800c4e9ce5ff5c720502ed4fc5454d"
+      },
+      {
+        "path": "drill-anim/specs/h-db-zottman-curl-r5.js",
+        "sha256Lf": "c7a93a77c5c4400f5ca8d80e9942e4479ecfd2ba081a2f88dfafff9281ee85f3"
+      },
+      {
+        "path": "drill-anim/specs/h-db-zottman-curl-r4.js",
+        "sha256Lf": "7fc8fc5f4c2e8c7ff9329098a0cd7c0685f39e572b0006da3ad97ec7fadd6420"
+      },
+      {
+        "path": "drill-anim/specs/h-db-zottman-curl-r2.js",
+        "sha256Lf": "3b276a52792ca61415ff0c850f33101da7a95ea7762a0f50b1947c22ed593c8e"
+      },
+      {
+        "path": "drill-anim/specs/h-db-zottman-curl.js",
+        "sha256Lf": "5ae1057b3bb3a34a2c3a38de0ca046ccfc384def09b3178c1ef7c0c02de9624b"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/grip.mjs",
+        "sha256Lf": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/specs/_fb3h-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-db-zottman-curl.json",
+    "from": "drill-anim/specs/h-db-zottman-curl-lfx1.js",
+    "to": "drill-anim/specs/h-db-zottman-curl-r6.js",
+    "why": "保持肘位，屈臂到顶翻掌，反握回落再转回，避开大腿"
+  }
+}

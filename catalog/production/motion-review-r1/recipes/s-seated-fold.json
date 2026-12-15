@@ -1,0 +1,173 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "s-seated-fold",
+  "nameZh": "坐姿体前屈",
+  "spec": "drill-anim/specs/s-seated-fold-r5.js",
+  "specSha256Lf": "ec81e12f0e6302930f399ce30496600f6df097c5365f13f969ab5c098c13a90c",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.25,
+      0.15
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "leftWrist"
+    ],
+    "pad": 0.2,
+    "k": 1,
+    "at": 0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.001,
+        0,
+        0.347
+      ],
+      "size": [
+        1.4,
+        0.808,
+        0.006
+      ],
+      "yaw": -89.2,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "按腿部轮廓让手掌沿大腿滑到小腿，保持脚跟着地、膝盖微屈和臀部支撑。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/s-seated-fold-r5.js",
+    "originalSpec": "drill-anim/specs/s-seated-fold-lfx1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/s-seated-fold-lfx1.js",
+        "sha256Lf": "bb7ffedd36b0acd72fb17f81f69850392f2410da95d444d41b4cbf1921fc9478"
+      },
+      {
+        "path": "drill-anim/specs/s-seated-fold-r4.js",
+        "sha256Lf": "f14ee2f4f6bbfdedfcd7f34d136334e6738f2aa1a1af431a8ec96f277ff33853"
+      },
+      {
+        "path": "drill-anim/specs/s-seated-fold-r3.js",
+        "sha256Lf": "13e38b9e0fb74935868633656b8cc98040f93cf13565132aa95f32c87cd75cc8"
+      },
+      {
+        "path": "drill-anim/specs/s-seated-fold.js",
+        "sha256Lf": "034ec878a0d9498356c48f218bd0ef4754fa5837bff4e5d4e2ae9f87c3b35766"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/s-seated-fold.json",
+    "from": "drill-anim/specs/s-seated-fold-r4.js",
+    "to": "drill-anim/specs/s-seated-fold-lfx1.js",
+    "why": "第 3 批 3a：前伸手的 finger/normal 改为顺前臂、指尖下垂 25°，审计腕背伸 103 → −21°（微屈），measure 腕背伸 74 → −17°、腕偏 −71 → −7°",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；lfx-b3 工具见 tools/legacy-fix-r2/b3/RESULTS-b3.md",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/s-seated-fold-r4.js",
+        "to": "drill-anim/specs/s-seated-fold-lfx1.js",
+        "why": "第 3 批 3a：前伸手的 finger/normal 改为顺前臂、指尖下垂 25°，审计腕背伸 103 → −21°（微屈），measure 腕背伸 74 → −17°、腕偏 −71 → −7°",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "specId": "s-seated-fold-r5",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/s-seated-fold-lfx1.js": "bb7ffedd36b0acd72fb17f81f69850392f2410da95d444d41b4cbf1921fc9478",
+    "drill-anim/specs/s-seated-fold-r4.js": "f14ee2f4f6bbfdedfcd7f34d136334e6738f2aa1a1af431a8ec96f277ff33853",
+    "drill-anim/specs/s-seated-fold-r3.js": "13e38b9e0fb74935868633656b8cc98040f93cf13565132aa95f32c87cd75cc8",
+    "drill-anim/specs/s-seated-fold.js": "034ec878a0d9498356c48f218bd0ef4754fa5837bff4e5d4e2ae9f87c3b35766",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "supersedesRecipe": "catalog/production/legacy-fix-r2/recipes/s-seated-fold.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/s-seated-fold.json",
+    "from": "drill-anim/specs/s-seated-fold-lfx1.js",
+    "to": "drill-anim/specs/s-seated-fold-r5.js",
+    "why": "按腿部轮廓让手掌沿大腿滑到小腿，保持脚跟着地、膝盖微屈和臀部支撑。"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "lats-C",
+  "nameZh": "双杠直臂肩下压",
+  "spec": "drill-anim/specs/lats-C-lfx2.js",
+  "specSha256Lf": "7f3fffd70c1bba6455c894087a571a8ca83ef60748770bdbd572c4004b65bb1b",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "bar-grasp",
+    "right": "bar-grasp"
+  },
+  "camera": {
+    "dir": [
+      0.35,
+      0.22,
+      -1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder"
+    ],
+    "pad": 0.25,
+    "k": 1,
+    "at": 0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "保留 50 厘米间距和原 8 秒两次节奏，把 V5 双拳握持轴对齐两侧杠心。计入肩胛升降求解直臂支撑，按真实腿长并腿悬空，防止腕踝限位。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/lats-C-lfx2.js",
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/lats-C.json",
+    "trainingDefinition": "catalog/production/v3-text/lats-C.json"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedBarGrip": {
+    "profile": "fixed-bar-grip-r1",
+    "bars": {
+      "left": {
+        "bar": [
+          0.25,
+          1.15,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "palm": [
+          1,
+          0,
+          0
+        ]
+      },
+      "right": {
+        "bar": [
+          -0.25,
+          1.15,
+          0
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "palm": [
+          -1,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/lats-C-lfx1.js": "9bdd9d68457a935d82c477694cbfa7c556dd4f1af874b01b1e306edbced198d9",
+    "drill-anim/specs/lats-C.js": "fbab9996bcd2f1a0b3974ec5e6f4b812889dceb926ab23887a37ad2de3fb499d",
+    "drill-anim/specs/_thomas-armfix-r1.mjs": "468a68bea0a4d99e4088eb25ce045b64e0b5d6530882f84022a5ddb7e8936b77",
+    "tools/action-completion-v3-r2/fixed-bar-grip-r1.mjs": "2781e8605b9d2fcc44bb253924bfa091e56cc0c9b45a81156e0644f2537b8f02",
+    "drill-anim/lib/grip.mjs": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/lats-C.json",
+    "from": "drill-anim/specs/lats-C-lfx1.js",
+    "to": "drill-anim/specs/lats-C-lfx2.js",
+    "why": "保留 50 厘米间距和原 8 秒两次节奏，把 V5 双拳握持轴对齐两侧杠心。计入肩胛升降求解直臂支撑，按真实腿长并腿悬空，防止腕踝限位。"
+  },
+  "reviewed": false
+}

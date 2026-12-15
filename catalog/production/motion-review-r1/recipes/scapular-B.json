@@ -1,0 +1,167 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "scapular-B",
+  "nameZh": "单杠肩胛引体",
+  "spec": "drill-anim/specs/scapular-B-lfx5.js",
+  "specSha256Lf": "ed9d6f4c3080d287990d112643d0b71d9d1373f016070b47da490963fa561b1c",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "bar-grasp",
+    "right": "bar-grasp"
+  },
+  "camera": {
+    "dir": [
+      0.55,
+      0.05,
+      -1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "leftToe",
+      "pelvis",
+      "rightPalm",
+      "rightToe"
+    ],
+    "pad": 0.25,
+    "k": 1,
+    "at": 1.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "用移动后的肩关节解算直臂悬垂，正握略宽于肩，原两次沉肩和停顿时长不变。",
+    "cameraChanges": "drift->0 (static)"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/scapular-B.json",
+    "selectedSpec": "drill-anim/specs/scapular-B-lfx5.js",
+    "trainingDefinition": "catalog/production/v3-text/scapular-B.json"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "fixedBarGrip": {
+    "profile": "fixed-bar-grip-r1",
+    "note": "40.8 cm overhand grip. Fists share the centreline of the original 32 mm bar.",
+    "bars": {
+      "left": {
+        "bar": [
+          0.204,
+          2.2,
+          0.02
+        ],
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "palm": [
+          0,
+          0,
+          -1
+        ]
+      },
+      "right": {
+        "bar": [
+          -0.204,
+          2.2,
+          0.02
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "palm": [
+          0,
+          0,
+          -1
+        ]
+      }
+    }
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/scapular-B.json",
+    "from": "drill-anim/specs/scapular-B-lfx1.js",
+    "to": "drill-anim/specs/scapular-B-lfx4.js",
+    "why": "第 3 批压腕：配方 fixedBarGrip.bars 取画出的单杠（y 2.2 / z 0.02 / 轴 X），双拳从 x ±0.27 移到肩宽 ±0.19（同 b3 悬垂动作）；全程直臂悬垂，腕偏 37.8 → 28.6°（≤35 目视自然），握杠接触 0 / 穿入 0",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；见 tools/legacy-fix-r2/b3/RESULTS-b3.md",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/scapular-B.js",
+        "to": "drill-anim/specs/scapular-B-lfx1.js",
+        "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"] + scapulaShift。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/scapular-B-lfx1.js",
+        "to": "drill-anim/specs/scapular-B-lfx4.js",
+        "why": "第 3 批压腕：配方 fixedBarGrip.bars 取画出的单杠（y 2.2 / z 0.02 / 轴 X），双拳从 x ±0.27 移到肩宽 ±0.19（同 b3 悬垂动作）；全程直臂悬垂，腕偏 37.8 → 28.6°（≤35 目视自然），握杠接触 0 / 穿入 0",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/scapular-B-lfx4.js": "09ed6d33a4c64462a03b564cfebc25b3057bc576799731fd0f6f452a874a616c",
+    "tools/action-completion-v3-r2/fixed-bar-grip-r1.mjs": "2781e8605b9d2fcc44bb253924bfa091e56cc0c9b45a81156e0644f2537b8f02",
+    "drill-anim/specs/scapular-B-lfx1.js": "e0680dfdc7797c87286118e2ea3eea8f39b717a16a91c978283b79c7fb1da8f9",
+    "drill-anim/specs/scapular-B.js": "09c0d9659a0ac794f16e04643040444bdfe8c5717bbfe0d155ac4f41e4939151",
+    "drill-anim/lib/grip.mjs": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/scapular-B.json",
+    "from": "drill-anim/specs/scapular-B-lfx4.js",
+    "to": "drill-anim/specs/scapular-B-lfx5.js",
+    "why": "用移动后的肩关节解算直臂悬垂，正握略宽于肩，原两次沉肩和停顿时长不变。"
+  },
+  "reviewed": false
+}

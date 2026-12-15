@@ -1,0 +1,178 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "erectors-A",
+  "nameZh": "反向平板（后撑抬髋）",
+  "spec": "drill-anim/specs/erectors-A-r4.js",
+  "specSha256Lf": "06f43b9294808064709d417f305c42809f58199bb5e38c292e6e1768fb04d78b",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -0.62,
+      -0.03,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder",
+      "leftAnkle"
+    ],
+    "pad": 0.12,
+    "k": 0.9,
+    "at": 2.6,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.65,
+        0,
+        0
+      ],
+      "size": [
+        1.6,
+        0.837,
+        0.006
+      ],
+      "yaw": 0,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "双手与脚跟固定，将肩膀移到手腕上方，直臂抬髋两次，高位肩髋踝成线。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/erectors-A-r4.js",
+    "originalSpec": "drill-anim/specs/erectors-A-r3.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/erectors-A-r3.js",
+        "sha256Lf": "c15e5ef087b6841417a44095c8db614f0a9fef74f6545ca4e4aa7d8a70d18804"
+      },
+      {
+        "path": "drill-anim/specs/erectors-A-r2.js",
+        "sha256Lf": "f563e7a2de0a7ca9f4e4a967c0083a40be81b3b3eac2e352494c77ab8754b71d"
+      },
+      {
+        "path": "drill-anim/specs/erectors-A-et1.js",
+        "sha256Lf": "16fe6d57cb4a4172d26a4da6c5915def5ef4b0b70bfc8a799b71af1e83f9f73d"
+      },
+      {
+        "path": "drill-anim/specs/erectors-A.js",
+        "sha256Lf": "e6d0f35aababc2e6a319209392c070130dc27703706001ce8945b747b4f8b82e"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb3h-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/erectors-A.js",
+        "to": "drill-anim/specs/erectors-A-et1.js",
+        "why": "forearm twist: constant elbowTwist split (pose-fix r2 et)"
+      }
+    ]
+  },
+  "poseFix1108": {
+    "branch": "codex/pose-fix-1108-r1",
+    "date": "2026-11-08",
+    "from": "drill-anim/specs/erectors-A-et1.js",
+    "to": "drill-anim/specs/erectors-A-r3.js",
+    "why": "2026-11-08 用户复审：两侧肘部仍拧成糖纸状（r2 把手部滚转全放在 elbowTwist ±180，肘部跨关节扭转 172–180°） -> 改在肩部转上臂 upperArmTwist ±105（肘窝朝脚、略向内），elbowTwist ±75 跟随，肘保持纯铰链；肘部最小截面宽 L 28.4/R 30.5 mm（静止位 0.36/0.38）→ L 76.3/R 77.2 mm（0.96/0.96），跨肘扭转 ~175°→31–36°；手掌/肘位置不变，0 新增求解警告，无地面/自穿模",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review"
+  },
+  "specId": "erectors-A-r4",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/erectors-A-r3.js": "c15e5ef087b6841417a44095c8db614f0a9fef74f6545ca4e4aa7d8a70d18804",
+    "drill-anim/specs/erectors-A-r2.js": "f563e7a2de0a7ca9f4e4a967c0083a40be81b3b3eac2e352494c77ab8754b71d",
+    "drill-anim/specs/erectors-A-et1.js": "16fe6d57cb4a4172d26a4da6c5915def5ef4b0b70bfc8a799b71af1e83f9f73d",
+    "drill-anim/specs/erectors-A.js": "e6d0f35aababc2e6a319209392c070130dc27703706001ce8945b747b4f8b82e",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/erectors-A.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/erectors-A.json",
+    "from": "drill-anim/specs/erectors-A-r3.js",
+    "to": "drill-anim/specs/erectors-A-r4.js",
+    "why": "双手与脚跟固定，将肩膀移到手腕上方，直臂抬髋两次，高位肩髋踝成线。"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-tuck-lsit-hold",
+  "nameZh": "团身 L 撑",
+  "spec": "drill-anim/specs/t-tuck-lsit-hold-r3.js",
+  "specSha256Lf": "09a81c34cfa8fdd96e5a679d018dfeae36218eedb5227ada03939f6459beb7b8",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.75,
+      0.2,
+      0.66
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 4
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "分段脊柱固定循环接头，手掌贴合砖面，先伸肘撑起再屈膝。"
+  },
+  "source": {
+    "brief": "Flare 2.0 新动作清单 2026-11-20 (Google 表 1njBhCNMs-iliNbt3gKxDwCZnpQBxQoi-yPFRGQHmJwk) P0-3",
+    "plans": "4 个计划：阶段 9 中级；腹直肌/髂腰肌/背阔肌中级",
+    "originalSpec": "drill-anim/specs/t-tuck-lsit-hold.js",
+    "selectedSpec": "drill-anim/specs/t-tuck-lsit-hold-r3.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/t-tuck-lsit-hold-r2.js",
+        "sha256Lf": "81fe1110661fb27264a66093831eb1512c50b1c311de18221dd23abcf800bf9e"
+      },
+      {
+        "path": "drill-anim/specs/t-tuck-lsit-hold.js",
+        "sha256Lf": "e8b5d434407de9ea1393758c8aec12b4fd5c4a819e8c381a29fb9f6030c2192e"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "t-tuck-lsit-hold-r3",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/t-tuck-lsit-hold-r2.js": "81fe1110661fb27264a66093831eb1512c50b1c311de18221dd23abcf800bf9e",
+    "drill-anim/specs/t-tuck-lsit-hold.js": "e8b5d434407de9ea1393758c8aec12b4fd5c4a819e8c381a29fb9f6030c2192e",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "supersedesRecipe": "catalog/production/flare2-moves-r1/recipes/t-tuck-lsit-hold.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/flare2-moves-r1/recipes/t-tuck-lsit-hold.json",
+    "from": "drill-anim/specs/t-tuck-lsit-hold.js",
+    "to": "drill-anim/specs/t-tuck-lsit-hold-r3.js",
+    "why": "分段脊柱固定循环接头，手掌贴合砖面，先伸肘撑起再屈膝。"
+  }
+}

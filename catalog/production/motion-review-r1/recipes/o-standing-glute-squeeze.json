@@ -1,0 +1,92 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "o-standing-glute-squeeze",
+  "nameZh": "站姿等长夹臀",
+  "nameEn": "Standing Isometric Glute Squeeze",
+  "spec": "drill-anim/specs/o-standing-glute-squeeze-r2.js",
+  "specSha256Lf": "aaf8445442895a963f2e4be898a08073419210157e4e10ce1717d8dfd082713d",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.92,
+      0.15,
+      -0.64
+    ],
+    "at": 4.6,
+    "pad": 0.19,
+    "k": 0.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "fit": [
+      "head",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm"
+    ]
+  },
+  "cameraScale": 1.16,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "source": {
+    "brief": "办公室久坐活动参考图中坐姿与站姿夹臀保持，双侧同时收紧，保持 6 秒。",
+    "selectedSpec": "drill-anim/specs/o-standing-glute-squeeze-r2.js",
+    "originalSpec": "drill-anim/specs/o-standing-glute-squeeze.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/o-standing-glute-squeeze.js",
+        "sha256Lf": "716318104aa5050206b5581afb7c8a0595283920617379b5f6be6335cabf413c"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "o-standing-glute-squeeze-r2",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/o-standing-glute-squeeze.js": "716318104aa5050206b5581afb7c8a0595283920617379b5f6be6335cabf413c"
+  },
+  "supersedesRecipe": "catalog/production/office-glute-squeezes/recipes/o-standing-glute-squeeze.json",
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "双手自然搭腰，稳定骨盆后倾时的叉腰接触。"
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/office-glute-squeezes/recipes/o-standing-glute-squeeze.json",
+    "from": "drill-anim/specs/o-standing-glute-squeeze.js",
+    "to": "drill-anim/specs/o-standing-glute-squeeze-r2.js",
+    "why": "双手自然搭腰，稳定骨盆后倾时的叉腰接触。"
+  }
+}

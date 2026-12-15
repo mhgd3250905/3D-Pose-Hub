@@ -1,0 +1,100 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "o-supported-hip-hitch",
+  "nameZh": "扶椅单腿骨盆提拉",
+  "spec": "drill-anim/specs/o-supported-hip-hitch-r2.js",
+  "specSha256Lf": "f424c04ad28e16d0285693053692a0341bea0920cacd1f0579031457c0950890",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.75,
+      0.2,
+      -0.65
+    ],
+    "fit": [
+      "head",
+      "leftKnee",
+      "leftPalm",
+      "leftToe",
+      "pelvis",
+      "rightKnee",
+      "rightPalm",
+      "rightToe"
+    ],
+    "pad": 0.2,
+    "k": 1,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "左掌按椅背顶面校准，减小手腕弯折。左脚和左胯稳定，右膝保持弯曲，右胯轻提 6° 后放平，右腿随胯上移。按现行口令在 8 秒内完成两次。"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/o-supported-hip-hitch.json",
+    "selectedSpec": "drill-anim/specs/o-supported-hip-hitch-r2.js",
+    "trainingDefinition": "catalog/production/v3-text/o-supported-hip-hitch.json"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/o-supported-hip-hitch-gc1-et1-kn1.js": "68d2c13795dc262c258dff5f51d6ed692545d22fe223258e7c3b09821725a815",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/o-supported-hip-hitch.json",
+    "from": "drill-anim/specs/o-supported-hip-hitch-gc1-et1-kn1.js",
+    "to": "drill-anim/specs/o-supported-hip-hitch-r2.js",
+    "why": "左掌按椅背顶面校准，减小手腕弯折。左脚和左胯稳定，右膝保持弯曲，右胯轻提 6° 后放平，右腿随胯上移。按现行口令在 8 秒内完成两次。"
+  },
+  "reviewed": false
+}

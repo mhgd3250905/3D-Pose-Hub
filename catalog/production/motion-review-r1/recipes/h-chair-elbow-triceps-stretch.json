@@ -1,0 +1,173 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-chair-elbow-triceps-stretch",
+  "nameZh": "扶椅背屈肘肱三头肌拉伸",
+  "spec": "drill-anim/specs/h-chair-elbow-triceps-stretch-r6.js",
+  "specSha256Lf": "5653114b4372cb520ed579e21b3a2518065f7c0da805e458a56b9269af2daacc",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.3,
+      -0.55
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "leftAnkle",
+      "rightAnkle",
+      "rightKnee",
+      "rightElbow"
+    ],
+    "pad": 0.14,
+    "k": 0.95,
+    "drift": 0,
+    "at": 3.6,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "双肘落稳椅背，手部避开头颈。"
+  },
+  "reviewPlan": {
+    "previewSize": 480,
+    "previewFps": 12,
+    "requiresUserApproval": true,
+    "checks": [
+      "Full loop and clear teaching angle",
+      "Body and necessary props remain in view; fixed framing",
+      "Actual wrist and ankle rotation path including both sides and loop seam",
+      "Contact, penetration, floating, neutral posture",
+      "No ground shadow; one content rectangle for complete loop"
+    ]
+  },
+  "reviewed": false,
+  "releaseEligible": false,
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "supersedesRecipe": "catalog/production/remaining32-r4/groups/gap/h-chair-elbow-triceps-stretch.json",
+  "templateReview": {
+    "status": "pending-current-corrections-review",
+    "scope": "New body corrective combination must be replayed; historical motion/camera approval remains bound to its original evidence."
+  },
+  "finalization": {
+    "stage": "awaiting-corrected-preview",
+    "baselineVersion": "remaining32-template-optimizations-20261029-r1",
+    "knownIssuesResolved": false,
+    "userReviewed": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "specId": "h-chair-elbow-triceps-stretch-r6",
+  "source": {
+    "files": [
+      {
+        "path": "drill-anim/specs/h-chair-elbow-triceps-stretch-r3.js",
+        "sha256Lf": "fc117e31bb6d29f16b934807d5c08b8b277c93995c8cc85ff739ec0ec676199e"
+      },
+      {
+        "path": "drill-anim/specs/h-chair-elbow-triceps-stretch-r4.js",
+        "sha256Lf": "0087aeae946a8b2be88c61d26e04c208c2ee59ced5141755c860db76b3b35148"
+      }
+    ],
+    "originalSpec": "drill-anim/specs/h-chair-elbow-triceps-stretch-r5.js",
+    "selectedSpec": "drill-anim/specs/h-chair-elbow-triceps-stretch-r6.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-chair-elbow-triceps-stretch-r5.js",
+        "sha256Lf": "a18d7a1c6b1ba18f42a165eac471804c068f6a45e7c533ddac6c82d359423bfd"
+      },
+      {
+        "path": "drill-anim/specs/h-chair-elbow-triceps-stretch-r4-kn1.js",
+        "sha256Lf": "2933a86770ea575d0bb6868805e5657ee420999cd3020d66b8502e95532dc0fc"
+      },
+      {
+        "path": "drill-anim/lib/arm-orient-r2.mjs",
+        "sha256Lf": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51"
+      }
+    ]
+  },
+  "kneeFix": {
+    "r1": {
+      "from": "drill-anim/specs/h-chair-elbow-triceps-stretch-r4.js",
+      "to": "drill-anim/specs/h-chair-elbow-triceps-stretch-r4-kn1.js",
+      "date": "2026-11-06",
+      "branch": "codex/knee-fix-r1",
+      "note": "knee fix r1 (2026-11-06) of h-chair-elbow-triceps-stretch-r4.js: pelvis height rescaled to the v3 leg (kn-lib g); per-frame pelvis-y correction kn1y (hinge: knees soft ~17 deg, held through the lowering)"
+    }
+  },
+  "elbowTwistFix": {
+    "branch": "codex/elbow-twist-r1",
+    "date": "2026-11-10",
+    "from": "drill-anim/specs/h-chair-elbow-triceps-stretch-r4-kn1.js",
+    "to": "drill-anim/specs/h-chair-elbow-triceps-stretch-r5.js",
+    "supersedes": "drill-anim/specs/h-chair-elbow-triceps-stretch-r4-kn1.js",
+    "why": "2026-11-10 ROM 修复（tools/rom-spec/ROM.md r1.1）：在 r3 上 upperArmTwist 左 −30 / 右 +30：前臂总扭转 foreTot 两侧 142°→106°（限 140），htw 1° 不变。肘部最小截面比 0.86/0.86→0.92/0.92；R5 0.36/0.34→0.35/0.33；翻面 396/384→402/377；跨肩扭转 |136|/|133|°→106/103°；腕截面 1.00 不变；关节/手掌漂移 0 mm，求解警告不增，近身计数 0（密集 81 帧）；配方指向 h-chair-elbow-triceps-stretch-r5，supersedes h-chair-elbow-triceps-stretch-r4-kn1，reviewed=false",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review",
+    "elbowTwistFix": "r2",
+    "romFix": "r1.1"
+  },
+  "userAccepted": false,
+  "fullCycleValidated": false,
+  "sampledOnly": true,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-chair-elbow-triceps-stretch-r5.js": "a18d7a1c6b1ba18f42a165eac471804c068f6a45e7c533ddac6c82d359423bfd",
+    "drill-anim/specs/h-chair-elbow-triceps-stretch-r4-kn1.js": "2933a86770ea575d0bb6868805e5657ee420999cd3020d66b8502e95532dc0fc",
+    "drill-anim/lib/arm-orient-r2.mjs": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining32-r4/groups/gap/h-chair-elbow-triceps-stretch.json",
+    "from": "drill-anim/specs/h-chair-elbow-triceps-stretch-r5.js",
+    "to": "drill-anim/specs/h-chair-elbow-triceps-stretch-r6.js",
+    "why": "双肘落稳椅背，手部避开头颈。"
+  }
+}

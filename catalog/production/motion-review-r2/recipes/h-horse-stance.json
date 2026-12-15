@@ -1,0 +1,89 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-horse-stance",
+  "nameZh": "马步静蹲",
+  "spec": "drill-anim/specs/h-horse-stance-r3.js",
+  "specSha256Lf": "a4e8d22a3c6d4c2e7a43fe488e416662fb26552f71f2b56a1d9b9585106fa1f2",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      0.45,
+      0.22,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 4.7,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "drift": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Place both knees over the turned-out feet, sit near thigh level and raise the arms with steady palms. Keep the 5.2-second hold and two breaths."
+  },
+  "source": {
+    "brief": "开哥 2026-12-04 Pose-Hub 新健身动作第一批（candidates.md）"
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-horse-stance.js": "658807d953626e07d7296f43e40f28e59114659ef21a833eb5e84fce0898a14d",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/h-horse-stance-r2.js": "26e25d7f6a55f6166fe57d377ba69f7724890db258557489ae083ef6268a9c41"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-b1/recipes/h-horse-stance.json",
+    "from": "drill-anim/specs/h-horse-stance.js",
+    "to": "drill-anim/specs/h-horse-stance-r2.js",
+    "why": "保持双脚相距 68 厘米和 10 秒计时。蹲到底时双膝沿鞋尖方向打开，大腿接近水平，双手平举至肩高。肘腕随抬臂同步转动，保留 5.2 秒静蹲和两次轻微呼吸。"
+  },
+  "motionReviewR2": {
+    "baseRecipe": "catalog/production/motion-review-r1/recipes/h-horse-stance.json",
+    "from": "drill-anim/specs/h-horse-stance-r2.js",
+    "to": "drill-anim/specs/h-horse-stance-r3.js",
+    "why": "站立时双手分别向外让约 29 毫米，避免与大腿外侧相交，抬至肩高后恢复原间距。保持原先的站宽、下蹲深度和呼吸节拍。"
+  }
+}

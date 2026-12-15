@@ -1,0 +1,95 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-self-resisted-row",
+  "nameZh": "站姿徒手自阻划船",
+  "spec": "drill-anim/specs/h-self-resisted-row-r2.js",
+  "specSha256Lf": "8753502c2bdc29f05a8596ec533767db46070c5d914e4144e591319927289b55",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "assist",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      -0.86,
+      0.16,
+      0.68
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftElbow",
+      "rightElbow",
+      "leftWrist",
+      "rightWrist",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "drift": 0,
+    "at": 1.85,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.12,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "保留右肘后拉和腕部行程，左掌抵住右腕内上方，校正两臂弯曲和旋转。"
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-self-resisted-row-r2.js",
+    "originalSpec": "drill-anim/specs/h-self-resisted-row.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "specId": "h-self-resisted-row-r2",
+  "supersedesRecipe": "catalog/production/full-body-gaps-r1/recipes/h-self-resisted-row.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/full-body-gaps-r1/recipes/h-self-resisted-row.json",
+    "from": "drill-anim/specs/h-self-resisted-row.js",
+    "to": "drill-anim/specs/h-self-resisted-row-r2.js",
+    "why": "保留右肘后拉和腕部行程，左掌抵住右腕内上方，校正两臂弯曲和旋转。"
+  }
+}

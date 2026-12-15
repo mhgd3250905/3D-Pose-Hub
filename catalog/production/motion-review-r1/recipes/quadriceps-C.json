@@ -1,0 +1,143 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "quadriceps-C",
+  "nameZh": "器械腿屈伸（顶端锁直）",
+  "spec": "drill-anim/specs/quadriceps-C-r3.js",
+  "specSha256Lf": "b1d75e9edef455aadff51669bb394bc8ac18b3ee82e32326ca0721fb021e67cd",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.15,
+      0.32
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "pelvis",
+      "rightAnkle",
+      "rightKnee",
+      "rightToe"
+    ],
+    "pad": 0.3,
+    "k": 1,
+    "at": 2.6,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "按实测腿长固定双膝转轴，保持顶部伸直两秒，重新对齐椅背、把手与滚垫。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/quadriceps-C-r3.js",
+    "originalSpec": "drill-anim/specs/quadriceps-C-lfx1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/quadriceps-C-lfx1.js",
+        "sha256Lf": "cfd6d0c85e757b417d1d88f4a4cf4b95034a14b04752f00bce8d0ed22ffbab4b"
+      },
+      {
+        "path": "drill-anim/specs/quadriceps-C-r2.js",
+        "sha256Lf": "6d17416dc3739bb863cce4d9d42d9f1c8b467a543960c421ff7e33dc65b4db93"
+      },
+      {
+        "path": "drill-anim/specs/quadriceps-C.js",
+        "sha256Lf": "1767ac1c2855bbe38893ead6bd10487a9a8e54100b14c45d4e75b043954c29ee"
+      },
+      {
+        "path": "drill-anim/specs/_draft-native8-r1.mjs",
+        "sha256Lf": "41ee05e3d6dda7708f851e4cd5a204634f2aa03e47e4873bbeceb65fb2730851"
+      },
+      {
+        "path": "drill-anim/lib/lfx-offset-r1.mjs",
+        "sha256Lf": "5314bb7265edad578eba989884446b54a41e9901e1ac8a418937c4b3483f5f1f"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/quadriceps-C.json",
+    "from": "drill-anim/specs/quadriceps-C-r2.js",
+    "to": "drill-anim/specs/quadriceps-C-lfx1.js",
+    "why": "第 3 批 b3b：双手加性腕偏移到侧把手；扶把差距 39.5/40.6 → 2.0/2.0 mm，穿入 0 → 0，大腿间距 37.2/38.0 → 39.7/38.8 mm，腕偏 12.7 → 6.0°",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；见 tools/legacy-fix-r2/b3/RESULTS-b3.md §3b",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/quadriceps-C-r2.js",
+        "to": "drill-anim/specs/quadriceps-C-lfx1.js",
+        "why": "第 3 批 b3b：双手加性腕偏移到侧把手；扶把差距 39.5/40.6 → 2.0/2.0 mm，穿入 0 → 0，大腿间距 37.2/38.0 → 39.7/38.8 mm，腕偏 12.7 → 6.0°",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "specId": "quadriceps-C-r3",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/quadriceps-C-lfx1.js": "cfd6d0c85e757b417d1d88f4a4cf4b95034a14b04752f00bce8d0ed22ffbab4b",
+    "drill-anim/specs/quadriceps-C-r2.js": "6d17416dc3739bb863cce4d9d42d9f1c8b467a543960c421ff7e33dc65b4db93",
+    "drill-anim/specs/quadriceps-C.js": "1767ac1c2855bbe38893ead6bd10487a9a8e54100b14c45d4e75b043954c29ee",
+    "drill-anim/specs/_draft-native8-r1.mjs": "41ee05e3d6dda7708f851e4cd5a204634f2aa03e47e4873bbeceb65fb2730851",
+    "drill-anim/lib/lfx-offset-r1.mjs": "5314bb7265edad578eba989884446b54a41e9901e1ac8a418937c4b3483f5f1f"
+  },
+  "supersedesRecipe": "catalog/production/legacy-fix-r2/recipes/quadriceps-C.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/quadriceps-C.json",
+    "from": "drill-anim/specs/quadriceps-C-lfx1.js",
+    "to": "drill-anim/specs/quadriceps-C-r3.js",
+    "why": "按实测腿长固定双膝转轴，保持顶部伸直两秒，重新对齐椅背、把手与滚垫。"
+  }
+}

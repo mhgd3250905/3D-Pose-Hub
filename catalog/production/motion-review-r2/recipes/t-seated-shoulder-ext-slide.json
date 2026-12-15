@@ -1,0 +1,113 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-seated-shoulder-ext-slide",
+  "nameZh": "后撑肩部滑行",
+  "spec": "drill-anim/specs/t-seated-shoulder-ext-slide-r3.js",
+  "specSha256Lf": "4fcc25a95ab6278045fb1b26cabdc52b1c6d21fcc3c61190fb54b2591723f376",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 0.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      1,
+      0.25,
+      0.1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftElbow"
+    ],
+    "at": 3.3
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "把肩胛下沉和后收纳入手臂求解，臀部贴垫前滑 20 厘米后停留 1.5 秒，双手、双脚固定。"
+  },
+  "source": {
+    "brief": "托马斯动作库补充-制作说明 2026-11-19 item 5",
+    "thomasAngle": "13 前侧支撑",
+    "originalSpec": "drill-anim/specs/t-seated-shoulder-ext-slide.js",
+    "selectedSpec": "drill-anim/specs/t-seated-shoulder-ext-slide-r3.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/t-seated-shoulder-ext-slide.js",
+        "sha256Lf": "c5f4590fb064b81a67587244848a9ed7c98d86b22ccfd51e8e580eb36a664595"
+      },
+      {
+        "path": "drill-anim/specs/h-seated-reachback.js",
+        "sha256Lf": "d6b1b9a4aa56b8203e034593af23aa9972b06df600fcc54adc50597420edcc54"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "t-seated-shoulder-ext-slide-r3",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/t-seated-shoulder-ext-slide.js": "c5f4590fb064b81a67587244848a9ed7c98d86b22ccfd51e8e580eb36a664595",
+    "drill-anim/specs/h-seated-reachback.js": "d6b1b9a4aa56b8203e034593af23aa9972b06df600fcc54adc50597420edcc54",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "supersedesRecipe": "catalog/production/thomas-supplement-r1/recipes/t-seated-shoulder-ext-slide.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/thomas-supplement-r1/recipes/t-seated-shoulder-ext-slide.json",
+    "from": "drill-anim/specs/t-seated-shoulder-ext-slide.js",
+    "to": "drill-anim/specs/t-seated-shoulder-ext-slide-r3.js",
+    "why": "把肩胛下沉和后收纳入手臂求解，臀部贴垫前滑 20 厘米后停留 1.5 秒，双手、双脚固定。"
+  }
+}

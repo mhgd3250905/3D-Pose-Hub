@@ -1,0 +1,175 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "lats-B",
+  "nameZh": "弹力带直臂下拉",
+  "spec": "drill-anim/specs/lats-B-r6.js",
+  "specSha256Lf": "2b72bcc2d40151b84297caa37f019dde32af25754ec5b5d7e96e8a5446e412c3",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "fixed-grasp",
+    "right": "fixed-grasp"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.15,
+      -0.35
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "rightPalm",
+      "leftPalm"
+    ],
+    "pad": 0.36,
+    "k": 1,
+    "at": 1.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "双手固定握把，手臂直臂下拉到腿旁，消除起步时骨盆跳移"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/lats-B-r6.js",
+    "originalSpec": "drill-anim/specs/lats-B-lfx1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/lats-B-lfx1.js",
+        "sha256Lf": "badab8f004dc33e1d1bdf849f44b77ff3eca050dd2ede2b5236b69dbd41cac8c"
+      },
+      {
+        "path": "drill-anim/specs/lats-B-r5.js",
+        "sha256Lf": "e54b9c712af8b3276c0196282f4a509a2a78e009ffbd535baf713da6a90f8b8f"
+      },
+      {
+        "path": "drill-anim/specs/lats-B-r4.js",
+        "sha256Lf": "9c59b4f4274ef420a057819289c1f663bbbf4c9d86c0e770991fce6083ac76fa"
+      },
+      {
+        "path": "drill-anim/specs/lats-B-r2.js",
+        "sha256Lf": "e61ae8c72faa49e70c9b0831f1a5c50ee0e37c47eae20da28ce2aa422cc5d545"
+      },
+      {
+        "path": "drill-anim/lib/arm-orient-r2.mjs",
+        "sha256Lf": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedDHandle": true,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "elbowTwistFix": {
+    "branch": "codex/elbow-twist-r1",
+    "date": "2026-11-10",
+    "from": "drill-anim/specs/lats-B-r2.js",
+    "to": "drill-anim/specs/lats-B-r5.js",
+    "supersedes": "drill-anim/specs/lats-B-r4.js",
+    "why": "2026-11-10 ROM 修复（tools/rom-spec/ROM.md r1.1）：在 r4 上右臂 elbowTwist −30：htw 右 89°→74°（限 75），foreTot 119° 不变。肘部最小截面比 右 0.95→0.90；腕截面 右 0.89→0.94；R5、翻面、跨肩扭转不变；左侧未动（左 b+30 肘 0.78 不过）；关节/手掌漂移 0 mm，求解警告不增，近身计数 0（密集 81 帧）；配方指向 lats-B-r5，supersedes lats-B-r4，reviewed=false",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review",
+    "elbowTwistFix": "r2",
+    "romFix": "r1.1"
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/lats-B.json",
+    "from": "drill-anim/specs/lats-B-r5.js",
+    "to": "drill-anim/specs/lats-B-lfx1.js",
+    "why": "r2 b4: 抓握手模（v5.hubGraspHands 左右）握 D 把手：把手接触 0.8/1.4 → 0 mm，把手穿入 0，带子穿入 ≤4.8 mm，腕偏 10.1°（审计称插入 20 mm，r2 量法复现不出，见 RESULTS-b4.md）",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py (crotchfix r2); band/towel penetration by tools/legacy-fix-r2/b4/bandpen.py",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/lats-B-r5.js",
+        "to": "drill-anim/specs/lats-B-lfx1.js",
+        "why": "r2 b4: 抓握手模（v5.hubGraspHands 左右）握 D 把手：把手接触 0.8/1.4 → 0 mm，把手穿入 0，带子穿入 ≤4.8 mm，腕偏 10.1°（审计称插入 20 mm，r2 量法复现不出，见 RESULTS-b4.md）",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "specId": "lats-B-r6",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/lats-B-lfx1.js": "badab8f004dc33e1d1bdf849f44b77ff3eca050dd2ede2b5236b69dbd41cac8c",
+    "drill-anim/specs/lats-B-r5.js": "e54b9c712af8b3276c0196282f4a509a2a78e009ffbd535baf713da6a90f8b8f",
+    "drill-anim/specs/lats-B-r4.js": "9c59b4f4274ef420a057819289c1f663bbbf4c9d86c0e770991fce6083ac76fa",
+    "drill-anim/specs/lats-B-r2.js": "e61ae8c72faa49e70c9b0831f1a5c50ee0e37c47eae20da28ce2aa422cc5d545",
+    "drill-anim/lib/arm-orient-r2.mjs": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "supersedesRecipe": "catalog/production/legacy-fix-r2/recipes/lats-B.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/lats-B.json",
+    "from": "drill-anim/specs/lats-B-lfx1.js",
+    "to": "drill-anim/specs/lats-B-r6.js",
+    "why": "双手固定握把，手臂直臂下拉到腿旁，消除起步时骨盆跳移"
+  }
+}

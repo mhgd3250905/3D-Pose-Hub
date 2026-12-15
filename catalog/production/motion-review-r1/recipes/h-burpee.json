@@ -1,0 +1,84 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-burpee",
+  "nameZh": "波比跳",
+  "spec": "drill-anim/specs/h-burpee-r2.js",
+  "specSha256Lf": "db71ccbf3e66aa2b037122ef0404ca6eeb28641ce76baf95fbdd4f71b07f6626",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.32,
+      0.41
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.13,
+    "k": 1,
+    "drift": 0,
+    "at": 1.7,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "保留原有五秒节拍和直臂平板支撑。深蹲时双膝顺着脚尖方向弯曲，双手撑地后双脚同时后跳、收回。手指与前臂连续摆动，前脚掌在蹬地和落地时弯曲。"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "source": {
+    "baseRecipe": "catalog/production/fitness-r14/recipes/h-burpee.json",
+    "selectedSpec": "drill-anim/specs/h-burpee-r2.js",
+    "trainingDefinition": "catalog/production/v3-text/h-burpee.json"
+  },
+  "sampledOnly": true,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-burpee.js": "fb2bcc241eb4f8809883f157ef4103b0781a9bee50fe6755547548e22de98814",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-r14/recipes/h-burpee.json",
+    "from": "drill-anim/specs/h-burpee.js",
+    "to": "drill-anim/specs/h-burpee-r2.js",
+    "why": "保留原有五秒节拍和直臂平板支撑。深蹲时双膝顺着脚尖方向弯曲，双手撑地后双脚同时后跳、收回。手指与前臂连续摆动，前脚掌在蹬地和落地时弯曲。"
+  }
+}

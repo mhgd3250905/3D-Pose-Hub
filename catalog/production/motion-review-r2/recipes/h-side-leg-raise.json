@@ -1,0 +1,153 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-side-leg-raise",
+  "nameZh": "站姿侧抬腿",
+  "spec": "drill-anim/specs/h-side-leg-raise-r7.js",
+  "specSha256Lf": "899833a79c694db5845483044697cec889b256cddf7311a72b5572a35bf06389",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.15,
+      0.12,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.14,
+    "k": 1,
+    "at": 1.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "保留抬腿时的膝角和重心转换，重新对齐两掌和腰部轮廓，避免拇指陷入腰侧。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-side-leg-raise-r7.js",
+    "originalSpec": "drill-anim/specs/h-side-leg-raise-lfx1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-side-leg-raise-lfx1.js",
+        "sha256Lf": "7bceb7fa9a1883cf175d1c73f69d8def8536f2a76fac85d260732edaa5b2e8e3"
+      },
+      {
+        "path": "drill-anim/specs/h-side-leg-raise-r5.js",
+        "sha256Lf": "beaad38fafb0e3e7668787b007ee1b0458de4ad870fe2fc8d9ca647216764326"
+      },
+      {
+        "path": "drill-anim/specs/h-side-leg-raise-r4.js",
+        "sha256Lf": "fa0cd6edb3323a9b545c975ea1dfb597c75887223940751f3d4035a68d9fa1f4"
+      },
+      {
+        "path": "drill-anim/specs/h-side-leg-raise-r3.js",
+        "sha256Lf": "ca9636d3cdf26d62f15ca9bbe3e3603e694641bb9b802f78d3f7f1fa510e1d45"
+      },
+      {
+        "path": "drill-anim/specs/h-side-leg-raise-r2.js",
+        "sha256Lf": "d4c6685ced3b5a88700299238096375841b55cdd5f36e8073149b04b3b7cf49b"
+      },
+      {
+        "path": "drill-anim/specs/h-side-leg-raise.js",
+        "sha256Lf": "e412ec1c05994fee8e25a1b8d7c852fc9677fa997ad5511b50b92888259a0341"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "legacyFixR1": {
+    "branch": "codex/legacy-fix-r1",
+    "date": "2026-11-21",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-side-leg-raise.json",
+    "from": "drill-anim/specs/h-side-leg-raise-r5.js",
+    "to": "drill-anim/specs/h-side-leg-raise-lfx1.js",
+    "why": "Triage b5: single-leg stance with the pelvis left on the midline, centre of mass 4.5-5.6 cm outside the standing foot. Pelvis shifts over the standing foot (leading the lift) while the leg is up",
+    "audit": "tools/legacy-audit-r1 (FINDINGS-LIVE @45a1c48)",
+    "reviewed": false
+  },
+  "specId": "h-side-leg-raise-r7",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-side-leg-raise-lfx1.js": "7bceb7fa9a1883cf175d1c73f69d8def8536f2a76fac85d260732edaa5b2e8e3",
+    "drill-anim/specs/h-side-leg-raise-r5.js": "beaad38fafb0e3e7668787b007ee1b0458de4ad870fe2fc8d9ca647216764326",
+    "drill-anim/specs/h-side-leg-raise-r4.js": "fa0cd6edb3323a9b545c975ea1dfb597c75887223940751f3d4035a68d9fa1f4",
+    "drill-anim/specs/h-side-leg-raise-r3.js": "ca9636d3cdf26d62f15ca9bbe3e3603e694641bb9b802f78d3f7f1fa510e1d45",
+    "drill-anim/specs/h-side-leg-raise-r2.js": "d4c6685ced3b5a88700299238096375841b55cdd5f36e8073149b04b3b7cf49b",
+    "drill-anim/specs/h-side-leg-raise.js": "e412ec1c05994fee8e25a1b8d7c852fc9677fa997ad5511b50b92888259a0341",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "supersedesRecipe": "catalog/production/legacy-fix-r1/recipes/h-side-leg-raise.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r1/recipes/h-side-leg-raise.json",
+    "from": "drill-anim/specs/h-side-leg-raise-lfx1.js",
+    "to": "drill-anim/specs/h-side-leg-raise-r7.js",
+    "why": "保留抬腿时的膝角和重心转换，重新对齐两掌和腰部轮廓，避免拇指陷入腰侧。"
+  }
+}

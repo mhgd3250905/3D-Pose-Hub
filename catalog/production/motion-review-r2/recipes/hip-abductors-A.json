@@ -1,0 +1,176 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "hip-abductors-A",
+  "nameZh": "侧平板抬腿",
+  "spec": "drill-anim/specs/hip-abductors-A-r2-gc1-et1-sc3.js",
+  "specSha256Lf": "667a3f8aa5fa40aa50874f375422ec53ec4a9d424d1b55f6b00aee0bc2a31d3d",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.12,
+      0.8,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "leftElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "rightAnkle",
+      "rightElbow"
+    ],
+    "pad": 0.12,
+    "k": 0.9,
+    "at": 1.6,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        -0.55,
+        0,
+        0.1
+      ],
+      "size": [
+        1.83,
+        0.75,
+        0.006
+      ],
+      "yaw": 0
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "左肘与脚侧稳定撑地，消除腿长超限，直腿外展 38 度后合回。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/hip-abductors-A-r2-gc1-et1-sc3.js",
+    "originalSpec": "drill-anim/specs/hip-abductors-A-r2-gc1-et1-sc1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/hip-abductors-A-r2-gc1-et1-sc1.js",
+        "sha256Lf": "b01faacad065d61c97d833b580fb93c49a31752e059afbee2e9f229013fd4b31"
+      },
+      {
+        "path": "drill-anim/specs/hip-abductors-A-r2-gc1-et1.js",
+        "sha256Lf": "62afe8a02307c0244ddebf7345c71cf6d42b18678683c09dac15fd77aa4c8fd1"
+      },
+      {
+        "path": "drill-anim/specs/hip-abductors-A-r2-gc1.js",
+        "sha256Lf": "725ec17daa06253a543a9a24906ae599129e2c58fd343f04d3b477ddace2c713"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "groundContactFix": {
+    "r1m3": {
+      "from": "drill-anim/specs/hip-abductors-A-r2.js",
+      "to": "drill-anim/specs/hip-abductors-A-r2-gc1.js",
+      "date": "2026-11-04",
+      "branch": "fix/ground-contact-r1"
+    }
+  },
+  "poseFixR1": {
+    "branch": "fix/gc-overlap-limb-r1",
+    "base": "fix/ground-contact-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/hip-abductors-A-r2-gc1.js",
+        "to": "drill-anim/specs/hip-abductors-A-r2-gc1-et1.js",
+        "why": "forearm twist: constant elbowTwist split (pose-fix r8 et, on gc spec)"
+      },
+      {
+        "from": "drill-anim/specs/hip-abductors-A-r2-gc1-et1.js",
+        "to": "drill-anim/specs/hip-abductors-A-r2-gc1-et1-sc1.js",
+        "why": "self-collision: right hand touch clearance +30 mm (pose-fix r8 sc1, on gc spec)"
+      }
+    ]
+  },
+  "specId": "hip-abductors-A-r2-gc1-et1-sc3",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/hip-abductors-A-r2-gc1-et1-sc1.js": "b01faacad065d61c97d833b580fb93c49a31752e059afbee2e9f229013fd4b31",
+    "drill-anim/specs/hip-abductors-A-r2-gc1-et1.js": "62afe8a02307c0244ddebf7345c71cf6d42b18678683c09dac15fd77aa4c8fd1",
+    "drill-anim/specs/hip-abductors-A-r2-gc1.js": "725ec17daa06253a543a9a24906ae599129e2c58fd343f04d3b477ddace2c713",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/hip-abductors-A.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/hip-abductors-A.json",
+    "from": "drill-anim/specs/hip-abductors-A-r2-gc1-et1-sc1.js",
+    "to": "drill-anim/specs/hip-abductors-A-r2-gc1-et1-sc3.js",
+    "why": "左肘与脚侧稳定撑地，消除腿长超限，直腿外展 38 度后合回。"
+  }
+}

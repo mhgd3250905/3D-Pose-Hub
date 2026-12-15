@@ -1,0 +1,118 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "o-bicycle-crunch",
+  "nameZh": "仰卧自行车卷腹",
+  "spec": "drill-anim/specs/o-bicycle-crunch-r2.js",
+  "specSha256Lf": "527ab4f7513aa819d8dd2ea3362e5a3fc00a08bc696de67e9809206129a63a63",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/o-bicycle-crunch.js": "d44fe62a51514d7378dfe05e5483fcf5a546e18ab72295e103b237864e260eaa"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.36,
+      0.85,
+      1
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftElbow",
+      "rightElbow",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "drift": 0,
+    "at": 1,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.06,
+        0,
+        0
+      ],
+      "size": [
+        1.86,
+        0.82,
+        0.006
+      ]
+    }
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "调整交替转体时肘膝间距和手腕方向。"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "o-bicycle-crunch-r2",
+  "sampledOnly": true,
+  "supersedesRecipe": "catalog/production/full-body-gaps-r1/recipes/o-bicycle-crunch.json",
+  "source": {
+    "originalSpec": "drill-anim/specs/o-bicycle-crunch.js",
+    "selectedSpec": "drill-anim/specs/o-bicycle-crunch-r2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/o-bicycle-crunch.js",
+        "sha256Lf": "d44fe62a51514d7378dfe05e5483fcf5a546e18ab72295e103b237864e260eaa"
+      }
+    ]
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/full-body-gaps-r1/recipes/o-bicycle-crunch.json",
+    "from": "drill-anim/specs/o-bicycle-crunch.js",
+    "to": "drill-anim/specs/o-bicycle-crunch-r2.js",
+    "why": "调整交替转体时肘膝间距和手腕方向。"
+  }
+}

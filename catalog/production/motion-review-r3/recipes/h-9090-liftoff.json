@@ -1,0 +1,194 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-9090-liftoff",
+  "nameZh": "90/90 后腿主动抬起",
+  "spec": "drill-anim/specs/h-9090-liftoff-r7.js",
+  "specSha256Lf": "6da10871581e05f0443fde2ba80c47fbe9ee306c7b4c32243069f89da773e554",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.6,
+      0.05
+    ],
+    "fit": [
+      "head",
+      "leftKnee",
+      "rightKnee",
+      "pelvis",
+      "leftToe",
+      "rightToe",
+      "leftAnkle"
+    ],
+    "pad": 0.18,
+    "k": 1,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.235,
+        0,
+        0.125
+      ],
+      "size": [
+        1.4,
+        0.791,
+        0.006
+      ],
+      "yaw": 36.7,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "双膝改成直角后前脚超出原垫子，保留动作，把垫面沿前后方向延长并居中。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-9090-liftoff-r7.js",
+    "originalSpec": "drill-anim/specs/h-9090-liftoff-r4.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-9090-liftoff-r6.js",
+        "sha256Lf": "95646982608382ac6b5593ee1a0ae582ba8f90ea23f84c3d06bac0b984c0ae71"
+      },
+      {
+        "path": "drill-anim/specs/h-9090-liftoff-r4.js",
+        "sha256Lf": "0e396eff96b2feed53ce3c97221c5b92346184a391349b05b516715e34cb13e6"
+      },
+      {
+        "path": "drill-anim/specs/h-9090-liftoff-r3-et1.js",
+        "sha256Lf": "3b9d4e78bc2637bba53f51d072d3e02f950e66a6e64325b5147c0431206f4659"
+      },
+      {
+        "path": "drill-anim/specs/h-9090-liftoff-r3.js",
+        "sha256Lf": "cfacfdec71f18f459627d9f719fadfc15da30471f692e7b7b2e8a0559401a786"
+      },
+      {
+        "path": "drill-anim/specs/h-9090-liftoff-r2.js",
+        "sha256Lf": "970923cb389bef0c36da460477edf38b6c4e9b52926081dc6df357a9ff1cdacc"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_9090-feet.mjs",
+        "sha256Lf": "3e9d1a0bc673d7b1e35e37a3e45d1aac5b7e2c910152b61bdf443358ef88af12"
+      },
+      {
+        "path": "drill-anim/lib/foot-orient.mjs",
+        "sha256Lf": "eb7b0452b75ef7701a2baf359908272bd3139a04ef56eacfffc4084b732ce431"
+      },
+      {
+        "path": "drill-anim/lib/arm-orient-r2.mjs",
+        "sha256Lf": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/h-9090-liftoff-r3.js",
+        "to": "drill-anim/specs/h-9090-liftoff-r3-et1.js",
+        "why": "forearm twist: constant elbowTwist split (pose-fix r2 et)"
+      }
+    ]
+  },
+  "elbowTwistFix": {
+    "branch": "codex/elbow-twist-r1",
+    "date": "2026-11-10",
+    "from": "drill-anim/specs/h-9090-liftoff-r3-et1.js",
+    "to": "drill-anim/specs/h-9090-liftoff-r4.js",
+    "supersedes": "drill-anim/specs/h-9090-liftoff-r3-et1.js",
+    "why": "2026-11-10 ROM 修复（tools/rom-spec/ROM.md r1.1）：左臂 upperArmTwist +15：前臂总扭转 foreTot 左 151°→138°（限 140），htw 37° 不变。肘部最小截面比 左 0.96→0.95；R5 0.98 不变；翻面 25→2；跨肩扭转 |5|°→10°；腕截面 1.05 不变；右侧未动；关节/手掌漂移 0 mm，求解警告不增，近身计数 0（密集 81 帧）；配方指向 h-9090-liftoff-r4，supersedes h-9090-liftoff-r3-et1，reviewed=false",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review",
+    "elbowTwistFix": "r2",
+    "romFix": "r1.1"
+  },
+  "specId": "h-9090-liftoff-r7",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-9090-liftoff-r6.js": "95646982608382ac6b5593ee1a0ae582ba8f90ea23f84c3d06bac0b984c0ae71",
+    "drill-anim/specs/h-9090-liftoff-r4.js": "0e396eff96b2feed53ce3c97221c5b92346184a391349b05b516715e34cb13e6",
+    "drill-anim/specs/h-9090-liftoff-r3-et1.js": "3b9d4e78bc2637bba53f51d072d3e02f950e66a6e64325b5147c0431206f4659",
+    "drill-anim/specs/h-9090-liftoff-r3.js": "cfacfdec71f18f459627d9f719fadfc15da30471f692e7b7b2e8a0559401a786",
+    "drill-anim/specs/h-9090-liftoff-r2.js": "970923cb389bef0c36da460477edf38b6c4e9b52926081dc6df357a9ff1cdacc",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_9090-feet.mjs": "3e9d1a0bc673d7b1e35e37a3e45d1aac5b7e2c910152b61bdf443358ef88af12",
+    "drill-anim/lib/foot-orient.mjs": "eb7b0452b75ef7701a2baf359908272bd3139a04ef56eacfffc4084b732ce431",
+    "drill-anim/lib/arm-orient-r2.mjs": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/h-9090-liftoff.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-9090-liftoff.json",
+    "from": "drill-anim/specs/h-9090-liftoff-r4.js",
+    "to": "drill-anim/specs/h-9090-liftoff-r7.js",
+    "why": "双膝改成直角后前脚超出原垫子，保留动作，把垫面沿前后方向延长并居中。"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "hip-abductors-C",
+  "nameZh": "器械髋外展",
+  "spec": "drill-anim/specs/hip-abductors-C-r4.js",
+  "specSha256Lf": "23cd360fe90eab10e91999280271b12a2dddbde0cdaf6630bcacd9ee6985a476",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0,
+      0.5,
+      0.87
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "rightKnee",
+      "leftKnee"
+    ],
+    "pad": 0.3,
+    "k": 1,
+    "at": 1.6,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "按实际腿长调整脚踏轨迹，双膝外推与腿垫贴合，每次打开停一秒。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/hip-abductors-C-r4.js",
+    "originalSpec": "drill-anim/specs/hip-abductors-C-lfx2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/hip-abductors-C-lfx2.js",
+        "sha256Lf": "8030b4820d9ecfc7d6d601915adb67abbb12d508e06136fdd0579526dd47f763"
+      },
+      {
+        "path": "drill-anim/specs/hip-abductors-C-lfx1.js",
+        "sha256Lf": "633b60e76cb0c5207e16584b8911eb945d526e4cdefdce5f0caf09476f056bdb"
+      },
+      {
+        "path": "drill-anim/specs/hip-abductors-C-r3.js",
+        "sha256Lf": "68075c997f3494aca6b0174102c152d3e43aa9b699cfd5a1d34d47628497261e"
+      },
+      {
+        "path": "drill-anim/specs/hip-abductors-C-r2.js",
+        "sha256Lf": "c15aafee4410f8e1e86c35e85630cc2a5775efe4e10fefaa94dc428f0421ee30"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/hip-abductors-C.json",
+    "from": "drill-anim/specs/hip-abductors-C-lfx1.js",
+    "to": "drill-anim/specs/hip-abductors-C-lfx2.js",
+    "why": "第 3 批压腕：双手仍钉在把手上（grip + grip2 不变），只把静态肘 pole 往内移 0.25 m，肘内收、前臂顺着把手；腕偏 29.7 → 17.0°，握把接触 0 / 穿入 4.4 mm 不变",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；见 tools/legacy-fix-r2/b3/RESULTS-b3.md",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/hip-abductors-C-r3.js",
+        "to": "drill-anim/specs/hip-abductors-C-lfx1.js",
+        "why": "b2 grip2（hark-sk 2026-11-23 批准，新增选项默认关，只开这两个动作）：两手握器械 32 mm 把手，V5 张开手 → v5.grip 右 + v5.grip2 左（grip1 常数）。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/hip-abductors-C-lfx1.js",
+        "to": "drill-anim/specs/hip-abductors-C-lfx2.js",
+        "why": "第 3 批压腕：双手仍钉在把手上（grip + grip2 不变），只把静态肘 pole 往内移 0.25 m，肘内收、前臂顺着把手；腕偏 29.7 → 17.0°，握把接触 0 / 穿入 4.4 mm 不变",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "specId": "hip-abductors-C-r4",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/hip-abductors-C-lfx2.js": "8030b4820d9ecfc7d6d601915adb67abbb12d508e06136fdd0579526dd47f763",
+    "drill-anim/specs/hip-abductors-C-lfx1.js": "633b60e76cb0c5207e16584b8911eb945d526e4cdefdce5f0caf09476f056bdb",
+    "drill-anim/specs/hip-abductors-C-r3.js": "68075c997f3494aca6b0174102c152d3e43aa9b699cfd5a1d34d47628497261e",
+    "drill-anim/specs/hip-abductors-C-r2.js": "c15aafee4410f8e1e86c35e85630cc2a5775efe4e10fefaa94dc428f0421ee30"
+  },
+  "supersedesRecipe": "catalog/production/legacy-fix-r2/recipes/hip-abductors-C.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/hip-abductors-C.json",
+    "from": "drill-anim/specs/hip-abductors-C-lfx2.js",
+    "to": "drill-anim/specs/hip-abductors-C-r4.js",
+    "why": "按实际腿长调整脚踏轨迹，双膝外推与腿垫贴合，每次打开停一秒。"
+  }
+}

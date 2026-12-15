@@ -1,0 +1,186 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-floor-fly",
+  "nameZh": "哑铃地板飞鸟",
+  "spec": "drill-anim/specs/h-db-floor-fly-r4.js",
+  "specSha256Lf": "4dda8fdbfb8b3edaccced292ee8a8d720b45f33baa9ed0a4075d45ed8dcba25e",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "dumbbell-grasp",
+    "right": "dumbbell-grasp"
+  },
+  "camera": {
+    "dir": [
+      0.9,
+      0.6,
+      0.45
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "at": 2.3,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        -0.039,
+        0,
+        0
+      ],
+      "size": [
+        1.913,
+        1.377,
+        0.006
+      ],
+      "yaw": -90,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "外展末端提前约0.15度停下，两侧肘部均贴垫不穿入"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-db-floor-fly-r4.js",
+    "originalSpec": "drill-anim/specs/h-db-floor-fly-lfx1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-db-floor-fly-r3.js",
+        "sha256Lf": "fffa00376f4e917869b2589e023eaca35a818995e94179ac4c2c32b24c322c58"
+      },
+      {
+        "path": "drill-anim/specs/h-db-floor-fly-r2.js",
+        "sha256Lf": "136e045062f4a1547df7759bde1b6bb61e1c1d92c999f8e0e349ff58942eb264"
+      },
+      {
+        "path": "drill-anim/specs/h-db-floor-fly-lfx1.js",
+        "sha256Lf": "09fe8b3c330b263c1945f9ce138df3346f9ddfc034a5b4780972a3e70c06fff8"
+      },
+      {
+        "path": "drill-anim/specs/h-db-floor-fly-rr1.js",
+        "sha256Lf": "3325787383b77cef8851d66e7966d658f49a29ce2e616d9ee36dc3fdbe02863d"
+      },
+      {
+        "path": "drill-anim/specs/_floor-dumbbell-pair-r1.mjs",
+        "sha256Lf": "4ffbb967628a9850b0c20e612b178dc2ebee4b5729e8b6f19ca2e49b810d23e4"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb3h-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-db-floor-fly.json",
+    "from": "drill-anim/specs/h-db-floor-fly-rr1.js",
+    "to": "drill-anim/specs/h-db-floor-fly-lfx1.js",
+    "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+    "audit": "tools/legacy-fix-r2/b2 (probe.mjs + measure.py, crotchfix r2)",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/h-db-floor-fly-rr1.js",
+        "to": "drill-anim/specs/h-db-floor-fly-lfx1.js",
+        "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "specId": "h-db-floor-fly-r4",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-db-floor-fly-r3.js": "fffa00376f4e917869b2589e023eaca35a818995e94179ac4c2c32b24c322c58",
+    "drill-anim/specs/h-db-floor-fly-r2.js": "136e045062f4a1547df7759bde1b6bb61e1c1d92c999f8e0e349ff58942eb264",
+    "drill-anim/specs/h-db-floor-fly-lfx1.js": "09fe8b3c330b263c1945f9ce138df3346f9ddfc034a5b4780972a3e70c06fff8",
+    "drill-anim/specs/h-db-floor-fly-rr1.js": "3325787383b77cef8851d66e7966d658f49a29ce2e616d9ee36dc3fdbe02863d",
+    "drill-anim/specs/_floor-dumbbell-pair-r1.mjs": "4ffbb967628a9850b0c20e612b178dc2ebee4b5729e8b6f19ca2e49b810d23e4",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "supersedesRecipe": "catalog/production/legacy-fix-r2/recipes/h-db-floor-fly.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-db-floor-fly.json",
+    "from": "drill-anim/specs/h-db-floor-fly-lfx1.js",
+    "to": "drill-anim/specs/h-db-floor-fly-r4.js",
+    "why": "外展末端提前约0.15度停下，两侧肘部均贴垫不穿入"
+  }
+}

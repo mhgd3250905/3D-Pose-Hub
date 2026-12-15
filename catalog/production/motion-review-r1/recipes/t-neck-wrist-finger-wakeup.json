@@ -1,0 +1,105 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-neck-wrist-finger-wakeup",
+  "nameZh": "站姿颈腕指唤醒",
+  "spec": "drill-anim/specs/t-neck-wrist-finger-wakeup-r2.js",
+  "specSha256Lf": "b4ca8ec83e5db263dca1e4c4920316968ad0205d2655b26d54cd1e3380334f9e",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "tools/flare2-moves-r2/v5/v5r2-ext.js": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.25,
+      0.12,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "at": 10
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "保持原颈部半圈与三轮握拳张指，合掌画八字时校正掌间距，并把前臂旋转分配到肘腕。"
+  },
+  "source": {
+    "brief": "Flare 2.0 热身 v2 / 练后三档 2026-11-21 (hark-mhgd；Google 表 1aCseEk4vslsG-QKb-zsZwg30amvoYh5tMxzy6p9n8vA) 热身 v2-2",
+    "plans": "Flare 练前热身 v2：颈部半圈慢绕（不后仰）+ 合掌腕绕 8 字（十指交扣近景穿插明显，r2 改合掌） + 握拳/张指，45 秒",
+    "originalSpec": "drill-anim/specs/t-neck-wrist-finger-wakeup.js",
+    "selectedSpec": "drill-anim/specs/t-neck-wrist-finger-wakeup-r2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/lib/flare2-r2.mjs",
+        "sha256Lf": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+      },
+      {
+        "path": "tools/flare2-moves-r2/v5/v5r2-ext.js",
+        "sha256Lf": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "t-neck-wrist-finger-wakeup-r2",
+  "supersedesRecipe": "catalog/production/flare2-moves-r2/recipes/t-neck-wrist-finger-wakeup.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/flare2-moves-r2/recipes/t-neck-wrist-finger-wakeup.json",
+    "from": "drill-anim/specs/t-neck-wrist-finger-wakeup.js",
+    "to": "drill-anim/specs/t-neck-wrist-finger-wakeup-r2.js",
+    "why": "保持原颈部半圈与三轮握拳张指，合掌画八字时校正掌间距，并把前臂旋转分配到肘腕。"
+  }
+}

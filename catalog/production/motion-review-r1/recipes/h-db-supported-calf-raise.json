@@ -1,0 +1,112 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-supported-calf-raise",
+  "nameZh": "单手哑铃扶墙双脚提踵",
+  "spec": "drill-anim/specs/h-db-supported-calf-raise-r2.js",
+  "specSha256Lf": "408c5c0c47bed8516f396debb202c6784b6ebad17d25c3f7305f2aef2d1862f0",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.12,
+      -0.6
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "leftAnkle",
+      "rightAnkle",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.15,
+    "k": 0.9,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "保留 V5 右手哑铃握槽与左手扶墙，两脚按鞋底支点提踵，消除腿长超限。左手贴墙，右手握把放平。保留八秒两次，每次踮起一秒、停半秒、慢放一点五秒。"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-db-supported-calf-raise.json",
+    "selectedSpec": "drill-anim/specs/h-db-supported-calf-raise-r2.js",
+    "trainingDefinition": "catalog/production/v3-text/h-db-supported-calf-raise.json"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "kneeFix": {
+    "r1": {
+      "from": "drill-anim/specs/h-db-supported-calf-raise.js",
+      "to": "drill-anim/specs/h-db-supported-calf-raise-kn1.js",
+      "date": "2026-11-06",
+      "branch": "codex/knee-fix-r1",
+      "note": "knee fix r1 (2026-11-06) of h-db-supported-calf-raise.js: pelvis height rescaled to the v3 leg (kn-lib g); per-frame pelvis-y correction kn1y (standing leg straight ~5 deg)"
+    }
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-db-supported-calf-raise-lfx1.js": "21bf7fc5cf695fb63bf45ad3066542718dce7ef71b6ca1d80421a979dd1f5de9",
+    "drill-anim/specs/h-db-supported-calf-raise-kn1.js": "91018d45655959427e6d4810aca484e858c06338edf8fbbff7a04659d4a412cb",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-db-supported-calf-raise.json",
+    "from": "drill-anim/specs/h-db-supported-calf-raise-lfx1.js",
+    "to": "drill-anim/specs/h-db-supported-calf-raise-r2.js",
+    "why": "保留 V5 右手哑铃握槽与左手扶墙，两脚按鞋底支点提踵，消除腿长超限。左手贴墙，右手握把放平。保留八秒两次，每次踮起一秒、停半秒、慢放一点五秒。"
+  },
+  "reviewed": false
+}

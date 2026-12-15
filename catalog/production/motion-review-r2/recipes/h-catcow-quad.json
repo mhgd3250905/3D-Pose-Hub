@@ -1,0 +1,164 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-catcow-quad",
+  "nameZh": "四足猫牛式",
+  "spec": "drill-anim/specs/h-catcow-quad-r4.js",
+  "specSha256Lf": "b74d13af28d9b8c846c87ca138d070395ae51a8bb740c37a346eeb33734ff595",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.15,
+      0.3,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "shoulderCenter"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "at": 1.3,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        -0.45,
+        0,
+        0
+      ],
+      "size": [
+        1.83,
+        0.61,
+        0.006
+      ]
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "手掌和膝盖稳定贴垫。用分段脊柱带动腰背屈伸，拱背时收下巴，抬胸时视线随之向前。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-catcow-quad-r4.js",
+    "originalSpec": "drill-anim/specs/h-catcow-quad-r2-gc1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-catcow-quad-r3.js",
+        "sha256Lf": "7ed6bf9b2a20f75cb0990754c99d4dcd61cc597ccb3ac488876ab31126c3788b"
+      },
+      {
+        "path": "drill-anim/specs/h-catcow-quad-r2-gc1.js",
+        "sha256Lf": "2ac096501761913056d3497a819cb3a42e0a99d6ea1a6f65a114a643963d5fa0"
+      },
+      {
+        "path": "drill-anim/specs/_quad-support-r3.mjs",
+        "sha256Lf": "9f86ea295009ae8cbe2401492425f701151a809cf15529a84be145bd7b7b83e9"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "tools/flare2-moves-r3/v5/v5r2-ext.js",
+        "sha256Lf": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "groundContactFix": {
+    "r1m2": {
+      "from": "drill-anim/specs/h-catcow-quad-r2.js",
+      "to": "drill-anim/specs/h-catcow-quad-r2-gc1.js",
+      "date": "2026-11-04",
+      "branch": "fix/ground-contact-r1"
+    }
+  },
+  "specId": "h-catcow-quad-r4",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-catcow-quad-r3.js": "7ed6bf9b2a20f75cb0990754c99d4dcd61cc597ccb3ac488876ab31126c3788b",
+    "drill-anim/specs/h-catcow-quad-r2-gc1.js": "2ac096501761913056d3497a819cb3a42e0a99d6ea1a6f65a114a643963d5fa0",
+    "drill-anim/specs/_quad-support-r3.mjs": "9f86ea295009ae8cbe2401492425f701151a809cf15529a84be145bd7b7b83e9",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "tools/flare2-moves-r3/v5/v5r2-ext.js": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6"
+  },
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/h-catcow-quad.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-catcow-quad.json",
+    "from": "drill-anim/specs/h-catcow-quad-r2-gc1.js",
+    "to": "drill-anim/specs/h-catcow-quad-r4.js",
+    "why": "手掌和膝盖稳定贴垫。用分段脊柱带动腰背屈伸，拱背时收下巴，抬胸时视线随之向前。"
+  }
+}

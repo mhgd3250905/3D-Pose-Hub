@@ -1,0 +1,141 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-quad-cars",
+  "nameZh": "四足髋关节画圈",
+  "spec": "drill-anim/specs/h-quad-cars-gc4.js",
+  "specSha256Lf": "fdae462973f4aaef0f3346ca5f5d0630251c0126a4506c25212d94912226da94",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.7,
+      0.42
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "rightAnkle"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "at": 2.2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        -0.356,
+        0,
+        0.101
+      ],
+      "size": [
+        1.4,
+        0.912,
+        0.006
+      ],
+      "yaw": 5.9,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static); k 0.8->0.9"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-quad-cars-gc4.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "groundContactFix": {
+    "r1": {
+      "from": "drill-anim/specs/h-quad-cars-r2.js",
+      "to": "drill-anim/specs/h-quad-cars-gc1.js",
+      "date": "2026-11-03",
+      "branch": "fix/ground-contact-r1"
+    }
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-quad-cars-gc1.js": "33db822391b8ec4c957bf6b64aaf03756720ba96718bcf33b520b6a56d500c53",
+    "drill-anim/specs/_quad-support-r3.mjs": "9f86ea295009ae8cbe2401492425f701151a809cf15529a84be145bd7b7b83e9",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/h-quad-cars-gc1-base.js": "cd11e71c2cdc28134e4e9b62c1164af4b757155c4103078655a2487b38545770",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/h-quad-cars-gc2.js": "ad74f6000aa6ad5606f1c0ae71743836990073ce8b4d2e3f5259c3485a004603",
+    "drill-anim/specs/_quad-knee-arc-r1.mjs": "981e17c5ddd715c73bc88c2241e48dfc188b34b880cb7d61e0d9ed1419c4fcdd",
+    "drill-anim/specs/h-quad-cars-gc3.js": "2234c5b0abcf88603b1ff81a8595cc4e9ebf27eeb8c6bce226f13a2095908435"
+  },
+  "reviewed": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-quad-cars.json",
+    "from": "drill-anim/specs/h-quad-cars-gc1.js",
+    "to": "drill-anim/specs/h-quad-cars-gc2.js",
+    "why": "改用当前腿长绕右髋正反各画一圈，校正屈膝面、膝盖离垫和前掌回勾。"
+  },
+  "motionReviewR2": {
+    "baseRecipe": "catalog/production/motion-review-r1/recipes/h-quad-cars.json",
+    "from": "drill-anim/specs/h-quad-cars-gc2.js",
+    "to": "drill-anim/specs/h-quad-cars-gc3.js",
+    "why": "增加前摆时大腿外展，避免空中脚尖擦垫。"
+  },
+  "motionReviewR3": {
+    "baseRecipe": "catalog/production/motion-review-r2/recipes/h-quad-cars.json",
+    "from": "drill-anim/specs/h-quad-cars-gc3.js",
+    "to": "drill-anim/specs/h-quad-cars-gc4.js",
+    "why": "让前摆段的脚尖留出净空，排除跨过最低点时擦垫。"
+  }
+}

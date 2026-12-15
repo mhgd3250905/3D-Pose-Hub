@@ -1,0 +1,133 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-split-squat",
+  "nameZh": "双哑铃原地分腿蹲",
+  "spec": "drill-anim/specs/h-db-split-squat-r2.js",
+  "specSha256Lf": "04dc3d81fdd30bda6bac6384fb04520d530251830cfc01fce4fd266e9c2960b1",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "dumbbell-grasp",
+    "right": "dumbbell-grasp"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.16,
+      0.6
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "leftAnkle",
+      "rightAnkle",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.15,
+    "k": 0.9,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Use the original rigid V5 dumbbell fists, plant both feet and lower the hips until the front thigh is horizontal."
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-db-split-squat-kn1.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "kneeFix": {
+    "r1": {
+      "from": "drill-anim/specs/h-db-split-squat.js",
+      "to": "drill-anim/specs/h-db-split-squat-kn1.js",
+      "date": "2026-11-06",
+      "branch": "codex/knee-fix-r1",
+      "note": "knee fix r1 (2026-11-06) of h-db-split-squat.js: pelvis height rescaled to the v3 leg (kn-lib g); per-frame pelvis-y correction kn1y (top: front knee ~12 deg)"
+    }
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-db-split-squat.json",
+    "from": "drill-anim/specs/h-db-split-squat-kn1.js",
+    "to": "drill-anim/specs/h-db-split-squat-lfx1.js",
+    "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+    "audit": "tools/legacy-fix-r2/b2 (probe.mjs + measure.py, crotchfix r2)",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/h-db-split-squat-kn1.js",
+        "to": "drill-anim/specs/h-db-split-squat-lfx1.js",
+        "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-db-split-squat-lfx1.js": "ab59477032ff4d5df585515499602814cce949f921deecbb01d663dff5a94dfb",
+    "drill-anim/specs/h-db-split-squat-kn1.js": "8bbea811f17207a2e4276a8e3a5a8af89136ee217983ec5595af83c2e426b62a",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-db-split-squat.json",
+    "from": "drill-anim/specs/h-db-split-squat-lfx1.js",
+    "to": "drill-anim/specs/h-db-split-squat-r2.js",
+    "why": "保留 V5 双手固定握持模板。站宽与髋关节对齐，后脚尖位置前后不变，前脚踩实。髋竖直下降到前大腿水平，双哑铃沿身侧垂直移动，保持 8 秒两次。"
+  },
+  "reviewed": false
+}

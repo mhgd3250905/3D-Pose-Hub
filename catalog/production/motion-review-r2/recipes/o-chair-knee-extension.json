@@ -1,0 +1,122 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "o-chair-knee-extension",
+  "nameZh": "坐椅徒手伸膝",
+  "spec": "drill-anim/specs/o-chair-knee-extension-r3.js",
+  "specSha256Lf": "350aed73394830e1a6e0e07d9de41f3bc08821cc2e61a05672b17feba78273e0",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.2,
+      0.45
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.18,
+    "k": 0.9,
+    "at": 3.5,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "用受力区的臀部网格微调座面，保持抬腿路线。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/o-chair-knee-extension-r3.js",
+    "originalSpec": "drill-anim/specs/o-chair-knee-extension-rr1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/o-chair-knee-extension-rr1-r2.js",
+        "sha256Lf": "a36ec8a73069fe5ab5b3173a01627b1831204e498596581e827e02f815f311f9"
+      },
+      {
+        "path": "drill-anim/specs/o-chair-knee-extension-rr1.js",
+        "sha256Lf": "1a4b9aa124ea71d7fa51a49c38d40f9c918c2e483c1075cf882ba0cab109eebc"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "o-chair-knee-extension-r3",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/o-chair-knee-extension-rr1-r2.js": "a36ec8a73069fe5ab5b3173a01627b1831204e498596581e827e02f815f311f9",
+    "drill-anim/specs/o-chair-knee-extension-rr1.js": "1a4b9aa124ea71d7fa51a49c38d40f9c918c2e483c1075cf882ba0cab109eebc",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/o-chair-knee-extension.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/o-chair-knee-extension.json",
+    "from": "drill-anim/specs/o-chair-knee-extension-rr1.js",
+    "to": "drill-anim/specs/o-chair-knee-extension-r3.js",
+    "why": "用受力区的臀部网格微调座面，保持抬腿路线。"
+  }
+}

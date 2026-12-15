@@ -1,0 +1,128 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "o-supported-mini-squat",
+  "nameZh": "扶椅浅蹲",
+  "spec": "drill-anim/specs/o-supported-mini-squat-r2.js",
+  "specSha256Lf": "2fb1dcd6fe61934f26156417153da95e152a8074b87dad8c63769780685de2c0",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.18,
+      0.3
+    ],
+    "fit": [
+      "head",
+      "leftKnee",
+      "leftPalm",
+      "leftToe",
+      "pelvis",
+      "rightKnee",
+      "rightPalm",
+      "rightToe"
+    ],
+    "pad": 0.18,
+    "k": 1,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Preserve both repetitions, stance and chair. Restore the original 65 mm mini squat and 40 mm sit-back, smooth knee tracking and rest both V6 palms on the backrest."
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/o-supported-mini-squat-kn1.js",
+    "priorRecipeSpec": "o-supported-mini-squat-kn1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/o-supported-mini-squat-kn1.js",
+        "sha256Lf": "92f27a77190f244c6f111dcba7439feb76e9bd9bf1d8e286fe7ea3dfedbfed7e"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "kneeFix": {
+    "r1": {
+      "from": "drill-anim/specs/o-supported-mini-squat.js",
+      "to": "drill-anim/specs/o-supported-mini-squat-kn1.js",
+      "date": "2026-11-06",
+      "branch": "codex/knee-fix-r1",
+      "note": "knee fix r1 (2026-11-06) of o-supported-mini-squat.js: pelvis height rescaled to the v3 leg (kn-lib g); per-frame pelvis-y correction kn1y (top straight, bottom ~60 deg)"
+    }
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/o-supported-mini-squat-kn1.js": "92f27a77190f244c6f111dcba7439feb76e9bd9bf1d8e286fe7ea3dfedbfed7e",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+  },
+  "specId": "o-supported-mini-squat-r2",
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/o-supported-mini-squat.json",
+  "reviewed": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/o-supported-mini-squat.json",
+    "from": "drill-anim/specs/o-supported-mini-squat-kn1.js",
+    "to": "drill-anim/specs/o-supported-mini-squat-r2.js",
+    "why": "保留原椅子、两脚落点和 8 秒两次的扶椅节奏。按原设计浅蹲 6.5 厘米并向后坐 4 厘米，两掌搭在椅背上，膝盖朝脚尖平稳弯伸。"
+  }
+}

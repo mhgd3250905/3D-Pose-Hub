@@ -1,0 +1,138 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "w-chair-hip-thrust",
+  "nameZh": "椅子臀推",
+  "spec": "drill-anim/specs/w-chair-hip-thrust-r2.js",
+  "specSha256Lf": "6bc1958c7ef50d30e28d9de9707061974e0a5d43d8a8db3bbda15ae9bf25f16e",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.25,
+      0.1,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "shoulderCenter",
+      "leftElbow"
+    ],
+    "pad": 0.16,
+    "k": 0.9,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "校准椅面与上背支撑，双手贴髋，顶端躯干大腿成线且小腿竖直，转椅留出头肘空间。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/w-chair-hip-thrust-r2.js",
+    "originalSpec": "drill-anim/specs/w-chair-hip-thrust-sc1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/w-chair-hip-thrust-sc1.js",
+        "sha256Lf": "e1a34035283f1cba6288f11950c6129fbb29909732cf0fb7a86e286fa5ccf509"
+      },
+      {
+        "path": "drill-anim/specs/w-chair-hip-thrust.js",
+        "sha256Lf": "85e0e27abe7f323f82858e8206540fa25c1b21c93007fb8a88d695934cdb199a"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/w-chair-hip-thrust.js",
+        "to": "drill-anim/specs/w-chair-hip-thrust-sc1.js",
+        "why": "r5: hands-on-hips hand shape: fingers more down (finger y -0.35 -> -0.6), palm 15 mm further out, touch clearance +35 mm (thumb wrapped into the waist, 34.3 mm)"
+      }
+    ]
+  },
+  "specId": "w-chair-hip-thrust-r2",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/w-chair-hip-thrust-sc1.js": "e1a34035283f1cba6288f11950c6129fbb29909732cf0fb7a86e286fa5ccf509",
+    "drill-anim/specs/w-chair-hip-thrust.js": "85e0e27abe7f323f82858e8206540fa25c1b21c93007fb8a88d695934cdb199a",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/w-chair-hip-thrust.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/w-chair-hip-thrust.json",
+    "from": "drill-anim/specs/w-chair-hip-thrust-sc1.js",
+    "to": "drill-anim/specs/w-chair-hip-thrust-r2.js",
+    "why": "校准椅面与上背支撑，双手贴髋，顶端躯干大腿成线且小腿竖直，转椅留出头肘空间。"
+  }
+}

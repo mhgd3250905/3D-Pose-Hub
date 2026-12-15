@@ -1,0 +1,88 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-heel-walk",
+  "nameZh": "原地脚跟踏步",
+  "spec": "drill-anim/specs/h-heel-walk-r3.js",
+  "specSha256Lf": "abb83aca01f58d9a9262624dc92588d03ea6365d60990e1a9c54def53c7ac017",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      -0.82,
+      0.12,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "pelvis"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 1.4333333333333333,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.05,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "保留 8 秒原地右、左、右、左四步和每步约 4.6 厘米的脚跟抬高量。两只脚尖保持上翘，腾空侧最少上翘 14°。按 V6 鞋跟轮廓校准起落，先踩实再换脚，双膝沿屈伸方向弯曲，手指顺着前臂自然下垂。"
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-heel-walk-r3.js"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "provenance": {
+    "sourceBranch": "drill/full-body-gaps-r1",
+    "snapshot": "ee52a667e5eebb0d76a456bd5564469f4a335bd4",
+    "recipe": "catalog/production/home-essentials-r4/recipes/h-heel-walk.json",
+    "recipeSha256Lf": "173e3ef1f4a9f0f7cf3de6e6b3cd8e2bf987d0ca7622e080155669fb2dae84c3",
+    "spec": "drill-anim/specs/h-heel-walk-r2.js",
+    "specSha256Lf": "e02e0ea6e91a8ffc94ffce67b9a5fca6aeb4e9686e4aa1c74a306cb3bc5f18dd",
+    "text": "catalog/production/v3-text/h-heel-walk.json",
+    "textSha256Lf": "f3d6f38243a3c538f7e3965a761a7817c9e9a06e5848e4339b3e52baf6276e82"
+  },
+  "sampledOnly": true,
+  "motionReviewR1": {
+    "to": "drill-anim/specs/h-heel-walk-r3.js",
+    "why": "保留 8 秒原地右、左、右、左四步和每步约 4.6 厘米的脚跟抬高量。两只脚尖保持上翘，腾空侧最少上翘 14°。按 V6 鞋跟轮廓校准起落，先踩实再换脚，双膝沿屈伸方向弯曲，手指顺着前臂自然下垂。"
+  }
+}

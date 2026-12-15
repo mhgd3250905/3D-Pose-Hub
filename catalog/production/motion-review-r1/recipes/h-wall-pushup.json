@@ -1,0 +1,110 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-wall-pushup",
+  "nameZh": "靠墙俯卧撑",
+  "spec": "drill-anim/specs/h-wall-pushup-r2.js",
+  "specSha256Lf": "e876cdc2e7154cc34c21f703c48f46a11b4c431d431274900a3300649e965ca6",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      0.18,
+      0.12,
+      1
+    ],
+    "fit": [
+      "head",
+      "rightPalm",
+      "leftPalm",
+      "pelvis",
+      "rightToe",
+      "leftToe",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "drift": 0,
+    "at": 2,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.07,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "掌面贴墙，肩髋踝沿直线靠墙，修正下放时前臂和手腕对拧。"
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-wall-pushup-r2.js",
+    "originalSpec": "drill-anim/specs/h-wall-pushup.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-wall-pushup.js",
+        "sha256Lf": "6643cf1d5c70cb60cd2a96d0995c7d94b20861b965c30629bc07600174fdfed6"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-wall-pushup-r2",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-wall-pushup.js": "6643cf1d5c70cb60cd2a96d0995c7d94b20861b965c30629bc07600174fdfed6",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "supersedesRecipe": "catalog/production/pushup-library-r1/recipes/h-wall-pushup.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/pushup-library-r1/recipes/h-wall-pushup.json",
+    "from": "drill-anim/specs/h-wall-pushup.js",
+    "to": "drill-anim/specs/h-wall-pushup-r2.js",
+    "why": "掌面贴墙，肩髋踝沿直线靠墙，修正下放时前臂和手腕对拧。"
+  }
+}

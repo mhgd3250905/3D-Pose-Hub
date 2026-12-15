@@ -1,0 +1,153 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "n-prone-ir",
+  "nameZh": "俯卧小腿外摆",
+  "spec": "drill-anim/specs/n-prone-ir-r2.js",
+  "specSha256Lf": "5fe7f274c102869fe93f9aa93ff4b8e877e9f58d7a2f9e8ec0201630e57127b1",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      1.5,
+      -0.25
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftAnkle",
+      "rightAnkle",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.12,
+    "k": 0.9,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        -0.391,
+        0,
+        0
+      ],
+      "size": [
+        1.4,
+        0.95,
+        0.006
+      ],
+      "yaw": 0,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "髋膝位置保持固定，屈膝约九十度，双小腿同时外摆。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/n-prone-ir-r2.js",
+    "originalSpec": "drill-anim/specs/n-prone-ir-fa1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/n-prone-ir-fa1.js",
+        "sha256Lf": "6aed1c7af2ed5a3c35dd8933c9094ce8ac88e6103339528be14fc7b9077ae210"
+      },
+      {
+        "path": "drill-anim/specs/n-prone-ir.js",
+        "sha256Lf": "5dc95dd335ea18a21b1b2a1f0b3faa876cf5f3f936c64649d079a19dcb3f32d5"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/foot-follow.mjs",
+        "sha256Lf": "c88717866b1ab9abd84b3bbfc88674ef80e05eb241eeeb87d404497a37887263"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "poseFixR1": {
+    "spec": [
+      {
+        "from": "drill-anim/specs/n-prone-ir.js",
+        "to": "drill-anim/specs/n-prone-ir-fa1.js",
+        "why": "foot-angle r3: both feet ~60deg plantar flexion, toe-in to 14, inversion to 24 vs the solved shin while the shins fall out (foot rot did not follow the shin). Baked per-frame foot-follow tracks (tools/foot-angle-r3/foot-follow.mjs): feet follow the real shin + 10deg plantar flexion; ankle/poles/timing unchanged"
+      }
+    ]
+  },
+  "specId": "n-prone-ir-r2",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/n-prone-ir-fa1.js": "6aed1c7af2ed5a3c35dd8933c9094ce8ac88e6103339528be14fc7b9077ae210",
+    "drill-anim/specs/n-prone-ir.js": "5dc95dd335ea18a21b1b2a1f0b3faa876cf5f3f936c64649d079a19dcb3f32d5",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/foot-follow.mjs": "c88717866b1ab9abd84b3bbfc88674ef80e05eb241eeeb87d404497a37887263"
+  },
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/n-prone-ir.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/n-prone-ir.json",
+    "from": "drill-anim/specs/n-prone-ir-fa1.js",
+    "to": "drill-anim/specs/n-prone-ir-r2.js",
+    "why": "髋膝位置保持固定，屈膝约九十度，双小腿同时外摆。"
+  }
+}

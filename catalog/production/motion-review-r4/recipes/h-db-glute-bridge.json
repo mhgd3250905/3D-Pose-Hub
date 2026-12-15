@@ -1,0 +1,174 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-glute-bridge",
+  "nameZh": "哑铃负重臀桥",
+  "spec": "drill-anim/specs/h-db-glute-bridge-r5.js",
+  "specSha256Lf": "313cf709724bbba560cbae13998036f087eda15f6ec35b25d2b22f5820d2264a",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/glute-max-A-r4.js": "05131ab42c7182d8b4867bc9c00dd69ce14454eb816dce48825e5e734dfa6c0e",
+    "drill-anim/specs/glute-max-A-r3.js": "a617c426245312968a62479ba334364429ca07c2b4c76c27e30b96e513eff0b9",
+    "drill-anim/specs/glute-max-A-r2-gc1-et1.js": "c56f4e30f9eb74a4192d56f409be221573f490a5b565d220dc5f0d267de93caf",
+    "drill-anim/specs/glute-max-A-r2-gc1.js": "56da7afa6fd54990165678338b5ad3408d7a26252130df89e8125e34b8abaab8",
+    "tools/fitness-b2-hark/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b",
+    "drill-anim/specs/h-db-glute-bridge-r4.js": "2943ee5126f04ea5684ea8c90c520be49eaa1ceacc76f0010105e11ee00a6b0b",
+    "drill-anim/specs/h-db-glute-bridge-r3.js": "3913e4c00a825a502a7e2b36258f5f2193dce215221df5e3a273a823fd1888eb",
+    "drill-anim/specs/h-db-glute-bridge-r2.js": "2239c4aeeb744335b9a7d5235cf7d5d40c9d50b97ea3fb271701678956955f58",
+    "drill-anim/specs/h-db-glute-bridge.js": "f19a33009eeaf9b7cdb709948ed71dfa30cd1d30468968b7fc013a7ed041c9e9",
+    "drill-anim/specs/o-floor-glute-bridge.js": "1c2e231a112682a7a5d422ace4197bceabffce02bb0357bd0e524405dee40a7c",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.18,
+      0.31,
+      1
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.13,
+    "k": 1,
+    "drift": 0,
+    "at": 2.0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        1.83,
+        0.61,
+        0.006
+      ]
+    }
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "抬髋和落髋时分段校正哑铃高度，防止铃片在下放中段穿入髋部"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "source": {
+    "brief": "开哥 2026-12-04 Pose-Hub 健身动作第十八批 Hark 份",
+    "originalSpec": "drill-anim/specs/h-db-glute-bridge.js",
+    "selectedSpec": "drill-anim/specs/h-db-glute-bridge-r5.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/glute-max-A-r4.js",
+        "sha256Lf": "05131ab42c7182d8b4867bc9c00dd69ce14454eb816dce48825e5e734dfa6c0e"
+      },
+      {
+        "path": "drill-anim/specs/glute-max-A-r3.js",
+        "sha256Lf": "a617c426245312968a62479ba334364429ca07c2b4c76c27e30b96e513eff0b9"
+      },
+      {
+        "path": "drill-anim/specs/glute-max-A-r2-gc1-et1.js",
+        "sha256Lf": "c56f4e30f9eb74a4192d56f409be221573f490a5b565d220dc5f0d267de93caf"
+      },
+      {
+        "path": "drill-anim/specs/glute-max-A-r2-gc1.js",
+        "sha256Lf": "56da7afa6fd54990165678338b5ad3408d7a26252130df89e8125e34b8abaab8"
+      },
+      {
+        "path": "tools/fitness-b2-hark/v5/v5r2-ext.js",
+        "sha256Lf": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+      },
+      {
+        "path": "drill-anim/specs/h-db-glute-bridge-r4.js",
+        "sha256Lf": "2943ee5126f04ea5684ea8c90c520be49eaa1ceacc76f0010105e11ee00a6b0b"
+      },
+      {
+        "path": "drill-anim/specs/h-db-glute-bridge-r3.js",
+        "sha256Lf": "3913e4c00a825a502a7e2b36258f5f2193dce215221df5e3a273a823fd1888eb"
+      },
+      {
+        "path": "drill-anim/specs/h-db-glute-bridge-r2.js",
+        "sha256Lf": "2239c4aeeb744335b9a7d5235cf7d5d40c9d50b97ea3fb271701678956955f58"
+      },
+      {
+        "path": "drill-anim/specs/h-db-glute-bridge.js",
+        "sha256Lf": "f19a33009eeaf9b7cdb709948ed71dfa30cd1d30468968b7fc013a7ed041c9e9"
+      },
+      {
+        "path": "drill-anim/specs/o-floor-glute-bridge.js",
+        "sha256Lf": "1c2e231a112682a7a5d422ace4197bceabffce02bb0357bd0e524405dee40a7c"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r3.mjs",
+        "sha256Lf": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r2.mjs",
+        "sha256Lf": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      }
+    ]
+  },
+  "specId": "h-db-glute-bridge-r5",
+  "sampledOnly": true,
+  "supersedesRecipe": "catalog/production/fitness-b18/recipes/h-db-glute-bridge.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-b18/recipes/h-db-glute-bridge.json",
+    "from": "drill-anim/specs/h-db-glute-bridge.js",
+    "to": "drill-anim/specs/h-db-glute-bridge-r5.js",
+    "why": "抬髋和落髋时分段校正哑铃高度，防止铃片在下放中段穿入髋部"
+  }
+}

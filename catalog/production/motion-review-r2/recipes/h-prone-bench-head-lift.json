@@ -1,0 +1,149 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-prone-bench-head-lift",
+  "nameZh": "俯卧凳沿悬头抬头",
+  "spec": "drill-anim/specs/h-prone-bench-head-lift-r3.js",
+  "specSha256Lf": "a2c0c6151a98382439d49d6c99abea1f28943a8253bde6c338483c859ea7b579",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      0.45,
+      0.2,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.14,
+    "k": 1,
+    "drift": 0,
+    "at": 2.6,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "锁定俯卧躯干，修正脚背支撑与手腕，保留颈部屈伸"
+  },
+  "source": {
+    "brief": "开哥 2026-12-07 刀刻特Yao 动作补库（hark-sk 第 213–424 条，第一批 #2，来源 BV1s1ZLY6EoL）",
+    "plans": "俯卧在平凳上，胸口上沿齐凳头，脖子和头伸出凳外；两腿伸直放在凳上、脚背绷直，双臂在凳头两侧自然垂下；头慢慢往下沉、下巴靠近胸口（2 s），停一下，再抬回到与后背一条线（1 s），稍停；8 s 两次",
+    "selectedSpec": "drill-anim/specs/h-prone-bench-head-lift-r3.js",
+    "originalSpec": "drill-anim/specs/h-prone-bench-head-lift.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-prone-bench-head-lift-r2.js",
+        "sha256Lf": "e161a61d8fb3f994ceb46920fccb27ca4de3f93e46bbd5b86ace4f359b407b3d"
+      },
+      {
+        "path": "drill-anim/specs/h-prone-bench-head-lift.js",
+        "sha256Lf": "d15be60e975794d08e1100286033611821fa3a67628c7483ed1fcd66b5a726ad"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r2.mjs",
+        "sha256Lf": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+      },
+      {
+        "path": "drill-anim/lib/neck-relief-floor-r1.mjs",
+        "sha256Lf": "6e8614d4de1a0c95979a8ec8e9ac96e7a46583914da074e694bfc25fe44f5e3b"
+      },
+      {
+        "path": "drill-anim/specs/_fb3h-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "tools/neck-relief-r1/v5/v5r2-ext.js",
+        "sha256Lf": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "reviewed": false,
+  "nameEn": "Prone Bench Head Lift",
+  "specId": "h-prone-bench-head-lift-r3",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-prone-bench-head-lift-r2.js": "e161a61d8fb3f994ceb46920fccb27ca4de3f93e46bbd5b86ace4f359b407b3d",
+    "drill-anim/specs/h-prone-bench-head-lift.js": "d15be60e975794d08e1100286033611821fa3a67628c7483ed1fcd66b5a726ad",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/neck-relief-floor-r1.mjs": "6e8614d4de1a0c95979a8ec8e9ac96e7a46583914da074e694bfc25fe44f5e3b",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "tools/neck-relief-r1/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+  },
+  "supersedesRecipe": "catalog/production/fitness-yao-sk/recipes/h-prone-bench-head-lift.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-yao-sk/recipes/h-prone-bench-head-lift.json",
+    "from": "drill-anim/specs/h-prone-bench-head-lift.js",
+    "to": "drill-anim/specs/h-prone-bench-head-lift-r3.js",
+    "why": "锁定俯卧躯干，修正脚背支撑与手腕，保留颈部屈伸"
+  }
+}

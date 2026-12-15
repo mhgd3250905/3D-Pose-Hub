@@ -1,0 +1,114 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-table-heel-loaded-hinge",
+  "nameZh": "单脚搭桌持铃俯身",
+  "spec": "drill-anim/specs/h-table-heel-loaded-hinge-r2.js",
+  "specSha256Lf": "95d363f0387310b244ee303079c32e05077f6a56e6f0b8d0d4930859b027a9b9",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-table-heel-loaded-hinge.js": "f11600200c410492338b11de8f0faf424b6cb775314dcb14cae940f6cddc285b",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.23,
+      0.43
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "leftAnkle",
+      "rightToe",
+      "rightAnkle"
+    ],
+    "pad": 0.18,
+    "fitTimeline": true,
+    "at": 3.5,
+    "k": 1,
+    "drift": 0,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Preserve the planted right shoe, left heel on the table and V5 left-hand grip. Hinge the torso and hips together for three seconds, hold for one second, then rise in two. Keep the bell level in front of the standing leg."
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-table-heel-loaded-hinge.js",
+    "relatedSpecs": [
+      "drill-anim/specs/o-stand-ham.js",
+      "drill-anim/specs/h-db-rdl.js",
+      "drill-anim/specs/o-supported-single-leg-rdl.js"
+    ],
+    "priorRecipeSpec": "h-table-heel-loaded-hinge.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-table-heel-loaded-hinge.js",
+        "sha256Lf": "f11600200c410492338b11de8f0faf424b6cb775314dcb14cae940f6cddc285b"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-table-heel-loaded-hinge-r2",
+  "supersedesRecipe": "catalog/production/fitness-r14-r14j/recipes/h-table-heel-loaded-hinge.json",
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-r14-r14j/recipes/h-table-heel-loaded-hinge.json",
+    "from": "drill-anim/specs/h-table-heel-loaded-hinge.js",
+    "to": "drill-anim/specs/h-table-heel-loaded-hinge-r2.js",
+    "why": "左脚跟搭桌，右脚踩稳，左手沿用原握铃手型，右手扶胯。髋和背一起前倾到 45°，握把放平，铃沿支撑腿前方下放。保持 3 秒俯身、停 1 秒、2 秒还原。"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-supported-shoulder-pendulum",
+  "nameZh": "扶凳肩部钟摆",
+  "spec": "drill-anim/specs/h-supported-shoulder-pendulum-r2.js",
+  "specSha256Lf": "9963048862b832d692ba9f9254847cbeb24a8a13939279588269551627edeb26",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      -0.83,
+      0.3,
+      0.47
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.17,
+    "k": 1,
+    "at": 2.2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.05,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "在双脚和支撑手固定时校准腕肘膝转向，保留原有重心移动和右手小圈轨迹。"
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-supported-shoulder-pendulum-r2.js",
+    "originalSpec": "drill-anim/specs/h-supported-shoulder-pendulum.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      }
+    ]
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "provenance": {
+    "sourceBranch": "drill/full-body-gaps-r1",
+    "snapshot": "ee52a667e5eebb0d76a456bd5564469f4a335bd4",
+    "recipe": "catalog/production/home-essentials-r4/recipes/h-supported-shoulder-pendulum.json",
+    "recipeSha256Lf": "32d6ef61eb4a376e4af47a742e3e36f567a3bfb70c123f0fa62872bb05095566",
+    "spec": "drill-anim/specs/h-supported-shoulder-pendulum.js",
+    "specSha256Lf": "f2571fed0f9ef71ec8ca832855a5cef5ed4fee980cd7ffeedca329ea88f152d4",
+    "text": "catalog/production/v3-text/h-supported-shoulder-pendulum.json",
+    "textSha256Lf": "847f9851400f56daf0a3588bc849ccf1caf0dcd116a5b3e0b5334f89a30fd2d1"
+  },
+  "specId": "h-supported-shoulder-pendulum-r2",
+  "sampledOnly": true,
+  "supersedesRecipe": "catalog/production/home-essentials-r4/recipes/h-supported-shoulder-pendulum.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/home-essentials-r4/recipes/h-supported-shoulder-pendulum.json",
+    "from": "drill-anim/specs/h-supported-shoulder-pendulum.js",
+    "to": "drill-anim/specs/h-supported-shoulder-pendulum-r2.js",
+    "why": "在双脚和支撑手固定时校准腕肘膝转向，保留原有重心移动和右手小圈轨迹。"
+  }
+}

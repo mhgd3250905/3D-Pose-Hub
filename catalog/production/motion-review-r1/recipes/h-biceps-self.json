@@ -1,0 +1,313 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-biceps-self",
+  "nameZh": "双手对抗弯举",
+  "spec": "drill-anim/specs/h-biceps-self-lfx2.js",
+  "specSha256Lf": "fd62a61c2c8d4d1fb3aa4b1e891e73540c70dc67eaadb5172f7176eccdc6a44c",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "assist",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      0,
+      0.15,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "rightPalm",
+      "rightElbow",
+      "leftElbow",
+      "shoulderCenter",
+      "leftPalm",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "drift": 0,
+    "at": 2.5,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "右肘随原弯举圆心稳定，左掌跟随小臂法向保持轻触；保留 r8 手型与收放节奏。"
+  },
+  "source": {
+    "inventory": "catalog/production/remaining-actions-v3-20261028-r1.json",
+    "preparationReview": "tools/action-completion-v3/home-review.json",
+    "originalSpec": "drill-anim/specs/h-biceps-self-lfx1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-biceps-self-lfx1.js",
+        "sha256Lf": "605f95fcb0344ce2d5e56a6b0233983dbd84e6a8304a5cc7b15ad3cd36678c5a"
+      },
+      {
+        "path": "drill-anim/specs/h-biceps-self-r8.js",
+        "sha256Lf": "588869f5dd63fdf9b81320860f307f5ca68554ab12f448e825c981efb23aa870"
+      },
+      {
+        "path": "drill-anim/specs/h-biceps-self-r3.js",
+        "sha256Lf": "3880b4844cd8a0c68390b2aae7b3ec9b53cd26c8349fe21a571583f6b5a7470c"
+      },
+      {
+        "path": "drill-anim/specs/h-biceps-self.js",
+        "sha256Lf": "d291c1857c8a86fc79c36a55b49febb75515b050e43a98e4cd97126b25111f9a"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/lfx-offset-r1.mjs",
+        "sha256Lf": "5314bb7265edad578eba989884446b54a41e9901e1ac8a418937c4b3483f5f1f"
+      }
+    ],
+    "priorRecipeSpec": "h-biceps-self-r3.js",
+    "selectedSpec": "drill-anim/specs/h-biceps-self-lfx2.js"
+  },
+  "reviewPlan": {
+    "status": "r8-keyframes-passed-awaiting-full-preview",
+    "durationSeconds": 8,
+    "previewTimesSeconds": [
+      0,
+      0.2,
+      1,
+      2,
+      2.5,
+      3.5,
+      4,
+      4.3,
+      6,
+      7.8,
+      8
+    ],
+    "coverTimeSeconds": 2.5,
+    "primaryView": "Working-right-side three-quarter view exposes elbow flexion and the assisting hand.",
+    "additionalViews": [
+      "opposite",
+      "side"
+    ],
+    "checks": [
+      "Left palm follows and presses the right forearm without entering it.",
+      "Right elbow stays beside the trunk through both curls.",
+      "Three-quarter side view exposes the hand-to-forearm contact and elbow bend.",
+      "Inspect actual wrist and ankle quaternion paths at every frame, not only endpoint directions: shortest consecutive rotation, total turn, hand/sole facing, left/right consistency and loop seam."
+    ],
+    "fullCycleRequired": true,
+    "contentBounds": "union of visible body and necessary props over all output frames; one rectangle for the whole clip",
+    "groundShadow": false,
+    "groundProps": "Keep necessary support mat/wall/cushion as explicit props; exclude shadow/stage helpers.",
+    "rotationEvidence": {
+      "status": "descriptor-only-not-joint-acceptance",
+      "sampleRate": 30,
+      "samples": 241,
+      "channels": {
+        "hands.left.finger": {
+          "frame": "chest",
+          "maxStepDegrees": 0,
+          "endpointDegrees": 0,
+          "zeroVectorFrames": [],
+          "stepsOver30Degrees": []
+        },
+        "hands.left.normal": {
+          "frame": "chest",
+          "maxStepDegrees": 0.8537582633499075,
+          "endpointDegrees": 8.537736462515939e-07,
+          "zeroVectorFrames": [],
+          "stepsOver30Degrees": []
+        },
+        "feet.left.heading": {
+          "minDegrees": 6,
+          "maxDegrees": 6,
+          "maxRawStepDegrees": 0,
+          "endpointRawDifference": 0,
+          "rawStepsOver90Degrees": []
+        },
+        "feet.left.pitch": {
+          "minDegrees": 0,
+          "maxDegrees": 0,
+          "maxRawStepDegrees": 0,
+          "endpointRawDifference": 0,
+          "rawStepsOver90Degrees": []
+        },
+        "hands.right.finger": {
+          "frame": "chest",
+          "maxStepDegrees": 0.8537582633499075,
+          "endpointDegrees": 8.537736462515939e-07,
+          "zeroVectorFrames": [],
+          "stepsOver30Degrees": []
+        },
+        "hands.right.normal": {
+          "frame": "chest",
+          "maxStepDegrees": 0.8537582633499075,
+          "endpointDegrees": 8.537736462515939e-07,
+          "zeroVectorFrames": [],
+          "stepsOver30Degrees": []
+        },
+        "feet.right.heading": {
+          "minDegrees": -6,
+          "maxDegrees": -6,
+          "maxRawStepDegrees": 0,
+          "endpointRawDifference": 0,
+          "rawStepsOver90Degrees": []
+        },
+        "feet.right.pitch": {
+          "minDegrees": 0,
+          "maxDegrees": 0,
+          "maxRawStepDegrees": 0,
+          "endpointRawDifference": 0,
+          "rawStepsOver90Degrees": []
+        }
+      },
+      "initialRotationLists": [
+        {
+          "path": "pose.hips.rot",
+          "value": [
+            [
+              [
+                1,
+                0,
+                0
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "path": "pose.chest.waist",
+          "value": [
+            [
+              [
+                1,
+                0,
+                0
+              ],
+              0
+            ]
+          ]
+        }
+      ],
+      "limits": [
+        "This checks authored descriptor vectors and raw foot angles. It does not measure actual wrist/ankle bone quaternions, IK pole branch changes or skinned twists.",
+        "Large raw Euler angles or identical endpoint orientations alone do not establish a defect. Root GPU capture must inspect actual continuous rotations."
+      ]
+    },
+    "phase": "low-resolution-template-preview",
+    "fullResolutionProduction": "deferred-until-per-action-user-acceptance",
+    "previewGroup": "later-group"
+  },
+  "risks": [
+    "Full-loop r8 actual capture and user visual acceptance pending.",
+    "Surface samples are not an unrestricted collision proof; revalidate if body, hand, action or corrections change."
+  ],
+  "reviewed": false,
+  "releaseEligible": false,
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "supersedesRecipe": "catalog/production/legacy-fix-r2/recipes/h-biceps-self.json",
+  "templateReview": {
+    "status": "pending-current-corrections-review",
+    "scope": "New body corrective combination must be replayed; historical motion/camera approval remains bound to its original evidence."
+  },
+  "finalization": {
+    "stage": "r8-keyframes-passed-awaiting-full-preview",
+    "baselineVersion": "remaining32-template-optimizations-20261029-r1",
+    "knownIssuesResolved": false,
+    "userReviewed": false,
+    "evidence": [
+      "F:\\PoseHub-v2-production\\template-finalization-20261029\\probes\\biceps-contact-candidate-r8-keyframes\\independent-contact-review.json"
+    ]
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining32-r4/groups/home/h-biceps-self.json",
+    "from": "drill-anim/specs/h-biceps-self-r8.js",
+    "to": "drill-anim/specs/h-biceps-self-lfx1.js",
+    "why": "第 3 批 b3b：手入身体 18.5 → ≤3.7 mm；spec id 保持 h-biceps-self-r8（native-action-hand-pose-r2 锁定），lfxId 字段指本文件",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；见 tools/legacy-fix-r2/b3/RESULTS-b3.md §3b",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/h-biceps-self-r8.js",
+        "to": "drill-anim/specs/h-biceps-self-lfx1.js",
+        "why": "第 3 批 b3b：手入身体 18.5 → ≤3.7 mm；spec id 保持 h-biceps-self-r8（native-action-hand-pose-r2 锁定），lfxId 字段指本文件",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "specId": "h-biceps-self-r8",
+  "userAccepted": false,
+  "fullCycleValidated": false,
+  "sampledOnly": true,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-biceps-self-lfx1.js": "605f95fcb0344ce2d5e56a6b0233983dbd84e6a8304a5cc7b15ad3cd36678c5a",
+    "drill-anim/specs/h-biceps-self-r8.js": "588869f5dd63fdf9b81320860f307f5ca68554ab12f448e825c981efb23aa870",
+    "drill-anim/specs/h-biceps-self-r3.js": "3880b4844cd8a0c68390b2aae7b3ec9b53cd26c8349fe21a571583f6b5a7470c",
+    "drill-anim/specs/h-biceps-self.js": "d291c1857c8a86fc79c36a55b49febb75515b050e43a98e4cd97126b25111f9a",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/lfx-offset-r1.mjs": "5314bb7265edad578eba989884446b54a41e9901e1ac8a418937c4b3483f5f1f"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-biceps-self.json",
+    "from": "drill-anim/specs/h-biceps-self-lfx1.js",
+    "to": "drill-anim/specs/h-biceps-self-lfx2.js",
+    "why": "右肘随原弯举圆心稳定，左掌跟随小臂法向保持轻触；保留 r8 手型与收放节奏。"
+  }
+}

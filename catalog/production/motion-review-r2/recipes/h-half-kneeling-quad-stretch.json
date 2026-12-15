@@ -1,0 +1,128 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-half-kneeling-quad-stretch",
+  "nameZh": "半跪姿手拉脚股四头肌拉伸",
+  "spec": "drill-anim/specs/h-half-kneeling-quad-stretch-lfx4.js",
+  "specSha256Lf": "c59d2919ec7ded79752fff8d97e72708af1e6d6aca5f97e17cab903aba73b529",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "assist",
+    "right": "assist"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.22,
+      0.55
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "leftAnkle",
+      "rightAnkle",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "drift": 0,
+    "at": 3.8,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.05,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "adaptation": {
+    "status": "source-designed",
+    "method": "先把肩胛移动计入手臂可达范围，按 V5 手掌贴合位置设置右手扶胯轨迹，同时减轻左手指尖和鞋面的重叠。"
+  },
+  "reviewPlan": {
+    "previewSize": 480,
+    "previewFps": 12,
+    "requiresUserApproval": true,
+    "checks": [
+      "Full loop and clear teaching angle",
+      "Body and necessary props remain in view; fixed framing",
+      "Actual wrist and ankle rotation path including both sides and loop seam",
+      "Contact, penetration, floating, neutral posture",
+      "No ground shadow; one content rectangle for complete loop"
+    ]
+  },
+  "reviewed": false,
+  "releaseEligible": false,
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "specId": "h-half-kneeling-quad-stretch-lfx4",
+  "source": {
+    "baseRecipe": "catalog/production/motion-review-r1/recipes/h-half-kneeling-quad-stretch.json",
+    "selectedSpec": "drill-anim/specs/h-half-kneeling-quad-stretch-lfx4.js",
+    "trainingDefinition": "catalog/production/v3-text/h-half-kneeling-quad-stretch.json"
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-half-kneeling-quad-stretch-lfx3.js": "93d57a073a9ac75ef6f9381def938070491da861a2ee7f9ddd6ef2c1dadc7d33",
+    "drill-anim/specs/h-half-kneeling-quad-stretch-lfx2.js": "6ef5f48dd415e98e3406d955da3a613f98c95b17e4f9bd164657966560f25904",
+    "drill-anim/specs/h-half-kneeling-quad-stretch-lfx1.js": "342d00e7759a674d91e39b739cecbc427c32ba02903ac48fb732d8f74bbbf9bd",
+    "drill-anim/specs/h-half-kneeling-quad-stretch-r3.js": "c9a550fcb88e46f233fe09d8e84350e9bc30fe3a8a60e5d8851198d1c45c2131",
+    "drill-anim/specs/h-half-kneeling-quad-stretch-r6.js": "2c2529ac49986a5446e9aac9d64a856286645343cfc37b5b6663c18ee9f93314",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-half-kneeling-quad-stretch.json",
+    "from": "drill-anim/specs/h-half-kneeling-quad-stretch-lfx2.js",
+    "to": "drill-anim/specs/h-half-kneeling-quad-stretch-lfx3.js",
+    "why": "原动作后脚只上下移动约 1.6 毫米，手拉脚的方向不明显。保持 V5 握脚手型，左手和后脚一起向臀部拉近，右手扶胯，恢复支撑膝下的垫子。"
+  },
+  "userAccepted": false,
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "motionReviewR2": {
+    "baseRecipe": "catalog/production/motion-review-r1/recipes/h-half-kneeling-quad-stretch.json",
+    "from": "drill-anim/specs/h-half-kneeling-quad-stretch-lfx3.js",
+    "to": "drill-anim/specs/h-half-kneeling-quad-stretch-lfx4.js",
+    "why": "先把肩胛移动计入手臂可达范围，按 V5 手掌贴合位置设置右手扶胯轨迹，同时减轻左手指尖和鞋面的重叠。"
+  }
+}

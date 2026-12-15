@@ -1,0 +1,142 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-supine-cactus-chest",
+  "nameZh": "仰卧仙人掌开胸",
+  "spec": "drill-anim/specs/h-supine-cactus-chest-r6.js",
+  "specSha256Lf": "0e65a786d9de41b93d5c373b198d783378ae0926c17ffb8d34536a5b0b0218e6",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      0.3,
+      0.75,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftAnkle",
+      "rightAnkle"
+    ],
+    "pad": 0.12,
+    "k": 0.8,
+    "drift": 0,
+    "at": 3,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.25,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "微调骨盆高度和躯干角度，臀部不穿垫，后脑靠枕，手肘和手背沿垫面滑动。"
+  },
+  "reviewPlan": {
+    "previewSize": 480,
+    "previewFps": 12,
+    "requiresUserApproval": true,
+    "checks": [
+      "Full loop and clear teaching angle",
+      "Body and necessary props remain in view; fixed framing",
+      "Actual wrist and ankle rotation path including both sides and loop seam",
+      "Contact, penetration, floating, neutral posture",
+      "No ground shadow; one content rectangle for complete loop"
+    ]
+  },
+  "reviewed": false,
+  "releaseEligible": false,
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "supersedesRecipe": "catalog/production/remaining32-r4/groups/gap/h-supine-cactus-chest.json",
+  "templateReview": {
+    "status": "pending-current-corrections-review",
+    "scope": "New body corrective combination must be replayed; historical motion/camera approval remains bound to its original evidence."
+  },
+  "finalization": {
+    "stage": "awaiting-r4-full-cycle-support-validation",
+    "baselineVersion": "remaining32-template-optimizations-20261029-r1",
+    "knownIssuesResolved": false,
+    "userReviewed": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "specId": "h-supine-cactus-chest-r6",
+  "userAccepted": false,
+  "fullCycleValidated": false,
+  "sampledOnly": true,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-supine-cactus-chest-r4.js": "1cd20fb7fe8400886cc380d36210b332d0fbe592d33df8cde16b06dcf4151110",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "source": {
+    "originalSpec": "drill-anim/specs/h-supine-cactus-chest-r4.js",
+    "selectedSpec": "drill-anim/specs/h-supine-cactus-chest-r6.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-supine-cactus-chest-r4.js",
+        "sha256Lf": "1cd20fb7fe8400886cc380d36210b332d0fbe592d33df8cde16b06dcf4151110"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      }
+    ]
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining32-r4/groups/gap/h-supine-cactus-chest.json",
+    "from": "drill-anim/specs/h-supine-cactus-chest-r4.js",
+    "to": "drill-anim/specs/h-supine-cactus-chest-r6.js",
+    "why": "微调骨盆高度和躯干角度，臀部不穿垫，后脑靠枕，手肘和手背沿垫面滑动。"
+  }
+}

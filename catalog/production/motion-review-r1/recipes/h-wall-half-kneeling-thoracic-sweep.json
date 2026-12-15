@@ -1,0 +1,121 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-wall-half-kneeling-thoracic-sweep",
+  "nameZh": "半跪靠墙胸椎主动转体",
+  "spec": "drill-anim/specs/h-wall-half-kneeling-thoracic-sweep-r2.js",
+  "specSha256Lf": "1f0af69d6d5081d8f67559279632142084a1d1e1ae8cb6f61938171ebf0ff85d",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "tools/neck-relief-r1/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b",
+    "drill-anim/specs/h-wall-half-kneeling-thoracic-sweep.js": "0ea5a44887f62b789995d79eadb66de79d0656e894df7db76bdd7e3e89862478"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.95,
+      0.24,
+      0.72
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.16,
+    "k": 0.96,
+    "at": 4.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.12,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "调整半跪支撑，让手背沿墙划弧，保留手型和头部轨迹"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-wall-half-kneeling-thoracic-sweep-r2.js",
+    "renderer": "tools/neck-relief-r1/v5/render-masters-v5r2.mjs",
+    "originalSpec": "drill-anim/specs/h-wall-half-kneeling-thoracic-sweep.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r3.mjs",
+        "sha256Lf": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r2.mjs",
+        "sha256Lf": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+      },
+      {
+        "path": "tools/neck-relief-r1/v5/v5r2-ext.js",
+        "sha256Lf": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+      },
+      {
+        "path": "drill-anim/specs/h-wall-half-kneeling-thoracic-sweep.js",
+        "sha256Lf": "0ea5a44887f62b789995d79eadb66de79d0656e894df7db76bdd7e3e89862478"
+      }
+    ]
+  },
+  "specId": "h-wall-half-kneeling-thoracic-sweep-r2",
+  "sampledOnly": true,
+  "supersedesRecipe": "catalog/production/full-body-gaps-r3-anti/recipes/h-wall-half-kneeling-thoracic-sweep.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/full-body-gaps-r3-anti/recipes/h-wall-half-kneeling-thoracic-sweep.json",
+    "from": "drill-anim/specs/h-wall-half-kneeling-thoracic-sweep.js",
+    "to": "drill-anim/specs/h-wall-half-kneeling-thoracic-sweep-r2.js",
+    "why": "调整半跪支撑，让手背沿墙划弧，保留手型和头部轨迹"
+  }
+}

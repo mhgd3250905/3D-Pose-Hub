@@ -91,8 +91,22 @@ export function adaptRecipe(source,recipe){
     }
     spec.v2plus.handPose={left:'open',right:'open'};
   }
+  // The shaft and plate of a single-head lever are already attached to the working hand.
+  const singleHead=spec.wristDb?.singleHeadOnly===true;
+  if(singleHead){
+    const held=spec.props.filter(p=>p.attach);
+    const [shaft,plate]=held;
+    fail(hands.left==='dumbbell-grasp'&&hands.right===hands.left&&spec.wristDb.version==='r3'&&
+      spec.v5?.hubGraspHands?.length===1&&spec.v5.hubGraspHands[0]==='right'&&
+      !recipe.fixedKettlebell&&!recipe.fixedDumbbellsHidden&&held.length===2&&
+      held.every(p=>p.type==='foamRoller'&&p.attach==='rightHand'&&p.offset?.length===3&&p.offset.every(Number.isFinite))&&
+      shaft.r===0.016&&shaft.length===0.4&&plate.r===0.07&&plate.length===0.03&&
+      JSON.stringify(shaft.rot)===JSON.stringify(plate.rot)&&
+      Math.abs(Math.hypot(...plate.offset.map((v,i)=>v-shaft.offset[i]))-.179)<.0001,
+      'Single-head lever requires the right-hand shaft and plate only');
+  }
   return {spec,handSetup:{modes:{...hands},adapter:grasp.length?'webxr-dumbbell-wrist-r1':'symmetric-native',
-    poses:spec.v2plus.handPose,removedSourceDumbbells:grasp.length&&!bandGrasp&&!barGrasp?2:0,showDumbbells:!bandGrasp&&!barGrasp&&!recipe.fixedKettlebell,barGrip:barGripReport,
+    poses:spec.v2plus.handPose,removedSourceDumbbells:grasp.length&&!bandGrasp&&!barGrasp?2:0,showDumbbells:!bandGrasp&&!barGrasp&&!recipe.fixedKettlebell&&!singleHead,barGrip:barGripReport,
     status:grasp.length?'fixed-template-accepted-action-validation-pending':'native-candidate-action-validation-pending',
     notes:grasp.length?['Fixed hand and dumbbell are one rigid combination; no duplicate action dumbbells.']:['support uses native palm-floor; assist uses native open; relaxed uses native relaxed.','These are explicit native poses, not acceptance of four completed new fixed hand assets.']}};
 }

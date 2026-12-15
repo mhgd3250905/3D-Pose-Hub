@@ -1,0 +1,127 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "o-supported-hip-ir",
+  "nameZh": "扶椅屈膝髋内旋控制",
+  "spec": "drill-anim/specs/o-supported-hip-ir-r2.js",
+  "specSha256Lf": "ebeee98cd6235f8663eb72f963fe69762ace64361c7c401d92bb24c8228d121e",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.75,
+      0.2,
+      -0.65
+    ],
+    "fit": [
+      "head",
+      "leftKnee",
+      "leftPalm",
+      "leftToe",
+      "pelvis",
+      "rightKnee",
+      "rightPalm",
+      "rightToe"
+    ],
+    "pad": 0.2,
+    "k": 1,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "扶稳椅背，校正肘轴和手腕，保留髋内旋路径"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/o-supported-hip-ir-r2.js",
+    "originalSpec": "drill-anim/specs/o-supported-hip-ir-et1-kn1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/o-supported-hip-ir-et1-kn1.js",
+        "sha256Lf": "2917f2fba2824a6c1b0f5f6f1fa5a56979d91431b42e35d37e6b7e9e88c9242b"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/o-supported-hip-ir.js",
+        "to": "drill-anim/specs/o-supported-hip-ir-et1.js",
+        "why": "forearm twist: constant elbowTwist split (pose-fix r2 et)"
+      }
+    ]
+  },
+  "kneeFix": {
+    "r1": {
+      "from": "drill-anim/specs/o-supported-hip-ir-et1.js",
+      "to": "drill-anim/specs/o-supported-hip-ir-et1-kn1.js",
+      "date": "2026-11-06",
+      "branch": "codex/knee-fix-r1",
+      "note": "knee fix r1 (2026-11-06) of o-supported-hip-ir-et1.js: pelvis height rescaled to the v3 leg (kn-lib g); per-frame pelvis-y correction kn1y (standing leg straight ~5 deg)"
+    }
+  },
+  "specId": "o-supported-hip-ir-r2",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/o-supported-hip-ir-et1-kn1.js": "2917f2fba2824a6c1b0f5f6f1fa5a56979d91431b42e35d37e6b7e9e88c9242b"
+  },
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/o-supported-hip-ir.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/o-supported-hip-ir.json",
+    "from": "drill-anim/specs/o-supported-hip-ir-et1-kn1.js",
+    "to": "drill-anim/specs/o-supported-hip-ir-r2.js",
+    "why": "扶稳椅背，校正肘轴和手腕，保留髋内旋路径"
+  }
+}

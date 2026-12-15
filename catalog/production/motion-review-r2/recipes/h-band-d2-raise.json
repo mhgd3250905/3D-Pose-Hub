@@ -1,0 +1,126 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-band-d2-raise",
+  "nameZh": "弹力带单臂斜上拉",
+  "nameEn": "Band D2 Diagonal Raise",
+  "spec": "drill-anim/specs/h-band-d2-raise-r3.js",
+  "specSha256Lf": "7f6e5d2381033d28a86b534aa68d3ab2e218c76a2a583d152d460727c2b49f0e",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fr14q.mjs": "8d053f4a94ff812d41a8157cc9dd11e964707d917763ad6e26e9de059712f131",
+    "drill-anim/specs/h-band-d2-raise-r2.js": "50ee960df47a36435fd649a837499eacac5d68c07d0eff11ff195ed1aeb774da",
+    "drill-anim/specs/h-band-d2-raise.js": "94d32c4ba789778fca95870376f4396f6869af08897a57d4a506d947e06785fe"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1.0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.4,
+      0.15,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "at": 1.7
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "转体起始帧使用胸部锚定，消除循环起点的脊柱扭转跳变。"
+  },
+  "source": {
+    "brief": "健身动作库 r14 第十三批 qua 线（分支 qua/fitness-r14，mhgd 2026-12-06 14:51 / 15:01 派单）：弹力带单臂斜上拉（第一路）、扭转半月式（扶砖）（第二路 qua/fitness-r14-l2 做，合入本分支）；沙箱预览（拼图 + 低清 mp4），成片交渲染机：弹力带单臂斜上拉（弹力带，站姿单侧；r14 第十三批）",
+    "plans": "站姿两脚约与肩同宽，弹力带一端踩在左脚下，右手握另一端；起始右拳在左胯前方、手臂接近伸直、掌心朝身体（胸口略转向左）；沿斜线经胸前向右上方拉到右肩外上方约 45°（肘 ≥172°、拇指朝后上、掌心朝前外），再控制原路回到起点；左臂在体侧自然下垂，双脚、骨盆、腿全程不动；演示右手，另一侧镜像；一次 3.5 s（静 0.3、上拉 1.2、顶 0.4、下放 1.3、静 0.3），2 次 7 s，首尾帧相同；站姿取 h-db-single-arm-snatch 站立，右臂世界坐标三关键方向 slerp（左胯前 → 胸前平举 → 外上 45°），拳头用 v5.grip 拳槽（无哑铃），带子从右拳到左前脚掌内侧地面点、再从脚底横到外侧（h-standing-single-arm-band-curl 画法）",
+    "selectedSpec": "drill-anim/specs/h-band-d2-raise-r3.js",
+    "relatedPublishedAction": "h-band-overhead-pull-apart",
+    "originalSpec": "drill-anim/specs/h-band-d2-raise.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb3h-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/specs/_fr14q.mjs",
+        "sha256Lf": "8d053f4a94ff812d41a8157cc9dd11e964707d917763ad6e26e9de059712f131"
+      },
+      {
+        "path": "drill-anim/specs/h-band-d2-raise-r2.js",
+        "sha256Lf": "50ee960df47a36435fd649a837499eacac5d68c07d0eff11ff195ed1aeb774da"
+      },
+      {
+        "path": "drill-anim/specs/h-band-d2-raise.js",
+        "sha256Lf": "94d32c4ba789778fca95870376f4396f6869af08897a57d4a506d947e06785fe"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-band-d2-raise-r3",
+  "supersedesRecipe": "catalog/production/fitness-r14-qua/recipes/h-band-d2-raise.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-r14-qua/recipes/h-band-d2-raise.json",
+    "from": "drill-anim/specs/h-band-d2-raise.js",
+    "to": "drill-anim/specs/h-band-d2-raise-r3.js",
+    "why": "转体起始帧使用胸部锚定，消除循环起点的脊柱扭转跳变。"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-planche-lean",
+  "nameZh": "俄挺前倾",
+  "spec": "drill-anim/specs/t-planche-lean-r2.js",
+  "specSha256Lf": "970308f9b1400b0266a60e5d28d0ad9a4e3017de6d204d45014bf82f6d6afa56",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 0.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.0,
+      0.2,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder"
+    ],
+    "at": 4.5
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.55,
+        0,
+        0
+      ],
+      "size": [
+        1.83,
+        0.8,
+        0.006
+      ]
+    }
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "thomas-supplement-r1-draft",
+    "method": "保留肩胛前推下沉及前倾 11 厘米，消除手臂越界，脚尖原地转动，垫面拓宽到 80 厘米。"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/thomas-supplement-r1/recipes/t-planche-lean.json",
+    "selectedSpec": "drill-anim/specs/t-planche-lean-r2.js",
+    "trainingDefinition": "catalog/production/v3-text/t-planche-lean.json"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/t-planche-lean.js": "37ea19520a8ebd6127490cb1a20e23b440f1060b8a87b2fc847ca96983b71005",
+    "drill-anim/specs/serratus-A.js": "a93947ece5a625b4ec0c1ed8fce1eb9cab827ccbb546c616a71466cb9771e3b5",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/thomas-supplement-r1/recipes/t-planche-lean.json",
+    "from": "drill-anim/specs/t-planche-lean.js",
+    "to": "drill-anim/specs/t-planche-lean-r2.js",
+    "why": "保留肩胛前推下沉及前倾 11 厘米，消除手臂越界，脚尖原地转动，垫面拓宽到 80 厘米。"
+  }
+}

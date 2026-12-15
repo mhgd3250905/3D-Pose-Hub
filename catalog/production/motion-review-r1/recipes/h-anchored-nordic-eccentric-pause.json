@@ -1,0 +1,136 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-anchored-nordic-eccentric-pause",
+  "nameZh": "进阶北欧挺（低位停顿）",
+  "spec": "drill-anim/specs/h-anchored-nordic-eccentric-pause-r2.js",
+  "specSha256Lf": "ea011d4f43a8be9945ee09a4e731208e8e12d694c8bba7bbaa9d28339e08b4a8",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.22,
+      0.26
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.26,
+    "k": 0.87,
+    "drift": 0,
+    "at": 5.5,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.08,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0,
+        0.0013,
+        0.24
+      ],
+      "size": [
+        1.83,
+        0.85,
+        0.006
+      ],
+      "yaw": 90
+    }
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-floor-nordic-hand-reset-vision1.js": "5f48e48a691e154c6cb2195a2dc6ddd412bdb93b1f5aea725929e71c55fd8d95",
+    "drill-anim/specs/h-floor-nordic-hand-reset-gc2.js": "bdb3170c86f71484cdc211b402f29af9dde5b9e4f54e70f426a7d3df5124d3cb",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/h-anchored-nordic-eccentric-pause.js": "8717a622549cd4ff25300a38bf295b5b1d51bc98098c3ab9bd7380ddfe0cd8c0",
+    "drill-anim/specs/h-floor-nordic-hand-reset-vision3.js": "15ec84601ac0a3e124842840466dde4d584ce8dafe06abb1899dad997e358cb4",
+    "drill-anim/specs/_thomas-armfix-r1.mjs": "468a68bea0a4d99e4088eb25ce045b64e0b5d6530882f84022a5ddb7e8936b77"
+  },
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "以前掌支撑和滚轴固定脚跟，低位先悬停再接掌，校准跪垫与支架。"
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-anchored-nordic-eccentric-pause-r2.js",
+    "relatedRecipe": "catalog/production/vision-fix-r1/recipes/h-floor-nordic-hand-reset.json",
+    "relatedRecipeSha256Lf": "ccaafc7600bcf52b5993dc81fdc123c68f6ec1188d4a908f713f54d317246926",
+    "originalSpec": "drill-anim/specs/h-anchored-nordic-eccentric-pause.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-floor-nordic-hand-reset-vision1.js",
+        "sha256Lf": "5f48e48a691e154c6cb2195a2dc6ddd412bdb93b1f5aea725929e71c55fd8d95"
+      },
+      {
+        "path": "drill-anim/specs/h-floor-nordic-hand-reset-gc2.js",
+        "sha256Lf": "bdb3170c86f71484cdc211b402f29af9dde5b9e4f54e70f426a7d3df5124d3cb"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/h-anchored-nordic-eccentric-pause.js",
+        "sha256Lf": "8717a622549cd4ff25300a38bf295b5b1d51bc98098c3ab9bd7380ddfe0cd8c0"
+      },
+      {
+        "path": "drill-anim/specs/h-floor-nordic-hand-reset-vision3.js",
+        "sha256Lf": "15ec84601ac0a3e124842840466dde4d584ce8dafe06abb1899dad997e358cb4"
+      },
+      {
+        "path": "drill-anim/specs/_thomas-armfix-r1.mjs",
+        "sha256Lf": "468a68bea0a4d99e4088eb25ce045b64e0b5d6530882f84022a5ddb7e8936b77"
+      }
+    ]
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-anchored-nordic-eccentric-pause-r2",
+  "sampledOnly": true,
+  "supersedesRecipe": "catalog/production/full-body-gaps-r2-batch3/recipes/h-anchored-nordic-eccentric-pause.json",
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/full-body-gaps-r2-batch3/recipes/h-anchored-nordic-eccentric-pause.json",
+    "from": "drill-anim/specs/h-anchored-nordic-eccentric-pause.js",
+    "to": "drill-anim/specs/h-anchored-nordic-eccentric-pause-r2.js",
+    "why": "以前掌支撑和滚轴固定脚跟，低位先悬停再接掌，校准跪垫与支架。"
+  }
+}

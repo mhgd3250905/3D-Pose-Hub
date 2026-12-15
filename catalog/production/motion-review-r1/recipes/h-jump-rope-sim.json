@@ -1,0 +1,80 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-jump-rope-sim",
+  "nameZh": "模拟跳绳（无绳）",
+  "spec": "drill-anim/specs/h-jump-rope-sim-r2.js",
+  "specSha256Lf": "2f8ad2d6429ae4cf5dc36aaffddcb5d89d427875486b676f03cb616e19bc763e",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      0.45,
+      0.12,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.16,
+    "k": 1,
+    "at": 0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.05,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "fitness-r14-draft",
+    "method": "Sandbox draft (CPU solve + V5 low-res preview), Hark 2026-12-06."
+  },
+  "source": {
+    "brief": "开哥 2026-12-06 Pose-Hub 健身动作 r14 第九批 Hark 份"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "sampledOnly": true,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-jump-rope-sim.js": "e16e607618e134108b811ffaf89bef0fcb182c288fc8e09e1352e7b0ff8fc3ff",
+    "drill-anim/specs/_forefoot-hop-r1.mjs": "89f67e10b92ad19af9ca15fac880538e5ff8b74e48aa021bfe7f915d72802364",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-r14/recipes/h-jump-rope-sim.json",
+    "from": "drill-anim/specs/h-jump-rope-sim.js",
+    "to": "drill-anim/specs/h-jump-rope-sim-r2.js",
+    "why": "前掌支撑小跳，保留左右手每跳同步转一圈，减小手腕扭转。"
+  }
+}

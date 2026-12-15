@@ -1,0 +1,130 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-plyo-pushup",
+  "nameZh": "双手离地俯卧撑",
+  "spec": "drill-anim/specs/t-plyo-pushup-r2.js",
+  "specSha256Lf": "d91833e83b7daba43e8c28c26343739698a3ed72777e62e8b7dbb4156400b1d2",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/neck-relief-r1.mjs": "c3e70b436e2c38d7effa468d2d3c412155eaa6e78607e836b08c4e4249f9ac30",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/t-plyo-pushup.js": "82a011e9643f913ddaaa4ecdaf962e3d697b392fc0c26f086c677f3d2f73a46a",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.22,
+    "k": 0.8,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -0.55,
+      0.35,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder"
+    ],
+    "at": 1.95
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "脚尖固定，下放后向上推起，双手离地再同时落回原处，弯肘缓冲。"
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/t-plyo-pushup-r2.js",
+    "sourceCommit": "13f8d91df2c5bdaa2f099fe3a6543f40867e4b0a",
+    "originalRecipe": "catalog/production/neck-relief-r1/recipes/t-plyo-pushup.json",
+    "originalDefinition": "catalog/production/neck-relief-r1/text/t-plyo-pushup.json",
+    "v5": {
+      "renderer": "tools/extra-neck-roller-r1/v5/render-masters-v5r2.mjs",
+      "rendererSha256Lf": "a48584db3f0625b51125bc10f964a81d287aba94a389d5d82aceb665087849cd",
+      "mesh": "tools/v5/runtime/model/coach-v3r3-wristfix.glb",
+      "meshSha256": "06fb4e73e82a7f47ccc9b42cb16a736feb110f2ff64aa4126f89aedf06372899",
+      "checker": "tools/extra-neck-roller-r1/check.mjs"
+    },
+    "originalSpec": "drill-anim/specs/t-plyo-pushup.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/lib/flare2-r2.mjs",
+        "sha256Lf": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/neck-relief-r1.mjs",
+        "sha256Lf": "c3e70b436e2c38d7effa468d2d3c412155eaa6e78607e836b08c4e4249f9ac30"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/t-plyo-pushup.js",
+        "sha256Lf": "82a011e9643f913ddaaa4ecdaf962e3d697b392fc0c26f086c677f3d2f73a46a"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "t-plyo-pushup-r2",
+  "supersedesRecipe": "catalog/production/extra-bboy-r1/recipes/t-plyo-pushup.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/extra-bboy-r1/recipes/t-plyo-pushup.json",
+    "from": "drill-anim/specs/t-plyo-pushup.js",
+    "to": "drill-anim/specs/t-plyo-pushup-r2.js",
+    "why": "脚尖固定，下放后向上推起，双手离地再同时落回原处，弯肘缓冲。"
+  }
+}

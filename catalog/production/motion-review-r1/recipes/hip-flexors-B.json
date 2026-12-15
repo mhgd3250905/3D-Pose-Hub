@@ -1,0 +1,99 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "hip-flexors-B",
+  "nameZh": "弹力带站姿高抬膝",
+  "spec": "drill-anim/specs/hip-flexors-B-r2.js",
+  "specSha256Lf": "102006ded7d66be24ad0120abc04eba24a26938a097cf270198b850d0cb160f2",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.04,
+      0.45
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.3,
+    "k": 1,
+    "at": 2.2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "按现行动作口令将带子套在双脚背上，取消背后立柱。左手展开扶墙，墙边让开右鞋。保持站直，右膝抬过胯，抬 1 秒、停 2 秒、落 1 秒，连续两次。"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/hip-flexors-B.json",
+    "selectedSpec": "drill-anim/specs/hip-flexors-B-r2.js",
+    "trainingDefinition": "catalog/production/v3-text/hip-flexors-B.json"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/hip-flexors-B.js": "ad6bb748167ef420843f52fce40cf5e3fc6f5e237b9cee324f42c966cbe70b58",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/hip-flexors-B.json",
+    "from": "drill-anim/specs/hip-flexors-B.js",
+    "to": "drill-anim/specs/hip-flexors-B-r2.js",
+    "why": "按现行动作口令将带子套在双脚背上，取消背后立柱。左手展开扶墙，墙边让开右鞋。保持站直，右膝抬过胯，抬 1 秒、停 2 秒、落 1 秒，连续两次。"
+  },
+  "reviewed": false
+}

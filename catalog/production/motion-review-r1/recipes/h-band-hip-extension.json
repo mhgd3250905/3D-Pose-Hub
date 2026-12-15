@@ -1,0 +1,154 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-band-hip-extension",
+  "nameZh": "扶椅弹力带髋后伸",
+  "spec": "drill-anim/specs/h-band-hip-extension-r2.js",
+  "specSha256Lf": "bb0f04700da8641a43e0bf8842178bb7647c3bf275d459865707c8b112d0fefd",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "fixed-grasp",
+    "right": "fixed-grasp"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.15,
+      -0.5
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.2,
+    "k": 0.9,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "扶住椅背，髋部发力向后伸腿，脚尖离地。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-band-hip-extension-r2.js",
+    "originalSpec": "drill-anim/specs/h-band-hip-extension-et1-kn1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-band-hip-extension-et1-kn1.js",
+        "sha256Lf": "c5e19f970adda1569d926eeec19b92d1b9b62655002a6f3a675e1bda65e7ac55"
+      },
+      {
+        "path": "drill-anim/specs/_chair-band-hip-r1.mjs",
+        "sha256Lf": "41c1f18af4c0551d9da23c55e9cbb3b17fd6efc5d85095017872d798bc2e43b4"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/h-band-hip-extension.js",
+        "to": "drill-anim/specs/h-band-hip-extension-et1.js",
+        "why": "forearm twist: constant elbowTwist split (pose-fix r2 et)"
+      }
+    ]
+  },
+  "kneeFix": {
+    "r1": {
+      "from": "drill-anim/specs/h-band-hip-extension-et1.js",
+      "to": "drill-anim/specs/h-band-hip-extension-et1-kn1.js",
+      "date": "2026-11-06",
+      "branch": "codex/knee-fix-r1",
+      "note": "knee fix r1 (2026-11-06) of h-band-hip-extension-et1.js: pelvis height rescaled to the v3 leg (kn-lib g); per-frame pelvis-y correction kn1y (standing leg straight ~5 deg)"
+    }
+  },
+  "specId": "h-band-hip-extension-r2",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-band-hip-extension-et1-kn1.js": "c5e19f970adda1569d926eeec19b92d1b9b62655002a6f3a675e1bda65e7ac55",
+    "drill-anim/specs/_chair-band-hip-r1.mjs": "41c1f18af4c0551d9da23c55e9cbb3b17fd6efc5d85095017872d798bc2e43b4",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/h-band-hip-extension.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-band-hip-extension.json",
+    "from": "drill-anim/specs/h-band-hip-extension-et1-kn1.js",
+    "to": "drill-anim/specs/h-band-hip-extension-r2.js",
+    "why": "扶住椅背，髋部发力向后伸腿，脚尖离地。"
+  }
+}

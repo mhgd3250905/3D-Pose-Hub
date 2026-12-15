@@ -1,0 +1,136 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-pushup-plus",
+  "nameZh": "俯卧撑加推",
+  "spec": "drill-anim/specs/t-pushup-plus-r2.js",
+  "specSha256Lf": "e69f46a3b4658f397147788fa7efc43fe95a4afe581a8c7d84cb05b53d8c6842",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 0.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.12,
+      0.22,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder"
+    ],
+    "at": 3.3
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "保留每次推到顶停 1 秒、底端停 0.2 秒和肩胛 4 厘米行程。锁定两髋高度，先计入肩胛偏移再求解双臂，双掌和前掌贴垫。"
+  },
+  "source": {
+    "brief": "托马斯动作库补充-制作说明 2026-11-19 item 1",
+    "thomasAngle": "10 第一侧移重 / 14 第二侧移重",
+    "selectedSpec": "drill-anim/specs/t-pushup-plus-r2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/t-pushup-plus.js",
+        "sha256Lf": "f59ccae3deced818246921f4784e107295c8794e8e54e9f69d6a8034d1ecaea4"
+      },
+      {
+        "path": "drill-anim/specs/serratus-A-lfx2.js",
+        "sha256Lf": "109dac6b2019550aaf128bf3e883be1aeab64fd0c616ed30b65215f9ce229df0"
+      },
+      {
+        "path": "drill-anim/specs/serratus-A-lfx1.js",
+        "sha256Lf": "8465cd43ff232a1dfd4984edd2607d8876f7d57747b6a90421062d6a771e7e84"
+      },
+      {
+        "path": "drill-anim/specs/serratus-A-r2.js",
+        "sha256Lf": "12a31027e9b3fae3d4551b32271fc8aa9acdeea8df2c1754ac61a537b51443eb"
+      },
+      {
+        "path": "drill-anim/specs/serratus-A.js",
+        "sha256Lf": "a93947ece5a625b4ec0c1ed8fce1eb9cab827ccbb546c616a71466cb9771e3b5"
+      },
+      {
+        "path": "drill-anim/specs/_draft-native8-r1.mjs",
+        "sha256Lf": "41ee05e3d6dda7708f851e4cd5a204634f2aa03e47e4873bbeceb65fb2730851"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "t-pushup-plus-r2",
+  "supersedesRecipe": "catalog/production/thomas-supplement-r1/recipes/t-pushup-plus.json",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/t-pushup-plus.js": "f59ccae3deced818246921f4784e107295c8794e8e54e9f69d6a8034d1ecaea4",
+    "drill-anim/specs/serratus-A-lfx2.js": "109dac6b2019550aaf128bf3e883be1aeab64fd0c616ed30b65215f9ce229df0",
+    "drill-anim/specs/serratus-A-lfx1.js": "8465cd43ff232a1dfd4984edd2607d8876f7d57747b6a90421062d6a771e7e84",
+    "drill-anim/specs/serratus-A-r2.js": "12a31027e9b3fae3d4551b32271fc8aa9acdeea8df2c1754ac61a537b51443eb",
+    "drill-anim/specs/serratus-A.js": "a93947ece5a625b4ec0c1ed8fce1eb9cab827ccbb546c616a71466cb9771e3b5",
+    "drill-anim/specs/_draft-native8-r1.mjs": "41ee05e3d6dda7708f851e4cd5a204634f2aa03e47e4873bbeceb65fb2730851",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/thomas-supplement-r1/recipes/t-pushup-plus.json",
+    "from": "drill-anim/specs/t-pushup-plus.js",
+    "to": "drill-anim/specs/t-pushup-plus-r2.js",
+    "why": "保留每次推到顶停 1 秒、底端停 0.2 秒和肩胛 4 厘米行程。锁定两髋高度，先计入肩胛偏移再求解双臂，双掌和前掌贴垫。"
+  }
+}

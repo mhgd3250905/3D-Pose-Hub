@@ -1,0 +1,289 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "s-figure4",
+  "nameZh": "仰卧 4 字拉伸",
+  "spec": "drill-anim/specs/s-figure4-lfx5.js",
+  "specSha256Lf": "d0bfc696918eae37ba69afada116e85ab1e7e2544302b45c6b05f1a7ba9b9633",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.9,
+      0.45,
+      0.3
+    ],
+    "fit": [
+      "head",
+      "leftKnee",
+      "rightKnee",
+      "pelvis",
+      "leftToe",
+      "rightToe",
+      "leftShoulder"
+    ],
+    "pad": 0.18,
+    "k": 1,
+    "at": 0,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.009,
+        0,
+        -0.042
+      ],
+      "size": [
+        1.4,
+        1.37,
+        0.006
+      ],
+      "yaw": -3.6,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "调整抱腿时手肘和手腕的路线，保留原手型，避开交叉腿。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/s-figure4-lfx5.js",
+    "originalSpec": "drill-anim/specs/s-figure4-lfx3.js",
+    "dependencies": [
+      {
+        "path": "tools/flare2-moves-r3/v5/v5r2-ext.js",
+        "sha256Lf": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6"
+      },
+      {
+        "path": "drill-anim/specs/s-figure4-lfx3.js",
+        "sha256Lf": "6a43e1da9e976e73ba227884ff277cabc5fed9877af5005e049620848bf5c133"
+      },
+      {
+        "path": "drill-anim/specs/s-figure4-lfx2.js",
+        "sha256Lf": "d7024b0afa5832fa8a53b8b79e0ee4643aafc5377eca8e05a174b67d48b9f13b"
+      },
+      {
+        "path": "drill-anim/specs/s-figure4-lfx1.js",
+        "sha256Lf": "6dfb2b5f7712dbfc4dee053aab6433ee02e395c8731a2c2ba46ecbaddfd69d97"
+      },
+      {
+        "path": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak6.js",
+        "sha256Lf": "b7c2f4be84fd3934b632a368a408e6b76380180d135e28e39985536d7a2d2483"
+      },
+      {
+        "path": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak2.js",
+        "sha256Lf": "1aabb60eea01f0bebbab7e436b84337a0b51a59af0e9d37edc426cac58537e01"
+      },
+      {
+        "path": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak1.js",
+        "sha256Lf": "ed3260f0443df9cad963e5290e775d88f9a4571af03de15c72c543697ea3a0aa"
+      },
+      {
+        "path": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1.js",
+        "sha256Lf": "72b11276b7215be197c678b51d04bbb8cfc4915b0e4ffa366e859ea9d3dcfedb"
+      },
+      {
+        "path": "drill-anim/specs/s-figure4-r2-et1-sc2.js",
+        "sha256Lf": "f3c68f974951215149f7b41ac6cc129c0e6fee02b9fda264088c5fa38a38b141"
+      },
+      {
+        "path": "drill-anim/specs/s-figure4-r2-et1-sc1.js",
+        "sha256Lf": "aa87fc60d269774aa8f1345ef466d1e63e45c08dc2a43eff46e3a6c3318cfe25"
+      },
+      {
+        "path": "drill-anim/specs/s-figure4-r2-et1.js",
+        "sha256Lf": "8242b9702b8575939ff9041c0f82d5a66bd99a95a959d634a98aea8aae248bfd"
+      },
+      {
+        "path": "drill-anim/specs/s-figure4-r2.js",
+        "sha256Lf": "bbde0f08f5fdbdab40bb833a0a898347c9a1b311a0d90ec6aa0dab6a609f4ba1"
+      },
+      {
+        "path": "drill-anim/specs/s-figure4.js",
+        "sha256Lf": "cca7676b36347c5c44a56efa9847eef733182d4bfeea5954da55fee148278800"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r2.mjs",
+        "sha256Lf": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+      },
+      {
+        "path": "drill-anim/lib/lfx-offset-r1.mjs",
+        "sha256Lf": "5314bb7265edad578eba989884446b54a41e9901e1ac8a418937c4b3483f5f1f"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/s-figure4-r2.js",
+        "to": "drill-anim/specs/s-figure4-r2-et1.js",
+        "why": "forearm twist: constant elbowTwist split (pose-fix r2 et)"
+      },
+      {
+        "from": "drill-anim/specs/s-figure4-r2-et1.js",
+        "to": "drill-anim/specs/s-figure4-r2-et1-sc1.js",
+        "why": "r4: crossed right ankle lifted off the solved left thigh (shoe->left thigh 69 mm)"
+      },
+      {
+        "from": "drill-anim/specs/s-figure4-r2-et1-sc1.js",
+        "to": "drill-anim/specs/s-figure4-r2-et1-sc2.js",
+        "why": "b10: sc1 halved the knee-open amplitude (12.2deg/88mm -> 5.9/45); open-delta knee pole deepened -0.4 -> -0.6 y (11.7deg/87mm), sc1 ankle kept"
+      },
+      {
+        "from": "drill-anim/specs/s-figure4-r2-et1-sc2.js",
+        "to": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1.js",
+        "why": "foot-angle r1: crossed right foot was a fixed world rot = ~90deg plantar flexion vs the solved shin; now follows the shin + 5deg dorsiflexion (PF 82-90 -> DF 6-7, toe in/out -60..-38 -> 0..-1, inv 11..23 -> -10..2)"
+      },
+      {
+        "from": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1.js",
+        "to": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak1.js",
+        "why": "ankle r1 (2026-11-07): crossed right ankle hung in the air over the left thigh; ankle offset [-0.0029,0.0027,0.0483] in base+open -> outer ankle on thigh 10.3 cm above knee (gap -0.5..+1.6 mm, self-collision 0); foot rot re-set: hold PF -0.5 -> DF 10.5, inv -0.1, add 0"
+      },
+      {
+        "from": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak1.js",
+        "to": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak2.js",
+        "why": "ankle r2 (2026-11-07, device feedback: foot still floating): ankle moved past the outer side of the left thigh so the lower shin lies across the thigh just above the knee (contact whole loop, |gap|<=1.2 mm); camera dir [-0.45,0.75,0.9] -> [0.55,0.75,0.7] (planted-leg side) so the crossing reads"
+      },
+      {
+        "from": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak2.js",
+        "to": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak3.js",
+        "why": "ankle r3 (2026-11-07, user: ankle on the other knee as pivot, lifted leg moves): motion rewritten to the standard supine figure-4 - left foot lifts and left thigh draws in (hip 54->100 deg) while the right ankle rides on the left thigh just above the knee (|gap|<=1.8 mm all loop); camera dir -> [0.9,0.45,0.3] (side view); right foot held at rest relation to the shin (DF~15, add~0, ev~14), self-collision 0"
+      },
+      {
+        "from": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak3.js",
+        "to": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak4.js",
+        "why": "ak4 (user 2026-11-07): both hands clasp behind the lifted left thigh and draw it in; right hand threads between the legs under the right shin. Left hip 54->112deg, slight upper-trunk curl (13deg) while gripping, fingers curl on grip. Right ankle-on-left-knee contact -2.2..+0.7 mm; self-collision at hold: arm-on-chest <=22 mm, forearm/shin <=5 mm, thigh/torso <=9 mm."
+      },
+      {
+        "from": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak4.js",
+        "to": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak5.js",
+        "why": "ak5 (user 2026-11-07): supine rest arms lie flat on the mat with elbows out (ak4 tented the elbows ~8 cm above the shoulder with palms flat, reading as a reverse bend). Rest elbow y 0.182->0.053 m; grip and leg motion unchanged. Contact -0.3..+0.7 mm; self-collision same as ak4 except reach rightHand>leftThigh 14 mm at 3.15 s."
+      },
+      {
+        "from": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak5.js",
+        "to": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak6.js",
+        "why": "ak6 (user 2026-11-07): ak5 rest forearms looked twisted - the grip-tuned elbowTwist 95 was kept at rest. Rest arms now nearly straight on the mat (palm [+-0.24,0.03,0.11], pole [+-1,-0.1,0]) with elbowTwist -20/+20, blending to 95/-95 with the grip. Grip and legs unchanged; self-collision same as ak5."
+      }
+    ]
+  },
+  "integrationR1": {
+    "branch": "codex/integration-r1-20261112",
+    "date": "2026-11-12",
+    "kept": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak6.js",
+    "dropped": "drill-anim/specs/s-figure4-r4.js",
+    "why": "线上 r2-v10（2026-11-07）为用户已看的 ak6（双手抱腿、平躺手臂与前臂旋转修正）；elbow-twist r4 是在 ak 系列之前的旧姿态上做的肘部修复，与 ak6 手臂姿态不同，不叠加。ak6 的肘部是否需要另修待查",
+    "reviewed": false
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/s-figure4.json",
+    "from": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak6.js",
+    "to": "drill-anim/specs/s-figure4-lfx3.js",
+    "why": "b2 2b 第 2 轮：lfx2 右手贴左大腿 2.4 mm，但左手在 f160 离大腿 14.6 mm → lfx3 左手只在抱腿帧（f120/f160）lfx-offset 贴大腿。量测：抱腿帧双手到左大腿 2.0 / 2.4 mm、无穿入、入地 0；右腕偏 52° 是修前原值未动。",
+    "audit": "tools/legacy-fix-r2/b2 (probe2.mjs + measure.py, crotchfix r2)",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak6.js",
+        "to": "drill-anim/specs/s-figure4-lfx2.js",
+        "why": "b2 2b（hark-sk：身体抓握走 render-masters-v5r2 + v5r2.hands，裆部补丁默认 r2，画风同 V5）：lfx1 钩指全程弯，休息帧指尖入垫 11 mm、抱腿时右手钩指入左大腿 22 mm / 躯干 6 mm → lfx2 钩指权重跟 open 轨（休息平掌、拉腿时握），右手只在穿入帧外移（lfx-offset）。量测：双手到左大腿 2.4 / 4.6 mm、无穿入、入地 0；右腕偏 52° 为修前原值未动。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/s-figure4-lfx2.js",
+        "to": "drill-anim/specs/s-figure4-lfx3.js",
+        "why": "b2 2b 第 2 轮：lfx2 右手贴左大腿 2.4 mm，但左手在 f160 离大腿 14.6 mm → lfx3 左手只在抱腿帧（f120/f160）lfx-offset 贴大腿。量测：抱腿帧双手到左大腿 2.0 / 2.4 mm、无穿入、入地 0；右腕偏 52° 是修前原值未动。",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "specId": "s-figure4-lfx5",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "tools/flare2-moves-r3/v5/v5r2-ext.js": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6",
+    "drill-anim/specs/s-figure4-lfx3.js": "6a43e1da9e976e73ba227884ff277cabc5fed9877af5005e049620848bf5c133",
+    "drill-anim/specs/s-figure4-lfx2.js": "d7024b0afa5832fa8a53b8b79e0ee4643aafc5377eca8e05a174b67d48b9f13b",
+    "drill-anim/specs/s-figure4-lfx1.js": "6dfb2b5f7712dbfc4dee053aab6433ee02e395c8731a2c2ba46ecbaddfd69d97",
+    "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak6.js": "b7c2f4be84fd3934b632a368a408e6b76380180d135e28e39985536d7a2d2483",
+    "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak2.js": "1aabb60eea01f0bebbab7e436b84337a0b51a59af0e9d37edc426cac58537e01",
+    "drill-anim/specs/s-figure4-r2-et1-sc2-fa1-ak1.js": "ed3260f0443df9cad963e5290e775d88f9a4571af03de15c72c543697ea3a0aa",
+    "drill-anim/specs/s-figure4-r2-et1-sc2-fa1.js": "72b11276b7215be197c678b51d04bbb8cfc4915b0e4ffa366e859ea9d3dcfedb",
+    "drill-anim/specs/s-figure4-r2-et1-sc2.js": "f3c68f974951215149f7b41ac6cc129c0e6fee02b9fda264088c5fa38a38b141",
+    "drill-anim/specs/s-figure4-r2-et1-sc1.js": "aa87fc60d269774aa8f1345ef466d1e63e45c08dc2a43eff46e3a6c3318cfe25",
+    "drill-anim/specs/s-figure4-r2-et1.js": "8242b9702b8575939ff9041c0f82d5a66bd99a95a959d634a98aea8aae248bfd",
+    "drill-anim/specs/s-figure4-r2.js": "bbde0f08f5fdbdab40bb833a0a898347c9a1b311a0d90ec6aa0dab6a609f4ba1",
+    "drill-anim/specs/s-figure4.js": "cca7676b36347c5c44a56efa9847eef733182d4bfeea5954da55fee148278800",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "drill-anim/lib/lfx-offset-r1.mjs": "5314bb7265edad578eba989884446b54a41e9901e1ac8a418937c4b3483f5f1f"
+  },
+  "supersedesRecipe": "catalog/production/legacy-fix-r2/recipes/s-figure4.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/s-figure4.json",
+    "from": "drill-anim/specs/s-figure4-lfx3.js",
+    "to": "drill-anim/specs/s-figure4-lfx5.js",
+    "why": "调整抱腿时手肘和手腕的路线，保留原手型，避开交叉腿。"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-kneeling-forearm-wiper",
+  "nameZh": "跪撑前臂左右摆",
+  "spec": "drill-anim/specs/h-kneeling-forearm-wiper-r2.js",
+  "specSha256Lf": "973933d2f2766ff3d5523905384afd90b30a9b4bbe68fe1502c39ad680790d85",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.8,
+      0.75,
+      -0.55
+    ],
+    "fit": [
+      "head",
+      "pelvis",
+      "leftElbow",
+      "rightElbow",
+      "leftPalm",
+      "rightPalm",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.14,
+    "k": 1,
+    "drift": 0,
+    "at": 2.2,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.41,
+        0,
+        0
+      ],
+      "size": [
+        1.86,
+        1.08,
+        0.006
+      ]
+    }
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "用前臂旋前代替手腕反扭。固定肘部支点，双掌贴地平摆，补齐承托膝肘和双手的垫面。"
+  },
+  "source": {
+    "brief": "开哥 2026-12-07 Pose-Hub 健身动作 fitness-yao（B站「刀刻特Yao」，Hark wt-a；r2 修复 Hark wt-f1）",
+    "plans": "双膝跪地、前臂撑地，上臂竖直、肘在肩正下方，前臂贴地朝前；肘不动，两条前臂以肘为轴像雨刷一样一起摆向一侧，再摆向另一侧（肩膀向内转、向外转）（candidates-yao-w1 #4，云上雨刷；r2 由趴平改为跪撑）",
+    "selectedSpec": "drill-anim/specs/h-kneeling-forearm-wiper-r2.js",
+    "originalSpec": "drill-anim/specs/h-kneeling-forearm-wiper.js",
+    "dependencies": [
+      {
+        "path": "tools/fitness-b2-hark/v5/v5r2-ext.js",
+        "sha256Lf": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b"
+      },
+      {
+        "path": "drill-anim/specs/h-kneeling-forearm-wiper.js",
+        "sha256Lf": "a6439334fb53a3b8c0407933cb7d96dfd5b25577cfcd73e5d53803bdec5606ce"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r3.mjs",
+        "sha256Lf": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074"
+      },
+      {
+        "path": "drill-anim/lib/flare2-r2.mjs",
+        "sha256Lf": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "nameEn": "Kneeling Forearm Wiper",
+  "specId": "h-kneeling-forearm-wiper-r2",
+  "r2DepsSha256Lf": {
+    "tools/fitness-b2-hark/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b",
+    "drill-anim/specs/h-kneeling-forearm-wiper.js": "a6439334fb53a3b8c0407933cb7d96dfd5b25577cfcd73e5d53803bdec5606ce",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb"
+  },
+  "supersedesRecipe": "catalog/production/fitness-yao/recipes/h-kneeling-forearm-wiper.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-yao/recipes/h-kneeling-forearm-wiper.json",
+    "from": "drill-anim/specs/h-kneeling-forearm-wiper.js",
+    "to": "drill-anim/specs/h-kneeling-forearm-wiper-r2.js",
+    "why": "用前臂旋前代替手腕反扭。固定肘部支点，双掌贴地平摆，补齐承托膝肘和双手的垫面。"
+  }
+}

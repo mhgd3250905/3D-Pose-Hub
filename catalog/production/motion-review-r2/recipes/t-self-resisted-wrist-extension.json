@@ -1,0 +1,125 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-self-resisted-wrist-extension",
+  "nameZh": "自阻力手腕上抬",
+  "spec": "drill-anim/specs/t-self-resisted-wrist-extension-r3.js",
+  "specSha256Lf": "e55db192f1c78e4abaea8af401a70506f333d2fed848d3a06027b7e8c3c23b87",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "pad": 0.1,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      -1,
+      0.2,
+      0.05
+    ],
+    "fit": [
+      "rightElbow",
+      "rightWrist",
+      "rightPalm",
+      "leftPalm",
+      "leftWrist",
+      "rightKnee"
+    ],
+    "at": 3.6
+  },
+  "cameraScale": 1.0,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "左手向前伸，拇指转开，让掌面贴住右手背，保持上抬节奏。"
+  },
+  "source": {
+    "brief": "托马斯动作库补充-制作说明 2026-11-19 item 6b",
+    "thomasAngle": "全程（所有支撑角度）",
+    "originalSpec": "drill-anim/specs/t-self-resisted-wrist-extension.js",
+    "selectedSpec": "drill-anim/specs/t-self-resisted-wrist-extension-r3.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/t-self-resisted-wrist-extension-r2.js",
+        "sha256Lf": "8ede82f1aa9e7e92e301f8e65fe668fbf28bb8e4b4d4916ace64e4851ed35bb8"
+      },
+      {
+        "path": "drill-anim/specs/t-self-resisted-wrist-extension.js",
+        "sha256Lf": "3403617f8561a6ccbdbd352ec89af9f26a10e1aa4a2691cfccd0948196f87b65"
+      },
+      {
+        "path": "drill-anim/specs/_thomas-sup-wrist-r2.mjs",
+        "sha256Lf": "c11f519fe1a7fc5458fa1bd1befef57d2e6f9cc6a97f3d3de28d1517d38fe9e8"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/grip.mjs",
+        "sha256Lf": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "t-self-resisted-wrist-extension-r3",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/t-self-resisted-wrist-extension-r2.js": "8ede82f1aa9e7e92e301f8e65fe668fbf28bb8e4b4d4916ace64e4851ed35bb8",
+    "drill-anim/specs/t-self-resisted-wrist-extension.js": "3403617f8561a6ccbdbd352ec89af9f26a10e1aa4a2691cfccd0948196f87b65",
+    "drill-anim/specs/_thomas-sup-wrist-r2.mjs": "c11f519fe1a7fc5458fa1bd1befef57d2e6f9cc6a97f3d3de28d1517d38fe9e8",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/grip.mjs": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "supersedesRecipe": "catalog/production/thomas-supplement-r1/recipes/t-self-resisted-wrist-extension.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/thomas-supplement-r1/recipes/t-self-resisted-wrist-extension.json",
+    "from": "drill-anim/specs/t-self-resisted-wrist-extension.js",
+    "to": "drill-anim/specs/t-self-resisted-wrist-extension-r3.js",
+    "why": "左手向前伸，拇指转开，让掌面贴住右手背，保持上抬节奏。"
+  }
+}

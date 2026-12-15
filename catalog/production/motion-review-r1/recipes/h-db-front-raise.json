@@ -1,0 +1,206 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-front-raise",
+  "nameZh": "站姿双哑铃前平举",
+  "spec": "drill-anim/specs/h-db-front-raise-r5.js",
+  "specSha256Lf": "e273f800a4bccf64b33142353c58218a34548cbf631521ae6d6dbe4f7dc789ed",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "dumbbell-grasp",
+    "right": "dumbbell-grasp"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.15,
+      0.8
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "前平举到肩高，肘部保持微弯，两根握杆接近水平。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-db-front-raise-r5.js",
+    "originalSpec": "drill-anim/specs/h-db-front-raise-lfx1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-db-front-raise-lfx1.js",
+        "sha256Lf": "b38f0fa667f1824469d5c337b6d1e25f8a12c1fadb26567f2403a6d68109920b"
+      },
+      {
+        "path": "drill-anim/specs/h-db-front-raise-r4.js",
+        "sha256Lf": "2db4f47d6dab07d967d56bedb789219ef922aa5f57ac6112430b4615e96515b7"
+      },
+      {
+        "path": "drill-anim/specs/h-db-front-raise-r3.js",
+        "sha256Lf": "6db78367dabc4c15a6dfbb15abc488d073196e06a7c541fd126f70ac3ed0f8ad"
+      },
+      {
+        "path": "drill-anim/specs/h-db-front-raise-et1-kn1.js",
+        "sha256Lf": "df67f6f7d9ddfb027619b950747606f96fed347c0dd5d7a829c888e52d9b1db5"
+      },
+      {
+        "path": "drill-anim/lib/arm-orient-r2.mjs",
+        "sha256Lf": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51"
+      },
+      {
+        "path": "drill-anim/specs/_fixed-dumbbell-pair-r1.mjs",
+        "sha256Lf": "84e869acdfdfd28000240845176294ed2188645a6d8d410d870d7c5084e78726"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb3h-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/h-db-front-raise.js",
+        "to": "drill-anim/specs/h-db-front-raise-et1.js",
+        "why": "pose-fix r9: fixed hand-vs-forearm twist 90-120 deg -> constant forearm roll {\"left\": -75, \"right\": 75}"
+      }
+    ]
+  },
+  "kneeFix": {
+    "r1": {
+      "from": "drill-anim/specs/h-db-front-raise-et1.js",
+      "to": "drill-anim/specs/h-db-front-raise-et1-kn1.js",
+      "date": "2026-11-06",
+      "branch": "codex/knee-fix-r1",
+      "note": "knee fix r1 (2026-11-06) of h-db-front-raise-et1.js: pelvis height rescaled to the v3 leg (kn-lib g); per-frame pelvis-y correction kn1y (standing leg straight ~5 deg)"
+    }
+  },
+  "elbowTwistFix": {
+    "branch": "codex/elbow-twist-r1",
+    "date": "2026-11-10",
+    "from": "drill-anim/specs/h-db-front-raise-et1-kn1.js",
+    "to": "drill-anim/specs/h-db-front-raise-r4.js",
+    "supersedes": "drill-anim/specs/h-db-front-raise-r3.js",
+    "why": "2026-11-10 ROM 修复（tools/rom-spec/ROM.md r1.1）：在 r3 上 elbowTwist 左 +30 / 右 −30：htw 两侧 80°→65°（限 75），foreTot 94° 不变。肘部最小截面比 0.98→0.95；腕截面 0.89→0.92；R5、翻面、跨肩扭转不变；关节/手掌漂移 0 mm，求解警告不增，近身计数不变（密集 81 帧）；配方指向 h-db-front-raise-r4，supersedes h-db-front-raise-r3，reviewed=false",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review",
+    "elbowTwistFix": "r2",
+    "romFix": "r1.1"
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-db-front-raise.json",
+    "from": "drill-anim/specs/h-db-front-raise-r4.js",
+    "to": "drill-anim/specs/h-db-front-raise-lfx1.js",
+    "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+    "audit": "tools/legacy-fix-r2/b2 (probe.mjs + measure.py, crotchfix r2)",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/h-db-front-raise-r4.js",
+        "to": "drill-anim/specs/h-db-front-raise-lfx1.js",
+        "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "specId": "h-db-front-raise-r5",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-db-front-raise-lfx1.js": "b38f0fa667f1824469d5c337b6d1e25f8a12c1fadb26567f2403a6d68109920b",
+    "drill-anim/specs/h-db-front-raise-r4.js": "2db4f47d6dab07d967d56bedb789219ef922aa5f57ac6112430b4615e96515b7",
+    "drill-anim/specs/h-db-front-raise-r3.js": "6db78367dabc4c15a6dfbb15abc488d073196e06a7c541fd126f70ac3ed0f8ad",
+    "drill-anim/specs/h-db-front-raise-et1-kn1.js": "df67f6f7d9ddfb027619b950747606f96fed347c0dd5d7a829c888e52d9b1db5",
+    "drill-anim/lib/arm-orient-r2.mjs": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51",
+    "drill-anim/specs/_fixed-dumbbell-pair-r1.mjs": "84e869acdfdfd28000240845176294ed2188645a6d8d410d870d7c5084e78726",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "supersedesRecipe": "catalog/production/legacy-fix-r2/recipes/h-db-front-raise.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-db-front-raise.json",
+    "from": "drill-anim/specs/h-db-front-raise-lfx1.js",
+    "to": "drill-anim/specs/h-db-front-raise-r5.js",
+    "why": "前平举到肩高，肘部保持微弯，两根握杆接近水平。"
+  }
+}

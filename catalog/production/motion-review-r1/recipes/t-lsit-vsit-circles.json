@@ -1,0 +1,366 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-lsit-vsit-circles",
+  "nameZh": "L 撑到 V 撑画圈",
+  "spec": "drill-anim/specs/t-lsit-vsit-circles-r7.js",
+  "specId": "t-lsit-vsit-circles-r7",
+  "specSha256Lf": "ac86dd7adc48581800b489db5a63646543b0769567e615e0633f5dfd6e8de03a",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "fitTimeline": true,
+    "dir": [
+      0.35,
+      0.25,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftElbow",
+      "rightElbow",
+      "leftWrist",
+      "rightWrist",
+      "leftAnkle",
+      "rightAnkle"
+    ],
+    "pad": 0.18,
+    "k": 1,
+    "drift": 0,
+    "driftPeriod": 10,
+    "at": 3,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "保留双向画圈和直膝，用双掌稳定支撑，调低抬腿顶点以避开躯干，修正脚踝扭转。"
+  },
+  "source": {
+    "inventory": "catalog/production/remaining-actions-v3-20261028-r1.json",
+    "priorReview": "tools/action-completion-v3/thomas-review.json",
+    "priorReviewScope": "historical source preparation, not current model or visual approval",
+    "originalSpec": "drill-anim/specs/t-lsit-vsit-circles-lfx1.js",
+    "originalSourceCommit": "56a479df170ec53d124ebc12fae7e77b7928a64a",
+    "files": [
+      {
+        "path": "drill-anim/specs/_thomas-armfix-r1.mjs",
+        "sha256Lf": "468a68bea0a4d99e4088eb25ce045b64e0b5d6530882f84022a5ddb7e8936b77"
+      },
+      {
+        "path": "drill-anim/specs/t-lsit-vsit-circles-r4.js",
+        "sha256Lf": "eb9741d0a6a0e120e0c237ba104643005204f77e97827d71c45e60a0433a9bbc"
+      },
+      {
+        "path": "drill-anim/specs/_thomas-reachable-r1.mjs",
+        "sha256Lf": "c446e23f9269609908c5eb38ef37e012e37d501f9a27689602a14cc498269f51"
+      },
+      {
+        "path": "drill-anim/specs/_t-lsit-vsit-circles-r6-reach-data.mjs",
+        "sha256Lf": "15fe7753f120fd3463b3294c47649c6eab8b4b613350906e11dd3cd4819188be"
+      },
+      {
+        "path": "drill-anim/specs/t-lsit-vsit-circles-r6.js",
+        "sha256Lf": "08dbc918ba3db2c4fd484d313a64aab85c7a17334dc4b63b67189760a7360305"
+      }
+    ],
+    "selectedSpec": "drill-anim/specs/t-lsit-vsit-circles-r7.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/t-lsit-vsit-circles-lfx1.js",
+        "sha256Lf": "10155114deeb6a28463cad60d66bd40dfde31b8f6ea370ac8d4159f4d44eabaf"
+      },
+      {
+        "path": "drill-anim/specs/t-lsit-vsit-circles-r6.js",
+        "sha256Lf": "08dbc918ba3db2c4fd484d313a64aab85c7a17334dc4b63b67189760a7360305"
+      },
+      {
+        "path": "drill-anim/specs/t-lsit-vsit-circles-r4.js",
+        "sha256Lf": "eb9741d0a6a0e120e0c237ba104643005204f77e97827d71c45e60a0433a9bbc"
+      },
+      {
+        "path": "drill-anim/specs/_thomas-armfix-r1.mjs",
+        "sha256Lf": "468a68bea0a4d99e4088eb25ce045b64e0b5d6530882f84022a5ddb7e8936b77"
+      },
+      {
+        "path": "drill-anim/specs/_t-lsit-vsit-circles-r6-reach-data.mjs",
+        "sha256Lf": "15fe7753f120fd3463b3294c47649c6eab8b4b613350906e11dd3cd4819188be"
+      },
+      {
+        "path": "drill-anim/specs/_thomas-reachable-r1.mjs",
+        "sha256Lf": "c446e23f9269609908c5eb38ef37e012e37d501f9a27689602a14cc498269f51"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      }
+    ]
+  },
+  "reviewPlan": {
+    "intent": "A ten-second continuous support sequence demonstrates one leg circle in each direction between L and V positions.",
+    "previewOnly": true,
+    "userApprovalRequiredPerAction": true,
+    "productionDeferred": true,
+    "previewTimesSeconds": [
+      0,
+      1.2,
+      2.15,
+      3.1,
+      4.05,
+      4.9,
+      5,
+      5.95,
+      6.9,
+      7.85,
+      8.8,
+      9.5,
+      10
+    ],
+    "cameraReason": "Moderately elevated three-quarter front view reveals both the opening width and raised-leg height.",
+    "diagnosticViews": [
+      "main fixed camera",
+      "opposite-side view",
+      "side view",
+      "both wrist and ankle close-ups"
+    ],
+    "points": [
+      "Include widest straddle, highest V, direction reversal and return-to-L in the fixed crop.",
+      "Feet rotate with the shin without extra full turns; check throughout both circle directions.",
+      "Hands remain fixed while hip compression changes; no backward whole-body substitution.",
+      "Both knees keep their source straightness requirement."
+    ],
+    "continuousOrientation": [
+      "Inspect actual local/world hand and foot quaternions across the entire sampled path and across the loop seam.",
+      "Use quaternion sign continuity and incremental shortest-arc angles; equal start/end directions do not exclude a 180/360-degree twist inside the cycle.",
+      "Compare palm/sole normals and finger/toe directions against forearm/shin direction on both sides.",
+      "Flag abrupt Euler/axis-angle branch changes for actual skeleton and image review; do not declare a defect from Euler magnitude alone.",
+      "Inspect visible wrist and ankle deformation through intermediate frames; quaternion continuity alone does not certify a natural shape."
+    ],
+    "sourceOrientationAudit": {
+      "kind": "source-descriptor-only",
+      "fps": 30,
+      "samples": 301,
+      "actualSkeletonEvaluated": false,
+      "actualMeshEvaluated": false,
+      "channels": {
+        "leftFoot": {
+          "maxComposedAdjacentDegrees": 6.2719436076529025,
+          "atFrame": 79,
+          "cumulativeShortestArcDegrees": 460.9410476186627,
+          "endpointDifferenceDegrees": 0,
+          "rawAngleChannels": [
+            {
+              "channel": "thighTwist",
+              "min": 0,
+              "max": 0,
+              "maxRawAdjacentDegrees": 0,
+              "frame": 0
+            },
+            {
+              "channel": "kneeTwist",
+              "min": 0,
+              "max": 0,
+              "maxRawAdjacentDegrees": 0,
+              "frame": 0
+            }
+          ]
+        },
+        "leftHand": {
+          "modes": [
+            "floor"
+          ],
+          "fingerChanged": false,
+          "normalChanged": false,
+          "note": "Floor wrist pose is supplied by the active hand adapter; source finger/normal checks cannot certify its wrist rotation."
+        },
+        "rightFoot": {
+          "maxComposedAdjacentDegrees": 6.2719436076529025,
+          "atFrame": 79,
+          "cumulativeShortestArcDegrees": 460.9410476202893,
+          "endpointDifferenceDegrees": 0,
+          "rawAngleChannels": [
+            {
+              "channel": "thighTwist",
+              "min": 0,
+              "max": 0,
+              "maxRawAdjacentDegrees": 0,
+              "frame": 0
+            },
+            {
+              "channel": "kneeTwist",
+              "min": 0,
+              "max": 0,
+              "maxRawAdjacentDegrees": 0,
+              "frame": 0
+            }
+          ]
+        },
+        "rightHand": {
+          "modes": [
+            "floor"
+          ],
+          "fingerChanged": false,
+          "normalChanged": false,
+          "note": "Floor wrist pose is supplied by the active hand adapter; source finger/normal checks cannot certify its wrist rotation."
+        }
+      },
+      "limits": [
+        "Composed source foot rotations are inspected before IK and model transforms. Actual wrist and ankle quaternions and visible deformation still need rendering.",
+        "A large Euler value or cumulative path is only a review lead, not a defect verdict."
+      ]
+    },
+    "qaUnchanged": {
+      "pins": [
+        {
+          "c": "handR",
+          "when": "always"
+        },
+        {
+          "c": "handL",
+          "when": "always"
+        }
+      ],
+      "straight": [
+        {
+          "j": "elbow.right",
+          "min": 176,
+          "when": "params.up>0.999"
+        },
+        {
+          "j": "elbow.left",
+          "min": 176,
+          "when": "params.up>0.999"
+        },
+        {
+          "j": "knee.right",
+          "min": 176
+        },
+        {
+          "j": "knee.left",
+          "min": 176
+        }
+      ],
+      "allowContact": [
+        "thighL|thighR",
+        "shinL|shinR",
+        "footL|footR"
+      ],
+      "hipFlexMax": 165
+    },
+    "propPolicy": "The existing thin support mat remains an explicit prop. Its visible extent belongs to the fixed whole-cycle content rectangle; no separate ground-shadow layer."
+  },
+  "risks": [
+    "Deep hip compression plus old hip-frame ankle targets and knee-plane derived foot rotations need full path checking. Opposite circle direction at 5 seconds must not introduce an orientation branch jump.",
+    "armfix-r2 does not migrate old r5 contact calibration or P4/P5 appearance corrections automatically.",
+    "The saved support shape is an unreviewed legacy-mesh candidate; accepted dumbbell/wrist-r4 geometry is not a support-hand approval.",
+    "No new preview or full-cycle visual approval was performed while preparing this recipe."
+  ],
+  "reviewed": false,
+  "releaseEligible": false,
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "supersedesRecipe": "catalog/production/legacy-fix-r2/recipes/t-lsit-vsit-circles.json",
+  "templateReview": {
+    "status": "pending-current-corrections-review",
+    "scope": "New body corrective combination must be replayed; historical motion/camera approval remains bound to its original evidence."
+  },
+  "finalization": {
+    "stage": "awaiting-corrected-preview",
+    "baselineVersion": "remaining32-template-optimizations-20261029-r1",
+    "knownIssuesResolved": false,
+    "userReviewed": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining32-r4/groups/thomas/t-lsit-vsit-circles.json",
+    "from": "drill-anim/specs/t-lsit-vsit-circles-r6.js",
+    "to": "drill-anim/specs/t-lsit-vsit-circles-lfx1.js",
+    "why": "第 3 批 3a L 撑浮空：开 v5.scapulaShift，V5 画出源 spec 的 60 mm 肩下沉，直臂手掌落地（手最低点 59–62 → 1.2/2.1 mm）；hub 臀/大腿高度不动（hark-sk 13:07：手撑地、臀和大腿悬空）",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；lfx-b3 工具见 tools/legacy-fix-r2/b3/RESULTS-b3.md",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/t-lsit-vsit-circles-r6.js",
+        "to": "drill-anim/specs/t-lsit-vsit-circles-lfx1.js",
+        "why": "第 3 批 3a L 撑浮空：开 v5.scapulaShift，V5 画出源 spec 的 60 mm 肩下沉，直臂手掌落地（手最低点 59–62 → 1.2/2.1 mm）；hub 臀/大腿高度不动（hark-sk 13:07：手撑地、臀和大腿悬空）",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "userAccepted": false,
+  "fullCycleValidated": false,
+  "sampledOnly": true,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/t-lsit-vsit-circles-lfx1.js": "10155114deeb6a28463cad60d66bd40dfde31b8f6ea370ac8d4159f4d44eabaf",
+    "drill-anim/specs/t-lsit-vsit-circles-r6.js": "08dbc918ba3db2c4fd484d313a64aab85c7a17334dc4b63b67189760a7360305",
+    "drill-anim/specs/t-lsit-vsit-circles-r4.js": "eb9741d0a6a0e120e0c237ba104643005204f77e97827d71c45e60a0433a9bbc",
+    "drill-anim/specs/_thomas-armfix-r1.mjs": "468a68bea0a4d99e4088eb25ce045b64e0b5d6530882f84022a5ddb7e8936b77",
+    "drill-anim/specs/_t-lsit-vsit-circles-r6-reach-data.mjs": "15fe7753f120fd3463b3294c47649c6eab8b4b613350906e11dd3cd4819188be",
+    "drill-anim/specs/_thomas-reachable-r1.mjs": "c446e23f9269609908c5eb38ef37e012e37d501f9a27689602a14cc498269f51",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/t-lsit-vsit-circles.json",
+    "from": "drill-anim/specs/t-lsit-vsit-circles-lfx1.js",
+    "to": "drill-anim/specs/t-lsit-vsit-circles-r7.js",
+    "why": "保留双向画圈和直膝，用双掌稳定支撑，调低抬腿顶点以避开躯干，修正脚踝扭转。"
+  }
+}

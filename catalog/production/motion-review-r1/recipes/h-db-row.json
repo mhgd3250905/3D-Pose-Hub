@@ -1,0 +1,170 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-row",
+  "nameZh": "扶椅单臂哑铃划船",
+  "spec": "drill-anim/specs/h-db-row-r2.js",
+  "specSha256Lf": "62f5ba1a83e005df9b0cb34d340dfe491d1f1fa8282b0f05eb93365cfce5522c",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -1,
+      0.45,
+      0.3
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "rightElbow",
+      "leftKnee"
+    ],
+    "pad": 0.15,
+    "k": 0.9,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "扶椅手掌落在座面，划船时工作侧前臂垂直。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-db-row-r2.js",
+    "originalSpec": "drill-anim/specs/h-db-row-lfx2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-db-row-lfx2.js",
+        "sha256Lf": "41511efd1412b58e3caa23549a2829cab6fd3ec88cbb144e1dcb05bb97753b6c"
+      },
+      {
+        "path": "drill-anim/specs/h-db-row-lfx1.js",
+        "sha256Lf": "003a335c4d29ab2524f94f0cbd6194e21d128d0da36dafd1627fa536408b0381"
+      },
+      {
+        "path": "drill-anim/specs/h-db-row-kn1.js",
+        "sha256Lf": "ae575c3db86a0c451bce566c4080aefc917190491421dd490205321ca4316140"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "kneeFix": {
+    "r1": {
+      "from": "drill-anim/specs/h-db-row.js",
+      "to": "drill-anim/specs/h-db-row-kn1.js",
+      "date": "2026-11-06",
+      "branch": "codex/knee-fix-r1",
+      "note": "knee fix r1 (2026-11-06) of h-db-row.js: pelvis height rescaled to the v3 leg (kn-lib g); per-frame pelvis-y correction kn1y (hinge: knees soft ~17 deg, held through the lowering)"
+    }
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-db-row.json",
+    "from": "drill-anim/specs/h-db-row-kn1.js",
+    "to": "drill-anim/specs/h-db-row-lfx2.js",
+    "why": "b2 2c：左手撑椅悬空 85 mm / 腕背伸 85°（肩到腕已伸直够不到 0.44 m 椅面）→ 躯干前倾 68→78°、椅面 0.44→0.47 m、掌心点落椅面并前移 5 cm；右手 grip1 规则（lfx1）保留。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+    "audit": "tools/legacy-fix-r2/b2 (probe2.mjs + measure.py, crotchfix r2)",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/h-db-row-kn1.js",
+        "to": "drill-anim/specs/h-db-row-lfx1.js",
+        "why": "b2 2a 器械握持规则 grip1（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.grip right + 哑铃对准握槽。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/h-db-row-lfx1.js",
+        "to": "drill-anim/specs/h-db-row-lfx2.js",
+        "why": "b2 2c：左手撑椅悬空 85 mm / 腕背伸 85°（肩到腕已伸直够不到 0.44 m 椅面）→ 躯干前倾 68→78°、椅面 0.44→0.47 m、掌心点落椅面并前移 5 cm；右手 grip1 规则（lfx1）保留。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "specId": "h-db-row-r2",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-db-row-lfx2.js": "41511efd1412b58e3caa23549a2829cab6fd3ec88cbb144e1dcb05bb97753b6c",
+    "drill-anim/specs/h-db-row-lfx1.js": "003a335c4d29ab2524f94f0cbd6194e21d128d0da36dafd1627fa536408b0381",
+    "drill-anim/specs/h-db-row-kn1.js": "ae575c3db86a0c451bce566c4080aefc917190491421dd490205321ca4316140",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "supersedesRecipe": "catalog/production/legacy-fix-r2/recipes/h-db-row.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-db-row.json",
+    "from": "drill-anim/specs/h-db-row-lfx2.js",
+    "to": "drill-anim/specs/h-db-row-r2.js",
+    "why": "扶椅手掌落在座面，划船时工作侧前臂垂直。"
+  }
+}

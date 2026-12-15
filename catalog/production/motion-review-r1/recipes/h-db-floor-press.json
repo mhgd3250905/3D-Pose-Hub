@@ -1,0 +1,197 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-db-floor-press",
+  "nameZh": "哑铃地板卧推",
+  "spec": "drill-anim/specs/h-db-floor-press-r2.js",
+  "specSha256Lf": "f4c7ccc22380c54b68cc9d50c3304ddc9e2349acf981d0bcaa3b095aaf84724b",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "dumbbell-grasp",
+    "right": "dumbbell-grasp"
+  },
+  "camera": {
+    "dir": [
+      0.9,
+      0.6,
+      0.45
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "at": 2.3,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        -0.038,
+        0,
+        0
+      ],
+      "size": [
+        1.4,
+        1.051,
+        0.006
+      ],
+      "yaw": 0,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "头背稳定贴垫，肘向外斜开，双腕垂直叠在肘上方，轻触即停"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-db-floor-press-r2.js",
+    "originalSpec": "drill-anim/specs/h-db-floor-press-lfx2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-db-floor-press-lfx2.js",
+        "sha256Lf": "16308870e9070a4e5321684c74b40eed058f53ea95cbb0ef7fc1323284d2fa7e"
+      },
+      {
+        "path": "drill-anim/specs/h-db-floor-press-lfx1.js",
+        "sha256Lf": "2e9d4ed32fc2175713060ae7e63a4e725b29c33b5d48127f91561f0f04c080e9"
+      },
+      {
+        "path": "drill-anim/specs/h-db-floor-press.js",
+        "sha256Lf": "dc5dc7ad1d4bea10cbe04bdc71004447ee4bf190c77f03a16bfe47ab802200b2"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/lib/grip.mjs",
+        "sha256Lf": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9"
+      },
+      {
+        "path": "drill-anim/lib/lfx-offset-r1.mjs",
+        "sha256Lf": "5314bb7265edad578eba989884446b54a41e9901e1ac8a418937c4b3483f5f1f"
+      },
+      {
+        "path": "drill-anim/specs/_floor-dumbbell-pair-r1.mjs",
+        "sha256Lf": "4ffbb967628a9850b0c20e612b178dc2ebee4b5729e8b6f19ca2e49b810d23e4"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/specs/_fb3h-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-db-floor-press.json",
+    "from": "drill-anim/specs/h-db-floor-press-lfx1.js",
+    "to": "drill-anim/specs/h-db-floor-press-lfx2.js",
+    "why": "第 3 批压腕：手指绕掌法线逐帧转（加性 finger 轨），腕偏 25.3 → 18°，握铃 0.3 mm 不变",
+    "audit": "tools/legacy-fix-r2/b2/probe2.mjs + measure.py（V5 + crotchfix r2）；lfx-b3 工具见 tools/legacy-fix-r2/b3/RESULTS-b3.md",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/h-db-floor-press.js",
+        "to": "drill-anim/specs/h-db-floor-press-lfx1.js",
+        "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/h-db-floor-press-lfx1.js",
+        "to": "drill-anim/specs/h-db-floor-press-lfx2.js",
+        "why": "第 3 批压腕：手指绕掌法线逐帧转（加性 finger 轨），腕偏 25.3 → 18°，握铃 0.3 mm 不变",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "specId": "h-db-floor-press-r2",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-db-floor-press-lfx2.js": "16308870e9070a4e5321684c74b40eed058f53ea95cbb0ef7fc1323284d2fa7e",
+    "drill-anim/specs/h-db-floor-press-lfx1.js": "2e9d4ed32fc2175713060ae7e63a4e725b29c33b5d48127f91561f0f04c080e9",
+    "drill-anim/specs/h-db-floor-press.js": "dc5dc7ad1d4bea10cbe04bdc71004447ee4bf190c77f03a16bfe47ab802200b2",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/grip.mjs": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9",
+    "drill-anim/lib/lfx-offset-r1.mjs": "5314bb7265edad578eba989884446b54a41e9901e1ac8a418937c4b3483f5f1f",
+    "drill-anim/specs/_floor-dumbbell-pair-r1.mjs": "4ffbb967628a9850b0c20e612b178dc2ebee4b5729e8b6f19ca2e49b810d23e4",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fb3h-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "supersedesRecipe": "catalog/production/legacy-fix-r2/recipes/h-db-floor-press.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-db-floor-press.json",
+    "from": "drill-anim/specs/h-db-floor-press-lfx2.js",
+    "to": "drill-anim/specs/h-db-floor-press-r2.js",
+    "why": "头背稳定贴垫，肘向外斜开，双腕垂直叠在肘上方，轻触即停"
+  }
+}

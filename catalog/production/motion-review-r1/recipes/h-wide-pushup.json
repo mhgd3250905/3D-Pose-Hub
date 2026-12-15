@@ -1,0 +1,140 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-wide-pushup",
+  "nameZh": "宽距俯卧撑",
+  "spec": "drill-anim/specs/h-wide-pushup-r2.js",
+  "specSha256Lf": "3f7e6d32f37c945b7bc3662308da8d8b6341a21e5acf2ddfc8097f1462d75765",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/_floor-pushup-r1.mjs": "7635ecc61f85b4b191df790fd1a30108108327e864efb00219b90d45ac032a1d",
+    "drill-anim/specs/h-wide-pushup.js": "ee01017a7b7ff08d25cfa9b550a388be8f828d570f2ec0422893cd7e7b4a3818",
+    "drill-anim/specs/h-staggered-pushup-r2.js": "90323e12c5695296467f24a2e60b483ed8bd4ff72e47f278a470fb76fc795f71",
+    "drill-anim/specs/h-staggered-pushup.js": "2a0329b324065c3c77dca81381f3a20ea1c207585bfdaafef1668c908aa68942",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -0.9,
+      0.52,
+      0.82
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "drift": 0,
+    "at": 2.1750000000000003,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        0.49,
+        0,
+        0
+      ],
+      "size": [
+        1.93,
+        0.8200000000000001,
+        0.006
+      ]
+    }
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "保持宽距，校准推起方向和前掌，低位小臂接近竖直。"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-wide-pushup-r2",
+  "sampledOnly": true,
+  "supersedesRecipe": "catalog/production/pushup-library-r1/recipes/h-wide-pushup.json",
+  "source": {
+    "originalSpec": "drill-anim/specs/h-wide-pushup.js",
+    "selectedSpec": "drill-anim/specs/h-wide-pushup-r2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/_floor-pushup-r1.mjs",
+        "sha256Lf": "7635ecc61f85b4b191df790fd1a30108108327e864efb00219b90d45ac032a1d"
+      },
+      {
+        "path": "drill-anim/specs/h-wide-pushup.js",
+        "sha256Lf": "ee01017a7b7ff08d25cfa9b550a388be8f828d570f2ec0422893cd7e7b4a3818"
+      },
+      {
+        "path": "drill-anim/specs/h-staggered-pushup-r2.js",
+        "sha256Lf": "90323e12c5695296467f24a2e60b483ed8bd4ff72e47f278a470fb76fc795f71"
+      },
+      {
+        "path": "drill-anim/specs/h-staggered-pushup.js",
+        "sha256Lf": "2a0329b324065c3c77dca81381f3a20ea1c207585bfdaafef1668c908aa68942"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ]
+  },
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/pushup-library-r1/recipes/h-wide-pushup.json",
+    "from": "drill-anim/specs/h-wide-pushup.js",
+    "to": "drill-anim/specs/h-wide-pushup-r2.js",
+    "why": "保持宽距，校准推起方向和前掌，低位小臂接近竖直。"
+  }
+}

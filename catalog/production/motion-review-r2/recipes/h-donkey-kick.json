@@ -1,0 +1,141 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-donkey-kick",
+  "nameZh": "四足屈膝后踢",
+  "spec": "drill-anim/specs/h-donkey-kick-r3.js",
+  "specSha256Lf": "8248aa1b0575ce41149b69d77cecd2ce4d4a31937a095da191297fca44b1e2e9",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -0.25,
+      0.32,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "rightAnkle"
+    ],
+    "pad": 0.14,
+    "k": 0.9,
+    "at": 1.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true,
+    "matProp": {
+      "type": "mat",
+      "at": [
+        -0.447,
+        0,
+        -0.005
+      ],
+      "size": [
+        1.473,
+        0.807,
+        0.006
+      ],
+      "yaw": -0.5,
+      "source": "remote-rotation-r1 auto footprint"
+    }
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "remote-keyframe-pending",
+    "method": "Fixed queue source reused unchanged on armfix-r2.",
+    "cameraChanges": "drift->0 (static); k 0.8->0.9"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-donkey-kick-r3.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "groundContactFix": {
+    "r1": {
+      "from": "drill-anim/specs/h-donkey-kick.js",
+      "to": "drill-anim/specs/h-donkey-kick-gc1.js",
+      "date": "2026-11-03",
+      "branch": "fix/ground-contact-r1"
+    }
+  },
+  "poseFixR1": {
+    "spec": [
+      {
+        "from": "drill-anim/specs/h-donkey-kick-gc1.js",
+        "to": "drill-anim/specs/h-donkey-kick-gc1-fa1.js",
+        "why": "foot-angle r2: right foot world rot folded the toes back along the shin toward the knee = ~83deg dorsiflexion vs the solved shin in every frame; -85deg world Z added to base and lift (leg swings in X-Y) -> PF 2, toes back, sole up at the top; ankle/pole tracks unchanged"
+      }
+    ]
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-donkey-kick-gc1-fa1.js": "3a46a163f6bdad5b8444fa546f1d6ea1af1397a269b6183930a22d7acb24fb65",
+    "drill-anim/specs/_quad-support-r3.mjs": "9f86ea295009ae8cbe2401492425f701151a809cf15529a84be145bd7b7b83e9",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/h-donkey-kick-gc1.js": "a3529f882ec5769995df636a08b573ec9f88211e95f62dd718b2cbc95f3b975c",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/h-donkey-kick-r2.js": "33a593205e8f1da0a001dd884ef1e56a8326e38702a56c353d86cbb44cf870b9"
+  },
+  "reviewed": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-donkey-kick.json",
+    "from": "drill-anim/specs/h-donkey-kick-gc1-fa1.js",
+    "to": "drill-anim/specs/h-donkey-kick-r2.js",
+    "why": "重建跪姿左膝及掌面支撑，右膝保持直角后踢，抬至髋高时脚底朝上。"
+  },
+  "motionReviewR2": {
+    "baseRecipe": "catalog/production/motion-review-r1/recipes/h-donkey-kick.json",
+    "from": "drill-anim/specs/h-donkey-kick-r2.js",
+    "to": "drill-anim/specs/h-donkey-kick-r3.js",
+    "why": "压低支撑膝至垫面，增加前掌回勾，放松踝部。"
+  }
+}

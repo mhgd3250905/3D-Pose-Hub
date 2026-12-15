@@ -1,0 +1,146 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "chest-B",
+  "nameZh": "平行杆深幅俯卧撑",
+  "spec": "drill-anim/specs/chest-B-lfx6.js",
+  "specSha256Lf": "13185757a15779bbed2f1ade7e3dd750e68eff2dca51d055d4a44baa7530fa19",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "bar-grasp",
+    "right": "bar-grasp"
+  },
+  "camera": {
+    "dir": [
+      -0.8,
+      0.18,
+      0.9
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder"
+    ],
+    "pad": 0.18,
+    "k": 1,
+    "at": 2.1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "双拳握在平行杆中段，肩胛前推计入臂长求解。调整支架高度、间距与脚尖支点，让胸口沉入两杆之间，保留 8 秒两次及顶端额外推远。"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/chest-B-lfx6.js",
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/chest-B.json",
+    "trainingDefinition": "catalog/production/v3-text/chest-B.json"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "fixedBarGrip": {
+    "profile": "fixed-bar-grip-r1",
+    "bars": {
+      "left": {
+        "bar": [
+          0,
+          0.26,
+          0.28
+        ],
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "palm": [
+          0,
+          0,
+          1
+        ]
+      },
+      "right": {
+        "bar": [
+          0,
+          0.26,
+          -0.28
+        ],
+        "axis": [
+          -1,
+          0,
+          0
+        ],
+        "palm": [
+          0,
+          0,
+          -1
+        ]
+      }
+    }
+  },
+  "reviewed": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/chest-B.json",
+    "from": "drill-anim/specs/chest-B-lfx5.js",
+    "to": "drill-anim/specs/chest-B-lfx6.js",
+    "why": "双拳握在平行杆中段，肩胛前推计入臂长求解。调整支架高度、间距与脚尖支点，让胸口沉入两杆之间，保留 8 秒两次及顶端额外推远。"
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/chest-B-lfx5.js": "5875806725f1b8670c87ba053d900280053349ffaa469ce5b81c3987dcd697e2",
+    "drill-anim/specs/chest-B-lfx1.js": "b317fa2d4a6a52fcec969a6c09dcd58942998be6e2c5d1ee1f3b49fa880bae68",
+    "drill-anim/specs/chest-B-r2.js": "ddb46b69f51060dc201f336221c672103bbc2546909296a41ee895cf97917c31",
+    "drill-anim/specs/chest-B.js": "0faa5f2ff94bb1412fee949dd513e8df8c8e4408080d737b5a543b42b8cef2d0",
+    "drill-anim/specs/_draft-native8-r1.mjs": "41ee05e3d6dda7708f851e4cd5a204634f2aa03e47e4873bbeceb65fb2730851",
+    "tools/action-completion-v3-r2/fixed-bar-grip-r1.mjs": "2781e8605b9d2fcc44bb253924bfa091e56cc0c9b45a81156e0644f2537b8f02",
+    "drill-anim/lib/grip.mjs": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9"
+  }
+}

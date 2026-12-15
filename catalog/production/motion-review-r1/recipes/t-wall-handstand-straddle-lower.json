@@ -1,0 +1,83 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-wall-handstand-straddle-lower",
+  "nameZh": "靠墙倒立分腿下放",
+  "spec": "drill-anim/specs/t-wall-handstand-straddle-lower-r2.js",
+  "specSha256Lf": "17236d45a0a89229880dc23d3a27aa4ff2f2141d2ecc4c617c2dba8d4169ef0a",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.12,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.75,
+      0.12,
+      0.85
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder"
+    ],
+    "at": 4.6
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "flare-drills-r1-draft",
+    "method": "两腿沿墙展开到 136 度，鞋尖贴墙，脚与膝盖沿开胯方向转动"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/flare-drills-r1/recipes/t-wall-handstand-straddle-lower.json",
+    "selectedSpec": "drill-anim/specs/t-wall-handstand-straddle-lower-r2.js",
+    "trainingDefinition": "catalog/production/v3-text/t-wall-handstand-straddle-lower.json"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/t-wall-handstand-straddle-lower.js": "8a36223338d5a777db5e3a4eb590c44f36ff4c6abf1069c2a8e98bbaa95c9147",
+    "drill-anim/specs/_thomas-armfix-r1.mjs": "468a68bea0a4d99e4088eb25ce045b64e0b5d6530882f84022a5ddb7e8936b77",
+    "drill-anim/specs/t-wall-handstand-hold-r2.js": "4528457abfef07bb61459db6e6e82b4fd38dd673e98568d5eddceb9ef3b3e0f3",
+    "drill-anim/specs/t-wall-handstand-hold.js": "460053a45d8d3dac8cf34dae3a878b629529ae085448a694076f1aebd0b38686"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/flare-drills-r1/recipes/t-wall-handstand-straddle-lower.json",
+    "from": "drill-anim/specs/t-wall-handstand-straddle-lower.js",
+    "to": "drill-anim/specs/t-wall-handstand-straddle-lower-r2.js",
+    "why": "两腿沿墙展开到 136 度，鞋尖贴墙，脚与膝盖沿开胯方向转动"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-chair-support-hold",
+  "nameZh": "双椅直臂支撑",
+  "spec": "drill-anim/specs/t-chair-support-hold-vision2.js",
+  "specSha256Lf": "8a878cac14ecf01cf895b854294e99328c349f4444a267cf21b61ccacd7fb0ef",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "pad": 0.14,
+    "k": 1,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.45,
+      0.12,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftShoulder",
+      "rightShoulder"
+    ],
+    "at": 4
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Solve shoulder offsets before the locked-arm reach. Align forearms, palms and knee bend planes. Keep both chairs against the wall, the 42 mm scapular depression, a light toe touch at rest and a single 4.6 second hold."
+  },
+  "source": {
+    "brief": "Flare 2.0 新动作清单 2026-11-20 (Google 表 1njBhCNMs-iliNbt3gKxDwCZnpQBxQoi-yPFRGQHmJwk) P0-1",
+    "plans": "17 个计划：三角肌/前臂/肱三头肌/背阔肌/胸大肌中高级；阶段 9、11/15、12、13、16 中高级",
+    "selectedSpec": "drill-anim/specs/t-chair-support-hold-vision2.js",
+    "priorRecipeSpec": "t-chair-support-hold-vision1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/t-chair-support-hold-vision1.js",
+        "sha256Lf": "16ebf0110db05358fd9e113742875857403b4bbbed327295b8ac3bb6cf531cc4"
+      },
+      {
+        "path": "drill-anim/specs/t-chair-support-hold.js",
+        "sha256Lf": "87c6c0cfcffe3df4385492e7dc51b81ba02f9b0521d2d8ea0dbac3091ed8bdc3"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/t-chair-support-hold-vision1.js": "16ebf0110db05358fd9e113742875857403b4bbbed327295b8ac3bb6cf531cc4",
+    "drill-anim/specs/t-chair-support-hold.js": "87c6c0cfcffe3df4385492e7dc51b81ba02f9b0521d2d8ea0dbac3091ed8bdc3",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "specId": "t-chair-support-hold-vision2",
+  "supersedesRecipe": "catalog/production/vision-fix-r1/recipes/t-chair-support-hold.json",
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/vision-fix-r1/recipes/t-chair-support-hold.json",
+    "from": "drill-anim/specs/t-chair-support-hold-vision1.js",
+    "to": "drill-anim/specs/t-chair-support-hold-vision2.js",
+    "why": "把肩胛下压计入直臂求解，前臂顺着掌心转动，双手平撑椅面。保留靠墙双椅和 42 毫米肩胛行程，放松时脚尖轻点地，双脚抬起保持 4.6 秒。"
+  }
+}

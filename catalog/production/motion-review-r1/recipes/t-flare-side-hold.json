@@ -1,0 +1,112 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "t-flare-side-hold",
+  "nameZh": "直臂侧撑抬腿定格",
+  "spec": "drill-anim/specs/t-flare-side-hold-r5.js",
+  "specId": "t-flare-side-hold-r5",
+  "specSha256Lf": "7fb07f3e3add2bd15cd96aeeea80415d7cbe5385a70da2a3e8c48bf2f5434dce",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "support"
+  },
+  "camera": {
+    "fitTimeline": true,
+    "dir": [
+      0.2,
+      0.2,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftWrist",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftElbow",
+      "rightElbow",
+      "rightWrist",
+      "leftAnkle",
+      "rightAnkle"
+    ],
+    "pad": 0.18,
+    "k": 1,
+    "drift": 0,
+    "at": 2,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.242,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "adaptation": {
+    "status": "source-designed",
+    "method": "保留右侧直臂支撑、左腿上举约 40° 和原有两次呼吸。校准右手掌与右鞋外侧支撑，减小腕部扭转和踝部跖屈，让左手竖直上伸。"
+  },
+  "source": {
+    "baseRecipe": "catalog/production/remaining32-r4/groups/thomas/t-flare-side-hold.json",
+    "selectedSpec": "drill-anim/specs/t-flare-side-hold-r5.js",
+    "trainingDefinition": "catalog/production/v3-text/t-flare-side-hold.json"
+  },
+  "reviewed": false,
+  "releaseEligible": false,
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "elbow-dqs-r1",
+      "version": "0.1.0-r1"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/t-flare-side-hold-r4-et1.js": "4f7fd550a57bd5941dd6b89398ab9b2e911a581d9d95d6f2b05c330e0eb9c4f3",
+    "drill-anim/specs/t-flare-side-hold-r4.js": "1f56563362588e268ea05f8d9cf60b7b9b1da4283f15366e6be90af5b9da9808",
+    "drill-anim/specs/_thomas-armfix-r1.mjs": "468a68bea0a4d99e4088eb25ce045b64e0b5d6530882f84022a5ddb7e8936b77",
+    "drill-anim/specs/_thomas-mirror.mjs": "478fa7a901007c40c9ed64d6dc0908e622cf60cef4d5f8018229385bc73c847d"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining32-r4/groups/thomas/t-flare-side-hold.json",
+    "from": "drill-anim/specs/t-flare-side-hold-r4-et1.js",
+    "to": "drill-anim/specs/t-flare-side-hold-r5.js",
+    "why": "保留右侧直臂支撑、左腿上举约 40° 和原有两次呼吸。校准右手掌与右鞋外侧支撑，减小腕部扭转和踝部跖屈，让左手竖直上伸。"
+  },
+  "userAccepted": false,
+  "sampledOnly": true,
+  "fullCycleValidated": false
+}

@@ -1,0 +1,124 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-chair-seated-db-shoulder-press",
+  "nameZh": "椅坐双哑铃推举",
+  "nameEn": "Chair Seated Dumbbell Shoulder Press",
+  "spec": "drill-anim/specs/h-chair-seated-db-shoulder-press-r2.js",
+  "specSha256Lf": "ca160f9faa7111dc421fd1787536e5fa95b2e6968e58b4522978b6bddf4d1f17",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/grip.mjs": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9",
+    "drill-anim/specs/h-chair-seated-db-shoulder-press.js": "0cd724d84b71c4b424b9bfafe14b51043fba72a4076846597720c9de0cf8dddc"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "dumbbell-grasp",
+    "right": "dumbbell-grasp"
+  },
+  "camera": {
+    "pad": 0.16,
+    "k": 0.88,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "dir": [
+      0.42,
+      0.16,
+      1.0
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "at": 2.4
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "肩臂协同旋转，推举中手腕保持自然，校正坐姿支撑。"
+  },
+  "source": {
+    "brief": "健身动作补全 · 第十批（antigravity/fitness-b10-anti，全批 6 项）：坐在椅子上双脚踩平，起点哑铃在肩高、掌心朝前，向上推举至顶端肘 >= 172 度再下放（6s）",
+    "plans": "腰背立直坐在稳固椅子前侧、双脚平踩地面，双手正握哑铃举在双耳肩高位置，向上垂直推起至双臂接近伸直，控制下放回肩高。",
+    "selectedSpec": "drill-anim/specs/h-chair-seated-db-shoulder-press-r2.js",
+    "originalSpec": "drill-anim/specs/h-chair-seated-db-shoulder-press.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/lib/grip.mjs",
+        "sha256Lf": "084a94b206cae21926fc94ee060048bcdc37adfabeb7295e688af81f56ce8be9"
+      },
+      {
+        "path": "drill-anim/specs/h-chair-seated-db-shoulder-press.js",
+        "sha256Lf": "0cd724d84b71c4b424b9bfafe14b51043fba72a4076846597720c9de0cf8dddc"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "reviewed": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-chair-seated-db-shoulder-press-r2",
+  "supersedesRecipe": "catalog/production/fitness-b10-anti/recipes/h-chair-seated-db-shoulder-press.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-b10-anti/recipes/h-chair-seated-db-shoulder-press.json",
+    "from": "drill-anim/specs/h-chair-seated-db-shoulder-press.js",
+    "to": "drill-anim/specs/h-chair-seated-db-shoulder-press-r2.js",
+    "why": "肩臂协同旋转，推举中手腕保持自然，校正坐姿支撑。"
+  }
+}

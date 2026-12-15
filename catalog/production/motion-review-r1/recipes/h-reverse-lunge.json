@@ -1,0 +1,140 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-reverse-lunge",
+  "nameZh": "后撤步弓步蹲",
+  "spec": "drill-anim/specs/h-reverse-lunge-r6.js",
+  "specSha256Lf": "7c4206dcb74525e2f0efbac15e33238c1be841a45542f0488da39f209ccaf527",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "assist",
+    "right": "assist"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.2,
+      0.35
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftElbow",
+      "rightElbow",
+      "shoulderCenter",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.14,
+    "k": 1,
+    "drift": 0,
+    "at": 2.1,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Keep the eight-second right-left cycle and hands at the waist. Align the front shin at the low hold, move both hips back through the step and plant the rear V6 forefoot without locking the knee."
+  },
+  "source": {
+    "inventory": "catalog/production/remaining-actions-v3-20261028-r1.json",
+    "preparationReview": "tools/action-completion-v3/home-review.json",
+    "originalSpec": "drill-anim/specs/h-reverse-lunge.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-reverse-lunge-r5.js",
+        "sha256Lf": "e582e827cb4959ac6f28a918db306e4c55346a2f98b6996c75c262d63e1ab741"
+      },
+      {
+        "path": "drill-anim/specs/h-reverse-lunge-r3.js",
+        "sha256Lf": "02d339b86b11cecef1547aa014826764c1bbfb1d3879f2e44ba0101d15e1a9f2"
+      },
+      {
+        "path": "drill-anim/specs/h-reverse-lunge.js",
+        "sha256Lf": "8787e4e38d2262b07e39c7db0f84816087e2a1a24daf630235d09e47fc39cd11"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ],
+    "priorRecipeSpec": "h-reverse-lunge-r5.js"
+  },
+  "reviewed": false,
+  "releaseEligible": false,
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "supersedesRecipe": "catalog/production/remaining32-r4/groups/home/h-reverse-lunge.json",
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-reverse-lunge-r5.js": "e582e827cb4959ac6f28a918db306e4c55346a2f98b6996c75c262d63e1ab741",
+    "drill-anim/specs/h-reverse-lunge-r3.js": "02d339b86b11cecef1547aa014826764c1bbfb1d3879f2e44ba0101d15e1a9f2",
+    "drill-anim/specs/h-reverse-lunge.js": "8787e4e38d2262b07e39c7db0f84816087e2a1a24daf630235d09e47fc39cd11",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "specId": "h-reverse-lunge-r6",
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining32-r4/groups/home/h-reverse-lunge.json",
+    "from": "drill-anim/specs/h-reverse-lunge-r5.js",
+    "to": "drill-anim/specs/h-reverse-lunge-r6.js",
+    "why": "保留右腿先撤、左腿再撤和双手叉腰。加大后撤距离，调整髋部后移和下蹲时序，使前膝在蹲底时对准脚踝，后膝贴近地面，后脚以前脚掌支撑。"
+  }
+}

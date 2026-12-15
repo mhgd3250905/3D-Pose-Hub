@@ -1,0 +1,126 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-wall-angel",
+  "nameZh": "靠墙天使",
+  "spec": "drill-anim/specs/h-wall-angel-r2.js",
+  "specSha256Lf": "8f2beaa2004d736ebb96d86676108e80ac019dd5bfcd48ce1fd8764db48d8f66",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      0.85,
+      0.25,
+      0.85
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftPalm",
+      "rightPalm",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.12,
+    "k": 0.9,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "收拢躯干，背靠墙从屈肘 W 上滑到 Y，前臂沿墙"
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-wall-angel-r2.js",
+    "originalSpec": "drill-anim/specs/h-wall-angel-kn1.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-wall-angel.js",
+        "sha256Lf": "82c1b94c4d7841041129a9be5a63a6c189850ae0b8eeb67fef582c13c0075efe"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "kneeFix": {
+    "r1": {
+      "from": "drill-anim/specs/h-wall-angel.js",
+      "to": "drill-anim/specs/h-wall-angel-kn1.js",
+      "date": "2026-11-06",
+      "branch": "codex/knee-fix-r1",
+      "note": "knee fix r1 (2026-11-06) of h-wall-angel.js: pelvis height rescaled to the v3 leg (kn-lib g); per-frame pelvis-y correction kn1y (wall stand, knees soft ~15 deg)"
+    }
+  },
+  "specId": "h-wall-angel-r2",
+  "reviewed": false,
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-wall-angel.js": "82c1b94c4d7841041129a9be5a63a6c189850ae0b8eeb67fef582c13c0075efe",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "supersedesRecipe": "catalog/production/remaining219-r1/recipes/h-wall-angel.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-wall-angel.json",
+    "from": "drill-anim/specs/h-wall-angel-kn1.js",
+    "to": "drill-anim/specs/h-wall-angel-r2.js",
+    "why": "收拢躯干，背靠墙从屈肘 W 上滑到 Y，前臂沿墙"
+  }
+}

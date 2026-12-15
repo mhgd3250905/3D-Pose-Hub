@@ -1,0 +1,175 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-goblet-squat",
+  "nameZh": "壶铃高脚杯深蹲",
+  "spec": "drill-anim/specs/h-goblet-squat-r5.js",
+  "specSha256Lf": "458b597fe1093a4c42ab73eec4ccfc05b00d2fb2706b36123995341df6b76261",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "dumbbell-grasp",
+    "right": "dumbbell-grasp"
+  },
+  "camera": {
+    "dir": [
+      1,
+      0.15,
+      0.8
+    ],
+    "fit": [
+      "head",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftPalm",
+      "rightPalm"
+    ],
+    "pad": 0.17,
+    "k": 0.9,
+    "at": 2,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Maintain lfx3 finger articulation and chest-relative kettlebell position. Recalculate hip and knee motion for fixed feet and a deeper goblet squat."
+  },
+  "source": {
+    "queue": "catalog/production/remaining219-source-queue-20261029-r1.json",
+    "selectedSpec": "drill-anim/specs/h-goblet-squat-r4.js"
+  },
+  "sampledOnly": true,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "fixedCorrectionStack": {
+    "profile": "fixed-wrist-corrections-r1",
+    "version": "0.1.0-r1"
+  },
+  "fixedKettlebell": {
+    "attach": "bothHands",
+    "model": "goblet-horns-kettlebell-r1"
+  },
+  "poseFixR1": {
+    "branch": "fix/limb-twist-collision-r1",
+    "date": "2026-11-05",
+    "spec": [
+      {
+        "from": "drill-anim/specs/h-goblet-squat-r3.js",
+        "to": "drill-anim/specs/h-goblet-squat-r3-et1.js",
+        "why": "pose-fix r9: fixed hand-vs-forearm twist 90-120 deg -> constant forearm roll {\"left\": -65, \"right\": 65}"
+      }
+    ]
+  },
+  "kneeFix": {
+    "r1": {
+      "from": "drill-anim/specs/h-goblet-squat-r3-et1.js",
+      "to": "drill-anim/specs/h-goblet-squat-r3-et1-kn1.js",
+      "date": "2026-11-06",
+      "branch": "codex/knee-fix-r1",
+      "note": "knee fix r1 (2026-11-06) of h-goblet-squat-r3-et1.js: pelvis height rescaled to the v3 leg (kn-lib g); body-held world-frame hands follow the pelvis rise (kn1h); per-frame pelvis-y correction kn1y (standing leg straight ~5 deg)"
+    }
+  },
+  "elbowTwistFix": {
+    "branch": "codex/elbow-twist-r1",
+    "date": "2026-11-10",
+    "from": "drill-anim/specs/h-goblet-squat-r3-et1-kn1.js",
+    "to": "drill-anim/specs/h-goblet-squat-r4.js",
+    "supersedes": "drill-anim/specs/h-goblet-squat-r3-et1-kn1.js",
+    "why": "2026-11-10 ROM 修复（tools/rom-spec/ROM.md r1.1）：在 r3-et1-kn1 上 upperArmTwist 左 +10 / 右 −10：前臂总扭转 foreTot 两侧 143°→135°（限 140），htw 32° 不变。肘部最小截面比 0.65/0.65→0.67/0.65（修前已偏低，未改善也未变差）；R5 0.92/0.92→0.89/0.90；翻面 5/0→1/0；跨肩扭转 |14|/|12|°→24/22°；腕截面 1.20 不变；关节/手掌漂移 0 mm，求解警告 2=2，近身计数 182/152 不变（密集 81 帧）；配方指向 h-goblet-squat-r4，supersedes h-goblet-squat-r3-et1-kn1，reviewed=false",
+    "reviewed": false,
+    "qaStatus": "candidate-awaiting-gpu-and-user-review",
+    "elbowTwistFix": "r2",
+    "romFix": "r1.1"
+  },
+  "legacyFixR2": {
+    "branch": "codex/legacy-fix-r2",
+    "date": "2026-11-23",
+    "baseRecipe": "catalog/production/remaining219-r1/recipes/h-goblet-squat.json",
+    "from": "drill-anim/specs/h-goblet-squat-r4.js",
+    "to": "drill-anim/specs/h-goblet-squat-lfx3.js",
+    "why": "b2 补修（hark-sk 新口径 2026-11-23：壶铃可离胸前移 3–4 cm、双手捧铃角不用拳；渲染器 render-masters-v5r2 + v5r2.hands，裆部补丁按渲染器默认 r2，画风同 V5）：在 r4 上关掉 hub 固定拳，v5r2.hands GRASP（指根近直、中/远节绕到铃角外侧，拇指顺铃角），双手 wrist（连同刚性挂在 hub 手上的壶铃）前移 35 mm，每只手绕自己的铃角（hub 拳轴，壶铃不动）转 40°，手跟和腕离开胸口。沙箱 probe2 + measure：手到铃角 1.0/1.1 mm、无穿入，手离胸 11.9–22 mm，前臂离胸 ≥17 mm，腕背伸 19–24°、腕偏 14°。第 1 轮过线。数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+    "audit": "tools/legacy-fix-r2/b2 (probe2.mjs + measure.py, crotchfix r2)",
+    "reviewed": false,
+    "history": [
+      {
+        "from": "drill-anim/specs/h-goblet-squat-r4.js",
+        "to": "drill-anim/specs/h-goblet-squat-lfx1.js",
+        "why": "b2 2a 器械握持规则 hub（tools/legacy-fix-r2/b2/grip-rules.mjs）：v5.hubGraspHands [\"left\",\"right\"]。前后数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/h-goblet-squat-lfx1.js",
+        "to": "drill-anim/specs/h-goblet-squat-lfx2.js",
+        "why": "b2 2d dev (see spec header); 数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md",
+        "date": "2026-11-23"
+      },
+      {
+        "from": "drill-anim/specs/h-goblet-squat-lfx2.js",
+        "to": "drill-anim/specs/h-goblet-squat-lfx3.js",
+        "why": "b2 补修（hark-sk 新口径 2026-11-23：壶铃可离胸前移 3–4 cm、双手捧铃角不用拳；渲染器 render-masters-v5r2 + v5r2.hands，裆部补丁按渲染器默认 r2，画风同 V5）：在 r4 上关掉 hub 固定拳，v5r2.hands GRASP（指根近直、中/远节绕到铃角外侧，拇指顺铃角），双手 wrist（连同刚性挂在 hub 手上的壶铃）前移 35 mm，每只手绕自己的铃角（hub 拳轴，壶铃不动）转 40°，手跟和腕离开胸口。沙箱 probe2 + measure：手到铃角 1.0/1.1 mm、无穿入，手离胸 11.9–22 mm，前臂离胸 ≥17 mm，腕背伸 19–24°、腕偏 14°。第 1 轮过线。数值见 tools/legacy-fix-r2/b2/RESULTS-b2.md。",
+        "date": "2026-11-23"
+      }
+    ]
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-goblet-squat-lfx3.js": "eccb1069ee32c05de79d297708990155bc8325b32ecba88053f11d6d25805124",
+    "drill-anim/specs/h-goblet-squat-r4.js": "2cd7682198bc1324d3a26e99c45058926074aff65f6e70108d30b14cba3bcf8a",
+    "drill-anim/specs/h-goblet-squat-r3-et1-kn1.js": "0c693bdaeb2bcb48249250bc377b3c17fada0de9a1a1b7021d4739a648f7611c",
+    "drill-anim/lib/arm-orient-r2.mjs": "bcb51eb9b63819cd5b49848f393b03c4f8b1b7a32be4610692be066762833e51",
+    "drill-anim/lib/lfx-offset-r1.mjs": "5314bb7265edad578eba989884446b54a41e9901e1ac8a418937c4b3483f5f1f",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "tools/flare2-moves-r3/v5/v5r2-ext.js": "9f211a87c868a3c803061ad24dc6acc1e2293719a5087bfe76c98c60502796e6",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/legacy-fix-r2/recipes/h-goblet-squat.json",
+    "from": "drill-anim/specs/h-goblet-squat-lfx3.js",
+    "to": "drill-anim/specs/h-goblet-squat-r5.js",
+    "why": "保留 lfx3 的 V5 双手握铃角、胸前抱壶铃和八秒两次节拍。让髋部沿腿长允许的轨迹向后下方移动，避免起蹲时脚踝被拉起。双膝对准外开的脚尖，底部大腿接近水平，肘腕随胸口同步移动。"
+  },
+  "reviewed": false
+}

@@ -1,0 +1,99 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-quadruped-palm-lift",
+  "nameZh": "四足跪撑掌根主动抬离",
+  "spec": "drill-anim/specs/h-quadruped-palm-lift-r4.js",
+  "specSha256Lf": "413e7940b55b9383b0c0cdebc955b255486785505f312778568f5263762a2e10",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/lib/flare2-r3.mjs": "376d766fa13d8a66441b6adb573a8bed67dd9a52a66badb72d55f605e34d2074",
+    "drill-anim/lib/flare2-r2.mjs": "e2ae035877b7337f30c42880e6eb616616e8e73c34d4bab5a34bcc50f376d0fb",
+    "tools/neck-relief-r1/v5/v5r2-ext.js": "7f929aa036e3eecd4585d08e49ec551a313f0c2f4b717b91cc7b542f0efa105b",
+    "drill-anim/specs/h-quadruped-palm-lift.js": "9857ad1c725cd5f92bab8ec13af980d334e2e74353871e31c00e441c3958bfd1",
+    "drill-anim/specs/h-quadruped-palm-lift-r2.js": "821d20136aaeff28d9adc6f1d1ed992635064f2835e632ec418525b98c90e6b9",
+    "drill-anim/specs/h-quadruped-palm-lift-r3.js": "4de62e79adb15d6bccbdf73bfaa2703f00a2cb436767f3dc1860d845d4f1057a"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "native",
+    "right": "native"
+  },
+  "camera": {
+    "dir": [
+      -0.3,
+      0.25,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftElbow",
+      "rightElbow"
+    ],
+    "pad": 0.14,
+    "k": 1,
+    "at": 1.9,
+    "drift": 0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.12,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "source-designed",
+    "method": "Quadruped palm-heel lift pulses: fingers and MCP knuckles stay flat on the mat while both palm heels lift ~50 deg with elbows locked (~178 deg)."
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-quadruped-palm-lift-r4.js",
+    "renderer": "tools/neck-relief-r1/v5/render-masters-v5r2.mjs"
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/full-body-gaps-r3-anti/recipes/h-quadruped-palm-lift.json",
+    "from": "drill-anim/specs/h-quadruped-palm-lift.js",
+    "to": "drill-anim/specs/h-quadruped-palm-lift-r2.js",
+    "why": "按原版 V5 手指轨迹调整掌根抬离中途的指根贴垫和指尖伸展。"
+  },
+  "motionReviewR2": {
+    "baseRecipe": "catalog/production/motion-review-r1/recipes/h-quadruped-palm-lift.json",
+    "from": "drill-anim/specs/h-quadruped-palm-lift-r2.js",
+    "to": "drill-anim/specs/h-quadruped-palm-lift-r3.js",
+    "why": "细调掌根上升和下落中段的指根伸展及掌面高度。"
+  },
+  "motionReviewR3": {
+    "baseRecipe": "catalog/production/motion-review-r2/recipes/h-quadruped-palm-lift.json",
+    "from": "drill-anim/specs/h-quadruped-palm-lift-r3.js",
+    "to": "drill-anim/specs/h-quadruped-palm-lift-r4.js",
+    "why": "平顺手指承重转换，在抬离中段同时维持指尖、指根接近垫面。"
+  }
+}

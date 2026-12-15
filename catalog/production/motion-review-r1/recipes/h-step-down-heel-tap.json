@@ -1,0 +1,80 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-step-down-heel-tap",
+  "nameZh": "低台阶单腿下蹲点跟",
+  "spec": "drill-anim/specs/h-step-down-heel-tap-r2.js",
+  "specSha256Lf": "ac6667f70c87033eefdaab7c62f591f8714e33d5e21ba4a3b0821a8f0a1b53e5",
+  "r2DepsSha256Lf": {
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/h-step-down-heel-tap.js": "370548772389d4b050352e15dc4ea1793fb706eb67a160147ce907c6b99e7193",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "relaxed",
+    "right": "relaxed"
+  },
+  "camera": {
+    "dir": [
+      -0.65,
+      0.19,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "pelvis",
+      "leftKnee",
+      "rightKnee",
+      "leftToe",
+      "rightToe"
+    ],
+    "pad": 0.19,
+    "k": 1,
+    "drift": 0,
+    "at": 2,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.05,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Keep the 165 mm tread, planted left shoe and two four-second descents. Guide the left knee over the shoe, lift the right toes throughout and tap briefly at the bottom. Reach forward with relaxed wrists for balance."
+  },
+  "source": {
+    "selectedSpec": "drill-anim/specs/h-step-down-heel-tap-r2.js"
+  },
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/home-essentials-r2/recipes/h-step-down-heel-tap.json",
+    "from": "drill-anim/specs/h-step-down-heel-tap.js",
+    "to": "drill-anim/specs/h-step-down-heel-tap-r2.js",
+    "why": "保留 16.5 厘米台阶、支撑膝弯曲幅度和八秒两次的节奏。上身略靠向支撑脚，膝盖对准脚尖，双手随下蹲自然前伸。右脚尖全程抬起，最低时脚跟轻点即离地。"
+  }
+}

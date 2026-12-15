@@ -1,0 +1,22 @@
+import original from './h-supine-active-hamstring-stretch.js';
+const s=structuredClone(original);
+s.id='h-supine-active-hamstring-stretch-r2';
+s.revisionOf=original.id;
+s.alignBendPlanes=true;
+const {hands,feet}=s.pose.base;
+const T=s.timeline.tracks;
+export default s;
+s.pose.base.pelvis[1]+=.009;
+for(const row of T.k1)row[1]+=.009;
+feet.right.pole[1]+=.009;
+hands.left.pole=[.22,-.7,.16];
+hands.right.pole=[.22,.19,-.35];
+s.props[1].at[1]=.028;
+s.props[1].size[2]=.028;
+hands.left.elbowTwist=-10; hands.right.elbowTwist=100;
+feet.right.rot[0][1]=-90;
+for(const row of T.k3)row[1]=180+row[1];
+hands.left.palmAt[2]=-.015;
+hands.right.palmAt[2]=-.149;
+hands.left.elbowTwist=-11;
+

@@ -1,0 +1,141 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-pike-pushup",
+  "nameZh": "派克俯卧撑",
+  "spec": "drill-anim/specs/h-pike-pushup-r6.js",
+  "specSha256Lf": "b6e0df804fa5e97e1264606fc3c12547affbe0daa57d559a3ea951fda294b914",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -0.12,
+      0.25,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftElbow",
+      "rightElbow",
+      "shoulderCenter",
+      "leftKnee",
+      "rightKnee"
+    ],
+    "pad": 0.14,
+    "k": 0.8,
+    "drift": 0,
+    "at": 2.2,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": false
+  },
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Keep both original repetitions and the 176 to 96 degree elbow range. Align the knees, roll on fixed V6 forefeet and place the hands at shoulder width. Bring the head down in front of the hands while maintaining the inverted V."
+  },
+  "source": {
+    "inventory": "catalog/production/remaining-actions-v3-20261028-r1.json",
+    "preparationReview": "tools/action-completion-v3/home-review.json",
+    "originalSpec": "drill-anim/specs/h-pike-pushup.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-pike-pushup-r5.js",
+        "sha256Lf": "9a27a66e7795e3938473b71b4c947fe1cfd817b3c05cc2f7ed97a4c098604e17"
+      },
+      {
+        "path": "drill-anim/specs/h-pike-pushup-r3.js",
+        "sha256Lf": "795f38c77c9bb7b5a98058accf344b8f0390e8180d87da6a4e7065d0dc694574"
+      },
+      {
+        "path": "drill-anim/specs/h-pike-pushup.js",
+        "sha256Lf": "306834eae2b0c7b146f18e0b6013c50e4b0c851fcd50fbfb1c80334b01ffd900"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      }
+    ],
+    "priorRecipeSpec": "h-pike-pushup-r5.js",
+    "selectedSpec": "drill-anim/specs/h-pike-pushup-r6.js"
+  },
+  "reviewed": false,
+  "releaseEligible": false,
+  "appearance": {
+    "highlight": {
+      "color": "#F05A36",
+      "shade": [
+        0.5,
+        0.42,
+        0.08
+      ],
+      "intensity": [
+        0.75,
+        1
+      ]
+    },
+    "purpose": "Visual cue for target muscle effort, not a physiological measurement",
+    "status": "parameterized-selection-deferred-by-user"
+  },
+  "supersedesRecipe": "catalog/production/remaining32-r4/groups/home/h-pike-pushup.json",
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-pike-pushup-r5.js": "9a27a66e7795e3938473b71b4c947fe1cfd817b3c05cc2f7ed97a4c098604e17",
+    "drill-anim/specs/h-pike-pushup-r3.js": "795f38c77c9bb7b5a98058accf344b8f0390e8180d87da6a4e7065d0dc694574",
+    "drill-anim/specs/h-pike-pushup.js": "306834eae2b0c7b146f18e0b6013c50e4b0c851fcd50fbfb1c80334b01ffd900",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+  },
+  "specId": "h-pike-pushup-r6",
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/remaining32-r4/groups/home/h-pike-pushup.json",
+    "from": "drill-anim/specs/h-pike-pushup-r5.js",
+    "to": "drill-anim/specs/h-pike-pushup-r6.js",
+    "why": "保留 8 秒两次及原停顿和屈肘角度。两手与肩同宽，双膝伸直，前脚掌固定贴地，脚跟随下放抬起。头向两手前方下沉，髋部保持高位。"
+  }
+}

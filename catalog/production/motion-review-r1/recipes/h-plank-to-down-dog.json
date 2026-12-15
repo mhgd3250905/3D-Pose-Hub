@@ -1,0 +1,112 @@
+{
+  "format": "pose-hub-action-recipe@1",
+  "id": "h-plank-to-down-dog",
+  "nameZh": "平板到下犬往返",
+  "spec": "drill-anim/specs/h-plank-to-down-dog-r2.js",
+  "specSha256Lf": "89c7afa910098285b292632a2ab1a1f0fe60ae7281e56183317df57a3cfbaab8",
+  "model": {
+    "profile": "training-human-v3-armfix",
+    "version": "0.1.0-r2"
+  },
+  "hands": {
+    "left": "support",
+    "right": "support"
+  },
+  "camera": {
+    "dir": [
+      -0.2,
+      0.22,
+      1
+    ],
+    "fit": [
+      "head",
+      "leftPalm",
+      "rightPalm",
+      "leftToe",
+      "rightToe",
+      "pelvis",
+      "leftShoulder",
+      "rightShoulder"
+    ],
+    "pad": 0.12,
+    "k": 1,
+    "at": 3.0,
+    "fitTimeline": true,
+    "orbitDegrees": 0,
+    "frontSweepDegrees": 0,
+    "drift": 0
+  },
+  "cameraScale": 1.15,
+  "output": {
+    "groundShadow": false,
+    "cameraMotion": false,
+    "wholeCycleContentRect": true,
+    "fps": 30,
+    "exerciseMat": true
+  },
+  "jointCorrections": [
+    {
+      "profile": "upper-arm-contour-r3",
+      "version": "0.1.0-r3"
+    },
+    {
+      "profile": "ankle-join-r5",
+      "version": "0.1.0-r5"
+    }
+  ],
+  "adaptation": {
+    "status": "motion-review-candidate",
+    "method": "Keep the six-second cycle with fixed palms and hinged forefeet. Fold at the hips, lowering the heels as the arms line up with the back."
+  },
+  "source": {
+    "brief": "开哥 2026-12-04 Pose-Hub 新健身动作第一批（candidates.md）",
+    "originalSpec": "drill-anim/specs/h-plank-to-down-dog.js",
+    "priorRecipeSpec": "h-plank-to-down-dog.js",
+    "selectedSpec": "drill-anim/specs/h-plank-to-down-dog-r2.js",
+    "dependencies": [
+      {
+        "path": "drill-anim/specs/h-plank-to-down-dog.js",
+        "sha256Lf": "b12f9a1b290c385803f3a0654cdacc7d1c66925c042d9ddd0331f7faa28d5868"
+      },
+      {
+        "path": "drill-anim/lib/home-anim.mjs",
+        "sha256Lf": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557"
+      },
+      {
+        "path": "drill-anim/lib/ss-geo.mjs",
+        "sha256Lf": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603"
+      },
+      {
+        "path": "drill-anim/specs/_fb4a-body.mjs",
+        "sha256Lf": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572"
+      },
+      {
+        "path": "drill-anim/specs/_home-armfix-r1.mjs",
+        "sha256Lf": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+      }
+    ]
+  },
+  "sampledOnly": true,
+  "reviewed": false,
+  "fullCycleValidated": false,
+  "userAccepted": false,
+  "releaseEligible": false,
+  "specId": "h-plank-to-down-dog-r2",
+  "r2DepsSha256Lf": {
+    "drill-anim/specs/h-plank-to-down-dog.js": "b12f9a1b290c385803f3a0654cdacc7d1c66925c042d9ddd0331f7faa28d5868",
+    "drill-anim/lib/home-anim.mjs": "1798c9e55c28b32391b7ef32aa358427b4743ee1959f86ec488a95fe88a05557",
+    "drill-anim/lib/ss-geo.mjs": "45ca774079e3a85ecc4f924a3220d4baa721f0435e16f6e6e21ffa19e17e8603",
+    "drill-anim/specs/_fb4a-body.mjs": "a8f382a12fe0352134c565668101b6240094180782653c0bec4eb2bdf29b5572",
+    "drill-anim/specs/_home-armfix-r1.mjs": "669e216877327032b2a568946082015035fa3bc7c3c42e8c9fbd46e0ead7f05c"
+  },
+  "supersedesRecipe": "catalog/production/fitness-b1/recipes/h-plank-to-down-dog.json",
+  "diagnostics": {
+    "measureFootSurface": true
+  },
+  "motionReviewR1": {
+    "baseRecipe": "catalog/production/fitness-b1/recipes/h-plank-to-down-dog.json",
+    "from": "drill-anim/specs/h-plank-to-down-dog.js",
+    "to": "drill-anim/specs/h-plank-to-down-dog-r2.js",
+    "why": "保留 6 秒往返和 1 秒顶点停留。平板时肩对手腕，双掌和前脚掌固定，髋向后上方走，手臂与背部成线，脚跟下沉。"
+  }
+}
