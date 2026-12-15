@@ -1,8 +1,12 @@
 # Pose-Hub 版本对齐台账
 
-## 本地训练动作审核 · 2026-12-15
+## 训练与拉伸动作 · 第一轮审核与优化已走完，尚未最终验收 · 2026-12-15
 
-[training-motion-audit-20261215-r1](production-snapshots/training-motion-audit-20261215-r1/README.md) 已完成 663 项训练和拉伸审核，654 项选用修订、9 项保留，另跳过 1 项舞蹈。[逐项选版](production-snapshots/training-motion-audit-20261215-r1/actions.csv) · [换模及口令复核](production-snapshots/training-motion-audit-20261215-r1/follow-up.csv)。仅保存本地版本，线上指针未变。
+[training-motion-audit-20261215-r1](production-snapshots/training-motion-audit-20261215-r1/README.md) 覆盖首轮清单的 663 项训练和拉伸动作，654 项选用修订、9 项保留，另跳过 1 项舞蹈。[逐项选版](production-snapshots/training-motion-audit-20261215-r1/actions.csv) · [换模及口令复核](production-snapshots/training-motion-audit-20261215-r1/follow-up.csv)。本轮未切换生产配方或线上指针。
+
+**阶段标记：第一轮结束，等待下一步安排。** 快照提交 `a55756bc079fe539b2f0dc190660ef172bc1e5cf`。台账中的“已修复”表示本轮选用了修订版，“保留”表示本轮沿用原版。两者都没有获得最终验收或发布批准。
+
+后续从复核清单接续，93 项等新模型落地后复查，8 项需核对提示与示范。其余动作也可能在后续审核中发现问题。下一轮另记结论，保留本轮记录。
 
 ## 当前线上
 

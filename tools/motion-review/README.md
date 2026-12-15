@@ -1,6 +1,6 @@
 # 训练动作校对
 
-本轮选版、复核清单和证据位置见[2026-12-15 本地审核快照](../../docs/production-snapshots/training-motion-audit-20261215-r1/README.md)。
+**第一轮审核与优化已走完，尚未最终验收。** [阶段记录](../../docs/version-ledger.md)中的“已修复”仅表示本轮选用该修订。下一轮从 93 项换模复核和 8 项口令核对接续，另存结果。选版、复核清单和证据位置见[2026-12-15 第一轮审核快照](../../docs/production-snapshots/training-motion-audit-20261215-r1/README.md)。
 
 在带有 V6 R3 源资产、项目依赖及本地渲染配置的 Pose Hub 工作树根目录执行。准备独立的 QA 目录，保留排期时的 `动作来源.json` 和 `逐项审核.csv`。每项从来源表核对原始配方、规格和动作说明。修改时单独增加规格和配方，登记 LF 归一化 SHA-256，保留原版。
 
